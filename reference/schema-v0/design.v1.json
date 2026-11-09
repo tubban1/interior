@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world2.co/schemas/design/v1",
+  "title": "Space MCP design request v1",
+  "description": "Deterministic single-room design; no arbitrary scene script or file paths in input; centimetres unless stated",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "space",
+    "intent"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0",
+      "description": "Frozen API major/minor; breaking changes require v2"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+      "description": "Stable design identifier used for output file naming"
+    },
+    "space": {
+      "$ref": "space.v1.json",
+      "description": "Full Space v1 item"
+    },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "tea",
+        "dinner4"
+      ],
+      "description": "Intent selector used by the frozen room_function/shape policy: two-person tea or four-person meal"
+    },
+    "components": {
+      "type": "array",
+      "default": [],
+      "maxItems": 64,
+      "description": "Optional extra registered components with explicit anchored placement, applied after room/intent defaults",
+      "items": {
+        "$ref": "#/$defs/componentRequest"
+      }
+    },
+    "render": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Workbench 960×540 preview"
+        },
+        "hero": {
+          "type": "boolean",
+          "default": false,
+          "description": "Optional EEVEE hero render (never Cycles)"
+        },
+        "hero_width": {
+          "type": "integer",
+          "minimum": 960,
+          "maximum": 3840,
+          "default": 1920
+        },
+        "hero_height": {
+          "type": "integer",
+          "minimum": 540,
+          "maximum": 2160,
+          "default": 1080
+        }
+      },
+      "description": "Render request options"
+    },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "glb": {
+          "type": "boolean",
+          "default": true
+        },
+        "dimensions": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "description": "Export options"
+    }
+  },
+  "$defs": {
+    "componentRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "family",
+        "form",
+        "params",
+        "anchor"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "description": "Unique additional component ID"
+        },
+        "family": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Extensible component family, must be present in registry/catalog; built-ins enumerated by catalog.json, new plugins can register new families without changing the engine"
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Extensible form, must match a registered family/form entry in catalog"
+        },
+        "params": {
+          "type": "object",
+          "description": "Type-checked component parameters per catalog entry, in cm for geometric numeric values"
+        },
+        "anchor": {
+          "type": "object",
+          "description": "Anchor relationships are solved in room-local coordinates and never accept raw world positions",
+          "additionalProperties": false,
+          "required": [
+            "relation"
+          ],
+          "properties": {
+            "relation": {
+              "type": "string",
+              "enum": [
+                "zone_center",
+                "zone_offset",
+                "wall_offset",
+                "host_top",
+                "host_side"
+              ],
+              "description": "Supported anchor solver relationship"
+            },
+            "zone_id": {
+              "type": "string",
+              "pattern": "^zone_[a-z0-9_]+$",
+              "description": "Zone ID emitted by zones; required for zone_center or zone_offset"
+            },
+            "wall_id": {
+              "type": "string",
+              "pattern": "^wall_[A-Z]$",
+              "description": "Wall graph identifier; required for wall_offset"
+            },
+            "wall_at_cm": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Distance from start of wall (cm)"
+            },
+            "host_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Previously generated item name or earlier component id, required for host anchors"
+            },
+            "offset_cm": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "XY displacement from anchor, cm (local frame)"
+            },
+            "gap_cm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 200,
+              "default": 12,
+              "description": "Clear gap to host or wall, cm"
+            },
+            "side": {
+              "type": "string",
+              "enum": [
+                "north",
+                "south",
+                "east",
+                "west"
+              ],
+              "description": "Host side for host_side or facing direction for wall_offset"
+            },
+            "rotation_deg": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360,
+              "default": 0,
+              "description": "Rotation around Z, degrees"
+            },
+            "z_offset_cm": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 500,
+              "default": 0,
+              "description": "Vertical offset relative to anchor, cm"
+            }
+          }
+        }
+      }
+    }
+  }
+}

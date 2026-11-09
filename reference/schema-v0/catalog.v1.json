@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world2.co/schemas/catalog/v1",
+  "title": "Registered component catalog v1",
+  "description": "Validate catalog.json, which enumerates parameter defaults/ranges, metadata, layout rules and preview-thumbnail references",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "units",
+    "components"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "units": {
+      "const": "cm"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    }
+  },
+  "$defs": {
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "description"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "number",
+            "integer",
+            "boolean",
+            "string"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "enum": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "default": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "form",
+        "generator",
+        "parameters",
+        "metadata",
+        "layout_rules",
+        "preview_thumbnail"
+      ],
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Registry generator function identifier"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mount",
+            "role",
+            "clearance_cm"
+          ],
+          "properties": {
+            "mount": {
+              "enum": [
+                "floor",
+                "wall",
+                "ceiling",
+                "tabletop",
+                "host"
+              ]
+            },
+            "role": {
+              "type": "string"
+            },
+            "clearance_cm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "layout_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preview_thumbnail": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Engine-relative image path, null for unrefined legacy entries (tracked as debt)"
+        }
+      }
+    }
+  }
+}
