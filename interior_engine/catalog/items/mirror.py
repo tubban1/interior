@@ -40,7 +40,8 @@ def round_wall(p):
                        (ri, fd * .55), (ri, .2)], min(.6, fw * .3), 3)
         _lathe_y(o, "frame", prof, fr)
         _lathe_y(o, "backing", _round([(0, .05), (ri + .4, .05), (ri + .4, .8), (0, .8)], .2), "dark_wood")
-        _lathe_y(o, "glass", [(0, .8), (ri + .6, .8), (ri + .6, 1.2), (0, 1.2)], "mirror")
+        glass_front = fd * .92 - .6  # 6 mm recessed from the frame front lip
+        _lathe_y(o, "glass", [(0, glass_front - .4), (ri + .6, glass_front - .4), (ri + .6, glass_front), (0, glass_front)], "mirror")
         depth = fd
     set_dynamic(o, reflective_surface={"shape": "circle", "diameter_cm": round(2 * (R - (0 if fr == "none" else fw)), 2), "normal": [0, -1, 0]},
                 wall_projection_cm=round(depth, 2))
@@ -103,13 +104,13 @@ def floor_standing(p):
     outer = _outline(w, h, arch)
     inner = [(x, z + fw) for x, z in _outline(w - 2 * fw, h - 2 * fw, arch)]
     tuck = [(x, z + fw - .7) for x, z in _outline(w - 2 * fw + 1.4, h - 2 * fw + 1.4, arch)]
-    # front of the frame at y=0, back at y=fd; glass 4 mm, 1.2 cm behind the frame front
+    # front of the frame at y=0, back at y=fd; glass 4 mm, 6 mm behind front
     lift = fd * math.sin(lean) + 1.0  # back bottom edge clears the floor after tilting; 1 cm felt pads
     V, F = _ring(outer, inner, 0.0, fd)
     mesh_object(o, "frame", _tilt(V, lean, lift), F, [fr], smooth=False, bevel_mm=3)
-    V, F = _sheet(tuck, 1.2, 1.6)
+    V, F = _sheet(tuck, 0.6, 1.0)
     mesh_object(o, "glass", _tilt(V, lean, lift), F, ["mirror"], smooth=False)
-    V, F = _sheet(tuck, 1.6, min(fd, 2.4))
+    V, F = _sheet(tuck, 1.0, min(fd, 2.4))
     mesh_object(o, "backing", _tilt(V, lean, lift), F, ["dark_wood"], smooth=False, bevel_mm=1)
     # two felt-capped stop blocks under the bottom rail so the lean does not slide
     for s in (-1, 1):

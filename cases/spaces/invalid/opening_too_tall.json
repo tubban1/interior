@@ -1,0 +1,63 @@
+{
+  "id": "01_l_living",
+  "shell": {
+    "type": "L",
+    "width": 450,
+    "depth": 350,
+    "arm_width": 200,
+    "arm_depth": 180,
+    "corner": "right"
+  },
+  "ceiling": {
+    "type": "beam",
+    "height_cm": 275,
+    "beam_drop_cm": 19
+  },
+  "openings": [
+    {
+      "type": "window",
+      "wall": "wall_A",
+      "offset_cm": 132,
+      "width_cm": 168,
+      "height_cm": 240,
+      "sill_cm": 170
+    },
+    {
+      "type": "door",
+      "wall": "wall_F",
+      "offset_cm": 42,
+      "width_cm": 88,
+      "height_cm": 210,
+      "sill_cm": 0
+    }
+  ],
+  "features": [
+    {
+      "type": "radiator",
+      "wall": "wall_A",
+      "offset_cm": 322,
+      "width_cm": 65,
+      "depth_cm": 15,
+      "height_cm": 60
+    }
+  ],
+  "surfaces": {
+    "floor": {
+      "material": "oak",
+      "color": "#C99B68"
+    },
+    "wall": {
+      "material": "paint",
+      "color": "#D7C8B3"
+    },
+    "ceiling": {
+      "material": "plaster",
+      "color": "#F2E9DB"
+    }
+  },
+  "context": {
+    "orientation": "north",
+    "time": "dusk"
+  },
+  "room_function": "living"
+}

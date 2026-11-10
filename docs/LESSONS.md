@@ -22,6 +22,14 @@
 - 每轮都由 ChatGPT 现场写代码，代码风格不稳定。正式项目要固定代码结构，agent 只调用工具。
 - Cycles 在这台 CPU 上每张 1–7 分钟；日常验证用 Workbench 或 EEVEE，Cycles 只用于最终图。
 
+## Interior task11–15 工程教训（2026-11-10）
+
+- OWL LAB/MCP 传输超时不代表 Blender 后台实际失败。**先写 `output/<task>/report.md` 草稿**，Blender 只用 `-b -t 1` 后台串行运行、写逐项进度日志和 stdout/stderr；连接超时先读磁盘及进程再决定是否重试，不可盲目重复启动。
+- EEVEE 的镜面与玻璃必须布置**相机可见、可反射的实际参照物**；纯色影棚或屏外色块不足以证明反射、折射真实可用。技术生成通过不等于 B1 视觉 4/5 达标。
+- GLB 导出保留 `export_apply=True`：要实际导出倒角与厚度修改器。当前无烘焙贴图时使用 `export_texcoords=False`，解决约 3e-8 至 6e-8 的 UV 漂移导致的 GLB SHA-256 非确定性；将来添加贴图时必须重新设计可复现 UV 与外部查看器验收。
+- 并行 task12 材质、task13 空间、task14 几何的**文件归属 + 独立 output 目录 + 单 Blender 进程**边界有效；跨任务改动留给 task15 单独合并，避免相互覆盖。
+- Space 的几何派生和参数校验应运行在纯 Python 层，Blender 仅用于建模/预览；A4 求解器不得依赖 `bpy`。
+
 ## 市场判断（摘要）
 
 - 学术界 2026 年有多篇 LLM + 室内布局 DSL + 校验的论文（SpatialGrammar、InteriorAgent、RoomPlanner、HDSL），方向一致，但还停留在论文阶段。

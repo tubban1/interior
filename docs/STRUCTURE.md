@@ -24,6 +24,15 @@ interior/
 └─ reference/               视觉标杆、原型资料（只读参考）
 ```
 
+## task15 新增接口
+
+- `interior_engine/space/layout.py`：系统 Python 可直接导入 `derive(params)`、`outline(shell)`、`roof_height(params,x_cm,y_cm)`、`zones_for` 和 `schema_errors`；不导入 bpy 或 mathutils。有效输入的结果与既有 Space JSON 兼容。
+- `interior_engine/space/generator.py`：Blender 专属建模与导出，调用 layout 纯 Python 数据。
+- `tools/space_cli.py --input cases/spaces/<id>.json [--dest output/task15/spaces]`；无 `--dest` 默认 `output/spaces/<id>/`。
+- `tests/verify_space.py`：系统 Python 对照 4 套基准 Space JSON、验证 6 个 `cases/spaces/invalid/*.json` 错误案例。
+- `tools/material_lab.py`：B1 材质近景与 EEVEE 复核；历史 `material_sheet.py` 暂保留作为旧工具。
+- `interior_engine/catalog/items/_soft.py`：task14 共用的确定性柔软表面几何。
+
 ## 约定
 
 - **单位**：对外参数一律厘米；Blender 内部用米，换算只在引擎内部做。

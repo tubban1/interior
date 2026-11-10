@@ -1,5 +1,5 @@
 """Interior A3 space CLI: blender -b -t 1 --python tools/space_cli.py -- --input cases/spaces/01_l_living.json
-Only output/task13/spaces/<id> is written; full shell in GLB, preview helpers excluded.
+Default output/spaces/<id>, override with --dest; full shell in GLB, preview helpers excluded.
 """
 import sys,math,json,argparse,pathlib
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -10,7 +10,7 @@ from mathutils.geometry import tessellate_polygon
 from interior_engine.space.generator import generate,roof_height,mesh_object
 from interior_engine.materials import pbr
 
-DEST=ROOT/"output"/"task13"/"spaces"
+DEST=ROOT/"output"/"spaces"
 RES_X,RES_Y=1152,768
 
 def viewport_material(name,color):
@@ -199,6 +199,7 @@ def main():
     args=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
     pa=argparse.ArgumentParser()
     pa.add_argument("--input",required=True,help="Relative to the repo or absolute JSON path")
+    pa.add_argument("--dest",help="Root output folder; defaults to output/spaces")
     opts=pa.parse_args(args)
     source=pathlib.Path(opts.input)
     if not source.is_absolute():source=ROOT/source
@@ -207,7 +208,8 @@ def main():
     if not isinstance(sid,str) or not sid or any(c not in
         "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-" for c in sid):
         raise ValueError("unsafe space id")
-    folder=DEST/sid;folder.mkdir(parents=True,exist_ok=True)
+    target=pathlib.Path(opts.dest).resolve() if opts.dest else DEST
+    folder=target/sid;folder.mkdir(parents=True,exist_ok=True)
     data=generate(params)
     (folder/"space.json").write_text(json.dumps(data,sort_keys=True,
         ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
