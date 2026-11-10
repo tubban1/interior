@@ -28,7 +28,7 @@
 6. **Windows task22 保护**：原目录 `C:\Users\i95i\mcp-workspace\interior` 上的 `catalog-baseline` 分支含未提交 task22。此目录不切换分支、不拉取到工作树；通过单独 Git worktree `C:\Users\i95i\mcp-workspace\interior-architecture` 读取新版结构并测试。task22 交付以后才决定合并。
 7. **只有集成主线部署**：云端 Studio、MCP 对外契约、asset manifest 版本一起做集成验收；云端不依赖 Windows 在线 Blender，不向 Agent 公开 GLB export/download，工作流以 `get_scene` 结束。
 8. **项目无无人值守双向同步/自动合并**：可以定时只读检查，不能在有活跃 Agent 的 Windows 工作区自动 `git pull` 或 push。自动化只做 PR 检查。
-9. **GitHub 主线保护**：应开启禁止直接 push、PR 审查、CI 必须通过和防强推的 branch ruleset。仓库规则的服务端设置需另行核实，CI+脚本仅为辅助防护，不能代替 GitHub 保护。
+9. **GitHub 主线保护**：当前账号的 GitHub 私有仓库 Ruleset 查询返回 403（需 Pro 或公开仓库）。本项目保持 Private：通过 `.githooks/pre-push` 在两台机器阻止直接 push 到 `main`，用 GitHub PR CI 作为审核门槛。**此处只能做到本地限制**：Hook 可绕过，GitHub 服务端没有强制保护；若需真正强制禁止直推，需开通支持私有仓库 Ruleset 的套餐。
 10. **行尾跨平台统一**：`.gitattributes` 指定源码 LF、PowerShell CRLF、模型二进制不做文本转换。
 
 ## 3. Mac 的日常命令
@@ -95,3 +95,11 @@ Windows 组件生产的下个批次必须在**新的干净 worktree 或新分支
 目录中的 `web/`、`cloud/`、`tools/component_factory/`、`assets/manifests/` 是真实存在的架构边界；但 `web/` 源码迁移及正式已审核资产发布仍待 task22 交付。初始 `index.v1.json` 的 `bootstrap_no_published_assets` **不能**取代 task22 的候选资产 manifest。
 
 工具和工作流在 GitHub PR 上验证后再宣告端到端可用；没有执行 Blender/Vercel 的步骤必须如实标记未验收。
+## 8. 在每台机器安装本地提交保护
+
+```bash
+python tools/install_hooks.py check
+python tools/install_hooks.py install
+```
+
+该脚本只写 Git common-dir 的 `hooks/pre-push`，已有不同脚本则拒绝覆盖；适用于同仓库的所有 worktree。检查 `git push origin main` 将被阻止，PR 合并仍通过 GitHub 平台进行。它不会自动 pull、stash、切换分支或部署。
