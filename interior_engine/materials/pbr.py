@@ -1,0 +1,219 @@
+"""Interior's deterministic, external-texture-free physically-scaled Blender materials (v1)."""
+import bpy, math
+
+def rgba(hexval):
+    h=hexval.lstrip("#")
+    s=[int(h[i:i+2],16)/255.0 for i in (0,2,4)]
+    return tuple(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4 for v in s)+(1.0,)
+
+def node(nodes,typ,x=0,y=0):
+    n=nodes.new(typ); n.location=(x,y); return n
+
+# task08: (noise scale per metre, dark, light, bump distance m) for the festive materials
+FESTIVE_TEX={
+    "frosting_cream":(160,"#E6D8BF","#F8EEDC",.0004),"frosting_blush":(160,"#DDB2A3","#F1D0C4",.0004),
+    "frosting_cocoa":(160,"#5E3B2C","#82563F",.0004),"frosting_sage":(160,"#AAB597","#C8D1B8",.0004),
+    "cake_sponge":(900,"#C99F68","#E6C28E",.0005),"berry_red":(700,"#7A1D2B","#A3303F",.0001),
+    "wax_ivory":(500,"#E6DDCB","#F6EFE2",.00006),"wax_blush":(500,"#D8AE9E","#EAC5B8",.00006),
+    "wax_sage":(500,"#9DA98B","#B5BFA3",.00006),"wax_charcoal":(500,"#46443F","#5A5852",.00006),
+    "wick_black":(900,"#1E1B18","#34302B",.0001),
+    "gift_kraft":(1400,"#AA8156","#C69E71",.00012),"gift_cream":(1400,"#E3DACA","#F5EEE2",.0001),
+    "gift_sage":(1400,"#84917A","#9AA78E",.0001),"gift_ink":(1400,"#37414D","#4A5562",.0001),
+    "gift_clay":(1400,"#A6614A","#C17A5F",.0001),
+    "ribbon_ivory":(2400,"#E6DFD0","#F8F3EA",.00004),"ribbon_rust":(2400,"#8A4128","#A95436",.00004),
+    "ribbon_sage":(2400,"#738266","#8B9A7F",.00004),"ribbon_gold":(2400,"#A9844A","#C8A266",.00004),
+    "cable_dark":(600,"#252422","#36342F",.00003),
+    "petal_cream":(1100,"#E6DBC6","#F8F0E2",.0001),"petal_coral":(1100,"#D07C61","#E99B80",.0001),
+    "petal_peony":(1100,"#CC8C99","#E5AAB4",.0001),
+    # task09: latex balloons (very fine, low bump) and a blush cotton for bunting
+    "balloon_blush":(300,"#D9A99A","#E6BBAE",.00002),"balloon_sage":(300,"#909C84","#A2AD95",.00002),
+    "balloon_cream":(300,"#EAE0CD","#F6EEDF",.00002),"balloon_clay":(300,"#B4694C","#C47A5C",.00002),
+    "balloon_gold":(300,"#B08C55","#C7A46B",.00002),
+    "fabric_blush":(900,"#CFA394","#E0B7A9",.00025),
+    # task10: silvered mirror glass (near-perfect specular) and curtain sheer
+    "mirror":(60,"#C9CFD0","#D3D8D9",.0),"linen_sheer":(1800,"#E6DDCD","#F4EDE1",.00008),
+}
+
+def create(name):
+    cached=bpy.data.materials.get("Interior/"+name)
+    if cached: return cached
+    palette={
+      "oak":("#C99B68",.45,0),"walnut":("#77503B",.42,0),
+      "linen":("#D8C8B0",.80,0),"sofa_fabric":("#89947B",.78,0),
+      "ceramic":("#E7DED0",.38,0),"glass":("#FFFFFF",.035,0),
+      "brass":("#B18A51",.30,1),"wall_paint":("#F3EDE2",.88,0),
+      "dark_wood":("#4B4A43",.46,0),"linen_oat":("#D8C8B0",.82,0),
+      "fabric_clay":("#B86F50",.77,0),
+      "cotton_white":("#F1ECE3",.84,0),
+      "metal_dark":("#4B4A43",.42,1),"ceramic_sage":("#8E9A82",.42,0),
+      "glass_opal":("#F4F1EA",.22,0),"bulb_opal":("#FBF3E4",.30,0),
+      "lacquer_cream":("#ECE4D5",.48,0),"lacquer_sage":("#8E9A84",.50,0),
+      "travertine":("#D9CBB2",.58,0),
+      "wool_rug":("#DDD0BA",.92,0),"wool_rug_clay":("#B57A5C",.92,0),
+      "wool_rug_sage":("#9AA38C",.92,0),"wool_rug_charcoal":("#5A5853",.92,0),
+      "jute_rug":("#B89D74",.90,0),
+      "terracotta":("#B8724F",.82,0),"soil":("#4A3B2E",.95,0),
+      "leaf_green":("#56693F",.48,0),"leaf_dark":("#3D4F32",.45,0),"leaf_sage":("#87987F",.55,0),
+      "leaf_olive":("#6E7444",.50,0),"stem_green":("#6B7748",.60,0),"petal_blush":("#E2BFAE",.62,0),
+      "ceramic_charcoal":("#55534E",.40,0),"book_paper":("#EDE4D1",.86,0),
+      "book_cloth_sage":("#8C987F",.80,0),"book_cloth_clay":("#B0705A",.78,0),
+      "book_cloth_oat":("#D6C7AA",.80,0),"book_cloth_charcoal":("#4E4C48",.76,0),
+      "book_cloth_ink":("#4A5560",.74,0),"book_cloth_ochre":("#BE9550",.78,0),
+      "book_cloth_cream":("#EDE6D6",.80,0),
+      "fabric_ochre":("#C08A3E",0.8,0),"fabric_ink":("#4D5866",0.78,0),"velvet_rust":("#9C5A3C",0.62,0),"wool_knit_oat":("#D9CDB8",0.93,0),"wool_knit_charcoal":("#5B5954",0.93,0),"stainless":("#C9C8C4",0.22,1),
+      "water":("#FFFFFF",.02,0),
+      # task08 festive set (noise look comes from FESTIVE_TEX below)
+      "frosting_cream":("#F1E6D2",.55,0),"frosting_blush":("#E8C3B5",.55,0),"frosting_cocoa":("#6E4836",.50,0),
+      "frosting_sage":("#B9C3A8",.55,0),"cake_sponge":("#D8B27C",.85,0),"berry_red":("#8E2433",.30,0),
+      "wax_ivory":("#F0E8D8",.45,0),"wax_blush":("#E2B9AA",.45,0),"wax_sage":("#A9B497",.45,0),"wax_charcoal":("#4F4D49",.45,0),
+      "wick_black":("#26231F",.90,0),
+      "gift_kraft":("#B98F62",.80,0),"gift_cream":("#EEE6D6",.70,0),"gift_sage":("#8F9C83",.70,0),
+      "gift_ink":("#3F4A57",.70,0),"gift_clay":("#B46C50",.72,0),
+      "ribbon_ivory":("#F2ECDF",.35,0),"ribbon_rust":("#9A4A2E",.35,0),"ribbon_sage":("#7F8E73",.35,0),"ribbon_gold":("#B99256",.30,0),
+      "cable_dark":("#2C2B29",.50,0),
+      "petal_cream":("#F1E8D6",.60,0),"petal_coral":("#DE8A6E",.60,0),"petal_peony":("#D99AA6",.60,0),
+      "flame":("#FFB347",.50,0),"bulb_string":("#FFF1D6",.25,0),
+      # task09
+      "balloon_blush":("#DFB2A4",.30,0),"balloon_sage":("#97A38B",.32,0),"balloon_cream":("#F0E7D6",.30,0),
+      "balloon_clay":("#BC7254",.32,0),"balloon_gold":("#BC9760",.34,1),"fabric_blush":("#D8AD9F",.80,0),
+      # task10
+      "mirror":("#D0D5D6",.02,1),"linen_sheer":("#EEE6D8",.86,0)
+    }
+    if name not in palette: raise ValueError("Unknown material: "+name)
+    color,rough,metal=palette[name]
+    m=bpy.data.materials.new("Interior/"+name);m.use_nodes=True
+    m.diffuse_color=rgba(color);m.roughness=rough; m.metallic=metal
+    ns=m.node_tree.nodes;ns.clear();lk=m.node_tree.links
+    out=node(ns,"ShaderNodeOutputMaterial",800,0)
+    p=node(ns,"ShaderNodeBsdfPrincipled",550,0)
+    p.inputs["Base Color"].default_value=rgba(color)
+    p.inputs["Roughness"].default_value=rough
+    p.inputs["Metallic"].default_value=metal
+    if name=="glass":
+        p.inputs["Transmission Weight"].default_value=.96
+        p.inputs["IOR"].default_value=1.48
+        p.inputs["Roughness"].default_value=.035
+        m.surface_render_method='DITHERED'
+    lk.new(p.outputs["BSDF"],out.inputs["Surface"])
+    if name=="glass":
+        m.diffuse_color=(.93,.95,.95,.22)  # Workbench preview: see-through glass
+        return m
+    if name=="water":
+        # Still water in a glass: clear, IOR 1.33, faint blue in the Workbench preview.
+        p.inputs["Transmission Weight"].default_value=1.0
+        p.inputs["IOR"].default_value=1.333
+        p.inputs["Roughness"].default_value=.0
+        m.surface_render_method='DITHERED'
+        m.diffuse_color=(.80,.88,.92,.30)
+        return m
+    if name=="glass_opal":
+        # Milky (opal) glass: partly transmissive, diffusing.
+        p.inputs["Transmission Weight"].default_value=.45
+        p.inputs["IOR"].default_value=1.48
+        p.inputs["Subsurface Weight"].default_value=.25
+        m.surface_render_method='DITHERED';m.diffuse_color=rgba(color)[:3]+(.82,)
+        return m
+    if name=="bulb_opal":
+        # Lamp emitter: 2700 K warm white (Blackbody). Strength 0 by default (lamp off);
+        # evening / night presets raise "Emission Strength" on Interior/bulb_opal.
+        bb=node(ns,"ShaderNodeBlackbody",300,-300);bb.inputs["Temperature"].default_value=2700
+        lk.new(bb.outputs["Color"],p.inputs["Emission Color"])
+        p.inputs["Emission Strength"].default_value=0.0
+        return m
+    if name=="flame":
+        # Candle flame emitter: 1900 K Blackbody, always lit (a candle item without lit flame
+        # simply has no flame child). Workbench preview: warm yellow-orange.
+        bb=node(ns,"ShaderNodeBlackbody",300,-300);bb.inputs["Temperature"].default_value=1900
+        lk.new(bb.outputs["Color"],p.inputs["Emission Color"]);lk.new(bb.outputs["Color"],p.inputs["Base Color"])
+        p.inputs["Emission Strength"].default_value=6.0
+        p.inputs["Transmission Weight"].default_value=.3
+        m.diffuse_color=(1.0,.62,.18,1.0)
+        return m
+    if name=="bulb_string":
+        # String-light bulb: 2200 K warm white glass; strength 0 = off (like bulb_opal), evening
+        # / night presets raise "Emission Strength" on Interior/bulb_string.
+        bb=node(ns,"ShaderNodeBlackbody",300,-300);bb.inputs["Temperature"].default_value=2200
+        lk.new(bb.outputs["Color"],p.inputs["Emission Color"])
+        p.inputs["Emission Strength"].default_value=0.0
+        p.inputs["Transmission Weight"].default_value=.5
+        m.diffuse_color=(1.0,.93,.78,1.0)
+        return m
+    geo=node(ns,"ShaderNodeNewGeometry",-950,0)
+    texcoord=geo.outputs["Position"] # world metres, procedural scale represents physical pitch
+    vector=texcoord
+    if name=="mirror":
+        # Workbench preview cannot reflect the room: show a light, cool, semi-glossy silver instead
+        # of the black a metallic=1 viewport material gives. The node tree stays a true mirror.
+        m.diffuse_color=(.74,.79,.82,1.0);m.metallic=.35;m.roughness=.12
+    if name in ("oak","walnut","dark_wood"):
+        scale=node(ns,"ShaderNodeVectorMath",-750,50)
+        scale.operation='MULTIPLY';scale.inputs[1].default_value=(.23,1.0,1.0)
+        lk.new(vector,scale.inputs[0]);vector=scale.outputs["Vector"]
+        wave=node(ns,"ShaderNodeTexWave",-500,120);wave.wave_type="BANDS";wave.bands_direction="Y"
+        wave.inputs["Scale"].default_value=38.0 # ~26 mm grain interval
+        wave.inputs["Distortion"].default_value=2.3
+        wave.inputs["Detail Scale"].default_value=1.0
+        lk.new(vector,wave.inputs["Vector"])
+        tex=wave
+        dark={"oak":"#A87A4E","walnut":"#4D3026","dark_wood":"#30312E"}[name]
+        light={"oak":"#D9B587","walnut":"#93654B","dark_wood":"#64635B"}[name]
+        strength=.00018
+    else:
+        # Mapping in actual metres; sub-mm weave is visible in closeups, not exaggerated.
+        tex=node(ns,"ShaderNodeTexNoise",-500,120)
+        tex.inputs["Scale"].default_value=FESTIVE_TEX[name][0] if name in FESTIVE_TEX else {"linen":1450,"linen_oat":1450,"sofa_fabric":690,"fabric_clay":690,"ceramic":950,"brass":340,"wall_paint":380,"cotton_white":1600,"metal_dark":340,"ceramic_sage":950,"lacquer_cream":520,"lacquer_sage":520,"travertine":38,"wool_rug":260,"wool_rug_clay":260,"wool_rug_sage":260,"wool_rug_charcoal":260,"jute_rug":170,"terracotta":620,"soil":240,"leaf_green":900,"leaf_dark":900,"leaf_sage":900,"leaf_olive":900,"stem_green":900,"petal_blush":1100,"ceramic_charcoal":950,"book_paper":1800,"book_cloth_sage":1300,"book_cloth_clay":1300,"book_cloth_oat":1300,"book_cloth_charcoal":1300,"book_cloth_ink":1300,"book_cloth_ochre":1300,"book_cloth_cream":1300,"fabric_ochre":900,"fabric_ink":900,"velvet_rust":2200,"wool_knit_oat":310,"wool_knit_charcoal":310,"stainless":420}[name]
+        tex.inputs["Detail"].default_value=2
+        tex.inputs["Roughness"].default_value=.55
+        lk.new(vector,tex.inputs["Vector"])
+        dark,light=FESTIVE_TEX[name][1:3] if name in FESTIVE_TEX else {
+            "linen":("#C8B89E","#E3D4BE"),
+            "linen_oat":("#C8B89E","#E3D4BE"),
+            "sofa_fabric":("#77826D","#9AA48A"),
+            "fabric_clay":("#A96249","#C78364"),
+            "ceramic":("#CFC7BA","#F2E9D9"),
+            "brass":("#97743F","#C9A96F"),
+            "wall_paint":("#ECE5D9","#F5EFE6"),
+            "cotton_white":("#E4DDD1","#F7F3EC"),
+            "metal_dark":("#3E3D37","#56554D"),
+            "ceramic_sage":("#7F8B74","#A2AD95"),
+            "lacquer_cream":("#E2D9C8","#F2EBDD"),
+            "lacquer_sage":("#838F79","#97A28D"),
+            "travertine":("#C9B898","#E6DAC4"),
+            "wool_rug":("#CDBFA6","#E8DDCA"),
+            "wool_rug_clay":("#A26A4E","#C38A6B"),
+            "wool_rug_sage":("#8A9379","#AAB39C"),
+            "wool_rug_charcoal":("#4C4A45","#6A6862"),
+            "jute_rug":("#A2875F","#CBB28B"),
+            "terracotta":("#A3603F","#C4835F"),"soil":("#3A2E23","#5A4938"),
+            "leaf_green":("#4C5E37","#627548"),"leaf_dark":("#35452B","#48593B"),"leaf_sage":("#7B8C74","#94A48C"),
+            "leaf_olive":("#62683B","#7A804D"),"stem_green":("#5E6A3F","#788552"),"petal_blush":("#D8B1A0","#EBCDBF"),
+            "ceramic_charcoal":("#4A4844","#605E58"),"book_paper":("#E3D9C4","#F4ECDC"),
+            "book_cloth_sage":("#808C74","#97A38B"),"book_cloth_clay":("#A3654F","#BC7C65"),
+            "book_cloth_oat":("#CABA9C","#E0D2B7"),"book_cloth_charcoal":("#45433F","#57554F"),
+            "book_cloth_ink":("#414B55","#535F6A"),"book_cloth_ochre":("#B0874A","#C9A15D"),
+            "book_cloth_cream":("#E3DBCA","#F4EEE2"),
+            "fabric_ochre":("#AD7A33","#CF9C52"),"fabric_ink":("#434D5A","#5A6675"),"velvet_rust":("#8A4D32","#AE6A4A"),"wool_knit_oat":("#C5B79E","#E8DECC"),"wool_knit_charcoal":("#4D4B47","#6C6A64"),"stainless":("#B5B4AF","#D6D5D1")
+        }[name]
+        strength=FESTIVE_TEX[name][3] if name in FESTIVE_TEX else {"linen":.00015,"linen_oat":.00015,"sofa_fabric":.00028,"fabric_clay":.00028,"ceramic":.00008,"brass":.00004,"wall_paint":.00007,"cotton_white":.00012,"metal_dark":.00004,"ceramic_sage":.00008,"lacquer_cream":.00005,"lacquer_sage":.00005,"travertine":.00010,"wool_rug":.0006,"wool_rug_clay":.0006,"wool_rug_sage":.0006,"wool_rug_charcoal":.0006,"jute_rug":.0007,"terracotta":.00035,"soil":.0008,"leaf_green":.00010,"leaf_dark":.00010,"leaf_sage":.00010,"leaf_olive":.00010,"stem_green":.00010,"petal_blush":.00010,"ceramic_charcoal":.00008,"book_paper":.00010,"book_cloth_sage":.00020,"book_cloth_clay":.00020,"book_cloth_oat":.00020,"book_cloth_charcoal":.00020,"book_cloth_ink":.00020,"book_cloth_ochre":.00020,"book_cloth_cream":.00020,"fabric_ochre":0.00025,"fabric_ink":0.00025,"velvet_rust":8e-05,"wool_knit_oat":0.0009,"wool_knit_charcoal":0.0009,"stainless":3e-05}[name]
+    ramp=node(ns,"ShaderNodeValToRGB",-240,140)
+    ramp.color_ramp.elements[0].position=.20
+    ramp.color_ramp.elements[0].color=rgba(dark)
+    ramp.color_ramp.elements[1].position=.8
+    ramp.color_ramp.elements[1].color=rgba(light)
+    lk.new(tex.outputs["Fac"],ramp.inputs["Fac"]);lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
+    bump=node(ns,"ShaderNodeBump",290,-280)
+    bump.inputs["Strength"].default_value=.20 if name not in ("brass","metal_dark","stainless") else .12
+    bump.inputs["Distance"].default_value=strength
+    lk.new(tex.outputs["Fac"],bump.inputs["Height"])
+    lk.new(bump.outputs["Normal"],p.inputs["Normal"])
+    if name.startswith("leaf_") or name.startswith("petal_"):
+        # Thin foliage transmits light: 30 % translucent (same colour) so undersides and
+        # back-lit blades are not black; Principled stays the main reflective lobe.
+        tr=node(ns,"ShaderNodeBsdfTranslucent",550,-320)
+        lk.new(ramp.outputs["Color"],tr.inputs["Color"]);lk.new(bump.outputs["Normal"],tr.inputs["Normal"])
+        mix=node(ns,"ShaderNodeMixShader",700,-120);mix.inputs["Fac"].default_value=.30
+        lk.new(p.outputs["BSDF"],mix.inputs[1]);lk.new(tr.outputs["BSDF"],mix.inputs[2])
+        lk.new(mix.outputs["Shader"],out.inputs["Surface"])
+    return m
+
+NAMES=["oak","walnut","linen","sofa_fabric","ceramic","glass","brass","wall_paint"]

@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world2.co/interior/schema/space.v1.json",
+  "title": "Interior space item v1 (draft)",
+  "description": "Declarative space; wall IDs and zone IDs are derived by solver. No Cartesian coordinates accepted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "shell",
+    "ceiling",
+    "openings",
+    "features",
+    "surfaces",
+    "context",
+    "room_function"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+    },
+    "shell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "depth",
+        "type"
+      ],
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 120,
+          "maximum": 2000,
+          "description": "width (cm)"
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 100,
+          "maximum": 2000,
+          "description": "depth (cm)"
+        },
+        "arm_width": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 2000,
+          "description": "L arm width (cm)"
+        },
+        "arm_depth": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 2000,
+          "description": "L arm depth (cm)"
+        },
+        "corner": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "bay_width": {
+          "type": "number",
+          "minimum": 70,
+          "maximum": 1400,
+          "description": "bay width (cm)"
+        },
+        "bay_depth": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 600,
+          "description": "bay projection (cm)"
+        },
+        "bay_side": {
+          "enum": [
+            "north",
+            "south",
+            "east",
+            "west"
+          ]
+        },
+        "vertices": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "edge_length_cm",
+              "turn_degrees"
+            ],
+            "properties": {
+              "edge_length_cm": {
+                "type": "number",
+                "minimum": 20,
+                "maximum": 2000,
+                "description": "edge length (cm)"
+              },
+              "turn_degrees": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            }
+          }
+        },
+        "type": {
+          "enum": [
+            "rect",
+            "L",
+            "bay",
+            "sloped_attic",
+            "polygon"
+          ]
+        }
+      }
+    },
+    "ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "height_cm"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "flat",
+            "sloped",
+            "beam"
+          ]
+        },
+        "height_cm": {
+          "type": "number",
+          "minimum": 120,
+          "maximum": 700,
+          "description": "high point (cm)"
+        },
+        "low_height_cm": {
+          "type": "number",
+          "minimum": 80,
+          "maximum": 600,
+          "description": "slope low (cm)"
+        },
+        "slope_to": {
+          "enum": [
+            "north",
+            "south",
+            "east",
+            "west"
+          ]
+        },
+        "beam_drop_cm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 80,
+          "description": "beam drop (cm)"
+        }
+      }
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "wall",
+          "offset_cm",
+          "width_cm",
+          "height_cm"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "door",
+              "window",
+              "french_window",
+              "arch"
+            ]
+          },
+          "wall": {
+            "type": "string",
+            "pattern": "^wall_[A-Z0-9_]+$"
+          },
+          "offset_cm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "along named wall (cm)"
+          },
+          "width_cm": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 800,
+            "description": "opening (cm)"
+          },
+          "height_cm": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 700,
+            "description": "opening (cm)"
+          },
+          "sill_cm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 400,
+            "description": "sill (cm)"
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "wall"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "column",
+              "niche",
+              "radiator",
+              "step",
+              "built_in"
+            ]
+          },
+          "wall": {
+            "type": "string",
+            "description": "Named wall association"
+          },
+          "offset_cm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "offset on wall (cm)"
+          },
+          "width_cm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "width (cm)"
+          },
+          "depth_cm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "depth (cm)"
+          },
+          "height_cm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5000,
+            "description": "height (cm)"
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "floor",
+        "wall",
+        "ceiling"
+      ],
+      "properties": {
+        "floor": {
+          "type": "object",
+          "required": [
+            "material",
+            "color"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "material": {
+              "enum": [
+                "oak",
+                "walnut",
+                "plaster",
+                "concrete",
+                "tile",
+                "paint",
+                "linen"
+              ]
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
+          }
+        },
+        "wall": {
+          "type": "object",
+          "required": [
+            "material",
+            "color"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "material": {
+              "enum": [
+                "oak",
+                "walnut",
+                "plaster",
+                "concrete",
+                "tile",
+                "paint",
+                "linen"
+              ]
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
+          }
+        },
+        "ceiling": {
+          "type": "object",
+          "required": [
+            "material",
+            "color"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "material": {
+              "enum": [
+                "oak",
+                "walnut",
+                "plaster",
+                "concrete",
+                "tile",
+                "paint",
+                "linen"
+              ]
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "orientation",
+        "time"
+      ],
+      "properties": {
+        "orientation": {
+          "enum": [
+            "north",
+            "south",
+            "east",
+            "west"
+          ]
+        },
+        "time": {
+          "enum": [
+            "day",
+            "dusk",
+            "night",
+            "morning"
+          ]
+        }
+      }
+    },
+    "room_function": {
+      "enum": [
+        "living",
+        "bedroom",
+        "study",
+        "attic_study",
+        "dining",
+        "multi_use"
+      ]
+    }
+  }
+}

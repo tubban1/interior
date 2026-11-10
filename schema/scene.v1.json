@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world2.co/interior/schema/scene.v1.json",
+  "title": "Interior scene as item relations v1 (draft)",
+  "description": "Intent and placement relations only; never persist XYZ, rotation matrices or solved coordinates. Position solution is a separate derived artifact.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "space",
+    "items"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "space": {
+      "$ref": "space.v1.json"
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 512,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "family",
+          "form",
+          "params",
+          "place"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+          },
+          "family": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "form": {
+            "type": "string",
+            "minLength": 1
+          },
+          "params": {
+            "type": "object",
+            "description": "Validated against matching registered item.v1.json params"
+          },
+          "place": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "anchor"
+            ],
+            "properties": {
+              "anchor": {
+                "enum": [
+                  "zone_center",
+                  "wall_offset",
+                  "corner",
+                  "beside",
+                  "facing",
+                  "on_top",
+                  "center",
+                  "under_ceiling"
+                ]
+              },
+              "zone": {
+                "type": "string"
+              },
+              "wall": {
+                "type": "string",
+                "pattern": "^wall_[A-Z0-9_]+$"
+              },
+              "attach_to": {
+                "type": "string"
+              },
+              "side": {
+                "enum": [
+                  "left",
+                  "right",
+                  "front",
+                  "back",
+                  "north",
+                  "south",
+                  "east",
+                  "west"
+                ]
+              },
+              "gap_cm": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 250,
+                "description": "clear gap (cm)"
+              },
+              "wall_at_cm": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5000,
+                "description": "distance from wall start (cm)"
+              },
+              "rotation": {
+                "enum": [
+                  "parallel",
+                  "perpendicular",
+                  "toward_center",
+                  "toward_host"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "activity": {
+          "type": "string"
+        },
+        "lighting": {
+          "enum": [
+            "DAY",
+            "DUSK",
+            "NIGHT",
+            "MATERIAL"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

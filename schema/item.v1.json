@@ -1,0 +1,553 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world2.co/interior/schema/item.v1.json",
+  "title": "Interior registered item v1",
+  "description": "One locally registered parametric form, centimetres at the API; Blender geometry in metres. Dynamic bounds are measured for each generated instance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "family",
+    "form",
+    "generator",
+    "params",
+    "metadata",
+    "layout_rules",
+    "thumbnail"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "form": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+    },
+    "generator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Local module:function identifier, not arbitrary agent-supplied code"
+    },
+    "params": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "description",
+          "default"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "number",
+              "integer",
+              "string",
+              "boolean"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable purpose and units"
+          },
+          "minimum": {
+            "type": "number"
+          },
+          "maximum": {
+            "type": "number"
+          },
+          "enum": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": [
+                "number",
+                "integer",
+                "string",
+                "boolean"
+              ]
+            }
+          },
+          "default": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean"
+            ]
+          },
+          "unit": {
+            "enum": [
+              "cm",
+              "degrees",
+              "sRGB_hex",
+              "unitless",
+              "kelvin",
+              "watts"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "number",
+                    "integer"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "default": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "boolean"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "default": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bbox_cm",
+        "mount",
+        "clearance_cm",
+        "support_surfaces",
+        "role"
+      ],
+      "properties": {
+        "bbox_cm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "size"
+          ],
+          "properties": {
+            "min": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "[x,y,z] in centimetres"
+            },
+            "max": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "[x,y,z] in centimetres"
+            },
+            "size": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "[x,y,z] in centimetres"
+            }
+          },
+          "description": "Default nominal model bounding box; updated with measured geometry in item.json"
+        },
+        "mount": {
+          "enum": [
+            "floor",
+            "wall",
+            "ceiling",
+            "tabletop",
+            "host",
+            "surface"
+          ],
+          "description": "floor / wall / ceiling (origin = ceiling attachment point, geometry hangs to -Z) / surface (stands on a support surface of another item) / tabletop (legacy alias of surface) / host"
+        },
+        "clearance_cm": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 300,
+            "description": "required clearance (cm)"
+          }
+        },
+        "support_surfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "max_load_kg",
+              "surface_height_cm"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Surface identifier"
+              },
+              "max_load_kg": {
+                "type": "number",
+                "minimum": 0
+              },
+              "surface_height_cm": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5000,
+                "description": "height (cm)"
+              },
+              "kind": {
+                "enum": [
+                  "top",
+                  "shelf",
+                  "interior",
+                  "seat",
+                  "other"
+                ],
+                "description": "top = outer top board, shelf = open shelf level, interior = floor of an enclosed / niche compartment"
+              },
+              "size_cm": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "description": "usable [width x, depth y] in centimetres"
+              },
+              "center_cm": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                },
+                "description": "surface centre [x,y,z] in item-local centimetres (z = surface_height_cm)"
+              },
+              "clear_height_cm": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 500,
+                "description": "free height above the surface (to the board / top above); absent = open above"
+              },
+              "shape": {
+                "enum": [
+                  "rect",
+                  "round"
+                ],
+                "description": "plan shape of the usable surface; round: size_cm = [diameter, diameter]"
+              }
+            }
+          }
+        },
+        "role": {
+          "enum": [
+            "dining",
+            "seating",
+            "sofa",
+            "storage",
+            "lighting",
+            "decor",
+            "other",
+            "bed",
+            "occasional_table",
+            "rug"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "light_sources": {
+          "type": "array",
+          "description": "Light emitters of a luminaire, measured for the generated instance (item.json) so evening / night presets can place real lights.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "object",
+              "position_cm",
+              "color_temperature_k",
+              "power_w"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "object": {
+                "type": "string",
+                "description": "Name suffix of the emissive child object (e.g. bulb, shade_glow)"
+              },
+              "kind": {
+                "enum": [
+                  "point",
+                  "spot",
+                  "area"
+                ]
+              },
+              "position_cm": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                },
+                "description": "Emitter centre in item-local cm"
+              },
+              "direction": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                },
+                "description": "Main beam direction (unit vector), if shaded"
+              },
+              "color_temperature_k": {
+                "type": "number",
+                "minimum": 1000,
+                "maximum": 10000
+              },
+              "power_w": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Electrical LED power"
+              },
+              "luminous_flux_lm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "diffuser": {
+                "type": "string",
+                "description": "Child object that diffuses / shields the light"
+              },
+              "glow_objects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Child objects that should glow in evening / night presets"
+              }
+            }
+          }
+        },
+        "attach": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "targets",
+            "extend_cm"
+          ],
+          "description": "Dependent items (rugs) that follow main furniture: the layout engine sizes / places them from the target footprint",
+          "properties": {
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "families / roles of the main furniture this item follows, in priority order"
+            },
+            "extend_cm": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "description": "extension past the target footprint per side (left / right / front / back), cm"
+            },
+            "under_cm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 300,
+              "description": "how deep the target's front legs sit on this item, cm"
+            },
+            "size_rule": {
+              "type": "string",
+              "description": "human-readable sizing rule"
+            }
+          }
+        },
+        "decor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "footprint_cm",
+            "footprint_area_cm2",
+            "groups"
+          ],
+          "description": "Decor-density bookkeeping (visual_standard D): plan footprint of this instance and how many decor groups it counts as.",
+          "properties": {
+            "category": {
+              "type": "string",
+              "description": "Decor group kind, e.g. books, plant, vase"
+            },
+            "footprint_cm": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": "plan footprint [x, y] in centimetres (measured bbox of the instance)"
+            },
+            "footprint_area_cm2": {
+              "type": "number",
+              "minimum": 0,
+              "description": "occupied plan area in cm^2 (round items: circle area)"
+            },
+            "footprint_shape": {
+              "enum": [
+                "rect",
+                "round"
+              ]
+            },
+            "groups": {
+              "type": "number",
+              "minimum": 0,
+              "description": "decor groups this instance counts as (a stack of books = 1)"
+            },
+            "host_surface": {
+              "enum": [
+                "floor",
+                "surface",
+                "ceiling",
+                "wall"
+              ],
+              "description": "where the footprint is charged: floor area, a support surface, hanging, or a wall face (wall decor such as string lights)"
+            },
+            "canopy_cm": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": "full plan extent [x, y] incl. leaves / stems (visual cover); footprint_cm is what touches the host"
+            }
+          }
+        }
+      }
+    },
+    "layout_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "relation",
+          "description"
+        ],
+        "properties": {
+          "relation": {
+            "enum": [
+              "floor",
+              "wall",
+              "corner",
+              "zone",
+              "beside",
+              "facing",
+              "on_top",
+              "ceiling",
+              "center",
+              "attach_to"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Layout policy"
+          },
+          "room_functions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "thumbnail": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Engine-relative path to default-model PNG; null means not yet rendered"
+    },
+    "catalog_label_params": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "description": "Optional. Names of params (keys of `params`) shown under each catalog-sheet cell, in order: typically 2-3 key numeric params and 1 enum param. When absent, tools/catalog_sheet.py shows the first 3 numeric params and the first enum param."
+    }
+  }
+}

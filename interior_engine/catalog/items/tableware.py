@@ -1,0 +1,353 @@
+"""Tableware: place_setting, glass, teapot_set. Real-world sizes (dinner plate 26-28 cm, soup bowl
+~15 cm, table knife ~23 cm, fork / spoon ~20 cm, tumbler 7.5 x 9.5 cm, wine glass ~20 cm).
+
+- Dishes are turned sections with a real body: plates have a flat well, a rising rim, a rounded lip
+  and a foot ring underneath; bowls / cups use _decor.vessel_profile (true wall + recessed foot).
+- Cutlery is swept along its length with an elliptical cross-section (thin blades, thicker handles,
+  rounded edges); the spoon bowl is a cupped blade; fork tines are separate tapered prongs.
+- Glass has a 2-5 mm wall (parameter), a heavy base and optional water with a flat waterline.
+- The napkin is a soft two-layer folded cloth (throw._sheet).
+
+place_setting is ONE item centred on the dinner plate (x=y=0, diner on the -Y side), resting on z=0.
+"""
+import math
+from mathutils import Vector
+from interior_engine.catalog.modeling import root
+from interior_engine.catalog.registry import number, choice
+from interior_engine.catalog.items.lamp import lathe, _spline
+from interior_engine.catalog.items._casework import set_dynamic
+from interior_engine.catalog.items._decor import mesh_object, add_leaf, add_sweep, vessel_profile, decor_meta
+from interior_engine.catalog.items.throw import _sheet, _line, _arc
+
+CERAMICS = ["ceramic", "ceramic_sage", "ceramic_charcoal", "terracotta"]
+METALS = ["stainless", "brass", "metal_dark"]
+NAPKINS = ["linen_oat", "cotton_white", "fabric_clay", "sofa_fabric", "fabric_ochre"]
+
+
+# ------------------------------------------------------------------ helpers
+def _offset(ob, dx, dy, dz):
+    ob.location = (dx / 100, dy / 100, dz / 100)
+    return ob
+
+
+def dish_profile(R, well_frac, H, t, foot_frac=.5, foot_h=.35, n=18):
+    """Plate / saucer section (cm). Top surface: flat well, rising rim (sine ease) to height H at R;
+    underside follows the top offset by t; foot ring at foot_frac*R. Counter-clockwise for lathe."""
+    rw, rf = R * well_frac, R * foot_frac
+    base = foot_h + t
+
+    def ztop(r):
+        if r <= rw:
+            return base
+        s = (r - rw) / (R - rw)
+        return base + (H - t / 2 - base) * math.sin(s * math.pi / 2) ** 1.3
+
+    prof = [(0, foot_h + .05), (rf - .45, foot_h), (rf - .15, .02), (rf + .15, 0), (rf + .45, foot_h * .9)]
+    for k in range(1, n + 1):
+        r = rf + .45 + (R - rf - .45) * k / n
+        prof.append((r, ztop(r) - t))
+    zc = ztop(R) - t / 2
+    for k in range(1, 8):
+        a = -math.pi / 2 + math.pi * k / 8
+        prof.append((R + t / 2 * math.cos(a), zc + t / 2 * math.sin(a)))
+    for k in range(n, -1, -1):
+        r = rw + (R - rw) * k / n
+        prof.append((r, ztop(r)))
+    prof += [(rw * .5, base), (0, base)]
+    return prof, H
+
+
+def _ellip_strip(V, F, FM, mat, st, ring=12):
+    """Swept solid along stations st = [(x, y, z, half_width, half_thickness)], cross-section an
+    ellipse in the X / Z plane. Ends closed with fans."""
+    rings = []
+    for x, y, z, hw, ht in st:
+        r = []
+        for k in range(ring):
+            a = 2 * math.pi * k / ring
+            r.append(len(V)); V.append((x + hw * math.cos(a), y, z + ht * math.sin(a)))
+        rings.append(r)
+    for a, b in zip(rings, rings[1:]):
+        for k in range(ring):
+            F.append((a[k], b[k], b[(k + 1) % ring], a[(k + 1) % ring])); FM.append(mat)
+    for r, s, flip in ((rings[0], st[0], False), (rings[-1], st[-1], True)):
+        c = len(V); V.append(s[:3])
+        for k in range(ring):
+            f = (r[(k + 1) % ring], r[k], c)
+            F.append(tuple(reversed(f)) if flip else f); FM.append(mat)
+
+
+def _lerp(a, b, t):
+    return a + (b - a) * t
+
+
+def _stations(L, spec, n=40):
+    """spec(u) -> (x, z_lift, half_width, half_thickness) for u in [0,1]; rests on z=0."""
+    out = []
+    for i in range(n + 1):
+        u = i / n
+        x, lift, hw, ht = spec(u)
+        out.append((x, u * L, ht + lift, hw, ht))
+    return out
+
+
+def knife(V, F, FM, L=23.0):
+    def spec(u):
+        if u < .45:                                   # handle, slightly swelling
+            hw = .55 + .12 * math.sin(math.pi * u / .45)
+            return (0, 0, hw, .32)
+        if u < .5:                                    # bolster
+            return (0, 0, _lerp(.6, .45, (u - .45) / .05), _lerp(.32, .14, (u - .45) / .05))
+        s = (u - .5) / .5                             # blade: straight spine at +x, edge curves to the tip
+        hw = _lerp(1.05, .06, s ** 2.2)
+        return (1.05 - hw - .45 * (1 - s) * 0, .25 * s * s, hw, _lerp(.12, .05, s))
+    _ellip_strip(V, F, FM, 0, _stations(L, spec, 48))
+
+
+def fork(V, F, FM, L=20.0):
+    head0, tine0 = .68, .8
+
+    def spec(u):
+        if u < .6:
+            hw = .48 + .3 * (1 - u / .6) ** 2           # wider at the handle end
+            return (0, 0, hw, .22)
+        if u < head0:
+            return (0, .5 * (u - .6) / .08, _lerp(.42, .55, (u - .6) / .08), .16)
+        s = (u - head0) / (tine0 - head0 + .005)
+        return (0, .5 + .4 * s, _lerp(.55, 1.25, min(1, s) ** .7), .13)
+    _ellip_strip(V, F, FM, 0, _stations(L * (tine0 + .01), lambda u: spec(u * (tine0 + .01)), 40))
+    for k in (-1.5, -.5, .5, 1.5):                    # four tapered tines, curving up
+        st = []
+        for i in range(9):
+            s = i / 8
+            y = L * (tine0 - .005 + (1 - tine0 + .005) * s)
+            st.append((k * .62, y, .13 + .9 + .55 * s * s, _lerp(.17, .08, s), _lerp(.12, .07, s)))
+        _ellip_strip(V, F, FM, 0, st, 8)
+
+
+def spoon(V, F, FM, L=20.0):
+    def spec(u):
+        if u < .62:
+            hw = .48 + .3 * (1 - u / .62) ** 2
+            return (0, 0, hw, .22)
+        return (0, .6 * (u - .62) / .08, _lerp(.42, .3, (u - .62) / .08), .15)
+    _ellip_strip(V, F, FM, 0, _stations(L * .7, lambda u: spec(u * .7), 36))
+    add_leaf(V, F, FM, 0, (0, L * .66, .62), math.pi / 2, math.radians(4), L * .36, 4.2, "ovate", .0, .55, 12, 4)
+
+
+def napkin(o, part, W, D, mat, x, y, z=0.0, layers=2, th=.18):
+    gap = th * 1.6
+    half = D / 2 - gap / 2
+    P = _line((-half, th / 2), (half, th / 2), 1.0)
+    for k in range(1, layers):
+        z0 = th / 2 + (k - 1) * gap
+        fwd = k % 2 == 1
+        cy = half if fwd else -half
+        P += _arc(cy, z0 + gap / 2, gap / 2, -math.pi / 2 if fwd else 3 * math.pi / 2, math.pi / 2, 7)[1:]
+        P += _line((cy, z0 + gap), (-cy * .88, z0 + gap), 1.0)[1:]
+
+    def deform(xx, yy, zz, i, nrm):
+        xn = 2 * xx / W
+        return (xx, yy + .15 * math.sin(2.7 * xn + 1.1), max(0.0, zz + .12 * math.sin(3.3 * xn + yy * .2) * (zz > th)))
+    Vn, Fn = _sheet(P, W, 30, lambda xx, i: th, deform)
+    return _offset(mesh_object(o, part, Vn, Fn, [mat]), x, y, z)
+
+
+def tumbler_profile(R, H, wall, floor_t, taper=.9):
+    outer = [(R * taper * .97, 0), (R * taper, .4), (R * (taper + (1 - taper) * .5), H * .5), (R, H)]
+    return vessel_profile(outer, wall, floor_t, .15, .5)
+
+
+def wine_profile(R, H, wall):
+    """Stemmed wine glass: foot disc, stem, bowl with an inner cavity (cm)."""
+    foot_r, stem_r, bowl_z = R * .85, .32, H * .42
+    bowl = _spline([(stem_r * 2.2, bowl_z), (R * .82, bowl_z + H * .1), (R, bowl_z + H * .27), (R * .84, H)], 22)
+    prof = [(0, .05), (foot_r - .4, .02), (foot_r, .12), (foot_r - .3, .3), (stem_r * 3, .55), (stem_r * 1.4, 1.1),
+            (stem_r, 2.0), (stem_r, bowl_z - 1.6), (stem_r * 1.5, bowl_z - .5)] + bowl
+    r_lip, z_lip = bowl[-1]
+    for k in range(1, 6):
+        a = math.pi * k / 6
+        prof.append((r_lip - wall / 2 + wall / 2 * math.cos(a), z_lip + wall / 2 * math.sin(a)))
+    inner = [(max(.15, r - wall), z) for r, z in reversed(bowl[:-1]) if z > bowl_z + .9]
+    prof += [(r_lip - wall, z_lip)] + inner + [(0, bowl_z + .8)]
+    return prof, bowl, bowl_z + .8
+
+
+GLASS_SIZES = {"tumbler": (3.75, 9.5), "highball": (3.4, 14.5), "wine": (4.3, 20.0)}
+
+
+def build_glass(o, part, style, scale, wall_mm, fill, x=0.0, y=0.0, z=0.0):
+    R, H = GLASS_SIZES[style]
+    R, H = R * scale, H * scale
+    wall = wall_mm / 10
+    if style == "wine":
+        prof, bowl, inner_floor = wine_profile(R, H, wall)
+        _offset(lathe(o, part, prof, "glass", 64), x, y, z)
+        if fill > 0:
+            top = inner_floor + (H - inner_floor) * fill
+            wp = [(0, inner_floor + .02)] + [(max(.1, r - wall - .03), zz) for r, zz in bowl if inner_floor < zz < top] + \
+                 [(max(.1, _ring_r(bowl, top) - wall - .03), top), (0, top)]
+            _offset(lathe(o, part + "_water", wp, "water", 64), x, y, z)
+        return H
+    floor_t = max(.6, .09 * H)
+    outer_taper = .88
+    prof = tumbler_profile(R, H, wall, floor_t, outer_taper)
+    _offset(lathe(o, part, prof, "glass", 64), x, y, z)
+    if fill > 0:
+        top = floor_t + (H - floor_t) * fill
+        rb, rt = R * outer_taper - wall - .03, R * (outer_taper + (1 - outer_taper) * top / H) - wall - .03
+        wp = [(0, floor_t + .02), (rb - .2, floor_t + .02), (rb, floor_t + .25), (rt, top), (0, top)]
+        _offset(lathe(o, part + "_water", wp, "water", 64), x, y, z)
+    return H
+
+
+def _ring_r(curve, z):
+    for (r0, z0), (r1, z1) in zip(curve, curve[1:]):
+        if z0 <= z <= z1 and z1 > z0:
+            return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+    return curve[-1][0]
+
+
+def cup_with_handle(o, part, R, H, mat, x, y, z=0.0, yaw=0.0, wall=.35):
+    outer = [(R * .62, 0), (R * .8, H * .12), (R * .97, H * .55), (R, H)]
+    _offset(lathe(o, part, vessel_profile(_spline(outer, 16), wall, .5, .2, .45), mat, 48), x, y, z)
+    HV, HF, HM = [], [], []
+    pts = []
+    for k in range(13):                                   # C-shaped handle
+        a = -math.pi / 2 + math.pi * k / 12
+        pts.append(Vector((R * .97 - .15 + H * .3 * math.cos(a), 0, H * .5 + H * .26 * math.sin(a))))
+    add_sweep(HV, HF, HM, 0, pts, [.32] * len(pts), 8)
+    c, s = math.cos(yaw), math.sin(yaw)
+    HV = [(px * c - py * s, px * s + py * c, pz) for px, py, pz in HV]
+    h = mesh_object(o, part + "_handle", HV, HF, [mat])
+    return _offset(h, x, y, z)
+
+
+# ------------------------------------------------------------------ forms
+def place_setting(p):
+    o = root("tableware_place_setting")
+    D = p["plate_diameter"]; R = D / 2
+    cer, met = p["ceramic"], p["cutlery"]
+    prof, H = dish_profile(R, .6, 2.3, .45)
+    lathe(o, "plate", prof, cer, 96)
+    top = .35 + .45
+    if p["bowl"] == "on":
+        bR = p["bowl_diameter"] / 2
+        outer = _spline([(bR * .48, 0), (bR * .72, 1.2), (bR * .93, 3.6), (bR, 5.8)], 18)
+        _offset(lathe(o, "bowl", vessel_profile(outer, .4, .55, .2, .5), cer, 72), 0, 0, top)
+    CV, CF, CM = [], [], []
+    nap_x = -(R + 9.0)
+    nap_top = 0.0
+    if p["napkin"] == "left":
+        napkin(o, "napkin", 13, 21, p["napkin_fabric"], nap_x, -1.0)
+        nap_top = .18 * 2 + .29
+    fV, fF, fM = [], [], []
+    fork(fV, fF, fM)
+    fx = nap_x if p["napkin"] == "left" else -(R + 3.2)
+    mesh_object(o, "fork", [(a + fx, b - 10.5, c + nap_top) for a, b, c in fV], fF, [met])
+    kV, kF, kM = [], [], []
+    knife(kV, kF, kM)
+    mesh_object(o, "knife", [(-a + R + 3.0, b - 12.0, c) for a, b, c in kV], kF, [met])
+    sV, sF, sM = [], [], []
+    spoon(sV, sF, sM)
+    mesh_object(o, "spoon", [(a + R + 6.3, b - 10.5, c) for a, b, c in sV], sF, [met])
+    if p["napkin"] == "on_plate":
+        napkin(o, "napkin", 12, 20, p["napkin_fabric"], 0, 0, top if p["bowl"] == "off" else top + 5.4)
+    if p["glass"] != "none":
+        build_glass(o, "glass", p["glass"], 1.0, 2.5, .6 if p["glass"] != "wine" else .35, R + 4.5, R + 3.5)
+    set_dynamic(o, decor=decor_meta(o, "tableware", "rect", "surface", groups=0))
+    return o
+
+
+def glass(p):
+    o = root("tableware_glass")
+    build_glass(o, "glass", p["style"], p["scale"], p["wall_mm"], p["fill"])
+    set_dynamic(o, decor=decor_meta(o, "tableware", "round", "surface", groups=0, base_part="glass"))
+    return o
+
+
+def teapot_set(p):
+    o = root("tableware_teapot_set")
+    cer = p["ceramic"]
+    tray = p["tray"] != "none"
+    z0 = 0.0
+    if tray:
+        # round tray: shallow turned dish with a raised rim
+        prof, _ = dish_profile(19, .86, 2.2, .5, .7, .3, 10)
+        lathe(o, "tray", prof, p["tray"], 96)
+        z0 = .3 + .5
+    s = p["scale"]
+    Rb, Hb = 7.5 * s, 11.0 * s
+    body = _spline([(Rb * .62, 0), (Rb * .92, Hb * .18), (Rb, Hb * .45), (Rb * .82, Hb * .82), (Rb * .58, Hb)], 24)
+    _offset(lathe(o, "teapot", vessel_profile(body, .45, .6, .25, .7), cer, 64), -3.0, 2.5, z0)
+    # lid with knob
+    lid_prof = [(0, Hb + .5 * s), (Rb * .52, Hb + .05), (Rb * .52, Hb - .3), (Rb * .6, Hb - .3), (Rb * .6, Hb + .15),
+                (Rb * .35, Hb + .8 * s), (.9 * s, Hb + 1.1 * s), (1.0 * s, Hb + 1.6 * s), (.6 * s, Hb + 1.9 * s), (0, Hb + 1.95 * s)]
+    _offset(lathe(o, "teapot_lid", lid_prof, cer, 48), -3.0, 2.5, z0)
+    SV, SF, SM = [], [], []
+    # spout: tapering S-curve from the lower body towards +X
+    sp = [Vector((Rb * .85, 0, Hb * .3)), Vector((Rb + 2.0 * s, 0, Hb * .42)), Vector((Rb + 3.6 * s, 0, Hb * .66)), Vector((Rb + 4.6 * s, 0, Hb * .9)), Vector((Rb + 5.3 * s, 0, Hb * 1.0))]
+    add_sweep(SV, SF, SM, 0, sp, [1.3 * s, 1.0 * s, .75 * s, .55 * s, .5 * s], 14)
+    # handle: loop on -X
+    hp = []
+    for k in range(15):
+        a = math.pi / 2 + math.pi * k / 14
+        hp.append(Vector((-Rb * .9 + 3.4 * s * math.cos(a) * 1.05, 0, Hb * .52 + Hb * .3 * math.sin(a))))
+    add_sweep(SV, SF, SM, 0, hp, [.5 * s] * len(hp), 10)
+    _offset(mesh_object(o, "teapot_spout_handle", SV, SF, [cer]), -3.0, 2.5, z0)
+    # two cups (handle-less tea bowls or handled cups)
+    for k, (cx, cy) in enumerate(((8.5, -6.5), (-7.5, -9.0))):
+        cR, cH = 4.0 * s, 5.5 * s
+        name = "cup_%d" % k
+        if p["cups"] == "handled":
+            cup_with_handle(o, name, cR, cH, cer, cx, cy, z0, yaw=-.6 if k == 0 else .5)
+        else:
+            outer = _spline([(cR * .55, 0), (cR * .8, cH * .2), (cR * .97, cH * .6), (cR, cH)], 14)
+            _offset(lathe(o, name, vessel_profile(outer, .3, .45, .2, .4), cer, 48), cx, cy, z0)
+    set_dynamic(o, decor=decor_meta(o, "tableware", "round" if tray else "rect", "surface", groups=1))
+    return o
+
+
+def install(register):
+    rules = [{"relation": "on_top", "description": "On a dining table support_surface, one per seat: plate centre 22-26 cm in from the table edge in front of the chair, -Y towards the diner; settings >= 60 cm apart centre to centre; table settings are NOT counted as decor groups (metadata.decor.groups = 0)",
+              "room_functions": ["dining", "living", "multi_use"]}]
+    pp = {"plate_diameter": number("plate_diameter", 27, 24, 30, "Dinner plate diameter (real plates 26-28)"),
+          "bowl": choice("on", ["on", "off"], "Soup / salad bowl stacked on the plate"),
+          "bowl_diameter": number("bowl_diameter", 15, 12, 19, "Bowl rim diameter"),
+          "napkin": choice("left", ["left", "on_plate", "none"], "Folded napkin under the fork (left), on the plate, or none"),
+          "glass": choice("tumbler", ["tumbler", "wine", "none"], "Glass at the top right of the plate"),
+          "ceramic": choice("ceramic", CERAMICS, "Glazed stoneware colour (cream / sage / charcoal) or terracotta"),
+          "cutlery": choice("stainless", METALS, "Cutlery finish"),
+          "napkin_fabric": choice("linen_oat", NAPKINS, "Napkin fabric")}
+    register("tableware", "place_setting", place_setting, pp,
+             {"bbox_cm": {"min": [-30, -14, 0], "max": [29, 21, 10], "size": [59, 35, 10]}, "mount": "surface",
+              "clearance_cm": {"front": 35}, "support_surfaces": [], "role": "decor",
+              "description": "One place setting as a single item: dinner plate, bowl, folded napkin with fork, knife (edge to the plate), spoon and a water glass. Origin = plate centre; diner on -Y.",
+              "decor": {"category": "tableware", "footprint_cm": [59, 35], "footprint_area_cm2": 2065, "footprint_shape": "rect", "groups": 0, "host_surface": "surface", "canopy_cm": [59, 35]}},
+             rules, catalog_label_params=["plate_diameter", "glass", "ceramic"])
+
+    gp = {"style": choice("tumbler", list(GLASS_SIZES), "tumbler 7.5x9.5 cm, highball 6.8x14.5 cm, stemmed wine glass 8.6x20 cm"),
+          "scale": dict(number("scale", 1.0, .8, 1.25, "Uniform size factor on the style's real size"), unit="unitless"),
+          "wall_mm": dict(number("wall_mm", 2.5, 2, 5, "Glass wall thickness in millimetres"), unit="unitless"),
+          "fill": dict(number("fill", .6, 0, .85, "Water level as a fraction of the inner height (0 = empty)"), unit="unitless")}
+    register("tableware", "glass", glass, gp,
+             {"bbox_cm": {"min": [-3.75, -3.75, 0], "max": [3.75, 3.75, 9.5], "size": [7.5, 7.5, 9.5]}, "mount": "surface",
+              "clearance_cm": {"top": 5}, "support_surfaces": [], "role": "decor",
+              "description": "Clear drinking glass with a real 2-5 mm wall, heavy base and optional water (waterline).",
+              "decor": {"category": "tableware", "footprint_cm": [7.5, 7.5], "footprint_area_cm2": 44.2, "footprint_shape": "round", "groups": 0, "host_surface": "surface", "canopy_cm": [7.5, 7.5]}},
+             [{"relation": "on_top", "description": "Top right of a place setting (above the knife tip), or on a coffee / side table >= 5 cm from the edge; not counted as a decor group",
+               "room_functions": ["dining", "living", "bedroom", "multi_use"]}],
+             catalog_label_params=["style", "wall_mm", "fill"])
+
+    tp = {"scale": dict(number("scale", 1.0, .8, 1.2, "Size factor (teapot ~0.9 l at 1.0)"), unit="unitless"),
+          "ceramic": choice("ceramic_sage", CERAMICS, "Glaze colour"),
+          "cups": choice("handled", ["handled", "bowls"], "Handled tea cups or handle-less tea bowls"),
+          "tray": choice("oak", ["oak", "walnut", "brass", "none"], "Round tray under the set")}
+    register("tableware", "teapot_set", teapot_set, tp,
+             {"bbox_cm": {"min": [-19, -19, 0], "max": [19, 19, 15], "size": [38, 38, 15]}, "mount": "surface",
+              "clearance_cm": {"top": 15}, "support_surfaces": [], "role": "decor",
+              "description": "Teapot (body, lid with knob, spout, loop handle) and two cups on a round tray.",
+              "decor": {"category": "tableware", "footprint_cm": [38, 38], "footprint_area_cm2": 1134, "footprint_shape": "round", "groups": 1, "host_surface": "surface", "canopy_cm": [38, 38]}},
+             [{"relation": "on_top", "description": "Centre of a coffee table or on a sideboard / dining table; a tray with its tea set = one decor group",
+               "room_functions": ["living", "dining", "multi_use"]}],
+             catalog_label_params=["scale", "cups", "tray"])
