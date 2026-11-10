@@ -1,142 +1,348 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://world2.co/interior/schema/scene.v1.json",
-  "title": "Interior scene as item relations v1 (draft)",
-  "description": "Intent and placement relations only; never persist XYZ, rotation matrices or solved coordinates. Position solution is a separate derived artifact.",
+  "title": "Interior relational scene v1",
+  "description": "Declarative room and items. No positions, Euler values or arbitrary XYZ in source.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "version",
     "id",
     "space",
-    "items"
+    "items",
+    "intent"
   ],
   "properties": {
     "version": {
-      "const": "1.0"
+      "const": "1.0",
+      "description": "Schema version"
     },
     "id": {
       "type": "string",
-      "minLength": 1
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+      "description": "Stable scene identifier"
     },
     "space": {
-      "$ref": "space.v1.json"
+      "oneOf": [
+        {
+          "$ref": "space.v1.json"
+        },
+        {
+          "type": "object",
+          "required": [
+            "ref"
+          ],
+          "properties": {
+            "ref": {
+              "type": "string",
+              "pattern": "^cases/spaces/[A-Za-z0-9_-]+\\.json$",
+              "description": "Project-relative allowlisted space JSON path"
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "description": "Inline space parameters or a case file reference"
     },
     "items": {
       "type": "array",
+      "default": [],
       "maxItems": 512,
+      "description": "Ordered declarative item instances (solver order is dependency-driven)",
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id",
-          "family",
-          "form",
-          "params",
-          "place"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
-          },
-          "family": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
-          },
-          "form": {
-            "type": "string",
-            "minLength": 1
-          },
-          "params": {
-            "type": "object",
-            "description": "Validated against matching registered item.v1.json params"
-          },
-          "place": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "anchor"
-            ],
-            "properties": {
-              "anchor": {
-                "enum": [
-                  "zone_center",
-                  "wall_offset",
-                  "corner",
-                  "beside",
-                  "facing",
-                  "on_top",
-                  "center",
-                  "under_ceiling"
-                ]
-              },
-              "zone": {
-                "type": "string"
-              },
-              "wall": {
-                "type": "string",
-                "pattern": "^wall_[A-Z0-9_]+$"
-              },
-              "attach_to": {
-                "type": "string"
-              },
-              "side": {
-                "enum": [
-                  "left",
-                  "right",
-                  "front",
-                  "back",
-                  "north",
-                  "south",
-                  "east",
-                  "west"
-                ]
-              },
-              "gap_cm": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 250,
-                "description": "clear gap (cm)"
-              },
-              "wall_at_cm": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 5000,
-                "description": "distance from wall start (cm)"
-              },
-              "rotation": {
-                "enum": [
-                  "parallel",
-                  "perpendicular",
-                  "toward_center",
-                  "toward_host"
-                ]
-              }
-            }
-          }
-        }
+        "$ref": "#/$defs/item"
       }
     },
     "intent": {
       "type": "object",
       "additionalProperties": false,
+      "required": [
+        "people",
+        "activity",
+        "lighting"
+      ],
       "properties": {
+        "people": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 2,
+          "description": "Party size"
+        },
         "activity": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "default": "relax",
+          "description": "Requested room activity"
         },
         "lighting": {
           "enum": [
-            "DAY",
-            "DUSK",
-            "NIGHT",
-            "MATERIAL"
-          ]
+            "morning",
+            "daylight",
+            "evening",
+            "night"
+          ],
+          "default": "daylight",
+          "description": "Task17 preset"
         },
         "notes": {
-          "type": "string"
+          "type": "string",
+          "default": "",
+          "description": "Optional intention details"
+        },
+        "min_path_cm": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 160,
+          "default": 80,
+          "description": "Main circulation width in cm"
         }
       }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "family",
+        "form",
+        "params",
+        "place"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "description": "Stable unique instance name"
+        },
+        "family": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Registered catalog family"
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Registered catalog variant"
+        },
+        "params": {
+          "type": "object",
+          "default": {},
+          "description": "Registry-validated item params"
+        },
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "rotation": {
+          "oneOf": [
+            {
+              "enum": [
+                "back_to_wall",
+                "face_center"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "face_wall"
+              ],
+              "properties": {
+                "face_wall": {
+                  "type": "string",
+                  "pattern": "^wall_[A-Z0-9_]+$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "face_item"
+              ],
+              "properties": {
+                "face_item": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]+$"
+                }
+              }
+            }
+          ],
+          "default": "face_center",
+          "description": "Only semantic facing; no arbitrary angle"
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "description": "Exactly one relational positioning anchor; no raw XYZ",
+      "additionalProperties": false,
+      "properties": {
+        "wall": {
+          "type": "string",
+          "pattern": "^wall_[A-Z0-9_]+$",
+          "description": "Existing wall ID"
+        },
+        "along": {
+          "oneOf": [
+            {
+              "enum": [
+                "start",
+                "center",
+                "end"
+              ]
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5000
+            }
+          ],
+          "default": "center",
+          "description": "Offset along wall, cm or semantic"
+        },
+        "gap_cm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 250,
+          "default": 8,
+          "description": "Clearance to wall in cm"
+        },
+        "anchor": {
+          "const": "corner",
+          "description": "Corner anchor"
+        },
+        "walls": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^wall_[A-Z0-9_]+$"
+          },
+          "description": "Two adjacent existing walls"
+        },
+        "zone": {
+          "type": "string",
+          "pattern": "^zone_[0-9]+$",
+          "description": "Derived zone id"
+        },
+        "at": {
+          "enum": [
+            "center",
+            "window_side",
+            "wall_side",
+            "corner_ne",
+            "corner_nw",
+            "corner_se",
+            "corner_sw"
+          ],
+          "default": "center",
+          "description": "Semantic location within zone or on support surface"
+        },
+        "relative_to": {
+          "type": "string",
+          "description": "Existing item ID"
+        },
+        "side": {
+          "enum": [
+            "front",
+            "left",
+            "right",
+            "back"
+          ],
+          "default": "front",
+          "description": "Side of reference item"
+        },
+        "distance_cm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500,
+          "default": 40,
+          "description": "Clear distance to reference item"
+        },
+        "around": {
+          "type": "string",
+          "description": "ID of host table"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 4,
+          "description": "Number of items around host (single instance uses index)"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 19,
+          "default": 0,
+          "description": "Stable seat index; count instances individually"
+        },
+        "spacing": {
+          "enum": [
+            "even"
+          ],
+          "default": "even",
+          "description": "Distribution strategy"
+        },
+        "on": {
+          "type": "string",
+          "description": "Existing support-surface item ID"
+        },
+        "attach_to": {
+          "type": "string",
+          "description": "Existing item ID for following placement"
+        },
+        "height_cm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600,
+          "default": 150,
+          "description": "Wall mounting center height, cm"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "wall"
+          ]
+        },
+        {
+          "required": [
+            "anchor",
+            "walls"
+          ]
+        },
+        {
+          "required": [
+            "zone"
+          ]
+        },
+        {
+          "required": [
+            "relative_to"
+          ]
+        },
+        {
+          "required": [
+            "around"
+          ]
+        },
+        {
+          "required": [
+            "on"
+          ]
+        },
+        {
+          "required": [
+            "attach_to"
+          ]
+        }
+      ]
     }
   }
 }

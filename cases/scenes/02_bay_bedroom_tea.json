@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "id": "02_bay_bedroom_tea",
+  "space": {
+    "ref": "cases/spaces/02_bay_bedroom.json"
+  },
+  "items": [
+    {
+      "id": "bed_1",
+      "family": "bed",
+      "form": "upholstered",
+      "params": {},
+      "place": {
+        "wall": "wall_H",
+        "along": "center",
+        "gap_cm": 10
+      }
+    },
+    {
+      "id": "bay_chair",
+      "family": "armchair",
+      "form": "lounge",
+      "params": {},
+      "place": {
+        "zone": "zone_02",
+        "at": "window_side"
+      }
+    },
+    {
+      "id": "second_chair",
+      "family": "armchair",
+      "form": "wood_frame",
+      "params": {},
+      "place": {
+        "zone": "zone_01",
+        "at": "corner_ne"
+      }
+    },
+    {
+      "id": "nightstand",
+      "family": "cabinet",
+      "form": "nightstand",
+      "params": {},
+      "place": {
+        "zone": "zone_01",
+        "at": "corner_nw"
+      }
+    }
+  ],
+  "intent": {
+    "people": 2,
+    "activity": "tea",
+    "lighting": "evening",
+    "min_path_cm": 80
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "id": "03_sloped_attic_dinner4",
+  "space": {
+    "ref": "cases/spaces/03_sloped_attic.json"
+  },
+  "intent": {
+    "people": 4,
+    "activity": "dinner",
+    "lighting": "daylight",
+    "min_path_cm": 80
+  },
+  "items": [
+    {
+      "id": "dining_table",
+      "family": "table",
+      "form": "round",
+      "params": {},
+      "place": {
+        "zone": "zone_01",
+        "at": "center"
+      }
+    },
+    {
+      "id": "chair_1",
+      "family": "chair",
+      "form": "dining_wood",
+      "params": {},
+      "place": {
+        "around": "dining_table",
+        "count": 4,
+        "index": 0,
+        "distance_cm": 10
+      }
+    },
+    {
+      "id": "chair_2",
+      "family": "chair",
+      "form": "dining_wood",
+      "params": {},
+      "place": {
+        "relative_to": "chair_4",
+        "side": "left",
+        "distance_cm": 12
+      }
+    },
+    {
+      "id": "chair_4",
+      "family": "chair",
+      "form": "dining_wood",
+      "params": {},
+      "place": {
+        "around": "dining_table",
+        "count": 4,
+        "index": 3,
+        "distance_cm": 10
+      }
+    },
+    {
+      "id": "low_sofa",
+      "family": "sofa",
+      "form": "two_seat",
+      "params": {},
+      "place": {
+        "zone": "zone_02",
+        "at": "corner_ne"
+      }
+    },
+    {
+      "id": "flowers",
+      "family": "flowers",
+      "form": "bouquet_in_vase",
+      "params": {},
+      "place": {
+        "on": "dining_table",
+        "at": "center"
+      }
+    }
+  ]
+}

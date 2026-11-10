@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "id": "04_narrow_dining_tea",
+  "space": {
+    "ref": "cases/spaces/04_narrow_dining.json"
+  },
+  "intent": {
+    "people": 2,
+    "activity": "tea",
+    "lighting": "evening",
+    "min_path_cm": 80
+  },
+  "items": [
+    {
+      "id": "chair_left",
+      "family": "armchair",
+      "form": "wood_frame",
+      "params": {},
+      "place": {
+        "wall": "wall_C",
+        "along": 380,
+        "gap_cm": 8
+      }
+    },
+    {
+      "id": "chair_right",
+      "family": "armchair",
+      "form": "wood_frame",
+      "params": {},
+      "place": {
+        "wall": "wall_C",
+        "along": 150,
+        "gap_cm": 8
+      }
+    },
+    {
+      "id": "tea_table",
+      "family": "coffee_table",
+      "form": "round",
+      "params": {},
+      "place": {
+        "zone": "zone_01",
+        "at": "center"
+      }
+    },
+    {
+      "id": "tea_set",
+      "family": "tableware",
+      "form": "teapot_set",
+      "params": {},
+      "place": {
+        "on": "tea_table",
+        "at": "center"
+      }
+    },
+    {
+      "id": "pendant",
+      "family": "lamp",
+      "form": "pendant_dome",
+      "params": {},
+      "place": {
+        "zone": "zone_01",
+        "at": "center"
+      }
+    }
+  ]
+}

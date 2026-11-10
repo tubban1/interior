@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "id": "invalid_door_block",
+  "space": {
+    "ref": "cases/spaces/01_l_living.json"
+  },
+  "items": [
+    {
+      "id": "sofa_1",
+      "family": "sofa",
+      "form": "L_corner",
+      "params": {},
+      "place": {
+        "wall": "wall_B",
+        "along": 180,
+        "gap_cm": 10
+      }
+    },
+    {
+      "id": "tea_table",
+      "family": "coffee_table",
+      "form": "round",
+      "params": {},
+      "place": {
+        "relative_to": "sofa_1",
+        "side": "front",
+        "distance_cm": 20
+      }
+    },
+    {
+      "id": "lamp_1",
+      "family": "lamp",
+      "form": "floor_tripod",
+      "params": {},
+      "place": {
+        "wall": "wall_E",
+        "along": 75,
+        "gap_cm": 8
+      }
+    },
+    {
+      "id": "tea_set",
+      "family": "tableware",
+      "form": "teapot_set",
+      "params": {},
+      "place": {
+        "on": "tea_table",
+        "at": "center"
+      }
+    },
+    {
+      "id": "blocking_sofa",
+      "family": "sofa",
+      "form": "two_seat",
+      "params": {},
+      "place": {
+        "wall": "wall_F",
+        "along": 85,
+        "gap_cm": 0
+      }
+    }
+  ],
+  "intent": {
+    "people": 2,
+    "activity": "tea",
+    "lighting": "evening",
+    "min_path_cm": 80
+  }
+}

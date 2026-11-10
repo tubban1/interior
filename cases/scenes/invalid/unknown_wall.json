@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "id": "invalid_unknown_wall",
+  "space": {
+    "ref": "cases/spaces/01_l_living.json"
+  },
+  "intent": {
+    "people": 2,
+    "activity": "tea",
+    "lighting": "evening"
+  },
+  "items": [
+    {
+      "id": "misplaced_lamp",
+      "family": "lamp",
+      "form": "floor_tripod",
+      "params": {},
+      "place": {
+        "wall": "wall_Z",
+        "along": "center"
+      }
+    }
+  ]
+}

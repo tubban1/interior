@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "id": "03_sloped_attic_tea",
+  "space": {
+    "ref": "cases/spaces/03_sloped_attic.json"
+  },
+  "items": [
+    {
+      "id": "desk_1",
+      "family": "desk",
+      "form": "simple",
+      "params": {},
+      "place": {
+        "zone": "zone_01",
+        "at": "center"
+      }
+    },
+    {
+      "id": "low_sofa",
+      "family": "sofa",
+      "form": "two_seat",
+      "params": {},
+      "place": {
+        "zone": "zone_02",
+        "at": "center"
+      }
+    },
+    {
+      "id": "tea_table",
+      "family": "coffee_table",
+      "form": "round",
+      "params": {},
+      "place": {
+        "relative_to": "low_sofa",
+        "side": "front",
+        "distance_cm": 8
+      }
+    },
+    {
+      "id": "tea_set",
+      "family": "tableware",
+      "form": "teapot_set",
+      "params": {},
+      "place": {
+        "on": "tea_table",
+        "at": "center"
+      }
+    },
+    {
+      "id": "desk_lamp",
+      "family": "lamp",
+      "form": "table_ceramic",
+      "params": {},
+      "place": {
+        "on": "desk_1",
+        "at": "center"
+      }
+    }
+  ],
+  "intent": {
+    "people": 2,
+    "activity": "tea",
+    "lighting": "evening",
+    "min_path_cm": 80
+  }
+}

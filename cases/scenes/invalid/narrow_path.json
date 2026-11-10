@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "id": "invalid_narrow_path",
+  "space": {
+    "ref": "cases/spaces/04_narrow_dining.json"
+  },
+  "intent": {
+    "people": 4,
+    "activity": "dinner",
+    "lighting": "daylight",
+    "min_path_cm": 160
+  },
+  "items": [
+    {
+      "id": "dining_table",
+      "family": "table",
+      "form": "drop_leaf",
+      "params": {},
+      "place": {
+        "zone": "zone_01",
+        "at": "center"
+      }
+    },
+    {
+      "id": "chair_1",
+      "family": "chair",
+      "form": "dining_wood",
+      "params": {},
+      "place": {
+        "around": "dining_table",
+        "count": 4,
+        "index": 0,
+        "distance_cm": 10
+      }
+    },
+    {
+      "id": "chair_2",
+      "family": "chair",
+      "form": "dining_wood",
+      "params": {},
+      "place": {
+        "around": "dining_table",
+        "count": 4,
+        "index": 1,
+        "distance_cm": 10
+      }
+    },
+    {
+      "id": "chair_3",
+      "family": "chair",
+      "form": "dining_wood",
+      "params": {},
+      "place": {
+        "around": "dining_table",
+        "count": 4,
+        "index": 2,
+        "distance_cm": 2
+      }
+    },
+    {
+      "id": "chair_4",
+      "family": "chair",
+      "form": "dining_wood",
+      "params": {},
+      "place": {
+        "around": "dining_table",
+        "count": 4,
+        "index": 3,
+        "distance_cm": 10
+      }
+    },
+    {
+      "id": "extra_sofa_east",
+      "family": "sofa",
+      "form": "two_seat",
+      "params": {},
+      "place": {
+        "wall": "wall_B",
+        "along": "center",
+        "gap_cm": 80
+      }
+    },
+    {
+      "id": "extra_sofa_west",
+      "family": "sofa",
+      "form": "two_seat",
+      "params": {},
+      "place": {
+        "wall": "wall_D",
+        "along": "center",
+        "gap_cm": 80
+      }
+    }
+  ]
+}
