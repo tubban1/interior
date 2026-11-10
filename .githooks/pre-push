@@ -1,0 +1,14 @@
+#!/bin/sh
+# Interior collaboration guard. Git invokes this hook with refs on stdin.
+# Prevent direct pushes to shared main; merge reviewed PRs on GitHub instead.
+# This is a local safeguard, not a GitHub server-side branch rule.
+while read local_ref local_sha remote_ref remote_sha
+do
+  case "$remote_ref" in
+    refs/heads/main)
+      echo "Interior: direct pushes to main are blocked. Create a feature PR." >&2
+      exit 1
+      ;;
+  esac
+done
+exit 0

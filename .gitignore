@@ -1,3 +1,18 @@
+# Generated and machine-specific files (never publish local scene state)
 __pycache__/
+*.py[cod]
 *.blend1
 output/
+.venv/
+node_modules/
+.next/
+.vercel/
+build/
+dist/
+.DS_Store
+*.log
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
