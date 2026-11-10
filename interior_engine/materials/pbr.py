@@ -90,10 +90,16 @@ def create(name):
     p.inputs["Roughness"].default_value=rough
     p.inputs["Metallic"].default_value=metal
     if name=="glass":
-        p.inputs["Transmission Weight"].default_value=.96
-        p.inputs["IOR"].default_value=1.48
-        p.inputs["Roughness"].default_value=.035
-        m.surface_render_method='DITHERED'
+        # EEVEE 5.2: opaque-alpha refractive surface needs DITHERED and raytrace
+        # refraction; BLENDED+alpha=.18 is only a translucent overlay (round1 fog).
+        p.inputs["Transmission Weight"].default_value=1.0
+        p.inputs["IOR"].default_value=1.49
+        p.inputs["Roughness"].default_value=.012
+        p.inputs["Specular IOR Level"].default_value=.30  # less opaque-looking glare
+        p.inputs["Alpha"].default_value=1.0
+        m.surface_render_method="DITHERED"
+        m.use_raytrace_refraction=True
+        m.refraction_depth=.004
     lk.new(p.outputs["BSDF"],out.inputs["Surface"])
     if name=="glass":
         m.diffuse_color=(.93,.95,.95,.22)  # Workbench preview: see-through glass
@@ -103,7 +109,8 @@ def create(name):
         p.inputs["Transmission Weight"].default_value=1.0
         p.inputs["IOR"].default_value=1.333
         p.inputs["Roughness"].default_value=.0
-        m.surface_render_method='DITHERED'
+        p.inputs["Alpha"].default_value=.20
+        m.surface_render_method='BLENDED'
         m.diffuse_color=(.80,.88,.92,.30)
         return m
     if name=="glass_opal":
@@ -111,7 +118,7 @@ def create(name):
         p.inputs["Transmission Weight"].default_value=.45
         p.inputs["IOR"].default_value=1.48
         p.inputs["Subsurface Weight"].default_value=.25
-        m.surface_render_method='DITHERED';m.diffuse_color=rgba(color)[:3]+(.82,)
+        m.surface_render_method='BLENDED';m.diffuse_color=rgba(color)[:3]+(.82,)
         return m
     if name=="bulb_opal":
         # Lamp emitter: 2700 K warm white (Blackbody). Strength 0 by default (lamp off);
@@ -142,22 +149,146 @@ def create(name):
     texcoord=geo.outputs["Position"] # world metres, procedural scale represents physical pitch
     vector=texcoord
     if name=="mirror":
-        # Workbench preview cannot reflect the room: show a light, cool, semi-glossy silver instead
-        # of the black a metallic=1 viewport material gives. The node tree stays a true mirror.
-        m.diffuse_color=(.74,.79,.82,1.0);m.metallic=.35;m.roughness=.12
+        # True reflective silver; the fixed lab supplies ray-traced foreground objects.
+        p.inputs["Metallic"].default_value=1.0
+        p.inputs["Roughness"].default_value=.008
+        p.inputs["Base Color"].default_value=rgba("#EEF1F2")
+        m.diffuse_color=(.78,.82,.84,1.0)  # Workbench fallback, not actual EEVEE reflection
+        return m
     if name in ("oak","walnut","dark_wood"):
-        scale=node(ns,"ShaderNodeVectorMath",-750,50)
-        scale.operation='MULTIPLY';scale.inputs[1].default_value=(.23,1.0,1.0)
-        lk.new(vector,scale.inputs[0]);vector=scale.outputs["Vector"]
-        wave=node(ns,"ShaderNodeTexWave",-500,120);wave.wave_type="BANDS";wave.bands_direction="Y"
-        wave.inputs["Scale"].default_value=38.0 # ~26 mm grain interval
-        wave.inputs["Distortion"].default_value=2.3
-        wave.inputs["Detail Scale"].default_value=1.0
-        lk.new(vector,wave.inputs["Vector"])
-        tex=wave
-        dark={"oak":"#A87A4E","walnut":"#4D3026","dark_wood":"#30312E"}[name]
-        light={"oak":"#D9B587","walnut":"#93654B","dark_wood":"#64635B"}[name]
-        strength=.00018
+        # Elongated non-periodic procedural wood cells. No wave oscillator:
+        # a Wave node at constant frequency made the zebra stripes.
+        woodmap=node(ns,"ShaderNodeVectorMath",-720,40)
+        woodmap.operation="MULTIPLY"
+        woodmap.inputs[1].default_value=(.035,1.0,.83)
+        lk.new(vector,woodmap.inputs[0])
+        grain=node(ns,"ShaderNodeTexNoise",-470,170)
+        grain.inputs["Scale"].default_value=92.0
+        grain.inputs["Detail"].default_value=3.2
+        grain.inputs["Roughness"].default_value=.53
+        lk.new(woodmap.outputs["Vector"],grain.inputs["Vector"])
+        # Secondary non-harmonic band width removes visual repetition.
+        fine=node(ns,"ShaderNodeTexNoise",-450,-85)
+        fine.inputs["Scale"].default_value=238.0
+        fine.inputs["Detail"].default_value=2.5
+        lk.new(woodmap.outputs["Vector"],fine.inputs["Vector"])
+        blend=node(ns,"ShaderNodeMixRGB",-190,160)
+        blend.blend_type="MIX";blend.inputs[0].default_value=.17
+        lk.new(grain.outputs["Fac"],blend.inputs[1])
+        lk.new(fine.outputs["Fac"],blend.inputs[2])
+        shades={"oak":("#AD8658","#D3AF80"),
+                "walnut":("#543924","#8B6247"),
+                "dark_wood":("#333830","#535649")}[name]
+        color=node(ns,"ShaderNodeValToRGB",70,175)
+        color.color_ramp.elements[0].position=.32
+        color.color_ramp.elements[0].color=rgba(shades[0])
+        color.color_ramp.elements[1].position=.70
+        color.color_ramp.elements[1].color=rgba(shades[1])
+        lk.new(blend.outputs["Color"],color.inputs["Fac"])
+        lk.new(color.outputs["Color"],p.inputs["Base Color"])
+        poremap=node(ns,"ShaderNodeVectorMath",-370,-330)
+        poremap.operation="MULTIPLY";poremap.inputs[1].default_value=(.075,1.0,.9)
+        lk.new(vector,poremap.inputs[0])
+        pores=node(ns,"ShaderNodeTexNoise",-130,-230)
+        pores.inputs["Scale"].default_value=850.0
+        pores.inputs["Detail"].default_value=2.0
+        lk.new(poremap.outputs["Vector"],pores.inputs["Vector"])
+        bump=node(ns,"ShaderNodeBump",270,-250)
+        bump.inputs["Strength"].default_value=.10
+        bump.inputs["Distance"].default_value=.00009
+        lk.new(pores.outputs["Fac"],bump.inputs["Height"])
+        lk.new(bump.outputs["Normal"],p.inputs["Normal"])
+        return m
+    if name in ("linen","linen_oat","linen_sheer","sofa_fabric","fabric_clay","fabric_ochre","fabric_ink","fabric_blush"):
+        # Thread warp/weft with low-amplitude deterministic irregularity.
+        # Each axis sees a different scale to avoid perfect graph-paper squares.
+        is_linen=name in ("linen","linen_oat","linen_sheer")
+        pitch=196.0 if is_linen else 135.0
+        warp_noise=node(ns,"ShaderNodeTexNoise",-840,-260)
+        warp_noise.inputs["Scale"].default_value=29.0
+        warp_noise.inputs["Detail"].default_value=3.5
+        lk.new(vector,warp_noise.inputs["Vector"])
+        noise_shift=node(ns,"ShaderNodeVectorMath",-670,-280)
+        noise_shift.operation="MULTIPLY"
+        noise_shift.inputs[1].default_value=(.0012,.0008,.0010)
+        lk.new(warp_noise.outputs["Color"],noise_shift.inputs[0])
+        threadcoord=node(ns,"ShaderNodeVectorMath",-510,-270)
+        threadcoord.operation="ADD"
+        lk.new(vector,threadcoord.inputs[0])
+        lk.new(noise_shift.outputs["Vector"],threadcoord.inputs[1])
+        fibres=[]
+        for idx,axis in enumerate(("X","Y","Z")):
+            wave=node(ns,"ShaderNodeTexWave",-500,260-idx*170)
+            wave.wave_type="BANDS";wave.bands_direction=axis
+            wave.inputs["Scale"].default_value=pitch*(1+.045*idx)
+            wave.inputs["Distortion"].default_value=.21
+            wave.inputs["Detail"].default_value=3.0
+            lk.new(threadcoord.outputs["Vector"],wave.inputs["Vector"])
+            fibres.append(wave.outputs["Fac"])
+        # Pair-wise crossovers on 3 axis orientations; physically different threads
+        # can occur on the upper face and vertical cuts of upholstered items.
+        cross=node(ns,"ShaderNodeMath",-260,140);cross.operation="MULTIPLY"
+        lk.new(fibres[0],cross.inputs[0]);lk.new(fibres[1],cross.inputs[1])
+        vertical=node(ns,"ShaderNodeMath",-260,-70);vertical.operation="MULTIPLY"
+        lk.new(fibres[0],vertical.inputs[0]);lk.new(fibres[2],vertical.inputs[1])
+        orient=node(ns,"ShaderNodeSeparateXYZ",-430,-470)
+        lk.new(geo.outputs["Normal"],orient.inputs["Vector"])
+        up=node(ns,"ShaderNodeMath",-250,-470);up.operation="ABSOLUTE"
+        lk.new(orient.outputs["Z"],up.inputs[0])
+        mixed=node(ns,"ShaderNodeMixRGB",-70,160)
+        lk.new(up.outputs[0],mixed.inputs[0])
+        lk.new(vertical.outputs[0],mixed.inputs[1])
+        lk.new(cross.outputs[0],mixed.inputs[2])
+        colors={
+            "linen":("#AB9679","#D5C3A6"),
+            "linen_oat":("#AB9679","#D5C3A6"),
+            "linen_sheer":("#D4C8B3","#ECE1D3"),
+            "sofa_fabric":("#697A60","#A6B499"),
+            "fabric_clay":("#985A47","#C99173"),
+            "fabric_ochre":("#976D30","#CC9B55"),
+            "fabric_ink":("#394755","#637386"),
+            "fabric_blush":("#B98579","#DEB2A3")
+        }[name]
+        ramp=node(ns,"ShaderNodeValToRGB",150,145)
+        ramp.color_ramp.elements[0].position=.22
+        ramp.color_ramp.elements[0].color=rgba(colors[0])
+        ramp.color_ramp.elements[1].position=.64
+        ramp.color_ramp.elements[1].color=rgba(colors[1])
+        lk.new(mixed.outputs["Color"],ramp.inputs["Fac"])
+        lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
+        p.inputs["Sheen Weight"].default_value=.2
+        bump=node(ns,"ShaderNodeBump",315,-205)
+        bump.inputs["Strength"].default_value=.3
+        bump.inputs["Distance"].default_value=.00016 if is_linen else .00026
+        lk.new(mixed.outputs["Color"],bump.inputs["Height"])
+        lk.new(bump.outputs["Normal"],p.inputs["Normal"])
+        return m
+    if name=="brass":
+        # Tangential brushed lines: stretched Y-axis micro-grooves, not sand grain.
+        p.inputs["Anisotropic"].default_value=.76
+        p.inputs["Anisotropic Rotation"].default_value=.06
+        p.inputs["Roughness"].default_value=.24
+        stretched=node(ns,"ShaderNodeVectorMath",-740,-80)
+        stretched.operation="MULTIPLY";stretched.inputs[1].default_value=(1.0,.018,.09)
+        lk.new(vector,stretched.inputs[0])
+        fine=node(ns,"ShaderNodeTexNoise",-490,30)
+        fine.inputs["Scale"].default_value=560.0
+        fine.inputs["Detail"].default_value=2.0
+        fine.inputs["Roughness"].default_value=.35
+        lk.new(stretched.outputs["Vector"],fine.inputs["Vector"])
+        lines=node(ns,"ShaderNodeValToRGB",-230,130)
+        lines.color_ramp.elements[0].position=.18
+        lines.color_ramp.elements[0].color=rgba("#D5B15F")
+        lines.color_ramp.elements[1].position=.83
+        lines.color_ramp.elements[1].color=rgba("#F1D17F")
+        lk.new(fine.outputs["Fac"],lines.inputs["Fac"])
+        lk.new(lines.outputs["Color"],p.inputs["Base Color"])
+        bump=node(ns,"ShaderNodeBump",260,-160)
+        bump.inputs["Strength"].default_value=.07
+        bump.inputs["Distance"].default_value=.000014
+        lk.new(fine.outputs["Fac"],bump.inputs["Height"])
+        lk.new(bump.outputs["Normal"],p.inputs["Normal"])
+        return m
     else:
         # Mapping in actual metres; sub-mm weave is visible in closeups, not exaggerated.
         tex=node(ns,"ShaderNodeTexNoise",-500,120)

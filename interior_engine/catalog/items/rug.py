@@ -14,6 +14,8 @@ from interior_engine.catalog.modeling import root
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items._casework import boxes, set_dynamic
 from interior_engine.catalog.items._occasional import outline_rrect, slab, sweep_closed
+from interior_engine.catalog.items._soft import tuft_wave
+from interior_engine.catalog.items._decor import add_sweep, mesh_object
 
 COLORWAYS = {  # field, border / binding
     "oat": ("wool_rug", "wool_rug_clay"),
@@ -42,6 +44,12 @@ def _build(o, outline_fn, w, d, p, round_shape=False):
         slab(o, "field", outline_fn(w - 2 * (inset + bw), d - 2 * (inset + bw)), th * .4, th + .1, field, 3.0)
     squash = 1.0 if edge == "whipped" else .62
     sweep_closed(o, "edge_binding", outline_fn(w - 2 * rb, d - 2 * rb), max(th * .5, rb * squash), rb, binding_mat, 10, squash)
+    # Add a dense, subtly undulating tuft surface above the original sound backing.
+    # Border relief stays visible; height remains below ordinary door-sweep clearance.
+    field_inset = min(p["border_width"], min(w, d) * .25) if p["pattern"] == "border" else 0
+    tuft_wave(o, "surface_relief", w - 2 * inset, d - 2 * inset,
+              th + (.1 if p["pattern"] == "border" else 0), field,
+              circular=round_shape, border=field_inset)
     if edge == "fringe" and not round_shape:
         L = 6.0; pitch = 1.1; n = int((d - 2 * rb) / pitch)
         y0 = -(n - 1) * pitch / 2
@@ -49,7 +57,20 @@ def _build(o, outline_fn, w, d, p, round_shape=False):
         for s in (-1, 1):
             for i in range(n):
                 items.append(((L, .32, .22), (s * (w / 2 + L / 2 - .5), y0 + i * pitch, .14)))
-        boxes(o, "fringe", items, "cotton_white", 0)
+        # Bent fibre bundles with stable staggered lengths instead of straight bars.
+        V, F, FM = [], [], []
+        for k, (size, center) in enumerate(items):
+            s = -1 if center[0] < 0 else 1
+            length = size[0] * (.82 + .18 * (1 + math.sin(k * 2.399)) / 2)
+            start_x = s * (w / 2 - .7)
+            y = center[1]
+            wiggle = .19 * math.sin(k * 1.67)
+            pts = [(start_x, y, .17),
+                   (start_x + s * length * .34, y + wiggle * .25, .14),
+                   (start_x + s * length * .7, y + wiggle, .12),
+                   (start_x + s * length, y + wiggle * .68 + .09 * math.sin(k), .10)]
+            add_sweep(V, F, FM, 0, pts, [.12, .105, .085, .055], sides=5)
+        mesh_object(o, "fringe", V, F, ["cotton_white"], FM, smooth=True)
 
 
 def _attach(targets, ext, under, rule):

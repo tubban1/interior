@@ -1,6 +1,7 @@
 """Cushioned 2/3 seat and handed L sofa models, each rooted independently."""
 from interior_engine.catalog.modeling import root,cube,soft,line,tapered_leg
 from interior_engine.catalog.registry import number,choice
+from interior_engine.catalog.items._soft import puffed
 
 def sofa_core(o,width,depth,p,chaise=False):
     w,d=width,depth;f=p["fabric"]
@@ -16,14 +17,14 @@ def sofa_core(o,width,depth,p,chaise=False):
     seatw=(w-35)/count
     for i in range(count):
         x=-w/2+17.5+seatw*(i+.5)
-        soft(o,"seat_cushion_%d"%i,(seatw-2,d-31,14),(x,-7,41),f,5)
-        soft(o,"back_cushion_%d"%i,(seatw-4,14,31),(x,d/2-24,62),f,5)
+        puffed(o,"seat_cushion_%d"%i,(seatw-2,d-31,14),(x,-7,41),f,.085,i)
+        puffed(o,"back_cushion_%d"%i,(seatw-4,14,31),(x,d/2-24,62),f,.045,i+13)
         sx=x-seatw/2+1
         line(o,"front_seam_%d"%i,[(sx,-d/2+8,36),(sx+seatw-3,-d/2+8,36)],1.3,"linen_oat")
     # Optional throw pillows add upholstered silhouettes rather than naked block geometry.
     for i,s in enumerate((-1,1)):
         x=s*(w/2-34)
-        ob=soft(o,"loose_pillow_%d"%i,(30,11,30),(x,d/2-36,66),f,5)
+        ob=puffed(o,"loose_pillow_%d"%i,(30,11,30),(x,d/2-36,66),f,.05,i+21)
         ob.rotation_euler[1]=s*.14
     return o
 

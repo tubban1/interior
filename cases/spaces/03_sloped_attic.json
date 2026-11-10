@@ -1,0 +1,61 @@
+{
+  "id": "03_sloped_attic",
+  "shell": {
+    "type": "sloped_attic",
+    "width": 400,
+    "depth": 300
+  },
+  "ceiling": {
+    "type": "sloped",
+    "height_cm": 260,
+    "low_height_cm": 140,
+    "slope_to": "east"
+  },
+  "openings": [
+    {
+      "type": "door",
+      "wall": "wall_C",
+      "offset_cm": 290,
+      "width_cm": 80,
+      "height_cm": 195,
+      "sill_cm": 0
+    },
+    {
+      "type": "window",
+      "wall": "wall_D",
+      "offset_cm": 100,
+      "width_cm": 74,
+      "height_cm": 70,
+      "sill_cm": 120
+    }
+  ],
+  "features": [
+    {
+      "type": "radiator",
+      "wall": "wall_D",
+      "offset_cm": 205,
+      "width_cm": 52,
+      "depth_cm": 13,
+      "height_cm": 53
+    }
+  ],
+  "surfaces": {
+    "floor": {
+      "material": "walnut",
+      "color": "#77503B"
+    },
+    "wall": {
+      "material": "paint",
+      "color": "#E0D7C8"
+    },
+    "ceiling": {
+      "material": "plaster",
+      "color": "#F2ECDF"
+    }
+  },
+  "context": {
+    "orientation": "east",
+    "time": "dusk"
+  },
+  "room_function": "attic_study"
+}

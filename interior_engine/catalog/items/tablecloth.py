@@ -123,14 +123,34 @@ def runner(p):
         path.append(Vector((x0 + (x1 - x0) * k / n, 0, T / 2)))
     path += [Vector((-q.x, 0, q.z)) for q in reversed(path[:len(path) - n + 1])]
     V, F, FM = [], [], []
-    strip(V, F, FM, 0, path, [(0, 1, 0)] * len(path), wd, T)
+    # Mesh a real across-width textile surface, not a rigid rectangle at each end.
+    # Gravity fold amplitude increases with drop; all phase terms are deterministic.
+    across = 18
+    for q in path:
+        hanging = q.z < -R
+        u = min(1.0, max(0.0, (-q.z - R) / max(.1, drop - R))) if hanging else 0.0
+        sgn = -1 if q.x < 0 else 1
+        for j in range(across + 1):
+            y = wd * (j / across - .5)
+            fold = math.sin(y * .28 + .7 * sgn) * .65 + math.sin(y * .47 + 1.8) * .23
+            x = q.x + sgn * u ** 1.3 * fold * 1.4
+            z = q.z + u ** 1.4 * (.34 * math.sin(y * .23 + sgn) - .17 * math.cos(y * .49))
+            if not hanging:z += .055 * math.sin(y * .19 + q.x * .07)
+            V.append((x, y, z))
+    for i in range(len(path)-1):
+        for j in range(across):
+            a = i * (across + 1) + j
+            b = a + across + 1
+            F.append((a, b, b + 1, a + 1));FM.append(0)
     # hem stitch ridges along both long edges
     for sgn in (-1, 1):
         rid = [q + Vector((0, sgn * (wd / 2 - 1.2), T / 2 + .02)) if abs(q.z - T / 2) < 1e-6 else None for q in path]
         rid = [q for q in rid if q is not None]
         if len(rid) > 1:
             add_sweep(V, F, FM, 0, rid, [.05] * len(rid), 4)
-    mesh_object(o, "runner", V, F, [p["fabric"]], FM)
+    runner_obj = mesh_object(o, "runner", V, F, [p["fabric"]], FM)
+    thickness = runner_obj.modifiers.new("woven_fabric_thickness", "SOLIDIFY")
+    thickness.thickness = T / 100; thickness.offset = 0.0
     if p["end"] == "fringe":
         V, F, FM = [], [], []
         r = rng(7, 223)

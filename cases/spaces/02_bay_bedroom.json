@@ -1,0 +1,78 @@
+{
+  "id": "02_bay_bedroom",
+  "shell": {
+    "type": "bay",
+    "width": 360,
+    "depth": 320,
+    "bay_width": 200,
+    "bay_depth": 60,
+    "bay_side": "north"
+  },
+  "ceiling": {
+    "type": "flat",
+    "height_cm": 270
+  },
+  "openings": [
+    {
+      "type": "door",
+      "wall": "wall_A",
+      "offset_cm": 269,
+      "width_cm": 78,
+      "height_cm": 207,
+      "sill_cm": 0
+    },
+    {
+      "type": "window",
+      "wall": "wall_D",
+      "offset_cm": 9,
+      "width_cm": 44,
+      "height_cm": 133,
+      "sill_cm": 82
+    },
+    {
+      "type": "window",
+      "wall": "wall_E",
+      "offset_cm": 12,
+      "width_cm": 112,
+      "height_cm": 133,
+      "sill_cm": 82
+    },
+    {
+      "type": "window",
+      "wall": "wall_F",
+      "offset_cm": 9,
+      "width_cm": 44,
+      "height_cm": 133,
+      "sill_cm": 82
+    }
+  ],
+  "features": [
+    {
+      "type": "niche",
+      "wall": "wall_H",
+      "offset_cm": 80,
+      "width_cm": 66,
+      "depth_cm": 14,
+      "height_cm": 95
+    }
+  ],
+  "surfaces": {
+    "floor": {
+      "material": "oak",
+      "color": "#C99B68"
+    },
+    "wall": {
+      "material": "paint",
+      "color": "#C3CBBF"
+    },
+    "ceiling": {
+      "material": "plaster",
+      "color": "#F1F1ED"
+    }
+  },
+  "context": {
+    "orientation": "north",
+    "time": "day"
+  },
+  "room_function": "bedroom"
+}

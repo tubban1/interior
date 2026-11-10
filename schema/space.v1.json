@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://world2.co/interior/schema/space.v1.json",
-  "title": "Interior space item v1 (draft)",
-  "description": "Declarative space; wall IDs and zone IDs are derived by solver. No Cartesian coordinates accepted.",
+  "title": "Interior Space item v1 A3",
+  "description": "Space item for agent-controlled rooms. Inputs in centimetres, wall-relative attachments, stable derived wall and zone IDs. v1 north bay only.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -18,70 +18,95 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+      "description": "Stable user-defined space item ID"
     },
     "shell": {
       "type": "object",
       "additionalProperties": false,
+      "description": "Geometry derived from dimensions, no world coordinates accepted",
       "required": [
+        "type",
         "width",
-        "depth",
-        "type"
+        "depth"
       ],
       "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "rect",
+            "L",
+            "bay",
+            "sloped_attic",
+            "polygon"
+          ],
+          "default": "rect",
+          "description": "Outer wall shape"
+        },
         "width": {
           "type": "number",
           "minimum": 120,
           "maximum": 2000,
-          "description": "width (cm)"
+          "default": 400,
+          "description": "Main width (cm)"
         },
         "depth": {
           "type": "number",
           "minimum": 100,
           "maximum": 2000,
-          "description": "depth (cm)"
+          "default": 350,
+          "description": "Main depth (cm)"
         },
         "arm_width": {
           "type": "number",
           "minimum": 60,
-          "maximum": 2000,
-          "description": "L arm width (cm)"
+          "maximum": 1500,
+          "default": 200,
+          "description": "Width of L extension (cm)"
         },
         "arm_depth": {
           "type": "number",
           "minimum": 60,
-          "maximum": 2000,
-          "description": "L arm depth (cm)"
+          "maximum": 1200,
+          "default": 180,
+          "description": "L extension beyond main rectangle (cm)"
         },
         "corner": {
+          "type": "string",
           "enum": [
             "left",
             "right"
-          ]
+          ],
+          "default": "right",
+          "description": "Side of rear L extension"
         },
         "bay_width": {
           "type": "number",
           "minimum": 70,
-          "maximum": 1400,
-          "description": "bay width (cm)"
+          "maximum": 1000,
+          "default": 200,
+          "description": "Full window aperture span (cm)"
         },
         "bay_depth": {
           "type": "number",
           "minimum": 20,
-          "maximum": 600,
-          "description": "bay projection (cm)"
+          "maximum": 500,
+          "default": 60,
+          "description": "Projection of three-facet bay (cm)"
         },
         "bay_side": {
+          "type": "string",
           "enum": [
-            "north",
-            "south",
-            "east",
-            "west"
-          ]
+            "north"
+          ],
+          "default": "north",
+          "description": "Supported bay location, v1 north only"
         },
         "vertices": {
           "type": "array",
           "minItems": 3,
+          "maxItems": 20,
+          "description": "Polygon edges as lengths and incremental CCW turns; must close",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -94,75 +119,82 @@
                 "type": "number",
                 "minimum": 20,
                 "maximum": 2000,
-                "description": "edge length (cm)"
+                "default": 200,
+                "description": "Edge length (cm)"
               },
               "turn_degrees": {
                 "type": "number",
                 "minimum": -180,
-                "maximum": 180
+                "maximum": 180,
+                "default": 90,
+                "description": "CCW turn after edge (degrees)"
               }
             }
           }
-        },
-        "type": {
-          "enum": [
-            "rect",
-            "L",
-            "bay",
-            "sloped_attic",
-            "polygon"
-          ]
         }
       }
     },
     "ceiling": {
       "type": "object",
       "additionalProperties": false,
+      "description": "Roof heights and optional beam geometry; all dimensions cm",
       "required": [
         "type",
         "height_cm"
       ],
       "properties": {
         "type": {
+          "type": "string",
           "enum": [
             "flat",
             "sloped",
             "beam"
-          ]
+          ],
+          "default": "flat",
+          "description": "Ceiling shape"
         },
         "height_cm": {
           "type": "number",
           "minimum": 120,
           "maximum": 700,
-          "description": "high point (cm)"
+          "default": 270,
+          "description": "Highest roof level above floor (cm)"
         },
         "low_height_cm": {
           "type": "number",
           "minimum": 80,
           "maximum": 600,
-          "description": "slope low (cm)"
+          "default": 140,
+          "description": "Minimum roof height at low side (cm)"
         },
         "slope_to": {
+          "type": "string",
           "enum": [
             "north",
             "south",
             "east",
             "west"
-          ]
+          ],
+          "default": "east",
+          "description": "Direction from high edge to low edge"
         },
         "beam_drop_cm": {
           "type": "number",
           "minimum": 0,
           "maximum": 80,
-          "description": "beam drop (cm)"
+          "default": 14,
+          "description": "Visible beam drop below ceiling (cm)"
         }
       }
     },
     "openings": {
       "type": "array",
+      "default": [],
+      "description": "Wall-attached windows and doors; opening on wall must fit in segment and not overlap",
       "items": {
         "type": "object",
         "additionalProperties": false,
+        "description": "Door/window dimensions attached to wall using along-wall offset, not XYZ coordinates",
         "required": [
           "type",
           "wall",
@@ -172,90 +204,114 @@
         ],
         "properties": {
           "type": {
+            "type": "string",
             "enum": [
               "door",
               "window",
               "french_window",
               "arch"
-            ]
+            ],
+            "default": "window",
+            "description": "Opening class"
           },
           "wall": {
             "type": "string",
-            "pattern": "^wall_[A-Z0-9_]+$"
+            "pattern": "^wall_(?:[A-Z]|[0-9]+)$",
+            "description": "Stable derived wall segment ID; measured along boundary counterclockwise"
           },
           "offset_cm": {
             "type": "number",
             "minimum": 0,
             "maximum": 5000,
-            "description": "along named wall (cm)"
+            "default": 0,
+            "description": "Distance along named wall from its start (cm)"
           },
           "width_cm": {
             "type": "number",
             "minimum": 20,
             "maximum": 800,
-            "description": "opening (cm)"
+            "default": 100,
+            "description": "Along-wall clear opening width (cm)"
           },
           "height_cm": {
             "type": "number",
             "minimum": 20,
             "maximum": 700,
-            "description": "opening (cm)"
+            "default": 140,
+            "description": "Opening height (cm)"
           },
           "sill_cm": {
             "type": "number",
             "minimum": 0,
             "maximum": 400,
-            "description": "sill (cm)"
+            "default": 0,
+            "description": "Bottom height above floor (zero for doors) (cm)"
           }
         }
       }
     },
     "features": {
       "type": "array",
+      "default": [],
+      "description": "Columns, radiators and other immovable features",
       "items": {
         "type": "object",
         "additionalProperties": false,
+        "description": "Fixed room fixture positioned relative to a stable wall segment",
         "required": [
           "type",
-          "wall"
+          "wall",
+          "offset_cm",
+          "width_cm",
+          "depth_cm",
+          "height_cm"
         ],
         "properties": {
           "type": {
+            "type": "string",
             "enum": [
               "column",
               "niche",
               "radiator",
               "step",
-              "built_in"
-            ]
+              "built_in",
+              "fireplace"
+            ],
+            "default": "column",
+            "description": "Fixed fixture type"
           },
           "wall": {
             "type": "string",
-            "description": "Named wall association"
+            "pattern": "^wall_(?:[A-Z]|[0-9]+)$",
+            "description": "Stable derived wall segment ID; measured along boundary counterclockwise"
           },
           "offset_cm": {
             "type": "number",
             "minimum": 0,
             "maximum": 5000,
-            "description": "offset on wall (cm)"
+            "default": 0,
+            "description": "Start along wall (cm)"
           },
           "width_cm": {
             "type": "number",
-            "minimum": 0,
-            "maximum": 5000,
-            "description": "width (cm)"
+            "minimum": 5,
+            "maximum": 500,
+            "default": 40,
+            "description": "Along-wall extent (cm)"
           },
           "depth_cm": {
             "type": "number",
-            "minimum": 0,
-            "maximum": 5000,
-            "description": "depth (cm)"
+            "minimum": 2,
+            "maximum": 400,
+            "default": 40,
+            "description": "Interior projection (cm)"
           },
           "height_cm": {
             "type": "number",
-            "minimum": 0,
-            "maximum": 5000,
-            "description": "height (cm)"
+            "minimum": 2,
+            "maximum": 700,
+            "default": 270,
+            "description": "Fixture height (cm)"
           }
         }
       }
@@ -263,6 +319,7 @@
     "surfaces": {
       "type": "object",
       "additionalProperties": false,
+      "description": "Floor, wall and ceiling finish references",
       "required": [
         "floor",
         "wall",
@@ -271,13 +328,15 @@
       "properties": {
         "floor": {
           "type": "object",
+          "additionalProperties": false,
+          "description": "Existing PBR library material and its intended sRGB base colour; renderer uses PBR material defaults",
           "required": [
             "material",
             "color"
           ],
-          "additionalProperties": false,
           "properties": {
             "material": {
+              "type": "string",
               "enum": [
                 "oak",
                 "walnut",
@@ -286,23 +345,29 @@
                 "tile",
                 "paint",
                 "linen"
-              ]
+              ],
+              "default": "paint",
+              "description": "Surface finish"
             },
             "color": {
               "type": "string",
-              "pattern": "^#[0-9A-Fa-f]{6}$"
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "default": "#F3EDE2",
+              "description": "Display colour reference; PBR material library owns physical shader"
             }
           }
         },
         "wall": {
           "type": "object",
+          "additionalProperties": false,
+          "description": "Existing PBR library material and its intended sRGB base colour; renderer uses PBR material defaults",
           "required": [
             "material",
             "color"
           ],
-          "additionalProperties": false,
           "properties": {
             "material": {
+              "type": "string",
               "enum": [
                 "oak",
                 "walnut",
@@ -311,23 +376,29 @@
                 "tile",
                 "paint",
                 "linen"
-              ]
+              ],
+              "default": "paint",
+              "description": "Surface finish"
             },
             "color": {
               "type": "string",
-              "pattern": "^#[0-9A-Fa-f]{6}$"
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "default": "#F3EDE2",
+              "description": "Display colour reference; PBR material library owns physical shader"
             }
           }
         },
         "ceiling": {
           "type": "object",
+          "additionalProperties": false,
+          "description": "Existing PBR library material and its intended sRGB base colour; renderer uses PBR material defaults",
           "required": [
             "material",
             "color"
           ],
-          "additionalProperties": false,
           "properties": {
             "material": {
+              "type": "string",
               "enum": [
                 "oak",
                 "walnut",
@@ -336,11 +407,15 @@
                 "tile",
                 "paint",
                 "linen"
-              ]
+              ],
+              "default": "paint",
+              "description": "Surface finish"
             },
             "color": {
               "type": "string",
-              "pattern": "^#[0-9A-Fa-f]{6}$"
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "default": "#F3EDE2",
+              "description": "Display colour reference; PBR material library owns physical shader"
             }
           }
         }
@@ -353,26 +428,34 @@
         "orientation",
         "time"
       ],
+      "description": "Room cardinal orientation and light preset for downstream A4",
       "properties": {
         "orientation": {
+          "type": "string",
           "enum": [
             "north",
             "south",
             "east",
             "west"
-          ]
+          ],
+          "default": "north",
+          "description": "Facing direction"
         },
         "time": {
+          "type": "string",
           "enum": [
             "day",
             "dusk",
             "night",
             "morning"
-          ]
+          ],
+          "default": "day",
+          "description": "Light/time preset"
         }
       }
     },
     "room_function": {
+      "type": "string",
       "enum": [
         "living",
         "bedroom",
@@ -380,7 +463,102 @@
         "attic_study",
         "dining",
         "multi_use"
-      ]
+      ],
+      "default": "living",
+      "description": "Primary semantic function drives zone generation"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "shell": {
+            "properties": {
+              "type": {
+                "const": "L"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "shell": {
+            "required": [
+              "arm_width",
+              "arm_depth"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "shell": {
+            "properties": {
+              "type": {
+                "const": "bay"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "shell": {
+            "required": [
+              "bay_width",
+              "bay_depth"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "shell": {
+            "properties": {
+              "type": {
+                "const": "polygon"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "shell": {
+            "required": [
+              "vertices"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ceiling": {
+            "properties": {
+              "type": {
+                "const": "sloped"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ceiling": {
+            "required": [
+              "low_height_cm",
+              "slope_to"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

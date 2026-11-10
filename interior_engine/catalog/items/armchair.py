@@ -10,6 +10,7 @@ from interior_engine.catalog.modeling import root, soft, tapered_leg, cube
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.lamp import rod
 from interior_engine.catalog.items._casework import set_dynamic
+from interior_engine.catalog.items._soft import puffed
 
 FABRICS = ["sofa_fabric", "linen", "linen_oat", "fabric_clay", "fabric_ochre", "fabric_ink", "velvet_rust"]
 WOODS = ["oak", "walnut", "dark_wood"]
@@ -43,10 +44,10 @@ def lounge(p):
     back.rotation_euler[0] = -math.radians(5)
     inner = w - 2 * arm_w
     seat_d = d - 24
-    soft(o, "seat_cushion", (inner - 1, seat_d, 12.5), (0, -d / 2 + seat_d / 2 + .5, body_top + 6.0), fab, 4.5)
+    puffed(o, "seat_cushion", (inner - 1, seat_d, 12.5), (0, -d / 2 + seat_d / 2 + .5, body_top + 6.0), fab, .085, 4)
     piping(o, "seat_piping_top", -inner / 2 + 5, inner / 2 - 5, -d / 2 + 1.4, sh - 1.2, fab)
     piping(o, "seat_piping_bottom", -inner / 2 + 5, inner / 2 - 5, -d / 2 + 1.4, body_top + 1.0, fab)
-    bc = soft(o, "back_cushion", (inner - 2, 15, bh - sh - 3), (0, d / 2 - 20, sh + (bh - sh) / 2 - 2), fab, 6)
+    bc = puffed(o, "back_cushion", (inner - 2, 15, bh - sh - 3), (0, d / 2 - 20, sh + (bh - sh) / 2 - 2), fab, .05, 8)
     bc.rotation_euler[0] = -math.radians(12)
     set_dynamic(o, support_surfaces=[_seat_surface(inner, seat_d, sh)],
                 arm_height_cm=round(arm_top, 2))
@@ -66,8 +67,17 @@ def wood_frame(p):
     for s, side in ((-1, "left"), (1, "right")):
         x = s * xf
         rod(o, "front_leg_" + side, (x, yf, 0), (x, yf, arm_z - 1.2), 1.6, 2.1, wood, 20, .4)
-        rod(o, "rear_leg_" + side, (x, yb0, .35), (x, yb1, bh), 1.7, 1.9, wood, 20, .4)
-        cube(o, "armrest_" + side, (6.5, d - 6, 2.6), (x, -1.5, arm_z), wood, 4, 3)
+        # Rear upright is interrupted at the underside/top of the arm instead of piercing it.
+        foot_z = 1.9 * math.sin(lean)  # inclined turned foot surface reaches z=0
+        rear_y = lambda z: yb0 + (yb1 - yb0) * ((z - foot_z) / (bh - foot_z))
+        under, over = arm_z - 1.3, arm_z + 1.3
+        rod(o, "rear_leg_lower_" + side, (x, yb0, foot_z), (x, rear_y(under - .5), under - .5), 1.7, 1.9, wood, 20, .4)
+        rod(o, "rear_leg_upper_" + side, (x, rear_y(over + .5), over + .5), (x, yb1, bh), 1.7, 1.9, wood, 20, .4)
+        # Continuous arm top carries the upper post; the rear pole is split at its faces.
+        # The arm extends beneath the post instead of letting the upper post float.
+        arm_front, arm_back = yf - 2.0, rear_y(over) + 1.85
+        cube(o, "armrest_" + side, (6.5, arm_back - arm_front, 2.6),
+             (x, (arm_front + arm_back) / 2, arm_z), wood, 4, 3)
         # arm support from rear leg into the armrest
         ya = yb0 + (arm_z - 1.3) * math.tan(lean)
         rod(o, "side_rail_" + side, (x, yf, sh - 12), (x, yb0 + (sh - 12) * math.tan(lean), sh - 12), 1.3, 1.3, wood, 16, .3)
@@ -80,7 +90,7 @@ def wood_frame(p):
         r.rotation_euler[0] = -lean
     # webbing deck under the cushion
     cube(o, "seat_deck", (2 * xf - 3, (yb0 - yf) - 2, 1.2), (0, (yf + yb0) / 2, sh - 9.6), "jute_rug", 1.5, 2)
-    soft(o, "seat_cushion", (2 * xf - 4.5, yb0 - yf + 1, 9), (0, (yf + yb0) / 2 - 1, sh - 4.5), fab, 3.6)
+    puffed(o, "seat_cushion", (2 * xf - 4.5, yb0 - yf + 1, 9), (0, (yf + yb0) / 2 - 1, sh - 4.5), fab, .06, 9)
     piping(o, "seat_piping", -xf + 7, xf - 7, yf - 2.0, sh - 1.0, fab)
     zc = sh + (bh - sh) / 2 + 1
     bc = soft(o, "back_cushion", (2 * xf - 6, 10, bh - sh - 8), (0, yb0 + zc * math.tan(lean) - 6.5, zc), fab, 4)

@@ -65,15 +65,19 @@ def drape(parent,part,W,y_head,y_foot,top_z,drop_side,drop_foot,material,thick=3
             s=-sx_max+2*sx_max*i/nx
             xo,dzx=_profile(abs(s),flat_x,r)
             x=math.copysign(xo,s) if s else 0.0
-            z=top_z-min(dzx+dzy,cap)
+            # A coupled corner fold rather than two perpendicular drapes summed into a spike.
+            corner = min(1.0, dzx / 14.0) * min(1.0, dzy / 14.0)
+            coupled = (dzx ** 2.4 + dzy ** 2.4) ** (1.0 / 2.4)
+            gather = .8 * corner * (.5 + .5 * math.sin(0.16 * y_row + 0.11 * x))
+            z = top_z - min(coupled + gather, cap)
             # hanging folds: amplitude grows with hang depth, sine along the edge
             hs=max(0.0,dzx-r);hf=max(0.0,dzy-r)
             if hs>0:
-                a=fold*1.8*min(1.0,hs/12)
+                a=fold*1.8*min(1.0,hs/12)*(1.0-.45*corner)
                 x+=math.copysign(a*(.6+.4*math.sin(y_row/9.0+1.3))*math.sin(y_row/7.3),s)
                 y+=a*.5*math.cos(y_row/6.1)
             if hf>0:
-                a=fold*1.8*min(1.0,hf/12)
+                a=fold*1.8*min(1.0,hf/12)*(1.0-.45*corner)
                 y-=a*(.6+.4*math.sin(x/8.0+.7))*math.sin(x/6.7+.4)
                 x+=a*.4*math.cos(x/5.9)
             if dzx<.01 and dzy<.01:

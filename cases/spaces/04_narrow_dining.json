@@ -1,0 +1,60 @@
+{
+  "id": "04_narrow_dining",
+  "shell": {
+    "type": "rect",
+    "width": 500,
+    "depth": 240
+  },
+  "ceiling": {
+    "type": "beam",
+    "height_cm": 275,
+    "beam_drop_cm": 14
+  },
+  "openings": [
+    {
+      "type": "french_window",
+      "wall": "wall_B",
+      "offset_cm": 27,
+      "width_cm": 183,
+      "height_cm": 226,
+      "sill_cm": 0
+    },
+    {
+      "type": "door",
+      "wall": "wall_D",
+      "offset_cm": 83,
+      "width_cm": 83,
+      "height_cm": 210,
+      "sill_cm": 0
+    }
+  ],
+  "features": [
+    {
+      "type": "column",
+      "wall": "wall_C",
+      "offset_cm": 230,
+      "width_cm": 40,
+      "depth_cm": 40,
+      "height_cm": 275
+    }
+  ],
+  "surfaces": {
+    "floor": {
+      "material": "oak",
+      "color": "#C99B68"
+    },
+    "wall": {
+      "material": "paint",
+      "color": "#E7D5B6"
+    },
+    "ceiling": {
+      "material": "plaster",
+      "color": "#F0E4D0"
+    }
+  },
+  "context": {
+    "orientation": "north",
+    "time": "day"
+  },
+  "room_function": "dining"
+}

@@ -62,6 +62,12 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
     A_bot = _solve_depth(lam_bot, flat / s_bot, cap)
     amp = [.82 + .36 * r.random() for _ in range(N + 1)]
     sway = [r.uniform(-1, 1) for _ in range(N + 1)]
+    # Pleat *spacing* varies as well as amplitude: normalized so panel width is conserved.
+    pitches = [.74 + .52 * r.random() for _ in range(N)]
+    factor = N / sum(pitches)
+    pitches = [v * factor for v in pitches]
+    knots = [0.0]
+    for v in pitches:knots.append(knots[-1] + v)
     cols = N * 14; rows = 46
     z_top, z_bot = -TOP_GAP, -drop
     # the hem edge away from the stack swings slightly (hem_side = +1 / -1: direction of the free edge)
@@ -82,7 +88,7 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
             a = amp[k] * (1 - f) + amp[k + 1] * f
             sw = (sway[k] * (1 - f) + sway[k + 1] * f) * 1.2 * ease
             y = y_rod - A * a * math.sin(2 * math.pi * u) + sw * .3
-            x = x0 + u * lam + sw * .6
+            x = x0 + (knots[k] + f * pitches[k]) * lam + sw * .6
             # hem dips 0-0.8 cm where pleats are deepest (cloth weight), top stays on the rings
             zz = z - .8 * ease * (.5 + .5 * math.sin(2 * math.pi * u + 1.3)) * a
             V.append((x, y, zz))
@@ -99,7 +105,7 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
     add_sweep(HV, HF, HM, 0, hem, [.45] * len(hem), sides=8)
     mesh_object(o, part + "_hem", HV, HF, [p["fabric"]], smooth=True)
     # ring x positions: one ring per wavelength at the top edge
-    xs = [x0_top + k * lam_top for x0_top in [x_stack0] for k in range(N + 1)]
+    xs = [x_stack0 + v * lam_top for v in knots]
     return xs, A_top
 
 
