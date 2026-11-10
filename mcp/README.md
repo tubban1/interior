@@ -1,4 +1,4 @@
-# Interior MCP — FastMCP stdio（task20 本机验收）
+# Interior MCP — local stdio and authenticated remote HTTP (task21)
 
 Requires Windows Python 3.14 and official Python MCP SDK **1.x** (`C:\Python314\python.exe -m pip install "mcp>=1.30,<2"`). FastMCP was removed in SDK 2.x. All public lengths are centimeters, and tools accept semantic wall/zone/item anchor relations, not raw XYZ or Euler values.
 
@@ -38,7 +38,7 @@ Actual registry is measured under Blender. Two deterministic SHA-256 runs are lo
 claude mcp add --transport stdio interior -- C:\Python314\python.exe -B C:\Users\i95i\mcp-workspace\interior\mcp\run_server.py
 ```
 
-ChatGPT that only supports **remote HTTP MCP** cannot directly connect to this local stdio service. No remote endpoint was deployed; a separately authorized and supported bridge would be necessary.
+ChatGPT clients requiring remote MCP must use the task21 endpoint `https://interior.world2.co/mcp`; it uses private Bearer authentication, and actual ChatGPT connector compatibility depends on whether custom bearer headers are accepted. See remote deployment below. The local stdio service remains unchanged.
 
 ## Tools
 `get_catalog`, `get_item_schema`, `preview_item`, `create_space`, `edit_space`, `create_scene`, `add_item`, `edit_item`, `remove_item`, `validate`, `preview`, `export`, `get_scene`, `list_scenes`, `undo`.
@@ -70,3 +70,44 @@ C:\Python314\python.exe -B tests\verify_mcp_persistence.py
 - 31 个品类、72 形态、5 组确定性抽查：`output/task20/catalog_regression/results.json`。
 - 四角度前沿和 8 场景三轮求解：`output/task20/rotation_4way.json`、`scene_audit.json`。
 - 详细工程解释与尚未完成事项：`output/task20/report.md`。工作树保留改动，不做 Git commit、不切换分支。
+
+
+## Task21: 远程 HTTP 部署（Windows + Cloudflare Tunnel）
+
+- 公网 MCP：`https://interior.world2.co/mcp`，内部只监听 `127.0.0.1:18765`（端口 8765 被其他独立应用使用）。仅新建 Cloudflare `interior-windows` Tunnel 和独立 `interior` DNS；不变更 World2 其他服务。
+- 远程模式：`C:\Python314\python.exe -B mcp\run_server.py --transport http --host 127.0.0.1 --port 18765`。默认不传 `--transport` 依旧为 stdio，已有本地 Claude Desktop、.mcp.json 和测试启动方式仍然有效。
+- 数据目录：远程 `output/mcp_remote/`，本地 stdio 仍为 `output/mcp/`。远程目录需有从本地已经 Blender 测量的 `catalog_index.json`；首次启动脚本会在缺失时复制。所有渲染使用本机 Blender 5.2.3 `-b -t 1`；双模式共享 `output/.interior_blender.lock`；不使用 Cycles。
+- 鉴权：Bearer token（至少 40 个字符），由 `INTERIOR_MCP_TOKEN_FILE` 指向仓库外的 `%LOCALAPPDATA%\InteriorMCP\secrets\bearer_token.txt`，或 `INTERIOR_MCP_BEARER_TOKEN` 环境变量；无效或缺少返回 401。不要将 token、完整带签名的下载 URL、Tunnel token 放进 Git、报告或日志。
+- 安全：ASGI 入口优先验 token；禁止客户端指定任意文件路径/上级目录/盘符，场景和物件 ID 受格式约束；只允许远程数据目录内容作为可下载的产物；`preview`、`preview_item`、`export` 中的本机路径被转换为有效期 15 分钟的 HMAC 签名 HTTPS `/files/...` 链接。PNG 和 GLB 用二进制 GET 下载；GLB 返回 SHA-256 供客户端核对。不暴露本机绝对路径/日志路径。
+- Blender 运行：一次仅执行一个渲染/导出，其余最多 3 个等待，超过返回结构化 `BUSY`；单项超时 180 秒。排队采用服务进程内信号量，额外由两种传输共用文件锁防止同时 Blender（外部非 Interior Blender 进程不受本锁控制）。
+- `get_catalog(family=None)` 默认精简返回 72 个形态的 ID/说明/默认尺寸，约 18,799 字符；完整参数 `get_item_schema(family,form)`，可按 `family` 过滤。
+
+### 启动与停止（非 Windows 服务）
+
+在普通 PowerShell 用户会话中：
+```powershell
+cd C:\Users\i95i\mcp-workspace\interior
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_remote_mcp.ps1
+# 不接 Tunnel，只测试本机：
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_remote_mcp.ps1 -NoTunnel
+# 只停止由脚本 PID 文件记录且命令行匹配的 HTTP 和 Tunnel 进程：
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_remote_mcp.ps1 -Stop
+```
+
+`cloudflared.exe` 和 `cloudflared_token.txt` 存在于仓库外 `C:\Users\i95i\mcp-workspace\_ops\interior_remote\bin\` 和 `...\secrets\`；Tunnel 的公共入口规则由 Cloudflare 远程管理，无法使用旧机器上其他 Tunnel 的 token。启动日志在 `output/task21/http.*.log` 和 `tunnel.*.log`。**脚本不安装 Windows 服务，也不配置开机自启；需要管理员权限并先取得用户明确同意。** 当前 HTTP/Tunnel 进程停止或机器睡眠时远程访问会中断。
+
+### Claude Code / Claude Desktop / claude.ai / ChatGPT
+
+Claude Code 支持传 Bearer header 的远程 HTTP MCP：
+```powershell
+claude mcp add --transport http interior-remote https://interior.world2.co/mcp --header "Authorization: Bearer <TOKEN>"
+```
+
+`<TOKEN>` 仅为占位符，实际 token 需从本机仓库外安全文件获取，不在聊天、文档或终端日志中展示。Claude Desktop 在本 Windows 上继续按上方 stdio JSON 配置可工作；如需远程使用，取决于客户端版本和自定义 header 配置能力。claude.ai 与 ChatGPT 自定义远程连接器一般需要兼容的 OAuth 授权/受支持的认证设置；**本任务只提供 Bearer，尚未实现 OAuth，未实测两者的官方连接器，也未声明它们已经可连**。
+
+### 实测回归和证据
+
+- 本机 HTTP SDK 端到端：`C:\Python314\python.exe -B -u tests\verify_remote_mcp.py --local-test`。
+- 公网 HTTP SDK 端到端：`C:\Python314\python.exe -B -u tests\verify_remote_mcp.py --url https://interior.world2.co/mcp`。
+- stdio 系统 Python 回归：`tests/verify_scene.py`、`tests/verify_mcp.py`、`tests/verify_mcp_persistence.py`。
+- 本次任务证据：`output/task21/local_http_results.json`、`external_http_results.json`、`regression_results.json`、各 stdout/stderr 日志；完整已验/未验见 `output/task21/report.md`。不要把历史 task20 的验收结果当成本次执行结果。

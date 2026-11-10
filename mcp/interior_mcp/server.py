@@ -1,30 +1,62 @@
 """FastMCP public tools; error replies are structured JSON objects, never uncaught tool exceptions."""
-from functools import wraps
-from .core import Interior, failure
+from functools import partial, wraps
+import asyncio
+import threading
+import anyio
+from .core import Interior, Problem, failure
 
 
-def build_server(FastMCP):
+def build_server(FastMCP, *, remote=False, signer=None, **fastmcp_kwargs):
     service = Interior()
+    slots = threading.BoundedSemaphore(4)  # one active Blender task and three waiting
+    serial = asyncio.Lock()  # FIFO queue of three waiting HTTP Blender jobs
     server = FastMCP("Interior", instructions=(
         "Build real-sized, deterministic interior scenes from semantic relations. "
         "All lengths are centimetres. Never provide XYZ positions or Euler rotations. "
         "Call get_catalog then create_space and create_scene; use preview/export only when needed."
-    ))
+    ), **fastmcp_kwargs)
 
     def safe(fn):
+        if not remote:
+            # Preserve stdio's original synchronous tool execution and A7 hashes.
+            @wraps(fn)
+            def stdio_call(*args, **kwargs):
+                try:
+                    return fn(*args, **kwargs)
+                except Exception as exc:
+                    return failure(exc)
+            return stdio_call
+
         @wraps(fn)
-        def call(*args, **kwargs):
+        async def http_call(*args, **kwargs):
+            # FastMCP 1.x invokes sync tools on its event loop. All remote tool
+            # bodies must run in worker threads, including the quick Python ones.
             try:
-                return fn(*args, **kwargs)
+                from .http_transport import require_safe_args, sanitize_remote
+                require_safe_args({"args": args, "kwargs": kwargs})
+                if fn.__name__ in ("preview_item", "preview", "export"):
+                    # Nonblocking admission. Four slots: 1 executing + 3 waiting.
+                    if not slots.acquire(blocking=False):
+                        raise Problem("BUSY", "Blender queue is full (1 active, 3 waiting)", "Retry later")
+                    try:
+                        async with serial:
+                            # AnyIO does not abandon this worker on cancellation,
+                            # so the slot stays held until Blender exits/times out.
+                            result = await anyio.to_thread.run_sync(partial(fn, *args, **kwargs))
+                    finally:
+                        slots.release()
+                else:
+                    result = await anyio.to_thread.run_sync(partial(fn, *args, **kwargs))
             except Exception as exc:
-                return failure(exc)
-        return call
+                result = failure(exc)
+            return sanitize_remote(result, signer)
+        return http_call
 
     @server.tool()
     @safe
-    def get_catalog() -> dict:
-        """List every supported family/form with param types, ranges, defaults, mount, support surfaces and measured bbox (cm)."""
-        return service.get_catalog()
+    def get_catalog(family: str | None = None) -> dict:
+        """Compact catalog of family/form IDs, descriptions and default cm dimensions; use get_item_schema for full parameters. Optional family filter."""
+        return service.get_catalog(family)
 
     @server.tool()
     @safe

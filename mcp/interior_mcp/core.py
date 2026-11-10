@@ -70,8 +70,9 @@ def _read(path):
 @contextmanager
 def blender_lock():
     """Cross-process exclusive lock; does not kill foreign Blender sessions."""
-    DATA.mkdir(parents=True, exist_ok=True)
-    path = DATA / ".blender.lock"
+    # All Interior MCP instances (stdio and HTTP, each with separate DATA) share one Blender lock.
+    path = ROOT / "output" / ".interior_blender.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
     stream = open(path, "a+b")
     try:
         if os.name == "nt":
@@ -121,9 +122,17 @@ class Interior:
         raise Problem("UNKNOWN_FORM", "Unknown family/form: " + str(family) + "/" + str(form),
                       "Call get_catalog to list available forms", reference="family/form")
 
-    def get_catalog(self):
+    def get_catalog(self, family=None):
         index = self._catalog()
-        return {"ok": True, "count": index["count"], "families": index["families"], "items": index["items"]}
+        if family is not None and family not in index["families"]:
+            raise Problem("UNKNOWN_FAMILY", "Unknown catalog family", "Use get_catalog() to inspect families", reference="family")
+        rows = [item for item in index["items"] if family is None or item["family"] == family]
+        compact = [{"family": item["family"], "form": item["form"],
+                    "description": item.get("metadata", {}).get("description", "")[:140],
+                    "default_dimensions_cm": {name: desc["default"] for name, desc in item.get("dimension_parameters", {}).items()}}
+                   for item in rows]
+        return {"ok": True, "count": len(rows),
+                "families": index["families"] if family is None else [family], "items": compact}
 
     def get_item_schema(self, family, form):
         return {"ok": True, "item": self._entry(family, form)}

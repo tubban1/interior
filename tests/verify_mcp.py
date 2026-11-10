@@ -8,7 +8,7 @@ sys.path[:]=[x for x in sys.path if pathlib.Path(x or ".").resolve()!=ROOT]
 from mcp import ClientSession,StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-OUT=ROOT/"output"/"task20"
+OUT=pathlib.Path(os.environ.get("INTERIOR_VERIFY_MCP_OUT", str(ROOT/"output"/"task20"))).resolve()
 DATA=ROOT/"output"/"mcp"
 BATCH="batch_"+uuid.uuid4().hex[:12]
 
@@ -60,6 +60,10 @@ async def once(number):
                 return result
             cat=await call("get_catalog",{})
             assert cat.get("ok") and cat["count"]>=70,cat
+            assert len(json.dumps(cat,ensure_ascii=False)) < 20000, "get_catalog exceeds compact budget"
+            assert all("params" not in x and "default_dimensions_cm" in x for x in cat["items"])
+            one_family=await call("get_catalog",{"family":"sofa"},record=False)
+            assert one_family.get("ok") and one_family["count"]>=1 and all(x["family"]=="sofa" for x in one_family["items"])
             schema=await call("get_item_schema",{"family":"sofa","form":"L_corner"})
             assert schema.get("ok") and "params" in schema["item"],schema
             if number==1:
