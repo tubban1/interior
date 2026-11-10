@@ -14,11 +14,14 @@ interior/
 │  ├─ validate/             校验，返回结构化错误和修复建议
 │  ├─ render/               预览（Workbench / EEVEE）、高清（Cycles）
 │  └─ export/               单模型 glb、分对象场景 glb、尺寸清单
-├─ mcp/                     MCP 服务层（线 A 第 7 步再做）
+├─ mcp/                     MCP FastMCP stdio 服务层（15 tools；run_server.py）
 ├─ cases/                   测试输入：单模型参数、空间、场景 JSON
-├─ tests/                   自动测试（确定性、单件修改隔离、校验）
+├─ tests/                   自动测试（fixtures/item_metadata 是版本控制内的纯 JSON 实测元数据）
 ├─ tools/                   命令行工具、目录图生成等
 ├─ output/                  生成物（不进 git）
+│  ├─ cache/items/           可配置默认元数据缓存（非版本控制）
+│  ├─ mcp/                   MCP 持久场景、预览、导出与目录索引
+│  └─ task20/                task20 三轮 MCP、全量回归、日志和报告
 ├─ prompts/                 发给 agent 的任务提示词存档
 ├─ docs/                    架构、路线图、结论、本文件
 └─ reference/               视觉标杆、原型资料（只读参考）

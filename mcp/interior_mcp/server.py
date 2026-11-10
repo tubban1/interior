@@ -83,13 +83,13 @@ def build_server(FastMCP):
     @server.tool()
     @safe
     def preview(scene_id: str, views: list[str] | None = None, quality: str = "preview") -> dict:
-        """Render scene plan/interior from scene_cli.py as a separate Blender -b -t 1 process; preview only, no implicit side effects outside output/mcp. Block if CLI cannot isolate its cache."""
+        """Render scene via Blender -b -t 1 using an isolated MCP cache; quality=preview (Workbench) or eevee. Returns real image paths and elapsed time."""
         return service.preview(scene_id, views, quality)
 
     @server.tool()
     @safe
     def export(scene_id: str) -> dict:
-        """Export independently named GLB objects, dimensions.json and scene manifest via scene_cli.py. Block if CLI writes to another task's output."""
+        """Export independent GLB objects, dimensions.json and a scene manifest via scene_cli.py without rendering; write only to the MCP data root."""
         return service.export(scene_id)
 
     @server.tool()

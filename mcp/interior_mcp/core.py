@@ -173,7 +173,11 @@ class Interior:
             stream.write("COMMAND: " + subprocess.list2cmdline(cmd) + "\n")
             stream.flush()
             start = time.monotonic()
-            process = subprocess.Popen(cmd, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, shell=False)
+            process = subprocess.Popen(cmd, cwd=ROOT, stdin=subprocess.DEVNULL,
+                                       stdout=stream, stderr=subprocess.STDOUT, shell=False,
+                                       creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0))
+            stream.write(f"BLENDER_STARTED pid={process.pid} monotonic={start:.3f}\n")
+            stream.flush()
             try:
                 rc = process.wait(timeout=timeout_s)
             except subprocess.TimeoutExpired:
@@ -195,10 +199,15 @@ class Interior:
                         if entry["params"][key]["type"] in ("number", "integer")
                         and value != entry["default_params"][key]]
         if changed_size:
-            raise Problem("MEASUREMENT_REQUIRED",
-                          "Changed numeric parameters need a measured Blender bbox: " + ", ".join(changed_size),
-                          "Call preview_item first; dynamic bbox solver integration is a follow-up",
-                          reference="params", item_ids=[item["id"]])
+            from interior_engine.scene.source import cached_models
+            found, missing = cached_models({"items": [dict(item, params=full)]},
+                                           cache_dirs=[self.data / "cache" / "items", self.data / "items"])
+            if missing:
+                raise Problem("MEASUREMENT_REQUIRED",
+                              "Measured Blender bbox missing for " + item["id"] + ": " + ", ".join(changed_size),
+                              "Call preview_item first; missing=" + json.dumps(missing["missing"], sort_keys=True),
+                              reference="params", item_ids=[item["id"]])
+            return found[item["id"]]
         return {"bbox_cm": entry["bbox_cm"], "metadata": entry["metadata"],
                 "actual_params": full, "family": item["family"], "form": item["form"]}
 
@@ -420,18 +429,56 @@ class Interior:
         history = _read(self._scene_dir(scene_id) / "history" / f"v{prior['version'] - 1:04d}.json")
         return self._commit(history["scene"], prior=prior, changed="__undo_all__")
 
-    def _scene_cli_safe(self):
-        # Existing CLI unconditionally calls record_cache(...,ROOT/output/task16/items).
-        # Strict parallel rules prohibit writing to another task's output. Refuse
-        # rather than silently break the contract or import/patch scene_cli internals.
-        raise Problem("SCENE_CLI_OUTPUT_CONFLICT",
-                      "Current scene_cli.py writes output/task16/items outside task18 ownership",
-                      "Shared-file merge must add a --cache-dir or env override before scene preview/export")
+    def _scene_cli(self, scene_id, *, quality="preview", views=None, no_render=False):
+        if quality not in ("preview", "eevee"):
+            raise Problem("INVALID_QUALITY", "quality must be preview or eevee", reference="quality")
+        chosen = views or ["plan", "interior"]
+        if not isinstance(chosen, list) or not chosen or len(set(chosen)) != len(chosen) or not set(chosen) <= {"plan", "interior", "eye_level"}:
+            raise Problem("INVALID_VIEWS", "views must be a list of unique plan/interior/eye_level")
+        scene = copy.deepcopy(self._load_scene(scene_id))
+        if isinstance(scene["space"], str):
+            scene["space"] = _read(self._space_file(scene["space"]))
+        elif isinstance(scene["space"], dict) and "ref" in scene["space"]:
+            ref = str(scene["space"]["ref"]).replace("\\", "/")
+            if not ref.startswith("cases/spaces/") or ".." in pathlib.PurePosixPath(ref).parts:
+                raise Problem("INVALID_SPACE", "Space ref outside cases/spaces")
+            scene["space"] = _read(ROOT / ref)
+        # CLI supports only inline Space or a cases/spaces ref. Generate a
+        # stable, isolated request file without modifying the persisted source.
+        request = self.data / "requests" / ("scene_" + _id(scene_id) + ".json")
+        _json(request, scene)
+        dest = self.data / ("exports" if no_render else "renders")
+        cli = ["--input", str(request), "--dest", str(dest),
+               "--cache-dir", str(self.data / "cache" / "items"),
+               "--quality", quality, "--views", ",".join(chosen)]
+        if no_render:
+            cli.append("--no-render")
+        log_info = self._run_blender("tools/scene_cli.py", cli,
+                                     ("export_" if no_render else "preview_") + scene_id + "_" + quality,
+                                     timeout_s=180)
+        folder = dest / scene_id
+        required = [folder / "scene.glb", folder / "scene.json", folder / "dimensions.json"]
+        if not all(f.is_file() for f in required):
+            raise Problem("SCENE_OUTPUT_MISSING", "Scene CLI exited without required export files",
+                          reference=str(folder))
+        result = {"ok": True, "scene_id": scene_id, "quality": quality,
+                  "glb": str(required[0]), "scene_json": str(required[1]),
+                  "dimensions": str(required[2]), "directory": str(folder), **log_info}
+        if not no_render:
+            images = {name: str(folder / (name + ".png")) for name in chosen
+                      if (folder / (name + ".png")).is_file()}
+            if "plan" not in images and (folder / "plan.png").is_file():
+                images["plan"] = str(folder / "plan.png")
+            if "interior" not in images and (folder / "interior.png").is_file():
+                images["interior"] = str(folder / "interior.png")
+            if not images:
+                raise Problem("PREVIEW_MISSING", "No preview image produced", reference=str(folder))
+            result["images"] = images
+            result["preview_engine"] = "BLENDER_WORKBENCH" if quality == "preview" else "BLENDER_EEVEE"
+        return result
 
     def preview(self, scene_id, views=None, quality="preview"):
-        self._load_scene(scene_id)
-        self._scene_cli_safe()
+        return self._scene_cli(scene_id, views=views, quality=quality)
 
     def export(self, scene_id):
-        self._load_scene(scene_id)
-        self._scene_cli_safe()
+        return self._scene_cli(scene_id, no_render=True)

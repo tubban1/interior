@@ -1,0 +1,74 @@
+{
+  "actual_params": {
+    "base": "legs",
+    "base_height": 14,
+    "depth": 40,
+    "drawers": 1,
+    "finish": "oak",
+    "front_style": "flat",
+    "handle": "knob_brass",
+    "height": 55,
+    "lower": "open_niche",
+    "width": 48
+  },
+  "bbox_cm": {
+    "max": [
+      24.0,
+      20.0,
+      55.0
+    ],
+    "min": [
+      -24.0,
+      -22.6,
+      0.0
+    ],
+    "size": [
+      48.0,
+      42.6,
+      55.0
+    ]
+  },
+  "family": "cabinet",
+  "form": "nightstand",
+  "metadata": {
+    "clearance_cm": {
+      "front": 50,
+      "to_bed": 0
+    },
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          -0.4,
+          55
+        ],
+        "kind": "top",
+        "max_load_kg": 15,
+        "name": "top",
+        "size_cm": [
+          48,
+          40.8
+        ],
+        "surface_height_cm": 55
+      },
+      {
+        "center_cm": [
+          0,
+          -0.4,
+          15.8
+        ],
+        "clear_height_cm": 19.5,
+        "kind": "interior",
+        "max_load_kg": 8,
+        "name": "open_niche",
+        "size_cm": [
+          44.4,
+          39.2
+        ],
+        "surface_height_cm": 15.8
+      }
+    ]
+  }
+}

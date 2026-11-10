@@ -6,14 +6,15 @@ import os
 import pathlib
 import shutil
 import sys
+import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:] = [x for x in sys.path if pathlib.Path(x or ".").resolve() != ROOT]
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-STORE = ROOT / "output" / "mcp" / "persistence_smoke"
-OUT = ROOT / "output" / "task18" / "persistence_smoke_result.json"
+STORE = ROOT / "output" / "task20" / "persistence_runs" / ("run_" + uuid.uuid4().hex[:12])
+OUT = ROOT / "output" / "task20" / "persistence_smoke_result.json"
 
 def unwrap(result):
     value = result.structuredContent
@@ -29,9 +30,7 @@ def unwrap(result):
     raise AssertionError("MCP client did not receive JSON dictionary")
 
 async def main():
-    if STORE.exists():
-        shutil.rmtree(STORE)
-    STORE.mkdir(parents=True)
+    STORE.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(ROOT / "output" / "mcp" / "catalog_index.json", STORE / "catalog_index.json")
     cfg = StdioServerParameters(
         command=sys.executable, args=["-B", str(ROOT / "mcp" / "run_server.py")],

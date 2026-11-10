@@ -4,7 +4,7 @@ Uses only Python stdlib and bundled Blender, no third-party package/model/textur
 import json,pathlib,subprocess,hashlib,struct,traceback,time
 BASE=pathlib.Path(__file__).resolve().parents[1]
 BLENDER=pathlib.Path(r"C:\Users\i95i\AppData\Local\Programs\Blender\blender-5.2.3-windows-x64\blender.exe")
-OUT=BASE/"output"/"task01";OUT.mkdir(parents=True,exist_ok=True)
+OUT=BASE/"output"/"task20"/"legacy_task01";OUT.mkdir(parents=True,exist_ok=True)
 CASES=[("table","round"),("table","rect"),("table","drop_leaf"),("chair","dining_wood"),("chair","upholstered"),("sofa","two_seat"),("sofa","three_seat"),("sofa","L_corner")]
 
 def parse_glb(fp):
@@ -20,7 +20,7 @@ def parse_glb(fp):
     return meta
 
 def call_blender(args):
-    cmd=[str(BLENDER),"-b","--factory-startup","--python",str(BASE/"tools"/"item_cli.py"),"--"]+args
+    cmd=[str(BLENDER),"-b","-t","1","--factory-startup","--python",str(BASE/"tools"/"item_cli.py"),"--"]+args
     r=subprocess.run(cmd,cwd=str(BASE),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding="utf-8",errors="replace")
     if r.returncode!=0:raise RuntimeError("Blender exit "+str(r.returncode)+"\n"+r.stdout[-4000:])
     return r.stdout

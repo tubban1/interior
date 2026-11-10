@@ -17,8 +17,9 @@ def run():
     parser.add_argument("--input",required=True)
     parser.add_argument("--dest",default="output/task16/scenes")
     parser.add_argument("--cache-dir",default=None,
-                        help="Item metadata cache directory; defaults to <dest parent>/items")
+                        help="Item metadata cache directory; defaults to output/cache/items")
     parser.add_argument("--quality",choices=("preview","eevee"),default="preview")
+    parser.add_argument("--no-render",action="store_true",help="Export scene files without running any render")
     parser.add_argument("--preset",choices=("morning","daylight","evening","night"))
     parser.add_argument("--views",default="plan,interior",help="Comma-separated plan,interior,eye_level")
     args=parser.parse_args(argv)
@@ -32,7 +33,7 @@ def run():
     if not dest.is_absolute():dest=ROOT/dest
     # Default beside the containing scene-output directory; CLI output unchanged.
     # No hard-coded task16 cache fallback: custom --dest never writes into task16.
-    cache_dir=pathlib.Path(args.cache_dir) if args.cache_dir is not None else dest.parent/"items"
+    cache_dir=pathlib.Path(args.cache_dir) if args.cache_dir is not None else ROOT/"output"/"cache"/"items"
     if not cache_dir.is_absolute():cache_dir=ROOT/cache_dir
     folder=dest/name;folder.mkdir(parents=True,exist_ok=True)
     begin=time.monotonic()
@@ -60,7 +61,7 @@ def run():
     result={"id":name,"validation_ok":checks["ok"],"errors":checks["errors"],
             "warnings":checks["warnings"],"elapsed_s":round(time.monotonic()-begin,3),
             "destination":str(folder)}
-    if exported:
+    if exported and not args.no_render:
         if args.quality=="preview":
             result.update(render_scene(folder,scene,layout,solved))
         else:

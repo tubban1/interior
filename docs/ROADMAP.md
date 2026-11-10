@@ -10,9 +10,9 @@
 | A2 | 模型注册表 + 单模型生成、导出、预览 | 每个模型能单独出 glb 和预览；同参数重复生成完全一致 |
 | A3 | 空间生成 + 分区 | 原型的 4 种空间（L 型、凸窗、斜顶、窄长带柱子）全部复现 |
 | A4 | 场景组合 + 求解 + 校验 | 原型 round4 的 8 个组合在新代码里复现，布局合理 |
-| A5 | 单件操作 add / edit / remove | 连续改 3 次，每次只有被改的那件变化 |
-| A6 | 分对象 glb 导出 | 每件物品独立对象，名字等于场景 id |
-| A7 | MCP 服务层 | ChatGPT 和 Claude 只通过 MCP 工具完成同一个场景，结果一致；预览 < 10 秒 |
+| A5 | 单件操作 add / edit / remove — **task20 通过** | 真实 MCP 3 轮；每轮连续改 3 次，非目标物品位置和参数不变；`output/task20/verify_mcp_results.json` |
+| A6 | 分对象 glb 导出 — **task20 通过** | Blender 5.2.3 真实重导入；4/4 物件根名与 scene item id 一致；`output/task20/a6_reimport.json` |
+| A7 | MCP 服务层 — **stdio 3 轮通过，双客户端未验证** | 15 工具、3 轮完整流程；JSON 与 GLB SHA 相同；Workbench 3.4–4.2 秒，EEVEE 首帧约 49 秒不满足 10 秒；ChatGPT/Claude 两个正式客户端一致性尚未实测 |
 
 ## 线 B：视觉精修（按 `reference/benchmark/visual_standard.md`）
 

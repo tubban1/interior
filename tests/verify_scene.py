@@ -9,7 +9,7 @@ from interior_engine.validate.scene_checks import validate
 def check(file):
     scene,params,derived=load_scene(file)
     models,missing=cached_models(scene)
-    if missing:return {"id":scene["id"],"ok":False,"missing_metadata":missing}
+    if missing:return {"id":scene["id"],"ok":False,"codes":["MEASUREMENT_REQUIRED"],"errors":[missing],"warnings":[],"missing_metadata":missing}
     sol=resolve(scene,derived,models)
     val=validate(scene,derived,sol,models)
     return {"id":scene["id"],"ok":val["ok"],"codes":[e["code"] for e in val["errors"]],"errors":val["errors"],"warnings":val["warnings"],"count":val.get("count",0),"solved":sol,"models":models}
@@ -50,12 +50,12 @@ def main():
     out={"summary":summary,"valid":[{k:v for k,v in r.items() if k not in ("solved","models")} for r in results],
          "invalid":[{k:v for k,v in r.items() if k not in ("solved","models")} for r in bad],
          "invalid_assertions":negative}
-    dest=ROOT/"output"/"task16"/"verify_scene_results.json"
+    dest=ROOT/"output"/"task20"/"verify_scene_results.json"
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(out,sort_keys=True,indent=2,ensure_ascii=False)+"\n",encoding="utf8")
     print(json.dumps(summary,ensure_ascii=False,sort_keys=True))
     for r in results:
-        if not r["ok"]:print("VALID_FAIL",r["id"],r.get("missing_metadata",[]),r["codes"])
+        if not r["ok"]:print("VALID_FAIL",r["id"],r.get("missing_metadata",[]),r.get("codes",[]))
     for r in bad:
         print("INVALID",r["id"],r.get("codes",[]))
     if not (summary["valid_pass"]==len(valid) and summary["invalid_pass"]==len(invalid) and all(stability_result.values())):

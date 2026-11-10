@@ -1,0 +1,54 @@
+{
+  "actual_params": {
+    "base": "tripod",
+    "diameter": 90,
+    "frame": "match_top",
+    "height": 40,
+    "top": "oak"
+  },
+  "bbox_cm": {
+    "max": [
+      45.0,
+      45.0,
+      40.0
+    ],
+    "min": [
+      -45.0,
+      -45.0,
+      -0.013
+    ],
+    "size": [
+      90.0,
+      90.0,
+      40.013
+    ]
+  },
+  "family": "coffee_table",
+  "form": "round",
+  "metadata": {
+    "clearance_cm": {
+      "to_sofa_front": 40,
+      "walkway": 60
+    },
+    "mount": "floor",
+    "role": "occasional_table",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          40
+        ],
+        "kind": "top",
+        "max_load_kg": 25,
+        "name": "top",
+        "shape": "round",
+        "size_cm": [
+          90,
+          90
+        ],
+        "surface_height_cm": 40
+      }
+    ]
+  }
+}

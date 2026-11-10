@@ -3,7 +3,7 @@ import json, pathlib, sys, traceback
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from interior_engine.space.layout import derive, roof_height, schema_errors
-OUT=ROOT/"output/task15"
+OUT=ROOT/"output/task20"/"verify_space"
 OUT.mkdir(parents=True,exist_ok=True)
 cases=sorted((ROOT/"cases/spaces").glob("[0-9]*.json"))
 expected_codes={"opening_outside_wall":"OPENING_OUTSIDE_WALL",

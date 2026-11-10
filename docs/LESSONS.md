@@ -30,6 +30,14 @@
 - 并行 task12 材质、task13 空间、task14 几何的**文件归属 + 独立 output 目录 + 单 Blender 进程**边界有效；跨任务改动留给 task15 单独合并，避免相互覆盖。
 - Space 的几何派生和参数校验应运行在纯 Python 层，Blender 仅用于建模/预览；A4 求解器不得依赖 `bpy`。
 
+## Interior task20 MCP / 回归教训（2026-11-10）
+
+- **stdio 子进程不得继承控制管道**：MCP 服务器的 stdin 是 JSON-RPC 通道，把 Blender 子进程交给默认 `Popen` 继承可能出现等待/阻塞；需要显式 `stdin=subprocess.DEVNULL`、Windows 用 `CREATE_NO_WINDOW`，且 stdout/stderr 记录到专用文件。旧版 `preview_item` 连续 3 次 180 s 超时，改后真实 MCP 单件预览 2.861 s；不过缺少隔离式阻塞诊断，不能百分之百证明 stdin 是唯一原因。配合进程锁、防重复启动及进度日志确认实际成功。
+- **测试不得依赖 `output/task15`、`output/task16` 或某轮临时缓存**：纯 Python 校验缺失实测元数据会出现假失败甚至 KeyError。建立可配置默认 `output/cache/items` 和可提交的 `tests/fixtures/item_metadata`，优先顺序为调用者指定目录 → 默认缓存 → fixture，缺精确尺寸时结构化返回 `MEASUREMENT_REQUIRED`，而非生成猜测 bbox。此次 Blender 生成 21 组 JSON fixtures 后系统 Python 验证 8/8 合法、7/7 非法、3/3 稳定。
+- **可重复回归要隔离文件系统状态和 Blender 数据块状态**：MCP 3 轮每轮独立新目录、失败非零退出，规范化 JSON 和 GLB 的三轮 SHA 一致。连续在同一个 Blender 进程里只删除物体、但不清理材质/mesh datablock 时 5 组 GLB 哈希全部漂移；每次回归导出前 `read_factory_settings(use_empty=True)` 后 5/5 确定性通过。
+- **关系求解要投影到真正的世界方向**：旋转 90/180/270° 后不应继续用未旋转的局部 X/Y 半宽；修正后的 4 个朝向均实测 45.0 cm 前沿距离，8 个场景各 3 次确定性。依附物件坐标变化应一并列入差异清单，不要靠把用户请求距离改为 0 补偿计算错误。
+- **“技术通过”和“目标性能完成”需分别报告**：Workbench MCP 预览实测 3.4–4.2 s，单件预览 2.861 s；EEVEE 一次约 49 s，未达到 10 s，也没有完成独立冷启动/shader 耗时分解或后台异步服务。A5/A6 与 A7 本地 stdio 通过不等于双正式客户端或远程 HTTP 集成已验证。OWL 传输超时后先核验磁盘的 12/12 完整回归日志，绝不盲目重启。
+
 ## 市场判断（摘要）
 
 - 学术界 2026 年有多篇 LLM + 室内布局 DSL + 校验的论文（SpatialGrammar、InteriorAgent、RoomPlanner、HDSL），方向一致，但还停留在论文阶段。

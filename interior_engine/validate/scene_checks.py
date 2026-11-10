@@ -98,10 +98,23 @@ def validate(scene,space,solution,models):
     if scene.get("intent",{}).get("activity") in ("dinner","dining","lunch"):
         target=int(scene["intent"].get("people",2))
         chairs=sum(1 for it in placed if it["family"] in ("chair","armchair") and it["relation"] in ("around","relative_to"))
-        if chairs<target:
-            warnings.append(issue("DINING_CAPACITY_SHORTFALL",f"Only {chairs} explicit dining chairs for {target} requested people",reference="intent.people",level="warning",suggestion="Provide enough dining chairs or explicitly mark partial fulfillment"))
+        # A wall-backed banquette is a valid dining seat, not just decoration.
+        # Count usable run length at configurable 60 cm per person; the L return
+        # contributes only beyond the shared 62 cm corner (no double-count).
+        seat_pitch=float(scene["intent"].get("banquette_seat_pitch_cm",60))
+        seat_pitch=max(55.,min(65.,seat_pitch))
+        bench_seats=0
+        for it in placed:
+            if it["family"]!="banquette" or it["relation"] not in ("wall","walls","around","relative_to"):continue
+            requested=items[it["id"]].get("params",{})
+            length=float(requested.get("length",it["bbox_cm"]["size"][0]))
+            usable=length+(max(0.,float(requested.get("depth",it["bbox_cm"]["size"][1]))-62.) if it["form"]=="L_corner" else 0.)
+            bench_seats+=max(1,int((usable+0.0001)//seat_pitch))
+        seats=chairs+bench_seats
+        if seats<target:
+            warnings.append(issue("DINING_CAPACITY_SHORTFALL",f"Only {seats} dining seats ({chairs} chairs + {bench_seats} banquette) for {target} requested people",reference="intent.people",level="warning",suggestion="Provide enough dining seating or explicitly mark partial fulfillment"))
         if space["parameters"].get("room_function")=="bedroom":
-            warnings.append(issue("PARTIAL_UNSUITABLE","Bedroom preserves bed rather than becoming a four-person dining room",reference="room_function",level="warning",suggestion="Use a suitable dining room for four diners"))
+            warnings.append(issue("PARTIAL_UNSUITABLE","Bedroom retains sleeping function; formal dinner intent is only partially suitable",reference="room_function",level="warning",suggestion="Prefer a dining space for a formal meal"))
     # Conservative unobstructed main-path bound. Uses available cross sections,
     # not a regulatory egress/continuous path certification.
     minpath=float(scene.get("intent",{}).get("min_path_cm",80))

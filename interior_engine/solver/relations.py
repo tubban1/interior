@@ -140,8 +140,12 @@ def resolve(scene,space,models):
                 # Front is local -Y. Convert to space via host rotation.
                 vec={"front":(0,-1),"back":(0,1),"left":(-1,0),"right":(1,0)}[side]
                 a=math.radians(host["rotation_deg"]);vx=vec[0]*math.cos(a)-vec[1]*math.sin(a);vy=vec[0]*math.sin(a)+vec[1]*math.cos(a)
-                if side in ("left","right"):dist=(hs[0]+half[0])/2+gap
-                else:dist=(hs[1]+half[1])/2+gap
+                # Relative front/back/left/right are local axes, but the world
+                # AABB is rotated. Project both world extents onto the actual
+                # movement vector (previously picked Y for front even at 270°).
+                host_radius=(abs(vx)*hs[0]+abs(vy)*hs[1])/2
+                guest_radius=(abs(vx)*half[0]+abs(vy)*half[1])/2
+                dist=host_radius+guest_radius+gap
                 x+=vx*dist;y+=vy*dist
                 reason=f"{side} of {dep}, {gap}cm gap"
             elif relation=="around":

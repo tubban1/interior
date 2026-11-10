@@ -1,0 +1,54 @@
+{
+  "actual_params": {
+    "base": "tapered_legs",
+    "depth": 60,
+    "finish": "oak",
+    "height": 75,
+    "width": 120
+  },
+  "bbox_cm": {
+    "max": [
+      60.0,
+      30.0,
+      75.0
+    ],
+    "min": [
+      -60.0,
+      -30.0,
+      0.0
+    ],
+    "size": [
+      120.0,
+      60.0,
+      75.0
+    ]
+  },
+  "family": "desk",
+  "form": "simple",
+  "metadata": {
+    "clearance_cm": {
+      "chair_pullback": 75,
+      "front": 90,
+      "side": 10
+    },
+    "mount": "floor",
+    "role": "work_surface",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          75
+        ],
+        "kind": "top",
+        "max_load_kg": 40,
+        "name": "top",
+        "size_cm": [
+          120,
+          60
+        ],
+        "surface_height_cm": 75
+      }
+    ]
+  }
+}
