@@ -1,3 +1,26 @@
+# 双机架构总览（当前 + 过渡状态）
+
+`main` 当前仍以 task21 代码为基线，下面标注的 **边界已建立** 不等于所有模块已经完成搬迁。部署与资产重构等到 task22 完成验收后单独进行。
+
+| 路径 | 主要责任 | 当前事实 |
+| --- | --- | --- |
+| `web/` | Mac | 已建立目录和迁移约定；浏览器 Studio 仍位于 Windows 未提交的 `cloud/public/` |
+| `cloud/` | Mac（task22 交接期 Windows） | 已建立目录；Windows task22 另有未提交 Vercel backend、manifest、Studio 静态文件 |
+| `mcp/` | Mac | 已存在，历史 stdio/HTTP 服务与按需目录模块 |
+| `interior_engine/` | Mac + Windows | 已存在 Space、Scene、Solver、Catalog、Material、Render 等 |
+| `interior_engine/catalog/items/` | Windows | 已有实际各品类参数化物件代码 |
+| `tools/component_factory/` | Windows | 已建立专用目录、审核资产清单验证程序；历史 Blender CLI 暂留 `tools/` |
+| `assets/manifests/` | Windows 生产、Mac 准入 | 已建立分片 manifest 索引及 Hash/QA 验证；无实际批准资产，不能替换 task22 的候选 manifest |
+| `schema/` | Mac | 已有 v1 Item / Space / Scene JSON Schemas |
+| `docs/`, `tests/`, `cases/`, `reference/` | 双方 | 已存在，继续保留历史基线、协作规范与测试 |
+| `output/` | 本地 | 被 Git 忽略，不用于同步源代码 |
+
+跨平台规则见 `docs/SYNC_POLICY.md`；按需 Schema 和组件类别见 `docs/SCHEMA_DISCOVERY.md`。CI 验证在 `.github/workflows/verify.yml`，但不替代 Windows Blender 与实际云端安全验收。
+
+---
+
+## 历史 task21 目录说明（迁移参考）
+
 # 目录结构和约定
 
 ```text
