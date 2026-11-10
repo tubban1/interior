@@ -16,12 +16,24 @@ def run():
     parser=argparse.ArgumentParser()
     parser.add_argument("--input",required=True)
     parser.add_argument("--dest",default="output/task16/scenes")
+    parser.add_argument("--cache-dir",default=None,
+                        help="Item metadata cache directory; defaults to <dest parent>/items")
+    parser.add_argument("--quality",choices=("preview","eevee"),default="preview")
+    parser.add_argument("--preset",choices=("morning","daylight","evening","night"))
+    parser.add_argument("--views",default="plan,interior",help="Comma-separated plan,interior,eye_level")
     args=parser.parse_args(argv)
+    views=tuple(x.strip() for x in args.views.split(",") if x.strip())
+    if not views or len(set(views))!=len(views) or any(v not in ("plan","interior","eye_level") for v in views):
+        parser.error("--views must be unique plan,interior,eye_level values")
     scene,space_params,layout=load_scene(args.input)
     name=scene["id"]
     if not name or not all(c.isalnum() or c in "_-" for c in name):raise ValueError("Unsafe scene id")
     dest=pathlib.Path(args.dest)
     if not dest.is_absolute():dest=ROOT/dest
+    # Default beside the containing scene-output directory; CLI output unchanged.
+    # No hard-coded task16 cache fallback: custom --dest never writes into task16.
+    cache_dir=pathlib.Path(args.cache_dir) if args.cache_dir is not None else dest.parent/"items"
+    if not cache_dir.is_absolute():cache_dir=ROOT/cache_dir
     folder=dest/name;folder.mkdir(parents=True,exist_ok=True)
     begin=time.monotonic()
     if not layout["validation"]["ok"]:
@@ -35,8 +47,8 @@ def run():
         roots[iid]=root
         models[iid]={"bbox_cm":metadata["bbox_cm"],"metadata":metadata["metadata"],
                      "actual_params":metadata["actual_params"],"family":item["family"],"form":item["form"]}
-        # Cache by normalized parameters to support subsequent bpy-free consistency checks.
-        record_cache(metadata,ROOT/"output"/"task16"/"items")
+        # Cache by normalized parameters, independently of output quality and model export.
+        record_cache(metadata,cache_dir)
     solved=resolve(scene,layout,models)
     checks=validate(scene,layout,solved,models)
     for item in solved["items"]:
@@ -49,7 +61,11 @@ def run():
             "warnings":checks["warnings"],"elapsed_s":round(time.monotonic()-begin,3),
             "destination":str(folder)}
     if exported:
-        result.update(render_scene(folder,scene,layout,solved))
+        if args.quality=="preview":
+            result.update(render_scene(folder,scene,layout,solved))
+        else:
+            result.update(render_scene(folder,scene,layout,solved,quality="eevee",
+                                       preset=args.preset,views=views))
         result["elapsed_s"]=round(time.monotonic()-begin,3)
     print("INTERIOR_SCENE_RESULT",json.dumps(result,sort_keys=True,ensure_ascii=False),flush=True)
     if not exported:raise SystemExit(2)

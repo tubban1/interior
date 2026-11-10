@@ -27,11 +27,12 @@ def lighting_context(space,sol):
     orient={"north":0,"east":90,"south":180,"west":270}
     return {"bounds_cm":[[min(a[0] for a in points),min(a[1] for a in points),0],
                [max(a[0] for a in points),max(a[1] for a in points),roof]],
-            "windows":windows,"ceiling_height_cm":roof,
+            "windows":windows,"outline_cm":points,"ceiling_height_cm":roof,
             "orientation_deg":orient.get(p.get("context",{}).get("orientation","north"),0),
+            "room_function":p.get("room_function"),
             "lamps":lamps}
 
-def render_scene(folder,scene,space,sol):
+def _render_workbench_scene(folder,scene,space,sol):
     params=space["parameters"];roof=float(params["ceiling"]["height_cm"])/100
     center,scale=bounds_and_scale(space)
     existing=list(bpy.data.objects)
@@ -92,3 +93,88 @@ def render_scene(folder,scene,space,sol):
     for o in bpy.data.objects:o.hide_render=False
     return {"lighting_applied":applied,"preview_engine":"BLENDER_WORKBENCH",
             "note":"Workbench visual preview does not certify physical B2 lighting quality"}
+
+def render_scene(folder,scene,space,sol,quality="preview",preset=None,views=None):
+    """Render the original Workbench contract, optionally replacing interior with B2 EEVEE.
+
+    scene.glb, scene.json and dimensions.json have already been exported, so
+    photographic helpers can never change the semantic scene artifacts.
+    """
+    if quality=="preview":
+        return _render_workbench_scene(folder,scene,space,sol)
+    if quality!="eevee":
+        raise ValueError("quality must be preview or eevee")
+    import time
+    # Reuse unchanged plan/annotation logic and restore all hide_render states.
+    _render_workbench_scene(folder,scene,space,sol)
+    from interior_engine.render.lighting import apply_preset,apply_camera
+    ctx=lighting_context(space,sol)
+    ctx["photo_windows"]=True
+    ctx["cutaway_preview"]=True
+    ctx["outline_cm"]=space["outline_cm"]
+    important=next((it for it in sol["items"] if it["family"]=="bed"),None)
+    if important is None:
+        important=next((it for it in sol["items"] if it["family"]=="table"),None)
+    if important is None:
+        important=next((it for it in sol["items"] if it["family"]=="sofa"),None)
+    if important:
+        ctx["focal_cm"]=important["position_cm"]
+    chosen=preset or scene["intent"].get("lighting","daylight")
+    settings=apply_preset(chosen,ctx)
+    sc=bpy.context.scene
+    sc.render.resolution_x=640
+    sc.render.resolution_y=360
+    sc.render.resolution_percentage=100
+    eevee=getattr(sc,"eevee",None)
+    if eevee and hasattr(eevee,"taa_render_samples"):
+        eevee.taa_render_samples=48
+    viewlist=views or ("plan","interior")
+    rendered={}
+    for view in viewlist:
+        if view=="plan":
+            continue  # Workbench plan already created and remains stable.
+        camview="corner_wide" if view=="interior" else "eye_level"
+        name=apply_camera(camview,ctx)
+        cam=bpy.data.objects.get(name)
+        if cam is None:raise RuntimeError("Missing photo camera "+name)
+        bpy.context.scene.camera=cam
+        if view=="interior" and any(it["family"]=="banquette" for it in sol["items"]):
+            # Photograph the upholstered FRONT instead of its plain back.
+            lo,hi=ctx["bounds_cm"]
+            cam.location=((lo[0]-(hi[0]-lo[0])*.38)*.01,
+                          (hi[1]+(hi[1]-lo[1])*.53)*.01,1.7)
+            f=ctx.get("focal_cm",[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,100])
+            cam.rotation_euler=(Vector((f[0]*.01,f[1]*.01,1.1))-cam.location).to_track_quat("-Z","Y").to_euler()
+            cam.data.lens=30
+        # Hide plan labels and only the walls between the camera and room.
+        for obj in bpy.data.objects:
+            if obj.name.startswith(("scene_zone_","scene_wall_","scene_item_",
+                                    "preview_zone_","preview_boundary_")):
+                obj.hide_render=True
+            if obj.name=="ceiling_main" or obj.name.startswith("ceiling_beam_"):
+                obj.hide_render=True
+            if obj.name.startswith("wall_"):
+                obj.hide_render=False
+        for wall in space["walls"]:
+            a,b=wall["start_cm"],wall["end_cm"]
+            tx=(b[0]-a[0])/wall["length_cm"]
+            ty=(b[1]-a[1])/wall["length_cm"]
+            # Wall normal returned by wall_basis is inward; reverse for outward.
+            n=(ty,-tx)
+            mid=((a[0]+b[0])/200,(a[1]+b[1])/200)
+            outward=(cam.location.x-mid[0])*n[0]+(cam.location.y-mid[1])*n[1]
+            ob=bpy.data.objects.get(wall["id"])
+            if ob and outward>0.12:ob.hide_render=True
+        outname="interior.png" if view=="interior" else "eye_level.png"
+        sc.render.filepath=str(folder/outname)
+        started=time.perf_counter()
+        bpy.ops.render.render(write_still=True)
+        rendered[view]={"seconds":round(time.perf_counter()-started,3),
+                        "camera":name,
+                        "file":outname}
+    for obj in bpy.data.objects:
+        obj.hide_render=False
+    return {"lighting_applied":settings,"preview_engine":"BLENDER_EEVEE",
+            "quality":"eevee","preset":chosen,"renders":rendered,
+            "note":"EEVEE photo preview; original scene export unchanged"}
+

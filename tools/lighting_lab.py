@@ -10,7 +10,8 @@ import bpy
 from interior_engine.render.lighting import apply_preset, apply_camera
 from interior_engine.materials import pbr
 
-OUT=ROOT/"output"/"task17"
+OUT=ROOT/"output"/"task19"
+ASSETS=ROOT/"output"/"task17"
 CASES=ROOT/"cases"/"spaces"
 PRESETS=("morning","daylight","evening","night")
 VIEWS=("corner_wide","eye_level","plan")
@@ -54,7 +55,7 @@ def rehydrate_glb_materials():
     log("rehydrated %d glTF material slots (not baked into GLB)"%n)
 
 def place(family,form,xyz,label):
-    folders=sorted((OUT/"items").glob(family+"_"+form+"_*/item.glb"))
+    folders=sorted((ASSETS/"items").glob(family+"_"+form+"_*/item.glb"))
     if not folders:
         log("MISSING_GLTF %s/%s"%(family,form))
         return False
@@ -88,6 +89,7 @@ def context_from_space(data,params):
     compass={"north":0,"east":90,"south":180,"west":270}
     orient=params.get("context",{}).get("orientation","north")
     return {"bounds_cm":[mn,mx],"outline_cm":pts,"cutaway_preview":True,"windows":windows,
+            "room_function":params.get("room_function"),
             "orientation_deg":compass.get(str(orient),0),
             "ceiling_height_cm":mx[2],"lamps":[]}
 
@@ -170,15 +172,19 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--space",required=True)
     parser.add_argument("--no-raytrace",action="store_true")
+    parser.add_argument("--presets",default="morning,daylight,evening,night")
+    parser.add_argument("--views",default="corner_wide,eye_level,plan")
+    parser.add_argument("--force",action="store_true")
     opts=parser.parse_args(arg)
     key=opts.space
-    space_path=OUT/"spaces"/key
+    space_path=ASSETS/"spaces"/key
     data=json.loads((space_path/"space.json").read_text(encoding="utf8"))
     params=json.loads((CASES/(key+".json")).read_text(encoding="utf8"))
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
     imports(space_path/"space.glb")
     ctx=context_from_space(data,params)
+    ctx["photo_windows"]=True
     furniture(key,ctx)
     # Preserve the cutaway sloping roof outline as a real, visible architectural cue.
     if key=="03_sloped_attic":
@@ -194,17 +200,17 @@ def main():
     sc.render.image_settings.file_format="PNG"
     sc.render.film_transparent=False
     results=[]
-    for preset in PRESETS:
+    for preset in [p for p in opts.presets.split(",") if p in PRESETS]:
         info=apply_preset(preset,ctx)
         if opts.no_raytrace and hasattr(sc.eevee,"use_raytracing"):
             sc.eevee.use_raytracing=False
             info["settings"]["raytracing"]=False
-        for view in VIEWS:
+        for view in [v for v in opts.views.split(",") if v in VIEWS]:
             folder=OUT/"renders"/key
             folder.mkdir(parents=True,exist_ok=True)
             dest=folder/(preset+"_"+view+".png")
             # Existence AND image size are the restart/timeout recovery invariant.
-            if dest.exists() and dest.stat().st_size>2000:
+            if not opts.force and dest.exists() and dest.stat().st_size>2000:
                 log("SKIP_EXISTING "+str(dest.relative_to(OUT)))
                 continue
             apply_camera(view,ctx)

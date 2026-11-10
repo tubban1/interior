@@ -12,6 +12,20 @@
   },
   "items": [
     {
+      "id": "wall_banquette",
+      "family": "banquette",
+      "form": "straight",
+      "params": {
+        "length": 180,
+        "depth": 62
+      },
+      "place": {
+        "wall": "wall_A",
+        "along": 200,
+        "gap_cm": 6
+      }
+    },
+    {
       "id": "dining_table",
       "family": "table",
       "form": "drop_leaf",
@@ -34,18 +48,6 @@
       }
     },
     {
-      "id": "chair_2",
-      "family": "chair",
-      "form": "dining_wood",
-      "params": {},
-      "place": {
-        "around": "dining_table",
-        "count": 4,
-        "index": 1,
-        "distance_cm": 10
-      }
-    },
-    {
       "id": "chair_3",
       "family": "chair",
       "form": "dining_wood",
@@ -55,18 +57,6 @@
         "count": 4,
         "index": 2,
         "distance_cm": 2
-      }
-    },
-    {
-      "id": "chair_4",
-      "family": "chair",
-      "form": "dining_wood",
-      "params": {},
-      "place": {
-        "around": "dining_table",
-        "count": 4,
-        "index": 3,
-        "distance_cm": 10
       }
     },
     {

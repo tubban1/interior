@@ -2,7 +2,7 @@
 import bpy, json, sys, pathlib, hashlib
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from interior_engine.render.lighting import apply_preset,apply_camera
-OUT=ROOT/"output"/"task17";OUT.mkdir(exist_ok=True,parents=True)
+OUT=ROOT/"output"/"task19";OUT.mkdir(exist_ok=True,parents=True)
 run=int(sys.argv[sys.argv.index("--")+2]) if "--" in sys.argv else 1
 ctx={"bounds_cm":[[-220,-175,0],[220,175,275]],
      "windows":[{"center_cm":[0,175,155],"normal":[0,1,0],"width_cm":150,"height_cm":110}],

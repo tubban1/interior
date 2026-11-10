@@ -15,10 +15,13 @@
       "id": "dining_table",
       "family": "table",
       "form": "round",
-      "params": {},
+      "params": {
+        "diameter": 88
+      },
       "place": {
-        "zone": "zone_01",
-        "at": "center"
+        "wall": "wall_A",
+        "along": 120,
+        "gap_cm": 65
       }
     },
     {
@@ -30,7 +33,7 @@
         "around": "dining_table",
         "count": 4,
         "index": 0,
-        "distance_cm": 10
+        "distance_cm": 8
       }
     },
     {
@@ -39,9 +42,10 @@
       "form": "dining_wood",
       "params": {},
       "place": {
-        "relative_to": "chair_4",
-        "side": "left",
-        "distance_cm": 12
+        "around": "dining_table",
+        "count": 4,
+        "index": 1,
+        "distance_cm": 8
       }
     },
     {
@@ -53,7 +57,7 @@
         "around": "dining_table",
         "count": 4,
         "index": 3,
-        "distance_cm": 10
+        "distance_cm": 8
       }
     },
     {
@@ -74,6 +78,18 @@
       "place": {
         "on": "dining_table",
         "at": "center"
+      }
+    },
+    {
+      "id": "chair_3",
+      "family": "chair",
+      "form": "dining_wood",
+      "params": {},
+      "place": {
+        "around": "dining_table",
+        "count": 4,
+        "index": 2,
+        "distance_cm": 8
       }
     }
   ]

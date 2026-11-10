@@ -12,25 +12,17 @@
   },
   "items": [
     {
-      "id": "chair_left",
-      "family": "armchair",
-      "form": "wood_frame",
-      "params": {},
+      "id": "wall_banquette",
+      "family": "banquette",
+      "form": "straight",
+      "params": {
+        "length": 180,
+        "depth": 62
+      },
       "place": {
-        "wall": "wall_C",
-        "along": 380,
-        "gap_cm": 8
-      }
-    },
-    {
-      "id": "chair_right",
-      "family": "armchair",
-      "form": "wood_frame",
-      "params": {},
-      "place": {
-        "wall": "wall_C",
-        "along": 150,
-        "gap_cm": 8
+        "wall": "wall_A",
+        "along": 200,
+        "gap_cm": 6
       }
     },
     {
