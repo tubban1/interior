@@ -129,6 +129,50 @@ class MCPWireTests(unittest.TestCase):
             self.assertEqual(client.get("/studio/item/test").status_code,404)
             self.assertIn("read-only",client.get("/view/"+design_id).text.lower())
 
+    def test_native_mcp_apps_inline_scene_resource(self):
+        uri="ui://interior/scene-card-v1.html"
+        with self.mcp_client() as client:
+            listed=client.post("/mcp",headers=HEADERS,json={
+                "jsonrpc":"2.0","id":20,"method":"tools/list"})
+            self.assertEqual(listed.status_code,200,listed.text)
+            tools=listed.json()["result"]["tools"]
+            self.assertEqual(len(tools),9)
+            bound=[t for t in tools if t.get("_meta",{}).get("ui")]
+            self.assertEqual([t["name"] for t in bound],["get_scene"])
+            self.assertEqual(bound[0]["_meta"]["ui"]["resourceUri"],uri)
+
+            resources=client.post("/mcp",headers=HEADERS,json={
+                "jsonrpc":"2.0","id":21,"method":"resources/list"})
+            self.assertEqual(resources.status_code,200,resources.text)
+            descriptors=[r for r in resources.json()["result"]["resources"]
+                         if r["uri"]==uri]
+            self.assertEqual(len(descriptors),1)
+            self.assertEqual(descriptors[0]["mimeType"],"text/html;profile=mcp-app")
+            policy=descriptors[0]["_meta"]["ui"]["csp"]
+            self.assertEqual(policy["connectDomains"],[])
+            self.assertEqual(policy["resourceDomains"],[])
+            self.assertEqual(policy["frameDomains"],[])
+
+            fetched=client.post("/mcp",headers=HEADERS,json={
+                "jsonrpc":"2.0","id":22,"method":"resources/read",
+                "params":{"uri":uri}})
+            self.assertEqual(fetched.status_code,200,fetched.text)
+            content=fetched.json()["result"]["contents"][0]
+            self.assertEqual(content["mimeType"],"text/html;profile=mcp-app")
+            self.assertEqual(content["uri"],uri)
+            html=content["text"]
+            self.assertIn("ui/initialize",html)
+            self.assertIn("appInfo",html)
+            self.assertIn("appCapabilities",html)
+            self.assertIn("ui/notifications/tool-result",html)
+            self.assertIn("structuredContent",html)
+            self.assertIn("ui/open-link",html)
+            self.assertIn("立体示意",html)
+            self.assertNotIn("creator_secret",html)
+            self.assertNotIn("fetch(",html)
+            self.assertNotIn("<iframe",html.lower())
+            self.assertGreater(len(html),3000)
+
     def test_protocol_initialization_and_discovery(self):
         with self.mcp_client() as client:
             p={"jsonrpc":"2.0","id":1,"method":"initialize",

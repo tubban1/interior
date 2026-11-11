@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Interior · 设计结果</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);--bg:#faf9f6;--ink:#202b28;--muted:#63716a;--border:#dde2db;--accent:#42695a;--accentbg:#e8f0ea;--wood:#e8cc9e;--wall:#f8f4eb}
+.card{width:100%;max-width:640px;margin:auto;padding:15px;display:grid;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:11px;font-weight:750;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}
+.title{margin:3px 0 0;font-weight:680;font-size:18px;line-height:1.3}
+.status{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accentbg);border-radius:50px;padding:6px 10px;font-size:11px;white-space:nowrap;font-weight:620}
+.status:before{content:"";height:7px;width:7px;background:#528a68;border-radius:50%}
+.preview{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:13px;background:linear-gradient(135deg,#f1f0eb,#e9e7e2)}
+canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y}
+.controls{display:flex;position:absolute;top:9px;right:9px;gap:3px;background:#ffffffdd;padding:3px;border:1px solid #e3e2dc;border-radius:9px}
+.controls button{border:0;border-radius:6px;background:none;color:#5d6763;padding:6px 10px;font:600 11px system-ui;cursor:pointer}
+.controls button[aria-pressed=true]{background:#dde9df;color:#275841}
+.preview-note{position:absolute;left:10px;bottom:10px;background:#fffdfaeb;color:#61716a;padding:4px 7px;border-radius:6px;font-size:10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meta span{border:1px solid var(--border);border-radius:99px;color:var(--muted);padding:5px 9px;font-size:11px}
+.items{display:flex;flex-wrap:wrap;gap:6px;min-height:25px}
+.items button{font:600 11px system-ui;color:var(--ink);border:1px solid var(--border);background:transparent;padding:5px 9px;border-radius:8px;cursor:pointer}
+.items button[aria-pressed=true]{border-color:var(--accent);background:var(--accentbg)}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted)}
+.action{font:650 12px system-ui;color:white;background:var(--accent);border:0;border-radius:9px;padding:10px 14px;cursor:pointer}
+.action:disabled{opacity:.55;cursor:default}
+.error{color:#99524c;font-size:12px}
+@media(prefers-color-scheme:dark){
+ body{--bg:#202824;--ink:#e8efea;--muted:#b1bfb5;--border:#53635a;--accent:#bbddc6;--accentbg:#2a4835}
+ .preview{background:linear-gradient(135deg,#323c34,#2a3430)}
+ .controls{background:#2e3c34dd;border-color:#485d50}
+ .controls button{color:#d1dcd4}
+ .controls button[aria-pressed=true]{background:#405f49;color:#e0f6e3}
+ .preview-note{background:#2e3c34de;color:#d1dcd4}
+ .action{background:#527961;color:#fff}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card" aria-label="Interior 设计结果">
+ <header>
+  <div><div class="brand">INTERIOR · AGENT DESIGN</div><h1 class="title" id="heading">正在读取设计…</h1></div>
+  <span class="status" id="state">读取中</span>
+ </header>
+ <section class="preview" aria-label="房间预览">
+  <canvas id="plan" width="900" height="440" aria-label="设计示意，可选择家具"></canvas>
+  <div class="controls" role="group" aria-label="预览模式">
+   <button type="button" id="floor" aria-pressed="true">平面</button>
+   <button type="button" id="iso" aria-pressed="false">立体示意</button>
+  </div>
+  <span class="preview-note" id="note">示意布局 · 真实 GLB 请打开 3D Viewer</span>
+ </section>
+ <div class="meta" id="meta" aria-live="polite"></div>
+ <div class="items" id="items" aria-label="家具"></div>
+ <div class="footer"><span class="hint" id="hint">继续在 Agent 对话中修改设计</span><button id="open" class="action" type="button" disabled>打开 3D Viewer</button></div>
+</main>
+<script>
+"use strict";
+(() => {
+  // Self-contained MCP Apps View. No network requests, no third-party scripts,
+  // no direct API or GLB access. Authoritative state comes from tool results.
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("plan"), context = canvas.getContext("2d");
+  let scene = null, mode = "floor", selected = null, painted = [];
+  const pending = new Map();
+  let nextID = 1;
+  function request(method, params) {
+    const id = nextID++;
+    window.parent.postMessage({jsonrpc:"2.0",id,method,params:params||{}}, "*");
+    return new Promise((resolve,reject) => pending.set(id,{resolve,reject}));
+  }
+  function tell(method, params) {
+    window.parent.postMessage({jsonrpc:"2.0",method,params:params||{}}, "*");
+  }
+  function val(v, otherwise=0) { return Number.isFinite(Number(v)) ? Number(v) : otherwise; }
+  function label(v) { return String(v == null ? "" : v).replace(/[_-]/g," ").slice(0,55); }
+  function parseResult(raw) {
+    if(raw && raw.structuredContent) return raw.structuredContent;
+    if(raw && Array.isArray(raw.content)) {
+      const text=raw.content.find(x => x.type === "text")?.text;
+      if(typeof text === "string") {try{return JSON.parse(text);}catch {}}
+    }
+    return raw;
+  }
+  function paint() {
+    if(!context) return;
+    const dpr = Math.min(2,window.devicePixelRatio || 1), W=450,H=220;
+    const tw=Math.round(W*dpr),th=Math.round(H*dpr);
+    if(canvas.width!==tw||canvas.height!==th){canvas.width=tw;canvas.height=th;}
+    context.setTransform(dpr,0,0,dpr,0,0);
+    context.clearRect(0,0,W,H);
+    painted=[];
+    if(!scene || scene.ok!==true || !scene.room){
+      context.fillStyle="#8d9790"; context.font="13px system-ui";
+      context.textAlign="center"; context.fillText(scene?.error?.message || "等待 Agent 返回设计结果",W/2,H/2); return;
+    }
+    let shape=Array.isArray(scene.room.outline_cm) ? scene.room.outline_cm : [];
+    shape=shape.map(p => Array.isArray(p)?[val(p[0]),val(p[1])]:[val(p.x),val(p.y)]).filter(p=>p.every(Number.isFinite));
+    if(shape.length<3){context.fillStyle="#8d9790";context.textAlign="center";context.fillText("房间轮廓待补充",W/2,H/2);return;}
+    const xs=shape.map(p=>p[0]),ys=shape.map(p=>p[1]);
+    const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+    const spanx=Math.max(1,maxx-minx),spany=Math.max(1,maxy-miny);
+    // Floor: exact top-down coordinate projection; Iso: schematic axonometry.
+    const scale=mode==="iso"?Math.min(275/spanx,155/spany):Math.min(370/spanx,160/spany);
+    const tx=(W-scale*spanx)/2,ty=(H-scale*spany)/2+8;
+    const xy=(x,y)=>{
+      const a=(x-minx)*scale,b=(y-miny)*scale;
+      return mode==="iso"?[W/2+(a-b)*.64,(a+b)*.31+34]:[tx+a,ty+b];
+    };
+    function polygon(points, fill,stroke,width=1){
+      if(points.length<3)return;
+      context.beginPath();points.forEach((p,i)=>i?context.lineTo(...p):context.moveTo(...p));context.closePath();
+      context.fillStyle=fill;context.fill();
+      if(stroke){context.strokeStyle=stroke;context.lineWidth=width;context.stroke();}
+    }
+    const floor=shape.map(p=>xy(...p));
+    polygon(floor,mode==="iso"?"#eee8db":"#f9f5eb","#718378",2.5);
+    if(mode==="iso"){
+      const wallH=32;
+      for(let i=0;i<floor.length;i++){
+        const a=floor[i],b=floor[(i+1)%floor.length];
+        polygon([a,b,[b[0],b[1]-wallH],[a[0],a[1]-wallH]],"#e0e5dc","#9bad9d",1);
+      }
+    }
+    const objects=Array.isArray(scene.objects)?scene.objects.slice(0,55):[];
+    for(const object of objects){
+      const pos=object.position_cm||[];
+      const center=Array.isArray(pos)?[val(pos[0]),val(pos[1])]:[val(pos.x),val(pos.y)];
+      const ext=object.extent_xy_cm||[];
+      const size=Array.isArray(ext)?[Math.abs(val(ext[0],65)),Math.abs(val(ext[1],55))]:[Math.abs(val(ext.x,65)),Math.abs(val(ext.y,55))];
+      const hw=Math.max(9,size[0])*0.5, hh=Math.max(9,size[1])*0.5;
+      const angle=val(object.rotation_deg)*Math.PI/180, c=Math.cos(angle),s=Math.sin(angle);
+      const corners=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([dx,dy])=>xy(center[0]+dx*c-dy*s,center[1]+dx*s+dy*c));
+      const isSelected=selected===object.id;
+      polygon(corners,isSelected?"#8daa94":(object.family==="sofa"?"#a4b6a6":object.family==="bed"?"#e5d6c1":"#dabd91"),isSelected?"#365b47":"#98846d",isSelected?2:1);
+      if(mode==="iso")polygon(corners.map(([a,b])=>[a,b-8]),isSelected?"#b8d3bc":"#f0d7b2","#98846d",1);
+      const cxy=xy(...center);
+      context.font="600 10px system-ui";context.textAlign="center";context.fillStyle="#35443c";
+      context.fillText(label(object.family).slice(0,14),cxy[0],cxy[1]-2);
+      painted.push({id:object.id,x:cxy[0],y:cxy[1]});
+    }
+  }
+  function draw(s) {
+    scene = parseResult(s);
+    if (!scene || typeof scene!=="object") {paint(); return;}
+    if(scene.ok === false) {
+      $("state").textContent="未完成";$("heading").textContent="设计需要处理";
+      $("hint").textContent=String(scene.error?.message||"请返回 Agent 查看具体问题").slice(0,150);
+      $("open").disabled=true;paint();return;
+    }
+    $("state").textContent=scene.status==="ready"?"已生成":"待补充";
+    $("heading").textContent=scene.room?.room_function ? label(scene.room.room_function)+" · 空间设计":"房间设计结果";
+    const items=Array.isArray(scene.objects)?scene.objects:[];
+    $("meta").replaceChildren();
+    for(const s of ["版本 "+String(scene.revision||"—"),items.length+" 件家具",scene.design_id?"可继续修改":""]){
+      if(!s)continue;const tag=document.createElement("span");tag.textContent=s;$("meta").append(tag);
+    }
+    $("items").replaceChildren();
+    for(const o of items.slice(0,25)){
+      const b=document.createElement("button");b.type="button";
+      b.textContent=label(o.family)+" · "+label(o.form);
+      b.setAttribute("aria-pressed",selected===o.id?"true":"false");
+      b.addEventListener("click",()=>{selected=selected===o.id?null:o.id;draw(scene);});
+      $("items").append(b);
+    }
+    $("hint").textContent=selected?"已选中："+label(selected)+" · 向 Agent 描述修改":"继续在 Agent 对话中修改设计";
+    const url=scene.viewer_url;
+    let valid=false;
+    try{const target=new URL(url);valid=target.protocol==="https:" && (target.hostname==="interior.world2.co"||target.hostname.startsWith("interior-agent-preview-")&&target.hostname.endsWith("-tubbans-projects-c58b36e6.vercel.app"));}catch{}
+    $("open").disabled=!valid;
+    paint();
+  }
+  window.addEventListener("message", (event)=>{
+    if(event.source!==window.parent)return;
+    const message=event.data;
+    if(!message || message.jsonrpc!=="2.0")return;
+    if(message.id!==undefined && pending.has(message.id)){
+      const p=pending.get(message.id);pending.delete(message.id);
+      if(message.error)p.reject(message.error);else p.resolve(message.result);
+      return;
+    }
+    if(message.method==="ui/notifications/tool-result")draw(message.params);
+  },{passive:true});
+  $("floor").addEventListener("click",()=>{mode="floor";$("floor").setAttribute("aria-pressed","true");$("iso").setAttribute("aria-pressed","false");paint();});
+  $("iso").addEventListener("click",()=>{mode="iso";$("iso").setAttribute("aria-pressed","true");$("floor").setAttribute("aria-pressed","false");paint();});
+  $("open").addEventListener("click",async()=>{
+    if(!scene?.viewer_url)return;
+    const url=scene.viewer_url;
+    try{
+      const u=new URL(url);
+      if(u.protocol!=="https:" || !(u.hostname==="interior.world2.co"||u.hostname.startsWith("interior-agent-preview-")&&u.hostname.endsWith("-tubbans-projects-c58b36e6.vercel.app")))return;
+      await request("ui/open-link",{url});
+    }catch(e){$("hint").textContent="无法打开链接，请让 Agent 重新获取 Viewer 链接";}
+  });
+  // Proactive MCP Apps handshake. No direct access to model credentials.
+  request("ui/initialize",{
+    protocolVersion:"2026-01-26",
+    appInfo:{name:"Interior design card",version:"1.0"},
+    appCapabilities:{availableDisplayModes:["inline"]}
+  }).then(()=>tell("ui/notifications/initialized",{})).catch(()=>{});
+  paint();
+})();
+</script>
+</body>
+</html>

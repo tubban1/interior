@@ -2,6 +2,10 @@
 
 This directory is the **isolated, tracked integration of the task22 cloud prototype** on the `mac/agent-first-implementation` branch. The original uncommitted Windows task22 and active Claude model worktrees have not been overwritten. This is **not** a production Vercel release.
 
+## Native inline MCP Apps UI
+
+The `get_scene` tool links a versioned native card through `_meta.ui.resourceUri=ui://interior/scene-card-v1.html`. A host reads the `text/html;profile=mcp-app` resource with `resources/read` and renders an inline room-result card with a schematic floor/isometric preview, furniture selection and an authorized 3D Viewer link. All other business tools remain data-first and do not mount a UI. Non-UI MCP hosts still receive the same useful structured scene result. See `docs/MCP_APPS_NATIVE_UI.md`.
+
 ## Product contract
 
 User-facing UX is intentionally minimal: the user speaks to an existing Agent and opens a temporary, read-only result viewer. No built-in AI chat/editor or GLB export API. External Agent integrations use one versioned Streamable HTTP MCP endpoint `/mcp`, exposing exactly nine purpose-specific tools: capabilities, create, read design/scene, refine, add, remove, undo, delete. The precise metadata and input/output JSON schemas are versioned in docs/contracts/openai_mcp_v1_candidate.json. Full contract in `../docs/AGENT_FIRST_PRODUCT.md`.

@@ -39,6 +39,7 @@ def extract() -> dict:
             "input_schema": t.parameters,
             "output_schema": t.fn_metadata.output_schema,
             "annotations": annotations,
+            "meta": t.meta or {},
         })
     return {"schema_version": 1, "status": "candidate_not_submitted", "tools": tools}
 
@@ -59,6 +60,11 @@ def validate_shape(snapshot: dict) -> None:
         assert t["output_schema"] and t["output_schema"]["type"] == "object", n
         assert not any("secret" in name.lower() for name in
                        t["input_schema"].get("properties", {})), n
+        ui=(t["meta"] or {}).get("ui")
+        if n=="get_scene":
+            assert ui == {"resourceUri":"ui://interior/scene-card-v1.html"}, (n,ui)
+        else:
+            assert ui is None, (n,"unexpected UI attachment")
     assert len(set(names)) == len(names)
 
 

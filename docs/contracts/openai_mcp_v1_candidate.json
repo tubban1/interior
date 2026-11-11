@@ -15,6 +15,7 @@
         "title": "get_capabilitiesArguments",
         "type": "object"
       },
+      "meta": {},
       "name": "get_capabilities",
       "output_schema": {
         "properties": {
@@ -215,6 +216,7 @@
         "title": "create_designArguments",
         "type": "object"
       },
+      "meta": {},
       "name": "create_design",
       "output_schema": {
         "properties": {
@@ -405,6 +407,7 @@
         "title": "get_designArguments",
         "type": "object"
       },
+      "meta": {},
       "name": "get_design",
       "output_schema": {
         "properties": {
@@ -630,6 +633,7 @@
         "title": "refine_designArguments",
         "type": "object"
       },
+      "meta": {},
       "name": "refine_design",
       "output_schema": {
         "properties": {
@@ -836,6 +840,7 @@
         "title": "add_furnitureArguments",
         "type": "object"
       },
+      "meta": {},
       "name": "add_furniture",
       "output_schema": {
         "properties": {
@@ -1036,6 +1041,7 @@
         "title": "remove_furnitureArguments",
         "type": "object"
       },
+      "meta": {},
       "name": "remove_furniture",
       "output_schema": {
         "properties": {
@@ -1231,6 +1237,7 @@
         "title": "undo_designArguments",
         "type": "object"
       },
+      "meta": {},
       "name": "undo_design",
       "output_schema": {
         "properties": {
@@ -1421,6 +1428,7 @@
         "title": "delete_designArguments",
         "type": "object"
       },
+      "meta": {},
       "name": "delete_design",
       "output_schema": {
         "properties": {
@@ -1474,7 +1482,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Read the final room geometry, approved furniture placements, current revision and read-only viewer URL for a private design. Use when presenting or continuing a design, not for exporting GLB assets. Never modifies the design.",
+      "description": "Read the final room geometry, approved furniture placements, current revision and read-only viewer URL for a private design. Shows an interactive inline MCP Apps result card in supported Agent hosts, and still returns usable structured content without UI. Never modifies the design.",
       "input_schema": {
         "properties": {
           "design_id": {
@@ -1487,6 +1495,13 @@
         ],
         "title": "get_sceneArguments",
         "type": "object"
+      },
+      "meta": {
+        "openai/toolInvocation/invoked": "Room design ready",
+        "openai/toolInvocation/invoking": "Preparing room preview…",
+        "ui": {
+          "resourceUri": "ui://interior/scene-card-v1.html"
+        }
       },
       "name": "get_scene",
       "output_schema": {

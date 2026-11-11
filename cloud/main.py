@@ -26,6 +26,8 @@ from result_types import CapabilityResult, DesignResult, SceneResult, DeleteResu
 
 HERE = pathlib.Path(__file__).resolve().parent
 BASE_URL = os.getenv("INTERIOR_PUBLIC_BASE_URL") or ("https://" + os.environ["VERCEL_URL"] if os.getenv("VERCEL_URL") else "http://127.0.0.1:8000")
+# MCP Apps: one read-only inline result card, not a second UI service.
+SCENE_CARD_URI = "ui://interior/scene-card-v1.html"
 HTTP_MAX_BODY = 100_000
 OAUTH_CONFIG = OAuthConfig.from_environment(BASE_URL)
 OAUTH_VERIFIER = JwtOAuthVerifier(OAUTH_CONFIG) if OAUTH_CONFIG else None
@@ -189,7 +191,10 @@ async def delete_design(design_id: str) -> DeleteResult:
 
 
 @mcp.tool(name="get_scene", title="Get the completed room scene",
-          description="Read the final room geometry, approved furniture placements, current revision and read-only viewer URL for a private design. Use when presenting or continuing a design, not for exporting GLB assets. Never modifies the design.",
+          description="Read the final room geometry, approved furniture placements, current revision and read-only viewer URL for a private design. Shows an interactive inline MCP Apps result card in supported Agent hosts, and still returns usable structured content without UI. Never modifies the design.",
+          meta={"ui": {"resourceUri": SCENE_CARD_URI},
+                "openai/toolInvocation/invoking": "Preparing room preview…",
+                "openai/toolInvocation/invoked": "Room design ready"},
           annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
                                       openWorldHint=False, idempotentHint=True))
 async def get_scene(design_id: str) -> SceneResult:
@@ -197,6 +202,20 @@ async def get_scene(design_id: str) -> SceneResult:
         row = await _work(store.get_for_owner, design_id, auth.actor(auth.READ))
         return agent_service.scene_projection(row, view_access.url(design_id, BASE_URL))
     except Exception as exc: return _error(exc)
+
+@mcp.resource(
+    SCENE_CARD_URI,
+    name="Interior interactive room result",
+    title="Interior room design card",
+    description="A self-contained, read-only room summary that renders inside compatible MCP Apps hosts. Interactive sketch is schematic, not a Blender GLB render.",
+    mime_type="text/html;profile=mcp-app",
+    meta={"ui": {"prefersBorder": True, "csp": {
+        "connectDomains": [], "resourceDomains": [], "frameDomains": []
+    }}},
+)
+def inline_design_card() -> str:
+    return (HERE / "public" / "scene-card-v1.html").read_text(encoding="utf-8")
+
 
 @asynccontextmanager
 async def lifespan(app):
