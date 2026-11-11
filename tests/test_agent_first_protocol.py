@@ -46,7 +46,7 @@ class MCPWireTests(unittest.TestCase):
         self.space=json.loads((ROOT/"cases"/"spaces"/"04_narrow_dining.json").read_text())
         for key,fn in (("create","create"),("get","get"),("get_for_owner","get_for_owner"),
                        ("list_for_owner","list_for_owner"),
-                       ("mutate","mutate"),("delete","delete"),("check_rate","check_rate")):
+                       ("mutate","mutate"),("delete","delete")):
             p=patch.object(main.store,key,getattr(self.data,fn))
             p.start()
             self.addCleanup(p.stop)
@@ -57,6 +57,9 @@ class MCPWireTests(unittest.TestCase):
                                 "public_url":f"https://assets.example.invalid/{i}.glb"})
             p.start()
             self.addCleanup(p.stop)
+        p=patch.object(main.request_limit,"allow",return_value=True)
+        p.start()
+        self.addCleanup(p.stop)
         p=patch.object(main.auth,"get_access_token",self.fake_access_token)
         p.start()
         self.addCleanup(p.stop)

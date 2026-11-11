@@ -105,9 +105,6 @@ class MemoryStore:
             if v[0]==handle:
                 del self.retry_keys[k]
 
-    def check_rate(self,ip,action,limit):
-        return True
-
 class AgentFirstIntegrationTests(unittest.TestCase):
     def setUp(self):
         self.db=MemoryStore()
@@ -121,7 +118,7 @@ class AgentFirstIntegrationTests(unittest.TestCase):
             patch.object(main.store,"list_for_owner",self.db.list_for_owner),
             patch.object(main.store,"mutate",self.db.mutate),
             patch.object(main.store,"delete",self.db.delete),
-            patch.object(main.store,"check_rate",self.db.check_rate),
+            patch.object(main.request_limit,"allow",return_value=True),
             patch.object(main.auth,"get_access_token",self.fake_access_token),
             patch.dict(os.environ,{"INTERIOR_VIEW_SIGNING_KEY":"test-key-stronger-than-32-characters-not-for-production"})
         ]

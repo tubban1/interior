@@ -32,7 +32,7 @@ class NaturalLanguageJourney(unittest.TestCase):
         self.scopes=["interior:design:read","interior:design:write","interior:design:delete"]
         stack=ExitStack()
         self.addCleanup(stack.close)
-        for name in ("create","get","get_for_owner","list_for_owner","mutate","delete","check_rate"):
+        for name in ("create","get","get_for_owner","list_for_owner","mutate","delete"):
             stack.enter_context(patch.object(main.store,name,getattr(self.memory,name)))
         stack.enter_context(patch.object(main.auth,"get_access_token",self.oauth))
         stack.enter_context(patch.dict(os.environ,{

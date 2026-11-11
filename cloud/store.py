@@ -225,22 +225,3 @@ def delete(handle, owner_id):
         if cur.fetchone() is None:
             raise CloudError("DRAFT_NOT_FOUND", "Draft not found or expired")
         conn.commit()
-
-
-def check_rate(ip,action="mcp",limit=30):
-    if not ip or len(ip)>128:
-        ip="unknown"
-    key=hashlib.sha256((action+":"+ip).encode("utf-8")).hexdigest()
-    with db_connection() as conn, conn.cursor() as cur:
-        cur.execute(
-            """INSERT INTO rate_limits(rate_key,count,reset_at)
-               VALUES(%s,1,now()+interval '1 minute')
-               ON CONFLICT(rate_key) DO UPDATE SET
-                 count=CASE WHEN rate_limits.reset_at<=now() THEN 1 ELSE rate_limits.count+1 END,
-                 reset_at=CASE WHEN rate_limits.reset_at<=now()
-                               THEN now()+interval '1 minute' ELSE rate_limits.reset_at END
-               WHERE rate_limits.reset_at<=now() OR rate_limits.count<%s
-               RETURNING count""",(key,int(limit)))
-        allowed=cur.fetchone() is not None
-        conn.commit()
-    return allowed

@@ -21,6 +21,7 @@ import store
 import agent_service
 import auth
 import view_access
+import request_limit
 from oauth_verifier import OAuthConfig, JwtOAuthVerifier, mcp_oauth_settings
 from result_types import CapabilityResult, DesignResult, SceneResult, DeleteResult
 
@@ -295,7 +296,11 @@ async def bounds_and_rate(request:Request,call_next):
             # Configure explicit trusted-proxy parsing separately if deployed
             # behind a provider which does not expose individual client IPs.
             ip = request.client.host if request.client else "unknown"
-            allowed=await _work(store.check_rate,ip,"mcp-"+request.method,30 if request.method=="POST" else 60)
+            # The public MCP handshake must not depend on Postgres uptime.
+            # This is only a per-instance burst guard, not a global WAF quota.
+            allowed=request_limit.allow(
+                ip, "mcp-" + request.method if request.url.path.startswith("/mcp")
+                else "viewer-" + request.method, 30 if request.method=="POST" else 60)
             if not allowed:
                 return JSONResponse({"error":"rate limit exceeded"},status_code=429)
         except Exception:
