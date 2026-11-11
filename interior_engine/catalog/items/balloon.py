@@ -32,7 +32,10 @@ def body_profile(Dm):
     return [(0, -.15)] + pts + [(0, H)], H
 
 
-KNOT = [(0, -1.3), (.32, -1.25), (.52, -1.0), (.55, -.65), (.42, -.3), (.3, -.1), (.36, 0)]
+# Rolled knot; the last ring (r .36 at the neck) sits inside the closed body neck (r ~.035 D,
+# body pole 1.5 mm lower). The (0, .05) pole caps it so every shell is closed (2026-11-11 QA:
+# the former open rim was a hidden overlap join, not a visible hole).
+KNOT = [(0, -1.3), (.32, -1.25), (.52, -1.0), (.55, -.65), (.42, -.3), (.3, -.1), (.36, 0), (0, .05)]
 
 
 def _balloon(V, F, FM, mi, base, Dm, lean_axis, lean):
