@@ -50,7 +50,9 @@ def _panel_rect(W, H, T, dimple, pinch, crease, r, N=36):
                 c = (abs(u) * abs(v)) ** 2.5
                 ang = math.atan2(v, u)
                 h -= crease * T * .07 * c * (.5 + .5 * math.sin(14 * ang + ph[2 + pass_]))
-                h = max(h, 0.0)
+                # Keep a 0.8 mm loft off the seam: creases used to clamp interior points to 0, so front
+                # and back panels coincided there (duplicate faces, flipped normals - QA 2026-11-11).
+                h = max(h, 0.0 if edge else .08)
                 z = h if pass_ == 0 else -h * .96
                 idx = len(V); V.append((x, y, z))
                 (top if pass_ == 0 else bot)[i][j] = idx
