@@ -104,6 +104,7 @@ def ring(parent,part,radius,z,tube,material,seg=64):
 def tube(parent,part,points,radius_mm,material):
     """Like modeling.line() but baked to a mesh, so structural tubes count in the measured bbox."""
     cu=line(parent,part,points,radius_mm,material)
+    cu.data.use_fill_caps=True  # 2026-11-11 P2: closed tube ends (no open rims at the cut ends)
     deps=bpy.context.evaluated_depsgraph_get()
     me=bpy.data.meshes.new_from_object(cu.evaluated_get(deps))
     data=cu.data;bpy.data.objects.remove(cu);bpy.data.curves.remove(data)

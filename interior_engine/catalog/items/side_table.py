@@ -53,6 +53,14 @@ def c_shape(p):
         yz = _fillet([(y_end, tr), (y_up, tr), (y_up, under - tr), (d / 2 - 6.0, under - tr)], 4.0)
         tube(o, "frame_" + side, [(x, y, z) for y, z in yz], tr * 10, mat)
         cube(o, "glide_%s" % side, (2.6, 2.6, .4), (x, y_end - 1.0, .2), "dark_wood", 1.0)
+        # 2026-11-11 P2 (audit: tube ends / joints): domed weld caps on both free tube ends and a
+        # flat mounting tab with two screws where the upper return carries the top
+        rod(o, "end_cap_runner_" + side, (x, y_end - .2, tr), (x, y_end + .45, tr), tr * 1.04, tr * .9, mat, 20, .45)
+        rod(o, "end_cap_top_" + side, (x, d / 2 - 6.2, under - tr), (x, d / 2 - 5.55, under - tr), tr * 1.04, tr * .9, mat, 20, .45)
+        for q, ym in enumerate((y_up + 7.0, d / 2 - 10.0)):
+            cube(o, "top_tab_%s_%d" % (side, q), (3.4, 4.0, .35), (x, ym, under - .175), mat, .6)
+            for e, ys in enumerate((ym - 1.1, ym + 1.1)):
+                rod(o, "tab_screw_%s_%d_%d" % (side, q, e), (x + s * 1.1, ys, under - .35), (x + s * 1.1, ys, under - .55), .3, .26, "stainless", 12, .06)
     xs = w / 2 - tr - 2.0
     rod(o, "cross_bar_foot", (-xs, y_up + 1.5, tr), (xs, y_up + 1.5, tr), tr, tr, mat, 20, .2)
     rod(o, "cross_bar_end", (-xs, y_end, tr), (xs, y_end, tr), tr, tr, mat, 20, .2)

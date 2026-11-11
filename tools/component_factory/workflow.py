@@ -273,7 +273,7 @@ def qa_render(args: argparse.Namespace) -> dict:
     dest = folder / args.out_name
     require(bool(re.fullmatch(r"qa[a-z0-9_]{0,20}", args.out_name)), "--out-name must look like qa or qa_xxx")
     run_blender(blender, ROOT / "tools" / "component_factory" / "render_reimport.py",
-                ["--glb", str(glb), "--out", str(dest), "--samples", str(args.samples)] + (["--reflect"] if args.reflect else []),
+                ["--glb", str(glb), "--out", str(dest), "--samples", str(args.samples)] + (["--reflect"] if args.reflect else []) + sum((["--detail", d] for d in (args.detail or [])), []),
                 folder / "qa_render.log", args.timeout_seconds)
     report = read_json(dest / "reimport_report.json")
     return {"ok": True, "run_id": args.run, "report": str(dest / "reimport_report.json"),
@@ -384,6 +384,7 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--timeout-seconds", type=int, default=900)
     q.add_argument("--out-name", default="qa", help="Evidence subfolder (never overwrite older QA: use qa_v2 etc.)")
     q.add_argument("--reflect", action="store_true", help="Off-camera coloured reflection targets (mirror/glass/metal)")
+    q.add_argument("--detail", action="append", help="Extra 30 cm detail shot of parts whose mesh name contains this text; optional @x,y,z view direction (repeatable)")
     s = sub.add_parser("stage", help="Manual QA approval into immutable local model library; NO cloud release")
     s.add_argument("--run", required=True)
     s.add_argument("--version", required=True)

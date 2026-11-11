@@ -104,6 +104,8 @@ def main():
     ap.add_argument("--samples", type=int, default=24)
     ap.add_argument("--reflect", action="store_true",
                     help="Add off-camera coloured panels so mirrors / glass / metal have something to reflect")
+    ap.add_argument("--detail", action="append", default=[],
+                    help="NAME[@x,y,z]: 30 cm shot of the parts whose mesh name contains NAME, viewed from direction x,y,z")
     ns = ap.parse_args(args)
     glb = Path(ns.glb).resolve()
     out = Path(ns.out).resolve()
@@ -214,6 +216,23 @@ def main():
     aim(cam, target)
     sc.render.filepath = str(out / "reimport_material.png")
     bpy.ops.render.render(write_still=True)
+    # Detail shots of small hardware (hinges, pins, end caps) that the size-relative views cannot resolve.
+    details = []
+    for k, spec in enumerate(ns.detail):
+        key, _, dv = spec.partition("@")
+        hits = [o for o in obs if key in o.name]
+        if not hits:
+            details.append({"key": key, "found": 0}); continue
+        hp = [o.matrix_world @ v.co for o in hits for v in o.data.vertices]
+        c = Vector([(min(p[i] for p in hp) + max(p[i] for p in hp)) / 2 for i in range(3)])
+        d = Vector([float(x) for x in dv.split(",")]) if dv else Vector((.45, -.85, .25))
+        cam.location = c + d.normalized() * .30
+        aim(cam, c)
+        fn = "reimport_detail_%d.png" % k
+        sc.render.filepath = str(out / fn)
+        bpy.ops.render.render(write_still=True)
+        details.append({"key": key, "found": len(hits), "image": fn, "target_m": [round(v, 4) for v in c]})
+    report["detail_shots"] = details
     report["renders"] = {"overview": "reimport_cycles.png", "closeup": "reimport_closeup.png", "material_45cm": "reimport_material.png", "engine": "CYCLES",
                          "resolution": [960, 540], "samples": ns.samples, "denoising": True, "threads": 1,
                          "look": sc.view_settings.look, "asset_materials_modified": False}

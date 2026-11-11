@@ -32,6 +32,8 @@ FESTIVE_TEX={
     "fabric_blush":(900,"#CFA394","#E0B7A9",.00025),
     # task10: silvered mirror glass (near-perfect specular) and curtain sheer
     "mirror":(60,"#C9CFD0","#D3D8D9",.0),"linen_sheer":(1800,"#E6DDCD","#F4EDE1",.00008),
+    # 2026-11-11 P2: raw stoneware foot ring under glazed pieces (gritty, matte)
+    "ceramic_bisque":(1300,"#B9A68C","#D8C8B0",.00030),
 }
 
 def create(name):
@@ -77,7 +79,8 @@ def create(name):
       "balloon_blush":("#DFB2A4",.30,0),"balloon_sage":("#97A38B",.32,0),"balloon_cream":("#F0E7D6",.30,0),
       "balloon_clay":("#BC7254",.32,0),"balloon_gold":("#BC9760",.34,1),"fabric_blush":("#D8AD9F",.80,0),
       # task10
-      "mirror":("#D0D5D6",.02,1),"linen_sheer":("#EEE6D8",.86,0)
+      "mirror":("#D0D5D6",.02,1),"linen_sheer":("#EEE6D8",.86,0),
+      "ceramic_bisque":("#CDBBA2",.88,0)
     }
     if name not in palette: raise ValueError("Unknown material: "+name)
     color,rough,metal=palette[name]
@@ -376,7 +379,23 @@ def create(name):
     ramp.color_ramp.elements[0].color=rgba(dark)
     ramp.color_ramp.elements[1].position=.8
     ramp.color_ramp.elements[1].color=rgba(light)
-    lk.new(tex.outputs["Fac"],ramp.inputs["Fac"]);lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
+    lk.new(tex.outputs["Fac"],ramp.inputs["Fac"])
+    if name in ("ceramic","ceramic_sage","ceramic_charcoal"):
+        # 2026-11-11 P2 (audit: glaze too uniform): a soft centimetre-scale variation in glaze
+        # thickness (+/-4 % value) on top of the fine speckle, so a glazed surface is not one flat tone.
+        pool=node(ns,"ShaderNodeTexNoise",-500,-120)
+        pool.inputs["Scale"].default_value=22;pool.inputs["Detail"].default_value=1.5
+        lk.new(vector,pool.inputs["Vector"])
+        tone=node(ns,"ShaderNodeValToRGB",-240,-60)
+        tone.color_ramp.elements[0].position=.3;tone.color_ramp.elements[0].color=(.92,.92,.92,1)
+        tone.color_ramp.elements[1].position=.7;tone.color_ramp.elements[1].color=(1.0,1.0,1.0,1)
+        lk.new(pool.outputs["Fac"],tone.inputs["Fac"])
+        mix=node(ns,"ShaderNodeMix",20,140);mix.data_type="RGBA";mix.blend_type="MULTIPLY"
+        mix.inputs["Factor"].default_value=1.0
+        lk.new(ramp.outputs["Color"],mix.inputs[6]);lk.new(tone.outputs["Color"],mix.inputs[7])
+        lk.new(mix.outputs[2],p.inputs["Base Color"])
+    else:
+        lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
     bump=node(ns,"ShaderNodeBump",290,-280)
     bump.inputs["Strength"].default_value=.20 if name not in ("brass","metal_dark","stainless") else .12
     bump.inputs["Distance"].default_value=strength

@@ -16,7 +16,7 @@ from interior_engine.catalog.modeling import root
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.lamp import lathe, _spline
 from interior_engine.catalog.items._casework import set_dynamic
-from interior_engine.catalog.items._decor import mesh_object, add_leaf, add_sweep, vessel_profile, decor_meta
+from interior_engine.catalog.items._decor import mesh_object, add_leaf, add_sweep, vessel_profile, decor_meta, bisque_foot, GLAZED
 from interior_engine.catalog.items.throw import _sheet, _line, _arc
 
 CERAMICS = ["ceramic", "ceramic_sage", "ceramic_charcoal", "terracotta"]
@@ -208,9 +208,15 @@ def _ring_r(curve, z):
     return curve[-1][0]
 
 
+def glazed(o, part, prof, mat, seg):
+    """Lathe a ceramic piece; glazed finishes get an unglazed bisque foot ring (2026-11-11 P2)."""
+    ob = lathe(o, part, prof, mat, seg)
+    return bisque_foot(ob, prof) if mat in GLAZED else ob
+
+
 def cup_with_handle(o, part, R, H, mat, x, y, z=0.0, yaw=0.0, wall=.35):
     outer = [(R * .62, 0), (R * .8, H * .12), (R * .97, H * .55), (R, H)]
-    _offset(lathe(o, part, vessel_profile(_spline(outer, 16), wall, .5, .2, .45), mat, 48), x, y, z)
+    _offset(glazed(o, part, vessel_profile(_spline(outer, 16), wall, .5, .2, .45), mat, 48), x, y, z)
     HV, HF, HM = [], [], []
     pts = []
     for k in range(13):                                   # C-shaped handle
@@ -229,12 +235,12 @@ def place_setting(p):
     D = p["plate_diameter"]; R = D / 2
     cer, met = p["ceramic"], p["cutlery"]
     prof, H = dish_profile(R, .6, 2.3, .45)
-    lathe(o, "plate", prof, cer, 96)
+    glazed(o, "plate", prof, cer, 96)
     top = .35 + .45
     if p["bowl"] == "on":
         bR = p["bowl_diameter"] / 2
         outer = _spline([(bR * .48, 0), (bR * .72, 1.2), (bR * .93, 3.6), (bR, 5.8)], 18)
-        _offset(lathe(o, "bowl", vessel_profile(outer, .4, .55, .2, .5), cer, 72), 0, 0, top)
+        _offset(glazed(o, "bowl", vessel_profile(outer, .4, .55, .2, .5), cer, 72), 0, 0, top)
     CV, CF, CM = [], [], []
     nap_x = -(R + 9.0)
     nap_top = 0.0
@@ -279,7 +285,7 @@ def teapot_set(p):
     s = p["scale"]
     Rb, Hb = 7.5 * s, 11.0 * s
     body = _spline([(Rb * .62, 0), (Rb * .92, Hb * .18), (Rb, Hb * .45), (Rb * .82, Hb * .82), (Rb * .58, Hb)], 24)
-    _offset(lathe(o, "teapot", vessel_profile(body, .45, .6, .25, .7), cer, 64), -3.0, 2.5, z0)
+    _offset(glazed(o, "teapot", vessel_profile(body, .45, .6, .25, .7), cer, 64), -3.0, 2.5, z0)
     # lid with knob
     lid_prof = [(0, Hb + .5 * s), (Rb * .52, Hb + .05), (Rb * .52, Hb - .3), (Rb * .6, Hb - .3), (Rb * .6, Hb + .15),
                 (Rb * .35, Hb + .8 * s), (.9 * s, Hb + 1.1 * s), (1.0 * s, Hb + 1.6 * s), (.6 * s, Hb + 1.9 * s), (0, Hb + 1.95 * s)]
@@ -303,7 +309,7 @@ def teapot_set(p):
             cup_with_handle(o, name, cR, cH, cer, cx, cy, z0, yaw=-.6 if k == 0 else .5)
         else:
             outer = _spline([(cR * .55, 0), (cR * .8, cH * .2), (cR * .97, cH * .6), (cR, cH)], 14)
-            _offset(lathe(o, name, vessel_profile(outer, .3, .45, .2, .4), cer, 48), cx, cy, z0)
+            _offset(glazed(o, name, vessel_profile(outer, .3, .45, .2, .4), cer, 48), cx, cy, z0)
     set_dynamic(o, decor=decor_meta(o, "tableware", "round" if tray else "rect", "surface", groups=1))
     return o
 

@@ -204,6 +204,27 @@ def vessel_profile(outer, wall, floor_t, foot_recess=0.25, foot_ring=0.7):
     return prof
 
 
+def bisque_foot(ob, prof, zmax=.6, material="ceramic_bisque"):
+    """2026-11-11 P2: give a lathed ceramic an unglazed foot. Faces from profile segments that lie
+    entirely at z <= zmax (foot ring, recessed underside and a ~6 mm heel band) get raw bisque.
+    Relies on lathe() emitting `seg` faces per profile segment, in order (no pole-pole segments)."""
+    from interior_engine.materials.pbr import create
+    pairs = [(a, b) for a, b in zip(prof, prof[1:]) if not (a[0] < 1e-4 and b[0] < 1e-4)]
+    polys = ob.data.polygons
+    if not pairs or len(polys) % len(pairs):
+        return ob
+    seg = len(polys) // len(pairs)
+    slot = len(ob.data.materials); ob.data.materials.append(create(material))
+    for k, (a, b) in enumerate(pairs):
+        if max(a[1], b[1]) <= zmax:
+            for f in range(k * seg, (k + 1) * seg):
+                polys[f].material_index = slot
+    return ob
+
+
+GLAZED = ("ceramic", "ceramic_sage", "ceramic_charcoal")
+
+
 def decor_meta(o, category, shape, host, groups=1, base_part=None):
     """metadata.decor from the measured instance (call last in the generator).
     footprint = what physically occupies the host surface (the pot / vessel base when base_part is
