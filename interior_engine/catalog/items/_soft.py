@@ -56,7 +56,7 @@ def puffed(parent, part, size, center, material, compression=.08, phase=0, welts
                 x,y,z=(c*100 for c in verts[k])
                 dx,dy=x-cx,y-cy;L=math.hypot(dx,dy) or 1.0
                 pts.append((x+dx/L*welt_r*.45,y+dy/L*welt_r*.45,z))
-            add_sweep(WV,WF,WM,0,pts,[welt_r]*len(pts),8,cap=False)
+            add_sweep(WV,WF,WM,0,pts,[welt_r]*len(pts),8,cap=True)
         wm=bpy.data.meshes.new(part+"_welt");wm.from_pydata([tuple(c/100 for c in v) for v in WV],[],WF);wm.update()
         wo=bpy.data.objects.new(part+"_welt",wm);bpy.context.collection.objects.link(wo);attach(wo,obj,"welt")  # follows the cushion transform
         for f in wm.polygons:f.use_smooth=True

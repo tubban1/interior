@@ -57,8 +57,17 @@ def _panel_rect(W, H, T, dimple, pinch, crease, r, N=36):
     for grid, flip in ((top, False), (bot, True)):
         for i in range(N):
             for j in range(N):
-                f = (grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1])
-                F.append(tuple(reversed(f)) if flip else f)
+                q = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
+                own = [k for k, c in enumerate(((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)))
+                       if top[c[0]][c[1]] != bot[c[0]][c[1]]]
+                if len(own) == 1:
+                    # Seam corner (3 shared vertices): split through the own vertex, otherwise both
+                    # panels triangulate to the same triangle (duplicate faces, QA 2026-11-11).
+                    k = own[0]; q = q[k:] + q[:k]
+                    for f in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
+                        F.append(tuple(reversed(f)) if flip else f)
+                    continue
+                F.append(tuple(reversed(q)) if flip else tuple(q))
     loop = [top[i][0] for i in range(N)] + [top[N][j] for j in range(N)] + \
            [top[i][N] for i in range(N, 0, -1)] + [top[0][j] for j in range(N, 0, -1)]
     return V, F, loop
@@ -143,6 +152,18 @@ def _pose(parts, pose, lean_deg, sink=1.2):
     return res
 
 
+def _sharp_seam(ob, loop):
+    """Mark the sewn seam as a sharp edge: front and back panels meet at a knife edge, and
+    averaging their opposite normals there produced flipped corner normals (QA 2026-11-11)."""
+    me = ob.data
+    seam = set(loop)
+    attr = me.attributes.get("sharp_edge") or me.attributes.new("sharp_edge", "BOOLEAN", "EDGE")
+    for e in me.edges:
+        if e.vertices[0] in seam and e.vertices[1] in seam:
+            attr.data[e.index].value = True
+    me.update()
+
+
 def _build(o, body, loop, p, pipe_r=.38):
     V, F = body
     parts = [V]
@@ -151,7 +172,7 @@ def _build(o, body, loop, p, pipe_r=.38):
         pv, pf = _piping(V, loop, pipe_r)
         parts.append(pv)
     posed = _pose(parts, p["pose"], p["lean"])
-    mesh_object(o, "cover", posed[0], F, [p["fabric"]])
+    _sharp_seam(mesh_object(o, "cover", posed[0], F, [p["fabric"]]), loop)
     if pv is not None:
         mat = p["fabric"] if p["piping"] == "self" else CONTRAST[p["fabric"]]
         mesh_object(o, "piping", posed[1], pf, [mat])
@@ -204,7 +225,7 @@ def round_(p):
                 BF.append(f if sgn > 0 else tuple(reversed(f)))
     parts.append(BV)
     posed = _pose(parts, p["pose"], p["lean"])
-    mesh_object(o, "cover", posed[0], F, [p["fabric"]])
+    _sharp_seam(mesh_object(o, "cover", posed[0], F, [p["fabric"]]), loop)
     if pv is not None:
         mesh_object(o, "piping", posed[1], pf, [p["fabric"] if p["piping"] == "self" else CONTRAST[p["fabric"]]])
     mesh_object(o, "button", posed[-1], BF, [CONTRAST[p["fabric"]] if p["piping"] == "contrast" else p["fabric"]])
