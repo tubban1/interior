@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e9"><title>Interior · Design Viewer</title>
+<link rel="stylesheet" href="/viewer.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+</script></head>
+<body>
+<header>
+  <div class="brand"><span class="monogram">I</span><div><strong>INTERIOR</strong><span class="subbrand">Agent-designed spaces</span></div></div>
+  <div class="headerActions"><span class="label" id="sceneTitle">Loading scene…</span><a href="/" title="Interior home">About</a></div>
+</header>
+<main>
+  <section class="viewport">
+    <canvas id="stage" aria-label="Interactive 3D interior scene"></canvas>
+    <div id="loading" class="overlay"><div class="spinner"></div><strong>Preparing your space</strong><p id="loadMessage">Loading room and furniture assets</p></div>
+    <div class="cameraControls" role="group" aria-label="Camera viewpoint">
+      <button id="interiorView" class="active" aria-pressed="true">3D room</button>
+      <button id="planView" aria-pressed="false">Floor plan</button>
+    </div>
+    <div class="hint">Drag to rotate · Scroll or pinch to zoom</div>
+  </section>
+  <aside class="sidebar">
+    <div class="eyebrow">YOUR DESIGN</div>
+    <h1 id="roomName">Your interior</h1>
+    <p class="description" id="roomDescription">An agent-designed arrangement, rendered entirely in your browser.</p>
+    <div class="statline"><span>Objects</span><strong id="itemCount">—</strong></div>
+    <div class="statline"><span>Room</span><strong id="roomType">—</strong></div>
+    <div class="statline"><span>Remaining draft time</span><strong id="expiry">—</strong></div>
+    <h2>Objects in this space</h2>
+    <ul id="itemList"><li>Loading…</li></ul>
+    <div class="sidebarFoot">Read-only result. Return to your Agent for further changes.</div>
+  </aside>
+</main>
+<footer>Interior · AI-directed design · All 3D rendering takes place on this device</footer>
+<script type="module" src="/viewer.js"></script>
+</body>
+</html>
