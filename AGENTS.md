@@ -67,3 +67,6 @@ Mac owns shared Schema/MCP/Studio API & cloud integration. Windows owns Blender
 generators, offline assets and asset QA. GitHub Private `tubban1/interior` is
 the code/metadata source of truth. Use `python tools/sync.py status` and PRs.
 No automatic cross-machine source overwrite, no background publication.
+## Unattended Night Factory (Mac + Windows)
+
+Read `docs/NIGHT_FACTORY.md`. Two OS-local scheduled runners read the same Git-versioned plan (`tools/night_factory/jobs.v1.json`), with deterministic disjoint host assignment and separate durable SQLite state. Never edit a running worker's Git checkout, claim that GLBs are cloud-published, or start additional Blender outside the shared locks. Nighttime parameter variants are **not** novel family/form designs. Codex/Claude/ChatGPT may do complex daytime source optimization via separate PRs; do not consume limited provider quotas in the local Blender production loop.
