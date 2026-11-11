@@ -79,6 +79,8 @@ def file_lock(name: str):
     """Nonblocking, cross-process shared lock. Blender lock matches legacy MCP."""
     if name == ".interior_asset_library.lock":
         path = LIBRARY / ".library.lock"
+    elif name == ".interior_blender.lock" and os.environ.get("INTERIOR_BLENDER_LOCK_PATH"):
+        path = Path(os.environ["INTERIOR_BLENDER_LOCK_PATH"]).expanduser().resolve()
     elif name == ".interior_blender.lock" and os.name == "nt" and (ROOT.parent / "interior" / "mcp").is_dir():
         # Share the original live Interior MCP Blender lock across all sibling worktrees.
         path = ROOT.parent / "interior" / "output" / name
@@ -204,7 +206,7 @@ def source_sha() -> str | None:
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def run_blender(blender: Path, script: Path, args: list[str], logfile: Path) -> None:
+def run_blender(blender: Path, script: Path, args: list[str], logfile: Path, timeout_seconds: int = 240) -> None:
     cmd = [str(blender), "-b", "-t", "1", "--python", str(script), "--", *args]
     with file_lock(".interior_blender.lock"):
         with logfile.open("a", encoding="utf-8", errors="replace") as log:
@@ -212,9 +214,9 @@ def run_blender(blender: Path, script: Path, args: list[str], logfile: Path) -> 
             log.flush()
             try:
                 result = subprocess.run(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
-                                        stdin=subprocess.DEVNULL, timeout=240)
+                                        stdin=subprocess.DEVNULL, timeout=timeout_seconds)
             except subprocess.TimeoutExpired as e:
-                raise FactoryError("Blender exceeded 240s; inspect build.log before retry") from e
+                raise FactoryError(f"Blender exceeded {timeout_seconds}s; inspect build.log before retry") from e
             require(result.returncode == 0, f"Blender {script.name} failed ({result.returncode}); inspect {logfile}")
 
 
@@ -235,13 +237,13 @@ def build(args: argparse.Namespace) -> dict:
     try:
         run_blender(blender, ROOT / "tools" / "item_cli.py",
                     ["--request-file", str(folder / "request.json"), "--dest", str(folder / "items")],
-                    folder / "build.log")
+                    folder / "build.log", args.timeout_seconds)
         state.update(status="built", completed_at=now())
         save_json(folder / "build.json", state)
         _folder, glb, _metadata = locate(args.run)
         run_blender(blender, ROOT / "tools" / "component_factory" / "reimport_item.py",
                     ["--glb", str(glb), "--result", str(folder / "import_check.json")],
-                    folder / "build.log")
+                    folder / "build.log", args.timeout_seconds)
         result = inspect_run(args.run)
         return {"ok": True, "status": "candidate_verified", **result}
     except Exception as exc:
@@ -341,6 +343,8 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--form", required=True)
     b.add_argument("--params", default="{}")
     b.add_argument("--blender", default=None)
+    b.add_argument("--timeout-seconds", type=int, default=240,
+                   help="Per Blender subtask timeout; default 240s, max 14400s")
     v = sub.add_parser("verify", help="Reinspect existing candidate and reimport evidence")
     v.add_argument("--run", required=True)
     s = sub.add_parser("stage", help="Manual QA approval into immutable local model library; NO cloud release")
@@ -349,6 +353,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--review", required=True)
     ns = p.parse_args(argv)
     try:
+        if ns.command == "build" and not (60 <= ns.timeout_seconds <= 14400):
+            raise FactoryError("Blender timeout must be between 60 and 14400 seconds")
         result = build(ns) if ns.command == "build" else (
             inspect_run(ns.run) if ns.command == "verify" else stage(ns))
         print(json.dumps(result, sort_keys=True, ensure_ascii=False, indent=2))

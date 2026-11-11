@@ -24,6 +24,10 @@
 
 **迁移注意**：Windows 的 task22 云端代码尚在开发且未提交，此时 `cloud/`、`web/` 仅先确立职责边界；Studio 真实源码仍在 Windows task22 的 `cloud/public/`，不能重复开发或提前挪动。原来的单件 GLB 导出用于 Blender 离线内部制作；新云端 MCP 不提供 Agent-facing GLB export/download，最终为 `get_scene`。
 
+## 双机夜间模型工厂
+
+夜间定时生产、Mac/Windows 独立 Blender Worker、SQLite 恢复、资源保护、日志与早晨报告的运行手册在 `docs/NIGHT_FACTORY.md`。夜间只批量生成既有家具的参数化候选变体，不自动上线，也不把它们称为全新家具品类。
+
 ## 统一模型生产规范
 
 Codex、Claude、ChatGPT 一律先读根目录 `AGENTS.md` 和 `docs/COMPONENT_FACTORY.md`，在获授权的 Windows 上用 `tools/component_factory/workflow.py` 调用 Blender 5.2.3 离线生成/优化模型，机器复验后凭人工 QA 证据将批准版本放入共享本地资产库 `C:\Users\i95i\mcp-workspace\interior-asset-library\`；云端对象存储发布暂未自动化。未经授权不能声称已通过 Blender 或 Studio 测试。
