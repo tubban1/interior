@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "id": "interior-home-category-taxonomy",
+  "created_on": "2026-11-11",
+  "owner": "Mac: category/schema/agent semantics; Windows: Blender geometry",
+  "unit": "cm",
+  "registry_reference": "Existing 31 families and 72 forms are declared in Windows e833d10 registry; category membership is a semantic overlay, not a second geometry registry",
+  "categories": [
+    {
+      "id": "seating",
+      "label_zh": "座椅与沙发",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "sofa",
+        "armchair",
+        "chair",
+        "banquette"
+      ],
+      "shared_semantics": [
+        "seat_height_cm",
+        "seat_depth_cm",
+        "back_height_cm",
+        "upholstery_ref",
+        "occupancy",
+        "clearance_front_cm"
+      ],
+      "mount_semantics": "floor",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "dining_tables",
+      "label_zh": "餐桌",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "table"
+      ],
+      "shared_semantics": [
+        "surface_height_cm",
+        "worktop_shape",
+        "seating_capacity",
+        "legroom_cm",
+        "edge_clearance_cm",
+        "finish_ref"
+      ],
+      "mount_semantics": "floor",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "occasional_tables",
+      "label_zh": "茶几和边几",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "coffee_table",
+        "side_table"
+      ],
+      "shared_semantics": [
+        "surface_height_cm",
+        "top_shape",
+        "top_size_cm",
+        "corner_radius_cm",
+        "finish_ref"
+      ],
+      "mount_semantics": "floor",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "workstations",
+      "label_zh": "书桌与办公家具",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "desk"
+      ],
+      "shared_semantics": [
+        "work_surface_height_cm",
+        "work_surface_width_cm",
+        "legroom_cm",
+        "cable_access",
+        "finish_ref"
+      ],
+      "mount_semantics": "floor",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "storage",
+      "label_zh": "收纳与柜体",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "cabinet",
+        "wardrobe",
+        "shelf"
+      ],
+      "shared_semantics": [
+        "shelf_capacity_kg",
+        "usable_inner_dimensions_cm",
+        "door_or_drawer_swing_cm",
+        "open_clearance_cm",
+        "mounting",
+        "finish_ref"
+      ],
+      "mount_semantics": "floor_or_wall",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "sleeping",
+      "label_zh": "床具",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "bed"
+      ],
+      "shared_semantics": [
+        "mattress_size_cm",
+        "frame_outer_dimensions_cm",
+        "headboard_height_cm",
+        "access_side_clearance_cm",
+        "bedding_ref"
+      ],
+      "mount_semantics": "floor",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "lighting",
+      "label_zh": "室内照明",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "lamp",
+        "string_lights",
+        "candle"
+      ],
+      "shared_semantics": [
+        "mounting",
+        "fixture_dimensions_cm",
+        "light_source_position_cm",
+        "color_temperature_k",
+        "power_w",
+        "illumination_target"
+      ],
+      "mount_semantics": "floor_ceiling_wall_or_surface",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "soft_furnishings",
+      "label_zh": "软装与织物",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "curtain",
+        "cushion",
+        "rug",
+        "throw",
+        "tablecloth"
+      ],
+      "shared_semantics": [
+        "cover_dimensions_cm",
+        "drape_cm",
+        "fabric_ref",
+        "thickness_cm",
+        "texture_direction",
+        "anchor_type"
+      ],
+      "mount_semantics": "floor_wall_opening_or_item",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "tabletop",
+      "label_zh": "餐桌用品",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "tableware",
+        "tray"
+      ],
+      "shared_semantics": [
+        "occupied_footprint_cm",
+        "contact_surface",
+        "material_ref",
+        "quantity",
+        "stack_height_cm"
+      ],
+      "mount_semantics": "supported_surface",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "mirrors_art",
+      "label_zh": "镜子与墙饰",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "mirror"
+      ],
+      "shared_semantics": [
+        "visible_width_cm",
+        "visible_height_cm",
+        "frame_ref",
+        "mount_height_cm",
+        "projection_cm"
+      ],
+      "mount_semantics": "floor_or_wall",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "plants_floral",
+      "label_zh": "绿植与花艺",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "plant",
+        "flowers",
+        "vase"
+      ],
+      "shared_semantics": [
+        "height_cm",
+        "canopy_width_cm",
+        "pot_footprint_cm",
+        "material_ref",
+        "sunlight_preference",
+        "seed"
+      ],
+      "mount_semantics": "floor_or_supported_surface",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "accessories",
+      "label_zh": "书籍及装饰附件",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "books"
+      ],
+      "shared_semantics": [
+        "object_footprint_cm",
+        "height_cm",
+        "material_ref",
+        "count",
+        "arrangement_seed"
+      ],
+      "mount_semantics": "supported_surface",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "celebrations",
+      "label_zh": "活动与节庆用品",
+      "status": "existing_with_expandable_scope",
+      "existing_families": [
+        "balloon",
+        "banner",
+        "gift_box",
+        "cake"
+      ],
+      "shared_semantics": [
+        "occupied_dimensions_cm",
+        "count",
+        "palette",
+        "anchor_type",
+        "seed"
+      ],
+      "mount_semantics": "floor_wall_ceiling_or_surface",
+      "notes": "Common semantic field names do not force every form to expose every field."
+    },
+    {
+      "id": "architectural_shell",
+      "label_zh": "墙地顶、门窗及结构",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "structural_dimensions_cm",
+        "wall_segment_ref",
+        "opening_ref",
+        "thickness_cm",
+        "fire_rating",
+        "finish_ref"
+      ],
+      "mount_semantics": "space_structure",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    },
+    {
+      "id": "kitchen_systems",
+      "label_zh": "厨房与固定橱柜",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "module_width_cm",
+        "counter_height_cm",
+        "counter_depth_cm",
+        "work_triangle_zone",
+        "appliance_cutout_cm",
+        "water_electric_connector"
+      ],
+      "mount_semantics": "fixed_wall_floor",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    },
+    {
+      "id": "bath_plumbing",
+      "label_zh": "卫浴与给排水",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "fixture_footprint_cm",
+        "approach_clearance_cm",
+        "wet_zone",
+        "drain_location_cm",
+        "plumbing_connector"
+      ],
+      "mount_semantics": "fixed_wall_floor",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    },
+    {
+      "id": "laundry_utility",
+      "label_zh": "洗衣及家务空间",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "appliance_bay_cm",
+        "service_clearance_cm",
+        "access_route_cm",
+        "venting_required"
+      ],
+      "mount_semantics": "fixed_or_floor",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    },
+    {
+      "id": "appliances",
+      "label_zh": "厨房和家电",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "installed_width_cm",
+        "installed_depth_cm",
+        "installed_height_cm",
+        "service_clearance_cm",
+        "power_supply"
+      ],
+      "mount_semantics": "floor_or_fixed",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    },
+    {
+      "id": "media_smart_home",
+      "label_zh": "电视影音与智能设备",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "screen_diagonal_inch",
+        "mount_height_cm",
+        "viewing_distance_cm",
+        "cable_route",
+        "power_supply"
+      ],
+      "mount_semantics": "wall_or_floor",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    },
+    {
+      "id": "climate_air",
+      "label_zh": "暖通、采暖与空气",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "clearance_cm",
+        "airflow_direction",
+        "duct_size_cm",
+        "power_supply",
+        "installation_zone"
+      ],
+      "mount_semantics": "fixed_wall_ceiling_floor",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    },
+    {
+      "id": "circulation_accessibility",
+      "label_zh": "走廊与无障碍",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "passage_clear_width_cm",
+        "turning_diameter_cm",
+        "reach_height_cm",
+        "threshold_height_cm",
+        "door_swing"
+      ],
+      "mount_semantics": "space_structure",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    },
+    {
+      "id": "outdoor_garden",
+      "label_zh": "阳台、露台与庭院",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "weather_rating",
+        "drainage_slope",
+        "anchor_type",
+        "ground_footprint_cm"
+      ],
+      "mount_semantics": "exterior",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    },
+    {
+      "id": "children_pets",
+      "label_zh": "儿童与宠物家居",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "safe_clearance_cm",
+        "access_height_cm",
+        "stability_requirement",
+        "material_safety"
+      ],
+      "mount_semantics": "floor_wall_or_surface",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    },
+    {
+      "id": "safety_security",
+      "label_zh": "安全、报警及消防",
+      "status": "planned",
+      "existing_families": [],
+      "shared_semantics": [
+        "mount_height_cm",
+        "clearance_cm",
+        "coverage_radius_cm",
+        "power_supply",
+        "code_region"
+      ],
+      "mount_semantics": "fixed_wall_ceiling",
+      "notes": "Structural or regulated family: only geometry concepts after schema/safety approval; do not invent code-compliant installation claims."
+    }
+  ],
+  "global_dimension_contract": {
+    "canonical_unit": "cm",
+    "wall_measure": "finished_inner_face",
+    "free_wall_span": "wall segment minus door/window/column/radiator/other obstructions",
+    "model_measurements": [
+      "nominal_parameters_cm",
+      "generated_measured_bbox_cm",
+      "clearance_envelope_cm"
+    ],
+    "geometric_footprint": "oriented 2D projection of validated generated mesh, never arbitrary fit-to-wall scaling",
+    "anchors": "stable wall_id, opening_id, space zone or item_id; offset measured along the wall cm",
+    "placement_states": [
+      "against_wall",
+      "centered",
+      "near_window",
+      "between",
+      "on_surface",
+      "wall_mounted",
+      "ceiling_mounted",
+      "free_standing"
+    ],
+    "render_scale": "one world-space cm always maps to 0.01 Blender metre; orthographic scale & camera parameters included in scene; do not autoshrink furniture to fit",
+    "fit_example": {
+      "wall_usable_cm": 250,
+      "sofa_measured_width_cm": 180,
+      "ratio": 0.72,
+      "remaining_cm": 70,
+      "left_if_centered_cm": 35,
+      "right_if_centered_cm": 35,
+      "requires_obstruction_check": true
+    },
+    "validation": "hard collisions/obstructions/door swings checked before aesthetics, user clearance requirement explicit and not universally 90cm",
+    "error_reporting": [
+      "fit_ok",
+      "measured_bbox_cm",
+      "remaining_wall_cm",
+      "left_offset_cm",
+      "right_offset_cm",
+      "clearance_violations",
+      "suggested_alternatives"
+    ]
+  },
+  "semantic_fields": {
+    "universal": [
+      "category",
+      "family",
+      "form",
+      "material_ref",
+      "mount_ref",
+      "measured_bbox_cm",
+      "orientation",
+      "clearance_profile"
+    ],
+    "shared_groups": [
+      "dimensions",
+      "appearance",
+      "ergonomics",
+      "function",
+      "hardware",
+      "lighting",
+      "mounting",
+      "constraints"
+    ],
+    "implementation_rule": "Only form-declared fields are editable; normalized category semantics map into each registered form. Never fake unsupported controls or allow unknown fields."
+  }
+}
