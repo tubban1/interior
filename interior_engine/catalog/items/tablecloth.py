@@ -114,6 +114,8 @@ def runner(p):
         for k in range(0, 7):
             a = math.pi / 2 * (1 - k / 6)
             path.append(Vector((-hx + R - rr * math.sin(a), 0, -R + rr * math.cos(a))))
+        # 2026-11-11 P1: woven runners do not cling to the end face like a bent board; the hang
+        # swings ~6 % of the drop away from the table end, growing with depth (applied below).
     else:
         path.append(Vector((-hx + 3, 0, T / 2)))
     n = max(4, int(L / 6))
@@ -133,7 +135,8 @@ def runner(p):
         for j in range(across + 1):
             y = wd * (j / across - .5)
             fold = math.sin(y * .28 + .7 * sgn) * .65 + math.sin(y * .47 + 1.8) * .23
-            x = q.x + sgn * u ** 1.3 * fold * 1.4
+            # outward swing off the end face + deeper gravity folds toward the hem
+            x = q.x + sgn * (u ** 1.6 * .06 * drop + u ** 1.3 * fold * 2.2)
             z = q.z + u ** 1.4 * (.34 * math.sin(y * .23 + sgn) - .17 * math.cos(y * .49))
             if not hanging:z += .055 * math.sin(y * .19 + q.x * .07)
             V.append((x, y, z))

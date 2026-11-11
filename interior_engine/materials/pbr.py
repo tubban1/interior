@@ -263,6 +263,49 @@ def create(name):
         lk.new(mixed.outputs["Color"],bump.inputs["Height"])
         lk.new(bump.outputs["Normal"],p.inputs["Normal"])
         return m
+    if name.startswith("wool_rug") or name=="jute_rug":
+        # 2026-11-11 P1: the former 0.4 mm noise made rugs read as flat painted boards at any
+        # normal viewing distance. Wool: heathered yarn mottling (~5 cm) x tufts (~3 mm cells,
+        # darker between tufts) with a 1.5 mm pile bump. Jute: braided rows (~8 x 5 mm).
+        dark,light={"wool_rug":("#C4B59A","#EDE3D1"),"wool_rug_clay":("#9C6247","#C69072"),
+                    "wool_rug_sage":("#838C72","#B1B9A2"),"wool_rug_charcoal":("#45433F","#6E6C66"),
+                    "jute_rug":("#8E7350","#CDB48C")}[name]
+        mottle=node(ns,"ShaderNodeTexNoise",-700,260)
+        mottle.inputs["Scale"].default_value=18.0;mottle.inputs["Detail"].default_value=4.0
+        mottle.inputs["Roughness"].default_value=.6
+        lk.new(vector,mottle.inputs["Vector"])
+        if name=="jute_rug":
+            rows=node(ns,"ShaderNodeTexWave",-700,40);rows.wave_type="BANDS";rows.bands_direction="X"
+            rows.inputs["Scale"].default_value=39.0;rows.inputs["Distortion"].default_value=1.2
+            rows.inputs["Detail"].default_value=2.0
+            lk.new(vector,rows.inputs["Vector"])
+            cols=node(ns,"ShaderNodeTexWave",-700,-160);cols.wave_type="BANDS";cols.bands_direction="Y"
+            cols.inputs["Scale"].default_value=63.0;cols.inputs["Distortion"].default_value=.8
+            lk.new(vector,cols.inputs["Vector"])
+            pile=node(ns,"ShaderNodeMath",-470,-40);pile.operation="MULTIPLY"
+            lk.new(rows.outputs["Fac"],pile.inputs[0]);lk.new(cols.outputs["Fac"],pile.inputs[1])
+            height=pile.outputs[0];bump_d=.0010
+        else:
+            vor=node(ns,"ShaderNodeTexVoronoi",-700,40)
+            vor.inputs["Scale"].default_value=330.0;vor.inputs["Randomness"].default_value=.85
+            lk.new(vector,vor.inputs["Vector"])
+            tuft=node(ns,"ShaderNodeMath",-470,-40);tuft.operation="POWER"
+            tuft.inputs[1].default_value=.55
+            lk.new(vor.outputs["Distance"],tuft.inputs[0])
+            inv=node(ns,"ShaderNodeMath",-300,-40);inv.operation="SUBTRACT";inv.inputs[0].default_value=1.0
+            lk.new(tuft.outputs[0],inv.inputs[1])
+            height=inv.outputs[0];bump_d=.0015
+        mix=node(ns,"ShaderNodeMixRGB",-150,160);mix.blend_type="MIX";mix.inputs[0].default_value=.45
+        lk.new(mottle.outputs["Fac"],mix.inputs[1]);lk.new(height,mix.inputs[2])
+        ramp=node(ns,"ShaderNodeValToRGB",60,160)
+        ramp.color_ramp.elements[0].position=.25;ramp.color_ramp.elements[0].color=rgba(dark)
+        ramp.color_ramp.elements[1].position=.78;ramp.color_ramp.elements[1].color=rgba(light)
+        lk.new(mix.outputs["Color"],ramp.inputs["Fac"]);lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
+        p.inputs["Sheen Weight"].default_value=.35 if name!="jute_rug" else .1
+        bump=node(ns,"ShaderNodeBump",300,-200)
+        bump.inputs["Strength"].default_value=.6;bump.inputs["Distance"].default_value=bump_d
+        lk.new(height,bump.inputs["Height"]);lk.new(bump.outputs["Normal"],p.inputs["Normal"])
+        return m
     if name=="brass":
         # Tangential brushed lines: stretched Y-axis micro-grooves, not sand grain.
         p.inputs["Anisotropic"].default_value=.76

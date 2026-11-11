@@ -82,8 +82,12 @@ def drape(parent,part,W,y_head,y_foot,top_z,drop_side,drop_foot,material,thick=3
                 x+=a*.4*math.cos(x/5.9)
             if dzx<.01 and dzy<.01:
                 # soft lofted top with low wrinkles, highest along the middle
-                loft=1.4*(1-(x/half)**2)
-                z+=loft+fold*.55*math.sin(x/11.0+y/23.0)*math.sin(y/13.0+.8)
+                # Down-filled loft (2026-11-11 P1): 3-4 cm crown, broad irregular baffles and
+                # a few soft diagonal ridges; falls off toward the side roll so edges stay tucked.
+                edge=max(0.0,1-(abs(x)/flat_x)**4)
+                loft=3.2*edge*(1-.35*(x/half)**2)
+                baffle=.9*math.sin(x/17.0+.6)*math.sin(y/21.0+1.1)+.5*math.sin((x+y)/9.5)*math.sin(y/31.0)
+                z+=loft+edge*fold*(baffle+.55*math.sin(x/11.0+y/23.0)*math.sin(y/13.0+.8))
             verts.append((x,y,z))
     faces=[]
     for j in range(ny):

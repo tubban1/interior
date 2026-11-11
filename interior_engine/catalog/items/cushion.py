@@ -148,9 +148,14 @@ def _pose(parts, pose, lean_deg, sink=1.2):
     cx = (min(p.x for p in allp) + max(p.x for p in allp)) / 2
     cy = (min(p.y for p in allp) + max(p.y for p in allp)) / 2
     s = sink if pose == "upright" else sink * .5
+    def settle(t):
+        # Contact flattening without folding faces: the former max(0, t) crushed the lowest band
+        # onto z=0 and flipped tiny faces (opposed normals, QA 2026-11-11). Quadratic ease on
+        # t in [-s, s] (f(-s)=0, f(s)=s, f'(s)=1) is monotonic, so orientation is preserved.
+        return t if t >= s else (t + s) ** 2 / (4 * s)
     res = []
     for V in out:
-        res.append([(p.x - cx, p.y - cy, max(0.0, p.z - zmin - s)) for p in V])
+        res.append([(p.x - cx, p.y - cy, settle(p.z - zmin - s)) for p in V])
     return res
 
 

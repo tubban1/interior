@@ -63,6 +63,10 @@ def tile_size_m(mat: bpy.types.Material) -> float:
         return 0.20
     if name == "brass":
         return 0.30
+    if name.startswith("wool_rug"):
+        return 0.40
+    if name == "jute_rug":
+        return 0.32
     scale = None
     if mat.use_nodes:
         for n in mat.node_tree.nodes:
