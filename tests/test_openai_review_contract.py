@@ -13,7 +13,7 @@ import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
 
-from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives.asymmetric import rsa, ed25519
 import jwt
 from mcp.server.auth.provider import AccessToken
 from fastapi.testclient import TestClient
@@ -82,6 +82,7 @@ class JwtVerifierTests(unittest.TestCase):
     def setUpClass(cls):
         cls.key = rsa.generate_private_key(public_exponent=65537,key_size=2048)
         cls.public = cls.key.public_key()
+        cls.ed_key = ed25519.Ed25519PrivateKey.generate()
         cls.config = OAuthConfig(
             issuer="https://auth.example.test",
             jwks_url="https://auth.example.test/keys",
@@ -115,6 +116,58 @@ class JwtVerifierTests(unittest.TestCase):
         self.assertIsNone(self._verify(self._token(iss="https://evil.example.test")))
         self.assertIsNone(self._verify(self._token(exp=1_600_000_000)))
         self.assertIsNone(self._verify("fake.bearer.token"))
+
+    def test_managed_neon_eddsa_resource_token_with_explicit_operator_policy(self):
+        config=OAuthConfig(
+            issuer="https://preview.neonauth.c-7.eu-central-1.aws.neon.tech/interior/auth",
+            jwks_url="https://preview.neonauth.c-7.eu-central-1.aws.neon.tech/jwks.json",
+            audience="https://interior.world2.co/mcp",
+            full_design_consent=True)
+        now=int(datetime.now(timezone.utc).timestamp())
+        def token(**claims):
+            body={"iss":config.issuer,"aud":[config.audience,config.issuer+"/oauth2/userinfo"],
+                  "iat":now,"exp":now+500,"sub":"valid-owner","scope":"openid profile email",
+                  "client_id":"consented-client"}
+            body.update(claims)
+            return jwt.encode(body,self.ed_key,algorithm="EdDSA",headers={"kid":"test-ed"})
+        def verify(raw,config=config):
+            verifier=JwtOAuthVerifier(config)
+            with patch.object(verifier.jwks,"get_signing_key_from_jwt",
+                              return_value=SimpleNamespace(key=self.ed_key.public_key())):
+                return asyncio.run(verifier.verify_token(raw))
+        approved=verify(token())
+        self.assertIsNotNone(approved)
+        self.assertEqual(approved.subject,"valid-owner")
+        self.assertEqual(set(approved.scopes),{auth.READ,auth.WRITE,auth.DELETE})
+        self.assertIsNone(verify(token(aud=["https://other.example.com/mcp"])))
+        self.assertIsNone(verify(token(iss="https://evil.example.test")))
+        self.assertIsNone(verify(token(exp=now-500)))
+        self.assertIsNone(verify(token(scope="email profile")))
+        wrong_key=ed25519.Ed25519PrivateKey.generate()
+        forged=jwt.encode({"iss":config.issuer,"aud":config.audience,"iat":now,
+                           "exp":now+500,"sub":"fake","scope":"openid"},
+                          wrong_key,algorithm="EdDSA",headers={"kid":"test-ed"})
+        self.assertIsNone(verify(forged))
+        # OIDC scopes alone MUST NOT grant operations unless the verified
+        # operator has explicitly chosen full-resource consent.
+        safe=OAuthConfig(config.issuer,config.jwks_url,config.audience)
+        unprivileged=verify(token(),safe)
+        self.assertIsNotNone(unprivileged)
+        self.assertNotIn(auth.WRITE,unprivileged.scopes)
+
+    def test_resource_wide_policy_must_be_explicit_and_neon_only(self):
+        env={
+            "INTERIOR_OAUTH_ISSUER":"https://preview.neonauth.eu-central-1.aws.neon.tech/interior/auth",
+            "INTERIOR_OAUTH_JWKS_URL":"https://preview.neonauth.eu-central-1.aws.neon.tech/jwks.json",
+            "INTERIOR_OAUTH_AUDIENCE":"https://interior.world2.co/mcp",
+            "INTERIOR_OAUTH_RESOURCE_PERMISSION_POLICY":"all_design_actions"}
+        with patch.dict(os.environ,env):
+            c=OAuthConfig.from_environment("https://interior.world2.co")
+            self.assertTrue(c.full_design_consent)
+        env["INTERIOR_OAUTH_ISSUER"]="https://evil.test"
+        with patch.dict(os.environ,env):
+            with self.assertRaises(RuntimeError):
+                OAuthConfig.from_environment("https://interior.world2.co")
 
     def test_only_complete_operator_https_config_accepted(self):
         env={k:v for k,v in os.environ.items() if k not in

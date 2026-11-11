@@ -24,6 +24,11 @@ class OAuthConfig:
     issuer: str
     jwks_url: str
     audience: str
+    # Managed Neon Auth currently advertises OIDC scopes, not custom
+    # per-tool scopes. A user-approved resource-bound access token can grant
+    # the documented full set of Interior design actions, only when the
+    # operator explicitly enables the single-resource consent policy.
+    full_design_consent: bool = False
 
     @classmethod
     def from_environment(cls, public_base_url: str) -> "OAuthConfig | None":
@@ -41,7 +46,13 @@ class OAuthConfig:
         if audience != public_base_url.rstrip("/") + "/mcp":
             raise RuntimeError("OAuth audience must match the exact configured Interior MCP resource")
         # JWKS is operator configuration, never an arbitrary user-provided URL.
-        return cls(issuer=issuer, jwks_url=jwks, audience=audience)
+        policy = os.environ.get("INTERIOR_OAUTH_RESOURCE_PERMISSION_POLICY", "").strip()
+        if policy and policy != "all_design_actions":
+            raise RuntimeError("Unsupported OAuth resource permission policy")
+        if policy and not urlparse(issuer).hostname.endswith(".neon.tech"):
+            raise RuntimeError("Resource-wide Interior consent policy requires managed Neon Auth")
+        return cls(issuer=issuer, jwks_url=jwks, audience=audience,
+                   full_design_consent=(policy == "all_design_actions"))
 
 
 class JwtOAuthVerifier:
@@ -69,7 +80,9 @@ class JwtOAuthVerifier:
         claims = jwt.decode(
             token,
             key.key,
-            algorithms=["RS256", "ES256"],
+            # Managed Neon Auth signs resource JWTs with Ed25519 (EdDSA).
+            # Never use algorithm choices provided by unverified headers.
+            algorithms=["EdDSA", "RS256", "ES256"],
             issuer=self.config.issuer,
             audience=self.config.audience,
             options={"require": ["exp", "iat", "sub", "iss", "aud"]},
@@ -85,6 +98,19 @@ class JwtOAuthVerifier:
             claim_scopes = claims.get("scp", [])
             scopes = claim_scopes if isinstance(claim_scopes, list) else []
         scopes = [s for s in scopes if isinstance(s, str) and len(s) <= 128]
+        if self.config.full_design_consent:
+            # Neon Managed OAuth Provider currently offers default OIDC
+            # scopes only. The authorization page explicitly discloses that
+            # approving the protected Interior MCP resource grants the
+            # ability to read, create, edit and delete one's designs.
+            # The JWT must be a user delegated token, not client_credentials,
+            # and must be valid specifically for this exact MCP audience.
+            if "openid" not in scopes or not isinstance(claims.get("sub"), str):
+                return None
+            scopes = [
+                "interior:design:read", "interior:design:write",
+                "interior:design:delete",
+            ]
         client = claims.get("client_id") or claims.get("azp") or "oauth-client"
         if not isinstance(client, str) or len(client) > 180:
             return None
