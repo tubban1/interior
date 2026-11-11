@@ -392,7 +392,7 @@ async def authorized_view(handle: str, x_viewer_capability: str | None = Header(
                             status_code=404, headers={"Cache-Control":"no-store"})
 
 def viewer_html():
-    return (HERE / "public" / "viewer.html").read_text(encoding="utf-8")
+    return (HERE / "ui" / "viewer.html").read_text(encoding="utf-8")
 
 @app.get("/view/{handle}")
 def viewer_shell(handle: str):
