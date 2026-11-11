@@ -15,6 +15,8 @@
 | `docs/`, `tests/`, `cases/`, `reference/` | 双方 | 已存在，继续保留历史基线、协作规范与测试 |
 | `output/` | 本地 | 被 Git 忽略，不用于同步源代码 |
 
+统一 Agent 模型制作规范见根目录 `AGENTS.md`、`CLAUDE.md`、`docs/COMPONENT_FACTORY.md`；Windows 共用本地批准资产库为 `C:\Users\i95i\mcp-workspace\interior-asset-library\`（不属于 Git）。
+
 跨平台规则见 `docs/SYNC_POLICY.md`；按需 Schema 和组件类别见 `docs/SCHEMA_DISCOVERY.md`。CI 验证在 `.github/workflows/verify.yml`，但不替代 Windows Blender 与实际云端安全验收。
 
 ---
