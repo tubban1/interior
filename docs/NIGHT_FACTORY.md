@@ -14,7 +14,7 @@
 
 ## 安装的独立工作树
 
-Mac: `/Users/wahaha/Documents/Me/Project/cursor/interior-night-worker`。
+Mac: `/Users/wahaha/interior-night-worker`（独立克隆，位于 `Documents` 之外，避免 macOS LaunchAgent 的 TCC 文件访问阻塞）。
 Windows: `C:\Users\i95i\mcp-workspace\interior-night-worker`。
 
 两个目录的 Git SHA 必须一致，且独立于原来的 Mac `interior/` 和 Windows task22 `interior/`。**不要在 Worker 的 detached HEAD 直接写模型源码**，也不要自动切换正在运行的 Worker Git 版本。模型源代码仍通过日间开发 PR 合并。
@@ -26,7 +26,7 @@ Windows: `C:\Users\i95i\mcp-workspace\interior-night-worker`。
 触发 00:30、01:00……08:30 共 17 次，最后一次仅生成报告；重新登录时 `RunAtLoad` 会检查当前窗口、资源后决定是否领取任务。
 
 ```bash
-cd /Users/wahaha/Documents/Me/Project/cursor/interior-night-worker
+cd /Users/wahaha/interior-night-worker
 /opt/homebrew/bin/python3 tools/night_factory/install_mac.py status
 /opt/homebrew/bin/python3 tools/night_factory/worker.py status --host mac
 /opt/homebrew/bin/python3 tools/night_factory/worker.py report --host mac
@@ -87,3 +87,5 @@ output/component_factory/runs/<run_id>/
 Mac Blender 5.2.1、Windows Blender 5.2.3，均可生成和导入 GLB，**但同参数 SHA256 不一致**。本方案仅保证同一候选文件的 SHA/结构校验及 Blender 复导入；不强求两台二进制相同。升级到相同 Blender 小版本并执行跨平台视觉/几何对比，才可调整要求。
 
 原始 Windows task22 未提交的 `cloud/`、脚本、生成资产保持不动。没有上线部署、R2/DNS 或 GLB export API 变更。
+
+**macOS TCC**：调度器需要使用独立克隆（自己的 `.git` 也不在 `Documents` 内）。通过 `git worktree` 从 `Documents` 主仓库建立的工作树仍会回指受保护的 Git 元数据，因此不推荐作为 LaunchAgent 的执行目录。Mac 使用 `~/.interior-night-blender.lock` 作为夜间 Blender 锁，实际进程检查防止与其他本机 Blender 重叠。
