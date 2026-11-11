@@ -312,6 +312,60 @@ async def bounds_and_rate(request:Request,call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
 
+# OAuth authorization pages: Neon Auth validates the signed oauth_query,
+# issues bearer tokens and owns identity. Interior only hosts user-facing
+# sign-in and consent screens. No local password storage.
+_AUTH_CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; "
+             "base-uri 'none'; object-src 'none'; "
+             "frame-ancestors 'none'; form-action 'none'")
+
+@app.get("/auth/config", include_in_schema=False)
+def public_auth_config():
+    base = os.environ.get("INTERIOR_NEON_AUTH_BASE_URL", "").strip().rstrip("/")
+    parsed = urlsplit(base)
+    if parsed.scheme != "https" or not parsed.hostname or not parsed.hostname.endswith(".neon.tech"):
+        return JSONResponse({"ok":False,"error":"AUTH_NOT_CONFIGURED"},status_code=503,
+                            headers={"Cache-Control":"no-store"})
+    return JSONResponse({"base_url":base},
+                        headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"})
+
+
+def auth_html(filename: str):
+    base = urlsplit(os.getenv("INTERIOR_NEON_AUTH_BASE_URL", ""))
+    trusted = (
+        base.scheme + "://" + base.netloc
+        if base.scheme == "https" and base.hostname and base.hostname.endswith(".neon.tech")
+        else "'none'"
+    )
+    return HTMLResponse((HERE/"ui"/filename).read_text(encoding="utf-8"),
+                        headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer",
+                                 "Content-Security-Policy":_AUTH_CSP + "; connect-src 'self' " + trusted,
+                                 "X-Frame-Options":"DENY",
+                                 "X-Robots-Tag":"noindex,nofollow"})
+
+
+@app.get("/auth/login", include_in_schema=False)
+def auth_login():
+    return auth_html("auth-login.html")
+
+
+@app.get("/auth/consent", include_in_schema=False)
+def auth_consent():
+    return auth_html("auth-consent.html")
+
+
+@app.get("/auth/client.js", include_in_schema=False)
+def auth_client_bundle():
+    return FileResponse(HERE/"ui"/"auth-client.js",media_type="application/javascript",
+                        headers={"Cache-Control":"public,max-age=120"})
+
+
+@app.get("/auth/style.css", include_in_schema=False)
+def auth_style():
+    return FileResponse(HERE/"ui"/"auth-style.css",media_type="text/css",
+                        headers={"Cache-Control":"public,max-age=120"})
+
+
 @app.get("/")
 def home():
     return HTMLResponse("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
