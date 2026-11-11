@@ -107,25 +107,32 @@ def folded(p):
             a0, a1 = (-math.pi / 2, math.pi / 2) if forward else (3 * math.pi / 2, math.pi / 2)
             P += _arc(cy, z + rad, rad, a0, a1, 9)[1:]
     ph = [r.uniform(0, 6.28) for _ in range(8)]
-    lay_of = [min(n - 1, max(0, round((pz - th / 2) / gap))) for _, pz in P]
+    # Continuous layer coordinate (0 = bottom layer): per-layer offsets blend smoothly through
+    # each fold arc instead of jumping where a rounded layer index changes (pinched normals).
+    lay_f = [min(n - 1.0, max(0.0, (pz - th / 2) / gap)) for _, pz in P]
     ribs = p["knit_ribs"] == "on"
 
     def thick(x, i):
         xn = 2 * x / W
         return th * (.62 + .38 * (1 - xn ** 6)) * _rib(x, ribs)
 
+    def blend(kf, fn):
+        k0 = int(math.floor(kf)); k1 = min(n - 1, k0 + 1); t = kf - k0
+        return fn(k0) * (1 - t) + fn(k1) * t
+
     def deform(x, y, z, i, nrm):
         xn = 2 * x / W
-        k = lay_of[i]
-        z2 = z * (1 + .35 * p["loft"] * (1 - xn * xn)) + .25 * k * math.sin(1.7 * xn + ph[k % 8]) * p["loft"]
+        kf = lay_f[i]
+        z2 = z * (1 + .35 * p["loft"] * (1 - xn * xn)) + blend(kf, lambda k: .25 * k * math.sin(1.7 * xn + ph[k % 8])) * p["loft"]
         # 2026-11-11 P1 (read as stacked thick sheets): upper layers sag at the side corners, each
         # fold sits slightly off the one below and the free edge ripples.
-        z2 -= min(k, 2) * gap * .35 * xn ** 6
-        y2 = y * (1 + .02 * (1 - xn * xn)) + .35 * math.sin(2.1 * xn + ph[(k + 3) % 8])
-        if k == n - 1:
-            y2 += .5 * math.sin(4.3 * xn + ph[6]) * max(0.0, abs(y) / max(1.0, D / 2))
-        shift = 1.1 * math.sin(ph[(k + 5) % 8]) if k else 0.0
-        return (x + shift + .4 * math.sin(math.pi * y / D + ph[k % 8]) * xn * xn, y2, max(0.0, z2))
+        z2 -= min(kf, 2.0) * gap * .35 * xn ** 6
+        y2 = y * (1 + .02 * (1 - xn * xn)) + blend(kf, lambda k: .35 * math.sin(2.1 * xn + ph[(k + 3) % 8]))
+        top = max(0.0, kf - (n - 2))          # 0 below the top layer -> 1 on it
+        y2 += top * .5 * math.sin(4.3 * xn + ph[6]) * max(0.0, abs(y) / max(1.0, D / 2))
+        shift = blend(kf, lambda k: 1.1 * math.sin(ph[(k + 5) % 8]) if k else 0.0)
+        wob = blend(kf, lambda k: math.sin(math.pi * y / D + ph[k % 8]))
+        return (x + shift + .4 * wob * xn * xn, y2, max(0.0, z2))
 
     V, F = _sheet(P, W, _cols(W, ribs), thick, deform)
     mesh_object(o, "cloth", V, F, [p["fabric"]])
