@@ -198,6 +198,18 @@ def main():
     hit_dir = Vector((.55, -.85, .40)).normalized()
     top_z = hi[2] if (hi[2] - lo[2]) < .25 * extent else lo[2] + (hi[2] - lo[2]) * .62
     target = Vector((mid[0], mid[1], top_z))
+    # Aim at a real asset surface: open furniture (tables, frames) has nothing at its bbox centre,
+    # so cast rays toward a few candidate points and focus on the first asset surface hit.
+    deps = bpy.context.evaluated_depsgraph_get()
+    asset = set(obs)
+    for fz in ([top_z] + [lo[2] + (hi[2] - lo[2]) * f for f in (.98, .9, .75, .5, .3)]):
+        cand = Vector((mid[0], mid[1], fz))
+        org = cand + hit_dir * (extent * 3 + 1)
+        ok, loc, _n, _i, hob, _m = sc.ray_cast(deps, org, (cand - org).normalized())
+        if ok and hob is not None and hob.original in asset:
+            target = loc
+            report["material_shot_target"] = {"object": hob.original.name, "point_m": [round(v, 4) for v in loc]}
+            break
     cam.location = target + hit_dir * .45
     aim(cam, target)
     sc.render.filepath = str(out / "reimport_material.png")
