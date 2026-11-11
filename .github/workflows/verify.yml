@@ -2,6 +2,9 @@ name: Interior cross-platform contract gates
 
 on:
   pull_request:
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
   workflow_dispatch:
 
 permissions:
@@ -29,6 +32,8 @@ jobs:
           python-version: '3.14'
       - name: Install developer-only dependencies
         run: python -m pip install -r requirements-dev.txt
+      - name: Install Agent-first cloud and protocol test dependencies
+        run: python -m pip install -r cloud/requirements.txt httpx
       - name: Verify folder contracts
         run: python tools/sync.py layout
       - name: Enforce component-branch scope
@@ -39,5 +44,7 @@ jobs:
         run: python tools/verify_schema.py
       - name: Portable unit tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Verify OpenAI candidate MCP review contract
+        run: python tools/review/check_tool_contract.py
       - name: Existing pure Python solver regressions
         run: python -B tests/verify_scene.py

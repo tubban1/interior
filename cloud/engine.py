@@ -1,0 +1,151 @@
+"""Bpy-free deterministic Interior compiler. The measured GLB manifest is authoritative.
+
+No geometry estimates and no local disk scene state. All external dimensions are cm.
+Only exact pre-baked parameter tiers may be referenced.
+"""
+from __future__ import annotations
+import copy
+import json
+import pathlib
+import re
+
+from interior_engine.space.layout import derive
+from interior_engine.solver.relations import resolve
+from interior_engine.validate.scene_checks import validate as check_scene
+
+HERE = pathlib.Path(__file__).resolve().parent
+_ID = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$")
+_FORBIDDEN = {"x", "y", "z", "xyz", "position", "position_cm", "rotation_deg", "euler", "coordinates"}
+MAX_SCENE_ITEMS = 40
+
+class CloudError(ValueError):
+    def __init__(self, code: str, message: str, *, reference=None):
+        super().__init__(message)
+        self.code = code
+        self.reference = reference
+
+def load_data():
+    with (HERE / "manifest.json").open("r", encoding="utf-8") as stream:
+        manifest = json.load(stream)
+    with (HERE / "catalog_index.json").open("r", encoding="utf-8") as stream:
+        catalog = json.load(stream)
+    if manifest.get("catalog_forms") != catalog.get("count"):
+        raise RuntimeError("Offline manifest/catalog version mismatch")
+    return manifest, catalog
+
+MANIFEST, CATALOG = load_data()
+ENTRIES = {(x["family"], x["form"]): x for x in CATALOG["items"]}
+TIERS = {}
+for asset in MANIFEST["assets"]:
+    TIERS.setdefault((asset["family"], asset["form"]), []).append(asset)
+
+def safe_id(value):
+    if not isinstance(value, str) or not _ID.fullmatch(value):
+        raise CloudError("INVALID_ID", "id must be 1-80 safe ASCII characters", reference="id")
+    return value
+
+def reject_coordinates(value):
+    if isinstance(value, dict):
+        for key, val in value.items():
+            if key in _FORBIDDEN:
+                raise CloudError("RAW_COORDINATES_FORBIDDEN", "Use anchor relationships, not XYZ", reference=key)
+            reject_coordinates(val)
+    elif isinstance(value, list):
+        for sub in value:
+            reject_coordinates(sub)
+
+def _entry(family, form):
+    try:
+        return ENTRIES[(family, form)]
+    except KeyError:
+        raise CloudError("UNKNOWN_FORM", "Unknown catalog family/form", reference=str(family)+"/"+str(form))
+
+def _validated_params(entry, supplied):
+    if supplied is None:
+        supplied = {}
+    if not isinstance(supplied, dict):
+        raise CloudError("INVALID_PARAMS", "params must be an object")
+    reject_coordinates(supplied)
+    descriptors = entry["params"]
+    unknown = set(supplied) - set(descriptors)
+    if unknown:
+        raise CloudError("UNKNOWN_PARAMETER", "Unknown parameters: " + ", ".join(sorted(unknown)),
+                         reference="params")
+    actual = {}
+    for name, descriptor in descriptors.items():
+        value = supplied.get(name, descriptor["default"])
+        kind = descriptor["type"]
+        ok = (kind == "number" and type(value) in (int, float)) or (
+            kind == "integer" and type(value) is int) or (
+            kind == "boolean" and type(value) is bool) or (
+            kind == "string" and type(value) is str)
+        if not ok:
+            raise CloudError("INVALID_TYPE", "Invalid type for " + name, reference=name)
+        if kind in ("number", "integer") and not (
+            descriptor.get("minimum", float("-inf")) <= value <= descriptor.get("maximum", float("inf"))):
+            raise CloudError("PARAM_OUT_OF_RANGE", "Outside schema range: " + name, reference=name)
+        if "enum" in descriptor and value not in descriptor["enum"]:
+            raise CloudError("INVALID_ENUM", "Unavailable enumeration value: " + name, reference=name)
+        actual[name] = value
+    return actual
+
+def find_asset(family, form, params=None):
+    entry = _entry(family, form)
+    actual = _validated_params(entry, params)
+    tiers = TIERS.get((family, form), [])
+    asset = next((a for a in tiers if a["params"] == actual), None)
+    if not asset:
+        raise CloudError("PARAM_TIER_UNAVAILABLE",
+                         "No approved asset exists for that combination",
+                         reference=str(family)+"/"+str(form))
+    if not asset.get("public_url") or asset.get("reviewed") is not True:
+        raise CloudError("ASSET_NOT_PUBLISHED", "Asset not QA-approved and available on CDN", reference=asset["id"])
+    return asset
+
+def make_space(params):
+    if not isinstance(params, dict):
+        raise CloudError("INVALID_SPACE", "Space must be an object")
+    reject_coordinates(params)
+    safe_id(params.get("id"))
+    layout = derive(params)
+    if not layout["validation"]["ok"]:
+        issue = layout["validation"]["errors"][0]
+        raise CloudError(issue.get("code", "INVALID_SPACE"), issue.get("message", "Space invalid"),
+                         reference=issue.get("reference"))
+    return layout
+
+def compile_scene(scene):
+    if not isinstance(scene, dict):
+        raise CloudError("INVALID_SCENE", "Scene must be a JSON object")
+    reject_coordinates(scene)
+    safe_id(scene.get("id"))
+    items = scene.get("items")
+    if not isinstance(items, list):
+        raise CloudError("INVALID_ITEMS", "Scene items must be an array")
+    if len(items) > MAX_SCENE_ITEMS:
+        raise CloudError("ITEM_LIMIT", "A scene may contain no more than 40 items")
+    if len({x.get("id") for x in items if isinstance(x, dict)}) != len(items):
+        raise CloudError("DUPLICATE_ID", "Item ids must be unique")
+    if not isinstance(scene.get("space"), dict):
+        raise CloudError("INVALID_SPACE", "Scene must embed space parameters")
+    layout = make_space(scene["space"])
+    models = {}
+    selected_assets = {}
+    for item in items:
+        if not isinstance(item, dict):
+            raise CloudError("INVALID_ITEM", "Each item must be an object")
+        iid = safe_id(item.get("id"))
+        rel = item.get("place")
+        if not isinstance(rel, dict) or len(set(rel) & {"wall","walls","zone","relative_to","around","on","attach_to"}) != 1:
+            raise CloudError("AMBIGUOUS_ANCHOR", "Exactly one primary anchor is required", reference=iid)
+        asset = find_asset(item["family"], item["form"], item.get("params", {}))
+        selected_assets[iid] = asset
+        models[iid] = {"bbox_cm": asset["bbox"], "metadata": asset["metadata"],
+                       "actual_params": asset["params"], "family": asset["family"], "form": asset["form"]}
+    solved = resolve(scene, layout, models)
+    checks = check_scene(scene, layout, solved, models)
+    for row in solved.get("items", []):
+        asset = selected_assets[row["id"]]
+        row["asset_id"] = asset["id"]
+        row["glb_url"] = asset["public_url"]
+    return {"layout": layout, "solution": solved, "validation": checks}
