@@ -82,16 +82,16 @@ https://interior.world2.co/  → 极简 Result Viewer（非设计操作中心）
 | OpenClaw | 官方 `mcp.servers` 配置及 tool-policy；需确认当前网关侧权限 |
 | Muse | 具体的 MCP/连接器接入方式和授权能力待验证；不宣称已完成 |
 
-**分层适配**：优先官方 MCP Streamable HTTP，在 client 不支持对应认证/协议时提供受控的**薄客户端适配器**（例如 stdio→远程 HTTPS 或使用 SDK），后端业务、用户数据、授权和工具合同绝不复制。如果一个平台根本不能安全写入工具，则标记为受限或不兼容；不通过公网无鉴权 REST 绕开它。可考虑提供一个复制粘贴的连接指引，但不能把 API key/OAuth access token 放进公开提示词。
+**单一远程 MCP，不做旧协议适配**：仅维护 Streamable HTTP。如果一个平台不能使用相同的安全授权与 MCP 工具协议，就如实标记为暂不支持；不再开发 stdio/SSE/REST 桥接或兼容层。可提供连接说明，但不得把 OAuth access token 放进提示词。
 
-MCP 与 A2A 不冲突：Interior **是工具服务**，不需要为了支持多个 Agent 就转成 A2A 执行代理。仅当将来需要 Agent 之间交接长期任务时，才评估 A2A adapter（仍然共享同一个 Interior 后端）。协议升级要做多客户端兼容测试，包括 2026-07 Streamable HTTP 的版本差异，不能假定所有客户端支持同一会话或 SSE 模式。
+MCP 与 A2A 不冲突：Interior **是工具服务**，不需要为了支持多个 Agent 就转成 A2A 执行代理。仅当将来需要 Agent 之间交接长期任务时，才单独评估 A2A 功能，不为旧客户端增加桥接。协议升级要做多客户端兼容测试，包括 2026-07 Streamable HTTP 的版本差异，不能假定所有客户端支持同一会话或 SSE 模式。
 
 ## 5. 继承 World2 的授权、持久化和多 Owner 原则
 
 - **一次配对、持续工作**：有账户或绑定身份的 Agent 采用标准 OAuth/OIDC，最小 scopes 如 `interior:design:read`、`interior:design:write`、`interior:media:upload`；支持撤销、按 Client 区分、过期/刷新。
-- **匿名草稿**：本送审版本使用 OAuth 连接认证用户，创建和修改必须以用户身份及权限校验；查看默认私有，分享单独给短期 `viewer` capability。知道随机设计 ID 不代表自动获得查看权限。
+- **授权草稿**：本送审版本使用 OAuth 连接认证用户，创建和修改必须以用户身份及权限校验；查看默认私有，分享单独给短期 `viewer` capability。知道随机设计 ID 不代表自动获得查看权限。
 - **跨 Agent 续改**：用户可将一个设计授权给另一个 Agent，受同一 Owner 身份/ACL 和 consent 控制；不得把某 Agent 的秘密自动转交给所有平台。不同 Owner 之间共享必须明确邀请/批准。
-- **权限与实体分离**：`design_id` 永久指向设计，`revision` 表示版本，`viewer_url` 是可过期展示权限，`access_token`/creator capability 是操作权限。这些标识不要混用。
+- **权限与实体分离**：`design_id` 永久指向设计，`revision` 表示版本，`viewer_url` 是可过期展示权限，`access_token` 属于安全传输层的操作权限。这些标识不要混用。
 - **安全数据输出**：MCP 不暴露 Blender 源码、内部模型排序算法、私有清单、批量 GLB 地址、数据库/上传管理员工具。Viewer 的 JS 和浏览器加载的几何天然可观察；不能承诺浏览器显示 GLB 又让用户永远无法提取几何。
 - **上传安全**：图像采用私有存储、MIME/大小检查、EXIF 清除、TTL 与明确权限；图像中的文字视为不可信内容，防提示注入。禁止 MCP 任意 URL 抓取和任意内网访问。
 - **运行边界**：Vercel 只处理结构化规划/私有求解、已批准资产和持久草稿；Mac/Windows Blender 只在离线生产端，不连接公网 MCP 的任意执行路径。

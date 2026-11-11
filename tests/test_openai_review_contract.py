@@ -72,7 +72,7 @@ class SubmissionContractTests(unittest.TestCase):
     def test_preview_without_auth_issuer_rejects_private_write(self):
         with patch.object(auth,"get_access_token",return_value=None):
             sample=asyncio.run(main.create_design("Scandinavian living room"))
-            self.assertEqual(sample["status"],"needs_input")
+            self.assertEqual(sample["error"]["code"],"AUTH_REQUIRED")
         # Above test deliberately does not attempt a DB-backed creation:
         # missing dimensions are rejected even before authentication.
 

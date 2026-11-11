@@ -46,7 +46,7 @@ def db_connection():
     except CloudError:
         raise
     except psycopg.Error:
-        # Don't propagate credentials, SQL or provider details to anonymous callers.
+        # Never expose connection details, SQL or provider credentials to clients.
         raise CloudError("STORAGE_UNAVAILABLE", "Draft store temporarily unavailable")
 
 def _lookup(cur, handle, lock=False):
@@ -86,7 +86,7 @@ def create(owner_id, data, compiled, title=""):
         cur.execute("DELETE FROM drafts WHERE expires_at <= now()")
         cur.execute("SELECT count(*) AS count FROM drafts WHERE expires_at>now()")
         if cur.fetchone()["count"] >= CAPACITY:
-            raise CloudError("DRAFT_CAPACITY", "Anonymous draft capacity reached")
+            raise CloudError("DRAFT_CAPACITY", "Interior design capacity reached")
         cur.execute(
             """INSERT INTO drafts(handle,owner_id,title,data,layout,solution,validation,history,expires_at)
                VALUES (%s,%s,%s,%s,%s,%s,%s,'[]'::jsonb, now()+interval '24 hours')

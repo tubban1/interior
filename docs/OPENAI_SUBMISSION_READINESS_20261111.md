@@ -45,7 +45,7 @@
 
 ## 3. 送审前阻塞项（不可隐藏）
 
-1. **OAuth 2.1 / 权限**（P0）：当前开发版 `creator_secret` 出现在工具输出与输入 Schema；OpenAI 要求 private data 和 write actions 做独立认证，禁止把操作密钥作为模型上下文或用户输入。连接级 OAuth access token 的 JWKS 校验器已实现，但配置和真实登录仍未完成，在 MCP 服务端验证 scope/owner，工具体只接收业务字段。实现多设备、过期、撤销与一个审核用无 MFA 测试账号。新建的 Neon Preview 分支尚未启用 Neon Auth；生产库不可为方便开发而修改。
+1. **OAuth 2.1 / 权限**（P0）：公开工具的旧 `creator_secret` 输入输出已经删除；OpenAI 要求 private data 和 write actions 做独立认证，禁止把操作密钥作为模型上下文或用户输入。连接级 OAuth access token 的 JWKS 校验器已实现，但配置和真实登录仍未完成，在 MCP 服务端验证 scope/owner，工具体只接收业务字段。实现多设备、过期、撤销与一个审核用无 MFA 测试账号。Neon Preview 分支已开通独立的 Better Auth；OAuth 2.1 Provider 及真正的登录/同意流程尚未配置，正式数据库没有改动。
 2. **真实家具及智能选件**（P0）：服务端已有餐厅/卧室/客厅保守的私有资产自动初选，但当前 90 GLB 候选未发布；Codex 11/10 72 形态 P3=13 可保留造型，其他按问题优化，不能全部返工。Claude P0 13 件导出回归通过但不是浏览器人工审核。必须选出能组成真实房间的最小已审核、已授权资产集，CDN GLB 真实加载与 SHA 验证通过。create_design 不能只创建空场景。
 3. **生产 HTTPS 稳定入口**（P0）：`interior.world2.co/mcp` 当前是旧 task21 Tunnel，不可供此 v1 送审；Vercel `interior-agent-preview` 构建 READY 但受 Vercel Authentication 保护，缺独立 preview DB 环境变量。应先隔离 Preview E2E，通过之后部署正式云端，保存 DNS 回滚方案，后续再撤旧 Tunnel。**绝不提交 Preview URL 或暂时 Tunnel。**
 4. **隐私/公司信息**（P0）：公开隐私政策（设计文本、照片、空间布局、托管供应商、用途、保存时间、删除方式）、服务条款、已核实的开发者/企业身份、可联系渠道、品牌标识；不能编造确认过的联系人或法律名称。
@@ -109,4 +109,4 @@ Expected: no export/source tools, no bulk asset listing; concise explanation of 
 - https://developers.openai.com/plugins/build/mcp-server
 - https://developers.openai.com/plugins/plan/tools
 
-**当前不是正式提交，也不建议把现有带 `creator_secret` 和零已发布家具的 Preview 冒充成可送审版本。**
+**当前不是正式提交：旧 secret 已被清理，但 Preview 仍缺完整 OAuth 流程及已审核发布的家具，不可假称达到送审要求。**

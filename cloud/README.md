@@ -1,6 +1,6 @@
 # Interior Cloud — OpenAI review candidate (not submitted or published)
 
-This directory is the **isolated, tracked integration of the task22 cloud prototype** on the `mac/agent-first-implementation` branch. The original uncommitted Windows task22 and active Claude model worktrees have not been overwritten. This is **not** a production Vercel release.
+This is the **only Interior Agent-first cloud implementation** in the Mac `interior/` repository. No old MCP/REST compatibility layer. Windows Claude is an independent *model build worker*, not a second product backend. This commit is not yet the publicly approved production release.
 
 ## Native inline MCP Apps UI
 
@@ -39,10 +39,10 @@ Environment variables:
 
 ## Deployment gate
 
-1. Review GitHub Draft PR #7/CI. **Previous Preview build was READY**, but this OAuth review branch is a new unverified candidate; exact evidence: `../docs/AGENT_FIRST_PREVIEW_STATUS_20261111.md`.
-2. Preview Vercel project is `interior-agent-preview` (separate from original `interior-mcp`); Neon branch is `agent-first-preview-20261111`. **Preview credentials could not be securely configured automatically, so persistent E2E is blocked**. Never run Preview against the existing shared production database.
+1. Review the single Draft PR #8 and its CI. The isolated Preview build is READY but its private OAuth and asset flows remain unverified; exact evidence: `../docs/AGENT_FIRST_PREVIEW_STATUS_20261111.md`.
+2. Preview Vercel project is `interior-agent-preview` (separate from original `interior-mcp`); Neon branch is `agent-first-preview-20261111`. **Preview branch has Better Auth enabled, but the OAuth Provider and encrypted Vercel database/signer credentials are not yet configured, so persistent E2E is blocked**. Never run Preview against the existing shared production database.
 3. Supply the OAuth issuer/JWKS/audience, separated DB connection and `INTERIOR_VIEW_SIGNING_KEY` through encrypted project config (do not commit it).
-4. Apply idempotent SQL migrations to the Preview DB, then validate real MCP `create_design → refine_design → get_scene` and Viewer refresh with two **actual** supported Agent clients. The two simulated harnesses in tests are not evidence of ChatGPT/Claude platform compatibility.
+4. Apply only the clean-slate owner-designs SQL schema to the Preview DB, then validate real MCP `create_design → refine_design → get_scene` and Viewer refresh with two **actual** supported Agent clients. The two simulated harnesses in tests are not evidence of ChatGPT/Claude platform compatibility.
 5. Review & publish a coherent small set of QA-passed GLBs with correct texture/UV. Until then `furniture_ready=false` and no end-to-end furnished room can be called ready.
 6. Only after Preview, privacy, storage, Viewer and actual clients pass can `interior.world2.co` be reassigned. Keep current Cloudflare Tunnel active for rollback until formally retired.
 

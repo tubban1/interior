@@ -232,7 +232,7 @@ class AgentFirstIntegrationTests(unittest.TestCase):
         self.assertFalse(hasattr(main,"create_space"))
         self.assertFalse(hasattr(main,"get_catalog"))
         self.assertFalse(hasattr(main,"preview_item"))
-        schema=(ROOT/"cloud"/"migrations"/"001_anonymous_drafts.sql").read_text()
+        schema=(ROOT/"cloud"/"migrations"/"001_owner_designs.sql").read_text()
         self.assertNotIn("kind IN ('space', 'scene')",schema)
 
     def test_unsupported_photo_or_no_dimensions_does_not_write(self):

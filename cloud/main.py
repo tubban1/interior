@@ -1,4 +1,4 @@
-"""Interior anonymous cloud MCP: FastAPI + stateless Streamable HTTP, no Blender.
+"""Interior OAuth-owner-bound MCP: FastAPI + stateless HTTP, no Blender.
 
 All 3D is rendered client-side. No export tool and no user GLB download.
 """
@@ -34,7 +34,8 @@ OAUTH_VERIFIER = JwtOAuthVerifier(OAUTH_CONFIG) if OAUTH_CONFIG else None
 
 mcp = FastMCP("Interior", instructions=(
     "Interior is an agent-first room design service. Available tools: "
-    "get_capabilities, create_design, get_design, refine_design, get_scene. "
+    "get_capabilities, create_design, get_design, refine_design, add_furniture, "
+    "remove_furniture, undo_design, delete_design, get_scene. "
     "Use a structured space measured in centimetres; request missing dimensions instead of guessing. "
     "The server alone validates layouts and QA-approved assets. "
     "Private reads and writes require OAuth; never ask for access tokens or passwords as tool inputs. "
@@ -79,16 +80,19 @@ async def create_design(request: str, goal: str = "new_design",
                         media_refs: list[str] | None = None,
                         allow_empty_room: bool = False) -> DesignResult:
     try:
+        # Fail closed even for incomplete designs: no unauthenticated planning
+        # endpoint or implicit secret-based draft fallback.
+        owner_id = auth.actor(auth.WRITE)
         prepared = agent_service.prepare_design(request, goal, space, items,
                                                 media_refs, allow_empty_room)
         if prepared["status"] != "ready" or not prepared["ok"]:
             return prepared
-        # Never persist a scene the browser cannot view; the secret must be
+        # Never persist a scene the browser cannot view: the signer must be
         # configured before any write can happen in a deployed environment.
         if view_access.url("imd_" + "0"*32, BASE_URL) is None:
             raise engine.CloudError("VIEW_NOT_CONFIGURED",
                                     "Read-only viewer is not configured")
-        row = await _work(store.create, auth.actor(auth.WRITE), prepared["data"],
+        row = await _work(store.create, owner_id, prepared["data"],
                           prepared["compiled"], prepared["data"]["space"]["id"])
         result = agent_service.design_projection(row, view_access.url(row["handle"], BASE_URL))
         return result
