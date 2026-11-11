@@ -7,8 +7,8 @@
   "blender_windows_version": "5.2.3",
   "night_policy": {
     "one_chatgpt_job_per_night": true,
-    "operation": "select one ready job then Windows Blender build+verify",
-    "existing_factory_note": "Existing scheduled Night Factory jobs.v1.json remains untouched. It executes registered bounded variants on Mac/Windows and cannot create new geometry code.",
+    "operation": "select one new P1 form ready_for_agent_authoring, author in isolated clean Windows component worktree, then Blender build+verify; never bake dimensions into multiple fake model forms",
+    "existing_factory_note": "Legacy local Night Factory remains separately scheduled and makes GLB parameter variants; it is not this new-form roadmap. Consider retiring variant pre-bakes only after runtime Three.js geometry fidelity is verified. Do not alter its OS scheduler in this PR.",
     "working_hours": "Europe/Zurich 00:30-08:30",
     "authoring_requires_agent": "Agent must be authorized and create in clean Windows model worktree; no unattended chatbot execution guarantee without a connected scheduled run",
     "run_single_blender": true,
@@ -18,652 +18,10 @@
     "approval_required": true
   },
   "release_gates": {
-    "registered_variant": "existing family/form valid params, full QA, real measured bbox, exact source SHA",
-    "new_form": "after category semantics and generation module added in isolated Windows branch, matching form declared in canonical registry; exact QA+PR",
+    "new_form": "After Mac category semantic review, author Windows generator in dedicated clean worktree, declare new form in canonical registry, and verify genuine Blender GLB + metadata + human review before any asset publish",
     "installed_fixture": "Mac Space Shell anchoring/plumbing/wet-zone/door-opening rules approved before adding Windows Blender models"
   },
   "jobs": [
-    {
-      "id": "IR-001",
-      "priority": "P0",
-      "category": "seating",
-      "family": "sofa",
-      "form": "two_seat",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 180,
-        "depth": 89,
-        "fabric": "sofa_fabric"
-      },
-      "target_wall_usable_cm": 250,
-      "design_goal": "1.8m sofa on 2.5m finished wall; centered margins 35cm",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-002",
-      "priority": "P0",
-      "category": "seating",
-      "family": "sofa",
-      "form": "three_seat",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 240,
-        "depth": 89,
-        "fabric": "linen"
-      },
-      "target_wall_usable_cm": 300,
-      "design_goal": "2.4m sofa on 3m wall",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-003",
-      "priority": "P0",
-      "category": "seating",
-      "family": "sofa",
-      "form": "L_corner",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 265,
-        "depth": 89,
-        "chaise_depth": 163,
-        "chaise_side": "right"
-      },
-      "target_wall_usable_cm": 340,
-      "design_goal": "L sofa near a wall; chaise path and turning clearance",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-004",
-      "priority": "P0",
-      "category": "occasional_tables",
-      "family": "coffee_table",
-      "form": "rect",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 100,
-        "depth": 60,
-        "height": 40
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Proportional to 1.8m sofa",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-005",
-      "priority": "P0",
-      "category": "occasional_tables",
-      "family": "coffee_table",
-      "form": "round",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "diameter": 80,
-        "height": 40
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Small living room circulation comparison",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-006",
-      "priority": "P0",
-      "category": "soft_furnishings",
-      "family": "rug",
-      "form": "rect",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 200,
-        "depth": 140
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Under 1.8m sofa, correct visible perimeter",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-007",
-      "priority": "P0",
-      "category": "occasional_tables",
-      "family": "side_table",
-      "form": "round_pedestal",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "diameter": 40,
-        "height": 55
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Side table near sofa without obstruction",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-008",
-      "priority": "P0",
-      "category": "lighting",
-      "family": "lamp",
-      "form": "floor_arc",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "height": 185,
-        "reach": 125,
-        "color_temperature": 2700
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Arc projection and headroom checks",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-009",
-      "priority": "P0",
-      "category": "dining_tables",
-      "family": "table",
-      "form": "rect",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 140,
-        "depth": 80,
-        "height": 75
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Four-person dining with chair clearance",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-010",
-      "priority": "P0",
-      "category": "dining_tables",
-      "family": "table",
-      "form": "round",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "diameter": 100,
-        "height": 75,
-        "base": "four_legs"
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Round table four-person dining",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-011",
-      "priority": "P0",
-      "category": "seating",
-      "family": "chair",
-      "form": "dining_wood",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 48,
-        "depth": 53,
-        "seat_height": 45
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Real chair pullback and egress",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-012",
-      "priority": "P0",
-      "category": "sleeping",
-      "family": "bed",
-      "form": "platform",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "mattress": "160x200",
-        "frame_height": 22
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Bed with side access checks",
-      "room_contexts": [
-        "bedroom"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-013",
-      "priority": "P0",
-      "category": "storage",
-      "family": "cabinet",
-      "form": "nightstand",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 48,
-        "depth": 40,
-        "height": 55
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Bedside with drawer access",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-014",
-      "priority": "P0",
-      "category": "storage",
-      "family": "wardrobe",
-      "form": "two_door",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 100,
-        "depth": 60,
-        "height": 210
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Wardrobe hinges and front clearance",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-015",
-      "priority": "P0",
-      "category": "storage",
-      "family": "shelf",
-      "form": "bookcase",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 80,
-        "depth": 32,
-        "height": 190,
-        "shelf_count": 5
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Bookcase against wall, anchor & stability",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-016",
-      "priority": "P0",
-      "category": "workstations",
-      "family": "desk",
-      "form": "simple",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 120,
-        "depth": 60,
-        "height": 75
-      },
-      "target_wall_usable_cm": 250,
-      "design_goal": "Desk chair + circulation at 2.5m wall",
-      "room_contexts": [
-        "study"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-017",
-      "priority": "P0",
-      "category": "soft_furnishings",
-      "family": "curtain",
-      "form": "straight",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "width": 200,
-        "drop": 240,
-        "open": 40
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Window-mounted curtain with opening and radiator",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
-    {
-      "id": "IR-018",
-      "priority": "P0",
-      "category": "plants_floral",
-      "family": "plant",
-      "form": "floor_pot",
-      "job_type": "registered_parameter_variant",
-      "status": "ready",
-      "host": "windows",
-      "params": {
-        "height": 150,
-        "pot_diameter": 34
-      },
-      "target_wall_usable_cm": null,
-      "design_goal": "Floor plant near window and sofa",
-      "room_contexts": [
-        "living",
-        "dining",
-        "multi_use"
-      ],
-      "qa_required": [
-        "registry_contract",
-        "actual_bbox_cm",
-        "mesh_integrity",
-        "uv_material_integrity",
-        "blender_reimport",
-        "preview_image",
-        "dimension_scene_fixture",
-        "rights",
-        "human_visual",
-        "browser_studio"
-      ],
-      "human_review_required": true,
-      "upload_allowed_without_review": false
-    },
     {
       "id": "IR-019",
       "priority": "P1",
@@ -671,7 +29,7 @@
       "family": "ottoman",
       "form": "round",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -703,7 +61,7 @@
       "family": "bench",
       "form": "dining_straight",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -735,7 +93,7 @@
       "family": "office_chair",
       "form": "ergonomic",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -765,7 +123,7 @@
       "family": "console",
       "form": "entry_narrow",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -797,7 +155,7 @@
       "family": "shoe_cabinet",
       "form": "flip_front",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -829,7 +187,7 @@
       "family": "coat_rack",
       "form": "floor",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -861,7 +219,7 @@
       "family": "desk",
       "form": "L_corner",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -891,7 +249,7 @@
       "family": "sofa",
       "form": "modular_corner",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -923,7 +281,7 @@
       "family": "media_screen",
       "form": "tv_wall",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -955,7 +313,7 @@
       "family": "art_frame",
       "form": "rect",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -987,7 +345,7 @@
       "family": "lamp",
       "form": "linear_pendant",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -1019,7 +377,7 @@
       "family": "room_divider",
       "form": "open_slat",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -1051,7 +409,7 @@
       "family": "storage",
       "form": "cube_modular",
       "job_type": "new_form",
-      "status": "planned",
+      "status": "ready_for_agent_authoring",
       "host": "windows",
       "params": null,
       "target_wall_usable_cm": null,
@@ -1824,5 +1182,14 @@
       "human_review_required": true,
       "upload_allowed_without_review": false
     }
-  ]
+  ],
+  "source_parameter_scenarios": "catalog/parameter_scenarios.v1.json",
+  "model_count": 37,
+  "runtime_parameterization": {
+    "existing_forms": "Change validated instance parameters at runtime without creating distinct model catalog entries for every size/material.",
+    "renderer": "Three.js: semantic component geometry, shape-preserving part resize/replication, or vetted morph targets; simple whole-GLB scale only where explicitly shape-safe; never distortion of sofa arms or upholstery.",
+    "source_of_truth": "Scene service stores requested dimensions, effective render dimensions and measured oriented bounds; 1cm = 0.01m at viewer.",
+    "no_claim": "Current cloud/public/viewer.js loads fixed GLBs with transform only; form-specific runtime geometry editing is NOT implemented.",
+    "milestone": "Implement param-driven component render semantics in Mac Viewer and validate 18 parameter scenarios before eliminating legacy variant bakes."
+  }
 }

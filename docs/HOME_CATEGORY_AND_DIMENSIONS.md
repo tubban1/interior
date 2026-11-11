@@ -131,72 +131,93 @@ Mac 负责语义、Space、布局求解、MCP 和 UI；Windows 负责 Blender �
 `glb_sha256`、`geometry_qa`、`visual_qa`、`rights`、`reviewer`。
 未审核字段不得填虚假的通过状态。
 
-## D. 从类别列表扩展模型
+## D. 模型扩展与参数化渲染的边界（用户确认）
 
-机器读取 `catalog/model_roadmap.v1.json`；现有 55 项候选任务分四级：
+**新的模型 = 新的几何形态（family/form），不是相同形态的不同尺寸或颜色。**
+一个可调宽度的双人沙发无论 150、180 还是 200cm，都属于同一
+`sofa/two_seat` 模型。改变尺寸、材质和符合现有形态定义的布置，
+应通过参数和 Three.js 运行时表现；**不得为每个数值烘焙一个新 GLB 并计入模型数**。
 
-- P0（18）：已经注册的模型，生产真实尺寸/材质变体；
-  第一个是 180cm 双人沙发，以 250cm 墙面验证。
-- P1（13）：缺少的普通家具形态；ChatGPT/Codex/Claude 需要编写
-  Windows 注册表/生成器的真正新几何、经 QA 和 PR。
-- P2（18）：厨房/卫浴/门窗/固定家电；
-  必须先做 Mac Space/安装/接口准入，防止生成精美但不可装入房间的模型。
-- P3（6）：户外/儿童/宠物/安全及 HVAC 延伸；需先核实适用工程标准。
+正式家居模型扩展路线图：`catalog/model_roadmap.v1.json`，共 **37 个新模型形态**：
+- P1（13）：新的活动家具形态，供夜间 Windows ChatGPT 在独立工作区编写生成器、Blender 验收。
+- P2（18）：厨房、卫浴、门窗等固定设施，先由 Mac 完成空间/安装规则，再由 Windows 建模。
+- P3（6）：户外、儿童/宠物、安全与暖通，等待领域与安全标准确认。
 
-Roadmap 是增量的：继续从 24 类别扩充，先完善日常家居实际使用，
-不追求用堆砌 GLB 的数量充当空间设计能力。
+原来的 18 项 P0 **已从模型生产队列移除**，作为 `catalog/parameter_scenarios.v1.json`
+里的 **18 个运行时参数与空间比例验收场景**；不属于“待建模型”。
 
-## E. 夜间自动化如何协同既有 Night Factory
+### Three.js 真正参数化，并不只是 `scene.scale.set`
 
-已在用的 Windows `InteriorNightFactory-Windows` 每晚 00:30–08:30
-每 30 分钟检查一次；它处理 144 项固定 `jobs.v1.json` 的一半任务，
-以及 Mac 在本机处理另一半。不改它的调度、状态库或执行代码。
+当前生产 Viewer `cloud/public/viewer.js` 只通过 GLTFLoader 加载静态 GLB，
+设置 `position_cm` 和 `rotation_deg`，**还没有按模型参数重建几何**。
+之后的 Mac 运行时设计应采用按形态声明的三种策略：
 
-另有 `tools/catalog_roadmap.py`（Mac owner，独立 SQLite 状态、
-输出在 `output/catalog_roadmap.sqlite3`），为新的 ChatGPT 夜间
-选单保存当夜最多**一个**任务。其设计不替代已有 Night Factory：
+1. **真实可参数化几何**：Three.js `BufferGeometry` / 装配部件节点，
+   例如伸缩沙发座面/重复坐垫模块，而扶手、沙发脚和缝线维持真实尺寸。
+2. **带约束的部件局部变形**：分离固定端件与可伸缩中间件，
+   只能作用于已声明的可变形组件；保持 UV、法线、接缝正确。
+3. **仅在形状安全时进行整体缩放**：如纯盒体、某些简洁桌面。
+   绝不能把整个沙发、人物、圆灯或复杂织物整体横向拉长来伪装参数化。
+
+Agent 负责传递 `width_cm`、`depth_cm`、材质、相对墙/物件的关系；
+Mac Schema 验证范围和单位；Three.js 生成或变换符合形态声明的几何，
+再回传有效占地（或使用经过证明的参数化包围盒）给布局验证。
+一个数值是否支持**连续变形**由 `form` 的运行时能力声明，而不是默认全部支持。
+缺少这种支持时，不能谎称“传任意参数即可渲染”；应给用户有据可查的最近可用资产或提示尚未支持。
+
+例如 2.5m 完整可用墙上的 1.8m 沙发，按有效几何尺寸 180cm
+可得 72% 占墙比、剩余 70cm，居中每边 35cm；
+这是一项**计算预期**，并非当前 Three.js Viewer 已通过的几何测量，
+实施后必须在 Browser Viewer 和空间校验器中验证。
+
+## E. 夜间自动化与旧 Night Factory 的关系
+
+现有 Windows `InteriorNightFactory-Windows` 和 Mac Night Factory 仍有
+原来 144 条参数变体清单；它们执行的是**旧的预烘焙计划**，
+不能因为旧计划的成功数上升，就认为新增了全家居几何模型。
+本次没有擅自修改、停用这两台机器的系统计划任务；
+后续通过单独的有验收证据的 PR，在 Three.js 连续参数渲染功能完成后，
+调整或退休多余的 GLB 变体烘焙。
+
+新的 ChatGPT 夜间新模型任务读取 `catalog/model_roadmap.v1.json`，
+由 `tools/catalog_roadmap.py` 管理独立的每晚最多一项领取状态。
+**只有 P1 的新 form** 属于可以先尝试自动建模的队列；
+P2、P3 尚需 Mac Space 语义与安全准入。
 
 ```bash
-# Mac：纯只读 Schema 检查
 python3 tools/catalog_roadmap.py validate
-# Mac：仅查看下一个可生产任务
 python3 tools/catalog_roadmap.py next
-# 真实授权的 ChatGPT 夜间执行前
+# 第一个真正新模型 IR-019 = ottoman/round
 python3 tools/catalog_roadmap.py claim
-# 仅完成 Windows workflow build+verify、重新读取 item GLB SHA 后
-python3 tools/catalog_roadmap.py complete --job IR-001 \
-  --run-id ir-001-some-run --sha256 <ACTUAL_64_HEX_SHA>
-# 若设备、源码或 QA 不可用，记录阻塞，绝不伪造完成
-python3 tools/catalog_roadmap.py block --job IR-001 --note "reason"
+# Windows 生成器 source + Blender workflow.py build/verify + 实测 SHA 之后
+python3 tools/catalog_roadmap.py complete --job IR-019 \
+  --run-id ir-019-ottoman-round --sha256 <ACTUAL_64_HEX_SHA>
 ```
 
-Windows ChatGPT（通过已授权 OWL LAB）按 `AGENTS.md`：
-- 只使用**独立干净的 Windows 模型工作区**；保护 task22、Claude 和
-  detached Night Factory 工作区。新几何代码需按 Windows 组件 PR 管理。
-- Windows 原生 `Blender 5.2.3 -b -t 1`，
-  `tools/component_factory/workflow.py build/verify`；
-  检测已有 Blender 或锁占用时跳过，不并行烧机器。
-- 夜间只允许产出 `candidate_verified`；不 `stage`、不写 approved
-  manifest、不上传 Blob、不发布生产、不更改 MCP 九工具。
-- 早晨现有 08:45 日报继续只读汇总；用于模型质量/版本审查。
+Night Agent 通过 OWL LAB 在 Windows **独立干净组件工作树**
+设计新 `family/form`，申报准确的尺寸、共享语义、部件结构、
+材料与挂靠方式，执行 Blender `-b -t 1`、`workflow.py build/verify`
+并保留日志、GLB、SHA、预览图。源码走独立 Windows 组件 PR，
+人工视觉审核之前**不 stage、不写 approved manifest、不上传 Blob、不公开发布**。
 
-**限制：** 系统 Task Scheduler 是可靠本地执行器，
-ChatGPT 的夜间推理/编写新几何则依赖单独的定时 Agent 任务和当时
-OWL Windows 权限。订阅不等于自动的 API 后台建模服务；
-如果调度器运行时无法访问 Windows，必须报告阻塞，
-不能说“夜里已生成”。未审核的模型仍不得上线。
+夜间推理调度依赖授权 Agent 工具在线和正确工作区；若无权限、
+机器离线或 Blender 占用则报告阻塞，不捏造成功。
+既有 Night Factory 每 30 分钟批产变体不是夜间 ChatGPT
+自行创作全新家具的证明。
 
-## F. 验收门槛与下一轮
+## F. 验收与产品方向
 
-1. 分类映射覆盖现有 31 family，27 个多形态家族应共享类别语义，
-   不覆盖各 form 独立有效参数；
-2. 1.8m/2.5m 比例案例生成实际 GLB + 相同厘米坐标的 Viewer 图；
-3. 优先覆盖狭窄、常规和大空间，验证不同长宽的家具关系/门扇；
-4. 新 P1/P2 form 需要真实 Blender 产生 + 复导入 + 视觉评审 + PR，
-   不能仅凭目录待办字段标记模型已实现；
-5. 公共九工具不变；类别发现与建议规则先内部，正式 UI/Schema
-   改动在 Preview 验收通过后纳入单一集成 PR。
+1. 类别和 31 个现有 Family 维持唯一映射；当前 72 Form 继续有效。
+2. **18 个参数场景**验证 Three.js 的真实尺寸、形状保持、材料、
+   浏览器中比例显示和布局校验；这些不需要 18 个新 Blender 模型。
+3. Mac 实现 `requested/effective/measured_dimensions_cm` 的区分，
+   不允许旧 GLB 的单轴整体缩放把用户感知尺寸做假。
+4. 37 个新增 Form 由 Windows 生成器生产，按实际 GLB、预览、SHA、
+   视觉审核、PR、云端发布各阶段分别验收。
+5. MCP 九个公开工具保持不变；Runtime 适配先在 Preview 验证。
+6. 当前一切均为设计+排产范围的改动，**Three.js 参数化运行时尚未实现**，
+   不冒充用户已能在线自由调节所有家具尺寸。
 
-本次规划不启动 Blender、不变更线上资产目录/Blob、不自动扩容
-生产数据库。现在需要的是可审计的“真实尺寸 → 位置 → 验证 → 预览”
-闭环，而非更多未经验证的模型数量。
+本次修正只改变 Mac 的分类/路线图/队列与测试，
+不修改原有 Blender generator、旧 Night Factory 工作树、
+Vercel 生产、GLB 资产或 OAuth。

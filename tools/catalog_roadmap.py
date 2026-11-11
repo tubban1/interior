@@ -41,6 +41,9 @@ def read_manifest():
             family_owner[family] = cat["id"]
     if len(family_owner) != 31:
         raise ValueError("Expected current 31 registered families")
+    scenarios = json.loads((ROOT / "catalog" / "parameter_scenarios.v1.json").read_text(encoding="utf-8"))
+    if len(scenarios.get("tests", [])) != 18:
+        raise ValueError("Expected 18 runtime parameter acceptance scenarios")
     declared = {x["id"] for x in categories}
     jobs = roadmap.get("jobs", [])
     if len({x["id"] for x in jobs}) != len(jobs):
@@ -48,13 +51,13 @@ def read_manifest():
     for job in jobs:
         if job["category"] not in declared or job.get("host") != "windows":
             raise ValueError("Invalid Windows category task")
-        if job["job_type"] == "registered_parameter_variant":
-            if (job["family"] not in family_owner or
-                    family_owner[job["family"]] != job["category"] or
-                    not isinstance(job["params"], dict)):
-                raise ValueError("Existing variants must reference the correct registered family")
-        if job["job_type"] == "new_form" and job["status"] == "ready":
-            raise ValueError("New geometry must first pass separate schema and source review")
+        if job["job_type"] != "new_form":
+            raise ValueError("Model expansion queue must not contain parameter variants")
+        if job["status"] == "ready_for_agent_authoring":
+            if job["priority"] != "P1" or job.get("params") is not None:
+                raise ValueError("Only non-existing P1 forms can enter nightly authoring")
+        if job["priority"] == "P2" and job["status"] != "blocked_on_space_semantics":
+            raise ValueError("Installed fixtures require Mac spatial semantics first")
     return taxonomy, roadmap
 
 
@@ -94,8 +97,8 @@ def select_job(conn, jobs, night):
                 {"job_id": current[0], "status":current[1],
                  "run_id":current[2], "note":current[3]}, "night":night}
     completed = {row[0] for row in conn.execute("SELECT job_id FROM runs")}
-    available = [job for job in jobs if job["status"] == "ready"
-                 and job["job_type"] == "registered_parameter_variant"
+    available = [job for job in jobs if job["status"] == "ready_for_agent_authoring"
+                 and job["job_type"] == "new_form"
                  and job["id"] not in completed]
     available.sort(key=lambda x: (int(x["priority"][1:]), x["id"]))
     return {"state": "ready" if available else "empty", "job":
@@ -118,7 +121,8 @@ def main(argv=None):
     if args.action == "validate":
         by_priority = Counter(j["priority"] for j in jobs)
         print(json.dumps({"valid":True,"categories":len(taxonomy["categories"]),
-                          "existing_families":31,"jobs":len(jobs),
+                          "existing_families":31,"new_model_jobs":len(jobs),
+                          "runtime_parameter_tests":18,
                           "priority_counts":dict(by_priority)},ensure_ascii=False))
         return 0
     night = args.night or shift_date()
@@ -147,7 +151,8 @@ def main(argv=None):
                 job = selection["job"]
                 conn.execute("INSERT INTO runs(job_id,night,status,updated_at) VALUES (?,?,?,?)",
                              (job["id"],night,"claimed",stamp()))
-            print(json.dumps({"claimed":True,"night":night,"job":job},ensure_ascii=False))
+            print(json.dumps({"claimed":True,"night":night,"job":job,
+                              "instruction":"Author new geometry in isolated Windows model worktree; do not treat parameters as new models"},ensure_ascii=False))
         elif args.action in ("complete","block"):
             if not args.job:
                 p.error("--job is required")

@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "id": "interior-runtime-parameter-scenarios",
+  "description": "Existing model family/form parameter and real-size visualization acceptance scenarios; these are NOT Blender model production jobs.",
+  "owner": "Mac scene semantics and Three.js runtime; optional Windows parametric model decomposition validation",
+  "new_model_count": 0,
+  "tests": [
+    {
+      "id": "PS-001",
+      "category": "seating",
+      "family": "sofa",
+      "form": "two_seat",
+      "params": {
+        "width": 180,
+        "depth": 89,
+        "fabric": "sofa_fabric"
+      },
+      "target_wall_usable_cm": 250,
+      "purpose": "1.8m sofa on 2.5m finished wall; centered margins 35cm",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-002",
+      "category": "seating",
+      "family": "sofa",
+      "form": "three_seat",
+      "params": {
+        "width": 240,
+        "depth": 89,
+        "fabric": "linen"
+      },
+      "target_wall_usable_cm": 300,
+      "purpose": "2.4m sofa on 3m wall",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-003",
+      "category": "seating",
+      "family": "sofa",
+      "form": "L_corner",
+      "params": {
+        "width": 265,
+        "depth": 89,
+        "chaise_depth": 163,
+        "chaise_side": "right"
+      },
+      "target_wall_usable_cm": 340,
+      "purpose": "L sofa near a wall; chaise path and turning clearance",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-004",
+      "category": "occasional_tables",
+      "family": "coffee_table",
+      "form": "rect",
+      "params": {
+        "width": 100,
+        "depth": 60,
+        "height": 40
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Proportional to 1.8m sofa",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-005",
+      "category": "occasional_tables",
+      "family": "coffee_table",
+      "form": "round",
+      "params": {
+        "diameter": 80,
+        "height": 40
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Small living room circulation comparison",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-006",
+      "category": "soft_furnishings",
+      "family": "rug",
+      "form": "rect",
+      "params": {
+        "width": 200,
+        "depth": 140
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Under 1.8m sofa, correct visible perimeter",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-007",
+      "category": "occasional_tables",
+      "family": "side_table",
+      "form": "round_pedestal",
+      "params": {
+        "diameter": 40,
+        "height": 55
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Side table near sofa without obstruction",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-008",
+      "category": "lighting",
+      "family": "lamp",
+      "form": "floor_arc",
+      "params": {
+        "height": 185,
+        "reach": 125,
+        "color_temperature": 2700
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Arc projection and headroom checks",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-009",
+      "category": "dining_tables",
+      "family": "table",
+      "form": "rect",
+      "params": {
+        "width": 140,
+        "depth": 80,
+        "height": 75
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Four-person dining with chair clearance",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-010",
+      "category": "dining_tables",
+      "family": "table",
+      "form": "round",
+      "params": {
+        "diameter": 100,
+        "height": 75,
+        "base": "four_legs"
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Round table four-person dining",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-011",
+      "category": "seating",
+      "family": "chair",
+      "form": "dining_wood",
+      "params": {
+        "width": 48,
+        "depth": 53,
+        "seat_height": 45
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Real chair pullback and egress",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-012",
+      "category": "sleeping",
+      "family": "bed",
+      "form": "platform",
+      "params": {
+        "mattress": "160x200",
+        "frame_height": 22
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Bed with side access checks",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-013",
+      "category": "storage",
+      "family": "cabinet",
+      "form": "nightstand",
+      "params": {
+        "width": 48,
+        "depth": 40,
+        "height": 55
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Bedside with drawer access",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-014",
+      "category": "storage",
+      "family": "wardrobe",
+      "form": "two_door",
+      "params": {
+        "width": 100,
+        "depth": 60,
+        "height": 210
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Wardrobe hinges and front clearance",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-015",
+      "category": "storage",
+      "family": "shelf",
+      "form": "bookcase",
+      "params": {
+        "width": 80,
+        "depth": 32,
+        "height": 190,
+        "shelf_count": 5
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Bookcase against wall, anchor & stability",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-016",
+      "category": "workstations",
+      "family": "desk",
+      "form": "simple",
+      "params": {
+        "width": 120,
+        "depth": 60,
+        "height": 75
+      },
+      "target_wall_usable_cm": 250,
+      "purpose": "Desk chair + circulation at 2.5m wall",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-017",
+      "category": "soft_furnishings",
+      "family": "curtain",
+      "form": "straight",
+      "params": {
+        "width": 200,
+        "drop": 240,
+        "open": 40
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Window-mounted curtain with opening and radiator",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    },
+    {
+      "id": "PS-018",
+      "category": "plants_floral",
+      "family": "plant",
+      "form": "floor_pot",
+      "params": {
+        "height": 150,
+        "pot_diameter": 34
+      },
+      "target_wall_usable_cm": null,
+      "purpose": "Floor plant near window and sofa",
+      "acceptance": "Physical size, form-specific geometry, stable visual proportion, no forbidden auto-scaling; verify real Scene solver and Three.js rendering",
+      "status": "planned_runtime_validation"
+    }
+  ]
+}

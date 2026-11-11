@@ -440,12 +440,14 @@
     "render_scale": "one world-space cm always maps to 0.01 Blender metre; orthographic scale & camera parameters included in scene; do not autoshrink furniture to fit",
     "fit_example": {
       "wall_usable_cm": 250,
-      "sofa_measured_width_cm": 180,
       "ratio": 0.72,
       "remaining_cm": 70,
       "left_if_centered_cm": 35,
       "right_if_centered_cm": 35,
-      "requires_obstruction_check": true
+      "requires_obstruction_check": true,
+      "sofa_requested_width_cm": 180,
+      "actual_measured_width_cm": null,
+      "calculation_assumption": "Illustrative only: assumes effective mesh width equals requested 180cm; remeasure after runtime deformation."
     },
     "validation": "hard collisions/obstructions/door swings checked before aesthetics, user clearance requirement explicit and not universally 90cm",
     "error_reporting": [
