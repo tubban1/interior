@@ -14,7 +14,9 @@ Fix, run just before export on the item hierarchy only:
    identical texture alignment on repeated parts.
 3. Bake every procedural Base Color into a tileable sRGB texture and every procedural
    bump into a tangent-space normal map (Cycles, flat T x T metre bake plane, deterministic).
-   Textures use MIRRORED_REPEAT, so a non-periodic procedural pattern tiles without seams.
+   Tiles are made seamless (REPEAT): wave/thread frequencies are snapped to whole periods per
+   half tile, then a separable offset-and-crossfade hides the non-periodic noise at the wrap.
+   (MIRRORED_REPEAT was tried first: it doubled threads and flipped normals at tile borders.)
 4. Rebuild each material as a plain glTF-compatible Principled BSDF: image Base Color,
    Normal Map, scalar roughness/metallic, and keep supported extensions (transmission,
    IOR, sheen, anisotropy, emission). Blackbody colours become constant RGB.
@@ -29,6 +31,7 @@ import math
 
 import bmesh
 import bpy
+import numpy as np
 from mathutils import Vector
 
 WOOD = {"oak", "walnut", "dark_wood"}
@@ -230,6 +233,46 @@ def _new_image(name: str, px: int, data: bool) -> bpy.types.Image:
     return img
 
 
+def periodize_waves(mat, tile: float) -> None:
+    """Snap Wave texture frequencies so half a tile holds a whole number of periods.
+
+    Blender BANDS: n = 20 * scale * coord, period = 2*pi / (20*scale). Changes are <~2 %."""
+    for n in mat.node_tree.nodes:
+        if n.type == "TEX_WAVE":
+            sc = n.inputs["Scale"].default_value
+            k = max(1, round(20.0 * sc * (tile / 2) / (2 * math.pi)))
+            n.inputs["Scale"].default_value = k * 2 * math.pi / (20.0 * (tile / 2))
+
+
+def make_seamless(img, normal: bool = False) -> None:
+    """Separable offset-and-crossfade: the result wraps (REPEAT) without a visible border.
+
+    Pass 1 blends the image with itself rolled by half a tile in X using a weight that is 0 at
+    the X borders and 1 in the middle (where the rolled copy has its own seam); pass 2 does
+    the same in Y. Each pass keeps the periodicity created by the previous one."""
+    w, h = img.size
+    a = np.empty(w * h * 4, dtype=np.float32)
+    img.pixels.foreach_get(a)
+    a = a.reshape(h, w, 4)
+
+    def weight(n):
+        d = np.minimum(np.arange(n) + .5, n - np.arange(n) - .5) / n   # 0 at border .. .5 centre
+        t = np.clip(d / .25, 0, 1)
+        return (t * t * (3 - 2 * t)).astype(np.float32)               # smoothstep
+
+    wx = weight(w)[None, :, None]
+    a = wx * a + (1 - wx) * np.roll(a, w // 2, axis=1)
+    wy = weight(h)[:, None, None]
+    a = wy * a + (1 - wy) * np.roll(a, h // 2, axis=0)
+    if normal:
+        v = a[..., :3] * 2 - 1
+        v /= np.maximum(np.linalg.norm(v, axis=2, keepdims=True), 1e-6)
+        a[..., :3] = v * .5 + .5
+    a[..., 3] = 1.0
+    img.pixels.foreach_set(a.ravel())
+    img.update()
+
+
 def _bake_into(mat, img, bake_type: str, out_socket=None) -> None:
     nt = mat.node_tree
     tex = nt.nodes.new("ShaderNodeTexImage")
@@ -254,6 +297,7 @@ def _bake_into(mat, img, bake_type: str, out_socket=None) -> None:
     if restore is not None:
         nt.links.new(restore, out.inputs["Surface"])
     nt.nodes.remove(tex)
+    make_seamless(img, normal=(bake_type == "NORMAL"))
     # JPEG keeps GLBs small; AUTO export format then embeds image/jpeg.
     img.file_format = "JPEG"
     img.pack()
@@ -274,14 +318,14 @@ def _rebuild(mat, base_img, normal_img, constants: dict) -> None:
     if base_img is not None:
         t = nt.nodes.new("ShaderNodeTexImage")
         t.image = base_img
-        t.extension = "MIRROR"
+        t.extension = "REPEAT"
         t.interpolation = "Linear"
         t.location = (p.location.x - 420, p.location.y + 120)
         nt.links.new(t.outputs["Color"], p.inputs["Base Color"])
     if normal_img is not None:
         t = nt.nodes.new("ShaderNodeTexImage")
         t.image = normal_img
-        t.extension = "MIRROR"
+        t.extension = "REPEAT"
         t.interpolation = "Linear"
         t.location = (p.location.x - 640, p.location.y - 320)
         nm = nt.nodes.new("ShaderNodeNormalMap")
@@ -315,6 +359,7 @@ def convert_material(mat, rig: _BakeRig) -> dict:
             constants[sock_name] = c
     base_src = _linked_from(p.inputs["Base Color"])
     if base_src is not None and "Base Color" not in constants:
+        periodize_waves(mat, tile)
         rig.plane(tile, mat)
         base_img = _new_image(f"{key}_basecolor", rig.px, data=False)
         _bake_into(mat, base_img, "EMIT", base_src)
