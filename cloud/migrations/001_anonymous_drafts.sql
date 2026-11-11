@@ -4,7 +4,6 @@
 CREATE TABLE IF NOT EXISTS drafts (
     handle TEXT PRIMARY KEY,
     secret_hash TEXT NOT NULL,
-    kind TEXT NOT NULL CHECK (kind IN ('space', 'scene')),
     title TEXT NOT NULL DEFAULT '',
     data JSONB NOT NULL,
     layout JSONB,

@@ -33,7 +33,7 @@ class AgentServiceTests(unittest.TestCase):
 
     def row(self):
         p=self.sample()
-        return {"handle":"imd_"+"a"*32,"version":1,"kind":"scene",
+        return {"handle":"imd_"+"a"*32,"version":1,
                 "title":"My room","data":p["data"],"layout":p["compiled"]["layout"],
                 "solution":p["compiled"]["solution"],"validation":p["compiled"]["validation"],
                 "expires_at":"2026-11-12T10:00:00+00:00"}
@@ -66,7 +66,7 @@ class AgentServiceTests(unittest.TestCase):
         a=engine.MANIFEST["assets"][0]
         with patch.dict(a,{"public_url":"https://assets.example/test.glb","reviewed":False}):
             with self.assertRaises(engine.CloudError) as cm:
-                engine.get_asset(a["id"])
+                engine.find_asset(a["family"], a["form"], a["params"])
         self.assertEqual(cm.exception.code,"ASSET_NOT_PUBLISHED")
 
     def test_creator_and_viewer_projection_are_allowlisted(self):

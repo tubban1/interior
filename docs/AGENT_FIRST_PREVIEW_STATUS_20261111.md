@@ -19,11 +19,11 @@ Status: **PREVIEW BUILD READY, FUNCTIONAL E2E BLOCKED**, not a production launch
 
 ## Validated locally (Python 3.14)
 
-- 51/51 repository tests pass (12 unit + API + MCP protocol among them).
+- 52/52 repository tests pass (12 unit + API + MCP protocol among them).
 - Streamable HTTP `initialize`, `tools/list` and real JSON-RPC `tools/call` returned HTTP 200 with MCP SDK 1.30.0.
 - Two *simulated* independent harness identities exercised `create_design → refine_design → get_scene` using an in-memory fake DB; wrong creator secret and stale revision were denied, anonymous scene/asset endpoints could not enumerate private records.
 - 8/8 valid scene cases and 7/7 invalid cases, schema validation, manifest metadata and branch ownership checks all passed.
-- 90 task22 GLB candidates remain **unpublished** and have not passed visual/Studio approval. `published_approved_assets=0`. Production API now returns `needs_input` instead of falsely marking a requested furnished room as ready, unless an Agent explicitly requests `allow_empty_room=true`.
+- 90 task22 GLB candidates remain **unpublished** and have not passed visual/Viewer approval. `published_approved_assets=0`. Production API now returns `needs_input` instead of falsely marking a requested furnished room as ready, unless an Agent explicitly requests `allow_empty_room=true`.
 - Private uploaded-photo intake not yet available (`photo_upload_available=false`). Natural-language semantic ranking not yet available.
 
 ## Must pass before production
@@ -35,3 +35,10 @@ Status: **PREVIEW BUILD READY, FUNCTIONAL E2E BLOCKED**, not a production launch
 5. Stage a tested production build and switch **only** the `interior.world2.co` record after acceptance. Keep task21 Tunnel for rollback until verified cutover. Do not modify Bloomroom or unrelated `world2.co` records.
 
 **No merge into main, live DNS changes, Tunnel removal, production user data writes, or published GLB changes occurred in this stage.**
+
+## 2026-11-11 clean-slate update
+
+- Codex asset triage: docs/ASSET_TRIAGE_20261111.md; P3 13 forms retained rather than blanket redesigned; 0 reviewed-and-published URLs does not mean 0 usable shapes.
+- Removed historical low-level MCP tool implementations, old REST routes, old single-item Studio mode, and dead engine catalog/UI helpers. Public MCP = only 5 Agent-first tools; Viewer = only /view and /api/view.
+- Removed unused space-only draft kind from code and the new schema. On the **isolated Preview-only Neon branch**, after checking 0 drafts, dropped the obsolete kind column. Production/main database unchanged.
+- Final test evidence and Git SHA are reported in the later PR commit and CI result; existing Preview URLs will redeploy automatically only on this isolated Vercel project.

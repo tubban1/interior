@@ -29,11 +29,11 @@ class MemoryStore:
         self.creator="ims_test_secret_private"
         self.counter=0
 
-    def create(self, kind, data, compiled, title=""):
+    def create(self, data, compiled, title=""):
         self.counter+=1
         key="imd_"+f"{self.counter:032x}"
         row={
-            "handle":key,"kind":kind,"title":title,"data":copy.deepcopy(data),
+            "handle":key,"title":title,"data":copy.deepcopy(data),
             "layout":compiled["layout"],"solution":compiled["solution"],
             "validation":compiled["validation"],"version":1,
             "created_at":"2026-11-11T10:00:00+00:00",
@@ -126,7 +126,7 @@ class AgentFirstIntegrationTests(unittest.TestCase):
         # These routes are served by FastAPI and need no running MCP lifespan.
         client=TestClient(main.app)
         r=client.get("/api/scene/"+key)
-        self.assertEqual(r.status_code,403)
+        self.assertEqual(r.status_code,404)
         r=client.get("/api/view/"+key)
         self.assertEqual(r.status_code,403)
         r=client.get("/api/view/"+key,headers={"X-Viewer-Capability":"bad"})
@@ -141,6 +141,28 @@ class AgentFirstIntegrationTests(unittest.TestCase):
         shell=client.get("/view/"+key)
         self.assertEqual(shell.status_code,200)
         self.assertNotIn("Dining room for two",shell.text)
+
+    def test_v2_viewer_static_only_no_old_routes_or_backend_tools(self):
+        client=TestClient(main.app)
+        routes={r.path for r in main.app.routes}
+        self.assertTrue({"/api/view/{handle}","/view/{handle}",
+                         "/viewer.js","/viewer.css"} <= routes)
+        self.assertFalse({"/api/assets","/api/assets/{asset_id}",
+                          "/api/scene/{handle}","/studio/{handle}",
+                          "/studio/item/{asset_id}","/api/preview/{handle}"} & routes)
+        for path in ("/viewer.js","/viewer.css"):
+            self.assertEqual(client.get(path).status_code,200)
+        shell=client.get("/view/imd_"+"0"*32)
+        self.assertEqual(shell.status_code,200)
+        self.assertIn("/viewer.js",shell.text)
+        self.assertIn("/viewer.css",shell.text)
+        self.assertNotIn("/studio.js",shell.text)
+        # No generic space draft kind or obsolete tools in the new backend.
+        self.assertFalse(hasattr(main,"create_space"))
+        self.assertFalse(hasattr(main,"get_catalog"))
+        self.assertFalse(hasattr(main,"preview_item"))
+        schema=(ROOT/"cloud"/"migrations"/"001_anonymous_drafts.sql").read_text()
+        self.assertNotIn("kind IN ('space', 'scene')",schema)
 
     def test_unsupported_photo_or_no_dimensions_does_not_write(self):
         res=asyncio.run(main.create_design("Bedroom without measurements"))

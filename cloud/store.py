@@ -26,7 +26,6 @@ def _hash(secret):
 def _public(row):
     return {
         "handle": row["handle"],
-        "kind": row["kind"],
         "title": row["title"],
         "data": row["data"],
         "layout": row["layout"],
@@ -82,9 +81,8 @@ def _authenticate(row, secret):
     if not hmac.compare_digest(row["secret_hash"], _hash(secret)):
         raise CloudError("SECRET_INVALID", "Creator secret invalid")
 
-def create(kind, data, compiled, title=""):
-    if kind not in ("space", "scene"):
-        raise CloudError("INVALID_DRAFT_KIND", "Unsupported draft kind")
+def create(data, compiled, title=""):
+    """Create only a scene design; obsolete space-only draft type is removed."""
     handle = "imd_" + secrets.token_hex(16)
     secret = "ims_" + secrets.token_hex(24)
     with db_connection() as conn, conn.cursor() as cur:
@@ -94,10 +92,10 @@ def create(kind, data, compiled, title=""):
         if cur.fetchone()["count"] >= CAPACITY:
             raise CloudError("DRAFT_CAPACITY", "Anonymous draft capacity reached")
         cur.execute(
-            """INSERT INTO drafts(handle,secret_hash,kind,title,data,layout,solution,validation,history,expires_at)
-               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,'[]'::jsonb, now()+interval '24 hours')
+            """INSERT INTO drafts(handle,secret_hash,title,data,layout,solution,validation,history,expires_at)
+               VALUES (%s,%s,%s,%s,%s,%s,%s,'[]'::jsonb, now()+interval '24 hours')
                RETURNING *""",
-            (handle,_hash(secret),kind,str(title)[:80], Jsonb(data),
+            (handle,_hash(secret),str(title)[:80], Jsonb(data),
              Jsonb(compiled.get("layout")), Jsonb(compiled.get("solution")),
              Jsonb(compiled.get("validation"))))
         result=_public(cur.fetchone())
@@ -122,7 +120,7 @@ def mutate(handle,secret,transform,allow_undo=False,expected_revision=None):
             changed=None
         else:
             new_data,compiled,changed=transform(copy.deepcopy(old))
-            if row["kind"]=="scene" and changed:
+            if changed:
                 before={i["id"]:i for i in (old["solution"] or {}).get("items",[])}
                 after={i["id"]:i for i in (compiled.get("solution") or {}).get("items",[])}
                 drift=[]

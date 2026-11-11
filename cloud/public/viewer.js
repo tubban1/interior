@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-// Read-only Studio. Browser fetches pre-baked GLB assets to render;
+// Read-only Viewer. Browser fetches QA-approved GLB assets to render;
 // there is deliberately no exporter, no download button, and no write API.
 const stage = document.getElementById("stage");
 const overlay = document.getElementById("loading");
@@ -192,30 +192,12 @@ function fillItems(rows) {
     list.append(li);
   }
 }
-async function loadStudio() {
+async function loadViewer() {
   try {
     setupThree();
     const parts=location.pathname.split("/").filter(Boolean);
-    const itemPage=parts[1]==="item";
-    if (itemPage) {
-      const assetId=parts[2];
-      const res=await fetch("/api/assets/"+encodeURIComponent(assetId),{cache:"no-store"});
-      const asset=await res.json();
-      if(!res.ok || !asset.ok)throw new Error(asset.error?.message||"Asset not found");
-      title.textContent=assetId.replaceAll("_"," ");
-      sceneTitle.textContent="Single-item preview";
-      description.textContent="This is a pre-generated Blender asset shown in a browser studio.";
-      count.textContent="1";roomType.textContent="Individual furniture";expiry.textContent="Not applicable";
-      fillItems([{id:assetId,family:"Catalog",form:"Item"}]);
-      setMessage("Loading model");
-      await addAsset(asset.glb_url,assetId,[0,0,0],0);
-      const dims=asset.bbox_cm?.size||[100,100,100];
-      extent=Math.max(...dims.map(toM),1.4);
-      target=new THREE.Vector3(0,Math.max(0.2,toM(dims[2])*0.4),0);
-      chooseView("interior");
-    } else {
-      const handle=parts[1];
-      const viewerToken = new URLSearchParams(location.hash.slice(1)).get("v");
+    const handle=parts[1];
+    const viewerToken = new URLSearchParams(location.hash.slice(1)).get("v");
       if (!viewerToken) throw new Error("This view requires a fresh link from your Agent.");
       const response=await fetch("/api/view/"+encodeURIComponent(handle), {
         cache:"no-store", headers:{"X-Viewer-Capability":viewerToken}
@@ -240,11 +222,10 @@ async function loadStudio() {
         await addAsset(row.glb_url,row.id,row.position_cm,row.rotation_deg);
       }));
       chooseView("interior");
-    }
     overlay.classList.add("hidden");
   } catch (e) {
-    console.error("Studio load failed",e?.message || e);
+    console.error("Viewer load failed",e?.message || e);
     humanError(e);
   }
 }
-loadStudio();
+loadViewer();

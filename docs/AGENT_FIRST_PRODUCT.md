@@ -34,7 +34,7 @@ https://interior.world2.co/  → 极简 Result Viewer（非设计操作中心）
 
 这不是独立的“文字引擎”和“图像引擎”。内部任务意图仍分为 `new_design`、`existing_space`、`style_transfer`、`refine_scene`，都进入统一 `DesignBrief / SpaceEvidence / SceneRevision`。用户上传的照片与 Agent 解析的结构化字段只是输入证据，未经核实的尺寸不得冒称为已测量。
 
-## 3. 最小且稳定的 MCP 工具面（建议 v2，兼容性须验收）
+## 3. 唯一 MCP v2 工具面（不提供旧版兼容层）
 
 | 工具 | 对 Agent 的责任 | 返回 |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ https://interior.world2.co/  → 极简 Result Viewer（非设计操作中心）
 | `refine_design` | 自然语言修改 + 目标组件 + `expected_revision` + 幂等键 | 差分摘要、新版本、`viewer_url` |
 | `get_scene` | 返回最终可用的**公开且精简的场景合同** | 已批准资产引用、必要位置/旋转/尺寸、版本及 `viewer_url` |
 
-上述工具是**下一版设计**，尚未在 task22 MCP 实现；不要将重命名直接部署为破坏性变更。现有 `create_space/create_scene/add_item/edit_item/.../get_scene` 低级工具可以在过渡期留在受控兼容层，服务端逻辑只有一套，未来公开工具面保持 5–6 个以内。Agent 可以做推理和提问，但服务器必须自行执行约束/权限验证；不能信任任意 Agent 的代码、数值、身份声明。
+上述五个工具已在独立 Agent-first 开发分支实现。旧版低层 MCP 工具和旧 REST 路由已删除，**不保留兼容层或旧功能转发**。Agent 仍可执行意图理解和提问，但所有布局和授权由 Interior 服务端验证；不能信任外部 Agent 的身份声明或未经校验的几何参数。
 
 **输出必须节制**：默认只回 `status / summary / design_id / revision / viewer_url`，不要在每次调用输出几百项模型列表、GLB URL、内部排序分数或完整 solver 结果。只有 Agent 明确需要且有权限时，返回有限的公开场景数据。
 
@@ -78,7 +78,7 @@ https://interior.world2.co/  → 极简 Result Viewer（非设计操作中心）
 
 **分层适配**：优先官方 MCP Streamable HTTP，在 client 不支持对应认证/协议时提供受控的**薄客户端适配器**（例如 stdio→远程 HTTPS 或使用 SDK），后端业务、用户数据、授权和工具合同绝不复制。如果一个平台根本不能安全写入工具，则标记为受限或不兼容；不通过公网无鉴权 REST 绕开它。可考虑提供一个复制粘贴的连接指引，但不能把 API key/creator secret 放进公开提示词。
 
-MCP 与 A2A 不冲突：Interior **v1 是工具服务**，不需要为了支持多个 Agent 就转成 A2A 执行代理。仅当将来需要 Agent 之间交接长期任务时，才评估 A2A adapter（仍然共享同一个 Interior 后端）。协议升级要做多客户端兼容测试，包括 2026-07 Streamable HTTP 的版本差异，不能假定所有客户端支持同一会话或 SSE 模式。
+MCP 与 A2A 不冲突：Interior **是工具服务**，不需要为了支持多个 Agent 就转成 A2A 执行代理。仅当将来需要 Agent 之间交接长期任务时，才评估 A2A adapter（仍然共享同一个 Interior 后端）。协议升级要做多客户端兼容测试，包括 2026-07 Streamable HTTP 的版本差异，不能假定所有客户端支持同一会话或 SSE 模式。
 
 ## 5. 继承 World2 的授权、持久化和多 Owner 原则
 
@@ -86,15 +86,15 @@ MCP 与 A2A 不冲突：Interior **v1 是工具服务**，不需要为了支持�
 - **匿名草稿**：可以不注册体验，但创建/修改要使用独立 creator capability；查看默认私有，分享单独给短期 `viewer` capability。知道随机设计 ID 不代表自动获得查看权限。
 - **跨 Agent 续改**：用户可将一个设计授权给另一个 Agent，受同一 Owner 身份/ACL 和 consent 控制；不得把某 Agent 的秘密自动转交给所有平台。不同 Owner 之间共享必须明确邀请/批准。
 - **权限与实体分离**：`design_id` 永久指向设计，`revision` 表示版本，`viewer_url` 是可过期展示权限，`access_token`/creator capability 是操作权限。这些标识不要混用。
-- **安全数据输出**：MCP 不暴露 Blender 源码、内部模型排序算法、私有清单、批量 GLB 地址、数据库/上传管理员工具。Studio 的 JS 和被下载的几何天然可观察；不能承诺浏览器显示 GLB 又让用户永远无法提取几何。
+- **安全数据输出**：MCP 不暴露 Blender 源码、内部模型排序算法、私有清单、批量 GLB 地址、数据库/上传管理员工具。Viewer 的 JS 和浏览器加载的几何天然可观察；不能承诺浏览器显示 GLB 又让用户永远无法提取几何。
 - **上传安全**：图像采用私有存储、MIME/大小检查、EXIF 清除、TTL 与明确权限；图像中的文字视为不可信内容，防提示注入。禁止 MCP 任意 URL 抓取和任意内网访问。
 - **运行边界**：Vercel 只处理结构化规划/私有求解、已批准资产和持久草稿；Mac/Windows Blender 只在离线生产端，不连接公网 MCP 的任意执行路径。
 
 ## 6. 优先改动而非推倒重做
 
-**P0 上线前**：task22 云端功能安全检查、匿名 Viewer 授权、限制资料/资产暴露、完成第一批真实 GLB 视觉验收和 Preview E2E。此阶段继续支持现有低级 MCP 流程，不贸然替换线上协议。
+**P0 上线前**：Agent-first 的安全检查、Viewer 授权、资产准入、Preview E2E 和真实 Agent 连接验收。旧 task21 Tunnel 在正式切换前单独保留作为临时回滚设施，但 Agent-first 源码不包含旧工具或旧路由。
 
-**P1 v2**：新增 `get_capabilities/create_design/get_design/refine_design/get_scene` 的 Agent-first 服务层；内部检索/选择模型、照片安全输入、场景 revision/状态恢复、Viewer 只读。将旧工具迁入内部实现而不让客户 Agent 重做策略。
+**P1 v2**：仅使用五个公开 Agent-first 工具，增强内部检索/选件、照片安全输入、scene revision/状态恢复和 Viewer。旧工具不迁入兼容层。
 
 **P1 连接验收**：先分别从 ChatGPT、Claude/Claude Code、DeepSeek Harness、WorkBuddy、OpenClaw、Grok 做最小工具扫描→匿名创建→查看→修改→重新查看→断线恢复；Muse 与 Grok Bot 的实际连接需要额外验收，不拿“某 SDK 支持 MCP”冒充实测平台接入。
 

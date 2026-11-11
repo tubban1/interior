@@ -97,9 +97,11 @@ class MCPWireTests(unittest.TestCase):
                 "design_id":design_id,"creator_secret":secret,"expected_revision":1,
                 "instruction":"stale write","operations":[{"type":"set_intent","notes":"stale"}]})
             self.assertEqual(stale["error"]["code"],"VERSION_CONFLICT")
-            self.assertEqual(client.get("/api/scene/"+design_id).status_code,403)
-            self.assertNotIn("assets",client.get("/api/assets").json())
+            self.assertEqual(client.get("/api/scene/"+design_id).status_code,404)
+            self.assertEqual(client.get("/api/assets").status_code,404)
             self.assertEqual(client.get("/api/assets/random-id").status_code,404)
+            self.assertEqual(client.get("/studio/"+design_id).status_code,404)
+            self.assertEqual(client.get("/studio/item/test").status_code,404)
             self.assertIn("read-only",client.get("/view/"+design_id).text.lower())
 
     def test_protocol_initialization_and_discovery(self):
