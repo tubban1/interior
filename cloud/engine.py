@@ -129,16 +129,16 @@ def find_asset(family, form, params=None, require_public=True):
                          "This combination was not pre-generated. Choose an exact tier.",
                          reference=str(family)+"/"+str(form),
                          available_tiers=[{"asset_id": t["id"], "params": t["params"]} for t in tiers])
-    if require_public and not asset.get("public_url"):
-        raise CloudError("ASSET_NOT_PUBLISHED", "Asset not yet available on public CDN", reference=asset["id"])
+    if require_public and (not asset.get("public_url") or asset.get("reviewed") is not True):
+        raise CloudError("ASSET_NOT_PUBLISHED", "Asset not QA-approved and available on CDN", reference=asset["id"])
     return asset
 
 def get_asset(asset_id):
     asset = ASSET_BY_ID.get(asset_id)
     if not asset:
         raise CloudError("UNKNOWN_ASSET", "Unknown asset ID", reference=asset_id)
-    if not asset.get("public_url"):
-        raise CloudError("ASSET_NOT_PUBLISHED", "Asset not published", reference=asset_id)
+    if not asset.get("public_url") or asset.get("reviewed") is not True:
+        raise CloudError("ASSET_NOT_PUBLISHED", "Asset not QA-approved and published", reference=asset_id)
     return asset
 
 def make_space(params):

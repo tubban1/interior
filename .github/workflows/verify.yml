@@ -29,6 +29,8 @@ jobs:
           python-version: '3.14'
       - name: Install developer-only dependencies
         run: python -m pip install -r requirements-dev.txt
+      - name: Install Agent-first cloud and protocol test dependencies
+        run: python -m pip install -r cloud/requirements.txt httpx
       - name: Verify folder contracts
         run: python tools/sync.py layout
       - name: Enforce component-branch scope

@@ -215,12 +215,16 @@ async function loadStudio() {
       chooseView("interior");
     } else {
       const handle=parts[1];
-      const response=await fetch("/api/scene/"+encodeURIComponent(handle),{cache:"no-store"});
+      const viewerToken = new URLSearchParams(location.hash.slice(1)).get("v");
+      if (!viewerToken) throw new Error("This view requires a fresh link from your Agent.");
+      const response=await fetch("/api/view/"+encodeURIComponent(handle), {
+        cache:"no-store", headers:{"X-Viewer-Capability":viewerToken}
+      });
       const doc=await response.json();
       if(!response.ok || !doc.ok)throw new Error(doc.error?.message || "Draft has expired or no longer exists");
       const layout=doc.layout;
       const rows=doc.solution?.items||[];
-      const label=doc.data?.id||doc.title||"Interior";
+      const label=doc.title||"Interior";
       title.textContent=label.replaceAll("_"," ");
       sceneTitle.textContent=label;
       roomType.textContent=layout.parameters?.room_function || "Room";

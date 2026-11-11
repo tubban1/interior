@@ -69,6 +69,13 @@ def get(handle):
     with db_connection() as conn, conn.cursor() as cur:
         return _public(_lookup(cur,handle))
 
+def get_for_creator(handle, secret):
+    """Read private design only with creator capability; no handle-only reads."""
+    with db_connection() as conn, conn.cursor() as cur:
+        row = _lookup(cur, handle)
+        _authenticate(row, secret)
+        return _public(row)
+
 def _authenticate(row, secret):
     if not isinstance(secret, str) or len(secret)>200:
         raise CloudError("SECRET_REQUIRED", "Editing a draft requires its creator secret")
@@ -97,10 +104,12 @@ def create(kind, data, compiled, title=""):
         conn.commit()
     return result,secret
 
-def mutate(handle,secret,transform,allow_undo=False):
+def mutate(handle,secret,transform,allow_undo=False,expected_revision=None):
     with db_connection() as conn, conn.cursor() as cur:
         row=_lookup(cur,handle,lock=True)
         _authenticate(row,secret)
+        if expected_revision is not None and (type(expected_revision) is not int or row["version"] != expected_revision):
+            raise CloudError("VERSION_CONFLICT", "Refresh the latest design before modifying it")
         old=_public(row)
         history=copy.deepcopy(row["history"])
         if allow_undo:

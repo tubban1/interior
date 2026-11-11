@@ -7,31 +7,47 @@ import asyncio
 import copy
 import json
 import pathlib
+import os
 import uuid
+from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Header
 from fastapi.responses import HTMLResponse, JSONResponse, Response, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
+from urllib.parse import urlsplit
 
 import engine
 import store
+import agent_service
+import view_access
 
 HERE = pathlib.Path(__file__).resolve().parent
-BASE_URL = "https://interior.world2.co"
+BASE_URL = os.getenv("INTERIOR_PUBLIC_BASE_URL") or ("https://" + os.environ["VERCEL_URL"] if os.getenv("VERCEL_URL") else "http://127.0.0.1:8000")
 HTTP_MAX_BODY = 100_000
 
 mcp = FastMCP("Interior", instructions=(
-    "Anonymous, token-free Interior 3D room design. First call get_catalog and get_item_schema; "
-    "call create_space with a valid space schema, then create_scene. Save the random creator secret "
-    "returned at draft creation: all mutations require both handle and secret. "
-    "get_scene and preview use only the handle. Only listed pre-baked parameter tiers are supported; "
-    "all positions are determined from relations. No export tool or GLB download."),
-    stateless_http=True, json_response=True, streamable_http_path="/mcp")
+    "Interior is an agent-first room design service. Available tools: "
+    "get_capabilities, create_design, get_design, refine_design, get_scene. "
+    "Use a structured space measured in centimetres; request missing dimensions instead of guessing. "
+    "The server alone validates layouts and QA-approved assets. "
+    "Keep the one-time creator_secret private; it is required for reads and edits. "
+    "Viewer URLs are short-lived and read-only. No GLB export or download tool."),
+    stateless_http=True, json_response=True, streamable_http_path="/mcp",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=["localhost:*", "127.0.0.1:*", "[::1]:*",
+                       "interior.world2.co", urlsplit(BASE_URL).netloc],
+        allowed_origins=["http://localhost:*", "http://127.0.0.1:*",
+                         "https://interior.world2.co", BASE_URL],
+    ))
 
 def _error(ex):
     if isinstance(ex, engine.CloudError):
-        return {"ok": False, "error": ex.as_dict()}
+        # Do NOT expose available_tiers, private asset IDs, raw DB/solver
+        # references or a full catalog as part of a validation failure.
+        return {"ok": False, "error": {"code":ex.code,"message":str(ex)[:180]}}
     # No user input, stack trace, DB URL or provider credentials in response.
     return {"ok": False, "error": {"code":"INTERNAL_ERROR","message":"Interior service error"}}
 
@@ -47,17 +63,14 @@ def _create_result(row, secret):
 async def _work(fn, *args, **kwargs):
     return await asyncio.to_thread(fn,*args,**kwargs)
 
-@mcp.tool(name="get_catalog", description="List 31 categories and 72 forms; optionally filter by family.")
 def get_catalog(family: str | None = None) -> dict:
     try: return {"ok":True,**engine.get_catalog(family)}
     except Exception as exc: return _error(exc)
 
-@mcp.tool(name="get_item_schema", description="Get exact allowed parameter tiers and measured bounds; no size estimation.")
 def get_item_schema(family: str, form: str) -> dict:
     try:return {"ok":True,**engine.get_item_schema(family,form)}
     except Exception as exc:return _error(exc)
 
-@mcp.tool(name="preview_item", description="Return a pre-baked asset GLB URL for the browser and a single-item studio link.")
 def preview_item(family: str, form: str, params: dict | None = None) -> dict:
     try:
         a=engine.find_asset(family,form,params or {})
@@ -65,7 +78,6 @@ def preview_item(family: str, form: str, params: dict | None = None) -> dict:
                 "bbox_cm":a["bbox"],"studio_url":BASE_URL+"/studio/item/"+a["id"]}
     except Exception as exc:return _error(exc)
 
-@mcp.tool(name="create_space",description="Create an anonymous space draft. Returns random handle and one-time creator secret.")
 async def create_space(params: dict) -> dict:
     try:
         layout=engine.make_space(params)
@@ -73,7 +85,6 @@ async def create_space(params: dict) -> dict:
         return {**_create_result(row,secret),"space":layout}
     except Exception as exc:return _error(exc)
 
-@mcp.tool(name="create_scene",description="Create an anonymous scene from a space handle or inline space, plus anchored items.")
 async def create_scene(space: str | dict, items: list[dict], intent: dict | None = None, scene_id: str | None = None) -> dict:
     try:
         if isinstance(space,str):
@@ -125,7 +136,6 @@ def _mutation(row, operation, item_id=None, item=None, changes=None):
         raise engine.CloudError("INVALID_OPERATION","Unsupported edit operation")
     return scene,engine.compile_scene(scene),changed
 
-@mcp.tool(name="add_item",description="Add one item; requires handle and creator secret.")
 async def add_item(handle: str, secret: str, item: dict) -> dict:
     try:
         row=await _work(store.mutate,handle,secret,
@@ -133,7 +143,6 @@ async def add_item(handle: str, secret: str, item: dict) -> dict:
         return _public_record(row)
     except Exception as exc:return _error(exc)
 
-@mcp.tool(name="edit_item",description="Update an item's exact tier or placement; requires creator secret.")
 async def edit_item(handle: str, secret: str, item_id: str, changes: dict) -> dict:
     try:
         row=await _work(store.mutate,handle,secret,
@@ -141,7 +150,6 @@ async def edit_item(handle: str, secret: str, item_id: str, changes: dict) -> di
         return _public_record(row)
     except Exception as exc:return _error(exc)
 
-@mcp.tool(name="remove_item",description="Remove an item only if no dependent anchors remain; requires secret.")
 async def remove_item(handle: str, secret: str, item_id: str) -> dict:
     try:
         row=await _work(store.mutate,handle,secret,
@@ -149,12 +157,10 @@ async def remove_item(handle: str, secret: str, item_id: str) -> dict:
         return _public_record(row)
     except Exception as exc:return _error(exc)
 
-@mcp.tool(name="undo",description="Restore previous draft revision; requires creator secret.")
 async def undo(handle: str, secret: str) -> dict:
     try: return _public_record(await _work(store.mutate,handle,secret,None,True))
     except Exception as exc:return _error(exc)
 
-@mcp.tool(name="validate",description="Read validation and solution without mutation; handle only.")
 async def validate(handle: str) -> dict:
     try:
         row=await _work(store.get,handle)
@@ -164,8 +170,7 @@ async def validate(handle: str) -> dict:
                 "space_validation":(row["layout"] or {}).get("validation")}
     except Exception as exc:return _error(exc)
 
-@mcp.tool(name="get_scene",description="Read stable, fully solved scene JSON. Never includes creator secret.")
-async def get_scene(handle: str) -> dict:
+async def _legacy_get_scene(handle: str) -> dict:
     try:
         row=await _work(store.get,handle)
         if row["kind"]!="scene":raise engine.CloudError("NOT_A_SCENE","Handle is a space")
@@ -175,7 +180,6 @@ async def get_scene(handle: str) -> dict:
                 "studio_url":BASE_URL+"/studio/"+handle}
     except Exception as exc:return _error(exc)
 
-@mcp.tool(name="preview",description="Return a real room schematic SVG (not a render) and browser 3D studio URL.")
 async def preview(handle: str) -> dict:
     try:
         row=await _work(store.get,handle)
@@ -185,13 +189,94 @@ async def preview(handle: str) -> dict:
                 "studio_url":BASE_URL+"/studio/"+handle}
     except Exception as exc:return _error(exc)
 
-app=FastAPI(title="Interior Cloud MCP",docs_url=None,redoc_url=None,openapi_url=None)
-app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_methods=["GET","POST","OPTIONS","DELETE"],
-                   allow_headers=["*"],expose_headers=["Mcp-Session-Id"])
+
+@mcp.tool(name="get_capabilities", description="Discover Interior's supported inputs and public capabilities.")
+def get_capabilities() -> dict:
+    try: return agent_service.capabilities()
+    except Exception as exc: return _error(exc)
+
+@mcp.tool(name="create_design", description="Create a private design from a request and measured space. Missing dimensions yield needs_input.")
+async def create_design(request: str, goal: str = "new_design",
+                        space: dict | None = None, items: list[dict] | None = None,
+                        media_refs: list[str] | None = None) -> dict:
+    try:
+        prepared = agent_service.prepare_design(request, goal, space, items, media_refs)
+        if prepared["status"] != "ready" or not prepared["ok"]:
+            return prepared
+        row, secret = await _work(store.create, "scene", prepared["data"],
+                                  prepared["compiled"], prepared["data"]["space"]["id"])
+        result = agent_service.design_projection(row, view_access.url(row["handle"], BASE_URL))
+        result["creator_secret"] = secret
+        result["creator_note"] = "Save privately; required for get_design, refine_design and get_scene."
+        return result
+    except Exception as exc: return _error(exc)
+
+@mcp.tool(name="get_design", description="Get private design status and a temporary viewer URL using the creator secret.")
+async def get_design(design_id: str, creator_secret: str) -> dict:
+    try:
+        row = await _work(store.get_for_creator, design_id, creator_secret)
+        if row["kind"] != "scene":
+            raise engine.CloudError("NOT_A_SCENE", "Design ID is not a scene")
+        return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
+    except Exception as exc: return _error(exc)
+
+@mcp.tool(name="refine_design", description="Modify a design with checked revision and structured changes. Without changes returns needs_input.")
+async def refine_design(design_id: str, creator_secret: str, expected_revision: int,
+                        instruction: str, operations: list[dict] | None = None) -> dict:
+    try:
+        agent_service._valid_request(instruction)
+        if not operations:
+            # Even a non-mutating request must prove read access to this
+            # design before returning further instructions.
+            await _work(store.get_for_creator, design_id, creator_secret)
+            return {"ok": True, "status": "needs_input",
+                    "reason": "structured_operations_required",
+                    "question": "Which item should change, and what are the requested parameters?",
+                    "allowed_operations": ["set_intent", "add", "edit", "remove", "undo"]}
+        if operations == [{"type": "undo"}]:
+            row = await _work(store.mutate, design_id, creator_secret, None, True,
+                              expected_revision)
+        else:
+            row = await _work(store.mutate, design_id, creator_secret,
+                              lambda old: agent_service.revision_transform(
+                                  old, expected_revision, instruction, operations),
+                              False, expected_revision)
+        return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
+    except Exception as exc: return _error(exc)
+
+@mcp.tool(name="get_scene", description="Get the final minimal scene summary; creator secret required.")
+async def get_scene(design_id: str, creator_secret: str) -> dict:
+    try:
+        row = await _work(store.get_for_creator, design_id, creator_secret)
+        if row["kind"] != "scene":
+            raise engine.CloudError("NOT_A_SCENE", "Design ID is not a scene")
+        return agent_service.scene_projection(row, view_access.url(design_id, BASE_URL))
+    except Exception as exc: return _error(exc)
+
+@asynccontextmanager
+async def lifespan(app):
+    # Mounted MCP sub-app lifespan is NOT started by FastAPI; without this,
+    # every real Streamable HTTP request fails Task group is not initialized.
+    async with mcp.session_manager.run():
+        yield
+
+app=FastAPI(title="Interior Cloud MCP",docs_url=None,redoc_url=None,
+            openapi_url=None,lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[BASE_URL] + [
+        origin.strip() for origin in os.getenv("INTERIOR_ALLOWED_ORIGINS", "").split(",")
+        if origin.strip()
+    ],
+    allow_methods=["GET", "POST", "OPTIONS", "DELETE"],
+    allow_headers=["Content-Type", "Authorization", "Mcp-Session-Id", "Mcp-Protocol-Version",
+                   "X-Viewer-Capability", "Last-Event-ID"],
+    expose_headers=["Mcp-Session-Id"],
+)
 
 @app.middleware("http")
 async def bounds_and_rate(request:Request,call_next):
-    if request.url.path.startswith("/mcp"):
+    if request.url.path.startswith(("/mcp", "/api/view/", "/api/preview/")):
         try:
             if int(request.headers.get("content-length") or 0)>HTTP_MAX_BODY:
                 return JSONResponse({"error":"payload too large"},status_code=413)
@@ -202,14 +287,19 @@ async def bounds_and_rate(request:Request,call_next):
                     if len(data)>HTTP_MAX_BODY:
                         return JSONResponse({"error":"payload too large"},status_code=413)
                 request._body=bytes(data)
-            ip=request.headers.get("x-vercel-forwarded-for") or request.headers.get("x-forwarded-for") or request.headers.get("x-real-ip") or "unknown"
-            ip=ip.split(",")[0].strip()
+            # Never trust arbitrary client-provided forwarding headers.
+            # Configure explicit trusted-proxy parsing separately if deployed
+            # behind a provider which does not expose individual client IPs.
+            ip = request.client.host if request.client else "unknown"
             allowed=await _work(store.check_rate,ip,"mcp-"+request.method,30 if request.method=="POST" else 60)
             if not allowed:
                 return JSONResponse({"error":"rate limit exceeded"},status_code=429)
         except Exception:
             return JSONResponse({"error":"request temporarily unavailable"},status_code=503)
-    return await call_next(request)
+    response = await call_next(request)
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
 
 @app.get("/")
 def home():
@@ -221,55 +311,74 @@ def home():
 
 @app.get("/health")
 def health():
-    return {"status":"ok","engine":"bpy-free","assets":len(engine.MANIFEST["assets"]),
-            "forms":engine.MANIFEST["catalog_forms"],"mcp":"/mcp"}
+    return {"status":"ok","engine":"bpy-free","published_assets":agent_service.capabilities()["catalog"]["published_approved_assets"],"mcp":"/mcp"}
 
 @app.get("/api/scene/{handle}")
-async def public_scene(handle: str):
+async def legacy_public_scene(handle: str):
+    return JSONResponse({"ok": False, "error": {"code": "VIEW_AUTH_REQUIRED"}},
+                        status_code=403, headers={"Cache-Control": "no-store"})
+
+@app.get("/api/view/{handle}")
+async def authorized_view(handle: str, x_viewer_capability: str | None = Header(None)):
+    if not view_access.authorize(handle, x_viewer_capability):
+        return JSONResponse({"ok": False, "error": {"code": "VIEW_FORBIDDEN"}},
+                            status_code=403, headers={"Cache-Control": "no-store"})
     try:
-        row=await _work(store.get,handle)
-        return JSONResponse({"ok":True,**row},headers={"Cache-Control":"no-store"})
-    except Exception as exc:
-        error=_error(exc)
-        return JSONResponse(error,status_code=404 if error["error"]["code"] in ("DRAFT_NOT_FOUND","INVALID_HANDLE") else 500,
-                            headers={"Cache-Control":"no-store"})
+        row = await _work(store.get, handle)
+        if row["kind"] != "scene":
+            raise engine.CloudError("NOT_A_SCENE", "Not a scene")
+        return JSONResponse(agent_service.render_projection(row),
+                            headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"})
+    except Exception:
+        return JSONResponse({"ok": False, "error": {"code": "SCENE_UNAVAILABLE"}},
+                            status_code=404, headers={"Cache-Control":"no-store"})
 
 @app.get("/api/assets")
 def public_assets():
-    return {"ok":True,"assets":[{"id":x["id"],"family":x["family"],"form":x["form"],
-                                   "url":x["public_url"],"bbox":x["bbox"]}
-                                  for x in engine.MANIFEST["assets"] if x.get("public_url")]}
+    return {"ok": True, "published_approved_count":
+            agent_service.capabilities()["catalog"]["published_approved_assets"]}
 
 @app.get("/api/assets/{asset_id}")
 def public_asset(asset_id:str):
-    try:
-        a=engine.get_asset(asset_id)
-        return {"ok":True,"asset_id":a["id"],"glb_url":a["public_url"],"bbox_cm":a["bbox"]}
-    except Exception as exc:
-        return JSONResponse(_error(exc),status_code=404)
+    # Asset references are scoped to the authorized scene renderer, never
+    # individually enumerated through a public asset-ID-to-GLB resolver.
+    return JSONResponse({"ok":False,"error":{"code":"ASSET_ACCESS_DENIED"}},status_code=404)
 
 @app.get("/api/preview/{handle}")
-async def svg_preview(handle:str):
+async def svg_preview(handle: str, x_viewer_capability: str | None = Header(None)):
+    if not view_access.authorize(handle, x_viewer_capability):
+        return JSONResponse({"ok": False, "error": {"code": "VIEW_FORBIDDEN"}},
+                            status_code=403, headers={"Cache-Control":"no-store"})
     try:
-        row=await _work(store.get,handle)
-        svg=engine.schematic_svg(row["layout"], row["solution"] or {"items":[]},title=row["title"])
-        return Response(svg,media_type="image/svg+xml",headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"})
-    except Exception as exc:return JSONResponse(_error(exc),status_code=404)
+        row = await _work(store.get, handle)
+        svg = engine.schematic_svg(row["layout"],row["solution"] or {"items":[]},
+                                  title=row["title"])
+        return Response(svg,media_type="image/svg+xml",
+                        headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"})
+    except Exception:
+        return JSONResponse({"ok":False,"error":{"code":"SCENE_UNAVAILABLE"}},
+                            status_code=404)
 
 def studio_html():
     return (HERE/"public"/"studio.html").read_text(encoding="utf-8")
 
 @app.get("/studio/item/{asset_id}")
 def studio_item(asset_id:str):
-    try:engine.get_asset(asset_id)
-    except Exception:return HTMLResponse("Asset not available",status_code=404)
-    return HTMLResponse(studio_html(),headers={"Cache-Control":"public, max-age=60"})
+    return HTMLResponse("Use your Agent's scene result link.",status_code=404)
 
 @app.get("/studio/{handle}")
-async def studio_scene(handle:str):
-    try:await _work(store.get,handle)
-    except Exception:return HTMLResponse("Scene not found or expired",status_code=404)
-    return HTMLResponse(studio_html(),headers={"Cache-Control":"no-store"})
+async def legacy_studio_scene(handle: str):
+    return HTMLResponse("Use a fresh read-only viewer link from your Agent.",
+                        status_code=410, headers={"Cache-Control":"no-store"})
+
+@app.get("/view/{handle}")
+def viewer_shell(handle: str):
+    # The HTML shell is public; actual design data is withheld until the
+    # browser presents the short-lived capability from the URL fragment.
+    return HTMLResponse(studio_html(),headers={
+        "Cache-Control":"no-store", "Referrer-Policy":"no-referrer",
+        "X-Robots-Tag":"noindex, nofollow",
+    })
 
 @app.get('/studio.js',include_in_schema=False)
 def studio_javascript():
