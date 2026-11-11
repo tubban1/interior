@@ -118,8 +118,14 @@ def folded(p):
         xn = 2 * x / W
         k = lay_of[i]
         z2 = z * (1 + .35 * p["loft"] * (1 - xn * xn)) + .25 * k * math.sin(1.7 * xn + ph[k % 8]) * p["loft"]
+        # 2026-11-11 P1 (read as stacked thick sheets): upper layers sag at the side corners, each
+        # fold sits slightly off the one below and the free edge ripples.
+        z2 -= min(k, 2) * gap * .35 * xn ** 6
         y2 = y * (1 + .02 * (1 - xn * xn)) + .35 * math.sin(2.1 * xn + ph[(k + 3) % 8])
-        return (x + .4 * math.sin(math.pi * y / D + ph[k % 8]) * xn * xn, y2, max(0.0, z2))
+        if k == n - 1:
+            y2 += .5 * math.sin(4.3 * xn + ph[6]) * max(0.0, abs(y) / max(1.0, D / 2))
+        shift = 1.1 * math.sin(ph[(k + 5) % 8]) if k else 0.0
+        return (x + shift + .4 * math.sin(math.pi * y / D + ph[k % 8]) * xn * xn, y2, max(0.0, z2))
 
     V, F = _sheet(P, W, _cols(W, ribs), thick, deform)
     mesh_object(o, "cloth", V, F, [p["fabric"]])
@@ -163,6 +169,10 @@ def draped(p):
         ramp = min(1.0, h / 25) ** 1.2
         ph0 = ph[2] if side < 0 else ph[3]
         wave = math.sin(math.pi * nf * xn + ph0) + .35 * math.sin(math.pi * (2 * nf + 1) * xn + ph[4])
+        # 2026-11-11 P1 (uniform folded plate): fold depth varies across the width and one diagonal
+        # pull fold runs from the support edge toward a hem corner.
+        wave *= .7 + .55 * (.5 + .5 * math.sin(1.3 * xn + ph[7]))
+        wave += .5 * math.sin(math.pi * (1.4 * xn - h / 28.0) + ph[8]) * min(1.0, h / 15)
         y2 = y + side * (fdep * ramp * wave + .06 * h)          # folds + slight outward flare
         x2 = x * (1 - .06 * ramp * min(1, fdep / 3))            # cloth gathers into the folds
         drop = fd if side < 0 else bd
@@ -186,9 +196,12 @@ def draped(p):
             if (c // (2 if bd > R + .5 else 1)) % step:
                 continue
             x, y, z = V[vi]
-            L = 5.5 + 1.2 * math.sin(c * 1.7)
-            pts = [Vector((x, y, z + .4)), Vector((x, y, z - L * .5)), Vector((x + .2, y, z - L))]
-            add_sweep(FV, FF, FM, 0, pts, [.42, .26, .2], 5)
+            # Loose knotted tassels: varied length, lean and bend (was an even comb of rods).
+            L = 4.6 + 2.6 * abs(math.sin(c * 2.399 + ph[9]))
+            dx = .9 * math.sin(c * 1.31 + ph[5]); dy = .55 * math.sin(c * .77 + ph[6])
+            pts = [Vector((x, y, z + .4)), Vector((x, y, z - .5)),
+                   Vector((x + dx * .35, y + dy * .4, z - L * .55)), Vector((x + dx, y + dy, z - L))]
+            add_sweep(FV, FF, FM, 0, pts, [.42, .36, .24, .17], 5)
         mesh_object(o, "fringe", FV, FF, [p["fabric"]])
     set_dynamic(o, decor=decor_meta(o, "throw", "rect", "surface"))
     return o
