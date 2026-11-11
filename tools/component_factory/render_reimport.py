@@ -102,6 +102,8 @@ def main():
     ap.add_argument("--glb", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--samples", type=int, default=24)
+    ap.add_argument("--reflect", action="store_true",
+                    help="Add off-camera coloured panels so mirrors / glass / metal have something to reflect")
     ns = ap.parse_args(args)
     glb = Path(ns.glb).resolve()
     out = Path(ns.out).resolve()
@@ -147,6 +149,22 @@ def main():
     fm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.2, .2, .2, 1)
     fm.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .85
     floor.data.materials.append(fm)
+    if ns.reflect:
+        # Five coloured columns behind the camera (out of frame): a mirror should show them sharply,
+        # glass should refract them, brushed metal should smear them. Visual-standard palette.
+        cols = ["#B86F50", "#89947B", "#C99B68", "#4D5866", "#F3EDE2"]
+        for k, hexc in enumerate(cols):
+            h = hexc.lstrip("#")
+            lin = [(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)]
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(mid[0] + extent * (-2 + k), mid[1] - extent * 3.2, mid[2]))
+            c = bpy.context.object
+            c.scale = (extent * .9, extent * .2, extent * 3)
+            cm = bpy.data.materials.new("QA reflect " + hexc)
+            cm.use_nodes = True
+            cm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*lin, 1)
+            cm.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .7
+            c.data.materials.append(cm)
+        report["reflect_targets"] = cols
     for name, delta, power in [("Key", (-2, -3, 4), 450), ("Fill", (3, -1, 2), 200), ("Rim", (0, 3, 3), 350)]:
         bpy.ops.object.light_add(type="AREA", location=tuple(mid[i] + extent * delta[i] for i in range(3)))
         light = bpy.context.object
@@ -175,7 +193,16 @@ def main():
     aim(cam, target)
     sc.render.filepath = str(out / "reimport_closeup.png")
     bpy.ops.render.render(write_still=True)
-    report["renders"] = {"overview": "reimport_cycles.png", "closeup": "reimport_closeup.png", "engine": "CYCLES",
+    # Material shot at a fixed physical distance (~45 cm, 60 mm): the size-relative close-up is
+    # metres away on large items (rugs, beds) and cannot show mm-scale weave/pile/grain.
+    hit_dir = Vector((.55, -.85, .40)).normalized()
+    top_z = hi[2] if (hi[2] - lo[2]) < .25 * extent else lo[2] + (hi[2] - lo[2]) * .62
+    target = Vector((mid[0], mid[1], top_z))
+    cam.location = target + hit_dir * .45
+    aim(cam, target)
+    sc.render.filepath = str(out / "reimport_material.png")
+    bpy.ops.render.render(write_still=True)
+    report["renders"] = {"overview": "reimport_cycles.png", "closeup": "reimport_closeup.png", "material_45cm": "reimport_material.png", "engine": "CYCLES",
                          "resolution": [960, 540], "samples": ns.samples, "denoising": True, "threads": 1,
                          "look": sc.view_settings.look, "asset_materials_modified": False}
     (out / "reimport_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
