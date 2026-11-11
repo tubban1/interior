@@ -191,6 +191,10 @@ class MCPWireTests(unittest.TestCase):
                 self.assertEqual(self.call(client,"get_design",{})["designs"],[])
 
     def test_native_mcp_apps_inline_scene_resource(self):
+        # Vercel may promote public/** to its CDN, excluding files from
+        # the Python function. Keep the ui:// payload inside the bundle.
+        self.assertTrue((ROOT/"cloud"/"ui"/"scene-card-v1.html").is_file())
+        self.assertFalse((ROOT/"cloud"/"public"/"scene-card-v1.html").exists())
         uri="ui://interior/scene-card-v1.html"
         with self.mcp_client() as client:
             listed=client.post("/mcp",headers=HEADERS,json={

@@ -253,7 +253,9 @@ async def get_scene(design_id: str) -> SceneResult:
     }}},
 )
 def inline_design_card() -> str:
-    return (HERE / "public" / "scene-card-v1.html").read_text(encoding="utf-8")
+    # Keep MCP Apps HTML in the server bundle; Vercel promotes public/ files
+    # to its static CDN and may omit them from the Python function.
+    return (HERE / "ui" / "scene-card-v1.html").read_text(encoding="utf-8")
 
 
 @asynccontextmanager

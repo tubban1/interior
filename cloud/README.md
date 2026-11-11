@@ -4,7 +4,7 @@ This is the **only Interior Agent-first cloud implementation** in the Mac `inter
 
 ## Native inline MCP Apps UI
 
-The `get_scene` tool links a versioned native card through `_meta.ui.resourceUri=ui://interior/scene-card-v1.html`. A host reads the `text/html;profile=mcp-app` resource with `resources/read` and renders an inline room-result card with a schematic floor/isometric preview, furniture selection and an authorized 3D Viewer link. All other business tools remain data-first and do not mount a UI. Non-UI MCP hosts still receive the same useful structured scene result. See `docs/MCP_APPS_NATIVE_UI.md`.
+The native card source lives in `ui/` inside the Python bundle, not CDN `public/`. The `get_scene` tool links a versioned native card through `_meta.ui.resourceUri=ui://interior/scene-card-v1.html`. A host reads the `text/html;profile=mcp-app` resource with `resources/read` and renders an inline room-result card with a schematic floor/isometric preview, furniture selection and an authorized 3D Viewer link. All other business tools remain data-first and do not mount a UI. Non-UI MCP hosts still receive the same useful structured scene result. See `docs/MCP_APPS_NATIVE_UI.md`.
 
 ## Product contract
 

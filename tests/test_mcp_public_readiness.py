@@ -52,11 +52,16 @@ def verify_handshake_child():
                         }),
                         ("tools/list",{}),
                         ("resources/list",{}),
+                        ("resources/read",{"uri":"ui://interior/scene-card-v1.html"}),
                     ):
                         resp=client.post("/mcp",headers=HEADERS,json={
                             "jsonrpc":"2.0","id":11,"method":method,"params":params})
                         assert resp.status_code==200,(method,resp.text)
                         assert "result" in resp.json(),method
+                        if method=="resources/read":
+                            content=resp.json()["result"]["contents"][0]
+                            assert content["mimeType"]=="text/html;profile=mcp-app"
+                            assert len(content["text"])>3000
                     result=client.post("/mcp",headers=HEADERS,json={
                         "jsonrpc":"2.0","id":21,"method":"tools/call",
                         "params":{"name":"get_capabilities","arguments":{}}})
