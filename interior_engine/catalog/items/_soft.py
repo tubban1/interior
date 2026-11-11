@@ -3,11 +3,12 @@ import math
 import bpy
 from interior_engine.catalog.modeling import attach
 from interior_engine.materials.pbr import create
+from interior_engine.catalog.items._decor import add_sweep
 
 def _power(v, e):
     return math.copysign(abs(v)**e, v)
 
-def puffed(parent, part, size, center, material, compression=.08, phase=0):
+def puffed(parent, part, size, center, material, compression=.08, phase=0, welts=(), welt_r=.42):
     """Closed superellipsoid upholstery: softened corners, puff and broad seat compression.
     Same parameters always yield the same mesh topology, vertices and ordering."""
     w,d,h=(float(q) for q in size); cx,cy,cz=center
@@ -44,6 +45,22 @@ def puffed(parent, part, size, center, material, compression=.08, phase=0):
     obj=bpy.data.objects.new(part,mesh);bpy.context.collection.objects.link(obj);attach(obj,parent,part)
     for f in mesh.polygons:f.use_smooth=True
     mesh.materials.append(create(material))
+    if welts:
+        # Self-fabric piping (welt) sewn into the seam rings of the box cushion: a closed tube that
+        # rides on the real cushion surface (half embedded), so it can never float or read as rods.
+        WV,WF,WM=[],[],[]
+        for j in welts:
+            ring=rings[max(0,min(len(rings)-1,j-1))]
+            pts=[]
+            for k in ring+ring[:1]:
+                x,y,z=(c*100 for c in verts[k])
+                dx,dy=x-cx,y-cy;L=math.hypot(dx,dy) or 1.0
+                pts.append((x+dx/L*welt_r*.45,y+dy/L*welt_r*.45,z))
+            add_sweep(WV,WF,WM,0,pts,[welt_r]*len(pts),8,cap=False)
+        wm=bpy.data.meshes.new(part+"_welt");wm.from_pydata([tuple(c/100 for c in v) for v in WV],[],WF);wm.update()
+        wo=bpy.data.objects.new(part+"_welt",wm);bpy.context.collection.objects.link(wo);attach(wo,obj,"welt")  # follows the cushion transform
+        for f in wm.polygons:f.use_smooth=True
+        wm.materials.append(create(material))
     return obj
 
 def tuft_wave(parent, part, w, d, height, material, circular=False, border=0):
