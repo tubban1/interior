@@ -14,7 +14,7 @@ All inputs are centimetres. No random numbers: output is deterministic.
 import math, json
 import bpy
 from mathutils import Vector
-from interior_engine.catalog.modeling import root,attach,line
+from interior_engine.catalog.modeling import root,attach,line,cube
 from interior_engine.catalog.registry import number,choice
 from interior_engine.materials.pbr import create
 
@@ -142,6 +142,12 @@ def drum_shade(parent,zb,height,r_bot,r_top,fabric,hem_material):
     ring(parent,"shade_hem_bottom",r_bot-.1,zb+.15,.32,fabric,96)
     ring(parent,"shade_hem_top",r_top-.1,zb+height-.15,.32,fabric,96)
     ring(parent,"shade_wire_top",r_top-.45,zb+height-.6,.12,hem_material,64)
+    # 2026-11-11 P2: the overlapped glue seam of a rolled fabric shade (1 mm proud, 1.2 cm wide),
+    # placed toward the back-left so it reads in three-quarter views without facing the room.
+    a=math.radians(140);tilt=math.atan2(r_bot-r_top,height)
+    rm=(r_bot+r_top)/2+.06;L=math.hypot(height,r_bot-r_top)-.7
+    sm=cube(parent,"shade_seam",(1.2,.12,L),(rm*math.cos(a),rm*math.sin(a),zb+height/2),fabric,.4,1)
+    sm.rotation_euler=(-tilt,0,a+math.pi/2)
     return sh
 
 def spider(parent,hub_z,hub_r,top_r,top_z,material,arms=3,prefix="spider"):
