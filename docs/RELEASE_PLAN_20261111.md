@@ -1,6 +1,6 @@
 # Interior 产品上线计划与验收门槛（2026-11-11 实机/云端核查）
 
-**目标**：将 Interior 从 Windows + Cloudflare Tunnel 的 task21 MCP，迁移到稳定的 Vercel 云端匿名 MCP + 持久草稿 + 浏览器极简 3D Viewer；在正式域名 `https://interior.world2.co` 可正常使用，Agent 工作流以 `get_scene` 结束。Blender 只在 Mac/Windows 离线生成可审核组件，云端不依赖桌面开机。
+**目标**：将 Interior 从 Windows + Cloudflare Tunnel 的 task21 MCP，迁移到稳定的 Vercel 云端 OAuth MCP + 持久授权设计 + 浏览器极简 3D Viewer；在正式域名 `https://interior.world2.co` 可正常使用，Agent 工作流以 `get_scene` 结束。Blender 只在 Mac/Windows 离线生成可审核组件，云端不依赖桌面开机。
 
 > 这份文件是经过只读实机/云端检查后的**上线计划**，不是声称已经上线。2026-11-11 检查期间没有修改生产 DNS、Tunnel、Vercel 部署或 Windows task22 未提交文件。
 
@@ -24,8 +24,8 @@
 
 | 对用户可见 | 必须支持 |
 | --- | --- |
-| MCP 入口 `/mcp` | **唯一公开工具面**：`get_capabilities`、`create_design`、`get_design`、`refine_design`、`get_scene`；删除旧低层 RPC，不维护向后兼容 | 本地协议通过，真实客户端待验 |
-| 匿名草稿 | 创建返回 handle + 仅一次展示的 creator secret；读取只需 handle；修改和 undo 需要 secret；24 小时失效；跨请求/跨实例持久化；不可暴露他人 secret |
+| MCP 入口 `/mcp` | 九工具：get_capabilities、create_design、get_design、get_scene、refine_design、add_furniture、remove_furniture、undo_design、delete_design；无兼容层 | 本地协议通过，真实 OAuth 客户端待验 |
+| 授权设计草稿 | 创建返回 handle + 仅一次展示的 creator secret；读取只需 handle；修改和 undo 需要 secret；24 小时失效；跨请求/跨实例持久化；不可暴露他人 secret |
 | 3D Viewer | `/view/<handle>` 只读结果页：可旋转/缩放、平面视角、已审核家具；修改通过 Agent，不在网页设计台完成 | 构建完成，真实端到端待验 |
 | 资源与权限 | 只向浏览器提供渲染所需的静态 GLB 资源访问；**不提供面向 Agent 的 export 工具或用户下载按钮**，不提供可批量导出端点；需认识到浏览器 3D 加载本身必然会传输模型字节，无法等价于防止用户保存资源 |
 | 体验 | 以已存在的离线烘焙资产加载，不在 Vercel 请求中运行 Blender；所有引用的 GLB 必须可获取、校验哈希、尺寸/材质通过验收；失败有清楚的错误提示 |
@@ -52,8 +52,8 @@
 
 - 在已建立的独立 `interior-agent-preview` 项目中使用受保护的 Preview deployment；明确 `cloud/` 是正确 Vercel Root Directory，确认 `cloud/main.py` 被正确识别，`/mcp` 兼容 Streamable HTTP。
 - 仅使用 preview 作用域的数据；即使现有变量同时覆盖三个环境，也要为 Preview 与 Production 隔离数据库数据和对象存储前缀，避免测试污染真实草稿或正式 GLB。
-- 在真正的数据库运行 migration；连续创建、读取、修改、undo，切换两个请求/实例后数据不丢；错误 creator secret 返回拒绝；跨用户不能编辑；过期草稿不可使用；并发写不丢/不乱序；对无效参数与大型请求执行限制。
-- MCP SDK 端到端使用唯一五工具合同：`get_capabilities → create_design → get_design → refine_design → get_scene`；并验证创建后的持续修改、版本冲突、权限检查、局部保留和撤销操作；至少 3 个不同匿名草稿完成回归。旧工具不保留兼容实现。
+- 在真正的数据库运行 migration；连续创建、读取、修改、undo，切换两个请求/实例后数据不丢；错误 OAuth subject 或不足 scope 返回拒绝；跨用户不能编辑；过期草稿不可使用；并发写不丢/不乱序；对无效参数与大型请求执行限制。
+- MCP SDK 端到端验收九工具：get_capabilities → create_design → get_design / get_scene → refine_design / add_furniture / remove_furniture → undo_design → delete_design；验证跨用户权限、版本冲突、局部保留和安全删除。旧工具不保留兼容实现。
 - 独立浏览器端桌面/手机测试 Viewer：3D 家具、门窗位置、旋转、缩放、刷新、失败/空目录提示。核实 Claude Code 与 ChatGPT 的实际连接能力；**不能把本地 Python SDK 通过当成正式客户端通过**。
 - 安全复核：CORS、请求大小、速率限制及真实 IP 来源、数据库连接数、异常栈、Secret 生命周期、公开路由不泄露私密参数。
 - **验收**：可重复的 Preview URL、API/Viewer 截图、浏览器网络记录和测试 JSON；没有重大 P0/P1 缺陷。
@@ -62,7 +62,7 @@
 
 - 首先在 Vercel `interior-mcp` 绑定并验证 `interior.world2.co`；不要触碰 `world2.co` 其他 DNS、Bloomroom `flower.fde.fan` 和其他项目。
 - **先保存**当前唯一 `interior` DNS 的 CNAME/Record ID/代理状态供回滚；旧 task21 HTTP+Tunnel 保持工作。用 Vercel 的实际域名指导获取确切 DNS 目标，不能盲猜。
-- 在验证过的正式部署上做发布前 smoke；生产域名切换后立刻核验 TLS、`/health`、`/mcp`、MCP SDK 完整工具流程、Viewer 网页与移动端、已审 GLB、匿名草稿跨请求持久化、独立客户端。
+- 在验证过的正式部署上做发布前 smoke；生产域名切换后立刻核验 TLS、`/health`、`/mcp`、MCP SDK 完整工具流程、Viewer 网页与移动端、已审 GLB、授权设计草稿跨请求持久化、独立客户端。
 - **验收**：正式域名连续正常、错误率与延迟可接受、回滚目标可用；一旦出错恢复旧 CNAME，**先回滚再诊断**。
 - 在足够长的稳定观察期及证据齐全后，才通过指定脚本停止旧 task21 HTTP+Tunnel，再谨慎删除 `interior-windows` Tunnel；绝不删除其他 Tunnel。
 
@@ -80,7 +80,7 @@
 | 云端源码受 Git 管理 | **FAIL：Windows task22 untracked** | 基于 main 的 reviewed PR |
 | 资产可公开加载 | **90/90 public_url 为空＝未发布，不代表不合格或需重做** | 首批已审资产浏览器加载全部通过 |
 | 模型视觉质量 | **Codex 11/11 的 11 件夜间 GLB 变体 FAIL**；11/10 的 72 个形态另分 P1 30、P2 29、P3 13，并非全需返工 | 针对具体导出版本验收，保留 P3 造型 |
-| 匿名数据库真实工作流 | UNKNOWN：有 env key 无 E2E | 跨函数实例读写/权限/24h TTL 通过 |
+| OAuth 数据库真实工作流 | UNKNOWN：有 env key 无 E2E | 跨函数实例读写/权限/24h TTL 通过 |
 | 云端 MCP ChatGPT/Claude | UNKNOWN | 实际两个客户端测试，未通过者如实注明兼容限制 |
 | Viewer 3D + 手机 | 尚未做真实浏览器完整验收 | 浏览器真机场景闭环通过 |
 | 线上域名 | **旧版 Tunnel /mcp 401** | Vercel 线上 API + Viewer 全流程 |
@@ -91,6 +91,6 @@
 1. **ChatGPT 集成主责**：收束 task22，管理 Vercel Preview、验证、域名切换及上架后的健康检查；不自动把旧 task22 未跟踪源文件覆盖为 Git 主线。
 2. **Claude 优化主责**：先修材质/导出 P0，保留每个 GLB 的验证日志与对比；严格按 Component Factory 的新版本和正式 QA 门槛交付。Codex 保留在疑难 Bug 与二次代码审核，避免消耗有限额度去重复生成候选。
 3. **Windows/Mac Blender Worker**：仅负责离线建模和 QA 证据，不是 Vercel 的请求依赖；夜间队列独立运行。
-4. **严禁提前操作**：删除 Tunnel、切换正式 DNS、让全部未审核 90 GLB 公开、引入 Blob 费用/服务前不核实已有资源、将 creator secret 加到链接或日志。
+4. **严禁提前操作**：删除 Tunnel、切换正式 DNS、让全部未审核 90 GLB 公开、引入 Blob 费用/服务前不核实已有资源、将 OAuth access token 加到链接或日志。
 
 **下一项最小可执行工作**：在与 task22 现有开发过程不冲突的独立分支上形成可部署 cloud 代码快照与预览 E2E 测试，同时让 Claude 交付经过重新导入和 Viewer 审核的首批合格资产。两个工作包都通过才开始生产切换。

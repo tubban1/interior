@@ -34,17 +34,23 @@ https://interior.world2.co/  → 极简 Result Viewer（非设计操作中心）
 
 这不是独立的“文字引擎”和“图像引擎”。内部任务意图仍分为 `new_design`、`existing_space`、`style_transfer`、`refine_scene`，都进入统一 `DesignBrief / SpaceEvidence / SceneRevision`。用户上传的照片与 Agent 解析的结构化字段只是输入证据，未经核实的尺寸不得冒称为已测量。
 
-## 3. 唯一 MCP v2 工具面（不提供旧版兼容层）
+## 3. OpenAI 送审候选 MCP 九工具（不保留旧工具兼容层）
 
-| 工具 | 对 Agent 的责任 | 返回 |
+| Tool | 职责 | 安全性质 |
 | --- | --- | --- |
-| `get_capabilities` | 版本、输入支持、限制、公开使用说明 | 紧凑元信息，不枚举内部目录 |
-| `create_design` | 一句话/结构化要求和授权的 `media_ref` 创建设计 | `design_id`、`revision`、`status`、必要的一个确认问题、`viewer_url` |
-| `get_design` | 轮询异步任务、查看摘要和 2–3 个方案 | 状态、简短解释、版本和结果链接 |
-| `refine_design` | 自然语言修改 + 目标组件 + `expected_revision` + 幂等键 | 差分摘要、新版本、`viewer_url` |
-| `get_scene` | 返回最终可用的**公开且精简的场景合同** | 已批准资产引用、必要位置/旋转/尺寸、版本及 `viewer_url` |
+| `get_capabilities` | 查询当前支持的输入、已发布资产与限制 | 只读 |
+| `create_design` | 从设计说明、测量空间、已审核内部候选创建设计 | 创建 |
+| `get_design` | 查询本人的设计摘要、版本和 Viewer 链接 | 只读 |
+| `get_scene` | 返回最终精简房间和物件结构 | 只读 |
+| `refine_design` | 修改一件现有家具的参数、形态、锚点 | 修改 |
+| `add_furniture` | 新增一件已审核家具并校验布局 | 创建 |
+| `remove_furniture` | 移除指定场景家具，不删除全局 GLB | 删除 |
+| `undo_design` | 回退上一次设计操作，产生新版本 | 修改 |
+| `delete_design` | 删除本人设计与历史记录 | 删除 |
 
-上述五个工具已在独立 Agent-first 开发分支实现。旧版低层 MCP 工具和旧 REST 路由已删除，**不保留兼容层或旧功能转发**。Agent 仍可执行意图理解和提问，但所有布局和授权由 Interior 服务端验证；不能信任外部 Agent 的身份声明或未经校验的几何参数。
+工具描述、输入输出 Schema 和 annotations 的候选快照位于 `docs/contracts/openai_mcp_v1_candidate.json`，由 `tools/review/check_tool_contract.py` 验证。九个名称已选定作为**候选**，但正式生产 OAuth、已审核资产、浏览器和真实客户端 E2E 通过前，不声明已经送审。旧工具和 REST 不提供兼容层。
+
+`creator_secret` 不出现在公开工具参数或结果中。私人设计的读取和修改依赖经校验 OAuth token 的 `subject`、`scopes` 与数据库 `owner_id`；Viewer 链接为单独的短期只读能力。图片输入尚未实现，因此第一批申请只能如实声明文本设计能力，不能假称图文输入已经完成。
 
 **输出必须节制**：默认只回 `status / summary / design_id / revision / viewer_url`，不要在每次调用输出几百项模型列表、GLB URL、内部排序分数或完整 solver 结果。只有 Agent 明确需要且有权限时，返回有限的公开场景数据。
 
@@ -76,14 +82,14 @@ https://interior.world2.co/  → 极简 Result Viewer（非设计操作中心）
 | OpenClaw | 官方 `mcp.servers` 配置及 tool-policy；需确认当前网关侧权限 |
 | Muse | 具体的 MCP/连接器接入方式和授权能力待验证；不宣称已完成 |
 
-**分层适配**：优先官方 MCP Streamable HTTP，在 client 不支持对应认证/协议时提供受控的**薄客户端适配器**（例如 stdio→远程 HTTPS 或使用 SDK），后端业务、用户数据、授权和工具合同绝不复制。如果一个平台根本不能安全写入工具，则标记为受限或不兼容；不通过公网无鉴权 REST 绕开它。可考虑提供一个复制粘贴的连接指引，但不能把 API key/creator secret 放进公开提示词。
+**分层适配**：优先官方 MCP Streamable HTTP，在 client 不支持对应认证/协议时提供受控的**薄客户端适配器**（例如 stdio→远程 HTTPS 或使用 SDK），后端业务、用户数据、授权和工具合同绝不复制。如果一个平台根本不能安全写入工具，则标记为受限或不兼容；不通过公网无鉴权 REST 绕开它。可考虑提供一个复制粘贴的连接指引，但不能把 API key/OAuth access token 放进公开提示词。
 
 MCP 与 A2A 不冲突：Interior **是工具服务**，不需要为了支持多个 Agent 就转成 A2A 执行代理。仅当将来需要 Agent 之间交接长期任务时，才评估 A2A adapter（仍然共享同一个 Interior 后端）。协议升级要做多客户端兼容测试，包括 2026-07 Streamable HTTP 的版本差异，不能假定所有客户端支持同一会话或 SSE 模式。
 
 ## 5. 继承 World2 的授权、持久化和多 Owner 原则
 
 - **一次配对、持续工作**：有账户或绑定身份的 Agent 采用标准 OAuth/OIDC，最小 scopes 如 `interior:design:read`、`interior:design:write`、`interior:media:upload`；支持撤销、按 Client 区分、过期/刷新。
-- **匿名草稿**：可以不注册体验，但创建/修改要使用独立 creator capability；查看默认私有，分享单独给短期 `viewer` capability。知道随机设计 ID 不代表自动获得查看权限。
+- **匿名草稿**：本送审版本使用 OAuth 连接认证用户，创建和修改必须以用户身份及权限校验；查看默认私有，分享单独给短期 `viewer` capability。知道随机设计 ID 不代表自动获得查看权限。
 - **跨 Agent 续改**：用户可将一个设计授权给另一个 Agent，受同一 Owner 身份/ACL 和 consent 控制；不得把某 Agent 的秘密自动转交给所有平台。不同 Owner 之间共享必须明确邀请/批准。
 - **权限与实体分离**：`design_id` 永久指向设计，`revision` 表示版本，`viewer_url` 是可过期展示权限，`access_token`/creator capability 是操作权限。这些标识不要混用。
 - **安全数据输出**：MCP 不暴露 Blender 源码、内部模型排序算法、私有清单、批量 GLB 地址、数据库/上传管理员工具。Viewer 的 JS 和浏览器加载的几何天然可观察；不能承诺浏览器显示 GLB 又让用户永远无法提取几何。
@@ -94,9 +100,9 @@ MCP 与 A2A 不冲突：Interior **是工具服务**，不需要为了支持多�
 
 **P0 上线前**：Agent-first 的安全检查、Viewer 授权、资产准入、Preview E2E 和真实 Agent 连接验收。旧 task21 Tunnel 在正式切换前单独保留作为临时回滚设施，但 Agent-first 源码不包含旧工具或旧路由。
 
-**P1 v2**：仅使用五个公开 Agent-first 工具，增强内部检索/选件、照片安全输入、scene revision/状态恢复和 Viewer。旧工具不迁入兼容层。
+**P1 v2**：仅使用九个公开 Agent-first 工具，增强内部检索/选件、照片安全输入、scene revision/状态恢复和 Viewer。旧工具不迁入兼容层。
 
-**P1 连接验收**：先分别从 ChatGPT、Claude/Claude Code、DeepSeek Harness、WorkBuddy、OpenClaw、Grok 做最小工具扫描→匿名创建→查看→修改→重新查看→断线恢复；Muse 与 Grok Bot 的实际连接需要额外验收，不拿“某 SDK 支持 MCP”冒充实测平台接入。
+**P1 连接验收**：先分别从 ChatGPT、Claude/Claude Code、DeepSeek Harness、WorkBuddy、OpenClaw、Grok 做最小工具扫描→授权创建→查看→修改→重新查看→断线恢复；Muse 与 Grok Bot 的实际连接需要额外验收，不拿“某 SDK 支持 MCP”冒充实测平台接入。
 
 **P2**：当真实 Agent 对 Agent 委派需求出现时再评估 A2A；不要为兼容性而创建新的第二套业务系统。
 

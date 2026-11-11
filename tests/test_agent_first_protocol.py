@@ -13,12 +13,14 @@ import unittest
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
+from mcp.server.auth.provider import AccessToken
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"cloud"))
 sys.path.insert(0,str(ROOT/"tests"))
 import main
 from test_agent_first_routes import MemoryStore
+import engine
 
 HEADERS={"Accept":"application/json,text/event-stream","Mcp-Protocol-Version":"2025-11-25"}
 
@@ -39,15 +41,31 @@ class MCPWireTests(unittest.TestCase):
 
     def setUp(self):
         self.data=MemoryStore()
+        self.subject="test-user-a"
+        self.scopes=["interior:design:read","interior:design:write","interior:design:delete"]
         self.space=json.loads((ROOT/"cases"/"spaces"/"04_narrow_dining.json").read_text())
-        for key,fn in (("create","create"),("get","get"),("get_for_creator","get_for_creator"),
-                       ("mutate","mutate"),("check_rate","check_rate")):
+        for key,fn in (("create","create"),("get","get"),("get_for_owner","get_for_owner"),
+                       ("mutate","mutate"),("delete","delete"),("check_rate","check_rate")):
             p=patch.object(main.store,key,getattr(self.data,fn))
             p.start()
             self.addCleanup(p.stop)
+        tiers=engine.TIERS[("table","drop_leaf")]
+        self.asset_tiers=tiers[:2]
+        for i,asset in enumerate(self.asset_tiers):
+            p=patch.dict(asset,{"reviewed":True,
+                                "public_url":f"https://assets.example.invalid/{i}.glb"})
+            p.start()
+            self.addCleanup(p.stop)
+        p=patch.object(main.auth,"get_access_token",self.fake_access_token)
+        p.start()
+        self.addCleanup(p.stop)
         p=patch.dict(os.environ,{"INTERIOR_VIEW_SIGNING_KEY":"test-protocol-only-signing-secret-long-enough"})
         p.start()
         self.addCleanup(p.stop)
+
+    def fake_access_token(self):
+        return AccessToken(token="test-wire-oauth-token",client_id="agent-mcp-client",
+                           scopes=self.scopes,subject=self.subject)
 
     @staticmethod
     def call(client,name,params):
@@ -72,30 +90,37 @@ class MCPWireTests(unittest.TestCase):
             initialize("agent-A-first-harness",1)
             start=self.call(client,"create_design",{
                 "request":"Please furnish a dining area",
-                "space":self.space,"items":[],"allow_empty_room":True})
+                "space":self.space,"items":[{
+                    "id":"dining_table","family":"table","form":"drop_leaf",
+                    "params":self.asset_tiers[0]["params"],
+                    "place":{"zone":"zone_01","at":"center"}
+                }]})
             self.assertTrue(start["ok"],start)
             self.assertEqual(start["revision"],1)
             self.assertTrue(start["viewer_url"].startswith("http://127.0.0.1:8000/view/"))
             design_id=start["design_id"]
-            secret=start["creator_secret"]
+            self.assertNotIn("creator_secret",start)
             initialize("agent-B-second-harness",2)
-            denied=self.call(client,"get_design",{
-                "design_id":design_id,"creator_secret":"not-authorized"})
-            self.assertEqual(denied["error"]["code"],"SECRET_INVALID")
+            self.subject="another-user"
+            denied=self.call(client,"get_design",{"design_id":design_id})
+            self.assertEqual(denied["error"]["code"],"DESIGN_ACCESS_DENIED")
+            self.subject="test-user-a"
             changed=self.call(client,"refine_design",{
-                "design_id":design_id,"creator_secret":secret,"expected_revision":1,
-                "instruction":"Keep the existing layout, use warm colors",
-                "operations":[{"type":"set_intent","notes":"Warm colors"}]})
+                 "design_id":design_id,"expected_revision":1,
+                "instruction":"Make the dining table smaller",
+                "item_id":"dining_table",
+                "changes":{"params":{"width":self.asset_tiers[1]["params"]["width"]}}})
             self.assertTrue(changed["ok"],changed)
             self.assertEqual(changed["revision"],2)
             finale=self.call(client,"get_scene",{
-                "design_id":design_id,"creator_secret":secret})
+                 "design_id":design_id})
             self.assertEqual(finale["revision"],2)
             self.assertIn("room",finale)
             self.assertNotIn("data",finale)
             stale=self.call(client,"refine_design",{
-                "design_id":design_id,"creator_secret":secret,"expected_revision":1,
-                "instruction":"stale write","operations":[{"type":"set_intent","notes":"stale"}]})
+                 "design_id":design_id,"expected_revision":1,
+                "instruction":"stale write","item_id":"dining_table",
+                "changes":{"params":{"width":self.asset_tiers[0]["params"]["width"]}}})
             self.assertEqual(stale["error"]["code"],"VERSION_CONFLICT")
             self.assertEqual(client.get("/api/scene/"+design_id).status_code,404)
             self.assertEqual(client.get("/api/assets").status_code,404)
@@ -115,8 +140,15 @@ class MCPWireTests(unittest.TestCase):
             response=client.post("/mcp",json={"jsonrpc":"2.0","id":2,"method":"tools/list"},
                                  headers=HEADERS)
             self.assertEqual(response.status_code,200)
-            self.assertEqual([x["name"] for x in response.json()["result"]["tools"]],
-                             ["get_capabilities","create_design","get_design","refine_design","get_scene"])
+            discovered=response.json()["result"]["tools"]
+            self.assertEqual([x["name"] for x in discovered],
+                             ["get_capabilities","create_design","get_design","refine_design","add_furniture","remove_furniture","undo_design","delete_design","get_scene"])
+            for tool in discovered:
+                annotations=tool["annotations"]
+                for hint in ("readOnlyHint","destructiveHint","openWorldHint"):
+                    self.assertIs(type(annotations[hint]),bool)
+                self.assertIn("outputSchema",tool)
+                self.assertNotIn("creator_secret",tool.get("inputSchema",{}).get("properties",{}))
 
 if __name__=="__main__":
     unittest.main()

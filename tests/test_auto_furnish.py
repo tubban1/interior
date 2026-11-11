@@ -1,0 +1,79 @@
+"""AI-independent minimal starter selection from a private, approved GLB catalog."""
+from __future__ import annotations
+
+from contextlib import ExitStack
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"cloud"))
+import engine
+import agent_service
+
+
+class AutoFurnishTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.room=json.loads((ROOT/"cases/spaces/04_narrow_dining.json").read_text())
+        cls.room["openings"]=[]
+        cls.room["features"]=[]
+
+    def approved(self):
+        stack=ExitStack()
+        for family, form in (("table","drop_leaf"),("chair","dining_wood")):
+            asset=engine.TIERS[(family,form)][0]
+            stack.enter_context(patch.dict(asset,{
+                "reviewed":True,
+                "public_url":"https://approved.example.test/"+asset["id"]+".glb",
+            }))
+        return stack
+
+    def test_one_prompt_selects_real_approved_table_and_four_chairs(self):
+        with self.approved():
+            result=agent_service.prepare_design(
+                "Arrange a dining room for four people",space=copy.deepcopy(self.room))
+            self.assertTrue(result["ok"],result)
+            self.assertEqual(result["status"],"ready")
+            self.assertTrue(result["compiled"]["validation"]["ok"])
+            ids=[x["id"] for x in result["data"]["items"]]
+            self.assertEqual(len(ids),5)
+            self.assertEqual(ids[0],"dining_table")
+            self.assertEqual(set(ids[1:]),{
+                "dining_chair_1","dining_chair_2",
+                "dining_chair_3","dining_chair_4",
+            })
+            self.assertEqual(len(result["compiled"]["solution"]["items"]),5)
+
+    def test_never_claims_four_seats_with_unapproved_chairs(self):
+        with self.approved():
+            chair=engine.TIERS[("chair","dining_wood")][0]
+            with patch.dict(chair,{"reviewed":False}):
+                result=agent_service.prepare_design(
+                    "Dining room for 4 people",space=copy.deepcopy(self.room))
+            self.assertEqual(result["status"],"needs_input")
+            self.assertEqual(result["reason"],"required_seating_unavailable")
+            self.assertNotIn("data",result)
+
+    def test_no_published_items_cannot_claim_furnished_room(self):
+        result=agent_service.prepare_design(
+            "Create a dining room for four people",space=copy.deepcopy(self.room))
+        self.assertEqual(result["status"],"needs_input")
+        self.assertIn(result["reason"],{"approved_furniture_unavailable",
+                                        "required_seating_unavailable"})
+        self.assertNotIn("data",result)
+
+    def test_room_entrance_safety_produces_no_false_positive(self):
+        with self.approved():
+            room=copy.deepcopy(self.room)
+            room["openings"]=json.loads((ROOT/"cases/spaces/04_narrow_dining.json").read_text())["openings"]
+            result=agent_service.prepare_design(
+                "Dining room for four people",space=room)
+            self.assertEqual(result["status"],"needs_input")
+            self.assertNotIn("data",result)
+
+if __name__=="__main__":
+    unittest.main()

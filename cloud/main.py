@@ -12,26 +12,34 @@ from fastapi import FastAPI, Request, Header
 from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 from mcp.server.transport_security import TransportSecuritySettings
 from urllib.parse import urlsplit
 
 import engine
 import store
 import agent_service
+import auth
 import view_access
+from oauth_verifier import OAuthConfig, JwtOAuthVerifier, mcp_oauth_settings
+from result_types import CapabilityResult, DesignResult, SceneResult, DeleteResult
 
 HERE = pathlib.Path(__file__).resolve().parent
 BASE_URL = os.getenv("INTERIOR_PUBLIC_BASE_URL") or ("https://" + os.environ["VERCEL_URL"] if os.getenv("VERCEL_URL") else "http://127.0.0.1:8000")
 HTTP_MAX_BODY = 100_000
+OAUTH_CONFIG = OAuthConfig.from_environment(BASE_URL)
+OAUTH_VERIFIER = JwtOAuthVerifier(OAUTH_CONFIG) if OAUTH_CONFIG else None
 
 mcp = FastMCP("Interior", instructions=(
     "Interior is an agent-first room design service. Available tools: "
     "get_capabilities, create_design, get_design, refine_design, get_scene. "
     "Use a structured space measured in centimetres; request missing dimensions instead of guessing. "
     "The server alone validates layouts and QA-approved assets. "
-    "Keep the one-time creator_secret private; it is required for reads and edits. "
+    "Private reads and writes require OAuth; never ask for access tokens or passwords as tool inputs. "
     "Viewer URLs are short-lived and read-only. No GLB export or download tool."),
     stateless_http=True, json_response=True, streamable_http_path="/mcp",
+    token_verifier=OAUTH_VERIFIER,
+    auth=mcp_oauth_settings(OAUTH_CONFIG) if OAUTH_CONFIG else None,
     transport_security=TransportSecuritySettings(
         enable_dns_rebinding_protection=True,
         allowed_hosts=["localhost:*", "127.0.0.1:*", "[::1]:*",
@@ -52,16 +60,22 @@ async def _work(fn, *args, **kwargs):
     return await asyncio.to_thread(fn, *args, **kwargs)
 
 
-@mcp.tool(name="get_capabilities", description="Discover Interior's supported inputs and public capabilities.")
-def get_capabilities() -> dict:
+@mcp.tool(name="get_capabilities", title="Check room design capabilities",
+          description="Check which room designs, input formats and furniture assets Interior currently supports. Use before designing only when capability limitations matter; this call never changes a design.",
+          annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
+                                      openWorldHint=False, idempotentHint=True))
+def get_capabilities() -> CapabilityResult:
     try: return agent_service.capabilities()
     except Exception as exc: return _error(exc)
 
-@mcp.tool(name="create_design", description="Create a private design from a request and measured space. Missing dimensions yield needs_input.")
+@mcp.tool(name="create_design", title="Create a room design",
+          description="Create a new private room design from a short request, measured room geometry and approved furniture selections. Does not use Blender on demand or guess missing dimensions. If inputs or approved assets are missing, returns needs_input instead of silently creating an empty furnished room. Creates a persistent draft only after validation.",
+          annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
+                                      openWorldHint=False, idempotentHint=False))
 async def create_design(request: str, goal: str = "new_design",
                         space: dict | None = None, items: list[dict] | None = None,
                         media_refs: list[str] | None = None,
-                        allow_empty_room: bool = False) -> dict:
+                        allow_empty_room: bool = False) -> DesignResult:
     try:
         prepared = agent_service.prepare_design(request, goal, space, items,
                                                 media_refs, allow_empty_room)
@@ -72,49 +86,115 @@ async def create_design(request: str, goal: str = "new_design",
         if view_access.url("imd_" + "0"*32, BASE_URL) is None:
             raise engine.CloudError("VIEW_NOT_CONFIGURED",
                                     "Read-only viewer is not configured")
-        row, secret = await _work(store.create, prepared["data"],
-                                  prepared["compiled"], prepared["data"]["space"]["id"])
+        row = await _work(store.create, auth.actor(auth.WRITE), prepared["data"],
+                          prepared["compiled"], prepared["data"]["space"]["id"])
         result = agent_service.design_projection(row, view_access.url(row["handle"], BASE_URL))
-        result["creator_secret"] = secret
-        result["creator_note"] = "Save privately; required for get_design, refine_design and get_scene."
         return result
     except Exception as exc: return _error(exc)
 
-@mcp.tool(name="get_design", description="Get private design status and a temporary viewer URL using the creator secret.")
-async def get_design(design_id: str, creator_secret: str) -> dict:
+@mcp.tool(name="get_design", title="Check a room design",
+          description="Read a previously created private design's status, revision and a short-lived read-only viewer link. Does not change furniture or layout; requires access to that design.",
+          annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
+                                      openWorldHint=False, idempotentHint=True))
+async def get_design(design_id: str) -> DesignResult:
     try:
-        row = await _work(store.get_for_creator, design_id, creator_secret)
+        row = await _work(store.get_for_owner, design_id, auth.actor(auth.READ))
         return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
     except Exception as exc: return _error(exc)
 
-@mcp.tool(name="refine_design", description="Modify a design with checked revision and structured changes. Without changes returns needs_input.")
-async def refine_design(design_id: str, creator_secret: str, expected_revision: int,
-                        instruction: str, operations: list[dict] | None = None) -> dict:
+@mcp.tool(name="refine_design", title="Adjust existing furniture",
+          description="Update the parameters, model form or anchored position of ONE existing furniture object in a private design. Requires item_id, explicit changes and latest revision; does not add or remove objects. If a natural-language instruction lacks a target or actionable changes, asks for details without editing.",
+          annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
+                                      openWorldHint=False, idempotentHint=False))
+async def refine_design(design_id: str, expected_revision: int,
+                        instruction: str, item_id: str | None = None,
+                        changes: dict | None = None) -> DesignResult:
     try:
         agent_service._valid_request(instruction)
-        if not operations:
-            # Even a non-mutating request must prove read access to this
-            # design before returning further instructions.
-            await _work(store.get_for_creator, design_id, creator_secret)
+        if not item_id or not changes:
+            await _work(store.get_for_owner, design_id, auth.actor(auth.WRITE))
             return {"ok": True, "status": "needs_input",
-                    "reason": "structured_operations_required",
-                    "question": "Which item should change, and what are the requested parameters?",
-                    "allowed_operations": ["set_intent", "add", "edit", "remove", "undo"]}
-        if operations == [{"type": "undo"}]:
-            row = await _work(store.mutate, design_id, creator_secret, None, True,
-                              expected_revision)
-        else:
-            row = await _work(store.mutate, design_id, creator_secret,
-                              lambda old: agent_service.revision_transform(
-                                  old, expected_revision, instruction, operations),
-                              False, expected_revision)
+                    "reason": "target_and_changes_required",
+                    "question": "Which existing furniture item should change, and how?"}
+        row = await _work(
+            store.mutate, design_id, auth.actor(auth.WRITE),
+            lambda old: agent_service.revision_transform(
+                old, expected_revision, instruction,
+                [{"type": "edit", "item_id": item_id, "changes": changes}]),
+            False, expected_revision)
         return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
-    except Exception as exc: return _error(exc)
+    except Exception as exc:
+        return _error(exc)
 
-@mcp.tool(name="get_scene", description="Get the final minimal scene summary; creator secret required.")
-async def get_scene(design_id: str, creator_secret: str) -> dict:
+
+@mcp.tool(name="add_furniture", title="Add furniture to a room",
+          description="Add ONE selected QA-approved furniture or decor item to an existing room design using a validated relationship anchor, not raw XYZ coordinates. Requires a current revision and design ownership. If the asset is unavailable or it would break room constraints, no change is saved.",
+          annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
+                                      openWorldHint=False, idempotentHint=False))
+async def add_furniture(design_id: str, expected_revision: int,
+                        item: dict, instruction: str = "Add selected furniture") -> DesignResult:
     try:
-        row = await _work(store.get_for_creator, design_id, creator_secret)
+        row = await _work(
+            store.mutate, design_id, auth.actor(auth.WRITE),
+            lambda old: agent_service.revision_transform(
+                old, expected_revision, instruction,
+                [{"type": "add", "item": item}]),
+            False, expected_revision)
+        return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool(name="remove_furniture", title="Remove furniture from a room",
+          description="Permanently remove ONE named furniture or decor object from a private design revision. This changes layout and may be difficult to reverse after history expiry; requires the latest revision and OAuth permission. It does NOT delete the underlying reusable model asset.",
+          annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
+                                      openWorldHint=False, idempotentHint=False))
+async def remove_furniture(design_id: str, expected_revision: int,
+                           item_id: str) -> DesignResult:
+    try:
+        row = await _work(
+            store.mutate, design_id, auth.actor(auth.WRITE),
+            lambda old: agent_service.revision_transform(
+                old, expected_revision, "Remove furniture " + str(item_id),
+                [{"type": "remove", "item_id": item_id}]),
+            False, expected_revision)
+        return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool(name="undo_design", title="Undo the last design change",
+          description="Restore the previous saved revision of a private room design. This replaces the current state and creates a new revision; requires ownership and expected_revision to prevent overwriting concurrent changes. Cannot undo beyond retained history.",
+          annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
+                                      openWorldHint=False, idempotentHint=False))
+async def undo_design(design_id: str, expected_revision: int) -> DesignResult:
+    try:
+        row = await _work(store.mutate, design_id, auth.actor(auth.WRITE), None, True,
+                          expected_revision)
+        return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool(name="delete_design", title="Delete a room design",
+          description="Irreversibly delete a private Interior room design and its stored revision history. Requires OAuth permission; does not delete shared catalog furniture or other designs. Use only for a clear user request to delete this design.",
+          annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
+                                      openWorldHint=False, idempotentHint=False))
+async def delete_design(design_id: str) -> DeleteResult:
+    try:
+        await _work(store.delete, design_id, auth.actor(auth.DELETE))
+        return {"ok": True, "deleted": True}
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool(name="get_scene", title="Get the completed room scene",
+          description="Read the final room geometry, approved furniture placements, current revision and read-only viewer URL for a private design. Use when presenting or continuing a design, not for exporting GLB assets. Never modifies the design.",
+          annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
+                                      openWorldHint=False, idempotentHint=True))
+async def get_scene(design_id: str) -> SceneResult:
+    try:
+        row = await _work(store.get_for_owner, design_id, auth.actor(auth.READ))
         return agent_service.scene_projection(row, view_access.url(design_id, BASE_URL))
     except Exception as exc: return _error(exc)
 
@@ -122,6 +202,8 @@ async def get_scene(design_id: str, creator_secret: str) -> dict:
 async def lifespan(app):
     # Mounted MCP sub-app lifespan is NOT started by FastAPI; without this,
     # every real Streamable HTTP request fails Task group is not initialized.
+    if os.environ.get("VERCEL_ENV") == "production" and OAUTH_CONFIG is None:
+        raise RuntimeError("Interior cannot start in production without a configured OAuth issuer")
     async with mcp.session_manager.run():
         yield
 

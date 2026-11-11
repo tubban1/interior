@@ -40,7 +40,9 @@ def capabilities() -> dict:
         "ok": True,
         "version": "agent-first-v2-preview",
         "mcp_endpoint": "/mcp",
-        "tools": ["get_capabilities", "create_design", "get_design", "refine_design", "get_scene"],
+        "tools": ["get_capabilities", "create_design", "get_design", "refine_design",
+                  "add_furniture", "remove_furniture", "undo_design", "delete_design",
+                  "get_scene"],
         "input_modes": ["text", "structured_space"],
         "photo_upload_available": False,
         "catalog": {"published_approved_assets": published, "furniture_ready": published > 0},
@@ -48,6 +50,116 @@ def capabilities() -> dict:
                  "Existing photos/blueprints require a future authorized media_ref bridge; "
                  "unreviewed GLBs are never published."
     }
+
+# Deterministic initial retrieval stays SERVER-SIDE. Agents never need the
+# full private asset manifest or its scoring rules. Selection is intentionally
+# conservative until a reviewed, indexed catalog supports more styles/rooms.
+STARTER_ROLES = {
+    "dining": (
+        ("dining_table", (("table", "drop_leaf"), ("table", "rect"), ("table", "round"))),
+        ("dining_chair", (("chair", "dining_wood"), ("chair", "dining_upholstered"))),
+    ),
+    "living": (
+        ("sofa", (("sofa", "three_seat"), ("sofa", "two_seat"), ("sofa", "L_corner"))),
+        ("coffee_table", (("coffee_table", "round"), ("coffee_table", "rect"))),
+    ),
+    "bedroom": (
+        ("bed", (("bed", "platform"), ("bed", "box"))),
+        ("nightstand", (("cabinet", "nightstand"),)),
+    ),
+}
+
+
+def _infer_room(request: str, space: dict) -> str | None:
+    value = str(space.get("room_function") or "").lower()
+    hint = request.lower()
+    if any(t in hint for t in ("dining", "eat", "餐", "饭")):
+        return "dining"
+    if any(t in hint for t in ("bedroom", "sleep", "卧室", "睡")):
+        return "bedroom"
+    if any(t in hint for t in ("living", "sofa", "客厅", "沙发")):
+        return "living"
+    if value in STARTER_ROLES:
+        return value
+    return None
+
+
+def _available_asset(options: tuple, *, room_width: float, room_depth: float):
+    matches = []
+    for family, form in options:
+        for asset in engine.TIERS.get((family, form), ()):
+            if asset.get("reviewed") is not True or not asset.get("public_url"):
+                continue
+            w, d, _ = asset["bbox"]["size"]
+            if w > room_width * .85 or d > room_depth * .85:
+                continue
+            matches.append((w*d, family, form, asset["id"], asset))
+    # Smaller variants first if the room is tight; deterministic ties.
+    matches.sort(key=lambda x: (x[0], x[3]))
+    return matches[0][-1] if matches else None
+
+
+def _requested_diners(request: str) -> int | None:
+    text=request.lower()
+    for pattern, n in (
+        (r"(?<![0-9])4\s*(people|persons|guests|seats|diners)", 4),
+        (r"\bfour\s*(people|persons|guests|seats|diners)", 4),
+        (r"四人|四个(人|座)|4人|四座", 4),
+        (r"(?<![0-9])2\s*(people|persons|guests|seats|diners)", 2),
+        (r"\btwo\s*(people|persons|guests|seats|diners)", 2),
+        (r"两人|二人|两座|2人", 2),
+    ):
+        if re.search(pattern,text):
+            return n
+    return None
+
+
+def select_starter_items(request: str, space: dict) -> list[dict]:
+    """Privately choose a tiny useful starter set from REAL approved GLBs.
+
+    The room resolver will still validate all anchors, collisions and paths.
+    This does not claim to solve arbitrary styles or reconstruct photographs.
+    """
+    room_type = _infer_room(request, space)
+    if not room_type:
+        return []
+    shell = space.get("shell") or {}
+    width, depth = shell.get("width"), shell.get("depth")
+    if type(width) not in (int, float) or type(depth) not in (int, float):
+        return []
+    roles = STARTER_ROLES[room_type]
+    primary = _available_asset(roles[0][1], room_width=width, room_depth=depth)
+    if not primary:
+        return []
+    main_id = roles[0][0]
+    items = [{
+        "id": main_id, "family": primary["family"], "form": primary["form"],
+        "params": copy.deepcopy(primary["params"]),
+        "place": {"zone": "zone_01", "at": "center"},
+    }]
+    secondary = _available_asset(roles[1][1], room_width=width, room_depth=depth)
+    if secondary:
+        if room_type == "dining":
+            needed = _requested_diners(request) or 2
+            for index in range(needed):
+                items.append({
+                    "id": f"dining_chair_{index+1}",
+                    "family": secondary["family"], "form": secondary["form"],
+                    "params": copy.deepcopy(secondary["params"]),
+                    "place": {"around": main_id, "count": needed, "index": index,
+                              "distance_cm": 10},
+                })
+        else:
+            relation = {"relative_to": main_id, "side": "front", "distance_cm": 45}
+            if room_type == "bedroom":
+                relation = {"relative_to": main_id, "side": "right", "distance_cm": 15}
+            items.append({
+                "id": roles[1][0], "family": secondary["family"],
+                "form": secondary["form"],
+                "params": copy.deepcopy(secondary["params"]), "place": relation,
+            })
+    return items
+
 
 def prepare_design(request: str, goal: str = "new_design", space: dict | None = None,
                    items: list[dict] | None = None, media_refs: list[str] | None = None,
@@ -70,10 +182,21 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
                 "guidance": "Do not present guessed photo dimensions as measurements."}
     if not isinstance(space, dict):
         raise engine.CloudError("INVALID_SPACE", "Space must be a structured room object")
+    auto_select = items is None and not allow_empty_room
+    # Distinguish "Agent supplied exact furniture" from "please select
+    # suitable furniture" (items=None). The user should never need to learn
+    # internal model identifiers.
     if items is None:
-        items = []
+        items = [] if allow_empty_room else select_starter_items(request, space)
     if not isinstance(items, list) or len(items) > engine.MAX_SCENE_ITEMS:
         raise engine.CloudError("INVALID_ITEMS", "Invalid furniture items list")
+    if auto_select and _infer_room(request, space) == "dining" and _requested_diners(request):
+        needed = _requested_diners(request)
+        actual = sum(1 for i in items if i["id"].startswith("dining_chair_"))
+        if actual < needed:
+            return {"ok": True, "status": "needs_input",
+                    "reason": "required_seating_unavailable",
+                    "question": "There are not enough approved dining chairs for the requested seating; choose fewer seats or wait for approved furniture."}
     if not items and not allow_empty_room:
         published = capabilities()["catalog"]["published_approved_assets"]
         return {
@@ -95,7 +218,19 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
         "items": copy.deepcopy(items),
         "intent": {"goal": goal, "notes": request},
     }
-    compiled = engine.compile_scene(content)
+    try:
+        compiled = engine.compile_scene(content)
+    except engine.CloudError as exc:
+        if auto_select and _infer_room(request, space) == "dining" and _requested_diners(request):
+            return {"ok": True, "status": "needs_input",
+                    "reason": "requested_seating_not_feasible",
+                    "question": "The measured room cannot fit the requested dining seats with the available furniture and clearance. Try fewer seats, a larger room or a different layout."}
+        if not auto_select or len(content["items"]) <= 1:
+            raise
+        # A decorative secondary asset may not fit; an optional starter set
+        # can still return its single validated primary item.
+        content["items"] = content["items"][:1]
+        compiled = engine.compile_scene(content)
     if not compiled.get("validation", {}).get("ok", False):
         return {"ok": False, "status": "needs_input",
                 "reason": "invalid_layout",

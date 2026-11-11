@@ -1,6 +1,6 @@
 """FastAPI and MCP handler integration tests without a real database.
 
-This exercises the five registered tools and auth-gated Viewer/REST boundaries.
+This exercises all nine registered tools and auth-gated Viewer/REST boundaries.
 """
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import unittest
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
+from mcp.server.auth.provider import AccessToken
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"cloud"))
@@ -26,42 +27,60 @@ import view_access
 class MemoryStore:
     def __init__(self):
         self.documents={}
-        self.creator="ims_test_secret_private"
+        self.owner="test-user-a"
         self.counter=0
+        self.history={}
 
-    def create(self, data, compiled, title=""):
+    def create(self, owner_id, data, compiled, title=""):
         self.counter+=1
         key="imd_"+f"{self.counter:032x}"
         row={
-            "handle":key,"title":title,"data":copy.deepcopy(data),
+            "handle":key,"owner_id":owner_id,"title":title,"data":copy.deepcopy(data),
             "layout":compiled["layout"],"solution":compiled["solution"],
             "validation":compiled["validation"],"version":1,
             "created_at":"2026-11-11T10:00:00+00:00",
             "expires_at":"2026-11-12T10:00:00+00:00",
         }
         self.documents[key]=row
-        return copy.deepcopy(row), self.creator
+        self.history[key]=[]
+        return copy.deepcopy(row)
 
     def get(self,handle):
+        if handle not in self.documents:
+            raise engine.CloudError("DRAFT_NOT_FOUND","Design not found")
         return copy.deepcopy(self.documents[handle])
 
-    def get_for_creator(self,handle,secret):
-        if secret!=self.creator:
-            raise engine.CloudError("SECRET_INVALID","Invalid creator secret")
-        return self.get(handle)
+    def get_for_owner(self,handle,owner_id):
+        row=self.get(handle)
+        if row["owner_id"]!=owner_id:
+            raise engine.CloudError("DESIGN_ACCESS_DENIED","Design not found or access denied")
+        return row
 
-    def mutate(self,handle,secret,transform,allow_undo=False,expected_revision=None):
-        row=self.get_for_creator(handle,secret)
+    def mutate(self,handle,owner_id,transform,allow_undo=False,expected_revision=None):
+        row=self.get_for_owner(handle,owner_id)
         if expected_revision is not None and row["version"]!=expected_revision:
             raise engine.CloudError("VERSION_CONFLICT","Stale revision")
+        self.history.setdefault(handle,[])
         if allow_undo:
-            raise engine.CloudError("UNDO_UNAVAILABLE","No previous version")
-        data, compiled, _changed=transform(row)
-        row.update({"data":data,"layout":compiled["layout"],
-                    "solution":compiled["solution"],"validation":compiled["validation"],
-                    "version":row["version"]+1})
+            if not self.history[handle]:
+                raise engine.CloudError("UNDO_UNAVAILABLE","No previous revision")
+            before=self.history[handle].pop()
+            row.update({k:copy.deepcopy(before[k]) for k in
+                        ("data","layout","solution","validation")})
+            row["version"]+=1
+        else:
+            data, compiled, _changed=transform(row)
+            self.history[handle].append(copy.deepcopy(row))
+            row.update({"data":data,"layout":compiled["layout"],
+                        "solution":compiled["solution"],"validation":compiled["validation"],
+                        "version":row["version"]+1})
         self.documents[handle]=row
         return copy.deepcopy(row)
+
+    def delete(self,handle,owner_id):
+        self.get_for_owner(handle,owner_id)
+        del self.documents[handle]
+        self.history.pop(handle,None)
 
     def check_rate(self,ip,action,limit):
         return True
@@ -69,54 +88,106 @@ class MemoryStore:
 class AgentFirstIntegrationTests(unittest.TestCase):
     def setUp(self):
         self.db=MemoryStore()
+        self.subject="test-user-a"
+        self.scopes=["interior:design:read","interior:design:write","interior:design:delete"]
         self.space=json.loads((ROOT/"cases"/"spaces"/"04_narrow_dining.json").read_text())
         self.patches=[
             patch.object(main.store,"create",self.db.create),
             patch.object(main.store,"get",self.db.get),
-            patch.object(main.store,"get_for_creator",self.db.get_for_creator),
+            patch.object(main.store,"get_for_owner",self.db.get_for_owner),
             patch.object(main.store,"mutate",self.db.mutate),
+            patch.object(main.store,"delete",self.db.delete),
             patch.object(main.store,"check_rate",self.db.check_rate),
+            patch.object(main.auth,"get_access_token",self.fake_access_token),
             patch.dict(os.environ,{"INTERIOR_VIEW_SIGNING_KEY":"test-key-stronger-than-32-characters-not-for-production"})
         ]
         for p in self.patches:
             p.start()
             self.addCleanup(p.stop)
 
+    def fake_access_token(self):
+        return AccessToken(token="unit-test-token",client_id="test-agent",scopes=self.scopes,
+                           subject=self.subject)
+
     def create(self):
         r=asyncio.run(main.create_design("Dining room for two",space=self.space,allow_empty_room=True))
         self.assertTrue(r["ok"],r)
         self.assertEqual(r["revision"],1)
         self.assertIn("#v=",r["viewer_url"])
-        self.assertEqual(r["creator_secret"],self.db.creator)
+        self.assertNotIn("creator_secret",r)
         return r
 
-    def test_five_mcp_tools_registered_only(self):
-        names=[t.name for t in main.mcp._tool_manager.list_tools()]
-        self.assertEqual(names,["get_capabilities","create_design","get_design","refine_design","get_scene"])
+    def test_nine_mcp_tools_registered_with_safety_annotations(self):
+        tools=main.mcp._tool_manager.list_tools()
+        self.assertEqual([t.name for t in tools],[
+            "get_capabilities","create_design","get_design","refine_design",
+            "add_furniture","remove_furniture","undo_design","delete_design","get_scene"])
+        readonly={"get_capabilities","get_design","get_scene"}
+        destructive={"refine_design","remove_furniture","undo_design","delete_design"}
+        for t in tools:
+            self.assertIsNotNone(t.annotations,t.name)
+            a=t.annotations
+            self.assertIs(a.readOnlyHint,t.name in readonly,t.name)
+            self.assertIs(a.destructiveHint,t.name in destructive,t.name)
+            self.assertIs(a.openWorldHint,False,t.name)
+            self.assertTrue(t.description and len(t.description)>40,t.name)
 
-    def test_create_edit_get_scene_with_revision(self):
+    def test_full_design_lifecycle_add_edit_remove_undo_delete(self):
         initial=self.create()
         key=initial["design_id"]
-        self.assertEqual(asyncio.run(main.get_design(key,self.db.creator))["revision"],1)
-        refine=asyncio.run(main.refine_design(key,self.db.creator,1,"Use warm oak",
-                                [{"type":"set_intent","notes":"Warm oak, keep entrance"}]))
-        self.assertTrue(refine["ok"],refine)
-        self.assertEqual(refine["revision"],2)
-        scene=asyncio.run(main.get_scene(key,self.db.creator))
-        self.assertEqual(scene["revision"],2)
-        self.assertIn("room",scene)
-        self.assertNotIn("solution",scene)
-        self.assertNotIn("data",scene)
-        self.assertFalse(asyncio.run(main.refine_design(key,self.db.creator,1,
-                            "Stale", [{"type":"set_intent","notes":"Stale"}]))["ok"])
+        self.assertEqual(asyncio.run(main.get_design(key))["revision"],1)
+        tiers=engine.TIERS[("table","drop_leaf")]
+        self.assertGreaterEqual(len(tiers),2)
+        item={"id":"dining_table","family":"table","form":"drop_leaf",
+              "params":copy.deepcopy(tiers[0]["params"]),
+              "place":{"zone":"zone_01","at":"center"}}
+        with patch.dict(tiers[0],{"reviewed":True,"public_url":"https://assets.example.invalid/a.glb"}), \
+             patch.dict(tiers[1],{"reviewed":True,"public_url":"https://assets.example.invalid/b.glb"}):
+            added=asyncio.run(main.add_furniture(key,1,item))
+            self.assertTrue(added["ok"],added)
+            self.assertEqual(added["revision"],2)
+            change={"params":{"width":tiers[1]["params"]["width"]}}
+            edited=asyncio.run(main.refine_design(key,2,"Make the dining table smaller",
+                                                  "dining_table",change))
+            self.assertTrue(edited["ok"],edited)
+            self.assertEqual(edited["revision"],3)
+            stale=asyncio.run(main.refine_design(key,2,"Stale",
+                                                  "dining_table",change))
+            self.assertEqual(stale["error"]["code"],"VERSION_CONFLICT")
+            self.subject="test-user-other"
+            try:
+                self.assertEqual(asyncio.run(main.remove_furniture(key,3,"dining_table"))["error"]["code"],"DESIGN_ACCESS_DENIED")
+            finally:
+                self.subject="test-user-a"
+            removed=asyncio.run(main.remove_furniture(key,3,"dining_table"))
+            self.assertEqual(removed["revision"],4)
+            self.assertEqual(asyncio.run(main.get_scene(key))["objects"],[])
+            undone=asyncio.run(main.undo_design(key,4))
+            self.assertEqual(undone["revision"],5)
+            scene=asyncio.run(main.get_scene(key))
+            self.assertEqual(scene["revision"],5)
+            self.assertEqual([o["id"] for o in scene["objects"]],["dining_table"])
+        self.subject="test-user-other"
+        try:
+            self.assertEqual(asyncio.run(main.delete_design(key))["error"]["code"],"DESIGN_ACCESS_DENIED")
+        finally:
+            self.subject="test-user-a"
+        deleted=asyncio.run(main.delete_design(key))
+        self.assertEqual(deleted,{"ok":True,"deleted":True})
+        self.assertEqual(asyncio.run(main.get_design(key))["error"]["code"],"DRAFT_NOT_FOUND")
 
-    def test_invalid_creator_denied_on_get_and_refine(self):
+    def test_refine_requires_specific_item_and_changes(self):
         initial=self.create()
-        key=initial["design_id"]
-        self.assertEqual(asyncio.run(main.get_design(key,"wrong"))["error"]["code"],"SECRET_INVALID")
-        self.assertEqual(asyncio.run(main.get_scene(key,"wrong"))["error"]["code"],"SECRET_INVALID")
-        self.assertEqual(asyncio.run(main.refine_design(key,"wrong",1,"Change",[
-            {"type":"set_intent","notes":"Change"}]))["error"]["code"],"SECRET_INVALID")
+        result=asyncio.run(main.refine_design(initial["design_id"],1,
+                                               "Change sofa to beige"))
+        self.assertEqual(result["status"],"needs_input")
+        self.subject="test-user-other"
+        try:
+            denied=asyncio.run(main.refine_design(initial["design_id"],1,
+                                                  "Change sofa to beige"))
+            self.assertEqual(denied["error"]["code"],"DESIGN_ACCESS_DENIED")
+        finally:
+            self.subject="test-user-a"
 
     def test_anonymous_rest_does_not_expose_raw_draft(self):
         initial=self.create()

@@ -41,5 +41,7 @@ jobs:
         run: python tools/verify_schema.py
       - name: Portable unit tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Verify OpenAI candidate MCP review contract
+        run: python tools/review/check_tool_contract.py
       - name: Existing pure Python solver regressions
         run: python -B tests/verify_scene.py

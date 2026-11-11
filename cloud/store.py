@@ -1,11 +1,11 @@
-"""24-hour anonymous, secret-guarded Postgres drafts. Dedicated Interior Neon database.
+"""24-hour OAuth owner-bound Postgres designs.
 
-No tokens or secrets are written to logs, URLs, scenes or preview SVGs.
-Atomic row locks make concurrent mutations of the same handle safe.
+No OAuth tokens are put in tool inputs, data records, URLs or logs.
+An independently signed, short-lived viewer capability authorizes read-only
+browser rendering; model actions require a separately validated OAuth subject.
 """
 import copy
 import hashlib
-import hmac
 import os
 import secrets
 from datetime import datetime, timezone
@@ -19,9 +19,6 @@ from engine import CloudError
 CAPACITY = 5000
 TTL_HOURS = 24
 VERSION_HISTORY_LIMIT = 12
-
-def _hash(secret):
-    return hashlib.sha256(secret.encode("utf-8")).hexdigest()
 
 def _public(row):
     return {
@@ -68,23 +65,22 @@ def get(handle):
     with db_connection() as conn, conn.cursor() as cur:
         return _public(_lookup(cur,handle))
 
-def get_for_creator(handle, secret):
-    """Read private design only with creator capability; no handle-only reads."""
+def _authorize(row, owner_id):
+    if not isinstance(owner_id,str) or not owner_id or row["owner_id"] != owner_id:
+        raise CloudError("DESIGN_ACCESS_DENIED", "Design not found or access denied")
+
+def get_for_owner(handle, owner_id):
+    """Read a private design only for its verified OAuth subject."""
     with db_connection() as conn, conn.cursor() as cur:
         row = _lookup(cur, handle)
-        _authenticate(row, secret)
+        _authorize(row, owner_id)
         return _public(row)
 
-def _authenticate(row, secret):
-    if not isinstance(secret, str) or len(secret)>200:
-        raise CloudError("SECRET_REQUIRED", "Editing a draft requires its creator secret")
-    if not hmac.compare_digest(row["secret_hash"], _hash(secret)):
-        raise CloudError("SECRET_INVALID", "Creator secret invalid")
-
-def create(data, compiled, title=""):
-    """Create only a scene design; obsolete space-only draft type is removed."""
+def create(owner_id, data, compiled, title=""):
+    """Create a design bound to a verified owner identity."""
+    if not isinstance(owner_id,str) or not 1 <= len(owner_id) <= 180:
+        raise CloudError("AUTH_IDENTITY_MISSING", "Verified owner identity is required")
     handle = "imd_" + secrets.token_hex(16)
-    secret = "ims_" + secrets.token_hex(24)
     with db_connection() as conn, conn.cursor() as cur:
         cur.execute("SELECT pg_advisory_xact_lock(hashtext('interior:mcp:capacity'))")
         cur.execute("DELETE FROM drafts WHERE expires_at <= now()")
@@ -92,20 +88,20 @@ def create(data, compiled, title=""):
         if cur.fetchone()["count"] >= CAPACITY:
             raise CloudError("DRAFT_CAPACITY", "Anonymous draft capacity reached")
         cur.execute(
-            """INSERT INTO drafts(handle,secret_hash,title,data,layout,solution,validation,history,expires_at)
+            """INSERT INTO drafts(handle,owner_id,title,data,layout,solution,validation,history,expires_at)
                VALUES (%s,%s,%s,%s,%s,%s,%s,'[]'::jsonb, now()+interval '24 hours')
                RETURNING *""",
-            (handle,_hash(secret),str(title)[:80], Jsonb(data),
+            (handle,owner_id,str(title)[:80], Jsonb(data),
              Jsonb(compiled.get("layout")), Jsonb(compiled.get("solution")),
              Jsonb(compiled.get("validation"))))
         result=_public(cur.fetchone())
         conn.commit()
-    return result,secret
+    return result
 
-def mutate(handle,secret,transform,allow_undo=False,expected_revision=None):
+def mutate(handle,owner_id,transform,allow_undo=False,expected_revision=None):
     with db_connection() as conn, conn.cursor() as cur:
         row=_lookup(cur,handle,lock=True)
-        _authenticate(row,secret)
+        _authorize(row,owner_id)
         if expected_revision is not None and (type(expected_revision) is not int or row["version"] != expected_revision):
             raise CloudError("VERSION_CONFLICT", "Refresh the latest design before modifying it")
         old=_public(row)
@@ -146,6 +142,17 @@ def mutate(handle,secret,transform,allow_undo=False,expected_revision=None):
         result=_public(cur.fetchone())
         conn.commit()
     return result
+
+def delete(handle, owner_id):
+    """Delete one owner-bound private draft and its revision history atomically."""
+    with db_connection() as conn, conn.cursor() as cur:
+        row = _lookup(cur, handle, lock=True)
+        _authorize(row, owner_id)
+        cur.execute("DELETE FROM drafts WHERE handle=%s RETURNING handle", (handle,))
+        if cur.fetchone() is None:
+            raise CloudError("DRAFT_NOT_FOUND", "Draft not found or expired")
+        conn.commit()
+
 
 def check_rate(ip,action="mcp",limit=30):
     if not ip or len(ip)>128:
