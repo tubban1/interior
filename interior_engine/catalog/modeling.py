@@ -62,17 +62,24 @@ def bent_back(parent,part,points,thickness_cm,material):
     return line(parent,part,points,thickness_cm*5,material)
 
 def bounds(parent):
+    """Exact evaluated bounds (cm) of everything that is exported: meshes after modifiers
+    (e.g. SUBSURF, whose control cage is larger than the final surface) and curves."""
     deps=bpy.context.evaluated_depsgraph_get()
-    import mathutils
-    points=[]
+    low=[math.inf]*3;high=[-math.inf]*3
     for ob in [parent]+list(parent.children_recursive):
-        if ob.type!="MESH":continue
+        if ob.type not in ("MESH","CURVE","SURFACE","FONT","META"):continue
         ev=ob.evaluated_get(deps)
+        try:me=ev.to_mesh()
+        except RuntimeError:me=None
+        if me is None:continue
         mat=ev.matrix_world
-        for corner in ev.bound_box:points.append(mat @ Vector(corner))
-    if not points:raise ValueError("Item has no mesh")
-    low=[min(p[i] for p in points) for i in range(3)]
-    high=[max(p[i] for p in points) for i in range(3)]
+        for v in me.vertices:
+            p=mat@v.co
+            for i in range(3):
+                if p[i]<low[i]:low[i]=p[i]
+                if p[i]>high[i]:high[i]=p[i]
+        ev.to_mesh_clear()
+    if not math.isfinite(low[0]):raise ValueError("Item has no mesh")
     return {"min":[round(v*100,3) for v in low],"max":[round(v*100,3) for v in high],
             "size":[round((high[i]-low[i])*100,3) for i in range(3)]}
 

@@ -5,7 +5,7 @@ from interior_engine.catalog.modeling import root,cube
 def aim(o,p):
     o.rotation_euler=(Vector(p)-o.location).to_track_quat("-Z","Y").to_euler()
 
-def setup_item(b,width=960,height=960):
+def setup_item(b,width=960,height=960,color_type="MATERIAL"):
     sc=bpy.context.scene
     # Ceiling-mounted items hang below their origin (min z < 0): put the studio floor under them.
     fz=min(0.0,b["min"][2])
@@ -17,7 +17,7 @@ def setup_item(b,width=960,height=960):
     aim(camera,mid);sc.camera=camera
     sc.render.resolution_x=width;sc.render.resolution_y=height;sc.render.resolution_percentage=100
     sc.render.image_settings.file_format="PNG";sc.render.engine="BLENDER_WORKBENCH"
-    sc.display.shading.light="STUDIO";sc.display.shading.color_type="MATERIAL"
+    sc.display.shading.light="STUDIO";sc.display.shading.color_type=color_type
     sc.display.shading.show_shadows=False;sc.display.shading.show_cavity=True
     sc.display.shading.cavity_type="BOTH";sc.display.shading.background_type="WORLD"
     sc.world.color=(.68,.66,.63);sc.view_settings.view_transform="Standard"

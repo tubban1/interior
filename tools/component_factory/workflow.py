@@ -142,9 +142,23 @@ def inspect_glb(path: Path) -> dict:
     require(len(gltf.get("nodes", [])) > 0 and len(gltf.get("scenes", [])) > 0, "GLB has no scene")
     for entry in gltf["meshes"]:
         require(bool(entry.get("primitives")), "GLB mesh has no primitives")
+    materials = gltf.get("materials", [])
+    # P0 gate (2026-11-11): procedural colours used to vanish on export, importing white.
+    # A non-transmissive material must carry an explicit baseColorFactor or baseColorTexture.
+    colourless = [m.get("name", "?") for m in materials
+                  if not {"baseColorFactor", "baseColorTexture"} & set(m.get("pbrMetallicRoughness", {}))
+                  and "KHR_materials_transmission" not in m.get("extensions", {})]
+    require(not colourless, "GLB materials lost base colour on export: " + ", ".join(colourless))
+    textured = any("baseColorTexture" in m.get("pbrMetallicRoughness", {}) or "normalTexture" in m for m in materials)
+    has_uv = all("TEXCOORD_0" in p.get("attributes", {}) for me in gltf["meshes"] for p in me["primitives"])
+    require(not textured or has_uv, "GLB uses textures but some primitives have no TEXCOORD_0")
+    require(all("uri" not in im for im in gltf.get("images", [])), "GLB must be self-contained (no external image URIs)")
     return {
         "valid": True, "sha256": sha(path), "bytes": length, "mesh_count": len(gltf["meshes"]),
-        "node_count": len(gltf["nodes"]), "material_count": len(gltf.get("materials", [])),
+        "node_count": len(gltf["nodes"]), "material_count": len(materials),
+        "image_count": len(gltf.get("images", [])), "texture_count": len(gltf.get("textures", [])),
+        "all_primitives_have_texcoord_0": has_uv,
+        "extensions_used": sorted(gltf.get("extensionsUsed", [])),
     }
 
 
@@ -252,6 +266,21 @@ def build(args: argparse.Namespace) -> dict:
         raise
 
 
+def qa_render(args: argparse.Namespace) -> dict:
+    """Blender reimport + Cycles overview/close-up of the exact candidate GLB (no shader edits)."""
+    folder, glb, _item = locate(args.run)
+    blender = resolve_blender(args.blender)
+    dest = folder / "qa"
+    run_blender(blender, ROOT / "tools" / "component_factory" / "render_reimport.py",
+                ["--glb", str(glb), "--out", str(dest), "--samples", str(args.samples)],
+                folder / "qa_render.log", args.timeout_seconds)
+    report = read_json(dest / "reimport_report.json")
+    return {"ok": True, "run_id": args.run, "report": str(dest / "reimport_report.json"),
+            "sha256": report["sha256"], "totals": report["totals"],
+            "white_untextured_materials": report["white_untextured_materials"],
+            "max_bbox_error_cm": report["max_bbox_error_cm"]}
+
+
 def resolve_evidence(run_folder: Path, value: object) -> str:
     require(isinstance(value, str) and bool(value), "Review evidence paths must be nonempty strings")
     candidate = (run_folder / value).resolve()
@@ -347,6 +376,11 @@ def main(argv: list[str] | None = None) -> int:
                    help="Per Blender subtask timeout; default 240s, max 14400s")
     v = sub.add_parser("verify", help="Reinspect existing candidate and reimport evidence")
     v.add_argument("--run", required=True)
+    q = sub.add_parser("qa-render", help="Reimport GLB in Blender, record materials/topology, Cycles renders")
+    q.add_argument("--run", required=True)
+    q.add_argument("--blender", default=None)
+    q.add_argument("--samples", type=int, default=24)
+    q.add_argument("--timeout-seconds", type=int, default=900)
     s = sub.add_parser("stage", help="Manual QA approval into immutable local model library; NO cloud release")
     s.add_argument("--run", required=True)
     s.add_argument("--version", required=True)
@@ -356,7 +390,8 @@ def main(argv: list[str] | None = None) -> int:
         if ns.command == "build" and not (60 <= ns.timeout_seconds <= 14400):
             raise FactoryError("Blender timeout must be between 60 and 14400 seconds")
         result = build(ns) if ns.command == "build" else (
-            inspect_run(ns.run) if ns.command == "verify" else stage(ns))
+            inspect_run(ns.run) if ns.command == "verify" else
+            qa_render(ns) if ns.command == "qa-render" else stage(ns))
         print(json.dumps(result, sort_keys=True, ensure_ascii=False, indent=2))
         return 0
     except (FactoryError, OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:

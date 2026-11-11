@@ -1,0 +1,375 @@
+"""Make Interior's procedural Blender materials survive glTF/GLB export (P0, 2026-11-11).
+
+Problem: ``interior_engine.materials.pbr`` drives Base Color and Normal from procedural
+Noise/Wave/ColorRamp/Bump/Blackbody nodes. The glTF exporter cannot translate those, so
+it silently drops ``baseColorFactor``/textures and every GLB imports white (metals silver).
+
+Fix, run just before export on the item hierarchy only:
+
+1. Freeze each exported object to a plain mesh (modifiers applied, curves converted), so
+   UVs are generated on the final, exported topology.
+2. Generate a physically scaled box-projection UV map in world metres. On each connected
+   island, U follows the island's longest axis, so wood grain runs along every board/leg
+   instead of along a global world axis. A deterministic per-island offset avoids
+   identical texture alignment on repeated parts.
+3. Bake every procedural Base Color into a tileable sRGB texture and every procedural
+   bump into a tangent-space normal map (Cycles, flat T x T metre bake plane, deterministic).
+   Textures use MIRRORED_REPEAT, so a non-periodic procedural pattern tiles without seams.
+4. Rebuild each material as a plain glTF-compatible Principled BSDF: image Base Color,
+   Normal Map, scalar roughness/metallic, and keep supported extensions (transmission,
+   IOR, sheen, anisotropy, emission). Blackbody colours become constant RGB.
+
+Everything is generated in-process from the existing procedural definition; no external
+texture, download or randomness is involved. Material names stay ``Interior/<name>``.
+"""
+from __future__ import annotations
+
+import hashlib
+import math
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+WOOD = {"oak", "walnut", "dark_wood"}
+WEAVE = {"linen", "linen_oat", "linen_sheer", "sofa_fabric", "fabric_clay", "fabric_ochre", "fabric_ink", "fabric_blush"}
+
+# sRGB 8-bit approximations of the Blackbody colours used in pbr.py (CIE 1931, D65 white).
+BLACKBODY_SRGB = {1900: (255, 131, 0), 2200: (255, 147, 44), 2700: (255, 169, 87)}
+
+
+def _srgb_to_linear(c: float) -> float:
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def _blackbody_linear(kelvin: float) -> tuple[float, float, float, float]:
+    near = min(BLACKBODY_SRGB, key=lambda k: abs(k - kelvin))
+    return tuple(_srgb_to_linear(v / 255.0) for v in BLACKBODY_SRGB[near]) + (1.0,)
+
+
+def material_key(mat: bpy.types.Material) -> str:
+    return mat.name.split("/", 1)[1] if mat.name.startswith("Interior/") else mat.name
+
+
+def tile_size_m(mat: bpy.types.Material) -> float:
+    """Physical edge length (m) covered by one texture tile for this material."""
+    name = material_key(mat)
+    if name in WOOD:
+        return 0.50
+    if name in WEAVE:
+        return 0.20
+    if name == "brass":
+        return 0.30
+    scale = None
+    if mat.use_nodes:
+        for n in mat.node_tree.nodes:
+            if n.type == "TEX_NOISE":
+                scale = float(n.inputs["Scale"].default_value)
+                break
+    if not scale:
+        return 0.25
+    # Roughly 3-4 texels per smallest noise feature at 1024 px, bounded to sane tiles.
+    return max(0.08, min(0.60, 300.0 / scale))
+
+
+def _principled(mat):
+    if not mat.use_nodes:
+        return None
+    for n in mat.node_tree.nodes:
+        if n.type == "BSDF_PRINCIPLED":
+            return n
+    return None
+
+
+def _output(mat):
+    for n in mat.node_tree.nodes:
+        if n.type == "OUTPUT_MATERIAL" and n.is_active_output:
+            return n
+    for n in mat.node_tree.nodes:
+        if n.type == "OUTPUT_MATERIAL":
+            return n
+    return None
+
+
+def _linked_from(sock):
+    return sock.links[0].from_socket if sock.is_linked else None
+
+
+# ----------------------------------------------------------------------- geometry
+def freeze_meshes(root) -> list:
+    """Apply modifiers / convert curves of the item hierarchy to plain meshes."""
+    objs = [o for o in [root] + list(root.children_recursive) if o.type in ("MESH", "CURVE", "SURFACE", "META", "FONT")]
+    if not objs:
+        return []
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.make_single_user(object=False, obdata=True, material=False)
+    bpy.ops.object.convert(target="MESH")
+    bpy.ops.object.select_all(action="DESELECT")
+    return [o for o in [root] + list(root.children_recursive) if o.type == "MESH"]
+
+
+def _islands(bm) -> list[int]:
+    parent = list(range(len(bm.verts)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for e in bm.edges:
+        a, b = find(e.verts[0].index), find(e.verts[1].index)
+        if a != b:
+            parent[max(a, b)] = min(a, b)
+    return [find(i) for i in range(len(bm.verts))]
+
+
+def _offset(seed: str) -> tuple[float, float]:
+    h = hashlib.sha256(seed.encode("utf-8")).digest()
+    return (h[0] / 255.0 * 2.0, h[1] / 255.0 * 2.0)
+
+
+def box_uv(ob, tiles: dict[int, float]) -> None:
+    """World-metre box projection; U follows each island's longest axis (wood grain)."""
+    me = ob.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    bm.verts.index_update()
+    for layer in list(bm.loops.layers.uv):
+        bm.loops.layers.uv.remove(layer)
+    uv = bm.loops.layers.uv.new("UVMap")
+    mw = ob.matrix_world
+    nmat = mw.to_3x3().inverted_safe().transposed()
+    world = [mw @ v.co for v in bm.verts]
+    roots = _islands(bm)
+    lo: dict[int, list[float]] = {}
+    hi: dict[int, list[float]] = {}
+    for i, p in enumerate(world):
+        r = roots[i]
+        if r not in lo:
+            lo[r] = list(p)
+            hi[r] = list(p)
+        else:
+            for k in range(3):
+                lo[r][k] = min(lo[r][k], p[k])
+                hi[r][k] = max(hi[r][k], p[k])
+    order = {r: n for n, r in enumerate(sorted(lo))}
+    long_axis = {r: max(range(3), key=lambda k: hi[r][k] - lo[r][k]) for r in lo}
+    for f in bm.faces:
+        n = nmat @ f.normal
+        d = max(range(3), key=lambda k: abs(n[k]))
+        r = roots[f.verts[0].index]
+        la = long_axis[r]
+        others = [k for k in range(3) if k != d]
+        if la in others:
+            ua, va = la, [k for k in others if k != la][0]
+        else:  # end grain / face looking along the long axis
+            ua, va = sorted(others, key=lambda k: -(hi[r][k] - lo[r][k]))
+        tile = tiles.get(f.material_index, 0.25)
+        ou, ov = _offset(f"{ob.name}:{order[r]}")
+        for loop in f.loops:
+            p = world[loop.vert.index]
+            loop[uv].uv = ((p[ua] - lo[r][ua]) / tile + ou, (p[va] - lo[r][va]) / tile + ov)
+    bm.to_mesh(me)
+    bm.free()
+    me.uv_layers.active = me.uv_layers["UVMap"]
+    me.uv_layers["UVMap"].active_render = True
+    me.update()
+
+
+# ----------------------------------------------------------------------- baking
+class _BakeRig:
+    def __init__(self, px: int, samples: int):
+        self.px = px
+        sc = bpy.context.scene
+        self.saved = (sc.render.engine, getattr(sc.cycles, "samples", None), getattr(sc.cycles, "device", None))
+        sc.render.engine = "CYCLES"
+        sc.cycles.device = "CPU"
+        sc.cycles.samples = samples
+        sc.cycles.use_denoising = False
+        sc.cycles.seed = 0
+        sc.render.bake.margin = 0
+        sc.render.bake.use_clear = True
+        self.mesh = bpy.data.meshes.new("INTERIOR_BAKE_PLANE")
+        self.obj = bpy.data.objects.new("INTERIOR_BAKE_PLANE", self.mesh)
+        sc.collection.objects.link(self.obj)
+
+    def plane(self, tile: float, mat) -> None:
+        h = tile / 2.0
+        bm = bmesh.new()
+        vs = [bm.verts.new(c) for c in ((-h, -h, 0), (h, -h, 0), (h, h, 0), (-h, h, 0))]
+        f = bm.faces.new(vs)
+        uv = bm.loops.layers.uv.new("UVMap")
+        for loop, c in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+            loop[uv].uv = c
+        bm.to_mesh(self.mesh)
+        bm.free()
+        self.mesh.materials.clear()
+        self.mesh.materials.append(mat)
+        bpy.ops.object.select_all(action="DESELECT")
+        self.obj.select_set(True)
+        bpy.context.view_layer.objects.active = self.obj
+
+    def close(self) -> None:
+        bpy.data.objects.remove(self.obj)
+        bpy.data.meshes.remove(self.mesh)
+        sc = bpy.context.scene
+        sc.render.engine = self.saved[0]
+
+
+def _new_image(name: str, px: int, data: bool) -> bpy.types.Image:
+    old = bpy.data.images.get(name)
+    if old:
+        bpy.data.images.remove(old)
+    img = bpy.data.images.new(name, px, px, alpha=False, float_buffer=False, is_data=data)
+    img.colorspace_settings.name = "Non-Color" if data else "sRGB"
+    return img
+
+
+def _bake_into(mat, img, bake_type: str, out_socket=None) -> None:
+    nt = mat.node_tree
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    for n in nt.nodes:
+        n.select = False
+    tex.select = True
+    nt.nodes.active = tex
+    out = _output(mat)
+    restore = _linked_from(out.inputs["Surface"])
+    emit = None
+    if bake_type == "EMIT":
+        emit = nt.nodes.new("ShaderNodeEmission")
+        emit.inputs["Strength"].default_value = 1.0
+        nt.links.new(out_socket, emit.inputs["Color"])
+        nt.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+        bpy.ops.object.bake(type="EMIT", use_clear=True, margin=0)
+    else:
+        bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", use_clear=True, margin=0)
+    if emit:
+        nt.nodes.remove(emit)
+    if restore is not None:
+        nt.links.new(restore, out.inputs["Surface"])
+    nt.nodes.remove(tex)
+    # JPEG keeps GLBs small; AUTO export format then embeds image/jpeg.
+    img.file_format = "JPEG"
+    img.pack()
+
+
+def _rebuild(mat, base_img, normal_img, constants: dict) -> None:
+    """Replace the procedural graph with a glTF-exportable Principled graph."""
+    nt = mat.node_tree
+    p = _principled(mat)
+    out = _output(mat)
+    keep = {p, out}
+    for n in list(nt.nodes):
+        if n not in keep:
+            nt.nodes.remove(n)
+    for k, v in constants.items():
+        p.inputs[k].default_value = v
+    nt.links.new(p.outputs["BSDF"], out.inputs["Surface"])
+    if base_img is not None:
+        t = nt.nodes.new("ShaderNodeTexImage")
+        t.image = base_img
+        t.extension = "MIRROR"
+        t.interpolation = "Linear"
+        t.location = (p.location.x - 420, p.location.y + 120)
+        nt.links.new(t.outputs["Color"], p.inputs["Base Color"])
+    if normal_img is not None:
+        t = nt.nodes.new("ShaderNodeTexImage")
+        t.image = normal_img
+        t.extension = "MIRROR"
+        t.interpolation = "Linear"
+        t.location = (p.location.x - 640, p.location.y - 320)
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nm.space = "TANGENT"
+        nm.uv_map = "UVMap"
+        nm.location = (p.location.x - 260, p.location.y - 320)
+        nt.links.new(t.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], p.inputs["Normal"])
+
+
+def _constant_colour(sock):
+    """Constant RGBA for a socket fed by a Blackbody node, else None."""
+    src = _linked_from(sock)
+    if src is not None and src.node.type == "BLACKBODY":
+        return _blackbody_linear(src.node.inputs["Temperature"].default_value)
+    return None
+
+
+def convert_material(mat, rig: _BakeRig) -> dict:
+    p = _principled(mat)
+    if p is None:
+        return {"material": mat.name, "status": "no_principled"}
+    key = material_key(mat)
+    tile = tile_size_m(mat)
+    constants = {}
+    info = {"material": mat.name, "tile_m": round(tile, 4), "base_color": "factor", "normal": None}
+    base_img = normal_img = None
+    for sock_name in ("Base Color", "Emission Color"):
+        c = _constant_colour(p.inputs[sock_name])
+        if c is not None:
+            constants[sock_name] = c
+    base_src = _linked_from(p.inputs["Base Color"])
+    if base_src is not None and "Base Color" not in constants:
+        rig.plane(tile, mat)
+        base_img = _new_image(f"{key}_basecolor", rig.px, data=False)
+        _bake_into(mat, base_img, "EMIT", base_src)
+        info["base_color"] = f"texture {rig.px}px"
+        info["mean_srgb"] = _mean_srgb(base_img)
+    elif "Base Color" not in constants:
+        info["mean_srgb"] = [round(_linear_to_srgb(c), 4) for c in p.inputs["Base Color"].default_value[:3]]
+    if p.inputs["Normal"].is_linked:
+        rig.plane(tile, mat)
+        normal_img = _new_image(f"{key}_normal", rig.px, data=True)
+        _bake_into(mat, normal_img, "NORMAL")
+        info["normal"] = f"tangent {rig.px}px"
+    _rebuild(mat, base_img, normal_img, constants)
+    # Workbench/solid display colour follows the baked average so previews match the GLB.
+    if base_img is not None:
+        m = [_srgb_to_linear(v) for v in info["mean_srgb"]]
+        mat.diffuse_color = (m[0], m[1], m[2], mat.diffuse_color[3])
+    return info
+
+
+def _linear_to_srgb(c: float) -> float:
+    c = max(0.0, min(1.0, c))
+    return c * 12.92 if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+
+
+def _mean_srgb(img) -> list[float]:
+    px = list(img.pixels)
+    n = len(px) // 4
+    if not n:
+        return [0.0, 0.0, 0.0]
+    step = max(1, n // 4096)
+    acc = [0.0, 0.0, 0.0]
+    cnt = 0
+    for i in range(0, n, step):
+        for k in range(3):
+            acc[k] += px[i * 4 + k]
+        cnt += 1
+    # Byte sRGB images expose sRGB-encoded floats through .pixels.
+    return [round(a / cnt, 4) for a in acc]
+
+
+def prepare_item_for_gltf(root, px: int = 1024, samples: int = 4) -> dict:
+    """Freeze meshes, add physical UVs and bake/rebuild every material of one item."""
+    meshes = freeze_meshes(root)
+    mats = []
+    for ob in meshes:
+        for slot in ob.material_slots:
+            if slot.material and slot.material not in mats:
+                mats.append(slot.material)
+    tiles = {m.name: tile_size_m(m) for m in mats}
+    for ob in meshes:
+        box_uv(ob, {i: tiles.get(s.material.name, 0.25) for i, s in enumerate(ob.material_slots) if s.material})
+    rig = _BakeRig(px, samples)
+    try:
+        report = [convert_material(m, rig) for m in sorted(mats, key=lambda m: m.name)]
+    finally:
+        rig.close()
+    return {"mesh_objects": len(meshes), "materials": report, "texture_px": px, "bake_samples": samples}
