@@ -2,9 +2,11 @@
 
 **状态：PROPOSED / NOT IMPLEMENTED**。基于已检查的 Windows task22 未跟踪 cloud 代码、当前 GitHub `main` 的 Schema/Discovery、`docs/RELEASE_PLAN_20261111.md` 和官方 MCP / OWASP / three.js 文档。此文规定发布前的架构方向，不声称已上线，也不覆盖 task22、Claude 或夜间 Worker。
 
+**优先产品原则：`docs/AGENT_FIRST_PRODUCT.md`。Interior 沿用 World2 式 Agent-first：用户在已有 Agent 中对话，网站只负责简单连接/必要上传/结果查看；设计、选择、修改由 Agent 驱动，私有选择算法与校验保留服务端。本文的业务意图、选件、渲染、安全说明是该原则的细化；“Studio”在用户端应理解为极简 Result Viewer，而非新的复杂设计操作台。**
+
 ## 1. 输入：界面两入口、业务四种意图，不按媒体类型拆引擎
 
-在第一屏保留简洁的两入口 **“描述设计”** 和 **“添加图片/平面图并描述”**。媒体与业务目标是正交的两维，而不是两套设计系统。
+用户首先在自己已经使用的 Agent 中输入文字、照片或平面图，不需要先进入 Interior 网站。对于不支持图片传递的 Agent，网站只提供极简的安全上传入口，并返回 `media_ref` 交由 Agent 使用。媒体与业务目标是正交的两维，而不是两套设计系统。
 
 | 业务目标（系统必须分类） | 可接收的证据 | 主约束 |
 | --- | --- | --- |
@@ -89,9 +91,9 @@ Three.js `GLTFLoader` 可按实际资产支持 Draco、Meshopt、KTX2 等压缩�
 - 图片中可能有恶意 OCR 文本/网页嵌入内容，应当被视为不可信用户材料，不可以让它覆盖 Agent 工具规则；所有结构化生成参数仍由服务器 Schema/关系求解器验证。
 - 云端必须使用与 MCP 实际版本匹配的 Streamable HTTP/OAuth（若后续需要账号），并采用专用于该服务的 audience/scope；匿名草稿可保持不登录，但要按能力 token/限额约束操作。MCP 只应暴露必要动作，不可暴露内部 filesystem、DB 查询、Blob 上传、Blender execute 等工具。
 
-### 建议公开 MCP 工具（版本化，不要求立刻破坏 task22）
+### 建议公开 MCP 工具（以 Agent-first 的高层合同为主，不要求立刻破坏 task22）
 
-`get_catalog` (精简、可过滤、限条数), `get_item_schema` (仅选中模型公开参数), `create_space` / `create_scene` (验证请求并持久化), `add_item` / `edit_item` / `remove_item` / `undo` (绑定权限+revision), `validate`, `preview`, `get_scene` (最小场景 DTO)。另可在后续版本提供单一 `suggest_design`（输入意图→内部检索/求解）和 `refine_design`（局部自然语言→patch）；不要一次暴露私人检索内部过程、参数化算法/权重或整个资产 manifest。MCP 工作流终点仍为 `get_scene`；不提供 Agent `export` / 下载 GLB 工具。
+新 Agent-first 公共工具建议收敛为 `get_capabilities`、`create_design`、`get_design`、`refine_design`、`get_scene`；业务实际实现继续复用现有 `create_space / create_scene / add_item / edit_item / validate / undo` 等低级操作，并在版本化过渡期间保持兼容，不能直接替换尚未验收的 task22 公开合同。完整高层输入输出见 `docs/AGENT_FIRST_PRODUCT.md`。不要一次暴露私人检索内部过程、参数化算法/权重或整个资产 manifest。MCP 工作流终点仍为 `get_scene`；不提供 Agent `export` / 下载 GLB 工具。
 
 ## 5. 发布前强制门槛（交接给 task22 和 Claude）
 
