@@ -301,7 +301,9 @@ def create(name):
         ramp.color_ramp.elements[0].position=.25;ramp.color_ramp.elements[0].color=rgba(dark)
         ramp.color_ramp.elements[1].position=.78;ramp.color_ramp.elements[1].color=rgba(light)
         lk.new(mix.outputs["Color"],ramp.inputs["Fac"]);lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
-        p.inputs["Sheen Weight"].default_value=.35 if name!="jute_rug" else .1
+        # Low sheen: white sheen dominated at the grazing angles rugs are seen from and bleached the
+        # colour (jute turned grey in the 45 cm material check).
+        p.inputs["Sheen Weight"].default_value=.12 if name!="jute_rug" else 0.0
         bump=node(ns,"ShaderNodeBump",300,-200)
         bump.inputs["Strength"].default_value=.6;bump.inputs["Distance"].default_value=bump_d
         lk.new(height,bump.inputs["Height"]);lk.new(bump.outputs["Normal"],p.inputs["Normal"])
