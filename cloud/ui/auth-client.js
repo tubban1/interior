@@ -31,7 +31,13 @@
     oauth2:{consent:body=>post("oauth2/consent",body)}
   };
   const params=new URLSearchParams(location.search);
-  const signed=params.get("oauth_query");
+  // Managed Neon Auth redirects with a *signed parameter set* in the URL:
+  // exp, ba_iat, repeated ba_param and sig. Preserve the original byte
+  // order and duplicate keys; rebuilding URLSearchParams can invalidate
+  // the signature. Some clients may instead wrap this in oauth_query.
+  const signed=params.get("oauth_query") ||
+    (params.has("sig")&&params.has("exp")&&params.has("client_id")
+      ?location.search.slice(1):null);
   if(!signed){report("Open this page from your Agent's OAuth connect flow, not directly.",true);return}
   const client=params.get("client_id")||"Agent";
   const redirect=params.get("redirect_uri");

@@ -25,6 +25,8 @@ class AuthPagesTests(unittest.TestCase):
             self.assertEqual(r.status_code,200,(uri,r.text[:250]))
         script=app.get("/auth/client.js").text
         self.assertIn("oauth_query",script)
+        self.assertIn('params.has("sig")',script)
+        self.assertIn("location.search.slice(1)",script)
         self.assertIn("oauth2/consent",script)
         self.assertNotIn("creator_secret",script)
 
