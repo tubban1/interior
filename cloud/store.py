@@ -1,4 +1,4 @@
-"""24-hour OAuth owner-bound Postgres designs.
+"""30-day OAuth owner-bound Postgres designs.
 
 No OAuth tokens are put in tool inputs, data records, URLs or logs.
 An independently signed, short-lived viewer capability authorizes read-only
@@ -6,6 +6,8 @@ browser rendering; model actions require a separately validated OAuth subject.
 """
 import copy
 import hashlib
+import json
+import re
 import os
 import secrets
 from datetime import datetime, timezone
@@ -17,7 +19,7 @@ from psycopg.types.json import Jsonb
 from engine import CloudError
 
 CAPACITY = 5000
-TTL_HOURS = 24
+TTL_DAYS = 30
 VERSION_HISTORY_LIMIT = 12
 
 def _public(row):
@@ -76,22 +78,76 @@ def get_for_owner(handle, owner_id):
         _authorize(row, owner_id)
         return _public(row)
 
-def create(owner_id, data, compiled, title=""):
+def list_for_owner(owner_id, limit=8):
+    """Only the authenticated owner's still-active design summaries.
+
+    No raw furniture catalog, GLB URL, internal solver output or credentials
+    are returned in discovery results.
+    """
+    if not isinstance(owner_id,str) or not 1<=len(owner_id)<=180:
+        raise CloudError("AUTH_IDENTITY_MISSING","Verified identity is required")
+    if type(limit) is not int or not 1<=limit<=12:
+        raise CloudError("INVALID_LIMIT","Design listing limit must be 1–12")
+    with db_connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """SELECT handle,title,version,updated_at,expires_at,
+                      jsonb_array_length(COALESCE(data->'items','[]'::jsonb)) AS item_count
+               FROM drafts
+               WHERE owner_id=%s AND expires_at>now()
+               ORDER BY updated_at DESC, handle DESC LIMIT %s""",
+            (owner_id,limit))
+        return [{
+            "design_id":row["handle"],
+            "title":row["title"],
+            "revision":row["version"],
+            "item_count":row["item_count"],
+            "updated_at":row["updated_at"].isoformat(),
+            "expires_at":row["expires_at"].isoformat(),
+        } for row in cur.fetchall()]
+
+
+def _request_fingerprint(data):
+    """Canonical semantic payload; never hash generated random scene IDs."""
+    normalized=copy.deepcopy(data)
+    normalized.pop("id",None)
+    return hashlib.sha256(json.dumps(normalized,sort_keys=True,
+                                     ensure_ascii=False,separators=(",",":")).encode("utf-8")).hexdigest()
+
+
+def create(owner_id, data, compiled, title="", idempotency_key=None):
     """Create a design bound to a verified owner identity."""
     if not isinstance(owner_id,str) or not 1 <= len(owner_id) <= 180:
         raise CloudError("AUTH_IDENTITY_MISSING", "Verified owner identity is required")
+    if idempotency_key is not None and (
+        not isinstance(idempotency_key,str) or
+        not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{7,127}",idempotency_key)
+    ):
+        raise CloudError("INVALID_IDEMPOTENCY_KEY",
+                         "Use an opaque retry key of 8–128 safe characters")
+    fingerprint=_request_fingerprint(data) if idempotency_key else None
     handle = "imd_" + secrets.token_hex(16)
     with db_connection() as conn, conn.cursor() as cur:
         cur.execute("SELECT pg_advisory_xact_lock(hashtext('interior:mcp:capacity'))")
+        if idempotency_key:
+            cur.execute("""SELECT * FROM drafts WHERE owner_id=%s AND idempotency_key=%s
+                           AND expires_at>now() FOR UPDATE""",
+                        (owner_id,idempotency_key))
+            previous=cur.fetchone()
+            if previous:
+                if previous["request_fingerprint"]!=fingerprint:
+                    raise CloudError("IDEMPOTENCY_CONFLICT",
+                                     "The same retry key was used with a different design request")
+                return _public(previous)
         cur.execute("DELETE FROM drafts WHERE expires_at <= now()")
         cur.execute("SELECT count(*) AS count FROM drafts WHERE expires_at>now()")
         if cur.fetchone()["count"] >= CAPACITY:
             raise CloudError("DRAFT_CAPACITY", "Interior design capacity reached")
         cur.execute(
-            """INSERT INTO drafts(handle,owner_id,title,data,layout,solution,validation,history,expires_at)
-               VALUES (%s,%s,%s,%s,%s,%s,%s,'[]'::jsonb, now()+interval '24 hours')
+            """INSERT INTO drafts(handle,owner_id,idempotency_key,request_fingerprint,
+                                  title,data,layout,solution,validation,history,expires_at)
+               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,'[]'::jsonb, now()+interval '30 days')
                RETURNING *""",
-            (handle,owner_id,str(title)[:80], Jsonb(data),
+            (handle,owner_id,idempotency_key,fingerprint,str(title)[:80], Jsonb(data),
              Jsonb(compiled.get("layout")), Jsonb(compiled.get("solution")),
              Jsonb(compiled.get("validation"))))
         result=_public(cur.fetchone())
@@ -134,7 +190,7 @@ def mutate(handle,owner_id,transform,allow_undo=False,expected_revision=None):
         cur.execute(
             """UPDATE drafts SET data=%s,layout=%s,solution=%s,validation=%s,
                  history=%s,version=version+1,updated_at=now(),
-                 expires_at=now()+interval '24 hours'
+                 expires_at=now()+interval '30 days'
                WHERE handle=%s RETURNING *""",
             (Jsonb(new_data), Jsonb(compiled.get("layout")),
              Jsonb(compiled.get("solution")),Jsonb(compiled.get("validation")),

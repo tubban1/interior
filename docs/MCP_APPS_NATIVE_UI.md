@@ -25,3 +25,9 @@
 
 - **已验证：** 本地 MCP `tools/list` 返回正确元数据；`resources/list` 和 `resources/read` 返回 200、正确的 MIME/CSP 和完整 HTML；真实 Streamable HTTP 处理未改变九工具；结构化结果与权限测试。
 - **尚未验证：** ChatGPT UI 宿主真实展示、移动设备真实内嵌交互、远端 URL 和具备已审核材质的 GLB。只有在真实 MCP 部署、OAuth 和批准资产就绪后才可宣称上线验收。
+
+## 用户可见的假设与变更
+
+- `scene.assumptions` 显示“需核实门窗与未测量尺寸”，不把默认层高冒充真实测量
+- `scene.affected_item_ids` 披露跟随修改物件的关系锚点家具
+- `scene.room.floor_color` 与 `wall_color` 只支持安全的 #RRGGBB 概念色，不代替真实 GLB 材质验收

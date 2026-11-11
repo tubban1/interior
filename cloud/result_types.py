@@ -15,6 +15,9 @@ class CapabilityResult(TypedDict, total=False):
     mcp_endpoint: str | None
     tools: list[str] | None
     input_modes: list[str] | None
+    supported_room_types: list[str] | None
+    natural_language_edits: list[str] | None
+    style_note: str | None
     photo_upload_available: bool | None
     catalog: dict[str, Any] | None
     notes: str | None
@@ -34,6 +37,9 @@ class DesignResult(TypedDict, total=False):
     reason: str | None
     required: list[str] | None
     approved_assets_count: int | None
+    designs: list[dict[str, Any]] | None
+    assumptions: list[str] | None
+    affected_item_ids: list[str] | None
     error: dict[str, Any] | None
 
 
@@ -45,6 +51,8 @@ class SceneResult(TypedDict, total=False):
     viewer_url: str | None
     room: dict[str, Any] | None
     objects: list[dict[str, Any]] | None
+    assumptions: list[str] | None
+    affected_item_ids: list[str] | None
     error: dict[str, Any] | None
 
 

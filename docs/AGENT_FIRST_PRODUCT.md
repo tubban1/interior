@@ -32,7 +32,7 @@ https://interior.world2.co/  → 极简 Result Viewer（非设计操作中心）
 - **带图片**：用户在 Agent 中附照片或参考图；如果 Agent 无法向 MCP 安全转送图片字节，Interior 极简网页只提供一个经授权的临时上传入口，返回不可枚举的 `media_ref`，Agent 将该引用用于设计。
 - **续改**：用户继续在原 Agent 中说“保留门窗，只换沙发”，使用同一个 `design_id` 和 `expected_revision`，服务端最小重算，不让用户操作复杂控制台。
 
-这不是独立的“文字引擎”和“图像引擎”。内部任务意图仍分为 `new_design`、`existing_space`、`style_transfer`、`refine_scene`，都进入统一 `DesignBrief / SpaceEvidence / SceneRevision`。用户上传的照片与 Agent 解析的结构化字段只是输入证据，未经核实的尺寸不得冒称为已测量。
+这不是独立的“文字引擎”和“图像引擎”。当前已经实现的创建意图仅为 `new_design` 和 `existing_space`；修改已有设计统一走 `refine_design`，不暴露未实现的图片风格迁移等旧意图。用户上传的照片与 Agent 解析的结构化字段只是输入证据，未经核实的尺寸不得冒称为已测量。
 
 ## 3. OpenAI 送审候选 MCP 九工具（不保留旧工具兼容层）
 

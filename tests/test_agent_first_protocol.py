@@ -45,6 +45,7 @@ class MCPWireTests(unittest.TestCase):
         self.scopes=["interior:design:read","interior:design:write","interior:design:delete"]
         self.space=json.loads((ROOT/"cases"/"spaces"/"04_narrow_dining.json").read_text())
         for key,fn in (("create","create"),("get","get"),("get_for_owner","get_for_owner"),
+                       ("list_for_owner","list_for_owner"),
                        ("mutate","mutate"),("delete","delete"),("check_rate","check_rate")):
             p=patch.object(main.store,key,getattr(self.data,fn))
             p.start()
@@ -128,6 +129,63 @@ class MCPWireTests(unittest.TestCase):
             self.assertEqual(client.get("/studio/"+design_id).status_code,404)
             self.assertEqual(client.get("/studio/item/test").status_code,404)
             self.assertIn("read-only",client.get("/view/"+design_id).text.lower())
+
+    def test_conversational_nine_tool_lifecycle_over_real_mcp_wire(self):
+        # Every action is an actual JSON-RPC tools/call, with only a natural
+        # language request. The fixture approvals exist ONLY in this test.
+        from contextlib import ExitStack
+        with ExitStack() as stack:
+            for family,form in (("sofa","two_seat"),("coffee_table","round"),
+                                ("lamp","floor_tripod")):
+                for n,asset in enumerate(engine.TIERS[(family,form)]):
+                    stack.enter_context(patch.dict(asset,{"reviewed":True,
+                        "public_url":f"https://approved.example.invalid/{family}/{n}.glb"}))
+            with self.mcp_client() as client:
+                caps=self.call(client,"get_capabilities",{})
+                self.assertIn("living",caps["supported_room_types"])
+                created=self.call(client,"create_design",{
+                    "request":"帮我设计一个620×480厘米的温馨客厅，放沙发和茶几"})
+                self.assertTrue(created["ok"],created)
+                self.assertEqual(created["revision"],1)
+                self.assertEqual(created["item_count"],2)
+                self.assertTrue(created["assumptions"])
+                handle=created["design_id"]
+                saved=self.call(client,"get_design",{})
+                self.assertEqual([d["design_id"] for d in saved["designs"]],[handle])
+                self.assertNotIn("glb_url",str(saved))
+                scene=self.call(client,"get_scene",{"design_id":handle})
+                self.assertEqual(len(scene["objects"]),2)
+                self.assertEqual(scene["room"]["room_function"],"living")
+                self.assertIn("floor_color",scene["room"])
+                added=self.call(client,"add_furniture",{
+                    "design_id":handle,"expected_revision":1,
+                    "instruction":"在沙发旁边增加一盏落地灯"})
+                self.assertTrue(added["ok"],added)
+                self.assertEqual(added["revision"],2)
+                smaller=self.call(client,"refine_design",{
+                    "design_id":handle,"expected_revision":2,
+                    "instruction":"把沙发换小一点"})
+                self.assertTrue(smaller["ok"],smaller)
+                self.assertEqual(smaller["revision"],3)
+                self.assertIn("sofa",smaller["affected_item_ids"])
+                view=self.call(client,"get_scene",{"design_id":handle})
+                self.assertIn("lamp_1",[i["id"] for i in view["objects"]])
+                removed=self.call(client,"remove_furniture",{
+                    "design_id":handle,"expected_revision":3,"item_id":"lamp_1"})
+                self.assertEqual(removed["revision"],4)
+                restored=self.call(client,"undo_design",{
+                    "design_id":handle,"expected_revision":4})
+                self.assertEqual(restored["revision"],5)
+                self.assertIn("lamp_1",[i["id"] for i in self.call(
+                    client,"get_scene",{"design_id":handle})["objects"]])
+                self.subject="different-owner"
+                try:
+                    self.assertEqual(self.call(client,"get_design",{})["designs"],[])
+                finally:
+                    self.subject="test-user-a"
+                gone=self.call(client,"delete_design",{"design_id":handle})
+                self.assertEqual(gone["deleted"],True)
+                self.assertEqual(self.call(client,"get_design",{})["designs"],[])
 
     def test_native_mcp_apps_inline_scene_resource(self):
         uri="ui://interior/scene-card-v1.html"

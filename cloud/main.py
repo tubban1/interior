@@ -46,7 +46,8 @@ mcp = FastMCP("Interior", instructions=(
     transport_security=TransportSecuritySettings(
         enable_dns_rebinding_protection=True,
         allowed_hosts=["localhost:*", "127.0.0.1:*", "[::1]:*",
-                       "interior.world2.co", urlsplit(BASE_URL).netloc],
+                       "interior.world2.co", urlsplit(BASE_URL).netloc,
+                       *([os.environ["VERCEL_URL"]] if os.getenv("VERCEL_URL") else [])],
         allowed_origins=["http://localhost:*", "http://127.0.0.1:*",
                          "https://interior.world2.co", BASE_URL],
     ))
@@ -72,19 +73,35 @@ def get_capabilities() -> CapabilityResult:
     except Exception as exc: return _error(exc)
 
 @mcp.tool(name="create_design", title="Create a room design",
-          description="Create a new private room design from a short request, measured room geometry and approved furniture selections. Does not use Blender on demand or guess missing dimensions. If inputs or approved assets are missing, returns needs_input instead of silently creating an empty furnished room. Creates a persistent draft only after validation.",
+          description="Create a private furnished room from a short prompt plus measured room_width_cm/room_depth_cm, or from a structured space when doors and unusual geometry matter. Interior selects QA-approved furniture internally; clients need not know its catalog or Blender schema. Provisional ceiling, doors and finishes are labelled as unmeasured assumptions. Does not invent room dimensions or generate Blender assets. Supply an opaque idempotency_key when an Agent might retry after a timeout; identical retries return the same design and a conflicting request is rejected.",
           annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                       openWorldHint=False, idempotentHint=False))
 async def create_design(request: str, goal: str = "new_design",
                         space: dict | None = None, items: list[dict] | None = None,
                         media_refs: list[str] | None = None,
-                        allow_empty_room: bool = False) -> DesignResult:
+                        allow_empty_room: bool = False,
+                        room_width_cm: float | None = None,
+                        room_depth_cm: float | None = None,
+                        room_function: str | None = None,
+                        ceiling_height_cm: float | None = None,
+                        idempotency_key: str | None = None) -> DesignResult:
     try:
         # Fail closed even for incomplete designs: no unauthenticated planning
         # endpoint or implicit secret-based draft fallback.
         owner_id = auth.actor(auth.WRITE)
+        assumptions = []
+        if space is None:
+            space, assumptions = agent_service.compact_room(
+                request, width_cm=room_width_cm, depth_cm=room_depth_cm,
+                room_function=room_function, ceiling_height_cm=ceiling_height_cm)
+        elif any(x is not None for x in (room_width_cm,room_depth_cm,
+                                        room_function,ceiling_height_cm)):
+            raise engine.CloudError("AMBIGUOUS_ROOM_INPUT",
+                                    "Use either structured space or compact room dimensions, not both")
         prepared = agent_service.prepare_design(request, goal, space, items,
                                                 media_refs, allow_empty_room)
+        if prepared["status"] == "ready" and prepared["ok"] and assumptions:
+            prepared["data"]["intent"]["assumptions"] = assumptions
         if prepared["status"] != "ready" or not prepared["ok"]:
             return prepared
         # Never persist a scene the browser cannot view: the signer must be
@@ -93,60 +110,77 @@ async def create_design(request: str, goal: str = "new_design",
             raise engine.CloudError("VIEW_NOT_CONFIGURED",
                                     "Read-only viewer is not configured")
         row = await _work(store.create, owner_id, prepared["data"],
-                          prepared["compiled"], prepared["data"]["space"]["id"])
+                          prepared["compiled"], prepared["data"]["space"]["id"],
+                          idempotency_key)
         result = agent_service.design_projection(row, view_access.url(row["handle"], BASE_URL))
         return result
     except Exception as exc: return _error(exc)
 
 @mcp.tool(name="get_design", title="Check a room design",
-          description="Read a previously created private design's status, revision and a short-lived read-only viewer link. Does not change furniture or layout; requires access to that design.",
+          description="List your most recent room designs when design_id is omitted, or open a particular private design by design_id to check its version, status and short-lived Viewer link. Owner OAuth read scope required. Only your own saved designs are discoverable; never lists another user's rooms or exposes catalog internals.",
           annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
                                       openWorldHint=False, idempotentHint=True))
-async def get_design(design_id: str) -> DesignResult:
+async def get_design(design_id: str | None = None) -> DesignResult:
     try:
-        row = await _work(store.get_for_owner, design_id, auth.actor(auth.READ))
+        owner = auth.actor(auth.READ)
+        if design_id is None:
+            saved = await _work(store.list_for_owner, owner)
+            return {"ok": True, "status":"ready", "designs":saved,
+                    "summary":f"{len(saved)} available saved room designs"}
+        row = await _work(store.get_for_owner, design_id, owner)
         return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
     except Exception as exc: return _error(exc)
 
 @mcp.tool(name="refine_design", title="Adjust existing furniture",
-          description="Update the parameters, model form or anchored position of ONE existing furniture object in a private design. Requires item_id, explicit changes and latest revision; does not add or remove objects. If a natural-language instruction lacks a target or actionable changes, asks for details without editing.",
+          description="Refine one existing furniture item from natural language, e.g. 'make the sofa smaller'. If the target is unambiguous, Interior privately selects the nearest QA-approved size tier; optional item_id and structured changes allow exact edits. Never guesses unsupported colors or unapproved variants, never moves unrelated items, and enforces owner OAuth and expected revision.",
           annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                       openWorldHint=False, idempotentHint=False))
 async def refine_design(design_id: str, expected_revision: int,
                         instruction: str, item_id: str | None = None,
                         changes: dict | None = None) -> DesignResult:
     try:
-        agent_service._valid_request(instruction)
-        if not item_id or not changes:
-            await _work(store.get_for_owner, design_id, auth.actor(auth.WRITE))
-            return {"ok": True, "status": "needs_input",
-                    "reason": "target_and_changes_required",
-                    "question": "Which existing furniture item should change, and how?"}
-        row = await _work(
-            store.mutate, design_id, auth.actor(auth.WRITE),
-            lambda old: agent_service.revision_transform(
-                old, expected_revision, instruction,
-                [{"type": "edit", "item_id": item_id, "changes": changes}]),
-            False, expected_revision)
+        owner = auth.actor(auth.WRITE)
+        def transform(old):
+            operation = agent_service.plan_refinement(old,instruction,item_id,changes)
+            return agent_service.revision_transform(
+                old, expected_revision, instruction, [operation])
+        row = await _work(store.mutate, design_id, owner, transform,
+                          False, expected_revision)
         return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
+    except engine.CloudError as exc:
+        if exc.code in ("REFINE_TARGET_REQUIRED","REFINE_CHANGES_REQUIRED",
+                        "FURNITURE_NOT_READY","NO_APPROVED_SIZE"):
+            return {"ok": True, "status": "needs_input",
+                    "reason": exc.code.lower(), "question": str(exc)[:180]}
+        return _error(exc)
     except Exception as exc:
         return _error(exc)
 
 
 @mcp.tool(name="add_furniture", title="Add furniture to a room",
-          description="Add ONE selected QA-approved furniture or decor item to an existing room design using a validated relationship anchor, not raw XYZ coordinates. Requires a current revision and design ownership. If the asset is unavailable or it would break room constraints, no change is saved.",
+          description="Add one approved furniture item using a plain-language instruction such as 'add a floor lamp near the sofa'. Interior privately chooses the exact published model and a valid relation anchor; no catalog IDs or Blender parameters required. Advanced callers can supply a structured item. Owner OAuth and expected revision required; no save if the asset or safe placement is unavailable.",
           annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                       openWorldHint=False, idempotentHint=False))
 async def add_furniture(design_id: str, expected_revision: int,
-                        item: dict, instruction: str = "Add selected furniture") -> DesignResult:
+                        item: dict | None = None,
+                        instruction: str = "Add selected furniture") -> DesignResult:
     try:
-        row = await _work(
-            store.mutate, design_id, auth.actor(auth.WRITE),
-            lambda old: agent_service.revision_transform(
+        owner = auth.actor(auth.WRITE)
+        def transform(old):
+            chosen = item if item is not None else agent_service.select_added_furniture(
+                old, instruction)
+            return agent_service.revision_transform(
                 old, expected_revision, instruction,
-                [{"type": "add", "item": item}]),
-            False, expected_revision)
+                [{"type": "add", "item": chosen}])
+        row = await _work(store.mutate, design_id, owner, transform,
+                          False, expected_revision)
         return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
+    except engine.CloudError as exc:
+        if exc.code in ("FURNITURE_TYPE_REQUIRED", "FURNITURE_NOT_READY",
+                        "FURNITURE_NO_FIT"):
+            return {"ok": True, "status": "needs_input",
+                    "reason": exc.code.lower(), "question": str(exc)[:180]}
+        return _error(exc)
     except Exception as exc:
         return _error(exc)
 
@@ -277,7 +311,7 @@ def home():
 <title>Interior · Agent-driven spaces</title><style>body{font:18px system-ui;background:#f4f1eb;color:#39342e;max-width:740px;margin:16vh auto;padding:20px}h1{font-size:3rem}</style>
 <h1>Interior</h1><p>Build room scenes with an AI agent. Open the design result in a simple read-only 3D viewer.</p>
 <p>MCP endpoint: <code>https://interior.world2.co/mcp</code></p>
-<p>Designs use an Agent-held private edit secret; temporary drafts expire after 24 hours.</p></html>""")
+<p>Private designs are bound to the authorized user account, stored for 30 days, and displayed through 15-minute read-only Viewer links. All editing happens in your Agent.</p></html>""")
 
 @app.get("/health")
 def health():

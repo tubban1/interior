@@ -121,7 +121,8 @@ function roomGeometry(layout) {
     else shape.lineTo(toM(p[0]),toM(p[1]));
   });
   shape.closePath();
-  const ground = new THREE.Mesh(new THREE.ShapeGeometry(shape),physicalMaterial("#c6ae8d"));
+  const surfaces=layout.parameters?.surfaces||{};
+  const ground = new THREE.Mesh(new THREE.ShapeGeometry(shape),physicalMaterial(surfaces.floor?.color||"#c6ae8d"));
   ground.rotation.x = -Math.PI/2;
   ground.position.y = -0.015;
   ground.receiveShadow = true;
@@ -145,7 +146,7 @@ function roomGeometry(layout) {
       brick.name = wall.id + "_segment";
       world.add(brick);
     }
-    const mat=physicalMaterial("#f0e7d9",0.93,0.75);
+    const mat=physicalMaterial(surfaces.wall?.color||"#f0e7d9",0.93,0.75);
     const glass=physicalMaterial("#b7d4db",0.16,0.22);
     let cursor=0;
     const openings=[...(wall.openings||[])].sort((x,y)=>x.offset_cm-y.offset_cm);
@@ -213,9 +214,11 @@ async function loadViewer() {
       count.textContent=rows.length;
       expiry.textContent=new Date(doc.expires_at).toLocaleString();
       fillItems(rows);
-      description.textContent=rows.length
+      const provisional=Array.isArray(doc.assumptions) ? doc.assumptions.slice(0,6) : [];
+      description.textContent=(rows.length
         ? "Browse your AI-designed arrangement in 3D or from above."
-        : "This space is ready to be furnished by your agent.";
+        : "This space is ready to be furnished by your agent.")
+        + (provisional.length ? " Provisional design: " + provisional.join(" ") : "");
       roomGeometry(layout);
       await Promise.all(rows.map(async(row,i)=>{
         setMessage("Loading furniture " + (i+1) + "/" + rows.length);

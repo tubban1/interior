@@ -37,6 +37,14 @@ Environment variables:
 - Scopes: `interior:design:read`, `interior:design:write` and `interior:design:delete`. All credentials live in OAuth transport, not MCP tool schemas.
 - `INTERIOR_ALLOWED_ORIGINS`: optional comma-separated browser origins. Avoid a wildcard.
 
+## Plain-language user journey — candidate status
+
+A user can say “Design a Scandinavian 5×4 m living room” without writing internal Blender or spatial JSON. The server parses **explicit units only**, generates the measured rectangular footprint, labels unknown ceiling/doors/windows as provisional, applies a limited room-surface palette and privately selects a starter set from **QA-approved/published** model tiers. Natural additions such as “add a floor lamp near the sofa” trigger private catalog selection and bounded collision checks. “Make the sofa smaller” chooses the nearest approved tier, reporting linked furniture adjustments.
+
+Authenticated users can call `get_design` without `design_id` to discover recent designs. Designs last 30 days and Viewer links expire independently after 15 minutes. Optional `idempotency_key` prevents duplicated room creation after a network timeout. No additional public MCP tools, no old API adapters. Exact evidence and limitations: `../docs/USER_JOURNEY_E2E_20261111.md`.
+
+**There are currently zero real QA-approved/published GLBs in the cloud manifest.** Local full-lifecycle tests use simulated approved assets and token subjects; they do NOT prove the public product is ready.
+
 ## Deployment gate
 
 1. Review the single Draft PR #8 and its CI. The isolated Preview build is READY but its private OAuth and asset flows remain unverified; exact evidence: `../docs/AGENT_FIRST_PREVIEW_STATUS_20261111.md`.

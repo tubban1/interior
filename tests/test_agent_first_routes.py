@@ -30,8 +30,17 @@ class MemoryStore:
         self.owner="test-user-a"
         self.counter=0
         self.history={}
+        self.retry_keys={}
 
-    def create(self, owner_id, data, compiled, title=""):
+    def create(self, owner_id, data, compiled, title="", idempotency_key=None):
+        if idempotency_key:
+            key=(owner_id,idempotency_key)
+            fingerprint=main.store._request_fingerprint(data)
+            if key in self.retry_keys:
+                existing,old_hash=self.retry_keys[key]
+                if old_hash!=fingerprint:
+                    raise engine.CloudError("IDEMPOTENCY_CONFLICT","Retry key conflicts with previous request")
+                return self.get(existing)
         self.counter+=1
         key="imd_"+f"{self.counter:032x}"
         row={
@@ -43,6 +52,8 @@ class MemoryStore:
         }
         self.documents[key]=row
         self.history[key]=[]
+        if idempotency_key:
+            self.retry_keys[(owner_id,idempotency_key)]=(key,fingerprint)
         return copy.deepcopy(row)
 
     def get(self,handle):
@@ -55,6 +66,15 @@ class MemoryStore:
         if row["owner_id"]!=owner_id:
             raise engine.CloudError("DESIGN_ACCESS_DENIED","Design not found or access denied")
         return row
+
+    def list_for_owner(self,owner_id,limit=8):
+        rows=[r for r in self.documents.values() if r["owner_id"]==owner_id]
+        rows.sort(key=lambda r:r["handle"],reverse=True)
+        return [{
+            "design_id":r["handle"],"title":r["title"],"revision":r["version"],
+            "item_count":len((r["solution"] or {}).get("items",[])),
+            "updated_at":r["created_at"],"expires_at":r["expires_at"]
+        } for r in rows[:limit]]
 
     def mutate(self,handle,owner_id,transform,allow_undo=False,expected_revision=None):
         row=self.get_for_owner(handle,owner_id)
@@ -81,6 +101,9 @@ class MemoryStore:
         self.get_for_owner(handle,owner_id)
         del self.documents[handle]
         self.history.pop(handle,None)
+        for k,v in list(self.retry_keys.items()):
+            if v[0]==handle:
+                del self.retry_keys[k]
 
     def check_rate(self,ip,action,limit):
         return True
@@ -95,6 +118,7 @@ class AgentFirstIntegrationTests(unittest.TestCase):
             patch.object(main.store,"create",self.db.create),
             patch.object(main.store,"get",self.db.get),
             patch.object(main.store,"get_for_owner",self.db.get_for_owner),
+            patch.object(main.store,"list_for_owner",self.db.list_for_owner),
             patch.object(main.store,"mutate",self.db.mutate),
             patch.object(main.store,"delete",self.db.delete),
             patch.object(main.store,"check_rate",self.db.check_rate),
@@ -204,7 +228,7 @@ class AgentFirstIntegrationTests(unittest.TestCase):
         self.assertEqual(r.status_code,403)
         r=client.get("/api/view/"+key,headers={"X-Viewer-Capability":token})
         self.assertEqual(r.status_code,200,r.text)
-        self.assertEqual(set(r.json()),{"ok","handle","version","title","expires_at","layout","solution"})
+        self.assertEqual(set(r.json()),{"ok","handle","version","title","expires_at","layout","solution","assumptions"})
         self.assertNotIn("creator_secret",r.text)
         self.assertNotIn("data",r.json())
         self.assertEqual(r.headers["referrer-policy"],"no-referrer")

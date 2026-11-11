@@ -121,12 +121,13 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
       if(stroke){context.strokeStyle=stroke;context.lineWidth=width;context.stroke();}
     }
     const floor=shape.map(p=>xy(...p));
-    polygon(floor,mode==="iso"?"#eee8db":"#f9f5eb","#718378",2.5);
+    const safeColor=(v,defaultColor)=>(typeof v==="string" && /^#[0-9A-Fa-f]{6}$/.test(v))?v:defaultColor;
+    polygon(floor,safeColor(scene.room.floor_color,mode==="iso"?"#eee8db":"#f9f5eb"),"#718378",2.5);
     if(mode==="iso"){
       const wallH=32;
       for(let i=0;i<floor.length;i++){
         const a=floor[i],b=floor[(i+1)%floor.length];
-        polygon([a,b,[b[0],b[1]-wallH],[a[0],a[1]-wallH]],"#e0e5dc","#9bad9d",1);
+        polygon([a,b,[b[0],b[1]-wallH],[a[0],a[1]-wallH]],safeColor(scene.room.wall_color,"#e0e5dc"),"#9bad9d",1);
       }
     }
     const objects=Array.isArray(scene.objects)?scene.objects.slice(0,55):[];
@@ -159,7 +160,11 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
     $("heading").textContent=scene.room?.room_function ? label(scene.room.room_function)+" · 空间设计":"房间设计结果";
     const items=Array.isArray(scene.objects)?scene.objects:[];
     $("meta").replaceChildren();
-    for(const s of ["版本 "+String(scene.revision||"—"),items.length+" 件家具",scene.design_id?"可继续修改":""]){
+    const assumptions=Array.isArray(scene.assumptions)?scene.assumptions:[];
+    const affected=Array.isArray(scene.affected_item_ids)?scene.affected_item_ids:[];
+    for(const s of ["版本 "+String(scene.revision||"—"),items.length+" 件家具",
+                    assumptions.length?assumptions.length+" 项待核实":"已知空间信息",
+                    affected.length?"本轮调整涉及 "+affected.length+" 件":"",scene.design_id?"可继续修改":""]){
       if(!s)continue;const tag=document.createElement("span");tag.textContent=s;$("meta").append(tag);
     }
     $("items").replaceChildren();
@@ -170,7 +175,9 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
       b.addEventListener("click",()=>{selected=selected===o.id?null:o.id;draw(scene);});
       $("items").append(b);
     }
-    $("hint").textContent=selected?"已选中："+label(selected)+" · 向 Agent 描述修改":"继续在 Agent 对话中修改设计";
+    $("hint").textContent=selected?"已选中："+label(selected)+" · 向 Agent 描述修改"
+      :assumptions.length?"布局为概念方案，请先核实门窗和未测量尺寸"
+      :"继续在 Agent 对话中修改设计";
     const url=scene.viewer_url;
     let valid=false;
     try{const target=new URL(url);valid=target.protocol==="https:" && (target.hostname==="interior.world2.co"||target.hostname.startsWith("interior-agent-preview-")&&target.hostname.endsWith("-tubbans-projects-c58b36e6.vercel.app"));}catch{}

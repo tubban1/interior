@@ -25,7 +25,7 @@
 | 对用户可见 | 必须支持 |
 | --- | --- |
 | MCP 入口 `/mcp` | 九工具：get_capabilities、create_design、get_design、get_scene、refine_design、add_furniture、remove_furniture、undo_design、delete_design；无兼容层 | 本地协议通过，真实 OAuth 客户端待验 |
-| 授权设计草稿 | 创建返回 handle + 仅一次展示的 creator secret；读取只需 handle；修改和 undo 需要 secret；24 小时失效；跨请求/跨实例持久化；不可暴露他人 secret |
+| 授权设计草稿 | OAuth Owner 隔离、创建可选幂等键、30 天保存及续期；`get_design` 可发现本人最近设计，15 分钟 Viewer 链接只读；没有 creator secret | 独立 Preview Schema 已更新，本地 MCP 模拟闭环通过，真实 OAuth E2E 待验 |
 | 3D Viewer | `/view/<handle>` 只读结果页：可旋转/缩放、平面视角、已审核家具；修改通过 Agent，不在网页设计台完成 | 构建完成，真实端到端待验 |
 | 资源与权限 | 只向浏览器提供渲染所需的静态 GLB 资源访问；**不提供面向 Agent 的 export 工具或用户下载按钮**，不提供可批量导出端点；需认识到浏览器 3D 加载本身必然会传输模型字节，无法等价于防止用户保存资源 |
 | 体验 | 以已存在的离线烘焙资产加载，不在 Vercel 请求中运行 Blender；所有引用的 GLB 必须可获取、校验哈希、尺寸/材质通过验收；失败有清楚的错误提示 |

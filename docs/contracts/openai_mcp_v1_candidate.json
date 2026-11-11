@@ -72,6 +72,21 @@
             "default": null,
             "title": "Mcp Endpoint"
           },
+          "natural_language_edits": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Natural Language Edits"
+          },
           "notes": {
             "anyOf": [
               {
@@ -107,6 +122,33 @@
             ],
             "default": null,
             "title": "Photo Upload Available"
+          },
+          "style_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Style Note"
+          },
+          "supported_room_types": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Supported Room Types"
           },
           "tools": {
             "anyOf": [
@@ -148,7 +190,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Create a new private room design from a short request, measured room geometry and approved furniture selections. Does not use Blender on demand or guess missing dimensions. If inputs or approved assets are missing, returns needs_input instead of silently creating an empty furnished room. Creates a persistent draft only after validation.",
+      "description": "Create a private furnished room from a short prompt plus measured room_width_cm/room_depth_cm, or from a structured space when doors and unusual geometry matter. Interior selects QA-approved furniture internally; clients need not know its catalog or Blender schema. Provisional ceiling, doors and finishes are labelled as unmeasured assumptions. Does not invent room dimensions or generate Blender assets. Supply an opaque idempotency_key when an Agent might retry after a timeout; identical retries return the same design and a conflicting request is rejected.",
       "input_schema": {
         "properties": {
           "allow_empty_room": {
@@ -156,10 +198,34 @@
             "title": "Allow Empty Room",
             "type": "boolean"
           },
+          "ceiling_height_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ceiling Height Cm"
+          },
           "goal": {
             "default": "new_design",
             "title": "Goal",
             "type": "string"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Idempotency Key"
           },
           "items": {
             "anyOf": [
@@ -196,6 +262,42 @@
             "title": "Request",
             "type": "string"
           },
+          "room_depth_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Room Depth Cm"
+          },
+          "room_function": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Room Function"
+          },
+          "room_width_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Room Width Cm"
+          },
           "space": {
             "anyOf": [
               {
@@ -220,6 +322,21 @@
       "name": "create_design",
       "output_schema": {
         "properties": {
+          "affected_item_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Affected Item Ids"
+          },
           "approved_assets_count": {
             "anyOf": [
               {
@@ -232,6 +349,21 @@
             "default": null,
             "title": "Approved Assets Count"
           },
+          "assumptions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assumptions"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -243,6 +375,22 @@
             ],
             "default": null,
             "title": "Design Id"
+          },
+          "designs": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Designs"
           },
           "error": {
             "anyOf": [
@@ -393,17 +541,22 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Read a previously created private design's status, revision and a short-lived read-only viewer link. Does not change furniture or layout; requires access to that design.",
+      "description": "List your most recent room designs when design_id is omitted, or open a particular private design by design_id to check its version, status and short-lived Viewer link. Owner OAuth read scope required. Only your own saved designs are discoverable; never lists another user's rooms or exposes catalog internals.",
       "input_schema": {
         "properties": {
           "design_id": {
-            "title": "Design Id",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Design Id"
           }
         },
-        "required": [
-          "design_id"
-        ],
         "title": "get_designArguments",
         "type": "object"
       },
@@ -411,6 +564,21 @@
       "name": "get_design",
       "output_schema": {
         "properties": {
+          "affected_item_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Affected Item Ids"
+          },
           "approved_assets_count": {
             "anyOf": [
               {
@@ -423,6 +591,21 @@
             "default": null,
             "title": "Approved Assets Count"
           },
+          "assumptions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assumptions"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -434,6 +617,22 @@
             ],
             "default": null,
             "title": "Design Id"
+          },
+          "designs": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Designs"
           },
           "error": {
             "anyOf": [
@@ -584,7 +783,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Update the parameters, model form or anchored position of ONE existing furniture object in a private design. Requires item_id, explicit changes and latest revision; does not add or remove objects. If a natural-language instruction lacks a target or actionable changes, asks for details without editing.",
+      "description": "Refine one existing furniture item from natural language, e.g. 'make the sofa smaller'. If the target is unambiguous, Interior privately selects the nearest QA-approved size tier; optional item_id and structured changes allow exact edits. Never guesses unsupported colors or unapproved variants, never moves unrelated items, and enforces owner OAuth and expected revision.",
       "input_schema": {
         "properties": {
           "changes": {
@@ -637,6 +836,21 @@
       "name": "refine_design",
       "output_schema": {
         "properties": {
+          "affected_item_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Affected Item Ids"
+          },
           "approved_assets_count": {
             "anyOf": [
               {
@@ -649,6 +863,21 @@
             "default": null,
             "title": "Approved Assets Count"
           },
+          "assumptions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assumptions"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -660,6 +889,22 @@
             ],
             "default": null,
             "title": "Design Id"
+          },
+          "designs": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Designs"
           },
           "error": {
             "anyOf": [
@@ -810,7 +1055,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Add ONE selected QA-approved furniture or decor item to an existing room design using a validated relationship anchor, not raw XYZ coordinates. Requires a current revision and design ownership. If the asset is unavailable or it would break room constraints, no change is saved.",
+      "description": "Add one approved furniture item using a plain-language instruction such as 'add a floor lamp near the sofa'. Interior privately chooses the exact published model and a valid relation anchor; no catalog IDs or Blender parameters required. Advanced callers can supply a structured item. Owner OAuth and expected revision required; no save if the asset or safe placement is unavailable.",
       "input_schema": {
         "properties": {
           "design_id": {
@@ -827,15 +1072,22 @@
             "type": "string"
           },
           "item": {
-            "additionalProperties": true,
-            "title": "Item",
-            "type": "object"
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Item"
           }
         },
         "required": [
           "design_id",
-          "expected_revision",
-          "item"
+          "expected_revision"
         ],
         "title": "add_furnitureArguments",
         "type": "object"
@@ -844,6 +1096,21 @@
       "name": "add_furniture",
       "output_schema": {
         "properties": {
+          "affected_item_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Affected Item Ids"
+          },
           "approved_assets_count": {
             "anyOf": [
               {
@@ -856,6 +1123,21 @@
             "default": null,
             "title": "Approved Assets Count"
           },
+          "assumptions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assumptions"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -867,6 +1149,22 @@
             ],
             "default": null,
             "title": "Design Id"
+          },
+          "designs": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Designs"
           },
           "error": {
             "anyOf": [
@@ -1045,6 +1343,21 @@
       "name": "remove_furniture",
       "output_schema": {
         "properties": {
+          "affected_item_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Affected Item Ids"
+          },
           "approved_assets_count": {
             "anyOf": [
               {
@@ -1057,6 +1370,21 @@
             "default": null,
             "title": "Approved Assets Count"
           },
+          "assumptions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assumptions"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -1068,6 +1396,22 @@
             ],
             "default": null,
             "title": "Design Id"
+          },
+          "designs": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Designs"
           },
           "error": {
             "anyOf": [
@@ -1241,6 +1585,21 @@
       "name": "undo_design",
       "output_schema": {
         "properties": {
+          "affected_item_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Affected Item Ids"
+          },
           "approved_assets_count": {
             "anyOf": [
               {
@@ -1253,6 +1612,21 @@
             "default": null,
             "title": "Approved Assets Count"
           },
+          "assumptions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assumptions"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -1264,6 +1638,22 @@
             ],
             "default": null,
             "title": "Design Id"
+          },
+          "designs": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Designs"
           },
           "error": {
             "anyOf": [
@@ -1506,6 +1896,36 @@
       "name": "get_scene",
       "output_schema": {
         "properties": {
+          "affected_item_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Affected Item Ids"
+          },
+          "assumptions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assumptions"
+          },
           "design_id": {
             "anyOf": [
               {

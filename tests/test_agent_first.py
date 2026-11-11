@@ -74,11 +74,11 @@ class AgentServiceTests(unittest.TestCase):
         row["secret_hash"]="NEVER_EXPOSE"
         row["internal_ranking"]={"confidential":"private"}
         result=agent_service.render_projection(row)
-        self.assertEqual(set(result),{"ok","handle","version","title","expires_at","layout","solution"})
+        self.assertEqual(set(result),{"ok","handle","version","title","expires_at","layout","solution","assumptions"})
         self.assertNotIn("data",result)
         self.assertNotIn("secret_hash",repr(result))
         public=agent_service.scene_projection(row)
-        self.assertEqual(set(public),{"ok","design_id","revision","status","viewer_url","room","objects"})
+        self.assertEqual(set(public),{"ok","design_id","revision","status","viewer_url","room","objects","assumptions","affected_item_ids"})
         self.assertNotIn("internal_ranking",repr(public))
         self.assertNotIn("glb_url",repr(public))
 
