@@ -50,7 +50,8 @@ def capabilities() -> dict:
     }
 
 def prepare_design(request: str, goal: str = "new_design", space: dict | None = None,
-                   items: list[dict] | None = None, media_refs: list[str] | None = None):
+                   items: list[dict] | None = None, media_refs: list[str] | None = None,
+                   allow_empty_room: bool = False):
     request = _valid_request(request)
     goal = _safe_goal(goal)
     if goal == "refine_scene":
@@ -73,6 +74,18 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
         items = []
     if not isinstance(items, list) or len(items) > engine.MAX_SCENE_ITEMS:
         raise engine.CloudError("INVALID_ITEMS", "Invalid furniture items list")
+    if not items and not allow_empty_room:
+        published = capabilities()["catalog"]["published_approved_assets"]
+        return {
+            "ok": True, "status": "needs_input",
+            "reason": "approved_furniture_unavailable" if not published else "furniture_selection_required",
+            "question": ("Approved furniture models are not yet published. An Agent can create "
+                         "an empty measured room, but must set allow_empty_room=true explicitly."
+                         if not published else
+                         "Please select suitable approved furniture; set allow_empty_room=true "
+                         "only if the user explicitly wants an empty room."),
+            "approved_assets_count": published,
+        }
     # The cloud compiler itself checks every selected asset against the
     # exact approved/published tier. No client-supplied GLB URL is accepted.
     content = {

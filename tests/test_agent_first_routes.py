@@ -83,7 +83,7 @@ class AgentFirstIntegrationTests(unittest.TestCase):
             self.addCleanup(p.stop)
 
     def create(self):
-        r=asyncio.run(main.create_design("Dining room for two",space=self.space))
+        r=asyncio.run(main.create_design("Dining room for two",space=self.space,allow_empty_room=True))
         self.assertTrue(r["ok"],r)
         self.assertEqual(r["revision"],1)
         self.assertIn("#v=",r["viewer_url"])

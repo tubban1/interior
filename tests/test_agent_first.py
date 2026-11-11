@@ -26,7 +26,7 @@ class AgentServiceTests(unittest.TestCase):
         cls.space=json.loads((ROOT/"cases"/"spaces"/"04_narrow_dining.json").read_text(encoding="utf-8"))
 
     def sample(self):
-        result=agent_service.prepare_design("Warm wooden dining area","new_design",copy.deepcopy(self.space),[])
+        result=agent_service.prepare_design("Warm wooden dining area","new_design",copy.deepcopy(self.space),[],allow_empty_room=True)
         self.assertEqual(result["status"],"ready")
         self.assertTrue(result["compiled"]["validation"]["ok"])
         return result
@@ -43,6 +43,8 @@ class AgentServiceTests(unittest.TestCase):
         self.assertEqual(caps["tools"],["get_capabilities","create_design","get_design","refine_design","get_scene"])
         self.assertEqual(caps["catalog"]["published_approved_assets"],0)
         self.assertFalse(caps["photo_upload_available"])
+        missing=agent_service.prepare_design("Please furnish the room",space=self.space,items=[])
+        self.assertEqual(missing["reason"],"approved_furniture_unavailable")
         self.assertNotIn("assets",caps)
 
     def test_text_without_measurements_needs_input(self):

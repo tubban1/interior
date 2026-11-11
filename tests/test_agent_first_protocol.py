@@ -72,7 +72,7 @@ class MCPWireTests(unittest.TestCase):
             initialize("agent-A-first-harness",1)
             start=self.call(client,"create_design",{
                 "request":"Please furnish a dining area",
-                "space":self.space,"items":[]})
+                "space":self.space,"items":[],"allow_empty_room":True})
             self.assertTrue(start["ok"],start)
             self.assertEqual(start["revision"],1)
             self.assertTrue(start["viewer_url"].startswith("http://127.0.0.1:8000/view/"))

@@ -198,11 +198,18 @@ def get_capabilities() -> dict:
 @mcp.tool(name="create_design", description="Create a private design from a request and measured space. Missing dimensions yield needs_input.")
 async def create_design(request: str, goal: str = "new_design",
                         space: dict | None = None, items: list[dict] | None = None,
-                        media_refs: list[str] | None = None) -> dict:
+                        media_refs: list[str] | None = None,
+                        allow_empty_room: bool = False) -> dict:
     try:
-        prepared = agent_service.prepare_design(request, goal, space, items, media_refs)
+        prepared = agent_service.prepare_design(request, goal, space, items,
+                                                media_refs, allow_empty_room)
         if prepared["status"] != "ready" or not prepared["ok"]:
             return prepared
+        # Never persist a scene the browser cannot view; the secret must be
+        # configured before any write can happen in a deployed environment.
+        if view_access.url("imd_" + "0"*32, BASE_URL) is None:
+            raise engine.CloudError("VIEW_NOT_CONFIGURED",
+                                    "Read-only viewer is not configured")
         row, secret = await _work(store.create, "scene", prepared["data"],
                                   prepared["compiled"], prepared["data"]["space"]["id"])
         result = agent_service.design_projection(row, view_access.url(row["handle"], BASE_URL))
