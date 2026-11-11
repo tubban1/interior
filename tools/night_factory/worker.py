@@ -327,9 +327,10 @@ def execute_job(conn, host: str, job: dict, *, blender: str, timeout: int):
     logfile = BASE / f"{host}.worker.log"
     env = dict(os.environ)
     if host == "mac":
-        # Respect Mac's original Interior MCP lock even in a separate worktree.
-        original = ROOT.parent / "interior" / "output" / ".interior_blender.lock"
-        env["INTERIOR_BLENDER_LOCK_PATH"] = str(original)
+        # macOS background LaunchAgents lack TCC access to the user's Documents tree.
+        # Keep the shared night-worker lock in an unprotected per-user home path.
+        # competing_blender() also rejects any active Blender process on this host.
+        env["INTERIOR_BLENDER_LOCK_PATH"] = str(Path.home() / ".interior-night-blender.lock")
     with logfile.open("a", encoding="utf-8") as f:
         f.write(f"\nSTART {timestamp()} {job['run_id']} {job['family']}/{job['form']}\n")
         f.flush()
