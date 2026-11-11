@@ -21,6 +21,10 @@ EXPECTED_REMOTES = frozenset((
     "git@github.com:tubban1/interior.git",
 ))
 REQUIRED_PATHS = (
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/COMPONENT_FACTORY.md",
+    "tools/component_factory/workflow.py",
     "web/README.md",
     "cloud/README.md",
     "mcp/interior_mcp/server.py",

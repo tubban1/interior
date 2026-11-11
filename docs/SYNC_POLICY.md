@@ -103,3 +103,7 @@ python tools/install_hooks.py install
 ```
 
 该脚本只写 Git common-dir 的 `hooks/pre-push`，已有不同脚本则拒绝覆盖；适用于同仓库的所有 worktree。检查 `git push origin main` 将被阻止，PR 合并仍通过 GitHub 平台进行。它不会自动 pull、stash、切换分支或部署。
+
+## 9. 所有 Agent 的 Windows 模型生产入口
+
+无论 Codex、Claude 还是 ChatGPT，先读根目录 `AGENTS.md` 与 `docs/COMPONENT_FACTORY.md`，然后使用 `tools/component_factory/workflow.py` 通过有授权的 Windows Blender 执行 build/verify/stage；不会通过各 Agent 的临时脚本绕开日志和审核。隔离 worktree 可以共用 Windows 外置版本库，模型不能自动声称云端已发布。
