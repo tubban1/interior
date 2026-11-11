@@ -17,6 +17,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from engine import CloudError
+import design_learning
 
 CAPACITY = 5000
 TTL_DAYS = 30
@@ -114,6 +115,19 @@ def _request_fingerprint(data):
                                      ensure_ascii=False,separators=(",",":")).encode("utf-8")).hexdigest()
 
 
+def _record_design_event(cur, row, kind):
+    # Off until the Interior-only 002 migration passes real DB integration QA.
+    # When enabled, failure aborts the same transaction: no unlogged mutation.
+    if os.getenv("INTERIOR_DESIGN_EVENTS_ENABLED") != "1":
+        return
+    if kind not in design_learning.KINDS:
+        raise ValueError("Unsupported design event kind")
+    cur.execute(
+        "INSERT INTO design_events(design_id,revision,event_kind,metrics) "
+        "VALUES (%s,%s,%s,%s)",
+        (row["handle"],row["version"],kind,Jsonb(design_learning.observation(row))))
+
+
 def create(owner_id, data, compiled, title="", idempotency_key=None):
     """Create a design bound to a verified owner identity."""
     if not isinstance(owner_id,str) or not 1 <= len(owner_id) <= 180:
@@ -151,6 +165,7 @@ def create(owner_id, data, compiled, title="", idempotency_key=None):
              Jsonb(compiled.get("layout")), Jsonb(compiled.get("solution")),
              Jsonb(compiled.get("validation"))))
         result=_public(cur.fetchone())
+        _record_design_event(cur, result, "design_created")
         conn.commit()
     return result
 
@@ -196,6 +211,8 @@ def mutate(handle,owner_id,transform,allow_undo=False,expected_revision=None):
              Jsonb(compiled.get("solution")),Jsonb(compiled.get("validation")),
              Jsonb(history),handle))
         result=_public(cur.fetchone())
+        event_kind = design_learning.classify_mutation(old, result, undone=allow_undo)
+        _record_design_event(cur, result, event_kind)
         conn.commit()
     return result
 
