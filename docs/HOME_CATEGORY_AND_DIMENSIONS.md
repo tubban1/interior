@@ -1,5 +1,11 @@
 # Interior 全家居语义类别与真实尺寸体系（v1 规划）
 
+> **2026-11-12 后续规范**：模型与材质的统一生产合同已在
+> [PARAMETRIC_COMPONENT_SYSTEM.md](PARAMETRIC_COMPONENT_SYSTEM.md) 建立；机器可读数据见
+> `catalog/parametric_rules.v1.json`、`catalog/parametric_adapters.v1.json`
+> 及 `schema/parametric_template.v1.json`。下文关于 37 个新形态及 18 个
+> 运行时参数场景的边界仍保持生效。
+
 事实依据：2026-11-11 Windows Blender 5.2.3 / Claude 源码 `e833d10` 实测
 `31 families / 72 forms / 504 param slots / 173 distinct parameter keys`。
 Mac 的 `cloud/manifest.json` 独立含相同的 31 families / 72 forms，

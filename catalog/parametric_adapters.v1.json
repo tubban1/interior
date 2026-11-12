@@ -1,0 +1,3137 @@
+{
+  "schema_version": 1,
+  "source_windows_commit": "e833d10",
+  "source": "catalog/form_parameters_windows.v1.json; join with catalog/home_categories.v1.json + catalog/parametric_rules.v1.json by family/form/category",
+  "implementation_notice": "Proposals only. Actual Three.js component geometry and material-slot bindings do not yet exist and require Windows authoring/Browser QA.",
+  "counts": {
+    "category_policies": 24,
+    "registered_families": 31,
+    "registered_forms": 72,
+    "source_parameters": 504,
+    "future_categories": 11,
+    "verified_parametric_forms": 0
+  },
+  "category_readiness": [
+    {
+      "category": "seating",
+      "status": "existing_forms_declared",
+      "forms": 9,
+      "runtime_ready": false
+    },
+    {
+      "category": "dining_tables",
+      "status": "existing_forms_declared",
+      "forms": 3,
+      "runtime_ready": false
+    },
+    {
+      "category": "occasional_tables",
+      "status": "existing_forms_declared",
+      "forms": 5,
+      "runtime_ready": false
+    },
+    {
+      "category": "workstations",
+      "status": "existing_forms_declared",
+      "forms": 2,
+      "runtime_ready": false
+    },
+    {
+      "category": "storage",
+      "status": "existing_forms_declared",
+      "forms": 7,
+      "runtime_ready": false
+    },
+    {
+      "category": "sleeping",
+      "status": "existing_forms_declared",
+      "forms": 3,
+      "runtime_ready": false
+    },
+    {
+      "category": "lighting",
+      "status": "existing_forms_declared",
+      "forms": 9,
+      "runtime_ready": false
+    },
+    {
+      "category": "soft_furnishings",
+      "status": "existing_forms_declared",
+      "forms": 11,
+      "runtime_ready": false
+    },
+    {
+      "category": "tabletop",
+      "status": "existing_forms_declared",
+      "forms": 5,
+      "runtime_ready": false
+    },
+    {
+      "category": "mirrors_art",
+      "status": "existing_forms_declared",
+      "forms": 2,
+      "runtime_ready": false
+    },
+    {
+      "category": "plants_floral",
+      "status": "existing_forms_declared",
+      "forms": 7,
+      "runtime_ready": false
+    },
+    {
+      "category": "accessories",
+      "status": "existing_forms_declared",
+      "forms": 2,
+      "runtime_ready": false
+    },
+    {
+      "category": "celebrations",
+      "status": "existing_forms_declared",
+      "forms": 7,
+      "runtime_ready": false
+    },
+    {
+      "category": "architectural_shell",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    },
+    {
+      "category": "kitchen_systems",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    },
+    {
+      "category": "bath_plumbing",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    },
+    {
+      "category": "laundry_utility",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    },
+    {
+      "category": "appliances",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    },
+    {
+      "category": "media_smart_home",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    },
+    {
+      "category": "climate_air",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    },
+    {
+      "category": "circulation_accessibility",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    },
+    {
+      "category": "outdoor_garden",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    },
+    {
+      "category": "children_pets",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    },
+    {
+      "category": "safety_security",
+      "status": "future_category_contract_only",
+      "forms": 0,
+      "runtime_ready": false
+    }
+  ],
+  "forms": [
+    {
+      "id": "armchair/lounge",
+      "family": "armchair",
+      "form": "lounge",
+      "category": "seating",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "seat_height",
+          "back_height",
+          "arm_width",
+          "leg_height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "fabric",
+          "legs"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "fixed_parts",
+        "stretch_zone",
+        "reposition_supports"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        },
+        {
+          "param": "legs",
+          "slot": "wood_legs"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "armchair/wood_frame",
+      "family": "armchair",
+      "form": "wood_frame",
+      "category": "seating",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "seat_height",
+          "back_height",
+          "recline"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "wood",
+          "fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "fixed_parts",
+        "stretch_zone",
+        "reposition_supports"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        },
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "balloon/cluster",
+      "family": "balloon",
+      "form": "cluster",
+      "category": "celebrations",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "string_length",
+          "spread"
+        ],
+        "geometry_structure": [
+          "count"
+        ],
+        "appearance_selectors": [
+          "palette",
+          "anchor"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "palette",
+          "slot": "color_palette"
+        },
+        {
+          "param": "anchor",
+          "slot": "anchor_material"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "balloon/single",
+      "family": "balloon",
+      "form": "single",
+      "category": "celebrations",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "string_length"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "color",
+          "anchor"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "color",
+          "slot": "colorway"
+        },
+        {
+          "param": "anchor",
+          "slot": "anchor_material"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "banner/bunting",
+      "family": "banner",
+      "form": "bunting",
+      "category": "celebrations",
+      "mount": "wall",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "length",
+          "sag",
+          "flag_width",
+          "flag_height",
+          "tails"
+        ],
+        "geometry_structure": [
+          "flags"
+        ],
+        "appearance_selectors": [
+          "palette"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "repeat_modules",
+        "rebuild_surface"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "palette",
+          "slot": "color_palette"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "banquette/L_corner",
+      "family": "banquette",
+      "form": "L_corner",
+      "category": "seating",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "depth",
+          "length",
+          "seat_height",
+          "back_height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "fabric",
+          "wood"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        },
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "banquette/straight",
+      "family": "banquette",
+      "form": "straight",
+      "category": "seating",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "depth",
+          "length",
+          "seat_height",
+          "back_height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "fabric",
+          "wood"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        },
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "bed/platform",
+      "family": "bed",
+      "form": "platform",
+      "category": "sleeping",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "mattress_thickness",
+          "duvet_drop",
+          "frame_height",
+          "headboard_height"
+        ],
+        "geometry_structure": [
+          "mattress",
+          "pillow_count"
+        ],
+        "appearance_selectors": [
+          "wood",
+          "bedding",
+          "accent"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "discrete_structure",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        },
+        {
+          "param": "bedding",
+          "slot": "bedding"
+        },
+        {
+          "param": "accent",
+          "slot": "accent_fabric"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "bed/slatted_wood",
+      "family": "bed",
+      "form": "slatted_wood",
+      "category": "sleeping",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "mattress_thickness",
+          "duvet_drop",
+          "frame_height",
+          "headboard_height"
+        ],
+        "geometry_structure": [
+          "mattress",
+          "pillow_count"
+        ],
+        "appearance_selectors": [
+          "wood",
+          "bedding",
+          "accent"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "discrete_structure",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        },
+        {
+          "param": "bedding",
+          "slot": "bedding"
+        },
+        {
+          "param": "accent",
+          "slot": "accent_fabric"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "bed/upholstered",
+      "family": "bed",
+      "form": "upholstered",
+      "category": "sleeping",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "mattress_thickness",
+          "duvet_drop",
+          "frame_height",
+          "headboard_height"
+        ],
+        "geometry_structure": [
+          "mattress",
+          "pillow_count",
+          "tufting"
+        ],
+        "appearance_selectors": [
+          "wood",
+          "bedding",
+          "accent",
+          "headboard_fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "discrete_structure",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        },
+        {
+          "param": "bedding",
+          "slot": "bedding"
+        },
+        {
+          "param": "accent",
+          "slot": "accent_fabric"
+        },
+        {
+          "param": "headboard_fabric",
+          "slot": "headboard_fabric"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "books/row",
+      "family": "books",
+      "form": "row",
+      "category": "accessories",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "height",
+          "thickness_scale"
+        ],
+        "geometry_structure": [
+          "count",
+          "lean"
+        ],
+        "appearance_selectors": [
+          "bookends",
+          "palette"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "bookends",
+          "slot": "bookends"
+        },
+        {
+          "param": "palette",
+          "slot": "color_palette"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "books/stack",
+      "family": "books",
+      "form": "stack",
+      "category": "accessories",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "size",
+          "thickness_scale"
+        ],
+        "geometry_structure": [
+          "count"
+        ],
+        "appearance_selectors": [
+          "palette"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "jitter",
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "palette",
+          "slot": "color_palette"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "cabinet/nightstand",
+      "family": "cabinet",
+      "form": "nightstand",
+      "category": "storage",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height",
+          "base_height"
+        ],
+        "geometry_structure": [
+          "drawers",
+          "lower",
+          "front_style",
+          "base"
+        ],
+        "appearance_selectors": [
+          "finish",
+          "handle"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        },
+        {
+          "param": "handle",
+          "slot": "hardware"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "cabinet/sideboard",
+      "family": "cabinet",
+      "form": "sideboard",
+      "category": "storage",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height",
+          "base_height"
+        ],
+        "geometry_structure": [
+          "layout",
+          "front_style",
+          "base"
+        ],
+        "appearance_selectors": [
+          "finish",
+          "handle"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        },
+        {
+          "param": "handle",
+          "slot": "hardware"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "cabinet/tv_console",
+      "family": "cabinet",
+      "form": "tv_console",
+      "category": "storage",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height",
+          "base_height"
+        ],
+        "geometry_structure": [
+          "layout",
+          "front_style",
+          "base"
+        ],
+        "appearance_selectors": [
+          "finish",
+          "handle"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        },
+        {
+          "param": "handle",
+          "slot": "hardware"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "cake/round_single",
+      "family": "cake",
+      "form": "round_single",
+      "category": "celebrations",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "height"
+        ],
+        "geometry_structure": [
+          "drip",
+          "candles",
+          "stand",
+          "topping"
+        ],
+        "appearance_selectors": [
+          "frosting",
+          "candle_wax"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "lit"
+        ],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "repeat_modules"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "frosting",
+          "slot": "frosting"
+        },
+        {
+          "param": "candle_wax",
+          "slot": "wax"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "cake/round_tiered",
+      "family": "cake",
+      "form": "round_tiered",
+      "category": "celebrations",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "tier_height",
+          "tier_ratio"
+        ],
+        "geometry_structure": [
+          "drip",
+          "candles",
+          "tiers",
+          "stand",
+          "topping"
+        ],
+        "appearance_selectors": [
+          "frosting",
+          "candle_wax"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "lit"
+        ],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "repeat_modules"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "frosting",
+          "slot": "frosting"
+        },
+        {
+          "param": "candle_wax",
+          "slot": "wax"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "candle/pillar",
+      "family": "candle",
+      "form": "pillar",
+      "category": "lighting",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "wax",
+          "dish"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "lit"
+        ],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "wax",
+          "slot": "wax"
+        },
+        {
+          "param": "dish",
+          "slot": "dish"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "candle/taper",
+      "family": "candle",
+      "form": "taper",
+      "category": "lighting",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "candle_height",
+          "candle_diameter",
+          "holder_height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "holder",
+          "wax"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "lit"
+        ],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "holder",
+          "slot": "holder"
+        },
+        {
+          "param": "wax",
+          "slot": "wax"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "candle/tealight",
+      "family": "candle",
+      "form": "tealight",
+      "category": "lighting",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "holder_diameter",
+          "holder_height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "holder",
+          "wax"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "lit"
+        ],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "holder",
+          "slot": "holder"
+        },
+        {
+          "param": "wax",
+          "slot": "wax"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "chair/dining_wood",
+      "family": "chair",
+      "form": "dining_wood",
+      "category": "seating",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "seat_height",
+          "back_height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "wood"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "fixed_parts",
+        "stretch_zone",
+        "reposition_supports"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "chair/upholstered",
+      "family": "chair",
+      "form": "upholstered",
+      "category": "seating",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "seat_height",
+          "back_height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "wood",
+          "fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "fixed_parts",
+        "stretch_zone",
+        "reposition_supports"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        },
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "coffee_table/nesting",
+      "family": "coffee_table",
+      "form": "nesting",
+      "category": "occasional_tables",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "size",
+          "small_size",
+          "height",
+          "small_height"
+        ],
+        "geometry_structure": [
+          "shape"
+        ],
+        "appearance_selectors": [
+          "top",
+          "frame"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "top",
+          "slot": "top_surface"
+        },
+        {
+          "param": "frame",
+          "slot": "frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "coffee_table/rect",
+      "family": "coffee_table",
+      "form": "rect",
+      "category": "occasional_tables",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height",
+          "corner_radius"
+        ],
+        "geometry_structure": [
+          "base",
+          "lower_shelf"
+        ],
+        "appearance_selectors": [
+          "top",
+          "frame"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "top",
+          "slot": "top_surface"
+        },
+        {
+          "param": "frame",
+          "slot": "frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "coffee_table/round",
+      "family": "coffee_table",
+      "form": "round",
+      "category": "occasional_tables",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "height"
+        ],
+        "geometry_structure": [
+          "base"
+        ],
+        "appearance_selectors": [
+          "top",
+          "frame"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "top",
+          "slot": "top_surface"
+        },
+        {
+          "param": "frame",
+          "slot": "frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "curtain/straight",
+      "family": "curtain",
+      "form": "straight",
+      "category": "soft_furnishings",
+      "mount": "wall",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "drop",
+          "open",
+          "fullness",
+          "projection"
+        ],
+        "geometry_structure": [
+          "panels"
+        ],
+        "appearance_selectors": [
+          "fabric",
+          "rod"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "repeat_modules",
+        "rebuild_surface",
+        "articulate"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        },
+        {
+          "param": "rod",
+          "slot": "rod"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "cushion/lumbar",
+      "family": "cushion",
+      "form": "lumbar",
+      "category": "soft_furnishings",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "height",
+          "dimple",
+          "creases",
+          "lean"
+        ],
+        "geometry_structure": [
+          "pose"
+        ],
+        "appearance_selectors": [
+          "fabric",
+          "piping"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "fill"
+        ],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "rigid_uniform"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        },
+        {
+          "param": "piping",
+          "slot": "piping_style"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "cushion/round",
+      "family": "cushion",
+      "form": "round",
+      "category": "soft_furnishings",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "dimple",
+          "creases",
+          "lean"
+        ],
+        "geometry_structure": [
+          "pose"
+        ],
+        "appearance_selectors": [
+          "fabric",
+          "piping"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "fill"
+        ],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "rigid_uniform"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        },
+        {
+          "param": "piping",
+          "slot": "piping_style"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "cushion/square",
+      "family": "cushion",
+      "form": "square",
+      "category": "soft_furnishings",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "size",
+          "dimple",
+          "creases",
+          "lean"
+        ],
+        "geometry_structure": [
+          "pose"
+        ],
+        "appearance_selectors": [
+          "fabric",
+          "piping"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "fill"
+        ],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "rigid_uniform"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        },
+        {
+          "param": "piping",
+          "slot": "piping_style"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "desk/simple",
+      "family": "desk",
+      "form": "simple",
+      "category": "workstations",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height"
+        ],
+        "geometry_structure": [
+          "base"
+        ],
+        "appearance_selectors": [
+          "finish"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "desk/with_drawers",
+      "family": "desk",
+      "form": "with_drawers",
+      "category": "workstations",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height"
+        ],
+        "geometry_structure": [
+          "drawers",
+          "drawer_side"
+        ],
+        "appearance_selectors": [
+          "finish",
+          "handle"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        },
+        {
+          "param": "handle",
+          "slot": "hardware"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "flowers/bouquet_in_vase",
+      "family": "flowers",
+      "form": "bouquet_in_vase",
+      "category": "plants_floral",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "vase_diameter",
+          "vase_height",
+          "height",
+          "spread",
+          "head_size"
+        ],
+        "geometry_structure": [
+          "stems"
+        ],
+        "appearance_selectors": [
+          "vase",
+          "palette"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "repeat_modules",
+        "rebuild_surface"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "vase",
+          "slot": "vase_material"
+        },
+        {
+          "param": "palette",
+          "slot": "color_palette"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "gift_box/cube",
+      "family": "gift_box",
+      "form": "cube",
+      "category": "celebrations",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height",
+          "ribbon_width"
+        ],
+        "geometry_structure": [
+          "ribbon",
+          "bow"
+        ],
+        "appearance_selectors": [
+          "paper",
+          "ribbon_color"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "paper",
+          "slot": "paper"
+        },
+        {
+          "param": "ribbon_color",
+          "slot": "ribbon"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "gift_box/flat",
+      "family": "gift_box",
+      "form": "flat",
+      "category": "celebrations",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height",
+          "ribbon_width"
+        ],
+        "geometry_structure": [
+          "ribbon",
+          "bow"
+        ],
+        "appearance_selectors": [
+          "paper",
+          "ribbon_color"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "paper",
+          "slot": "paper"
+        },
+        {
+          "param": "ribbon_color",
+          "slot": "ribbon"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "lamp/floor_arc",
+      "family": "lamp",
+      "form": "floor_arc",
+      "category": "lighting",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "height",
+          "reach",
+          "shade_diameter"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "shade_material"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "color_temperature",
+          "power"
+        ],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "shade_material",
+          "slot": "shade"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "lamp/floor_tripod",
+      "family": "lamp",
+      "form": "floor_tripod",
+      "category": "lighting",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "height",
+          "shade_diameter",
+          "leg_spread"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "shade_fabric",
+          "wood"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "color_temperature",
+          "power"
+        ],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "shade_fabric",
+          "slot": "shade_fabric"
+        },
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "lamp/pendant_dome",
+      "family": "lamp",
+      "form": "pendant_dome",
+      "category": "lighting",
+      "mount": "ceiling",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "shade_diameter",
+          "drop"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "shade_material"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "color_temperature",
+          "power"
+        ],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "shade_material",
+          "slot": "shade"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "lamp/pendant_globe",
+      "family": "lamp",
+      "form": "pendant_globe",
+      "category": "lighting",
+      "mount": "ceiling",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "globe_diameter",
+          "drop"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "glass",
+          "fitting"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "color_temperature",
+          "power"
+        ],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "glass",
+          "slot": "glass_body"
+        },
+        {
+          "param": "fitting",
+          "slot": "fixture"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "lamp/table_ceramic",
+      "family": "lamp",
+      "form": "table_ceramic",
+      "category": "lighting",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "height",
+          "body_diameter",
+          "shade_diameter"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "glaze",
+          "shade_fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "color_temperature",
+          "power"
+        ],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "glaze",
+          "slot": "glaze"
+        },
+        {
+          "param": "shade_fabric",
+          "slot": "shade_fabric"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "mirror/floor_standing",
+      "family": "mirror",
+      "form": "floor_standing",
+      "category": "mirrors_art",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "height",
+          "frame_width",
+          "frame_depth",
+          "lean"
+        ],
+        "geometry_structure": [
+          "shape"
+        ],
+        "appearance_selectors": [
+          "frame"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "rigid_uniform"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "frame",
+          "slot": "frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "mirror/round_wall",
+      "family": "mirror",
+      "form": "round_wall",
+      "category": "mirrors_art",
+      "mount": "wall",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "frame_width",
+          "frame_depth"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "frame"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "rigid_uniform"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "frame",
+          "slot": "frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "plant/floor_pot",
+      "family": "plant",
+      "form": "floor_pot",
+      "category": "plants_floral",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "height",
+          "pot_diameter",
+          "pot_height",
+          "spread",
+          "leaf_scale"
+        ],
+        "geometry_structure": [
+          "species",
+          "pot_style"
+        ],
+        "appearance_selectors": [
+          "pot_glaze"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "repeat_modules",
+        "rebuild_surface",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "pot_glaze",
+          "slot": "pot_glaze"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "plant/hanging",
+      "family": "plant",
+      "form": "hanging",
+      "category": "plants_floral",
+      "mount": "ceiling",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "drop",
+          "trail",
+          "pot_diameter",
+          "pot_height",
+          "leaf_scale"
+        ],
+        "geometry_structure": [
+          "strands",
+          "pot_style"
+        ],
+        "appearance_selectors": [
+          "pot_glaze"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "repeat_modules",
+        "rebuild_surface",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "pot_glaze",
+          "slot": "pot_glaze"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "plant/tabletop",
+      "family": "plant",
+      "form": "tabletop",
+      "category": "plants_floral",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "height",
+          "pot_diameter",
+          "pot_height",
+          "spread",
+          "leaf_scale"
+        ],
+        "geometry_structure": [
+          "species",
+          "pot_style"
+        ],
+        "appearance_selectors": [
+          "pot_glaze"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "repeat_modules",
+        "rebuild_surface",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "pot_glaze",
+          "slot": "pot_glaze"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "rug/rect",
+      "family": "rug",
+      "form": "rect",
+      "category": "soft_furnishings",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "thickness",
+          "border_width",
+          "extend_side",
+          "extend_front",
+          "under_depth"
+        ],
+        "geometry_structure": [
+          "edge"
+        ],
+        "appearance_selectors": [
+          "colorway"
+        ],
+        "pattern_controls": [
+          "pattern"
+        ],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "colorway",
+          "slot": "colorway"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "rug/round",
+      "family": "rug",
+      "form": "round",
+      "category": "soft_furnishings",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "thickness",
+          "border_width",
+          "extend"
+        ],
+        "geometry_structure": [
+          "edge"
+        ],
+        "appearance_selectors": [
+          "colorway"
+        ],
+        "pattern_controls": [
+          "pattern"
+        ],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "colorway",
+          "slot": "colorway"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "rug/runner",
+      "family": "rug",
+      "form": "runner",
+      "category": "soft_furnishings",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "length",
+          "width",
+          "thickness",
+          "border_width",
+          "extend_end"
+        ],
+        "geometry_structure": [
+          "edge"
+        ],
+        "appearance_selectors": [
+          "colorway"
+        ],
+        "pattern_controls": [
+          "pattern"
+        ],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "colorway",
+          "slot": "colorway"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "shelf/bookcase",
+      "family": "shelf",
+      "form": "bookcase",
+      "category": "storage",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height"
+        ],
+        "geometry_structure": [
+          "shelf_count",
+          "construction",
+          "back"
+        ],
+        "appearance_selectors": [
+          "finish"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "shelf/wall_shelf",
+      "family": "shelf",
+      "form": "wall_shelf",
+      "category": "storage",
+      "mount": "wall",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "thickness",
+          "tier_spacing"
+        ],
+        "geometry_structure": [
+          "tiers"
+        ],
+        "appearance_selectors": [
+          "bracket",
+          "finish"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "bracket",
+          "slot": "bracket"
+        },
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "side_table/c_shape",
+      "family": "side_table",
+      "form": "c_shape",
+      "category": "occasional_tables",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "top",
+          "frame"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "top",
+          "slot": "top_surface"
+        },
+        {
+          "param": "frame",
+          "slot": "frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "side_table/round_pedestal",
+      "family": "side_table",
+      "form": "round_pedestal",
+      "category": "occasional_tables",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "height"
+        ],
+        "geometry_structure": [
+          "column"
+        ],
+        "appearance_selectors": [
+          "top",
+          "frame"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "top",
+          "slot": "top_surface"
+        },
+        {
+          "param": "frame",
+          "slot": "frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "sofa/L_corner",
+      "family": "sofa",
+      "form": "L_corner",
+      "category": "seating",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "chaise_depth"
+        ],
+        "geometry_structure": [
+          "chaise_side"
+        ],
+        "appearance_selectors": [
+          "fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "sofa/three_seat",
+      "family": "sofa",
+      "form": "three_seat",
+      "category": "seating",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "sofa/two_seat",
+      "family": "sofa",
+      "form": "two_seat",
+      "category": "seating",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "string_lights/wall_drape",
+      "family": "string_lights",
+      "form": "wall_drape",
+      "category": "lighting",
+      "mount": "wall",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "length",
+          "sag",
+          "swags",
+          "lead"
+        ],
+        "geometry_structure": [
+          "bulbs",
+          "bulb_style"
+        ],
+        "appearance_selectors": [],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "color_temperature"
+        ],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "repeat_modules",
+        "rebuild_surface"
+      ],
+      "source_surface_selector_proposals": [],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "table/drop_leaf",
+      "family": "table",
+      "form": "drop_leaf",
+      "category": "dining_tables",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height"
+        ],
+        "geometry_structure": [
+          "leaf_state"
+        ],
+        "appearance_selectors": [
+          "wood"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "table/rect",
+      "family": "table",
+      "form": "rect",
+      "category": "dining_tables",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "wood"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "table/round",
+      "family": "table",
+      "form": "round",
+      "category": "dining_tables",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "height"
+        ],
+        "geometry_structure": [
+          "base"
+        ],
+        "appearance_selectors": [
+          "wood"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "wood",
+          "slot": "wood_frame"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "tablecloth/fitted_drop",
+      "family": "tablecloth",
+      "form": "fitted_drop",
+      "category": "soft_furnishings",
+      "mount": "host",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "table_width",
+          "table_depth",
+          "drop",
+          "fold"
+        ],
+        "geometry_structure": [
+          "shape",
+          "edge"
+        ],
+        "appearance_selectors": [
+          "fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "tablecloth/runner",
+      "family": "tablecloth",
+      "form": "runner",
+      "category": "soft_furnishings",
+      "mount": "host",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "table_length",
+          "width",
+          "drop"
+        ],
+        "geometry_structure": [
+          "end"
+        ],
+        "appearance_selectors": [
+          "fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "tableware/glass",
+      "family": "tableware",
+      "form": "glass",
+      "category": "tabletop",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "scale",
+          "wall_mm"
+        ],
+        "geometry_structure": [
+          "style"
+        ],
+        "appearance_selectors": [],
+        "pattern_controls": [],
+        "lighting_controls": [
+          "fill"
+        ],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "tableware/place_setting",
+      "family": "tableware",
+      "form": "place_setting",
+      "category": "tabletop",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "plate_diameter",
+          "bowl_diameter"
+        ],
+        "geometry_structure": [
+          "bowl",
+          "napkin"
+        ],
+        "appearance_selectors": [
+          "glass",
+          "ceramic",
+          "cutlery",
+          "napkin_fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "glass",
+          "slot": "glass_body"
+        },
+        {
+          "param": "ceramic",
+          "slot": "ceramic_body"
+        },
+        {
+          "param": "cutlery",
+          "slot": "cutlery"
+        },
+        {
+          "param": "napkin_fabric",
+          "slot": "napkin_fabric"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "tableware/teapot_set",
+      "family": "tableware",
+      "form": "teapot_set",
+      "category": "tabletop",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "scale"
+        ],
+        "geometry_structure": [
+          "cups"
+        ],
+        "appearance_selectors": [
+          "ceramic",
+          "tray"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "ceramic",
+          "slot": "ceramic_body"
+        },
+        {
+          "param": "tray",
+          "slot": "tray_material"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "throw/draped",
+      "family": "throw",
+      "form": "draped",
+      "category": "soft_furnishings",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "top_depth",
+          "front_drop",
+          "back_drop",
+          "edge_radius",
+          "fold_depth",
+          "thickness"
+        ],
+        "geometry_structure": [
+          "folds",
+          "knit_ribs",
+          "fringe"
+        ],
+        "appearance_selectors": [
+          "fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "throw/folded",
+      "family": "throw",
+      "form": "folded",
+      "category": "soft_furnishings",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "thickness",
+          "loft"
+        ],
+        "geometry_structure": [
+          "layers",
+          "knit_ribs"
+        ],
+        "appearance_selectors": [
+          "fabric"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "fabric",
+          "slot": "upholstery"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "tray/rect",
+      "family": "tray",
+      "form": "rect",
+      "category": "tabletop",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "rim_height",
+          "corner_radius"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "material",
+          "handles"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "rigid_uniform"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "material",
+          "slot": "body_material"
+        },
+        {
+          "param": "handles",
+          "slot": "hardware"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "tray/round",
+      "family": "tray",
+      "form": "round",
+      "category": "tabletop",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "rim_height"
+        ],
+        "geometry_structure": [],
+        "appearance_selectors": [
+          "material"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "rigid_uniform"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "material",
+          "slot": "body_material"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "vase/bottle",
+      "family": "vase",
+      "form": "bottle",
+      "category": "plants_floral",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "height",
+          "neck_diameter"
+        ],
+        "geometry_structure": [
+          "contents",
+          "stems"
+        ],
+        "appearance_selectors": [
+          "finish"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "rebuild_surface"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "vase/bud",
+      "family": "vase",
+      "form": "bud",
+      "category": "plants_floral",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "height"
+        ],
+        "geometry_structure": [
+          "contents"
+        ],
+        "appearance_selectors": [
+          "finish"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "rebuild_surface"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "vase/cylinder",
+      "family": "vase",
+      "form": "cylinder",
+      "category": "plants_floral",
+      "mount": "surface",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "diameter",
+          "height",
+          "flare"
+        ],
+        "geometry_structure": [
+          "contents",
+          "stems"
+        ],
+        "appearance_selectors": [
+          "finish"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": [
+          "seed"
+        ]
+      },
+      "proposed_geometry_ops": [
+        "rigid_uniform",
+        "rebuild_surface"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "wardrobe/sliding",
+      "family": "wardrobe",
+      "form": "sliding",
+      "category": "storage",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height",
+          "base_height"
+        ],
+        "geometry_structure": [
+          "door_style"
+        ],
+        "appearance_selectors": [
+          "finish",
+          "handle"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        },
+        {
+          "param": "handle",
+          "slot": "hardware"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    },
+    {
+      "id": "wardrobe/two_door",
+      "family": "wardrobe",
+      "form": "two_door",
+      "category": "storage",
+      "mount": "floor",
+      "source_param_groups": {
+        "geometry_dimensions": [
+          "width",
+          "depth",
+          "height",
+          "base_height"
+        ],
+        "geometry_structure": [
+          "front_style",
+          "base",
+          "lower"
+        ],
+        "appearance_selectors": [
+          "finish",
+          "handle"
+        ],
+        "pattern_controls": [],
+        "lighting_controls": [],
+        "procedural_controls": []
+      },
+      "proposed_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "source_surface_selector_proposals": [
+        {
+          "param": "finish",
+          "slot": "surface_finish"
+        },
+        {
+          "param": "handle",
+          "slot": "hardware"
+        }
+      ],
+      "runtime_state": "static_glb_only_not_parameterized",
+      "component_anchor_status": "windows_component_export_required",
+      "material_slot_status": "browser_binding_unverified"
+    }
+  ]
+}

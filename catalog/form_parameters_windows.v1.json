@@ -1,0 +1,5202 @@
+{
+  "schema_version": 1,
+  "source": "Windows Claude Blender registry snapshot via output/param_inventory.json",
+  "source_commit": "e833d10",
+  "source_notice": "Snapshot for Mac contract review; Windows registry remains authoritative for generator constraints. Not proof of browser-editability.",
+  "count": 72,
+  "forms": [
+    {
+      "family": "armchair",
+      "form": "lounge",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 82,
+          "minimum": 68,
+          "maximum": 100,
+          "description": "Overall width incl. arms",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 84,
+          "minimum": 74,
+          "maximum": 98,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "seat_height": {
+          "type": "number",
+          "default": 42,
+          "minimum": 38,
+          "maximum": 47,
+          "description": "Top of the seat cushion",
+          "unit": "cm"
+        },
+        "back_height": {
+          "type": "number",
+          "default": 80,
+          "minimum": 70,
+          "maximum": 100,
+          "description": "Top of the back shell",
+          "unit": "cm"
+        },
+        "arm_width": {
+          "type": "number",
+          "default": 14,
+          "minimum": 9,
+          "maximum": 20,
+          "description": "Width of each padded arm",
+          "unit": "cm"
+        },
+        "leg_height": {
+          "type": "number",
+          "default": 13,
+          "minimum": 6,
+          "maximum": 20,
+          "description": "Visible turned leg height",
+          "unit": "cm"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "sofa_fabric",
+            "linen",
+            "linen_oat",
+            "fabric_clay",
+            "fabric_ochre",
+            "fabric_ink",
+            "velvet_rust"
+          ],
+          "default": "sofa_fabric",
+          "description": "Upholstery",
+          "unit": "unitless"
+        },
+        "legs": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "default": "walnut",
+          "description": "Leg wood",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "armchair",
+      "form": "wood_frame",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 70,
+          "minimum": 60,
+          "maximum": 84,
+          "description": "Overall width (outside of the armrests)",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 78,
+          "minimum": 68,
+          "maximum": 90,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "seat_height": {
+          "type": "number",
+          "default": 41,
+          "minimum": 37,
+          "maximum": 46,
+          "description": "Top of the seat cushion",
+          "unit": "cm"
+        },
+        "back_height": {
+          "type": "number",
+          "default": 80,
+          "minimum": 70,
+          "maximum": 95,
+          "description": "Top of the raked back legs",
+          "unit": "cm"
+        },
+        "recline": {
+          "type": "number",
+          "default": 10,
+          "minimum": 4,
+          "maximum": 18,
+          "description": "Back rake from vertical",
+          "unit": "degrees"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "default": "oak",
+          "description": "Frame wood",
+          "unit": "unitless"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "sofa_fabric",
+            "linen",
+            "linen_oat",
+            "fabric_clay",
+            "fabric_ochre",
+            "fabric_ink",
+            "velvet_rust"
+          ],
+          "default": "linen_oat",
+          "description": "Cushion fabric",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "balloon",
+      "form": "cluster",
+      "params": {
+        "count": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 3,
+          "maximum": 5,
+          "unit": "unitless",
+          "description": "Number of balloons (3-5)"
+        },
+        "diameter": {
+          "type": "number",
+          "default": 28,
+          "minimum": 20,
+          "maximum": 36,
+          "description": "Mean balloon diameter (each varies +-8%)",
+          "unit": "cm"
+        },
+        "string_length": {
+          "type": "number",
+          "default": 140,
+          "minimum": 40,
+          "maximum": 220,
+          "description": "Anchor (z=0) to the lowest knots",
+          "unit": "cm"
+        },
+        "spread": {
+          "type": "number",
+          "default": 20,
+          "minimum": 8,
+          "maximum": 40,
+          "description": "Plan radius of the bunch of heads",
+          "unit": "cm"
+        },
+        "palette": {
+          "type": "string",
+          "enum": [
+            "blush_mix",
+            "sage_mix",
+            "neutral",
+            "earth"
+          ],
+          "default": "blush_mix",
+          "description": "Colour mix",
+          "unit": "unitless"
+        },
+        "anchor": {
+          "type": "string",
+          "enum": [
+            "brass",
+            "ceramic",
+            "none"
+          ],
+          "default": "brass",
+          "description": "Balloon weight at the string end (none: string end lies on the surface)",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed (lean, string sway, arrangement)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "balloon",
+      "form": "single",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 28,
+          "minimum": 20,
+          "maximum": 40,
+          "description": "Balloon diameter (height ~1.17 x diameter)",
+          "unit": "cm"
+        },
+        "string_length": {
+          "type": "number",
+          "default": 120,
+          "minimum": 30,
+          "maximum": 220,
+          "description": "Anchor (z=0) to knot: ~130-160 from the floor, 40-80 from a table top",
+          "unit": "cm"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "balloon_blush",
+            "balloon_sage",
+            "balloon_cream",
+            "balloon_clay",
+            "balloon_gold"
+          ],
+          "default": "balloon_blush",
+          "description": "Latex colour (gold = metallic satin latex)",
+          "unit": "unitless"
+        },
+        "anchor": {
+          "type": "string",
+          "enum": [
+            "brass",
+            "ceramic",
+            "none"
+          ],
+          "default": "brass",
+          "description": "Balloon weight at the string end (none: string end lies on the surface)",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed (lean, string sway, arrangement)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "banner",
+      "form": "bunting",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 160,
+          "minimum": 60,
+          "maximum": 320,
+          "description": "Span between the two hooks along the wall",
+          "unit": "cm"
+        },
+        "sag": {
+          "type": "number",
+          "default": 14,
+          "minimum": 2,
+          "maximum": 50,
+          "description": "Sag of the cord below the hooks",
+          "unit": "cm"
+        },
+        "flags": {
+          "type": "integer",
+          "default": 11,
+          "minimum": 4,
+          "maximum": 30,
+          "unit": "unitless",
+          "description": "Number of pennants, evenly spaced (width shrinks if they would overlap)"
+        },
+        "flag_width": {
+          "type": "number",
+          "default": 13,
+          "minimum": 8,
+          "maximum": 25,
+          "description": "Pennant width at the top",
+          "unit": "cm"
+        },
+        "flag_height": {
+          "type": "number",
+          "default": 17,
+          "minimum": 10,
+          "maximum": 30,
+          "description": "Pennant height (top to point)",
+          "unit": "cm"
+        },
+        "palette": {
+          "type": "string",
+          "enum": [
+            "sage_clay",
+            "neutral",
+            "blush",
+            "festive"
+          ],
+          "default": "sage_clay",
+          "description": "Fabric colour sequence (repeats along the garland); no lettering",
+          "unit": "unitless"
+        },
+        "tails": {
+          "type": "number",
+          "default": 14,
+          "minimum": 0,
+          "maximum": 40,
+          "description": "Loose cord hanging from each hook",
+          "unit": "cm"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed (pennant curl / flutter)"
+        }
+      },
+      "mount": "wall"
+    },
+    {
+      "family": "banquette",
+      "form": "L_corner",
+      "params": {
+        "depth": {
+          "type": "number",
+          "default": 150,
+          "minimum": 120,
+          "maximum": 220,
+          "description": "Corner return overall depth",
+          "unit": "cm"
+        },
+        "length": {
+          "type": "number",
+          "default": 180,
+          "minimum": 110,
+          "maximum": 260,
+          "description": "Bench length along the wall",
+          "unit": "cm"
+        },
+        "seat_height": {
+          "type": "number",
+          "default": 46,
+          "minimum": 40,
+          "maximum": 52,
+          "description": "Seat top height",
+          "unit": "cm"
+        },
+        "back_height": {
+          "type": "number",
+          "default": 91,
+          "minimum": 75,
+          "maximum": 112,
+          "description": "Back upper edge",
+          "unit": "cm"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "linen",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "default": "linen",
+          "description": "Upholstery",
+          "unit": "unitless"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "default": "oak",
+          "description": "Joinery and base",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "banquette",
+      "form": "straight",
+      "params": {
+        "depth": {
+          "type": "number",
+          "default": 65,
+          "minimum": 52,
+          "maximum": 84,
+          "description": "Full front-to-back depth",
+          "unit": "cm"
+        },
+        "length": {
+          "type": "number",
+          "default": 180,
+          "minimum": 110,
+          "maximum": 260,
+          "description": "Bench length along the wall",
+          "unit": "cm"
+        },
+        "seat_height": {
+          "type": "number",
+          "default": 46,
+          "minimum": 40,
+          "maximum": 52,
+          "description": "Seat top height",
+          "unit": "cm"
+        },
+        "back_height": {
+          "type": "number",
+          "default": 91,
+          "minimum": 75,
+          "maximum": 112,
+          "description": "Back upper edge",
+          "unit": "cm"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "linen",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "default": "linen",
+          "description": "Upholstery",
+          "unit": "unitless"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "default": "oak",
+          "description": "Joinery and base",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "bed",
+      "form": "platform",
+      "params": {
+        "mattress": {
+          "type": "string",
+          "enum": [
+            "90x200",
+            "120x200",
+            "150x200",
+            "160x200",
+            "180x200",
+            "200x200"
+          ],
+          "default": "160x200",
+          "description": "Mattress size W x L in cm (90 single, 120 small double, 150/160 double, 180/200 king)",
+          "unit": "unitless"
+        },
+        "mattress_thickness": {
+          "type": "number",
+          "default": 22,
+          "minimum": 16,
+          "maximum": 30,
+          "description": "Mattress thickness",
+          "unit": "cm"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "default": "oak",
+          "description": "Frame wood finish",
+          "unit": "unitless"
+        },
+        "bedding": {
+          "type": "string",
+          "enum": [
+            "cotton_white",
+            "linen",
+            "linen_oat",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "default": "cotton_white",
+          "description": "Duvet and sleeping-pillow fabric",
+          "unit": "unitless"
+        },
+        "accent": {
+          "type": "string",
+          "enum": [
+            "sofa_fabric",
+            "fabric_clay",
+            "linen_oat"
+          ],
+          "default": "sofa_fabric",
+          "description": "Decorative front pillow fabric",
+          "unit": "unitless"
+        },
+        "pillow_count": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 2,
+          "maximum": 4,
+          "description": "Number of pillows (back row sleeping pillows, rest are front accent pillows)",
+          "unit": "unitless"
+        },
+        "duvet_drop": {
+          "type": "number",
+          "default": 28,
+          "minimum": 12,
+          "maximum": 45,
+          "description": "How far the duvet hangs over the mattress sides and foot",
+          "unit": "cm"
+        },
+        "frame_height": {
+          "type": "number",
+          "default": 22,
+          "minimum": 16,
+          "maximum": 32,
+          "description": "Top of the low wooden platform (mattress underside)",
+          "unit": "cm"
+        },
+        "headboard_height": {
+          "type": "number",
+          "default": 78,
+          "minimum": 60,
+          "maximum": 100,
+          "description": "Headboard top above floor",
+          "unit": "cm"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "bed",
+      "form": "slatted_wood",
+      "params": {
+        "mattress": {
+          "type": "string",
+          "enum": [
+            "90x200",
+            "120x200",
+            "150x200",
+            "160x200",
+            "180x200",
+            "200x200"
+          ],
+          "default": "160x200",
+          "description": "Mattress size W x L in cm (90 single, 120 small double, 150/160 double, 180/200 king)",
+          "unit": "unitless"
+        },
+        "mattress_thickness": {
+          "type": "number",
+          "default": 22,
+          "minimum": 16,
+          "maximum": 30,
+          "description": "Mattress thickness",
+          "unit": "cm"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "default": "oak",
+          "description": "Frame wood finish",
+          "unit": "unitless"
+        },
+        "bedding": {
+          "type": "string",
+          "enum": [
+            "cotton_white",
+            "linen",
+            "linen_oat",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "default": "cotton_white",
+          "description": "Duvet and sleeping-pillow fabric",
+          "unit": "unitless"
+        },
+        "accent": {
+          "type": "string",
+          "enum": [
+            "sofa_fabric",
+            "fabric_clay",
+            "linen_oat"
+          ],
+          "default": "sofa_fabric",
+          "description": "Decorative front pillow fabric",
+          "unit": "unitless"
+        },
+        "pillow_count": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 2,
+          "maximum": 4,
+          "description": "Number of pillows (back row sleeping pillows, rest are front accent pillows)",
+          "unit": "unitless"
+        },
+        "duvet_drop": {
+          "type": "number",
+          "default": 28,
+          "minimum": 12,
+          "maximum": 45,
+          "description": "How far the duvet hangs over the mattress sides and foot",
+          "unit": "cm"
+        },
+        "frame_height": {
+          "type": "number",
+          "default": 30,
+          "minimum": 22,
+          "maximum": 40,
+          "description": "Top of the side rails (mattress underside)",
+          "unit": "cm"
+        },
+        "headboard_height": {
+          "type": "number",
+          "default": 100,
+          "minimum": 80,
+          "maximum": 125,
+          "description": "Headboard top above floor",
+          "unit": "cm"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "bed",
+      "form": "upholstered",
+      "params": {
+        "mattress": {
+          "type": "string",
+          "enum": [
+            "90x200",
+            "120x200",
+            "150x200",
+            "160x200",
+            "180x200",
+            "200x200"
+          ],
+          "default": "160x200",
+          "description": "Mattress size W x L in cm (90 single, 120 small double, 150/160 double, 180/200 king)",
+          "unit": "unitless"
+        },
+        "mattress_thickness": {
+          "type": "number",
+          "default": 22,
+          "minimum": 16,
+          "maximum": 30,
+          "description": "Mattress thickness",
+          "unit": "cm"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "default": "oak",
+          "description": "Frame wood finish",
+          "unit": "unitless"
+        },
+        "bedding": {
+          "type": "string",
+          "enum": [
+            "cotton_white",
+            "linen",
+            "linen_oat",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "default": "cotton_white",
+          "description": "Duvet and sleeping-pillow fabric",
+          "unit": "unitless"
+        },
+        "accent": {
+          "type": "string",
+          "enum": [
+            "sofa_fabric",
+            "fabric_clay",
+            "linen_oat"
+          ],
+          "default": "sofa_fabric",
+          "description": "Decorative front pillow fabric",
+          "unit": "unitless"
+        },
+        "pillow_count": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 2,
+          "maximum": 4,
+          "description": "Number of pillows (back row sleeping pillows, rest are front accent pillows)",
+          "unit": "unitless"
+        },
+        "duvet_drop": {
+          "type": "number",
+          "default": 28,
+          "minimum": 12,
+          "maximum": 45,
+          "description": "How far the duvet hangs over the mattress sides and foot",
+          "unit": "cm"
+        },
+        "frame_height": {
+          "type": "number",
+          "default": 30,
+          "minimum": 24,
+          "maximum": 40,
+          "description": "Top of the upholstered rail (mattress underside)",
+          "unit": "cm"
+        },
+        "headboard_height": {
+          "type": "number",
+          "default": 120,
+          "minimum": 95,
+          "maximum": 145,
+          "description": "Headboard top above floor",
+          "unit": "cm"
+        },
+        "headboard_fabric": {
+          "type": "string",
+          "enum": [
+            "linen_oat",
+            "linen",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "default": "linen_oat",
+          "description": "Headboard and rail upholstery",
+          "unit": "unitless"
+        },
+        "tufting": {
+          "type": "string",
+          "enum": [
+            "channel",
+            "grid"
+          ],
+          "default": "channel",
+          "description": "Headboard stitching: vertical channels or grid tufts with buttons",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "books",
+      "form": "row",
+      "params": {
+        "count": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 3,
+          "maximum": 16,
+          "unit": "unitless",
+          "description": "Number of books in the row"
+        },
+        "height": {
+          "type": "number",
+          "default": 24,
+          "minimum": 16,
+          "maximum": 34,
+          "description": "Height of the tallest book (cm)",
+          "unit": "cm"
+        },
+        "thickness_scale": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.6,
+          "maximum": 1.6,
+          "description": "Multiplier on book thickness (1.6-4.2 cm base)",
+          "unit": "unitless"
+        },
+        "bookends": {
+          "type": "string",
+          "enum": [
+            "none",
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "default": "metal_dark",
+          "description": "L-shaped bookends at both ends (base plate under the books)",
+          "unit": "unitless"
+        },
+        "lean": {
+          "type": "string",
+          "enum": [
+            "none",
+            "last"
+          ],
+          "default": "none",
+          "description": "last = the last book leans against the row (14 deg)",
+          "unit": "unitless"
+        },
+        "palette": {
+          "type": "string",
+          "enum": [
+            "mixed",
+            "neutral",
+            "warm",
+            "cool"
+          ],
+          "default": "mixed",
+          "description": "Cover colour family; neighbours never share a colour",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 7,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed: book sizes, thickness, cover colours, stack offsets (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "books",
+      "form": "stack",
+      "params": {
+        "count": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 3,
+          "maximum": 7,
+          "unit": "unitless",
+          "description": "Number of books in the stack"
+        },
+        "size": {
+          "type": "number",
+          "default": 28,
+          "minimum": 18,
+          "maximum": 36,
+          "description": "Height of the largest book (cm); others are 70-100 % of it",
+          "unit": "cm"
+        },
+        "thickness_scale": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.6,
+          "maximum": 1.6,
+          "description": "Multiplier on book thickness (1.4-3.8 cm base)",
+          "unit": "unitless"
+        },
+        "jitter": {
+          "type": "number",
+          "default": 6,
+          "minimum": 0,
+          "maximum": 15,
+          "description": "Max plan rotation of each book above the bottom one (degrees)",
+          "unit": "degrees"
+        },
+        "palette": {
+          "type": "string",
+          "enum": [
+            "mixed",
+            "neutral",
+            "warm",
+            "cool"
+          ],
+          "default": "mixed",
+          "description": "Cover colour family; neighbours never share a colour",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 7,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed: book sizes, thickness, cover colours, stack offsets (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "cabinet",
+      "form": "nightstand",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 48,
+          "minimum": 38,
+          "maximum": 62,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 40,
+          "minimum": 32,
+          "maximum": 46,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 55,
+          "minimum": 42,
+          "maximum": 68,
+          "description": "Height to the top; match the mattress top within +/- 5 cm",
+          "unit": "cm"
+        },
+        "drawers": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Number of drawers",
+          "unit": "unitless"
+        },
+        "lower": {
+          "type": "string",
+          "enum": [
+            "open_niche",
+            "drawers"
+          ],
+          "default": "open_niche",
+          "description": "Open niche under the drawers, or drawers over the full front",
+          "unit": "unitless"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "default": "oak",
+          "description": "Carcass and front finish (lacquered pieces stand on oak legs)",
+          "unit": "unitless"
+        },
+        "front_style": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "reeded"
+          ],
+          "default": "flat",
+          "description": "Front panel style: flat slab or vertical reeded (fluted) battens",
+          "unit": "unitless"
+        },
+        "handle": {
+          "type": "string",
+          "enum": [
+            "bar_brass",
+            "bar_dark",
+            "knob_brass",
+            "edge_pull"
+          ],
+          "default": "knob_brass",
+          "description": "Pull hardware: brass bar, dark-metal bar, brass knob, or solid-wood edge pull",
+          "unit": "unitless"
+        },
+        "base": {
+          "type": "string",
+          "enum": [
+            "legs",
+            "plinth"
+          ],
+          "default": "legs",
+          "description": "Turned tapered legs or recessed plinth",
+          "unit": "unitless"
+        },
+        "base_height": {
+          "type": "number",
+          "default": 14,
+          "minimum": 4,
+          "maximum": 22,
+          "description": "Leg / plinth height (underside of the carcass above the floor)",
+          "unit": "cm"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "cabinet",
+      "form": "sideboard",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 180,
+          "minimum": 120,
+          "maximum": 220,
+          "description": "Overall width (bays of ~46 cm: 2-5)",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 45,
+          "minimum": 38,
+          "maximum": 52,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 78,
+          "minimum": 68,
+          "maximum": 92,
+          "description": "Height to the top surface",
+          "unit": "cm"
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "doors_drawers",
+            "all_doors"
+          ],
+          "default": "doors_drawers",
+          "description": "Centre drawer stack with doors either side, or doors only",
+          "unit": "unitless"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "default": "oak",
+          "description": "Carcass and front finish (lacquered pieces stand on oak legs)",
+          "unit": "unitless"
+        },
+        "front_style": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "reeded"
+          ],
+          "default": "reeded",
+          "description": "Front panel style: flat slab or vertical reeded (fluted) battens",
+          "unit": "unitless"
+        },
+        "handle": {
+          "type": "string",
+          "enum": [
+            "bar_brass",
+            "bar_dark",
+            "knob_brass",
+            "edge_pull"
+          ],
+          "default": "bar_brass",
+          "description": "Pull hardware: brass bar, dark-metal bar, brass knob, or solid-wood edge pull",
+          "unit": "unitless"
+        },
+        "base": {
+          "type": "string",
+          "enum": [
+            "legs",
+            "plinth"
+          ],
+          "default": "legs",
+          "description": "Turned tapered legs or recessed plinth",
+          "unit": "unitless"
+        },
+        "base_height": {
+          "type": "number",
+          "default": 14,
+          "minimum": 6,
+          "maximum": 22,
+          "description": "Leg / plinth height (underside of the carcass above the floor)",
+          "unit": "cm"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "cabinet",
+      "form": "tv_console",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 180,
+          "minimum": 120,
+          "maximum": 240,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 40,
+          "minimum": 34,
+          "maximum": 48,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 48,
+          "minimum": 38,
+          "maximum": 60,
+          "description": "Height to the top surface",
+          "unit": "cm"
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "flaps_open_center",
+            "all_drawers"
+          ],
+          "default": "flaps_open_center",
+          "description": "Two drop-flap doors with an open media niche in the centre, or a row of drawers",
+          "unit": "unitless"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "default": "oak",
+          "description": "Carcass and front finish (lacquered pieces stand on oak legs)",
+          "unit": "unitless"
+        },
+        "front_style": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "reeded"
+          ],
+          "default": "flat",
+          "description": "Front panel style: flat slab or vertical reeded (fluted) battens",
+          "unit": "unitless"
+        },
+        "handle": {
+          "type": "string",
+          "enum": [
+            "bar_brass",
+            "bar_dark",
+            "knob_brass",
+            "edge_pull"
+          ],
+          "default": "edge_pull",
+          "description": "Pull hardware: brass bar, dark-metal bar, brass knob, or solid-wood edge pull",
+          "unit": "unitless"
+        },
+        "base": {
+          "type": "string",
+          "enum": [
+            "legs",
+            "plinth"
+          ],
+          "default": "legs",
+          "description": "Turned tapered legs or recessed plinth",
+          "unit": "unitless"
+        },
+        "base_height": {
+          "type": "number",
+          "default": 12,
+          "minimum": 4,
+          "maximum": 20,
+          "description": "Leg / plinth height (underside of the carcass above the floor)",
+          "unit": "cm"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "cake",
+      "form": "round_single",
+      "params": {
+        "frosting": {
+          "type": "string",
+          "enum": [
+            "cream",
+            "blush",
+            "cocoa",
+            "sage"
+          ],
+          "default": "cream",
+          "description": "Buttercream colour: cream / blush / cocoa / sage",
+          "unit": "unitless"
+        },
+        "drip": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "off",
+          "description": "Ganache drip on the top tier (cocoa, or cream on a cocoa cake)",
+          "unit": "unitless"
+        },
+        "candles": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 0,
+          "maximum": 12,
+          "unit": "unitless",
+          "description": "Birthday candles on the top (0 = no candles)"
+        },
+        "candle_wax": {
+          "type": "string",
+          "enum": [
+            "wax_ivory",
+            "wax_blush",
+            "wax_sage",
+            "wax_charcoal"
+          ],
+          "default": "wax_blush",
+          "description": "Candle colour (alternates with ivory)",
+          "unit": "unitless"
+        },
+        "lit": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Candles lit: emissive flame child (1900 K) + light sources",
+          "unit": "unitless"
+        },
+        "topping": {
+          "type": "string",
+          "enum": [
+            "berries",
+            "none"
+          ],
+          "default": "berries",
+          "description": "Ring of berries on the top",
+          "unit": "unitless"
+        },
+        "stand": {
+          "type": "string",
+          "enum": [
+            "stand",
+            "plate",
+            "none"
+          ],
+          "default": "stand",
+          "description": "Pedestal cake stand, flat ceramic plate, or none",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed (drip lengths, berry jitter)"
+        },
+        "diameter": {
+          "type": "number",
+          "default": 20,
+          "minimum": 14,
+          "maximum": 30,
+          "description": "Cake diameter",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 10,
+          "minimum": 6,
+          "maximum": 15,
+          "description": "Cake height (frosted)",
+          "unit": "cm"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "cake",
+      "form": "round_tiered",
+      "params": {
+        "frosting": {
+          "type": "string",
+          "enum": [
+            "cream",
+            "blush",
+            "cocoa",
+            "sage"
+          ],
+          "default": "cream",
+          "description": "Buttercream colour: cream / blush / cocoa / sage",
+          "unit": "unitless"
+        },
+        "drip": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "off",
+          "description": "Ganache drip on the top tier (cocoa, or cream on a cocoa cake)",
+          "unit": "unitless"
+        },
+        "candles": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 12,
+          "unit": "unitless",
+          "description": "Birthday candles on the top (0 = no candles)"
+        },
+        "candle_wax": {
+          "type": "string",
+          "enum": [
+            "wax_ivory",
+            "wax_blush",
+            "wax_sage",
+            "wax_charcoal"
+          ],
+          "default": "wax_blush",
+          "description": "Candle colour (alternates with ivory)",
+          "unit": "unitless"
+        },
+        "lit": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Candles lit: emissive flame child (1900 K) + light sources",
+          "unit": "unitless"
+        },
+        "topping": {
+          "type": "string",
+          "enum": [
+            "berries",
+            "none"
+          ],
+          "default": "berries",
+          "description": "Ring of berries on the top",
+          "unit": "unitless"
+        },
+        "stand": {
+          "type": "string",
+          "enum": [
+            "stand",
+            "plate",
+            "none"
+          ],
+          "default": "plate",
+          "description": "Pedestal cake stand, flat ceramic plate, or none",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed (drip lengths, berry jitter)"
+        },
+        "diameter": {
+          "type": "number",
+          "default": 24,
+          "minimum": 18,
+          "maximum": 34,
+          "description": "Bottom tier diameter",
+          "unit": "cm"
+        },
+        "tiers": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 2,
+          "maximum": 4,
+          "unit": "unitless",
+          "description": "Number of tiers"
+        },
+        "tier_height": {
+          "type": "number",
+          "default": 9,
+          "minimum": 6,
+          "maximum": 13,
+          "description": "Bottom tier height (upper tiers 8 % lower each)",
+          "unit": "cm"
+        },
+        "tier_ratio": {
+          "type": "number",
+          "default": 0.72,
+          "minimum": 0.6,
+          "maximum": 0.82,
+          "description": "Each tier's diameter as a fraction of the one below",
+          "unit": "unitless"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "candle",
+      "form": "pillar",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 7.5,
+          "minimum": 5,
+          "maximum": 10,
+          "description": "Pillar diameter",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 15,
+          "minimum": 7,
+          "maximum": 25,
+          "description": "Wax height",
+          "unit": "cm"
+        },
+        "wax": {
+          "type": "string",
+          "enum": [
+            "wax_ivory",
+            "wax_blush",
+            "wax_sage",
+            "wax_charcoal"
+          ],
+          "default": "wax_ivory",
+          "description": "Wax colour",
+          "unit": "unitless"
+        },
+        "dish": {
+          "type": "string",
+          "enum": [
+            "ceramic",
+            "brass",
+            "none"
+          ],
+          "default": "ceramic",
+          "description": "Shallow dish under the pillar",
+          "unit": "unitless"
+        },
+        "lit": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Lit: adds the emissive flame child (1900 K) and its light source",
+          "unit": "unitless"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "candle",
+      "form": "taper",
+      "params": {
+        "candle_height": {
+          "type": "number",
+          "default": 25,
+          "minimum": 15,
+          "maximum": 32,
+          "description": "Taper candle length",
+          "unit": "cm"
+        },
+        "candle_diameter": {
+          "type": "number",
+          "default": 2.2,
+          "minimum": 1.8,
+          "maximum": 2.6,
+          "description": "Taper diameter at the socket",
+          "unit": "cm"
+        },
+        "holder_height": {
+          "type": "number",
+          "default": 10,
+          "minimum": 5,
+          "maximum": 22,
+          "description": "Candlestick height to the socket rim",
+          "unit": "cm"
+        },
+        "holder": {
+          "type": "string",
+          "enum": [
+            "brass",
+            "ceramic",
+            "oak",
+            "metal_dark"
+          ],
+          "default": "brass",
+          "description": "Turned candlestick material",
+          "unit": "unitless"
+        },
+        "wax": {
+          "type": "string",
+          "enum": [
+            "wax_ivory",
+            "wax_blush",
+            "wax_sage",
+            "wax_charcoal"
+          ],
+          "default": "wax_ivory",
+          "description": "Wax colour",
+          "unit": "unitless"
+        },
+        "lit": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Lit: adds the emissive flame child (1900 K) and its light source",
+          "unit": "unitless"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "candle",
+      "form": "tealight",
+      "params": {
+        "holder": {
+          "type": "string",
+          "enum": [
+            "glass",
+            "ceramic",
+            "none"
+          ],
+          "default": "glass",
+          "description": "Votive holder around the tealight",
+          "unit": "unitless"
+        },
+        "holder_diameter": {
+          "type": "number",
+          "default": 7,
+          "minimum": 5.5,
+          "maximum": 10,
+          "description": "Votive outer diameter",
+          "unit": "cm"
+        },
+        "holder_height": {
+          "type": "number",
+          "default": 7,
+          "minimum": 4,
+          "maximum": 11,
+          "description": "Votive height",
+          "unit": "cm"
+        },
+        "wax": {
+          "type": "string",
+          "enum": [
+            "wax_ivory",
+            "wax_blush",
+            "wax_sage",
+            "wax_charcoal"
+          ],
+          "default": "wax_ivory",
+          "description": "Wax colour",
+          "unit": "unitless"
+        },
+        "lit": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Lit: adds the emissive flame child (1900 K) and its light source",
+          "unit": "unitless"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "chair",
+      "form": "dining_wood",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 48,
+          "minimum": 42,
+          "maximum": 60,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 53,
+          "minimum": 46,
+          "maximum": 66,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "seat_height": {
+          "type": "number",
+          "default": 45,
+          "minimum": 40,
+          "maximum": 51,
+          "description": "Seat height",
+          "unit": "cm"
+        },
+        "back_height": {
+          "type": "number",
+          "default": 84,
+          "minimum": 75,
+          "maximum": 99,
+          "description": "Backrest highest point",
+          "unit": "cm"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "default": "oak",
+          "description": "Chair frame wood",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "chair",
+      "form": "upholstered",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 48,
+          "minimum": 42,
+          "maximum": 60,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 53,
+          "minimum": 46,
+          "maximum": 66,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "seat_height": {
+          "type": "number",
+          "default": 45,
+          "minimum": 40,
+          "maximum": 51,
+          "description": "Seat height",
+          "unit": "cm"
+        },
+        "back_height": {
+          "type": "number",
+          "default": 84,
+          "minimum": 75,
+          "maximum": 99,
+          "description": "Backrest highest point",
+          "unit": "cm"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "default": "oak",
+          "description": "Chair frame wood",
+          "unit": "unitless"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "linen",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "default": "linen",
+          "description": "Upholstery",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "coffee_table",
+      "form": "nesting",
+      "params": {
+        "shape": {
+          "type": "string",
+          "enum": [
+            "round",
+            "square"
+          ],
+          "default": "round",
+          "description": "Round pair (small tucks in from the side) or square pair (small slides between the large one's legs)",
+          "unit": "unitless"
+        },
+        "size": {
+          "type": "number",
+          "default": 70,
+          "minimum": 50,
+          "maximum": 90,
+          "description": "Large table diameter / side",
+          "unit": "cm"
+        },
+        "small_size": {
+          "type": "number",
+          "default": 52,
+          "minimum": 35,
+          "maximum": 75,
+          "description": "Small table diameter / side (limited so it nests)",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 42,
+          "minimum": 36,
+          "maximum": 50,
+          "description": "Large table top height",
+          "unit": "cm"
+        },
+        "small_height": {
+          "type": "number",
+          "default": 35,
+          "minimum": 28,
+          "maximum": 44,
+          "description": "Small table top height (at most height - 6 cm)",
+          "unit": "cm"
+        },
+        "top": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "travertine",
+            "lacquer_cream"
+          ],
+          "default": "travertine",
+          "description": "Top material: solid wood, honed travertine (4 cm) or cream lacquer",
+          "unit": "unitless"
+        },
+        "frame": {
+          "type": "string",
+          "enum": [
+            "match_top",
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "default": "match_top",
+          "description": "Leg frame; match_top = dark metal",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "coffee_table",
+      "form": "rect",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 120,
+          "minimum": 80,
+          "maximum": 160,
+          "description": "Overall width (x)",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 60,
+          "minimum": 45,
+          "maximum": 85,
+          "description": "Overall depth (y)",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 38,
+          "minimum": 30,
+          "maximum": 48,
+          "description": "Top height",
+          "unit": "cm"
+        },
+        "corner_radius": {
+          "type": "number",
+          "default": 4,
+          "minimum": 0.5,
+          "maximum": 20,
+          "description": "Plan corner radius of the top",
+          "unit": "cm"
+        },
+        "base": {
+          "type": "string",
+          "enum": [
+            "legs",
+            "panel_ends",
+            "metal_frame"
+          ],
+          "default": "legs",
+          "description": "Tapered legs with aprons, waterfall end panels, or a 2 cm square-tube metal frame",
+          "unit": "unitless"
+        },
+        "lower_shelf": {
+          "type": "string",
+          "enum": [
+            "none",
+            "shelf"
+          ],
+          "default": "none",
+          "description": "Optional lower shelf",
+          "unit": "unitless"
+        },
+        "top": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "travertine",
+            "lacquer_cream"
+          ],
+          "default": "oak",
+          "description": "Top material: solid wood, honed travertine (4 cm) or cream lacquer",
+          "unit": "unitless"
+        },
+        "frame": {
+          "type": "string",
+          "enum": [
+            "match_top",
+            "oak",
+            "walnut",
+            "dark_wood",
+            "metal_dark",
+            "brass"
+          ],
+          "default": "match_top",
+          "description": "Base material; match_top = same as the top (metal_frame: dark metal)",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "coffee_table",
+      "form": "round",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 90,
+          "minimum": 60,
+          "maximum": 120,
+          "description": "Top diameter",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 40,
+          "minimum": 30,
+          "maximum": 48,
+          "description": "Top height",
+          "unit": "cm"
+        },
+        "base": {
+          "type": "string",
+          "enum": [
+            "tripod",
+            "drum"
+          ],
+          "default": "tripod",
+          "description": "Three splayed turned legs under a round apron, or a solid drum pedestal with a recessed toe",
+          "unit": "unitless"
+        },
+        "top": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "travertine",
+            "lacquer_cream"
+          ],
+          "default": "oak",
+          "description": "Top material: solid wood, honed travertine (4 cm) or cream lacquer",
+          "unit": "unitless"
+        },
+        "frame": {
+          "type": "string",
+          "enum": [
+            "match_top",
+            "oak",
+            "walnut",
+            "dark_wood",
+            "metal_dark",
+            "brass"
+          ],
+          "default": "match_top",
+          "description": "Base material; match_top = same as the top (stone / lacquer tops: oak legs, but a drum takes the top material)",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "curtain",
+      "form": "straight",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 200,
+          "minimum": 80,
+          "maximum": 400,
+          "description": "Covered width (window width + 15-25 cm each side); the rod runs 8 cm further plus finials",
+          "unit": "cm"
+        },
+        "drop": {
+          "type": "number",
+          "default": 240,
+          "minimum": 120,
+          "maximum": 300,
+          "description": "Rod centre to hem",
+          "unit": "cm"
+        },
+        "open": {
+          "type": "number",
+          "default": 40,
+          "minimum": 0,
+          "maximum": 90,
+          "description": "How far the curtain is pulled open, % of travel (0 closed, 90 fully stacked)",
+          "unit": "unitless"
+        },
+        "fullness": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1.4,
+          "maximum": 2.6,
+          "description": "Flat fabric width / covered width (ripple fullness)",
+          "unit": "unitless"
+        },
+        "panels": {
+          "type": "string",
+          "enum": [
+            "pair",
+            "single_left",
+            "single_right"
+          ],
+          "default": "pair",
+          "description": "Two panels meeting in the middle, or one panel stacking to the left / right",
+          "unit": "unitless"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "linen",
+            "linen_oat",
+            "linen_sheer",
+            "cotton_white",
+            "sofa_fabric",
+            "fabric_clay",
+            "fabric_ochre",
+            "velvet_rust"
+          ],
+          "default": "linen_oat",
+          "description": "Curtain fabric",
+          "unit": "unitless"
+        },
+        "rod": {
+          "type": "string",
+          "enum": [
+            "brass",
+            "metal_dark",
+            "oak",
+            "walnut"
+          ],
+          "default": "brass",
+          "description": "Rod, brackets, finials and rings",
+          "unit": "unitless"
+        },
+        "projection": {
+          "type": "number",
+          "default": 12,
+          "minimum": 8,
+          "maximum": 20,
+          "description": "Rod centre distance from the wall",
+          "unit": "cm"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 9999,
+          "description": "Pleat irregularity seed",
+          "unit": "unitless"
+        }
+      },
+      "mount": "wall"
+    },
+    {
+      "family": "cushion",
+      "form": "lumbar",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 55,
+          "minimum": 40,
+          "maximum": 80,
+          "description": "Cover width",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 32,
+          "minimum": 25,
+          "maximum": 40,
+          "description": "Cover height",
+          "unit": "cm"
+        },
+        "fill": {
+          "type": "number",
+          "default": 13,
+          "minimum": 8,
+          "maximum": 20,
+          "description": "Loft: centre thickness of the filled cushion",
+          "unit": "cm"
+        },
+        "dimple": {
+          "type": "number",
+          "default": 0.12,
+          "minimum": 0,
+          "maximum": 0.35,
+          "description": "Centre dip as a fraction of the thickness (hand-pressed look)",
+          "unit": "unitless"
+        },
+        "creases": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2.5,
+          "description": "Corner crease strength (0 = taut, 2.5 = slouchy)",
+          "unit": "unitless"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "linen_oat",
+            "cotton_white",
+            "fabric_clay",
+            "sofa_fabric",
+            "fabric_ochre",
+            "fabric_ink",
+            "velvet_rust"
+          ],
+          "default": "fabric_ochre",
+          "description": "Cover fabric from the shared material library",
+          "unit": "unitless"
+        },
+        "piping": {
+          "type": "string",
+          "enum": [
+            "self",
+            "contrast",
+            "none"
+          ],
+          "default": "self",
+          "description": "Welt cord on the seam: same fabric, contrast colour, or knife edge",
+          "unit": "unitless"
+        },
+        "pose": {
+          "type": "string",
+          "enum": [
+            "upright",
+            "flat"
+          ],
+          "default": "upright",
+          "description": "upright: standing on its lower edge leaning back (on a sofa seat); flat: lying on its back panel",
+          "unit": "unitless"
+        },
+        "lean": {
+          "type": "number",
+          "default": 14,
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Backward lean of the upright pose",
+          "unit": "degrees"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed for fill irregularity and crease phase (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "cushion",
+      "form": "round",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 40,
+          "minimum": 30,
+          "maximum": 55,
+          "description": "Cover diameter",
+          "unit": "cm"
+        },
+        "fill": {
+          "type": "number",
+          "default": 13,
+          "minimum": 8,
+          "maximum": 20,
+          "description": "Loft: centre thickness of the filled cushion",
+          "unit": "cm"
+        },
+        "dimple": {
+          "type": "number",
+          "default": 0.28,
+          "minimum": 0,
+          "maximum": 0.35,
+          "description": "Centre dip as a fraction of the thickness (hand-pressed look)",
+          "unit": "unitless"
+        },
+        "creases": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2.5,
+          "description": "Corner crease strength (0 = taut, 2.5 = slouchy)",
+          "unit": "unitless"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "linen_oat",
+            "cotton_white",
+            "fabric_clay",
+            "sofa_fabric",
+            "fabric_ochre",
+            "fabric_ink",
+            "velvet_rust"
+          ],
+          "default": "velvet_rust",
+          "description": "Cover fabric from the shared material library",
+          "unit": "unitless"
+        },
+        "piping": {
+          "type": "string",
+          "enum": [
+            "self",
+            "contrast",
+            "none"
+          ],
+          "default": "self",
+          "description": "Welt cord on the seam: same fabric, contrast colour, or knife edge",
+          "unit": "unitless"
+        },
+        "pose": {
+          "type": "string",
+          "enum": [
+            "upright",
+            "flat"
+          ],
+          "default": "upright",
+          "description": "upright: standing on its lower edge leaning back (on a sofa seat); flat: lying on its back panel",
+          "unit": "unitless"
+        },
+        "lean": {
+          "type": "number",
+          "default": 14,
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Backward lean of the upright pose",
+          "unit": "degrees"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed for fill irregularity and crease phase (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "cushion",
+      "form": "square",
+      "params": {
+        "size": {
+          "type": "number",
+          "default": 45,
+          "minimum": 35,
+          "maximum": 65,
+          "description": "Cover size (square, seam to seam)",
+          "unit": "cm"
+        },
+        "fill": {
+          "type": "number",
+          "default": 16,
+          "minimum": 9,
+          "maximum": 24,
+          "description": "Loft: centre thickness of the filled cushion",
+          "unit": "cm"
+        },
+        "dimple": {
+          "type": "number",
+          "default": 0.12,
+          "minimum": 0,
+          "maximum": 0.35,
+          "description": "Centre dip as a fraction of the thickness (hand-pressed look)",
+          "unit": "unitless"
+        },
+        "creases": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 2.5,
+          "description": "Corner crease strength (0 = taut, 2.5 = slouchy)",
+          "unit": "unitless"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "linen_oat",
+            "cotton_white",
+            "fabric_clay",
+            "sofa_fabric",
+            "fabric_ochre",
+            "fabric_ink",
+            "velvet_rust"
+          ],
+          "default": "linen_oat",
+          "description": "Cover fabric from the shared material library",
+          "unit": "unitless"
+        },
+        "piping": {
+          "type": "string",
+          "enum": [
+            "self",
+            "contrast",
+            "none"
+          ],
+          "default": "self",
+          "description": "Welt cord on the seam: same fabric, contrast colour, or knife edge",
+          "unit": "unitless"
+        },
+        "pose": {
+          "type": "string",
+          "enum": [
+            "upright",
+            "flat"
+          ],
+          "default": "upright",
+          "description": "upright: standing on its lower edge leaning back (on a sofa seat); flat: lying on its back panel",
+          "unit": "unitless"
+        },
+        "lean": {
+          "type": "number",
+          "default": 14,
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Backward lean of the upright pose",
+          "unit": "degrees"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed for fill irregularity and crease phase (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "desk",
+      "form": "simple",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 120,
+          "minimum": 80,
+          "maximum": 180,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 60,
+          "minimum": 45,
+          "maximum": 80,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 75,
+          "minimum": 70,
+          "maximum": 78,
+          "description": "Height to the top surface",
+          "unit": "cm"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "default": "oak",
+          "description": "Top and carcass finish (lacquered pieces get oak legs)",
+          "unit": "unitless"
+        },
+        "base": {
+          "type": "string",
+          "enum": [
+            "tapered_legs",
+            "trestle_metal"
+          ],
+          "default": "tapered_legs",
+          "description": "Turned tapered legs with aprons, or two dark-steel trestle frames",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "desk",
+      "form": "with_drawers",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 140,
+          "minimum": 100,
+          "maximum": 180,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 60,
+          "minimum": 45,
+          "maximum": 80,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 75,
+          "minimum": 70,
+          "maximum": 78,
+          "description": "Height to the top surface",
+          "unit": "cm"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "default": "oak",
+          "description": "Top and carcass finish (lacquered pieces get oak legs)",
+          "unit": "unitless"
+        },
+        "drawers": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 4,
+          "description": "Number of drawers in the pedestal (bottom one deeper)",
+          "unit": "unitless"
+        },
+        "drawer_side": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "right",
+          "description": "Pedestal side seen from the user (front)",
+          "unit": "unitless"
+        },
+        "handle": {
+          "type": "string",
+          "enum": [
+            "bar_brass",
+            "bar_dark",
+            "knob_brass",
+            "edge_pull"
+          ],
+          "default": "bar_brass",
+          "description": "Drawer pull hardware",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "flowers",
+      "form": "bouquet_in_vase",
+      "params": {
+        "vase": {
+          "type": "string",
+          "enum": [
+            "glass",
+            "ceramic",
+            "ceramic_sage",
+            "terracotta"
+          ],
+          "default": "glass",
+          "description": "Vase: clear glass (with water) or glazed / raw ceramic",
+          "unit": "unitless"
+        },
+        "vase_diameter": {
+          "type": "number",
+          "default": 12,
+          "minimum": 8,
+          "maximum": 20,
+          "description": "Widest vase diameter",
+          "unit": "cm"
+        },
+        "vase_height": {
+          "type": "number",
+          "default": 18,
+          "minimum": 10,
+          "maximum": 30,
+          "description": "Vase height",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 42,
+          "minimum": 25,
+          "maximum": 70,
+          "description": "Overall height to the top flower",
+          "unit": "cm"
+        },
+        "spread": {
+          "type": "number",
+          "default": 30,
+          "minimum": 10,
+          "maximum": 50,
+          "description": "How far the stems fan out (outer stem lean, degrees)",
+          "unit": "cm"
+        },
+        "stems": {
+          "type": "integer",
+          "default": 11,
+          "minimum": 5,
+          "maximum": 21,
+          "unit": "unitless",
+          "description": "Number of flower stems"
+        },
+        "head_size": {
+          "type": "number",
+          "default": 6.5,
+          "minimum": 4,
+          "maximum": 10,
+          "description": "Flower head diameter",
+          "unit": "cm"
+        },
+        "palette": {
+          "type": "string",
+          "enum": [
+            "blush",
+            "white",
+            "coral",
+            "mixed"
+          ],
+          "default": "blush",
+          "description": "Flower colour palette",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "gift_box",
+      "form": "cube",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 18,
+          "minimum": 8,
+          "maximum": 40,
+          "description": "Box width (X)",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 18,
+          "minimum": 8,
+          "maximum": 40,
+          "description": "Box depth (Y)",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 16,
+          "minimum": 6,
+          "maximum": 40,
+          "description": "Box height including the lid",
+          "unit": "cm"
+        },
+        "paper": {
+          "type": "string",
+          "enum": [
+            "gift_kraft",
+            "gift_cream",
+            "gift_sage",
+            "gift_ink",
+            "gift_clay"
+          ],
+          "default": "gift_sage",
+          "description": "Wrapping paper / box board colour",
+          "unit": "unitless"
+        },
+        "ribbon_color": {
+          "type": "string",
+          "enum": [
+            "ribbon_ivory",
+            "ribbon_rust",
+            "ribbon_sage",
+            "ribbon_gold"
+          ],
+          "default": "ribbon_ivory",
+          "description": "Satin ribbon colour",
+          "unit": "unitless"
+        },
+        "ribbon": {
+          "type": "string",
+          "enum": [
+            "cross",
+            "single"
+          ],
+          "default": "cross",
+          "description": "Ribbon both ways or one band along X",
+          "unit": "unitless"
+        },
+        "ribbon_width": {
+          "type": "number",
+          "default": 2.4,
+          "minimum": 1.2,
+          "maximum": 4,
+          "description": "Ribbon width",
+          "unit": "cm"
+        },
+        "bow": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Bow on top",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed (bow loop / tail angles)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "gift_box",
+      "form": "flat",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 30,
+          "minimum": 12,
+          "maximum": 50,
+          "description": "Box width (X)",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 22,
+          "minimum": 12,
+          "maximum": 50,
+          "description": "Box depth (Y)",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 7,
+          "minimum": 3,
+          "maximum": 14,
+          "description": "Box height including the lid",
+          "unit": "cm"
+        },
+        "paper": {
+          "type": "string",
+          "enum": [
+            "gift_kraft",
+            "gift_cream",
+            "gift_sage",
+            "gift_ink",
+            "gift_clay"
+          ],
+          "default": "gift_kraft",
+          "description": "Wrapping paper / box board colour",
+          "unit": "unitless"
+        },
+        "ribbon_color": {
+          "type": "string",
+          "enum": [
+            "ribbon_ivory",
+            "ribbon_rust",
+            "ribbon_sage",
+            "ribbon_gold"
+          ],
+          "default": "ribbon_rust",
+          "description": "Satin ribbon colour",
+          "unit": "unitless"
+        },
+        "ribbon": {
+          "type": "string",
+          "enum": [
+            "cross",
+            "single"
+          ],
+          "default": "cross",
+          "description": "Ribbon both ways or one band along X",
+          "unit": "unitless"
+        },
+        "ribbon_width": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1.2,
+          "maximum": 4,
+          "description": "Ribbon width",
+          "unit": "cm"
+        },
+        "bow": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Bow on top",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed (bow loop / tail angles)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "lamp",
+      "form": "floor_arc",
+      "params": {
+        "height": {
+          "type": "number",
+          "default": 200,
+          "minimum": 170,
+          "maximum": 225,
+          "description": "Height of the top of the arc",
+          "unit": "cm"
+        },
+        "reach": {
+          "type": "number",
+          "default": 150,
+          "minimum": 110,
+          "maximum": 200,
+          "description": "Horizontal reach from the base centre to the shade centre",
+          "unit": "cm"
+        },
+        "shade_diameter": {
+          "type": "number",
+          "default": 38,
+          "minimum": 30,
+          "maximum": 50,
+          "description": "Dome shade diameter (height = 0.45 x diameter)",
+          "unit": "cm"
+        },
+        "shade_material": {
+          "type": "string",
+          "enum": [
+            "brass",
+            "metal_dark",
+            "ceramic"
+          ],
+          "default": "brass",
+          "description": "Dome shade finish",
+          "unit": "unitless"
+        },
+        "color_temperature": {
+          "type": "number",
+          "default": 2700,
+          "minimum": 2200,
+          "maximum": 4000,
+          "description": "Bulb correlated colour temperature (written to metadata.light_sources)",
+          "unit": "kelvin"
+        },
+        "power": {
+          "type": "number",
+          "default": 10,
+          "minimum": 2,
+          "maximum": 20,
+          "description": "LED bulb electrical power; luminous flux ~90 lm/W",
+          "unit": "watts"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "lamp",
+      "form": "floor_tripod",
+      "params": {
+        "height": {
+          "type": "number",
+          "default": 158,
+          "minimum": 135,
+          "maximum": 175,
+          "description": "Overall height to the top of the shade",
+          "unit": "cm"
+        },
+        "shade_diameter": {
+          "type": "number",
+          "default": 45,
+          "minimum": 35,
+          "maximum": 55,
+          "description": "Drum shade bottom diameter (shade height = 0.64 x diameter)",
+          "unit": "cm"
+        },
+        "leg_spread": {
+          "type": "number",
+          "default": 28,
+          "minimum": 22,
+          "maximum": 36,
+          "description": "Radius of the three-foot footprint",
+          "unit": "cm"
+        },
+        "shade_fabric": {
+          "type": "string",
+          "enum": [
+            "linen_oat",
+            "linen",
+            "cotton_white"
+          ],
+          "default": "linen_oat",
+          "description": "Drum shade fabric",
+          "unit": "unitless"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "default": "oak",
+          "description": "Leg wood",
+          "unit": "unitless"
+        },
+        "color_temperature": {
+          "type": "number",
+          "default": 2700,
+          "minimum": 2200,
+          "maximum": 4000,
+          "description": "Bulb correlated colour temperature (written to metadata.light_sources)",
+          "unit": "kelvin"
+        },
+        "power": {
+          "type": "number",
+          "default": 9,
+          "minimum": 2,
+          "maximum": 20,
+          "description": "LED bulb electrical power; luminous flux ~90 lm/W",
+          "unit": "watts"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "lamp",
+      "form": "pendant_dome",
+      "params": {
+        "shade_diameter": {
+          "type": "number",
+          "default": 38,
+          "minimum": 25,
+          "maximum": 60,
+          "description": "Dome shade rim diameter (shade height = 0.5 x diameter)",
+          "unit": "cm"
+        },
+        "drop": {
+          "type": "number",
+          "default": 75,
+          "minimum": 30,
+          "maximum": 160,
+          "description": "Cord length from ceiling canopy to the top of the shade",
+          "unit": "cm"
+        },
+        "shade_material": {
+          "type": "string",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "ceramic",
+            "ceramic_sage"
+          ],
+          "default": "metal_dark",
+          "description": "Spun-metal or glazed-ceramic shade",
+          "unit": "unitless"
+        },
+        "color_temperature": {
+          "type": "number",
+          "default": 2700,
+          "minimum": 2200,
+          "maximum": 4000,
+          "description": "Bulb correlated colour temperature (written to metadata.light_sources)",
+          "unit": "kelvin"
+        },
+        "power": {
+          "type": "number",
+          "default": 8,
+          "minimum": 2,
+          "maximum": 20,
+          "description": "LED bulb electrical power; luminous flux ~90 lm/W",
+          "unit": "watts"
+        }
+      },
+      "mount": "ceiling"
+    },
+    {
+      "family": "lamp",
+      "form": "pendant_globe",
+      "params": {
+        "globe_diameter": {
+          "type": "number",
+          "default": 25,
+          "minimum": 15,
+          "maximum": 40,
+          "description": "Blown glass globe diameter",
+          "unit": "cm"
+        },
+        "drop": {
+          "type": "number",
+          "default": 80,
+          "minimum": 30,
+          "maximum": 160,
+          "description": "Cord length from ceiling canopy to the globe neck",
+          "unit": "cm"
+        },
+        "glass": {
+          "type": "string",
+          "enum": [
+            "glass",
+            "glass_opal"
+          ],
+          "default": "glass",
+          "description": "Clear or opal (milky) glass",
+          "unit": "unitless"
+        },
+        "fitting": {
+          "type": "string",
+          "enum": [
+            "brass",
+            "metal_dark"
+          ],
+          "default": "brass",
+          "description": "Canopy, gallery and socket finish",
+          "unit": "unitless"
+        },
+        "color_temperature": {
+          "type": "number",
+          "default": 2700,
+          "minimum": 2200,
+          "maximum": 4000,
+          "description": "Bulb correlated colour temperature (written to metadata.light_sources)",
+          "unit": "kelvin"
+        },
+        "power": {
+          "type": "number",
+          "default": 6,
+          "minimum": 2,
+          "maximum": 20,
+          "description": "LED bulb electrical power; luminous flux ~90 lm/W",
+          "unit": "watts"
+        }
+      },
+      "mount": "ceiling"
+    },
+    {
+      "family": "lamp",
+      "form": "table_ceramic",
+      "params": {
+        "height": {
+          "type": "number",
+          "default": 54,
+          "minimum": 40,
+          "maximum": 70,
+          "description": "Overall height (base to finial)",
+          "unit": "cm"
+        },
+        "body_diameter": {
+          "type": "number",
+          "default": 19,
+          "minimum": 12,
+          "maximum": 26,
+          "description": "Widest diameter of the ceramic body",
+          "unit": "cm"
+        },
+        "shade_diameter": {
+          "type": "number",
+          "default": 36,
+          "minimum": 24,
+          "maximum": 45,
+          "description": "Tapered shade bottom diameter (height = 0.6 x diameter)",
+          "unit": "cm"
+        },
+        "glaze": {
+          "type": "string",
+          "enum": [
+            "ceramic_sage",
+            "ceramic"
+          ],
+          "default": "ceramic_sage",
+          "description": "Body glaze",
+          "unit": "unitless"
+        },
+        "shade_fabric": {
+          "type": "string",
+          "enum": [
+            "linen",
+            "linen_oat",
+            "cotton_white"
+          ],
+          "default": "linen",
+          "description": "Shade fabric",
+          "unit": "unitless"
+        },
+        "color_temperature": {
+          "type": "number",
+          "default": 2700,
+          "minimum": 2200,
+          "maximum": 4000,
+          "description": "Bulb correlated colour temperature (written to metadata.light_sources)",
+          "unit": "kelvin"
+        },
+        "power": {
+          "type": "number",
+          "default": 5,
+          "minimum": 2,
+          "maximum": 20,
+          "description": "LED bulb electrical power; luminous flux ~90 lm/W",
+          "unit": "watts"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "mirror",
+      "form": "floor_standing",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 60,
+          "minimum": 40,
+          "maximum": 100,
+          "description": "Overall frame width",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 170,
+          "minimum": 140,
+          "maximum": 210,
+          "description": "Overall frame height (along the frame)",
+          "unit": "cm"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "arch",
+            "rect"
+          ],
+          "default": "arch",
+          "description": "Arched (semicircular) top or rectangle",
+          "unit": "unitless"
+        },
+        "frame": {
+          "type": "string",
+          "enum": [
+            "brass",
+            "oak",
+            "walnut",
+            "metal_dark"
+          ],
+          "default": "oak",
+          "description": "Frame material",
+          "unit": "unitless"
+        },
+        "frame_width": {
+          "type": "number",
+          "default": 4,
+          "minimum": 2,
+          "maximum": 8,
+          "description": "Visible frame width",
+          "unit": "cm"
+        },
+        "frame_depth": {
+          "type": "number",
+          "default": 3,
+          "minimum": 2,
+          "maximum": 5,
+          "description": "Frame depth",
+          "unit": "cm"
+        },
+        "lean": {
+          "type": "number",
+          "default": 6,
+          "minimum": 3,
+          "maximum": 10,
+          "description": "Lean back against the wall from vertical",
+          "unit": "degrees"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "mirror",
+      "form": "round_wall",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 70,
+          "minimum": 35,
+          "maximum": 120,
+          "description": "Outside diameter",
+          "unit": "cm"
+        },
+        "frame": {
+          "type": "string",
+          "enum": [
+            "brass",
+            "oak",
+            "walnut",
+            "metal_dark",
+            "none"
+          ],
+          "default": "brass",
+          "description": "Turned frame material, or frameless bevelled glass",
+          "unit": "unitless"
+        },
+        "frame_width": {
+          "type": "number",
+          "default": 2.5,
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Visible frame width (ignored when frameless)",
+          "unit": "cm"
+        },
+        "frame_depth": {
+          "type": "number",
+          "default": 2.8,
+          "minimum": 1.8,
+          "maximum": 5,
+          "description": "Projection of the frame from the wall",
+          "unit": "cm"
+        }
+      },
+      "mount": "wall"
+    },
+    {
+      "family": "plant",
+      "form": "floor_pot",
+      "params": {
+        "species": {
+          "type": "string",
+          "enum": [
+            "fiddle_leaf",
+            "strelitzia"
+          ],
+          "default": "fiddle_leaf",
+          "description": "Fiddle-leaf fig (two trunks, big obovate leaves) or bird of paradise (paddle leaves on long petioles)",
+          "unit": "unitless"
+        },
+        "height": {
+          "type": "number",
+          "default": 150,
+          "minimum": 90,
+          "maximum": 200,
+          "description": "Overall plant height incl. pot",
+          "unit": "cm"
+        },
+        "pot_diameter": {
+          "type": "number",
+          "default": 34,
+          "minimum": 24,
+          "maximum": 50,
+          "description": "Pot outer diameter at the rim",
+          "unit": "cm"
+        },
+        "pot_height": {
+          "type": "number",
+          "default": 32,
+          "minimum": 22,
+          "maximum": 50,
+          "description": "Pot height",
+          "unit": "cm"
+        },
+        "pot_style": {
+          "type": "string",
+          "enum": [
+            "terracotta_rim",
+            "ceramic_cylinder",
+            "ceramic_bowl"
+          ],
+          "default": "terracotta_rim",
+          "description": "Terracotta with rolled rim, straight glazed cylinder, or low bowl",
+          "unit": "unitless"
+        },
+        "pot_glaze": {
+          "type": "string",
+          "enum": [
+            "ceramic",
+            "ceramic_sage",
+            "ceramic_charcoal",
+            "terracotta"
+          ],
+          "default": "ceramic",
+          "description": "Glaze of ceramic pots (terracotta_rim is always terracotta)",
+          "unit": "unitless"
+        },
+        "spread": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.7,
+          "maximum": 1.3,
+          "description": "Canopy spread multiplier (leaf width / lean)",
+          "unit": "unitless"
+        },
+        "leaf_scale": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.75,
+          "maximum": 1.25,
+          "description": "Leaf length multiplier",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed: leaf sizes, angles, droop, colour mix and stem sway (deterministic)"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "plant",
+      "form": "hanging",
+      "params": {
+        "drop": {
+          "type": "number",
+          "default": 45,
+          "minimum": 15,
+          "maximum": 120,
+          "description": "Cord length from the ceiling hook to the pot rim",
+          "unit": "cm"
+        },
+        "trail": {
+          "type": "number",
+          "default": 45,
+          "minimum": 15,
+          "maximum": 90,
+          "description": "Longest vine length below the rim",
+          "unit": "cm"
+        },
+        "strands": {
+          "type": "integer",
+          "default": 7,
+          "minimum": 4,
+          "maximum": 10,
+          "unit": "unitless",
+          "description": "Number of trailing vines"
+        },
+        "pot_diameter": {
+          "type": "number",
+          "default": 18,
+          "minimum": 12,
+          "maximum": 28,
+          "description": "Pot diameter",
+          "unit": "cm"
+        },
+        "pot_height": {
+          "type": "number",
+          "default": 15,
+          "minimum": 10,
+          "maximum": 24,
+          "description": "Pot height",
+          "unit": "cm"
+        },
+        "pot_style": {
+          "type": "string",
+          "enum": [
+            "terracotta_rim",
+            "ceramic_cylinder",
+            "ceramic_bowl"
+          ],
+          "default": "ceramic_bowl",
+          "description": "Pot shape",
+          "unit": "unitless"
+        },
+        "pot_glaze": {
+          "type": "string",
+          "enum": [
+            "ceramic",
+            "ceramic_sage",
+            "ceramic_charcoal",
+            "terracotta"
+          ],
+          "default": "ceramic",
+          "description": "Glaze",
+          "unit": "unitless"
+        },
+        "leaf_scale": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.75,
+          "maximum": 1.25,
+          "description": "Leaf size multiplier",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 9,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed: leaf sizes, angles, droop, colour mix and stem sway (deterministic)"
+        }
+      },
+      "mount": "ceiling"
+    },
+    {
+      "family": "plant",
+      "form": "tabletop",
+      "params": {
+        "species": {
+          "type": "string",
+          "enum": [
+            "snake",
+            "rosette",
+            "trailing"
+          ],
+          "default": "snake",
+          "description": "Sansevieria (upright swords), rosette (peperomia-like) or trailing pothos",
+          "unit": "unitless"
+        },
+        "height": {
+          "type": "number",
+          "default": 38,
+          "minimum": 18,
+          "maximum": 60,
+          "description": "Overall height incl. pot (trailing: pot height + trail length)",
+          "unit": "cm"
+        },
+        "pot_diameter": {
+          "type": "number",
+          "default": 13,
+          "minimum": 9,
+          "maximum": 22,
+          "description": "Pot outer diameter",
+          "unit": "cm"
+        },
+        "pot_height": {
+          "type": "number",
+          "default": 12,
+          "minimum": 8,
+          "maximum": 20,
+          "description": "Pot height",
+          "unit": "cm"
+        },
+        "pot_style": {
+          "type": "string",
+          "enum": [
+            "terracotta_rim",
+            "ceramic_cylinder",
+            "ceramic_bowl"
+          ],
+          "default": "ceramic_cylinder",
+          "description": "Pot shape",
+          "unit": "unitless"
+        },
+        "pot_glaze": {
+          "type": "string",
+          "enum": [
+            "ceramic",
+            "ceramic_sage",
+            "ceramic_charcoal",
+            "terracotta"
+          ],
+          "default": "ceramic",
+          "description": "Glaze",
+          "unit": "unitless"
+        },
+        "spread": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.7,
+          "maximum": 1.3,
+          "description": "Spread / leaf width multiplier",
+          "unit": "unitless"
+        },
+        "leaf_scale": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.75,
+          "maximum": 1.25,
+          "description": "Leaf length multiplier (rosette / trailing)",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed: leaf sizes, angles, droop, colour mix and stem sway (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "rug",
+      "form": "rect",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 240,
+          "minimum": 140,
+          "maximum": 400,
+          "description": "Stand-alone length (x, long side)",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 170,
+          "minimum": 90,
+          "maximum": 300,
+          "description": "Stand-alone width (y)",
+          "unit": "cm"
+        },
+        "thickness": {
+          "type": "number",
+          "default": 1.4,
+          "minimum": 0.6,
+          "maximum": 3,
+          "description": "Pile thickness (flatweave ~0.6, wool tufted 1.2-2, shag 3)",
+          "unit": "cm"
+        },
+        "colorway": {
+          "type": "string",
+          "enum": [
+            "oat",
+            "clay",
+            "sage",
+            "charcoal",
+            "jute"
+          ],
+          "default": "oat",
+          "description": "Field colour (border / binding take a matching contrast)",
+          "unit": "unitless"
+        },
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "border"
+          ],
+          "default": "border",
+          "description": "Plain field, or a raised (carved) field inside a contrasting border band",
+          "unit": "unitless"
+        },
+        "border_width": {
+          "type": "number",
+          "default": 12,
+          "minimum": 4,
+          "maximum": 30,
+          "description": "Border band width (pattern=border)",
+          "unit": "cm"
+        },
+        "edge": {
+          "type": "string",
+          "enum": [
+            "bound",
+            "whipped",
+            "fringe"
+          ],
+          "default": "bound",
+          "description": "Edge finish: flat bound tape, round whipped cord, or bound + fringe on the short ends",
+          "unit": "unitless"
+        },
+        "extend_side": {
+          "type": "number",
+          "default": 25,
+          "minimum": 0,
+          "maximum": 80,
+          "description": "Attach: extension past the target group on the left and right",
+          "unit": "cm"
+        },
+        "extend_front": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Attach: extension past the front of the coffee table / seating group",
+          "unit": "cm"
+        },
+        "under_depth": {
+          "type": "number",
+          "default": 20,
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Attach: how far the sofa / chair front legs sit on the rug",
+          "unit": "cm"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "rug",
+      "form": "round",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 200,
+          "minimum": 90,
+          "maximum": 300,
+          "description": "Stand-alone diameter",
+          "unit": "cm"
+        },
+        "thickness": {
+          "type": "number",
+          "default": 1.4,
+          "minimum": 0.6,
+          "maximum": 3,
+          "description": "Pile thickness (flatweave ~0.6, wool tufted 1.2-2, shag 3)",
+          "unit": "cm"
+        },
+        "colorway": {
+          "type": "string",
+          "enum": [
+            "oat",
+            "clay",
+            "sage",
+            "charcoal",
+            "jute"
+          ],
+          "default": "sage",
+          "description": "Field colour (border / binding take a matching contrast)",
+          "unit": "unitless"
+        },
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "border"
+          ],
+          "default": "plain",
+          "description": "Plain field, or a raised (carved) field inside a contrasting border band",
+          "unit": "unitless"
+        },
+        "border_width": {
+          "type": "number",
+          "default": 12,
+          "minimum": 4,
+          "maximum": 30,
+          "description": "Border band width (pattern=border)",
+          "unit": "cm"
+        },
+        "edge": {
+          "type": "string",
+          "enum": [
+            "bound",
+            "whipped"
+          ],
+          "default": "whipped",
+          "description": "Edge finish: flat bound tape, round whipped cord, or bound + fringe on the short ends",
+          "unit": "unitless"
+        },
+        "extend": {
+          "type": "number",
+          "default": 60,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Attach: extension past the target table edge on every side",
+          "unit": "cm"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "rug",
+      "form": "runner",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 240,
+          "minimum": 150,
+          "maximum": 450,
+          "description": "Stand-alone length (x)",
+          "unit": "cm"
+        },
+        "width": {
+          "type": "number",
+          "default": 75,
+          "minimum": 55,
+          "maximum": 100,
+          "description": "Width (y)",
+          "unit": "cm"
+        },
+        "thickness": {
+          "type": "number",
+          "default": 1.4,
+          "minimum": 0.6,
+          "maximum": 3,
+          "description": "Pile thickness (flatweave ~0.6, wool tufted 1.2-2, shag 3)",
+          "unit": "cm"
+        },
+        "colorway": {
+          "type": "string",
+          "enum": [
+            "oat",
+            "clay",
+            "sage",
+            "charcoal",
+            "jute"
+          ],
+          "default": "jute",
+          "description": "Field colour (border / binding take a matching contrast)",
+          "unit": "unitless"
+        },
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "border"
+          ],
+          "default": "plain",
+          "description": "Plain field, or a raised (carved) field inside a contrasting border band",
+          "unit": "unitless"
+        },
+        "border_width": {
+          "type": "number",
+          "default": 12,
+          "minimum": 4,
+          "maximum": 30,
+          "description": "Border band width (pattern=border)",
+          "unit": "cm"
+        },
+        "edge": {
+          "type": "string",
+          "enum": [
+            "bound",
+            "whipped",
+            "fringe"
+          ],
+          "default": "fringe",
+          "description": "Edge finish: flat bound tape, round whipped cord, or bound + fringe on the short ends",
+          "unit": "unitless"
+        },
+        "extend_end": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Attach: extension past each end of the target length",
+          "unit": "cm"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "shelf",
+      "form": "bookcase",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 80,
+          "minimum": 50,
+          "maximum": 120,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 32,
+          "minimum": 24,
+          "maximum": 42,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 190,
+          "minimum": 90,
+          "maximum": 220,
+          "description": "Overall height",
+          "unit": "cm"
+        },
+        "shelf_count": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 2,
+          "maximum": 8,
+          "description": "Usable levels (compartments) incl. the bottom board; reduced automatically so each is at least 18 cm high",
+          "unit": "unitless"
+        },
+        "construction": {
+          "type": "string",
+          "enum": [
+            "wood_box",
+            "metal_frame"
+          ],
+          "default": "wood_box",
+          "description": "Solid wood case, or dark steel frame with wood boards",
+          "unit": "unitless"
+        },
+        "back": {
+          "type": "string",
+          "enum": [
+            "panel",
+            "open"
+          ],
+          "default": "panel",
+          "description": "Back panel or open back (wood_box only)",
+          "unit": "unitless"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "default": "oak",
+          "description": "Case / board finish (metal_frame boards use oak if a lacquer is chosen)",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "shelf",
+      "form": "wall_shelf",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 80,
+          "minimum": 40,
+          "maximum": 150,
+          "description": "Board length",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 22,
+          "minimum": 15,
+          "maximum": 32,
+          "description": "Board depth (out from the wall)",
+          "unit": "cm"
+        },
+        "thickness": {
+          "type": "number",
+          "default": 3,
+          "minimum": 2,
+          "maximum": 5,
+          "description": "Board thickness (floating shelves use at least 4)",
+          "unit": "cm"
+        },
+        "tiers": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Number of stacked boards",
+          "unit": "unitless"
+        },
+        "tier_spacing": {
+          "type": "number",
+          "default": 32,
+          "minimum": 22,
+          "maximum": 45,
+          "description": "Vertical distance between board tops",
+          "unit": "cm"
+        },
+        "bracket": {
+          "type": "string",
+          "enum": [
+            "brass_bracket",
+            "wood_bracket",
+            "hidden"
+          ],
+          "default": "brass_bracket",
+          "description": "Brass L-brackets with strut, solid-wood knees with a wall cleat, or hidden (floating)",
+          "unit": "unitless"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream"
+          ],
+          "default": "oak",
+          "description": "Board finish",
+          "unit": "unitless"
+        }
+      },
+      "mount": "wall"
+    },
+    {
+      "family": "side_table",
+      "form": "c_shape",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 45,
+          "minimum": 35,
+          "maximum": 60,
+          "description": "Overall width (x)",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 35,
+          "minimum": 28,
+          "maximum": 45,
+          "description": "Overall depth (y): how far the top reaches over the seat",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 60,
+          "minimum": 50,
+          "maximum": 70,
+          "description": "Top height",
+          "unit": "cm"
+        },
+        "top": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "travertine",
+            "lacquer_cream"
+          ],
+          "default": "oak",
+          "description": "Top material: solid wood, honed travertine or cream lacquer",
+          "unit": "unitless"
+        },
+        "frame": {
+          "type": "string",
+          "enum": [
+            "match_top",
+            "metal_dark",
+            "brass"
+          ],
+          "default": "match_top",
+          "description": "Tube frame; match_top = dark metal",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "side_table",
+      "form": "round_pedestal",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 45,
+          "minimum": 32,
+          "maximum": 60,
+          "description": "Top diameter",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 55,
+          "minimum": 42,
+          "maximum": 68,
+          "description": "Top height",
+          "unit": "cm"
+        },
+        "column": {
+          "type": "string",
+          "enum": [
+            "turned",
+            "drum"
+          ],
+          "default": "turned",
+          "description": "Slim turned column on a disc foot, or a solid drum",
+          "unit": "unitless"
+        },
+        "top": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "travertine",
+            "lacquer_cream"
+          ],
+          "default": "walnut",
+          "description": "Top material: solid wood, honed travertine or cream lacquer",
+          "unit": "unitless"
+        },
+        "frame": {
+          "type": "string",
+          "enum": [
+            "match_top",
+            "oak",
+            "walnut",
+            "dark_wood",
+            "brass"
+          ],
+          "default": "match_top",
+          "description": "Pedestal material; match_top = same as the top (stone / lacquer tops: oak column, drum takes the top material)",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "sofa",
+      "form": "L_corner",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 265,
+          "minimum": 225,
+          "maximum": 320,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 89,
+          "minimum": 78,
+          "maximum": 110,
+          "description": "Sofa depth",
+          "unit": "cm"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "sofa_fabric",
+            "linen",
+            "fabric_clay"
+          ],
+          "default": "sofa_fabric",
+          "description": "Upholstery textile",
+          "unit": "unitless"
+        },
+        "chaise_depth": {
+          "type": "number",
+          "default": 163,
+          "minimum": 135,
+          "maximum": 205,
+          "description": "Full chaise projection",
+          "unit": "cm"
+        },
+        "chaise_side": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "left",
+          "description": "Orientation from sofa front",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "sofa",
+      "form": "three_seat",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 235,
+          "minimum": 211,
+          "maximum": 290,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 89,
+          "minimum": 78,
+          "maximum": 110,
+          "description": "Sofa depth",
+          "unit": "cm"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "sofa_fabric",
+            "linen",
+            "fabric_clay"
+          ],
+          "default": "sofa_fabric",
+          "description": "Upholstery textile",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "sofa",
+      "form": "two_seat",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 182,
+          "minimum": 150,
+          "maximum": 208,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 89,
+          "minimum": 78,
+          "maximum": 110,
+          "description": "Sofa depth",
+          "unit": "cm"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "sofa_fabric",
+            "linen",
+            "fabric_clay"
+          ],
+          "default": "sofa_fabric",
+          "description": "Upholstery textile",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "string_lights",
+      "form": "wall_drape",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 200,
+          "minimum": 80,
+          "maximum": 400,
+          "description": "Span between the outer hooks along the wall",
+          "unit": "cm"
+        },
+        "sag": {
+          "type": "number",
+          "default": 22,
+          "minimum": 4,
+          "maximum": 60,
+          "description": "Sag of each swag below its hooks",
+          "unit": "cm"
+        },
+        "swags": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 6,
+          "unit": "unitless",
+          "description": "Number of swags (hooks = swags + 1)"
+        },
+        "bulbs": {
+          "type": "integer",
+          "default": 15,
+          "minimum": 4,
+          "maximum": 40,
+          "unit": "unitless",
+          "description": "Number of bulbs, evenly spaced along the cable"
+        },
+        "bulb_style": {
+          "type": "string",
+          "enum": [
+            "globe",
+            "teardrop",
+            "fairy"
+          ],
+          "default": "globe",
+          "description": "G40 globe (4 cm), teardrop (3.2 x 5 cm) or fairy (1 cm, no socket)",
+          "unit": "unitless"
+        },
+        "lead": {
+          "type": "number",
+          "default": 25,
+          "minimum": 0,
+          "maximum": 80,
+          "description": "Loose power lead hanging from the right-hand end",
+          "unit": "cm"
+        },
+        "color_temperature": {
+          "type": "number",
+          "default": 2200,
+          "minimum": 1800,
+          "maximum": 3000,
+          "unit": "kelvin",
+          "description": "Bulb colour temperature written to metadata.light_sources"
+        }
+      },
+      "mount": "wall"
+    },
+    {
+      "family": "table",
+      "form": "drop_leaf",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 140,
+          "minimum": 100,
+          "maximum": 180,
+          "description": "Fully opened width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 78,
+          "minimum": 62,
+          "maximum": 100,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 74,
+          "minimum": 67,
+          "maximum": 82,
+          "description": "Top height",
+          "unit": "cm"
+        },
+        "leaf_state": {
+          "type": "string",
+          "enum": [
+            "both_open",
+            "left_open",
+            "right_open",
+            "closed"
+          ],
+          "default": "both_open",
+          "description": "Open hinged panel selection",
+          "unit": "unitless"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "default": "oak",
+          "description": "Wood finish",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "table",
+      "form": "rect",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 160,
+          "minimum": 100,
+          "maximum": 240,
+          "description": "Overall width",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 84,
+          "minimum": 65,
+          "maximum": 110,
+          "description": "Overall depth",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 75,
+          "minimum": 65,
+          "maximum": 82,
+          "description": "Table height",
+          "unit": "cm"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "default": "oak",
+          "description": "Wood finish",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "table",
+      "form": "round",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 112,
+          "minimum": 78,
+          "maximum": 155,
+          "description": "Top diameter",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 75,
+          "minimum": 65,
+          "maximum": 82,
+          "description": "Table height",
+          "unit": "cm"
+        },
+        "base": {
+          "type": "string",
+          "enum": [
+            "pedestal",
+            "four_legs"
+          ],
+          "default": "pedestal",
+          "description": "Underframe",
+          "unit": "unitless"
+        },
+        "wood": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "default": "oak",
+          "description": "Wood finish",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "tablecloth",
+      "form": "fitted_drop",
+      "params": {
+        "shape": {
+          "type": "string",
+          "enum": [
+            "rect",
+            "round"
+          ],
+          "default": "rect",
+          "description": "Shape of the table top it is cut for",
+          "unit": "unitless"
+        },
+        "table_width": {
+          "type": "number",
+          "default": 160,
+          "minimum": 60,
+          "maximum": 240,
+          "description": "Table top width X (diameter when round)",
+          "unit": "cm"
+        },
+        "table_depth": {
+          "type": "number",
+          "default": 84,
+          "minimum": 50,
+          "maximum": 120,
+          "description": "Table top depth Y (ignored when round)",
+          "unit": "cm"
+        },
+        "drop": {
+          "type": "number",
+          "default": 25,
+          "minimum": 8,
+          "maximum": 60,
+          "description": "Overhang hanging below the table top edge (corners of a rect cloth hang ~28% lower)",
+          "unit": "cm"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "linen",
+            "linen_oat",
+            "cotton_white",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "default": "linen",
+          "description": "Cloth: linen, oat linen, white cotton, sage, clay",
+          "unit": "unitless"
+        },
+        "fold": {
+          "type": "number",
+          "default": 1.8,
+          "minimum": 0.4,
+          "maximum": 4,
+          "description": "Gravity-fold amplitude at the hem",
+          "unit": "cm"
+        },
+        "edge": {
+          "type": "string",
+          "enum": [
+            "hem",
+            "ruffle"
+          ],
+          "default": "hem",
+          "description": "Plain rolled hem or a gathered 8 cm ruffle at the bottom",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed (fold phases)"
+        }
+      },
+      "mount": "host"
+    },
+    {
+      "family": "tablecloth",
+      "form": "runner",
+      "params": {
+        "table_length": {
+          "type": "number",
+          "default": 160,
+          "minimum": 60,
+          "maximum": 240,
+          "description": "Length of the table along the runner (X)",
+          "unit": "cm"
+        },
+        "width": {
+          "type": "number",
+          "default": 35,
+          "minimum": 25,
+          "maximum": 50,
+          "description": "Runner width",
+          "unit": "cm"
+        },
+        "drop": {
+          "type": "number",
+          "default": 20,
+          "minimum": 0,
+          "maximum": 40,
+          "description": "Overhang below the table top at each end (0 = lies flat, ends 3 cm inside the edge)",
+          "unit": "cm"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "linen",
+            "linen_oat",
+            "cotton_white",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "default": "sofa_fabric",
+          "description": "Fabric: linen, oat linen, white cotton, sage, clay",
+          "unit": "unitless"
+        },
+        "end": {
+          "type": "string",
+          "enum": [
+            "fringe",
+            "hem"
+          ],
+          "default": "fringe",
+          "description": "Knotted fringe or plain hem at both ends",
+          "unit": "unitless"
+        }
+      },
+      "mount": "host"
+    },
+    {
+      "family": "tableware",
+      "form": "glass",
+      "params": {
+        "style": {
+          "type": "string",
+          "enum": [
+            "tumbler",
+            "highball",
+            "wine"
+          ],
+          "default": "tumbler",
+          "description": "tumbler 7.5x9.5 cm, highball 6.8x14.5 cm, stemmed wine glass 8.6x20 cm",
+          "unit": "unitless"
+        },
+        "scale": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.8,
+          "maximum": 1.25,
+          "description": "Uniform size factor on the style's real size",
+          "unit": "unitless"
+        },
+        "wall_mm": {
+          "type": "number",
+          "default": 2.5,
+          "minimum": 2,
+          "maximum": 5,
+          "description": "Glass wall thickness in millimetres",
+          "unit": "unitless"
+        },
+        "fill": {
+          "type": "number",
+          "default": 0.6,
+          "minimum": 0,
+          "maximum": 0.85,
+          "description": "Water level as a fraction of the inner height (0 = empty)",
+          "unit": "unitless"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "tableware",
+      "form": "place_setting",
+      "params": {
+        "plate_diameter": {
+          "type": "number",
+          "default": 27,
+          "minimum": 24,
+          "maximum": 30,
+          "description": "Dinner plate diameter (real plates 26-28)",
+          "unit": "cm"
+        },
+        "bowl": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Soup / salad bowl stacked on the plate",
+          "unit": "unitless"
+        },
+        "bowl_diameter": {
+          "type": "number",
+          "default": 15,
+          "minimum": 12,
+          "maximum": 19,
+          "description": "Bowl rim diameter",
+          "unit": "cm"
+        },
+        "napkin": {
+          "type": "string",
+          "enum": [
+            "left",
+            "on_plate",
+            "none"
+          ],
+          "default": "left",
+          "description": "Folded napkin under the fork (left), on the plate, or none",
+          "unit": "unitless"
+        },
+        "glass": {
+          "type": "string",
+          "enum": [
+            "tumbler",
+            "wine",
+            "none"
+          ],
+          "default": "tumbler",
+          "description": "Glass at the top right of the plate",
+          "unit": "unitless"
+        },
+        "ceramic": {
+          "type": "string",
+          "enum": [
+            "ceramic",
+            "ceramic_sage",
+            "ceramic_charcoal",
+            "terracotta"
+          ],
+          "default": "ceramic",
+          "description": "Glazed stoneware colour (cream / sage / charcoal) or terracotta",
+          "unit": "unitless"
+        },
+        "cutlery": {
+          "type": "string",
+          "enum": [
+            "stainless",
+            "brass",
+            "metal_dark"
+          ],
+          "default": "stainless",
+          "description": "Cutlery finish",
+          "unit": "unitless"
+        },
+        "napkin_fabric": {
+          "type": "string",
+          "enum": [
+            "linen_oat",
+            "cotton_white",
+            "fabric_clay",
+            "sofa_fabric",
+            "fabric_ochre"
+          ],
+          "default": "linen_oat",
+          "description": "Napkin fabric",
+          "unit": "unitless"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "tableware",
+      "form": "teapot_set",
+      "params": {
+        "scale": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.8,
+          "maximum": 1.2,
+          "description": "Size factor (teapot ~0.9 l at 1.0)",
+          "unit": "unitless"
+        },
+        "ceramic": {
+          "type": "string",
+          "enum": [
+            "ceramic",
+            "ceramic_sage",
+            "ceramic_charcoal",
+            "terracotta"
+          ],
+          "default": "ceramic_sage",
+          "description": "Glaze colour",
+          "unit": "unitless"
+        },
+        "cups": {
+          "type": "string",
+          "enum": [
+            "handled",
+            "bowls"
+          ],
+          "default": "handled",
+          "description": "Handled tea cups or handle-less tea bowls",
+          "unit": "unitless"
+        },
+        "tray": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "brass",
+            "none"
+          ],
+          "default": "oak",
+          "description": "Round tray under the set",
+          "unit": "unitless"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "throw",
+      "form": "draped",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 120,
+          "minimum": 50,
+          "maximum": 160,
+          "description": "Throw width along the host edge",
+          "unit": "cm"
+        },
+        "top_depth": {
+          "type": "number",
+          "default": 22,
+          "minimum": 6,
+          "maximum": 90,
+          "description": "Depth of the host top it lies across (sofa arm ~15-30, bed foot 30-90)",
+          "unit": "cm"
+        },
+        "front_drop": {
+          "type": "number",
+          "default": 55,
+          "minimum": 5,
+          "maximum": 110,
+          "description": "Hanging length below the host top on the front (-Y) side",
+          "unit": "cm"
+        },
+        "back_drop": {
+          "type": "number",
+          "default": 18,
+          "minimum": 0,
+          "maximum": 70,
+          "description": "Hanging length on the back (+Y) side; 0 = ends on the top",
+          "unit": "cm"
+        },
+        "edge_radius": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 15,
+          "description": "Roundover radius of the host edges the cloth rolls over",
+          "unit": "cm"
+        },
+        "folds": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 0,
+          "maximum": 9,
+          "unit": "unitless",
+          "description": "Number of vertical folds across the width of the hanging parts"
+        },
+        "fold_depth": {
+          "type": "number",
+          "default": 2.6,
+          "minimum": 0,
+          "maximum": 7,
+          "description": "Depth of the hanging folds at full hang",
+          "unit": "cm"
+        },
+        "thickness": {
+          "type": "number",
+          "default": 0.6,
+          "minimum": 0.25,
+          "maximum": 1.4,
+          "description": "Cloth thickness",
+          "unit": "cm"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "wool_knit_oat",
+            "wool_knit_charcoal",
+            "linen_oat",
+            "fabric_clay",
+            "cotton_white",
+            "fabric_ochre"
+          ],
+          "default": "wool_knit_charcoal",
+          "description": "Throw fabric: chunky wool knit (oat / charcoal), linen, cotton or wool flannel colours",
+          "unit": "unitless"
+        },
+        "knit_ribs": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Knit ribs in the geometry (2.5 cm pitch); off for woven linen / cotton",
+          "unit": "unitless"
+        },
+        "fringe": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Knotted fringe tassels on the hanging hems",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed for layer irregularity, fold phase and hem (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "throw",
+      "form": "folded",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 45,
+          "minimum": 30,
+          "maximum": 70,
+          "description": "Folded width (across the fold lines)",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 34,
+          "minimum": 22,
+          "maximum": 50,
+          "description": "Folded depth (fold line to fold line)",
+          "unit": "cm"
+        },
+        "layers": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 2,
+          "maximum": 8,
+          "unit": "unitless",
+          "description": "Number of folded layers in the stack"
+        },
+        "thickness": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.25,
+          "maximum": 1.6,
+          "description": "Cloth thickness (chunky knit ~0.8-1.2, linen ~0.3)",
+          "unit": "cm"
+        },
+        "loft": {
+          "type": "number",
+          "default": 0.9,
+          "minimum": 0,
+          "maximum": 1.5,
+          "description": "Air between layers as a fraction of the cloth thickness",
+          "unit": "unitless"
+        },
+        "fabric": {
+          "type": "string",
+          "enum": [
+            "wool_knit_oat",
+            "wool_knit_charcoal",
+            "linen_oat",
+            "fabric_clay",
+            "cotton_white",
+            "fabric_ochre"
+          ],
+          "default": "wool_knit_oat",
+          "description": "Throw fabric: chunky wool knit (oat / charcoal), linen, cotton or wool flannel colours",
+          "unit": "unitless"
+        },
+        "knit_ribs": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Knit ribs in the geometry (2.5 cm pitch); off for woven linen / cotton",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed for layer irregularity, fold phase and hem (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "tray",
+      "form": "rect",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 45,
+          "minimum": 25,
+          "maximum": 70,
+          "description": "Outer width X at the base",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 30,
+          "minimum": 15,
+          "maximum": 45,
+          "description": "Outer depth Y at the base",
+          "unit": "cm"
+        },
+        "rim_height": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1.5,
+          "maximum": 8,
+          "description": "Rim height",
+          "unit": "cm"
+        },
+        "corner_radius": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Plan corner radius",
+          "unit": "cm"
+        },
+        "material": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "brass",
+            "travertine",
+            "lacquer_sage",
+            "lacquer_cream",
+            "ceramic"
+          ],
+          "default": "walnut",
+          "description": "Material: oak, walnut, brushed brass, travertine, sage / cream lacquer, ceramic",
+          "unit": "unitless"
+        },
+        "handles": {
+          "type": "string",
+          "enum": [
+            "brass",
+            "none"
+          ],
+          "default": "brass",
+          "description": "Brass bar handles on the short ends",
+          "unit": "unitless"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "tray",
+      "form": "round",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 38,
+          "minimum": 20,
+          "maximum": 60,
+          "description": "Outer diameter at the base",
+          "unit": "cm"
+        },
+        "rim_height": {
+          "type": "number",
+          "default": 3.5,
+          "minimum": 1.5,
+          "maximum": 7,
+          "description": "Rim height",
+          "unit": "cm"
+        },
+        "material": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "brass",
+            "travertine",
+            "lacquer_sage",
+            "lacquer_cream",
+            "ceramic"
+          ],
+          "default": "oak",
+          "description": "Material: oak, walnut, brushed brass, travertine, sage / cream lacquer, ceramic",
+          "unit": "unitless"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "vase",
+      "form": "bottle",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 16,
+          "minimum": 10,
+          "maximum": 26,
+          "description": "Body diameter",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 30,
+          "minimum": 18,
+          "maximum": 48,
+          "description": "Vessel height",
+          "unit": "cm"
+        },
+        "neck_diameter": {
+          "type": "number",
+          "default": 3.6,
+          "minimum": 2.4,
+          "maximum": 7,
+          "description": "Neck outer diameter",
+          "unit": "cm"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "ceramic",
+            "ceramic_sage",
+            "ceramic_charcoal",
+            "terracotta",
+            "glass"
+          ],
+          "default": "ceramic_sage",
+          "description": "Glazed ceramic (cream / sage / charcoal), raw terracotta, or clear glass (3 mm wall)",
+          "unit": "unitless"
+        },
+        "contents": {
+          "type": "string",
+          "enum": [
+            "none",
+            "eucalyptus",
+            "branches"
+          ],
+          "default": "branches",
+          "description": "Stems in the vase",
+          "unit": "unitless"
+        },
+        "stems": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 9,
+          "unit": "unitless",
+          "description": "Number of stems or branches"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed for stems / leaves (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "vase",
+      "form": "bud",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 7,
+          "minimum": 5,
+          "maximum": 11,
+          "description": "Body diameter",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 11,
+          "minimum": 7,
+          "maximum": 18,
+          "description": "Vessel height",
+          "unit": "cm"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "ceramic",
+            "ceramic_sage",
+            "ceramic_charcoal",
+            "terracotta",
+            "glass"
+          ],
+          "default": "glass",
+          "description": "Glazed ceramic (cream / sage / charcoal), raw terracotta, or clear glass (3 mm wall)",
+          "unit": "unitless"
+        },
+        "contents": {
+          "type": "string",
+          "enum": [
+            "none",
+            "flower"
+          ],
+          "default": "flower",
+          "description": "A single flower stem",
+          "unit": "unitless"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed for stems / leaves (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "vase",
+      "form": "cylinder",
+      "params": {
+        "diameter": {
+          "type": "number",
+          "default": 13,
+          "minimum": 8,
+          "maximum": 22,
+          "description": "Base diameter",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 26,
+          "minimum": 14,
+          "maximum": 45,
+          "description": "Vessel height",
+          "unit": "cm"
+        },
+        "flare": {
+          "type": "number",
+          "default": 4,
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Mouth flare: top radius +% over the base",
+          "unit": "unitless"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "ceramic",
+            "ceramic_sage",
+            "ceramic_charcoal",
+            "terracotta",
+            "glass"
+          ],
+          "default": "ceramic",
+          "description": "Glazed ceramic (cream / sage / charcoal), raw terracotta, or clear glass (3 mm wall)",
+          "unit": "unitless"
+        },
+        "contents": {
+          "type": "string",
+          "enum": [
+            "none",
+            "eucalyptus",
+            "branches"
+          ],
+          "default": "eucalyptus",
+          "description": "Stems in the vase",
+          "unit": "unitless"
+        },
+        "stems": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 9,
+          "unit": "unitless",
+          "description": "Number of stems or branches"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 0,
+          "maximum": 9999,
+          "unit": "unitless",
+          "description": "Variation seed for stems / leaves (deterministic)"
+        }
+      },
+      "mount": "surface"
+    },
+    {
+      "family": "wardrobe",
+      "form": "sliding",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 180,
+          "minimum": 140,
+          "maximum": 240,
+          "description": "Overall width (two by-passing doors)",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 60,
+          "minimum": 52,
+          "maximum": 66,
+          "description": "Carcass depth (55-60 cm fits coat hangers)",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 210,
+          "minimum": 180,
+          "maximum": 240,
+          "description": "Overall height; keep >= 5 cm below the ceiling",
+          "unit": "cm"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "default": "oak",
+          "description": "Carcass and door finish (lacquered pieces get an oak plinth)",
+          "unit": "unitless"
+        },
+        "base_height": {
+          "type": "number",
+          "default": 8,
+          "minimum": 4,
+          "maximum": 18,
+          "description": "Plinth / leg height",
+          "unit": "cm"
+        },
+        "door_style": {
+          "type": "string",
+          "enum": [
+            "framed",
+            "flat"
+          ],
+          "default": "framed",
+          "description": "Applied stile-and-rail frame or flat slab doors",
+          "unit": "unitless"
+        },
+        "handle": {
+          "type": "string",
+          "enum": [
+            "bar_dark",
+            "bar_brass"
+          ],
+          "default": "bar_dark",
+          "description": "Vertical bar pull",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    },
+    {
+      "family": "wardrobe",
+      "form": "two_door",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 100,
+          "minimum": 80,
+          "maximum": 130,
+          "description": "Overall width (two doors)",
+          "unit": "cm"
+        },
+        "depth": {
+          "type": "number",
+          "default": 60,
+          "minimum": 52,
+          "maximum": 66,
+          "description": "Carcass depth (55-60 cm fits coat hangers)",
+          "unit": "cm"
+        },
+        "height": {
+          "type": "number",
+          "default": 210,
+          "minimum": 180,
+          "maximum": 240,
+          "description": "Overall height; keep >= 5 cm below the ceiling",
+          "unit": "cm"
+        },
+        "finish": {
+          "type": "string",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "default": "lacquer_cream",
+          "description": "Carcass and door finish (lacquered pieces get oak plinth / legs)",
+          "unit": "unitless"
+        },
+        "base_height": {
+          "type": "number",
+          "default": 8,
+          "minimum": 4,
+          "maximum": 18,
+          "description": "Plinth / leg height",
+          "unit": "cm"
+        },
+        "front_style": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "reeded"
+          ],
+          "default": "flat",
+          "description": "Door style: flat slab or vertical reeds",
+          "unit": "unitless"
+        },
+        "handle": {
+          "type": "string",
+          "enum": [
+            "bar_brass",
+            "bar_dark",
+            "knob_brass",
+            "edge_pull"
+          ],
+          "default": "bar_brass",
+          "description": "Pull hardware",
+          "unit": "unitless"
+        },
+        "base": {
+          "type": "string",
+          "enum": [
+            "plinth",
+            "legs"
+          ],
+          "default": "plinth",
+          "description": "Recessed plinth or turned legs",
+          "unit": "unitless"
+        },
+        "lower": {
+          "type": "string",
+          "enum": [
+            "none",
+            "drawer"
+          ],
+          "default": "none",
+          "description": "Full-height doors, or doors over one wide bottom drawer",
+          "unit": "unitless"
+        }
+      },
+      "mount": "floor"
+    }
+  ]
+}
