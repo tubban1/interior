@@ -49,7 +49,10 @@ class SubmissionContractTests(unittest.TestCase):
             props = t.parameters.get("properties", {})
             self.assertFalse(any("secret" in name.lower() or "password" in name.lower()
                                  for name in props), t.name)
-            self.assertNotIn("operations", props, t.name)
+            if t.name == "refine_design":
+                self.assertIn("operations", props)
+            else:
+                self.assertNotIn("operations", props, t.name)
             self.assertNotIn("creator_secret", t.fn_metadata.output_schema.get("properties", {}))
 
     def test_no_identity_or_scope_cannot_read_private_design(self):

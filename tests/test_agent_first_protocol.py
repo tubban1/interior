@@ -22,7 +22,7 @@ import main
 from test_agent_first_routes import MemoryStore
 import engine
 
-HEADERS={"Accept":"application/json,text/event-stream","Mcp-Protocol-Version":"2025-11-25"}
+HEADERS={"Accept":"application/json,text/event-stream","Mcp-Protocol-Version":"2025-11-25", "Authorization":"Bearer test-only-oauth"}
 
 class MCPWireTests(unittest.TestCase):
     @classmethod

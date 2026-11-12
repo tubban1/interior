@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "status": "candidate_not_submitted",
+  "schema_version": 2,
+  "status": "unified_optional_auth_candidate_not_submitted",
   "tools": [
     {
       "annotations": {
@@ -198,6 +198,19 @@
             "title": "Allow Empty Room",
             "type": "boolean"
           },
+          "brief": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brief"
+          },
           "ceiling_height_cm": {
             "anyOf": [
               {
@@ -364,6 +377,31 @@
             "default": null,
             "title": "Assumptions"
           },
+          "brief": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brief"
+          },
+          "completion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Completion"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -492,6 +530,18 @@
             "default": null,
             "title": "Revision"
           },
+          "saved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Saved"
+          },
           "status": {
             "anyOf": [
               {
@@ -515,6 +565,21 @@
             ],
             "default": null,
             "title": "Summary"
+          },
+          "unmet_requirements": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unmet Requirements"
           },
           "viewer_url": {
             "anyOf": [
@@ -606,6 +671,31 @@
             "default": null,
             "title": "Assumptions"
           },
+          "brief": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brief"
+          },
+          "completion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Completion"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -734,6 +824,18 @@
             "default": null,
             "title": "Revision"
           },
+          "saved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Saved"
+          },
           "status": {
             "anyOf": [
               {
@@ -757,6 +859,21 @@
             ],
             "default": null,
             "title": "Summary"
+          },
+          "unmet_requirements": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unmet Requirements"
           },
           "viewer_url": {
             "anyOf": [
@@ -822,6 +939,22 @@
             ],
             "default": null,
             "title": "Item Id"
+          },
+          "operations": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Operations"
           }
         },
         "required": [
@@ -877,6 +1010,31 @@
             ],
             "default": null,
             "title": "Assumptions"
+          },
+          "brief": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brief"
+          },
+          "completion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Completion"
           },
           "design_id": {
             "anyOf": [
@@ -1006,6 +1164,18 @@
             "default": null,
             "title": "Revision"
           },
+          "saved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Saved"
+          },
           "status": {
             "anyOf": [
               {
@@ -1029,6 +1199,21 @@
             ],
             "default": null,
             "title": "Summary"
+          },
+          "unmet_requirements": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unmet Requirements"
           },
           "viewer_url": {
             "anyOf": [
@@ -1138,6 +1323,31 @@
             "default": null,
             "title": "Assumptions"
           },
+          "brief": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brief"
+          },
+          "completion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Completion"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -1266,6 +1476,18 @@
             "default": null,
             "title": "Revision"
           },
+          "saved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Saved"
+          },
           "status": {
             "anyOf": [
               {
@@ -1289,6 +1511,21 @@
             ],
             "default": null,
             "title": "Summary"
+          },
+          "unmet_requirements": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unmet Requirements"
           },
           "viewer_url": {
             "anyOf": [
@@ -1385,6 +1622,31 @@
             "default": null,
             "title": "Assumptions"
           },
+          "brief": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brief"
+          },
+          "completion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Completion"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -1513,6 +1775,18 @@
             "default": null,
             "title": "Revision"
           },
+          "saved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Saved"
+          },
           "status": {
             "anyOf": [
               {
@@ -1536,6 +1810,21 @@
             ],
             "default": null,
             "title": "Summary"
+          },
+          "unmet_requirements": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unmet Requirements"
           },
           "viewer_url": {
             "anyOf": [
@@ -1627,6 +1916,31 @@
             "default": null,
             "title": "Assumptions"
           },
+          "brief": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brief"
+          },
+          "completion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Completion"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -1755,6 +2069,18 @@
             "default": null,
             "title": "Revision"
           },
+          "saved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Saved"
+          },
           "status": {
             "anyOf": [
               {
@@ -1778,6 +2104,21 @@
             ],
             "default": null,
             "title": "Summary"
+          },
+          "unmet_requirements": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unmet Requirements"
           },
           "viewer_url": {
             "anyOf": [
@@ -1926,6 +2267,31 @@
             "default": null,
             "title": "Assumptions"
           },
+          "brief": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brief"
+          },
+          "completion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Completion"
+          },
           "design_id": {
             "anyOf": [
               {
@@ -2004,6 +2370,18 @@
             "default": null,
             "title": "Room"
           },
+          "saved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Saved"
+          },
           "status": {
             "anyOf": [
               {
@@ -2015,6 +2393,21 @@
             ],
             "default": null,
             "title": "Status"
+          },
+          "unmet_requirements": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unmet Requirements"
           },
           "viewer_url": {
             "anyOf": [

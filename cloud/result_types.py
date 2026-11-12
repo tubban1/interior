@@ -27,6 +27,10 @@ class CapabilityResult(TypedDict, total=False):
 class DesignResult(TypedDict, total=False):
     ok: bool | None
     status: str | None
+    completion: str | None
+    saved: bool | None
+    brief: dict[str, Any] | None
+    unmet_requirements: list[str] | None
     design_id: str | None
     revision: int | None
     viewer_url: str | None
@@ -46,6 +50,10 @@ class DesignResult(TypedDict, total=False):
 class SceneResult(TypedDict, total=False):
     ok: bool | None
     status: str | None
+    completion: str | None
+    saved: bool | None
+    brief: dict[str, Any] | None
+    unmet_requirements: list[str] | None
     design_id: str | None
     revision: int | None
     viewer_url: str | None

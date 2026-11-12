@@ -8,7 +8,7 @@ The native card source lives in `ui/` inside the Python bundle, not CDN `public/
 
 ## Product contract
 
-User-facing UX is intentionally minimal: the user speaks to an existing Agent and opens a temporary, read-only result viewer. No built-in AI chat/editor or GLB export API. External Agent integrations use one versioned Streamable HTTP MCP endpoint `/mcp`, exposing exactly nine purpose-specific tools: capabilities, create, read design/scene, refine, add, remove, undo, delete. The precise metadata and input/output JSON schemas are versioned in docs/contracts/openai_mcp_v1_candidate.json. Full contract in `../docs/AGENT_FIRST_PRODUCT.md`.
+User-facing UX is intentionally minimal: the user speaks to an existing Agent and opens a temporary, read-only result viewer. No built-in AI chat/editor or GLB export API. External Agent integrations use one versioned Streamable HTTP MCP endpoint `/mcp`, exposing exactly nine purpose-specific tools: capabilities, create, read design/scene, refine, add, remove, undo, delete. The precise metadata and input/output JSON schemas are versioned in docs/contracts/openai_mcp_v2_candidate.json. Full contract in `../docs/AGENT_FIRST_PRODUCT.md`.
 
 This preview accepts a structured measured room and uses a private conservative room-purpose selector (dining, living, bedroom) for approved available furniture; advanced Agents can also supply explicit approved items. Empty scenes require `allow_empty_room=true` explicitly, so a furnished-room request cannot silently produce an empty room. The server validates schemas and relational positions; unknown dimensions return `needs_input`. It does **not yet** interpret free-form descriptions autonomously, ingest photos, rank a full catalog, or create new Blender geometry during a web request. The current baked manifest has 90 unpublished models and **zero approved published entries**; successful empty-room tests are not furnishing tests.
 
@@ -41,7 +41,7 @@ Environment variables:
 
 A user can say “Design a Scandinavian 5×4 m living room” without writing internal Blender or spatial JSON. The server parses **explicit units only**, generates the measured rectangular footprint, labels unknown ceiling/doors/windows as provisional, applies a limited room-surface palette and privately selects a starter set from **QA-approved/published** model tiers. Natural additions such as “add a floor lamp near the sofa” trigger private catalog selection and bounded collision checks. “Make the sofa smaller” chooses the nearest approved tier, reporting linked furniture adjustments.
 
-Authenticated users can call `get_design` without `design_id` to discover recent designs. Designs last 30 days and Viewer links expire independently after 15 minutes. Optional `idempotency_key` prevents duplicated room creation after a network timeout. No additional public MCP tools, no old API adapters. Exact evidence and limitations: `../docs/USER_JOURNEY_E2E_20261111.md`.
+Authenticated users can call `get_design` without `design_id` to discover recent designs. Designs last 30 days and Viewer links expire independently after 15 minutes. Optional `idempotency_key` prevents duplicated room creation after a network timeout. No additional public MCP tools, no old /anonymous/mcp API adapter. Exact evidence and limitations: `../docs/USER_JOURNEY_E2E_20261111.md`.
 
 **There are currently zero real QA-approved/published GLBs in the cloud manifest.** Local full-lifecycle tests use simulated approved assets and token subjects; they do NOT prove the public product is ready.
 
@@ -55,3 +55,7 @@ Authenticated users can call `get_design` without `design_id` to discover recent
 6. Only after Preview, privacy, storage, Viewer and actual clients pass can `interior.world2.co` be reassigned. Keep current Cloudflare Tunnel active for rollback until formally retired.
 
 **Do not change other `world2.co` or Bloomroom resources.**
+
+## Current work
+
+See docs/AGENT_FLOW_AND_MCP_V2.md and docs/ASSET_RELEASE_PIPELINE_V1.md for the current unified-auth flow, exact QA gates, and asset publishing pipeline. Historic 2026-11-11 preview deployment notes above are not live acceptance results.

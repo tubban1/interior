@@ -124,7 +124,8 @@ class NaturalLanguageJourney(unittest.TestCase):
 
     def test_never_fabricates_measurements_or_unpublished_assets(self):
         no_size=self.go(main.create_design("给我设计一间客厅"))
-        self.assertEqual(no_size["status"],"needs_input")
+        self.assertEqual(no_size["status"],"concept")
+        self.assertFalse(no_size["saved"])
         self.assertEqual(no_size["reason"],"space_measurements_required")
 
         fake=self.go(main.create_design("设计客厅",room_width_cm=620))

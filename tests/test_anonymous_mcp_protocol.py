@@ -74,6 +74,8 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
 
         cls.server=anonymous_mcp.create_server(
             main.BASE_URL, main.mcp.settings.transport_security)
+        import tool_auth
+        tool_auth.annotate_tool_list(cls.server, tool_auth.ANONYMOUS_OR_OAUTH)
 
         @asynccontextmanager
         async def lifespan(_app):
@@ -81,7 +83,7 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
                 yield
 
         isolated=FastAPI(lifespan=lifespan)
-        isolated.mount("/anonymous",cls.server.streamable_http_app())
+        isolated.mount("/",cls.server.streamable_http_app())
         cls.client=TestClient(isolated,base_url="http://localhost:8000")
         cls.client.__enter__()
 
@@ -106,7 +108,7 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             self.addCleanup(p.stop)
 
     def invoke(self,name,params):
-        resp=self.client.post("/anonymous/mcp",headers=HEADERS,json={
+        resp=self.client.post("/mcp",headers=HEADERS,json={
             "jsonrpc":"2.0","id":3,"method":"tools/call",
             "params":{"name":name,"arguments":params}})
         self.assertEqual(resp.status_code,200,resp.text)
@@ -117,27 +119,30 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
     def test_anonymous_tools_list_with_no_bearer_token(self):
         # Isolated test host explicitly mounts the no-auth server. Production
         # app only mounts it when an operator enables the feature flag.
-        self.assertEqual(
-            "/anonymous" in [route.path for route in main.app.routes],
-            main.ANONYMOUS_MCP_ENABLED)
-        response=self.client.post("/anonymous/mcp",headers=HEADERS,json={
+        self.assertNotIn("/anonymous", [route.path for route in main.app.routes])
+        self.assertIn("/", [route.path for route in main.app.routes])
+        response=self.client.post("/mcp",headers=HEADERS,json={
             "jsonrpc":"2.0","id":1,"method":"initialize",
             "params":{"protocolVersion":"2025-11-25","capabilities":{},
                       "clientInfo":{"name":"anonymous-test","version":"1"}}})
         self.assertEqual(response.status_code,200,response.text)
-        r=self.client.post("/anonymous/mcp",headers=HEADERS,json={
+        r=self.client.post("/mcp",headers=HEADERS,json={
             "jsonrpc":"2.0","id":2,"method":"tools/list","params":{}})
         self.assertEqual(r.status_code,200,r.text)
         self.assertEqual(len(r.json()["result"]["tools"]),9)
+        for tool in r.json()["result"]["tools"]:
+            expected=[{"type":"noauth"},{"type":"oauth2","scopes":["openid"]}]
+            self.assertEqual(tool["securitySchemes"],expected)
+            self.assertEqual(tool["_meta"]["securitySchemes"],expected)
         self.assertEqual(
             self.invoke("get_capabilities",{})["mcp_endpoint"],
-            "/anonymous/mcp")
-        resources=self.client.post("/anonymous/mcp",headers=HEADERS,json={
+            "/mcp")
+        resources=self.client.post("/mcp",headers=HEADERS,json={
             "jsonrpc":"2.0","id":5,"method":"resources/list","params":{}})
         self.assertEqual(resources.status_code,200,resources.text)
         uris=[r["uri"] for r in resources.json()["result"]["resources"]]
         self.assertIn("ui://interior/scene-card-v1.html",uris)
-        content=self.client.post("/anonymous/mcp",headers=HEADERS,json={
+        content=self.client.post("/mcp",headers=HEADERS,json={
             "jsonrpc":"2.0","id":6,"method":"resources/read",
             "params":{"uri":"ui://interior/scene-card-v1.html"}})
         self.assertEqual(content.status_code,200,content.text)
