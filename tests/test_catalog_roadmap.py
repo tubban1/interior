@@ -57,6 +57,9 @@ class CategoryRoadmapTest(unittest.TestCase):
         self.assertIn("do not autoshrink",self.taxonomy["global_dimension_contract"]["render_scale"])
 
     def test_one_claim_per_night_and_evidence_guard(self):
+        # CI checkouts do not contain ignored output/. Make the test fixture
+        # independently reproducible on Windows and Linux runners.
+        (ROOT/"output").mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT/"output") as directory:
             db=pathlib.Path(directory)/"queue.sqlite3"
             with closing(road.connect(db)) as conn:
