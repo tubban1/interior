@@ -1,5 +1,8 @@
 # Interior 模型生产主线：逐环节执行与交接手册 v1
 
+**S0`S2 ```````** [S0_S2_ACCEPTANCE_V1.md](S0_S2_ACCEPTANCE_V1.md)`[`` 24`44 ``](S0_CATEGORY_HIERARCHY.md)`S0 ````` `audit_s0_s2.py` ```S1 ```` Blender Registry`S2 `````` Windows `task_queue_s2.py` ` SQLite`````````````````````````````
+
+
 **全流程图入口：** [PRODUCTION_PIPELINE_DIAGRAM_V1.md](PRODUCTION_PIPELINE_DIAGRAM_V1.md)；图上标注了 S0–S10 的负责人、输入、输出、交接与已接通状态。
 
 日期：2026-11-12。地位：**已实现 S0/S1/S2 的只读计划快照、S4/S5 的真实证据整合、S6/S7 的文件任务交接、S8 的发布门禁初检；没有把后续尚未实现的 Agent 唤醒和云端发布宣称完成。**
@@ -11,9 +14,9 @@
 
 | 环节 | 负责人 | 输入：来源路径与读取方式 | 具体执行 | 输出：精确路径/内容 | 谁怎么接 + 通过门禁 | 实际状态 |
 |---|---|---|---|---|---|---|
-| **S0 规划来源** | ChatGPT 规划器 | `catalog/home_object_inventory.v1.json`、`home_categories.v1.json`、`home_parameter_ontology.v1.json`、`home_parameter_profiles.v1.json`、`parametric_extensions.v1.json`、`model_roadmap.v1.json`、`docs/WHOLE_HOME_PARAMETER_CONTRACT_V1.md`、`schema/parametric_template.v1.json` | 读源文件、记录逐文件 SHA256 和 Git commit，不复制出新的第二份权威词典 | `output/production/<batch>/00_source_snapshot.json`：源路径、hash、版本、存在性 | **S1** 读此快照；缺文件禁止继续，源变了要新批次；复杂语义一致性仍需加强 | 文件校验/快照已实装 |
-| **S1 规划/缺口** | ChatGPT | S0 快照 + `catalog/model_roadmap.v1.json` + `interior_engine/catalog/items/*.py` | 解析 37 个路线图项，静态 AST 检测 `register(family,form)`，标记已有源码、缺失 Form、受依赖阻断；不把尺寸/颜色变体当新模型 | `output/production/<batch>/01_gap_report.json`：每个 IR 编号的 family/form/状态/优先级/源码路径 | **S2** 从 gap report 读取待开发项；源码中的静态声明**不是** Blender 运行时成功证明；跨未合并 worktree 还须去重 | 已实装静态差距扫描 |
-| **S2 拆单/派工** | ChatGPT / 统一调度器 | S1 gap report；`tools/night_factory/jobs.v1.json`（已注册 Form 的参数变体）以及缺陷队列 | 按 new_form/parameter_variation/repair 分流，禁止重复 task ID；目前产出只读草案，没有中央租约 | `output/production/<batch>/02_dispatch_snapshot.json`：任务、owner、next_actor、run_id | **S3** 领真正缺的 Form；**S4** 领已实现 Form；**S7** 领缺陷。Mac/Windows 的旧 SQLite 依然只是本地队列 | 草案适配已实装；中央调度与自动 Agent 领取仍未实现 |
+| **S0 规划来源** | ChatGPT 规划器 | `catalog/home_object_inventory.v1.json`、`home_categories.v1.json`、`home_parameter_ontology.v1.json`、`home_parameter_profiles.v1.json`、`parametric_extensions.v1.json`、`model_roadmap.v1.json`、`docs/WHOLE_HOME_PARAMETER_CONTRACT_V1.md`、`schema/parametric_template.v1.json` | 读源文件、记录逐文件 SHA256 和 Git commit，不复制出新的第二份权威词典 | `output/production/<batch>/00_s0_verified.json`：源路径、hash、版本、存在性 | **S1** 读此快照；缺文件禁止继续，源变了要新批次；复杂语义一致性仍需加强 | 文件校验/快照已实装 |
+| **S1 规划/缺口** | ChatGPT | S0 快照 + `catalog/model_roadmap.v1.json` + `interior_engine/catalog/items/*.py` | 解析 37 个路线图项，静态 AST 检测 `register(family,form)`，标记已有源码、缺失 Form、受依赖阻断；不把尺寸/颜色变体当新模型 | `output/production/<batch>/01_s1_runtime_gap.json`：每个 IR 编号的 family/form/状态/优先级/源码路径 | **S2** 从 gap report 读取待开发项；源码中的静态声明**不是** Blender 运行时成功证明；跨未合并 worktree 还须去重 | 已实装静态差距扫描 |
+| **S2 拆单/派工** | ChatGPT / 统一调度器 | S1 gap report；`tools/night_factory/jobs.v1.json`（已注册 Form 的参数变体）以及缺陷队列 | 按 new_form/parameter_variation/repair 分流，禁止重复 task ID；目前产出只读草案，没有中央租约 | `output/production/<batch>/02_s2_task_plan.json`：任务、owner、next_actor、run_id | **S3** 领真正缺的 Form；**S4** 领已实现 Form；**S7** 领缺陷。Mac/Windows 的旧 SQLite 依然只是本地队列 | 草案适配已实装；中央调度与自动 Agent 领取仍未实现 |
 | **S3 ChatGPT 新模型源码** | **ChatGPT** | S2 的 IR 编号、参数系统、`schema/parametric_template.v1.json`、视觉标准、已注册源码 | 在独立 worktree/branch 改 `interior_engine/catalog/items/<family>.py`，提交 PR；不接触 Claude/Night Worker 正在运行的代码 | 新 Git commit / PR、声明式参数、新的 family/form 生成器与测试；例如 IR-020 `bench/dining_straight` 在 `win/chatgpt-ir020-dining-bench`，提交 `8101feb` | **S4** 从**该 commit** 的独立 Windows worktree 运行 Blender。PR 未合并时不视为正式 main 生成能力 | ChatGPT 新建模型已实测 |
 | **S4 Blender 批量生产** | Windows Blender 5.2.3 / Component Factory / Night Worker | S2 的 family/form/params；S3 的源码版本；`tools/component_factory/workflow.py` | `workflow.py build --run <run_id> --family <family> --form <form> --params <JSON>`，单进程 `-b -t 1` 和共享锁。失败/超时先核对进程和日志，不能重复生成 | **该执行工作树** `output/component_factory/runs/<run_id>/{request.json,build.json,build.log,items/*/item.glb,item.json,preview.png,import_check.json,inspection.json}` | **S5** 只读已完成的目录。跨 Mac/Windows 须有安全 QA 资产复制/远端 SHA 检查，不能直接引用对方本地盘 | 工厂已存在并实测 |
 | **S5 技术 QA** | 独立 QA + Component Factory | S4 原始 GLB、build/import/inspection/`qa/reimport_report.json`、`qa/reimport_cycles.png` | 原工厂运行 `verify`/`qa-render`；本适配器 `ingest` 重新读取**真实文件并计算 GLB SHA**、比对 inspection/import/QA hash、材质、UV、bbox 和异常拓扑 | `output/production/<batch>/03_build_technical.json`：每件任务的原始 run、修复后 run、逐 gate、SHA、证据位置、机器技术状态 | PASS → **S6**；FAIL → **S7**。没有完整 QA PNG/重导入证据不能显示 PASS。法线计数异常标为复核，不默认判缺陷 | 已实装并对 Claude 37 件 + ChatGPT IR-020 实测 |
@@ -31,7 +34,7 @@
 
 1. 从原始规划读任务和去重：
 
-    & C:\Python314\python.exe -B tools\production\handoff.py plan --batch 20261112-roadmap-probe
+    & C:\Python314\python.exe -B tools\production\audit_s0_s2.py --batch 20261112-roadmap-probe
 
 2. 读取 ChatGPT 新做的 `IR-020` 真实产物：
 
@@ -45,9 +48,9 @@
 
 `output/production/<batch_id>/`：
 
-- `00_source_snapshot.json` — S0 源码/规划文件 SHA 和版本。
-- `01_gap_report.json` — S1 对每个计划 Form 的静态缺口分析（由 `plan` 命令生成）。
-- `02_dispatch_snapshot.json` — S2 任务草案或已完成生产任务索引。字段 `type` 表明是否只是草案。
+- `00_s0_verified.json` — S0 源码/规划文件 SHA 和版本。
+- `01_s1_runtime_gap.json` — S1 对每个计划 Form 的静态缺口分析（由 `plan` 命令生成）。
+- `02_s2_task_plan.json` — S2 任务草案或已完成生产任务索引。字段 `type` 表明是否只是草案。
 - `03_build_technical.json` — S4/S5 每个候选的详细输入、技术 gate、实际 SHA、原/修复 run。
 - `04_visual_browser_queue.json` — S6 未审批独立视觉/Studio 任务；**文件存在不代表已分派给 QA 服务**。
 - `05_optimization_handoff.json` — S7 Claude 缺陷队列，`handoff_status=queued_local_not_sent_to_agent` 表示仅生成文件。

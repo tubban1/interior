@@ -111,12 +111,9 @@ class HandoffContractTest(unittest.TestCase):
         self.assertEqual(issues[0]["status"], "resolved_and_reverified")
         self.assertEqual(result["S8_eligible"], 0)
 
-    def test_plan_does_not_claim_work(self):
-        result = h.plan("test_roadmap_batch", self.outputs)
-        self.assertGreaterEqual(result["job_count"], 1)
-        tasks = h.read(self.outputs / "02_dispatch_snapshot.json")
-        self.assertEqual(tasks["type"], "read_only_unclaimed_task_draft")
-        self.assertTrue(all(x["task_id"] for x in tasks["tasks"]))
+    def test_old_duplicate_plan_entrypoint_is_removed(self):
+        # S0-S2 only use audit_s0_s2 + task_queue_s2; handoff owns S4-S8.
+        self.assertFalse(hasattr(h,"plan"))
 
     def test_positive_flags_without_actual_review_images_stays_blocked(self):
         run, glb_sha = self.make_run("cgpt-bench-v1")

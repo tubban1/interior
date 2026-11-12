@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Interior production handoff adapter v1 (read-only inputs; writes isolated output snapshots).
 
-S0-S2: plan; S4-S7 and S8/S9 readiness: ingest. Does not call Blender,
+S4-S7 and S8/S9 readiness: ingest. S0-S2 is owned by audit_s0_s2.py and task_queue_s2.py. Does not call Blender,
 invoke an AI provider, stage assets, publish, modify active workers, or approve reviews.
 One invocation is an immutable *observation*, not a real-time distributed queue.
 """
 from __future__ import annotations
 
 import argparse
-import ast
 from collections import Counter
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -84,75 +83,6 @@ def source_snapshot():
             "files": src,
             "valid": all(v["exists"] for v in src.values()),
             "owner": "ChatGPT/planner", "next": "S1_gap_analysis"}
-
-
-def declared_register_calls():
-    """Static source declarations, NOT proof of runtime registration or Blender pass."""
-    found = {}
-    path = ROOT / "interior_engine" / "catalog" / "items"
-    for file in sorted(path.glob("*.py")):
-        try:
-            code = ast.parse(file.read_text(encoding="utf-8"))
-        except (SyntaxError, UnicodeError):
-            continue
-        for node in ast.walk(code):
-            if not isinstance(node, ast.Call):
-                continue
-            fn = node.func
-            if not (isinstance(fn, ast.Name) and fn.id == "register"):
-                continue
-            if len(node.args) < 2:
-                continue
-            a, b = node.args[:2]
-            if isinstance(a, ast.Constant) and isinstance(a.value, str) and isinstance(b, ast.Constant) and isinstance(b.value, str):
-                found[(a.value, b.value)] = str(file.relative_to(ROOT)).replace("\\", "/")
-    return found
-
-
-def plan(batch, output=None):
-    dest = batch_path(batch, output)
-    snapshot = source_snapshot()
-    save(dest / "00_source_snapshot.json", snapshot)
-    if not snapshot["valid"]:
-        raise ValueError("source check failed; see 00_source_snapshot.json")
-    roadmap = read(ROOT / ROADMAP)
-    if roadmap.get("schema_version") != 1 or not isinstance(roadmap.get("jobs"), list):
-        raise ValueError("Unsupported roadmap")
-    registered = declared_register_calls()
-    rows = []
-    seen = set()
-    for job in roadmap["jobs"]:
-        key = (job["family"], job["form"])
-        if job["id"] in seen:
-            raise ValueError(f"Duplicate roadmap ID {job['id']}")
-        seen.add(job["id"])
-        present = key in registered
-        status = "declared_in_source_needs_runtime_verification" if present else (
-                 "blocked_on_dependency" if job["status"] != "ready_for_agent_authoring"
-                 else "needs_new_form_authoring")
-        rows.append({
-            "task_id": job["id"], "kind": job["job_type"], "family": key[0],
-            "form": key[1], "priority": job["priority"], "original_status": job["status"],
-            "status": status, "registered_source_hint": registered.get(key),
-            "source_plan": ROADMAP, "source_commit": snapshot["source_commit"],
-            "params": job.get("params"), "host": job.get("host"),
-            "required_qa": job.get("qa_required", []),
-            "owner": "ChatGPT/code_author" if status == "needs_new_form_authoring" else "planner_or_reviewer",
-            "next": "S3_authoring" if status == "needs_new_form_authoring" else "S2_dependency_or_runtime_check",
-        })
-    summary = dict(Counter(r["status"] for r in rows))
-    save(dest / "01_gap_report.json", {"schema_version": 1, "batch_id": batch,
-                                      "generated_at": stamp(),
-                                      "method": "AST_static_register_calls_not_runtime_proof",
-                                      "counts": summary, "items": rows})
-    save(dest / "02_dispatch_snapshot.json", {"schema_version": 1, "batch_id": batch,
-        "generated_at": stamp(), "type": "read_only_unclaimed_task_draft",
-        "instructions": "Do not start Blender or claim an Agent from this snapshot.",
-        "source_commit": snapshot["source_commit"], "tasks": rows})
-    save(dest / "batch_status.json", {"batch_id": batch, "stage": "S0-S2",
-        "status": "draft_requires_assignment", "count": len(rows), "summary": summary,
-        "downstream": "S3 authoring; only after source/registry/dedup checks"})
-    return {"batch_id": batch, "job_count": len(rows), "counts": summary, "dir": str(dest)}
 
 
 def safe_run_path(runs_dir, run_id):
@@ -398,9 +328,6 @@ def ingest(batch, runs_dir, host, jobs_file=None, prefix=None, repair_prefix=Non
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
-    pp = sub.add_parser("plan")
-    pp.add_argument("--batch", required=True)
-    pp.add_argument("--output")
     ii = sub.add_parser("ingest")
     ii.add_argument("--batch", required=True)
     ii.add_argument("--runs-dir", type=Path, required=True)
@@ -413,7 +340,7 @@ def main(argv=None):
     ii.add_argument("--output")
     args = p.parse_args(argv)
     try:
-        result = plan(args.batch, args.output) if args.command == "plan" else ingest(
+        result = ingest(
             args.batch, args.runs_dir, args.host, args.jobs, args.prefix,
             args.repair_prefix, args.run, args.task_id, args.output)
         print(json.dumps({"ok": True, **result}, ensure_ascii=False))

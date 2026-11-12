@@ -1,14 +1,17 @@
 # Interior 模型生产总流程图与交接入口 v1
 
+**S0`S2 ```````** [S0_S2_ACCEPTANCE_V1.md](S0_S2_ACCEPTANCE_V1.md)`[`` 24`44 ``](S0_CATEGORY_HIERARCHY.md)`S0 ````` `audit_s0_s2.py` ```S1 ```` Blender Registry`S2 `````` Windows `task_queue_s2.py` ` SQLite`````````````````````````````
+
+
 > 最后核对：2026-11-12。**本文件是唯一的流程图入口**；完整职责/文件读写见 [执行手册](PRODUCTION_HANDOFF_RUNBOOK_V1.md)，设计背景/版本与治理见 [主线规范](MODEL_PRODUCTION_MAINLINE_V1.md)。不要把图中标记「待接通」的步骤当作已经自动运行。
 
 ## 1. 一张图：谁输入 → 谁做 → 产物在哪里 → 谁接
 
 ```mermaid
 flowchart TD
-  S0["S0 规划源验证 / ChatGPT<br/>输入: catalog/*.v1.json + 参数合同<br/>输出: 00_source_snapshot.json<br/>已实现: 快照"]
-  S1["S1 缺口规划 / ChatGPT<br/>读取: S0 + model_roadmap + 源码注册<br/>输出: 01_gap_report.json<br/>已实现: 静态缺口"]
-  S2["S2 拆单与领取 / 调度器<br/>读取: 01 + Night Factory jobs + QA issue<br/>输出: 02_dispatch_snapshot.json<br/>现状: 任务草案; 自动领取待接通"]
+  S0["S0 规划源验证 / ChatGPT<br/>输入: catalog/*.v1.json + 参数合同<br/>输出: 00_s0_verified.json<br/>已实现: 快照"]
+  S1["S1 缺口规划 / ChatGPT<br/>读取: S0 + model_roadmap + 源码注册<br/>输出: 01_s1_runtime_gap.json<br/>已实现: 静态缺口"]
+  S2["S2 拆单与领取 / 调度器<br/>读取: 01 + Night Factory jobs + QA issue<br/>输出: 02_s2_task_plan.json<br/>现状: 任务草案; 自动领取待接通"]
   D{"任务类型"}
   S3["S3 新 family/form / ChatGPT<br/>读取: task + schema + visual_standard<br/>输出: Git branch/commit + 源码 + PR<br/>已实测: IR-020"]
   S4["S4 批量构建 / Windows Blender Worker<br/>读取: source_commit + family/form/params<br/>输出: run_id/{build.json,item.glb,preview.png}<br/>已运行"]
@@ -52,9 +55,9 @@ flowchart TD
 
 | 文件 | 谁写/从哪里获取 | 谁接收、做什么 |
 |---|---|---|
-| `00_source_snapshot.json` | `handoff.py plan` 读 Git 规划并计算 SHA | S1 规划器确认源版本 |
-| `01_gap_report.json` | `plan` 对比 roadmap 和实际源码注册声明 | S2 判定哪些是缺失 Form、哪些已在源码里 |
-| `02_dispatch_snapshot.json` | `plan/ingest` 输出待开发或已生产任务身份 | S3 ChatGPT、S4 Blender 或 S7 Claude；**当前不是自动接单** |
+| `00_s0_verified.json` | `audit_s0_s2.py` 读 Git 规划并计算 SHA | S1 规划器确认源版本 |
+| `01_s1_runtime_gap.json` | `plan` 对比 roadmap 和实际源码注册声明 | S2 判定哪些是缺失 Form、哪些已在源码里 |
+| `02_s2_task_plan.json` | `plan/ingest` 输出待开发或已生产任务身份 | S3 ChatGPT、S4 Blender 或 S7 Claude；**当前不是自动接单** |
 | `03_build_technical.json` | `handoff.py ingest` 只读 GLB 原件和技术 QA | S6 读取 PASS；S7 读取 FAIL，必须核对 GLB SHA |
 | `04_visual_browser_queue.json` | `ingest` 自动整理 S5 PASS 候选 | **下一道环节 S6**：独立 QA/Browser 读取并逐件验收 |
 | `05_optimization_handoff.json` | `ingest` 归档失败和待调查项 | **S7 Claude** 经实际任务授权才领取；文件生成 ≠ Claude 已启动 |
@@ -63,7 +66,7 @@ flowchart TD
 
 ## 3. 执行机制：哪个程序真的在干什么
 
-- **规划/交接代码（已实测）**：`tools/production/handoff.py plan|ingest`。它只扫描 Git、磁盘及真实 GLB SHA，不启动 Blender/Claude，也不 Stage/发布。
+- **规划/交接代码（已实测）**：`tools/production/audit_s0_s2.py / task_queue_s2.py (S0?S2); handoff.py ingest (S4?S8)`。它只扫描 Git、磁盘及真实 GLB SHA，不启动 Blender/Claude，也不 Stage/发布。
 - **新模型设计（已实测）**：ChatGPT 在独立 worktree 按 `IR-xxx` 提交参数化几何源码；IR-020 示例已单独建分支，但正式 main 是否合并必须另查。
 - **夜间生产（已有 OS 计划）**：Windows Task Scheduler `InteriorNightFactory-Windows` → `tools/night_factory/worker.py tick` → `workflow.py build`。Mac LaunchAgent 同源 jobs 分片；它是**参数变体生产**，不是 Claude AI 代码创作。
 - **技术 QA（已实测）**：`workflow.py verify` / `qa-render` 加上独立只读 `handoff.py ingest`。旧 Codex 38 件是 `qa_worker.py` + `qa_blender.py`，由本地 Python+Blender 执行。
