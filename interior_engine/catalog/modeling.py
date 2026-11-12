@@ -51,8 +51,15 @@ def soft(parent,part,size,center,material,round_cm=3.5):
     return o
 
 def line(parent,part,points,radius_mm,material):
+    # 2026-11-12 task23 P2 (QA: ottoman piping / basket courses / pot rims had 20-600 open
+    # boundary edges): a loop whose last point repeats the first is a real closed ring, so it is
+    # emitted as a cyclic spline (welded, no seam ends); every other tube gets filled end caps.
+    points=list(points)
+    closed=len(points)>3 and max(abs(a-b) for a,b in zip(points[0],points[-1]))<1e-6
+    if closed:points=points[:-1]
     cv=bpy.data.curves.new(part,"CURVE");cv.dimensions="3D";cv.bevel_depth=radius_mm/1000;cv.bevel_resolution=3
-    spline=cv.splines.new("POLY");spline.points.add(len(points)-1)
+    cv.use_fill_caps=not closed
+    spline=cv.splines.new("POLY");spline.points.add(len(points)-1);spline.use_cyclic_u=closed
     for item,p in zip(spline.points,points):item.co=tuple(v/100 for v in p)+(1,)
     ob=bpy.data.objects.new(part,cv);bpy.context.collection.objects.link(ob)
     attach(ob,parent,part);cv.materials.append(create(material))

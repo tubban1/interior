@@ -18,27 +18,39 @@ def round_basket(p):
     # Physical open top. Bottom is a thin closed disk, not a solid cylinder.
     cylinder(r,"bottom_disk",radius-1.3,1.7,(0,0,.85),rim,vertices=64,bevel_mm=1.2)
     cylinder(r,"lower_reinforcement",radius-.8,2.2,(0,0,2.0),rim,vertices=64,bevel_mm=1.1)
+    # Bent uprights move out slightly from a narrower base to the opening.
+    profile=((2.0,radius-1.8),(height*.45,radius-1.2),(height-1.2,radius-.8))
+    def rib_radius(z):
+        for (z0,r0),(z1,r1) in zip(profile,profile[1:]):
+            if z<=z1:return r0+(r1-r0)*max(0.0,(z-z0)/(z1-z0))
+        return profile[-1][1]
+    RIB_MM,STRAND_MM=5.8,4.5
     for j in range(n):
         theta=2*math.pi*j/n
         c,s=math.cos(theta),math.sin(theta)
-        # Bent uprights move out slightly from a narrower base to the opening.
-        points=[((radius-1.8)*c,(radius-1.8)*s,2.0),
-                ((radius-1.2)*c,(radius-1.2)*s,height*.45),
-                ((radius-.8)*c,(radius-.8)*s,height-1.2)]
-        line(r,"woven_upright_%02d"%j,points,5.8,material)
+        points=[(rr*c,rr*s,z) for z,rr in profile]
+        line(r,"woven_upright_%02d"%j,points,RIB_MM,material)
     count=max(3,int((height-5)/spacing))
+    # 2026-11-12 task23 P2 (QA: sin(n*theta) is zero at every upright, so each course ran straight
+    # through the ribs): over-under weave. At upright j a course passes outside (+1) or inside (-1)
+    # by rib radius + strand radius (+0.2 mm clearance), sign (-1)^(j+k) so neighbouring courses
+    # alternate; between uprights it eases with a half-cosine. Odd rib counts get one "skip" where
+    # two adjacent uprights see the same side (as in ring-woven baskets); it rotates per course.
+    amp=(RIB_MM+STRAND_MM)/10+.02
+    seg=12
     for k in range(count):
         z=3.5+k*spacing
-        t=(z-2)/max(1,height-2)
-        rad=(radius-1.8)+(1.0*t)
+        rad=rib_radius(z)
         points=[]
-        # Interleaved sine-wave radial weave is real geometry, not a texture.
-        for i in range(145):
-            theta=2*math.pi*i/144
-            alternating=.27*math.sin(n*theta + (k%2)*math.pi)
-            rho=rad+alternating
+        for i in range(n*seg+1):
+            j,u=divmod(i,seg);u/=seg
+            s0=-1 if (j+k)%n%2 else 1
+            s1=-1 if (j+1+k)%n%2 else 1
+            e=(1-math.cos(math.pi*u))/2
+            rho=rad+amp*(s0*(1-e)+s1*e)
+            theta=2*math.pi*i/(n*seg)
             points.append((rho*math.cos(theta),rho*math.sin(theta),z))
-        line(r,"weave_course_%02d"%k,points,4.5,material)
+        line(r,"weave_course_%02d"%k,points,STRAND_MM,material)
     # Two concentric mouth cords make the upper rim legible.
     for k,z in enumerate((height-1.6,height-.8)):
         pts=[((radius-.65)*math.cos(2*math.pi*i/96),

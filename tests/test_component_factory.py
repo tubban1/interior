@@ -59,7 +59,8 @@ class FactoryTests(unittest.TestCase):
             "status": "built", "source_commit": "c" * 40,
             "request": {"family": "table", "form": "round", "params": {}},
         })
-        factory.save_json(folder / "import_check.json", {"ok": True, "sha256": factory.sha(glb)})
+        factory.save_json(folder / "import_check.json", {"ok": True, "sha256": factory.sha(glb),
+                                                         "material_fidelity": {"ok": True, "errors": []}})
         return folder, glb
 
     def review(self, folder, glb):
@@ -93,6 +94,16 @@ class FactoryTests(unittest.TestCase):
         glb.write_bytes(fake_glb() + b"0" * 4)
         with self.assertRaises(factory.FactoryError):
             factory.inspect_run("test-run-01")
+
+    def test_reimport_without_material_fidelity_is_rejected(self):
+        # task23 P0: a GLB that only parses (no colour/UV evidence after Blender re-import) fails.
+        folder, glb = self.candidate()
+        for check in ({"ok": True, "sha256": factory.sha(glb)},
+                      {"ok": True, "sha256": factory.sha(glb),
+                       "material_fidelity": {"ok": False, "errors": ["Interior/oak: no UV map"]}}):
+            factory.save_json(folder / "import_check.json", check)
+            with self.assertRaises(factory.FactoryError):
+                factory.inspect_run("test-run-01")
 
     def test_missing_studio_evidence_refuses_stage(self):
         folder, glb = self.candidate()

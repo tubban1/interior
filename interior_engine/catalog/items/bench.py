@@ -32,9 +32,14 @@ def entry(p):
     # functional structure, not a simple scale variant of a stool.
     rack_z=15
     rack_y=d/2-8
+    # 2026-11-12 task23 P2 (QA: shoe_slat_01/02 floated ~4.8 cm from any part): two side
+    # stretchers run front-to-back between each pair of legs (tenoned into the legs) and every
+    # slat rests on them with 1.3 cm end bearing.
+    for s,side in ((-1,"left"),(1,"right")):
+        cube(r,"shoe_rack_stretcher_"+side,(2.6,2*ly,3.0),(s*lx,0,rack_z-.9-1.5),wood,bevel_mm=1.0)
     for j in range(4):
         y=-rack_y+(2*rack_y*j/3)
-        cube(r,"shoe_slat_%02d"%j,(w-13,3.2,1.8),(0,y,rack_z),wood,bevel_mm=1.3)
+        cube(r,"shoe_slat_%02d"%j,(2*lx,3.2,1.8),(0,y,rack_z),wood,bevel_mm=1.3)
     # Keep fixed-thickness structural rails underneath the wide top.
     for s,side in ((-1,"left"),(1,"right")):
         cube(r,"front_rail_"+side,(w/2-4,2.6,6),(s*(w/4-1),-ly,under-3),wood,bevel_mm=1.3)

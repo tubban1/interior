@@ -18,13 +18,17 @@ def narrow(p):
             cube(r,"leg_"+side+"_"+edge,(3.5,3.5,h-3.2),(sign*x,dy,(h-3.2)/2),frame,bevel_mm=1.4)
         cube(r,"side_crossbar_"+side,(3.5,d-6,3),(sign*x,0,23),frame,bevel_mm=1.2)
     # An independent narrow shelf gives the console real storage geometry.
-    cube(r,"lower_display_shelf",(w-7,d-6,2.3),(0,0,23),frame,bevel_mm=1.4)
+    # 2026-11-12 task23 P2 (QA: shelf and side crossbars shared front/back faces at the same
+    # height -> black coplanar patches in Cycles): the shelf is housed 0.8 cm into each crossbar
+    # and set back 1 cm from its faces; top/bottom stay 0.35 cm inside the crossbar.
+    shelf_l=2*x-3.5+1.6
+    cube(r,"lower_display_shelf",(shelf_l,d-8,2.3),(0,0,23),frame,bevel_mm=1.4)
     cube(r,"rear_stiffener",(w-7,2.3,7),(0,y,h-9),frame,bevel_mm=1.1)
     if w>=125:
         cube(r,"central_under_top_stiffener",(3, d-7,4),(0,0,h-6),frame,bevel_mm=1)
     set_dynamic(r,support_surfaces=[
         {"name":"display_top","kind":"shelf","surface_height_cm":h,"size_cm":[w,d],"center_cm":[0,0,h],"max_load_kg":15},
-        {"name":"lower_shelf","kind":"shelf","surface_height_cm":24.15,"size_cm":[w-7,d-6],"center_cm":[0,0,24.15],"max_load_kg":10}
+        {"name":"lower_shelf","kind":"shelf","surface_height_cm":24.15,"size_cm":[round(shelf_l,2),d-8],"center_cm":[0,0,24.15],"max_load_kg":10}
     ],component_rules={"fixed_parts":["leg_left_front","leg_left_back","leg_right_front","leg_right_back"],
         "stretch_zone":["top_display","lower_display_shelf","rear_stiffener"],
         "reposition_supports":["leg_left_front","leg_left_back","leg_right_front","leg_right_back"],

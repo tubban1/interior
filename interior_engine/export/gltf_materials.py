@@ -67,6 +67,8 @@ def tile_size_m(mat: bpy.types.Material) -> float:
         return 0.40
     if name == "jute_rug":
         return 0.32
+    if name == "marble_white":
+        return 0.60   # vein spacing needs a large tile; seamless crossfade hides the wrap
     scale = None
     if mat.use_nodes:
         for n in mat.node_tree.nodes:

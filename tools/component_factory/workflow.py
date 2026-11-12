@@ -193,6 +193,10 @@ def inspect_run(run_id: str, *, require_import: bool = True) -> dict:
         check = read_json(folder / "import_check.json")
         require(check.get("ok") is True and check.get("sha256") == geometry["sha256"],
                 "Blender GLB re-import evidence is missing/stale/failed")
+        # task23 P0: re-import must prove material fidelity, not only that the file parses.
+        fidelity = check.get("material_fidelity")
+        require(isinstance(fidelity, dict) and fidelity.get("ok") is True,
+                "Blender re-import material/UV fidelity evidence missing or failed")
     output = {
         "ok": True, "run_id": run_id, "source_commit": built.get("source_commit"),
         "family": record["family"], "form": record["form"],
@@ -256,7 +260,8 @@ def build(args: argparse.Namespace) -> dict:
         save_json(folder / "build.json", state)
         _folder, glb, _metadata = locate(args.run)
         run_blender(blender, ROOT / "tools" / "component_factory" / "reimport_item.py",
-                    ["--glb", str(glb), "--result", str(folder / "import_check.json")],
+                    ["--glb", str(glb), "--result", str(folder / "import_check.json"),
+                     "--expect", str(_metadata)],
                     folder / "build.log", args.timeout_seconds)
         result = inspect_run(args.run)
         return {"ok": True, "status": "candidate_verified", **result}

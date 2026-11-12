@@ -16,7 +16,10 @@ def floor(p):
     # Flat contact base and separate weighted collar. Mast radius is fixed, not scaled.
     cylinder(r,"ground_contact_base",base_d/2,3.8,(0,0,1.9),shaft,vertices=64,bevel_mm=3)
     cylinder(r,"base_stepped_collar",base_d*.27,5.0,(0,0,6.3),shaft,vertices=48,bevel_mm=3)
-    cylinder(r,"central_mast",2.8,h-10,(0,0,(h+10)/2),shaft,vertices=32,bevel_mm=2)
+    # 2026-11-12 task23 P2 (QA: mast bottom z=10 floated 1.2 cm above the collar top z=8.8):
+    # the mast is socketed 1 cm into the collar and ends inside the finial.
+    collar_top=6.3+2.5;mast_z0=collar_top-1.0;mast_z1=h-1.0
+    cylinder(r,"central_mast",2.8,mast_z1-mast_z0,(0,0,(mast_z0+mast_z1)/2),shaft,vertices=32,bevel_mm=2)
     cylinder(r,"top_finial",4.2,4.0,(0,0,h-2),hooks,vertices=32,bevel_mm=3)
     # Actual radial hooks, staggered on two tiers, each ending in a turned-up tip.
     # Fixed 2.0cm metal tubing; geometry and placement regenerate for hook_count.
