@@ -1,0 +1,48 @@
+"""Narrow entry console: elevated display top, lower open shelf and wall-side stabilizer.
+This is a console table with two vertical side frames, not a scaled bench."""
+from interior_engine.catalog.modeling import root,cube
+from interior_engine.catalog.registry import number,choice
+from interior_engine.catalog.items._casework import set_dynamic
+
+WOOD=("oak","walnut","dark_wood")
+TOP=("oak","walnut","stone_light","marble_white")
+def narrow(p):
+    r=root("console_table_narrow")
+    w=float(p["width"]);d=float(p["depth"]);h=float(p["height"])
+    frame=p["frame"]; top=p["top_material"]
+    # Physical panel thickness remains fixed; span and leg spacing change.
+    cube(r,"top_display",(w,d,3.2),(0,0,h-1.6),top,bevel_mm=2)
+    x=w/2-3.5;y=d/2-3.2
+    for side,sign in (("left",-1),("right",1)):
+        for edge,dy in (("front",-y),("back",y)):
+            cube(r,"leg_"+side+"_"+edge,(3.5,3.5,h-3.2),(sign*x,dy,(h-3.2)/2),frame,bevel_mm=1.4)
+        cube(r,"side_crossbar_"+side,(3.5,d-6,3),(sign*x,0,23),frame,bevel_mm=1.2)
+    # An independent narrow shelf gives the console real storage geometry.
+    cube(r,"lower_display_shelf",(w-7,d-6,2.3),(0,0,23),frame,bevel_mm=1.4)
+    cube(r,"rear_stiffener",(w-7,2.3,7),(0,y,h-9),frame,bevel_mm=1.1)
+    if w>=125:
+        cube(r,"central_under_top_stiffener",(3, d-7,4),(0,0,h-6),frame,bevel_mm=1)
+    set_dynamic(r,support_surfaces=[
+        {"name":"display_top","kind":"shelf","surface_height_cm":h,"size_cm":[w,d],"center_cm":[0,0,h],"max_load_kg":15},
+        {"name":"lower_shelf","kind":"shelf","surface_height_cm":24.15,"size_cm":[w-7,d-6],"center_cm":[0,0,24.15],"max_load_kg":10}
+    ],component_rules={"fixed_parts":["leg_left_front","leg_left_back","leg_right_front","leg_right_back"],
+        "stretch_zone":["top_display","lower_display_shelf","rear_stiffener"],
+        "reposition_supports":["leg_left_front","leg_left_back","leg_right_front","leg_right_back"],
+        "conditional_extra_support_threshold_cm":125,
+        "material_slots":{"top":"stone_or_wood","frame":"wood","lower_shelf":"wood"}})
+    return r
+
+def install(register):
+    p={"width":number("width",100,70,145,"Console length"),
+       "depth":number("depth",32,25,42,"Narrow hallway console depth"),
+       "height":number("height",79,72,89,"Top display surface height"),
+       "frame":choice("walnut",WOOD,"Wooden frame and shelf"),
+       "top_material":choice("oak",TOP,"Display top finish")}
+    md={"bbox_cm":{"min":[-50,-16,0],"max":[50,16,79],"size":[100,32,79]},
+        "mount":"floor","role":"storage","clearance_cm":{"front":65,"side":15,"behind":5},
+        "support_surfaces":[{"name":"display_top","kind":"shelf","surface_height_cm":79,"size_cm":[100,32],"center_cm":[0,0,79],"max_load_kg":15}],
+        "description":"Narrow entry console with a real lower shelf, rear stiffener and fixed-thickness frame. Not intended as a seat."}
+    register("console_table","narrow",narrow,p,md,[
+        {"relation":"against_wall","description":"Back +Y near wall; anchor for anti-tip protection subject to review.","room_functions":["entry","hallway","living"]},
+        {"relation":"floor","description":"Free-standing floor legs; keep front walking space clear."}],
+        catalog_label_params=["width","depth","top_material"])
