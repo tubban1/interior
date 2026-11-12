@@ -62,6 +62,74 @@ def entry(p):
     })
     return r
 
+def dining_straight(p):
+    """Dining bench: free table legroom, no shoe rack, with a real apron/frame.
+
+    Unlike bench/entry, the seating structure is open underneath; its supports
+    are arranged to avoid obstructing knees and feet. All parameters are cm.
+    """
+    o = root("bench_dining_straight")
+    w = float(p["width"])
+    d = float(p["depth"])
+    h = float(p["height"])
+    frame = p["frame"]
+    seat = p["seat_material"]
+    cushioned = seat not in WOODS
+    wood_t = 3.6
+    cushion_t = 3.8 if cushioned else 0.0
+    seat_h = h - cushion_t
+    lx = w / 2 - 6.0
+    ly = d / 2 - 6.0
+    leg_h = seat_h - wood_t
+
+    # Fixed-section seat retains true world dimensions; no uniform scaling of
+    # legs, rails or textile textures as length changes.
+    cube(o, "seat_wood", (w, d, wood_t),
+         (0, 0, seat_h - wood_t / 2), frame if cushioned else seat,
+         bevel_mm=5)
+    if cushioned:
+        soft(o, "seat_cushion", (w - 2.0, d - 2.0, cushion_t),
+             (0, 0, h - cushion_t / 2), seat, round_cm=1.0)
+
+    # A perimeter apron is joined to all legs; height and thickness do not
+    # scale with bench width. No crossbar obstructs feet below the seat.
+    rail_z = leg_h - 4.5
+    for side, y in (("front", -ly), ("rear", ly)):
+        cube(o, "apron_" + side, (2 * lx + 3.0, 3.5, 8.0),
+             (0, y, rail_z), frame, bevel_mm=1.8)
+    for side, x in (("left", -lx), ("right", lx)):
+        cube(o, "apron_" + side, (3.5, 2 * ly + 3.0, 8.0),
+             (x, 0, rail_z), frame, bevel_mm=1.8)
+
+    for i, x in enumerate((-lx, lx)):
+        for j, y in enumerate((-ly, ly)):
+            tapered_leg(o, f"leg_{i}_{j}", 5.4, 3.6, leg_h,
+                        (x, y, leg_h / 2), frame, vertices=12)
+
+    # Very long dining benches receive an extra middle pair, not an
+    # unsupported infinitely long seat or a single decorative floating post.
+    if w >= 170:
+        for j, y in enumerate((-ly, ly)):
+            tapered_leg(o, f"center_leg_{j}", 5.0, 3.5, leg_h,
+                        (0, y, leg_h / 2), frame, vertices=12)
+        cube(o, "center_underseat_brace", (5.0, 2 * ly + 3, 5),
+             (0, 0, leg_h - 3), frame, bevel_mm=1.0)
+
+    set_dynamic(o,
+        support_surfaces=[{"name": "seat", "kind": "seat",
+                           "surface_height_cm": h,
+                           "size_cm": [w - 5, d - 4],
+                           "center_cm": [0, 0, h],
+                           "max_load_kg": 180}],
+        component_rules={
+            "fixed_parts": ["leg_0_0", "leg_0_1", "leg_1_0", "leg_1_1"],
+            "stretch_zone": ["seat_wood", "seat_cushion", "apron_front", "apron_rear"],
+            "reposition_supports": ["leg_0_0", "leg_0_1", "leg_1_0", "leg_1_1"],
+            "conditional_extra_support_threshold_cm": 170,
+            "material_slots": {"frame": "wood", "seat": "wood_or_fabric"}})
+    return o
+
+
 def install(register):
     p={"width":number("width",112,90,160,"Overall entry bench length"),
        "depth":number("depth",40,33,49,"Seat and rack depth"),
@@ -78,3 +146,41 @@ def install(register):
           "room_functions":["hallway","entry","multi_use"]},
          {"relation":"floor","description":"Independent floor supports with access to lower shoe storage."}],
          catalog_label_params=["width","height","seat_material"])
+
+    dining_params = {
+        "width": number("width", 140, 110, 200,
+                        "Dining bench full length, without legs stretching"),
+        "depth": number("depth", 43, 38, 49,
+                        "Dining seat depth"),
+        "height": number("height", 46, 42, 49,
+                         "Seat height from floor"),
+        "frame": choice("walnut", WOODS,
+                        "Leg and structural frame wood"),
+        "seat_material": choice("oak", TOP_MATS,
+                                "Wooden or upholstered top finish"),
+    }
+    dining_md = {
+        "bbox_cm": {
+            "min": [-70, -21.5, 0], "max": [70, 21.5, 46],
+            "size": [140, 43, 46]
+        },
+        "mount": "floor", "role": "seating",
+        "clearance_cm": {"front": 65, "side": 18, "behind": 8},
+        "support_surfaces": [{
+            "name": "seat", "kind": "seat", "surface_height_cm": 46,
+            "size_cm": [135, 39], "center_cm": [0, 0, 46],
+            "max_load_kg": 180
+        }],
+        "description": (
+            "Open-legroom straight dining bench with joined wood aprons, "
+            "optionally upholstered seat, and middle supports at long spans."
+        )
+    }
+    register("bench", "dining_straight", dining_straight,
+             dining_params, dining_md,
+             [{"relation": "near",
+               "description": "Align the seat edge with dining table; maintain knee clearance.",
+               "room_functions": ["dining", "living", "multi_use"]},
+              {"relation": "floor",
+               "description": "Independent floor-standing seat with no shoe shelf."}],
+             catalog_label_params=["width", "height", "seat_material"])
