@@ -1,11 +1,12 @@
-﻿"""No-login Interior MCP, mounted separately from the existing OAuth MCP.
+﻿"""Interior no-auth MCP with design-scoped capabilities.
 
 No account IDs or client-supplied owners. Read/write/delete require a private
 random design key, verified against a digest inside the database transaction.
-Canonical /mcp endpoint; OAuth tokens are handled by a separate authenticated application.
+Interior website account sessions are never accepted through MCP.
 """
 from __future__ import annotations
 
+from typing import Any
 import asyncio
 import pathlib
 
@@ -27,7 +28,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         "json_response": True,
         "streamable_http_path": "/mcp",
         "instructions": (
-            "Interior Anonymous: design rooms without an account. Creating a design "
+            "Interior: design rooms without an account. Creating a design "
             "returns a private design_key exactly once. Treat it as a secret; "
             "provide design_id and design_key on later reads, edits and deletes. "
             "Do not share keys or paste them in URLs. Viewer links are read-only."
@@ -52,7 +53,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     @service.tool(name="get_capabilities", description="Public anonymous Interior room-design capabilities.",
                   annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
-    def get_capabilities() -> dict:
+    def get_capabilities() -> dict[str, Any]:
         try:
             response = dict(agent_service.capabilities())
             response["mcp_endpoint"] = "/mcp"
@@ -76,7 +77,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                             room_depth_cm: float | None = None,
                             room_function: str | None = None,
                             ceiling_height_cm: float | None = None,
-                            brief: dict | None = None) -> dict:
+                            brief: dict | None = None) -> dict[str, Any]:
         try:
             assumptions = []
             if space is None:
@@ -109,7 +110,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     @service.tool(name="get_design", description="Read one anonymous design using its private design_key. No global anonymous design listing.",
                   annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
-    async def get_design(design_id: str, design_key: str) -> dict:
+    async def get_design(design_id: str, design_key: str) -> dict[str, Any]:
         try:
             row = await run_blocking(store.get_for_anonymous, design_id, design_key)
             return agent_service.design_projection(row, viewer(design_id))
@@ -122,7 +123,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     async def refine_design(design_id: str, design_key: str, expected_revision: int,
                             instruction: str, item_id: str | None = None,
                             changes: dict | None = None,
-                            operations: list[dict] | None = None) -> dict:
+                            operations: list[dict] | None = None) -> dict[str, Any]:
         try:
             def transform(old):
                 if operations is not None:
@@ -152,7 +153,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                                               idempotentHint=False, openWorldHint=False))
     async def add_furniture(design_id: str, design_key: str, expected_revision: int,
                             item: dict | None = None,
-                            instruction: str = "Add selected furniture") -> dict:
+                            instruction: str = "Add selected furniture") -> dict[str, Any]:
         try:
             def transform(old):
                 chosen = item if item is not None else agent_service.select_added_furniture(old, instruction)
@@ -175,7 +176,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def remove_furniture(design_id: str, design_key: str,
-                               expected_revision: int, item_id: str) -> dict:
+                               expected_revision: int, item_id: str) -> dict[str, Any]:
         try:
             row = await run_blocking(
                 store.mutate_anonymous, design_id, design_key,
@@ -191,7 +192,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def undo_design(design_id: str, design_key: str,
-                          expected_revision: int) -> dict:
+                          expected_revision: int) -> dict[str, Any]:
         try:
             row = await run_blocking(store.mutate_anonymous,
                                      design_id, design_key, None, True,
@@ -203,7 +204,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     @service.tool(name="delete_design", description="Permanently delete one anonymous design with its private design_key.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
-    async def delete_design(design_id: str, design_key: str) -> dict:
+    async def delete_design(design_id: str, design_key: str) -> dict[str, Any]:
         try:
             await run_blocking(store.delete_anonymous, design_id, design_key)
             return {"ok": True, "deleted": True}
@@ -214,7 +215,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                   meta={"ui": {"resourceUri": SCENE_CARD_URI}},
                   annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
-    async def get_scene(design_id: str, design_key: str) -> dict:
+    async def get_scene(design_id: str, design_key: str) -> dict[str, Any]:
         try:
             row = await run_blocking(store.get_for_anonymous, design_id, design_key)
             return agent_service.scene_projection(row, viewer(design_id))

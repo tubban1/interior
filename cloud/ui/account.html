@@ -1,0 +1,21 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interior Account</title><link rel="stylesheet" href="/account/style.css"></head><body>
+<header><strong>INTERIOR</strong><a href="/">Back to Interior</a></header>
+<h1>Interior Account</h1>
+<p>Sign in here to manage saved room designs. The ChatGPT MCP connection stays independent and cannot access your account session.</p>
+<p id="message" role="status" aria-live="polite"></p>
+<section class="card" id="authPanel"><h2 id="formTitle">Sign in</h2>
+<form id="accountForm"><div id="signupName" hidden><label for="name">Display name</label><input id="name" autocomplete="name" maxlength="100"></div>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" maxlength="200" required>
+<div class="row auth-actions"><button id="submit" type="submit">Sign in</button><button id="toggle" class="secondary" type="button">Create account</button></div></form>
+<p><small>Interior uses a managed authentication service. Your password never enters MCP tools.</small></p></section>
+<section class="card" id="signedPanel" hidden><div class="row"><strong id="signedName"></strong><button id="logout" class="secondary">Sign out</button></div>
+<h2>My designs</h2><p id="listHint">Loading…</p><ul id="designs"></ul></section>
+<section class="card" id="claimPanel" hidden><h2>Save a draft to my account</h2>
+<p>Only claim a design you created. Its original anonymous key is revoked when ownership transfers.</p>
+<form id="claimForm"><label for="designId">Design ID</label><input id="designId" placeholder="imd_…" maxlength="36" required>
+<label for="designKey">Private design key</label><input id="designKey" type="password" autocomplete="off" placeholder="idk1_…" maxlength="48" required>
+<button type="submit">Save design to my account</button></form></section>
+<footer><p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/support">Support</a></p></footer>
+<script src="/account/app.js" defer></script></body></html>

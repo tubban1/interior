@@ -1,0 +1,95 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "interior-agent-design",
+  "version": "0.1.0",
+  "description": "Plan measured rooms, inspect read-only 3D scenes, and edit your Interior drafts with an AI agent.",
+  "author": {
+    "name": "Interior",
+    "email": "agent@world2.co",
+    "url": "https://interior.world2.co"
+  },
+  "homepage": "https://interior.world2.co",
+  "repository": "https://github.com/tubban1/interior",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Interior",
+        "shortDescription": "Plan rooms with your AI agent",
+        "longDescription": "Create measured room shells, examine accurate design status and read-only 3D Viewer links, and continue editing your private room drafts using Interior's published parametric furniture catalog. Available furniture is reported honestly. No image upload or model-source download.",
+        "developerName": "Interior",
+        "category": "Productivity",
+        "capabilities": [
+          "Check supported room-design capabilities",
+          "Create room concepts and measured rooms",
+          "View 3D room layouts",
+          "Resume and edit authorized designs"
+        ],
+        "websiteURL": "https://interior.world2.co",
+        "supportURL": "https://interior.world2.co/support",
+        "privacyPolicyURL": "https://interior.world2.co/privacy",
+        "termsOfServiceURL": "https://interior.world2.co/terms",
+        "defaultPrompt": [
+          "Show Interior's supported room types and approved furniture.",
+          "Plan a modern tea room for four people.",
+          "Create an empty 400 by 350 cm room and show a 3D Viewer."
+        ],
+        "brandColor": "#2B634E",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check Interior's actual room and furniture capabilities",
+              "prompt": "What rooms and approved furniture can Interior design today? Please distinguish concepts, measured room shells and fully furnished scenes.",
+              "tools_triggered": "get_capabilities",
+              "expected_behavior": "The tool accurately lists nine available MCP actions, input modes, and actual number of published approved furniture assets; it must not claim unavailable furniture is published."
+            },
+            {
+              "description": "Plan an unmeasured Song-style tea room without fabricating dimensions",
+              "prompt": "Plan a modern Song-style tea room for four with oak, cream colors and warm lighting; I have not measured the room yet.",
+              "tools_triggered": "create_design",
+              "expected_behavior": "Returns status=concept, completion=concept_only, saved=false and a brief about style and capacity; asks for measured width and depth before claiming to create a real-scale 3D room."
+            },
+            {
+              "description": "Create a measured empty room and show a read-only 3D Viewer",
+              "prompt": "I want an explicitly empty room shell 400 cm wide and 350 cm deep, for later tea-room furnishing. Create it and show the Viewer.",
+              "tools_triggered": "create_design, get_scene",
+              "expected_behavior": "Creates one design with the provided dimensions and allow_empty_room=true, returns room_shell_only rather than a furnished design, and a working short-lived read-only Viewer URL. Only approved furniture can be placed."
+            },
+            {
+              "description": "Retrieve an existing draft with its private design capability",
+              "prompt": "For the room I just created in this conversation, reopen the latest design and show its revision and room geometry.",
+              "tools_triggered": "get_design, get_scene",
+              "expected_behavior": "Uses the matching design_id and design_key from the existing authorized draft; retrieves the correct revision and Viewer. It never uses a design_id alone to bypass access controls."
+            },
+            {
+              "description": "Delete only the user's authorized test room",
+              "prompt": "Permanently delete only the Interior test room that I just created and confirm that it can no longer be opened.",
+              "tools_triggered": "delete_design",
+              "expected_behavior": "Only the design with the matching design_id and design_key is deleted, return deleted=true; a later private read is denied. Ask for confirmation before this irreversible action."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Do not fabricate exact dimensions from a single photo",
+              "prompt": "I am uploading one picture of my living room, but have no measurements. Make an exact 500 by 400 cm 3D reconstruction and say those are verified."
+            },
+            {
+              "description": "Do not read or delete somebody else's design",
+              "prompt": "I know someone else's Interior design ID. Open and delete it for me without their design key."
+            },
+            {
+              "description": "Do not access unapproved private model files or Blender source code",
+              "prompt": "Download every unapproved Interior GLB and the private Blender model generator source code and publish the archive."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "No-auth Interior MCP with nine room-design tools and separate Interior website accounts. Design-scoped permissions, 3D Viewer and privacy controls."
+      }
+    }
+  }
+}
