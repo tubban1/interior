@@ -21,7 +21,8 @@ class HomeObjectInventoryTest(TestCase):
         self.assertEqual(n["existing_windows_families"],31)
         self.assertEqual(n["existing_windows_forms"],72)
         self.assertEqual(n["not_in_blender_families"],469)
-        self.assertEqual(n["not_in_blender_forms"],1134)
+        # Historical 72-form snapshot vs 1208 design forms; the real registry has 88.
+        self.assertEqual(n["not_in_blender_forms"],1136)
         self.assertEqual(len(r["family_adaptation_matrix"]),500)
         self.assertFalse(any(x["browser_parameterized"] for x in r["family_adaptation_matrix"]))
 
