@@ -412,8 +412,12 @@ def prepare_item_for_gltf(root, px: int = 1024, samples: int = 4) -> dict:
     meshes = freeze_meshes(root)
     mats = []
     for ob in meshes:
-        for slot in ob.material_slots:
-            if slot.material and slot.material not in mats:
+        # task23: only slots referenced by at least one face. glTF export drops unused slots (e.g. the
+        # cake's drip-accent slot when drip is off), so baking/recording them made the re-import
+        # fidelity check expect a material the GLB can never contain.
+        used = {p.material_index for p in ob.data.polygons}
+        for i, slot in enumerate(ob.material_slots):
+            if i in used and slot.material and slot.material not in mats:
                 mats.append(slot.material)
     tiles = {m.name: tile_size_m(m) for m in mats}
     for ob in meshes:

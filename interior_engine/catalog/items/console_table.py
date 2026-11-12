@@ -6,6 +6,7 @@ from interior_engine.catalog.items._casework import set_dynamic
 
 WOOD=("oak","walnut","dark_wood")
 TOP=("oak","walnut","stone_light","marble_white")
+XBAR=2.5  # side crossbar width; leg is 3.5
 def narrow(p):
     r=root("console_table_narrow")
     w=float(p["width"]);d=float(p["depth"]);h=float(p["height"])
@@ -16,12 +17,15 @@ def narrow(p):
     for side,sign in (("left",-1),("right",1)):
         for edge,dy in (("front",-y),("back",y)):
             cube(r,"leg_"+side+"_"+edge,(3.5,3.5,h-3.2),(sign*x,dy,(h-3.2)/2),frame,bevel_mm=1.4)
-        cube(r,"side_crossbar_"+side,(3.5,d-6,3),(sign*x,0,23),frame,bevel_mm=1.2)
+        # task23 rebuild a-04 still showed the black patch: the 3.5 cm crossbar had exactly the leg's
+        # width at the leg's x, so where it enters the leg its inner/outer faces were coplanar with the
+        # leg faces. 2.5 cm leaves a 0.5 cm shoulder each side (housed tenon look, no shared plane).
+        cube(r,"side_crossbar_"+side,(XBAR,d-6,3),(sign*x,0,23),frame,bevel_mm=1.2)
     # An independent narrow shelf gives the console real storage geometry.
     # 2026-11-12 task23 P2 (QA: shelf and side crossbars shared front/back faces at the same
     # height -> black coplanar patches in Cycles): the shelf is housed 0.8 cm into each crossbar
     # and set back 1 cm from its faces; top/bottom stay 0.35 cm inside the crossbar.
-    shelf_l=2*x-3.5+1.6
+    shelf_l=2*(x-XBAR/2+.8)
     cube(r,"lower_display_shelf",(shelf_l,d-8,2.3),(0,0,23),frame,bevel_mm=1.4)
     cube(r,"rear_stiffener",(w-7,2.3,7),(0,y,h-9),frame,bevel_mm=1.1)
     if w>=125:

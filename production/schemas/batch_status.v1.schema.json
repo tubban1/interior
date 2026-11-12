@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interior Production Batch Status v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "batch_id",
+    "generated_at",
+    "jobs",
+    "counts",
+    "S5_machine_pass",
+    "S8_eligible",
+    "end_to_end",
+    "next_owner",
+    "next_input"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "jobs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "S5_machine_pass": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "S6_approved": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "S8_eligible": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "AI_optimization_dispatched": {
+      "type": "boolean"
+    },
+    "end_to_end": {
+      "type": "boolean"
+    },
+    "next_owner": {
+      "type": "string"
+    },
+    "next_input": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
