@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "title": "Interior Whole Home and Outdoor Family Parameter Profiles",
-  "status": "design_and_audit_only",
-  "notes": "500 families and 1206 candidate form archetypes inherit typed domain parameter semantics from 44 subcategories. Only 72 forms have specific Windows Blender numeric bounds. None proven browser dynamic geometry.",
-  "inheritance": "Environment -> Category -> Subcategory -> Family -> Form -> Component -> Material Slot -> Instance",
+  "status": "S0_taxonomy_and_form_identity_signed;runtime_implementation_is_separate",
+  "notes": "500 families and 1208 candidate form archetypes inherit typed domain parameter semantics from 44 subcategories. Only 72 forms have specific Windows Blender numeric bounds. None proven browser dynamic geometry.",
+  "inheritance": "typed global semantic dictionary -> category or optional subcategory -> family -> canonical form -> authored form-specific parameters -> instance",
   "counts": {
     "categories": 24,
     "groups": 44,
     "families": 500,
-    "forms": 1206,
+    "forms": 1208,
     "source_numeric_bounds_forms": 72,
     "runtime_parametric_verified": 0
   },
@@ -6254,6 +6254,11 @@
           "id": "ceiling_track",
           "existing": false,
           "source_ref": null
+        },
+        {
+          "id": "linear_pendant",
+          "existing": false,
+          "status": "candidate_requires_new_topology"
         }
       ],
       "material_slots": [
@@ -17691,6 +17696,11 @@
           "id": "sliding",
           "existing": false,
           "source_ref": null
+        },
+        {
+          "id": "open_slat",
+          "existing": false,
+          "status": "candidate_requires_new_topology"
         }
       ],
       "material_slots": [

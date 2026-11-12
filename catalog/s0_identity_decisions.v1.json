@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "policy": "Canonical Family/Form is a geometry topology or functional mechanism; size, color, finish, location and composition are parameters or scene relations. No runtime alias fallback.",
+  "effective_stage": "S0_identity_review_complete; S3_generator_migration_required_for_preexisting_source_ids",
+  "decisions": [
+    {
+      "task_id": "IR-020",
+      "canonical_ref": "bench/dining",
+      "decision": "reuse_existing_form",
+      "reason": "Dining straight bench is the dining form, with layout/dimensions as parameters"
+    },
+    {
+      "task_id": "IR-022",
+      "canonical_ref": "console_table/narrow",
+      "decision": "reuse_existing_form",
+      "reason": "Entry narrow console is console table narrow"
+    },
+    {
+      "task_id": "IR-023",
+      "canonical_ref": "shoe_cabinet/tilt",
+      "decision": "reuse_existing_form",
+      "reason": "Flip-front shoe storage is the existing tilt-door mechanism"
+    },
+    {
+      "task_id": "IR-026",
+      "canonical_ref": "sofa/modular",
+      "decision": "reuse_existing_form",
+      "reason": "Corner is a modular layout/scene placement parameter; structural modules already represented"
+    },
+    {
+      "task_id": "IR-027",
+      "canonical_ref": "tv/wall_mount",
+      "decision": "reuse_existing_form",
+      "reason": "Wall-mounted screen is canonical TV wall mount"
+    },
+    {
+      "task_id": "IR-028",
+      "canonical_ref": "picture_frame/rect",
+      "decision": "reuse_existing_form",
+      "reason": "Rectangular art frame is canonical picture frame"
+    },
+    {
+      "task_id": "IR-029",
+      "canonical_ref": "lamp/linear_pendant",
+      "decision": "new_topology",
+      "reason": "Linear pendant housing differs from dome/globe pendant and cannot be width-stretched without rebuilding supports"
+    },
+    {
+      "task_id": "IR-030",
+      "canonical_ref": "partition_screen/open_slat",
+      "decision": "new_topology",
+      "reason": "Architectural freestanding/fixed slat divider differs from folding decorative screen; inter-slat repetition is parametric"
+    },
+    {
+      "task_id": "IR-031",
+      "canonical_ref": "storage_cube/grid",
+      "decision": "reuse_existing_form",
+      "reason": "Modular cube count and dimensions belong to grid form parameters"
+    },
+    {
+      "task_id": "IR-032",
+      "canonical_ref": "kitchen_base/drawer",
+      "decision": "reject_size_only_suffix",
+      "reason": "60 cm is a width parameter"
+    },
+    {
+      "task_id": "IR-033",
+      "canonical_ref": "kitchen_base/door",
+      "decision": "reject_size_only_suffix",
+      "reason": "60 cm is a width parameter"
+    },
+    {
+      "task_id": "IR-034",
+      "canonical_ref": "kitchen_wall/single_door",
+      "decision": "reject_size_only_suffix",
+      "reason": "60 cm is a module width; single_door is existing topology"
+    },
+    {
+      "task_id": "IR-035",
+      "canonical_ref": "kitchen_tall/pantry",
+      "decision": "reject_size_only_suffix",
+      "reason": "60 cm is module width; pantry topology already enumerated"
+    },
+    {
+      "task_id": "IR-036",
+      "canonical_ref": "countertop/L_corner",
+      "decision": "reuse_existing_form",
+      "reason": "L corner countertop exists as canonical top shape"
+    },
+    {
+      "task_id": "IR-038",
+      "canonical_ref": "refrigerator/freestanding",
+      "decision": "reject_size_only_suffix",
+      "reason": "60 cm is refrigerator width parameter"
+    },
+    {
+      "task_id": "IR-039",
+      "canonical_ref": "oven/built_in",
+      "decision": "reject_size_only_suffix",
+      "reason": "60 cm is appliance width parameter"
+    },
+    {
+      "task_id": "IR-042",
+      "canonical_ref": "shower/walk_in",
+      "decision": "reject_size_only_suffix",
+      "reason": "90 cm is shower footprint parameter"
+    },
+    {
+      "task_id": "IR-043",
+      "canonical_ref": "bathtub/freestanding",
+      "decision": "reject_size_only_suffix",
+      "reason": "170 cm is bathtub length parameter"
+    },
+    {
+      "task_id": "IR-044",
+      "canonical_ref": "washing_machine/front_load",
+      "decision": "reject_size_only_suffix",
+      "reason": "60 cm is appliance width parameter"
+    },
+    {
+      "task_id": "IR-045",
+      "canonical_ref": "dryer/front_load",
+      "decision": "reject_size_only_suffix",
+      "reason": "60 cm is dryer width parameter"
+    },
+    {
+      "task_id": "IR-046",
+      "canonical_ref": "door/swing",
+      "decision": "reject_size_only_suffix",
+      "reason": "80 cm is door width; hinge side and swing angle are parameters"
+    },
+    {
+      "task_id": "IR-047",
+      "canonical_ref": "window/casement",
+      "decision": "reject_size_only_suffix",
+      "reason": "120 cm is window width, not topology"
+    },
+    {
+      "task_id": "IR-048",
+      "canonical_ref": "radiator/panel",
+      "decision": "reuse_existing_form",
+      "reason": "Wall panel mounting is installation parameter; panel is canonical topology"
+    },
+    {
+      "task_id": "IR-049",
+      "canonical_ref": "staircase/straight",
+      "decision": "compose_existing_items",
+      "reason": "Straight stair plus separate stair_rail item are a scene/system assembly"
+    },
+    {
+      "task_id": "IR-050",
+      "canonical_ref": "garden_chair/dining",
+      "decision": "scene_composition_only",
+      "reason": "Weatherproof pair is two item instances, not a new Family/Form"
+    },
+    {
+      "task_id": "IR-051",
+      "canonical_ref": "garden_planter/rect",
+      "decision": "reuse_existing_form",
+      "reason": "Balcony planter is garden planter rect with dimension/environment parameters"
+    },
+    {
+      "task_id": "IR-052",
+      "canonical_ref": "crib/slatted",
+      "decision": "reuse_existing_form",
+      "reason": "Baby cot slatted is crib slatted; do not confuse with folding travel cot"
+    },
+    {
+      "task_id": "IR-054",
+      "canonical_ref": "smoke_detector/ceiling",
+      "decision": "reuse_existing_form",
+      "reason": "Smoke alarm ceiling is existing smoke detector form; safety certification remains outside S0"
+    },
+    {
+      "task_id": "IR-055",
+      "canonical_ref": "air_conditioner/split_wall",
+      "decision": "reuse_existing_form",
+      "reason": "AC indoor wall split is canonical split-wall air conditioner"
+    }
+  ],
+  "ownership_decisions": [
+    {
+      "group": "home_fitness",
+      "primary_category": "workstations",
+      "decision": "retain_as_specialized_activity_station",
+      "rationale": "Current S0 Category is broad residential work/activity equipment, subcategory has isolated motion/load parameter domain; can be promoted in a future reviewed taxonomy version without changing item keys"
+    },
+    {
+      "group": "solar_power_outdoor",
+      "primary_category": "media_smart_home",
+      "decision": "retain_as_specialized_smart_home_energy",
+      "rationale": "S0 includes smart home infrastructure under this primary domain; outdoor PV/energy remains its own isolated specialty with separate electrical/installation constraints"
+    }
+  ],
+  "source_id_migration": [
+    {
+      "runtime_ref": "bench/dining_straight",
+      "canonical_ref": "bench/dining",
+      "status": "pending_S3_source_registry_rename",
+      "reason": "same object topology, no dual-ID backwards compatibility to be added"
+    }
+  ]
+}

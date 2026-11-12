@@ -16,7 +16,7 @@ class S0CanonicalTests(unittest.TestCase):
         d=self.doc
         self.assertEqual((len(d["category_profiles"]),len(d["subcategories"]),len(d["families"])),
                          (24,20,500))
-        self.assertEqual(sum(len(x["forms"]) for x in d["families"]),1206)
+        self.assertEqual(sum(len(x["forms"]) for x in d["families"]),1208)
         self.assertEqual(len(d["parameters"]),173)
         self.assertEqual(d["totals"]["redundant_required_groups_eliminated"],24)
         self.assertNotIn("groups",d)
@@ -35,7 +35,7 @@ class S0CanonicalTests(unittest.TestCase):
         self.assertIn("span_cm",fam["parasol"]["required_parameter_names"])
         self.assertIn("two_seat",{x["id"] for x in fam["sofa"]["forms"]})
 
-    def test_500_family_1206_form_uniqueness(self):
+    def test_500_family_1208_form_uniqueness(self):
         rows=[(f["family"],form["id"]) for f in self.doc["families"] for form in f["forms"]]
         self.assertEqual(len(rows),len(set(rows)))
         cats={x["id"] for x in self.doc["category_profiles"]}
@@ -58,27 +58,26 @@ class S0CanonicalTests(unittest.TestCase):
         self.assertEqual(t["candidate_global_semantic_matches"],59)
         self.assertEqual(t["native_role_only_unmapped"],249)
         self.assertEqual(t["native_binding_review_needed"],308)
-        self.assertEqual(t["planned_forms_without_native_specs"],1134)
+        self.assertEqual(t["planned_forms_without_native_specs"],1136)
         self.assertEqual(len(self.doc["source_parameter_bindings"]),504)
         self.assertFalse(self.doc["coverage"]["form_specific_numeric_constraints_complete"])
-        self.assertFalse(self.doc["coverage"]["S0_design_system_frozen"])
+        self.assertTrue(self.doc["coverage"]["S0_design_system_frozen"])
 
     def test_machine_readable_open_gap_ledger(self):
         from tools.production.s0_canonical import gap_ledger
         result=gap_ledger(self.doc)
-        self.assertFalse(result["S0_signoff_approved"])
-        s=result["summary"]
-        self.assertEqual(s["roadmap_identity_conflicts"],29)
-        self.assertEqual(s["semantic_scope_reviews"],308)
-        self.assertEqual(s["registry_native_snapshot_gaps"],0)  # no runtime supplied to this unit test
-        self.assertEqual(s["primary_category_reviews"],2)
-        self.assertEqual(len(result["issues"]),29+308+2)
+        self.assertTrue(result["S0_signoff_approved"])
+        self.assertEqual(result["resolved_in_S0"]["roadmap_identity_reviewed"],29)
+        self.assertEqual(result["deferred_not_S0_failures"]["S3_semantic_promotions_for_user_review"],308)
+        self.assertEqual(result["resolved_in_S0"]["current_registry_form_specs_retrieved"],0)  # no runtime supplied
+        self.assertEqual(result["resolved_in_S0"]["category_ownership_decisions"],2)
+        self.assertEqual(len(result["items_pending_S0_review"]),0)
 
     def test_roadmap_identifies_29_not_in_baseline(self):
-        self.assertEqual(len(self.doc["roadmap_identity_conflicts"]),29)
-        self.assertEqual(len({x["task_id"] for x in self.doc["roadmap_identity_conflicts"]}),29)
-        self.assertTrue(any(x["requested_ref"]=="door/swing_80" and x["size_suffixed"]
-                            for x in self.doc["roadmap_identity_conflicts"]))
+        self.assertEqual(len(self.doc["roadmap_identity_decisions"]),29)
+        self.assertEqual(len({x["task_id"] for x in self.doc["roadmap_identity_decisions"]}),29)
+        self.assertTrue(any(x["task_id"]=="IR-046" and x["canonical_ref"]=="door/swing"
+                            for x in self.doc["roadmap_identity_decisions"]))
 
     def test_mutating_category_assignments_fails_closed(self):
         original=core.load

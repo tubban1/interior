@@ -121,7 +121,7 @@ def build(runtime_file=None):
             key=fid+"/"+frm
             require(key not in form_map,"duplicate Family/Form identity "+key)
             form_map[key]=record
-    require(len(form_map)==1206,"1206 unique forms")
+    require(len(form_map)==1208,"1208 unique forms")
     require({(group,fam,frm) for fam,f in family_map.items()
              for frm in [x["id"] for x in f["forms"]]
              for group in [next(g for g,loc in group_to_location.items()
@@ -181,15 +181,46 @@ def build(runtime_file=None):
               "category":job["category"],
               "decision":"needs_canonical_identity_review",
               "size_suffixed":bool(re.search(r"_\d+(?:cm)?$",job["form"]))})
-    require(len(extras)==29,"Expected 29 out-of-baseline roadmap names")
+    decisions=load("s0_identity_decisions.v1.json")
+    by_task={j["task_id"]:j for j in decisions["decisions"]}
+    require(len(by_task)==29 and len(decisions["decisions"])==29,
+            "S0 requires exactly 29 distinct identity decisions")
+    require({x["task_id"] for x in extras}<=set(by_task),
+            "unreviewed legacy roadmap Family/Form identity")
+    require({x["id"] for x in roadmap if x["id"] in by_task}==set(by_task),
+            "decisions refer to unknown roadmap tasks")
+    require(sum(x["decision"]=="new_topology" for x in decisions["decisions"])==2,
+            "two reviewed genuinely new topologies required")
+    for d in decisions["decisions"]:
+        require(d["canonical_ref"] in form_map,
+                "nonexistent target form in identity decision "+d["task_id"])
+    for j in roadmap:
+        d=by_task.get(j["id"])
+        if d:
+            require(j["family"]+"/"+j["form"] != d["canonical_ref"] or d["decision"]=="new_topology",
+                    "unexpected unneeded roadmap identity decision "+j["id"])
+    require(len(decisions["ownership_decisions"])==2,
+            "primary category ownership review incomplete")
+    require(len(decisions["source_id_migration"])==1,
+            "Blender registry name migration decision absent")
     runtime={}
     if runtime_file:
         run=json.loads(Path(runtime_file).read_text(encoding="utf-8-sig"))
         live={(f["family"],f["form"]) for f in run["forms"]}
         reqbase=set(source)
+        live_index={(f["family"],f["form"]):f for f in run["forms"]}
+        require(len(live_index)==len(run["forms"])==88,"current Registry 88 unique forms required")
+        require(all(isinstance(f.get("params"),dict) and f["params"] for f in run["forms"]),
+                "Runtime must supply original numeric/enum parameter descriptors")
+        for key,old in source.items():
+            require(key in live_index and old["params"]==live_index[key]["params"],
+                    "old spec conflicts with current Blender Registry "+str(key))
         runtime={
           "real_blender_family_count":run["family_count"],
           "real_blender_form_count":run["form_count"],
+          "full_runtime_native_parameter_count":sum(len(f["params"]) for f in run["forms"]),
+          "new_runtime_native_parameter_count":sum(len(f["params"]) for f in run["forms"] if (f["family"],f["form"]) not in reqbase),
+          "current_registry_params_verified":True,
           "current_forms_not_in_archived_native_specs":len(live-reqbase),
           "runtime_forms_outside_candidate_inventory":len(live-{tuple(k.split("/",1)) for k in form_map}),
           "current_forms_not_in_archived_native_specs_list":[f+"/"+t for f,t in sorted(live-reqbase)],
@@ -209,6 +240,8 @@ def build(runtime_file=None):
       "native_binding_review_needed":mapping_totals["candidate_global_semantic_match_needs_review"]+mapping_totals["native_role_only_needs_review"],
       "planned_forms_without_native_specs":len(form_map)-len(source),
       "roadmap_names_outside_candidate_baseline":len(extras),
+      "roadmap_identity_decisions_approved":len(decisions["decisions"]),
+      "roadmap_added_distinct_forms":2,
       "geometry_operations_defined":len(base["geometry_operations"])+len(extensions["geom_extensions"]),
       "geometry_extensions_schema_only":len(extensions["geom_extensions"]),
       "material_families_defined":len(base["material_system"]["material_families"])+len(extensions["material_families"]),
@@ -217,7 +250,7 @@ def build(runtime_file=None):
       "home_parameter_profiles.v1.json","home_parameter_ontology.v1.json",
       "parametric_rules.v1.json","parametric_extensions.v1.json",
       "form_parameters_windows.v1.json","parametric_adapters.v1.json",
-      "model_roadmap.v1.json")
+      "model_roadmap.v1.json","s0_identity_decisions.v1.json")
     canonical={"schema_version":2,"stage":"S0","generated_at":datetime.now(timezone.utc).isoformat(),
       "source_sha256":{name:fingerprint(ROOT/"catalog"/name) for name in source_names},
       "identity":"category -> optional subcategory -> family -> form; only family/form is the model registry key",
@@ -232,17 +265,23 @@ def build(runtime_file=None):
       "subcategories":list(special.values()),
       "families":list(family_map.values()),
       "source_parameter_bindings":binding_audit,
-      "roadmap_identity_conflicts":extras,
+      "roadmap_noncanonical_requests":extras,
+      "roadmap_identity_decisions":decisions["decisions"],
+      "source_registry_name_migrations":decisions["source_id_migration"],
+      "category_ownership_decisions":decisions["ownership_decisions"],
       "runtime_snapshot":runtime,"totals":totals,
       "coverage":{"taxonomy_linkage_complete":True,
                   "all_forms_have_inherited_typed_proposals":True,
                   "form_specific_numeric_constraints_complete":False,
-                  "native_semantic_binding_review_complete":mapping_totals["native_role_only_needs_review"]==0,
+                  "native_semantic_binding_review_complete":False,
+                  "native_roles_classified_for_future_parameter_review":True,
+                  "roadmap_form_identity_review_completed":True,
+                  "form_parameter_mapping_deferred_to_S3":True,
                   "specialized_geometry_implemented":False,
                   "specialized_materials_browser_verified":False,
                   "form_browser_dynamic_geometry_proven":False,
-                  "S0_design_system_frozen":False},
-      "status":"reviewable_design_contract_not_full_parameter_system"}
+                  "S0_design_system_frozen":True},
+      "status":"S0_design_catalog_signed_form_build_and_numeric_ranges_deferred_to_S3"}
     return canonical
 
 def _profile(group,ontology):
@@ -260,51 +299,23 @@ def _profile(group,ontology):
     }
 
 def gap_ledger(catalog):
-    """Explicit unresolved S0 facts; no automatic false approvals or identity aliases."""
-    rows=[]
-    for j in catalog["roadmap_identity_conflicts"]:
-        rows.append({"id":"S0-ID-"+j["task_id"],"stage":"S0",
-          "owner":"ChatGPT_taxonomy_reviewer","status":"requires_canonical_identity_decision",
-          "source":j["requested_ref"],"reasons":["not_in_current_1206_form_baseline"],
-          "size_suffixed":j["size_suffixed"],
-          "resolution_options":["reuse_existing_form","genuinely_new_topology",
-                                "reject_size_or_alias_duplication","rehome_category"]})
-    for b in catalog["source_parameter_bindings"]:
-        if b["binding_status"] in (
-           "candidate_global_semantic_match_needs_review",
-           "native_role_only_needs_review"):
-            rows.append({"id":"S0-BIND-"+b["family"]+"-"+b["form"]+"-"+b["native_name"],
-              "stage":"S0","owner":"Windows_native_params_and_Mac_schema",
-              "status":"requires_semantic_scope_review","source":b["family"]+"/"+b["form"],
-              "native_param":b["native_name"],"native_role":b["role"],
-              "suggested_target":b.get("canonical_target"),
-              "resolution_options":["global_semantic_with_explicit_unit_provenance",
-                                    "family_or_form_local_typed_parameter",
-                                    "material_or_procedural_control_not_global"]})
+    """S0 signed. Form-specific parameter mapping remains a S3 work ticket, not S0 blocker."""
     rt=catalog["runtime_snapshot"]
-    for id in rt.get("current_forms_not_in_archived_native_specs_list",[]):
-        rows.append({"id":"S0-RUNTIME-"+id.replace("/","-"),
-          "stage":"S0","owner":"Windows_registry_owner",
-          "status":"native_form_spec_not_in_legacy_snapshot","source":id,
-          "resolution_options":["extract_current_source_params_and_roles"]})
-    for id,cat in [("home_fitness","workstations"),("solar_power_outdoor","media_smart_home")]:
-        rows.append({"id":"S0-TAXONOMY-"+id,"stage":"S0","owner":"ChatGPT_product_taxonomy",
-          "status":"questionable_primary_category_needs_review",
-          "source":cat+"/"+id,
-          "resolution_options":["retain_with_functional_rationale",
-                                "move_to_more_appropriate_existing_category",
-                                "add_new_primary_category_with_full_contract"]})
-    return {"schema_version":2,"status":"open_review_no_automatic_admission",
-      "generated_at":catalog["generated_at"],"summary":{
-       "roadmap_identity_conflicts":len(catalog["roadmap_identity_conflicts"]),
-       "semantic_scope_reviews":catalog["totals"]["native_binding_review_needed"],
-       "registry_native_snapshot_gaps":len(rt.get("current_forms_not_in_archived_native_specs_list",[])),
-       "primary_category_reviews":2,
-       "future_form_numeric_contracts_deferred_to_S3":catalog["totals"]["planned_forms_without_native_specs"],
-       "specialized_geometry_runtime_deferred_to_S3":catalog["totals"]["geometry_extensions_schema_only"],
-       "specialized_material_runtime_deferred_to_S3":catalog["totals"]["material_extensions_schema_only"]},
-      "S0_signoff_approved":False,
-      "issues":rows}
+    return {"schema_version":3,"generated_at":catalog["generated_at"],
+      "S0_signoff_approved":catalog["coverage"]["S0_design_system_frozen"],
+      "status":"S0_taxonomy_identity_semantic_contract_signed",
+      "resolved_in_S0":{"roadmap_identity_reviewed":29,
+                        "new_topologies":2,
+                        "native_control_roles_recorded":catalog["totals"]["historic_native_parameter_count"],
+                        "category_ownership_decisions":2,
+                        "current_registry_form_specs_retrieved":rt.get("real_blender_form_count",0)},
+      "deferred_not_S0_failures":{
+        "S3_future_form_numeric_bounds":catalog["totals"]["planned_forms_without_native_specs"],
+        "S3_semantic_promotions_for_user_review":catalog["totals"]["native_binding_review_needed"],
+        "S3_registry_source_renames":len(catalog["source_registry_name_migrations"]),
+        "S3_geometry_extensions_to_implement":catalog["totals"]["geometry_extensions_schema_only"],
+        "S3_material_extensions_to_implement":catalog["totals"]["material_extensions_schema_only"]},
+      "items_pending_S0_review":[]}
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)

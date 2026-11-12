@@ -17,7 +17,7 @@ class HomeObjectInventoryTest(TestCase):
         self.assertEqual(n["top_level_categories"],24)
         self.assertEqual(n["subcategories"],44)
         self.assertEqual(n["archetype_families"],500)
-        self.assertEqual(n["archetype_forms"],1206)
+        self.assertEqual(n["archetype_forms"],1208)
         self.assertEqual(n["existing_windows_families"],31)
         self.assertEqual(n["existing_windows_forms"],72)
         self.assertEqual(n["not_in_blender_families"],469)
@@ -56,7 +56,7 @@ class HomeObjectInventoryTest(TestCase):
         self.assertGreater(len(r["roadmap_unmatched"]),0)
         self.assertGreater(len(r["roadmap_sizecoded"]),0)
         self.assertTrue(any(x["form"]=="drawer_60" for x in r["roadmap_sizecoded"]))
-        # Explicitly refuse to treat these 1206 candidate Form labels as 1206 distinct
+        # Explicitly refuse to treat these 1208 candidate Form labels as 1208 distinct
         # model-producing jobs without topology vs parameter-variant deduplication.
         self.assertEqual(r["counts"]["threejs_parametric_forms_verified"],0)
 
