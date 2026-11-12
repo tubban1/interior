@@ -57,3 +57,21 @@ replace the current OAuth MCP connection.
 - Existing /mcp and account-bound designs remain unchanged.
 - Do not enable before distributed abuse controls, isolated Postgres migration
   tests, key-loss UX, real Agent clients and review of data-leak/retention risks.
+
+
+## No-login production compatibility fix
+The production Neon Auth design branch has drafts.owner_id but does
+not yet have anonymous_key_digest. Anonymous designs now store only
+anonymous:SHA256(256-bit design_key) as the synthetic owner_id; all
+reads, revisions, and deletes compare the derived owner under the same
+row-level transactional lock. This needs no database migration and
+does not alter existing OAuth owners or their rows. Never execute the
+unneeded 003_anonymous_design_keys.sql migration for this release.
+
+For ChatGPT custom MCP choose No authentication and use the
+separate URL https://interior.world2.co/anonymous/mcp. The OAuth
+endpoint stays at /mcp. The no-auth route requires the explicit
+INTERIOR_ANONYMOUS_MCP_ENABLED=1 production environment flag.
+
+Anonymous keys are bearer capabilities: only send to the same trusted
+Interior MCP endpoint; never include in Viewer URLs or diagnostic logs.
