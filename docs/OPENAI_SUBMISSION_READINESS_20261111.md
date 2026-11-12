@@ -1,5 +1,7 @@
 # Interior × OpenAI Plugin：送审合同与发布门槛
 
+**2026-11-12 更新：** [9 个 MCP 提审候选工具合同与资产扩容并行计划](OPENAI_MCP_TOOLS_FREEZE_AND_ASSET_WINDOW_20261112.md)。此处的提交准备仍不等于已向 OpenAI 发起审核。
+
 **2026-11-11 · 状态：开发 / 候选接口合同，尚未提交 OpenAI 审核。**
 
 目标：Agent-first 的 Interior。终端用户只与 Agent 描述需求、必要时附图、查看只读 3D 结果；生成、选件、修改、撤销和权限管理发生在 MCP 服务端。服务仍使用一个入口 `https://interior.world2.co/mcp`。本文件同时记录公开工具的候选冻结定义、审核用例和在真正送审前必须修复的风险。

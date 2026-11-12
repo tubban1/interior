@@ -1,5 +1,7 @@
 # Interior
 
+**当前执行路线：** [OpenAI MCP 9 个工具先行验收](docs/OPENAI_MCP_TOOLS_FREEZE_AND_ASSET_WINDOW_20261112.md) + [来自 2,973 Family 的首批 500 个新模型、10 晚排产](docs/MODEL_FIRST_500_10_NIGHTS_V1.md)。本轮为规划与提审准备，未实际提交 OpenAI、未派发夜间生产。
+
 一个给 AI agent 调用的室内空间 MCP。参照 Bloomroom 的做法：**空间是一个带参数的 item，每件家具和陈设也是一个带参数的 item**。agent 只负责选模型、给参数、描述摆放关系；引擎负责生成、算坐标、校验和渲染。
 
 ## 核心原则
