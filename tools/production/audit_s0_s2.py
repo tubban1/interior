@@ -24,6 +24,9 @@ SOURCES=[
 "catalog/parametric_adapters.v1.json",
 "catalog/form_parameters_windows.v1.json",
 "catalog/model_roadmap.v1.json",
+"catalog/s0_identity_decisions.v1.json",
+"catalog/s0_item_model_inventory.v1.json",
+"catalog/s0_runtime_source_parameter_snapshot.v1.json",
 "docs/WHOLE_HOME_PARAMETER_CONTRACT_V1.md",
 "schema/parametric_template.v1.json",
 "reference/benchmark/visual_standard.md",
@@ -141,7 +144,8 @@ def audit(runtime,out):
     s0["canonical_file"]="00_s0_canonical.v2.json"
     s0["S0_gap_ledger_file"]="00_s0_gap_ledger.v2.json"
     s0["taxonomy_contract_passed"]=canonical["coverage"]["taxonomy_linkage_complete"]
-    s0["full_form_parameter_system_completed"]=canonical["coverage"]["S0_design_system_frozen"]
+    s0["S0_taxonomy_form_inventory_signed"]=canonical["coverage"]["S0_design_system_frozen"]
+    s0["form_specific_numeric_bounds_completed"]=canonical["coverage"]["form_specific_numeric_constraints_complete"]
     save(out/"00_s0_verified.json",s0)
     if not runtime.is_file():raise ValueError("S1 requires real Blender Registry evidence: "+str(runtime))
     reg=read(runtime)

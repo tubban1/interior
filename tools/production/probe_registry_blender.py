@@ -12,7 +12,7 @@ sys.path.insert(0,str(ROOT))
 from interior_engine.catalog.registry import list_items  # Blender bpy required
 items=list_items()
 rows=sorted(({"family":x["family"],"form":x["form"],
-    "param_count":len(x["params"]),"generator":x["generator"]} for x in items),
+    "param_count":len(x["params"]),"params":x["params"],"generator":x["generator"]} for x in items),
     key=lambda x:(x["family"],x["form"]))
 keys=[(x["family"],x["form"]) for x in rows]
 if len(keys)!=len(set(keys)):

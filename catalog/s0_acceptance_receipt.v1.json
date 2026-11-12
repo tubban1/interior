@@ -1,0 +1,55 @@
+{
+  "S1_consumption_gate": "S1 must read this canonical inventory and remap old roadmap before any S2 claims.",
+  "authoritative_source_files": [
+    "catalog/home_categories.v1.json",
+    "catalog/home_object_inventory.v1.json",
+    "catalog/home_parameter_profiles.v1.json",
+    "catalog/home_parameter_ontology.v1.json",
+    "catalog/s0_identity_decisions.v1.json"
+  ],
+  "current_registry_param_file": "catalog/s0_runtime_source_parameter_snapshot.v1.json",
+  "generated_at": "2026-11-12T18:30:13.011109+00:00",
+  "identity": {
+    "mapped_to_existing": 27,
+    "new_topologies_added": 2,
+    "real_scene_composition_no_new_item": 2,
+    "reconciled_roadmap_ids": 29
+  },
+  "inventory_file": "catalog/s0_item_model_inventory.v1.json",
+  "runtime_source_items_tree_oid": "2551616093fbaaefe59cc31aa2b63496eac4426f",
+  "runtime_source_registry_blob_oid": "4a537ac9c2cdbcbd9afdaca05d61293fb38f8046",
+  "schema_version": 3,
+  "scope": {
+    "Blender_source_rendered_or_QA_approved_by_S0": false,
+    "S0_taxonomy_identity_and_typed_semantics_frozen": true,
+    "S3_numeric_ranges_and_material_binding_per_form_deferred": true,
+    "asset_published_by_S0": false,
+    "browser_runtime_and_form_specific_bounds_are_S0_requirements": false
+  },
+  "source_geometry": {
+    "blender_registered_forms": 88,
+    "native_source_parameter_descriptors": 601,
+    "not_yet_registered": 1120,
+    "registered_exact": 87,
+    "registered_rename_required": 1,
+    "source_form_runtime_param_snapshots": 88
+  },
+  "source_input_digest_method": "canonical_sorted_JSON_UTF8_SHA256_cross_platform",
+  "source_input_sha256": {
+    "home_categories.v1.json": "76803b747d96b48f4e0bb68e269b0506b0fb80bb92dd98c79fc8bddaef4f6520",
+    "home_object_inventory.v1.json": "a735fe91d47fa890069189a746dfafa773cb203e98e74dbc421b26e8bb4953ef",
+    "home_parameter_ontology.v1.json": "5f430c0ae6858cb8154ffa1adc584c604e07d3cc1c9be7c083368e7768c51bd3",
+    "home_parameter_profiles.v1.json": "a70da23e827a821fec5830cecfa79e93c7cb3dcd42ff25249c77252af531ec63",
+    "s0_identity_decisions.v1.json": "2f8e678c7dca6c80df234aa34b59a52db0bdfa86d4ab98375c15df88a3a0db7c"
+  },
+  "stage": "S0",
+  "status": "signed_design_inventory",
+  "taxonomy": {
+    "categories": 24,
+    "distinct_form_item_contracts": 1208,
+    "families": 500,
+    "optional_subcategories": 20,
+    "shared_typed_semantic_keys": 173
+  },
+  "unresolved_S0_identity_decisions": 0
+}

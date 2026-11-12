@@ -2,11 +2,12 @@
   "schema_version": 1,
   "title": "Interior Physical Home & Outdoor Object Archetype Inventory",
   "creation_date": "2026-11-12",
-  "scope": "Room- and garden-visible physical object archetypes for scene planning, NOT retailer SKUs and not a claim to enumerate all objects in the world",
+  "scope": "S0 canonical 1208 independent candidate form references for room and outdoor scene planning, NOT retailer SKUs or verified Blender/Three.js geometry",
   "source_basis": [
     "Existing Windows Blender registered 31 family/72 form snapshot at e833d10; assignments in Mac 24-category semantic taxonomy",
     "IKEA Switzerland products/outdoor category examples, reference only (not a licensed copied product catalog)",
-    "GS1 GPC hierarchical classification concept; not a certified GPC mapping"
+    "GS1 GPC hierarchical classification concept; not a certified GPC mapping",
+    "S0 identity review 2026-11-12: 29 roadmap names normalized into 27 existing forms and 2 new topologies; no dimension-coded form identities"
   ],
   "out_of_scope": [
     "individual retailer SKUs/colors/prices",
@@ -700,7 +701,8 @@
             "table_ceramic",
             "wall_sconce",
             "desk",
-            "ceiling_track"
+            "ceiling_track",
+            "linear_pendant"
           ]
         },
         {
@@ -4889,7 +4891,8 @@
           "id": "partition_screen",
           "forms": [
             "folding",
-            "sliding"
+            "sliding",
+            "open_slat"
           ]
         },
         {

@@ -1,4 +1,4 @@
-"""Full-home semantic ontology, 1206 form resolution and specialized material/geometry guards."""
+"""Full-home semantic ontology, 1208 form resolution and specialized material/geometry guards."""
 import importlib.util
 import json
 from pathlib import Path
@@ -21,12 +21,12 @@ class WholeHomeExtendedContract(unittest.TestCase):
         cls.ext=house.load("parametric_extensions.v1.json")
         cls.ont=house.load("home_parameter_ontology.v1.json")
 
-    def test_all_1206_shapes_have_typed_inheritance_and_nine_new_materials(self):
+    def test_all_1208_shapes_have_typed_inheritance_and_nine_new_materials(self):
         result=house.detailed_contract_validate()
         self.assertEqual(result["typed_physical_semantics"],173)
         self.assertEqual(result["geometry_operation_definitions"],16)
         self.assertEqual(result["material_family_definitions"],23)
-        self.assertEqual(result["candidate_geometry_forms"],1206)
+        self.assertEqual(result["candidate_geometry_forms"],1208)
         self.assertEqual(result["specialized_geometry_schema_only"],7)
         self.assertEqual(result["specialized_material_schema_only"],9)
         self.assertEqual(result["real_threejs_parameterized"],0)

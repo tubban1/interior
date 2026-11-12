@@ -11,7 +11,7 @@ class WholeHomeParametersTest(unittest.TestCase):
   o=mod.inventory_validate()
   self.assertTrue(o["valid"])
   self.assertEqual((o["root_categories"],o["subcategory_parameter_profiles"]), (24,44))
-  self.assertEqual((o["family_profiles"],o["candidate_geometry_forms"]), (500,1206))
+  self.assertEqual((o["family_profiles"],o["candidate_geometry_forms"]), (500,1208))
   self.assertEqual(o["with_verified_windows_source_param_specs"],72)
   self.assertEqual(o["real_threejs_parameterized"],0)
  def test_unimplemented_extensions_not_claimed_ready(self):

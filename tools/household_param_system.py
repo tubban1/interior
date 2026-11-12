@@ -67,13 +67,13 @@ def inventory_validate():
                 ref=(source["id"],x["id"]);cover.add(ref)
                 if bool(x["existing"]) != (ref in original):
                     raise IncompleteContract("Incorrect Blender source existence: "+str(ref))
-    if len(cover)!=1206 or not original<=cover:
-        raise IncompleteContract("Not all 1206 candidate shapes + 72 sources accounted for")
-    if profiles["counts"]!={"categories":24,"groups":44,"families":500,"forms":1206,"source_numeric_bounds_forms":72,"runtime_parametric_verified":0}:
+    if len(cover)!=1208 or not original<=cover:
+        raise IncompleteContract("Not all 1208 candidate shapes + 72 sources accounted for")
+    if profiles["counts"]!={"categories":24,"groups":44,"families":500,"forms":1208,"source_numeric_bounds_forms":72,"runtime_parametric_verified":0}:
         raise IncompleteContract("Counts are inconsistent or runtime is falsely marked verified")
     return {
         "valid":True,"root_categories":24,"subcategory_parameter_profiles":44,
-        "family_profiles":500,"candidate_geometry_forms":1206,"with_verified_windows_source_param_specs":72,
+        "family_profiles":500,"candidate_geometry_forms":1208,"with_verified_windows_source_param_specs":72,
         "real_threejs_parameterized":0,"source_numeric_bounds_not_guessed":True,
         "unimplemented_geometry_ops":len(inv["proposed_geometry_extensions"]),
         "material_families_pending":len(inv["proposed_material_family_extensions"]),
@@ -187,7 +187,7 @@ def detailed_contract_validate():
             raise IncompleteContract("Missing inherited parameter data type")
         all_forms+=len(family["forms"]);source_forms+=sum(bool(x["existing"]) for x in family["forms"])
         extension_forms+=sum(any(x["op"] in extensions["geom_extensions"] for x in group["geometry_ops"]) for _ in family["forms"])
-    if all_forms!=1206 or source_forms!=72:
+    if all_forms!=1208 or source_forms!=72:
         raise IncompleteContract("Family form coverage mismatch")
     return {**audit,"typed_physical_semantics":len(dictionary),"geometry_operation_definitions":len(ops_enum),
             "material_family_definitions":len(mats_enum),

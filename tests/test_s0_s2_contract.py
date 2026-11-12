@@ -18,13 +18,14 @@ class S0S2ContractTests(unittest.TestCase):
         self.root=Path(self.tmp.name)
         self.audit_dir=self.root/"audit"
         self.runtime=self.root/"runtime.json"
-        keys=[("ottoman","round"),("bench","dining_straight"),("coat_rack","floor")]
+        snapshot=json.loads((audit.ROOT/"catalog/s0_runtime_source_parameter_snapshot.v1.json").read_text("utf8"))
         self.runtime.write_text(json.dumps({
-            "schema_version":1,"source_commit":audit.git("HEAD"),"blender_version":"5.2.3",
-            "items_tree_oid":audit.git("HEAD:interior_engine/catalog/items"),
-            "registry_blob_oid":audit.git("HEAD:interior_engine/catalog/registry.py"),
-            "form_count":len(keys),"family_count":3,
-            "forms":[{"family":fam,"form":form} for fam,form in keys]
+            "schema_version":1,"source_commit":audit.git("HEAD"),
+            "blender_version":snapshot["blender_version"],
+            "items_tree_oid":snapshot["items_tree_oid"],
+            "registry_blob_oid":snapshot["registry_blob_oid"],
+            "form_count":snapshot["form_count"],"family_count":snapshot["family_count"],
+            "forms":[{**f,"param_count":len(f["params"])} for f in snapshot["forms"]]
         }),encoding="utf8")
         self.db=self.root/"test_queue.sqlite3"
 
@@ -41,11 +42,12 @@ class S0S2ContractTests(unittest.TestCase):
         self.assertTrue(s0["passed"])
         self.assertEqual(s0["counts"],{
             "categories":24,"groups":44,"optional_subcategories":20,
-            "canonical_group_nodes_eliminated":24,"families":500,"candidate_forms":1206,
-            "ontology_parameters":173,"source_files":12})
+            "canonical_group_nodes_eliminated":24,"families":500,"candidate_forms":1208,
+            "ontology_parameters":173,"source_files":15})
         self.assertTrue((self.audit_dir/"00_s0_canonical.v2.json").is_file())
         self.assertTrue(s0["taxonomy_contract_passed"])
-        self.assertFalse(s0["full_form_parameter_system_completed"])
+        self.assertTrue(s0["S0_taxonomy_form_inventory_signed"])
+        self.assertFalse(s0["form_specific_numeric_bounds_completed"])
         self.assertEqual(sum(len(x["groups"]) for x in s0["hierarchy"]),44)
         self.assertTrue(s0["crosschecks"]["family_form_bijection"])
 
@@ -55,7 +57,7 @@ class S0S2ContractTests(unittest.TestCase):
         self.assertEqual(s1["counts"],{
             "registered_verified":3,"ready_for_authoring":10,
             "blocked_space_contract":18,"deferred_future":6})
-        self.assertEqual(s1["roadmap_outside_baseline"],29)
+        self.assertEqual(s1["roadmap_outside_baseline"],28)
         self.assertEqual(len(s1["jobs"]),37)
         self.assertEqual(len(set(x["task_id"] for x in s1["jobs"])),37)
 
