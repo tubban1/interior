@@ -1,4 +1,4 @@
-"""Interior OAuth-owner-bound MCP: FastAPI + stateless HTTP, no Blender.
+"""Interior OAuth and isolated anonymous MCP: FastAPI + HTTP, no Blender.
 
 All 3D is rendered client-side. No export tool and no user GLB download.
 """
@@ -21,6 +21,7 @@ import store
 import agent_service
 import auth
 import view_access
+import anonymous_mcp
 import request_limit
 from oauth_verifier import OAuthConfig, JwtOAuthVerifier, mcp_oauth_settings
 from result_types import CapabilityResult, DesignResult, SceneResult, DeleteResult
@@ -52,6 +53,14 @@ mcp = FastMCP("Interior", instructions=(
         allowed_origins=["http://localhost:*", "http://127.0.0.1:*",
                          "https://interior.world2.co", BASE_URL],
     ))
+
+# Kept separate: the existing /mcp OAuth endpoint and all account designs
+# remain unchanged while anonymous transport is validated in isolation.
+# Safety gate: this endpoint is NOT part of the default production deployment.
+# Enable only after staging DB, abuse controls and live-client tests pass.
+ANONYMOUS_MCP_ENABLED = os.getenv('INTERIOR_ANONYMOUS_MCP_ENABLED') == '1'
+anonymous_server = (anonymous_mcp.create_server(BASE_URL, mcp.settings.transport_security)
+                    if ANONYMOUS_MCP_ENABLED else None)
 
 def _error(ex):
     if isinstance(ex, engine.CloudError):
@@ -265,7 +274,11 @@ async def lifespan(app):
     if os.environ.get("VERCEL_ENV") == "production" and OAUTH_CONFIG is None:
         raise RuntimeError("Interior cannot start in production without a configured OAuth issuer")
     async with mcp.session_manager.run():
-        yield
+        if anonymous_server is not None:
+            async with anonymous_server.session_manager.run():
+                yield
+        else:
+            yield
 
 app=FastAPI(title="Interior Cloud MCP",docs_url=None,redoc_url=None,
             openapi_url=None,lifespan=lifespan)
@@ -283,7 +296,7 @@ app.add_middleware(
 
 @app.middleware("http")
 async def bounds_and_rate(request:Request,call_next):
-    if request.url.path.startswith(("/mcp", "/api/view/")):
+    if request.url.path.startswith(("/mcp", "/anonymous/mcp", "/api/view/")):
         try:
             if int(request.headers.get("content-length") or 0)>HTTP_MAX_BODY:
                 return JSONResponse({"error":"payload too large"},status_code=413)
@@ -301,7 +314,7 @@ async def bounds_and_rate(request:Request,call_next):
             # The public MCP handshake must not depend on Postgres uptime.
             # This is only a per-instance burst guard, not a global WAF quota.
             allowed=request_limit.allow(
-                ip, "mcp-" + request.method if request.url.path.startswith("/mcp")
+                ip, "mcp-" + request.method if request.url.path.startswith(("/mcp", "/anonymous/mcp"))
                 else "viewer-" + request.method, 30 if request.method=="POST" else 60)
             if not allowed:
                 return JSONResponse({"error":"rate limit exceeded"},status_code=429)
@@ -412,4 +425,6 @@ def viewer_stylesheet():
     return FileResponse(HERE / "public" / "viewer.css", media_type="text/css")
 
 # Keep FastMCP on its exact /mcp URL; do not redirect to /mcp/.
+if anonymous_server is not None:
+    app.mount("/anonymous",anonymous_server.streamable_http_app())
 app.mount("/",mcp.streamable_http_app())
