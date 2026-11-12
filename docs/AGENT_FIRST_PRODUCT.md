@@ -48,7 +48,7 @@ https://interior.world2.co/  → 极简 Result Viewer（非设计操作中心）
 | `undo_design` | 回退上一次设计操作，产生新版本 | 修改 |
 | `delete_design` | 删除本人设计与历史记录 | 删除 |
 
-工具描述、输入输出 Schema 和 annotations 的候选快照位于 `docs/contracts/openai_mcp_v2_candidate.json`，由 `tools/review/check_tool_contract.py` 验证。九个名称已选定作为**候选**，但正式生产 OAuth、已审核资产、浏览器和真实客户端 E2E 通过前，不声明已经送审。旧工具和 REST 不提供兼容层。
+工具描述、输入输出 Schema 和 annotations 的候选快照位于 `docs/contracts/openai_mcp_v3_noauth_candidate.json`，由 `tools/review/check_tool_contract.py` 验证。九个名称已选定作为**候选**，但正式生产 OAuth、已审核资产、浏览器和真实客户端 E2E 通过前，不声明已经送审。旧工具和 REST 不提供兼容层。
 
 `creator_secret` 不出现在公开工具参数或结果中。私人设计的读取和修改依赖经校验 OAuth token 的 `subject`、`scopes` 与数据库 `owner_id`；Viewer 链接为单独的短期只读能力。图片输入尚未实现，因此第一批申请只能如实声明文本设计能力，不能假称图文输入已经完成。
 

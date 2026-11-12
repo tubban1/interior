@@ -7,7 +7,7 @@ import json
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-CONTRACT=ROOT/"docs/contracts/openai_mcp_v2_candidate.json"
+CONTRACT=ROOT/"docs/contracts/openai_mcp_v3_noauth_candidate.json"
 NAMES=("get_capabilities","create_design","get_design","refine_design",
        "add_furniture","remove_furniture","undo_design","delete_design",
        "get_scene")

@@ -6,7 +6,7 @@
 - 按 MCP Streamable HTTP `2025-06-18` 实际发起 `initialize`：HTTP 200，server `Interior`。
 - 按 MCP `tools/list`：HTTP 200，**恰好 9 个工具**：`get_capabilities`、`create_design`、`get_design`、`refine_design`、`add_furniture`、`remove_furniture`、`undo_design`、`delete_design`、`get_scene`。
 - `readOnlyHint` / `destructiveHint` / `openWorldHint`：**9/9 符合已选择的提交候选定义**。
-- 9 个工具都有 `inputSchema`；**0/9 在当前匿名服务的实际 MCP `tools/list` 中暴露 `outputSchema`**。这是需核对/提升的合同质量项；不能因为本地 `docs/contracts/openai_mcp_v2_candidate.json` 有 Output Schema，就说实际在线暴露了。
+- 9 个工具都有 `inputSchema`；**0/9 在当前匿名服务的实际 MCP `tools/list` 中暴露 `outputSchema`**。这是需核对/提升的合同质量项；不能因为本地 `docs/contracts/openai_mcp_v3_noauth_candidate.json` 有 Output Schema，就说实际在线暴露了。
 - 无需私有数据，调用 `get_capabilities`：HTTP 200，`ok=true`；返回 **`furniture_ready=false`，`photo_upload_available=false`**，房间类型为 living、dining、bedroom、multi_use。
 - 本次在 ChatGPT 内的已连接 Interior 插件上直接调用 `get_capabilities`，遭遇 `Session terminated`。这与公网原始 MCP 200 并不矛盾；可能是会话或客户端集成问题，尚未作出根因结论。
 - Vercel 项目 `interior-agent-preview` 的部署曾显示 READY，但不能将 READY 等同于 OAuth/DB/Viewer 完整 E2E。

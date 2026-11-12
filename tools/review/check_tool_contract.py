@@ -15,10 +15,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "cloud"))
 from main import mcp
 from agent_service import capabilities
-from oauth_verifier import OAuthConfig
 import os
 
-SNAPSHOT = ROOT / "docs" / "contracts" / "openai_mcp_v2_candidate.json"
+SNAPSHOT = ROOT / "docs" / "contracts" / "openai_mcp_v3_noauth_candidate.json"
 EXPECTED = [
     "get_capabilities", "create_design", "get_design", "refine_design",
     "add_furniture", "remove_furniture", "undo_design", "delete_design",
@@ -34,14 +33,15 @@ def extract() -> dict:
         annotations = t.annotations.model_dump(exclude_none=True) if t.annotations else {}
         tools.append({
             "name": t.name,
-            "title": t.title,
+            "title": t.title or t.name.replace("_"," ").title(),
             "description": t.description,
             "input_schema": t.parameters,
             "output_schema": t.fn_metadata.output_schema,
             "annotations": annotations,
             "meta": t.meta or {},
+            "securitySchemes": [{"type": "noauth"}],
         })
-    return {"schema_version": 2, "status": "unified_optional_auth_candidate_not_submitted", "tools": tools}
+    return {"schema_version": 3, "status": "noauth_mcp_with_separate_interior_website_accounts_not_submitted", "tools": tools}
 
 
 def validate_shape(snapshot: dict) -> None:
@@ -56,6 +56,7 @@ def validate_shape(snapshot: dict) -> None:
         assert hint.get("destructiveHint") is (n in DESTRUCTIVE), (n, "destructive")
         assert hint.get("openWorldHint") is False, (n, "openWorld")
         assert t["input_schema"]["type"] == "object", n
+        assert t["securitySchemes"] == [{"type":"noauth"}], n
         props=t["input_schema"].get("properties", {})
         if n == "refine_design":
             assert "operations" in props, n
@@ -86,9 +87,14 @@ def strict_submission_gate(snapshot: dict) -> list[str]:
     features = capabilities()
     if features["catalog"]["published_approved_assets"] <= 0:
         problems.append("catalog: no QA-reviewed published furniture GLBs")
-    from main import OAUTH_CONFIG
-    if OAUTH_CONFIG is None:
-        problems.append("auth: no configured validated OAuth resource-server issuer, JWKS and audience")
+    # Website login does not authorize the model's MCP requests.
+    # The model-visible anonymous design_key is still a submission risk.
+    props = {k for t in snapshot["tools"] for k in t["input_schema"].get("properties", {})}
+    if "design_key" in props:
+        problems.append("privacy: anonymous capability key is model-visible; requires explicit review and secure continuity design")
+    for public_page in ("privacy.html", "terms.html", "support.html", "account.html"):
+        if not (ROOT / "cloud" / "ui" / public_page).is_file():
+            problems.append("legal/account: missing " + public_page)
     if len(os.environ.get("INTERIOR_VIEW_SIGNING_KEY", "")) < 32:
         problems.append("viewer: no secure signer configured for short-lived read-only URLs")
     # Images are an explicitly later feature. The initial Text-only Plugin
@@ -99,7 +105,7 @@ def strict_submission_gate(snapshot: dict) -> list[str]:
     # acceptance record must validate DNS, OAuth, Vercel, legal identity.
     proof = ROOT / "docs" / "contracts" / "openai_live_acceptance.json"
     if not proof.is_file():
-        problems.append("live: no signed-off production DNS/OAuth/client/browser/legal acceptance record")
+        problems.append("live: no signed-off production DNS/noauth/website-account/client/browser/legal acceptance record")
     return problems
 
 

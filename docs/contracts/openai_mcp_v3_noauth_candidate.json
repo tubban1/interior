@@ -1,0 +1,556 @@
+{
+  "schema_version": 3,
+  "status": "noauth_mcp_with_separate_interior_website_accounts_not_submitted",
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Public anonymous Interior room-design capabilities.",
+      "input_schema": {
+        "properties": {},
+        "title": "get_capabilitiesArguments",
+        "type": "object"
+      },
+      "meta": {},
+      "name": "get_capabilities",
+      "output_schema": {
+        "additionalProperties": true,
+        "title": "get_capabilitiesDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Get Capabilities"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create a private anonymous room without OAuth. A secret design_key is returned only once; keep it for later edits and reads.",
+      "input_schema": {
+        "properties": {
+          "allow_empty_room": {
+            "default": false,
+            "title": "Allow Empty Room",
+            "type": "boolean"
+          },
+          "brief": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brief"
+          },
+          "ceiling_height_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ceiling Height Cm"
+          },
+          "goal": {
+            "default": "new_design",
+            "title": "Goal",
+            "type": "string"
+          },
+          "items": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Items"
+          },
+          "media_refs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Media Refs"
+          },
+          "request": {
+            "title": "Request",
+            "type": "string"
+          },
+          "room_depth_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Room Depth Cm"
+          },
+          "room_function": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Room Function"
+          },
+          "room_width_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Room Width Cm"
+          },
+          "space": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Space"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "title": "create_designArguments",
+        "type": "object"
+      },
+      "meta": {},
+      "name": "create_design",
+      "output_schema": {
+        "additionalProperties": true,
+        "title": "create_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Create Design"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read one anonymous design using its private design_key. No global anonymous design listing.",
+      "input_schema": {
+        "properties": {
+          "design_id": {
+            "title": "Design Id",
+            "type": "string"
+          },
+          "design_key": {
+            "title": "Design Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_id",
+          "design_key"
+        ],
+        "title": "get_designArguments",
+        "type": "object"
+      },
+      "meta": {},
+      "name": "get_design",
+      "output_schema": {
+        "additionalProperties": true,
+        "title": "get_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Get Design"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Change furniture in one anonymous design; requires the matching design_key and current revision.",
+      "input_schema": {
+        "properties": {
+          "changes": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Changes"
+          },
+          "design_id": {
+            "title": "Design Id",
+            "type": "string"
+          },
+          "design_key": {
+            "title": "Design Key",
+            "type": "string"
+          },
+          "expected_revision": {
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "instruction": {
+            "title": "Instruction",
+            "type": "string"
+          },
+          "item_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Item Id"
+          },
+          "operations": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Operations"
+          }
+        },
+        "required": [
+          "design_id",
+          "design_key",
+          "expected_revision",
+          "instruction"
+        ],
+        "title": "refine_designArguments",
+        "type": "object"
+      },
+      "meta": {},
+      "name": "refine_design",
+      "output_schema": {
+        "additionalProperties": true,
+        "title": "refine_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Refine Design"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Add a QA-approved piece of furniture to one anonymous design using its design_key.",
+      "input_schema": {
+        "properties": {
+          "design_id": {
+            "title": "Design Id",
+            "type": "string"
+          },
+          "design_key": {
+            "title": "Design Key",
+            "type": "string"
+          },
+          "expected_revision": {
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "instruction": {
+            "default": "Add selected furniture",
+            "title": "Instruction",
+            "type": "string"
+          },
+          "item": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Item"
+          }
+        },
+        "required": [
+          "design_id",
+          "design_key",
+          "expected_revision"
+        ],
+        "title": "add_furnitureArguments",
+        "type": "object"
+      },
+      "meta": {},
+      "name": "add_furniture",
+      "output_schema": {
+        "additionalProperties": true,
+        "title": "add_furnitureDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Add Furniture"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Remove one furniture item from a private anonymous design using its design_key.",
+      "input_schema": {
+        "properties": {
+          "design_id": {
+            "title": "Design Id",
+            "type": "string"
+          },
+          "design_key": {
+            "title": "Design Key",
+            "type": "string"
+          },
+          "expected_revision": {
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "item_id": {
+            "title": "Item Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_id",
+          "design_key",
+          "expected_revision",
+          "item_id"
+        ],
+        "title": "remove_furnitureArguments",
+        "type": "object"
+      },
+      "meta": {},
+      "name": "remove_furniture",
+      "output_schema": {
+        "additionalProperties": true,
+        "title": "remove_furnitureDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Remove Furniture"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Undo the previous anonymous design revision using its design_key.",
+      "input_schema": {
+        "properties": {
+          "design_id": {
+            "title": "Design Id",
+            "type": "string"
+          },
+          "design_key": {
+            "title": "Design Key",
+            "type": "string"
+          },
+          "expected_revision": {
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "design_id",
+          "design_key",
+          "expected_revision"
+        ],
+        "title": "undo_designArguments",
+        "type": "object"
+      },
+      "meta": {},
+      "name": "undo_design",
+      "output_schema": {
+        "additionalProperties": true,
+        "title": "undo_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Undo Design"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Permanently delete one anonymous design with its private design_key.",
+      "input_schema": {
+        "properties": {
+          "design_id": {
+            "title": "Design Id",
+            "type": "string"
+          },
+          "design_key": {
+            "title": "Design Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_id",
+          "design_key"
+        ],
+        "title": "delete_designArguments",
+        "type": "object"
+      },
+      "meta": {},
+      "name": "delete_design",
+      "output_schema": {
+        "additionalProperties": true,
+        "title": "delete_designDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Delete Design"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read the completed anonymous room and Viewer URL, requires its private design_key.",
+      "input_schema": {
+        "properties": {
+          "design_id": {
+            "title": "Design Id",
+            "type": "string"
+          },
+          "design_key": {
+            "title": "Design Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_id",
+          "design_key"
+        ],
+        "title": "get_sceneArguments",
+        "type": "object"
+      },
+      "meta": {
+        "ui": {
+          "resourceUri": "ui://interior/scene-card-v1.html"
+        }
+      },
+      "name": "get_scene",
+      "output_schema": {
+        "additionalProperties": true,
+        "title": "get_sceneDictOutput",
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ],
+      "title": "Get Scene"
+    }
+  ]
+}

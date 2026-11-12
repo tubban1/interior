@@ -27,7 +27,7 @@
 
 所有工具 `openWorldHint=false`：只操作授权私有设计和受控资产，不访问任意开放互联网。用户照片由外层 Agent 理解，不能在服务端谎称自动处理图片；实际工具根据实时能力返回 `needs_input`，不可猜测尺寸。
 
-**合同证据：** `docs/contracts/openai_mcp_v2_candidate.json`，`cloud/main.py` 及 `cloud/anonymous_mcp.py`。旧 Windows `mcp/interior_mcp/server.py` 还声明 15 个本地工具，包含 `export`，不能误把这个遗留版本送审。
+**合同证据：** `docs/contracts/openai_mcp_v3_noauth_candidate.json`，`cloud/main.py` 及 `cloud/anonymous_mcp.py`。旧 Windows `mcp/interior_mcp/server.py` 还声明 15 个本地工具，包含 `export`，不能误把这个遗留版本送审。
 
 **身份策略选择：** 优先采用已定义的 OAuth 2.1 用户授权路径，按 read/write/delete scope 验证所有私有设计操作。匿名设计虽已实现独立 `design_key`，但 secret 出现在创建工具结果与后续输入，未通过正式审查前不应将匿名路径直接等同于符合 OpenAI 公共提审的私有写入授权合同。必须实际扫描最终服务器返回的 9 个工具 Schema/annotations/auth metadata 再决定提交版本，不能将源码候选 JSON 视为线上扫描结果。
 

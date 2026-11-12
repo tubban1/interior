@@ -20,7 +20,7 @@ sys.path.insert(0,str(ROOT/"tests"))
 import anonymous_access
 import engine
 import main
-from test_agent_first_routes import MemoryStore
+from fake_store import MemoryStore
 
 HEADERS={"Accept":"application/json,text/event-stream",
          "Mcp-Protocol-Version":"2025-11-25"}
@@ -75,7 +75,7 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         cls.server=anonymous_mcp.create_server(
             main.BASE_URL, main.mcp.settings.transport_security)
         import tool_auth
-        tool_auth.annotate_tool_list(cls.server, tool_auth.ANONYMOUS_OR_OAUTH)
+        tool_auth.annotate_tool_list(cls.server, tool_auth.NOAUTH_ONLY)
 
         @asynccontextmanager
         async def lifespan(_app):
@@ -119,8 +119,9 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
     def test_anonymous_tools_list_with_no_bearer_token(self):
         # Isolated test host explicitly mounts the no-auth server. Production
         # app only mounts it when an operator enables the feature flag.
-        self.assertNotIn("/anonymous", [route.path for route in main.app.routes])
-        self.assertIn("/", [route.path for route in main.app.routes])
+        routes=[getattr(route, "path", None) for route in main.app.routes]
+        self.assertNotIn("/anonymous", routes)
+        self.assertIn("/", routes)
         response=self.client.post("/mcp",headers=HEADERS,json={
             "jsonrpc":"2.0","id":1,"method":"initialize",
             "params":{"protocolVersion":"2025-11-25","capabilities":{},
@@ -130,8 +131,11 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             "jsonrpc":"2.0","id":2,"method":"tools/list","params":{}})
         self.assertEqual(r.status_code,200,r.text)
         self.assertEqual(len(r.json()["result"]["tools"]),9)
+        for desc in r.json()["result"]["tools"]:
+            self.assertIn("outputSchema",desc,desc["name"])
+
         for tool in r.json()["result"]["tools"]:
-            expected=[{"type":"noauth"},{"type":"oauth2","scopes":["openid"]}]
+            expected=[{"type":"noauth"}]
             self.assertEqual(tool["securitySchemes"],expected)
             self.assertEqual(tool["_meta"]["securitySchemes"],expected)
         self.assertEqual(
@@ -147,6 +151,58 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             "params":{"uri":"ui://interior/scene-card-v1.html"}})
         self.assertEqual(content.status_code,200,content.text)
         self.assertIn("text/html",content.json()["result"]["contents"][0]["mimeType"])
+
+    def test_full_nine_tool_design_revision_and_undo(self):
+        """No OAuth; real MCP JSON-RPC lifecycle with fake-approved catalog."""
+        from contextlib import ExitStack
+        import engine
+        tiers=engine.TIERS[("table","drop_leaf")]
+        self.assertGreaterEqual(len(tiers),2)
+        with ExitStack() as stack:
+            for i,a in enumerate(tiers[:2]):
+                stack.enter_context(patch.dict(a,{"reviewed":True,
+                    "public_url":"https://approved.example.invalid/table/"+str(i)+".glb"}))
+            first=self.invoke("create_design",{
+                "request":"Create an intentionally empty measured dining room",
+                "space":self.space,"allow_empty_room":True})
+            self.assertTrue(first["ok"],first)
+            design_id,key=first["design_id"],first["design_key"]
+            self.assertEqual(first["revision"],1)
+            scene=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+            self.assertEqual(scene["completion"],"room_shell_only")
+            item={"id":"dining_table","family":"table","form":"drop_leaf",
+                  "params":tiers[0]["params"],
+                  "place":{"zone":"zone_01","at":"center"}}
+            added=self.invoke("add_furniture",{
+                "design_id":design_id,"design_key":key,"expected_revision":1,
+                "item":item,"instruction":"Add this reviewed table"})
+            self.assertTrue(added["ok"],added)
+            self.assertEqual(added["revision"],2)
+            updated=self.invoke("refine_design",{
+                "design_id":design_id,"design_key":key,"expected_revision":2,
+                "instruction":"Make the dining table narrower",
+                "item_id":"dining_table",
+                "changes":{"params":{"width":tiers[1]["params"]["width"]}}})
+            self.assertTrue(updated["ok"],updated)
+            self.assertEqual(updated["revision"],3)
+            stale=self.invoke("refine_design",{
+                "design_id":design_id,"design_key":key,"expected_revision":2,
+                "instruction":"Try an old version","item_id":"dining_table",
+                "changes":{"params":{"width":tiers[0]["params"]["width"]}}})
+            self.assertEqual(stale["error"]["code"],"VERSION_CONFLICT")
+            removed=self.invoke("remove_furniture",{
+                "design_id":design_id,"design_key":key,
+                "expected_revision":3,"item_id":"dining_table"})
+            self.assertTrue(removed["ok"],removed)
+            self.assertEqual(removed["revision"],4)
+            restored=self.invoke("undo_design",{
+                "design_id":design_id,"design_key":key,"expected_revision":4})
+            self.assertTrue(restored["ok"],restored)
+            self.assertEqual(restored["revision"],5)
+            scene=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+            self.assertEqual([r["id"] for r in scene["objects"]],["dining_table"])
+            deleted=self.invoke("delete_design",{"design_id":design_id,"design_key":key})
+            self.assertTrue(deleted["deleted"])
 
     def test_design_key_is_required_and_designs_are_isolated(self):
         def create():

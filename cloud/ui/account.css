@@ -1,0 +1,15 @@
+
+:root{font-family:system-ui,-apple-system,sans-serif;color:#22352e;background:#f7f7f4}*{box-sizing:border-box}
+body{margin:0 auto;max-width:830px;padding:32px 18px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:32px;margin:36px 0 8px}p{line-height:1.6;color:#4d6157}
+.card{background:white;border:1px solid #dce3dc;border-radius:15px;padding:20px;margin-top:20px}
+label{display:block;margin:12px 0 6px;font-weight:600;font-size:14px}
+input{display:block;width:100%;padding:12px;border:1px solid #bdcfc3;border-radius:9px;font-size:16px}
+button{border:0;background:#2f6650;color:white;border-radius:9px;padding:12px 17px;font-weight:600;cursor:pointer}
+button.secondary{background:#e5ebe6;color:#23412e}
+button:disabled{opacity:.6}a{color:#2d684c}
+#message{min-height:1.4em}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#designs li{padding:12px 0;border-bottom:1px solid #e1e9e2;word-break:break-word}
+small{color:#53655b}[hidden]{display:none!important}
+.auth-actions{margin-top:18px}

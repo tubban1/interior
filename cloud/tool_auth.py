@@ -1,14 +1,9 @@
-"""Declare OAuth/no-auth alternatives on exact MCP tool descriptors.
-
-ChatGPT checks both the top-level securitySchemes and _meta securitySchemes
-for mixed-auth plugin linking. The server still enforces authorization.
-"""
+"""One no-auth MCP tool surface. Website sessions are never MCP credentials."""
 from __future__ import annotations
 
 from mcp.types import ListToolsRequest, ListToolsResult
 
-ANONYMOUS_OR_OAUTH = [{"type": "noauth"}, {"type": "oauth2", "scopes": ["openid"]}]
-OAUTH_ONLY = [{"type": "oauth2", "scopes": ["openid"]}]
+NOAUTH_ONLY = [{"type": "noauth"}]
 
 
 def annotate_tool_list(server, schemes):
