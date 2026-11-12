@@ -6,8 +6,8 @@ from interior_engine.catalog.modeling import root,cylinder,line
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
 
-SHAFT_MATS=("walnut","oak","dark_wood","brass","black_metal")
-HOOK_MATS=("brass","black_metal","walnut","oak")
+SHAFT_MATS=("walnut","oak","dark_wood","brass","metal_dark")
+HOOK_MATS=("brass","metal_dark","walnut","oak")
 
 def floor(p):
     r=root("coat_rack_floor")
@@ -48,7 +48,7 @@ def install(register):
         "hook_count":{"type":"integer","default":6,"minimum":4,"maximum":8,
                       "description":"Distinct coat hooks in two staggered tiers","unit":"count"},
         "shaft":choice("walnut",SHAFT_MATS,"Structural mast and weighted-base cladding"),
-        "hooks":choice("black_metal",HOOK_MATS,"Independent metal/wood hook finish")}
+        "hooks":choice("metal_dark",HOOK_MATS,"Independent metal/wood hook finish")}
     md={"bbox_cm":{"min":[-24,-24,0],"max":[24,24,175],"size":[48,48,175]},
         "mount":"floor","role":"storage",
         "clearance_cm":{"front":45,"side":35,"behind":30},
