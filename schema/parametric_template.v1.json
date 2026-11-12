@@ -99,7 +99,14 @@
               "discrete_structure",
               "rebuild_surface",
               "articulate",
-              "static_template"
+              "static_template",
+              "spline_extrusion",
+              "cutout_boolean",
+              "surface_tiling",
+              "terrain_heightfield",
+              "scatter_instances",
+              "fabric_tension",
+              "water_surface"
             ]
           },
           "material_slot": {
@@ -154,6 +161,10 @@
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]*$"
             }
+          },
+          "operation_parameters": {
+            "type": "object",
+            "description": "Specialized operation fields; validating Python contract requires declared operation-specific keys. Do not infer renderer implementation."
           }
         }
       }
@@ -186,7 +197,16 @@
                 "wax",
                 "mirror",
                 "foam",
-                "emissive"
+                "emissive",
+                "rubber",
+                "concrete_cement",
+                "soil_substrate",
+                "water_liquid",
+                "composite",
+                "asphalt_bitumen",
+                "synthetic_turf",
+                "insulation",
+                "photovoltaic"
               ]
             },
             "material_type": {
@@ -461,6 +481,18 @@
           "pattern": "^[0-9a-f]{64}$"
         }
       }
+    },
+    "subcategory": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Optional 44-domain discriminator; required in new full-home authoring workflow, legacy draft templates remain parseable."
+    },
+    "environment_profile": {
+      "type": "string",
+      "description": "Physical site environmental profile, requires domain-specific review."
+    },
+    "extension_status": {
+      "const": "schema_only_not_rendered"
     }
   }
 }

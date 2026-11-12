@@ -1,0 +1,1021 @@
+{
+  "schema_version": 1,
+  "title": "Interior full-home geometry and physical material extension ontology",
+  "authoring_rule": "All extensions are schema complete but NOT implemented by Blender or Three.js; never claim a browser-ready object or safe installation from these definitions.",
+  "strict_units": [
+    "cm",
+    "mm",
+    "degrees",
+    "percent",
+    "m2",
+    "m3",
+    "liters",
+    "liters_per_minute",
+    "kg",
+    "kg_per_m2",
+    "kilowatts",
+    "watts",
+    "newtons",
+    "pressure_kpa",
+    "watt_per_m2"
+  ],
+  "geom_extensions": {
+    "spline_extrusion": {
+      "input_contract": {
+        "path_points_cm": "array of 3D coordinates >=2; no duplicate consecutive nodes",
+        "profile_cross_section_cm": "closed 2D polygon >=3 vertices",
+        "closed_path": "boolean",
+        "corner_mode": "miter|bevel|round",
+        "min_bend_radius_cm": "positive form-owned constraint"
+      },
+      "topology_guards": [
+        "closed_manifold_or_explicit_open_profile",
+        "non_self_intersecting",
+        "minimum_bend_radius",
+        "join_caps_and_endpoints"
+      ],
+      "real_geometry": [
+        "recompute_actual_bbox_cm",
+        "recompute_material_local_uv",
+        "preserve_wall_and_utility_anchors"
+      ],
+      "examples": [
+        "fence",
+        "gutter",
+        "pipe",
+        "handrail"
+      ],
+      "implementation": {
+        "blender": "not_implemented",
+        "threejs": "not_implemented"
+      },
+      "schema_defined": true,
+      "impl_status": "schema_only",
+      "input_json_schema": {
+        "type": "object",
+        "required": [
+          "path_points_cm",
+          "profile_cross_section_cm",
+          "closed_path",
+          "corner_mode",
+          "min_bend_radius_cm"
+        ],
+        "properties": {
+          "path_points_cm": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "profile_cross_section_cm": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "closed_path": {
+            "type": "boolean"
+          },
+          "corner_mode": {
+            "enum": [
+              "miter",
+              "bevel",
+              "round"
+            ]
+          },
+          "min_bend_radius_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "cutout_boolean": {
+      "input_contract": {
+        "host_surface_id": "stable scene host ID",
+        "cutouts": "array of typed 2D openings in host local cm with depth",
+        "clearance_cm": "minimum remaining border/edge clearance",
+        "penetration_depth_cm": "positive depth"
+      },
+      "topology_guards": [
+        "not_structural_load_bearing_without_engineering_review",
+        "opening_not_overlap_structure",
+        "no_boolean_coplanar_artifacts",
+        "watertight_when_required"
+      ],
+      "real_geometry": [
+        "opening_anchors_follow_host",
+        "recompute_wall_usable_spans",
+        "update_collider"
+      ],
+      "examples": [
+        "wall_window",
+        "counter_sink",
+        "balcony_post_footing"
+      ],
+      "implementation": {
+        "blender": "not_implemented",
+        "threejs": "not_implemented"
+      },
+      "schema_defined": true,
+      "impl_status": "schema_only",
+      "input_json_schema": {
+        "type": "object",
+        "required": [
+          "host_surface_id",
+          "cutouts",
+          "clearance_cm",
+          "penetration_depth_cm"
+        ],
+        "properties": {
+          "host_surface_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.:-]{0,100}$"
+          },
+          "cutouts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "origin_xy_cm",
+                "size_xy_cm",
+                "depth_cm"
+              ],
+              "properties": {
+                "origin_xy_cm": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "size_xy_cm": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "depth_cm": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "clearance_cm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "penetration_depth_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "surface_tiling": {
+      "input_contract": {
+        "host_surface_id": "terrain/wall/slab host ID",
+        "tile_width_cm": "positive product size",
+        "tile_length_cm": "positive product size",
+        "joint_width_cm": "nonnegative chosen by form",
+        "layout": "grid|running_bond|herringbone|irregular",
+        "rotation_deg": "angle in local host frame"
+      },
+      "topology_guards": [
+        "real_coverage_not_stretched_tile",
+        "real_joint_pitch",
+        "bounded_instance_count",
+        "edge_cut_and_grout"
+      ],
+      "real_geometry": [
+        "update_uv_physical_pitch",
+        "recompute_coverage_area_m2"
+      ],
+      "examples": [
+        "garden_paving",
+        "wall_tiles",
+        "deck_planks"
+      ],
+      "implementation": {
+        "blender": "not_implemented",
+        "threejs": "not_implemented"
+      },
+      "schema_defined": true,
+      "impl_status": "schema_only",
+      "input_json_schema": {
+        "type": "object",
+        "required": [
+          "host_surface_id",
+          "tile_width_cm",
+          "tile_length_cm",
+          "joint_width_cm",
+          "layout",
+          "rotation_deg"
+        ],
+        "properties": {
+          "host_surface_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.:-]{0,100}$"
+          },
+          "tile_width_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "tile_length_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "joint_width_cm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "layout": {
+            "enum": [
+              "grid",
+              "running_bond",
+              "herringbone",
+              "irregular"
+            ]
+          },
+          "rotation_deg": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "terrain_heightfield": {
+      "input_contract": {
+        "area_polygon_cm": "non self intersecting XY polygon",
+        "elevation_grid_cm": "regular sampled elevations",
+        "cell_spacing_cm": "positive area-specific spacing",
+        "boundary_interpolation": "linear|smooth",
+        "drainage_grade_percent": "optional site-engineered"
+      },
+      "topology_guards": [
+        "grid_dimensions_match_extent",
+        "no_unbounded_extrema",
+        "retain_earth_contact",
+        "slope_constraints_require_external_review"
+      ],
+      "real_geometry": [
+        "recompute_surface_area_m2",
+        "recompute_edge_anchors",
+        "recompute_surface_collision"
+      ],
+      "examples": [
+        "garden_terrain",
+        "driveway_slope",
+        "raised_beds"
+      ],
+      "implementation": {
+        "blender": "not_implemented",
+        "threejs": "not_implemented"
+      },
+      "schema_defined": true,
+      "impl_status": "schema_only",
+      "input_json_schema": {
+        "type": "object",
+        "required": [
+          "area_polygon_cm",
+          "elevation_grid_cm",
+          "cell_spacing_cm",
+          "boundary_interpolation"
+        ],
+        "properties": {
+          "area_polygon_cm": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "elevation_grid_cm": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "cell_spacing_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "boundary_interpolation": {
+            "enum": [
+              "linear",
+              "smooth"
+            ]
+          },
+          "drainage_grade_percent": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "scatter_instances": {
+      "input_contract": {
+        "host_surface_id": "stable host reference",
+        "distribution_area_polygon_cm": "valid polygon",
+        "density_per_m2": "nonnegative bounded after author approval",
+        "distribution": "uniform|poisson|grid|cluster",
+        "seed": "deterministic unsigned integer",
+        "minimum_separation_cm": "positive value declared by form"
+      },
+      "topology_guards": [
+        "placement_respects_anchor_and_avoids_exclusions",
+        "actual_quantity_bounded",
+        "no_scatter_into_walkway",
+        "instanced_visual_not_equivalent_to_actual_load"
+      ],
+      "real_geometry": [
+        "post_scatter_bounds",
+        "coverage_area_cm2",
+        "actual_instance_count"
+      ],
+      "examples": [
+        "lawn_grass",
+        "flowerbed",
+        "pebbles"
+      ],
+      "implementation": {
+        "blender": "not_implemented",
+        "threejs": "not_implemented"
+      },
+      "schema_defined": true,
+      "impl_status": "schema_only",
+      "input_json_schema": {
+        "type": "object",
+        "required": [
+          "host_surface_id",
+          "distribution_area_polygon_cm",
+          "density_per_m2",
+          "distribution",
+          "seed",
+          "minimum_separation_cm"
+        ],
+        "properties": {
+          "host_surface_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.:-]{0,100}$"
+          },
+          "distribution_area_polygon_cm": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "density_per_m2": {
+            "type": "number",
+            "minimum": 0
+          },
+          "distribution": {
+            "enum": [
+              "uniform",
+              "poisson",
+              "grid",
+              "cluster"
+            ]
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "minimum_separation_cm": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fabric_tension": {
+      "input_contract": {
+        "anchors_cm": "3 or more stable, load-bearing declared anchor points",
+        "surface_type": "triangular|quad|segmented",
+        "fabric_thickness_mm": "positive controlled thickness",
+        "sag_ratio": "bounded form-specific ratio",
+        "deployment_state": "stowed|deployed|partial",
+        "wind_environment": "external weather classification"
+      },
+      "topology_guards": [
+        "never_imply_structural_certification",
+        "wind_load_requires_engineer",
+        "membrane_does_not_self_intersect",
+        "stowed_envelope_cleared"
+      ],
+      "real_geometry": [
+        "deformation_bbox",
+        "fabric_local_texture_pitch",
+        "connection_anchor_coverage"
+      ],
+      "examples": [
+        "shade_sail",
+        "retractable_awning",
+        "tensioned_screens"
+      ],
+      "implementation": {
+        "blender": "not_implemented",
+        "threejs": "not_implemented"
+      },
+      "schema_defined": true,
+      "impl_status": "schema_only",
+      "input_json_schema": {
+        "type": "object",
+        "required": [
+          "anchors_cm",
+          "surface_type",
+          "fabric_thickness_mm",
+          "sag_ratio",
+          "deployment_state",
+          "wind_environment"
+        ],
+        "properties": {
+          "anchors_cm": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "surface_type": {
+            "enum": [
+              "triangular",
+              "quad",
+              "segmented"
+            ]
+          },
+          "fabric_thickness_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "sag_ratio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "deployment_state": {
+            "enum": [
+              "stowed",
+              "deployed",
+              "partial"
+            ]
+          },
+          "wind_environment": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.:-]{0,100}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "water_surface": {
+      "input_contract": {
+        "basin_id": "host basin mesh/space",
+        "water_level_cm": "absolute local waterline cm",
+        "boundary_polygon_cm": "closed polygon",
+        "optical_type": "clear|turbid|reflective",
+        "wave_amplitude_cm": "small shader displacement bound"
+      },
+      "topology_guards": [
+        "decorative_surface_not_fluid_simulation",
+        "no_claim_water_proofing_or_pool_safety",
+        "no_water_leak_through_basin",
+        "edge_collision_and_child_safety_review"
+      ],
+      "real_geometry": [
+        "water_volume_l_when_valid_basin",
+        "surface_bounds_cm",
+        "visible_depth_for_shader"
+      ],
+      "examples": [
+        "pond",
+        "pool",
+        "fountain",
+        "birdbath"
+      ],
+      "implementation": {
+        "blender": "not_implemented",
+        "threejs": "not_implemented"
+      },
+      "schema_defined": true,
+      "impl_status": "schema_only",
+      "input_json_schema": {
+        "type": "object",
+        "required": [
+          "basin_id",
+          "water_level_cm",
+          "boundary_polygon_cm",
+          "optical_type",
+          "wave_amplitude_cm"
+        ],
+        "properties": {
+          "basin_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.:-]{0,100}$"
+          },
+          "water_level_cm": {
+            "type": "number"
+          },
+          "boundary_polygon_cm": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "optical_type": {
+            "enum": [
+              "clear",
+              "turbid",
+              "reflective"
+            ]
+          },
+          "wave_amplitude_cm": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "material_families": {
+    "rubber": {
+      "types": [
+        "sbr",
+        "epdm",
+        "silicone",
+        "natural",
+        "recycled"
+      ],
+      "color_modes": [
+        "solid",
+        "multi",
+        "blend",
+        "pattern"
+      ],
+      "patterns": [
+        "none",
+        "speckle",
+        "tread",
+        "geometric"
+      ],
+      "pbr_required": [
+        "base_color",
+        "roughness",
+        "normal",
+        "occlusion"
+      ],
+      "metric_required": [
+        "surface_repeat_cm",
+        "thickness_mm"
+      ],
+      "safety_requirements": [
+        "slip_rating_requires_product_data",
+        "uv_weather_requires_review"
+      ],
+      "pbr_parameterization": "material_family + type + finish + colorway + pattern + local_metric_uv",
+      "impl_status": "schema_only",
+      "authoring_requirements": [
+        "named_surface_slot",
+        "real_world_texture_repeat",
+        "proven_texture_rights",
+        "material_class_compatibility"
+      ],
+      "applicable_subcategories": [
+        "outdoor_groundworks",
+        "outdoor_play_recreation",
+        "home_fitness",
+        "cleaning_maintenance",
+        "safety_security",
+        "outdoor_utilities",
+        "irrigation_drainage",
+        "garage_workshop"
+      ]
+    },
+    "concrete_cement": {
+      "types": [
+        "cast",
+        "precast",
+        "paver",
+        "microcement"
+      ],
+      "color_modes": [
+        "solid",
+        "multi",
+        "blend",
+        "pattern"
+      ],
+      "patterns": [
+        "none",
+        "aggregate",
+        "sawcut",
+        "stamped"
+      ],
+      "pbr_required": [
+        "base_color",
+        "roughness",
+        "normal",
+        "occlusion"
+      ],
+      "metric_required": [
+        "aggregate_scale_cm",
+        "joint_pitch_cm"
+      ],
+      "safety_requirements": [
+        "structural_load_and_frost_rating_not_inferred"
+      ],
+      "pbr_parameterization": "material_family + type + finish + colorway + pattern + local_metric_uv",
+      "impl_status": "schema_only",
+      "authoring_requirements": [
+        "named_surface_slot",
+        "real_world_texture_repeat",
+        "proven_texture_rights",
+        "material_class_compatibility"
+      ],
+      "applicable_subcategories": [
+        "outdoor_groundworks",
+        "outdoor_structures",
+        "architectural_shell",
+        "outdoor_boundary",
+        "storage_construction"
+      ]
+    },
+    "soil_substrate": {
+      "types": [
+        "potting",
+        "topsoil",
+        "sand",
+        "compost",
+        "gravel_mix"
+      ],
+      "color_modes": [
+        "solid",
+        "blend",
+        "pattern"
+      ],
+      "patterns": [
+        "none",
+        "granular",
+        "organic"
+      ],
+      "pbr_required": [
+        "base_color",
+        "roughness",
+        "normal"
+      ],
+      "metric_required": [
+        "grain_scale_mm",
+        "depth_cm"
+      ],
+      "safety_requirements": [
+        "plant_growth_simulation_not_inferred",
+        "water_permeability_requires_external_data"
+      ],
+      "pbr_parameterization": "material_family + type + finish + colorway + pattern + local_metric_uv",
+      "impl_status": "schema_only",
+      "authoring_requirements": [
+        "named_surface_slot",
+        "real_world_texture_repeat",
+        "proven_texture_rights",
+        "material_class_compatibility"
+      ],
+      "applicable_subcategories": [
+        "landscape_plants",
+        "plants_floral",
+        "outdoor_groundworks",
+        "outdoor_utilities"
+      ]
+    },
+    "water_liquid": {
+      "types": [
+        "fresh",
+        "salt",
+        "decorative"
+      ],
+      "color_modes": [
+        "solid",
+        "blend"
+      ],
+      "patterns": [
+        "none",
+        "wave",
+        "foam"
+      ],
+      "pbr_required": [
+        "base_color",
+        "roughness",
+        "ior",
+        "transmission",
+        "normal"
+      ],
+      "metric_required": [
+        "wave_length_cm",
+        "depth_cm"
+      ],
+      "safety_requirements": [
+        "no_fluid_simulation_claim",
+        "no_water_quality_or_pool_code_compliance"
+      ],
+      "pbr_parameterization": "material_family + type + finish + colorway + pattern + local_metric_uv",
+      "impl_status": "schema_only",
+      "authoring_requirements": [
+        "named_surface_slot",
+        "real_world_texture_repeat",
+        "proven_texture_rights",
+        "material_class_compatibility"
+      ],
+      "applicable_subcategories": [
+        "outdoor_water_features",
+        "irrigation_drainage",
+        "spa_wellness"
+      ]
+    },
+    "composite": {
+      "types": [
+        "wpc",
+        "fiberglass",
+        "laminate",
+        "carbon_fiber",
+        "solid_surface"
+      ],
+      "color_modes": [
+        "solid",
+        "multi",
+        "blend",
+        "pattern"
+      ],
+      "patterns": [
+        "none",
+        "grain",
+        "fibers",
+        "speckle"
+      ],
+      "pbr_required": [
+        "base_color",
+        "roughness",
+        "normal"
+      ],
+      "metric_required": [
+        "fiber_pitch_mm",
+        "surface_repeat_cm"
+      ],
+      "safety_requirements": [
+        "span_and_thermal_expansion_needs_approval"
+      ],
+      "pbr_parameterization": "material_family + type + finish + colorway + pattern + local_metric_uv",
+      "impl_status": "schema_only",
+      "authoring_requirements": [
+        "named_surface_slot",
+        "real_world_texture_repeat",
+        "proven_texture_rights",
+        "material_class_compatibility"
+      ],
+      "applicable_subcategories": [
+        "outdoor_groundworks",
+        "outdoor_structures",
+        "outdoor_shade",
+        "outdoor_utilities",
+        "outdoor_boundary"
+      ]
+    },
+    "asphalt_bitumen": {
+      "types": [
+        "hotmix",
+        "roofing_membrane",
+        "shingle",
+        "sealant"
+      ],
+      "color_modes": [
+        "solid",
+        "blend",
+        "pattern"
+      ],
+      "patterns": [
+        "none",
+        "aggregate",
+        "granular"
+      ],
+      "pbr_required": [
+        "base_color",
+        "roughness",
+        "normal"
+      ],
+      "metric_required": [
+        "grain_scale_mm",
+        "layer_thickness_cm"
+      ],
+      "safety_requirements": [
+        "waterproofing_and_traffic_load_are_product_specific"
+      ],
+      "pbr_parameterization": "material_family + type + finish + colorway + pattern + local_metric_uv",
+      "impl_status": "schema_only",
+      "authoring_requirements": [
+        "named_surface_slot",
+        "real_world_texture_repeat",
+        "proven_texture_rights",
+        "material_class_compatibility"
+      ],
+      "applicable_subcategories": [
+        "outdoor_groundworks",
+        "outdoor_structures",
+        "storage_construction"
+      ]
+    },
+    "synthetic_turf": {
+      "types": [
+        "short_pile",
+        "long_pile",
+        "sports"
+      ],
+      "color_modes": [
+        "solid",
+        "multi",
+        "blend"
+      ],
+      "patterns": [
+        "none",
+        "blade_mix"
+      ],
+      "pbr_required": [
+        "base_color",
+        "roughness",
+        "normal",
+        "alpha"
+      ],
+      "metric_required": [
+        "blade_height_mm",
+        "density_per_m2"
+      ],
+      "safety_requirements": [
+        "fire_rating_uv_weather_and_drainage_need_review"
+      ],
+      "pbr_parameterization": "material_family + type + finish + colorway + pattern + local_metric_uv",
+      "impl_status": "schema_only",
+      "authoring_requirements": [
+        "named_surface_slot",
+        "real_world_texture_repeat",
+        "proven_texture_rights",
+        "material_class_compatibility"
+      ],
+      "applicable_subcategories": [
+        "landscape_plants",
+        "outdoor_groundworks",
+        "outdoor_play_recreation"
+      ]
+    },
+    "insulation": {
+      "types": [
+        "mineral_wool",
+        "eps",
+        "xps",
+        "foam_core",
+        "wood_fiber"
+      ],
+      "color_modes": [
+        "solid",
+        "blend"
+      ],
+      "patterns": [
+        "none",
+        "fibrous",
+        "bead"
+      ],
+      "pbr_required": [
+        "base_color",
+        "roughness",
+        "normal"
+      ],
+      "metric_required": [
+        "thickness_cm",
+        "fiber_scale_mm"
+      ],
+      "safety_requirements": [
+        "fire_rating_thermal_values_and_installation_require_certified_data"
+      ],
+      "pbr_parameterization": "material_family + type + finish + colorway + pattern + local_metric_uv",
+      "impl_status": "schema_only",
+      "authoring_requirements": [
+        "named_surface_slot",
+        "real_world_texture_repeat",
+        "proven_texture_rights",
+        "material_class_compatibility"
+      ],
+      "applicable_subcategories": [
+        "architectural_shell",
+        "storage_construction",
+        "outdoor_structures",
+        "garage_workshop",
+        "climate_air"
+      ]
+    },
+    "photovoltaic": {
+      "types": [
+        "monocrystalline",
+        "polycrystalline",
+        "thin_film"
+      ],
+      "color_modes": [
+        "solid",
+        "multi",
+        "pattern"
+      ],
+      "patterns": [
+        "none",
+        "cell_grid",
+        "microtexture"
+      ],
+      "pbr_required": [
+        "base_color",
+        "metalness",
+        "roughness",
+        "normal",
+        "clearcoat"
+      ],
+      "metric_required": [
+        "cell_pitch_cm",
+        "grid_spacing_mm"
+      ],
+      "safety_requirements": [
+        "electrical_output_is_not_inferred_from_surface_material",
+        "roof_load_and_power_specs_need_verified_source"
+      ],
+      "pbr_parameterization": "material_family + type + finish + colorway + pattern + local_metric_uv",
+      "impl_status": "schema_only",
+      "authoring_requirements": [
+        "named_surface_slot",
+        "real_world_texture_repeat",
+        "proven_texture_rights",
+        "material_class_compatibility"
+      ],
+      "applicable_subcategories": [
+        "solar_power_outdoor"
+      ]
+    }
+  },
+  "runtime_implementation_status": {
+    "schema": "defined_and_versioned",
+    "blender_geometry": "not_implemented",
+    "threejs_geometry": "not_implemented",
+    "material_browser_parity": "not_implemented",
+    "engineering_certified": false
+  },
+  "admission_gates": [
+    "human_visual_check",
+    "blender_geometry_and_material_reference",
+    "glb_mat_slots_and_stable_mesh_nodes",
+    "browser_pbr_parity",
+    "scene_collision_clearance",
+    "engineering_review_if_fixed_or_regulated",
+    "local_legal_code_standards_when_applicable"
+  ]
+}

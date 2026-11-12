@@ -1,0 +1,1764 @@
+{
+  "schema_version": 1,
+  "name": "Interior Whole Home Typed Parameter Ontology",
+  "semantics_version": 1,
+  "note": "All 173 distinct parameter names across 44 subcategories have types/units without fabricated per-item numeric bounds. Source Blender form specs retain authoritative existing min/max/default. Future forms must author constraints.",
+  "value_kinds": [
+    "number",
+    "integer",
+    "boolean",
+    "semantic_id",
+    "vector2_cm",
+    "vector3_cm"
+  ],
+  "unit_usage": "External dimensions in cm, local coordinates in cm; geometry transforms in 0.01 metres per cm, separate physical labels from product safety claims.",
+  "parameters": {
+    "access_clearance_cm": {
+      "name": "access_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "acoustic_gap_cm": {
+      "name": "acoustic_gap_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "age_band": {
+      "name": "age_band",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "notes": "An illustrative age band is not a child-safety certification."
+    },
+    "airflow_vector": {
+      "name": "airflow_vector",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "local XYZ; signed coordinates allowed; physically meaningful scene anchor"
+    },
+    "anchor_depth_cm": {
+      "name": "anchor_depth_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "anchor_position_cm": {
+      "name": "anchor_position_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "local XYZ; signed coordinates allowed; physically meaningful scene anchor"
+    },
+    "anchor_strength": {
+      "name": "anchor_strength",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "anchor_type": {
+      "name": "anchor_type",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "anchoring": {
+      "name": "anchoring",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "anti_tip": {
+      "name": "anti_tip",
+      "value_kind": "boolean",
+      "unit": "boolean",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "appliance_cutout_cm": {
+      "name": "appliance_cutout_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "appliance_envelope_cm": {
+      "name": "appliance_envelope_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "local XYZ; signed coordinates allowed; physically meaningful scene anchor"
+    },
+    "approach_clearance_cm": {
+      "name": "approach_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "basin_width_cm": {
+      "name": "basin_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "bay_width_cm": {
+      "name": "bay_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "boundary_length_cm": {
+      "name": "boundary_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "cable_clearance_cm": {
+      "name": "cable_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "cable_path_cm": {
+      "name": "cable_path_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "cable_route_cm": {
+      "name": "cable_route_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "canopy_cm": {
+      "name": "canopy_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "canopy_width_cm": {
+      "name": "canopy_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "capacity_l": {
+      "name": "capacity_l",
+      "value_kind": "number",
+      "unit": "liters",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "capacity_ml": {
+      "name": "capacity_ml",
+      "value_kind": "number",
+      "unit": "milliliters",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "ceiling_clearance_cm": {
+      "name": "ceiling_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "chair_pullback_cm": {
+      "name": "chair_pullback_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "child_safety_zone": {
+      "name": "child_safety_zone",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "clearance_cm": {
+      "name": "clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "connector_size": {
+      "name": "connector_size",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "counter_height_cm": {
+      "name": "counter_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "coverage_radius_cm": {
+      "name": "coverage_radius_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "deploy_angle_deg": {
+      "name": "deploy_angle_deg",
+      "value_kind": "number",
+      "unit": "degrees",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "depth_cm": {
+      "name": "depth_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "desk_footprint_cm": {
+      "name": "desk_footprint_cm",
+      "value_kind": "vector2_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "footprint XY; positive; ordered [width, depth]"
+    },
+    "device_bbox_cm": {
+      "name": "device_bbox_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "dimensions XYZ; positive; ordered [width, depth, height]"
+    },
+    "device_size_cm": {
+      "name": "device_size_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "local XYZ; signed coordinates allowed; physically meaningful scene anchor"
+    },
+    "diameter_cm": {
+      "name": "diameter_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "door_swing_cm": {
+      "name": "door_swing_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "drain": {
+      "name": "drain",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "drain_position_cm": {
+      "name": "drain_position_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "local XYZ; signed coordinates allowed; physically meaningful scene anchor"
+    },
+    "drainage_grade": {
+      "name": "drainage_grade",
+      "value_kind": "number",
+      "unit": "percent",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "drainage_requirement": {
+      "name": "drainage_requirement",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "drop_cm": {
+      "name": "drop_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "duct_diameter_cm": {
+      "name": "duct_diameter_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "entrapment_gap_cm": {
+      "name": "entrapment_gap_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "equipment_bbox_cm": {
+      "name": "equipment_bbox_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "dimensions XYZ; positive; ordered [width, depth, height]"
+    },
+    "external_bbox_cm": {
+      "name": "external_bbox_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "dimensions XYZ; positive; ordered [width, depth, height]"
+    },
+    "fall_height_cm": {
+      "name": "fall_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "finish_thickness_cm": {
+      "name": "finish_thickness_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "fixture_depth_cm": {
+      "name": "fixture_depth_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "fixture_width_cm": {
+      "name": "fixture_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "footing_cm": {
+      "name": "footing_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "frame_height_cm": {
+      "name": "frame_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "frame_width_cm": {
+      "name": "frame_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "front_clearance_cm": {
+      "name": "front_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "gas_electrical_connector": {
+      "name": "gas_electrical_connector",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "grade_percent": {
+      "name": "grade_percent",
+      "value_kind": "number",
+      "unit": "percent",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "ground_footprint_cm": {
+      "name": "ground_footprint_cm",
+      "value_kind": "vector2_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "footprint XY; positive; ordered [width, depth]"
+    },
+    "heat_clearance_cm": {
+      "name": "heat_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "heater_kw": {
+      "name": "heater_kw",
+      "value_kind": "number",
+      "unit": "kilowatts",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "height_cm": {
+      "name": "height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "host_surface_id": {
+      "name": "host_surface_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "host_wall_id": {
+      "name": "host_wall_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "hot_clearance_cm": {
+      "name": "hot_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "instrument_bbox_cm": {
+      "name": "instrument_bbox_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "dimensions XYZ; positive; ordered [width, depth, height]"
+    },
+    "kelvin": {
+      "name": "kelvin",
+      "value_kind": "number",
+      "unit": "kelvin",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "legroom_cm": {
+      "name": "legroom_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "length_cm": {
+      "name": "length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "light_clearance_cm": {
+      "name": "light_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "light_position_cm": {
+      "name": "light_position_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "local XYZ; signed coordinates allowed; physically meaningful scene anchor"
+    },
+    "light_spread_deg": {
+      "name": "light_spread_deg",
+      "value_kind": "number",
+      "unit": "degrees",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "load_context": {
+      "name": "load_context",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "notes": "Form must declare an approved allowed vocabulary before production."
+    },
+    "load_kg": {
+      "name": "load_kg",
+      "value_kind": "number",
+      "unit": "kg",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "maintenance_access_cm": {
+      "name": "maintenance_access_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "maintenance_clearance_cm": {
+      "name": "maintenance_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "module_depth_cm": {
+      "name": "module_depth_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "module_width_cm": {
+      "name": "module_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "monitor_ergonomics": {
+      "name": "monitor_ergonomics",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "motion_clearance_cm": {
+      "name": "motion_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "mount_height_cm": {
+      "name": "mount_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "mount_type": {
+      "name": "mount_type",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "mounting_height_cm": {
+      "name": "mounting_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "noise_clearance_cm": {
+      "name": "noise_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "occupied_width_cm": {
+      "name": "occupied_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "opening_anchor": {
+      "name": "opening_anchor",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "opening_envelope_cm": {
+      "name": "opening_envelope_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "opening_height_cm": {
+      "name": "opening_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "opening_width_cm": {
+      "name": "opening_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "orientation_deg": {
+      "name": "orientation_deg",
+      "value_kind": "number",
+      "unit": "degrees",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "passage_clear_cm": {
+      "name": "passage_clear_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "pattern_pitch_cm": {
+      "name": "pattern_pitch_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "pattern_scale_cm": {
+      "name": "pattern_scale_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "pipe_diameter_cm": {
+      "name": "pipe_diameter_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "plant_density": {
+      "name": "plant_density",
+      "value_kind": "number",
+      "unit": "per_m2",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "planting_density": {
+      "name": "planting_density",
+      "value_kind": "number",
+      "unit": "per_m2",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "play_zone_cm": {
+      "name": "play_zone_cm",
+      "value_kind": "vector2_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "footprint XY; positive; ordered [width, depth]"
+    },
+    "playing_clearance_cm": {
+      "name": "playing_clearance_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "local XYZ; signed coordinates allowed; physically meaningful scene anchor"
+    },
+    "plumbing_offset_cm": {
+      "name": "plumbing_offset_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "local XYZ; signed coordinates allowed; physically meaningful scene anchor"
+    },
+    "post_spacing_cm": {
+      "name": "post_spacing_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "pot_diameter_cm": {
+      "name": "pot_diameter_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "power_position_cm": {
+      "name": "power_position_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "local XYZ; signed coordinates allowed; physically meaningful scene anchor"
+    },
+    "power_supply": {
+      "name": "power_supply",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "power_w": {
+      "name": "power_w",
+      "value_kind": "number",
+      "unit": "watts",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "projection_cm": {
+      "name": "projection_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "pump_flow_lpm": {
+      "name": "pump_flow_lpm",
+      "value_kind": "number",
+      "unit": "liters_per_minute",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "quantity": {
+      "name": "quantity",
+      "value_kind": "integer",
+      "unit": "count",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "rail_height_cm": {
+      "name": "rail_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "ramp_grade": {
+      "name": "ramp_grade",
+      "value_kind": "number",
+      "unit": "percent",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "reach_clearance_cm": {
+      "name": "reach_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "reach_height_cm": {
+      "name": "reach_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "roof_anchoring": {
+      "name": "roof_anchoring",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "root_depth_cm": {
+      "name": "root_depth_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "root_space": {
+      "name": "root_space",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "notes": "Form must declare an approved allowed vocabulary before production."
+    },
+    "run_length_cm": {
+      "name": "run_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "safety_clearance_cm": {
+      "name": "safety_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "screen_width_cm": {
+      "name": "screen_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "seasonal_installation": {
+      "name": "seasonal_installation",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "seasonal_state": {
+      "name": "seasonal_state",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "notes": "Form must declare an approved allowed vocabulary before production."
+    },
+    "seat_depth_cm": {
+      "name": "seat_depth_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "seat_height_cm": {
+      "name": "seat_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "seating_capacity": {
+      "name": "seating_capacity",
+      "value_kind": "integer",
+      "unit": "count",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "service_gap_cm": {
+      "name": "service_gap_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "shelf_spacing_cm": {
+      "name": "shelf_spacing_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "side_clearance_cm": {
+      "name": "side_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "sleep_length_cm": {
+      "name": "sleep_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "sleep_width_cm": {
+      "name": "sleep_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "slip_rating": {
+      "name": "slip_rating",
+      "value_kind": "number",
+      "unit": "certified_rating_unknown_unit",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "requires_external_engineering_or_product_rating": true
+    },
+    "slope_percent": {
+      "name": "slope_percent",
+      "value_kind": "number",
+      "unit": "percent",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "snow_wind_load": {
+      "name": "snow_wind_load",
+      "value_kind": "number",
+      "unit": "pressure_kpa",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "requires_external_engineering_or_product_rating": true,
+      "negative_allowed": false
+    },
+    "soil_volume_l": {
+      "name": "soil_volume_l",
+      "value_kind": "number",
+      "unit": "liters",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "span_cm": {
+      "name": "span_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "speaker_angle_deg": {
+      "name": "speaker_angle_deg",
+      "value_kind": "number",
+      "unit": "degrees",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "stack_height_cm": {
+      "name": "stack_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "step_rise_cm": {
+      "name": "step_rise_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "storage_clearance_cm": {
+      "name": "storage_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "storage_footprint_cm": {
+      "name": "storage_footprint_cm",
+      "value_kind": "vector2_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "footprint XY; positive; ordered [width, depth]"
+    },
+    "subsurface_condition": {
+      "name": "subsurface_condition",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "surface_area_m2": {
+      "name": "surface_area_m2",
+      "value_kind": "number",
+      "unit": "m2",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "surface_clearance_cm": {
+      "name": "surface_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "surface_length_cm": {
+      "name": "surface_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "table_height_cm": {
+      "name": "table_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "thickness_cm": {
+      "name": "thickness_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "tilt_deg": {
+      "name": "tilt_deg",
+      "value_kind": "number",
+      "unit": "degrees",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "tool_length_cm": {
+      "name": "tool_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "tool_load_kg": {
+      "name": "tool_load_kg",
+      "value_kind": "number",
+      "unit": "kg",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "top_depth_cm": {
+      "name": "top_depth_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "top_height_cm": {
+      "name": "top_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "top_width_cm": {
+      "name": "top_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "turning_circle_cm": {
+      "name": "turning_circle_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "utility_footprint_cm": {
+      "name": "utility_footprint_cm",
+      "value_kind": "vector2_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "footprint XY; positive; ordered [width, depth]"
+    },
+    "utility_height_cm": {
+      "name": "utility_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "vehicle_clearance_cm": {
+      "name": "vehicle_clearance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "vent_gap_cm": {
+      "name": "vent_gap_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "ventilation_flow": {
+      "name": "ventilation_flow",
+      "value_kind": "number",
+      "unit": "m3_per_hour",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "view_distance_cm": {
+      "name": "view_distance_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "visibility": {
+      "name": "visibility",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "wall_length_cm": {
+      "name": "wall_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "wall_projection_cm": {
+      "name": "wall_projection_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "water_connector_cm": {
+      "name": "water_connector_cm",
+      "value_kind": "vector3_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "local XYZ; signed coordinates allowed; physically meaningful scene anchor"
+    },
+    "water_depth_cm": {
+      "name": "water_depth_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "water_flow_lpm": {
+      "name": "water_flow_lpm",
+      "value_kind": "number",
+      "unit": "liters_per_minute",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false
+    },
+    "water_need": {
+      "name": "water_need",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "notes": "Form must declare an approved allowed vocabulary before production."
+    },
+    "watering_need": {
+      "name": "watering_need",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "notes": "Form must declare an approved allowed vocabulary before production."
+    },
+    "weather_exposure": {
+      "name": "weather_exposure",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "notes": "Form must declare an approved allowed vocabulary before production."
+    },
+    "weatherproofing": {
+      "name": "weatherproofing",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "wet_zone": {
+      "name": "wet_zone",
+      "value_kind": "boolean",
+      "unit": "boolean",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "width_cm": {
+      "name": "width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "wind_load": {
+      "name": "wind_load",
+      "value_kind": "number",
+      "unit": "pressure_kpa",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "requires_external_engineering_or_product_rating": true,
+      "negative_allowed": false
+    },
+    "wind_shelter": {
+      "name": "wind_shelter",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "wind_stability": {
+      "name": "wind_stability",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "value_vocabulary_declared_by_form",
+      "physical_provenance": "requires_project_defined_semantics",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa"
+    },
+    "work_height_cm": {
+      "name": "work_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "working_area_cm": {
+      "name": "working_area_cm",
+      "value_kind": "vector2_cm",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "vector_basis": "footprint XY; positive; ordered [width, depth]"
+    },
+    "worktop_depth_cm": {
+      "name": "worktop_depth_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    },
+    "worktop_width_cm": {
+      "name": "worktop_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "source": "44_subcategory_physical_requirements",
+      "numeric_bounds_status": "requires_form_design_review",
+      "physical_provenance": "physical_value_must_be_measured_or_approved",
+      "runtime_availability": "contract_only_until_form_source_and_browser_qa",
+      "negative_allowed": false,
+      "strictly_positive_required": true
+    }
+  }
+}

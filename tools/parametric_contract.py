@@ -203,15 +203,38 @@ def validate_material(payload: dict) -> dict:
     if not isinstance(payload, dict):
         raise ContractError("Material must be a JSON object")
     _, rules, _, _, _ = load()
-    materials = rules["material_system"]["material_families"]
-    allowed_payload={"slot","category","material_family","material_type","colorway","pattern","roughness","metalness","ior","finish_ref"}
+    extension = read("parametric_extensions.v1.json")
+    materials = {**rules["material_system"]["material_families"],
+                 **extension["material_families"]}
+    allowed_payload={"slot","category","subcategory","family","form","material_family","material_type","colorway","pattern","roughness","metalness","ior","finish_ref"}
     if set(payload) - allowed_payload:
         raise ContractError("Unknown material fields: " + ", ".join(sorted(set(payload)-allowed_payload)))
     name=payload.get("material_family")
     if name not in materials:
         raise ContractError(f"Unknown material family: {name}")
     category=payload.get("category")
-    if category is not None:
+    subgroup=payload.get("subcategory")
+    if subgroup:
+        groups=read("home_parameter_profiles.v1.json")
+        group=next((g for g in groups["groups"] if g["id"]==subgroup),None)
+        if group is None or group["parent"]!=category:
+            raise ContractError("Invalid subcategory-to-category mapping")
+        group_materials={m["id"] for m in group["material_families"]}
+        group_materials |= {m for m,s in extension["material_families"].items()
+                            if subgroup in s.get("applicable_subcategories",[])}
+        if name not in group_materials:
+            raise ContractError("Material not permitted for subcategory")
+        if payload.get("family"):
+            f=next((f for f in groups["families"] if f["family"]==payload["family"]),None)
+            if f is None or f["group"]!=subgroup or payload.get("form") not in {x["id"] for x in f["forms"]}:
+                raise ContractError("Invalid material family/form mapping")
+            if payload.get("slot") not in f["material_slots"]:
+                raise ContractError("Material slot not declared for family")
+        else:
+            policy=next((c for c in rules["category_policies"] if c["id"]==category),None)
+            if policy is None or payload.get("slot") not in policy["proposed_slots"]:
+                raise ContractError("Unapproved material slot")
+    elif category is not None:
         policy=next((c for c in rules["category_policies"] if c["id"]==category),None)
         if policy is None:
             raise ContractError("Unknown category")
@@ -296,14 +319,38 @@ def validate_template(doc: dict) -> dict:
     cat=next((c for c in rules["category_policies"] if c["id"]==doc["category"]),None)
     if cat is None:
         raise ContractError("Unknown category")
+    ext=read("parametric_extensions.v1.json")
+    profile=read("home_parameter_profiles.v1.json")
+    subgroup=doc.get("subcategory")
+    effective_ops=set(cat["allowed_operations"])
+    if subgroup:
+        group=next((g for g in profile["groups"] if g["id"]==subgroup),None)
+        if group is None or group["parent"]!=doc["category"]:
+            raise ContractError("Unknown or wrong full-home subcategory")
+        family=next((f for f in profile["families"] if f["family"]==doc["family"]),None)
+        if family is None or family["group"]!=subgroup or doc["form"] not in {x["id"] for x in family["forms"]}:
+            raise ContractError("New component template must reference enumerated family/form")
+        effective_ops |= {x["op"] for x in group["geometry_ops"]}
+        if doc.get("environment_profile") and doc["environment_profile"] not in group["environment_profiles"]:
+            raise ContractError("Environment not declared for subcategory")
     ids=[p["part_id"] for p in doc["parts"]]
     if len(set(ids))!=len(ids):
         raise ContractError("Duplicate component part_id")
-    operations=set(cat["allowed_operations"])
+    operations=effective_ops
     for p in doc["parts"]:
         op=p["geometry_operation"]
         if op not in operations:
-            raise ContractError("Geometry operation not allowed by category: " + op)
+            raise ContractError("Geometry operation not allowed by category/subcategory: " + op)
+        if op in ext["geom_extensions"]:
+            special=ext["geom_extensions"][op]
+            if not p.get("operation_parameters"):
+                raise ContractError("Special geometry requires operation_parameters: " + op)
+            try:
+                jsonschema.validate(p["operation_parameters"],special["input_json_schema"])
+            except jsonschema.ValidationError as e:
+                raise ContractError("Invalid specialized geometry operation "+op+": "+e.message) from e
+            if op in ("terrain_heightfield","fabric_tension","water_surface") and doc["authoring_status"]=="browser_runtime_verified":
+                raise ContractError("Specialized geometry has no verified browser implementation")
         if p["material_slot"] not in doc["material_slots"]:
             raise ContractError("Part references undeclared material slot: " + p["material_slot"])
         if op=="rigid_uniform" and ("min_scale" not in p or "max_scale" not in p):
@@ -325,6 +372,8 @@ def validate_template(doc: dict) -> dict:
     for slot, m in doc["material_slots"].items():
         payload={"category":doc["category"],"slot":slot,"material_family":m["material_family"],
                  "material_type":m.get("material_type"),"colorway":m["colorway"]}
+        if subgroup:
+            payload.update({"subcategory":subgroup,"family":doc["family"],"form":doc["form"]})
         if "pattern" in m:
             pattern=m["pattern"]
             payload["pattern"]={"pattern_type":pattern["pattern_type"],
@@ -336,8 +385,10 @@ def validate_template(doc: dict) -> dict:
         validate_material(payload)
     if doc["authoring_status"]!="draft" and "source_commit" not in doc.get("provenance",{}):
         raise ContractError("Built model needs source commit provenance")
-    return {"valid":True,"category":doc["category"],"form":doc["family"]+"/"+doc["form"],
+    return {"valid":True,"category":doc["category"],"subcategory":subgroup,
+            "form":doc["family"]+"/"+doc["form"],
             "parts":len(ids),"material_slots":len(doc["material_slots"]),
+            "specialized_geometry_schema_only":any(p["geometry_operation"] in ext["geom_extensions"] for p in doc["parts"]),
             "authoring_status":doc["authoring_status"],"human_approved":False,
             "browser_verified_by_this_check":False}
 
