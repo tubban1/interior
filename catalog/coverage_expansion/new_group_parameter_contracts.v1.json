@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "status": "design_level_semantic_proposal_not_runtime_source",
+  "rule": "Global semantic names have types/units; each new domain inherits relevant candidates. Form author chooses applicable subset, supplies measured bounds and implementation. No made-up numeric defaults.",
+  "group_parameter_keys": {
+    "hand_tools": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "tool_length_cm",
+      "grip_diameter_cm",
+      "handle_length_cm",
+      "working_head_width_cm",
+      "tool_weight_kg"
+    ],
+    "power_tools": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "tool_length_cm",
+      "power_w",
+      "nominal_voltage_v",
+      "battery_capacity_wh",
+      "rotational_speed_rpm",
+      "working_area_cm"
+    ],
+    "fasteners_hardware": [
+      "length_cm",
+      "diameter_cm",
+      "thread_pitch_mm",
+      "load_kg",
+      "material_family_id",
+      "connector_size"
+    ],
+    "painting_decorating": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "capacity_ml",
+      "coverage_radius_cm",
+      "tool_length_cm",
+      "material_family_id"
+    ],
+    "measuring_testing": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "measurement_range_min",
+      "measurement_range_max",
+      "measurement_unit_id",
+      "power_supply"
+    ],
+    "hair_grooming": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "power_w",
+      "handle_length_cm",
+      "tool_weight_kg"
+    ],
+    "bathroom_personal_items": [
+      "width_cm",
+      "height_cm",
+      "depth_cm",
+      "capacity_ml",
+      "quantity",
+      "material_family_id"
+    ],
+    "home_health_devices": [
+      "width_cm",
+      "height_cm",
+      "depth_cm",
+      "power_supply",
+      "measurement_unit_id",
+      "battery_capacity_wh",
+      "display_size_cm"
+    ],
+    "clothing": [
+      "garment_size_id",
+      "chest_circumference_cm",
+      "waist_circumference_cm",
+      "sleeve_length_cm",
+      "inseam_length_cm",
+      "fabric_drape_id",
+      "fabric_thickness_mm"
+    ],
+    "footwear_accessories": [
+      "footwear_size_id",
+      "foot_length_cm",
+      "heel_height_cm",
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "material_family_id"
+    ],
+    "luggage_storage": [
+      "width_cm",
+      "height_cm",
+      "depth_cm",
+      "capacity_l",
+      "load_kg",
+      "material_family_id"
+    ],
+    "vehicles_and_bikes": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "load_kg",
+      "turning_circle_cm",
+      "wheel_diameter_cm",
+      "seat_height_cm"
+    ],
+    "vehicle_accessories": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "wheel_diameter_cm",
+      "power_w",
+      "material_family_id"
+    ],
+    "sports_equipment": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "diameter_cm",
+      "load_kg",
+      "grip_diameter_cm",
+      "working_area_cm"
+    ],
+    "camping_travel": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "capacity_l",
+      "load_kg",
+      "weather_exposure",
+      "folded_length_cm"
+    ],
+    "fresh_produce": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "diameter_cm",
+      "produce_shape_id",
+      "ripeness_state_id",
+      "quantity"
+    ],
+    "bakery_prepared_food": [
+      "length_cm",
+      "width_cm",
+      "height_cm",
+      "diameter_cm",
+      "portion_count",
+      "food_shape_id",
+      "quantity"
+    ],
+    "pantry_packaging": [
+      "width_cm",
+      "height_cm",
+      "depth_cm",
+      "capacity_ml",
+      "capacity_l",
+      "package_shape_id",
+      "material_family_id",
+      "quantity"
+    ],
+    "electrical_distribution": [
+      "width_cm",
+      "height_cm",
+      "depth_cm",
+      "nominal_voltage_v",
+      "rated_current_a",
+      "power_w",
+      "ingress_protection_id",
+      "mount_type"
+    ],
+    "plumbing_service": [
+      "width_cm",
+      "height_cm",
+      "depth_cm",
+      "pipe_diameter_cm",
+      "connector_size",
+      "water_flow_lpm",
+      "nominal_pressure_kpa",
+      "mount_type"
+    ]
+  },
+  "added_semantics": {
+    "grip_diameter_cm": {
+      "name": "grip_diameter_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Grip diameter for handheld objects",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "handle_length_cm": {
+      "name": "handle_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Physical handle length",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "working_head_width_cm": {
+      "name": "working_head_width_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Working head width",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "tool_weight_kg": {
+      "name": "tool_weight_kg",
+      "value_kind": "number",
+      "unit": "kg",
+      "meaning_en": "Actual tool mass, not rated load",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "nominal_voltage_v": {
+      "name": "nominal_voltage_v",
+      "value_kind": "number",
+      "unit": "volts",
+      "meaning_en": "Electrical rated voltage, never inferred from rendering",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "battery_capacity_wh": {
+      "name": "battery_capacity_wh",
+      "value_kind": "number",
+      "unit": "watt_hours",
+      "meaning_en": "Battery energy specification",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "rotational_speed_rpm": {
+      "name": "rotational_speed_rpm",
+      "value_kind": "number",
+      "unit": "rpm",
+      "meaning_en": "Mechanical rotation speed",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "thread_pitch_mm": {
+      "name": "thread_pitch_mm",
+      "value_kind": "number",
+      "unit": "mm",
+      "meaning_en": "Fastener thread pitch",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "material_family_id": {
+      "name": "material_family_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "meaning_en": "Material slot ontology key, not a default material",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "measurement_range_min": {
+      "name": "measurement_range_min",
+      "value_kind": "number",
+      "unit": "form_specific",
+      "meaning_en": "Minimum device measurement range in approved unit",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "measurement_range_max": {
+      "name": "measurement_range_max",
+      "value_kind": "number",
+      "unit": "form_specific",
+      "meaning_en": "Maximum device measurement range in approved unit",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "measurement_unit_id": {
+      "name": "measurement_unit_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "meaning_en": "Measurement unit from form approved enum",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "display_size_cm": {
+      "name": "display_size_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Device display diagonal",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "garment_size_id": {
+      "name": "garment_size_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "meaning_en": "Garment size with explicit region system",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "chest_circumference_cm": {
+      "name": "chest_circumference_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Garment chest circumference",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "waist_circumference_cm": {
+      "name": "waist_circumference_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Garment waist circumference",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "sleeve_length_cm": {
+      "name": "sleeve_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Sleeve length",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "inseam_length_cm": {
+      "name": "inseam_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Leg inseam length",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "fabric_drape_id": {
+      "name": "fabric_drape_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "meaning_en": "Fabric drape behavior or geometry preset",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "fabric_thickness_mm": {
+      "name": "fabric_thickness_mm",
+      "value_kind": "number",
+      "unit": "mm",
+      "meaning_en": "Fabric effective thickness",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "footwear_size_id": {
+      "name": "footwear_size_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "meaning_en": "Shoe size with system and country",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "foot_length_cm": {
+      "name": "foot_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Shoe insole/foot length",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "heel_height_cm": {
+      "name": "heel_height_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Heel rise",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "wheel_diameter_cm": {
+      "name": "wheel_diameter_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Wheel diameter",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "folded_length_cm": {
+      "name": "folded_length_cm",
+      "value_kind": "number",
+      "unit": "cm",
+      "meaning_en": "Packed object length",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "produce_shape_id": {
+      "name": "produce_shape_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "meaning_en": "Produce geometric shape group",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "ripeness_state_id": {
+      "name": "ripeness_state_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "meaning_en": "Visible maturation state",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "portion_count": {
+      "name": "portion_count",
+      "value_kind": "integer",
+      "unit": "count",
+      "meaning_en": "Prepared food portions",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "food_shape_id": {
+      "name": "food_shape_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "meaning_en": "Visible prepared food geometry class",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "package_shape_id": {
+      "name": "package_shape_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "meaning_en": "Package geometry shape class",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "rated_current_a": {
+      "name": "rated_current_a",
+      "value_kind": "number",
+      "unit": "amperes",
+      "meaning_en": "Electrical rated current",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "ingress_protection_id": {
+      "name": "ingress_protection_id",
+      "value_kind": "semantic_id",
+      "unit": "unitless",
+      "meaning_en": "Ingress protection class if manufacturer specified",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    },
+    "nominal_pressure_kpa": {
+      "name": "nominal_pressure_kpa",
+      "value_kind": "number",
+      "unit": "kpa",
+      "meaning_en": "Plumbing nominal pressure - manufacturer evidence required",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap"
+    }
+  }
+}
