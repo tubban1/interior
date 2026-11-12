@@ -1,0 +1,498 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interior.world2.co/schema/parametric_template.v1.json",
+  "title": "Interior Parametric Component Authoring Template v1",
+  "description": "Target authoring contract for NEW Windows Blender forms and Mac Three.js runtime. Not an existing GLB conversion or public MCP tool schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "category",
+    "family",
+    "form",
+    "authoring_status",
+    "dimensions",
+    "parts",
+    "material_slots",
+    "spatial_constraints"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "form": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+    },
+    "authoring_status": {
+      "enum": [
+        "draft",
+        "blender_reference_verified",
+        "browser_runtime_verified"
+      ],
+      "description": "Self-declared template milestone, not a named reviewer approval; human approval is a separate immutable QA record."
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_cm",
+        "parametric_keys",
+        "measured_geometry_required"
+      ],
+      "properties": {
+        "reference_cm": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minProperties": 1
+        },
+        "parametric_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "measured_geometry_required": {
+          "const": true
+        },
+        "runtime_bounds_policy": {
+          "const": "post_assembly_measured_oriented_bounds"
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "part_id",
+          "geometry_operation",
+          "material_slot",
+          "anchor"
+        ],
+        "properties": {
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "geometry_operation": {
+            "enum": [
+              "fixed_parts",
+              "rigid_uniform",
+              "stretch_zone",
+              "repeat_modules",
+              "reposition_supports",
+              "discrete_structure",
+              "rebuild_surface",
+              "articulate",
+              "static_template",
+              "spline_extrusion",
+              "cutout_boolean",
+              "surface_tiling",
+              "terrain_heightfield",
+              "scatter_instances",
+              "fabric_tension",
+              "water_surface"
+            ]
+          },
+          "material_slot": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "anchor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_mesh_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "axis": {
+            "enum": [
+              "x",
+              "y",
+              "z",
+              "uniform",
+              "none"
+            ]
+          },
+          "min_scale": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "max_scale": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "min_modules": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_modules": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "min_module_width_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "max_module_width_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "dependent_parameters": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
+          "operation_parameters": {
+            "type": "object",
+            "description": "Specialized operation fields; validating Python contract requires declared operation-specific keys. Do not infer renderer implementation."
+          }
+        }
+      }
+    },
+    "material_slots": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "material_family",
+            "colorway",
+            "texture_basis"
+          ],
+          "properties": {
+            "material_family": {
+              "enum": [
+                "fabric",
+                "wood",
+                "metal",
+                "glass",
+                "ceramic",
+                "stone",
+                "paint",
+                "plastic",
+                "paper",
+                "foliage",
+                "wax",
+                "mirror",
+                "foam",
+                "emissive",
+                "rubber",
+                "concrete_cement",
+                "soil_substrate",
+                "water_liquid",
+                "composite",
+                "asphalt_bitumen",
+                "synthetic_turf",
+                "insulation",
+                "photovoltaic"
+              ]
+            },
+            "material_type": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "colorway": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "colors"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "solid",
+                    "multi",
+                    "heather",
+                    "blend",
+                    "pattern"
+                  ]
+                },
+                "colors": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 16,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^#[0-9A-Fa-f]{6}$"
+                  }
+                },
+                "mask_ref": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.-]{1,128}$"
+                },
+                "region_mask_ref": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.-]{1,128}$"
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "mode": {
+                        "const": "solid"
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "colors": {
+                        "maxItems": 1
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "mode": {
+                        "enum": [
+                          "multi",
+                          "heather",
+                          "blend",
+                          "pattern"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "colors": {
+                        "minItems": 2
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "mode": {
+                        "const": "multi"
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "region_mask_ref"
+                    ]
+                  }
+                }
+              ]
+            },
+            "pattern": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "pattern_type",
+                "repeat_cm"
+              ],
+              "properties": {
+                "pattern_type": {
+                  "enum": [
+                    "none",
+                    "stripe",
+                    "check",
+                    "geometric",
+                    "floral",
+                    "woven",
+                    "woodgrain",
+                    "stone_vein",
+                    "speckle",
+                    "brushed",
+                    "hammered",
+                    "frosted",
+                    "etched",
+                    "veins",
+                    "gradient",
+                    "subtle_noise"
+                  ]
+                },
+                "repeat_cm": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "rotation_deg": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "seed": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "catalog_ref": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.-]{1,128}$"
+                }
+              }
+            },
+            "texture_basis": {
+              "enum": [
+                "local_cm",
+                "component_uv_with_physical_scale",
+                "baked_atlas_metric"
+              ]
+            },
+            "roughness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "metalness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "ior": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "colorway": {
+                    "properties": {
+                      "mode": {
+                        "const": "pattern"
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ]
+                  }
+                },
+                "required": [
+                  "colorway"
+                ]
+              },
+              "then": {
+                "required": [
+                  "pattern"
+                ],
+                "properties": {
+                  "pattern": {
+                    "properties": {
+                      "pattern_type": {
+                        "not": {
+                          "const": "none"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "spatial_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mount",
+        "clearance_profile",
+        "requires_solver_validation"
+      ],
+      "properties": {
+        "mount": {
+          "enum": [
+            "floor",
+            "wall",
+            "ceiling",
+            "surface",
+            "opening",
+            "space_structure",
+            "floor_or_wall",
+            "other"
+          ]
+        },
+        "clearance_profile": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "requires_solver_validation": {
+          "const": true
+        },
+        "load_bearing_claim": {
+          "const": false
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "windows_registry_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blender_run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measured_bbox_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "browser_qa_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "subcategory": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Optional 44-domain discriminator; required in new full-home authoring workflow, legacy draft templates remain parseable."
+    },
+    "environment_profile": {
+      "type": "string",
+      "description": "Physical site environmental profile, requires domain-specific review."
+    },
+    "extension_status": {
+      "const": "schema_only_not_rendered"
+    }
+  }
+}

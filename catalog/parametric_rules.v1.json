@@ -1,0 +1,1319 @@
+{
+  "schema_version": 1,
+  "system": "Interior Parametric Component and Surface System",
+  "source_note": "Design/authoring specification only; no existing form is claimed runtime-parametric until verified by real Browser Studio QA.",
+  "unit_system": {
+    "external": "cm",
+    "threejs_m_per_cm": 0.01,
+    "angles": "degrees",
+    "color_space": "sRGB for input; linear for physical shading",
+    "texture_pitch": "physical mm/cm, never percent of object width"
+  },
+  "geometry_operations": {
+    "rigid_uniform": "Uniform XYZ only, with a form-verified per-instance scale interval; no defaults such as 0.8-1.2 or 2x assumed.",
+    "stretch_zone": "Only designated stretchable core geometry; preserve fixed trim, seams, feet, material pitch, panel thickness.",
+    "repeat_modules": "Add/remove full components subject to ergonomic module size and structural limits; never scale adjacent arms to fill.",
+    "reposition_supports": "Move supports/legs/mounts as overall dimension changes and require support-span constraints.",
+    "discrete_structure": "Switch structural templates for changes in topology (e.g., 2 vs 3 seats, 2 vs 3 doors); not new per-centimeter models.",
+    "rebuild_surface": "Regenerate drape, organic surface or tessellation based on parameters with controlled density and repeatable seed.",
+    "articulate": "Rotate/translate hinges, drawer tracks and foldable elements with collision envelopes.",
+    "fixed_parts": "Anchored components never change physical size unless separately declared.",
+    "static_template": "Use approved as-authored GLB only until form-specific runtime geometry implementation passes QA."
+  },
+  "geometry_runtime_default": "static_template",
+  "category_policies": [
+    {
+      "id": "seating",
+      "geometry_archetype": "hybrid_modules",
+      "allowed_operations": [
+        "discrete_structure",
+        "fixed_parts",
+        "repeat_modules",
+        "reposition_supports",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "upholstery",
+        "seat_cushions",
+        "back_cushions",
+        "frame",
+        "legs",
+        "trim"
+      ],
+      "allowed_material_families": [
+        "fabric",
+        "wood",
+        "metal"
+      ],
+      "constraint_topics": [
+        "wall_back",
+        "seating_clearance",
+        "support_count",
+        "min_seat_width"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "dining_tables",
+      "geometry_archetype": "panel_and_supports",
+      "allowed_operations": [
+        "discrete_structure",
+        "reposition_supports",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "top",
+        "base",
+        "legs",
+        "edge_trim"
+      ],
+      "allowed_material_families": [
+        "wood",
+        "stone",
+        "metal",
+        "glass"
+      ],
+      "constraint_topics": [
+        "seating_capacity",
+        "chair_pullback",
+        "support_span"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "occasional_tables",
+      "geometry_archetype": "panel_and_supports",
+      "allowed_operations": [
+        "discrete_structure",
+        "reposition_supports",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "top",
+        "base",
+        "legs",
+        "shelf"
+      ],
+      "allowed_material_families": [
+        "wood",
+        "stone",
+        "metal",
+        "glass"
+      ],
+      "constraint_topics": [
+        "reach_clearance",
+        "support_span"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "workstations",
+      "geometry_archetype": "panel_and_supports",
+      "allowed_operations": [
+        "articulate",
+        "discrete_structure",
+        "reposition_supports",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "worktop",
+        "carcass",
+        "drawer_front",
+        "hardware",
+        "legs"
+      ],
+      "allowed_material_families": [
+        "wood",
+        "metal",
+        "paint",
+        "plastic"
+      ],
+      "constraint_topics": [
+        "legroom",
+        "drawer_swing",
+        "chair_pullback"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "storage",
+      "geometry_archetype": "casework",
+      "allowed_operations": [
+        "articulate",
+        "discrete_structure",
+        "repeat_modules",
+        "reposition_supports",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "carcass",
+        "door_fronts",
+        "drawers",
+        "shelves",
+        "hardware",
+        "base"
+      ],
+      "allowed_material_families": [
+        "wood",
+        "paint",
+        "metal",
+        "glass"
+      ],
+      "constraint_topics": [
+        "door_swing",
+        "anti_tip",
+        "loading",
+        "wall_mount"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "sleeping",
+      "geometry_archetype": "discrete_and_rebuild",
+      "allowed_operations": [
+        "discrete_structure",
+        "repeat_modules",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "frame",
+        "headboard",
+        "mattress",
+        "duvet",
+        "pillows",
+        "legs"
+      ],
+      "allowed_material_families": [
+        "wood",
+        "fabric",
+        "metal",
+        "foam"
+      ],
+      "constraint_topics": [
+        "mattress_standard",
+        "side_access",
+        "sleep_surface"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "lighting",
+      "geometry_archetype": "fixture_assembly",
+      "allowed_operations": [
+        "articulate",
+        "discrete_structure",
+        "rebuild_surface",
+        "repeat_modules",
+        "reposition_supports",
+        "rigid_uniform"
+      ],
+      "proposed_slots": [
+        "fixture",
+        "shade",
+        "stem",
+        "cable",
+        "bulb",
+        "diffuser"
+      ],
+      "allowed_material_families": [
+        "metal",
+        "glass",
+        "ceramic",
+        "fabric",
+        "emissive"
+      ],
+      "constraint_topics": [
+        "mounting",
+        "power_w",
+        "kelvin",
+        "electrical_spec"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "soft_furnishings",
+      "geometry_archetype": "surface_and_drape",
+      "allowed_operations": [
+        "articulate",
+        "rebuild_surface",
+        "repeat_modules",
+        "rigid_uniform",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "main_fabric",
+        "lining",
+        "border",
+        "piping",
+        "rod"
+      ],
+      "allowed_material_families": [
+        "fabric",
+        "paper",
+        "metal"
+      ],
+      "constraint_topics": [
+        "physical_pattern_pitch",
+        "fabric_drape",
+        "host_surface"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "tabletop",
+      "geometry_archetype": "rigid_or_assembly",
+      "allowed_operations": [
+        "discrete_structure",
+        "repeat_modules",
+        "rigid_uniform",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "body",
+        "glaze",
+        "glassware",
+        "metal_trim",
+        "cloth"
+      ],
+      "allowed_material_families": [
+        "ceramic",
+        "glass",
+        "metal",
+        "wood",
+        "fabric"
+      ],
+      "constraint_topics": [
+        "contact_surface",
+        "stacking",
+        "breakability"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "mirrors_art",
+      "geometry_archetype": "frame_and_glass",
+      "allowed_operations": [
+        "reposition_supports",
+        "rigid_uniform",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "reflective_surface",
+        "frame",
+        "mounts",
+        "backing"
+      ],
+      "allowed_material_families": [
+        "mirror",
+        "glass",
+        "wood",
+        "metal"
+      ],
+      "constraint_topics": [
+        "reflectivity",
+        "wall_mount",
+        "frame_fixed_width"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "plants_floral",
+      "geometry_archetype": "organic_instances",
+      "allowed_operations": [
+        "discrete_structure",
+        "rebuild_surface",
+        "repeat_modules",
+        "rigid_uniform"
+      ],
+      "proposed_slots": [
+        "pot",
+        "soil",
+        "stem",
+        "leaves",
+        "flowers",
+        "accent"
+      ],
+      "allowed_material_families": [
+        "ceramic",
+        "foliage",
+        "glass",
+        "wood"
+      ],
+      "constraint_topics": [
+        "canopy_footprint",
+        "seed_determinism",
+        "no_leaf_stretch"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "accessories",
+      "geometry_archetype": "assemblies",
+      "allowed_operations": [
+        "discrete_structure",
+        "repeat_modules",
+        "rigid_uniform"
+      ],
+      "proposed_slots": [
+        "main",
+        "cover",
+        "accent",
+        "hardware"
+      ],
+      "allowed_material_families": [
+        "paper",
+        "fabric",
+        "wood",
+        "metal"
+      ],
+      "constraint_topics": [
+        "stacking",
+        "support_anchor"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "celebrations",
+      "geometry_archetype": "decor_assemblies",
+      "allowed_operations": [
+        "discrete_structure",
+        "rebuild_surface",
+        "repeat_modules",
+        "rigid_uniform",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "body",
+        "cord",
+        "ribbon",
+        "accent",
+        "emitter"
+      ],
+      "allowed_material_families": [
+        "fabric",
+        "paper",
+        "wax",
+        "plastic",
+        "metal"
+      ],
+      "constraint_topics": [
+        "mounting",
+        "flame_clearance",
+        "decor_density"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "architectural_shell",
+      "geometry_archetype": "spatial_topology",
+      "allowed_operations": [
+        "articulate",
+        "discrete_structure",
+        "repeat_modules",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "structure",
+        "surface_finish",
+        "glazing",
+        "frame",
+        "hardware"
+      ],
+      "allowed_material_families": [
+        "wood",
+        "stone",
+        "glass",
+        "metal",
+        "paint"
+      ],
+      "constraint_topics": [
+        "load_bearing",
+        "wall_openings",
+        "fire_local_code"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "kitchen_systems",
+      "geometry_archetype": "cabinet_modules",
+      "allowed_operations": [
+        "articulate",
+        "discrete_structure",
+        "repeat_modules",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "carcass",
+        "doors",
+        "countertop",
+        "backsplash",
+        "hardware"
+      ],
+      "allowed_material_families": [
+        "wood",
+        "stone",
+        "metal",
+        "paint",
+        "glass"
+      ],
+      "constraint_topics": [
+        "appliance_bays",
+        "plumbing",
+        "legroom",
+        "door_swing"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "bath_plumbing",
+      "geometry_archetype": "fixtures",
+      "allowed_operations": [
+        "articulate",
+        "discrete_structure",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "fixture_body",
+        "glaze",
+        "glass_screen",
+        "hardware",
+        "seal"
+      ],
+      "allowed_material_families": [
+        "ceramic",
+        "glass",
+        "metal",
+        "stone"
+      ],
+      "constraint_topics": [
+        "water_supply",
+        "drain",
+        "wet_zone",
+        "service_clearance"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "laundry_utility",
+      "geometry_archetype": "utility_modules",
+      "allowed_operations": [
+        "discrete_structure",
+        "repeat_modules",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "carcass",
+        "appliance_shell",
+        "doors",
+        "hardware"
+      ],
+      "allowed_material_families": [
+        "metal",
+        "plastic",
+        "wood"
+      ],
+      "constraint_topics": [
+        "venting",
+        "service_access",
+        "vibration_clearance"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "appliances",
+      "geometry_archetype": "technical_housing",
+      "allowed_operations": [
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_slots": [
+        "shell",
+        "screen",
+        "door",
+        "controls",
+        "trim"
+      ],
+      "allowed_material_families": [
+        "metal",
+        "glass",
+        "plastic"
+      ],
+      "constraint_topics": [
+        "actual_spec_dimensions",
+        "heat",
+        "ventilation",
+        "door_swing"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "media_smart_home",
+      "geometry_archetype": "display_and_mount",
+      "allowed_operations": [
+        "articulate",
+        "discrete_structure",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "screen",
+        "case",
+        "mount",
+        "speaker_grille"
+      ],
+      "allowed_material_families": [
+        "glass",
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "constraint_topics": [
+        "view_distance",
+        "electrical",
+        "wall_mount"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "climate_air",
+      "geometry_archetype": "service_devices",
+      "allowed_operations": [
+        "discrete_structure",
+        "reposition_supports"
+      ],
+      "proposed_slots": [
+        "shell",
+        "grille",
+        "pipe",
+        "trim"
+      ],
+      "allowed_material_families": [
+        "metal",
+        "plastic",
+        "paint"
+      ],
+      "constraint_topics": [
+        "airflow",
+        "wall_load",
+        "maintenance_clearance"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "circulation_accessibility",
+      "geometry_archetype": "space_requirements",
+      "allowed_operations": [
+        "discrete_structure",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "structure",
+        "handrail",
+        "finish",
+        "edge"
+      ],
+      "allowed_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "paint"
+      ],
+      "constraint_topics": [
+        "clear_width",
+        "turning_circle",
+        "local_accessibility_code"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "outdoor_garden",
+      "geometry_archetype": "outdoor_assemblies",
+      "allowed_operations": [
+        "repeat_modules",
+        "rigid_uniform",
+        "stretch_zone"
+      ],
+      "proposed_slots": [
+        "structure",
+        "upholstery",
+        "soil",
+        "finish"
+      ],
+      "allowed_material_families": [
+        "wood",
+        "metal",
+        "fabric",
+        "stone",
+        "foliage"
+      ],
+      "constraint_topics": [
+        "weather_resistance",
+        "drainage",
+        "load"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "children_pets",
+      "geometry_archetype": "safety_gated",
+      "allowed_operations": [
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_slots": [
+        "structure",
+        "fabric",
+        "padding",
+        "hardware"
+      ],
+      "allowed_material_families": [
+        "wood",
+        "fabric",
+        "plastic",
+        "metal"
+      ],
+      "constraint_topics": [
+        "anti_tip",
+        "child_safety",
+        "material_safety"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    },
+    {
+      "id": "safety_security",
+      "geometry_archetype": "regulated_devices",
+      "allowed_operations": [
+        "discrete_structure"
+      ],
+      "proposed_slots": [
+        "housing",
+        "indicator",
+        "mount",
+        "sensor"
+      ],
+      "allowed_material_families": [
+        "plastic",
+        "metal",
+        "glass",
+        "emissive"
+      ],
+      "constraint_topics": [
+        "coverage",
+        "region_code",
+        "electrical"
+      ],
+      "category_status": "design_contract_only",
+      "slots_are": "semantic target, not verified GLB material indices or existing Three.js slots",
+      "future_family_requires": [
+        "choose allowed operations",
+        "declare exact part anchors and immutable/variable regions",
+        "declare geometry range per parameter and topology transitions",
+        "specify material slots and texture coordinates",
+        "measure runtime bbox after changes",
+        "validate space clearance and browser visual QA"
+      ]
+    }
+  ],
+  "material_system": {
+    "layer_separation": [
+      "physical_material_family",
+      "material_type",
+      "surface_finish",
+      "material_slot",
+      "colorway",
+      "pattern",
+      "texture_metric",
+      "uv_or_local_object_frame"
+    ],
+    "colorway_modes": {
+      "solid": "One tint on one surface, per physical material.",
+      "multi": "Distinct named regions/parts, each with independent material assignment or mask.",
+      "heather": "Mixed threads/particles/noise within a single material, not averaging two sRGB colors.",
+      "pattern": "Texture or procedural pattern with physical repeat in cm, direction, optional palette and seed.",
+      "blend": "Two or more color components blended inside one surface via physical-scale procedural or tileable material; for woods/stone/ceramic/foliage, never masquerade as woven yarn."
+    },
+    "surface_assignment": "Semantic slot per component; named GLB mesh/material slots must be audited and exported by Windows before editable Three.js binding.",
+    "pattern_spec": {
+      "pattern_id": "approved pattern catalog ID; do not accept free shader code/URLs",
+      "repeat_cm": "positive physical period in local surface coordinates",
+      "rotation_deg": "relative to material local basis",
+      "seed": "deterministic",
+      "colors": "named palette colors or validated sRGB HEX",
+      "map_type": [
+        "tileable_texture",
+        "procedural_shader",
+        "baked_atlas"
+      ]
+    },
+    "pbr_channels": [
+      "base_color",
+      "metalness",
+      "roughness",
+      "normal",
+      "occlusion",
+      "emissive",
+      "transmission",
+      "ior",
+      "clearcoat"
+    ],
+    "physical_rule": "Resizing a component must not rescale yarn pitch, wood grain or stripe width; update UV/local metric coordinates.",
+    "browser_parity": "Blender procedural Noise/Wave nodes are NOT directly available in glTF. Export PBR textures/baked maps or vetted equivalent Three.js shaders; verify in browser.",
+    "material_families": {
+      "fabric": {
+        "types": [
+          "linen",
+          "cotton",
+          "wool",
+          "velvet",
+          "leather",
+          "synthetic"
+        ],
+        "color_modes": [
+          "solid",
+          "multi",
+          "heather",
+          "pattern"
+        ],
+        "patterns": [
+          "none",
+          "stripe",
+          "check",
+          "geometric",
+          "floral",
+          "woven"
+        ],
+        "controls": [
+          "base_color",
+          "roughness",
+          "normal",
+          "weave_scale_mm"
+        ],
+        "forbid": [
+          "metallic_without_explicit_coating"
+        ]
+      },
+      "wood": {
+        "types": [
+          "oak",
+          "walnut",
+          "hardwood",
+          "veneer"
+        ],
+        "color_modes": [
+          "solid",
+          "multi",
+          "blend",
+          "pattern"
+        ],
+        "patterns": [
+          "none",
+          "woodgrain"
+        ],
+        "controls": [
+          "grain_orientation",
+          "physical_grain_pitch_cm",
+          "roughness",
+          "normal"
+        ],
+        "forbid": [
+          "arbitrary_anisotropic_stretch"
+        ]
+      },
+      "metal": {
+        "types": [
+          "steel",
+          "brass",
+          "aluminium"
+        ],
+        "color_modes": [
+          "solid",
+          "multi"
+        ],
+        "patterns": [
+          "none",
+          "brushed",
+          "hammered"
+        ],
+        "controls": [
+          "metalness",
+          "roughness",
+          "finish_direction"
+        ],
+        "forbid": [
+          "generic_fabric_pattern"
+        ]
+      },
+      "glass": {
+        "types": [
+          "clear",
+          "frosted",
+          "tinted",
+          "opal"
+        ],
+        "color_modes": [
+          "solid",
+          "multi"
+        ],
+        "patterns": [
+          "none",
+          "frosted",
+          "etched"
+        ],
+        "controls": [
+          "ior",
+          "transmission",
+          "roughness",
+          "thickness_mm"
+        ],
+        "forbid": [
+          "cloth_bump"
+        ]
+      },
+      "ceramic": {
+        "types": [
+          "glazed",
+          "matte",
+          "stoneware"
+        ],
+        "color_modes": [
+          "solid",
+          "multi",
+          "blend",
+          "pattern"
+        ],
+        "patterns": [
+          "none",
+          "speckle",
+          "geometric",
+          "floral"
+        ],
+        "controls": [
+          "roughness",
+          "clearcoat",
+          "normal",
+          "glaze_spatial_noise"
+        ],
+        "forbid": [
+          "opaque_when_claimed_clear"
+        ]
+      },
+      "stone": {
+        "types": [
+          "travertine",
+          "marble",
+          "granite",
+          "concrete"
+        ],
+        "color_modes": [
+          "solid",
+          "multi",
+          "blend",
+          "pattern"
+        ],
+        "patterns": [
+          "none",
+          "stone_vein",
+          "speckle"
+        ],
+        "controls": [
+          "roughness",
+          "grain_scale_cm",
+          "normal"
+        ],
+        "forbid": [
+          "texture_scales_with_furniture"
+        ]
+      },
+      "paint": {
+        "types": [
+          "matte",
+          "satin",
+          "gloss"
+        ],
+        "color_modes": [
+          "solid",
+          "multi"
+        ],
+        "patterns": [
+          "none",
+          "speckle"
+        ],
+        "controls": [
+          "roughness",
+          "clearcoat"
+        ],
+        "forbid": [
+          "natural_woodgrain_without_wood_material"
+        ]
+      },
+      "plastic": {
+        "types": [
+          "matte",
+          "gloss",
+          "transparent"
+        ],
+        "color_modes": [
+          "solid",
+          "multi",
+          "blend"
+        ],
+        "patterns": [
+          "none",
+          "speckle"
+        ],
+        "controls": [
+          "roughness",
+          "transmission",
+          "ior"
+        ],
+        "forbid": []
+      },
+      "paper": {
+        "types": [
+          "matte",
+          "kraft",
+          "printed"
+        ],
+        "color_modes": [
+          "solid",
+          "multi",
+          "pattern"
+        ],
+        "patterns": [
+          "none",
+          "stripe",
+          "geometric",
+          "floral"
+        ],
+        "controls": [
+          "roughness",
+          "pattern_repeat_cm"
+        ],
+        "forbid": []
+      },
+      "foliage": {
+        "types": [
+          "leaf",
+          "petal",
+          "stem"
+        ],
+        "color_modes": [
+          "solid",
+          "multi",
+          "blend",
+          "pattern"
+        ],
+        "patterns": [
+          "none",
+          "veins",
+          "gradient"
+        ],
+        "controls": [
+          "roughness",
+          "normal",
+          "variation_seed"
+        ],
+        "forbid": []
+      },
+      "wax": {
+        "types": [
+          "wax"
+        ],
+        "color_modes": [
+          "solid",
+          "multi"
+        ],
+        "patterns": [
+          "none",
+          "subtle_noise"
+        ],
+        "controls": [
+          "roughness",
+          "subsurface"
+        ],
+        "forbid": []
+      },
+      "mirror": {
+        "types": [
+          "silvered"
+        ],
+        "color_modes": [
+          "solid"
+        ],
+        "patterns": [
+          "none",
+          "etched"
+        ],
+        "controls": [
+          "metalness",
+          "roughness",
+          "normal"
+        ],
+        "forbid": [
+          "color_only_faked_reflection"
+        ]
+      },
+      "foam": {
+        "types": [
+          "upholstery_foam"
+        ],
+        "color_modes": [
+          "solid"
+        ],
+        "patterns": [
+          "none"
+        ],
+        "controls": [
+          "roughness",
+          "shape_volume"
+        ],
+        "forbid": []
+      },
+      "emissive": {
+        "types": [
+          "light_source",
+          "indicator"
+        ],
+        "color_modes": [
+          "solid",
+          "multi"
+        ],
+        "patterns": [
+          "none"
+        ],
+        "controls": [
+          "emissive_color",
+          "power_w",
+          "color_temperature_k"
+        ],
+        "forbid": [
+          "base_color_as_substitute_for_light"
+        ]
+      }
+    },
+    "preset_rule": "Materials/colors/patterns are referenced by catalog IDs and license; unknown combinations rejected rather than silently coercing.",
+    "admission": "No new shader, pattern, colorway or finish is considered implemented without Blender-reference vs browser render tests and materials/rights approval."
+  },
+  "physical_fit": {
+    "requested_vs_effective_vs_measured": "Always separate inputs, solver dimensions, measured post-deformation oriented bounds and clearances; reject a scene if effective geometry changes footprint without revalidation.",
+    "clearance": "Use use-case/local rule; never assert one universal walkway distance.",
+    "known_example": "A requested 180cm sofa against an unobstructed 250cm wall leaves 70cm and 35cm each if centered only when effective measured width really is 180cm."
+  },
+  "approval_states": [
+    "design_only",
+    "source_declared",
+    "blender_reference_verified",
+    "glb_componentized",
+    "browser_runtime_verified",
+    "human_approved",
+    "published"
+  ],
+  "model_expansion_policy": "A new model is a new family/form topology. Different sizes, colorways, and fabric patterns of the same topology do not count as distinct models.",
+  "scope_notice": "Existing 31 families/72 forms are adapters, 24 categories have policies, 11 categories currently have no forms; neither this file nor the adapters modifies public MCP tools."
+}

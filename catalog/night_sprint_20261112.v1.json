@@ -1,0 +1,5283 @@
+{
+  "schema_version": 1,
+  "night_date": "2026-11-12",
+  "timezone": "Europe/Zurich",
+  "hard_stop_local": "2026-11-12T09:00:00+01:00",
+  "target_new_geometry_forms": 80,
+  "max_attempts_per_hour": 10,
+  "batches": 8,
+  "limitations": "Stretch goal only. Human-quality new topology with componentized parametric contract may be slower; no form counts as completed without real Blender build+verify. A scheduled ChatGPT run needs authorized Windows access. No autonomous Blender coding from old variant Night Factory.",
+  "invariant": "No continuous dimension/color variants count as new form. No geometry code bypassing single workflow and shared Blender lock.",
+  "sources": [
+    "catalog/home_object_inventory.v1.json",
+    "catalog/home_parameter_profiles.v1.json",
+    "catalog/parametric_rules.v1.json",
+    "schema/parametric_template.v1.json"
+  ],
+  "authorization": "Windows OWL agent only; isolated win/component-night-batch-20261112 worktree; no old task22/Claude/Night Factory checkout writes.",
+  "jobs": [
+    {
+      "id": "NS26-001",
+      "sprint_order": 1,
+      "wave": 0,
+      "form_ref": "ottoman/round",
+      "family": "ottoman",
+      "form": "round",
+      "category": "seating",
+      "subcategory": "seating",
+      "source_model_existing": false,
+      "priority": "first_batch",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "seat_height_cm",
+          "seat_depth_cm",
+          "front_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "wood",
+        "metal",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-002",
+      "sprint_order": 2,
+      "wave": 0,
+      "form_ref": "stool/backless",
+      "family": "stool",
+      "form": "backless",
+      "category": "seating",
+      "subcategory": "seating",
+      "source_model_existing": false,
+      "priority": "first_batch",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "seat_height_cm",
+          "seat_depth_cm",
+          "front_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "wood",
+        "metal",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-003",
+      "sprint_order": 3,
+      "wave": 0,
+      "form_ref": "bench/entry",
+      "family": "bench",
+      "form": "entry",
+      "category": "seating",
+      "subcategory": "seating",
+      "source_model_existing": false,
+      "priority": "first_batch",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "seat_height_cm",
+          "seat_depth_cm",
+          "front_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "wood",
+        "metal",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-004",
+      "sprint_order": 4,
+      "wave": 0,
+      "form_ref": "console_table/narrow",
+      "family": "console_table",
+      "form": "narrow",
+      "category": "occasional_tables",
+      "subcategory": "occasional_tables",
+      "source_model_existing": false,
+      "priority": "first_batch",
+      "parameters": {
+        "required_semantics": [
+          "top_width_cm",
+          "top_depth_cm",
+          "top_height_cm",
+          "reach_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-005",
+      "sprint_order": 5,
+      "wave": 0,
+      "form_ref": "coat_rack/floor",
+      "family": "coat_rack",
+      "form": "floor",
+      "category": "storage",
+      "subcategory": "storage",
+      "source_model_existing": false,
+      "priority": "first_batch",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "opening_envelope_cm",
+          "shelf_spacing_cm",
+          "load_kg"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "glass",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garage",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-006",
+      "sprint_order": 6,
+      "wave": 0,
+      "form_ref": "storage_basket/round",
+      "family": "storage_basket",
+      "form": "round",
+      "category": "storage",
+      "subcategory": "storage",
+      "source_model_existing": false,
+      "priority": "first_batch",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "opening_envelope_cm",
+          "shelf_spacing_cm",
+          "load_kg"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "glass",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garage",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-007",
+      "sprint_order": 7,
+      "wave": 0,
+      "form_ref": "picture_frame/rect",
+      "family": "picture_frame",
+      "form": "rect",
+      "category": "mirrors_art",
+      "subcategory": "mirrors_art",
+      "source_model_existing": false,
+      "priority": "first_batch",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "height_cm",
+          "frame_width_cm",
+          "mount_height_cm",
+          "wall_projection_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "rigid_uniform",
+        "reposition_supports"
+      ],
+      "proposed_material_families": [
+        "glass",
+        "mirror",
+        "wood",
+        "metal",
+        "paper",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "paper",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-008",
+      "sprint_order": 8,
+      "wave": 0,
+      "form_ref": "floor_mat/door",
+      "family": "floor_mat",
+      "form": "door",
+      "category": "soft_furnishings",
+      "subcategory": "soft_furnishings",
+      "source_model_existing": false,
+      "priority": "first_batch",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "length_cm",
+          "thickness_cm",
+          "drop_cm",
+          "pattern_pitch_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "plastic",
+        "paper",
+        "metal"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-009",
+      "sprint_order": 9,
+      "wave": 0,
+      "form_ref": "plant_pot/round",
+      "family": "plant_pot",
+      "form": "round",
+      "category": "plants_floral",
+      "subcategory": "plants_floral",
+      "source_model_existing": false,
+      "priority": "first_batch",
+      "parameters": {
+        "required_semantics": [
+          "pot_diameter_cm",
+          "canopy_width_cm",
+          "height_cm",
+          "plant_density",
+          "watering_need",
+          "root_space"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "rebuild_surface",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "foliage",
+        "ceramic",
+        "glass",
+        "wood",
+        "stone",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "stone",
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-010",
+      "sprint_order": 10,
+      "wave": 0,
+      "form_ref": "bookend/pair",
+      "family": "bookend",
+      "form": "pair",
+      "category": "accessories",
+      "subcategory": "accessories",
+      "source_model_existing": false,
+      "priority": "first_batch",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "quantity",
+          "host_surface_id"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "paper",
+        "fabric",
+        "ceramic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "ceramic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-011",
+      "sprint_order": 11,
+      "wave": 1,
+      "form_ref": "boot_tray/metal",
+      "family": "boot_tray",
+      "form": "metal",
+      "category": "storage",
+      "subcategory": "entryway_systems",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "mounting_height_cm",
+          "door_swing_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-012",
+      "sprint_order": 12,
+      "wave": 1,
+      "form_ref": "clock/desk",
+      "family": "clock",
+      "form": "desk",
+      "category": "accessories",
+      "subcategory": "accessories",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "quantity",
+          "host_surface_id"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "paper",
+        "fabric",
+        "ceramic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "ceramic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-013",
+      "sprint_order": 13,
+      "wave": 1,
+      "form_ref": "bedside_table/drawer",
+      "family": "bedside_table",
+      "form": "drawer",
+      "category": "occasional_tables",
+      "subcategory": "occasional_tables",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "top_width_cm",
+          "top_depth_cm",
+          "top_height_cm",
+          "reach_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-014",
+      "sprint_order": 14,
+      "wave": 1,
+      "form_ref": "carafe/ceramic",
+      "family": "carafe",
+      "form": "ceramic",
+      "category": "tabletop",
+      "subcategory": "tabletop",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "diameter_cm",
+          "height_cm",
+          "capacity_ml",
+          "stack_height_cm",
+          "surface_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "ceramic",
+        "glass",
+        "metal",
+        "wood",
+        "plastic",
+        "fabric",
+        "paper"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "paper"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-015",
+      "sprint_order": 15,
+      "wave": 1,
+      "form_ref": "chest_of_drawers/tall",
+      "family": "chest_of_drawers",
+      "form": "tall",
+      "category": "storage",
+      "subcategory": "storage",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "opening_envelope_cm",
+          "shelf_spacing_cm",
+          "load_kg"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "glass",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garage",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-016",
+      "sprint_order": 16,
+      "wave": 1,
+      "form_ref": "canvas_art/panoramic",
+      "family": "canvas_art",
+      "form": "panoramic",
+      "category": "mirrors_art",
+      "subcategory": "mirrors_art",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "height_cm",
+          "frame_width_cm",
+          "mount_height_cm",
+          "wall_projection_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "rigid_uniform",
+        "reposition_supports"
+      ],
+      "proposed_material_families": [
+        "glass",
+        "mirror",
+        "wood",
+        "metal",
+        "paper",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "paper",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-017",
+      "sprint_order": 17,
+      "wave": 1,
+      "form_ref": "beanbag/pear",
+      "family": "beanbag",
+      "form": "pear",
+      "category": "seating",
+      "subcategory": "seating",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "seat_height_cm",
+          "seat_depth_cm",
+          "front_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "wood",
+        "metal",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-018",
+      "sprint_order": 18,
+      "wave": 1,
+      "form_ref": "bed_linen/duvet_cover",
+      "family": "bed_linen",
+      "form": "duvet_cover",
+      "category": "soft_furnishings",
+      "subcategory": "soft_furnishings",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "length_cm",
+          "thickness_cm",
+          "drop_cm",
+          "pattern_pitch_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "plastic",
+        "paper",
+        "metal"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-019",
+      "sprint_order": 19,
+      "wave": 1,
+      "form_ref": "hanging_basket/rect",
+      "family": "hanging_basket",
+      "form": "rect",
+      "category": "plants_floral",
+      "subcategory": "plants_floral",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "pot_diameter_cm",
+          "canopy_width_cm",
+          "height_cm",
+          "plant_density",
+          "watering_need",
+          "root_space"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "rebuild_surface",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "foliage",
+        "ceramic",
+        "glass",
+        "wood",
+        "stone",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "stone",
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-020",
+      "sprint_order": 20,
+      "wave": 1,
+      "form_ref": "computer_station/cabinet",
+      "family": "computer_station",
+      "form": "cabinet",
+      "category": "workstations",
+      "subcategory": "workstations",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "worktop_width_cm",
+          "worktop_depth_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "garage"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-021",
+      "sprint_order": 21,
+      "wave": 2,
+      "form_ref": "bed_base/adjustable",
+      "family": "bed_base",
+      "form": "adjustable",
+      "category": "sleeping",
+      "subcategory": "sleeping",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "sleep_width_cm",
+          "sleep_length_cm",
+          "frame_width_cm",
+          "frame_height_cm",
+          "side_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric",
+        "foam"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": []
+      },
+      "environment": [
+        "indoor"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-022",
+      "sprint_order": 22,
+      "wave": 2,
+      "form_ref": "garland/foliage",
+      "family": "garland",
+      "form": "foliage",
+      "category": "celebrations",
+      "subcategory": "celebrations",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "occupied_width_cm",
+          "height_cm",
+          "quantity",
+          "anchor_position_cm",
+          "pattern_scale_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure",
+        "rebuild_surface"
+      ],
+      "proposed_material_families": [
+        "paper",
+        "fabric",
+        "plastic",
+        "metal",
+        "wax",
+        "emissive"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "emissive"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-023",
+      "sprint_order": 23,
+      "wave": 2,
+      "form_ref": "bar_table/pedestal",
+      "family": "bar_table",
+      "form": "pedestal",
+      "category": "dining_tables",
+      "subcategory": "dining_tables",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "top_width_cm",
+          "top_depth_cm",
+          "table_height_cm",
+          "seating_capacity",
+          "chair_pullback_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-024",
+      "sprint_order": 24,
+      "wave": 2,
+      "form_ref": "balcony_shelf/free",
+      "family": "balcony_shelf",
+      "form": "free",
+      "category": "outdoor_garden",
+      "subcategory": "outdoor_garden",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "ground_footprint_cm",
+          "weather_exposure",
+          "anchor_type",
+          "drainage_requirement"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "repeat_modules",
+        "stretch_zone",
+        "rigid_uniform",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric",
+        "stone",
+        "plastic",
+        "foliage"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "discrete_structure"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-025",
+      "sprint_order": 25,
+      "wave": 2,
+      "form_ref": "ceiling_spot/downlight",
+      "family": "ceiling_spot",
+      "form": "downlight",
+      "category": "lighting",
+      "subcategory": "lighting",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "light_position_cm",
+          "light_spread_deg",
+          "kelvin",
+          "power_w",
+          "mounting_height_cm",
+          "clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "reposition_supports",
+        "articulate",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "metal",
+        "glass",
+        "ceramic",
+        "fabric",
+        "plastic",
+        "emissive"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-026",
+      "sprint_order": 26,
+      "wave": 2,
+      "form_ref": "bike_rack/ceiling",
+      "family": "bike_rack",
+      "form": "ceiling",
+      "category": "storage",
+      "subcategory": "garage_workshop",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "tool_load_kg",
+          "storage_clearance_cm",
+          "vehicle_clearance_cm",
+          "mount_height_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "metal",
+        "wood",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "garage",
+        "shed",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-027",
+      "sprint_order": 27,
+      "wave": 2,
+      "form_ref": "air_compressor/small",
+      "family": "air_compressor",
+      "form": "small",
+      "category": "laundry_utility",
+      "subcategory": "cleaning_maintenance",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "tool_length_cm",
+          "storage_footprint_cm",
+          "maintenance_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "discrete_structure",
+        "articulate",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "plastic",
+        "metal",
+        "wood"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": []
+      },
+      "environment": [
+        "indoor",
+        "garage",
+        "shed",
+        "balcony",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-028",
+      "sprint_order": 28,
+      "wave": 2,
+      "form_ref": "cleaning_closet/broom",
+      "family": "cleaning_closet",
+      "form": "broom",
+      "category": "laundry_utility",
+      "subcategory": "laundry_utility",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "bay_width_cm",
+          "service_gap_cm",
+          "access_clearance_cm",
+          "utility_height_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "repeat_modules",
+        "stretch_zone",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "metal",
+        "plastic",
+        "wood",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "garage",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-029",
+      "sprint_order": 29,
+      "wave": 2,
+      "form_ref": "art_table/drafting",
+      "family": "art_table",
+      "form": "drafting",
+      "category": "accessories",
+      "subcategory": "hobby_music",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "instrument_bbox_cm",
+          "playing_clearance_cm",
+          "mount_type",
+          "acoustic_gap_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "discrete_structure",
+        "articulate",
+        "stretch_zone"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate",
+          "stretch_zone"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "garage"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-030",
+      "sprint_order": 30,
+      "wave": 2,
+      "form_ref": "entry_mat_system/recessed",
+      "family": "entry_mat_system",
+      "form": "recessed",
+      "category": "storage",
+      "subcategory": "entryway_systems",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "mounting_height_cm",
+          "door_swing_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-031",
+      "sprint_order": 31,
+      "wave": 3,
+      "form_ref": "coat_hook/rail",
+      "family": "coat_hook",
+      "form": "rail",
+      "category": "accessories",
+      "subcategory": "accessories",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "quantity",
+          "host_surface_id"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "paper",
+        "fabric",
+        "ceramic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "ceramic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-032",
+      "sprint_order": 32,
+      "wave": 3,
+      "form_ref": "plant_table/round",
+      "family": "plant_table",
+      "form": "round",
+      "category": "occasional_tables",
+      "subcategory": "occasional_tables",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "top_width_cm",
+          "top_depth_cm",
+          "top_height_cm",
+          "reach_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-033",
+      "sprint_order": 33,
+      "wave": 3,
+      "form_ref": "coaster/round",
+      "family": "coaster",
+      "form": "round",
+      "category": "tabletop",
+      "subcategory": "tabletop",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "diameter_cm",
+          "height_cm",
+          "capacity_ml",
+          "stack_height_cm",
+          "surface_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "ceramic",
+        "glass",
+        "metal",
+        "wood",
+        "plastic",
+        "fabric",
+        "paper"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "paper"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-034",
+      "sprint_order": 34,
+      "wave": 3,
+      "form_ref": "closet_system/modular",
+      "family": "closet_system",
+      "form": "modular",
+      "category": "storage",
+      "subcategory": "storage",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "opening_envelope_cm",
+          "shelf_spacing_cm",
+          "load_kg"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "glass",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garage",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-035",
+      "sprint_order": 35,
+      "wave": 3,
+      "form_ref": "decorative_screen/folding",
+      "family": "decorative_screen",
+      "form": "folding",
+      "category": "mirrors_art",
+      "subcategory": "mirrors_art",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "height_cm",
+          "frame_width_cm",
+          "mount_height_cm",
+          "wall_projection_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "rigid_uniform",
+        "reposition_supports"
+      ],
+      "proposed_material_families": [
+        "glass",
+        "mirror",
+        "wood",
+        "metal",
+        "paper",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "paper",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-036",
+      "sprint_order": 36,
+      "wave": 3,
+      "form_ref": "chaise_longue/curved",
+      "family": "chaise_longue",
+      "form": "curved",
+      "category": "seating",
+      "subcategory": "seating",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "seat_height_cm",
+          "seat_depth_cm",
+          "front_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "wood",
+        "metal",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-037",
+      "sprint_order": 37,
+      "wave": 3,
+      "form_ref": "blind/roller",
+      "family": "blind",
+      "form": "roller",
+      "category": "soft_furnishings",
+      "subcategory": "soft_furnishings",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "length_cm",
+          "thickness_cm",
+          "drop_cm",
+          "pattern_pitch_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "plastic",
+        "paper",
+        "metal"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-038",
+      "sprint_order": 38,
+      "wave": 3,
+      "form_ref": "plant_stand/rolling",
+      "family": "plant_stand",
+      "form": "rolling",
+      "category": "plants_floral",
+      "subcategory": "plants_floral",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "pot_diameter_cm",
+          "canopy_width_cm",
+          "height_cm",
+          "plant_density",
+          "watering_need",
+          "root_space"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "rebuild_surface",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "foliage",
+        "ceramic",
+        "glass",
+        "wood",
+        "stone",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "stone",
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-039",
+      "sprint_order": 39,
+      "wave": 3,
+      "form_ref": "desk_hutch/shelf",
+      "family": "desk_hutch",
+      "form": "shelf",
+      "category": "workstations",
+      "subcategory": "workstations",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "worktop_width_cm",
+          "worktop_depth_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "garage"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-040",
+      "sprint_order": 40,
+      "wave": 3,
+      "form_ref": "bed_rail/decorative",
+      "family": "bed_rail",
+      "form": "decorative",
+      "category": "sleeping",
+      "subcategory": "sleeping",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "sleep_width_cm",
+          "sleep_length_cm",
+          "frame_width_cm",
+          "frame_height_cm",
+          "side_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric",
+        "foam"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": []
+      },
+      "environment": [
+        "indoor"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-041",
+      "sprint_order": 41,
+      "wave": 4,
+      "form_ref": "holiday_tree/floor",
+      "family": "holiday_tree",
+      "form": "floor",
+      "category": "celebrations",
+      "subcategory": "celebrations",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "occupied_width_cm",
+          "height_cm",
+          "quantity",
+          "anchor_position_cm",
+          "pattern_scale_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure",
+        "rebuild_surface"
+      ],
+      "proposed_material_families": [
+        "paper",
+        "fabric",
+        "plastic",
+        "metal",
+        "wax",
+        "emissive"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "emissive"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-042",
+      "sprint_order": 42,
+      "wave": 4,
+      "form_ref": "breakfast_nook/fixed",
+      "family": "breakfast_nook",
+      "form": "fixed",
+      "category": "dining_tables",
+      "subcategory": "dining_tables",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "top_width_cm",
+          "top_depth_cm",
+          "table_height_cm",
+          "seating_capacity",
+          "chair_pullback_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-043",
+      "sprint_order": 43,
+      "wave": 4,
+      "form_ref": "balcony_table/folding_rail",
+      "family": "balcony_table",
+      "form": "folding_rail",
+      "category": "outdoor_garden",
+      "subcategory": "outdoor_garden",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "ground_footprint_cm",
+          "weather_exposure",
+          "anchor_type",
+          "drainage_requirement"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "repeat_modules",
+        "stretch_zone",
+        "rigid_uniform",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric",
+        "stone",
+        "plastic",
+        "foliage"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "discrete_structure"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-044",
+      "sprint_order": 44,
+      "wave": 4,
+      "form_ref": "garden_bollard/short",
+      "family": "garden_bollard",
+      "form": "short",
+      "category": "lighting",
+      "subcategory": "lighting",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "light_position_cm",
+          "light_spread_deg",
+          "kelvin",
+          "power_w",
+          "mounting_height_cm",
+          "clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "reposition_supports",
+        "articulate",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "metal",
+        "glass",
+        "ceramic",
+        "fabric",
+        "plastic",
+        "emissive"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-045",
+      "sprint_order": 45,
+      "wave": 4,
+      "form_ref": "charging_wallbox/pedestal",
+      "family": "charging_wallbox",
+      "form": "pedestal",
+      "category": "storage",
+      "subcategory": "garage_workshop",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "tool_load_kg",
+          "storage_clearance_cm",
+          "vehicle_clearance_cm",
+          "mount_height_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "metal",
+        "wood",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "garage",
+        "shed",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-046",
+      "sprint_order": 46,
+      "wave": 4,
+      "form_ref": "brush_storage/cart",
+      "family": "brush_storage",
+      "form": "cart",
+      "category": "laundry_utility",
+      "subcategory": "cleaning_maintenance",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "tool_length_cm",
+          "storage_footprint_cm",
+          "maintenance_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "discrete_structure",
+        "articulate",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "plastic",
+        "metal",
+        "wood"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": []
+      },
+      "environment": [
+        "indoor",
+        "garage",
+        "shed",
+        "balcony",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-047",
+      "sprint_order": 47,
+      "wave": 4,
+      "form_ref": "detergent_shelf/under_sink",
+      "family": "detergent_shelf",
+      "form": "under_sink",
+      "category": "laundry_utility",
+      "subcategory": "laundry_utility",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "bay_width_cm",
+          "service_gap_cm",
+          "access_clearance_cm",
+          "utility_height_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "repeat_modules",
+        "stretch_zone",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "metal",
+        "plastic",
+        "wood",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "garage",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-048",
+      "sprint_order": 48,
+      "wave": 4,
+      "form_ref": "board_game_table/folding",
+      "family": "board_game_table",
+      "form": "folding",
+      "category": "accessories",
+      "subcategory": "hobby_music",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "instrument_bbox_cm",
+          "playing_clearance_cm",
+          "mount_type",
+          "acoustic_gap_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "discrete_structure",
+        "articulate",
+        "stretch_zone"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate",
+          "stretch_zone"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "garage"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-049",
+      "sprint_order": 49,
+      "wave": 4,
+      "form_ref": "entryway_unit/bench_hooks",
+      "family": "entryway_unit",
+      "form": "bench_hooks",
+      "category": "storage",
+      "subcategory": "entryway_systems",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "mounting_height_cm",
+          "door_swing_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-050",
+      "sprint_order": 50,
+      "wave": 4,
+      "form_ref": "decorative_bowl/deep",
+      "family": "decorative_bowl",
+      "form": "deep",
+      "category": "accessories",
+      "subcategory": "accessories",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "quantity",
+          "host_surface_id"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "paper",
+        "fabric",
+        "ceramic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "ceramic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-051",
+      "sprint_order": 51,
+      "wave": 5,
+      "form_ref": "serving_cart/two_tier",
+      "family": "serving_cart",
+      "form": "two_tier",
+      "category": "occasional_tables",
+      "subcategory": "occasional_tables",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "top_width_cm",
+          "top_depth_cm",
+          "top_height_cm",
+          "reach_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-052",
+      "sprint_order": 52,
+      "wave": 5,
+      "form_ref": "coffee_press/filter_drip",
+      "family": "coffee_press",
+      "form": "filter_drip",
+      "category": "tabletop",
+      "subcategory": "tabletop",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "diameter_cm",
+          "height_cm",
+          "capacity_ml",
+          "stack_height_cm",
+          "surface_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "ceramic",
+        "glass",
+        "metal",
+        "wood",
+        "plastic",
+        "fabric",
+        "paper"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "paper"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-053",
+      "sprint_order": 53,
+      "wave": 5,
+      "form_ref": "locker/multi",
+      "family": "locker",
+      "form": "multi",
+      "category": "storage",
+      "subcategory": "storage",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "opening_envelope_cm",
+          "shelf_spacing_cm",
+          "load_kg"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "glass",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garage",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-054",
+      "sprint_order": 54,
+      "wave": 5,
+      "form_ref": "pinboard/cork",
+      "family": "pinboard",
+      "form": "cork",
+      "category": "mirrors_art",
+      "subcategory": "mirrors_art",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "height_cm",
+          "frame_width_cm",
+          "mount_height_cm",
+          "wall_projection_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "rigid_uniform",
+        "reposition_supports"
+      ],
+      "proposed_material_families": [
+        "glass",
+        "mirror",
+        "wood",
+        "metal",
+        "paper",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "paper",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-055",
+      "sprint_order": 55,
+      "wave": 5,
+      "form_ref": "floor_chair/foldable",
+      "family": "floor_chair",
+      "form": "foldable",
+      "category": "seating",
+      "subcategory": "seating",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "seat_height_cm",
+          "seat_depth_cm",
+          "front_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "wood",
+        "metal",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-056",
+      "sprint_order": 56,
+      "wave": 5,
+      "form_ref": "canopy_fabric/shade_sail",
+      "family": "canopy_fabric",
+      "form": "shade_sail",
+      "category": "soft_furnishings",
+      "subcategory": "soft_furnishings",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "length_cm",
+          "thickness_cm",
+          "drop_cm",
+          "pattern_pitch_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "plastic",
+        "paper",
+        "metal"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-057",
+      "sprint_order": 57,
+      "wave": 5,
+      "form_ref": "planter/long_box",
+      "family": "planter",
+      "form": "long_box",
+      "category": "plants_floral",
+      "subcategory": "plants_floral",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "pot_diameter_cm",
+          "canopy_width_cm",
+          "height_cm",
+          "plant_density",
+          "watering_need",
+          "root_space"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "rebuild_surface",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "foliage",
+        "ceramic",
+        "glass",
+        "wood",
+        "stone",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "stone",
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-058",
+      "sprint_order": 58,
+      "wave": 5,
+      "form_ref": "drawing_table/fixed",
+      "family": "drawing_table",
+      "form": "fixed",
+      "category": "workstations",
+      "subcategory": "workstations",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "worktop_width_cm",
+          "worktop_depth_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "garage"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-059",
+      "sprint_order": 59,
+      "wave": 5,
+      "form_ref": "cot/camp",
+      "family": "cot",
+      "form": "camp",
+      "category": "sleeping",
+      "subcategory": "sleeping",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "sleep_width_cm",
+          "sleep_length_cm",
+          "frame_width_cm",
+          "frame_height_cm",
+          "side_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric",
+        "foam"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": []
+      },
+      "environment": [
+        "indoor"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-060",
+      "sprint_order": 60,
+      "wave": 5,
+      "form_ref": "lantern/metal",
+      "family": "lantern",
+      "form": "metal",
+      "category": "celebrations",
+      "subcategory": "celebrations",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "occupied_width_cm",
+          "height_cm",
+          "quantity",
+          "anchor_position_cm",
+          "pattern_scale_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure",
+        "rebuild_surface"
+      ],
+      "proposed_material_families": [
+        "paper",
+        "fabric",
+        "plastic",
+        "metal",
+        "wax",
+        "emissive"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "emissive"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-061",
+      "sprint_order": 61,
+      "wave": 6,
+      "form_ref": "counter_table/end_attached",
+      "family": "counter_table",
+      "form": "end_attached",
+      "category": "dining_tables",
+      "subcategory": "dining_tables",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "top_width_cm",
+          "top_depth_cm",
+          "table_height_cm",
+          "seating_capacity",
+          "chair_pullback_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-062",
+      "sprint_order": 62,
+      "wave": 6,
+      "form_ref": "garden_bench/backless",
+      "family": "garden_bench",
+      "form": "backless",
+      "category": "outdoor_garden",
+      "subcategory": "outdoor_garden",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "ground_footprint_cm",
+          "weather_exposure",
+          "anchor_type",
+          "drainage_requirement"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "repeat_modules",
+        "stretch_zone",
+        "rigid_uniform",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric",
+        "stone",
+        "plastic",
+        "foliage"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "discrete_structure"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-063",
+      "sprint_order": 63,
+      "wave": 6,
+      "form_ref": "pool_light/recessed",
+      "family": "pool_light",
+      "form": "recessed",
+      "category": "lighting",
+      "subcategory": "lighting",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "light_position_cm",
+          "light_spread_deg",
+          "kelvin",
+          "power_w",
+          "mounting_height_cm",
+          "clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "reposition_supports",
+        "articulate",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "metal",
+        "glass",
+        "ceramic",
+        "fabric",
+        "plastic",
+        "emissive"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-064",
+      "sprint_order": 64,
+      "wave": 6,
+      "form_ref": "garage_cabinet/tall",
+      "family": "garage_cabinet",
+      "form": "tall",
+      "category": "storage",
+      "subcategory": "garage_workshop",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "tool_load_kg",
+          "storage_clearance_cm",
+          "vehicle_clearance_cm",
+          "mount_height_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "metal",
+        "wood",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "garage",
+        "shed",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-065",
+      "sprint_order": 65,
+      "wave": 6,
+      "form_ref": "bucket/rect",
+      "family": "bucket",
+      "form": "rect",
+      "category": "laundry_utility",
+      "subcategory": "cleaning_maintenance",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "tool_length_cm",
+          "storage_footprint_cm",
+          "maintenance_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "discrete_structure",
+        "articulate",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "plastic",
+        "metal",
+        "wood"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": []
+      },
+      "environment": [
+        "indoor",
+        "garage",
+        "shed",
+        "balcony",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-066",
+      "sprint_order": 66,
+      "wave": 6,
+      "form_ref": "drying_rack/ceiling",
+      "family": "drying_rack",
+      "form": "ceiling",
+      "category": "laundry_utility",
+      "subcategory": "laundry_utility",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "bay_width_cm",
+          "service_gap_cm",
+          "access_clearance_cm",
+          "utility_height_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "repeat_modules",
+        "stretch_zone",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "metal",
+        "plastic",
+        "wood",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "garage",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-067",
+      "sprint_order": 67,
+      "wave": 6,
+      "form_ref": "craft_cart/rolling",
+      "family": "craft_cart",
+      "form": "rolling",
+      "category": "accessories",
+      "subcategory": "hobby_music",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "instrument_bbox_cm",
+          "playing_clearance_cm",
+          "mount_type",
+          "acoustic_gap_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "discrete_structure",
+        "articulate",
+        "stretch_zone"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate",
+          "stretch_zone"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "garage"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-068",
+      "sprint_order": 68,
+      "wave": 6,
+      "form_ref": "hallway_console/floating",
+      "family": "hallway_console",
+      "form": "floating",
+      "category": "storage",
+      "subcategory": "entryway_systems",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "mounting_height_cm",
+          "door_swing_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-069",
+      "sprint_order": 69,
+      "wave": 6,
+      "form_ref": "decorative_box/rect",
+      "family": "decorative_box",
+      "form": "rect",
+      "category": "accessories",
+      "subcategory": "accessories",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "quantity",
+          "host_surface_id"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "paper",
+        "fabric",
+        "ceramic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "ceramic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-070",
+      "sprint_order": 70,
+      "wave": 6,
+      "form_ref": "tray_table/folding",
+      "family": "tray_table",
+      "form": "folding",
+      "category": "occasional_tables",
+      "subcategory": "occasional_tables",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "top_width_cm",
+          "top_depth_cm",
+          "top_height_cm",
+          "reach_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-071",
+      "sprint_order": 71,
+      "wave": 7,
+      "form_ref": "cutlery_set/fork_knife_spoon",
+      "family": "cutlery_set",
+      "form": "fork_knife_spoon",
+      "category": "tabletop",
+      "subcategory": "tabletop",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "diameter_cm",
+          "height_cm",
+          "capacity_ml",
+          "stack_height_cm",
+          "surface_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "ceramic",
+        "glass",
+        "metal",
+        "wood",
+        "plastic",
+        "fabric",
+        "paper"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "paper"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-072",
+      "sprint_order": 72,
+      "wave": 7,
+      "form_ref": "media_console/low",
+      "family": "media_console",
+      "form": "low",
+      "category": "storage",
+      "subcategory": "storage",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "opening_envelope_cm",
+          "shelf_spacing_cm",
+          "load_kg"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "glass",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garage",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-073",
+      "sprint_order": 73,
+      "wave": 7,
+      "form_ref": "wall_clock/round",
+      "family": "wall_clock",
+      "form": "round",
+      "category": "mirrors_art",
+      "subcategory": "mirrors_art",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "height_cm",
+          "frame_width_cm",
+          "mount_height_cm",
+          "wall_projection_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "rigid_uniform",
+        "reposition_supports"
+      ],
+      "proposed_material_families": [
+        "glass",
+        "mirror",
+        "wood",
+        "metal",
+        "paper",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "paper",
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-074",
+      "sprint_order": 74,
+      "wave": 7,
+      "form_ref": "hammock_chair/stand",
+      "family": "hammock_chair",
+      "form": "stand",
+      "category": "seating",
+      "subcategory": "seating",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "seat_height_cm",
+          "seat_depth_cm",
+          "front_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "wood",
+        "metal",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-075",
+      "sprint_order": 75,
+      "wave": 7,
+      "form_ref": "mosquito_net/bed",
+      "family": "mosquito_net",
+      "form": "bed",
+      "category": "soft_furnishings",
+      "subcategory": "soft_furnishings",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "width_cm",
+          "length_cm",
+          "thickness_cm",
+          "drop_cm",
+          "pattern_pitch_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "fabric",
+        "plastic",
+        "paper",
+        "metal"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-076",
+      "sprint_order": 76,
+      "wave": 7,
+      "form_ref": "seedling_tray/cell_grid",
+      "family": "seedling_tray",
+      "form": "cell_grid",
+      "category": "plants_floral",
+      "subcategory": "plants_floral",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "pot_diameter_cm",
+          "canopy_width_cm",
+          "height_cm",
+          "plant_density",
+          "watering_need",
+          "root_space"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "rebuild_surface",
+        "discrete_structure"
+      ],
+      "proposed_material_families": [
+        "foliage",
+        "ceramic",
+        "glass",
+        "wood",
+        "stone",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "stone",
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-077",
+      "sprint_order": 77,
+      "wave": 7,
+      "form_ref": "keyboard_tray/foldaway",
+      "family": "keyboard_tray",
+      "form": "foldaway",
+      "category": "workstations",
+      "subcategory": "workstations",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "worktop_width_cm",
+          "worktop_depth_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "fabric"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "garage"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-078",
+      "sprint_order": 78,
+      "wave": 7,
+      "form_ref": "crib/convertible",
+      "family": "crib",
+      "form": "convertible",
+      "category": "sleeping",
+      "subcategory": "sleeping",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "sleep_width_cm",
+          "sleep_length_cm",
+          "frame_width_cm",
+          "frame_height_cm",
+          "side_clearance_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "fabric",
+        "foam"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": []
+      },
+      "environment": [
+        "indoor"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-079",
+      "sprint_order": 79,
+      "wave": 7,
+      "form_ref": "ornament/bauble",
+      "family": "ornament",
+      "form": "bauble",
+      "category": "celebrations",
+      "subcategory": "celebrations",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "occupied_width_cm",
+          "height_cm",
+          "quantity",
+          "anchor_position_cm",
+          "pattern_scale_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure",
+        "rebuild_surface"
+      ],
+      "proposed_material_families": [
+        "paper",
+        "fabric",
+        "plastic",
+        "metal",
+        "wax",
+        "emissive"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [],
+        "material": [
+          "emissive"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    },
+    {
+      "id": "NS26-080",
+      "sprint_order": 80,
+      "wave": 7,
+      "form_ref": "picnic_table/folding",
+      "family": "picnic_table",
+      "form": "folding",
+      "category": "dining_tables",
+      "subcategory": "dining_tables",
+      "source_model_existing": false,
+      "priority": "next_batches",
+      "parameters": {
+        "required_semantics": [
+          "top_width_cm",
+          "top_depth_cm",
+          "table_height_cm",
+          "seating_capacity",
+          "chair_pullback_cm"
+        ],
+        "exact_numeric_ranges": "to_be_authored_based_on_real_product_dimensions_or_approved_standards"
+      },
+      "planned_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure",
+        "articulate"
+      ],
+      "proposed_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "new_geometry_implementation_required": true,
+      "category_policy_gaps": {
+        "geometry": [
+          "articulate"
+        ],
+        "material": [
+          "plastic"
+        ]
+      },
+      "environment": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "scope_guard": "new geometry topology/part structure ONLY; do not count resize/color/material variant or aliases",
+      "acceptance": [
+        "unique_form_and_geometry_check",
+        "source_generator_and_registry_declared",
+        "component_part_id_and_anchor_contract",
+        "named_material_slots",
+        "blender_5_2_3_build",
+        "real_bbox_cm",
+        "glb_reimport",
+        "geometry_inspection",
+        "preview_image",
+        "glb_sha256",
+        "source_commit"
+      ],
+      "status": "planned_unclaimed",
+      "outputs_verified": false,
+      "visual_human_approved": false,
+      "published": false
+    }
+  ]
+}
