@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "batch": "qa34-20261112",
+  "owner": "Claude_model_optimizations_only",
+  "delivery": "GitHub_issue_or_handoff_document_not_an_executing_Claude_session",
+  "user_instruction": "Claude optimizes Blender model geometry/materials; ChatGPT owns schema/parametric contracts and audit.",
+  "source_contract": "catalog/qa34_parametric_contract_audit.v1.json",
+  "task_count": 4,
+  "tasks": [
+    {
+      "task_id": "QA34-CLAUDE-01",
+      "agent": "Claude",
+      "platform": "Windows",
+      "owner": "Claude_Blender_model_author",
+      "family_form": "bench/entry",
+      "kind": "metadata_geometry_mismatch",
+      "priority": "P1",
+      "status": "handoff_prepared_not_dispatched",
+      "evidence_status": "confirmed_source_part_reference_mismatch",
+      "current_run_id": "claude-t23-a-03-bench-entry",
+      "current_glb_sha256": "bf9f261acf87b34151c7cfea33233c4a1e888b6370c15f1124a8fee57f850396",
+      "required_investigation": "Source metadata lists stretch_zone seat_cushion but exact GLB SHA has no matching mesh/node. Determine whether cushion is optional at default params; correct source metadata condition or add actual mesh ONLY if intended by design.",
+      "acceptance_gates": [
+        "source_mesh_part_reference_matches_export",
+        "default_and_nondefault_component_presence",
+        "rebuild_glb_and_reimport",
+        "new_glb_sha_and_browser_qa"
+      ],
+      "worktree_policy": "Separate clean Windows win/qa34-claude-* worktree from origin/main; do not modify any active worker/task22 worktree; Blender -b -t 1 with shared lock; immutable new run and SHA.",
+      "writes_allowed": [
+        "interior_engine/catalog/items/<family>.py",
+        "form-specific Blender material/geometry tests",
+        "new run output only"
+      ],
+      "writes_not_allowed": [
+        "Mac full-home schema and canonical S0 taxonomy",
+        "old GLB evidence",
+        "release manifest",
+        "production MCP"
+      ],
+      "approval": "independent_visual_reviewer_after_technical_QA; no automatic staging/publish"
+    },
+    {
+      "task_id": "QA34-CLAUDE-02",
+      "agent": "Claude",
+      "platform": "Windows",
+      "owner": "Claude_Blender_model_author",
+      "family_form": "candle/tealight",
+      "kind": "glass_normals_or_camera",
+      "priority": "P2",
+      "status": "handoff_prepared_not_dispatched",
+      "evidence_status": "needs_independent_closeup_first",
+      "current_run_id": "claude-t23-a-22-candle-tealight",
+      "current_glb_sha256": "19658634e244a8f16f90ed6e2be116623f1ad76d3a79f6bbb7d76b186a4274af",
+      "required_investigation": "S5 advisory: opposed corner normals on votive glass. Browser screenshot too small: repair the QA camera framing first, inspect glass normals from close-up; only if real asset geometry is defective should Claude change Blender.",
+      "acceptance_gates": [
+        "closeup_normal_orientation_evidence",
+        "do_not_count_viewer_camera_bug_as_asset_bug",
+        "rebuild_only_if_confirmed",
+        "new_sha_and_browser_qa_if_changed"
+      ],
+      "worktree_policy": "Separate clean Windows win/qa34-claude-* worktree from origin/main; do not modify any active worker/task22 worktree; Blender -b -t 1 with shared lock; immutable new run and SHA.",
+      "writes_allowed": [
+        "interior_engine/catalog/items/<family>.py",
+        "form-specific Blender material/geometry tests",
+        "new run output only"
+      ],
+      "writes_not_allowed": [
+        "Mac full-home schema and canonical S0 taxonomy",
+        "old GLB evidence",
+        "release manifest",
+        "production MCP"
+      ],
+      "approval": "independent_visual_reviewer_after_technical_QA; no automatic staging/publish"
+    },
+    {
+      "task_id": "QA34-CLAUDE-03",
+      "agent": "Claude",
+      "platform": "Windows",
+      "owner": "Claude_Blender_model_author",
+      "family_form": "curtain/straight",
+      "kind": "fabric_fold_quality",
+      "priority": "P2",
+      "status": "handoff_prepared_not_dispatched",
+      "evidence_status": "needs_independent_visual_confirmation",
+      "current_run_id": "claude-t23-a-28-curtain-straight",
+      "current_glb_sha256": "7e44091455a3140103d81332f08825de62d21680ee1395824f6b7cc4789bfa55",
+      "required_investigation": "Preliminary image shows visually rigid curtain folds and several normal advisories. Independently inspect hems, seams and drape under useful camera angles; repair procedural geometry only if confirmed.",
+      "acceptance_gates": [
+        "multiangle_drape_reference",
+        "normal_and_seam_inspection",
+        "form_size_bounds_rebuild",
+        "browser_screenshots_after_repair"
+      ],
+      "worktree_policy": "Separate clean Windows win/qa34-claude-* worktree from origin/main; do not modify any active worker/task22 worktree; Blender -b -t 1 with shared lock; immutable new run and SHA.",
+      "writes_allowed": [
+        "interior_engine/catalog/items/<family>.py",
+        "form-specific Blender material/geometry tests",
+        "new run output only"
+      ],
+      "writes_not_allowed": [
+        "Mac full-home schema and canonical S0 taxonomy",
+        "old GLB evidence",
+        "release manifest",
+        "production MCP"
+      ],
+      "approval": "independent_visual_reviewer_after_technical_QA; no automatic staging/publish"
+    },
+    {
+      "task_id": "QA34-CLAUDE-04",
+      "agent": "Claude",
+      "platform": "Windows",
+      "owner": "Claude_Blender_model_author",
+      "family_form": "floor_mat/door",
+      "kind": "product_semantics",
+      "priority": "P2",
+      "status": "handoff_prepared_not_dispatched",
+      "evidence_status": "needs_product_spec_confirmation",
+      "current_run_id": "claude-t23-a-30-floor-mat-door",
+      "current_glb_sha256": "f6a1f22f06a7de2e1edbedace1caee74d35be85f5707de4791ca03f32dc63100",
+      "required_investigation": "Visual reads like a hard scraper-grate while catalog form is floor mat. Clarify whether a hard entrance scraper or a textile mat is the accepted intent. Do not automatically replace correct intentional topology.",
+      "acceptance_gates": [
+        "accepted_product_form_definition",
+        "material_function_confirmation",
+        "only_then_geometry_adjust_if_needed",
+        "new_sha_and_browser_qa_if_changed"
+      ],
+      "worktree_policy": "Separate clean Windows win/qa34-claude-* worktree from origin/main; do not modify any active worker/task22 worktree; Blender -b -t 1 with shared lock; immutable new run and SHA.",
+      "writes_allowed": [
+        "interior_engine/catalog/items/<family>.py",
+        "form-specific Blender material/geometry tests",
+        "new run output only"
+      ],
+      "writes_not_allowed": [
+        "Mac full-home schema and canonical S0 taxonomy",
+        "old GLB evidence",
+        "release manifest",
+        "production MCP"
+      ],
+      "approval": "independent_visual_reviewer_after_technical_QA; no automatic staging/publish"
+    }
+  ],
+  "non_claude_tasks": [
+    "19 missing/partial component source metadata maps are covered by proposed sidecars first, not automatically a geometry defect",
+    "44 native-to-canonical aliases require explicit semantic validation by ChatGPT",
+    "S0 generic category material roles need per-form practical slot mapping by ChatGPT",
+    "Three.js live geometry/pattern support requires separate Mac runtime implementation and Browser QA"
+  ]
+}

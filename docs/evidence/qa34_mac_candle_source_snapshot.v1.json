@@ -1,0 +1,137 @@
+{
+  "family": "candle",
+  "form": "taper",
+  "run_id": "night-candle-taper-2c6d991cd1-a1",
+  "glb_sha256": "52c7cef42e20f7f880a89839e4fcc48e03f8c7f08ffd8e997746033f0d550e87",
+  "source_commit": "not_recorded_in_item_metadata",
+  "params": {
+    "candle_diameter": 1.87,
+    "candle_height": 25,
+    "holder": "brass",
+    "holder_height": 10,
+    "lit": "on",
+    "wax": "wax_ivory"
+  },
+  "native_specs": {
+    "candle_diameter": {
+      "default": 2.2,
+      "description": "Taper diameter at the socket",
+      "maximum": 2.6,
+      "minimum": 1.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "candle_height": {
+      "default": 25,
+      "description": "Taper candle length",
+      "maximum": 32,
+      "minimum": 15,
+      "type": "number",
+      "unit": "cm"
+    },
+    "holder": {
+      "default": "brass",
+      "description": "Turned candlestick material",
+      "enum": [
+        "brass",
+        "ceramic",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "holder_height": {
+      "default": 10,
+      "description": "Candlestick height to the socket rim",
+      "maximum": 22,
+      "minimum": 5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "lit": {
+      "default": "on",
+      "description": "Lit: adds the emissive flame child (1900 K) and its light source",
+      "enum": [
+        "on",
+        "off"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "wax": {
+      "default": "wax_ivory",
+      "description": "Wax colour",
+      "enum": [
+        "wax_ivory",
+        "wax_blush",
+        "wax_sage",
+        "wax_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "s0_generic_semantics": [
+    "light_position_cm",
+    "light_spread_deg",
+    "kelvin",
+    "power_w",
+    "mounting_height_cm",
+    "clearance_cm"
+  ],
+  "s0_surface_slots": [
+    "fixture",
+    "shade",
+    "stem",
+    "cable",
+    "bulb",
+    "diffuser"
+  ],
+  "s0_geometry_ops": [
+    "reposition_supports",
+    "articulate",
+    "discrete_structure",
+    "repeat_modules"
+  ],
+  "actual_bbox_cm": [
+    9.2,
+    9.2,
+    37.5
+  ],
+  "component_rules": {},
+  "glb_parts": [
+    {
+      "id": "flame",
+      "materials": [
+        "Interior/flame"
+      ]
+    },
+    {
+      "id": "holder",
+      "materials": [
+        "Interior/brass"
+      ]
+    },
+    {
+      "id": "wax",
+      "materials": [
+        "Interior/wax_ivory"
+      ]
+    },
+    {
+      "id": "wick",
+      "materials": [
+        "Interior/wick_black"
+      ]
+    }
+  ],
+  "glb_materials": [
+    "Interior/flame",
+    "Interior/brass",
+    "Interior/wax_ivory",
+    "Interior/wick_black"
+  ],
+  "source_component_meta": false,
+  "technical_gate": "technical_machine_pass"
+}
