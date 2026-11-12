@@ -1,5 +1,7 @@
 # Interior 模型生产主线规范 v1
 
+**`` S0`S2 `````** [S0_S2_ACCEPTANCE_V1.md](S0_S2_ACCEPTANCE_V1.md)`[24 Category / 44 Group ``](S0_CATEGORY_HIERARCHY.md)```` Blender Registry ` Windows `` S2 SQLite ``````````````` `handoff.py plan` `````
+
 **查看完整流程图：** [PRODUCTION_PIPELINE_DIAGRAM_V1.md](PRODUCTION_PIPELINE_DIAGRAM_V1.md)。执行细节见 [PRODUCTION_HANDOFF_RUNBOOK_V1.md](PRODUCTION_HANDOFF_RUNBOOK_V1.md)。
 
 - 状态：总体架构基线；已在独立分支 win/production-handoff-v1 中实现 S0/S1/S2 只读规划快照、S4/S5 技术证据整合、S6/S7 本地交接文件、S8 发布前门禁初检。尚未实现中央租约、Claude AI 自动接单、Browser 全量 QA、资产正式上线及线上反馈闭环。详见 docs/PRODUCTION_HANDOFF_RUNBOOK_V1.md。
@@ -38,8 +40,8 @@ S5/S6 失败必经 S7；通过才允许进入 S8。S3 的新源码必须先在�
 
 | 环节 | 固定输入及读取位置 | 执行动作/负责人 | 固定输出及保存位置 | 谁读取输出/放行条件 | 当前 |
 |---|---|---|---|---|---|
-| S0 规划源校验 | catalog/home_object_inventory.v1.json、home_categories.v1.json、home_parameter_profiles.v1.json、home_parameter_ontology.v1.json、parametric_rules.v1.json、parametric_extensions.v1.json；docs/WHOLE_HOME_PARAMETER_CONTRACT_V1.md；schema/parametric_template.v1.json | 规划器校验版本、单位、类型、继承、可实现状态与来源 SHA；Mac/ChatGPT | 【新增】output/production/<batch_id>/00_source_snapshot.json；仅引用 Git SHA，不复制源词典当另一权威 | S1；源文件或 Schema 不可解析则停在 source_invalid | 文件和验证工具现有；快照交接未实现 |
-| S1 缺口与生产计划 | S0 快照；catalog/model_roadmap.v1.json、catalog/form_parameters_windows.v1.json、parametric_adapters.v1.json、home_family_coverage.v1.json；真实 Blender registry；assets/manifests/index.v1.json；控制账本 | 对比“词典计划/已实现/已验收/已发布”，过滤只是尺寸颜色变化、去重、优先级、依赖分析 | 【新增，Git 跟踪，经 PR】production/plans/<batch_id>/plan.v1.json；【新增，本机】output/production/<batch_id>/01_gap_report.json | S2；每个 item 均有 family/form、kind、目标质量、来源 SHA 和发布目标 | 多份路线图已存在；统一缺口规划器未实现 |
+| S0 规划源校验 | catalog/home_object_inventory.v1.json、home_categories.v1.json、home_parameter_profiles.v1.json、home_parameter_ontology.v1.json、parametric_rules.v1.json、parametric_extensions.v1.json；docs/WHOLE_HOME_PARAMETER_CONTRACT_V1.md；schema/parametric_template.v1.json | 规划器校验版本、单位、类型、继承、可实现状态与来源 SHA；Mac/ChatGPT | 【新增】output/production/<batch_id>/00_s0_verified.json；仅引用 Git SHA，不复制源词典当另一权威 | S1；源文件或 Schema 不可解析则停在 source_invalid | 文件和验证工具现有；快照交接未实现 |
+| S1 缺口与生产计划 | S0 快照；catalog/model_roadmap.v1.json、catalog/form_parameters_windows.v1.json、parametric_adapters.v1.json、home_family_coverage.v1.json；真实 Blender registry；assets/manifests/index.v1.json；控制账本 | 对比“词典计划/已实现/已验收/已发布”，过滤只是尺寸颜色变化、去重、优先级、依赖分析 | 【新增，Git 跟踪，经 PR】production/plans/<batch_id>/plan.v1.json；【新增，本机】output/production/<batch_id>/01_s1_runtime_gap.json | S2；每个 item 均有 family/form、kind、目标质量、来源 SHA 和发布目标 | 多份路线图已存在；统一缺口规划器未实现 |
 | S2 拆单与领取 | 上述 plan.v1.json；Night Factory 的 tools/night_factory/jobs.v1.json；已知失败 QA 结构化报告 | 转换成统一生产任务、区分 new_form/parameter_variation/repair/rebuild、设置依赖/资源/分配/幂等键；控制器 | 【新增 Git 审核快照】production/plans/<batch_id>/tasks.v1.json；【新增中央控制账本】task/event/lease 记录；已有 Windows/Mac Worker SQLite 暂作执行缓存 | S3 或 S4；任务已验证、无重复且拿到 lease；按 source_sha 锁定 | 夜间变体分片/本地领取已有；新 Form 与修复队列未统一 |
 | S3 新 Form 源码开发 | task(kind=new_form/repair)；schema/parametric_template.v1.json；S0 的参数/材质/几何规则；reference/benchmark/visual_standard.md；相关 QA issues | Claude/Codex/ChatGPT 在独立工作树编写/修复 family.py、Registry、材质/组件代码，跑静态 tests；创建 PR | Git 主题分支 commit + PR；【新增】output/production/<batch_id>/authoring/<task_id>.json（commit、变更路径、测试、问题） | S4；固定 source_commit，静态测试/合同通过；上线前 PR 合并到 main | 手动 Agent+PR 已有；自动领取/标准回执未实现 |
 | S4 Blender 批量构建 | 已领取 task、family/form/params、source_commit、S3 源码（或 main 上已注册源码）、锁与资源；Windows Blender 5.2.3 | tools/component_factory/workflow.py build --run <run_id> --family <family> --form <form> --params <json>；后台 -b -t 1 | 【现有，本工作树本地】output/component_factory/runs/<run_id>/{request.json,build.json,build.log,inspection.json,import_check.json,items/<id>/{item.glb,item.json,preview.png}}；SHA256 | S5；build、import 均实际成功、GLB 原文件/哈希一致；失败留下完整日志 | 已有、正在使用；还需把回执送入统一状态账本 |
@@ -182,9 +184,9 @@ Windows 按单个 worker/worktree 真实路径输出（当前 build/qa 已实现
 统一批次报告（【新增】路径和工具）：
 
     output/production/<batch_id>/
-      00_source_snapshot.json
-      01_gap_report.json
-      02_dispatch_snapshot.json
+      00_s0_verified.json
+      01_s1_runtime_gap.json
+      02_s2_task_plan.json
       batch_status.json
       batch_report.md
       repairs/<repair_id>.json
