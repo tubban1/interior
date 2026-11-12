@@ -1,8 +1,9 @@
-"""30-day OAuth owner-bound Postgres designs.
+"""30-day owner-bound and anonymous-capability Postgres designs.
 
 No OAuth tokens are put in tool inputs, data records, URLs or logs.
 An independently signed, short-lived viewer capability authorizes read-only
-browser rendering; model actions require a separately validated OAuth subject.
+browser rendering. Account models use a verified OAuth subject. Anonymous
+models use one high-entropy per-design key, stored only as a digest.
 """
 import copy
 import hashlib
@@ -18,6 +19,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from engine import CloudError
 import design_learning
+import anonymous_access
 
 CAPACITY = 5000
 TTL_DAYS = 30
@@ -71,6 +73,25 @@ def get(handle):
 def _authorize(row, owner_id):
     if not isinstance(owner_id,str) or not owner_id or row["owner_id"] != owner_id:
         raise CloudError("DESIGN_ACCESS_DENIED", "Design not found or access denied")
+
+def _lookup_anonymous(cur, handle, lock=False):
+    """Hide draft existence even from callers without the capability."""
+    try:
+        return _lookup(cur, handle, lock=lock)
+    except CloudError as exc:
+        if exc.code in ("INVALID_HANDLE", "DRAFT_NOT_FOUND"):
+            raise CloudError("DESIGN_ACCESS_DENIED",
+                             "Design not found or access denied") from None
+        raise
+
+
+def get_for_anonymous(handle, key):
+    """Read one draft only after its anonymous design capability is verified."""
+    with db_connection() as conn, conn.cursor() as cur:
+        row = _lookup_anonymous(cur, handle)
+        anonymous_access.authorize(key, row.get("anonymous_key_digest"))
+        return _public(row)
+
 
 def get_for_owner(handle, owner_id):
     """Read a private design only for its verified OAuth subject."""
@@ -128,7 +149,8 @@ def _record_design_event(cur, row, kind):
         (row["handle"],row["version"],kind,Jsonb(design_learning.observation(row))))
 
 
-def create(owner_id, data, compiled, title="", idempotency_key=None):
+def create(owner_id, data, compiled, title="", idempotency_key=None,
+           anonymous_key_digest=None):
     """Create a design bound to a verified owner identity."""
     if not isinstance(owner_id,str) or not 1 <= len(owner_id) <= 180:
         raise CloudError("AUTH_IDENTITY_MISSING", "Verified owner identity is required")
@@ -138,6 +160,15 @@ def create(owner_id, data, compiled, title="", idempotency_key=None):
     ):
         raise CloudError("INVALID_IDEMPOTENCY_KEY",
                          "Use an opaque retry key of 8–128 safe characters")
+    if anonymous_key_digest is not None and (
+        not isinstance(anonymous_key_digest, str) or
+        re.fullmatch(r"[0-9a-f]{64}", anonymous_key_digest) is None
+    ):
+        raise CloudError("INVALID_ANONYMOUS_KEY_HASH", "Invalid anonymous design key digest")
+    if anonymous_key_digest is not None and idempotency_key is not None:
+        # Never return an existing anonymous draft without its one-time key.
+        raise CloudError("INVALID_IDEMPOTENCY_KEY",
+                         "Anonymous draft retry keys require a recovery flow")
     fingerprint=_request_fingerprint(data) if idempotency_key else None
     handle = "imd_" + secrets.token_hex(16)
     with db_connection() as conn, conn.cursor() as cur:
@@ -158,21 +189,35 @@ def create(owner_id, data, compiled, title="", idempotency_key=None):
             raise CloudError("DRAFT_CAPACITY", "Interior design capacity reached")
         cur.execute(
             """INSERT INTO drafts(handle,owner_id,idempotency_key,request_fingerprint,
-                                  title,data,layout,solution,validation,history,expires_at)
-               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,'[]'::jsonb, now()+interval '30 days')
+                                  title,data,layout,solution,validation,history,expires_at,
+                                  anonymous_key_digest)
+               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,'[]'::jsonb, now()+interval '30 days',%s)
                RETURNING *""",
             (handle,owner_id,idempotency_key,fingerprint,str(title)[:80], Jsonb(data),
              Jsonb(compiled.get("layout")), Jsonb(compiled.get("solution")),
-             Jsonb(compiled.get("validation"))))
+             Jsonb(compiled.get("validation")),anonymous_key_digest))
         result=_public(cur.fetchone())
         _record_design_event(cur, result, "design_created")
         conn.commit()
     return result
 
-def mutate(handle,owner_id,transform,allow_undo=False,expected_revision=None):
+def create_anonymous(data, compiled, title=""):
+    """Allocate the key before one atomic DB insert; return plaintext only once."""
+    key=anonymous_access.issue_key()
+    owner_id="anonymous:"+secrets.token_hex(16)
+    row=create(owner_id,data,compiled,title,anonymous_key_digest=anonymous_access.digest(key))
+    return row,key
+
+
+def mutate(handle,owner_id,transform,allow_undo=False,expected_revision=None,
+           *,anonymous_key=None):
     with db_connection() as conn, conn.cursor() as cur:
-        row=_lookup(cur,handle,lock=True)
-        _authorize(row,owner_id)
+        row=(_lookup_anonymous(cur,handle,lock=True) if anonymous_key is not None
+             else _lookup(cur,handle,lock=True))
+        if anonymous_key is None:
+            _authorize(row,owner_id)
+        else:
+            anonymous_access.authorize(anonymous_key,row.get("anonymous_key_digest"))
         if expected_revision is not None and (type(expected_revision) is not int or row["version"] != expected_revision):
             raise CloudError("VERSION_CONFLICT", "Refresh the latest design before modifying it")
         old=_public(row)
@@ -216,12 +261,25 @@ def mutate(handle,owner_id,transform,allow_undo=False,expected_revision=None):
         conn.commit()
     return result
 
-def delete(handle, owner_id):
+def mutate_anonymous(handle,key,transform,allow_undo=False,expected_revision=None):
+    return mutate(handle,None,transform,allow_undo,expected_revision,
+                  anonymous_key=key)
+
+
+def delete(handle, owner_id, *, anonymous_key=None):
     """Delete one owner-bound private draft and its revision history atomically."""
     with db_connection() as conn, conn.cursor() as cur:
-        row = _lookup(cur, handle, lock=True)
-        _authorize(row, owner_id)
+        row = (_lookup_anonymous(cur, handle, lock=True) if anonymous_key is not None
+               else _lookup(cur, handle, lock=True))
+        if anonymous_key is None:
+            _authorize(row, owner_id)
+        else:
+            anonymous_access.authorize(anonymous_key,row.get("anonymous_key_digest"))
         cur.execute("DELETE FROM drafts WHERE handle=%s RETURNING handle", (handle,))
         if cur.fetchone() is None:
             raise CloudError("DRAFT_NOT_FOUND", "Draft not found or expired")
         conn.commit()
+
+
+def delete_anonymous(handle, key):
+    return delete(handle,None,anonymous_key=key)
