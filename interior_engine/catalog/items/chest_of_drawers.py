@@ -1,4 +1,4 @@
-"""Original five-drawer tall chest with individually constructed drawer boxes and safety warnings.
+﻿"""Original five-drawer tall chest with individually constructed drawer boxes and safety warnings.
 Static closed drawers; no anti-tip/load-bearing certification.
 """
 from interior_engine.catalog.modeling import root,cube
@@ -60,7 +60,7 @@ def install(register):
       "depth":number("depth",44,36,55,"Carcass depth cm"),
       "height":number("height",115,90,150,"Overall tall chest height cm"),
       "drawer_count":{"type":"integer","default":5,"minimum":4,"maximum":6,
-                      "description":"Number of real stacked drawer boxes","unit":"count"},
+                      "description":"Number of real stacked drawer boxes","unit":"unitless"},
       "toe_kick_height":number("toe_kick_height",8,5,12,"Recessed plinth height cm"),
       "body":choice("oak",WOODS,"Carcass and drawer material"),
       "hardware":choice("brass",METALS,"Independent metal handles")}
@@ -76,3 +76,4 @@ def install(register):
       {"relation":"floor","description":"Full recessed plinth contacts floor; not approved for child climbing.",
        "room_functions":["bedroom","multi_use"]}],
       catalog_label_params=["width","height","drawer_count"])
+
