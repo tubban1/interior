@@ -1,5 +1,7 @@
 # Interior 模型生产主线规范 v1
 
+**查看完整流程图：** [PRODUCTION_PIPELINE_DIAGRAM_V1.md](PRODUCTION_PIPELINE_DIAGRAM_V1.md)。执行细节见 [PRODUCTION_HANDOFF_RUNBOOK_V1.md](PRODUCTION_HANDOFF_RUNBOOK_V1.md)。
+
 - 状态：总体架构基线；已在独立分支 win/production-handoff-v1 中实现 S0/S1/S2 只读规划快照、S4/S5 技术证据整合、S6/S7 本地交接文件、S8 发布前门禁初检。尚未实现中央租约、Claude AI 自动接单、Browser 全量 QA、资产正式上线及线上反馈闭环。详见 docs/PRODUCTION_HANDOFF_RUNBOOK_V1.md。
 - 日期：2026-11-12（Europe/Zurich）
 - 目标：将规划 → 拆单 → 参数化源码 → Blender 候选 → 技术 QA → 视觉/Viewer QA → 根因修复 → 审批入库 → 云端发布 → 线上反馈，连接成一条可追踪主线。

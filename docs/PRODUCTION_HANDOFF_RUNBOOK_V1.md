@@ -1,5 +1,7 @@
 # Interior 模型生产主线：逐环节执行与交接手册 v1
 
+**全流程图入口：** [PRODUCTION_PIPELINE_DIAGRAM_V1.md](PRODUCTION_PIPELINE_DIAGRAM_V1.md)；图上标注了 S0–S10 的负责人、输入、输出、交接与已接通状态。
+
 日期：2026-11-12。地位：**已实现 S0/S1/S2 的只读计划快照、S4/S5 的真实证据整合、S6/S7 的文件任务交接、S8 的发布门禁初检；没有把后续尚未实现的 Agent 唤醒和云端发布宣称完成。**
 
 本工程分支：`win/production-handoff-v1`，工作树：`C:\Users\i95i\mcp-workspace\interior-production-handoff\`。
