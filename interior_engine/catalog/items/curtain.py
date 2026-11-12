@@ -24,6 +24,23 @@ RING_R = 2.4      # inner radius of the curtain rings
 TOP_GAP = 4.2     # rod centre -> top of fabric
 
 
+def _ring_loop(V, F, x, yc, zc, R, r, seg=20, sides=8):
+    """Closed torus around the rod (axis along X), centre (x, yc, zc); no open seam."""
+    base = len(V)
+    for k in range(seg):
+        a = 2 * math.pi * k / seg
+        cy, cz = math.sin(a), math.cos(a)
+        for m in range(sides):
+            b = 2 * math.pi * m / sides
+            rr = R + r * math.cos(b)
+            V.append((x + r * math.sin(b), yc + rr * cy, zc + rr * cz))
+    for k in range(seg):
+        k2 = (k + 1) % seg
+        for m in range(sides):
+            m2 = (m + 1) % sides
+            F.append((base + k * sides + m, base + k * sides + m2, base + k2 * sides + m2, base + k2 * sides + m))
+
+
 def _arc_len(A, lam, n=48):
     """Length of one wavelength of y = A sin(2 pi x / lam)."""
     s = 0.0
@@ -68,6 +85,11 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
     pitches = [v * factor for v in pitches]
     knots = [0.0]
     for v in pitches:knots.append(knots[-1] + v)
+    # 2026-11-11 P1 (read as rigid corrugated plates): each pleat drifts sideways a little toward
+    # the hem (pleats are not plumb lines), crests are rounder than the troughs (2nd harmonic) and
+    # the whole panel bows gently out of plane under its own weight.
+    drift = [r.uniform(-.14, .14) for _ in range(N + 1)]
+    bow = r.uniform(.8, 1.8) * (1 if r.random() < .5 else -1)
     cols = N * 14; rows = 46
     z_top, z_bot = -TOP_GAP, -drop
     # the hem edge away from the stack swings slightly (hem_side = +1 / -1: direction of the free edge)
@@ -87,10 +109,13 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
             f = u - k
             a = amp[k] * (1 - f) + amp[k + 1] * f
             sw = (sway[k] * (1 - f) + sway[k + 1] * f) * 1.2 * ease
-            y = y_rod - A * a * math.sin(2 * math.pi * u) + sw * .3
+            dr = (drift[k] * (1 - f) + drift[k + 1] * f) * ease
+            ph = 2 * math.pi * (u + dr)
+            y = y_rod - A * a * (math.sin(ph) + .18 * math.sin(2 * ph + .7)) / 1.08 + sw * .3
+            y -= bow * math.sin(math.pi * i / cols) * ease
             x = x0 + (knots[k] + f * pitches[k]) * lam + sw * .6
             # hem dips 0-0.8 cm where pleats are deepest (cloth weight), top stays on the rings
-            zz = z - .8 * ease * (.5 + .5 * math.sin(2 * math.pi * u + 1.3)) * a
+            zz = z - .8 * ease * (.5 + .5 * math.sin(ph + 1.3)) * a
             V.append((x, y, zz))
     for j in range(rows):
         for i in range(cols):
@@ -100,9 +125,9 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
     so = ob.modifiers.new("cloth_thickness", "SOLIDIFY"); so.thickness = .003; so.offset = 0.0
     # rolled hem along the bottom row
     HV, HF, HM = [], [], []
-    hem = [V[rows * (cols + 1) + i] for i in range(0, cols + 1, 2)]
-    hem = [(x, y, z + .45) for x, y, z in hem]
-    add_sweep(HV, HF, HM, 0, hem, [.45] * len(hem), sides=8)
+    hem = [V[rows * (cols + 1) + i] for i in range(0, cols + 1)]
+    hem = [(x, y, z + .22) for x, y, z in hem]
+    add_sweep(HV, HF, HM, 0, hem, [.22] * len(hem), sides=8)
     mesh_object(o, part + "_hem", HV, HF, [p["fabric"]], smooth=True)
     # ring x positions: one ring per wavelength at the top edge
     xs = [x_stack0 + v * lam_top for v in knots]
@@ -150,9 +175,8 @@ def straight(p):
         depth = max(depth, A); coverage.append([round(a, 2), round(b, 2)])
         for x in xs:
             # ring around the rod (axis along X) + a short hook down to the fabric top
-            ring_pts = [(x, y_rod + RING_R * math.sin(2 * math.pi * k / 20), RING_R * math.cos(2 * math.pi * k / 20) - .9)
-                        for k in range(21)]
-            add_sweep(RV, RF, RM, 0, ring_pts, [.32] * 21, sides=8, cap=False)
+            _ring_loop(RV, RF, x, y_rod, -.9, RING_R, .32)
+            RM.extend([0] * (20 * 8))
             add_sweep(RV, RF, RM, 0, [(x, y_rod, -RING_R - 1.1), (x, y_rod, -TOP_GAP - .4)], [.18, .18], sides=6)
     mesh_object(o, "rings", RV, RF, [rmat], smooth=True)
     set_dynamic(o, window_coverage_x_cm=coverage, pleat_depth_cm=round(depth, 2),

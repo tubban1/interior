@@ -32,6 +32,8 @@ FESTIVE_TEX={
     "fabric_blush":(900,"#CFA394","#E0B7A9",.00025),
     # task10: silvered mirror glass (near-perfect specular) and curtain sheer
     "mirror":(60,"#C9CFD0","#D3D8D9",.0),"linen_sheer":(1800,"#E6DDCD","#F4EDE1",.00008),
+    # 2026-11-11 P2: raw stoneware foot ring under glazed pieces (gritty, matte)
+    "ceramic_bisque":(1300,"#B9A68C","#D8C8B0",.00030),
 }
 
 def create(name):
@@ -77,7 +79,13 @@ def create(name):
       "balloon_blush":("#DFB2A4",.30,0),"balloon_sage":("#97A38B",.32,0),"balloon_cream":("#F0E7D6",.30,0),
       "balloon_clay":("#BC7254",.32,0),"balloon_gold":("#BC9760",.34,1),"fabric_blush":("#D8AD9F",.80,0),
       # task10
-      "mirror":("#D0D5D6",.02,1),"linen_sheer":("#EEE6D8",.86,0)
+      "mirror":("#D0D5D6",.02,1),"linen_sheer":("#EEE6D8",.86,0),
+      "ceramic_bisque":("#CDBBA2",.88,0),
+      # 2026-11-12 task23 P1: finishes declared by night-sprint enums (bookend, boot tray, clock,
+      # chest, bedside table, console, carafe, plant pot) that were missing here and raised
+      # "Unknown material". Real finishes, not aliases: no requested name is silently replaced.
+      "metal_light":("#BDBCB6",.30,1),"stone_light":("#D5CBBB",.62,0),
+      "marble_white":("#ECE8E0",.20,0),"concrete":("#A7A49D",.86,0)
     }
     if name not in palette: raise ValueError("Unknown material: "+name)
     color,rough,metal=palette[name]
@@ -185,7 +193,6 @@ def create(name):
         color.color_ramp.elements[1].position=.70
         color.color_ramp.elements[1].color=rgba(shades[1])
         lk.new(blend.outputs["Color"],color.inputs["Fac"])
-        lk.new(color.outputs["Color"],p.inputs["Base Color"])
         poremap=node(ns,"ShaderNodeVectorMath",-370,-330)
         poremap.operation="MULTIPLY";poremap.inputs[1].default_value=(.075,1.0,.9)
         lk.new(vector,poremap.inputs[0])
@@ -193,6 +200,30 @@ def create(name):
         pores.inputs["Scale"].default_value=850.0
         pores.inputs["Detail"].default_value=2.0
         lk.new(poremap.outputs["Vector"],pores.inputs["Vector"])
+        # 2026-11-12 task23 P3 (QA ns26-002/003/004/005: wood read as soft blurred streaks, no pores):
+        # crisp latewood lines ~3.5 mm apart along the grain (Wave BANDS across the grain, gently
+        # distorted along it) and dark open-pore flecks are multiplied into the colour; the low
+        # frequency figure above stays. Colour multipliers are per species so walnut stays warm.
+        late=node(ns,"ShaderNodeTexWave",-470,420);late.wave_type="BANDS";late.bands_direction="Y"
+        late.inputs["Scale"].default_value=90.0;late.inputs["Distortion"].default_value=5.0
+        late.inputs["Detail"].default_value=2.5;late.inputs["Detail Scale"].default_value=1.2
+        lk.new(woodmap.outputs["Vector"],late.inputs["Vector"])
+        lines=node(ns,"ShaderNodeValToRGB",-200,420);lines.color_ramp.interpolation="EASE"
+        mult={"oak":("#B89A7E","#C9AE96"),"walnut":("#9C8A7C","#B5A291"),"dark_wood":("#A29C92","#B8B2A8")}[name]
+        lines.color_ramp.elements[0].position=.0;lines.color_ramp.elements[0].color=rgba(mult[0])
+        lines.color_ramp.elements[1].position=.16;lines.color_ramp.elements[1].color=(1,1,1,1)
+        lk.new(late.outputs["Fac"],lines.inputs["Fac"])
+        flecks=node(ns,"ShaderNodeValToRGB",60,-40)
+        flecks.color_ramp.elements[0].position=.60;flecks.color_ramp.elements[0].color=(1,1,1,1)
+        flecks.color_ramp.elements[1].position=.74;flecks.color_ramp.elements[1].color=rgba(mult[1])
+        lk.new(pores.outputs["Fac"],flecks.inputs["Fac"])
+        m1=node(ns,"ShaderNodeMix",280,260);m1.data_type="RGBA";m1.blend_type="MULTIPLY"
+        m1.inputs["Factor"].default_value=1.0
+        lk.new(color.outputs["Color"],m1.inputs[6]);lk.new(lines.outputs["Color"],m1.inputs[7])
+        m2=node(ns,"ShaderNodeMix",420,200);m2.data_type="RGBA";m2.blend_type="MULTIPLY"
+        m2.inputs["Factor"].default_value=1.0
+        lk.new(m1.outputs[2],m2.inputs[6]);lk.new(flecks.outputs["Color"],m2.inputs[7])
+        lk.new(m2.outputs[2],p.inputs["Base Color"])
         bump=node(ns,"ShaderNodeBump",270,-250)
         bump.inputs["Strength"].default_value=.10
         bump.inputs["Distance"].default_value=.00009
@@ -263,6 +294,79 @@ def create(name):
         lk.new(mixed.outputs["Color"],bump.inputs["Height"])
         lk.new(bump.outputs["Normal"],p.inputs["Normal"])
         return m
+    if name.startswith("wool_rug") or name=="jute_rug":
+        # 2026-11-11 P1: the former 0.4 mm noise made rugs read as flat painted boards at any
+        # normal viewing distance. Wool: heathered yarn mottling (~5 cm) x tufts (~3 mm cells,
+        # darker between tufts) with a 1.5 mm pile bump. Jute: braided rows (~8 x 5 mm).
+        dark,light={"wool_rug":("#C4B59A","#EDE3D1"),"wool_rug_clay":("#9C6247","#C69072"),
+                    "wool_rug_sage":("#838C72","#B1B9A2"),"wool_rug_charcoal":("#45433F","#6E6C66"),
+                    "jute_rug":("#8E7350","#CDB48C")}[name]
+        mottle=node(ns,"ShaderNodeTexNoise",-700,260)
+        mottle.inputs["Scale"].default_value=18.0;mottle.inputs["Detail"].default_value=4.0
+        mottle.inputs["Roughness"].default_value=.6
+        lk.new(vector,mottle.inputs["Vector"])
+        if name=="jute_rug":
+            rows=node(ns,"ShaderNodeTexWave",-700,40);rows.wave_type="BANDS";rows.bands_direction="X"
+            rows.inputs["Scale"].default_value=39.0;rows.inputs["Distortion"].default_value=1.2
+            rows.inputs["Detail"].default_value=2.0
+            lk.new(vector,rows.inputs["Vector"])
+            cols=node(ns,"ShaderNodeTexWave",-700,-160);cols.wave_type="BANDS";cols.bands_direction="Y"
+            cols.inputs["Scale"].default_value=63.0;cols.inputs["Distortion"].default_value=.8
+            lk.new(vector,cols.inputs["Vector"])
+            pile=node(ns,"ShaderNodeMath",-470,-40);pile.operation="MULTIPLY"
+            lk.new(rows.outputs["Fac"],pile.inputs[0]);lk.new(cols.outputs["Fac"],pile.inputs[1])
+            height=pile.outputs[0];bump_d=.0010
+        else:
+            vor=node(ns,"ShaderNodeTexVoronoi",-700,40)
+            vor.inputs["Scale"].default_value=330.0;vor.inputs["Randomness"].default_value=.85
+            lk.new(vector,vor.inputs["Vector"])
+            tuft=node(ns,"ShaderNodeMath",-470,-40);tuft.operation="POWER"
+            tuft.inputs[1].default_value=.55
+            lk.new(vor.outputs["Distance"],tuft.inputs[0])
+            inv=node(ns,"ShaderNodeMath",-300,-40);inv.operation="SUBTRACT";inv.inputs[0].default_value=1.0
+            lk.new(tuft.outputs[0],inv.inputs[1])
+            height=inv.outputs[0];bump_d=.0015
+        mix=node(ns,"ShaderNodeMixRGB",-150,160);mix.blend_type="MIX";mix.inputs[0].default_value=.45
+        lk.new(mottle.outputs["Fac"],mix.inputs[1]);lk.new(height,mix.inputs[2])
+        ramp=node(ns,"ShaderNodeValToRGB",60,160)
+        ramp.color_ramp.elements[0].position=.25;ramp.color_ramp.elements[0].color=rgba(dark)
+        ramp.color_ramp.elements[1].position=.78;ramp.color_ramp.elements[1].color=rgba(light)
+        lk.new(mix.outputs["Color"],ramp.inputs["Fac"]);lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
+        # Low sheen: white sheen dominated at the grazing angles rugs are seen from and bleached the
+        # colour (jute turned grey in the 45 cm material check).
+        p.inputs["Sheen Weight"].default_value=.12 if name!="jute_rug" else 0.0
+        bump=node(ns,"ShaderNodeBump",300,-200)
+        bump.inputs["Strength"].default_value=.6;bump.inputs["Distance"].default_value=bump_d
+        lk.new(height,bump.inputs["Height"]);lk.new(bump.outputs["Normal"],p.inputs["Normal"])
+        return m
+    if name=="marble_white":
+        # 2026-11-12 task23: polished white marble = soft cloudy ground (~6 cm) crossed by thin,
+        # noise-distorted grey veins (Wave BANDS, high distortion), with a very light polish bump.
+        cloud=node(ns,"ShaderNodeTexNoise",-700,260)
+        cloud.inputs["Scale"].default_value=16.0;cloud.inputs["Detail"].default_value=4.0
+        cloud.inputs["Roughness"].default_value=.55
+        lk.new(vector,cloud.inputs["Vector"])
+        ground=node(ns,"ShaderNodeValToRGB",-450,260)
+        ground.color_ramp.elements[0].position=.25;ground.color_ramp.elements[0].color=rgba("#DCD7CE")
+        ground.color_ramp.elements[1].position=.80;ground.color_ramp.elements[1].color=rgba("#F4F1EB")
+        lk.new(cloud.outputs["Fac"],ground.inputs["Fac"])
+        vein=node(ns,"ShaderNodeTexWave",-700,0);vein.wave_type="BANDS";vein.bands_direction="DIAGONAL"
+        vein.inputs["Scale"].default_value=1.6;vein.inputs["Distortion"].default_value=11.0
+        vein.inputs["Detail"].default_value=6.0;vein.inputs["Detail Scale"].default_value=1.4
+        lk.new(vector,vein.inputs["Vector"])
+        line=node(ns,"ShaderNodeValToRGB",-450,0)
+        line.color_ramp.interpolation="EASE"
+        line.color_ramp.elements[0].position=.0;line.color_ramp.elements[0].color=rgba("#8E8A84")
+        line.color_ramp.elements[1].position=.07;line.color_ramp.elements[1].color=(1,1,1,1)
+        lk.new(vein.outputs["Fac"],line.inputs["Fac"])
+        mix=node(ns,"ShaderNodeMix",-180,160);mix.data_type="RGBA";mix.blend_type="MULTIPLY"
+        mix.inputs["Factor"].default_value=1.0
+        lk.new(ground.outputs["Color"],mix.inputs[6]);lk.new(line.outputs["Color"],mix.inputs[7])
+        lk.new(mix.outputs[2],p.inputs["Base Color"])
+        bump=node(ns,"ShaderNodeBump",260,-160)
+        bump.inputs["Strength"].default_value=.05;bump.inputs["Distance"].default_value=.00003
+        lk.new(cloud.outputs["Fac"],bump.inputs["Height"]);lk.new(bump.outputs["Normal"],p.inputs["Normal"])
+        return m
     if name=="brass":
         # Tangential brushed lines: stretched Y-axis micro-grooves, not sand grain.
         p.inputs["Anisotropic"].default_value=.76
@@ -292,7 +396,7 @@ def create(name):
     else:
         # Mapping in actual metres; sub-mm weave is visible in closeups, not exaggerated.
         tex=node(ns,"ShaderNodeTexNoise",-500,120)
-        tex.inputs["Scale"].default_value=FESTIVE_TEX[name][0] if name in FESTIVE_TEX else {"linen":1450,"linen_oat":1450,"sofa_fabric":690,"fabric_clay":690,"ceramic":950,"brass":340,"wall_paint":380,"cotton_white":1600,"metal_dark":340,"ceramic_sage":950,"lacquer_cream":520,"lacquer_sage":520,"travertine":38,"wool_rug":260,"wool_rug_clay":260,"wool_rug_sage":260,"wool_rug_charcoal":260,"jute_rug":170,"terracotta":620,"soil":240,"leaf_green":900,"leaf_dark":900,"leaf_sage":900,"leaf_olive":900,"stem_green":900,"petal_blush":1100,"ceramic_charcoal":950,"book_paper":1800,"book_cloth_sage":1300,"book_cloth_clay":1300,"book_cloth_oat":1300,"book_cloth_charcoal":1300,"book_cloth_ink":1300,"book_cloth_ochre":1300,"book_cloth_cream":1300,"fabric_ochre":900,"fabric_ink":900,"velvet_rust":2200,"wool_knit_oat":310,"wool_knit_charcoal":310,"stainless":420}[name]
+        tex.inputs["Scale"].default_value=FESTIVE_TEX[name][0] if name in FESTIVE_TEX else {"linen":1450,"linen_oat":1450,"sofa_fabric":690,"fabric_clay":690,"ceramic":950,"brass":340,"wall_paint":380,"cotton_white":1600,"metal_dark":340,"ceramic_sage":950,"lacquer_cream":520,"lacquer_sage":520,"travertine":38,"wool_rug":260,"wool_rug_clay":260,"wool_rug_sage":260,"wool_rug_charcoal":260,"jute_rug":170,"terracotta":620,"soil":240,"leaf_green":900,"leaf_dark":900,"leaf_sage":900,"leaf_olive":900,"stem_green":900,"petal_blush":1100,"ceramic_charcoal":950,"book_paper":1800,"book_cloth_sage":1300,"book_cloth_clay":1300,"book_cloth_oat":1300,"book_cloth_charcoal":1300,"book_cloth_ink":1300,"book_cloth_ochre":1300,"book_cloth_cream":1300,"fabric_ochre":900,"fabric_ink":900,"velvet_rust":2200,"wool_knit_oat":310,"wool_knit_charcoal":310,"stainless":420,"metal_light":420,"stone_light":48,"concrete":75}[name]
         tex.inputs["Detail"].default_value=2
         tex.inputs["Roughness"].default_value=.55
         lk.new(vector,tex.inputs["Vector"])
@@ -323,17 +427,34 @@ def create(name):
             "book_cloth_oat":("#CABA9C","#E0D2B7"),"book_cloth_charcoal":("#45433F","#57554F"),
             "book_cloth_ink":("#414B55","#535F6A"),"book_cloth_ochre":("#B0874A","#C9A15D"),
             "book_cloth_cream":("#E3DBCA","#F4EEE2"),
-            "fabric_ochre":("#AD7A33","#CF9C52"),"fabric_ink":("#434D5A","#5A6675"),"velvet_rust":("#8A4D32","#AE6A4A"),"wool_knit_oat":("#C5B79E","#E8DECC"),"wool_knit_charcoal":("#4D4B47","#6C6A64"),"stainless":("#B5B4AF","#D6D5D1")
+            "fabric_ochre":("#AD7A33","#CF9C52"),"fabric_ink":("#434D5A","#5A6675"),"velvet_rust":("#8A4D32","#AE6A4A"),"wool_knit_oat":("#C5B79E","#E8DECC"),"wool_knit_charcoal":("#4D4B47","#6C6A64"),"stainless":("#B5B4AF","#D6D5D1"),
+            "metal_light":("#A9A8A2","#CFCEC8"),"stone_light":("#C5B9A6","#E3DACB"),"concrete":("#8F8C85","#B8B5AE")
         }[name]
-        strength=FESTIVE_TEX[name][3] if name in FESTIVE_TEX else {"linen":.00015,"linen_oat":.00015,"sofa_fabric":.00028,"fabric_clay":.00028,"ceramic":.00008,"brass":.00004,"wall_paint":.00007,"cotton_white":.00012,"metal_dark":.00004,"ceramic_sage":.00008,"lacquer_cream":.00005,"lacquer_sage":.00005,"travertine":.00010,"wool_rug":.0006,"wool_rug_clay":.0006,"wool_rug_sage":.0006,"wool_rug_charcoal":.0006,"jute_rug":.0007,"terracotta":.00035,"soil":.0008,"leaf_green":.00010,"leaf_dark":.00010,"leaf_sage":.00010,"leaf_olive":.00010,"stem_green":.00010,"petal_blush":.00010,"ceramic_charcoal":.00008,"book_paper":.00010,"book_cloth_sage":.00020,"book_cloth_clay":.00020,"book_cloth_oat":.00020,"book_cloth_charcoal":.00020,"book_cloth_ink":.00020,"book_cloth_ochre":.00020,"book_cloth_cream":.00020,"fabric_ochre":0.00025,"fabric_ink":0.00025,"velvet_rust":8e-05,"wool_knit_oat":0.0009,"wool_knit_charcoal":0.0009,"stainless":3e-05}[name]
+        strength=FESTIVE_TEX[name][3] if name in FESTIVE_TEX else {"linen":.00015,"linen_oat":.00015,"sofa_fabric":.00028,"fabric_clay":.00028,"ceramic":.00008,"brass":.00004,"wall_paint":.00007,"cotton_white":.00012,"metal_dark":.00004,"ceramic_sage":.00008,"lacquer_cream":.00005,"lacquer_sage":.00005,"travertine":.00010,"wool_rug":.0006,"wool_rug_clay":.0006,"wool_rug_sage":.0006,"wool_rug_charcoal":.0006,"jute_rug":.0007,"terracotta":.00035,"soil":.0008,"leaf_green":.00010,"leaf_dark":.00010,"leaf_sage":.00010,"leaf_olive":.00010,"stem_green":.00010,"petal_blush":.00010,"ceramic_charcoal":.00008,"book_paper":.00010,"book_cloth_sage":.00020,"book_cloth_clay":.00020,"book_cloth_oat":.00020,"book_cloth_charcoal":.00020,"book_cloth_ink":.00020,"book_cloth_ochre":.00020,"book_cloth_cream":.00020,"fabric_ochre":0.00025,"fabric_ink":0.00025,"velvet_rust":8e-05,"wool_knit_oat":0.0009,"wool_knit_charcoal":0.0009,"stainless":3e-05,"metal_light":3e-05,"stone_light":.00014,"concrete":.00040}[name]
     ramp=node(ns,"ShaderNodeValToRGB",-240,140)
     ramp.color_ramp.elements[0].position=.20
     ramp.color_ramp.elements[0].color=rgba(dark)
     ramp.color_ramp.elements[1].position=.8
     ramp.color_ramp.elements[1].color=rgba(light)
-    lk.new(tex.outputs["Fac"],ramp.inputs["Fac"]);lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
+    lk.new(tex.outputs["Fac"],ramp.inputs["Fac"])
+    if name in ("ceramic","ceramic_sage","ceramic_charcoal"):
+        # 2026-11-11 P2 (audit: glaze too uniform): a soft centimetre-scale variation in glaze
+        # thickness (+/-4 % value) on top of the fine speckle, so a glazed surface is not one flat tone.
+        pool=node(ns,"ShaderNodeTexNoise",-500,-120)
+        pool.inputs["Scale"].default_value=22;pool.inputs["Detail"].default_value=1.5
+        lk.new(vector,pool.inputs["Vector"])
+        tone=node(ns,"ShaderNodeValToRGB",-240,-60)
+        tone.color_ramp.elements[0].position=.3;tone.color_ramp.elements[0].color=(.92,.92,.92,1)
+        tone.color_ramp.elements[1].position=.7;tone.color_ramp.elements[1].color=(1.0,1.0,1.0,1)
+        lk.new(pool.outputs["Fac"],tone.inputs["Fac"])
+        mix=node(ns,"ShaderNodeMix",20,140);mix.data_type="RGBA";mix.blend_type="MULTIPLY"
+        mix.inputs["Factor"].default_value=1.0
+        lk.new(ramp.outputs["Color"],mix.inputs[6]);lk.new(tone.outputs["Color"],mix.inputs[7])
+        lk.new(mix.outputs[2],p.inputs["Base Color"])
+    else:
+        lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
     bump=node(ns,"ShaderNodeBump",290,-280)
-    bump.inputs["Strength"].default_value=.20 if name not in ("brass","metal_dark","stainless") else .12
+    bump.inputs["Strength"].default_value=.20 if name not in ("brass","metal_dark","stainless","metal_light") else .12
     bump.inputs["Distance"].default_value=strength
     lk.new(tex.outputs["Fac"],bump.inputs["Height"])
     lk.new(bump.outputs["Normal"],p.inputs["Normal"])

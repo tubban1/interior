@@ -61,10 +61,12 @@ SHAPES = {
 
 
 def add_leaf(V, F, FM, mat, base, yaw, pitch, length, width, shape="ovate", droop=0.4, fold=0.25,
-             nu=10, nv=3, roll=0.0):
+             nu=10, nv=3, roll=0.0, twist=0.0, wave=0.0, waves=2.5, wave_phase=0.0):
     """Leaf blade from `base` (cm). yaw: plan direction; pitch: elevation of the blade at its base;
     droop: total downward bend (radians) accumulated to the tip; fold: V-depth of the midrib as a
-    fraction of the half width (positive = cupped up). Appends to V/F and per-face material FM."""
+    fraction of the half width (positive = cupped up). Appends to V/F and per-face material FM.
+    twist: extra roll (radians) accumulated base -> tip; wave: margin ripple amplitude as a fraction
+    of the half width (waves = ripples along the blade). Both default 0 (unchanged geometry)."""
     w_of = SHAPES[shape]
     cy, sy = math.cos(yaw), math.sin(yaw)
     side = Vector((-sy, cy, 0))
@@ -86,10 +88,14 @@ def add_leaf(V, F, FM, mat, base, yaw, pitch, length, width, shape="ovate", droo
             continue
         half = wu * width / 2
         row = []
+        rl = roll + twist * u
         for j in range(-nv, nv + 1):
             v = j / nv
-            off_side = v * half * math.cos(roll)
-            lift = fold * abs(v) * half + v * half * math.sin(roll)
+            off_side = v * half * math.cos(rl)
+            lift = fold * abs(v) * half + v * half * math.sin(rl)
+            if wave:
+                side_ph = wave_phase + (1.7 if v > 0 else 0.0)
+                lift += wave * half * abs(v) ** 1.5 * math.sin(2 * math.pi * waves * u + side_ph) * math.sin(math.pi * u)
             along = c.x + n2.x * lift
             up = c.y + n2.y * lift
             p = Vector(base) + Vector((cy * along, sy * along, up)) + side * off_side
@@ -196,6 +202,27 @@ def vessel_profile(outer, wall, floor_t, foot_recess=0.25, foot_ring=0.7):
     last_r = inner[-1][0] if inner else max(.15, r_lip - wall)
     prof += [(last_r, floor_t + .3), (max(.1, last_r - .3), floor_t), (0, floor_t)]
     return prof
+
+
+def bisque_foot(ob, prof, zmax=.6, material="ceramic_bisque"):
+    """2026-11-11 P2: give a lathed ceramic an unglazed foot. Faces from profile segments that lie
+    entirely at z <= zmax (foot ring, recessed underside and a ~6 mm heel band) get raw bisque.
+    Relies on lathe() emitting `seg` faces per profile segment, in order (no pole-pole segments)."""
+    from interior_engine.materials.pbr import create
+    pairs = [(a, b) for a, b in zip(prof, prof[1:]) if not (a[0] < 1e-4 and b[0] < 1e-4)]
+    polys = ob.data.polygons
+    if not pairs or len(polys) % len(pairs):
+        return ob
+    seg = len(polys) // len(pairs)
+    slot = len(ob.data.materials); ob.data.materials.append(create(material))
+    for k, (a, b) in enumerate(pairs):
+        if max(a[1], b[1]) <= zmax:
+            for f in range(k * seg, (k + 1) * seg):
+                polys[f].material_index = slot
+    return ob
+
+
+GLAZED = ("ceramic", "ceramic_sage", "ceramic_charcoal")
 
 
 def decor_meta(o, category, shape, host, groups=1, base_part=None):

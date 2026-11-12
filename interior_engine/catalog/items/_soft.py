@@ -1,13 +1,15 @@
 """Task14 deterministic padded upholstery and rug texture geometry (centimetre inputs)."""
 import math
 import bpy
+from mathutils import Vector
 from interior_engine.catalog.modeling import attach
 from interior_engine.materials.pbr import create
+from interior_engine.catalog.items._decor import add_sweep
 
 def _power(v, e):
     return math.copysign(abs(v)**e, v)
 
-def puffed(parent, part, size, center, material, compression=.08, phase=0):
+def puffed(parent, part, size, center, material, compression=.08, phase=0, welts=(), welt_r=.42):
     """Closed superellipsoid upholstery: softened corners, puff and broad seat compression.
     Same parameters always yield the same mesh topology, vertices and ordering."""
     w,d,h=(float(q) for q in size); cx,cy,cz=center
@@ -44,6 +46,31 @@ def puffed(parent, part, size, center, material, compression=.08, phase=0):
     obj=bpy.data.objects.new(part,mesh);bpy.context.collection.objects.link(obj);attach(obj,parent,part)
     for f in mesh.polygons:f.use_smooth=True
     mesh.materials.append(create(material))
+    if welts:
+        # Self-fabric piping (welt) sewn into the seam rings of the box cushion: a closed tube that
+        # rides on the real cushion surface (half embedded), so it can never float or read as rods.
+        WV,WF,WM=[],[],[]
+        for j in welts:
+            ring=rings[max(0,min(len(rings)-1,j-1))]
+            pts=[]
+            for k in ring:
+                x,y,z=(c*100 for c in verts[k])
+                dx,dy=x-cx,y-cy;L=math.hypot(dx,dy) or 1.0
+                pts.append((x+dx/L*welt_r*.45,y+dy/L*welt_r*.45,z))
+            # Closed ring tube: sweep open, then stitch the last section to the first with the
+            # rotation offset that best matches the parallel-transported frame (no stacked caps).
+            b0=len(WV);sides=8;n=len(pts)
+            add_sweep(WV,WF,WM,0,pts,[welt_r]*n,sides,cap=False)
+            last=[b0+(n-1)*sides+k for k in range(sides)];first=[b0+k for k in range(sides)]
+            def gap(o):
+                return sum((Vector(WV[last[k]])-Vector(WV[first[(k+o)%sides]])).length for k in range(sides))
+            o=min(range(sides),key=gap)
+            for k in range(sides):
+                WF.append((last[k],last[(k+1)%sides],first[(k+1+o)%sides],first[(k+o)%sides]));WM.append(0)
+        wm=bpy.data.meshes.new(part+"_welt");wm.from_pydata([tuple(c/100 for c in v) for v in WV],[],WF);wm.update()
+        wo=bpy.data.objects.new(part+"_welt",wm);bpy.context.collection.objects.link(wo);attach(wo,obj,"welt")  # follows the cushion transform
+        for f in wm.polygons:f.use_smooth=True
+        wm.materials.append(create(material))
     return obj
 
 def tuft_wave(parent, part, w, d, height, material, circular=False, border=0):
@@ -67,8 +94,10 @@ def tuft_wave(parent, part, w, d, height, material, circular=False, border=0):
     for j in range(ny):
         for i in range(nx):
             k=j*(nx+1)+i
-            F.append((k,k+1,k+nx+2,k+nx+1) if circular else
-                     (k,k+1,k+nx+2,k+nx+1))
+            if circular and j==0:
+                # r=0 row is a single point: fan from vertex 0 (quads here were zero-area).
+                F.append((0,k+nx+2,k+nx+1));continue
+            F.append((k,k+1,k+nx+2,k+nx+1))
     # Rect grid has upward normals; circular rings are oriented CCW in theta x radius.
     if circular:F=[tuple(reversed(f)) for f in F]
     mesh=bpy.data.meshes.new(part);mesh.from_pydata(V,[],F);mesh.update()

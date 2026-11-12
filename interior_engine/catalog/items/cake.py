@@ -35,14 +35,37 @@ def _stand(o, kind, R):
     return H
 
 
+def _hand_finish(V, start, R, z0, H, r):
+    """Palette-knife finish on a turned tier (2026-11-11 P1: the bodies were perfect cylinders).
+    Side: horizontal scraper ridges (~1.2 cm pitch, <=0.7 mm) and a slightly out-of-round radius;
+    top: a shallow spatula swirl. Displacement is radial / vertical only, so the shell stays closed."""
+    ph = [r.uniform(0, 6.283) for _ in range(5)]
+    for i in range(start, len(V)):
+        x, y, z = V[i]
+        rr = math.hypot(x, y)
+        if rr < 1e-6:
+            continue
+        th = math.atan2(y, x)
+        side = max(0.0, min(1.0, (rr - (R - 1.5)) / 1.5))          # 1 on the side wall
+        top = max(0.0, min(1.0, (z - (z0 + H - .8)) / .8)) * (1 - side)
+        dr = side * (.07 * math.sin(z * 5.2 + ph[0] + .6 * math.sin(th * 3 + ph[1]))
+                     + .12 * math.sin(th * 2 + ph[2]) + .05 * math.sin(th * 5 + ph[3]))
+        dz = top * .09 * math.sin(rr * 1.9 - th * 1.0 + ph[4]) * min(1.0, rr / (R * .4))
+        k = (rr + dr) / rr
+        V[i] = (x * k, y * k, z + dz)
+
+
 def _tier(V, F, FM, R, z0, H, drip, r, top_tier):
     """Frosted tier body (mat 0) + bead borders (mat 0) + drip skirt (mat 1)."""
     body = _round([(0, z0), (R, z0), (R, z0 + H), (0, z0 + H)], min(1.2, R * .12), 4)
+    start = len(V)
     lathe_into(V, F, FM, 0, body, (0, 0, 0), 96)
+    _hand_finish(V, start, R, z0, H, r)
     tube = max(.45, min(.8, R * .06))
-    bead_ring(V, F, FM, 0, R + tube * .2, z0 + tube * .8, tube, max(18, int(2 * math.pi * R / (tube * 2.3))))
+    star = dict(ridges=7, twist=.55, vary=.08)
+    bead_ring(V, F, FM, 0, R + tube * .2, z0 + tube * .8, tube, max(18, int(2 * math.pi * R / (tube * 2.3))), **star)
     if not (drip and top_tier):
-        bead_ring(V, F, FM, 0, R - tube * .9, z0 + H + tube * .15, tube * .8, max(14, int(2 * math.pi * R / (tube * 2.1))))
+        bead_ring(V, F, FM, 0, R - tube * .9, z0 + H + tube * .15, tube * .8, max(14, int(2 * math.pi * R / (tube * 2.1))), **star)
     if drip and top_tier:
         # ganache cap over the top + skirt with drips (seeded lengths), rounded drip tips
         seg = 144; zt = z0 + H
@@ -91,7 +114,18 @@ def _top_dressing(o, p, R, ztop, r):
             a = 2 * math.pi * i / nb + r.uniform(-.08, .08)
             rad = r.uniform(.75, 1.0)
             rr = R * .8 + r.uniform(-.3, .3)
-            lathe_into(V, F, FM, 0, sphere_profile(rad, 8), (rr * math.cos(a), rr * math.sin(a), ztop - .25), 12)
+            c = (rr * math.cos(a), rr * math.sin(a), ztop - .25)
+            s0 = len(V)
+            lathe_into(V, F, FM, 0, sphere_profile(rad, 8), c, 12)
+            # Irregular fruit (2026-11-11 P1: identical round beads): own squash, lean and lumps.
+            sx, sy, sz = r.uniform(.86, 1.08), r.uniform(.86, 1.08), r.uniform(.82, 1.12)
+            lean = r.uniform(-.25, .25); ph = r.uniform(0, 6.283)
+            for k in range(s0, len(V)):
+                x, y, z = (V[k][q] - c[q] for q in range(3))
+                lump = 1 + .06 * math.sin(3 * math.atan2(y, x) + ph) * math.sin(z * 2.5 + ph)
+                x, y, z = x * sx * lump, y * sy * lump, z * sz
+                x, z = x + lean * z, z
+                V[k] = (c[0] + x, c[1] + y, c[2] + z)
         mesh_object(o, "berries", V, F, ["berry_red"], FM)
     if n:
         V, F, FM = [], [], []; W, WF, WM = [], [], []; L, LF, LM = [], [], []

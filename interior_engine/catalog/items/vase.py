@@ -11,7 +11,7 @@ from interior_engine.catalog.modeling import root
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.lamp import lathe, _round, _spline
 from interior_engine.catalog.items._casework import set_dynamic
-from interior_engine.catalog.items._decor import rng, mesh_object, add_leaf, add_sweep, curve_pts, vessel_profile, decor_meta
+from interior_engine.catalog.items._decor import rng, mesh_object, add_leaf, add_sweep, curve_pts, vessel_profile, decor_meta, bisque_foot, GLAZED
 
 FINISHES = ["ceramic", "ceramic_sage", "ceramic_charcoal", "terracotta", "glass"]
 
@@ -21,7 +21,10 @@ def _wall(mat, d):
 
 
 def _body(o, outer, mat, d):
-    lathe(o, "vase", vessel_profile(outer, _wall(mat, d), .9 if mat != "glass" else .6), mat, 64)
+    prof = vessel_profile(outer, _wall(mat, d), .9 if mat != "glass" else .6)
+    ob = lathe(o, "vase", prof, mat, 64)
+    if mat in GLAZED:
+        bisque_foot(ob, prof)
 
 
 def _contents(o, kind, r, mouth_r, mouth_z, inner_floor, height_above, n):

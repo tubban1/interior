@@ -5,22 +5,25 @@ from interior_engine.catalog.items._soft import puffed
 
 def sofa_core(o,width,depth,p,chaise=False):
     w,d=width,depth;f=p["fabric"]
-    # Low wooden sled base; hidden frame with visible feet.
-    cube(o,"structural_platform",(w-7,d-7,7),(0,0,23),"dark_wood",2.5)
+    # Recessed dark plinth (shadow gap) on turned feet; the upholstered body sits on it and
+    # overhangs, so no bare slab reads below the cushions (2026-11-11 P1 review).
+    cube(o,"structural_platform",(w-16,d-16,6),(0,0,14),"dark_wood",2.5)
     for x,name in ((-w/2+13,"left"),(w/2-13,"right")):
         for y,side in ((-d/2+12,"front"),(d/2-12,"rear")):
             tapered_leg(o,name+"_"+side+"_foot",5,3,11,(x,y,5.5),"walnut")
-    soft(o,"left_padded_arm",(17,d-3,33),(-w/2+8.5,0,49),f,5)
-    soft(o,"right_padded_arm",(17,d-3,33),(w/2-8.5,0,49),f,5)
-    soft(o,"continuous_back",(w-34,18,44),(0,d/2-11,55),f,6)
+    # Arms and back stand on the body base instead of hovering above the plinth.
+    soft(o,"left_padded_arm",(17,d-3,48),(-w/2+8.5,0,41.5),f,5)
+    soft(o,"right_padded_arm",(17,d-3,48),(w/2-8.5,0,41.5),f,5)
+    soft(o,"continuous_back",(w-34,18,59),(0,d/2-11,47.5),f,6)
+    # Upholstered seat deck carrying the loose cushions (was an open dark gap).
+    soft(o,"seat_deck",(w-33,d-21,17),(0,-1.5,25.5),f,4)
     count=2 if w<210 else 3
     seatw=(w-35)/count
     for i in range(count):
         x=-w/2+17.5+seatw*(i+.5)
-        puffed(o,"seat_cushion_%d"%i,(seatw-2,d-31,14),(x,-7,41),f,.085,i)
-        puffed(o,"back_cushion_%d"%i,(seatw-4,14,31),(x,d/2-24,62),f,.045,i+13)
-        sx=x-seatw/2+1
-        line(o,"front_seam_%d"%i,[(sx,-d/2+8,36),(sx+seatw-3,-d/2+8,36)],1.3,"linen_oat")
+        # Cushions bed 0.8 cm into the deck; compression varies slightly per seat (lived-in).
+        puffed(o,"seat_cushion_%d"%i,(seatw-1.2,d-31,14),(x,-7,40.2),f,.075+.012*((i*7)%3),i,welts=(7,21))
+        puffed(o,"back_cushion_%d"%i,(seatw-3,14,31),(x,d/2-24,62),f,.045,i+13,welts=(7,21),welt_r=.38)
     # Optional throw pillows add upholstered silhouettes rather than naked block geometry.
     for i,s in enumerate((-1,1)):
         x=s*(w/2-34)
@@ -40,8 +43,8 @@ def L_corner(p):
     x=side*(w/2-47)
     length=p["chaise_depth"]
     extension=length-d
-    soft(o,"chaise_extended_base",(77,extension+11,23),(x,-d/2-extension/2+4,24),f,5)
-    soft(o,"chaise_seat",(77,extension+14,14),(x,-d/2-extension/2+4,41),f,5)
+    soft(o,"chaise_extended_base",(77,extension+11,26),(x,-d/2-extension/2+4,21),f,5)
+    puffed(o,"chaise_seat",(77,extension+14,14),(x,-d/2-extension/2+4,40.2),f,.06,5,welts=(7,21))
     soft(o,"chaise_end_roll",(75,12,13),(x,d/2-length+10,42),f,5)
     tapered_leg(o,"chaise_front_foot",4.6,3.3,10,(x,d/2-length+15,5),"walnut")
     line(o,"chaise_stitch",[(x-33,d/2-length+13,48),(x+33,d/2-length+13,48)],1.5,"linen_oat")

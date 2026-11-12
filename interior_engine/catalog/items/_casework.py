@@ -84,10 +84,13 @@ def handle(o, part, x, z, yf, kind, horizontal, length, finish):
         rod(o, part + "_bar", a, b, .6, .6, mat, 20, .35)
         for i, (px, pz) in enumerate(posts):
             rod(o, part + "_post_%d" % i, (px, yf + .2, pz), (px, yf - stand, pz), .42, .42, mat, 16, .1)
+            # 2026-11-11 P2: a 1.5 mm rosette where the post meets the front (fixing seat, contact shadow)
+            rod(o, part + "_rosette_%d" % i, (px, yf + .05, pz), (px, yf - .15, pz), .72, .62, mat, 20, .08)
     elif kind == "knob_brass":
         prof = _round([(0, 0), (.62, 0), (.55, 1.1), (1.55, 1.7), (1.65, 2.25), (1.4, 2.6), (0, 2.7)], .25)
         k = lathe(o, part + "_knob", prof, "brass", 32)
         k.location = (x / 100, (yf + .1) / 100, z / 100); k.rotation_euler[0] = math.pi / 2
+        rod(o, part + "_rosette", (x, yf + .05, z), (x, yf - .15, z), 1.05, .95, "brass", 28, .08)
     else:  # edge_pull: solid-wood finger lip proud of the front's top edge
         L = length
         panel(o, part + "_edge_pull", (L, 2.0, 1.4), (x, yf - .6, z), frame_material(finish), 2.5)

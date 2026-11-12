@@ -11,9 +11,11 @@ def round_table(p):
     if p["base"]=="pedestal":
         cylinder(o,"pedestal_column",d*.065,h-9,(0,0,(h-9)/2+3),wood,32,3)
         cylinder(o,"pedestal_foot",d*.30,3.5,(0,0,1.75),wood,64,3)
+        # 2026-11-11 P2: the ribs were exactly flush with the foot disc (coplanar tops rendered as
+        # black slots) and poked past its rim; now a raised cross brace sitting on the disc.
         for a in range(4):
-            x=math.cos(a*math.pi/2)*d*.17;y=math.sin(a*math.pi/2)*d*.17
-            cube(o,"foot_rib_%d"%a,(d*.29,4,3.5),(x,y,1.75),wood,2).rotation_euler[2]=a*math.pi/2
+            x=math.cos(a*math.pi/2)*d*.155;y=math.sin(a*math.pi/2)*d*.155
+            cube(o,"foot_rib_%d"%a,(d*.27,3.6,2.4),(x,y,3.5+1.2-.2),wood,2.5).rotation_euler[2]=a*math.pi/2
     else:
         r=d*.5-9
         for i,a in enumerate((45,135,225,315)):
@@ -53,6 +55,19 @@ def drop_leaf(p):
         for j,y in enumerate((-d/2+7,d/2-7)):
             tapered_leg(o,"leg_%d_%d"%(i,j),5,3,h-5,(x,y,(h-5)/2),wood)
     cube(o,"central_underframe",(body-10,3,7),(0,0,h-7),wood,2)
+    # 2026-11-11 P2 (audit: check support of the opened leaves): end aprons between the legs carry a
+    # pivoting fly bracket that swings out under each opened leaf (folded flat against the apron
+    # when the leaf is down). A wooden pivot block shows the joint.
+    for s,name in ((-1,"left"),(1,"right")):
+        xa=s*(body/2-6.2)
+        cube(o,name+"_end_apron",(2.2,d-19,7),(xa,0,h-7),wood,2)
+        opened=(state=="both_open" or state=="left_open" and s==-1 or state=="right_open" and s==1)
+        if opened:
+            L=wing*.78+6
+            cube(o,name+"_fly_bracket",(L,2.2,5.5),(xa+s*(L/2-1.1),-3.4,h-3.3-2.75),wood,1.5)
+        else:
+            cube(o,name+"_fly_bracket",(2.0,14,5.5),(xa-s*2.1,-3.4-6,h-3.3-2.75),wood,1.5)
+        cube(o,name+"_bracket_pivot",(4.2,4.2,1.8),(xa-s*1.0,-3.4,h-3.3-.9),wood,1.2)
     return o
 
 def install(register):

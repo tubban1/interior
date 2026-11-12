@@ -1,6 +1,7 @@
 """Wood dining and fabric-upholstered chairs, per-item generation."""
 from interior_engine.catalog.modeling import root,cube,tapered_leg,soft,line
 from interior_engine.catalog.registry import number,choice
+from interior_engine.catalog.items._soft import puffed
 
 def legs(o,p,material):
     w,d,sh=p["width"],p["depth"],p["seat_height"]
@@ -26,7 +27,9 @@ def upholstered(p):
     w,d,sh,bh=p["width"],p["depth"],p["seat_height"],p["back_height"];wood=p["wood"];fabric=p["fabric"]
     legs(o,p,wood)
     cube(o,"seat_support",(w-6,d-10,3),(0,-1,sh-4),wood,2.5)
-    soft(o,"cushioned_seat",(w-4,d-8,8),(0,-1,sh),fabric,4)
+    # 2026-11-11 P2 (audit: seat too regular, no compression): domed pad that dips where it is sat
+    # on, with a sewn self-fabric welt around the top edge (same construction as the armchairs).
+    puffed(o,"cushioned_seat",(w-4,d-8,8),(0,-1,sh),fabric,.12,1.7,welts=(21,))
     soft(o,"curved_back_pad",(w-5,10,bh-sh+11),(0,d/2-7,(bh+sh)/2+2),fabric,4.8)
     for x,name in ((-w/2+5,"left"),(w/2-5,"right")):
         cube(o,name+"_rear_upright",(3,4,bh-sh+4),(x,d/2-6,(bh+sh)/2-2),wood,2)

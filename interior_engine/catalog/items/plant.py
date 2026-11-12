@@ -81,8 +81,12 @@ def _fiddle(r, base, top, spread, V, F, FM, SV, SF, SM, leaf_scale):
             pitch = math.radians(r.uniform(5, 40) + 20 * u)
             pet = p + Vector((math.cos(yaw), math.sin(yaw), .5)) * (3.0 + 4.0 * spread * (1 - u))
             add_sweep(SV, SF, SM, 0, [p, pet], [.32, .26], 5)
+            # 2026-11-11 P1: leaves were flat repeated plates. Real fiddle-leaf blades are leathery
+            # with a sunken midrib, rippled margins and uneven droop/twist.
             add_leaf(V, F, FM, r.randrange(2), pet, yaw, pitch, L, L * r.uniform(.55, .68) * spread, "obovate",
-                     r.uniform(.25, .65), r.uniform(.12, .3), 10, 3, r.uniform(-.25, .25))
+                     r.uniform(.2, .85), r.uniform(.22, .42), 12, 4, r.uniform(-.25, .25),
+                     twist=r.uniform(-.35, .35), wave=r.uniform(.05, .11), waves=r.uniform(1.6, 2.6),
+                     wave_phase=r.uniform(0, 6.28))
 
 
 def _strelitzia(r, base, top, spread, V, F, FM, SV, SF, SM, leaf_scale, n):
@@ -98,7 +102,8 @@ def _strelitzia(r, base, top, spread, V, F, FM, SV, SF, SM, leaf_scale, n):
         L = min(r.uniform(34, 52) * leaf_scale, (top - tip.z) * 1.15 + 10)
         pitch = math.asin(max(-1, min(1, dd.z))) - math.radians(r.uniform(4, 18))
         add_leaf(V, F, FM, r.randrange(2), tip, yaw, pitch, L, L * r.uniform(.30, .38), "oblong",
-                 r.uniform(.5, 1.0), r.uniform(.25, .45), 12, 3, r.uniform(-.3, .3))
+                 r.uniform(.5, 1.0), r.uniform(.25, .45), 14, 4, r.uniform(-.3, .3),
+                 twist=r.uniform(-.3, .3), wave=r.uniform(.04, .09), waves=r.uniform(3, 5), wave_phase=r.uniform(0, 6.28))
 
 
 def _snake(r, base, top, spread, V, F, FM, n, rad):
@@ -108,8 +113,12 @@ def _snake(r, base, top, spread, V, F, FM, n, rad):
         b = base + Vector((math.cos(yaw), math.sin(yaw), -.3)) * 1.0 + Vector((math.cos(yaw) * off, math.sin(yaw) * off, 0))
         L = (top - base.z) * r.uniform(.6, 1.0)
         pitch = math.radians(90 - r.uniform(3, 14) * spread)
+        # 2026-11-11 P1: blades read as hard strips; Sansevieria leaves twist along their length,
+        # are channelled (V section) and show slight marginal undulation.
         add_leaf(V, F, FM, r.randrange(2), b, yaw, pitch, L, L * r.uniform(.14, .19), "sword",
-                 r.uniform(.05, .22), .45, 10, 2, r.uniform(-.6, .6))
+                 r.uniform(.05, .3), r.uniform(.45, .65), 14, 3, r.uniform(-.6, .6),
+                 twist=r.uniform(.35, .9) * (1 if r.random() < .5 else -1), wave=r.uniform(.03, .07),
+                 waves=r.uniform(2, 3.5), wave_phase=r.uniform(0, 6.28))
 
 
 def _rosette(r, base, top, spread, V, F, FM, SV, SF, SM, n, leaf_scale):
@@ -124,7 +133,8 @@ def _rosette(r, base, top, spread, V, F, FM, SV, SF, SM, n, leaf_scale):
         dd = (pts[-1] - pts[-2]).normalized()
         L = r.uniform(7, 10.5) * leaf_scale * (0.85 if inner else 1.0)
         add_leaf(V, F, FM, r.randrange(2), pts[-1], yaw, math.asin(dd.z) - math.radians(r.uniform(15, 35)), L,
-                 L * r.uniform(.6, .72) * spread, "ovate", r.uniform(.2, .5), r.uniform(.2, .4), 8, 3)
+                 L * r.uniform(.6, .72) * spread, "ovate", r.uniform(.2, .5), r.uniform(.2, .4), 8, 3,
+                 twist=r.uniform(-.2, .2), wave=r.uniform(.03, .07), waves=2.0, wave_phase=r.uniform(0, 6.28))
 
 
 def _vines(r, centre, rim_r, rim_z, trail, n, V, F, FM, SV, SF, SM, leaf_scale):
