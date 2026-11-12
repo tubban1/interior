@@ -13,6 +13,9 @@ const description = document.getElementById("roomDescription");
 const count = document.getElementById("itemCount");
 const roomType = document.getElementById("roomType");
 const expiry = document.getElementById("expiry");
+const designStatus = document.getElementById("designStatus");
+const roomFootprint = document.getElementById("roomFootprint");
+const loadWarning = document.getElementById("loadWarning");
 const list = document.getElementById("itemList");
 const btn3d = document.getElementById("interiorView");
 const btnPlan = document.getElementById("planView");
@@ -211,6 +214,21 @@ async function loadViewer() {
       title.textContent=label.replaceAll("_"," ");
       sceneTitle.textContent=label;
       roomType.textContent=layout.parameters?.room_function || "Room";
+      const outline=Array.isArray(layout?.outline_cm)?layout.outline_cm:[];
+      if(outline.length >= 3) {
+        const xs=outline.map(p=>Number(p[0])), ys=outline.map(p=>Number(p[1]));
+        if([...xs,...ys].every(Number.isFinite)) {
+          roomFootprint.textContent=((Math.max(...xs)-Math.min(...xs))/100).toFixed(2)
+            +" ? "+((Math.max(...ys)-Math.min(...ys))/100).toFixed(2)+" m (bounding rectangle)";
+        }
+      }
+      const missing=Array.isArray(doc.unmet_requirements)?doc.unmet_requirements:[];
+      designStatus.textContent=doc.completion==="room_shell_only"
+        ?"Room shell only" : doc.completion==="partially_furnished"
+        ?"Partially furnished":doc.completion==="furnished_scene"
+        ?"Furnishing placed":"Design status not verified";
+      loadWarning.textContent=missing.length
+        ?"Not yet included: "+missing.slice(0,6).join(", "):"";
       count.textContent=rows.length;
       expiry.textContent=new Date(doc.expires_at).toLocaleString();
       fillItems(rows);
@@ -220,12 +238,18 @@ async function loadViewer() {
         : "This space is ready to be furnished by your agent.")
         + (provisional.length ? " Provisional design: " + provisional.join(" ") : "");
       roomGeometry(layout);
-      await Promise.all(rows.map(async(row,i)=>{
+      const outcomes=await Promise.allSettled(rows.map(async(row,i)=>{
         setMessage("Loading furniture " + (i+1) + "/" + rows.length);
         await addAsset(row.glb_url,row.id,row.position_cm,row.rotation_deg);
       }));
+      const broken=outcomes.filter(x=>x.status==="rejected").length;
+      if(broken>0) {
+        loadWarning.textContent=(loadWarning.textContent?loadWarning.textContent+" | ":"")
+          +broken+" of "+rows.length+" published GLB(s) failed to render. Scene incomplete.";
+        designStatus.textContent="3D assets unavailable";
+      }
       chooseView("interior");
-    overlay.classList.add("hidden");
+      overlay.classList.add("hidden");
   } catch (e) {
     console.error("Viewer load failed",e?.message || e);
     humanError(e);

@@ -22,6 +22,7 @@ import agent_service
 import auth
 import view_access
 import anonymous_mcp
+import tool_auth
 import request_limit
 from oauth_verifier import OAuthConfig, JwtOAuthVerifier, mcp_oauth_settings
 from result_types import CapabilityResult, DesignResult, SceneResult, DeleteResult
@@ -54,13 +55,12 @@ mcp = FastMCP("Interior", instructions=(
                          "https://interior.world2.co", BASE_URL],
     ))
 
-# Kept separate: the existing /mcp OAuth endpoint and all account designs
-# remain unchanged while anonymous transport is validated in isolation.
-# Safety gate: this endpoint is NOT part of the default production deployment.
-# Enable only after staging DB, abuse controls and live-client tests pass.
-ANONYMOUS_MCP_ENABLED = os.getenv('INTERIOR_ANONYMOUS_MCP_ENABLED') == '1'
-anonymous_server = (anonymous_mcp.create_server(BASE_URL, mcp.settings.transport_security)
-                    if ANONYMOUS_MCP_ENABLED else None)
+# Single canonical MCP route: no Authorization => capability-isolated anonymous
+# tools; any Authorization => strict OAuth resource server, never anonymous fallback.
+# No legacy /anonymous/mcp route and no pre-authenticated tunnel compatibility.
+anonymous_server = anonymous_mcp.create_server(BASE_URL, mcp.settings.transport_security)
+tool_auth.annotate_tool_list(mcp, tool_auth.OAUTH_ONLY)
+tool_auth.annotate_tool_list(anonymous_server, tool_auth.ANONYMOUS_OR_OAUTH)
 
 def _error(ex):
     if isinstance(ex, engine.CloudError):
@@ -94,7 +94,8 @@ async def create_design(request: str, goal: str = "new_design",
                         room_depth_cm: float | None = None,
                         room_function: str | None = None,
                         ceiling_height_cm: float | None = None,
-                        idempotency_key: str | None = None) -> DesignResult:
+                        idempotency_key: str | None = None,
+                        brief: dict | None = None) -> DesignResult:
     try:
         # Fail closed even for incomplete designs: no unauthenticated planning
         # endpoint or implicit secret-based draft fallback.
@@ -109,7 +110,7 @@ async def create_design(request: str, goal: str = "new_design",
             raise engine.CloudError("AMBIGUOUS_ROOM_INPUT",
                                     "Use either structured space or compact room dimensions, not both")
         prepared = agent_service.prepare_design(request, goal, space, items,
-                                                media_refs, allow_empty_room)
+                                                media_refs, allow_empty_room, brief)
         if prepared["status"] == "ready" and prepared["ok"] and assumptions:
             prepared["data"]["intent"]["assumptions"] = assumptions
         if prepared["status"] != "ready" or not prepared["ok"]:
@@ -147,13 +148,19 @@ async def get_design(design_id: str | None = None) -> DesignResult:
                                       openWorldHint=False, idempotentHint=False))
 async def refine_design(design_id: str, expected_revision: int,
                         instruction: str, item_id: str | None = None,
-                        changes: dict | None = None) -> DesignResult:
+                        changes: dict | None = None,
+                        operations: list[dict] | None = None) -> DesignResult:
     try:
         owner = auth.actor(auth.WRITE)
         def transform(old):
-            operation = agent_service.plan_refinement(old,instruction,item_id,changes)
-            return agent_service.revision_transform(
-                old, expected_revision, instruction, [operation])
+            if operations is not None:
+                if item_id is not None or changes is not None:
+                    raise engine.CloudError("AMBIGUOUS_REFINEMENT",
+                                            "Use either structured operations or single-item edit")
+                planned = operations
+            else:
+                planned = [agent_service.plan_refinement(old,instruction,item_id,changes)]
+            return agent_service.revision_transform(old, expected_revision, instruction, planned)
         row = await _work(store.mutate, design_id, owner, transform,
                           False, expected_revision)
         return agent_service.design_projection(row, view_access.url(design_id, BASE_URL))
@@ -274,10 +281,7 @@ async def lifespan(app):
     if os.environ.get("VERCEL_ENV") == "production" and OAUTH_CONFIG is None:
         raise RuntimeError("Interior cannot start in production without a configured OAuth issuer")
     async with mcp.session_manager.run():
-        if anonymous_server is not None:
-            async with anonymous_server.session_manager.run():
-                yield
-        else:
+        async with anonymous_server.session_manager.run():
             yield
 
 app=FastAPI(title="Interior Cloud MCP",docs_url=None,redoc_url=None,
@@ -296,7 +300,7 @@ app.add_middleware(
 
 @app.middleware("http")
 async def bounds_and_rate(request:Request,call_next):
-    if request.url.path.startswith(("/mcp", "/anonymous/mcp", "/api/view/")):
+    if request.url.path.startswith(("/mcp", "/api/view/")):
         try:
             if int(request.headers.get("content-length") or 0)>HTTP_MAX_BODY:
                 return JSONResponse({"error":"payload too large"},status_code=413)
@@ -314,7 +318,7 @@ async def bounds_and_rate(request:Request,call_next):
             # The public MCP handshake must not depend on Postgres uptime.
             # This is only a per-instance burst guard, not a global WAF quota.
             allowed=request_limit.allow(
-                ip, "mcp-" + request.method if request.url.path.startswith(("/mcp", "/anonymous/mcp"))
+                ip, "mcp-" + request.method if request.url.path.startswith("/mcp")
                 else "viewer-" + request.method, 30 if request.method=="POST" else 60)
             if not allowed:
                 return JSONResponse({"error":"rate limit exceeded"},status_code=429)
@@ -385,7 +389,7 @@ def home():
 <title>Interior · Agent-driven spaces</title><style>body{font:18px system-ui;background:#f4f1eb;color:#39342e;max-width:740px;margin:16vh auto;padding:20px}h1{font-size:3rem}</style>
 <h1>Interior</h1><p>Build room scenes with an AI agent. Open the design result in a simple read-only 3D viewer.</p>
 <p>MCP endpoint: <code>https://interior.world2.co/mcp</code></p>
-<p>Private designs are bound to the authorized user account, stored for 30 days, and displayed through 15-minute read-only Viewer links. All editing happens in your Agent.</p></html>""")
+<p>Anonymous design requires only a private per-design key. OAuth sign-in optionally allows account-bound designs; both use /mcp. Viewer links are read-only. All editing happens in your Agent.</p></html>""")
 
 @app.get("/health")
 def health():
@@ -424,7 +428,30 @@ def viewer_javascript():
 def viewer_stylesheet():
     return FileResponse(HERE / "public" / "viewer.css", media_type="text/css")
 
-# Keep FastMCP on its exact /mcp URL; do not redirect to /mcp/.
-if anonymous_server is not None:
-    app.mount("/anonymous",anonymous_server.streamable_http_app())
-app.mount("/",mcp.streamable_http_app())
+# Both FastMCP servers own the SAME exact /mcp path. Authenticated requests
+# are handed to the independently verified OAuth server, so a malformed or
+# expired Authorization header can never silently downgrade to anonymous.
+_oauth_http = mcp.streamable_http_app()
+_anonymous_http = anonymous_server.streamable_http_app()
+
+
+async def _unified_mcp_app(scope, receive, send):
+    headers = scope.get("headers") or []
+    has_authorization = any(key.lower() == b"authorization" for key, _ in headers)
+    target = _oauth_http if has_authorization else _anonymous_http
+    await target(scope, receive, send)
+
+
+@app.get("/.well-known/oauth-protected-resource", include_in_schema=False)
+@app.get("/.well-known/oauth-protected-resource/mcp", include_in_schema=False)
+def discover_optional_oauth():
+    if OAUTH_CONFIG is None:
+        return JSONResponse({"error": "oauth_not_configured"}, status_code=404)
+    return JSONResponse({
+        "resource": BASE_URL.rstrip("/") + "/mcp",
+        "authorization_servers": [OAUTH_CONFIG.issuer],
+        "bearer_methods_supported": ["header"],
+    }, headers={"Cache-Control": "no-store"})
+
+
+app.mount("/", _unified_mcp_app)

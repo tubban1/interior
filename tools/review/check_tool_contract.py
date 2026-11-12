@@ -18,7 +18,7 @@ from agent_service import capabilities
 from oauth_verifier import OAuthConfig
 import os
 
-SNAPSHOT = ROOT / "docs" / "contracts" / "openai_mcp_v1_candidate.json"
+SNAPSHOT = ROOT / "docs" / "contracts" / "openai_mcp_v2_candidate.json"
 EXPECTED = [
     "get_capabilities", "create_design", "get_design", "refine_design",
     "add_furniture", "remove_furniture", "undo_design", "delete_design",
@@ -41,7 +41,7 @@ def extract() -> dict:
             "annotations": annotations,
             "meta": t.meta or {},
         })
-    return {"schema_version": 1, "status": "candidate_not_submitted", "tools": tools}
+    return {"schema_version": 2, "status": "unified_optional_auth_candidate_not_submitted", "tools": tools}
 
 
 def validate_shape(snapshot: dict) -> None:
@@ -56,7 +56,11 @@ def validate_shape(snapshot: dict) -> None:
         assert hint.get("destructiveHint") is (n in DESTRUCTIVE), (n, "destructive")
         assert hint.get("openWorldHint") is False, (n, "openWorld")
         assert t["input_schema"]["type"] == "object", n
-        assert "operations" not in t["input_schema"].get("properties", {}), n
+        props=t["input_schema"].get("properties", {})
+        if n == "refine_design":
+            assert "operations" in props, n
+        else:
+            assert "operations" not in props, n
         assert t["output_schema"] and t["output_schema"]["type"] == "object", n
         assert not any("secret" in name.lower() for name in
                        t["input_schema"].get("properties", {})), n

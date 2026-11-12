@@ -77,6 +77,8 @@ STARTER_ROLES = {
 def _infer_room(request: str, space: dict) -> str | None:
     value = str(space.get("room_function") or "").lower()
     hint = request.lower()
+    if any(t in hint for t in ("tea room", "teahouse", "\u8336\u5ba4", "\u8336\u623f", "\u8336\u7a7a\u95f4")):
+        return "dining"
     if any(t in hint for t in ("dining", "eat", "餐", "饭")):
         return "dining"
     if any(t in hint for t in ("bedroom", "sleep", "卧室", "睡")):
@@ -228,7 +230,7 @@ def compact_room(request: str, *, width_cm: float | None,
     return room, assumptions
 
 
-def select_starter_items(request: str, space: dict) -> list[dict]:
+def select_starter_items(request: str, space: dict, brief: dict | None = None) -> list[dict]:
     """Privately choose a tiny useful starter set from REAL approved GLBs.
 
     The room resolver will still validate all anchors, collisions and paths.
@@ -254,7 +256,7 @@ def select_starter_items(request: str, space: dict) -> list[dict]:
     secondary = _available_asset(roles[1][1], room_width=width, room_depth=depth)
     if secondary:
         if room_type == "dining":
-            needed = _requested_diners(request) or 2
+            needed = (brief or {}).get("capacity") or _requested_diners(request) or 2
             for index in range(needed):
                 items.append({
                     "id": f"dining_chair_{index+1}",
@@ -401,11 +403,79 @@ def select_added_furniture(row: dict, instruction: str) -> dict:
                             "No safe placement was found; choose another item or adjust the room layout")
 
 
+# The calling Agent, not Interior, understands user-uploaded pictures. It may
+# supply concise extracted design evidence; never a raw image, URL or guessed
+# measurement represented as verified.
+_BRIEF_KEYS = {
+    "purpose", "style", "mood", "palette", "capacity", "must_have",
+    "avoid", "evidence_summary", "measurement_status",
+}
+
+
+def normalized_brief(brief: dict | None) -> dict:
+    if brief is None:
+        return {}
+    if not isinstance(brief, dict) or set(brief) - _BRIEF_KEYS:
+        raise engine.CloudError("INVALID_DESIGN_BRIEF",
+                                "Provide only supported design-brief fields")
+    result = {}
+    for key, value in brief.items():
+        if key in ("must_have", "avoid", "palette"):
+            if not isinstance(value, list) or len(value) > 12 or any(
+                not isinstance(x, str) or not 1 <= len(x.strip()) <= 80
+                for x in value
+            ):
+                raise engine.CloudError("INVALID_DESIGN_BRIEF", "Invalid design list: " + key)
+            result[key] = [x.strip() for x in value]
+        elif key == "capacity":
+            if type(value) is not int or not 1 <= value <= 30:
+                raise engine.CloudError("INVALID_DESIGN_BRIEF", "capacity must be 1?30")
+            result[key] = value
+        elif key == "measurement_status":
+            if value not in ("verified", "estimated", "unknown"):
+                raise engine.CloudError("INVALID_DESIGN_BRIEF",
+                                        "measurement_status must be verified, estimated or unknown")
+            result[key] = value
+        elif not isinstance(value, str) or not 1 <= len(value.strip()) <= 400:
+            raise engine.CloudError("INVALID_DESIGN_BRIEF", "Invalid brief field: " + key)
+        else:
+            result[key] = value.strip()
+    return result
+
+
+_REQUIRED_ROLES = (
+    (("\u8336\u684c", "tea table", "dining table"), {"table"}),
+    (("\u5ea7\u4f4d", "\u5ea7\u6905", "\u8336\u6905", "chair", "seating", "seats"), {"chair", "armchair", "stool", "bench"}),
+    (("\u6536\u7eb3", "storage", "sideboard", "cabinet"), {"cabinet", "shelf"}),
+    (("\u7eff\u690d", "\u76c6\u683d", "plant", "bonsai"), {"plant"}),
+    (("\u706f", "lighting", "lamp", "warm light"), {"lamp"}),
+    (("\u8336\u5177", "tea set", "tableware"), {"tableware"}),
+)
+
+def missing_requirements(brief: dict, items: list[dict]) -> list[str]:
+    families = {i.get("family") for i in items}
+    missing = []
+    for label in brief.get("must_have", []):
+        name = label.lower()
+        role = next((roles for words, roles in _REQUIRED_ROLES
+                     if any(word in name for word in words)), None)
+        if role is None or not (families & role):
+            missing.append(label)
+    return missing
+
+
+def completion_state(items: list[dict], brief: dict | None = None) -> str:
+    if not items:
+        return "room_shell_only"
+    return "partially_furnished" if missing_requirements(brief or {}, items) else "furnished_scene"
+
+
 def prepare_design(request: str, goal: str = "new_design", space: dict | None = None,
                    items: list[dict] | None = None, media_refs: list[str] | None = None,
-                   allow_empty_room: bool = False):
+                   allow_empty_room: bool = False, brief: dict | None = None):
     request = _valid_request(request)
     goal = _safe_goal(goal)
+    prepared_brief = normalized_brief(brief)
     if media_refs:
         if not isinstance(media_refs, list) or len(media_refs) > MAX_MEDIA:
             raise engine.CloudError("INVALID_MEDIA", "No more than four media references")
@@ -413,11 +483,14 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
                 "question": "Image ingestion is not enabled in this release. Please describe the room and provide measurements.",
                 "reason": "media_upload_not_available"}
     if space is None:
-        return {"ok": True, "status": "needs_input",
-                "question": "What are the room width and depth (in centimetres), and where are its doors/windows?",
+        return {"ok": True, "status": "concept",
+                "saved": False, "completion": "concept_only",
+                "summary": request,
+                "brief": prepared_brief,
+                "question": "For a measured layout, what are the room width and depth in centimetres?",
                 "reason": "space_measurements_required",
-                "required": ["space.shell.type", "space.shell.width", "space.shell.depth"],
-                "guidance": "Do not present guessed photo dimensions as measurements."}
+                "required": ["room_width_cm", "room_depth_cm"],
+                "guidance": "Concept first: discuss palette, room purpose and furniture needs without inventing surveyed dimensions. No 3D scene is persisted yet."}
     if not isinstance(space, dict):
         raise engine.CloudError("INVALID_SPACE", "Space must be a structured room object")
     auto_select = items is None and not allow_empty_room
@@ -425,11 +498,13 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
     # suitable furniture" (items=None). The user should never need to learn
     # internal model identifiers.
     if items is None:
-        items = [] if allow_empty_room else select_starter_items(request, space)
+        items = [] if allow_empty_room else select_starter_items(request, space, prepared_brief)
     if not isinstance(items, list) or len(items) > engine.MAX_SCENE_ITEMS:
         raise engine.CloudError("INVALID_ITEMS", "Invalid furniture items list")
-    if auto_select and _infer_room(request, space) == "dining" and _requested_diners(request):
-        needed = _requested_diners(request)
+    if auto_select and _infer_room(request, space) == "dining" and (
+        _requested_diners(request) or prepared_brief.get("capacity")
+    ):
+        needed = prepared_brief.get("capacity") or _requested_diners(request)
         actual = sum(1 for i in items if i["id"].startswith("dining_chair_"))
         if actual < needed:
             return {"ok": True, "status": "needs_input",
@@ -446,6 +521,8 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
                          "Please select suitable approved furniture; set allow_empty_room=true "
                          "only if the user explicitly wants an empty room."),
             "approved_assets_count": published,
+            "brief": prepared_brief,
+            "saved": False, "completion": "awaiting_approved_furniture",
         }
     # The cloud compiler itself checks every selected asset against the
     # exact approved/published tier. No client-supplied GLB URL is accepted.
@@ -454,21 +531,26 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
         "id": "scene_" + uuid.uuid4().hex[:12],
         "space": copy.deepcopy(space),
         "items": copy.deepcopy(items),
-        "intent": {"goal": goal, "notes": request},
+        "intent": {"goal": goal, "notes": request, "brief": prepared_brief},
     }
     try:
         compiled = engine.compile_scene(content)
     except engine.CloudError as exc:
-        if auto_select and _infer_room(request, space) == "dining" and _requested_diners(request):
+        if auto_select and _infer_room(request, space) == "dining" and (
+            _requested_diners(request) or prepared_brief.get("capacity")
+        ):
             return {"ok": True, "status": "needs_input",
                     "reason": "requested_seating_not_feasible",
                     "question": "The measured room cannot fit the requested dining seats with the available furniture and clearance. Try fewer seats, a larger room or a different layout."}
+        # Never silently delete seating, lighting or storage to make a room
+        # superficially valid. The Agent can choose alternate assets/layout.
         if not auto_select or len(content["items"]) <= 1:
             raise
-        # A decorative secondary asset may not fit; an optional starter set
-        # can still return its single validated primary item.
-        content["items"] = content["items"][:1]
-        compiled = engine.compile_scene(content)
+        return {"ok": True, "status": "needs_input",
+                "reason": "starter_layout_conflict",
+                "question": "Selected furniture does not fit safely. Change the room plan, furniture tier or seating requirement.",
+                "details": [{"code": exc.code}],
+                "brief": prepared_brief}
     if not compiled.get("validation", {}).get("ok", False):
         return {"ok": False, "status": "needs_input",
                 "reason": "invalid_layout",
@@ -508,6 +590,11 @@ def render_projection(row: dict) -> dict:
         "layout": permitted_layout,
         "solution": {"items": permitted_items},
         # Never imply that provisional ceiling/door locations were surveyed.
+        "completion": completion_state(solution.get("items", []),
+                                       (row.get("data") or {}).get("intent", {}).get("brief", {})),
+        "unmet_requirements": missing_requirements(
+            (row.get("data") or {}).get("intent", {}).get("brief", {}),
+            solution.get("items", [])),
         "assumptions": [
             _format_text(note, 180)
             for note in (row.get("data") or {}).get("intent", {}).get("assumptions", [])[:6]
@@ -519,6 +606,12 @@ def design_projection(row: dict, viewer_url: str | None = None) -> dict:
     return {
         "ok": True, "design_id": row["handle"], "revision": row["version"],
         "status": "ready",
+        "completion": completion_state(((row.get("solution") or {}).get("items") or []),
+                                       (row.get("data") or {}).get("intent", {}).get("brief", {})),
+        "unmet_requirements": missing_requirements(
+            (row.get("data") or {}).get("intent", {}).get("brief", {}),
+            (row.get("solution") or {}).get("items", [])),
+        "brief": (row.get("data") or {}).get("intent", {}).get("brief", {}),
         "summary": _format_text((row.get("data") or {}).get("intent", {}).get("notes", ""),
                                 220),
         "item_count": len(((row.get("solution") or {}).get("items") or [])),
@@ -532,6 +625,12 @@ def scene_projection(row: dict, viewer_url: str | None = None) -> dict:
     return {
         "ok": True, "design_id": row["handle"], "revision": row["version"],
         "status": "ready", "viewer_url": viewer_url,
+        "completion": completion_state(full["solution"]["items"],
+                                       (row.get("data") or {}).get("intent", {}).get("brief", {})),
+        "unmet_requirements": missing_requirements(
+            (row.get("data") or {}).get("intent", {}).get("brief", {}),
+            full["solution"]["items"]),
+        "brief": (row.get("data") or {}).get("intent", {}).get("brief", {}),
         "assumptions": (row.get("data") or {}).get("intent", {}).get("assumptions", []),
         "affected_item_ids": (row.get("data") or {}).get("intent", {}).get("affected_item_ids", []),
         "room": {"outline_cm": full["layout"]["outline_cm"],

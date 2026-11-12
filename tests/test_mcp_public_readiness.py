@@ -1,6 +1,7 @@
 """Live MCP handshake must not depend on the design database being healthy."""
 from __future__ import annotations
 import subprocess
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -66,15 +67,19 @@ def verify_handshake_child():
                         "jsonrpc":"2.0","id":21,"method":"tools/call",
                         "params":{"name":"get_capabilities","arguments":{}}})
                     assert result.status_code==200,result.text
-                    assert result.json()["result"]["structuredContent"]["ok"]
-                    # Authentication is still required for any design write.
-                    unauthorized=client.post("/mcp",headers=HEADERS,json={
+                    reply=result.json()["result"]
+                    payload=reply.get("structuredContent") or json.loads(reply["content"][0]["text"])
+                    assert payload["ok"]
+                    # Anonymous concept planning does not persist an unmeasured room.
+                    concept=client.post("/mcp",headers=HEADERS,json={
                         "jsonrpc":"2.0","id":22,"method":"tools/call",
                         "params":{"name":"create_design",
-                                  "arguments":{"request":"Design a 5x4m room"}}})
-                    assert unauthorized.status_code==200
-                    payload=unauthorized.json()["result"]["structuredContent"]
-                    assert payload["error"]["code"]=="AUTH_REQUIRED"
+                                  "arguments":{"request":"Design a tea room"}}})
+                    assert concept.status_code==200
+                    reply=concept.json()["result"]
+                    payload=reply.get("structuredContent") or json.loads(reply["content"][0]["text"])
+                    assert payload["status"]=="concept"
+                    assert payload["saved"] is False
 
 
 if __name__ == "__main__":

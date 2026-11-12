@@ -156,8 +156,14 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
       $("hint").textContent=String(scene.error?.message||"请返回 Agent 查看具体问题").slice(0,150);
       $("open").disabled=true;paint();return;
     }
-    $("state").textContent=scene.status==="ready"?"已生成":"待补充";
+    $("state").textContent=scene.completion==="room_shell_only"?"\u4ec5\u7a7a\u95f4\u6846\u67b6":
+      scene.completion==="partially_furnished"?"\u5bb6\u5177\u5f85\u8865\u9f50":
+      scene.status==="ready"?"\u5df2\u5b8c\u6210\u5e03\u7f6e":"\u5f85\u786e\u8ba4";
     $("heading").textContent=scene.room?.room_function ? label(scene.room.room_function)+" · 空间设计":"房间设计结果";
+    const brief=scene.brief&&typeof scene.brief==="object"?scene.brief:{};
+    if(brief.purpose || brief.style){
+      $("heading").textContent=[brief.style,brief.purpose].filter(Boolean).map(label).join(" ? ");
+    }
     const items=Array.isArray(scene.objects)?scene.objects:[];
     $("meta").replaceChildren();
     const assumptions=Array.isArray(scene.assumptions)?scene.assumptions:[];
@@ -178,6 +184,15 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
     $("hint").textContent=selected?"已选中："+label(selected)+" · 向 Agent 描述修改"
       :assumptions.length?"布局为概念方案，请先核实门窗和未测量尺寸"
       :"继续在 Agent 对话中修改设计";
+    if(scene.completion==="room_shell_only" || items.length===0){
+      $("hint").textContent="\u4ec5\u7a7a\u95f4\u6846\u67b6\uff0c\u5c1a\u672a\u5b8c\u6210\u5bb6\u5177\u8bbe\u8ba1\u3002\u8bf7\u7ee7\u7eed\u8ba9 Agent \u5e03\u7f6e\u5df2\u5ba1\u6838\u5bb6\u5177\u3002";
+      $("note").textContent="\u7a7a\u95f4\u51e0\u4f55\u793a\u610f \u00b7 \u5c1a\u65e0\u771f\u5b9e\u5bb6\u5177 GLB";
+    }else if(Array.isArray(scene.unmet_requirements)&&scene.unmet_requirements.length){
+      $("hint").textContent="\u4ecd\u7f3a\u5c11 "+scene.unmet_requirements.slice(0,3).map(label).join(", ")+" \u00b7 \u8bf7\u8ba9 Agent \u7ee7\u7eed\u5b8c\u5584";
+      $("note").textContent="\u90e8\u5206\u5bb6\u5177\u672a\u5b8c\u6210 \u00b7 \u4e0d\u662f\u6700\u7ec8\u6548\u679c\u56fe";
+    }else{
+      $("note").textContent="\u5feb\u901f\u5e03\u5c40\u793a\u610f \u00b7 \u771f\u5b9e GLB \u8bf7\u6253\u5f00 3D Viewer";
+    }
     const url=scene.viewer_url;
     let valid=false;
     try{const target=new URL(url);valid=target.protocol==="https:" && (target.hostname==="interior.world2.co"||target.hostname.startsWith("interior-agent-preview-")&&target.hostname.endsWith("-tubbans-projects-c58b36e6.vercel.app"));}catch{}

@@ -225,7 +225,7 @@ class AgentFirstIntegrationTests(unittest.TestCase):
         self.assertEqual(r.status_code,403)
         r=client.get("/api/view/"+key,headers={"X-Viewer-Capability":token})
         self.assertEqual(r.status_code,200,r.text)
-        self.assertEqual(set(r.json()),{"ok","handle","version","title","expires_at","layout","solution","assumptions"})
+        self.assertEqual(set(r.json()),{"ok","handle","version","title","expires_at","layout","solution","assumptions","completion","unmet_requirements"})
         self.assertNotIn("creator_secret",r.text)
         self.assertNotIn("data",r.json())
         self.assertEqual(r.headers["referrer-policy"],"no-referrer")
@@ -258,7 +258,8 @@ class AgentFirstIntegrationTests(unittest.TestCase):
 
     def test_unsupported_photo_or_no_dimensions_does_not_write(self):
         res=asyncio.run(main.create_design("Bedroom without measurements"))
-        self.assertEqual(res["status"],"needs_input")
+        self.assertEqual(res["status"],"concept")
+        self.assertFalse(res["saved"])
         media=asyncio.run(main.create_design("Keep my room","existing_space",media_refs=["upload-ref"]))
         self.assertEqual(media["reason"],"media_upload_not_available")
         self.assertEqual(self.db.counter,0)

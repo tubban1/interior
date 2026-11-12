@@ -49,7 +49,9 @@ class AgentServiceTests(unittest.TestCase):
 
     def test_text_without_measurements_needs_input(self):
         result=agent_service.prepare_design("I want a calm bedroom")
-        self.assertEqual(result["status"],"needs_input")
+        self.assertEqual(result["status"],"concept")
+        self.assertFalse(result["saved"])
+        self.assertEqual(result["completion"],"concept_only")
         self.assertIn("width",result["question"])
 
     def test_photo_is_truthfully_deferred_not_accepted(self):
@@ -74,11 +76,11 @@ class AgentServiceTests(unittest.TestCase):
         row["secret_hash"]="NEVER_EXPOSE"
         row["internal_ranking"]={"confidential":"private"}
         result=agent_service.render_projection(row)
-        self.assertEqual(set(result),{"ok","handle","version","title","expires_at","layout","solution","assumptions"})
+        self.assertEqual(set(result),{"ok","handle","version","title","expires_at","layout","solution","assumptions","completion","unmet_requirements"})
         self.assertNotIn("data",result)
         self.assertNotIn("secret_hash",repr(result))
         public=agent_service.scene_projection(row)
-        self.assertEqual(set(public),{"ok","design_id","revision","status","viewer_url","room","objects","assumptions","affected_item_ids"})
+        self.assertEqual(set(public),{"ok","design_id","revision","status","viewer_url","room","objects","assumptions","affected_item_ids","completion","brief","unmet_requirements"})
         self.assertNotIn("internal_ranking",repr(public))
         self.assertNotIn("glb_url",repr(public))
 

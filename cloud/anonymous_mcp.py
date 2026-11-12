@@ -2,7 +2,7 @@
 
 No account IDs or client-supplied owners. Read/write/delete require a private
 random design key, verified against a digest inside the database transaction.
-This endpoint is staged at /anonymous/mcp until reviewed for production.
+Canonical /mcp endpoint; OAuth tokens are handled by a separate authenticated application.
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     }
     if transport_security is not None:
         kwargs["transport_security"] = transport_security
-    service = FastMCP("Interior Anonymous", **kwargs)
+    service = FastMCP("Interior", **kwargs)
 
     async def run_blocking(fn, *args, **kwargs):
         return await asyncio.to_thread(fn, *args, **kwargs)
@@ -55,7 +55,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     def get_capabilities() -> dict:
         try:
             response = dict(agent_service.capabilities())
-            response["mcp_endpoint"] = "/anonymous/mcp"
+            response["mcp_endpoint"] = "/mcp"
             response["notes"] = (
                 "No login required. Keep the design_key returned at creation: "
                 "it is required for all later operations on that design. "
@@ -75,7 +75,8 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                             room_width_cm: float | None = None,
                             room_depth_cm: float | None = None,
                             room_function: str | None = None,
-                            ceiling_height_cm: float | None = None) -> dict:
+                            ceiling_height_cm: float | None = None,
+                            brief: dict | None = None) -> dict:
         try:
             assumptions = []
             if space is None:
@@ -88,7 +89,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                     "AMBIGUOUS_ROOM_INPUT",
                     "Use either structured space or compact room dimensions")
             prepared = agent_service.prepare_design(
-                request, goal, space, items, media_refs, allow_empty_room)
+                request, goal, space, items, media_refs, allow_empty_room, brief)
             if prepared["status"] == "ready" and prepared["ok"] and assumptions:
                 prepared["data"]["intent"]["assumptions"] = assumptions
             if prepared["status"] != "ready" or not prepared["ok"]:
@@ -120,13 +121,20 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                                               idempotentHint=False, openWorldHint=False))
     async def refine_design(design_id: str, design_key: str, expected_revision: int,
                             instruction: str, item_id: str | None = None,
-                            changes: dict | None = None) -> dict:
+                            changes: dict | None = None,
+                            operations: list[dict] | None = None) -> dict:
         try:
             def transform(old):
-                operation = agent_service.plan_refinement(
-                    old, instruction, item_id, changes)
+                if operations is not None:
+                    if item_id is not None or changes is not None:
+                        raise engine.CloudError("AMBIGUOUS_REFINEMENT",
+                                                "Use either operations or single-item edit")
+                    planned = operations
+                else:
+                    planned = [agent_service.plan_refinement(
+                        old, instruction, item_id, changes)]
                 return agent_service.revision_transform(
-                    old, expected_revision, instruction, [operation])
+                    old, expected_revision, instruction, planned)
             row = await run_blocking(store.mutate_anonymous, design_id, design_key,
                                      transform, False, expected_revision)
             return agent_service.design_projection(row, viewer(design_id))
