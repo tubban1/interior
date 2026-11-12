@@ -42,6 +42,10 @@ jobs:
         run: python tools/component_factory/validate_manifest.py
       - name: Validate JSON Schema definitions
         run: python tools/verify_schema.py
+      - name: Verify production handoff schema contracts
+        run: python -c "from pathlib import Path; import json, jsonschema; files=list(Path('production/schemas').glob('*.json')); [jsonschema.Draft202012Validator.check_schema(json.loads(p.read_text(encoding='utf8'))) for p in files]; print('PRODUCTION_SCHEMAS_VALIDATED',len(files))"
+      - name: Verify S6 browser QA script syntax
+        run: node --check tools/production/s6_browser_qa.cjs
       - name: Portable unit tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Verify OpenAI candidate MCP review contract
