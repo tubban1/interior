@@ -214,6 +214,8 @@ def validate_material(payload: dict) -> dict:
         raise ContractError(f"Unknown material family: {name}")
     category=payload.get("category")
     subgroup=payload.get("subcategory")
+    if subgroup is not None and subgroup==category:
+        raise ContractError("Redundant category-as-subcategory is forbidden in S0 canonical hierarchy")
     if subgroup:
         groups=read("home_parameter_profiles.v1.json")
         group=next((g for g in groups["groups"] if g["id"]==subgroup),None)
@@ -322,17 +324,18 @@ def validate_template(doc: dict) -> dict:
     ext=read("parametric_extensions.v1.json")
     profile=read("home_parameter_profiles.v1.json")
     subgroup=doc.get("subcategory")
-    effective_ops=set(cat["allowed_operations"])
-    if subgroup:
-        group=next((g for g in profile["groups"] if g["id"]==subgroup),None)
-        if group is None or group["parent"]!=doc["category"]:
-            raise ContractError("Unknown or wrong full-home subcategory")
-        family=next((f for f in profile["families"] if f["family"]==doc["family"]),None)
-        if family is None or family["group"]!=subgroup or doc["form"] not in {x["id"] for x in family["forms"]}:
-            raise ContractError("New component template must reference enumerated family/form")
-        effective_ops |= {x["op"] for x in group["geometry_ops"]}
-        if doc.get("environment_profile") and doc["environment_profile"] not in group["environment_profiles"]:
-            raise ContractError("Environment not declared for subcategory")
+    family=next((f for f in profile["families"] if f["family"]==doc["family"]),None)
+    if family is None or doc["form"] not in {x["id"] for x in family["forms"]}:
+        raise ContractError("New component must first be admitted to canonical S0 Family/Form inventory")
+    group=next((g for g in profile["groups"] if g["id"]==family["group"]),None)
+    if group is None or group["parent"]!=doc["category"]:
+        raise ContractError("Incorrect canonical category for family/form")
+    expected_subcategory=group["id"] if group["id"]!=group["parent"] else None
+    if doc.get("subcategory")!=expected_subcategory:
+        raise ContractError("S0 requires only meaningful optional specialty, not duplicate category group")
+    effective_ops=set(cat["allowed_operations"]) | {x["op"] for x in group["geometry_ops"]}
+    if doc.get("environment_profile") and doc["environment_profile"] not in group["environment_profiles"]:
+        raise ContractError("Environment not declared for canonical Family/Form")
     ids=[p["part_id"] for p in doc["parts"]]
     if len(set(ids))!=len(ids):
         raise ContractError("Duplicate component part_id")

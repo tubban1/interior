@@ -94,7 +94,7 @@ class ParametricContractTest(unittest.TestCase):
     def test_target_authoring_schema_require_actual_parts_and_slots(self):
         import jsonschema
         example={
-          "schema_version":1,"category":"seating","family":"sofa","form":"straight",
+          "schema_version":1,"category":"seating","family":"sofa","form":"two_seat",
           "authoring_status":"draft",
           "dimensions":{"reference_cm":{"width":180,"depth":89,"height":80},
                         "parametric_keys":["width","depth"],"measured_geometry_required":True,
