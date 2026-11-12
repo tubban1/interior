@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interior S6 Review Queue v1",
+  "type": "object",
+  "required": [
+    "batch_id",
+    "status",
+    "tasks"
+  ],
+  "properties": {
+    "batch_id": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "status": {
+      "const": "pending_not_dispatched"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "run_id",
+          "glb_sha256",
+          "source_commit",
+          "evidence",
+          "visual_standard",
+          "status",
+          "owner",
+          "required_result"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "glb_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_commit": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object",
+            "required": [
+              "run_dir",
+              "glb",
+              "qa_report",
+              "qa_render"
+            ]
+          },
+          "visual_standard": {
+            "type": "string"
+          },
+          "status": {
+            "const": "awaiting_independent_review"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "required_result": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -16,13 +16,17 @@ from pathlib import Path
 import re
 import sqlite3
 import sys
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parents[1]
 TAXONOMY = ROOT / "catalog" / "home_categories.v1.json"
 ROADMAP = ROOT / "catalog" / "model_roadmap.v1.json"
 DEFAULT_DB = ROOT / "output" / "catalog_roadmap.sqlite3"
-TZ = ZoneInfo("Europe/Zurich")
+try:
+    TZ = ZoneInfo("Europe/Zurich")
+except ZoneInfoNotFoundError:
+    # Windows Python without tzdata: use the user's configured local timezone.
+    TZ = datetime.now().astimezone().tzinfo
 
 
 def read_manifest():

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interior S7 Claude Issue Handoff v1",
+  "type": "object",
+  "required": [
+    "batch_id",
+    "owner",
+    "delivery",
+    "issues"
+  ],
+  "properties": {
+    "batch_id": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "delivery": {
+      "const": "local_file_only_no_Claude_AI_invocation"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "issue_id",
+          "task_id",
+          "kind",
+          "status",
+          "agent",
+          "handoff_status"
+        ],
+        "properties": {
+          "issue_id": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "agent": {
+            "enum": [
+              "Claude",
+              "independent_QA"
+            ]
+          },
+          "handoff_status": {
+            "type": "string"
+          },
+          "source_glb_sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "glb_sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_commit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
