@@ -1,0 +1,7282 @@
+{
+  "schema_version": 1,
+  "origin": "Windows source/GLB evidence from task23 batch, cross-host contract inspection",
+  "source_batch": "20261112-task23-main",
+  "status": "audit_evidence_only_not_approved",
+  "forms": [
+    {
+      "family": "ottoman",
+      "form": "round",
+      "run_id": "claude-t23-a-01-ottoman-round",
+      "glb_sha256": "0f73db74a3023f1261012bcd433a5ced5edd1e71294f9936d5d5f7fade9cfc46",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "diameter": 60,
+        "fabric": "linen_oat",
+        "height": 42,
+        "leg_height": 13,
+        "legs": "walnut"
+      },
+      "native_specs": {
+        "diameter": {
+          "default": 60,
+          "description": "Overall external diameter",
+          "maximum": 95,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "fabric": {
+          "default": "linen_oat",
+          "description": "Upholstery material selector, colorway is separate surface contract",
+          "enum": [
+            "linen_oat",
+            "sofa_fabric",
+            "linen",
+            "fabric_clay",
+            "fabric_ink",
+            "velvet_rust"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 42,
+          "description": "Top of cushion above floor",
+          "maximum": 52,
+          "minimum": 36,
+          "type": "number",
+          "unit": "cm"
+        },
+        "leg_height": {
+          "default": 13,
+          "description": "Visible leg height (fixed hardware module)",
+          "maximum": 16,
+          "minimum": 8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "legs": {
+          "default": "walnut",
+          "description": "Support leg material",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "brass"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "seat_height_cm",
+        "seat_depth_cm",
+        "front_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "upholstery",
+        "seat_cushions",
+        "back_cushions",
+        "frame",
+        "legs",
+        "trim"
+      ],
+      "s0_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        60,
+        60,
+        42
+      ],
+      "component_rules": {
+        "fixed_parts": [
+          "leg_0",
+          "leg_1",
+          "leg_2",
+          "leg_3"
+        ],
+        "material_slots": {
+          "frame": "wood",
+          "legs": "wood_or_metal",
+          "upholstery": "fabric"
+        },
+        "regenerated_parts": [
+          "upholstery_cushion",
+          "upper_piping",
+          "lower_piping"
+        ],
+        "reposition_supports": [
+          "leg_0",
+          "leg_1",
+          "leg_2",
+          "leg_3"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cylinder.002",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cylinder.003",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cylinder.004",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cylinder.005",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cylinder",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cone",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.001",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.002",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.003",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "lower_piping",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "Cylinder.001",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "upper_piping",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/dark_wood",
+        "Interior/walnut",
+        "Interior/linen_oat"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "stool",
+      "form": "backless",
+      "run_id": "claude-t23-a-02-stool-backless",
+      "glb_sha256": "3f94ae771793a3116d54799b2c52a3c69b1bb9bb894df2696b69a89eab747253",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "depth": 36,
+        "height": 46,
+        "legs": "walnut",
+        "seat_material": "oak",
+        "width": 41
+      },
+      "native_specs": {
+        "depth": {
+          "default": 36,
+          "description": "Overall stool seat depth",
+          "maximum": 48,
+          "minimum": 28,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 46,
+          "description": "Top of seat",
+          "maximum": 74,
+          "minimum": 42,
+          "type": "number",
+          "unit": "cm"
+        },
+        "legs": {
+          "default": "walnut",
+          "description": "Fixed-section support material",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "seat_material": {
+          "default": "oak",
+          "description": "Wood seat or padded fabric",
+          "enum": [
+            "oak",
+            "walnut",
+            "linen_oat",
+            "linen",
+            "fabric_clay"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 41,
+          "description": "Overall stool seat width",
+          "maximum": 52,
+          "minimum": 32,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "seat_height_cm",
+        "seat_depth_cm",
+        "front_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "upholstery",
+        "seat_cushions",
+        "back_cushions",
+        "frame",
+        "legs",
+        "trim"
+      ],
+      "s0_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        41,
+        36,
+        46
+      ],
+      "component_rules": {
+        "fixed_parts": [
+          "leg_0",
+          "leg_1",
+          "leg_2",
+          "leg_3"
+        ],
+        "height_threshold_footrest_cm": 58,
+        "material_slots": {
+          "seat": "wood_or_fabric",
+          "support": "wood"
+        },
+        "reposition_supports": [
+          "leg_0",
+          "leg_1",
+          "leg_2",
+          "leg_3"
+        ],
+        "stretch_zone": [
+          "seat_board",
+          "underseat_wood_frame"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cone",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.001",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.002",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.003",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/walnut"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/walnut",
+        "Interior/oak"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "bench",
+      "form": "entry",
+      "run_id": "claude-t23-a-03-bench-entry",
+      "glb_sha256": "bf9f261acf87b34151c7cfea33233c4a1e888b6370c15f1124a8fee57f850396",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "depth": 40,
+        "frame": "walnut",
+        "height": 45,
+        "seat_material": "oak",
+        "width": 112
+      },
+      "native_specs": {
+        "depth": {
+          "default": 40,
+          "description": "Seat and rack depth",
+          "maximum": 49,
+          "minimum": 33,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "walnut",
+          "description": "Fixed-width wood support and shoe-rack material",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 45,
+          "description": "Seat top above floor",
+          "maximum": 50,
+          "minimum": 40,
+          "type": "number",
+          "unit": "cm"
+        },
+        "seat_material": {
+          "default": "oak",
+          "description": "Seat wood or independently upholstered fabric",
+          "enum": [
+            "oak",
+            "walnut",
+            "linen_oat",
+            "fabric_clay",
+            "sofa_fabric"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 112,
+          "description": "Overall entry bench length",
+          "maximum": 160,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "seat_height_cm",
+        "seat_depth_cm",
+        "front_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "upholstery",
+        "seat_cushions",
+        "back_cushions",
+        "frame",
+        "legs",
+        "trim"
+      ],
+      "s0_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        112,
+        40,
+        45
+      ],
+      "component_rules": {
+        "conditional_extra_support_threshold_cm": 130,
+        "fixed_parts": [
+          "leg_0_0",
+          "leg_0_1",
+          "leg_1_0",
+          "leg_1_1"
+        ],
+        "material_slots": {
+          "frame": "wood",
+          "seat": "wood_or_fabric",
+          "shoe_rack": "wood"
+        },
+        "reposition_supports": [
+          "leg_0_0",
+          "leg_0_1",
+          "leg_1_0",
+          "leg_1_1"
+        ],
+        "stretch_zone": [
+          "seat_panel",
+          "seat_cushion",
+          "shoe_slat_00",
+          "shoe_slat_01",
+          "shoe_slat_02",
+          "shoe_slat_03"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cube.008",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.010",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.001",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.002",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.003",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.009",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.011",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/walnut"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/walnut",
+        "Interior/oak"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "console_table",
+      "form": "narrow",
+      "run_id": "claude-t23-a-04-console-table-narrow",
+      "glb_sha256": "c84b72fcd9d2962c3c5684c584a4a0acc6b5b685c280d7816fd17afc1b19e533",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "depth": 32,
+        "frame": "walnut",
+        "height": 79,
+        "top_material": "oak",
+        "width": 100
+      },
+      "native_specs": {
+        "depth": {
+          "default": 32,
+          "description": "Narrow hallway console depth",
+          "maximum": 42,
+          "minimum": 25,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "walnut",
+          "description": "Wooden frame and shelf",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 79,
+          "description": "Top display surface height",
+          "maximum": 89,
+          "minimum": 72,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top_material": {
+          "default": "oak",
+          "description": "Display top finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "stone_light",
+            "marble_white"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 100,
+          "description": "Console length",
+          "maximum": 145,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "top_width_cm",
+        "top_depth_cm",
+        "top_height_cm",
+        "reach_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "top",
+        "base",
+        "legs",
+        "shelf"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        100,
+        32,
+        79
+      ],
+      "component_rules": {
+        "conditional_extra_support_threshold_cm": 125,
+        "fixed_parts": [
+          "leg_left_front",
+          "leg_left_back",
+          "leg_right_front",
+          "leg_right_back"
+        ],
+        "material_slots": {
+          "frame": "wood",
+          "lower_shelf": "wood",
+          "top": "stone_or_wood"
+        },
+        "reposition_supports": [
+          "leg_left_front",
+          "leg_left_back",
+          "leg_right_front",
+          "leg_right_back"
+        ],
+        "stretch_zone": [
+          "top_display",
+          "lower_display_shelf",
+          "rear_stiffener"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.008",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.009",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/walnut",
+        "Interior/oak"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "coat_rack",
+      "form": "floor",
+      "run_id": "claude-t23-a-05-coat-rack-floor",
+      "glb_sha256": "471f04128458ae2f0ee2306d7f17ddfc2a33d8684df8225f70c594fabdee3385",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "base_diameter": 42,
+        "height": 175,
+        "hook_count": 6,
+        "hook_reach": 24,
+        "hooks": "metal_dark",
+        "shaft": "walnut"
+      },
+      "native_specs": {
+        "base_diameter": {
+          "default": 42,
+          "description": "Base contact footprint diameter",
+          "maximum": 50,
+          "minimum": 36,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 175,
+          "description": "Overall coat rack height",
+          "maximum": 190,
+          "minimum": 155,
+          "type": "number",
+          "unit": "cm"
+        },
+        "hook_count": {
+          "default": 6,
+          "description": "Distinct coat hooks in two staggered tiers",
+          "maximum": 8,
+          "minimum": 4,
+          "type": "integer",
+          "unit": "count"
+        },
+        "hook_reach": {
+          "default": 24,
+          "description": "Radial hook endpoint reach from central axis",
+          "maximum": 30,
+          "minimum": 19,
+          "type": "number",
+          "unit": "cm"
+        },
+        "hooks": {
+          "default": "metal_dark",
+          "description": "Independent metal/wood hook finish",
+          "enum": [
+            "brass",
+            "metal_dark",
+            "walnut",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "shaft": {
+          "default": "walnut",
+          "description": "Structural mast and weighted-base cladding",
+          "enum": [
+            "walnut",
+            "oak",
+            "dark_wood",
+            "brass",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "opening_envelope_cm",
+        "shelf_spacing_cm",
+        "load_kg"
+      ],
+      "s0_surface_slots": [
+        "carcass",
+        "door_fronts",
+        "drawers",
+        "shelves",
+        "hardware",
+        "base"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        50.8,
+        44.369,
+        175
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "floor_contact": [
+            0,
+            0,
+            0
+          ],
+          "hanger_axis": [
+            0,
+            0,
+            155
+          ],
+          "wall_clearance_cm": 36
+        },
+        "fixed_parts": [
+          "ground_contact_base",
+          "base_stepped_collar",
+          "central_mast",
+          "top_finial"
+        ],
+        "material_slots": {
+          "base": "wood_or_metal",
+          "hooks": "wood_or_metal",
+          "mast": "wood_or_metal"
+        },
+        "regenerated_parts": [
+          "hanger_arm_00",
+          "hanger_arm_01",
+          "hanger_arm_02",
+          "hanger_arm_03",
+          "hanger_arm_04",
+          "hanger_arm_05"
+        ],
+        "repeat_modules": [
+          "hanger_arm_00",
+          "hanger_arm_01",
+          "hanger_arm_02",
+          "hanger_arm_03",
+          "hanger_arm_04",
+          "hanger_arm_05"
+        ],
+        "reposition_supports": [
+          "hanger_arm_00",
+          "hanger_arm_01",
+          "hanger_arm_02",
+          "hanger_arm_03",
+          "hanger_arm_04",
+          "hanger_arm_05"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cylinder.001",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cylinder.002",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cylinder",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "hanger_arm_00",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "hanger_arm_01",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "hanger_arm_02",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "hanger_arm_03",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "hanger_arm_04",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "hanger_arm_05",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cylinder.004",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cylinder.005",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cylinder.006",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cylinder.007",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cylinder.008",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cylinder.009",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cylinder.003",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/walnut",
+        "Interior/metal_dark"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "storage_basket",
+      "form": "round",
+      "run_id": "claude-t23-a-06-storage-basket-round",
+      "glb_sha256": "413ff8b7492380823688ba04205062bdce8ee75e67fa22a012df2cc162dc014b",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "diameter": 36,
+        "height": 30,
+        "rib_count": 20,
+        "rim": "walnut",
+        "weave": "oak",
+        "weave_pitch": 2.8
+      },
+      "native_specs": {
+        "diameter": {
+          "default": 36,
+          "description": "Outer basket mouth diameter",
+          "maximum": 50,
+          "minimum": 27,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 30,
+          "description": "Open storage basket height",
+          "maximum": 43,
+          "minimum": 22,
+          "type": "number",
+          "unit": "cm"
+        },
+        "rib_count": {
+          "default": 20,
+          "description": "Actual individually modeled radial basket uprights",
+          "maximum": 28,
+          "minimum": 16,
+          "type": "integer",
+          "unit": "count"
+        },
+        "rim": {
+          "default": "walnut",
+          "description": "Upper mouth and bottom reinforcement",
+          "enum": [
+            "walnut",
+            "oak",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "weave": {
+          "default": "oak",
+          "description": "Original generated weave strand surface",
+          "enum": [
+            "oak",
+            "walnut",
+            "linen_oat",
+            "gift_kraft"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "weave_pitch": {
+          "default": 2.8,
+          "description": "Vertical woven hoop course pitch",
+          "maximum": 3.8,
+          "minimum": 2.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "opening_envelope_cm",
+        "shelf_spacing_cm",
+        "load_kg"
+      ],
+      "s0_surface_slots": [
+        "carcass",
+        "door_fronts",
+        "drawers",
+        "shelves",
+        "hardware",
+        "base"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        36.956,
+        37.102,
+        30.151
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "floor_contact": [
+            0,
+            0,
+            0
+          ],
+          "mouth_center": [
+            0,
+            0,
+            30
+          ],
+          "opening_diameter_cm": 34.7
+        },
+        "fixed_parts": [
+          "bottom_disk",
+          "lower_reinforcement"
+        ],
+        "material_slots": {
+          "base": "wood",
+          "rim": "wood",
+          "woven_body": "wood_or_fabric"
+        },
+        "regenerated_parts": [
+          "weave_course_00",
+          "weave_course_01",
+          "weave_course_02",
+          "weave_course_03",
+          "weave_course_04",
+          "weave_course_05",
+          "weave_course_06",
+          "weave_course_07"
+        ],
+        "repeat_modules": [
+          "woven_upright_00",
+          "woven_upright_01",
+          "woven_upright_02",
+          "woven_upright_03",
+          "woven_upright_04",
+          "woven_upright_05",
+          "woven_upright_06",
+          "woven_upright_07",
+          "woven_upright_08",
+          "woven_upright_09",
+          "woven_upright_10",
+          "woven_upright_11",
+          "woven_upright_12",
+          "woven_upright_13",
+          "woven_upright_14",
+          "woven_upright_15",
+          "woven_upright_16",
+          "woven_upright_17",
+          "woven_upright_18",
+          "woven_upright_19"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cylinder",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cylinder.001",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "upper_rim_0",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "upper_rim_1",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "weave_course_00",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "weave_course_01",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "weave_course_02",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "weave_course_03",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "weave_course_04",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "weave_course_05",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "weave_course_06",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "weave_course_07",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_00",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_01",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_02",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_03",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_04",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_05",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_06",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_07",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_08",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_09",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_10",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_11",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_12",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_13",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_14",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_15",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_16",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_17",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_18",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "woven_upright_19",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/walnut",
+        "Interior/oak"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "plant_pot",
+      "form": "round",
+      "run_id": "claude-t23-a-08-plant-pot-round",
+      "glb_sha256": "9f975f6bda3b63a5579377bdc84850fa943d2abf7a3b8feee2dcdaa4b2aee8e3",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "body": "stone_light",
+        "diameter": 34,
+        "height": 33,
+        "taper_ratio": 0.78,
+        "trim": "brass",
+        "wall_thickness": 1.6
+      },
+      "native_specs": {
+        "body": {
+          "default": "ceramic_sage",
+          "description": "Pot ceramic or stone finish",
+          "enum": [
+            "ceramic_sage",
+            "marble_white",
+            "stone_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "diameter": {
+          "default": 34,
+          "description": "Top outside diameter",
+          "maximum": 55,
+          "minimum": 22,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 33,
+          "description": "Pot overall height",
+          "maximum": 55,
+          "minimum": 22,
+          "type": "number",
+          "unit": "cm"
+        },
+        "taper_ratio": {
+          "default": 0.78,
+          "description": "Bottom radius divided by top radius",
+          "maximum": 0.9,
+          "minimum": 0.7,
+          "type": "number",
+          "unit": "unitless"
+        },
+        "trim": {
+          "default": "brass",
+          "description": "Mouth and base accent",
+          "enum": [
+            "oak",
+            "walnut",
+            "brass",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "wall_thickness": {
+          "default": 1.6,
+          "description": "Real rim wall thickness",
+          "maximum": 2.8,
+          "minimum": 1.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "pot_diameter_cm",
+        "canopy_width_cm",
+        "height_cm",
+        "plant_density",
+        "watering_need",
+        "root_space"
+      ],
+      "s0_surface_slots": [
+        "pot",
+        "soil",
+        "stem",
+        "leaves",
+        "flowers",
+        "accent"
+      ],
+      "s0_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "rebuild_surface",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        34.4,
+        34.4,
+        33.012
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "drainage_unverified": true,
+          "floor_contact": [
+            0,
+            0,
+            0
+          ],
+          "soil_cavity_center": [
+            0,
+            0,
+            19.8
+          ],
+          "soil_depth_cm": 29
+        },
+        "fixed_parts": [
+          "raised_inner_floor"
+        ],
+        "material_slots": {
+          "body": "ceramic_or_stone",
+          "interior": "body",
+          "rim": "wood_or_metal"
+        },
+        "regenerated_parts": [
+          "tapered_open_pot_wall",
+          "rolled_mouth",
+          "base_foot_ring"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "base_foot_ring",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cylinder",
+          "materials": [
+            "Interior/stone_light"
+          ]
+        },
+        {
+          "id": "rolled_mouth",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "pot_wall_mesh",
+          "materials": [
+            "Interior/stone_light"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/brass",
+        "Interior/stone_light"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "bookend",
+      "form": "pair",
+      "run_id": "claude-t23-a-09-bookend-pair",
+      "glb_sha256": "0eed98a62c73da7e1d806c01a7b843ee77631e39ecfb60718522647aa040eb01",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "body": "metal_light",
+        "foot_depth": 13,
+        "height": 18,
+        "pads": "fabric_ink",
+        "pair_spacing": 34,
+        "plate_thickness": 0.32,
+        "plate_width": 14
+      },
+      "native_specs": {
+        "body": {
+          "default": "metal_dark",
+          "description": "Steel-like plate finish",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "foot_depth": {
+          "default": 13,
+          "description": "Real bookend foot length in cm",
+          "maximum": 19,
+          "minimum": 9,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 18,
+          "description": "Upright height in cm",
+          "maximum": 27,
+          "minimum": 12,
+          "type": "number",
+          "unit": "cm"
+        },
+        "pads": {
+          "default": "fabric_ink",
+          "description": "Felt-style surface protection",
+          "enum": [
+            "fabric_ink",
+            "linen_oat",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "pair_spacing": {
+          "default": 34,
+          "description": "Spacing between upright centres in cm",
+          "maximum": 55,
+          "minimum": 24,
+          "type": "number",
+          "unit": "cm"
+        },
+        "plate_thickness": {
+          "default": 0.32,
+          "description": "Physical sheet thickness in cm",
+          "maximum": 0.55,
+          "minimum": 0.25,
+          "type": "number",
+          "unit": "cm"
+        },
+        "plate_width": {
+          "default": 14,
+          "description": "Horizontal plate width in cm",
+          "maximum": 22,
+          "minimum": 10,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "quantity",
+        "host_surface_id"
+      ],
+      "s0_surface_slots": [
+        "main",
+        "cover",
+        "accent",
+        "hardware"
+      ],
+      "s0_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        48,
+        25.84,
+        18
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "book_storage_center": [
+            0,
+            0,
+            8.1
+          ],
+          "load_and_slip_rating_unverified": true,
+          "pair_spacing_cm": 34,
+          "shelf_contact": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fixed_parts": [
+          "left_upright_plate",
+          "right_upright_plate"
+        ],
+        "material_slots": {
+          "body": "metal",
+          "contact_pads": "fabric_or_rubber_requires_QA"
+        },
+        "repeat_modules": [
+          "left_foot_plate",
+          "right_foot_plate",
+          "left_felt_contact",
+          "right_felt_contact"
+        ],
+        "reposition_supports": [
+          "left_gusset_a",
+          "left_gusset_b",
+          "right_gusset_a",
+          "right_gusset_b"
+        ],
+        "stretch_zone": [
+          "left_foot_plate",
+          "right_foot_plate",
+          "left_upright_plate",
+          "right_upright_plate"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "left_gusset_a_mesh",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "left_gusset_b_mesh",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.008",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "right_gusset_a_mesh",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "right_gusset_b_mesh",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/metal_light",
+        "Interior/fabric_ink"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "boot_tray",
+      "form": "metal",
+      "run_id": "claude-t23-a-10-boot-tray-metal",
+      "glb_sha256": "ed26cac6c37429a5145ebd6adee82936ab3ffec747accc4402414ce10ce701b3",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "body": "metal_light",
+        "depth": 42,
+        "edge_thickness": 0.7,
+        "feet": "fabric_ink",
+        "lip_height": 3.8,
+        "rib_spacing": 7,
+        "width": 75
+      },
+      "native_specs": {
+        "body": {
+          "default": "metal_dark",
+          "description": "Pressed tray material",
+          "enum": [
+            "metal_dark",
+            "metal_light",
+            "brass"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 42,
+          "description": "Outside front-back dimension",
+          "maximum": 65,
+          "minimum": 32,
+          "type": "number",
+          "unit": "cm"
+        },
+        "edge_thickness": {
+          "default": 0.7,
+          "description": "Wall gauge as a visual folded edge",
+          "maximum": 1.2,
+          "minimum": 0.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "feet": {
+          "default": "fabric_ink",
+          "description": "Floor protective pads",
+          "enum": [
+            "fabric_ink",
+            "dark_wood",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "lip_height": {
+          "default": 3.8,
+          "description": "Perimeter vertical wall height",
+          "maximum": 6,
+          "minimum": 2.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "rib_spacing": {
+          "default": 7,
+          "description": "Centre distance between raised drainage ribs",
+          "maximum": 12,
+          "minimum": 5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 75,
+          "description": "Outside horizontal dimension",
+          "maximum": 110,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "mounting_height_cm",
+        "door_swing_cm"
+      ],
+      "s0_surface_slots": [
+        "carcass",
+        "door_fronts",
+        "drawers",
+        "shelves",
+        "hardware",
+        "base"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate"
+      ],
+      "actual_bbox_cm": [
+        75,
+        42,
+        4.355
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "drainage_outlet": null,
+          "drip_area": [
+            0,
+            0,
+            0.6
+          ],
+          "floor_contact": [
+            0,
+            0,
+            -0.55
+          ],
+          "waterproofing_unverified": true
+        },
+        "fixed_parts": [
+          "tray_bottom_sheet"
+        ],
+        "material_slots": {
+          "feet": "protective_surface",
+          "pressed_tray": "metal"
+        },
+        "repeat_modules": [
+          "drainage_rib_00",
+          "drainage_rib_01",
+          "drainage_rib_02",
+          "drainage_rib_03",
+          "drainage_rib_04",
+          "drainage_rib_05",
+          "drainage_rib_06",
+          "drainage_rib_07",
+          "drainage_rib_08"
+        ],
+        "reposition_supports": [
+          "underside_foot_0_0",
+          "underside_foot_0_1",
+          "underside_foot_1_0",
+          "underside_foot_1_1"
+        ],
+        "stretch_zone": [
+          "tray_bottom_sheet",
+          "upturned_wall_left",
+          "upturned_wall_right",
+          "upturned_wall_front",
+          "upturned_wall_back"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.008",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.009",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.010",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.011",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.012",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.013",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.014",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.015",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.016",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.017",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.018",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/metal_light"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/metal_light",
+        "Interior/fabric_ink"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "armchair",
+      "form": "lounge",
+      "run_id": "claude-t23-a-11-armchair-lounge",
+      "glb_sha256": "64a4293c25ce6a3060dd5c87c9970f21cd7c2a429ac8b4010467d01dc7ea4748",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "arm_width": 14,
+        "back_height": 80,
+        "depth": 96.6,
+        "fabric": "sofa_fabric",
+        "leg_height": 13,
+        "legs": "walnut",
+        "seat_height": 42,
+        "width": 82
+      },
+      "native_specs": {
+        "arm_width": {
+          "default": 14,
+          "description": "Width of each padded arm",
+          "maximum": 20,
+          "minimum": 9,
+          "type": "number",
+          "unit": "cm"
+        },
+        "back_height": {
+          "default": 80,
+          "description": "Top of the back shell",
+          "maximum": 100,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 84,
+          "description": "Overall depth",
+          "maximum": 98,
+          "minimum": 74,
+          "type": "number",
+          "unit": "cm"
+        },
+        "fabric": {
+          "default": "sofa_fabric",
+          "description": "Upholstery",
+          "enum": [
+            "sofa_fabric",
+            "linen",
+            "linen_oat",
+            "fabric_clay",
+            "fabric_ochre",
+            "fabric_ink",
+            "velvet_rust"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "leg_height": {
+          "default": 13,
+          "description": "Visible turned leg height",
+          "maximum": 20,
+          "minimum": 6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "legs": {
+          "default": "walnut",
+          "description": "Leg wood",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "seat_height": {
+          "default": 42,
+          "description": "Top of the seat cushion",
+          "maximum": 47,
+          "minimum": 38,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 82,
+          "description": "Overall width incl. arms",
+          "maximum": 100,
+          "minimum": 68,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "seat_height_cm",
+        "seat_depth_cm",
+        "front_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "upholstery",
+        "seat_cushions",
+        "back_cushions",
+        "frame",
+        "legs",
+        "trim"
+      ],
+      "s0_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        82,
+        97.766,
+        80.09
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/sofa_fabric"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/sofa_fabric"
+          ]
+        },
+        {
+          "id": "back_cushion_welt",
+          "materials": [
+            "Interior/sofa_fabric"
+          ]
+        },
+        {
+          "id": "back_cushion",
+          "materials": [
+            "Interior/sofa_fabric"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/sofa_fabric"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/sofa_fabric"
+          ]
+        },
+        {
+          "id": "Cone",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.001",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.002",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cone.003",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "seat_cushion_welt",
+          "materials": [
+            "Interior/sofa_fabric"
+          ]
+        },
+        {
+          "id": "seat_cushion",
+          "materials": [
+            "Interior/sofa_fabric"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/sofa_fabric",
+        "Interior/walnut"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "armchair",
+      "form": "wood_frame",
+      "run_id": "claude-t23-a-12-armchair-wood-frame",
+      "glb_sha256": "df3f67aa468f2bcf1860b706ebf8aede1772f02b06235fa1efa187e5c5dde31e",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "back_height": 80,
+        "depth": 68,
+        "fabric": "linen_oat",
+        "recline": 10,
+        "seat_height": 41,
+        "width": 70,
+        "wood": "oak"
+      },
+      "native_specs": {
+        "back_height": {
+          "default": 80,
+          "description": "Top of the raked back legs",
+          "maximum": 95,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 78,
+          "description": "Overall depth",
+          "maximum": 90,
+          "minimum": 68,
+          "type": "number",
+          "unit": "cm"
+        },
+        "fabric": {
+          "default": "linen_oat",
+          "description": "Cushion fabric",
+          "enum": [
+            "sofa_fabric",
+            "linen",
+            "linen_oat",
+            "fabric_clay",
+            "fabric_ochre",
+            "fabric_ink",
+            "velvet_rust"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "recline": {
+          "default": 10,
+          "description": "Back rake from vertical",
+          "maximum": 18,
+          "minimum": 4,
+          "type": "number",
+          "unit": "degrees"
+        },
+        "seat_height": {
+          "default": 41,
+          "description": "Top of the seat cushion",
+          "maximum": 46,
+          "minimum": 37,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 70,
+          "description": "Overall width (outside of the armrests)",
+          "maximum": 84,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wood": {
+          "default": "oak",
+          "description": "Frame wood",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "seat_height_cm",
+        "seat_depth_cm",
+        "front_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "upholstery",
+        "seat_cushions",
+        "back_cushions",
+        "frame",
+        "legs",
+        "trim"
+      ],
+      "s0_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        69.5,
+        70.65,
+        80.255
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "back_cushion_welt",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "back_cushion",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "front_leg_left",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "front_leg_right",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "rear_leg_lower_left",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "rear_leg_lower_right",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "rear_leg_upper_left",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "rear_leg_upper_right",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "seat_cushion_welt",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "seat_cushion",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/jute_rug"
+          ]
+        },
+        {
+          "id": "side_rail_left",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "side_rail_right",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "stretcher_left",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "stretcher_right",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/oak",
+        "Interior/linen_oat",
+        "Interior/jute_rug"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "balloon",
+      "form": "cluster",
+      "run_id": "claude-t23-a-13-balloon-cluster",
+      "glb_sha256": "9ea0a7cf886266cb8a3443cf32aa7db71aa803605ed4b7788c40ff849486e7ff",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "anchor": "brass",
+        "count": 5,
+        "diameter": 23.8,
+        "palette": "blush_mix",
+        "seed": 3,
+        "spread": 20,
+        "string_length": 140
+      },
+      "native_specs": {
+        "anchor": {
+          "default": "brass",
+          "description": "Balloon weight at the string end (none: string end lies on the surface)",
+          "enum": [
+            "brass",
+            "ceramic",
+            "none"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "count": {
+          "default": 5,
+          "description": "Number of balloons (3-5)",
+          "maximum": 5,
+          "minimum": 3,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "diameter": {
+          "default": 28,
+          "description": "Mean balloon diameter (each varies +-8%)",
+          "maximum": 36,
+          "minimum": 20,
+          "type": "number",
+          "unit": "cm"
+        },
+        "palette": {
+          "default": "blush_mix",
+          "description": "Colour mix",
+          "enum": [
+            "blush_mix",
+            "sage_mix",
+            "neutral",
+            "earth"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "seed": {
+          "default": 3,
+          "description": "Variation seed (lean, string sway, arrangement)",
+          "maximum": 9999,
+          "minimum": 0,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "spread": {
+          "default": 20,
+          "description": "Plan radius of the bunch of heads",
+          "maximum": 40,
+          "minimum": 8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "string_length": {
+          "default": 140,
+          "description": "Anchor (z=0) to the lowest knots",
+          "maximum": 220,
+          "minimum": 40,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "occupied_width_cm",
+        "height_cm",
+        "quantity",
+        "anchor_position_cm",
+        "pattern_scale_cm"
+      ],
+      "s0_surface_slots": [
+        "body",
+        "cord",
+        "ribbon",
+        "accent",
+        "emitter"
+      ],
+      "s0_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure",
+        "rebuild_surface"
+      ],
+      "actual_bbox_cm": [
+        65.289,
+        63.298,
+        182.291
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "balloons",
+          "materials": [
+            "Interior/balloon_blush",
+            "Interior/balloon_cream",
+            "Interior/balloon_gold",
+            "Interior/balloon_sage"
+          ]
+        },
+        {
+          "id": "strings",
+          "materials": [
+            "Interior/ribbon_ivory"
+          ]
+        },
+        {
+          "id": "weight",
+          "materials": [
+            "Interior/brass"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/balloon_blush",
+        "Interior/balloon_cream",
+        "Interior/balloon_gold",
+        "Interior/balloon_sage",
+        "Interior/ribbon_ivory",
+        "Interior/brass"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "balloon",
+      "form": "single",
+      "run_id": "claude-t23-a-14-balloon-single",
+      "glb_sha256": "b5cbbb415590b4ca53ef18383a2ff62a9aa85a8e21f08ea55918ef8b68854f4c",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "anchor": "brass",
+        "color": "balloon_blush",
+        "diameter": 32.2,
+        "seed": 3,
+        "string_length": 120
+      },
+      "native_specs": {
+        "anchor": {
+          "default": "brass",
+          "description": "Balloon weight at the string end (none: string end lies on the surface)",
+          "enum": [
+            "brass",
+            "ceramic",
+            "none"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "color": {
+          "default": "balloon_blush",
+          "description": "Latex colour (gold = metallic satin latex)",
+          "enum": [
+            "balloon_blush",
+            "balloon_sage",
+            "balloon_cream",
+            "balloon_clay",
+            "balloon_gold"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "diameter": {
+          "default": 28,
+          "description": "Balloon diameter (height ~1.17 x diameter)",
+          "maximum": 40,
+          "minimum": 20,
+          "type": "number",
+          "unit": "cm"
+        },
+        "seed": {
+          "default": 3,
+          "description": "Variation seed (lean, string sway, arrangement)",
+          "maximum": 9999,
+          "minimum": 0,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "string_length": {
+          "default": 120,
+          "description": "Anchor (z=0) to knot: ~130-160 from the floor, 40-80 from a table top",
+          "maximum": 220,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "occupied_width_cm",
+        "height_cm",
+        "quantity",
+        "anchor_position_cm",
+        "pattern_scale_cm"
+      ],
+      "s0_surface_slots": [
+        "body",
+        "cord",
+        "ribbon",
+        "accent",
+        "emitter"
+      ],
+      "s0_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure",
+        "rebuild_surface"
+      ],
+      "actual_bbox_cm": [
+        32.123,
+        32.131,
+        158.593
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "balloons",
+          "materials": [
+            "Interior/balloon_blush"
+          ]
+        },
+        {
+          "id": "strings",
+          "materials": [
+            "Interior/ribbon_ivory"
+          ]
+        },
+        {
+          "id": "weight",
+          "materials": [
+            "Interior/brass"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/balloon_blush",
+        "Interior/ribbon_ivory",
+        "Interior/brass"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "banner",
+      "form": "bunting",
+      "run_id": "claude-t23-a-15-banner-bunting",
+      "glb_sha256": "519e92db676a06606ac7a3e69a6fee0a6d7e22b6d6025210cfafaf4300f4b27a",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "flag_height": 17,
+        "flag_width": 13,
+        "flags": 11,
+        "length": 136,
+        "palette": "sage_clay",
+        "sag": 14,
+        "seed": 6,
+        "tails": 14
+      },
+      "native_specs": {
+        "flag_height": {
+          "default": 17,
+          "description": "Pennant height (top to point)",
+          "maximum": 30,
+          "minimum": 10,
+          "type": "number",
+          "unit": "cm"
+        },
+        "flag_width": {
+          "default": 13,
+          "description": "Pennant width at the top",
+          "maximum": 25,
+          "minimum": 8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "flags": {
+          "default": 11,
+          "description": "Number of pennants, evenly spaced (width shrinks if they would overlap)",
+          "maximum": 30,
+          "minimum": 4,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "length": {
+          "default": 160,
+          "description": "Span between the two hooks along the wall",
+          "maximum": 320,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        },
+        "palette": {
+          "default": "sage_clay",
+          "description": "Fabric colour sequence (repeats along the garland); no lettering",
+          "enum": [
+            "sage_clay",
+            "neutral",
+            "blush",
+            "festive"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "sag": {
+          "default": 14,
+          "description": "Sag of the cord below the hooks",
+          "maximum": 50,
+          "minimum": 2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "seed": {
+          "default": 6,
+          "description": "Variation seed (pennant curl / flutter)",
+          "maximum": 9999,
+          "minimum": 0,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "tails": {
+          "default": 14,
+          "description": "Loose cord hanging from each hook",
+          "maximum": 40,
+          "minimum": 0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "occupied_width_cm",
+        "height_cm",
+        "quantity",
+        "anchor_position_cm",
+        "pattern_scale_cm"
+      ],
+      "s0_surface_slots": [
+        "body",
+        "cord",
+        "ribbon",
+        "accent",
+        "emitter"
+      ],
+      "s0_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure",
+        "rebuild_surface"
+      ],
+      "actual_bbox_cm": [
+        137.477,
+        4.165,
+        32.45
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "cord",
+          "materials": [
+            "Interior/jute_rug"
+          ]
+        },
+        {
+          "id": "hooks",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "pennants",
+          "materials": [
+            "Interior/fabric_clay",
+            "Interior/linen",
+            "Interior/linen_oat",
+            "Interior/sofa_fabric"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/jute_rug",
+        "Interior/brass",
+        "Interior/fabric_clay",
+        "Interior/linen",
+        "Interior/linen_oat",
+        "Interior/sofa_fabric"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "bed",
+      "form": "platform",
+      "run_id": "claude-t23-a-16-bed-platform",
+      "glb_sha256": "a7dd33eb36d6485dbd7267f4bf6447544541644421f8ed95d6f45d4072088e60",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "accent": "sofa_fabric",
+        "bedding": "cotton_white",
+        "duvet_drop": 23.8,
+        "frame_height": 22,
+        "headboard_height": 78,
+        "mattress": "160x200",
+        "mattress_thickness": 22,
+        "pillow_count": 3,
+        "wood": "oak"
+      },
+      "native_specs": {
+        "accent": {
+          "default": "sofa_fabric",
+          "description": "Decorative front pillow fabric",
+          "enum": [
+            "sofa_fabric",
+            "fabric_clay",
+            "linen_oat"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "bedding": {
+          "default": "cotton_white",
+          "description": "Duvet and sleeping-pillow fabric",
+          "enum": [
+            "cotton_white",
+            "linen",
+            "linen_oat",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "duvet_drop": {
+          "default": 28,
+          "description": "How far the duvet hangs over the mattress sides and foot",
+          "maximum": 45,
+          "minimum": 12,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame_height": {
+          "default": 22,
+          "description": "Top of the low wooden platform (mattress underside)",
+          "maximum": 32,
+          "minimum": 16,
+          "type": "number",
+          "unit": "cm"
+        },
+        "headboard_height": {
+          "default": 78,
+          "description": "Headboard top above floor",
+          "maximum": 100,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        },
+        "mattress": {
+          "default": "160x200",
+          "description": "Mattress size W x L in cm (90 single, 120 small double, 150/160 double, 180/200 king)",
+          "enum": [
+            "90x200",
+            "120x200",
+            "150x200",
+            "160x200",
+            "180x200",
+            "200x200"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "mattress_thickness": {
+          "default": 22,
+          "description": "Mattress thickness",
+          "maximum": 30,
+          "minimum": 16,
+          "type": "number",
+          "unit": "cm"
+        },
+        "pillow_count": {
+          "default": 3,
+          "description": "Number of pillows (back row sleeping pillows, rest are front accent pillows)",
+          "maximum": 4,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "wood": {
+          "default": "oak",
+          "description": "Frame wood finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "sleep_width_cm",
+        "sleep_length_cm",
+        "frame_width_cm",
+        "frame_height_cm",
+        "side_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "frame",
+        "headboard",
+        "mattress",
+        "duvet",
+        "pillows",
+        "legs"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "actual_bbox_cm": [
+        178.002,
+        215.511,
+        80.4
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "accent_pillow_0",
+          "materials": [
+            "Interior/sofa_fabric"
+          ]
+        },
+        {
+          "id": "cuff_stitch",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "duvet",
+          "materials": [
+            "Interior/cotton_white"
+          ]
+        },
+        {
+          "id": "duvet_turned_down_cuff",
+          "materials": [
+            "Interior/cotton_white"
+          ]
+        },
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/cotton_white"
+          ]
+        },
+        {
+          "id": "mattress_top_piping",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "sleeping_pillow_0",
+          "materials": [
+            "Interior/cotton_white"
+          ]
+        },
+        {
+          "id": "sleeping_pillow_0_seam",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "sleeping_pillow_1",
+          "materials": [
+            "Interior/cotton_white"
+          ]
+        },
+        {
+          "id": "sleeping_pillow_1_seam",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/sofa_fabric",
+        "Interior/linen_oat",
+        "Interior/cotton_white",
+        "Interior/oak",
+        "Interior/dark_wood"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "books",
+      "form": "stack",
+      "run_id": "claude-t23-a-17-books-stack",
+      "glb_sha256": "b4a9dc80070fc75f945f30bfb7f8b866cc5954fb04f8814d41c7bde5218ba52d",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "count": 3,
+        "jitter": 6,
+        "palette": "mixed",
+        "seed": 7,
+        "size": 28,
+        "thickness_scale": 1
+      },
+      "native_specs": {
+        "count": {
+          "default": 4,
+          "description": "Number of books in the stack",
+          "maximum": 7,
+          "minimum": 3,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "jitter": {
+          "default": 6,
+          "description": "Max plan rotation of each book above the bottom one (degrees)",
+          "maximum": 15,
+          "minimum": 0,
+          "type": "number",
+          "unit": "degrees"
+        },
+        "palette": {
+          "default": "mixed",
+          "description": "Cover colour family; neighbours never share a colour",
+          "enum": [
+            "mixed",
+            "neutral",
+            "warm",
+            "cool"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "seed": {
+          "default": 7,
+          "description": "Variation seed: book sizes, thickness, cover colours, stack offsets (deterministic)",
+          "maximum": 9999,
+          "minimum": 0,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "size": {
+          "default": 28,
+          "description": "Height of the largest book (cm); others are 70-100 % of it",
+          "maximum": 36,
+          "minimum": 18,
+          "type": "number",
+          "unit": "cm"
+        },
+        "thickness_scale": {
+          "default": 1,
+          "description": "Multiplier on book thickness (1.4-3.8 cm base)",
+          "maximum": 1.6,
+          "minimum": 0.6,
+          "type": "number",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "quantity",
+        "host_surface_id"
+      ],
+      "s0_surface_slots": [
+        "main",
+        "cover",
+        "accent",
+        "hardware"
+      ],
+      "s0_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        25.841,
+        20.673,
+        7.444
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "book_0_cover",
+          "materials": [
+            "Interior/book_cloth_ochre"
+          ]
+        },
+        {
+          "id": "book_0_pages",
+          "materials": [
+            "Interior/book_paper"
+          ]
+        },
+        {
+          "id": "book_1_cover",
+          "materials": [
+            "Interior/book_cloth_oat"
+          ]
+        },
+        {
+          "id": "book_1_pages",
+          "materials": [
+            "Interior/book_paper"
+          ]
+        },
+        {
+          "id": "book_2_cover",
+          "materials": [
+            "Interior/book_cloth_clay"
+          ]
+        },
+        {
+          "id": "book_2_pages",
+          "materials": [
+            "Interior/book_paper"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/book_cloth_ochre",
+        "Interior/book_paper",
+        "Interior/book_cloth_oat",
+        "Interior/book_cloth_clay"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "cabinet",
+      "form": "nightstand",
+      "run_id": "claude-t23-a-18-cabinet-nightstand",
+      "glb_sha256": "92556a22e6e2bc50867af0f07247c1546ea9eb326ef8bab8b837d318c2a99392",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "base": "legs",
+        "base_height": 14,
+        "depth": 34,
+        "drawers": 1,
+        "finish": "oak",
+        "front_style": "flat",
+        "handle": "knob_brass",
+        "height": 55,
+        "lower": "open_niche",
+        "width": 48
+      },
+      "native_specs": {
+        "base": {
+          "default": "legs",
+          "description": "Turned tapered legs or recessed plinth",
+          "enum": [
+            "legs",
+            "plinth"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "base_height": {
+          "default": 14,
+          "description": "Leg / plinth height (underside of the carcass above the floor)",
+          "maximum": 22,
+          "minimum": 4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 40,
+          "description": "Overall depth",
+          "maximum": 46,
+          "minimum": 32,
+          "type": "number",
+          "unit": "cm"
+        },
+        "drawers": {
+          "default": 1,
+          "description": "Number of drawers",
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Carcass and front finish (lacquered pieces stand on oak legs)",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "front_style": {
+          "default": "flat",
+          "description": "Front panel style: flat slab or vertical reeded (fluted) battens",
+          "enum": [
+            "flat",
+            "reeded"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "handle": {
+          "default": "knob_brass",
+          "description": "Pull hardware: brass bar, dark-metal bar, brass knob, or solid-wood edge pull",
+          "enum": [
+            "bar_brass",
+            "bar_dark",
+            "knob_brass",
+            "edge_pull"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 55,
+          "description": "Height to the top; match the mattress top within +/- 5 cm",
+          "maximum": 68,
+          "minimum": 42,
+          "type": "number",
+          "unit": "cm"
+        },
+        "lower": {
+          "default": "open_niche",
+          "description": "Open niche under the drawers, or drawers over the full front",
+          "enum": [
+            "open_niche",
+            "drawers"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 48,
+          "description": "Overall width",
+          "maximum": 62,
+          "minimum": 38,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "opening_envelope_cm",
+        "shelf_spacing_cm",
+        "load_kg"
+      ],
+      "s0_surface_slots": [
+        "carcass",
+        "door_fronts",
+        "drawers",
+        "shelves",
+        "hardware",
+        "base"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        48,
+        36.6,
+        55
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "drawer_0_pull_knob",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_0_pull_rosette",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/oak",
+        "Interior/brass"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "cabinet",
+      "form": "sideboard",
+      "run_id": "claude-t23-a-19-cabinet-sideboard",
+      "glb_sha256": "13007a06907c377fc13f4fc24ef634ba29b4f104c0b435150317cbb29b5e049f",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "base": "legs",
+        "base_height": 14,
+        "depth": 51.75,
+        "finish": "oak",
+        "front_style": "reeded",
+        "handle": "bar_brass",
+        "height": 78,
+        "layout": "doors_drawers",
+        "width": 180
+      },
+      "native_specs": {
+        "base": {
+          "default": "legs",
+          "description": "Turned tapered legs or recessed plinth",
+          "enum": [
+            "legs",
+            "plinth"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "base_height": {
+          "default": 14,
+          "description": "Leg / plinth height (underside of the carcass above the floor)",
+          "maximum": 22,
+          "minimum": 6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 45,
+          "description": "Overall depth",
+          "maximum": 52,
+          "minimum": 38,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Carcass and front finish (lacquered pieces stand on oak legs)",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "front_style": {
+          "default": "reeded",
+          "description": "Front panel style: flat slab or vertical reeded (fluted) battens",
+          "enum": [
+            "flat",
+            "reeded"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "handle": {
+          "default": "bar_brass",
+          "description": "Pull hardware: brass bar, dark-metal bar, brass knob, or solid-wood edge pull",
+          "enum": [
+            "bar_brass",
+            "bar_dark",
+            "knob_brass",
+            "edge_pull"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 78,
+          "description": "Height to the top surface",
+          "maximum": 92,
+          "minimum": 68,
+          "type": "number",
+          "unit": "cm"
+        },
+        "layout": {
+          "default": "doors_drawers",
+          "description": "Centre drawer stack with doors either side, or doors only",
+          "enum": [
+            "doors_drawers",
+            "all_doors"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 180,
+          "description": "Overall width (bays of ~46 cm: 2-5)",
+          "maximum": 220,
+          "minimum": 120,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "opening_envelope_cm",
+        "shelf_spacing_cm",
+        "load_kg"
+      ],
+      "s0_surface_slots": [
+        "carcass",
+        "door_fronts",
+        "drawers",
+        "shelves",
+        "hardware",
+        "base"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        180,
+        55.15,
+        78
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.008",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.009",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "door_0_pull_bar",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "door_0_pull_post_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "door_0_pull_post_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "door_0_pull_rosette_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "door_0_pull_rosette_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "door_0_reeds",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.016",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "door_3_pull_bar",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "door_3_pull_post_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "door_3_pull_post_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "door_3_pull_rosette_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "door_3_pull_rosette_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "door_3_reeds",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.010",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "drawer_1_0_pull_bar",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_0_pull_post_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_0_pull_post_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_0_pull_rosette_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_0_pull_rosette_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_0_reeds",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.011",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "drawer_1_1_pull_bar",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_1_pull_post_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_1_pull_post_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_1_pull_rosette_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_1_pull_rosette_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_1_reeds",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.012",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "drawer_1_2_pull_bar",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_2_pull_post_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_2_pull_post_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_2_pull_rosette_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_2_pull_rosette_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_1_2_reeds",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.013",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "drawer_2_0_pull_bar",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_0_pull_post_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_0_pull_post_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_0_pull_rosette_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_0_pull_rosette_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_0_reeds",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.014",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "drawer_2_1_pull_bar",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_1_pull_post_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_1_pull_post_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_1_pull_rosette_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_1_pull_rosette_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_1_reeds",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.015",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "drawer_2_2_pull_bar",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_2_pull_post_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_2_pull_post_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_2_pull_rosette_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_2_pull_rosette_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "drawer_2_2_reeds",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.004",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.005",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/oak",
+        "Interior/brass"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "cake",
+      "form": "round_single",
+      "run_id": "claude-t23-b-20-cake-round-single",
+      "glb_sha256": "7a3f73bad50b37292cb6275df142723195799c9fd8325c9507217f4578bcf227",
+      "source_commit": "18603b944e7a8f8edac7170698c7b4bc8c8b72b0",
+      "params": {
+        "candle_wax": "wax_blush",
+        "candles": 6,
+        "diameter": 17,
+        "drip": "off",
+        "frosting": "cream",
+        "height": 10,
+        "lit": "on",
+        "seed": 3,
+        "stand": "stand",
+        "topping": "berries"
+      },
+      "native_specs": {
+        "candle_wax": {
+          "default": "wax_blush",
+          "description": "Candle colour (alternates with ivory)",
+          "enum": [
+            "wax_ivory",
+            "wax_blush",
+            "wax_sage",
+            "wax_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "candles": {
+          "default": 6,
+          "description": "Birthday candles on the top (0 = no candles)",
+          "maximum": 12,
+          "minimum": 0,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "diameter": {
+          "default": 20,
+          "description": "Cake diameter",
+          "maximum": 30,
+          "minimum": 14,
+          "type": "number",
+          "unit": "cm"
+        },
+        "drip": {
+          "default": "off",
+          "description": "Ganache drip on the top tier (cocoa, or cream on a cocoa cake)",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "frosting": {
+          "default": "cream",
+          "description": "Buttercream colour: cream / blush / cocoa / sage",
+          "enum": [
+            "cream",
+            "blush",
+            "cocoa",
+            "sage"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 10,
+          "description": "Cake height (frosted)",
+          "maximum": 15,
+          "minimum": 6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "lit": {
+          "default": "on",
+          "description": "Candles lit: emissive flame child (1900 K) + light sources",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "seed": {
+          "default": 3,
+          "description": "Variation seed (drip lengths, berry jitter)",
+          "maximum": 9999,
+          "minimum": 0,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "stand": {
+          "default": "stand",
+          "description": "Pedestal cake stand, flat ceramic plate, or none",
+          "enum": [
+            "stand",
+            "plate",
+            "none"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "topping": {
+          "default": "berries",
+          "description": "Ring of berries on the top",
+          "enum": [
+            "berries",
+            "none"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "occupied_width_cm",
+        "height_cm",
+        "quantity",
+        "anchor_position_cm",
+        "pattern_scale_cm"
+      ],
+      "s0_surface_slots": [
+        "body",
+        "cord",
+        "ribbon",
+        "accent",
+        "emitter"
+      ],
+      "s0_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure",
+        "rebuild_surface"
+      ],
+      "actual_bbox_cm": [
+        23,
+        23,
+        26.5
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "berries",
+          "materials": [
+            "Interior/berry_red"
+          ]
+        },
+        {
+          "id": "cake",
+          "materials": [
+            "Interior/frosting_cream"
+          ]
+        },
+        {
+          "id": "candles",
+          "materials": [
+            "Interior/wax_blush",
+            "Interior/wax_ivory"
+          ]
+        },
+        {
+          "id": "flame",
+          "materials": [
+            "Interior/flame"
+          ]
+        },
+        {
+          "id": "stand",
+          "materials": [
+            "Interior/ceramic"
+          ]
+        },
+        {
+          "id": "wicks",
+          "materials": [
+            "Interior/wick_black"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/berry_red",
+        "Interior/frosting_cream",
+        "Interior/wax_blush",
+        "Interior/wax_ivory",
+        "Interior/flame",
+        "Interior/ceramic",
+        "Interior/wick_black"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "cake",
+      "form": "round_tiered",
+      "run_id": "claude-t23-b-21-cake-round-tiered",
+      "glb_sha256": "a2397980090fc6aa52bc7b87ee8058fca36bc3dfaec11765b7d35b3ceda7142f",
+      "source_commit": "2b8e42979c4ef9b5284437621eee586277f39cc7",
+      "params": {
+        "candle_wax": "wax_blush",
+        "candles": 0,
+        "diameter": 27.6,
+        "drip": "off",
+        "frosting": "cream",
+        "lit": "on",
+        "seed": 3,
+        "stand": "plate",
+        "tier_height": 9,
+        "tier_ratio": 0.72,
+        "tiers": 3,
+        "topping": "berries"
+      },
+      "native_specs": {
+        "candle_wax": {
+          "default": "wax_blush",
+          "description": "Candle colour (alternates with ivory)",
+          "enum": [
+            "wax_ivory",
+            "wax_blush",
+            "wax_sage",
+            "wax_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "candles": {
+          "default": 0,
+          "description": "Birthday candles on the top (0 = no candles)",
+          "maximum": 12,
+          "minimum": 0,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "diameter": {
+          "default": 24,
+          "description": "Bottom tier diameter",
+          "maximum": 34,
+          "minimum": 18,
+          "type": "number",
+          "unit": "cm"
+        },
+        "drip": {
+          "default": "off",
+          "description": "Ganache drip on the top tier (cocoa, or cream on a cocoa cake)",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "frosting": {
+          "default": "cream",
+          "description": "Buttercream colour: cream / blush / cocoa / sage",
+          "enum": [
+            "cream",
+            "blush",
+            "cocoa",
+            "sage"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "lit": {
+          "default": "on",
+          "description": "Candles lit: emissive flame child (1900 K) + light sources",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "seed": {
+          "default": 3,
+          "description": "Variation seed (drip lengths, berry jitter)",
+          "maximum": 9999,
+          "minimum": 0,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "stand": {
+          "default": "plate",
+          "description": "Pedestal cake stand, flat ceramic plate, or none",
+          "enum": [
+            "stand",
+            "plate",
+            "none"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "tier_height": {
+          "default": 9,
+          "description": "Bottom tier height (upper tiers 8 % lower each)",
+          "maximum": 13,
+          "minimum": 6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "tier_ratio": {
+          "default": 0.72,
+          "description": "Each tier's diameter as a fraction of the one below",
+          "maximum": 0.82,
+          "minimum": 0.6,
+          "type": "number",
+          "unit": "unitless"
+        },
+        "tiers": {
+          "default": 3,
+          "description": "Number of tiers",
+          "maximum": 4,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "topping": {
+          "default": "berries",
+          "description": "Ring of berries on the top",
+          "enum": [
+            "berries",
+            "none"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "occupied_width_cm",
+        "height_cm",
+        "quantity",
+        "anchor_position_cm",
+        "pattern_scale_cm"
+      ],
+      "s0_surface_slots": [
+        "body",
+        "cord",
+        "ribbon",
+        "accent",
+        "emitter"
+      ],
+      "s0_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure",
+        "rebuild_surface"
+      ],
+      "actual_bbox_cm": [
+        35.1,
+        35.1,
+        27.385
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "berries",
+          "materials": [
+            "Interior/berry_red"
+          ]
+        },
+        {
+          "id": "cake",
+          "materials": [
+            "Interior/frosting_cream"
+          ]
+        },
+        {
+          "id": "stand",
+          "materials": [
+            "Interior/ceramic"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/berry_red",
+        "Interior/frosting_cream",
+        "Interior/ceramic"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "candle",
+      "form": "tealight",
+      "run_id": "claude-t23-a-22-candle-tealight",
+      "glb_sha256": "19658634e244a8f16f90ed6e2be116623f1ad76d3a79f6bbb7d76b186a4274af",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "holder": "glass",
+        "holder_diameter": 5.95,
+        "holder_height": 7,
+        "lit": "on",
+        "wax": "wax_ivory"
+      },
+      "native_specs": {
+        "holder": {
+          "default": "glass",
+          "description": "Votive holder around the tealight",
+          "enum": [
+            "glass",
+            "ceramic",
+            "none"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "holder_diameter": {
+          "default": 7,
+          "description": "Votive outer diameter",
+          "maximum": 10,
+          "minimum": 5.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "holder_height": {
+          "default": 7,
+          "description": "Votive height",
+          "maximum": 11,
+          "minimum": 4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "lit": {
+          "default": "on",
+          "description": "Lit: adds the emissive flame child (1900 K) and its light source",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "wax": {
+          "default": "wax_ivory",
+          "description": "Wax colour",
+          "enum": [
+            "wax_ivory",
+            "wax_blush",
+            "wax_sage",
+            "wax_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "light_position_cm",
+        "light_spread_deg",
+        "kelvin",
+        "power_w",
+        "mounting_height_cm",
+        "clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "fixture",
+        "shade",
+        "stem",
+        "cable",
+        "bulb",
+        "diffuser"
+      ],
+      "s0_geometry_ops": [
+        "reposition_supports",
+        "articulate",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "actual_bbox_cm": [
+        5.95,
+        5.95,
+        7.15
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "cup",
+          "materials": [
+            "Interior/stainless"
+          ]
+        },
+        {
+          "id": "flame",
+          "materials": [
+            "Interior/flame"
+          ]
+        },
+        {
+          "id": "votive",
+          "materials": [
+            "Interior/glass"
+          ]
+        },
+        {
+          "id": "wax",
+          "materials": [
+            "Interior/wax_ivory"
+          ]
+        },
+        {
+          "id": "wick",
+          "materials": [
+            "Interior/wick_black"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/stainless",
+        "Interior/flame",
+        "Interior/glass",
+        "Interior/wax_ivory",
+        "Interior/wick_black"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "chair",
+      "form": "dining_wood",
+      "run_id": "claude-t23-a-23-chair-dining-wood",
+      "glb_sha256": "5ba70544e2ab572f552f2a0f8658cd30dc2f6e7f4e8f6b56b51c86a18318e893",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "back_height": 84,
+        "depth": 60.95,
+        "seat_height": 45,
+        "width": 48,
+        "wood": "oak"
+      },
+      "native_specs": {
+        "back_height": {
+          "default": 84,
+          "description": "Backrest highest point",
+          "maximum": 99,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 53,
+          "description": "Overall depth",
+          "maximum": 66,
+          "minimum": 46,
+          "type": "number",
+          "unit": "cm"
+        },
+        "seat_height": {
+          "default": 45,
+          "description": "Seat height",
+          "maximum": 51,
+          "minimum": 40,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 48,
+          "description": "Overall width",
+          "maximum": 60,
+          "minimum": 42,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wood": {
+          "default": "oak",
+          "description": "Chair frame wood",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "seat_height_cm",
+        "seat_depth_cm",
+        "front_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "upholstery",
+        "seat_cushions",
+        "back_cushions",
+        "frame",
+        "legs",
+        "trim"
+      ],
+      "s0_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        45,
+        55.746,
+        86.744
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "bent_back_crest",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/oak"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "chair",
+      "form": "upholstered",
+      "run_id": "claude-t23-a-24-chair-upholstered",
+      "glb_sha256": "c52d95ed2f0829fdc58558b8638ba3620df43f03d0b6f37bb657ed8d885fa9e1",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "back_height": 84,
+        "depth": 46,
+        "fabric": "linen",
+        "seat_height": 45,
+        "width": 48,
+        "wood": "oak"
+      },
+      "native_specs": {
+        "back_height": {
+          "default": 84,
+          "description": "Backrest highest point",
+          "maximum": 99,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 53,
+          "description": "Overall depth",
+          "maximum": 66,
+          "minimum": 46,
+          "type": "number",
+          "unit": "cm"
+        },
+        "fabric": {
+          "default": "linen",
+          "description": "Upholstery",
+          "enum": [
+            "linen",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "seat_height": {
+          "default": 45,
+          "description": "Seat height",
+          "maximum": 51,
+          "minimum": 40,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 48,
+          "description": "Overall width",
+          "maximum": 60,
+          "minimum": 42,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wood": {
+          "default": "oak",
+          "description": "Chair frame wood",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "seat_height_cm",
+        "seat_depth_cm",
+        "front_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "upholstery",
+        "seat_cushions",
+        "back_cushions",
+        "frame",
+        "legs",
+        "trim"
+      ],
+      "s0_geometry_ops": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        44,
+        41.073,
+        91.5
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/linen"
+          ]
+        },
+        {
+          "id": "cushioned_seat_welt",
+          "materials": [
+            "Interior/linen"
+          ]
+        },
+        {
+          "id": "cushioned_seat",
+          "materials": [
+            "Interior/linen"
+          ]
+        },
+        {
+          "id": "left_piping",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "right_piping",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "top_back_seam",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/linen",
+        "Interior/oak"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "coffee_table",
+      "form": "nesting",
+      "run_id": "claude-t23-a-25-coffee-table-nesting",
+      "glb_sha256": "80886f3fe2ccafd75c5650d5a3542804a5bea75f4c114877f17c5c7363ff8b16",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "frame": "match_top",
+        "height": 36,
+        "shape": "round",
+        "size": 70,
+        "small_height": 35,
+        "small_size": 52,
+        "top": "travertine"
+      },
+      "native_specs": {
+        "frame": {
+          "default": "match_top",
+          "description": "Leg frame; match_top = dark metal",
+          "enum": [
+            "match_top",
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 42,
+          "description": "Large table top height",
+          "maximum": 50,
+          "minimum": 36,
+          "type": "number",
+          "unit": "cm"
+        },
+        "shape": {
+          "default": "round",
+          "description": "Round pair (small tucks in from the side) or square pair (small slides between the large one's legs)",
+          "enum": [
+            "round",
+            "square"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "size": {
+          "default": 70,
+          "description": "Large table diameter / side",
+          "maximum": 90,
+          "minimum": 50,
+          "type": "number",
+          "unit": "cm"
+        },
+        "small_height": {
+          "default": 35,
+          "description": "Small table top height (at most height - 6 cm)",
+          "maximum": 44,
+          "minimum": 28,
+          "type": "number",
+          "unit": "cm"
+        },
+        "small_size": {
+          "default": 52,
+          "description": "Small table diameter / side (limited so it nests)",
+          "maximum": 75,
+          "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "travertine",
+          "description": "Top material: solid wood, honed travertine (4 cm) or cream lacquer",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "travertine",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "top_width_cm",
+        "top_depth_cm",
+        "top_height_cm",
+        "reach_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "top",
+        "base",
+        "legs",
+        "shelf"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        94.25,
+        70,
+        36
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "large_frame_ring",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "large_leg_0",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "large_leg_1",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "large_leg_2",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "large_top",
+          "materials": [
+            "Interior/travertine"
+          ]
+        },
+        {
+          "id": "small_frame_ring",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "small_leg_0",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "small_leg_1",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "small_leg_2",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "small_top",
+          "materials": [
+            "Interior/travertine"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/metal_dark",
+        "Interior/travertine"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "coffee_table",
+      "form": "rect",
+      "run_id": "claude-t23-a-26-coffee-table-rect",
+      "glb_sha256": "ebfdac7d3f3d9a50ebc05ed19edb5b7dbce87599520cffed8326a57a261f35f3",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "base": "legs",
+        "corner_radius": 4,
+        "depth": 51,
+        "frame": "match_top",
+        "height": 38,
+        "lower_shelf": "none",
+        "top": "oak",
+        "width": 120
+      },
+      "native_specs": {
+        "base": {
+          "default": "legs",
+          "description": "Tapered legs with aprons, waterfall end panels, or a 2 cm square-tube metal frame",
+          "enum": [
+            "legs",
+            "panel_ends",
+            "metal_frame"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "corner_radius": {
+          "default": 4,
+          "description": "Plan corner radius of the top",
+          "maximum": 20,
+          "minimum": 0.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 60,
+          "description": "Overall depth (y)",
+          "maximum": 85,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "match_top",
+          "description": "Base material; match_top = same as the top (metal_frame: dark metal)",
+          "enum": [
+            "match_top",
+            "oak",
+            "walnut",
+            "dark_wood",
+            "metal_dark",
+            "brass"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 38,
+          "description": "Top height",
+          "maximum": 48,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        },
+        "lower_shelf": {
+          "default": "none",
+          "description": "Optional lower shelf",
+          "enum": [
+            "none",
+            "shelf"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "top": {
+          "default": "oak",
+          "description": "Top material: solid wood, honed travertine (4 cm) or cream lacquer",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "travertine",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 120,
+          "description": "Overall width (x)",
+          "maximum": 160,
+          "minimum": 80,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "top_width_cm",
+        "top_depth_cm",
+        "top_height_cm",
+        "reach_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "top",
+        "base",
+        "legs",
+        "shelf"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        120,
+        51,
+        38
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "Cone",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cone.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "top",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/oak"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "coffee_table",
+      "form": "round",
+      "run_id": "claude-t23-a-27-coffee-table-round",
+      "glb_sha256": "97ce5c3d9d25a4a08889bbcae01799c6c9f182c3dafbd8ead374580ced4aade9",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "base": "tripod",
+        "diameter": 103.5,
+        "frame": "match_top",
+        "height": 40,
+        "top": "oak"
+      },
+      "native_specs": {
+        "base": {
+          "default": "tripod",
+          "description": "Three splayed turned legs under a round apron, or a solid drum pedestal with a recessed toe",
+          "enum": [
+            "tripod",
+            "drum"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "diameter": {
+          "default": 90,
+          "description": "Top diameter",
+          "maximum": 120,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "match_top",
+          "description": "Base material; match_top = same as the top (stone / lacquer tops: oak legs, but a drum takes the top material)",
+          "enum": [
+            "match_top",
+            "oak",
+            "walnut",
+            "dark_wood",
+            "metal_dark",
+            "brass"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 40,
+          "description": "Top height",
+          "maximum": 48,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "oak",
+          "description": "Top material: solid wood, honed travertine (4 cm) or cream lacquer",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "travertine",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "s0_generic_semantics": [
+        "top_width_cm",
+        "top_depth_cm",
+        "top_height_cm",
+        "reach_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "top",
+        "base",
+        "legs",
+        "shelf"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        103.5,
+        103.5,
+        39.584
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "leg_0",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "leg_1",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "leg_2",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "top",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cylinder",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/oak"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "curtain",
+      "form": "straight",
+      "run_id": "claude-t23-a-28-curtain-straight",
+      "glb_sha256": "7e44091455a3140103d81332f08825de62d21680ee1395824f6b7cc4789bfa55",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "drop": 240,
+        "fabric": "linen_oat",
+        "fullness": 2,
+        "open": 40,
+        "panels": "pair",
+        "projection": 12,
+        "rod": "brass",
+        "seed": 5,
+        "width": 170
+      },
+      "native_specs": {
+        "drop": {
+          "default": 240,
+          "description": "Rod centre to hem",
+          "maximum": 300,
+          "minimum": 120,
+          "type": "number",
+          "unit": "cm"
+        },
+        "fabric": {
+          "default": "linen_oat",
+          "description": "Curtain fabric",
+          "enum": [
+            "linen",
+            "linen_oat",
+            "linen_sheer",
+            "cotton_white",
+            "sofa_fabric",
+            "fabric_clay",
+            "fabric_ochre",
+            "velvet_rust"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "fullness": {
+          "default": 2,
+          "description": "Flat fabric width / covered width (ripple fullness)",
+          "maximum": 2.6,
+          "minimum": 1.4,
+          "type": "number",
+          "unit": "unitless"
+        },
+        "open": {
+          "default": 40,
+          "description": "How far the curtain is pulled open, % of travel (0 closed, 90 fully stacked)",
+          "maximum": 90,
+          "minimum": 0,
+          "type": "number",
+          "unit": "unitless"
+        },
+        "panels": {
+          "default": "pair",
+          "description": "Two panels meeting in the middle, or one panel stacking to the left / right",
+          "enum": [
+            "pair",
+            "single_left",
+            "single_right"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "projection": {
+          "default": 12,
+          "description": "Rod centre distance from the wall",
+          "maximum": 20,
+          "minimum": 8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "rod": {
+          "default": "brass",
+          "description": "Rod, brackets, finials and rings",
+          "enum": [
+            "brass",
+            "metal_dark",
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "seed": {
+          "default": 5,
+          "description": "Pleat irregularity seed",
+          "maximum": 9999,
+          "minimum": 0,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 200,
+          "description": "Covered width (window width + 15-25 cm each side); the rod runs 8 cm further plus finials",
+          "maximum": 400,
+          "minimum": 80,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "length_cm",
+        "thickness_cm",
+        "drop_cm",
+        "pattern_pitch_cm"
+      ],
+      "s0_surface_slots": [
+        "main_fabric",
+        "lining",
+        "border",
+        "piping",
+        "rod"
+      ],
+      "s0_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "actual_bbox_cm": [
+        200,
+        21.244,
+        243.488
+      ],
+      "component_rules": {},
+      "glb_parts": [
+        {
+          "id": "bracket_arm_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "bracket_arm_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "bracket_cup_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "bracket_cup_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "bracket_rose_0",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "bracket_rose_1",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "finial_left",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "finial_right",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "panel_left",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "panel_left_hem",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "panel_right",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "panel_right_hem",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "rings",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "rod",
+          "materials": [
+            "Interior/brass"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/brass",
+        "Interior/linen_oat"
+      ],
+      "source_component_meta": false,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "picture_frame",
+      "form": "rect",
+      "run_id": "claude-t23-a-29-picture-frame-rect",
+      "glb_sha256": "0471fe85a3f404198b95cd372308dc29e726fac13fab50c8b166a71687b4394a",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "frame": "walnut",
+        "glazing": "glass",
+        "height": 55,
+        "mat": "linen_oat",
+        "rail_width": 4,
+        "width": 42
+      },
+      "native_specs": {
+        "frame": {
+          "default": "walnut",
+          "description": "Independent frame rail finish",
+          "enum": [
+            "walnut",
+            "oak",
+            "dark_wood",
+            "brass",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "glazing": {
+          "default": "glass",
+          "description": "Independent transparent front glazing",
+          "enum": [
+            "glass",
+            "glass_opal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 55,
+          "description": "Outer vertical frame dimension",
+          "maximum": 90,
+          "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        },
+        "mat": {
+          "default": "linen_oat",
+          "description": "Mat board material",
+          "enum": [
+            "linen_oat",
+            "wall_paint",
+            "gift_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "rail_width": {
+          "default": 4,
+          "description": "Real physical rail face width",
+          "maximum": 6,
+          "minimum": 2.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 42,
+          "description": "Outer horizontal frame dimension",
+          "maximum": 75,
+          "minimum": 28,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "height_cm",
+        "frame_width_cm",
+        "mount_height_cm",
+        "wall_projection_cm"
+      ],
+      "s0_surface_slots": [
+        "reflective_surface",
+        "frame",
+        "mounts",
+        "backing"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "rigid_uniform",
+        "reposition_supports"
+      ],
+      "actual_bbox_cm": [
+        42,
+        4.25,
+        55
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "display_center": [
+            0,
+            -1.2,
+            27.5
+          ],
+          "hanging_height_requires_room_solver": true,
+          "wall_back": [
+            0,
+            2.65,
+            27.5
+          ]
+        },
+        "fixed_parts": [
+          "wall_hanger_left",
+          "wall_hanger_right"
+        ],
+        "material_slots": {
+          "artwork": "paper",
+          "frame": "wood_or_metal",
+          "glazing": "glass",
+          "mat": "fabric_or_paper"
+        },
+        "reposition_supports": [
+          "wall_hanger_left",
+          "wall_hanger_right"
+        ],
+        "stretch_zone": [
+          "rail_top",
+          "rail_bottom",
+          "rail_left",
+          "rail_right",
+          "mat_board",
+          "artwork_insert",
+          "front_glazing"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/wall_paint"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/glass"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/linen_oat"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.008",
+          "materials": [
+            "Interior/walnut"
+          ]
+        },
+        {
+          "id": "Cube.009",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.010",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/wall_paint",
+        "Interior/dark_wood",
+        "Interior/glass",
+        "Interior/linen_oat",
+        "Interior/walnut",
+        "Interior/metal_dark"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "floor_mat",
+      "form": "door",
+      "run_id": "claude-t23-a-30-floor-mat-door",
+      "glb_sha256": "f6a1f22f06a7de2e1edbedace1caee74d35be85f5707de4791ca03f32dc63100",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "border_width": 3.5,
+        "depth": 45,
+        "edge": "dark_wood",
+        "pile": "fabric_ink",
+        "ridge_pitch": 3.4,
+        "width": 75
+      },
+      "native_specs": {
+        "border_width": {
+          "default": 3.5,
+          "description": "Fixed edge binding strip width",
+          "maximum": 5,
+          "minimum": 2.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 45,
+          "description": "Doorway mat front-to-back depth",
+          "maximum": 65,
+          "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        },
+        "edge": {
+          "default": "dark_wood",
+          "description": "Boundary and backing placeholder finish",
+          "enum": [
+            "dark_wood",
+            "metal_dark",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "pile": {
+          "default": "fabric_ink",
+          "description": "Woven/fiber field approximation",
+          "enum": [
+            "linen_oat",
+            "fabric_clay",
+            "fabric_ink",
+            "sofa_fabric"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "ridge_pitch": {
+          "default": 3.4,
+          "description": "Actual scraper ridge repeat pitch",
+          "maximum": 5,
+          "minimum": 2.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 75,
+          "description": "Doorway mat length",
+          "maximum": 100,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "length_cm",
+        "thickness_cm",
+        "drop_cm",
+        "pattern_pitch_cm"
+      ],
+      "s0_surface_slots": [
+        "main_fabric",
+        "lining",
+        "border",
+        "piping",
+        "rod"
+      ],
+      "s0_geometry_ops": [
+        "rebuild_surface",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "actual_bbox_cm": [
+        75,
+        45,
+        1.655
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "ground_contact": [
+            0,
+            0,
+            0
+          ],
+          "slip_rating_requires_product_test": true,
+          "walkway_clearance_cm": 60
+        },
+        "fixed_parts": [
+          "non_slip_backing",
+          "bound_edge_left",
+          "bound_edge_right",
+          "bound_edge_front",
+          "bound_edge_rear"
+        ],
+        "material_slots": {
+          "backing": "non_slip_unverified",
+          "binding": "wood_or_metal_proxy",
+          "pile": "fabric"
+        },
+        "repeat_modules": [
+          "scraper_ridge_00",
+          "scraper_ridge_01",
+          "scraper_ridge_02",
+          "scraper_ridge_03",
+          "scraper_ridge_04",
+          "scraper_ridge_05",
+          "scraper_ridge_06",
+          "scraper_ridge_07",
+          "scraper_ridge_08",
+          "scraper_ridge_09"
+        ],
+        "stretch_zone": [
+          "fiber_field",
+          "non_slip_backing",
+          "bound_edge_front",
+          "bound_edge_rear"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/dark_wood"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.008",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.009",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.010",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.011",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.012",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.013",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.014",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.015",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        },
+        {
+          "id": "Cube.016",
+          "materials": [
+            "Interior/fabric_ink"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/dark_wood",
+        "Interior/fabric_ink"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "clock",
+      "form": "desk",
+      "run_id": "claude-t23-a-34-clock-desk",
+      "glb_sha256": "59aeb52d3ff21b97c4284a614c2d36adb73f73738de5ee2c9fc0d1d7b580136b",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "depth": 5,
+        "dial": "gift_cream",
+        "diameter": 20,
+        "frame": "brass",
+        "hands": "metal_dark",
+        "markers": 12,
+        "tilt_deg": 0
+      },
+      "native_specs": {
+        "depth": {
+          "default": 5,
+          "description": "Desk clock rear housing depth in centimetres",
+          "maximum": 7,
+          "minimum": 3.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "dial": {
+          "default": "gift_cream",
+          "description": "Opaque dial face material",
+          "enum": [
+            "gift_cream",
+            "wall_paint",
+            "linen_oat"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "diameter": {
+          "default": 20,
+          "description": "Outside face diameter in centimetres",
+          "maximum": 30,
+          "minimum": 14,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "brass",
+          "description": "Bezel and rear housing finish",
+          "enum": [
+            "brass",
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "hands": {
+          "default": "metal_dark",
+          "description": "Independent clock hands and markers",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "markers": {
+          "default": 12,
+          "description": "Twelve independently modeled dial indices",
+          "maximum": 12,
+          "minimum": 12,
+          "type": "integer",
+          "unit": "count"
+        },
+        "tilt_deg": {
+          "default": 0,
+          "description": "Fixed vertical face; future adjustable tilt requires new geometry QA",
+          "maximum": 0,
+          "minimum": 0,
+          "type": "number",
+          "unit": "degrees"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "quantity",
+        "host_surface_id"
+      ],
+      "s0_surface_slots": [
+        "main",
+        "cover",
+        "accent",
+        "hardware"
+      ],
+      "s0_geometry_ops": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        20,
+        7.925,
+        22.2
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "back_access": [
+            0,
+            3,
+            6.1
+          ],
+          "desk_contact": [
+            0,
+            0,
+            0
+          ],
+          "dial_center": [
+            0,
+            -2.75,
+            12.2
+          ],
+          "glass_cover_present": false,
+          "timekeeping_functionality_verified": false
+        },
+        "fixed_parts": [
+          "center_pivot",
+          "rear_kickstand"
+        ],
+        "material_slots": {
+          "accent": "metal_indices",
+          "cover": "paper_or_fabric_dial",
+          "hardware": "metal",
+          "main": "metal"
+        },
+        "regenerated_parts": [
+          "raised_bezel_ring",
+          "dial_surface",
+          "rear_metal_housing"
+        ],
+        "repeat_modules": [
+          "hour_index_00",
+          "hour_index_01",
+          "hour_index_02",
+          "hour_index_03",
+          "hour_index_04",
+          "hour_index_05",
+          "hour_index_06",
+          "hour_index_07",
+          "hour_index_08",
+          "hour_index_09",
+          "hour_index_10",
+          "hour_index_11"
+        ],
+        "reposition_supports": [
+          "desk_foot_left",
+          "desk_foot_right"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cylinder.002",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.015",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.016",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cylinder.001",
+          "materials": [
+            "Interior/gift_cream"
+          ]
+        },
+        {
+          "id": "Cube.013",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.008",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.009",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.010",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.011",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.012",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "Cube.014",
+          "materials": [
+            "Interior/metal_dark"
+          ]
+        },
+        {
+          "id": "raised_bezel_ring",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.017",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cylinder",
+          "materials": [
+            "Interior/brass"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/brass",
+        "Interior/gift_cream",
+        "Interior/metal_dark"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "bedside_table",
+      "form": "drawer",
+      "run_id": "claude-t23-a-35-bedside-table-drawer",
+      "glb_sha256": "e945ec72a1b3bd765744ea87b1d22fe302fd4fb8ff9dbbb73c69dff37246ac71",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "body": "oak",
+        "depth": 38,
+        "drawer_height": 17,
+        "hardware": "brass",
+        "height": 56,
+        "leg_height": 13,
+        "width": 48
+      },
+      "native_specs": {
+        "body": {
+          "default": "oak",
+          "description": "Carcass, legs and drawer finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 38,
+          "description": "Overall depth in cm",
+          "maximum": 48,
+          "minimum": 32,
+          "type": "number",
+          "unit": "cm"
+        },
+        "drawer_height": {
+          "default": 17,
+          "description": "Single upper drawer face height in cm",
+          "maximum": 22,
+          "minimum": 12,
+          "type": "number",
+          "unit": "cm"
+        },
+        "hardware": {
+          "default": "brass",
+          "description": "Drawer pull and mounts",
+          "enum": [
+            "brass",
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 56,
+          "description": "Top surface height in cm",
+          "maximum": 68,
+          "minimum": 46,
+          "type": "number",
+          "unit": "cm"
+        },
+        "leg_height": {
+          "default": 13,
+          "description": "Under-case leg height in cm",
+          "maximum": 18,
+          "minimum": 9,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 48,
+          "description": "Overall bedside case width in cm",
+          "maximum": 65,
+          "minimum": 38,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "top_width_cm",
+        "top_depth_cm",
+        "top_height_cm",
+        "reach_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "top",
+        "base",
+        "legs",
+        "shelf"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        48,
+        40.4,
+        56
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "drawer_pull": [
+            0,
+            -20.849999999999998,
+            45.44
+          ],
+          "drawer_travel_verified": false,
+          "floor_contact": [
+            0,
+            0,
+            0
+          ],
+          "open_niche": [
+            0,
+            -19,
+            14.8
+          ],
+          "top_center": [
+            0,
+            0,
+            56
+          ],
+          "wall_anchor_engineering_verified": false
+        },
+        "fixed_parts": [
+          "drawer_inset_front",
+          "drawer_box_bottom",
+          "drawer_box_rear",
+          "back_panel"
+        ],
+        "material_slots": {
+          "casework": "wood_or_lacquer",
+          "drawer": "wood_or_lacquer",
+          "pull": "metal"
+        },
+        "reposition_supports": [
+          "leg_left_front",
+          "leg_left_rear",
+          "leg_right_front",
+          "leg_right_rear"
+        ],
+        "stretch_zone": [
+          "top_board",
+          "bottom_board",
+          "drawer_separator",
+          "drawer_box_bottom"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.010",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.008",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.009",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.011",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.012",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.015",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.016",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.017",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.018",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.013",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.014",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/oak",
+        "Interior/brass"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "carafe",
+      "form": "ceramic",
+      "run_id": "claude-t23-a-36-carafe-ceramic",
+      "glb_sha256": "9ede4fc8388c68f95a3de888fe1b2f3dd587e85f954534f3e58450863bef1d62",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "accent": "brass",
+        "body": "ceramic_sage",
+        "diameter": 15,
+        "handle_projection": 5,
+        "height": 25,
+        "neck_diameter": 7.5,
+        "wall_thickness": 0.55
+      },
+      "native_specs": {
+        "accent": {
+          "default": "brass",
+          "description": "Decorative separate foot band",
+          "enum": [
+            "brass",
+            "oak",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "body": {
+          "default": "ceramic_sage",
+          "description": "Hand-thrown glazed body material",
+          "enum": [
+            "ceramic_sage",
+            "terracotta",
+            "marble_white",
+            "stone_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "diameter": {
+          "default": 15,
+          "description": "Widest vessel body diameter",
+          "maximum": 20,
+          "minimum": 12,
+          "type": "number",
+          "unit": "cm"
+        },
+        "handle_projection": {
+          "default": 5,
+          "description": "Handle extends beyond body radius",
+          "maximum": 7,
+          "minimum": 3.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 25,
+          "description": "Total carafe height",
+          "maximum": 34,
+          "minimum": 18,
+          "type": "number",
+          "unit": "cm"
+        },
+        "neck_diameter": {
+          "default": 7.5,
+          "description": "Opening neck diameter",
+          "maximum": 9.5,
+          "minimum": 5.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wall_thickness": {
+          "default": 0.55,
+          "description": "Ceramic shell wall thickness",
+          "maximum": 0.8,
+          "minimum": 0.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "diameter_cm",
+        "height_cm",
+        "capacity_ml",
+        "stack_height_cm",
+        "surface_clearance_cm"
+      ],
+      "s0_surface_slots": [
+        "body",
+        "glaze",
+        "glassware",
+        "metal_trim",
+        "cloth"
+      ],
+      "s0_geometry_ops": [
+        "rigid_uniform",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "actual_bbox_cm": [
+        15,
+        21.126,
+        25.119
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "food_contact_certified": false,
+          "handle_grip": [
+            0,
+            12.5,
+            11.25
+          ],
+          "pour_direction": [
+            0,
+            -1,
+            0
+          ],
+          "surface_contact": [
+            0,
+            0,
+            0.65
+          ],
+          "vessel_axis": [
+            0,
+            0,
+            12.5
+          ],
+          "watertightness_verified": false
+        },
+        "fixed_parts": [
+          "decorative_foot_band"
+        ],
+        "material_slots": {
+          "ceramic_body": "ceramic",
+          "foot_band": "accent"
+        },
+        "regenerated_parts": [
+          "hollow_ceramic_vessel",
+          "rolled_pouring_rim",
+          "ceramic_handle_arc",
+          "directional_pour_lip"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "ceramic_handle_arc",
+          "materials": [
+            "Interior/ceramic_sage"
+          ]
+        },
+        {
+          "id": "decorative_foot_band",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "directional_pour_lip",
+          "materials": [
+            "Interior/ceramic_sage"
+          ]
+        },
+        {
+          "id": "hollow_ceramic_vessel",
+          "materials": [
+            "Interior/ceramic_sage"
+          ]
+        },
+        {
+          "id": "rolled_pouring_rim",
+          "materials": [
+            "Interior/ceramic_sage"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/ceramic_sage",
+        "Interior/brass"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    },
+    {
+      "family": "chest_of_drawers",
+      "form": "tall",
+      "run_id": "claude-t23-a-37-chest-of-drawers-tall",
+      "glb_sha256": "45199dfd9214dabc489abfe8e314627f5365174286378e79e6b9da4980e362f3",
+      "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+      "params": {
+        "body": "oak",
+        "depth": 44,
+        "drawer_count": 5,
+        "hardware": "brass",
+        "height": 115,
+        "toe_kick_height": 8,
+        "width": 78
+      },
+      "native_specs": {
+        "body": {
+          "default": "oak",
+          "description": "Carcass and drawer material",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 44,
+          "description": "Carcass depth cm",
+          "maximum": 55,
+          "minimum": 36,
+          "type": "number",
+          "unit": "cm"
+        },
+        "drawer_count": {
+          "default": 5,
+          "description": "Number of real stacked drawer boxes",
+          "maximum": 6,
+          "minimum": 4,
+          "type": "integer",
+          "unit": "unitless"
+        },
+        "hardware": {
+          "default": "brass",
+          "description": "Independent metal handles",
+          "enum": [
+            "brass",
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 115,
+          "description": "Overall tall chest height cm",
+          "maximum": 150,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        },
+        "toe_kick_height": {
+          "default": 8,
+          "description": "Recessed plinth height cm",
+          "maximum": 12,
+          "minimum": 5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 78,
+          "description": "Tall chest width cm",
+          "maximum": 110,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "s0_generic_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "opening_envelope_cm",
+        "shelf_spacing_cm",
+        "load_kg"
+      ],
+      "s0_surface_slots": [
+        "carcass",
+        "door_fronts",
+        "drawers",
+        "shelves",
+        "hardware",
+        "base"
+      ],
+      "s0_geometry_ops": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "actual_bbox_cm": [
+        78,
+        46.35,
+        115
+      ],
+      "component_rules": {
+        "anchor_rules": {
+          "anti_tip_required": true,
+          "drawer_travel_verified": false,
+          "floor_contact": [
+            0,
+            0,
+            0
+          ],
+          "top_center": [
+            0,
+            0,
+            115
+          ],
+          "wall_anchor_engineering_verified": false
+        },
+        "fixed_parts": [
+          "top_panel",
+          "back_panel",
+          "bottom_panel",
+          "recessed_toe_kick"
+        ],
+        "material_slots": {
+          "casework": "wood_or_lacquer",
+          "handles": "metal"
+        },
+        "repeat_modules": [
+          "drawer_1_face",
+          "drawer_2_face",
+          "drawer_3_face",
+          "drawer_4_face",
+          "drawer_5_face"
+        ],
+        "reposition_supports": [
+          "carcass_rail_1",
+          "carcass_rail_2",
+          "carcass_rail_3",
+          "carcass_rail_4"
+        ],
+        "stretch_zone": [
+          "top_panel",
+          "bottom_panel",
+          "back_panel"
+        ]
+      },
+      "glb_parts": [
+        {
+          "id": "Cube.004",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.005",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.002",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.016",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.025",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.034",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.043",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.003",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.008",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.009",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.013",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.014",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.015",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.010",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.012",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.011",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.017",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.018",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.022",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.023",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.024",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.019",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.021",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.020",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.026",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.027",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.031",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.032",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.033",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.028",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.030",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.029",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.035",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.036",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.040",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.041",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.042",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.037",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.039",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.038",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.044",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.045",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.049",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.050",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.051",
+          "materials": [
+            "Interior/brass"
+          ]
+        },
+        {
+          "id": "Cube.046",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.048",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.047",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.006",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.007",
+          "materials": [
+            "Interior/oak"
+          ]
+        },
+        {
+          "id": "Cube.001",
+          "materials": [
+            "Interior/oak"
+          ]
+        }
+      ],
+      "glb_materials": [
+        "Interior/oak",
+        "Interior/brass"
+      ],
+      "source_component_meta": true,
+      "technical_gate": "technical_machine_pass"
+    }
+  ]
+}
