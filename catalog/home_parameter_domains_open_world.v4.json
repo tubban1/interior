@@ -1,0 +1,1055 @@
+{
+  "added_semantics": {
+    "battery_capacity_wh": {
+      "meaning_en": "Battery energy specification",
+      "name": "battery_capacity_wh",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "watt_hours",
+      "value_kind": "number"
+    },
+    "chest_circumference_cm": {
+      "meaning_en": "Garment chest circumference",
+      "name": "chest_circumference_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "display_size_cm": {
+      "meaning_en": "Device display diagonal",
+      "name": "display_size_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "fabric_drape_id": {
+      "meaning_en": "Fabric drape behavior or geometry preset",
+      "name": "fabric_drape_id",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "unitless",
+      "value_kind": "semantic_id"
+    },
+    "fabric_thickness_mm": {
+      "meaning_en": "Fabric effective thickness",
+      "name": "fabric_thickness_mm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "mm",
+      "value_kind": "number"
+    },
+    "folded_length_cm": {
+      "meaning_en": "Packed object length",
+      "name": "folded_length_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "food_shape_id": {
+      "meaning_en": "Visible prepared food geometry class",
+      "name": "food_shape_id",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "unitless",
+      "value_kind": "semantic_id"
+    },
+    "foot_length_cm": {
+      "meaning_en": "Shoe insole/foot length",
+      "name": "foot_length_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "footwear_size_id": {
+      "meaning_en": "Shoe size with system and country",
+      "name": "footwear_size_id",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "unitless",
+      "value_kind": "semantic_id"
+    },
+    "garment_size_id": {
+      "meaning_en": "Garment size with explicit region system",
+      "name": "garment_size_id",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "unitless",
+      "value_kind": "semantic_id"
+    },
+    "grip_diameter_cm": {
+      "meaning_en": "Grip diameter for handheld objects",
+      "name": "grip_diameter_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "handle_length_cm": {
+      "meaning_en": "Physical handle length",
+      "name": "handle_length_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "heel_height_cm": {
+      "meaning_en": "Heel rise",
+      "name": "heel_height_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "ingress_protection_id": {
+      "meaning_en": "Ingress protection class if manufacturer specified",
+      "name": "ingress_protection_id",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "unitless",
+      "value_kind": "semantic_id"
+    },
+    "inseam_length_cm": {
+      "meaning_en": "Leg inseam length",
+      "name": "inseam_length_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "material_family_id": {
+      "meaning_en": "Material slot ontology key, not a default material",
+      "name": "material_family_id",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "unitless",
+      "value_kind": "semantic_id"
+    },
+    "measurement_range_max": {
+      "meaning_en": "Maximum device measurement range in approved unit",
+      "name": "measurement_range_max",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "form_specific",
+      "value_kind": "number"
+    },
+    "measurement_range_min": {
+      "meaning_en": "Minimum device measurement range in approved unit",
+      "name": "measurement_range_min",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "form_specific",
+      "value_kind": "number"
+    },
+    "measurement_unit_id": {
+      "meaning_en": "Measurement unit from form approved enum",
+      "name": "measurement_unit_id",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "unitless",
+      "value_kind": "semantic_id"
+    },
+    "nominal_pressure_kpa": {
+      "meaning_en": "Plumbing nominal pressure - manufacturer evidence required",
+      "name": "nominal_pressure_kpa",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "kpa",
+      "value_kind": "number"
+    },
+    "nominal_voltage_v": {
+      "meaning_en": "Electrical rated voltage, never inferred from rendering",
+      "name": "nominal_voltage_v",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "volts",
+      "value_kind": "number"
+    },
+    "package_shape_id": {
+      "meaning_en": "Package geometry shape class",
+      "name": "package_shape_id",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "unitless",
+      "value_kind": "semantic_id"
+    },
+    "portion_count": {
+      "meaning_en": "Prepared food portions",
+      "name": "portion_count",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "count",
+      "value_kind": "integer"
+    },
+    "produce_shape_id": {
+      "meaning_en": "Produce geometric shape group",
+      "name": "produce_shape_id",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "unitless",
+      "value_kind": "semantic_id"
+    },
+    "rated_current_a": {
+      "meaning_en": "Electrical rated current",
+      "name": "rated_current_a",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "amperes",
+      "value_kind": "number"
+    },
+    "ripeness_state_id": {
+      "meaning_en": "Visible maturation state",
+      "name": "ripeness_state_id",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "unitless",
+      "value_kind": "semantic_id"
+    },
+    "rotational_speed_rpm": {
+      "meaning_en": "Mechanical rotation speed",
+      "name": "rotational_speed_rpm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "rpm",
+      "value_kind": "number"
+    },
+    "sleeve_length_cm": {
+      "meaning_en": "Sleeve length",
+      "name": "sleeve_length_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "thread_pitch_mm": {
+      "meaning_en": "Fastener thread pitch",
+      "name": "thread_pitch_mm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "mm",
+      "value_kind": "number"
+    },
+    "tool_weight_kg": {
+      "meaning_en": "Actual tool mass, not rated load",
+      "name": "tool_weight_kg",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "kg",
+      "value_kind": "number"
+    },
+    "waist_circumference_cm": {
+      "meaning_en": "Garment waist circumference",
+      "name": "waist_circumference_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "wheel_diameter_cm": {
+      "meaning_en": "Wheel diameter",
+      "name": "wheel_diameter_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "working_head_width_cm": {
+      "meaning_en": "Working head width",
+      "name": "working_head_width_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "source": "v4_coverage_gap",
+      "unit": "cm",
+      "value_kind": "number"
+    }
+  },
+  "global_ontology_existing": 173,
+  "group_domains": [
+    {
+      "category": "accessories",
+      "group": "accessories",
+      "semantic_keys": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "quantity",
+        "host_surface_id"
+      ]
+    },
+    {
+      "category": "appliances",
+      "group": "appliances",
+      "semantic_keys": [
+        "external_bbox_cm",
+        "door_swing_cm",
+        "vent_gap_cm",
+        "power_position_cm",
+        "service_gap_cm"
+      ]
+    },
+    {
+      "category": "architectural_shell",
+      "group": "architectural_shell",
+      "semantic_keys": [
+        "wall_length_cm",
+        "thickness_cm",
+        "height_cm",
+        "host_wall_id",
+        "opening_width_cm",
+        "opening_height_cm",
+        "load_context"
+      ]
+    },
+    {
+      "category": "food_grocery",
+      "group": "bakery_prepared_food",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "diameter_cm",
+        "portion_count",
+        "food_shape_id",
+        "quantity"
+      ]
+    },
+    {
+      "category": "bath_plumbing",
+      "group": "bath_plumbing",
+      "semantic_keys": [
+        "fixture_width_cm",
+        "fixture_depth_cm",
+        "mount_height_cm",
+        "water_connector_cm",
+        "drain_position_cm",
+        "approach_clearance_cm"
+      ]
+    },
+    {
+      "category": "personal_care",
+      "group": "bathroom_personal_items",
+      "semantic_keys": [
+        "width_cm",
+        "height_cm",
+        "depth_cm",
+        "capacity_ml",
+        "quantity",
+        "material_family_id"
+      ]
+    },
+    {
+      "category": "mobility_recreation",
+      "group": "camping_travel",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "capacity_l",
+        "load_kg",
+        "weather_exposure",
+        "folded_length_cm"
+      ]
+    },
+    {
+      "category": "celebrations",
+      "group": "celebrations",
+      "semantic_keys": [
+        "occupied_width_cm",
+        "height_cm",
+        "quantity",
+        "anchor_position_cm",
+        "pattern_scale_cm"
+      ]
+    },
+    {
+      "category": "children_pets",
+      "group": "children_pets",
+      "semantic_keys": [
+        "reach_height_cm",
+        "load_kg",
+        "anti_tip",
+        "entrapment_gap_cm",
+        "age_band"
+      ]
+    },
+    {
+      "category": "circulation_accessibility",
+      "group": "circulation_accessibility",
+      "semantic_keys": [
+        "passage_clear_cm",
+        "turning_circle_cm",
+        "ramp_grade",
+        "step_rise_cm",
+        "rail_height_cm"
+      ]
+    },
+    {
+      "category": "laundry_utility",
+      "group": "cleaning_maintenance",
+      "semantic_keys": [
+        "tool_length_cm",
+        "storage_footprint_cm",
+        "maintenance_clearance_cm"
+      ]
+    },
+    {
+      "category": "climate_air",
+      "group": "climate_air",
+      "semantic_keys": [
+        "device_bbox_cm",
+        "airflow_vector",
+        "duct_diameter_cm",
+        "maintenance_access_cm",
+        "noise_clearance_cm"
+      ]
+    },
+    {
+      "category": "clothing_footwear",
+      "group": "clothing",
+      "semantic_keys": [
+        "garment_size_id",
+        "chest_circumference_cm",
+        "waist_circumference_cm",
+        "sleeve_length_cm",
+        "inseam_length_cm",
+        "fabric_drape_id",
+        "fabric_thickness_mm"
+      ]
+    },
+    {
+      "category": "dining_tables",
+      "group": "dining_tables",
+      "semantic_keys": [
+        "top_width_cm",
+        "top_depth_cm",
+        "table_height_cm",
+        "seating_capacity",
+        "chair_pullback_cm"
+      ]
+    },
+    {
+      "category": "home_infrastructure",
+      "group": "electrical_distribution",
+      "semantic_keys": [
+        "width_cm",
+        "height_cm",
+        "depth_cm",
+        "nominal_voltage_v",
+        "rated_current_a",
+        "power_w",
+        "ingress_protection_id",
+        "mount_type"
+      ]
+    },
+    {
+      "category": "storage",
+      "group": "entryway_systems",
+      "semantic_keys": [
+        "width_cm",
+        "depth_cm",
+        "mounting_height_cm",
+        "door_swing_cm"
+      ]
+    },
+    {
+      "category": "tools_diy",
+      "group": "fasteners_hardware",
+      "semantic_keys": [
+        "length_cm",
+        "diameter_cm",
+        "thread_pitch_mm",
+        "load_kg",
+        "material_family_id",
+        "connector_size"
+      ]
+    },
+    {
+      "category": "clothing_footwear",
+      "group": "footwear_accessories",
+      "semantic_keys": [
+        "footwear_size_id",
+        "foot_length_cm",
+        "heel_height_cm",
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "material_family_id"
+      ]
+    },
+    {
+      "category": "food_grocery",
+      "group": "fresh_produce",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "diameter_cm",
+        "produce_shape_id",
+        "ripeness_state_id",
+        "quantity"
+      ]
+    },
+    {
+      "category": "storage",
+      "group": "garage_workshop",
+      "semantic_keys": [
+        "tool_load_kg",
+        "storage_clearance_cm",
+        "vehicle_clearance_cm",
+        "mount_height_cm"
+      ]
+    },
+    {
+      "category": "personal_care",
+      "group": "hair_grooming",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "power_w",
+        "handle_length_cm",
+        "tool_weight_kg"
+      ]
+    },
+    {
+      "category": "tools_diy",
+      "group": "hand_tools",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "tool_length_cm",
+        "grip_diameter_cm",
+        "handle_length_cm",
+        "working_head_width_cm",
+        "tool_weight_kg"
+      ]
+    },
+    {
+      "category": "accessories",
+      "group": "hobby_music",
+      "semantic_keys": [
+        "instrument_bbox_cm",
+        "playing_clearance_cm",
+        "mount_type",
+        "acoustic_gap_cm"
+      ]
+    },
+    {
+      "category": "workstations",
+      "group": "home_fitness",
+      "semantic_keys": [
+        "working_area_cm",
+        "equipment_bbox_cm",
+        "motion_clearance_cm",
+        "ceiling_clearance_cm"
+      ]
+    },
+    {
+      "category": "personal_care",
+      "group": "home_health_devices",
+      "semantic_keys": [
+        "width_cm",
+        "height_cm",
+        "depth_cm",
+        "power_supply",
+        "measurement_unit_id",
+        "battery_capacity_wh",
+        "display_size_cm"
+      ]
+    },
+    {
+      "category": "workstations",
+      "group": "home_office_gear",
+      "semantic_keys": [
+        "device_size_cm",
+        "desk_footprint_cm",
+        "cable_clearance_cm",
+        "monitor_ergonomics"
+      ]
+    },
+    {
+      "category": "outdoor_garden",
+      "group": "irrigation_drainage",
+      "semantic_keys": [
+        "water_flow_lpm",
+        "pipe_diameter_cm",
+        "run_length_cm",
+        "connector_size",
+        "grade_percent"
+      ]
+    },
+    {
+      "category": "kitchen_systems",
+      "group": "kitchen_systems",
+      "semantic_keys": [
+        "module_width_cm",
+        "module_depth_cm",
+        "counter_height_cm",
+        "appliance_cutout_cm",
+        "door_swing_cm",
+        "plumbing_offset_cm"
+      ]
+    },
+    {
+      "category": "plants_floral",
+      "group": "landscape_plants",
+      "semantic_keys": [
+        "planting_density",
+        "root_depth_cm",
+        "canopy_cm",
+        "seasonal_state",
+        "soil_volume_l",
+        "water_need"
+      ]
+    },
+    {
+      "category": "laundry_utility",
+      "group": "laundry_utility",
+      "semantic_keys": [
+        "bay_width_cm",
+        "service_gap_cm",
+        "access_clearance_cm",
+        "utility_height_cm"
+      ]
+    },
+    {
+      "category": "lighting",
+      "group": "lighting",
+      "semantic_keys": [
+        "light_position_cm",
+        "light_spread_deg",
+        "kelvin",
+        "power_w",
+        "mounting_height_cm",
+        "clearance_cm"
+      ]
+    },
+    {
+      "category": "clothing_footwear",
+      "group": "luggage_storage",
+      "semantic_keys": [
+        "width_cm",
+        "height_cm",
+        "depth_cm",
+        "capacity_l",
+        "load_kg",
+        "material_family_id"
+      ]
+    },
+    {
+      "category": "tools_diy",
+      "group": "measuring_testing",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "measurement_range_min",
+        "measurement_range_max",
+        "measurement_unit_id",
+        "power_supply"
+      ]
+    },
+    {
+      "category": "media_smart_home",
+      "group": "media_smart_home",
+      "semantic_keys": [
+        "screen_width_cm",
+        "mount_height_cm",
+        "view_distance_cm",
+        "cable_path_cm",
+        "speaker_angle_deg"
+      ]
+    },
+    {
+      "category": "mirrors_art",
+      "group": "mirrors_art",
+      "semantic_keys": [
+        "width_cm",
+        "height_cm",
+        "frame_width_cm",
+        "mount_height_cm",
+        "wall_projection_cm"
+      ]
+    },
+    {
+      "category": "occasional_tables",
+      "group": "occasional_tables",
+      "semantic_keys": [
+        "top_width_cm",
+        "top_depth_cm",
+        "top_height_cm",
+        "reach_clearance_cm"
+      ]
+    },
+    {
+      "category": "architectural_shell",
+      "group": "outdoor_boundary",
+      "semantic_keys": [
+        "boundary_length_cm",
+        "height_cm",
+        "post_spacing_cm",
+        "anchoring",
+        "visibility"
+      ]
+    },
+    {
+      "category": "kitchen_systems",
+      "group": "outdoor_cooking",
+      "semantic_keys": [
+        "appliance_envelope_cm",
+        "heat_clearance_cm",
+        "gas_electrical_connector",
+        "wind_shelter",
+        "drain"
+      ]
+    },
+    {
+      "category": "outdoor_garden",
+      "group": "outdoor_garden",
+      "semantic_keys": [
+        "ground_footprint_cm",
+        "weather_exposure",
+        "anchor_type",
+        "drainage_requirement"
+      ]
+    },
+    {
+      "category": "outdoor_garden",
+      "group": "outdoor_groundworks",
+      "semantic_keys": [
+        "surface_area_m2",
+        "slope_percent",
+        "thickness_cm",
+        "drainage_grade",
+        "slip_rating"
+      ]
+    },
+    {
+      "category": "children_pets",
+      "group": "outdoor_play_recreation",
+      "semantic_keys": [
+        "play_zone_cm",
+        "fall_height_cm",
+        "safety_clearance_cm",
+        "anchor_depth_cm"
+      ]
+    },
+    {
+      "category": "outdoor_garden",
+      "group": "outdoor_shade",
+      "semantic_keys": [
+        "span_cm",
+        "projection_cm",
+        "deploy_angle_deg",
+        "wind_load",
+        "anchor_strength"
+      ]
+    },
+    {
+      "category": "architectural_shell",
+      "group": "outdoor_structures",
+      "semantic_keys": [
+        "span_cm",
+        "height_cm",
+        "post_spacing_cm",
+        "footing_cm",
+        "snow_wind_load",
+        "anchor_type"
+      ]
+    },
+    {
+      "category": "outdoor_garden",
+      "group": "outdoor_utilities",
+      "semantic_keys": [
+        "utility_footprint_cm",
+        "service_gap_cm",
+        "wind_stability",
+        "weatherproofing",
+        "anchoring"
+      ]
+    },
+    {
+      "category": "outdoor_garden",
+      "group": "outdoor_water_features",
+      "semantic_keys": [
+        "basin_width_cm",
+        "water_depth_cm",
+        "capacity_l",
+        "pump_flow_lpm",
+        "child_safety_zone"
+      ]
+    },
+    {
+      "category": "tools_diy",
+      "group": "painting_decorating",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "capacity_ml",
+        "coverage_radius_cm",
+        "tool_length_cm",
+        "material_family_id"
+      ]
+    },
+    {
+      "category": "food_grocery",
+      "group": "pantry_packaging",
+      "semantic_keys": [
+        "width_cm",
+        "height_cm",
+        "depth_cm",
+        "capacity_ml",
+        "capacity_l",
+        "package_shape_id",
+        "material_family_id",
+        "quantity"
+      ]
+    },
+    {
+      "category": "plants_floral",
+      "group": "plants_floral",
+      "semantic_keys": [
+        "pot_diameter_cm",
+        "canopy_width_cm",
+        "height_cm",
+        "plant_density",
+        "watering_need",
+        "root_space"
+      ]
+    },
+    {
+      "category": "home_infrastructure",
+      "group": "plumbing_service",
+      "semantic_keys": [
+        "width_cm",
+        "height_cm",
+        "depth_cm",
+        "pipe_diameter_cm",
+        "connector_size",
+        "water_flow_lpm",
+        "nominal_pressure_kpa",
+        "mount_type"
+      ]
+    },
+    {
+      "category": "tools_diy",
+      "group": "power_tools",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "tool_length_cm",
+        "power_w",
+        "nominal_voltage_v",
+        "battery_capacity_wh",
+        "rotational_speed_rpm",
+        "working_area_cm"
+      ]
+    },
+    {
+      "category": "safety_security",
+      "group": "safety_security",
+      "semantic_keys": [
+        "mount_height_cm",
+        "coverage_radius_cm",
+        "power_supply",
+        "maintenance_access_cm"
+      ]
+    },
+    {
+      "category": "celebrations",
+      "group": "seasonal_outdoor",
+      "semantic_keys": [
+        "light_clearance_cm",
+        "wind_load",
+        "anchor_type",
+        "seasonal_installation"
+      ]
+    },
+    {
+      "category": "seating",
+      "group": "seating",
+      "semantic_keys": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "seat_height_cm",
+        "seat_depth_cm",
+        "front_clearance_cm"
+      ]
+    },
+    {
+      "category": "sleeping",
+      "group": "sleeping",
+      "semantic_keys": [
+        "sleep_width_cm",
+        "sleep_length_cm",
+        "frame_width_cm",
+        "frame_height_cm",
+        "side_clearance_cm"
+      ]
+    },
+    {
+      "category": "soft_furnishings",
+      "group": "soft_furnishings",
+      "semantic_keys": [
+        "width_cm",
+        "length_cm",
+        "thickness_cm",
+        "drop_cm",
+        "pattern_pitch_cm"
+      ]
+    },
+    {
+      "category": "media_smart_home",
+      "group": "solar_power_outdoor",
+      "semantic_keys": [
+        "power_w",
+        "tilt_deg",
+        "orientation_deg",
+        "roof_anchoring",
+        "cable_route_cm"
+      ]
+    },
+    {
+      "category": "bath_plumbing",
+      "group": "spa_wellness",
+      "semantic_keys": [
+        "hot_clearance_cm",
+        "ventilation_flow",
+        "wet_zone",
+        "heater_kw",
+        "drain"
+      ]
+    },
+    {
+      "category": "mobility_recreation",
+      "group": "sports_equipment",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "diameter_cm",
+        "load_kg",
+        "grip_diameter_cm",
+        "working_area_cm"
+      ]
+    },
+    {
+      "category": "storage",
+      "group": "storage",
+      "semantic_keys": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "opening_envelope_cm",
+        "shelf_spacing_cm",
+        "load_kg"
+      ]
+    },
+    {
+      "category": "architectural_shell",
+      "group": "storage_construction",
+      "semantic_keys": [
+        "surface_length_cm",
+        "width_cm",
+        "finish_thickness_cm",
+        "opening_anchor",
+        "subsurface_condition"
+      ]
+    },
+    {
+      "category": "tabletop",
+      "group": "tabletop",
+      "semantic_keys": [
+        "diameter_cm",
+        "height_cm",
+        "capacity_ml",
+        "stack_height_cm",
+        "surface_clearance_cm"
+      ]
+    },
+    {
+      "category": "mobility_recreation",
+      "group": "vehicle_accessories",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "wheel_diameter_cm",
+        "power_w",
+        "material_family_id"
+      ]
+    },
+    {
+      "category": "mobility_recreation",
+      "group": "vehicles_and_bikes",
+      "semantic_keys": [
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "load_kg",
+        "turning_circle_cm",
+        "wheel_diameter_cm",
+        "seat_height_cm"
+      ]
+    },
+    {
+      "category": "workstations",
+      "group": "workstations",
+      "semantic_keys": [
+        "worktop_width_cm",
+        "worktop_depth_cm",
+        "work_height_cm",
+        "legroom_cm",
+        "cable_route_cm"
+      ]
+    }
+  ],
+  "new_groups_select_applicable_form_subset": true,
+  "new_semantic_proposals": 33,
+  "numeric_bounds_defaulted_or_fabricated": false,
+  "original_semantic_key_count": 173,
+  "runtime_parameter_implementation_certified": false,
+  "schema_version": 4,
+  "stage": "S0",
+  "status": "all_group_parameter_domains_named_and_typed_not_all_Form_numeric_bounds",
+  "total_design_parameter_vocabulary": 206
+}
