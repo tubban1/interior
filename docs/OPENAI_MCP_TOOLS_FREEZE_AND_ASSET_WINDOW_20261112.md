@@ -1,5 +1,7 @@
 # Interior MCP 先行提交、模型并行扩展：合同与验收门槛
 
+**最新公网核对：** 2026-11-12 的实际 9 工具只读扫描成功，但 `furniture_ready=false`、匿名工具输出 Schema 缺失，ChatGPT 当前连接器会话终止；详见 [MCP 在线工具实测报告](OPENAI_MCP_LIVE_PROBE_20261112.md)。**不得将这份候选合同声明为已通过 OpenAI Scan Tools/已正式提交。**
+
 **制定：2026-11-12。当前阶段是候选合同确认与提审准备，未向 OpenAI 正式 Submit for review。** 这不是仅凭 9 个工具名字就能直接发布的声明。
 
 ## 产品目标

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "endpoint": "https://interior.world2.co/mcp",
+  "transport": "Streamable HTTP",
+  "protocolVersion": "2025-06-18",
+  "server_name": "Interior",
+  "tools_exact_match": true,
+  "tool_count": 9,
+  "tool_names": [
+    "get_capabilities",
+    "create_design",
+    "get_design",
+    "refine_design",
+    "add_furniture",
+    "remove_furniture",
+    "undo_design",
+    "delete_design",
+    "get_scene"
+  ],
+  "tool_annotations": [
+    {
+      "name": "get_capabilities",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "inputSchema_present": true,
+      "outputSchema_present": false,
+      "safety_annotations_match": true
+    },
+    {
+      "name": "create_design",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "inputSchema_present": true,
+      "outputSchema_present": false,
+      "safety_annotations_match": true
+    },
+    {
+      "name": "get_design",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "inputSchema_present": true,
+      "outputSchema_present": false,
+      "safety_annotations_match": true
+    },
+    {
+      "name": "refine_design",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "inputSchema_present": true,
+      "outputSchema_present": false,
+      "safety_annotations_match": true
+    },
+    {
+      "name": "add_furniture",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "inputSchema_present": true,
+      "outputSchema_present": false,
+      "safety_annotations_match": true
+    },
+    {
+      "name": "remove_furniture",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "inputSchema_present": true,
+      "outputSchema_present": false,
+      "safety_annotations_match": true
+    },
+    {
+      "name": "undo_design",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "inputSchema_present": true,
+      "outputSchema_present": false,
+      "safety_annotations_match": true
+    },
+    {
+      "name": "delete_design",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "inputSchema_present": true,
+      "outputSchema_present": false,
+      "safety_annotations_match": true
+    },
+    {
+      "name": "get_scene",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "inputSchema_present": true,
+      "outputSchema_present": false,
+      "safety_annotations_match": true
+    }
+  ],
+  "annotations_all_match": true,
+  "get_capabilities_ok": true,
+  "furniture_ready": false,
+  "photo_upload_available": false,
+  "actual_chatgpt_connector_verified": false,
+  "actual_openai_submission_verified": false,
+  "scope": "Read-only protocol smoke test, not approval, OAuth, GLB, viewer, or ChatGPT E2E"
+}
