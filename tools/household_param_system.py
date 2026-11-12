@@ -119,7 +119,11 @@ def describe(family):
     if not item:raise IncompleteContract("Unknown family: "+family)
     group=next(x for x in profiles["groups"] if x["id"]==item["group"])
     source=[f for f in load("form_parameters_windows.v1.json")["forms"] if f["family"]==family]
-    return {"family":item,"inherited_profile":group,
+    public_family={key:value for key,value in item.items() if key!="group"}
+    public_family["category"]=group["parent"]
+    if group["id"]!=group["parent"]:
+        public_family["specialty"]=group["id"]
+    return {"family":public_family,"inherited_profile":group,
             "existing_windows_form_params":{x["form"]:x["params"] for x in source},
             "geometry_runtime_verified":False,"approval_required":True}
 
@@ -211,7 +215,10 @@ def resolve_form(family,form):
     additional_mat={m for m,p in extensions["material_families"].items()
                     if group["id"] in p["applicable_subcategories"]}
     mat |= additional_mat
-    return {"id":family+"/"+form,"category":group["parent"],"subcategory":group["id"],
+    classification={"category":group["parent"]}
+    if group["id"]!=group["parent"]:
+        classification["subcategory"]=group["id"]
+    return {"id":family+"/"+form,**classification,
             "family":family,"form":form,
             "status":"existing_windows_source_only" if source else "design_only_not_blender_implemented",
             "inherited_parameters":{x["name"]:dict_[x["name"]] for x in group["required_params"]},

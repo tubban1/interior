@@ -39,7 +39,8 @@ class WholeHomeParametersTest(unittest.TestCase):
   self.assertNotIn("diameter_60",form["form"])
  def test_family_parameter_inheritance(self):
   sofa=mod.describe("sofa")
-  self.assertEqual(sofa["family"]["group"],"seating")
+  self.assertEqual(sofa["family"]["category"],"seating")
+  self.assertNotIn("specialty",sofa["family"])
   self.assertGreaterEqual(len(sofa["existing_windows_form_params"]),3)
   self.assertTrue(any(d["name"]=="width_cm" for d in sofa["inherited_profile"]["required_params"]))
   self.assertFalse(sofa["geometry_runtime_verified"])

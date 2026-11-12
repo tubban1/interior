@@ -124,8 +124,25 @@ def audit(runtime,out):
                        "family_form_bijection":inv_form_set==pro_form_set,
                        "required_group_params_resolve":not any(x.startswith("unknown required semantic") for x in errors)},
         "errors":errors,"passed":not errors}
+    if errors:
+        save(out/"00_s0_verified.json",s0)
+        raise ValueError("S0 strict crosschecks failed: "+repr(errors[:20]))
+    # S0's external taxonomy is Category -> [optional Subcategory] -> Family/Form.
+    # Historical 44 inventory clusters are NOT 44 mandatory public Group nodes.
+    if __package__:
+        from .s0_canonical import build as canonical_build, gap_ledger as canonical_gaps
+    else:
+        from s0_canonical import build as canonical_build, gap_ledger as canonical_gaps
+    canonical=canonical_build(runtime if runtime.is_file() else None)
+    save(out/"00_s0_canonical.v2.json",canonical)
+    save(out/"00_s0_gap_ledger.v2.json",canonical_gaps(canonical))
+    s0["counts"]["optional_subcategories"]=canonical["totals"]["optional_subcategories"]
+    s0["counts"]["canonical_group_nodes_eliminated"]=canonical["totals"]["redundant_required_groups_eliminated"]
+    s0["canonical_file"]="00_s0_canonical.v2.json"
+    s0["S0_gap_ledger_file"]="00_s0_gap_ledger.v2.json"
+    s0["taxonomy_contract_passed"]=canonical["coverage"]["taxonomy_linkage_complete"]
+    s0["full_form_parameter_system_completed"]=canonical["coverage"]["S0_design_system_frozen"]
     save(out/"00_s0_verified.json",s0)
-    if errors:raise ValueError("S0 strict crosschecks failed: "+repr(errors[:20]))
     if not runtime.is_file():raise ValueError("S1 requires real Blender Registry evidence: "+str(runtime))
     reg=read(runtime)
     items=reg.get("forms",[])

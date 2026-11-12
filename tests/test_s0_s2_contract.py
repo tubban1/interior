@@ -40,8 +40,12 @@ class S0S2ContractTests(unittest.TestCase):
         s0=audit.read(self.audit_dir/"00_s0_verified.json")
         self.assertTrue(s0["passed"])
         self.assertEqual(s0["counts"],{
-            "categories":24,"groups":44,"families":500,"candidate_forms":1206,
+            "categories":24,"groups":44,"optional_subcategories":20,
+            "canonical_group_nodes_eliminated":24,"families":500,"candidate_forms":1206,
             "ontology_parameters":173,"source_files":12})
+        self.assertTrue((self.audit_dir/"00_s0_canonical.v2.json").is_file())
+        self.assertTrue(s0["taxonomy_contract_passed"])
+        self.assertFalse(s0["full_form_parameter_system_completed"])
         self.assertEqual(sum(len(x["groups"]) for x in s0["hierarchy"]),44)
         self.assertTrue(s0["crosschecks"]["family_form_bijection"])
 
