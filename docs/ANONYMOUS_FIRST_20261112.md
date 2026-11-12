@@ -49,3 +49,11 @@ replace the current OAuth MCP connection.
   real ChatGPT no-auth connector, production deployment, and real published GLBs.
 - Do not merge, deploy, migrate production or remove OAuth based only on
   in-memory tests. Coordinate release after the other Interior session finishes.
+
+## Production safety gate (2026-11-12)
+- INTERIOR_ANONYMOUS_MCP_ENABLED defaults to disabled. A main branch push
+  cannot activate /anonymous/mcp without explicitly setting the environment
+  variable to 1 and deploying. No anonymous migration has been applied.
+- Existing /mcp and account-bound designs remain unchanged.
+- Do not enable before distributed abuse controls, isolated Postgres migration
+  tests, key-loss UX, real Agent clients and review of data-leak/retention risks.

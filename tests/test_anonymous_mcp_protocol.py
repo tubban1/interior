@@ -115,7 +115,11 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         return json.loads(result["content"][0]["text"])
 
     def test_anonymous_tools_list_with_no_bearer_token(self):
-        self.assertIn("/anonymous", [route.path for route in main.app.routes])
+        # Isolated test host explicitly mounts the no-auth server. Production
+        # app only mounts it when an operator enables the feature flag.
+        self.assertEqual(
+            "/anonymous" in [route.path for route in main.app.routes],
+            main.ANONYMOUS_MCP_ENABLED)
         response=self.client.post("/anonymous/mcp",headers=HEADERS,json={
             "jsonrpc":"2.0","id":1,"method":"initialize",
             "params":{"protocolVersion":"2025-11-25","capabilities":{},

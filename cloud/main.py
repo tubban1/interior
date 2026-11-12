@@ -56,7 +56,11 @@ mcp = FastMCP("Interior", instructions=(
 
 # Kept separate: the existing /mcp OAuth endpoint and all account designs
 # remain unchanged while anonymous transport is validated in isolation.
-anonymous_server = anonymous_mcp.create_server(BASE_URL, mcp.settings.transport_security)
+# Safety gate: this endpoint is NOT part of the default production deployment.
+# Enable only after staging DB, abuse controls and live-client tests pass.
+ANONYMOUS_MCP_ENABLED = os.getenv('INTERIOR_ANONYMOUS_MCP_ENABLED') == '1'
+anonymous_server = (anonymous_mcp.create_server(BASE_URL, mcp.settings.transport_security)
+                    if ANONYMOUS_MCP_ENABLED else None)
 
 def _error(ex):
     if isinstance(ex, engine.CloudError):
@@ -270,7 +274,10 @@ async def lifespan(app):
     if os.environ.get("VERCEL_ENV") == "production" and OAUTH_CONFIG is None:
         raise RuntimeError("Interior cannot start in production without a configured OAuth issuer")
     async with mcp.session_manager.run():
-        async with anonymous_server.session_manager.run():
+        if anonymous_server is not None:
+            async with anonymous_server.session_manager.run():
+                yield
+        else:
             yield
 
 app=FastAPI(title="Interior Cloud MCP",docs_url=None,redoc_url=None,
@@ -418,5 +425,6 @@ def viewer_stylesheet():
     return FileResponse(HERE / "public" / "viewer.css", media_type="text/css")
 
 # Keep FastMCP on its exact /mcp URL; do not redirect to /mcp/.
-app.mount("/anonymous",anonymous_server.streamable_http_app())
+if anonymous_server is not None:
+    app.mount("/anonymous",anonymous_server.streamable_http_app())
 app.mount("/",mcp.streamable_http_app())
