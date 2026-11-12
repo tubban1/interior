@@ -60,6 +60,7 @@ async function main(){
  try{
   server=http.createServer((req,res)=>{
    const u=new URL(req.url,"http://127.0.0.1");res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
+   if(req.method==="GET"&&u.pathname==="/favicon.ico"){res.writeHead(204);res.end();return}
    if(req.method!=="GET"||!(u.pathname==="/"||u.pathname==="/asset.glb")){res.writeHead(404);res.end();return}
    if(u.pathname==="/"){res.setHeader("Content-Type","text/html;charset=utf-8");res.end(html);return}
    res.setHeader("Content-Type","model/gltf-binary");res.setHeader("Content-Length",fs.statSync(glb).size);fs.createReadStream(glb).pipe(res);
