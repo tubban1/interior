@@ -200,3 +200,41 @@ Three.js 运行时改造**。测试必须明确区分这两个里程碑。
 后续新模型少改接口、少返工、减少 GLB 组合爆炸。
 它不能代替建模和浏览器部件重建，特别不能把现有“Blender 有参数”
 等同于“Three.js 能实时拉伸”。
+
+## 9. 全家居物品枚举反向审计（2026-11-12）
+
+只为已有 31 家族 / 72 形态制定 24 个主类并不足以证明“全家居适配”。
+现已增加以下**审查用、未上线**目录：
+
+- catalog/home_object_inventory.v1.json：室内、阳台、露台、花园、庭院、
+  屋顶露台、温室、车库、车道等共 44 个细分组；
+  枚举 500 个物品家族、1,206 个**待去重的候选形态标签**。
+- catalog/home_family_coverage.v1.json：500 个家族逐一对应当前主类、
+  环境、几何原语、物理材料、所需空间参数以及未验收状态。
+- docs/HOME_OBJECT_INVENTORY_AUDIT.md：完整逐类物品清单、公开分类
+  参考和缺口审计；自动再生成 tools/audit_home_inventory.py render。
+- tools/audit_home_inventory.py：避免缺失既有 72 个注册形态、重复
+  Family 或主类漂移；输出未支持的几何/材料/安装能力。
+
+审计发现 17 个细分组需要当前九种几何操作以外的新原语：
+spline_extrusion、cutout_boolean、surface_tiling、terrain_heightfield、
+scatter_instances、fabric_tension、water_surface。
+此外 33 个细分组存在主类别材料准入缺口；拟补充
+rubber、concrete_cement、soil_substrate、water_liquid、composite 等
+真实物理材料，而不是仅通过改 RGB 假装支持。
+
+**技术补充**：室内/户外不应直接复制两个 Sofa Family，而应通过
+独立的 environment/exposure profile 验证 UV、湿度、冻融、风压、
+基础/屋面荷载和适用材质等。厨房/浴室水电、平台承重、户外消防与
+防坠落要求都需要安装/规范审查。
+
+现有 37 项新模型 Roadmap 中有 29 项名称无法精确匹配枚举候选、
+12 项把数字尺寸写在 Form ID，需要逐项标准化去重；自动领取前
+不应将纯尺寸变体算作新几何。原 Night Factory 工区与生产调度
+不在本轮修改范围内。
+
+这份清单覆盖的是实用的场景可见物品原型，不是全球物品/各品牌
+全部 SKU、所有植物品种或合法建筑工程的完整清单。不能从
+“已枚举 1,206 标签”推出“需开发 1,206 个模型”或“全量参数已兼容”。
+新家族可继续经审查增量登记，只有 Browser 中的真实几何/材质/
+空间 QA 才能将其标记为参数化已实现。

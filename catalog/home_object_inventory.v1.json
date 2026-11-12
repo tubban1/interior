@@ -1,0 +1,5205 @@
+{
+  "schema_version": 1,
+  "title": "Interior Physical Home & Outdoor Object Archetype Inventory",
+  "creation_date": "2026-11-12",
+  "scope": "Room- and garden-visible physical object archetypes for scene planning, NOT retailer SKUs and not a claim to enumerate all objects in the world",
+  "source_basis": [
+    "Existing Windows Blender registered 31 family/72 form snapshot at e833d10; assignments in Mac 24-category semantic taxonomy",
+    "IKEA Switzerland products/outdoor category examples, reference only (not a licensed copied product catalog)",
+    "GS1 GPC hierarchical classification concept; not a certified GPC mapping"
+  ],
+  "out_of_scope": [
+    "individual retailer SKUs/colors/prices",
+    "consumables and foods (but their physical vessels/scene objects are included)",
+    "industrial production equipment",
+    "fully engineered code-certified installations",
+    "plants species-level botanical dictionary"
+  ],
+  "cross_cutting_axes": {
+    "placement_environment": [
+      "indoor",
+      "balcony",
+      "terrace",
+      "garden",
+      "courtyard",
+      "roof_terrace",
+      "greenhouse",
+      "garage",
+      "shed",
+      "driveway",
+      "spa",
+      "outdoor"
+    ],
+    "surface_weather": [
+      "dry",
+      "humid",
+      "sheltered_outdoor",
+      "uncovered_outdoor",
+      "poolside",
+      "buried",
+      "roof_mounted"
+    ],
+    "physical_type": [
+      "freestanding",
+      "wall_mounted",
+      "ceiling_mounted",
+      "surface_mounted",
+      "structure_attached",
+      "terrain_integrated",
+      "utility_connected"
+    ],
+    "quantity_policy": "Same archetype can appear many times; colors, width options, inventory SKU are not separate models."
+  },
+  "clusters": [
+    {
+      "cluster": "seating",
+      "primary_category": "seating",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "fixed_parts",
+        "repeat_modules",
+        "stretch_zone",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "required_material_families": [
+        "fabric",
+        "wood",
+        "metal",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "seat_height_cm",
+        "seat_depth_cm",
+        "front_clearance_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "sofa",
+          "forms": [
+            "two_seat",
+            "three_seat",
+            "L_corner",
+            "sleeper",
+            "modular",
+            "curved"
+          ]
+        },
+        {
+          "id": "armchair",
+          "forms": [
+            "lounge",
+            "wood_frame",
+            "recliner",
+            "swivel"
+          ]
+        },
+        {
+          "id": "chair",
+          "forms": [
+            "dining_wood",
+            "upholstered",
+            "folding",
+            "rocking"
+          ]
+        },
+        {
+          "id": "banquette",
+          "forms": [
+            "straight",
+            "L_corner"
+          ]
+        },
+        {
+          "id": "stool",
+          "forms": [
+            "backless",
+            "bar",
+            "counter",
+            "saddle"
+          ]
+        },
+        {
+          "id": "ottoman",
+          "forms": [
+            "round",
+            "square",
+            "storage"
+          ]
+        },
+        {
+          "id": "bench",
+          "forms": [
+            "entry",
+            "dining",
+            "outdoor",
+            "storage"
+          ]
+        },
+        {
+          "id": "chaise_longue",
+          "forms": [
+            "single",
+            "daybed",
+            "curved"
+          ]
+        },
+        {
+          "id": "floor_chair",
+          "forms": [
+            "foldable",
+            "meditation"
+          ]
+        },
+        {
+          "id": "beanbag",
+          "forms": [
+            "round",
+            "pear"
+          ]
+        },
+        {
+          "id": "hammock_chair",
+          "forms": [
+            "suspended",
+            "stand"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "dining_tables",
+      "primary_category": "dining_tables",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure",
+        "articulate"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "top_width_cm",
+        "top_depth_cm",
+        "table_height_cm",
+        "seating_capacity",
+        "chair_pullback_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "table",
+          "forms": [
+            "rect",
+            "round",
+            "drop_leaf",
+            "extendable",
+            "oval",
+            "square"
+          ]
+        },
+        {
+          "id": "bar_table",
+          "forms": [
+            "rect",
+            "round",
+            "pedestal"
+          ]
+        },
+        {
+          "id": "counter_table",
+          "forms": [
+            "straight",
+            "island",
+            "end_attached"
+          ]
+        },
+        {
+          "id": "picnic_table",
+          "forms": [
+            "integrated_bench",
+            "folding"
+          ]
+        },
+        {
+          "id": "breakfast_nook",
+          "forms": [
+            "fixed",
+            "folding"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "occasional_tables",
+      "primary_category": "occasional_tables",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "top_width_cm",
+        "top_depth_cm",
+        "top_height_cm",
+        "reach_clearance_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "coffee_table",
+          "forms": [
+            "rect",
+            "round",
+            "nesting",
+            "lift_top",
+            "organic"
+          ]
+        },
+        {
+          "id": "side_table",
+          "forms": [
+            "round_pedestal",
+            "c_shape",
+            "rect",
+            "nesting"
+          ]
+        },
+        {
+          "id": "console_table",
+          "forms": [
+            "narrow",
+            "drawer",
+            "shelf"
+          ]
+        },
+        {
+          "id": "plant_table",
+          "forms": [
+            "round",
+            "tiered"
+          ]
+        },
+        {
+          "id": "tray_table",
+          "forms": [
+            "folding",
+            "removable_tray"
+          ]
+        },
+        {
+          "id": "bedside_table",
+          "forms": [
+            "open",
+            "drawer"
+          ]
+        },
+        {
+          "id": "serving_cart",
+          "forms": [
+            "two_tier",
+            "wheeled"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "workstations",
+      "primary_category": "workstations",
+      "environment_profiles": [
+        "indoor",
+        "garage"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "reposition_supports",
+        "discrete_structure",
+        "articulate"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "required_parameter_semantics": [
+        "worktop_width_cm",
+        "worktop_depth_cm",
+        "work_height_cm",
+        "legroom_cm",
+        "cable_route_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "desk",
+          "forms": [
+            "simple",
+            "with_drawers",
+            "L_corner",
+            "sit_stand"
+          ]
+        },
+        {
+          "id": "drawing_table",
+          "forms": [
+            "tilting",
+            "fixed"
+          ]
+        },
+        {
+          "id": "computer_station",
+          "forms": [
+            "dual_monitor",
+            "cabinet"
+          ]
+        },
+        {
+          "id": "office_chair",
+          "forms": [
+            "ergonomic",
+            "task",
+            "executive"
+          ]
+        },
+        {
+          "id": "desk_hutch",
+          "forms": [
+            "shelf",
+            "wall"
+          ]
+        },
+        {
+          "id": "keyboard_tray",
+          "forms": [
+            "sliding",
+            "foldaway"
+          ]
+        },
+        {
+          "id": "workbench_desk",
+          "forms": [
+            "portable",
+            "fixed"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "storage",
+      "primary_category": "storage",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garage",
+        "garden"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "repeat_modules",
+        "reposition_supports",
+        "articulate",
+        "discrete_structure"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "glass",
+        "plastic",
+        "fabric"
+      ],
+      "required_parameter_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "opening_envelope_cm",
+        "shelf_spacing_cm",
+        "load_kg"
+      ],
+      "candidate_families": [
+        {
+          "id": "cabinet",
+          "forms": [
+            "nightstand",
+            "sideboard",
+            "tv_console",
+            "display",
+            "filing"
+          ]
+        },
+        {
+          "id": "wardrobe",
+          "forms": [
+            "sliding",
+            "two_door",
+            "corner",
+            "open",
+            "walk_in"
+          ]
+        },
+        {
+          "id": "shelf",
+          "forms": [
+            "bookcase",
+            "wall_shelf",
+            "modular",
+            "ladder"
+          ]
+        },
+        {
+          "id": "chest_of_drawers",
+          "forms": [
+            "tall",
+            "wide",
+            "underbed"
+          ]
+        },
+        {
+          "id": "shoe_cabinet",
+          "forms": [
+            "tilt",
+            "outward",
+            "bench"
+          ]
+        },
+        {
+          "id": "coat_rack",
+          "forms": [
+            "floor",
+            "wall_hooks",
+            "rail"
+          ]
+        },
+        {
+          "id": "closet_system",
+          "forms": [
+            "rail_shelf",
+            "walk_in",
+            "modular"
+          ]
+        },
+        {
+          "id": "storage_cube",
+          "forms": [
+            "single",
+            "grid",
+            "stacked"
+          ]
+        },
+        {
+          "id": "storage_bench",
+          "forms": [
+            "entry",
+            "outdoor"
+          ]
+        },
+        {
+          "id": "storage_basket",
+          "forms": [
+            "round",
+            "rect",
+            "stackable"
+          ]
+        },
+        {
+          "id": "utility_cart",
+          "forms": [
+            "wheeled",
+            "three_tier"
+          ]
+        },
+        {
+          "id": "media_console",
+          "forms": [
+            "low",
+            "wall_unit"
+          ]
+        },
+        {
+          "id": "locker",
+          "forms": [
+            "single",
+            "multi"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "sleeping",
+      "primary_category": "sleeping",
+      "environment_profiles": [
+        "indoor"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "fabric",
+        "foam"
+      ],
+      "required_parameter_semantics": [
+        "sleep_width_cm",
+        "sleep_length_cm",
+        "frame_width_cm",
+        "frame_height_cm",
+        "side_clearance_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "bed",
+          "forms": [
+            "platform",
+            "slatted_wood",
+            "upholstered",
+            "storage",
+            "canopy",
+            "loft",
+            "bunk"
+          ]
+        },
+        {
+          "id": "sofa_bed",
+          "forms": [
+            "pullout",
+            "futon",
+            "clickclack"
+          ]
+        },
+        {
+          "id": "daybed",
+          "forms": [
+            "single",
+            "trundle",
+            "upholstered"
+          ]
+        },
+        {
+          "id": "crib",
+          "forms": [
+            "slatted",
+            "convertible",
+            "travel"
+          ]
+        },
+        {
+          "id": "cot",
+          "forms": [
+            "folding",
+            "camp"
+          ]
+        },
+        {
+          "id": "headboard",
+          "forms": [
+            "panel",
+            "tufted",
+            "slatted",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "mattress",
+          "forms": [
+            "single",
+            "double",
+            "foam",
+            "spring"
+          ]
+        },
+        {
+          "id": "bed_base",
+          "forms": [
+            "slatted",
+            "boxspring",
+            "adjustable"
+          ]
+        },
+        {
+          "id": "bed_rail",
+          "forms": [
+            "safety",
+            "decorative"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "lighting",
+      "primary_category": "lighting",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "reposition_supports",
+        "articulate",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "required_material_families": [
+        "metal",
+        "glass",
+        "ceramic",
+        "fabric",
+        "plastic",
+        "emissive"
+      ],
+      "required_parameter_semantics": [
+        "light_position_cm",
+        "light_spread_deg",
+        "kelvin",
+        "power_w",
+        "mounting_height_cm",
+        "clearance_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "lamp",
+          "forms": [
+            "floor_arc",
+            "floor_tripod",
+            "pendant_dome",
+            "pendant_globe",
+            "table_ceramic",
+            "wall_sconce",
+            "desk",
+            "ceiling_track"
+          ]
+        },
+        {
+          "id": "string_lights",
+          "forms": [
+            "wall_drape",
+            "festoon",
+            "curtain",
+            "net"
+          ]
+        },
+        {
+          "id": "candle",
+          "forms": [
+            "pillar",
+            "taper",
+            "tealight"
+          ]
+        },
+        {
+          "id": "ceiling_spot",
+          "forms": [
+            "single",
+            "track",
+            "downlight"
+          ]
+        },
+        {
+          "id": "strip_light",
+          "forms": [
+            "linear",
+            "cove",
+            "under_cabinet"
+          ]
+        },
+        {
+          "id": "wall_washer",
+          "forms": [
+            "linear",
+            "spot"
+          ]
+        },
+        {
+          "id": "garden_bollard",
+          "forms": [
+            "short",
+            "tall"
+          ]
+        },
+        {
+          "id": "step_light",
+          "forms": [
+            "recessed",
+            "surface"
+          ]
+        },
+        {
+          "id": "pool_light",
+          "forms": [
+            "submersible",
+            "recessed"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "soft_furnishings",
+      "primary_category": "soft_furnishings",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "rebuild_surface",
+        "stretch_zone",
+        "repeat_modules"
+      ],
+      "required_material_families": [
+        "fabric",
+        "plastic",
+        "paper",
+        "metal"
+      ],
+      "required_parameter_semantics": [
+        "width_cm",
+        "length_cm",
+        "thickness_cm",
+        "drop_cm",
+        "pattern_pitch_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "curtain",
+          "forms": [
+            "straight",
+            "pleated",
+            "tab_top",
+            "eyelet",
+            "sheer"
+          ]
+        },
+        {
+          "id": "cushion",
+          "forms": [
+            "square",
+            "round",
+            "lumbar",
+            "bolster"
+          ]
+        },
+        {
+          "id": "rug",
+          "forms": [
+            "rect",
+            "round",
+            "runner",
+            "irregular"
+          ]
+        },
+        {
+          "id": "throw",
+          "forms": [
+            "draped",
+            "folded",
+            "knitted"
+          ]
+        },
+        {
+          "id": "tablecloth",
+          "forms": [
+            "runner",
+            "fitted_drop",
+            "rect",
+            "round"
+          ]
+        },
+        {
+          "id": "blind",
+          "forms": [
+            "roller",
+            "venetian",
+            "roman",
+            "vertical"
+          ]
+        },
+        {
+          "id": "floor_mat",
+          "forms": [
+            "door",
+            "bath",
+            "kitchen",
+            "anti_fatigue"
+          ]
+        },
+        {
+          "id": "upholstery_cover",
+          "forms": [
+            "sofa",
+            "armchair",
+            "seat"
+          ]
+        },
+        {
+          "id": "bed_linen",
+          "forms": [
+            "duvet_cover",
+            "fitted_sheet",
+            "pillowcase"
+          ]
+        },
+        {
+          "id": "outdoor_cushion",
+          "forms": [
+            "chair",
+            "bench",
+            "sunbed"
+          ]
+        },
+        {
+          "id": "canopy_fabric",
+          "forms": [
+            "shade_sail",
+            "tensioned"
+          ]
+        },
+        {
+          "id": "screen_fabric",
+          "forms": [
+            "roller",
+            "zip_track"
+          ]
+        },
+        {
+          "id": "mosquito_net",
+          "forms": [
+            "bed",
+            "door",
+            "window"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "tabletop",
+      "primary_category": "tabletop",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "rigid_uniform",
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "required_material_families": [
+        "ceramic",
+        "glass",
+        "metal",
+        "wood",
+        "plastic",
+        "fabric",
+        "paper"
+      ],
+      "required_parameter_semantics": [
+        "diameter_cm",
+        "height_cm",
+        "capacity_ml",
+        "stack_height_cm",
+        "surface_clearance_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "tableware",
+          "forms": [
+            "place_setting",
+            "glass",
+            "teapot_set",
+            "plate",
+            "bowl",
+            "cup",
+            "mug"
+          ]
+        },
+        {
+          "id": "tray",
+          "forms": [
+            "rect",
+            "round",
+            "handled"
+          ]
+        },
+        {
+          "id": "cutlery_set",
+          "forms": [
+            "fork_knife_spoon",
+            "serving"
+          ]
+        },
+        {
+          "id": "vase_table",
+          "forms": [
+            "small",
+            "centerpiece"
+          ]
+        },
+        {
+          "id": "coaster",
+          "forms": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "id": "placemat",
+          "forms": [
+            "rect",
+            "round"
+          ]
+        },
+        {
+          "id": "carafe",
+          "forms": [
+            "glass",
+            "ceramic"
+          ]
+        },
+        {
+          "id": "water_jug",
+          "forms": [
+            "glass",
+            "plastic"
+          ]
+        },
+        {
+          "id": "fruit_bowl",
+          "forms": [
+            "round",
+            "pedestal"
+          ]
+        },
+        {
+          "id": "napkin_holder",
+          "forms": [
+            "stand",
+            "box"
+          ]
+        },
+        {
+          "id": "serving_board",
+          "forms": [
+            "wood",
+            "stone"
+          ]
+        },
+        {
+          "id": "teapot",
+          "forms": [
+            "ceramic",
+            "glass"
+          ]
+        },
+        {
+          "id": "coffee_press",
+          "forms": [
+            "french_press",
+            "filter_drip"
+          ]
+        },
+        {
+          "id": "pan_set",
+          "forms": [
+            "saucepan",
+            "skillet"
+          ]
+        },
+        {
+          "id": "knife_block",
+          "forms": [
+            "wood",
+            "magnetic"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "mirrors_art",
+      "primary_category": "mirrors_art",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "rigid_uniform",
+        "reposition_supports"
+      ],
+      "required_material_families": [
+        "glass",
+        "mirror",
+        "wood",
+        "metal",
+        "paper",
+        "fabric"
+      ],
+      "required_parameter_semantics": [
+        "width_cm",
+        "height_cm",
+        "frame_width_cm",
+        "mount_height_cm",
+        "wall_projection_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "mirror",
+          "forms": [
+            "floor_standing",
+            "round_wall",
+            "arched",
+            "rect"
+          ]
+        },
+        {
+          "id": "picture_frame",
+          "forms": [
+            "rect",
+            "round",
+            "multi"
+          ]
+        },
+        {
+          "id": "canvas_art",
+          "forms": [
+            "rect",
+            "panoramic"
+          ]
+        },
+        {
+          "id": "wall_clock",
+          "forms": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "id": "wall_sculpture",
+          "forms": [
+            "metal",
+            "wood"
+          ]
+        },
+        {
+          "id": "pinboard",
+          "forms": [
+            "cork",
+            "fabric"
+          ]
+        },
+        {
+          "id": "whiteboard",
+          "forms": [
+            "wall",
+            "rolling"
+          ]
+        },
+        {
+          "id": "wall_tapestry",
+          "forms": [
+            "woven",
+            "macrame"
+          ]
+        },
+        {
+          "id": "decorative_screen",
+          "forms": [
+            "folding",
+            "slatted"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "plants_floral",
+      "primary_category": "plants_floral",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "rigid_uniform",
+        "repeat_modules",
+        "rebuild_surface",
+        "discrete_structure"
+      ],
+      "required_material_families": [
+        "foliage",
+        "ceramic",
+        "glass",
+        "wood",
+        "stone",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "pot_diameter_cm",
+        "canopy_width_cm",
+        "height_cm",
+        "plant_density",
+        "watering_need",
+        "root_space"
+      ],
+      "candidate_families": [
+        {
+          "id": "plant",
+          "forms": [
+            "floor_pot",
+            "hanging",
+            "tabletop",
+            "tall_tree"
+          ]
+        },
+        {
+          "id": "flowers",
+          "forms": [
+            "bouquet_in_vase",
+            "cut_bundle"
+          ]
+        },
+        {
+          "id": "vase",
+          "forms": [
+            "bottle",
+            "bud",
+            "cylinder"
+          ]
+        },
+        {
+          "id": "plant_pot",
+          "forms": [
+            "round",
+            "square",
+            "self_watering"
+          ]
+        },
+        {
+          "id": "planter",
+          "forms": [
+            "long_box",
+            "raised_bed",
+            "tiered"
+          ]
+        },
+        {
+          "id": "plant_stand",
+          "forms": [
+            "single",
+            "tiered",
+            "rolling"
+          ]
+        },
+        {
+          "id": "terrarium",
+          "forms": [
+            "glass_dome",
+            "glass_box"
+          ]
+        },
+        {
+          "id": "vertical_garden",
+          "forms": [
+            "living_wall",
+            "module"
+          ]
+        },
+        {
+          "id": "seedling_tray",
+          "forms": [
+            "cell_grid",
+            "mini_greenhouse"
+          ]
+        },
+        {
+          "id": "trellis",
+          "forms": [
+            "fan",
+            "lattice",
+            "arch"
+          ]
+        },
+        {
+          "id": "hanging_basket",
+          "forms": [
+            "round",
+            "rect"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "accessories",
+      "primary_category": "accessories",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "paper",
+        "fabric",
+        "ceramic"
+      ],
+      "required_parameter_semantics": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "quantity",
+        "host_surface_id"
+      ],
+      "candidate_families": [
+        {
+          "id": "books",
+          "forms": [
+            "row",
+            "stack",
+            "open"
+          ]
+        },
+        {
+          "id": "figurine",
+          "forms": [
+            "small",
+            "large"
+          ]
+        },
+        {
+          "id": "decorative_bowl",
+          "forms": [
+            "shallow",
+            "deep"
+          ]
+        },
+        {
+          "id": "sculpture",
+          "forms": [
+            "abstract",
+            "figurative"
+          ]
+        },
+        {
+          "id": "bookend",
+          "forms": [
+            "single",
+            "pair"
+          ]
+        },
+        {
+          "id": "decorative_box",
+          "forms": [
+            "round",
+            "rect"
+          ]
+        },
+        {
+          "id": "clock",
+          "forms": [
+            "mantel",
+            "desk"
+          ]
+        },
+        {
+          "id": "umbrella_stand",
+          "forms": [
+            "round",
+            "rect"
+          ]
+        },
+        {
+          "id": "key_holder",
+          "forms": [
+            "wall",
+            "tabletop"
+          ]
+        },
+        {
+          "id": "coat_hook",
+          "forms": [
+            "single",
+            "rail"
+          ]
+        },
+        {
+          "id": "magazine_rack",
+          "forms": [
+            "floor",
+            "wall"
+          ]
+        },
+        {
+          "id": "storage_organizer",
+          "forms": [
+            "compartments",
+            "stackable"
+          ]
+        },
+        {
+          "id": "incense_holder",
+          "forms": [
+            "ceramic",
+            "metal"
+          ]
+        },
+        {
+          "id": "diffuser",
+          "forms": [
+            "reed",
+            "electric"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "celebrations",
+      "primary_category": "celebrations",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "rigid_uniform",
+        "repeat_modules",
+        "discrete_structure",
+        "rebuild_surface"
+      ],
+      "required_material_families": [
+        "paper",
+        "fabric",
+        "plastic",
+        "metal",
+        "wax",
+        "emissive"
+      ],
+      "required_parameter_semantics": [
+        "occupied_width_cm",
+        "height_cm",
+        "quantity",
+        "anchor_position_cm",
+        "pattern_scale_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "balloon",
+          "forms": [
+            "single",
+            "cluster",
+            "arch"
+          ]
+        },
+        {
+          "id": "banner",
+          "forms": [
+            "bunting",
+            "flag",
+            "string"
+          ]
+        },
+        {
+          "id": "gift_box",
+          "forms": [
+            "cube",
+            "flat",
+            "cylinder"
+          ]
+        },
+        {
+          "id": "cake",
+          "forms": [
+            "round_single",
+            "round_tiered"
+          ]
+        },
+        {
+          "id": "wreath",
+          "forms": [
+            "round",
+            "oval"
+          ]
+        },
+        {
+          "id": "garland",
+          "forms": [
+            "foliage",
+            "lighted",
+            "streamer"
+          ]
+        },
+        {
+          "id": "holiday_tree",
+          "forms": [
+            "tabletop",
+            "floor"
+          ]
+        },
+        {
+          "id": "lantern",
+          "forms": [
+            "paper",
+            "metal",
+            "solar"
+          ]
+        },
+        {
+          "id": "table_centerpiece",
+          "forms": [
+            "floral",
+            "candle"
+          ]
+        },
+        {
+          "id": "ornament",
+          "forms": [
+            "bauble",
+            "star"
+          ]
+        },
+        {
+          "id": "party_backdrop",
+          "forms": [
+            "fabric",
+            "balloon_grid"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "architectural_shell",
+      "primary_category": "architectural_shell",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden",
+        "garage"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "repeat_modules",
+        "discrete_structure",
+        "articulate",
+        "cutout_boolean",
+        "spline_extrusion",
+        "surface_tiling"
+      ],
+      "required_material_families": [
+        "wood",
+        "stone",
+        "metal",
+        "glass",
+        "paint"
+      ],
+      "required_parameter_semantics": [
+        "wall_length_cm",
+        "thickness_cm",
+        "height_cm",
+        "host_wall_id",
+        "opening_width_cm",
+        "opening_height_cm",
+        "load_context"
+      ],
+      "candidate_families": [
+        {
+          "id": "wall_segment",
+          "forms": [
+            "straight",
+            "curved",
+            "partition"
+          ]
+        },
+        {
+          "id": "door",
+          "forms": [
+            "swing",
+            "sliding",
+            "pocket",
+            "folding",
+            "flush"
+          ]
+        },
+        {
+          "id": "window",
+          "forms": [
+            "casement",
+            "awning",
+            "fixed",
+            "bay",
+            "sliding"
+          ]
+        },
+        {
+          "id": "glass_partition",
+          "forms": [
+            "fixed",
+            "sliding"
+          ]
+        },
+        {
+          "id": "ceiling_panel",
+          "forms": [
+            "flat",
+            "acoustic",
+            "coffered"
+          ]
+        },
+        {
+          "id": "floor_finish",
+          "forms": [
+            "plank",
+            "tile",
+            "carpet"
+          ]
+        },
+        {
+          "id": "wall_panel",
+          "forms": [
+            "slat",
+            "wainscot",
+            "acoustic"
+          ]
+        },
+        {
+          "id": "skirting",
+          "forms": [
+            "straight",
+            "corner"
+          ]
+        },
+        {
+          "id": "column",
+          "forms": [
+            "round",
+            "rect"
+          ]
+        },
+        {
+          "id": "beam",
+          "forms": [
+            "exposed",
+            "boxed"
+          ]
+        },
+        {
+          "id": "staircase",
+          "forms": [
+            "straight",
+            "L_turn",
+            "U_turn",
+            "spiral"
+          ]
+        },
+        {
+          "id": "stair_rail",
+          "forms": [
+            "glass",
+            "metal",
+            "wood"
+          ]
+        },
+        {
+          "id": "threshold",
+          "forms": [
+            "flush",
+            "raised"
+          ]
+        },
+        {
+          "id": "ramp",
+          "forms": [
+            "straight",
+            "turn"
+          ]
+        },
+        {
+          "id": "loft_hatch",
+          "forms": [
+            "hinged",
+            "sliding"
+          ]
+        },
+        {
+          "id": "roof_skylight",
+          "forms": [
+            "fixed",
+            "venting"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "kitchen_systems",
+      "primary_category": "kitchen_systems",
+      "environment_profiles": [
+        "indoor",
+        "outdoor"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate",
+        "discrete_structure",
+        "cutout_boolean"
+      ],
+      "required_material_families": [
+        "wood",
+        "stone",
+        "metal",
+        "glass",
+        "paint"
+      ],
+      "required_parameter_semantics": [
+        "module_width_cm",
+        "module_depth_cm",
+        "counter_height_cm",
+        "appliance_cutout_cm",
+        "door_swing_cm",
+        "plumbing_offset_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "kitchen_base",
+          "forms": [
+            "drawer",
+            "door",
+            "corner",
+            "oven_housing"
+          ]
+        },
+        {
+          "id": "kitchen_wall",
+          "forms": [
+            "single_door",
+            "double_door",
+            "open_shelf"
+          ]
+        },
+        {
+          "id": "kitchen_tall",
+          "forms": [
+            "pantry",
+            "appliance"
+          ]
+        },
+        {
+          "id": "countertop",
+          "forms": [
+            "straight",
+            "L_corner",
+            "U_shape",
+            "island"
+          ]
+        },
+        {
+          "id": "backsplash",
+          "forms": [
+            "tile",
+            "slab",
+            "glass"
+          ]
+        },
+        {
+          "id": "kitchen_island",
+          "forms": [
+            "storage",
+            "sink",
+            "cooktop"
+          ]
+        },
+        {
+          "id": "kitchen_sink",
+          "forms": [
+            "single_bowl",
+            "double_bowl",
+            "undermount"
+          ]
+        },
+        {
+          "id": "kitchen_faucet",
+          "forms": [
+            "single_lever",
+            "pullout"
+          ]
+        },
+        {
+          "id": "cabinet_front",
+          "forms": [
+            "flat",
+            "shaker",
+            "reeded"
+          ]
+        },
+        {
+          "id": "pantry_pullout",
+          "forms": [
+            "tall",
+            "narrow"
+          ]
+        },
+        {
+          "id": "dish_rack",
+          "forms": [
+            "countertop",
+            "wall"
+          ]
+        },
+        {
+          "id": "range_hood",
+          "forms": [
+            "wall",
+            "island",
+            "integrated"
+          ]
+        },
+        {
+          "id": "breakfast_bar",
+          "forms": [
+            "peninsula",
+            "island"
+          ]
+        },
+        {
+          "id": "food_prep_station",
+          "forms": [
+            "butcher_block",
+            "steel"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "bath_plumbing",
+      "primary_category": "bath_plumbing",
+      "environment_profiles": [
+        "indoor",
+        "spa"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "articulate",
+        "stretch_zone",
+        "cutout_boolean"
+      ],
+      "required_material_families": [
+        "ceramic",
+        "glass",
+        "metal",
+        "stone",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "fixture_width_cm",
+        "fixture_depth_cm",
+        "mount_height_cm",
+        "water_connector_cm",
+        "drain_position_cm",
+        "approach_clearance_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "toilet",
+          "forms": [
+            "floor_compact",
+            "wall_hung",
+            "smart"
+          ]
+        },
+        {
+          "id": "bidet",
+          "forms": [
+            "standalone",
+            "integrated"
+          ]
+        },
+        {
+          "id": "washbasin",
+          "forms": [
+            "wall_hung",
+            "pedestal",
+            "vessel",
+            "undermount"
+          ]
+        },
+        {
+          "id": "vanity",
+          "forms": [
+            "single",
+            "double",
+            "floating"
+          ]
+        },
+        {
+          "id": "shower",
+          "forms": [
+            "walk_in",
+            "enclosed",
+            "tub_combo"
+          ]
+        },
+        {
+          "id": "shower_screen",
+          "forms": [
+            "fixed",
+            "sliding",
+            "hinged"
+          ]
+        },
+        {
+          "id": "bathtub",
+          "forms": [
+            "freestanding",
+            "built_in",
+            "corner"
+          ]
+        },
+        {
+          "id": "shower_head",
+          "forms": [
+            "rain",
+            "handheld",
+            "wall"
+          ]
+        },
+        {
+          "id": "tap",
+          "forms": [
+            "single_lever",
+            "two_handle",
+            "thermostatic"
+          ]
+        },
+        {
+          "id": "towel_rail",
+          "forms": [
+            "bar",
+            "heated",
+            "ladder"
+          ]
+        },
+        {
+          "id": "soap_holder",
+          "forms": [
+            "wall",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "toilet_paper_holder",
+          "forms": [
+            "wall",
+            "stand"
+          ]
+        },
+        {
+          "id": "medicine_cabinet",
+          "forms": [
+            "mirror",
+            "plain"
+          ]
+        },
+        {
+          "id": "mirror_cabinet",
+          "forms": [
+            "single",
+            "double"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "laundry_utility",
+      "primary_category": "laundry_utility",
+      "environment_profiles": [
+        "indoor",
+        "garage",
+        "terrace"
+      ],
+      "required_operations": [
+        "repeat_modules",
+        "stretch_zone",
+        "discrete_structure",
+        "articulate"
+      ],
+      "required_material_families": [
+        "metal",
+        "plastic",
+        "wood",
+        "fabric"
+      ],
+      "required_parameter_semantics": [
+        "bay_width_cm",
+        "service_gap_cm",
+        "access_clearance_cm",
+        "utility_height_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "laundry_cabinet",
+          "forms": [
+            "tall",
+            "base"
+          ]
+        },
+        {
+          "id": "washing_utility_sink",
+          "forms": [
+            "floor",
+            "wall"
+          ]
+        },
+        {
+          "id": "drying_rack",
+          "forms": [
+            "folding",
+            "ceiling",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "ironing_board",
+          "forms": [
+            "foldable",
+            "pullout"
+          ]
+        },
+        {
+          "id": "laundry_basket",
+          "forms": [
+            "round",
+            "rect",
+            "rolling"
+          ]
+        },
+        {
+          "id": "cleaning_closet",
+          "forms": [
+            "broom",
+            "utility"
+          ]
+        },
+        {
+          "id": "utility_shelf",
+          "forms": [
+            "heavy_duty",
+            "modular"
+          ]
+        },
+        {
+          "id": "recycling_station",
+          "forms": [
+            "dual_bin",
+            "triple_bin"
+          ]
+        },
+        {
+          "id": "trash_bin",
+          "forms": [
+            "pedal",
+            "sliding"
+          ]
+        },
+        {
+          "id": "folding_station",
+          "forms": [
+            "counter",
+            "drop_leaf"
+          ]
+        },
+        {
+          "id": "detergent_shelf",
+          "forms": [
+            "wall",
+            "under_sink"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "appliances",
+      "primary_category": "appliances",
+      "environment_profiles": [
+        "indoor",
+        "outdoor",
+        "garage"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "articulate"
+      ],
+      "required_material_families": [
+        "metal",
+        "plastic",
+        "glass",
+        "ceramic"
+      ],
+      "required_parameter_semantics": [
+        "external_bbox_cm",
+        "door_swing_cm",
+        "vent_gap_cm",
+        "power_position_cm",
+        "service_gap_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "refrigerator",
+          "forms": [
+            "freestanding",
+            "built_in",
+            "french_door"
+          ]
+        },
+        {
+          "id": "freezer",
+          "forms": [
+            "upright",
+            "chest"
+          ]
+        },
+        {
+          "id": "oven",
+          "forms": [
+            "built_in",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "microwave",
+          "forms": [
+            "counter",
+            "built_in"
+          ]
+        },
+        {
+          "id": "cooktop",
+          "forms": [
+            "induction",
+            "gas",
+            "electric"
+          ]
+        },
+        {
+          "id": "dishwasher",
+          "forms": [
+            "integrated",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "washing_machine",
+          "forms": [
+            "front_load",
+            "top_load"
+          ]
+        },
+        {
+          "id": "dryer",
+          "forms": [
+            "front_load",
+            "heat_pump"
+          ]
+        },
+        {
+          "id": "coffee_machine",
+          "forms": [
+            "espresso",
+            "drip",
+            "integrated"
+          ]
+        },
+        {
+          "id": "kettle",
+          "forms": [
+            "electric",
+            "stovetop"
+          ]
+        },
+        {
+          "id": "toaster",
+          "forms": [
+            "two_slot",
+            "four_slot"
+          ]
+        },
+        {
+          "id": "air_fryer",
+          "forms": [
+            "basket",
+            "oven_style"
+          ]
+        },
+        {
+          "id": "vacuum",
+          "forms": [
+            "stick",
+            "robot",
+            "cylinder"
+          ]
+        },
+        {
+          "id": "air_purifier",
+          "forms": [
+            "tower",
+            "box"
+          ]
+        },
+        {
+          "id": "fan",
+          "forms": [
+            "tower",
+            "pedestal",
+            "ceiling"
+          ]
+        },
+        {
+          "id": "humidifier",
+          "forms": [
+            "ultrasonic",
+            "evaporative"
+          ]
+        },
+        {
+          "id": "dehumidifier",
+          "forms": [
+            "portable",
+            "ducted"
+          ]
+        },
+        {
+          "id": "water_dispenser",
+          "forms": [
+            "counter",
+            "floor"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "media_smart_home",
+      "primary_category": "media_smart_home",
+      "environment_profiles": [
+        "indoor",
+        "terrace"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "articulate",
+        "stretch_zone"
+      ],
+      "required_material_families": [
+        "metal",
+        "glass",
+        "plastic",
+        "fabric"
+      ],
+      "required_parameter_semantics": [
+        "screen_width_cm",
+        "mount_height_cm",
+        "view_distance_cm",
+        "cable_path_cm",
+        "speaker_angle_deg"
+      ],
+      "candidate_families": [
+        {
+          "id": "tv",
+          "forms": [
+            "wall_mount",
+            "stand",
+            "projector_screen"
+          ]
+        },
+        {
+          "id": "projector",
+          "forms": [
+            "ceiling",
+            "tabletop"
+          ]
+        },
+        {
+          "id": "projector_screen",
+          "forms": [
+            "fixed",
+            "motorized"
+          ]
+        },
+        {
+          "id": "home_speaker",
+          "forms": [
+            "bookshelf",
+            "floor",
+            "soundbar"
+          ]
+        },
+        {
+          "id": "subwoofer",
+          "forms": [
+            "cube",
+            "slim"
+          ]
+        },
+        {
+          "id": "router",
+          "forms": [
+            "tabletop",
+            "wall"
+          ]
+        },
+        {
+          "id": "camera_security",
+          "forms": [
+            "ceiling",
+            "wall"
+          ]
+        },
+        {
+          "id": "smart_hub",
+          "forms": [
+            "tabletop",
+            "wall"
+          ]
+        },
+        {
+          "id": "smart_switch",
+          "forms": [
+            "wall",
+            "flush"
+          ]
+        },
+        {
+          "id": "smart_thermostat",
+          "forms": [
+            "wall",
+            "stand"
+          ]
+        },
+        {
+          "id": "charging_station",
+          "forms": [
+            "desk",
+            "wall"
+          ]
+        },
+        {
+          "id": "network_rack",
+          "forms": [
+            "mini",
+            "tall"
+          ]
+        },
+        {
+          "id": "intercom",
+          "forms": [
+            "wall",
+            "doorbell"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "climate_air",
+      "primary_category": "climate_air",
+      "environment_profiles": [
+        "indoor",
+        "outdoor"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "reposition_supports",
+        "spline_extrusion"
+      ],
+      "required_material_families": [
+        "metal",
+        "plastic",
+        "paint"
+      ],
+      "required_parameter_semantics": [
+        "device_bbox_cm",
+        "airflow_vector",
+        "duct_diameter_cm",
+        "maintenance_access_cm",
+        "noise_clearance_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "radiator",
+          "forms": [
+            "panel",
+            "vertical",
+            "column"
+          ]
+        },
+        {
+          "id": "air_conditioner",
+          "forms": [
+            "split_wall",
+            "ceiling_cassette",
+            "portable"
+          ]
+        },
+        {
+          "id": "heat_pump",
+          "forms": [
+            "indoor",
+            "outdoor"
+          ]
+        },
+        {
+          "id": "vent_grille",
+          "forms": [
+            "linear",
+            "round"
+          ]
+        },
+        {
+          "id": "vent_register",
+          "forms": [
+            "floor",
+            "ceiling"
+          ]
+        },
+        {
+          "id": "duct",
+          "forms": [
+            "round",
+            "rect"
+          ]
+        },
+        {
+          "id": "ceiling_fan",
+          "forms": [
+            "three_blade",
+            "five_blade"
+          ]
+        },
+        {
+          "id": "fireplace",
+          "forms": [
+            "wood",
+            "gas",
+            "electric"
+          ]
+        },
+        {
+          "id": "wood_stove",
+          "forms": [
+            "freestanding",
+            "inset"
+          ]
+        },
+        {
+          "id": "chimney",
+          "forms": [
+            "flue",
+            "roof_cap"
+          ]
+        },
+        {
+          "id": "thermostat",
+          "forms": [
+            "wall",
+            "surface"
+          ]
+        },
+        {
+          "id": "underfloor_heating",
+          "forms": [
+            "manifold",
+            "heating_zone"
+          ]
+        },
+        {
+          "id": "air_exchanger",
+          "forms": [
+            "wall",
+            "ceiling"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "circulation_accessibility",
+      "primary_category": "circulation_accessibility",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "discrete_structure",
+        "spline_extrusion"
+      ],
+      "required_material_families": [
+        "wood",
+        "stone",
+        "metal",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "passage_clear_cm",
+        "turning_circle_cm",
+        "ramp_grade",
+        "step_rise_cm",
+        "rail_height_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "handrail",
+          "forms": [
+            "wall",
+            "stair",
+            "guard"
+          ]
+        },
+        {
+          "id": "grab_bar",
+          "forms": [
+            "straight",
+            "L_angle",
+            "folding"
+          ]
+        },
+        {
+          "id": "platform_lift",
+          "forms": [
+            "vertical",
+            "incline"
+          ]
+        },
+        {
+          "id": "stair_lift",
+          "forms": [
+            "rail_seat",
+            "platform"
+          ]
+        },
+        {
+          "id": "wheelchair_ramp",
+          "forms": [
+            "straight",
+            "landing"
+          ]
+        },
+        {
+          "id": "door_closer",
+          "forms": [
+            "hydraulic",
+            "concealed"
+          ]
+        },
+        {
+          "id": "door_automation",
+          "forms": [
+            "swing",
+            "sliding"
+          ]
+        },
+        {
+          "id": "threshold_transition",
+          "forms": [
+            "flush",
+            "ramped"
+          ]
+        },
+        {
+          "id": "accessibility_sign",
+          "forms": [
+            "wall",
+            "floor"
+          ]
+        },
+        {
+          "id": "wayfinding_marker",
+          "forms": [
+            "floor",
+            "wall"
+          ]
+        },
+        {
+          "id": "stair_nosing",
+          "forms": [
+            "straight",
+            "contrast"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "outdoor_garden",
+      "primary_category": "outdoor_garden",
+      "environment_profiles": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard"
+      ],
+      "required_operations": [
+        "repeat_modules",
+        "stretch_zone",
+        "rigid_uniform",
+        "discrete_structure"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "fabric",
+        "stone",
+        "plastic",
+        "foliage"
+      ],
+      "required_parameter_semantics": [
+        "ground_footprint_cm",
+        "weather_exposure",
+        "anchor_type",
+        "drainage_requirement"
+      ],
+      "candidate_families": [
+        {
+          "id": "garden_chair",
+          "forms": [
+            "folding",
+            "dining",
+            "lounge"
+          ]
+        },
+        {
+          "id": "garden_table",
+          "forms": [
+            "bistro",
+            "dining",
+            "picnic"
+          ]
+        },
+        {
+          "id": "garden_sofa",
+          "forms": [
+            "modular",
+            "straight",
+            "corner"
+          ]
+        },
+        {
+          "id": "sun_lounger",
+          "forms": [
+            "adjustable",
+            "flat"
+          ]
+        },
+        {
+          "id": "garden_bench",
+          "forms": [
+            "backrest",
+            "backless"
+          ]
+        },
+        {
+          "id": "outdoor_storage",
+          "forms": [
+            "box",
+            "cabinet",
+            "shed"
+          ]
+        },
+        {
+          "id": "garden_planter",
+          "forms": [
+            "rect",
+            "round",
+            "raised"
+          ]
+        },
+        {
+          "id": "garden_cart",
+          "forms": [
+            "wheelbarrow",
+            "utility"
+          ]
+        },
+        {
+          "id": "balcony_table",
+          "forms": [
+            "folding_rail",
+            "half_round"
+          ]
+        },
+        {
+          "id": "balcony_shelf",
+          "forms": [
+            "wall",
+            "free"
+          ]
+        },
+        {
+          "id": "outdoor_rug",
+          "forms": [
+            "rect",
+            "round"
+          ]
+        },
+        {
+          "id": "garden_fire_bowl",
+          "forms": [
+            "round",
+            "rect"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "children_pets",
+      "primary_category": "children_pets",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "repeat_modules"
+      ],
+      "required_material_families": [
+        "wood",
+        "fabric",
+        "plastic",
+        "metal",
+        "foam"
+      ],
+      "required_parameter_semantics": [
+        "reach_height_cm",
+        "load_kg",
+        "anti_tip",
+        "entrapment_gap_cm",
+        "age_band"
+      ],
+      "candidate_families": [
+        {
+          "id": "child_bed",
+          "forms": [
+            "toddler",
+            "low",
+            "bunk"
+          ]
+        },
+        {
+          "id": "highchair",
+          "forms": [
+            "baby",
+            "convertible"
+          ]
+        },
+        {
+          "id": "changing_table",
+          "forms": [
+            "dresser",
+            "foldaway"
+          ]
+        },
+        {
+          "id": "playpen",
+          "forms": [
+            "foldable",
+            "fixed"
+          ]
+        },
+        {
+          "id": "toy_storage",
+          "forms": [
+            "open_bin",
+            "modular"
+          ]
+        },
+        {
+          "id": "children_desk",
+          "forms": [
+            "adjustable",
+            "play"
+          ]
+        },
+        {
+          "id": "play_mat",
+          "forms": [
+            "foam_tile",
+            "roll"
+          ]
+        },
+        {
+          "id": "baby_gate",
+          "forms": [
+            "doorway",
+            "stair"
+          ]
+        },
+        {
+          "id": "pet_bed",
+          "forms": [
+            "round",
+            "rect",
+            "elevated"
+          ]
+        },
+        {
+          "id": "cat_tree",
+          "forms": [
+            "post",
+            "multi_level"
+          ]
+        },
+        {
+          "id": "pet_crate",
+          "forms": [
+            "wire",
+            "soft"
+          ]
+        },
+        {
+          "id": "pet_feeder",
+          "forms": [
+            "single",
+            "double",
+            "automatic"
+          ]
+        },
+        {
+          "id": "pet_litter_box",
+          "forms": [
+            "open",
+            "covered"
+          ]
+        },
+        {
+          "id": "pet_ramp",
+          "forms": [
+            "folding",
+            "fixed"
+          ]
+        },
+        {
+          "id": "pet_door",
+          "forms": [
+            "wall",
+            "door"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "safety_security",
+      "primary_category": "safety_security",
+      "environment_profiles": [
+        "indoor",
+        "balcony",
+        "terrace",
+        "garden",
+        "garage"
+      ],
+      "required_operations": [
+        "discrete_structure"
+      ],
+      "required_material_families": [
+        "plastic",
+        "metal",
+        "glass",
+        "emissive"
+      ],
+      "required_parameter_semantics": [
+        "mount_height_cm",
+        "coverage_radius_cm",
+        "power_supply",
+        "maintenance_access_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "smoke_detector",
+          "forms": [
+            "ceiling",
+            "battery"
+          ]
+        },
+        {
+          "id": "co_alarm",
+          "forms": [
+            "wall",
+            "ceiling"
+          ]
+        },
+        {
+          "id": "fire_extinguisher",
+          "forms": [
+            "portable",
+            "wall"
+          ]
+        },
+        {
+          "id": "fire_blanket",
+          "forms": [
+            "case",
+            "pouch"
+          ]
+        },
+        {
+          "id": "sprinkler_head",
+          "forms": [
+            "ceiling",
+            "recessed"
+          ]
+        },
+        {
+          "id": "first_aid_cabinet",
+          "forms": [
+            "wall",
+            "portable"
+          ]
+        },
+        {
+          "id": "emergency_light",
+          "forms": [
+            "wall",
+            "ceiling"
+          ]
+        },
+        {
+          "id": "security_sensor",
+          "forms": [
+            "door_window",
+            "motion"
+          ]
+        },
+        {
+          "id": "door_lock",
+          "forms": [
+            "mechanical",
+            "electronic"
+          ]
+        },
+        {
+          "id": "window_guard",
+          "forms": [
+            "fixed",
+            "removable"
+          ]
+        },
+        {
+          "id": "pool_cover",
+          "forms": [
+            "slatted",
+            "mesh"
+          ]
+        },
+        {
+          "id": "fence_gate_latch",
+          "forms": [
+            "manual",
+            "self_closing"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "entryway_systems",
+      "primary_category": "storage",
+      "environment_profiles": [
+        "indoor"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "fabric"
+      ],
+      "required_parameter_semantics": [
+        "width_cm",
+        "depth_cm",
+        "mounting_height_cm",
+        "door_swing_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "entryway_unit",
+          "forms": [
+            "bench_hooks",
+            "cabinet_mirror"
+          ]
+        },
+        {
+          "id": "umbrella_cabinet",
+          "forms": [
+            "slim",
+            "open"
+          ]
+        },
+        {
+          "id": "hallway_console",
+          "forms": [
+            "floating",
+            "slim"
+          ]
+        },
+        {
+          "id": "wall_key_panel",
+          "forms": [
+            "hooks",
+            "tray"
+          ]
+        },
+        {
+          "id": "mail_sorter",
+          "forms": [
+            "wall",
+            "tabletop"
+          ]
+        },
+        {
+          "id": "shoe_rack",
+          "forms": [
+            "slanted",
+            "shelf"
+          ]
+        },
+        {
+          "id": "boot_tray",
+          "forms": [
+            "rubber",
+            "metal"
+          ]
+        },
+        {
+          "id": "entry_mat_system",
+          "forms": [
+            "recessed",
+            "surface"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "home_fitness",
+      "primary_category": "workstations",
+      "environment_profiles": [
+        "indoor",
+        "garage",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "articulate",
+        "repeat_modules"
+      ],
+      "required_material_families": [
+        "metal",
+        "plastic",
+        "fabric",
+        "foam"
+      ],
+      "required_parameter_semantics": [
+        "working_area_cm",
+        "equipment_bbox_cm",
+        "motion_clearance_cm",
+        "ceiling_clearance_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "exercise_bike",
+          "forms": [
+            "upright",
+            "recumbent"
+          ]
+        },
+        {
+          "id": "rowing_machine",
+          "forms": [
+            "foldable",
+            "full_length"
+          ]
+        },
+        {
+          "id": "treadmill",
+          "forms": [
+            "folding",
+            "fixed"
+          ]
+        },
+        {
+          "id": "weight_rack",
+          "forms": [
+            "squat",
+            "storage"
+          ]
+        },
+        {
+          "id": "dumbbell_rack",
+          "forms": [
+            "vertical",
+            "horizontal"
+          ]
+        },
+        {
+          "id": "exercise_mat",
+          "forms": [
+            "yoga",
+            "fitness"
+          ]
+        },
+        {
+          "id": "fitness_bench",
+          "forms": [
+            "flat",
+            "adjustable"
+          ]
+        },
+        {
+          "id": "pullup_bar",
+          "forms": [
+            "doorway",
+            "wall"
+          ]
+        },
+        {
+          "id": "home_climbing_wall",
+          "forms": [
+            "panel",
+            "hold_grid"
+          ]
+        },
+        {
+          "id": "boxing_bag",
+          "forms": [
+            "hanging",
+            "stand"
+          ]
+        },
+        {
+          "id": "balance_ball",
+          "forms": [
+            "round",
+            "half"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "hobby_music",
+      "primary_category": "accessories",
+      "environment_profiles": [
+        "indoor",
+        "garage"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "articulate",
+        "stretch_zone"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "required_parameter_semantics": [
+        "instrument_bbox_cm",
+        "playing_clearance_cm",
+        "mount_type",
+        "acoustic_gap_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "piano",
+          "forms": [
+            "upright",
+            "grand",
+            "digital"
+          ]
+        },
+        {
+          "id": "keyboard_stand",
+          "forms": [
+            "X_frame",
+            "Z_frame"
+          ]
+        },
+        {
+          "id": "guitar_stand",
+          "forms": [
+            "single",
+            "wall"
+          ]
+        },
+        {
+          "id": "drum_kit",
+          "forms": [
+            "acoustic",
+            "electric"
+          ]
+        },
+        {
+          "id": "easel",
+          "forms": [
+            "studio",
+            "table"
+          ]
+        },
+        {
+          "id": "art_table",
+          "forms": [
+            "drafting",
+            "paint"
+          ]
+        },
+        {
+          "id": "sewing_machine",
+          "forms": [
+            "tabletop",
+            "integrated"
+          ]
+        },
+        {
+          "id": "sewing_cabinet",
+          "forms": [
+            "drop_leaf",
+            "storage"
+          ]
+        },
+        {
+          "id": "craft_cart",
+          "forms": [
+            "rolling",
+            "stacked"
+          ]
+        },
+        {
+          "id": "model_display",
+          "forms": [
+            "shelf",
+            "cabinet"
+          ]
+        },
+        {
+          "id": "gaming_chair",
+          "forms": [
+            "racing",
+            "office"
+          ]
+        },
+        {
+          "id": "board_game_table",
+          "forms": [
+            "rect",
+            "folding"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "garage_workshop",
+      "primary_category": "storage",
+      "environment_profiles": [
+        "garage",
+        "shed",
+        "garden"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "repeat_modules",
+        "articulate",
+        "discrete_structure"
+      ],
+      "required_material_families": [
+        "metal",
+        "wood",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "tool_load_kg",
+        "storage_clearance_cm",
+        "vehicle_clearance_cm",
+        "mount_height_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "workbench",
+          "forms": [
+            "wood",
+            "metal",
+            "folding"
+          ]
+        },
+        {
+          "id": "pegboard",
+          "forms": [
+            "wall",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "tool_chest",
+          "forms": [
+            "roller",
+            "stacked"
+          ]
+        },
+        {
+          "id": "garage_cabinet",
+          "forms": [
+            "tall",
+            "wall"
+          ]
+        },
+        {
+          "id": "bike_rack",
+          "forms": [
+            "floor",
+            "wall",
+            "ceiling"
+          ]
+        },
+        {
+          "id": "ski_storage",
+          "forms": [
+            "wall",
+            "rack"
+          ]
+        },
+        {
+          "id": "ladder_rack",
+          "forms": [
+            "wall",
+            "ceiling"
+          ]
+        },
+        {
+          "id": "parking_stop",
+          "forms": [
+            "rubber",
+            "concrete"
+          ]
+        },
+        {
+          "id": "tire_rack",
+          "forms": [
+            "four_wheel",
+            "stack"
+          ]
+        },
+        {
+          "id": "charging_wallbox",
+          "forms": [
+            "wall",
+            "pedestal"
+          ]
+        },
+        {
+          "id": "vehicle_shelter",
+          "forms": [
+            "carport",
+            "garage"
+          ]
+        },
+        {
+          "id": "storage_loft",
+          "forms": [
+            "ceiling",
+            "wall"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "cleaning_maintenance",
+      "primary_category": "laundry_utility",
+      "environment_profiles": [
+        "indoor",
+        "garage",
+        "shed",
+        "balcony",
+        "terrace"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "articulate",
+        "repeat_modules"
+      ],
+      "required_material_families": [
+        "plastic",
+        "metal",
+        "wood"
+      ],
+      "required_parameter_semantics": [
+        "tool_length_cm",
+        "storage_footprint_cm",
+        "maintenance_clearance_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "mop_holder",
+          "forms": [
+            "wall",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "bucket",
+          "forms": [
+            "round",
+            "rect"
+          ]
+        },
+        {
+          "id": "brush_storage",
+          "forms": [
+            "wall",
+            "cart"
+          ]
+        },
+        {
+          "id": "hose_reel",
+          "forms": [
+            "wall",
+            "wheeled"
+          ]
+        },
+        {
+          "id": "wet_vac",
+          "forms": [
+            "compact",
+            "shop"
+          ]
+        },
+        {
+          "id": "pressure_washer",
+          "forms": [
+            "portable",
+            "cart"
+          ]
+        },
+        {
+          "id": "air_compressor",
+          "forms": [
+            "small",
+            "trolley"
+          ]
+        },
+        {
+          "id": "watering_can",
+          "forms": [
+            "metal",
+            "plastic"
+          ]
+        },
+        {
+          "id": "waste_sorting_unit",
+          "forms": [
+            "under_sink",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "folding_ladder",
+          "forms": [
+            "two_step",
+            "multi"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "outdoor_shade",
+      "primary_category": "outdoor_garden",
+      "environment_profiles": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard"
+      ],
+      "required_operations": [
+        "fabric_tension",
+        "spline_extrusion",
+        "articulate",
+        "discrete_structure"
+      ],
+      "required_material_families": [
+        "fabric",
+        "metal",
+        "wood",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "span_cm",
+        "projection_cm",
+        "deploy_angle_deg",
+        "wind_load",
+        "anchor_strength"
+      ],
+      "candidate_families": [
+        {
+          "id": "parasol",
+          "forms": [
+            "center_pole",
+            "cantilever",
+            "half_round"
+          ]
+        },
+        {
+          "id": "shade_sail",
+          "forms": [
+            "triangular",
+            "rectangular",
+            "custom_polygon"
+          ]
+        },
+        {
+          "id": "retractable_awning",
+          "forms": [
+            "wall",
+            "cassette"
+          ]
+        },
+        {
+          "id": "pergola_roof",
+          "forms": [
+            "louvered",
+            "fabric",
+            "polycarbonate"
+          ]
+        },
+        {
+          "id": "gazebo_canopy",
+          "forms": [
+            "square",
+            "hex",
+            "round"
+          ]
+        },
+        {
+          "id": "vertical_outdoor_blind",
+          "forms": [
+            "roller",
+            "zip_screen"
+          ]
+        },
+        {
+          "id": "privacy_screen",
+          "forms": [
+            "folding",
+            "slatted",
+            "living"
+          ]
+        },
+        {
+          "id": "beach_umbrella",
+          "forms": [
+            "small",
+            "large"
+          ]
+        },
+        {
+          "id": "sunshade_frame",
+          "forms": [
+            "free_standing",
+            "wall"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "outdoor_structures",
+      "primary_category": "architectural_shell",
+      "environment_profiles": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard",
+        "roof_terrace"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "repeat_modules",
+        "spline_extrusion",
+        "cutout_boolean",
+        "surface_tiling"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "glass",
+        "stone",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "span_cm",
+        "height_cm",
+        "post_spacing_cm",
+        "footing_cm",
+        "snow_wind_load",
+        "anchor_type"
+      ],
+      "candidate_families": [
+        {
+          "id": "pergola",
+          "forms": [
+            "wood_post",
+            "metal_post",
+            "louvered"
+          ]
+        },
+        {
+          "id": "gazebo",
+          "forms": [
+            "open",
+            "screened"
+          ]
+        },
+        {
+          "id": "greenhouse",
+          "forms": [
+            "lean_to",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "garden_shed",
+          "forms": [
+            "panel",
+            "log"
+          ]
+        },
+        {
+          "id": "carport",
+          "forms": [
+            "single",
+            "double"
+          ]
+        },
+        {
+          "id": "fence",
+          "forms": [
+            "slat",
+            "picket",
+            "mesh",
+            "solid"
+          ]
+        },
+        {
+          "id": "gate",
+          "forms": [
+            "swing",
+            "sliding"
+          ]
+        },
+        {
+          "id": "deck_railing",
+          "forms": [
+            "glass",
+            "wood",
+            "metal"
+          ]
+        },
+        {
+          "id": "outdoor_stair",
+          "forms": [
+            "wood",
+            "concrete",
+            "metal"
+          ]
+        },
+        {
+          "id": "garden_arch",
+          "forms": [
+            "wood",
+            "metal"
+          ]
+        },
+        {
+          "id": "trellis_wall",
+          "forms": [
+            "lattice",
+            "wire"
+          ]
+        },
+        {
+          "id": "privacy_wall",
+          "forms": [
+            "screen",
+            "solid"
+          ]
+        },
+        {
+          "id": "retaining_wall",
+          "forms": [
+            "block",
+            "stone",
+            "timber"
+          ]
+        },
+        {
+          "id": "balcony_guardrail",
+          "forms": [
+            "glass",
+            "metal"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "outdoor_groundworks",
+      "primary_category": "outdoor_garden",
+      "environment_profiles": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard",
+        "driveway"
+      ],
+      "required_operations": [
+        "surface_tiling",
+        "terrain_heightfield",
+        "spline_extrusion",
+        "cutout_boolean"
+      ],
+      "required_material_families": [
+        "stone",
+        "wood",
+        "metal",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "surface_area_m2",
+        "slope_percent",
+        "thickness_cm",
+        "drainage_grade",
+        "slip_rating"
+      ],
+      "candidate_families": [
+        {
+          "id": "decking",
+          "forms": [
+            "plank",
+            "composite",
+            "tile"
+          ]
+        },
+        {
+          "id": "patio_paving",
+          "forms": [
+            "slab",
+            "paver",
+            "gravel"
+          ]
+        },
+        {
+          "id": "garden_path",
+          "forms": [
+            "stepping_stone",
+            "gravel",
+            "paver"
+          ]
+        },
+        {
+          "id": "driveway_surface",
+          "forms": [
+            "block",
+            "concrete",
+            "gravel"
+          ]
+        },
+        {
+          "id": "garden_steps",
+          "forms": [
+            "slab",
+            "timber",
+            "stone"
+          ]
+        },
+        {
+          "id": "edging",
+          "forms": [
+            "metal",
+            "stone",
+            "wood"
+          ]
+        },
+        {
+          "id": "mulch_bed",
+          "forms": [
+            "bark",
+            "gravel"
+          ]
+        },
+        {
+          "id": "ground_grid",
+          "forms": [
+            "grass_grid",
+            "gravel_stabilizer"
+          ]
+        },
+        {
+          "id": "raised_terrace",
+          "forms": [
+            "timber",
+            "stone"
+          ]
+        },
+        {
+          "id": "outdoor_matting",
+          "forms": [
+            "tile",
+            "rubber"
+          ]
+        },
+        {
+          "id": "roof_terrace_pedestal",
+          "forms": [
+            "adjustable",
+            "fixed"
+          ]
+        },
+        {
+          "id": "drainage_channel",
+          "forms": [
+            "linear",
+            "grate"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "landscape_plants",
+      "primary_category": "plants_floral",
+      "environment_profiles": [
+        "garden",
+        "courtyard",
+        "balcony",
+        "terrace",
+        "greenhouse"
+      ],
+      "required_operations": [
+        "scatter_instances",
+        "terrain_heightfield",
+        "repeat_modules",
+        "rebuild_surface"
+      ],
+      "required_material_families": [
+        "foliage",
+        "stone",
+        "wood",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "planting_density",
+        "root_depth_cm",
+        "canopy_cm",
+        "seasonal_state",
+        "soil_volume_l",
+        "water_need"
+      ],
+      "candidate_families": [
+        {
+          "id": "lawn",
+          "forms": [
+            "natural",
+            "artificial",
+            "wildflower"
+          ]
+        },
+        {
+          "id": "hedge",
+          "forms": [
+            "clipped",
+            "informal"
+          ]
+        },
+        {
+          "id": "tree",
+          "forms": [
+            "deciduous",
+            "evergreen",
+            "fruit"
+          ]
+        },
+        {
+          "id": "shrub",
+          "forms": [
+            "rounded",
+            "tall"
+          ]
+        },
+        {
+          "id": "groundcover",
+          "forms": [
+            "creeping",
+            "mat"
+          ]
+        },
+        {
+          "id": "flower_bed",
+          "forms": [
+            "annual",
+            "perennial",
+            "mixed"
+          ]
+        },
+        {
+          "id": "vegetable_bed",
+          "forms": [
+            "raised",
+            "ground"
+          ]
+        },
+        {
+          "id": "herb_garden",
+          "forms": [
+            "pot",
+            "bed"
+          ]
+        },
+        {
+          "id": "climbing_vine",
+          "forms": [
+            "trellis",
+            "arch"
+          ]
+        },
+        {
+          "id": "succulent_garden",
+          "forms": [
+            "pot",
+            "rock"
+          ]
+        },
+        {
+          "id": "rock_garden",
+          "forms": [
+            "alpine",
+            "desert"
+          ]
+        },
+        {
+          "id": "topiary",
+          "forms": [
+            "sphere",
+            "cone",
+            "spiral"
+          ]
+        },
+        {
+          "id": "green_roof",
+          "forms": [
+            "sedum",
+            "meadow"
+          ]
+        },
+        {
+          "id": "compost_soil",
+          "forms": [
+            "bed",
+            "bag"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "irrigation_drainage",
+      "primary_category": "outdoor_garden",
+      "environment_profiles": [
+        "garden",
+        "balcony",
+        "terrace",
+        "courtyard",
+        "greenhouse"
+      ],
+      "required_operations": [
+        "spline_extrusion",
+        "repeat_modules",
+        "cutout_boolean"
+      ],
+      "required_material_families": [
+        "metal",
+        "plastic",
+        "stone"
+      ],
+      "required_parameter_semantics": [
+        "water_flow_lpm",
+        "pipe_diameter_cm",
+        "run_length_cm",
+        "connector_size",
+        "grade_percent"
+      ],
+      "candidate_families": [
+        {
+          "id": "irrigation_pipe",
+          "forms": [
+            "drip",
+            "soaker",
+            "main"
+          ]
+        },
+        {
+          "id": "drip_emitter",
+          "forms": [
+            "single",
+            "multi"
+          ]
+        },
+        {
+          "id": "sprinkler",
+          "forms": [
+            "pop_up",
+            "oscillating"
+          ]
+        },
+        {
+          "id": "garden_tap",
+          "forms": [
+            "wall",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "water_timer",
+          "forms": [
+            "hose",
+            "manifold"
+          ]
+        },
+        {
+          "id": "rain_barrel",
+          "forms": [
+            "round",
+            "rect"
+          ]
+        },
+        {
+          "id": "water_butt",
+          "forms": [
+            "tank",
+            "slim"
+          ]
+        },
+        {
+          "id": "surface_drain",
+          "forms": [
+            "channel",
+            "point"
+          ]
+        },
+        {
+          "id": "french_drain",
+          "forms": [
+            "gravel",
+            "pipe"
+          ]
+        },
+        {
+          "id": "gutter",
+          "forms": [
+            "half_round",
+            "rect"
+          ]
+        },
+        {
+          "id": "downpipe",
+          "forms": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "id": "rain_chain",
+          "forms": [
+            "cup",
+            "link"
+          ]
+        },
+        {
+          "id": "soakaway",
+          "forms": [
+            "crate",
+            "gravel"
+          ]
+        },
+        {
+          "id": "irrigation_valve_box",
+          "forms": [
+            "round",
+            "rect"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "outdoor_water_features",
+      "primary_category": "outdoor_garden",
+      "environment_profiles": [
+        "garden",
+        "terrace",
+        "courtyard"
+      ],
+      "required_operations": [
+        "cutout_boolean",
+        "terrain_heightfield",
+        "water_surface",
+        "spline_extrusion"
+      ],
+      "required_material_families": [
+        "stone",
+        "metal",
+        "glass",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "basin_width_cm",
+        "water_depth_cm",
+        "capacity_l",
+        "pump_flow_lpm",
+        "child_safety_zone"
+      ],
+      "candidate_families": [
+        {
+          "id": "pond",
+          "forms": [
+            "lined",
+            "natural",
+            "raised"
+          ]
+        },
+        {
+          "id": "pool",
+          "forms": [
+            "plunge",
+            "lap",
+            "above_ground"
+          ]
+        },
+        {
+          "id": "fountain",
+          "forms": [
+            "wall",
+            "freestanding",
+            "cascade"
+          ]
+        },
+        {
+          "id": "waterfall",
+          "forms": [
+            "rock",
+            "wall"
+          ]
+        },
+        {
+          "id": "birdbath",
+          "forms": [
+            "pedestal",
+            "ground"
+          ]
+        },
+        {
+          "id": "water_channel",
+          "forms": [
+            "linear",
+            "curved"
+          ]
+        },
+        {
+          "id": "spa_tub",
+          "forms": [
+            "inflatable",
+            "hard_shell"
+          ]
+        },
+        {
+          "id": "pool_ladder",
+          "forms": [
+            "fixed",
+            "removable"
+          ]
+        },
+        {
+          "id": "pool_pump",
+          "forms": [
+            "above_ground",
+            "plantroom"
+          ]
+        },
+        {
+          "id": "pool_skimmer",
+          "forms": [
+            "surface",
+            "integrated"
+          ]
+        },
+        {
+          "id": "pool_filter",
+          "forms": [
+            "cartridge",
+            "sand"
+          ]
+        },
+        {
+          "id": "pool_safety_cover",
+          "forms": [
+            "rigid",
+            "flex"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "outdoor_cooking",
+      "primary_category": "kitchen_systems",
+      "environment_profiles": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard"
+      ],
+      "required_operations": [
+        "stretch_zone",
+        "discrete_structure",
+        "articulate",
+        "cutout_boolean"
+      ],
+      "required_material_families": [
+        "metal",
+        "stone",
+        "wood",
+        "glass"
+      ],
+      "required_parameter_semantics": [
+        "appliance_envelope_cm",
+        "heat_clearance_cm",
+        "gas_electrical_connector",
+        "wind_shelter",
+        "drain"
+      ],
+      "candidate_families": [
+        {
+          "id": "barbecue_grill",
+          "forms": [
+            "gas",
+            "charcoal",
+            "electric"
+          ]
+        },
+        {
+          "id": "outdoor_kitchen",
+          "forms": [
+            "linear",
+            "L_corner",
+            "island"
+          ]
+        },
+        {
+          "id": "pizza_oven",
+          "forms": [
+            "wood",
+            "gas",
+            "portable"
+          ]
+        },
+        {
+          "id": "outdoor_sink",
+          "forms": [
+            "single",
+            "double"
+          ]
+        },
+        {
+          "id": "outdoor_counter",
+          "forms": [
+            "stone",
+            "steel"
+          ]
+        },
+        {
+          "id": "grill_trolley",
+          "forms": [
+            "portable",
+            "cart"
+          ]
+        },
+        {
+          "id": "side_burner",
+          "forms": [
+            "single",
+            "double"
+          ]
+        },
+        {
+          "id": "fire_pit",
+          "forms": [
+            "wood",
+            "gas",
+            "smokeless"
+          ]
+        },
+        {
+          "id": "smoker",
+          "forms": [
+            "offset",
+            "vertical",
+            "pellet"
+          ]
+        },
+        {
+          "id": "outdoor_refrigerator",
+          "forms": [
+            "undercounter",
+            "portable"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "outdoor_play_recreation",
+      "primary_category": "children_pets",
+      "environment_profiles": [
+        "garden",
+        "courtyard",
+        "terrace"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "articulate",
+        "repeat_modules"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "fabric",
+        "foam"
+      ],
+      "required_parameter_semantics": [
+        "play_zone_cm",
+        "fall_height_cm",
+        "safety_clearance_cm",
+        "anchor_depth_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "swing_set",
+          "forms": [
+            "single",
+            "double",
+            "platform"
+          ]
+        },
+        {
+          "id": "playhouse",
+          "forms": [
+            "wood",
+            "plastic"
+          ]
+        },
+        {
+          "id": "slide",
+          "forms": [
+            "freestanding",
+            "playset"
+          ]
+        },
+        {
+          "id": "sandbox",
+          "forms": [
+            "rect",
+            "hex",
+            "covered"
+          ]
+        },
+        {
+          "id": "trampoline",
+          "forms": [
+            "round",
+            "in_ground"
+          ]
+        },
+        {
+          "id": "outdoor_climbing_frame",
+          "forms": [
+            "wood",
+            "metal"
+          ]
+        },
+        {
+          "id": "basketball_hoop",
+          "forms": [
+            "wall",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "garden_game",
+          "forms": [
+            "cornhole",
+            "giant_chess"
+          ]
+        },
+        {
+          "id": "outdoor_pingpong",
+          "forms": [
+            "foldable",
+            "fixed"
+          ]
+        },
+        {
+          "id": "football_goal",
+          "forms": [
+            "portable",
+            "fixed"
+          ]
+        },
+        {
+          "id": "pet_run",
+          "forms": [
+            "enclosed",
+            "open"
+          ]
+        },
+        {
+          "id": "dog_house",
+          "forms": [
+            "insulated",
+            "standard"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "outdoor_utilities",
+      "primary_category": "outdoor_garden",
+      "environment_profiles": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard",
+        "garage",
+        "shed"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "repeat_modules",
+        "articulate"
+      ],
+      "required_material_families": [
+        "wood",
+        "metal",
+        "plastic",
+        "stone"
+      ],
+      "required_parameter_semantics": [
+        "utility_footprint_cm",
+        "service_gap_cm",
+        "wind_stability",
+        "weatherproofing",
+        "anchoring"
+      ],
+      "candidate_families": [
+        {
+          "id": "garden_storage_box",
+          "forms": [
+            "large",
+            "small"
+          ]
+        },
+        {
+          "id": "wheelie_bin_shelter",
+          "forms": [
+            "single",
+            "triple"
+          ]
+        },
+        {
+          "id": "parcel_drop_box",
+          "forms": [
+            "wall",
+            "ground"
+          ]
+        },
+        {
+          "id": "outdoor_tool_rack",
+          "forms": [
+            "wall",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "bicycle_shelter",
+          "forms": [
+            "small",
+            "large"
+          ]
+        },
+        {
+          "id": "log_store",
+          "forms": [
+            "open",
+            "covered"
+          ]
+        },
+        {
+          "id": "compost_bin",
+          "forms": [
+            "open",
+            "tumbler"
+          ]
+        },
+        {
+          "id": "garden_waste_bin",
+          "forms": [
+            "round",
+            "rect"
+          ]
+        },
+        {
+          "id": "hose_cabinet",
+          "forms": [
+            "wall",
+            "ground"
+          ]
+        },
+        {
+          "id": "clothesline",
+          "forms": [
+            "rotary",
+            "wall_retractable"
+          ]
+        },
+        {
+          "id": "outdoor_shower",
+          "forms": [
+            "wall",
+            "free_standing"
+          ]
+        },
+        {
+          "id": "pet_washing_station",
+          "forms": [
+            "ground",
+            "elevated"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "outdoor_boundary",
+      "primary_category": "architectural_shell",
+      "environment_profiles": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard",
+        "driveway"
+      ],
+      "required_operations": [
+        "spline_extrusion",
+        "repeat_modules",
+        "stretch_zone"
+      ],
+      "required_material_families": [
+        "metal",
+        "wood",
+        "stone",
+        "glass"
+      ],
+      "required_parameter_semantics": [
+        "boundary_length_cm",
+        "height_cm",
+        "post_spacing_cm",
+        "anchoring",
+        "visibility"
+      ],
+      "candidate_families": [
+        {
+          "id": "property_fence",
+          "forms": [
+            "solid",
+            "picket",
+            "mesh"
+          ]
+        },
+        {
+          "id": "hedge_screen",
+          "forms": [
+            "living",
+            "artificial"
+          ]
+        },
+        {
+          "id": "garden_gate",
+          "forms": [
+            "swing",
+            "double",
+            "sliding"
+          ]
+        },
+        {
+          "id": "garden_wall",
+          "forms": [
+            "masonry",
+            "stone",
+            "wood"
+          ]
+        },
+        {
+          "id": "gabion",
+          "forms": [
+            "rect",
+            "stepped"
+          ]
+        },
+        {
+          "id": "driveway_gate",
+          "forms": [
+            "swing",
+            "sliding"
+          ]
+        },
+        {
+          "id": "balcony_screen",
+          "forms": [
+            "glass",
+            "fabric",
+            "slat"
+          ]
+        },
+        {
+          "id": "security_bollard",
+          "forms": [
+            "fixed",
+            "retractable"
+          ]
+        },
+        {
+          "id": "mailbox_post",
+          "forms": [
+            "single",
+            "multi"
+          ]
+        },
+        {
+          "id": "address_sign",
+          "forms": [
+            "wall",
+            "freestanding"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "solar_power_outdoor",
+      "primary_category": "media_smart_home",
+      "environment_profiles": [
+        "balcony",
+        "terrace",
+        "garden",
+        "roof_terrace",
+        "garage"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "spline_extrusion",
+        "articulate"
+      ],
+      "required_material_families": [
+        "metal",
+        "glass",
+        "plastic"
+      ],
+      "required_parameter_semantics": [
+        "power_w",
+        "tilt_deg",
+        "orientation_deg",
+        "roof_anchoring",
+        "cable_route_cm"
+      ],
+      "candidate_families": [
+        {
+          "id": "solar_panel",
+          "forms": [
+            "roof",
+            "balcony",
+            "ground"
+          ]
+        },
+        {
+          "id": "inverter",
+          "forms": [
+            "wall",
+            "freestanding"
+          ]
+        },
+        {
+          "id": "battery_cabinet",
+          "forms": [
+            "wall",
+            "floor"
+          ]
+        },
+        {
+          "id": "ev_charger",
+          "forms": [
+            "wall",
+            "pedestal"
+          ]
+        },
+        {
+          "id": "outdoor_socket",
+          "forms": [
+            "wall",
+            "post"
+          ]
+        },
+        {
+          "id": "garden_cable",
+          "forms": [
+            "buried",
+            "conduit"
+          ]
+        },
+        {
+          "id": "landscape_transformer",
+          "forms": [
+            "low_voltage",
+            "wall"
+          ]
+        },
+        {
+          "id": "weather_station",
+          "forms": [
+            "roof",
+            "post"
+          ]
+        },
+        {
+          "id": "solar_lantern",
+          "forms": [
+            "post",
+            "ground"
+          ]
+        },
+        {
+          "id": "solar_water_pump",
+          "forms": [
+            "pond",
+            "irrigation"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "spa_wellness",
+      "primary_category": "bath_plumbing",
+      "environment_profiles": [
+        "indoor",
+        "terrace",
+        "garden"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "cutout_boolean",
+        "articulate"
+      ],
+      "required_material_families": [
+        "wood",
+        "stone",
+        "metal",
+        "glass"
+      ],
+      "required_parameter_semantics": [
+        "hot_clearance_cm",
+        "ventilation_flow",
+        "wet_zone",
+        "heater_kw",
+        "drain"
+      ],
+      "candidate_families": [
+        {
+          "id": "sauna",
+          "forms": [
+            "indoor",
+            "barrel",
+            "garden"
+          ]
+        },
+        {
+          "id": "steam_cabin",
+          "forms": [
+            "single",
+            "double"
+          ]
+        },
+        {
+          "id": "cold_plunge",
+          "forms": [
+            "tub",
+            "barrel"
+          ]
+        },
+        {
+          "id": "spa_bench",
+          "forms": [
+            "wood",
+            "stone"
+          ]
+        },
+        {
+          "id": "shower_steam",
+          "forms": [
+            "enclosed",
+            "walkin"
+          ]
+        },
+        {
+          "id": "massage_table",
+          "forms": [
+            "foldable",
+            "fixed"
+          ]
+        },
+        {
+          "id": "hot_tub",
+          "forms": [
+            "round",
+            "square"
+          ]
+        },
+        {
+          "id": "sauna_stove",
+          "forms": [
+            "electric",
+            "wood"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "storage_construction",
+      "primary_category": "architectural_shell",
+      "environment_profiles": [
+        "indoor",
+        "garage",
+        "garden"
+      ],
+      "required_operations": [
+        "cutout_boolean",
+        "spline_extrusion",
+        "surface_tiling",
+        "stretch_zone"
+      ],
+      "required_material_families": [
+        "wood",
+        "stone",
+        "metal",
+        "paint"
+      ],
+      "required_parameter_semantics": [
+        "surface_length_cm",
+        "width_cm",
+        "finish_thickness_cm",
+        "opening_anchor",
+        "subsurface_condition"
+      ],
+      "candidate_families": [
+        {
+          "id": "acoustic_panel",
+          "forms": [
+            "felt",
+            "slat"
+          ]
+        },
+        {
+          "id": "insulation_panel",
+          "forms": [
+            "rigid",
+            "batt"
+          ]
+        },
+        {
+          "id": "wallpaper",
+          "forms": [
+            "roll",
+            "panel"
+          ]
+        },
+        {
+          "id": "molding",
+          "forms": [
+            "crown",
+            "chairrail"
+          ]
+        },
+        {
+          "id": "built_in_niche",
+          "forms": [
+            "rect",
+            "arch"
+          ]
+        },
+        {
+          "id": "partition_screen",
+          "forms": [
+            "folding",
+            "sliding"
+          ]
+        },
+        {
+          "id": "glass_block_wall",
+          "forms": [
+            "straight",
+            "curved"
+          ]
+        },
+        {
+          "id": "floor_transition_strip",
+          "forms": [
+            "wood",
+            "metal"
+          ]
+        },
+        {
+          "id": "wall_tile",
+          "forms": [
+            "square",
+            "metro",
+            "large"
+          ]
+        },
+        {
+          "id": "ceiling_tile",
+          "forms": [
+            "grid",
+            "large"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "home_office_gear",
+      "primary_category": "workstations",
+      "environment_profiles": [
+        "indoor"
+      ],
+      "required_operations": [
+        "discrete_structure",
+        "articulate",
+        "stretch_zone"
+      ],
+      "required_material_families": [
+        "metal",
+        "plastic",
+        "glass",
+        "wood"
+      ],
+      "required_parameter_semantics": [
+        "device_size_cm",
+        "desk_footprint_cm",
+        "cable_clearance_cm",
+        "monitor_ergonomics"
+      ],
+      "candidate_families": [
+        {
+          "id": "monitor",
+          "forms": [
+            "flat",
+            "curved",
+            "ultrawide"
+          ]
+        },
+        {
+          "id": "monitor_arm",
+          "forms": [
+            "single",
+            "dual"
+          ]
+        },
+        {
+          "id": "desk_lamp",
+          "forms": [
+            "gooseneck",
+            "rigid"
+          ]
+        },
+        {
+          "id": "printer",
+          "forms": [
+            "desktop",
+            "multifunction"
+          ]
+        },
+        {
+          "id": "scanner",
+          "forms": [
+            "flatbed",
+            "portable"
+          ]
+        },
+        {
+          "id": "document_tray",
+          "forms": [
+            "stacked",
+            "desktop"
+          ]
+        },
+        {
+          "id": "cpu_tower",
+          "forms": [
+            "mini",
+            "full"
+          ]
+        },
+        {
+          "id": "computer_keyboard",
+          "forms": [
+            "full",
+            "compact"
+          ]
+        },
+        {
+          "id": "mouse_pad",
+          "forms": [
+            "standard",
+            "large"
+          ]
+        }
+      ]
+    },
+    {
+      "cluster": "seasonal_outdoor",
+      "primary_category": "celebrations",
+      "environment_profiles": [
+        "balcony",
+        "terrace",
+        "garden",
+        "courtyard"
+      ],
+      "required_operations": [
+        "repeat_modules",
+        "discrete_structure",
+        "fabric_tension"
+      ],
+      "required_material_families": [
+        "fabric",
+        "paper",
+        "metal",
+        "plastic",
+        "emissive"
+      ],
+      "required_parameter_semantics": [
+        "light_clearance_cm",
+        "wind_load",
+        "anchor_type",
+        "seasonal_installation"
+      ],
+      "candidate_families": [
+        {
+          "id": "outdoor_festival_lights",
+          "forms": [
+            "festoon",
+            "net",
+            "icicle"
+          ]
+        },
+        {
+          "id": "garden_flag",
+          "forms": [
+            "post",
+            "wall"
+          ]
+        },
+        {
+          "id": "outdoor_wreath",
+          "forms": [
+            "door",
+            "wall"
+          ]
+        },
+        {
+          "id": "decorative_wind_chime",
+          "forms": [
+            "metal",
+            "wood"
+          ]
+        },
+        {
+          "id": "garden_sculpture",
+          "forms": [
+            "stone",
+            "metal"
+          ]
+        },
+        {
+          "id": "outdoor_projection_screen",
+          "forms": [
+            "fixed",
+            "foldable"
+          ]
+        },
+        {
+          "id": "outdoor_cushion_cover",
+          "forms": [
+            "single",
+            "multi"
+          ]
+        },
+        {
+          "id": "seasonal_windsock",
+          "forms": [
+            "pole",
+            "wall"
+          ]
+        }
+      ]
+    }
+  ],
+  "root_taxonomy_policy": "Keep canonical 24 Category IDs untouched; additional clusters are review-only subcategories with primary-category crosswalk. Promote a new top-level category only after parameter/schema gap review and PR.",
+  "coverage_assertion": "Curated broad-scale initial archetype enumeration; not mathematically exhaustive or a complete market SKU list. Every new request may reveal an uncatalogued family/form; extension gates are required.",
+  "proposed_geometry_extensions": {
+    "surface_tiling": "Tile large floors, patios, wall claddings with seam/grout and aligned dimensions.",
+    "terrain_heightfield": "Ground elevation, slopes, embankments and root/soil volumes.",
+    "spline_extrusion": "Fences, railing, hoses, pipes, gutters, garden paths along curves.",
+    "cutout_boolean": "Wall doors/windows, countertops sinks, plumbing inlets, deck footing cutouts.",
+    "scatter_instances": "Repeat variable plant/grass/pebble distribution with physical density per area.",
+    "fabric_tension": "Awning, shade sail and parasol tensioned membranes with fixed posts and wind deployment.",
+    "water_surface": "Pond, pool and fountain physically coherent planar/volume water, not a real fluid simulation."
+  },
+  "proposed_material_family_extensions": {
+    "rubber": "Rugs, safety flooring, seals, tyres, hoses and gaskets.",
+    "concrete_cement": "Garden steps, paved slabs, foundations and structural surfaces.",
+    "soil_substrate": "Potting mix, lawn substrate, raised bed and drainage soil.",
+    "water_liquid": "Water optical volume/surface and depth.",
+    "composite": "Outdoor decking, insulation-core panels, reinforced plastics.",
+    "asphalt_bitumen": "Driveways, roofing, waterproof membranes.",
+    "synthetic_turf": "Artificial lawns and green mats (distinct from real foliage).",
+    "insulation": "Building insulation, mineral wool, sound/heat performance as structural material.",
+    "photovoltaic": "Solar cells with glass/multilayer optical material and power parameters."
+  },
+  "proposed_parameter_extensions": {
+    "units": [
+      "m2",
+      "m3",
+      "liters",
+      "liters_per_minute",
+      "kg",
+      "kg_per_m2",
+      "percent_slope",
+      "watts_per_m2",
+      "kilowatts",
+      "millimeters",
+      "newtons",
+      "pressure_kpa"
+    ],
+    "placement_constraints": [
+      "wall_opening_anchor",
+      "foundation_point",
+      "soil/root_volume",
+      "drain_connection",
+      "pipe_connector",
+      "outdoor_wind_snow_exposure",
+      "roof_load_per_area",
+      "balcony_load_per_area",
+      "rainwater_flow_path",
+      "waterproof_boundary",
+      "vehicle_swing_clearance",
+      "electrical_supply_and_service"
+    ],
+    "domain_properties": [
+      "outdoor_weather_rating",
+      "UV_resistance",
+      "frost_tolerance",
+      "anti_slip",
+      "material_flaming_rating",
+      "waterproof_grade",
+      "plant_growth_stage",
+      "plant_sunlight_requirement",
+      "soil_moisture",
+      "site_elevation_cm",
+      "ground_surface_type",
+      "maintenance_clearance",
+      "local_building_code_validation"
+    ]
+  },
+  "recommended_new_top_level_domains_for_v2_review": [
+    {
+      "id": "landscape_hardscape",
+      "reason": "Ground terrain/grade, paving, drainage and outdoor circulation have different constraints than loose outdoor furniture."
+    },
+    {
+      "id": "outdoor_architecture",
+      "reason": "Pergola/gazebo/shed and boundary structures require anchors and structural loads."
+    },
+    {
+      "id": "garden_irrigation",
+      "reason": "Pipes, drains, rainwater and sprinkler routing, not furniture transforms."
+    },
+    {
+      "id": "water_features",
+      "reason": "Water surface/depth, safety, pump/service connections."
+    },
+    {
+      "id": "outdoor_shading",
+      "reason": "Wind and fabric tension/deployment mechanics."
+    },
+    {
+      "id": "home_fitness",
+      "reason": "Motion clearance and load dynamics."
+    },
+    {
+      "id": "garage_workshop",
+      "reason": "Vehicle paths, heavy storage, equipment clearances."
+    },
+    {
+      "id": "energy_utility",
+      "reason": "Solar/charging/roof-mounted devices and utilities."
+    }
+  ]
+}
