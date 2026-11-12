@@ -53,13 +53,18 @@ def bouquet_in_vase(p):
                          r.uniform(6, 8.5), r.uniform(1.6, 2.3), "lanceolate", .7, .3, 7, 2)
         col = 2 + (i % 3 if p["palette"] != "white" else (0 if i % 4 else 2))
         size = p["head_size"] * r.uniform(.85, 1.1)
-        if i % 3 != 2:              # cupped rose-like head: outer + inner whorl + bud core
-            for k in range(7):
-                a = k * 2 * math.pi / 7 + r.uniform(-.15, .15)
-                add_leaf(V, F, FM, col, head, a, math.radians(r.uniform(38, 50)), size * .62, size * .55, "petal", -.35, .45, 6, 2)
-            for k in range(5):
-                a = k * 2 * math.pi / 5 + .4
-                add_leaf(V, F, FM, col, head + Vector((0, 0, .25)), a, math.radians(68), size * .45, size * .42, "petal", -.2, .5, 5, 2)
+        if i % 3 != 2:              # cupped rose-like head: three ruffled whorls + bud core
+            # 2026-11-11 P1: petals were identical stiff cards (origami look). Each petal now has its
+            # own size, opening angle, outward rolled lip (negative droop) and a ruffled margin.
+            for wi, (cnt, sc, el, lip, zc) in enumerate(((r.randint(6, 8), .64, (34, 48), (-.55, -.25), 0.0),
+                                                          (r.randint(5, 6), .50, (55, 66), (-.35, -.12), .22),
+                                                          (4, .36, (72, 80), (-.15, .05), .42))):
+                for k in range(cnt):
+                    a = k * 2 * math.pi / cnt + wi * .45 + r.uniform(-.2, .2)
+                    s_ = size * sc * r.uniform(.88, 1.1)
+                    add_leaf(V, F, FM, col, head + Vector((0, 0, zc)), a, math.radians(r.uniform(*el)), s_, s_ * .9,
+                             "petal", r.uniform(*lip), r.uniform(.4, .6), 7, 3,
+                             twist=r.uniform(-.25, .25), wave=r.uniform(.05, .12), waves=1.5, wave_phase=r.uniform(0, 6.28))
             lathe_into(V, F, FM, col, [(0, 0), (size * .16, size * .1), (size * .14, size * .3), (0, size * .36)], head + Vector((0, 0, .2)), 10)
         else:                       # flat daisy / cosmos head with a centre disc
             for k in range(11):

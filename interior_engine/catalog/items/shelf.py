@@ -58,6 +58,11 @@ def bookcase(p):
         panel(o, "bottom", (iw, sd + 1.0, BOARD_T), (0, cy - .5, levels[0] - BOARD_T / 2), fin, 1.5)
         for i, z in enumerate(levels[1:]):
             panel(o, "shelf_%d" % i, (iw - .2, sd, BOARD_T), (0, cy, z - BOARD_T / 2), fin, 2.0)
+            # 2026-11-11 P2: brass shelf pins in the sides carry each adjustable shelf (visible fixing)
+            for s in (-1, 1):
+                for k, yp in enumerate((cy - sd / 2 + 4.0, cy + sd / 2 - 4.0)):
+                    xi = s * iw / 2
+                    rod(o, "shelf_%d_pin_%d_%d" % (i, (s + 1) // 2, k), (xi, yp, z - BOARD_T - .3), (xi - s * 1.2, yp, z - BOARD_T - .3), .3, .3, "brass", 12, .1)
         if p["back"] == "panel":
             panel(o, "back_panel", (iw, BACK_T, h - BOARD_T - levels[0] + BOARD_T), (0, d / 2 - BACK_T / 2, (levels[0] - BOARD_T + h - BOARD_T) / 2), fin, .8)
         else:  # open back: a rear stretcher under the top keeps the case square
@@ -75,6 +80,10 @@ def bookcase(p):
             panel(o, name, (w - 4.4, d, BOARD_T), (0, 0, z - BOARD_T / 2), wood, 2.0)
             for s, side in ((-1, "l"), (1, "r")):
                 panel(o, "rail_%d_%s" % (k, side), (1.4, d - 4.0, 1.6), (s * px, 0, z - BOARD_T - .8), "metal_dark", .8)
+                # 2026-11-11 P2: hex bolt heads on the rail's inner face where it meets each post
+                # (inside the footprint, visible in the bays)
+                for q, y in enumerate((-py + 1.6, py - 1.6)):
+                    rod(o, "bolt_%d_%s_%d" % (k, side, q), (s * (px - .7), y, z - BOARD_T - .8), (s * (px - 1.05), y, z - BOARD_T - .8), .38, .38, "stainless", 6, .05)
         zb, zt = levels[0] - BOARD_T - 1.6, h - BOARD_T - 1.6
         rod(o, "brace_a", (-px, py, zb), (px, py, zt), .35, .35, "metal_dark", 12, .1)
         rod(o, "brace_b", (px, py, zb), (-px, py, zt), .35, .35, "metal_dark", 12, .1)
@@ -125,6 +134,9 @@ def wall_shelf(p):
                 prism(o, "bracket_knee_" + tag, [(0, zb), (-kd, zb), (-kd * .82, zb - kh * .18), (0, zb - kh)], x - 1.2, x + 1.2, wood, 1.5)
         if p["bracket"] == "wood_bracket":
             panel(o, "wall_cleat" if t == 1 else "wall_cleat_%d" % k, (2 * bx - 2.6, 1.8, 4.0), (0, -.9, zb - 2.0), wood, 1.2)
+            # 2026-11-11 P2: countersunk screws through the cleat into the wall
+            for q, xs in enumerate((-bx * .5, 0.0, bx * .5)):
+                rod(o, "cleat_screw_%d_%d" % (k, q), (xs, -1.75, zb - 2.0), (xs, -1.95, zb - 2.0), .42, .36, "brass", 16, .08)
     set_dynamic(o, support_surfaces=_wall_surfaces(p))
     return o
 

@@ -44,10 +44,12 @@ def lounge(p):
     back.rotation_euler[0] = -math.radians(5)
     inner = w - 2 * arm_w
     seat_d = d - 24
-    puffed(o, "seat_cushion", (inner - 1, seat_d, 12.5), (0, -d / 2 + seat_d / 2 + .5, body_top + 6.0), fab, .085, 4)
-    piping(o, "seat_piping_top", -inner / 2 + 5, inner / 2 - 5, -d / 2 + 1.4, sh - 1.2, fab)
-    piping(o, "seat_piping_bottom", -inner / 2 + 5, inner / 2 - 5, -d / 2 + 1.4, body_top + 1.0, fab)
-    bc = puffed(o, "back_cushion", (inner - 2, 15, bh - sh - 3), (0, d / 2 - 20, sh + (bh - sh) / 2 - 2), fab, .05, 8)
+    # Box cushion with self-fabric welts sewn all round its top/bottom seams (2026-11-11: the
+    # former straight front piping rods read as loose sticks in front of the curved cushion).
+    puffed(o, "seat_cushion", (inner - 1, seat_d, 12.5), (0, -d / 2 + seat_d / 2 + .5, body_top + 6.0), fab, .085, 4,
+           welts=(7, 21))
+    bc = puffed(o, "back_cushion", (inner - 2, 15, bh - sh - 3), (0, d / 2 - 20, sh + (bh - sh) / 2 - 2), fab, .05, 8,
+                welts=(7, 21), welt_r=.38)
     bc.rotation_euler[0] = -math.radians(12)
     set_dynamic(o, support_surfaces=[_seat_surface(inner, seat_d, sh)],
                 arm_height_cm=round(arm_top, 2))
@@ -90,10 +92,14 @@ def wood_frame(p):
         r.rotation_euler[0] = -lean
     # webbing deck under the cushion
     cube(o, "seat_deck", (2 * xf - 3, (yb0 - yf) - 2, 1.2), (0, (yf + yb0) / 2, sh - 9.6), "jute_rug", 1.5, 2)
-    puffed(o, "seat_cushion", (2 * xf - 4.5, yb0 - yf + 1, 9), (0, (yf + yb0) / 2 - 1, sh - 4.5), fab, .06, 9)
-    piping(o, "seat_piping", -xf + 7, xf - 7, yf - 2.0, sh - 1.0, fab)
+    puffed(o, "seat_cushion", (2 * xf - 4.5, yb0 - yf + 1, 9), (0, (yf + yb0) / 2 - 1, sh - 4.5), fab, .06, 9,
+           welts=(7, 21), welt_r=.36)
     zc = sh + (bh - sh) / 2 + 1
-    bc = soft(o, "back_cushion", (2 * xf - 6, 10, bh - sh - 8), (0, yb0 + zc * math.tan(lean) - 6.5, zc), fab, 4)
+    # Loose back cushion: filled, gently domed and welted like the seat (was a rounded box).
+    # Built around its own origin, then placed, so the rake rotates it about its centre.
+    bc = puffed(o, "back_cushion", (2 * xf - 6, 10, bh - sh - 8), (0, 0, 0), fab, .04, 11,
+                welts=(7, 21), welt_r=.34)
+    bc.location = (0, (yb0 + zc * math.tan(lean) - 6.5) / 100, zc / 100)
     bc.rotation_euler[0] = -lean
     set_dynamic(o, support_surfaces=[_seat_surface(2 * xf - 5, yb0 - yf, sh)],
                 arm_height_cm=round(arm_z + 1.3, 2))

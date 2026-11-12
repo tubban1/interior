@@ -93,17 +93,24 @@ def strip(V, F, FM, mat, pts, sides, w, t, closed=False):
         F.append(tuple(rings[-1])); FM.append(mat)
 
 
-def bead_ring(V, F, FM, mat, R, z, tube, beads, seg_per_bead=8, minor=8, squash=.85):
-    """Piped bead / shell border around a cake tier: centre circle radius R at height z."""
+def bead_ring(V, F, FM, mat, R, z, tube, beads, seg_per_bead=8, minor=8, squash=.85, ridges=0, twist=0.0, vary=0.0):
+    """Piped bead / shell border around a cake tier: centre circle radius R at height z.
+    ridges > 0 gives a star-tip cross-section (that many grooves), twist turns the grooves along
+    each shell (piped shell / rope look) and vary sizes each shell differently (hand piping)."""
+    if ridges:
+        minor = max(minor, ridges * 4)
     seg = beads * seg_per_bead; rings = []
     for i in range(seg):
         th = 2 * math.pi * i / seg
+        u = beads * th / (2 * math.pi)                     # 0..beads along the border
         pulse = .55 + .45 * abs(math.sin(beads * th / 2)) ** .7
+        pulse *= 1 + vary * math.sin(int(u) * 2.399 + 1.3)
         rt = tube * pulse
         ring = []
         for k in range(minor):
             a = 2 * math.pi * k / minor
-            rr = R + rt * math.cos(a); zz = z + rt * squash * math.sin(a)
+            star = 1 + (.2 * math.cos(ridges * a + twist * 2 * math.pi * (u % 1.0)) if ridges else 0.0)
+            rr = R + rt * star * math.cos(a); zz = z + rt * star * squash * math.sin(a)
             ring.append(len(V)); V.append((rr * math.cos(th), rr * math.sin(th), zz))
         rings.append(ring)
     for i in range(seg):

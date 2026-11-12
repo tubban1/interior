@@ -5,7 +5,8 @@ import pathlib,sys,argparse,json,hashlib
 BASE=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(BASE))
 import bpy
 from interior_engine.catalog import registry
-from interior_engine.catalog.modeling import select_only
+from interior_engine.catalog.modeling import select_only,bounds
+from interior_engine.export.gltf_materials import prepare_item_for_gltf
 from interior_engine.render.studio import setup_item,render
 
 def serial(obj):return json.dumps(obj,sort_keys=True,separators=(",",":"),ensure_ascii=False)
@@ -23,11 +24,22 @@ def main():
     folder.mkdir(parents=True,exist_ok=True)
     ob,record=registry.generate(family,form,p)
     record["item_id"]=folder.name;record["input_params"]=p
-    (folder/"item.json").write_text(json.dumps(record,sort_keys=True,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    # P0 (2026-11-11): procedural materials -> baked, UV-mapped, glTF-native materials.
+    # Without this the exporter drops baseColor and every GLB imports white.
+    export_report=prepare_item_for_gltf(ob)
+    # Metadata must describe the exact exported geometry (frozen meshes).
+    record["bbox_cm"]=bounds(ob);record["metadata"]["bbox_cm"]=record["bbox_cm"]
     select_only(ob)
-    bpy.ops.export_scene.gltf(filepath=str(folder/"item.glb"),export_format="GLB",use_selection=True,export_extras=True,export_apply=True,export_texcoords=False)
+    bpy.ops.export_scene.gltf(filepath=str(folder/"item.glb"),export_format="GLB",use_selection=True,export_extras=True,
+        export_apply=True,export_texcoords=True,export_normals=True,export_tangents=True,export_materials="EXPORT",
+        export_image_format="JPEG",export_jpeg_quality=90,export_cameras=False,export_lights=False)
     bpy.ops.object.select_all(action="DESELECT")
-    setup_item(record["bbox_cm"])
+    setup_item(record["bbox_cm"],color_type="TEXTURE")
     render(folder/"preview.png")
+    # Thumbnail = the preview actually rendered for this exact item (relative to item.json).
+    record["thumbnail"]="preview.png"
+    record["thumbnail_sha256"]=hashlib.sha256((folder/"preview.png").read_bytes()).hexdigest()
+    record["glb_materials"]=export_report
+    (folder/"item.json").write_text(json.dumps(record,sort_keys=True,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print("INTERIOR_ITEM_RESULT",serial({"directory":str(folder),"clamps":notes,"bounds_cm":record["bbox_cm"]}))
 if __name__=="__main__":main()

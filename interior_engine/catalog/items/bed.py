@@ -82,8 +82,12 @@ def drape(parent,part,W,y_head,y_foot,top_z,drop_side,drop_foot,material,thick=3
                 x+=a*.4*math.cos(x/5.9)
             if dzx<.01 and dzy<.01:
                 # soft lofted top with low wrinkles, highest along the middle
-                loft=1.4*(1-(x/half)**2)
-                z+=loft+fold*.55*math.sin(x/11.0+y/23.0)*math.sin(y/13.0+.8)
+                # Down-filled loft (2026-11-11 P1): 3-4 cm crown, broad irregular baffles and
+                # a few soft diagonal ridges; falls off toward the side roll so edges stay tucked.
+                edge=max(0.0,1-(abs(x)/flat_x)**4)
+                loft=3.2*edge*(1-.35*(x/half)**2)
+                baffle=.9*math.sin(x/17.0+.6)*math.sin(y/21.0+1.1)+.5*math.sin((x+y)/9.5)*math.sin(y/31.0)
+                z+=loft+edge*fold*(baffle+.55*math.sin(x/11.0+y/23.0)*math.sin(y/13.0+.8))
             verts.append((x,y,z))
     faces=[]
     for j in range(ny):
@@ -116,8 +120,19 @@ def pillow(parent,part,w,d,h,center,tilt_deg,material,piping=None):
     faces=[]
     for j in range(m):
         for i in range(n):
-            faces.append((top[i,j],top[i+1,j],top[i+1,j+1],top[i,j+1]))
-            faces.append((bot[i,j],bot[i,j+1],bot[i+1,j+1],bot[i+1,j]))
+            q=[(i,j),(i+1,j),(i+1,j+1),(i,j+1)]
+            own=[k for k,c in enumerate(q) if top[c]!=bot[c]]
+            ft=[top[c] for c in q];fb=[bot[c] for c in reversed(q)]
+            if len(own)==1:
+                # Seam corner: 3 of 4 vertices are shared by both shells. Auto-triangulating
+                # along the other diagonal created the same triangle on top and bottom
+                # (duplicate faces, opposed normals - QA 2026-11-11). Split through the own vertex.
+                k=own[0]
+                ft=[ft[(k+s)%4] for s in range(4)];fb=[bot[q[(k-s)%4]] for s in range(4)]
+                faces+= [(ft[0],ft[1],ft[2]),(ft[0],ft[2],ft[3]),(fb[0],fb[1],fb[2]),(fb[0],fb[2],fb[3])]
+                continue
+            faces.append(tuple(ft))
+            faces.append(tuple(fb))
     ob=mesh_obj(parent,part,verts,faces,material,2)
     if piping:
         ring=[(i,0) for i in range(n+1)]+[(n,j) for j in range(1,m+1)]+[(i,m) for i in range(n-1,-1,-1)]+[(0,j) for j in range(m-1,-1,-1)]

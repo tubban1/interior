@@ -46,14 +46,22 @@ def _pennant(V, F, FM, mi, top_c, tangent, w, h, r):
     nrm = lean
     f0 = len(F)
     idx_f, idx_b = [], []
-    for row in grid:
+    for i, row in enumerate(grid):
         rf, rb = [], []
-        for q in row:
+        # The bottom row has zero width (half = 0): one shared tip vertex per layer instead of
+        # nv+1 coincident ones, which produced 12 zero-area triangles per pennant (QA 2026-11-11).
+        for q in (row[:1] if i == nu else row):
             a = q + nrm * (FT / 2); rf.append(len(V)); V.append((a.x, a.y, a.z))
             b = q - nrm * (FT / 2); rb.append(len(V)); V.append((b.x, b.y, b.z))
+        if i == nu:
+            rf = rf * (nv + 1); rb = rb * (nv + 1)
         idx_f.append(rf); idx_b.append(rb)
     for i in range(nu):
         for j in range(nv):
+            if i == nu - 1:
+                F.append((idx_f[i][j], idx_f[i][j + 1], idx_f[nu][0])); FM.append(mi)
+                F.append((idx_b[i][j], idx_b[nu][0], idx_b[i][j + 1])); FM.append(mi)
+                continue
             F.append((idx_f[i][j], idx_f[i][j + 1], idx_f[i + 1][j + 1], idx_f[i + 1][j])); FM.append(mi)
             F.append((idx_b[i][j], idx_b[i + 1][j], idx_b[i + 1][j + 1], idx_b[i][j + 1])); FM.append(mi)
     # rim: left edge (j=0), right edge (j=nv), top edge (i=0)

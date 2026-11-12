@@ -41,6 +41,11 @@ def two_door(p):
         # meeting stiles: each door stops 1.5 mm short of the centre line
         a, b = (x0, x1 + .15) if i == 0 else (x0 - .15, x1)
         front(o, "door_%d" % i, a, b, zdoor0, zi1, yf, fin, p["front_style"], "door", p["handle"], 1 if i == 0 else -1)
+        # 2026-11-11 P2: inset doors hang on knuckle hinges that sit in the reveal at the outer edge
+        hm = "metal_dark" if p["handle"] == "bar_dark" else "brass"
+        xh = x0 + .15 if i == 0 else x1 - .15
+        for k, zh in enumerate((zi1 - 14, (zdoor0 + zi1) / 2, zdoor0 + 14)):
+            rod(o, "door_%d_hinge_%d" % (i, k), (xh, yf - .25, zh - 3.5), (xh, yf - .25, zh + 3.5), .32, .32, hm, 16, .12)
     if drawer:
         front(o, "drawer", -w / 2 + PANEL_T, w / 2 - PANEL_T, zi0, zd, yf, fin, p["front_style"], "drawer", p["handle"])
     set_dynamic(o, support_surfaces=_top_surface(w, d, h), hanging_length_cm=round(zi1 - 36 - zdoor0, 1))
@@ -60,6 +65,8 @@ def sliding(p):
     panel(o, "bottom_track", (w, proud, 2.0), (0, yf - proud / 2, zi0 + 1.0), wood, 1.5)
     rod(o, "track_groove_0", (-w / 2 + 1, yf - .9, zi0 + 2.05), (w / 2 - 1, yf - .9, zi0 + 2.05), .25, .25, "metal_dark", 8, .05)
     rod(o, "track_groove_1", (-w / 2 + 1, yf - FRONT_T - 1.5, zi0 + 2.05), (w / 2 - 1, yf - FRONT_T - 1.5, zi0 + 2.05), .25, .25, "metal_dark", 8, .05)
+    # 2026-11-11 P2: aluminium top-track channel under the fascia
+    panel(o, "top_track_channel", (w - 2.0, proud - .8, .3), (0, yf - proud / 2, zi1 - 6.15), "stainless", .5)
     overlap = 4.0
     dz0, dz1 = zi0 + 2.3, zi1 - 6.3
     dh = dz1 - dz0
@@ -80,6 +87,9 @@ def sliding(p):
             face = yb - FRONT_T - t
         else:
             face = yb - FRONT_T
+        # bottom guide shoes at each door corner, running in the floor-track groove
+        for k, gx in enumerate((x0 + 6, x1 - 6)):
+            panel(o, "door_%d_guide_%d" % (i, k), (4.0, 1.0, 1.0), (gx, yb - FRONT_T / 2, dz0 - .4), "metal_dark", .6)
         hx = x0 + 5 if i == 0 else x1 - 5
         handle(o, "door_%d_pull" % i, hx, dz0 + dh * .52, face, p["handle"], False, 30.0, fin)
     set_dynamic(o, support_surfaces=_top_surface(w, d, h), hanging_length_cm=round(zi1 - 36 - zi0, 1))
