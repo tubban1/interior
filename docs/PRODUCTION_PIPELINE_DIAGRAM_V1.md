@@ -14,7 +14,7 @@ flowchart TD
   S4["S4 批量构建 / Windows Blender Worker<br/>读取: source_commit + family/form/params<br/>输出: run_id/{build.json,item.glb,preview.png}<br/>已运行"]
   S5["S5 技术 QA / Component Factory + 独立 QA<br/>读取: run_dir + GLB + import/inspection/qa<br/>输出: 03_build_technical.json<br/>已实测"]
   PASS{"S5 技术门禁通过?"}
-  S6["S6 视觉/真实 Studio / 独立 QA<br/>读取: 04_visual_browser_queue.json<br/>输出: visual.v1.json + browser.v1.json + 截图<br/>现状: 队列已生成; 执行回执待接通"]
+  S6["S6 视觉/真实 Studio / 独立 QA<br/>读取: 04_visual_browser_queue.json + 本地同 SHA GLB<br/>输出: browser.v1.json + PNG + 07_browser_technical.json<br/>现状: Mac Chrome 已实测; 人工视觉和跨机传输未接通"]
   V{"S6 审查通过?"}
   S7["S7 缺陷优化 / Claude<br/>读取: 05_optimization_handoff.json<br/>输出: 新源码 commit + 新 run_id + 新 GLB<br/>现状: 有历史实例; 自动接单待接通"]
   S8["S8 审批及 Stage / 授权 Reviewer<br/>读取: S5/S6 真实证据 + rights + 精确 GLB SHA<br/>输出: 不可变本地 asset library + catalog.v1.json<br/>现状: Stage 工具有; 本批未批准"]
@@ -78,11 +78,11 @@ flowchart TD
 - `output/production/20261112-task23-regression/batch_status.json`：Claude 的 **37/37 技术 QA PASS**，当前下一环节 **S6 独立视觉/Viewer QA**，人工审批 **0**，`AI_optimization_dispatched=false`。
 - `output/production/20261112-ir020-probe/batch_status.json`：ChatGPT 的新 `bench/dining_straight` 1/1 技术 QA PASS，等待 S6。
 - `assets/manifests/index.v1.json`：`bootstrap_no_published_assets`，说明未有本版正式发布资产记录。
-- 全流程自动闭环 **尚未完成**，尤其缺少 S4 完成事件→S5 自动汇总、S6 Browser 审核执行器、S7 Claude 真实自动领取、S9 Publisher。
+- 全流程自动闭环 **尚未完成**，尤其缺少 S4 完成事件→S5 自动汇总、S6 Windows→Mac 私有传输和视觉签核、S7 Claude 真实自动领取、S9 Publisher。
 
 ### 下一步推荐按顺序落地
 
-**P1｜先让 S6 真正运行（最靠近当前堵点）**：从 `04_visual_browser_queue.json` 读取 37 件 GLB+SHA，经私有 QA 中转传到 Mac/Browser Studio，逐件真实加载并生成 `visual.v1.json`、`browser.v1.json` 和截图；未通过的生成 issue。
+**P1｜扩展已经实测的 S6（最靠近当前堵点）**：Mac Chrome/Playwright 已对本地夜间候选成功加载并产生三视角 PNG；现在要建立 Windows→Mac 授权私有 QA 资产传输，按 `04_visual_browser_queue.json` 对 37 件真实 GLB 逐件校验同 SHA，接 `s6_attach.py` 后执行独立视觉/Studio 评审；未通过的生成 issue。
 
 **P2｜复用 Claude 的既有定时任务能力**：新增一个明确指令只读拉取 `05_optimization_handoff.json` 中真正失败且未领取的 issue，带 lease/幂等/处理回执；保留旧任务 02–11，避免重复启动修复或把旧任务误当新 issue。
 

@@ -73,3 +73,35 @@
 - 所有批次：**0 件符合自动的 S8 审批预检，0 件获证正式发布。**
 - AI 分工：**ChatGPT 负责新几何开发，Windows Blender 负责生成，独立 QA 负责验收，Claude 负责按证据优化，授权审批人/Publisher 负责最后发布。**
 - 运行约束：不得重启已有 Worker、重复生成 GLB、修改活跃 Claude 分支、直接改主线或发布候选。异常时先查磁盘和进程，不因为远程调用超时猜测失败。
+
+
+## F. S6 已实装的真实 Chrome 验收与证据交接（2026-11-12）
+
+本节更新 A 表中的 S6：**Browser 技术门禁已经有独立执行器**；视觉审美/功能评分和人工签字仍需后续 Reviewer。两者不可混淆。
+
+1. 任意执行主机（Mac 优先）从 S6 队列读取准确 `run_id` 和 `glb_sha256`。候选 GLB 必须已合法位于该主机上；如果来自 Windows，先通过授权的私有传输方式复制过来，再独立计算 SHA 核对。**浏览器绝不通过 Git 拉取大型 GLB**。
+2. Mac 运行（下面仅示例，参数必须替换为实际已 SHA 校验的候选）：
+
+    node tools/production/s6_browser_qa.cjs --glb /path/to/item.glb --expected-sha <sha256> --run-id <run_id> --out /private/local/qa-evidence/
+
+3. 该执行器只在 `127.0.0.1` 的临时 HTTP 端口提供**指定** GLB，打开真实 Chrome/Playwright，使用与生产 Viewer 相同的 Three.js 0.180 GLTFLoader，并捕获 3 个真实视角 PNG、网格/三角形/材质/包围盒、WebGL 上下文与浏览器 Console 错误。运行完自动关闭浏览器和临时 HTTP 服务。**结果是 `<run_id>-browser.v1.json`，不是“已批准”。**
+4. Mac 真实测试：夜间 Worker 候选 `night-candle-taper-2c6d991cd1-a1`，GLB SHA `52c7cef42e20f7f880a89839e4fcc48e03f8c7f08ffd8e997746033f0d550e87`，Chrome 渲染了 4 meshes / 9,268 triangles 并写 3 视角，`browser_pass=true`。证据保存在 `/Users/wahaha/interior-night-worker/output/production/s6_browser_20261112/`。**这不是自动批准模型材质质量**；截图里旧 GLB 色彩不足仍是 S6 视觉问题。
+5. 将严格同一 SHA 的 Browser 产物与 `04_visual_browser_queue.json` 放到同一证据目录，运行：
+
+    python tools/production/s6_attach.py --queue /path/04_visual_browser_queue.json --reports-dir /private/local/qa-evidence --out /private/local/batch/S6/
+
+6. `s6_attach.py` 重新验证 run ID、GLB SHA、3 个 PNG 文件内容哈希和大小，输出 `07_browser_technical.json`。Windows/Mac 路径不同也不靠路径字符串假定共享文件：从指定证据目录按安全 basename 解析。即使 `browser_technical_pass`，`S6_visual_status=awaiting_independent_visual_reviewer`，`S8_approved=false`、`published=false`。
+7. 只有独立 Reviewer 看图、与 `reference/benchmark/visual_standard.md` 对照并在真实 Studio 加载确认之后，才按问题清单发 Claude 或交人工批准。未经此步绝不改变 `review.json`、`assets/manifests/` 或本地不可变库。
+
+验证：Mac 真机 1 件真实 GLB 的 Chrome/Playwright 测试通过、3 个 PNG hash 复核通过；Windows `tests/test_s6_attach.py` 有 5 项测试检查 SHA 不一致、文件丢失、截图篡改与禁用自动批准。**将 Windows 的 37 件候选安全复制到 Mac 以及全量 Browser/视觉验收仍未完成**。
+
+
+### F.1 Windows → Mac 私有 QA 中转（已实测 1 件，正式批量还需编排）
+
+**唯一源实现**：`tools/production/qa_relay.py`，使用 Python 标准库；`serve` 在 Mac 绑定指定 LAN IP 的**临时 TLS** 监听端口，只接受带一次性随机授权令牌的 `PUT /candidate/<run_id>`，不提供读取/下载接口，不公开 internet 端口。`send` 在 Windows 对原 GLB 计算 SHA 后用证书验证的 HTTPS 上传。Mac 接收时再次独立流式 SHA256 校验并原子保存为 `<run_id>/<sha>.glb`，产生 `relay_receipt.json`；最大单件 50 MiB，限制上传件数/存活时间，之后自动关闭。TLS 的私钥/令牌仅在临时 QA 环境使用，完成后删除。
+
+2026-11-12 真实跨机验证：Windows `claude-t23-a-03-bench-entry` GLB，590,664 字节、SHA `bf9f261acf87b34151c7cfea33233c4a1e888b6370c15f1124a8fee57f850396`。Mac 接收后 Chrome/Three.js 成功重导入和渲染三视角，`s6_attach.py` 再验三个图片 SHA 和 GLB SHA，结果 `browser_technical_pass=1`、`visual_approved=false`，正式发布数仍为 0。Mac 证据：
+
+`/Users/wahaha/interior-night-worker/output/production/qa_inbox_smoke/{assets, browser, attached}/`
+
+传输仅测试过单件且只在内网，不代表 37 件 Windows 候选已全量传输。**生产上线前**还要从统一 `04_visual_browser_queue.json` 自动生成服务端允许清单、轮换证书与短期令牌、实现批量幂等上传及中央回执，再跑全量 Browser QA。临时测试服务已经正常退出，双方临时令牌及 Mac TLS 私钥已清理。
