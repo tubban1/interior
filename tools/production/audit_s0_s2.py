@@ -157,7 +157,16 @@ def audit(runtime,out):
     # commit as this auditor (which only modifies separate production code).
     tree=git("HEAD:interior_engine/catalog/items")
     blob=git("HEAD:interior_engine/catalog/registry.py")
-    check(reg.get("items_tree_oid")==tree,"runtime Registry item source tree mismatch")
+    # S0 captures immutable original geometry files, not a promise to freeze all
+    # later S3 source growth. Every signed blob must remain byte-identical.
+    if __package__:
+        from .s0_source_extensions import verify_additive_tree
+    else:
+        from s0_source_extensions import verify_additive_tree
+    try:
+        verify_additive_tree(ROOT,reg.get("items_tree_oid"),tree)
+    except ValueError:
+        errors.append("runtime Registry item source tree mismatch")
     check(reg.get("registry_blob_oid")==blob,"runtime Registry source blob mismatch")
     check(reg.get("form_count")==len(items),"runtime registry count mismatch")
     if errors:raise ValueError("Runtime evidence invalid: "+repr(errors))

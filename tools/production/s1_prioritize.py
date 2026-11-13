@@ -87,8 +87,16 @@ def validate_s0(receipt, inventory, runtime):
            "S0 runtime source mismatch")
     ensure(receipt["runtime_source_registry_blob_oid"]==runtime["registry_blob_oid"],
            "S0 registry code mismatch")
-    ensure(runtime["items_tree_oid"]==git("HEAD:interior_engine/catalog/items"),
-           "Registry source items different from signed S0 source")
+    if __package__:
+        from .s0_source_extensions import verify_additive_tree
+    else:
+        from s0_source_extensions import verify_additive_tree
+    try:
+        verify_additive_tree(ROOT,runtime["items_tree_oid"],
+                             git("HEAD:interior_engine/catalog/items"))
+    except ValueError as exc:
+        raise ValueError("S1 input contract invalid: Registry signed source"
+                         " tree tampered (not an additive S3 extension)") from exc
     ensure(runtime["registry_blob_oid"]==git("HEAD:interior_engine/catalog/registry.py"),
            "Registry implementation changed since signed S0")
     for name in S0_INPUTS:
