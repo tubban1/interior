@@ -7,12 +7,18 @@ inside wall ran down to z=0.971 cm, then stepped back up to the fillet start at 
 """
 import importlib
 import math
+import pathlib
 import sys
 import types
 import unittest
 
 
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
 def _load():
+    """Import the repo-root interior_engine in isolation: other tests put cloud/ on sys.path, whose
+    own interior_engine package would shadow it. Everything touched is restored afterwards."""
     added = []
     for name in ("bpy", "mathutils", "bmesh"):
         if name not in sys.modules:
@@ -21,13 +27,18 @@ def _load():
     if "mathutils" in added:
         for attr in ("Vector", "Matrix", "Euler", "Quaternion"):
             setattr(sys.modules["mathutils"], attr, object)
+    saved = {k: sys.modules.pop(k) for k in list(sys.modules) if k == "interior_engine" or k.startswith("interior_engine.")}
+    old_path = list(sys.path)
+    sys.path.insert(0, str(ROOT))
     try:
-        sys.modules.pop("interior_engine.catalog.items._decor", None)
         return importlib.import_module("interior_engine.catalog.items._decor")
     finally:
+        sys.path[:] = old_path
+        for k in [k for k in sys.modules if k == "interior_engine" or k.startswith("interior_engine.")]:
+            sys.modules.pop(k)
+        sys.modules.update(saved)
         for name in added:
             sys.modules.pop(name, None)
-        sys.modules.pop("interior_engine.catalog.items._decor", None)
 
 
 DECOR = _load()
