@@ -34,6 +34,11 @@ FESTIVE_TEX={
     "mirror":(60,"#C9CFD0","#D3D8D9",.0),"linen_sheer":(1800,"#E6DDCD","#F4EDE1",.00008),
     # 2026-11-11 P2: raw stoneware foot ring under glazed pieces (gritty, matte)
     "ceramic_bisque":(1300,"#B9A68C","#D8C8B0",.00030),
+    "ceramic_white":(950,"#E5E3DE","#FAF9F6",.00008),
+    "leather_black":(390,"#161A1F","#33383D",.00012),
+    "leather_brown":(390,"#674837","#A77C59",.00012),
+    "cotton":(1650,"#DCD3C5","#F5EFE6",.00015),
+    "velvet":(2200,"#4C5E66","#778790",.00006),
 }
 
 def create(name):
@@ -43,6 +48,8 @@ def create(name):
       "oak":("#C99B68",.45,0),"walnut":("#77503B",.42,0),
       "linen":("#D8C8B0",.80,0),"sofa_fabric":("#89947B",.78,0),
       "ceramic":("#E7DED0",.38,0),"glass":("#FFFFFF",.035,0),
+      "ceramic_white":("#F5F4F0",.35,0),"leather_black":("#22262B",.58,0),"leather_brown":("#825D42",.58,0),"cotton":("#E8E0D2",.84,0),"velvet":("#637782",.62,0),
+      "glass_clear":("#FFFFFF",.035,0),
       "brass":("#B18A51",.30,1),"wall_paint":("#F3EDE2",.88,0),
       "dark_wood":("#4B4A43",.46,0),"linen_oat":("#D8C8B0",.82,0),
       "fabric_clay":("#B86F50",.77,0),
@@ -99,7 +106,7 @@ def create(name):
     p.inputs["Base Color"].default_value=rgba(color)
     p.inputs["Roughness"].default_value=rough
     p.inputs["Metallic"].default_value=metal
-    if name=="glass":
+    if name in ("glass","glass_clear"):
         # EEVEE 5.2: opaque-alpha refractive surface needs DITHERED and raytrace
         # refraction; BLENDED+alpha=.18 is only a translucent overlay (round1 fog).
         p.inputs["Transmission Weight"].default_value=1.0
@@ -111,7 +118,7 @@ def create(name):
         m.use_raytrace_refraction=True
         m.refraction_depth=.004
     lk.new(p.outputs["BSDF"],out.inputs["Surface"])
-    if name=="glass":
+    if name in ("glass","glass_clear"):
         m.diffuse_color=(.93,.95,.95,.22)  # Workbench preview: see-through glass
         return m
     if name=="water":
@@ -440,7 +447,7 @@ def create(name):
     ramp.color_ramp.elements[1].position=.8
     ramp.color_ramp.elements[1].color=rgba(light)
     lk.new(tex.outputs["Fac"],ramp.inputs["Fac"])
-    if name in ("ceramic","ceramic_sage","ceramic_charcoal"):
+    if name in ("ceramic","ceramic_sage","ceramic_charcoal","ceramic_white"):
         # 2026-11-11 P2 (audit: glaze too uniform): a soft centimetre-scale variation in glaze
         # thickness (+/-4 % value) on top of the fine speckle, so a glazed surface is not one flat tone.
         pool=node(ns,"ShaderNodeTexNoise",-500,-120)
