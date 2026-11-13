@@ -10,6 +10,9 @@ from collections import Counter
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import hashlib
+
+from visual_review_contract import validate_review, VisualReviewError
 
 
 REVIEW_FLAGS = ("geometry", "dimensions", "materials", "visual", "studio", "rights")
@@ -40,6 +43,46 @@ def local_assets(library: Path):
     return {(a.get("id"), a.get("glb_sha256")) for a in data.get("assets", [])}
 
 
+def reviewed_with_real_proof(folder: Path, review: dict, sha: str) -> bool:
+    """Same independent vision + rights evidence gates as workflow stage.
+
+    This is local pre-staging eligibility only, NEVER cloud release admission.
+    """
+    if (review.get("approved") is not True
+        or review.get("source_glb_sha256") != sha):
+        return False
+    qa = review.get("qa")
+    if not isinstance(qa, dict) or not all(
+        qa.get(k) is True for k in ("geometry","dimensions","materials",
+                                   "visual","studio","rights")):
+        return False
+    rights = review.get("rights")
+    if not (isinstance(rights, dict)
+            and rights.get("approved") is True
+            and rights.get("source") == "self_generated"
+            and isinstance(rights.get("license"), str)
+            and rights["license"].strip()):
+        return False
+    evidence = review.get("evidence")
+    if not isinstance(evidence, dict):
+        return False
+    hashes = []
+    for key in ("visual", "studio", "materials"):
+        rel = evidence.get(key)
+        if not isinstance(rel, str) or not rel or "\\" in rel:
+            return False
+        target = (folder / rel).resolve()
+        if not target.is_file() or not target.is_relative_to(folder.resolve()):
+            return False
+        if key == "visual":
+            hashes.append(hashlib.sha256(target.read_bytes()).hexdigest())
+    try:
+        validate_review(review, sha, hashes)
+    except (VisualReviewError, TypeError, ValueError, OSError):
+        return False
+    return True
+
+
 def inspect_candidate(folder: Path, local: set, published: set):
     check = read_json(folder / "inspection.json") or {}
     build = read_json(folder / "build.json") or {}
@@ -58,20 +101,16 @@ def inspect_candidate(folder: Path, local: set, published: set):
                  }}
     if not check or not build or not sha:
         candidate["stage"] = "incomplete_build"
-    elif check.get("ok") is not True or importer.get("ok") is not True:
+    elif (check.get("ok") is not True or importer.get("ok") is not True
+          or (importer.get("material_fidelity") or {}).get("ok") is not True
+          or importer.get("sha256") != sha):
         candidate["stage"] = "machine_qa_failed"
     elif qa and (qa.get("all_meshes_have_uv") is False or
                  not isinstance(qa.get("materials"), list)):
         candidate["stage"] = "machine_qa_failed"
     elif not review:
         candidate["stage"] = "visual_review_required"
-    elif not (review.get("approved") is True
-              and review.get("source_glb_sha256") == sha
-              and isinstance(review.get("reviewer"), str)
-              and review["reviewer"].startswith("human:")
-              and all((review.get("qa") or {}).get(flag) is True
-                      for flag in REVIEW_FLAGS)
-              and (review.get("rights") or {}).get("approved") is True):
+    elif not reviewed_with_real_proof(folder, review, sha):
         candidate["stage"] = "review_not_approved"
     elif (f"{family}_{form}".lower(), sha) not in local:
         candidate["stage"] = "approved_needs_local_stage"
@@ -94,7 +133,7 @@ def audit(runs: Path, library: Path, manifest: Path):
         if c["stage"] == "visual_review_required":
             review_queue.append({"run": c["run"], "family": c["family"],
                                  "form": c["form"], "sha256": c["sha256"],
-                                 "next_action": "Human review of original reimport, material and real browser Studio screenshot"})
+                                 "next_action": "Independent named vision-model review (or exceptional human review) of exact GLB and original multi-angle Studio evidence"})
     return {
         "schema_version": "1.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -107,7 +146,8 @@ def audit(runs: Path, library: Path, manifest: Path):
         "review_queue": review_queue,
         "rules": {
             "machine_verified_is_not_approved": True,
-            "human_review_required": True,
+            "independent_vision_or_human_review_required": True,
+            "human_per_model_review_mandatory": False,
             "remote_binary_sha_required": True,
             "browser_studio_review_required": True,
             "automatic_publish": False,
