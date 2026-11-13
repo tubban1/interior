@@ -2,13 +2,14 @@
 """Local durable nightly Interior Blender worker, stdlib-only, one job per tick.
 
 Both hosts load the SAME Git-versioned job plan, partitioned by host ID.
-A host's SQLite database records attempts and immutable candidate outputs;
+A host's SQLite database records attempts; each Form/profile has one mutable candidate output;
 no local HTTP port, cloud secret, or asset publication is required.
 """
 from __future__ import annotations
 
 import argparse
 import ctypes
+import hashlib
 from datetime import datetime, timedelta
 import json
 import os
@@ -272,8 +273,8 @@ def write_report(conn, host: str) -> Path:
 
 
 def recover_interrupted(conn):
-    # Worker lock is held, so an existing "running" row can only come from
-    # a previous worker crash/restart. Never overwrite old build run outputs.
+    # Worker lock is held. A crashed attempt reuses the same durable work slot;
+    # the build transaction keeps the last verified candidate until replacement.
     with conn:
         for job_id, attempts in conn.execute(
             "SELECT id,attempts FROM jobs WHERE status='running'").fetchall():
@@ -298,9 +299,11 @@ def claim(conn, host: str, max_per_night: int) -> dict | None:
         return None
     job_id, family, form, params_json, attempts = row
     attempt = attempts + 1
-    run_id = job_id + "-a" + str(attempt)
-    if len(run_id) > 61:
-        raise RuntimeError("Run ID too long: " + run_id)
+    # One durable mutable candidate per queued Form/profile, not one GLB per attempt.
+    seed = json.dumps({"family": family, "form": form,
+                       "profile": json.loads(params_json)}, sort_keys=True,
+                      separators=(",", ":"))
+    run_id = "work-" + hashlib.sha256(seed.encode("utf-8")).hexdigest()[:20]
     with conn:
         conn.execute(
             "UPDATE jobs SET status='running',attempts=?,run_id=?,started=?,heartbeat=?,"

@@ -51,7 +51,8 @@ class NightWorkerTests(unittest.TestCase):
                 with mock.patch.object(nf,"commit",return_value="deadbeef"):
                     second=nf.claim(conn,"mac",12)
                 self.assertEqual(second["attempt"],2)
-                self.assertNotEqual(first["run_id"],second["run_id"])
+                self.assertEqual(first["run_id"],second["run_id"])
+                self.assertTrue(first["run_id"].startswith("work-"))
                 nf.recover_interrupted(conn)
                 self.assertEqual(conn.execute("SELECT status FROM jobs").fetchone()[0], "failed")
 
