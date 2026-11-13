@@ -122,6 +122,21 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
             a = j * (cols + 1) + i
             F.append((a, a + 1, a + cols + 2, a + cols + 1))
     ob = mesh_object(o, part, V, F, [p["fabric"]], smooth=True)
+    # QA34: flat-fabric UVs (metres): u = arc length along each row, v = height. Box projection put
+    # a texture seam down every pleat flank; the exporter uses this layer instead (AUTHORED_UV).
+    # Solidify copies it to the back face and interpolates it on the 3 mm edge.
+    uvl = ob.data.uv_layers.new(name="authored_m")
+    arc = []
+    for j in range(rows + 1):
+        row = [0.0]
+        for i in range(1, cols + 1):
+            row.append(row[-1] + math.dist(V[j * (cols + 1) + i - 1], V[j * (cols + 1) + i]))
+        arc.append(row)
+    for poly in ob.data.polygons:
+        for li in poly.loop_indices:
+            vi = ob.data.loops[li].vertex_index
+            j, i = divmod(vi, cols + 1)
+            uvl.data[li].uv = (arc[j][i] / 100, V[vi][2] / 100)
     so = ob.modifiers.new("cloth_thickness", "SOLIDIFY"); so.thickness = .003; so.offset = 0.0
     # rolled hem along the bottom row
     HV, HF, HM = [], [], []

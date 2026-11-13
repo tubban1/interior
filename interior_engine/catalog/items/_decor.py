@@ -195,7 +195,11 @@ def vessel_profile(outer, wall, floor_t, foot_recess=0.25, foot_ring=0.7):
     prof += lip
     inner = []
     for r, z in reversed(outer[:-1]):
-        if z < floor_t + .2:
+        # QA34 (candle/tealight votive, 192 opposed corner normals at z=0.971 cm): the floor fillet
+        # below starts at floor_t + .3, so an inside-wall point at or below that height made the
+        # section step back UP (0.971 -> 1.0 cm), folding a 0.29 mm reversed sliver into the wall.
+        # Profiles with no inside point in (floor_t+.2, floor_t+.3] are unchanged.
+        if z <= floor_t + .3 + 1e-6:
             break
         inner.append((max(.15, r - wall), z))
     prof += [(max(.15, r_lip - wall), z_lip)] + inner

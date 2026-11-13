@@ -141,16 +141,27 @@ def _offset(seed: str) -> tuple[float, float]:
     return (h[0] / 255.0 * 2.0, h[1] / 255.0 * 2.0)
 
 
+AUTHORED_UV = "authored_m"
+
+
 def box_uv(ob, tiles: dict[int, float]) -> None:
-    """World-metre box projection; U follows each island's longest axis (wood grain)."""
+    """World-metre box projection; U follows each island's longest axis (wood grain).
+
+    QA34 (curtain/straight): a pleated sheet flips its dominant axis on every pleat flank, so box
+    projection put a texture seam down each fold. A generator may author a UV layer named
+    AUTHORED_UV holding flat-fabric coordinates in metres; it is then used (scaled by the material
+    tile, same island offset) instead of the projection. Meshes without it are unchanged.
+    """
     me = ob.data
     bm = bmesh.new()
     bm.from_mesh(me)
     bm.verts.ensure_lookup_table()
     bm.verts.index_update()
     for layer in list(bm.loops.layers.uv):
-        bm.loops.layers.uv.remove(layer)
+        if layer.name != AUTHORED_UV:
+            bm.loops.layers.uv.remove(layer)
     uv = bm.loops.layers.uv.new("UVMap")
+    authored = bm.loops.layers.uv.get(AUTHORED_UV)  # re-fetch: layer handles shift on removal
     mw = ob.matrix_world
     nmat = mw.to_3x3().inverted_safe().transposed()
     world = [mw @ v.co for v in bm.verts]
@@ -181,8 +192,14 @@ def box_uv(ob, tiles: dict[int, float]) -> None:
         tile = tiles.get(f.material_index, 0.25)
         ou, ov = _offset(f"{ob.name}:{order[r]}")
         for loop in f.loops:
+            if authored is not None:
+                a = loop[authored].uv
+                loop[uv].uv = (a[0] / tile + ou, a[1] / tile + ov)
+                continue
             p = world[loop.vert.index]
             loop[uv].uv = ((p[ua] - lo[r][ua]) / tile + ou, (p[va] - lo[r][va]) / tile + ov)
+    if authored is not None:
+        bm.loops.layers.uv.remove(authored)
     bm.to_mesh(me)
     bm.free()
     me.uv_layers.active = me.uv_layers["UVMap"]
@@ -379,11 +396,30 @@ def convert_material(mat, rig: _BakeRig) -> dict:
         _bake_into(mat, normal_img, "NORMAL")
         info["normal"] = f"tangent {rig.px}px"
     _rebuild(mat, base_img, normal_img, constants)
+    _fold_sheen_weight(mat, info)
     # Workbench/solid display colour follows the baked average so previews match the GLB.
     if base_img is not None:
         m = [_srgb_to_linear(v) for v in info["mean_srgb"]]
         mat.diffuse_color = (m[0], m[1], m[2], mat.diffuse_color[3])
     return info
+
+
+def _fold_sheen_weight(mat, info: dict) -> None:
+    """KHR_materials_sheen has no weight: intensity is sheenColorFactor. Blender's exporter writes
+    the Sheen Tint (white) and drops Sheen Weight, so every fabric with weight .12-.2 left as
+    sheenColor (1,1,1) = full white sheen, which bleached dark fabrics at grazing angles (QA34
+    floor_mat/door: fabric_ink pile rendered near-white). Fold the weight into the tint instead.
+    """
+    p = _principled(mat)
+    if p is None:
+        return
+    w = float(p.inputs["Sheen Weight"].default_value)
+    if w <= 0.0 or p.inputs["Sheen Tint"].is_linked:
+        return
+    tint = list(p.inputs["Sheen Tint"].default_value)
+    p.inputs["Sheen Tint"].default_value = (tint[0] * w, tint[1] * w, tint[2] * w, tint[3])
+    p.inputs["Sheen Weight"].default_value = 1.0
+    info["sheen_color_linear"] = [round(tint[k] * w, 4) for k in range(3)]
 
 
 def _linear_to_srgb(c: float) -> float:
