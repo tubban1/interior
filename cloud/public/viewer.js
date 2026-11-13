@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 // Read-only Viewer. Browser fetches QA-approved GLB assets to render;
 // there is deliberately no exporter, no download button, and no write API.
@@ -35,18 +36,25 @@ function setupThree() {
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.35;
+  renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  world.add(new THREE.HemisphereLight(0xffffff, 0xb5aa95, 3.1));
-  const sun = new THREE.DirectionalLight(0xfff4df, 2.2);
+  // Pre-filtered neutral studio environment is required for glTF metallic PBR:
+  // direct lights alone leave brass/chrome effectively black without reflections.
+  const envGenerator = new THREE.PMREMGenerator(renderer);
+  const envScene = new RoomEnvironment();
+  world.environment = envGenerator.fromScene(envScene).texture;
+  envScene.dispose();
+  envGenerator.dispose();
+  world.add(new THREE.HemisphereLight(0xffffff, 0xb5aa95, 1.15));
+  const sun = new THREE.DirectionalLight(0xfff4df, 1.65);
   sun.position.set(-4, 9, 6);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.left = sun.shadow.camera.bottom = -12;
   sun.shadow.camera.right = sun.shadow.camera.top = 12;
   world.add(sun);
-  const fill = new THREE.DirectionalLight(0xd5e7ff, 0.65);
+  const fill = new THREE.DirectionalLight(0xd5e7ff, 0.35);
   fill.position.set(5, 3, -4);
   world.add(fill);
   perspective = new THREE.PerspectiveCamera(40, 1, 0.01, 120);
