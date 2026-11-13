@@ -63,3 +63,28 @@ python tools/production/publish_ready.py --packet <Ready包> --glb <GLB> --admis
 ## 设备故障与并发约束
 
 每个构建有唯一 attempt_id / 参数 / source_commit / GLB SHA / image SHA。OWL 超时先查磁盘日志，别重复启动已完成的 Blender。不要抢别的会话的锁、清理他人的工作树、重启 OWL Runtime 或绕过远端安全授权。上传对象不可变，二进制不进入 Git。用户不必逐个肉眼审核：可由独立视觉 Agent 审核，但不通过必须保留客观阻塞。
+
+## 2026-11-13 接口收尾与真实五阶段数据
+
+- 当前正式调度输入为 interior.live_form_worklist.v2。旧版 v1 的 form_registered 等字段不再使用。dispatch_plan.py 会消费 source_declared、build_status 和 published，并跳过已经技术验收或正式发布的 Form。
+- Mac/Windows 分别运行 host_probe.py --out host.json，读取当前 RAM、CPU 负载、Blender 占用与可选 GPU。可将多个快照合并到 JSON 数组，通过 dispatch_plan.py --hosts hosts.json --limit 10 排期。两台机器可处理不同任务；每台 Blender 保持独立互斥锁。--execute-local 执行前重新探测本机资源，失效的旧快照不能启动构建。默认只规划，不隐式调用远程 Agent。
+- 外部工作树的真实构建证据可通过 live_worklist.py --runs MOUNTED_RUNS_DIR 导入，也可按完整 SHA 核验后复制到主项目 output/component_factory/runs。必须校验真实 GLB 2.0 / PBR / SHA、build.json、import_check.json、源码 commit；只有 Python 文件声明或预览图片不能算已构建。
+- 阶段 3 的否决保留原始视觉模型 JSON、多视角 PNG、GLB SHA 与优化问题。通过 five_stage_dashboard.py --review-ledger REVIEW_LEDGER 重新核对原始 JSON、GLB、图片哈希后计入看板。未知数据不能当作零或通过。
+
+Windows 主项目已归档 2026-11-13 第三轮技术及视觉证据：
+output/component_factory/runs/stage02-table-square-r3-20261113、
+stage02-table-oval-r3-20261113、stage02-table-extendable-r3-20261113、
+stage02-chair-folding-r3-20261113、stage02-chair-rocking-r3-20261113。
+视觉账本路径：output/production/vision_reports/stage3_r3_review_ledger_20261113.json。
+对应 raw 目录存储五份实际 Codex 模型响应。此次五个新 Form 的 Blender
+构建及重新导入全部技术通过，五件均未通过独立视觉审核，全部不得进入 Ready 或 Published。
+
+Windows 可生成实际进度报表：
+
+    python tools/production/five_stage_dashboard.py --root . --review-ledger output/production/vision_reports/stage3_r3_review_ledger_20261113.json --out output/production/five_stage_real.json --html output/production/five_stage_real.html
+
+Stage 4 仍保持严格门禁：只有真实的 Stage-3 Ready、版权来源、
+不可变 Blob 远端 SHA、Viewer desktop/mobile、实际回滚和七项审核证据
+齐全，stage_blob.py --upload 暂存后再调用 publish_ready.py --publish
+生成 Git PR 提案；生产合并、线上真实 Viewer 和 MCP smoke 验证后才能
+产生正式 Published 回执。离线 mock、源码合并和 Blob 暂存都不是发布。

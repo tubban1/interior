@@ -8,12 +8,16 @@ A missing execution ledger is UNKNOWN, not zero or a passed status.
 from __future__ import annotations
 import argparse
 from collections import Counter
+import hashlib
 from datetime import datetime, timezone
 from html import escape
 import json
 from pathlib import Path
 
-from five_stage_packet import validate, HandoffRejected
+if __package__:
+    from .five_stage_packet import validate, HandoffRejected
+else:
+    from five_stage_packet import validate, HandoffRejected
 
 ROOT=Path(__file__).resolve().parents[2]
 STAGES=("Family universe / contract", "Execution worklist", "Flexible build",
@@ -46,13 +50,82 @@ def packet_stats(folder: Path):
             "rejected_count":len(rejected),"rejected":rejected}
 
 
-def build_report(root: Path, *, packets: Path | None = None) -> dict:
+
+def read_review_evidence(root: Path, ledger: Path, *, run_roots=None):
+    """Count actual independent Vision review decisions only after byte checks.
+
+    Refusing missing remote-host evidence is safer than treating report JSON
+    alone as a passed production QA. A negative review is never a Ready asset.
+    """
+    data=read(ledger)
+    if not data or data.get("schema_version")!="interior.stage3.vision-review-ledger.v1":
+        raise ValueError("Unknown Stage-3 visual review ledger")
+    reviews=data.get("models")
+    if not isinstance(reviews,list):
+        raise ValueError("Missing Stage-3 review entries")
+    roots=[root/"output/component_factory/runs"]+[Path(x) for x in (run_roots or [])]
+    def h(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    seen=set()
+    decisions=Counter()
+    for row in reviews:
+        attempt=row.get("attempt_id")
+        if not isinstance(attempt,str) or not attempt or "/" in attempt or "\\" in attempt or attempt in seen:
+            raise ValueError("Duplicate/unsafe Stage-3 review attempt")
+        seen.add(attempt)
+        run=next((x/attempt for x in roots if (x/attempt/"import_check.json").is_file()),None)
+        if run is None:
+            raise ValueError("Source GLB/QA run missing for reviewed attempt: "+attempt)
+        glbs=list((run/"items").glob("*/item.glb"))
+        if len(glbs)!=1 or h(glbs[0])!=row.get("glb_sha256"):
+            raise ValueError("Stage-3 review GLB hash mismatch: "+attempt)
+        qa=read(run/"import_check.json")
+        if qa.get("ok") is not True or qa.get("sha256")!=row["glb_sha256"]:
+            raise ValueError("Stage-3 review machine QA not for exact GLB")
+        raw_path=row.get("raw_review_path")
+        if (not isinstance(raw_path,str) or
+                raw_path.count("/")!=1 or not raw_path.startswith("raw/") or
+                ".." in raw_path or "\\" in raw_path):
+            raise ValueError("Invalid original model response path")
+        raw_file=ledger.parent/raw_path
+        if not raw_file.is_file() or h(raw_file)!=row.get("raw_review_sha256"):
+            raise ValueError("Independent reviewer response changed or missing")
+        raw=read(raw_file)
+        for field in ("decision","confidence","scores","issues"):
+            expected="needs_optimization" if field=="decision" else row[field]
+            if raw.get(field)!=expected:
+                raise ValueError("Review summary is inconsistent with original Codex response")
+        pictures=row.get("screenshots")
+        if not isinstance(pictures,list) or len(pictures)<2:
+            raise ValueError("Multi-angle visual evidence missing")
+        for photo in pictures:
+            view=photo.get("view")
+            if view not in ("cycles","closeup","material","front","side","rear"):
+                raise ValueError("Unsupported evidence view")
+            image=run/"qa"/("reimport_"+view+".png")
+            if not image.is_file() or h(image)!=photo.get("sha256"):
+                raise ValueError("Visual evidence SHA mismatch for "+attempt)
+        if row.get("ready") is not False:
+            raise ValueError("A negative vision review must not be marked Ready")
+        decisions[row["visual_state"]]+=1
+    if data.get("visual_blocked")!=len(reviews) or data.get("visual_approved")!=0:
+        raise ValueError("Stage-3 review count inconsistencies")
+    return {"verified_actual_vision_reviews":len(reviews),
+            "rejected_for_optimization":decisions.get("needs_optimization",0),
+            "repair_budget_exhausted":sum(bool(x.get("repair_budget_exhausted")) for x in reviews)}
+
+def build_report(root: Path, *, packets: Path | None = None,
+                 run_roots: list[Path] | None = None,
+                 review_ledger: Path | None = None) -> dict:
     inventory=read(root/"catalog/home_inventory_open_world.v4.json")
     worklist=read(root/"catalog/execution_worklist.v1.json")
     manifest=read(root/"cloud/manifest.json")
     if not inventory or not worklist or not manifest:
         raise ValueError("Missing canonical Family inventory, execution worklist or cloud manifest")
-    from build_execution_worklist import canonical, sha
+    if __package__:
+        from .build_execution_worklist import canonical, sha
+    else:
+        from build_execution_worklist import canonical, sha
     family_count=len(inventory["families"])
     if family_count != inventory["counts"]["total_named_Family"]:
         raise ValueError("Family universe count mismatch")
@@ -76,8 +149,13 @@ def build_report(root: Path, *, packets: Path | None = None) -> dict:
     counts=pk["results"] if pk else {}
     live_forms=None
     if len(tasks)==500:
-        from live_worklist import build as build_form_worklist
-        live_forms=build_form_worklist(root=root,inventory=inventory,ranking=ranking)
+        if __package__:
+            from .live_worklist import build as build_form_worklist
+        else:
+            from live_worklist import build as build_form_worklist
+        live_forms=build_form_worklist(root=root,inventory=inventory,ranking=ranking,
+                                       run_roots=run_roots)
+    reviewed=read_review_evidence(root,Path(review_ledger),run_roots=run_roots) if review_ledger else None
     stages=[
         {"stage":0,"title":STAGES[0],
          "status":"open_world_family_catalog_versioned",
@@ -108,10 +186,14 @@ def build_report(root: Path, *, packets: Path | None = None) -> dict:
          "input":"stage-1 task and authorized Agent/host (Mac or Windows)",
          "output":"pinned candidate GLB and actual Blender/re-import artifacts"},
         {"stage":3,"title":STAGES[3],
-         "status":"packet_verified" if pk else "waiting_for_real_vision_reviews",
+         "status":"vision_reviewed_not_ready" if reviewed and reviewed["rejected_for_optimization"] else
+                  ("packet_verified" if pk else "waiting_for_real_vision_reviews"),
          "metrics":{"ai_or_human_ready_receipts":counts.get((3,"ready"),0) if pk else None,
                     "needs_optimization_receipts":counts.get((3,"needs_optimization"),0) if pk else None,
-                    "independent_vision_calls":None},
+                    "independent_vision_calls":None,
+                    "verified_actual_vision_reviews":reviewed["verified_actual_vision_reviews"] if reviewed else None,
+                    "vision_needs_optimization":reviewed["rejected_for_optimization"] if reviewed else None,
+                    "repair_budget_exhausted":reviewed["repair_budget_exhausted"] if reviewed else None},
          "input":"stage-2 immutable candidate + technical QA + real screenshots",
          "output":"independent vision scores, optimization issues or Ready receipt"},
         {"stage":4,"title":STAGES[4],"status":"manifest_only_not_live_proof",
@@ -129,6 +211,7 @@ def build_report(root: Path, *, packets: Path | None = None) -> dict:
             "inventory":str(root/"catalog/home_inventory_open_world.v4.json"),
             "worklist":str(root/"catalog/execution_worklist.v1.json"),
             "stage_packets":str(packet_dir),
+            "actual_review_ledger":str(review_ledger) if review_ledger else None,
             "cloud_manifest":str(root/"cloud/manifest.json"),
         },
         "source_semantics":{"source_of_truth":"open_world_family_inventory",
@@ -173,10 +256,15 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,default=ROOT)
     p.add_argument("--packets",type=Path)
+    p.add_argument("--review-ledger",type=Path,
+                   help="Actual independent AI review ledger with verifiable GLB and screenshot evidence")
+    p.add_argument("--runs",action="append",type=Path,default=[],
+                   help="Additional actual Blender candidate runs from authorized mounted hosts")
     p.add_argument("--out",type=Path)
     p.add_argument("--html",type=Path)
     args=p.parse_args()
-    report=build_report(args.root.resolve(),packets=args.packets)
+    report=build_report(args.root.resolve(),packets=args.packets,run_roots=args.runs,
+                        review_ledger=args.review_ledger)
     if args.out:
         args.out.parent.mkdir(parents=True,exist_ok=True)
         args.out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf8")

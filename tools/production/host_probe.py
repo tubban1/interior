@@ -36,11 +36,23 @@ def probe():
         if os.name=="nt": out=subprocess.check_output(["tasklist","/FO","CSV","/NH"],text=True,stderr=subprocess.DEVNULL); busy=any(x.lower().startswith('"blender') for x in out.splitlines())
         else: busy=subprocess.run(["pgrep","-i","-x","Blender"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
     except (OSError,subprocess.SubprocessError): busy=None
+    cpu_load=None
+    try:
+        if os.name == "nt":
+            raw=subprocess.check_output(["powershell.exe","-NoProfile","-NonInteractive",
+                "-Command","Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average | Select-Object -ExpandProperty Average"],
+                text=True,stderr=subprocess.DEVNULL,timeout=8).strip()
+            cpu_load=float(raw.splitlines()[-1])
+        else:
+            cpu_load=min(100.0,100.0*os.getloadavg()[0]/max(1,cpu))
+    except (OSError,ValueError,IndexError,subprocess.SubprocessError):
+        cpu_load=None
     gpu=None
     if shutil.which("nvidia-smi"):
         try: gpu=subprocess.check_output(["nvidia-smi","--query-gpu=name,memory.free","--format=csv,noheader"],text=True,stderr=subprocess.DEVNULL).strip().splitlines()
         except subprocess.SubprocessError: pass
-    return {"schema_version":"interior.host_probe.v1","host":platform.node(),"platform":platform.system().lower(),"physical_ram_bytes":total,"available_ram_bytes":available,"cpu_count":cpu,"blender_busy":busy,"gpu_optional":gpu}
+    return {"schema_version":"interior.host_probe.v1","host":platform.node(),"platform":platform.system().lower(),"physical_ram_bytes":total,"available_ram_bytes":available, "cpu_count":cpu,"cpu_load_pct":round(cpu_load,1) if cpu_load is not None else None,
+            "blender_busy":busy,"gpu_optional":gpu}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(); p.add_argument("--out"); a=p.parse_args(); data=probe(); raw=json.dumps(data,sort_keys=True,indent=2)+"\n"
