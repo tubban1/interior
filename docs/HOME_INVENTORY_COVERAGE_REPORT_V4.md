@@ -38,6 +38,6 @@
 
 尚未完成、不能假称完成：413 个潜在跨族 Form/Family 关系的逐条语义裁决；对新 2,473 个 Family 逐项确定完整 Form 结构，才能算真实独立模型总数；根据实物和功能证据对 206 个全局语义及专业规则深入验收。ISO/ETIM/GS1 所有标准条目和世界所有商品 SKU 没有被逐条导入；这套目录是**开放世界的家居模型覆盖清单**，不是关闭增量的绝对百科。
 
-**队列安全：** `catalog/s1_priority_plan.v1.json` 与既有 S2 SQLite 仅属于旧的 **1,208 Form** 排序，**现在不再代表整个平台的全量模型路线图**。本轮只扩展 S0 名称，不触发 Blender、自动派发 S2 或发布任何 GLB。应先完成 Family/Form 区分复核，然后重新计算正式全量的 S1/S2 排程。
+CURRENT 2026-11-13: Stage-1 source of truth is catalog/execution_worklist.v1.json (500 target Families), generated against the 2,973-Family inventory. Retired older S1/S2 queues are NOT production inputs.
 
 **覆盖参考（仅用于检查漏类，不是逐行商品证明）：** <https://www.ikea.com/ch/en/cat/products-products/>；<https://www.homedepot.com/>；<https://www.etim-international.com/classification/model-information/>；<https://www.gs1.ch/en/barcodes-standards/gs1-standards/share/global-product-classification-gpc>。

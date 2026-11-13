@@ -70,6 +70,6 @@
 
 产生 **一个统一投影视图**：24 Category、20 个可选 Subcategory、500 Family、1,206 Form、173 个语义定义、504 个原生参数的分类回执与 29 个身份冲突清单。不会启动 Blender、执行 S3、批准模型或改变云端资源。
 
-S0–S2 主审计 `tools/production/audit_s0_s2.py` 已接入这份投影并生成 `00_s0_canonical.v2.json`；S0 的完整签收字段保持 `false`，直到上述治理事项真正闭环。
+CURRENT: The old combined S0-S2 audit entrypoint is retired. S0 source is catalog/home_inventory_open_world.v4.json and Stage-1 worklist is catalog/execution_worklist.v1.json.
 
 **当前适合的结论：S0 分类继承机制已定型，整体全家居参数体系仍处于待补全/待审核状态。不要提前推进 S1/S2 的新任务。**

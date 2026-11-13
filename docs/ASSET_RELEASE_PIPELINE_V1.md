@@ -8,7 +8,7 @@ Evidence 2026-11-12: 174 Claude build runs, 174 pending independent visual QA,
 | source_registered | Producer | committed Blender item source and parameter profile |
 | candidate_verified | Factory | GLB reimport, UV, material, size, SHA |
 | visual_review_required | Reviewer | before-after and 3D Studio appearance evidence |
-| local_approved_not_cloud_published | Human reviewer | explicit review.json with six QA booleans true and exact GLB SHA |
+| local_approved_not_cloud_published | Independent Vision Agent by default | source-pinned review.json, multi-angle evidence, six QA flags and exact GLB SHA |
 | cloud_binary_verified | Publisher | remote GLB upload, HTTPS GET and actual SHA-256 |
 | browser_verified | QA | real browser mesh, PBR, anchors, screenshot |
 | cloud_published | Integrator | immutable public manifest PR and live MCP furnished-scene check |

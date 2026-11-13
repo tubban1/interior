@@ -1,10 +1,9 @@
-﻿"""Five-stage data contracts, manual cross-host handoffs and read-only dashboard."""
+"""Five-stage data contracts, manual cross-host handoffs and read-only dashboard."""
 from __future__ import annotations
 from contextlib import closing
 import hashlib
 import json
 from pathlib import Path
-import sqlite3
 import struct
 import sys
 import tempfile
@@ -139,45 +138,68 @@ class DashboardTests(unittest.TestCase):
         self.root=Path(self.temp.name)
         for x in ("catalog","cloud","output/production"):
             (self.root/x).mkdir(parents=True,exist_ok=True)
-        (self.root/"catalog/s1_acceptance_receipt.v1.json").write_text(json.dumps({
-            "existing_source_tasks":88,"new_form_tasks":1120,"prioritized_items":1208,
-            "s0_source_digest":SHA,"S2_existing_37_item_legacy_queue_is_stale":True}))
-        (self.root/"catalog/s1_priority_plan.v1.json").write_text(json.dumps({
-            "tasks":[{"task_id":"INT-1","priority":"P1"},{"task_id":"INT-2","priority":"P2"}]}))
-        (self.root/"catalog/model_500_priority_plan.v1.json").write_text(json.dumps({
-            "S0_registered_families":46,"first500_new_model_targets":500,
-            "models_target_per_night":50,"production_nights":10}))
-        (self.root/"catalog/home_inventory_open_world.v4.json").write_text(json.dumps({
-            "families":[{"id":"example-a"},{"id":"example-b"}]}))
-        (self.root/"cloud/manifest.json").write_text(json.dumps({"asset_count":1,
-            "assets":[{"id":"existing","reviewed":False,"public_url":None}]}))
+        from build_execution_worklist import sha
+        self.inventory={
+            "counts":{"total_named_Family":2,
+                      "new_Family_without_Form_topology_list":1},
+            "families":[{"family_id":"a","forms":[]},
+                        {"family_id":"b","forms":["rect"]}],
+            "categories":[{"id":"seating"}],
+        }
+        (self.root/"catalog/home_inventory_open_world.v4.json").write_text(
+            json.dumps(self.inventory))
+        self.worklist={
+            "inventory_sha256":sha(self.inventory),
+            "target_count":2,
+            "target_per_night":50,
+            "planned_nights":10,
+            "status":"planned_not_dispatched",
+            "counts_by_state":{"authoring_candidate":1,
+                               "blocked_form_definition":1},
+            "tasks":[
+                {"task_id":"family:a","state":"blocked_form_definition","dispatch_started":False},
+                {"task_id":"family:b","state":"authoring_candidate","dispatch_started":False},
+            ],
+        }
+        self.plan_path=self.root/"catalog/execution_worklist.v1.json"
+        self.plan_path.write_text(json.dumps(self.worklist))
+        from build_execution_worklist import sha
+        ranking={"selection":[{"family_id":"a"},{"family_id":"b"}]}
+        (self.root/"catalog/model_500_priority_plan.v1.json").write_text(json.dumps(ranking))
+        self.worklist["ranking_sha256"]=sha(ranking)
+        self.plan_path.write_text(json.dumps(self.worklist))
+        (self.root/"cloud/manifest.json").write_text(json.dumps({
+            "asset_count":1,"assets":[{"id":"existing","reviewed":False,"public_url":None}]}))
 
-    def test_unknown_metrics_are_not_reported_as_zero(self):
+    def test_authoritative_family_and_first500_data_only(self):
         data=build_report(self.root)
         self.assertEqual(len(data["stages"]),5)
-        self.assertEqual(data["stages"][0]["metrics"]["contract_entries"],1208)
-        self.assertEqual(data["stages"][0]["metrics"]["total_universe_families"],2)
-        self.assertEqual(data["stages"][1]["metrics"]["first_500_new_model_targets"],500)
-        self.assertEqual(data["stages"][1]["metrics"]["prioritized_tasks"],2)
-        self.assertIsNone(data["stages"][2]["metrics"]["linked_to_current_s1_task_ids"])
-        self.assertIsNone(data["stages"][3]["metrics"]["vision_model_calls"])
+        self.assertEqual(data["stages"][0]["metrics"]["named_families"],2)
+        self.assertEqual(data["stages"][1]["metrics"]["selected_family_targets"],2)
+        self.assertEqual(data["stages"][1]["metrics"]["state_counts"],
+                         self.worklist["counts_by_state"])
+        self.assertIsNone(data["stages"][2]["metrics"]["verified_build_attempts"])
+        self.assertIsNone(data["stages"][3]["metrics"]["ai_or_human_ready_receipts"])
         self.assertEqual(data["stages"][4]["metrics"]["published_manifest_entries"],0)
         self.assertIn("not measured",render_html(data))
+        self.assertTrue(data["source_semantics"]["no_1208_form_planner_or_37_task_queue"])
 
-    def test_queue_is_read_only_and_stale_status_visible(self):
-        db=self.root/"output/production/s2_queue.sqlite3"
-        with closing(sqlite3.connect(db)) as conn:
-            conn.executescript("""
-            CREATE TABLE tasks(status TEXT NOT NULL,attempts INTEGER NOT NULL);
-            CREATE TABLE events(seq INTEGER);
-            INSERT INTO tasks VALUES ('ready',0),('leased',2);
-            INSERT INTO events VALUES (1);
-            """)
-        data=build_report(self.root)
-        counts=data["stages"][2]["metrics"]
-        self.assertEqual(counts["legacy_queue_tasks"],2)
-        self.assertEqual(counts["legacy_queue_claim_attempts"],2)
-        self.assertEqual(data["stages"][2]["status"],"legacy_queue_not_migrated")
+    def test_refuse_stale_inventory_or_malformed_worklist(self):
+        self.worklist["inventory_sha256"]="a"*64
+        self.plan_path.write_text(json.dumps(self.worklist))
+        with self.assertRaisesRegex(ValueError,"Stale execution worklist"):
+            build_report(self.root)
+        from build_execution_worklist import sha
+        self.worklist["inventory_sha256"]=sha(self.inventory)
+        self.worklist["tasks"][1]["task_id"]="family:a"
+        self.plan_path.write_text(json.dumps(self.worklist))
+        with self.assertRaisesRegex(ValueError,"duplicate task identities"):
+            build_report(self.root)
+
+    def test_absent_packet_directory_is_unknown_not_fake_zero(self):
+        report=build_report(self.root,packets=self.root/"missing-packets")
+        self.assertEqual(report["stages"][2]["status"],"waiting_for_execution_handoffs")
+        self.assertEqual(report["stages"][3]["status"],"waiting_for_real_vision_reviews")
 
 
 if __name__=="__main__":

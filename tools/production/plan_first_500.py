@@ -102,7 +102,7 @@ def score(f,existing_family,form_candidates):
 def prepare_form(family,forms,advanced):
     """Prefer an already enumerated & low-dependency Form. Do not invent one."""
     if not forms:
-        return None,[], "requires_Form_topology_definition"
+        return None,[], "blocked_form_definition"
     options=[]
     for x in forms:
         ops=set(x["geometry_operations_required"])
@@ -115,10 +115,10 @@ def prepare_form(family,forms,advanced):
         options.append((v,form,unmet))
     options.sort(key=lambda r:(-r[0],r[1]))
     v,form,unmet=options[0]
-    if unmet:return form,unmet,"requires_geometry_foundation"
+    if unmet:return form,unmet,"blocked_geometry_foundation"
     if family["category"] in SPACE_RULE_CATEGORIES:
-        return form,[], "requires_space_contract_preflight"
-    return form,[], "S3_candidate_after_acceptance"
+        return form,[], "blocked_space_contract"
+    return form,[], "authoring_candidate"
 
 def plan():
     v4=load(CAT/"home_inventory_open_world.v4.json")
@@ -189,10 +189,10 @@ def plan():
     # Producer ordering: ready with known Form first, then preflight, then
     # yet-unresolved Form topology. Keep category mix in waves via rotation.
     readiness_order={
-      "S3_candidate_after_acceptance":0,
-      "requires_space_contract_preflight":1,
-      "requires_geometry_foundation":2,
-      "requires_Form_topology_definition":3,
+      "authoring_candidate":0,
+      "blocked_space_contract":1,
+      "blocked_geometry_foundation":2,
+      "blocked_form_definition":3,
     }
     selected.sort(key=lambda x:(readiness_order[x["readiness"]],-x["score"],x["family_id"]))
     batches=[]
@@ -214,10 +214,10 @@ def plan():
               "blocking_dependencies":row["unimplemented_geometry_prerequisites"],
               "readiness":status,
               "target_status":"planned_not_claimed",
-              "owner_S3":"authoring_agent",
-              "owner_S4":"Windows Blender Night Factory",
-              "owner_S5_S6":"independent_technical_and_visual_QA",
-              "owner_S7_if_failed":"Claude defect remediation",
+              "owner_stage2":"authoring_agent",
+              "builder_stage2":"Windows Blender Night Factory",
+              "reviewer_stage3":"independent_technical_and_visual_QA",
+              "optimizer_stage3":"Claude defect remediation",
               "published":False
             }
             tasks.append(item)
@@ -228,8 +228,8 @@ def plan():
           "first_slot":i*50+1,"last_slot":(i+1)*50,
           "known_form":sum(x["first_form_ref"] is not None for x in tasks),
           "unresolved_form":sum(x["first_form_ref"] is None for x in tasks),
-          "ready_in_S1_subject_to_acceptance":sum(x["readiness"]=="S3_candidate_after_acceptance" for x in tasks),
-          "blocked_at_plan_time":sum(x["readiness"]!="S3_candidate_after_acceptance" for x in tasks),
+          "authoring_candidates":sum(x["readiness"]=="authoring_candidate" for x in tasks),
+          "blocked_at_plan_time":sum(x["readiness"]!="authoring_candidate" for x in tasks),
           "items":tasks,
           "date":"relative_night_"+str(i+1)+"_after_MCP_submission",
           "throughput_is_goal_not_observed":True
@@ -242,7 +242,7 @@ def plan():
          "duplicate existing Form model in new build queue")
     all_readiness=Counter(x["readiness"] for x in selected)
     plan_doc={
-        "schema_version":1,"stage":"S1","status":"first500_ranking_not_dispatched",
+        "schema_version":1,"stage":1,"status":"first500_ranking_not_dispatched",
         "policy":"model500_v1_category_coverage_priority",
         "scope":"500 NEW independent first-reference Form candidates selected across all 2973 Family name candidates",
         "S0_inventory_source":"catalog/home_inventory_open_world.v4.json",
@@ -256,7 +256,7 @@ def plan():
         "production_nights":10,"models_target_per_night":50,
         "estimated_source_total_if_all_builds_succeed":88+500,
         "QA_approved_or_cloud_published_count_not_implied":True,
-        "no_dispatch_no_blender_no_branch_leases":True,
+        "no_execution_dispatched":True,
         "caveat":"The 500 plan is editorial planning, not 500 build-ready executable jobs. Newly enumerated families need Form definition; geometry/space prerequisites must be satisfied.",
         "category_quota":QUOTA,"category_weights":VALUE,
         "selected_readiness":dict(all_readiness),
