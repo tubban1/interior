@@ -32,7 +32,7 @@ The QA34 candidates are still `candidate_verified`. No human visual approval, no
 - `tests/blender_qa35_mat_probe.py` probes all three bindings in real Blender and verifies distinct rubber backing, textile ribs and non-metallic material properties.
 
 ## Remaining independently gated work
-1. Rebuild and `verify` the new `floor_mat/door` GLB with factory run receipts.
+1. New `floor_mat/door` rubber-default GLB **was rebuilt and independently `verify`-checked** in Windows 5.2.3, `run_id=qa35-door-mat-rubber-01`, SHA-256 `eaa00fc6276642db50497c64a04f718ff9aa1a43ec7c09f11a7c76a3fe7eb1e0`, bbox `75 x 45 x 1.655 cm`; source commit `0185961`. See local `output/component_factory/runs/qa35-door-mat-rubber-01/{inspection.json,import_check.json}`. No visual approval is inferred.
 2. Mac Chrome Studio actual screenshots for all new QA34/QA35 SHAs and named human visual/rights signoff.
 3. Fix shared close-up textile dot pattern with controlled before/after QA, not a speculative mass rebuild.
 4. Enumerate potentially impacted `vessel_profile` users (vases, planters, tableware, flowers) and re-QA only affected parameters.
