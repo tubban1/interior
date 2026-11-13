@@ -19,6 +19,18 @@ Mac: 74 file copies / 73 distinct SHA versions, of which 37 overlap Windows and 
 
 Union: **1,735 file copies / 752 unique SHA versions**. All 90 current offline Manifest SHA references have local matching source bytes. These 752 include historical tests, scene GLBs, reimports and abandoned builds; they are NOT 752 approved furniture Forms. The Vercel Blob connected store had 0 objects and Neon main had no asset library tables at audit.
 
+## Actual cleanup run, and final-only release policy
+
+Three SHA-checked Windows cleanup batches deleted **976 redundant or reproducible GLB copies (323,051,404 bytes)**: determinism, regression, QA roundtrip, generated scene/space test assets, and byte-identical task snapshots. The cumulative receipt is at `output/production/glb_cleanup_receipt_20261113.json` on Windows. **No production Manifest SHA or signed Ready GLB was deleted.** Current counts (post-cleanup): Windows **685** GLB copies / **607** unique SHA, Mac **74** / **73**; combined **759 copies / 643 unique SHA**, including 36 Mac-only. The 643 hashes are **not** 643 Ready models.
+
+Model identity must be counted by **Family + Form + intended parameter profile**, not GLB hash. Across the remaining mapped Windows files, 180 Family/Form combinations were observed (133 Families); 17 GLBs lacked a sidecar, most being scenes and rejected-packet candidates at that checkpoint. These are discovery facts, not approval counts.
+
+Two Stage-3 Ready packets independently validated on Windows: `headboard/freestanding` GLB SHA `72a44161caf3280610f01727ddd277a7d5794276864aeed29af08ffd6951e201` and `bar_table/rect` SHA `3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e`. Both include machine, visual, browser and rights provenance; `stage_blob.py` Stage-4 dry-run passed for both. Neither is cloud-published until remote upload and the full seven-gate release are verified.
+
+**Permanent cleanup rule:** Stage 2 may discard deterministic test outputs and exact duplicate bytes immediately after verifying pinned copies. Stage 3 selects the single best candidate per Form/profile, repairs or terminally rejects other variants, and records its decision. Stage 4 stages/publishes only signed Ready versions. **After confirmed remote GET SHA + production rollback proof**, delete superseded local GLB copies, failed attempts and unused generated binaries; retain parameter/generator source and small signed provenance receipts. Never allow historic duplicate files to become published assets. Unreviewed, non-reproducible unique candidates cannot yet be removed safely without first evaluating their model identity and readiness.
+
+Windows cleanup is invoked as `python tools/production/prune_glb_tests.py --root <repo> --archive <old-evidence-archive>` for dry run; use `--apply --confirm-prune-reproducible-tests --receipt <output-json>` for deletion. The tool protects exact Ready/Manifest SHA and refuses to erase the last copy of one. Recompute host receipts and source corpus after cleanup. It never uploads anything or grants approval.
+
 ## Deterministic maintenance
 
 For each host, independently hash the actual GLB bytes, preserve the local host-specific evidence receipt, exchange the metadata-only receipts, then run the existing-host reconciliation CLI:
@@ -31,15 +43,15 @@ On Windows use --verify-local windows after placing the same two metadata receip
 
 The five-stage dashboard validates the ledger when present. Update this census after each genuine new GLB source build, and commit only the stable manifest/index in one reviewed PR. All machine-specific evidence stays in ignored output or the existing archive. Sync both hosts to the same merged main and remove the temporary branch.
 
-**Do not delete any local GLB copy until a complete remote provider object-storage backup exists for every unique SHA and real download/SHA readback matches.** The registry is an index, not an off-device backup.
+**Do not delete the last unrecoverable source of an unreviewed Form.** Proven SHA-identical duplicates and reproducible test copies do not need cloud backup and may be removed after the cleanup guard proves Manifest/Ready sources remain intact. Original source/parameter code and review receipts remain versioned. Do not keep every historical binary forever.
 
-**Do not publish unreviewed source archive GLBs.** Stage-3 Ready is a precondition for Stage-4 Blob upload and release; duplicates and bad builds remain archived as evidence, not public assets.
+**Do not publish unreviewed source archive GLBs.** Signed Stage-3 Ready is a precondition for Stage-4 Blob upload. Terminally rejected binaries should be removed after preserving their lightweight review verdict and verifying source rebuildability, not carried as public or permanent historical models.
 
 ## Outstanding blockers (do not mark complete prematurely)
 
 - 36 Mac-only GLB SHAs lack proof of a Windows copy or independent off-device backup.
-- The 752 distinct source GLB bytes lack a verified cloud backup.
-- Production reports 0 Ready and 0 Published; real seven-gate releases have not occurred.
+- 643 remaining SHA variants include unreviewed candidates; only two signed Stage-3 Ready models have been verified, and neither is published.
+- The Ready models still need real Stage-4 upload, browser/devices/staging/rollback admissions and production Manifest integration. Vercel Blob production asset count is 0.
 - Public HTTPS MCP initialize and tools/list work, but ChatGPT's installed Interior connector returns a world2.co SSE 404. A native ChatGPT create/edit/get_scene/delete test is still blocked.
 - Vercel's saved domain branch mapping remains mac/openai-review-contract even though its current access alias is on main.
 - Neon Preview has 2 active drafts and 7 old auth users/sessions. These are not GLB or parameter tables, but must not be deleted as a side effect of catalog maintenance.
