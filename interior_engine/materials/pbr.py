@@ -37,6 +37,8 @@ FESTIVE_TEX={
     "ceramic_white":(950,"#E5E3DE","#FAF9F6",.00008),
     "leather_black":(390,"#161A1F","#33383D",.00012),
     "leather_brown":(390,"#674837","#A77C59",.00012),
+    "cotton":(1650,"#DCD3C5","#F5EFE6",.00015),
+    "velvet":(2200,"#4C5E66","#778790",.00006),
 }
 
 def create(name):
@@ -46,7 +48,7 @@ def create(name):
       "oak":("#C99B68",.45,0),"walnut":("#77503B",.42,0),
       "linen":("#D8C8B0",.80,0),"sofa_fabric":("#89947B",.78,0),
       "ceramic":("#E7DED0",.38,0),"glass":("#FFFFFF",.035,0),
-      "ceramic_white":("#F5F4F0",.35,0),"leather_black":("#22262B",.58,0),"leather_brown":("#825D42",.58,0),
+      "ceramic_white":("#F5F4F0",.35,0),"leather_black":("#22262B",.58,0),"leather_brown":("#825D42",.58,0),"cotton":("#E8E0D2",.84,0),"velvet":("#637782",.62,0),
       "glass_clear":("#FFFFFF",.035,0),
       "brass":("#B18A51",.30,1),"wall_paint":("#F3EDE2",.88,0),
       "dark_wood":("#4B4A43",.46,0),"linen_oat":("#D8C8B0",.82,0),
