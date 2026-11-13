@@ -93,7 +93,13 @@ def file_lock(name: str):
         if os.name == "nt":
             import msvcrt
             stream.seek(0)
-            if stream.read(1) == b"":
+            try:
+                initial_byte = stream.read(1)
+            except PermissionError as e:
+                raise FactoryError(
+                    "BLENDER_OR_LIBRARY_BUSY: shared Windows lock byte is held by another process"
+                ) from e
+            if initial_byte == b"":
                 stream.seek(0)
                 stream.write(b"0")
                 stream.flush()

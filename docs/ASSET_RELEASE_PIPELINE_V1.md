@@ -40,3 +40,33 @@ Producer/Reviewer/Publisher/Integrator own distinct signed handoffs. An
 automated machine PASS is never a human review. A parameter contract covering
 hundreds of families does not mean those families have approved real meshes.
 See docs/WHOLE_HOME_PARAMETER_CONTRACT_V1.md.
+
+
+
+## Bloomroom release parity (2026-11-13)
+
+Reference and actual audit: docs/BLOOMROOM_RELEASE_REFERENCE_20261113.md.
+
+The read-only Windows asset audit has no Blender dependency:
+
+    python tools/component_factory/asset_release_audit.py --manifest cloud/manifest.json --artifacts C:/Users/i95i/mcp-workspace/interior/output/task22/assets --runs C:/Users/i95i/mcp-workspace/interior-night-worker/output/component_factory/runs --catalog-previews C:/Users/i95i/mcp-workspace/interior/output/catalog --out output/component_factory/review_readiness.json --html output/component_factory/release_review_gallery.html
+
+Do not interpret source hashes as reviewed assets. A candidate machine PASS
+only enters the independent visual/Browser QA queue. A thumbnail of an
+entire catalog family is not individual GLB proof.
+
+Published cloud/manifest.json records now require:
+- reviewed=true, immutable HTTPS public_url containing actual GLB SHA8;
+- exact docs/asset-admissions/<family>/<form>/<version>-<sha8>.json receipt;
+- SHA256 of receipt itself plus SHA256 for each committed evidence file;
+- seven actual gates: geometry, visual, rights, studio, devices, staging,
+  rollback. Positive reviewer identities, material reimport, mobile/desktop
+  browser tests, remote staging SHA, rollback and rights must all pass.
+
+The cross-platform gate is:
+
+    python tools/component_factory/production_release_guard.py
+
+A GitHub CI pass is not a live binary readback. Revalidate public GET bytes
+and browser materials after production deployment. Never fabricate a
+human reviewer or overwrite previous versioned GLB bytes.

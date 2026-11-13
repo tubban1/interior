@@ -30,3 +30,4 @@ No OAuth user data is exposed by the noauth MCP. The old OAuth branch,
 old endpoint and old tool snapshot have been removed from this design.
 Do not ship unapproved GLBs, model-source exports, made-up legal entity
 names, made-up review tokens or an inaccessible demo recording.
+\n\nBloomroom release precedent (2026-11-13): verified anonymous drafts with handle/creator secret, separate first-party website accounts, and immutable SHA-pinned GLBs. A model-visible design_key is therefore an advisory security-review issue rather than an automatic OAuth blocker. Real independent negative permission checks and OpenAI review are still required. See docs/BLOOMROOM_RELEASE_REFERENCE_20261113.md.\n
