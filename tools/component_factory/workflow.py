@@ -20,6 +20,8 @@ import subprocess
 import sys
 from typing import Any
 
+from visual_review_contract import validate_review, VisualReviewError
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "output" / "component_factory"
 RUNS = OUT / "runs"
@@ -308,6 +310,12 @@ def stage(args: argparse.Namespace) -> dict:
             "Explicit named reviewer required")
     require(review.get("approved") is True, "Reviewer must explicitly approve this version")
     require(review.get("source_glb_sha256") == result["file_sha256"], "Reviewer must approve this exact GLB hash")
+    visual_path = (folder / str((review.get("evidence") or {}).get("visual", ""))).resolve()
+    visual_hashes = [sha(visual_path)] if visual_path.is_file() and visual_path.is_relative_to(folder.resolve()) else []
+    try:
+        validate_review(review, result["file_sha256"], visual_hashes)
+    except VisualReviewError as exc:
+        raise FactoryError(str(exc)) from exc
     qa = review.get("qa")
     require(isinstance(qa, dict) and all(qa.get(name) is True for name in QA_CHECKS),
             "All six QA flags must be explicitly approved")
