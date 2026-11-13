@@ -98,7 +98,10 @@ def oval_table(p):
     for i,x in enumerate((-w*.29,w*.29)):
         cube(o,"trestle_support_%d"%i,(8,d*.57,h-8.5),(x,0,(h-8.5)/2+2),wood,3)
         cube(o,"trestle_foot_%d"%i,(15,d*.67,4),(x,0,2),wood,4)
-    cube(o,"middle_joiner",(w*.58,5.0,5.0),(0,0,h*.34),wood,2.5)
+    cube(o,"middle_joiner",(w*.58+6,5.0,5.0),(0,0,h*.34),wood,2.5)
+    for side in (-1,1):
+        cube(o,"mortise_joint_cover_%s"%("l" if side<0 else "r"),
+             (7,8.5,8.5),(side*w*.29,0,h*.34),wood,1.8)
     return o
 
 def extendable_table(p):
@@ -124,9 +127,14 @@ def extendable_table(p):
     else:
         cube(o,"stowed_extension_leaf",(extra or 34,d*.55,2.5),
              (0,0,h-15),wood,2)
-    for y,tag in ((-d*.25,"front"),(d*.25,"rear")):
-        cube(o,tag+"_telescoping_rail",(w*.72+extra,3.8,3.4),
-             (0,y,h-6.5),wood,1.7)
+    for y,tag in ((-d/2+8,"front"),(d/2-8,"rear")):
+        cube(o,tag+"_telescoping_apron",(w+extra-19,3.8,10),
+             (0,y,h-10),wood,1.8)
+        cube(o,tag+"_inner_slide",(w*.68+extra,2.4,3.4),
+             (0,y,h-16),wood,1.1)
+    for xx in (-extra*.25,extra*.25):
+        cube(o,"mid_leaf_cross_support_%s"%("l" if xx<0 else "r"),
+             (4.8,d*.72,7.0),(xx,0,h-11),wood,1.5)
     return o
 
 def install(register):

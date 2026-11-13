@@ -177,23 +177,23 @@ def create(name):
         # a Wave node at constant frequency made the zebra stripes.
         woodmap=node(ns,"ShaderNodeVectorMath",-720,40)
         woodmap.operation="MULTIPLY"
-        woodmap.inputs[1].default_value=(.035,1.0,.83)
+        woodmap.inputs[1].default_value=(.32,1.0,.95)
         lk.new(vector,woodmap.inputs[0])
         grain=node(ns,"ShaderNodeTexNoise",-470,170)
-        grain.inputs["Scale"].default_value=48.0
+        grain.inputs["Scale"].default_value=14.0
         grain.inputs["Detail"].default_value=3.2
         grain.inputs["Roughness"].default_value=.53
         lk.new(woodmap.outputs["Vector"],grain.inputs["Vector"])
         # Secondary non-harmonic band width removes visual repetition.
         fine=node(ns,"ShaderNodeTexNoise",-450,-85)
-        fine.inputs["Scale"].default_value=130.0
+        fine.inputs["Scale"].default_value=80.0
         fine.inputs["Detail"].default_value=2.5
         lk.new(woodmap.outputs["Vector"],fine.inputs["Vector"])
         blend=node(ns,"ShaderNodeMixRGB",-190,160)
-        blend.blend_type="MIX";blend.inputs[0].default_value=.17
+        blend.blend_type="MIX";blend.inputs[0].default_value=.12
         lk.new(grain.outputs["Fac"],blend.inputs[1])
         lk.new(fine.outputs["Fac"],blend.inputs[2])
-        shades={"oak":("#AD8658","#D3AF80"),
+        shades={"oak":("#C4AD91","#D8C4A5"),
                 "walnut":("#543924","#8B6247"),
                 "dark_wood":("#333830","#535649")}[name]
         color=node(ns,"ShaderNodeValToRGB",70,175)
@@ -223,7 +223,7 @@ def create(name):
         lk.new(pores.outputs["Fac"],flecks.inputs["Fac"])
         m2=node(ns,"ShaderNodeMix",420,200)
         m2.data_type="RGBA";m2.blend_type="MULTIPLY"
-        m2.inputs["Factor"].default_value=.25
+        m2.inputs["Factor"].default_value=.15
         lk.new(color.outputs["Color"],m2.inputs[6])
         lk.new(flecks.outputs["Color"],m2.inputs[7])
         lk.new(m2.outputs[2],p.inputs["Base Color"])
