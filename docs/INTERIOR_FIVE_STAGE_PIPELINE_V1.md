@@ -70,7 +70,7 @@ backups/connector/domain blockers.
 
 ## 单工作模型：每轮生产必须执行的清理闭环
 
-**不按尝试次数保存 GLB。** 每个 `Family + Form + 参数配置档位` 使用确定性
+**不按尝试次数保存 GLB。** 每个 `Family + Form + 显式命名的产品档位` 使用确定性
 `work-<hash>` 运行槽；Mac/Windows 使用相同的槽位算法。一个槽位只有当前
 `items/<item_id>/item.glb` 和当前 `qa/` 渲染文件。
 

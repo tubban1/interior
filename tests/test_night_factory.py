@@ -48,9 +48,13 @@ class NightWorkerTests(unittest.TestCase):
                     first=nf.claim(conn,"mac",12)
                 self.assertEqual(first["attempt"],1)
                 nf.recover_interrupted(conn)
+                with conn:
+                    conn.execute("UPDATE jobs SET params=? WHERE id=?",
+                                 (json.dumps({"diameter":120}), first["id"]))
                 with mock.patch.object(nf,"commit",return_value="deadbeef"):
                     second=nf.claim(conn,"mac",12)
                 self.assertEqual(second["attempt"],2)
+                self.assertEqual(second["params"]["diameter"],120)
                 self.assertEqual(first["run_id"],second["run_id"])
                 self.assertTrue(first["run_id"].startswith("work-"))
                 nf.recover_interrupted(conn)

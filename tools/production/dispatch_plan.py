@@ -22,7 +22,7 @@ def run_local(task, workflow=ROOT/"tools/component_factory/workflow.py", runs=RO
     if not task.get("form"): raise ValueError("Task has no defined Form")
     # Same Form/profile uses the same working candidate across retries.
     seed=json.dumps({"family":task["family_id"],"form":task["form"],
-                     "profile":task.get("params",{})},sort_keys=True,separators=(",",":"))
+                     "profile":task.get("profile_id","default")},sort_keys=True,separators=(",",":"))
     run="work-"+hashlib.sha256(seed.encode()).hexdigest()[:20]
     folder=runs/run; folder.mkdir(parents=True,exist_ok=True)
     log=folder/"dispatch.log"

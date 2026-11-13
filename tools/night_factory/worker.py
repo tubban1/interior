@@ -300,8 +300,10 @@ def claim(conn, host: str, max_per_night: int) -> dict | None:
     job_id, family, form, params_json, attempts = row
     attempt = attempts + 1
     # One durable mutable candidate per queued Form/profile, not one GLB per attempt.
+    # Numerical geometry tweaks must not create new slots. The current nightly
+    # worklist has one default profile per Form, regardless of params_json.
     seed = json.dumps({"family": family, "form": form,
-                       "profile": json.loads(params_json)}, sort_keys=True,
+                       "profile": "default"}, sort_keys=True,
                       separators=(",", ":"))
     run_id = "work-" + hashlib.sha256(seed.encode("utf-8")).hexdigest()[:20]
     with conn:

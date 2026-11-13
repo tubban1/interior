@@ -331,7 +331,11 @@ class FactoryTests(unittest.TestCase):
                                             runs=self.root / "dispatch")
             second = dispatch_plan.run_local(task, workflow=Path("/mock/workflow.py"),
                                              runs=self.root / "dispatch")
+            tuned = {**task, "params": {"width": 110}}
+            third = dispatch_plan.run_local(tuned, workflow=Path("/mock/workflow.py"),
+                                            runs=self.root / "dispatch")
         self.assertEqual(first["run_id"], second["run_id"])
+        self.assertEqual(second["run_id"], third["run_id"])
         self.assertTrue(any("build" in call.args[0] and "--one-shot" not in call.args[0]
                             for call in run.call_args_list))
 
