@@ -144,47 +144,47 @@ class ReleaseReceiptTests(unittest.TestCase):
         self.manifest.write_text(json.dumps({"asset_count":1,"assets":[self.asset]}),encoding="utf8")
 
     def test_valid_pinned_receipt_and_proofs(self):
-        self.assertEqual(verify_cloud_manifest(self.manifest,root=self.root)["published_with_pinned_admission"],1)
+        self.assertEqual(verify_cloud_manifest(self.manifest,root=self.root,allowed_hosts={"interior.world2.co"})["published_with_pinned_admission"],1)
 
     def test_published_asset_without_receipt_blocked(self):
         self.asset.pop("admission_receipt")
         self.asset.pop("admission_sha256")
         self.manifest.write_text(json.dumps({"asset_count":1,"assets":[self.asset]}))
         with self.assertRaises(ReleaseBlocked):
-            verify_cloud_manifest(self.manifest,root=self.root)
+            verify_cloud_manifest(self.manifest,root=self.root,allowed_hosts={"interior.world2.co"})
 
     def test_modified_evidence_and_review_receipt_blocked(self):
         self.proof_file.write_text("tampered")
         with self.assertRaisesRegex(ReleaseBlocked,"Evidence modified"):
-            verify_cloud_manifest(self.manifest,root=self.root)
+            verify_cloud_manifest(self.manifest,root=self.root,allowed_hosts={"interior.world2.co"})
         self.proof_file.write_text("unit evidence; no real model admission")
         self.review_file.write_text(self.review_file.read_text()+" ")
         with self.assertRaisesRegex(ReleaseBlocked,"receipt SHA"):
-            verify_cloud_manifest(self.manifest,root=self.root)
+            verify_cloud_manifest(self.manifest,root=self.root,allowed_hosts={"interior.world2.co"})
 
     def test_fake_reviewer_or_missing_staging_blocked(self):
         self.receipt["reviewer"]="agent:fake"
         self.write_receipt()
         with self.assertRaisesRegex(ReleaseBlocked,"human reviewer"):
-            verify_cloud_manifest(self.manifest,root=self.root)
+            verify_cloud_manifest(self.manifest,root=self.root,allowed_hosts={"interior.world2.co"})
         self.receipt["reviewer"]="human:unit-test-reviewer"
         self.receipt["gates"]["staging"]["deployed_tested"]=False
         self.write_receipt()
         with self.assertRaisesRegex(ReleaseBlocked,"Remote binary SHA"):
-            verify_cloud_manifest(self.manifest,root=self.root)
+            verify_cloud_manifest(self.manifest,root=self.root,allowed_hosts={"interior.world2.co"})
 
     def test_wrong_host_and_unsafe_proof_path_blocked(self):
         self.asset["public_url"]="https://untrusted.example/"+self.sha[:8]+".glb"
         self.receipt["public_url"]=self.asset["public_url"]
         self.write_receipt()
         with self.assertRaisesRegex(ReleaseBlocked,"origin policy"):
-            verify_cloud_manifest(self.manifest,root=self.root)
+            verify_cloud_manifest(self.manifest,root=self.root,allowed_hosts={"interior.world2.co"})
         self.asset["public_url"]="https://interior.world2.co/model-"+self.sha[:8]+".glb"
         self.receipt["public_url"]=self.asset["public_url"]
         self.receipt["gates"]["visual"]["proofs"][0]["path"]="docs/asset-admissions/../../secret.txt"
         self.write_receipt()
         with self.assertRaisesRegex(ReleaseBlocked,"Unsafe evidence"):
-            verify_cloud_manifest(self.manifest,root=self.root)
+            verify_cloud_manifest(self.manifest,root=self.root,allowed_hosts={"interior.world2.co"})
 
 
 if __name__ == "__main__":

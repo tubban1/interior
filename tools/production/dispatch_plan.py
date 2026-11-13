@@ -4,7 +4,7 @@ import argparse, hashlib, json, os, platform, subprocess, sys, time
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
-MIN_RAM=8*1024**3
+MIN_RAM=2500*1024**2
 
 def plan(tasks, hosts, min_ram=MIN_RAM):
     eligible=[]
@@ -30,7 +30,7 @@ def run_local(task, workflow=ROOT/"tools/component_factory/workflow.py", runs=RO
     return {"task_id":task["task_id"],"run_id":run,"log":str(log),"status":"built_and_verified"}
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument("--worklist",type=Path,help="optional saved interior.live_worklist.v1.json"); p.add_argument("--hosts",type=Path,required=True,help="JSON array of host probe records"); p.add_argument("--limit",type=int,default=10); p.add_argument("--min-ram-gib",type=int,default=8); p.add_argument("--execute-local",action="store_true"); p.add_argument("--task-id"); p.add_argument("--workflow",type=Path,default=ROOT/"tools/component_factory/workflow.py")
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument("--worklist",type=Path,help="optional saved interior.live_worklist.v1.json"); p.add_argument("--hosts",type=Path,required=True,help="JSON array of host probe records"); p.add_argument("--limit",type=int,default=10); p.add_argument("--min-ram-gib",type=float,default=2.5); p.add_argument("--execute-local",action="store_true"); p.add_argument("--task-id"); p.add_argument("--workflow",type=Path,default=ROOT/"tools/component_factory/workflow.py")
     a=p.parse_args(argv)
     if a.worklist:
         live=json.loads(a.worklist.read_text())

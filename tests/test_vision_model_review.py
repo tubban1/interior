@@ -95,14 +95,14 @@ class VisualReviewContractTests(unittest.TestCase):
             asset.update(admission_receipt=rel,admission_sha256=sha_file(rpath))
             manifest=root/"manifest.json"
             manifest.write_text(json.dumps({"asset_count":1,"assets":[asset]}))
-            self.assertEqual(verify_cloud_manifest(manifest,root=root)["published_with_pinned_admission"],1)
+            self.assertEqual(verify_cloud_manifest(manifest,root=root,allowed_hosts={"interior.world2.co"})["published_with_pinned_admission"],1)
 
             gates["rights"]["reviewer"]="vision:openai/gpt-6"
             rpath.write_text(json.dumps(receipt))
             asset["admission_sha256"]=sha_file(rpath)
             manifest.write_text(json.dumps({"asset_count":1,"assets":[asset]}))
             with self.assertRaisesRegex(ReleaseBlocked,"Wrong reviewer role for gate: rights"):
-                verify_cloud_manifest(manifest,root=root)
+                verify_cloud_manifest(manifest,root=root,allowed_hosts={"interior.world2.co"})
 
 
 if __name__=="__main__":

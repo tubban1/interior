@@ -158,7 +158,14 @@ def verify_cloud_manifest(manifest: Path, *, root: Path = ROOT,
     assets = data.get("assets")
     need(isinstance(assets, list) and data.get("asset_count") == len(assets),
          "Cloud manifest count mismatch")
-    allowed_hosts = allowed_hosts or {"interior.world2.co"}
+    if allowed_hosts is None:
+        policy = read_json(root / "catalog/release_storage_policy.v1.json")
+        need(policy.get("schema_version") == "interior.release-storage.v1",
+             "Unrecognized publication storage policy")
+        hosts = policy.get("allowed_hosts")
+        need(isinstance(hosts,list) and all(isinstance(x,str) and x for x in hosts),
+             "Invalid public Blob hostname pinning")
+        allowed_hosts = set(hosts)
     published = []
     seen_ids = set()
     for a in assets:

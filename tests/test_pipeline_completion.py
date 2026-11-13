@@ -15,8 +15,8 @@ class DispatchTests(unittest.TestCase):
         hosts=[{"host":"busy","available_ram_bytes":64*1024**3,"blender_busy":True},{"host":"small","available_ram_bytes":4*1024**3,"blender_busy":False},{"host":"win","available_ram_bytes":20*1024**3,"blender_busy":False},{"host":"mac","available_ram_bytes":24*1024**3,"blender_busy":False}]
         tasks=[{"task_id":"family:a/form:x","family_id":"a","form":"x"},{"task_id":"family:b/form:y","family_id":"b","form":"y"},{"task_id":"family:c/form:z","family_id":"c","form":"z"}]
         result=plan(tasks,hosts)
-        self.assertEqual(result["eligible_hosts"],["mac","win"])
-        self.assertEqual([x["host"] for x in result["assignments"]],["mac","win","mac"])
+        self.assertEqual(result["eligible_hosts"],["mac","win","small"])
+        self.assertEqual([x["host"] for x in result["assignments"]],["mac","win","small"])
         self.assertFalse(result["remote_agents_contacted"])
     def test_no_host_is_actionably_blocked(self):
         result=plan([{"task_id":"t","family_id":"a","form":"x"}],[{"host":"mac","available_ram_bytes":1,"blender_busy":None}])
@@ -25,19 +25,19 @@ class DispatchTests(unittest.TestCase):
 class LiveWorklistTests(unittest.TestCase):
     def test_registration_is_form_level_and_separate_from_evidence(self):
         families=[{"family_id":f"family_{n}","forms":[]} for n in range(500)]
-        inventory={"families":families}
+        inventory={"families":families,"counts":{"total_named_Family":500}}
         ranking={"selection":[{"family_id":x["family_id"],"rank":i+1} for i,x in enumerate(families)]}
         data=build(Path("."),inventory,ranking,{("family_0","round"),("family_0","rect")})
         rows=[x for x in data["tasks"] if x["family_id"]=="family_0"]
         self.assertEqual({x["task_id"] for x in rows},{"family:family_0/form:round","family:family_0/form:rect"})
-        self.assertTrue(all(x["form_registered"] and x["build_status"]=="unknown" and x["qa_status"]=="unknown" and x["published_status"]=="unknown" for x in rows))
-        self.assertEqual(data["target_families"],500)
-        self.assertEqual(data["registered_model_count"],2)
-        self.assertEqual(data["priority_multi_form_contract_count"],2)
-        self.assertTrue(all(x["priority_family"] and x["task_id"].startswith("family:family_0/form:") for x in data["priority_multi_form_contracts"]))
+        self.assertTrue(all(x["source_declared"] and x["build_status"]=="not_evidenced" and x["visual_ready"]=="unknown" and not x["published"] for x in rows))
+        self.assertEqual(data["first500_selected_families"],500)
+        self.assertEqual(data["source_declarations"],2)
+        self.assertEqual(data["form_tasks"],501)
+        self.assertTrue(all(x["task_id"].startswith("family:family_0/form:") for x in rows))
     def test_legacy_family_count_rejected(self):
-        with self.assertRaisesRegex(ValueError,"500"):
-            build(Path("."),{"families":[]},{"selection":[]},set())
+        with self.assertRaisesRegex(ValueError,"Family universe integrity"):
+            build(Path("."),{"families":[],"counts":{"total_named_Family":2973}},{"selection":[]},set())
 
 class PublishDryRunTests(unittest.TestCase):
     def setUp(self):

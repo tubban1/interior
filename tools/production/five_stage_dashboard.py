@@ -74,6 +74,10 @@ def build_report(root: Path, *, packets: Path | None = None) -> dict:
     packet_dir=packets or root/"output/production/five_stage_packets"
     pk=packet_stats(packet_dir)
     counts=pk["results"] if pk else {}
+    live_forms=None
+    if len(tasks)==500:
+        from live_worklist import build as build_form_worklist
+        live_forms=build_form_worklist(root=root,inventory=inventory,ranking=ranking)
     stages=[
         {"stage":0,"title":STAGES[0],
          "status":"open_world_family_catalog_versioned",
@@ -88,7 +92,10 @@ def build_report(root: Path, *, packets: Path | None = None) -> dict:
                     "state_counts":state_counts,
                     "nightly_target":worklist["target_per_night"],
                     "planned_nights":worklist["planned_nights"],
-                    "dispatched_tasks":sum(1 for x in tasks if x["dispatch_started"])},
+                    "dispatched_tasks":sum(1 for x in tasks if x["dispatch_started"]),
+                    "form_work_items":live_forms["form_tasks"] if live_forms else None,
+                    "form_sources_declared":live_forms["source_declarations"] if live_forms else None,
+                    "technical_form_candidates":live_forms["technically_verified_form_tasks"] if live_forms else None},
          "input":"stage-0 current inventory + selected first-500 ranking",
          "output":"500 stable family task IDs, first-form proposals, dependencies and slots"},
         {"stage":2,"title":STAGES[2],

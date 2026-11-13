@@ -1,0 +1,13 @@
+{
+  "schema_version": "interior.release-storage.v1",
+  "allowed_hosts": [
+    "interior.world2.co",
+    "vlwyg51hasygvszb.public.blob.vercel-storage.com"
+  ],
+  "connected_blob_public_host": "vlwyg51hasygvszb.public.blob.vercel-storage.com",
+  "immutable_path_template": "interior/{family}/{form}/{version}/{sha256}.glb",
+  "overwrite": false,
+  "random_suffix": false,
+  "remote_content_sha_required": true,
+  "description": "Public Vercel Blob store tied to Interior; public hostname only, no access tokens."
+}

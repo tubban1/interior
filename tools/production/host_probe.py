@@ -6,9 +6,9 @@ def probe():
     total=available=cpu=None
     try:
         if os.name == "nt":
-            out=subprocess.check_output(["wmic","OS","get","TotalVisibleMemorySize,FreePhysicalMemory","/Value"],text=True,stderr=subprocess.DEVNULL)
-            vals=dict(line.split("=",1) for line in out.splitlines() if "=" in line)
-            total=int(vals["TotalVisibleMemorySize"])*1024; available=int(vals["FreePhysicalMemory"])*1024
+            out=subprocess.check_output(["powershell.exe","-NoProfile","-NonInteractive","-Command","$o=Get-CimInstance Win32_OperatingSystem;Write-Output ([string]$o.TotalVisibleMemorySize+','+[string]$o.FreePhysicalMemory)"],text=True,stderr=subprocess.DEVNULL,timeout=8).strip()
+            total_kb,free_kb=out.splitlines()[-1].split(",")
+            total=int(total_kb)*1024; available=int(free_kb)*1024
         else:
             import sys
             if sys.platform=="darwin":
@@ -34,7 +34,7 @@ def probe():
     cpu=cpu or os.cpu_count()
     try:
         if os.name=="nt": out=subprocess.check_output(["tasklist","/FO","CSV","/NH"],text=True,stderr=subprocess.DEVNULL); busy=any(x.lower().startswith('"blender') for x in out.splitlines())
-        else: busy=subprocess.run(["pgrep","-x","blender"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
+        else: busy=subprocess.run(["pgrep","-i","-x","Blender"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
     except (OSError,subprocess.SubprocessError): busy=None
     gpu=None
     if shutil.which("nvidia-smi"):
