@@ -79,7 +79,8 @@ def form_checks(family, root, record, params):
             out["votive_opposed_corners"] = opposed_corners(parts["votive"])
             out["ok"] = out["votive_opposed_corners"] == 0
     elif family == "curtain":
-        panels = [o for n, o in parts.items() if n.startswith("panel_") and not n.endswith("_hem")]
+        # pair -> panel_left / panel_right; single_left / single_right -> panel
+        panels = [o for n, o in parts.items() if (n == "panel" or n.startswith("panel_")) and not n.endswith("_hem")]
         uv = {}
         for o in panels:
             ev = evaluated(o)

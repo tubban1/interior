@@ -1,0 +1,424 @@
+{
+ "root_cause": "Blender's glTF exporter writes KHR_materials_sheen.sheenColorFactor from Sheen Tint and drops Sheen Weight, so fabrics with weight 0.12-0.2 were exported with white full-strength sheen.",
+ "fix": "interior_engine/export/gltf_materials.py _fold_sheen_weight(): tint * weight, weight = 1 (commit 3067400)",
+ "runs": {
+  "qa34-codex-20261113-bench-wood-01": {
+   "sha256": "f603a0fae129bbe47ec95214fc807ab37267e914344ea6c06cf6796de736d8f3",
+   "sheen": {},
+   "fidelity_ok": true,
+   "materials": {
+    "Interior/oak": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.7156,
+      0.564,
+      0.3902
+     ],
+     "expected_mean_srgb": [
+      0.7145,
+      0.5639,
+      0.3881
+     ],
+     "max_channel_error": 0.0021,
+     "normal_map": true,
+     "transmission": 0.0
+    },
+    "Interior/walnut": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.4129,
+      0.2835,
+      0.1946
+     ],
+     "expected_mean_srgb": [
+      0.4134,
+      0.2831,
+      0.1945
+     ],
+     "max_channel_error": 0.0005,
+     "normal_map": true,
+     "transmission": 0.0
+    }
+   }
+  },
+  "qa34-codex-20261113-bench-fabric-01": {
+   "sha256": "46100031589d9a4a55fe28f599844f570c4979e1033b1b7b4108a322c178cf18",
+   "sheen": {
+    "Interior/linen_oat": {
+     "sheenColorFactor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "sheenRoughnessFactor": 0.5
+    }
+   },
+   "fidelity_ok": true,
+   "materials": {
+    "Interior/linen_oat": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.7564,
+      0.6819,
+      0.5643
+     ],
+     "expected_mean_srgb": [
+      0.7577,
+      0.6818,
+      0.5684
+     ],
+     "max_channel_error": 0.0041,
+     "normal_map": true,
+     "transmission": 0.0
+    },
+    "Interior/walnut": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.4129,
+      0.2835,
+      0.1946
+     ],
+     "expected_mean_srgb": [
+      0.4134,
+      0.2831,
+      0.1945
+     ],
+     "max_channel_error": 0.0005,
+     "normal_map": true,
+     "transmission": 0.0
+    }
+   }
+  },
+  "qa34-claude-20261113-bench-fabric-01": {
+   "sha256": "f93f58df82ab59eb3b55038c33fb4e3ee2ea88c3336da553d101e4ce974f9612",
+   "sheen": {
+    "Interior/linen_oat": {
+     "sheenColorFactor": [
+      0.20000000298023224,
+      0.20000000298023224,
+      0.20000000298023224
+     ],
+     "sheenRoughnessFactor": 0.5
+    }
+   },
+   "fidelity_ok": true,
+   "materials": {
+    "Interior/linen_oat": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.7564,
+      0.6819,
+      0.5643
+     ],
+     "expected_mean_srgb": [
+      0.7577,
+      0.6818,
+      0.5684
+     ],
+     "max_channel_error": 0.0041,
+     "normal_map": true,
+     "transmission": 0.0
+    },
+    "Interior/walnut": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.4129,
+      0.2835,
+      0.1946
+     ],
+     "expected_mean_srgb": [
+      0.4134,
+      0.2831,
+      0.1945
+     ],
+     "max_channel_error": 0.0005,
+     "normal_map": true,
+     "transmission": 0.0
+    }
+   }
+  },
+  "qa34-claude-20261113-candle-tealight-01": {
+   "sha256": "79e6719c480b51c0a72d740832bd1600d9674cc3f80251410887df88dc3f4fde",
+   "sheen": {},
+   "fidelity_ok": true,
+   "materials": {
+    "Interior/flame": {
+     "base_color": "factor",
+     "mean_srgb": [
+      1.0,
+      0.5137,
+      0.0
+     ],
+     "expected_mean_srgb": null,
+     "max_channel_error": null,
+     "normal_map": false,
+     "transmission": 0.3
+    },
+    "Interior/glass": {
+     "base_color": "factor",
+     "mean_srgb": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "expected_mean_srgb": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max_channel_error": 0.0,
+     "normal_map": false,
+     "transmission": 1.0
+    },
+    "Interior/stainless": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.7778,
+      0.7739,
+      0.7582
+     ],
+     "expected_mean_srgb": [
+      0.7779,
+      0.774,
+      0.7567
+     ],
+     "max_channel_error": 0.0015,
+     "normal_map": true,
+     "transmission": 0.0
+    },
+    "Interior/wax_ivory": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.9335,
+      0.9052,
+      0.8429
+     ],
+     "expected_mean_srgb": [
+      0.9338,
+      0.9027,
+      0.8423
+     ],
+     "max_channel_error": 0.0025,
+     "normal_map": true,
+     "transmission": 0.0
+    },
+    "Interior/wick_black": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.1661,
+      0.1543,
+      0.1347
+     ],
+     "expected_mean_srgb": [
+      0.1662,
+      0.1522,
+      0.136
+     ],
+     "max_channel_error": 0.0021,
+     "normal_map": true,
+     "transmission": 0.0
+    }
+   }
+  },
+  "qa34-claude-20261113-curtain-straight-01": {
+   "sha256": "acbb4a025dd2cdcb832a7b6721f68bd2305b0034eb7283dfe0fd3547d7459998",
+   "sheen": {
+    "Interior/linen_oat": {
+     "sheenColorFactor": [
+      0.20000000298023224,
+      0.20000000298023224,
+      0.20000000298023224
+     ],
+     "sheenRoughnessFactor": 0.5
+    }
+   },
+   "fidelity_ok": true,
+   "materials": {
+    "Interior/brass": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.8997,
+      0.7624,
+      0.4448
+     ],
+     "expected_mean_srgb": [
+      0.8943,
+      0.7622,
+      0.4427
+     ],
+     "max_channel_error": 0.0054,
+     "normal_map": true,
+     "transmission": 0.0
+    },
+    "Interior/linen_oat": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.7564,
+      0.6819,
+      0.5643
+     ],
+     "expected_mean_srgb": [
+      0.7577,
+      0.6818,
+      0.5684
+     ],
+     "max_channel_error": 0.0041,
+     "normal_map": true,
+     "transmission": 0.0
+    }
+   }
+  },
+  "qa34-claude-20261113-curtain-straight-max-01": {
+   "sha256": "107331bc2e0a6445d69b9cdf59cff378de8758c28296329ff47a0702fb6e7f01",
+   "sheen": {
+    "Interior/linen_sheer": {
+     "sheenColorFactor": [
+      0.20000000298023224,
+      0.20000000298023224,
+      0.20000000298023224
+     ],
+     "sheenRoughnessFactor": 0.5
+    }
+   },
+   "fidelity_ok": true,
+   "materials": {
+    "Interior/brass": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.8997,
+      0.7624,
+      0.4448
+     ],
+     "expected_mean_srgb": [
+      0.8943,
+      0.7622,
+      0.4427
+     ],
+     "max_channel_error": 0.0054,
+     "normal_map": true,
+     "transmission": 0.0
+    },
+    "Interior/linen_sheer": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.8851,
+      0.8341,
+      0.76
+     ],
+     "expected_mean_srgb": [
+      0.8807,
+      0.8357,
+      0.768
+     ],
+     "max_channel_error": 0.008,
+     "normal_map": true,
+     "transmission": 0.0
+    }
+   }
+  },
+  "qa34-claude-20261113-curtain-straight-min-01": {
+   "sha256": "fa01e39d8458738f3d5ba491ac924c8cb960d1b08655b717f71fe68638c68803",
+   "sheen": {},
+   "fidelity_ok": true,
+   "materials": {
+    "Interior/brass": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.8997,
+      0.7624,
+      0.4448
+     ],
+     "expected_mean_srgb": [
+      0.8943,
+      0.7622,
+      0.4427
+     ],
+     "max_channel_error": 0.0054,
+     "normal_map": true,
+     "transmission": 0.0
+    },
+    "Interior/velvet_rust": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.6185,
+      0.3636,
+      0.246
+     ],
+     "expected_mean_srgb": [
+      0.6163,
+      0.3636,
+      0.2478
+     ],
+     "max_channel_error": 0.0022,
+     "normal_map": true,
+     "transmission": 0.0
+    }
+   }
+  },
+  "qa34-claude-20261113-floor-mat-door-01": {
+   "sha256": "39062611b5ae2c3734d6a7e61bcb9718a3de11fc7820938fb3a2002fc39ec421",
+   "sheen": {
+    "Interior/fabric_ink": {
+     "sheenColorFactor": [
+      0.20000000298023224,
+      0.20000000298023224,
+      0.20000000298023224
+     ],
+     "sheenRoughnessFactor": 0.5
+    }
+   },
+   "fidelity_ok": true,
+   "materials": {
+    "Interior/dark_wood": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.2481,
+      0.2599,
+      0.2242
+     ],
+     "expected_mean_srgb": [
+      0.2472,
+      0.2598,
+      0.2188
+     ],
+     "max_channel_error": 0.0054,
+     "normal_map": true,
+     "transmission": 0.0
+    },
+    "Interior/fabric_ink": {
+     "base_color": "texture",
+     "mean_srgb": [
+      0.2672,
+      0.3231,
+      0.3827
+     ],
+     "expected_mean_srgb": [
+      0.267,
+      0.3235,
+      0.3834
+     ],
+     "max_channel_error": 0.0007,
+     "normal_map": true,
+     "transmission": 0.0
+    }
+   }
+  }
+ },
+ "floor_mat_pile_render_mean_rgb": {
+  "before": [
+   182,
+   188,
+   193
+  ],
+  "after": [
+   149,
+   161,
+   173
+  ],
+  "crop": "reimport_cycles.png box (430,250)-(520,290), same camera/lighting"
+ },
+ "curtain_uv": "panels use generator-authored 'authored_m' layer (m); box projection only for other parts",
+ "remaining": [
+  "fabric weave baked at ~0.6 mm/px reads as a regular dot grid at close range (all fabrics)"
+ ]
+}

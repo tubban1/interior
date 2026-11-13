@@ -1,0 +1,308 @@
+{
+ "batch": "qa34-20261113",
+ "agent": "Claude (takeover of Codex work)",
+ "branch": "win/qa34-codex-model-fixes",
+ "base_commit": "0bd551b",
+ "approved": false,
+ "published": false,
+ "results": [
+  {
+   "family_form": "bench/entry",
+   "status": "FIXED",
+   "source_changed": true,
+   "files": [
+    "interior_engine/catalog/items/bench.py"
+   ],
+   "finding": "component_rules.stretch_zone listed both seat_panel and seat_cushion, but a build creates only one (wood -> seat_panel, fabric -> seat_cushion). Codex's fix independently re-verified: committed bench.py sha256 2f09bbb1 equals the source recorded for both Codex runs.",
+   "original_sha256": "bf9f261acf87b34151c7cfea33233c4a1e888b6370c15f1124a8fee57f850396",
+   "new": [
+    {
+     "run_id": "qa34-codex-20261113-bench-wood-01",
+     "sha256": "f603a0fae129bbe47ec95214fc807ab37267e914344ea6c06cf6796de736d8f3",
+     "source_commit": "0bd551b18d939b166b0f3650160e8f1b74150871",
+     "params": {},
+     "bbox_cm": [
+      112.0,
+      40.0,
+      45.0
+     ],
+     "component_refs_missing": [],
+     "material_fidelity_ok": true,
+     "topology": {
+      "triangles": 2628,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "opposed_corner_normals": 0,
+      "welded_boundary_edges": 0,
+      "welded_nonmanifold_edges": 0
+     },
+     "sheen": {}
+    },
+    {
+     "run_id": "qa34-claude-20261113-bench-fabric-01",
+     "sha256": "f93f58df82ab59eb3b55038c33fb4e3ee2ea88c3336da553d101e4ce974f9612",
+     "source_commit": "a0432121213089557e87e84ce09ae10e4a04509c",
+     "params": {
+      "depth": 49,
+      "frame": "walnut",
+      "height": 50,
+      "seat_material": "linen_oat",
+      "width": 160
+     },
+     "bbox_cm": [
+      160.0,
+      49.0,
+      50.0
+     ],
+     "component_refs_missing": [],
+     "material_fidelity_ok": true,
+     "topology": {
+      "triangles": 3148,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "opposed_corner_normals": 0,
+      "welded_boundary_edges": 0,
+      "welded_nonmanifold_edges": 0
+     },
+     "sheen": {
+      "Interior/linen_oat": {
+       "sheenColorFactor": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224
+       ],
+       "sheenRoughnessFactor": 0.5
+      }
+     }
+    }
+   ],
+   "superseded": [
+    {
+     "run_id": "qa34-codex-20261113-bench-fabric-01",
+     "sha256": "46100031589d9a4a55fe28f599844f570c4979e1033b1b7b4108a322c178cf18",
+     "reason": "component fix valid, but GLB carries white full-strength sheen (exporter defect, fixed in 3067400); rebuilt as qa34-claude-20261113-bench-fabric-01. File kept."
+    }
+   ],
+   "pending": [
+    "Mac Chrome Studio QA with the new SHAs",
+    "named human visual review"
+   ]
+  },
+  {
+   "family_form": "candle/tealight",
+   "status": "FIXED",
+   "source_changed": true,
+   "files": [
+    "interior_engine/catalog/items/_decor.py"
+   ],
+   "finding": "The 192 opposed corner normals are a real 0.29 mm fold: vessel_profile's inner wall ran down to z=0.971 cm then stepped back up to the floor-fillet start at 1.000 cm (r=2.666 cm; matches glb_normal_locations.json). Visible as a dark band at the inner glass floor; gone after the fix. Opposed corners 192 -> 0.",
+   "original_sha256": "19658634e244a8f16f90ed6e2be116623f1ad76d3a79f6bbb7d76b186a4274af",
+   "new": [
+    {
+     "run_id": "qa34-claude-20261113-candle-tealight-01",
+     "sha256": "79e6719c480b51c0a72d740832bd1600d9674cc3f80251410887df88dc3f4fde",
+     "source_commit": "30674004537a6566d17026c062091ee37d4466a5",
+     "params": {
+      "holder": "glass",
+      "holder_diameter": 5.95,
+      "holder_height": 7,
+      "lit": "on",
+      "wax": "wax_ivory"
+     },
+     "bbox_cm": [
+      5.95,
+      5.95,
+      7.15
+     ],
+     "component_refs_missing": [],
+     "material_fidelity_ok": true,
+     "topology": {
+      "triangles": 3860,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "opposed_corner_normals": 0,
+      "welded_boundary_edges": 0,
+      "welded_nonmanifold_edges": 0
+     },
+     "sheen": {}
+    }
+   ],
+   "pending": [
+    "Mac Chrome Studio QA with the new SHA",
+    "other vessel_profile users (vase, plant, tableware, flowers) change only for profiles with an inner point in (floor_t+0.2, floor_t+0.3] cm, and only when rebuilt"
+   ]
+  },
+  {
+   "family_form": "curtain/straight",
+   "status": "FIXED",
+   "source_changed": true,
+   "files": [
+    "interior_engine/catalog/items/curtain.py",
+    "interior_engine/export/gltf_materials.py"
+   ],
+   "finding": "Pleat geometry is physically consistent (fabric length conserved; fullness 2 at 40% open gives deep, steep-flanked folds). The 4 normal advisories sit on the 3 mm solidified hem edge (dot -0.003..-0.034), not visible: no change. Confirmed defect: box-projection UVs switched axis on every pleat flank, a texture seam per fold. Fixed with generator-authored flat-fabric UVs (arc length x height).",
+   "original_sha256": "7e44091455a3140103d81332f08825de62d21680ee1395824f6b7cc4789bfa55",
+   "new": [
+    {
+     "run_id": "qa34-claude-20261113-curtain-straight-01",
+     "sha256": "acbb4a025dd2cdcb832a7b6721f68bd2305b0034eb7283dfe0fd3547d7459998",
+     "source_commit": "a0432121213089557e87e84ce09ae10e4a04509c",
+     "params": {
+      "drop": 240,
+      "fabric": "linen_oat",
+      "fullness": 2.0,
+      "open": 40,
+      "panels": "pair",
+      "projection": 12,
+      "rod": "brass",
+      "seed": 5,
+      "width": 170.0
+     },
+     "bbox_cm": [
+      200.0,
+      21.244,
+      243.488
+     ],
+     "component_refs_missing": [],
+     "material_fidelity_ok": true,
+     "topology": {
+      "triangles": 39488,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "opposed_corner_normals": 4,
+      "welded_boundary_edges": 0,
+      "welded_nonmanifold_edges": 0
+     },
+     "sheen": {
+      "Interior/linen_oat": {
+       "sheenColorFactor": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224
+       ],
+       "sheenRoughnessFactor": 0.5
+      }
+     }
+    },
+    {
+     "run_id": "qa34-claude-20261113-curtain-straight-min-01",
+     "sha256": "fa01e39d8458738f3d5ba491ac924c8cb960d1b08655b717f71fe68638c68803",
+     "source_commit": "a0432121213089557e87e84ce09ae10e4a04509c",
+     "params": {
+      "drop": 120,
+      "fabric": "velvet_rust",
+      "panels": "single_left",
+      "width": 80
+     },
+     "bbox_cm": [
+      110.0,
+      20.958,
+      123.433
+     ],
+     "component_refs_missing": [],
+     "material_fidelity_ok": true,
+     "topology": {
+      "triangles": 19744,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "opposed_corner_normals": 0,
+      "welded_boundary_edges": 0,
+      "welded_nonmanifold_edges": 0
+     },
+     "sheen": {}
+    },
+    {
+     "run_id": "qa34-claude-20261113-curtain-straight-max-01",
+     "sha256": "107331bc2e0a6445d69b9cdf59cff378de8758c28296329ff47a0702fb6e7f01",
+     "source_commit": "a0432121213089557e87e84ce09ae10e4a04509c",
+     "params": {
+      "drop": 300,
+      "fabric": "linen_sheer",
+      "width": 400
+     },
+     "bbox_cm": [
+      430.0,
+      20.67,
+      303.527
+     ],
+     "component_refs_missing": [],
+     "material_fidelity_ok": true,
+     "topology": {
+      "triangles": 79296,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "opposed_corner_normals": 8,
+      "welded_boundary_edges": 0,
+      "welded_nonmanifold_edges": 0
+     },
+     "sheen": {
+      "Interior/linen_sheer": {
+       "sheenColorFactor": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224
+       ],
+       "sheenRoughnessFactor": 0.5
+      }
+     }
+    }
+   ],
+   "pending": [
+    "fabric weave reads as a regular dot grid at close range (bake texel density; shared fabric material issue, not curtain-specific)",
+    "Mac Chrome Studio QA"
+   ]
+  },
+  {
+   "family_form": "floor_mat/door",
+   "status": "BLOCKED",
+   "source_changed": false,
+   "files": [],
+   "finding": "Product = textile entrance mat with woven scraper ribs (pile enum is fabrics only; ribs use the pile material; 1.655 cm thick). Not a hard scraper grate. The grate look came from (1) the exporter's white sheen bleaching the fabric_ink pile (fixed globally: pile mean RGB 182,188,193 -> 149,161,173 in the same render) and (2) the edge enum dark_wood/metal_dark/walnut (a wood/metal frame proxy), which is a contract decision.",
+   "original_sha256": "f6a1f22f06a7de2e1edbedace1caee74d35be85f5707de4791ca03f32dc63100",
+   "new": [
+    {
+     "run_id": "qa34-claude-20261113-floor-mat-door-01",
+     "sha256": "39062611b5ae2c3734d6a7e61bcb9718a3de11fc7820938fb3a2002fc39ec421",
+     "source_commit": "a0432121213089557e87e84ce09ae10e4a04509c",
+     "params": {
+      "border_width": 3.5,
+      "depth": 45,
+      "edge": "dark_wood",
+      "pile": "fabric_ink",
+      "ridge_pitch": 3.4,
+      "width": 75
+     },
+     "bbox_cm": [
+      75.0,
+      45.0,
+      1.655
+     ],
+     "component_refs_missing": [],
+     "material_fidelity_ok": true,
+     "topology": {
+      "triangles": 3008,
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "opposed_corner_normals": 0,
+      "welded_boundary_edges": 0,
+      "welded_nonmanifold_edges": 0
+     },
+     "sheen": {
+      "Interior/fabric_ink": {
+       "sheenColorFactor": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224
+       ],
+       "sheenRoughnessFactor": 0.5
+      }
+     }
+    }
+   ],
+   "blocked_on": "ChatGPT contract decision: textile binding material (rubber / vinyl / woven) for edge, or a separate hard-grate Form. See handoff_to_chatgpt.md.",
+   "pending": [
+    "geometry deliberately unchanged until product semantics are decided"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+[
+ {
+  "family": "bench",
+  "phase": "before",
+  "sha256": "bf9f261acf87b34151c7cfea33233c4a1e888b6370c15f1124a8fee57f850396",
+  "missing": [
+   "seat_cushion"
+  ],
+  "component_rules": {
+   "conditional_extra_support_threshold_cm": 130,
+   "fixed_parts": [
+    "leg_0_0",
+    "leg_0_1",
+    "leg_1_0",
+    "leg_1_1"
+   ],
+   "material_slots": {
+    "frame": "wood",
+    "seat": "wood_or_fabric",
+    "shoe_rack": "wood"
+   },
+   "reposition_supports": [
+    "leg_0_0",
+    "leg_0_1",
+    "leg_1_0",
+    "leg_1_1"
+   ],
+   "stretch_zone": [
+    "seat_panel",
+    "seat_cushion",
+    "shoe_slat_00",
+    "shoe_slat_01",
+    "shoe_slat_02",
+    "shoe_slat_03"
+   ]
+  }
+ },
+ {
+  "family": "candle",
+  "phase": "before",
+  "sha256": "19658634e244a8f16f90ed6e2be116623f1ad76d3a79f6bbb7d76b186a4274af",
+  "missing": [],
+  "component_rules": {}
+ },
+ {
+  "family": "curtain",
+  "phase": "before",
+  "sha256": "7e44091455a3140103d81332f08825de62d21680ee1395824f6b7cc4789bfa55",
+  "missing": [],
+  "component_rules": {}
+ },
+ {
+  "family": "floor_mat",
+  "phase": "before",
+  "sha256": "f6a1f22f06a7de2e1edbedace1caee74d35be85f5707de4791ca03f32dc63100",
+  "missing": [],
+  "component_rules": {
+   "anchor_rules": {
+    "ground_contact": [
+     0,
+     0,
+     0
+    ],
+    "slip_rating_requires_product_test": true,
+    "walkway_clearance_cm": 60
+   },
+   "fixed_parts": [
+    "non_slip_backing",
+    "bound_edge_left",
+    "bound_edge_right",
+    "bound_edge_front",
+    "bound_edge_rear"
+   ],
+   "material_slots": {
+    "backing": "non_slip_unverified",
+    "binding": "wood_or_metal_proxy",
+    "pile": "fabric"
+   },
+   "repeat_modules": [
+    "scraper_ridge_00",
+    "scraper_ridge_01",
+    "scraper_ridge_02",
+    "scraper_ridge_03",
+    "scraper_ridge_04",
+    "scraper_ridge_05",
+    "scraper_ridge_06",
+    "scraper_ridge_07",
+    "scraper_ridge_08",
+    "scraper_ridge_09"
+   ],
+   "stretch_zone": [
+    "fiber_field",
+    "non_slip_backing",
+    "bound_edge_front",
+    "bound_edge_rear"
+   ]
+  }
+ },
+ {
+  "family": "bench",
+  "phase": "after",
+  "run": "qa34-codex-20261113-bench-wood-01",
+  "sha256": "f603a0fae129bbe47ec95214fc807ab37267e914344ea6c06cf6796de736d8f3",
+  "missing": [],
+  "declared_seat": [
+   "seat_panel"
+  ],
+  "actual_seat": [
+   "seat_panel"
+  ],
+  "bbox_cm": {
+   "depth": 40.0,
+   "height": 45.0,
+   "width": 112.0
+  },
+  "material_fidelity": {
+   "errors": [],
+   "expected_materials": 2,
+   "materials": {
+    "Interior/oak": {
+     "base_color": "texture",
+     "expected_mean_srgb": [
+      0.7145,
+      0.5639,
+      0.3881
+     ],
+     "image": [
+      1024,
+      1024
+     ],
+     "max_channel_error": 0.0021,
+     "mean_srgb": [
+      0.7156,
+      0.564,
+      0.3902
+     ],
+     "normal_map": true,
+     "transmission": 0.0,
+     "uses_image": true
+    },
+    "Interior/walnut": {
+     "base_color": "texture",
+     "expected_mean_srgb": [
+      0.4134,
+      0.2831,
+      0.1945
+     ],
+     "image": [
+      1024,
+      1024
+     ],
+     "max_channel_error": 0.0005,
+     "mean_srgb": [
+      0.4129,
+      0.2835,
+      0.1946
+     ],
+     "normal_map": true,
+     "transmission": 0.0,
+     "uses_image": true
+    }
+   },
+   "meshes_without_uv": [],
+   "ok": true,
+   "tolerance_srgb": 0.04
+  },
+  "binary_payload_identical_to_baseline": true
+ },
+ {
+  "family": "bench",
+  "phase": "after",
+  "run": "qa34-codex-20261113-bench-fabric-01",
+  "sha256": "46100031589d9a4a55fe28f599844f570c4979e1033b1b7b4108a322c178cf18",
+  "missing": [],
+  "declared_seat": [
+   "seat_cushion"
+  ],
+  "actual_seat": [
+   "seat_cushion"
+  ],
+  "bbox_cm": {
+   "depth": 49.0,
+   "height": 50.0,
+   "width": 160.0
+  },
+  "material_fidelity": {
+   "errors": [],
+   "expected_materials": 2,
+   "materials": {
+    "Interior/linen_oat": {
+     "base_color": "texture",
+     "expected_mean_srgb": [
+      0.7577,
+      0.6818,
+      0.5684
+     ],
+     "image": [
+      1024,
+      1024
+     ],
+     "max_channel_error": 0.0041,
+     "mean_srgb": [
+      0.7564,
+      0.6819,
+      0.5643
+     ],
+     "normal_map": true,
+     "transmission": 0.0,
+     "uses_image": true
+    },
+    "Interior/walnut": {
+     "base_color": "texture",
+     "expected_mean_srgb": [
+      0.4134,
+      0.2831,
+      0.1945
+     ],
+     "image": [
+      1024,
+      1024
+     ],
+     "max_channel_error": 0.0005,
+     "mean_srgb": [
+      0.4129,
+      0.2835,
+      0.1946
+     ],
+     "normal_map": true,
+     "transmission": 0.0,
+     "uses_image": true
+    }
+   },
+   "meshes_without_uv": [],
+   "ok": true,
+   "tolerance_srgb": 0.04
+  }
+ },
+ {
+  "phase": "claude_after",
+  "run": "qa34-codex-20261113-bench-wood-01",
+  "sha256": "f603a0fae129bbe47ec95214fc807ab37267e914344ea6c06cf6796de736d8f3",
+  "missing": [],
+  "mesh_nodes": 15,
+  "bbox_cm": [
+   112.0,
+   40.0,
+   45.0
+  ]
+ },
+ {
+  "phase": "claude_after",
+  "run": "qa34-codex-20261113-bench-fabric-01",
+  "sha256": "46100031589d9a4a55fe28f599844f570c4979e1033b1b7b4108a322c178cf18",
+  "missing": [],
+  "mesh_nodes": 17,
+  "bbox_cm": [
+   160.0,
+   49.0,
+   50.0
+  ]
+ },
+ {
+  "phase": "claude_after",
+  "run": "qa34-claude-20261113-bench-fabric-01",
+  "sha256": "f93f58df82ab59eb3b55038c33fb4e3ee2ea88c3336da553d101e4ce974f9612",
+  "missing": [],
+  "mesh_nodes": 17,
+  "bbox_cm": [
+   160.0,
+   49.0,
+   50.0
+  ]
+ },
+ {
+  "phase": "claude_after",
+  "run": "qa34-claude-20261113-candle-tealight-01",
+  "sha256": "79e6719c480b51c0a72d740832bd1600d9674cc3f80251410887df88dc3f4fde",
+  "missing": [],
+  "mesh_nodes": 5,
+  "bbox_cm": [
+   5.95,
+   5.95,
+   7.15
+  ]
+ },
+ {
+  "phase": "claude_after",
+  "run": "qa34-claude-20261113-curtain-straight-01",
+  "sha256": "acbb4a025dd2cdcb832a7b6721f68bd2305b0034eb7283dfe0fd3547d7459998",
+  "missing": [],
+  "mesh_nodes": 14,
+  "bbox_cm": [
+   200.0,
+   21.244,
+   243.488
+  ]
+ },
+ {
+  "phase": "claude_after",
+  "run": "qa34-claude-20261113-curtain-straight-max-01",
+  "sha256": "107331bc2e0a6445d69b9cdf59cff378de8758c28296329ff47a0702fb6e7f01",
+  "missing": [],
+  "mesh_nodes": 17,
+  "bbox_cm": [
+   430.0,
+   20.67,
+   303.527
+  ]
+ },
+ {
+  "phase": "claude_after",
+  "run": "qa34-claude-20261113-curtain-straight-min-01",
+  "sha256": "fa01e39d8458738f3d5ba491ac924c8cb960d1b08655b717f71fe68638c68803",
+  "missing": [],
+  "mesh_nodes": 12,
+  "bbox_cm": [
+   110.0,
+   20.958,
+   123.433
+  ]
+ },
+ {
+  "phase": "claude_after",
+  "run": "qa34-claude-20261113-floor-mat-door-01",
+  "sha256": "39062611b5ae2c3734d6a7e61bcb9718a3de11fc7820938fb3a2002fc39ec421",
+  "missing": [],
+  "mesh_nodes": 16,
+  "bbox_cm": [
+   75.0,
+   45.0,
+   1.655
+  ]
+ }
+]
