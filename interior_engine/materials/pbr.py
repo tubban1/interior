@@ -177,23 +177,23 @@ def create(name):
         # a Wave node at constant frequency made the zebra stripes.
         woodmap=node(ns,"ShaderNodeVectorMath",-720,40)
         woodmap.operation="MULTIPLY"
-        woodmap.inputs[1].default_value=(.32,1.0,.95)
+        woodmap.inputs[1].default_value=(.035,1.0,.83)
         lk.new(vector,woodmap.inputs[0])
         grain=node(ns,"ShaderNodeTexNoise",-470,170)
-        grain.inputs["Scale"].default_value=14.0
+        grain.inputs["Scale"].default_value=92.0
         grain.inputs["Detail"].default_value=3.2
         grain.inputs["Roughness"].default_value=.53
         lk.new(woodmap.outputs["Vector"],grain.inputs["Vector"])
         # Secondary non-harmonic band width removes visual repetition.
         fine=node(ns,"ShaderNodeTexNoise",-450,-85)
-        fine.inputs["Scale"].default_value=80.0
+        fine.inputs["Scale"].default_value=238.0
         fine.inputs["Detail"].default_value=2.5
         lk.new(woodmap.outputs["Vector"],fine.inputs["Vector"])
         blend=node(ns,"ShaderNodeMixRGB",-190,160)
-        blend.blend_type="MIX";blend.inputs[0].default_value=.12
+        blend.blend_type="MIX";blend.inputs[0].default_value=.17
         lk.new(grain.outputs["Fac"],blend.inputs[1])
         lk.new(fine.outputs["Fac"],blend.inputs[2])
-        shades={"oak":("#C4AD91","#D8C4A5"),
+        shades={"oak":("#AD8658","#D3AF80"),
                 "walnut":("#543924","#8B6247"),
                 "dark_wood":("#333830","#535649")}[name]
         color=node(ns,"ShaderNodeValToRGB",70,175)
@@ -209,23 +209,29 @@ def create(name):
         pores.inputs["Scale"].default_value=850.0
         pores.inputs["Detail"].default_value=2.0
         lk.new(poremap.outputs["Vector"],pores.inputs["Vector"])
-        # QA20261113: independent Codex Vision rejected the periodic latewood
-        # wave at table/square, showing zebra-like 3mm stripes in apron/legs.
-        # Revert to irregular, anisotropic multiscale NOISE-only hardwood
-        # figure, with subtle nonperiodic pore flecks. Global material fix
-        # applies consistently to every wood Family/Form and glTF export.
+        # 2026-11-12 task23 P3 (QA ns26-002/003/004/005: wood read as soft blurred streaks, no pores):
+        # crisp latewood lines ~3.5 mm apart along the grain (Wave BANDS across the grain, gently
+        # distorted along it) and dark open-pore flecks are multiplied into the colour; the low
+        # frequency figure above stays. Colour multipliers are per species so walnut stays warm.
+        late=node(ns,"ShaderNodeTexWave",-470,420);late.wave_type="BANDS";late.bands_direction="Y"
+        late.inputs["Scale"].default_value=90.0;late.inputs["Distortion"].default_value=5.0
+        late.inputs["Detail"].default_value=2.5;late.inputs["Detail Scale"].default_value=1.2
+        lk.new(woodmap.outputs["Vector"],late.inputs["Vector"])
+        lines=node(ns,"ShaderNodeValToRGB",-200,420);lines.color_ramp.interpolation="EASE"
+        mult={"oak":("#B89A7E","#C9AE96"),"walnut":("#9C8A7C","#B5A291"),"dark_wood":("#A29C92","#B8B2A8")}[name]
+        lines.color_ramp.elements[0].position=.0;lines.color_ramp.elements[0].color=rgba(mult[0])
+        lines.color_ramp.elements[1].position=.16;lines.color_ramp.elements[1].color=(1,1,1,1)
+        lk.new(late.outputs["Fac"],lines.inputs["Fac"])
         flecks=node(ns,"ShaderNodeValToRGB",60,-40)
-        flecks.color_ramp.elements[0].position=.60
-        flecks.color_ramp.elements[0].color=(1,1,1,1)
-        flecks.color_ramp.elements[1].position=.82
-        flecks.color_ramp.elements[1].color=rgba(
-            {"oak":"#E8DECD","walnut":"#D1C3B6","dark_wood":"#D5D0C8"}[name])
+        flecks.color_ramp.elements[0].position=.60;flecks.color_ramp.elements[0].color=(1,1,1,1)
+        flecks.color_ramp.elements[1].position=.74;flecks.color_ramp.elements[1].color=rgba(mult[1])
         lk.new(pores.outputs["Fac"],flecks.inputs["Fac"])
-        m2=node(ns,"ShaderNodeMix",420,200)
-        m2.data_type="RGBA";m2.blend_type="MULTIPLY"
-        m2.inputs["Factor"].default_value=.15
-        lk.new(color.outputs["Color"],m2.inputs[6])
-        lk.new(flecks.outputs["Color"],m2.inputs[7])
+        m1=node(ns,"ShaderNodeMix",280,260);m1.data_type="RGBA";m1.blend_type="MULTIPLY"
+        m1.inputs["Factor"].default_value=1.0
+        lk.new(color.outputs["Color"],m1.inputs[6]);lk.new(lines.outputs["Color"],m1.inputs[7])
+        m2=node(ns,"ShaderNodeMix",420,200);m2.data_type="RGBA";m2.blend_type="MULTIPLY"
+        m2.inputs["Factor"].default_value=1.0
+        lk.new(m1.outputs[2],m2.inputs[6]);lk.new(flecks.outputs["Color"],m2.inputs[7])
         lk.new(m2.outputs[2],p.inputs["Base Color"])
         bump=node(ns,"ShaderNodeBump",270,-250)
         bump.inputs["Strength"].default_value=.10
