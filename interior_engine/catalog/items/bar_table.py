@@ -1,5 +1,5 @@
 """Actual raised breakfast bar: fixed-section legs, apron and full-length footrest."""
-from interior_engine.catalog.modeling import root,cube,tapered_leg
+from interior_engine.catalog.modeling import root,cube,tapered_leg,line
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
 WOODS=("oak","walnut","dark_wood")
@@ -14,8 +14,12 @@ def rect(p):
   cube(o,"upper_apron_"+name,(2*lx,3.1,8),(0,y,h-8),wood,1.5)
  for x,name in ((-lx,"left"),(lx,"right")):
   cube(o,"upper_apron_"+name,(3.1,2*ly,8),(x,0,h-8),wood,1.5)
- cube(o,"cross_footrail",(2*lx+2,3.1,3.1),(0,-ly,30),p["footrail"],1)
- cube(o,"lower_frame_stretcher",(2*lx,2.6,3.3),(0,ly,18),wood,1.1)
+ # Round brass foot tube on the stool side, with a matching-height wood stretcher on the rear and
+ # side stretchers so the lower frame is one balanced ring (was brass front / low wood rear only).
+ line(o,"cross_footrail",[(-lx-1,-ly,30),(lx+1,-ly,30)],11,p["footrail"])
+ cube(o,"lower_frame_stretcher",(2*lx,2.6,3.3),(0,ly,30),wood,1.1)
+ for x,name in ((-lx,"left"),(lx,"right")):
+  cube(o,"side_stretcher_"+name,(2.6,2*ly,3.3),(x,0,30),wood,1.1)
  set_dynamic(o,support_surfaces=[{"name":"worktop","kind":"table","surface_height_cm":h,"size_cm":[w-5,d-5],"center_cm":[0,0,h],"max_load_kg":45}],
  component_rules={"fixed_parts":["leg_0_0","leg_0_1","leg_1_0","leg_1_1"],"stretch_zone":["raised_bar_top","upper_apron_front","upper_apron_rear","cross_footrail"],"reposition_supports":["leg_0_0","leg_0_1","leg_1_0","leg_1_1"],"material_slots":{"top":"wood","frame":"wood","footrest":"metal"}})
  return o
