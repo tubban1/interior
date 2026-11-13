@@ -23,7 +23,7 @@ class Model500PlanningTests(unittest.TestCase):
         self.assertEqual(r["sum_slots"],500)
         self.assertEqual(len(p["nightly_batches"]),10)
         self.assertEqual([len(b["items"]) for b in p["nightly_batches"]],[50]*10)
-        self.assertTrue(p["no_dispatch_no_blender_no_branch_leases"])
+        self.assertTrue(p["no_execution_dispatched"])
         self.assertTrue(r["not_started"])
 
     def test_existing_88_source_forms_never_rebuilt(self):
@@ -68,12 +68,12 @@ class Model500PlanningTests(unittest.TestCase):
             for t in b["items"]:
                 self.assertEqual(t["target_status"],"planned_not_claimed")
                 self.assertFalse(t["published"])
-                if t["readiness"]=="requires_Form_topology_definition":
+                if t["readiness"]=="blocked_form_definition":
                     self.assertIsNone(t["first_form_ref"])
                     self.assertTrue(t["form_definition_required_before_build"])
                 else:
                     self.assertTrue(t["first_form_ref"])
-        self.assertEqual(sum(x["readiness"]=="requires_Form_topology_definition"
+        self.assertEqual(sum(x["readiness"]=="blocked_form_definition"
                              for x in selected),self.receipt["unresolved_form_count"])
 
     def test_determinism_and_source_fingerprint(self):

@@ -1,6 +1,6 @@
 # Interior 双机单主线同步规则（v2，2026-11-12）
 
-> **唯一代码权威：GitHub `tubban1/interior` 的 `main`。** 其他分支仅是短期 PR 交付分支，不能作为第二条产品主线。禁止旧接口兼容层、旧任务的影子源码树和直接共享文件夹覆盖源码。新交接机制见 [流程图](PRODUCTION_PIPELINE_DIAGRAM_V1.md) 和 [逐环节执行手册](PRODUCTION_HANDOFF_RUNBOOK_V1.md)。
+> **唯一代码权威：GitHub `tubban1/interior` 的 `main`。** 其他分支仅是短期 PR 交付分支，不能作为第二条产品主线。禁止旧接口兼容层、旧任务的影子源码树和直接共享文件夹覆盖源码。新交接机制见 [流程图](INTERIOR_FIVE_STAGE_PIPELINE_V1.md) 和 [逐环节执行手册](INTERIOR_FIVE_STAGE_PIPELINE_V1.md)。
 
 ## 1. 两台机器只有一个代码主线
 

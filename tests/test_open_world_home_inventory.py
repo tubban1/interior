@@ -98,13 +98,16 @@ class OpenWorldInventoryTests(unittest.TestCase):
         self.assertEqual(self.issues,issues)
         self.assertEqual(self.parameters,params)
 
-    def test_current_production_baseline_not_altered_by_name_enumeration(self):
-        # S1 remains a signed plan for 1208 original forms until S0 v4 names
-        # are normalized, assigned Forms and S1 is explicitly re-planned.
-        p=catalog.load(CAT/"s1_priority_plan.v1.json")
-        self.assertEqual(len(p["tasks"]),1208)
-        self.assertEqual(p["counts"]["missing_new_model_sources"],1120)
+    def test_stage1_now_derives_500_targets_from_2973_family_universe(self):
+        from tools.production import build_execution_worklist
+        p=build_execution_worklist.load(build_execution_worklist.DEFAULT_OUTPUT)
+        self.assertEqual(p["family_universe_count"],2973)
+        self.assertEqual(p["target_count"],500)
+        self.assertTrue(p["status"]=="planned_not_dispatched")
+        self.assertEqual(p["inventory_sha256"],
+                         build_execution_worklist.sha(self.inventory))
         self.assertFalse(self.inventory["counts"]["Form_total_exactly_known"])
+
 
 if __name__=="__main__":
     unittest.main()
