@@ -45,8 +45,9 @@ def packet_stats(folder: Path):
         except (ValueError, HandoffRejected, OSError) as exc:
             rejected.append({"file":str(path),"reason":str(exc)[:200]})
     return {"count":len(records),"results":dict(Counter((r["stage"],r["result"]) for r in records)),
-            "agents":dict(Counter(r["agent"] for r in records)),
-            "hosts":dict(Counter(r["host"] for r in records)),
+            "build_agents":dict(Counter(r["agent"] for r in records if r["stage"]==2)),
+            "build_hosts":dict(Counter(r["host"] for r in records if r["stage"]==2)),
+            "vision_review_agents":dict(Counter(r["agent"] for r in records if r["stage"]==3)),
             "rejected_count":len(rejected),"rejected":rejected}
 
 
@@ -191,8 +192,8 @@ def build_report(root: Path, *, packets: Path | None = None,
                          live_forms["technically_verified_form_tasks"] if live_forms else None,
                     "verified_build_attempts":counts.get((2,"completed"),0) if pk else None,
                     "failed_build_attempts":counts.get((2,"failed"),0) if pk else None,
-                    "execution_by_agent":pk["agents"] if pk else None,
-                    "execution_by_host":pk["hosts"] if pk else None,
+                     "execution_by_agent":pk["build_agents"] if pk else None,
+                    "execution_by_host":pk["build_hosts"] if pk else None,
                     "rejected_handoff_packets":pk["rejected_count"] if pk else None},
          "input":"stage-1 task and authorized Agent/host (Mac or Windows)",
          "output":"pinned candidate GLB and actual Blender/re-import artifacts"},
@@ -201,6 +202,8 @@ def build_report(root: Path, *, packets: Path | None = None,
                   ("packet_verified" if pk else "waiting_for_real_vision_reviews"),
          "metrics":{"ai_or_human_ready_receipts":counts.get((3,"ready"),0) if pk else None,
                     "needs_optimization_receipts":counts.get((3,"needs_optimization"),0) if pk else None,
+                    "blocked_vision_qa_receipts":counts.get((3,"blocked"),0) if pk else None,
+                    "review_executors_from_packets":pk["vision_review_agents"] if pk else None,
                     "independent_vision_calls":
                         reviewed["verified_actual_vision_reviews"] if reviewed else None,
                     "verified_actual_vision_reviews":reviewed["verified_actual_vision_reviews"] if reviewed else None,

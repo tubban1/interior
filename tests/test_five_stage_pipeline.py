@@ -131,6 +131,29 @@ class HandoffTests(unittest.TestCase):
             validate(packet,self.folder)
 
 
+class StageScopedMetricsTests(unittest.TestCase):
+    def test_packet_counts_do_not_attribute_planning_or_review_to_builders(self):
+        from five_stage_dashboard import packet_stats
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            for i,stage in enumerate((0,1,2,3)):
+                (folder/(str(i)+".packet.json")).write_text(
+                    json.dumps({"stage":stage,"who":i}),encoding="utf8")
+            def fake_validate(packet, parent):
+                stage=packet["stage"]
+                return {"stage":stage,"result":("completed" if stage==2 else
+                    "blocked" if stage==3 else "complete" if stage==0 else "planned"),
+                    "agent":"agent/stage"+str(stage),
+                    "host":"windows" if stage!=3 else "mac"}
+            with patch("five_stage_dashboard.validate",side_effect=fake_validate):
+                result=packet_stats(folder)
+            self.assertEqual(result["build_agents"],{"agent/stage2":1})
+            self.assertEqual(result["build_hosts"],{"windows":1})
+            self.assertEqual(result["vision_review_agents"],{"agent/stage3":1})
+            self.assertEqual(result["results"][(3,"blocked")],1)
+
+
 class Stage2StatusTests(unittest.TestCase):
     def test_source_and_binary_are_not_the_same_as_handoff_acknowledgment(self):
         from five_stage_dashboard import stage2_status
