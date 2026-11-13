@@ -1,0 +1,20 @@
+"""Guard the browser viewer PBR environment vs flat black metal regression."""
+import unittest
+from pathlib import Path
+
+class ViewerPBREnvironmentTests(unittest.TestCase):
+    def test_viewer_has_pmrem_for_metal_and_preserves_pbr_glb(self):
+        source=(Path(__file__).resolve().parents[1]/"cloud/public/viewer.js").read_text(encoding="utf8")
+        for marker in (
+            "RoomEnvironment", "new THREE.PMREMGenerator(renderer)",
+            "world.environment = envGenerator.fromScene(envScene).texture",
+            "THREE.ACESFilmicToneMapping", "THREE.SRGBColorSpace",
+            "new GLTFLoader()", "Promise.allSettled", "loadWarning",
+        ):
+            with self.subTest(marker=marker): self.assertIn(marker,source)
+        self.assertIn("renderer.toneMappingExposure = 0.95",source)
+        self.assertNotIn("new THREE.HemisphereLight(0xffffff, 0xb5aa95, 3.1)",source)
+        self.assertNotIn("new THREE.DirectionalLight(0xfff4df, 2.2)",source)
+        self.assertIn("envGenerator.dispose()",source)
+
+if __name__=="__main__": unittest.main()
