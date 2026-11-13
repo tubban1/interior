@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-13",
+  "environment": "production",
+  "mcp_endpoint": "https://interior.world2.co/mcp",
+  "scope": "Synthetic test design only; no real user data or GLB assets; authorized design deleted in finally",
+  "public_readonly_probe": {
+    "initialize": true,
+    "tools_exactly_9": true,
+    "input_schema_present": 9,
+    "output_schema_present": 9,
+    "annotations_match": 9,
+    "get_capabilities_ok": true,
+    "furniture_ready": false,
+    "photo_upload_available": false
+  },
+  "synthetic_lifecycle": {
+    "missing_dimensions_no_creation": true,
+    "synthetic_create": true,
+    "authorized_scene": true,
+    "wrong_key_read_rejected": true,
+    "wrong_key_delete_rejected": true,
+    "owner_delete": true,
+    "deleted_design_unreadable": true,
+    "passed": 7,
+    "total": 7,
+    "cleanup_confirmed": true
+  },
+  "secrets_recorded": false,
+  "design_ids_recorded": false,
+  "live_chatgpt_connector_verified": false,
+  "context": {
+    "github_pr_30_merged_commit": "fa4af53d4e6e219b089241cf6cca47086c584b21",
+    "ci_ubuntu_windows": "pass",
+    "vercel_main_deployment_status": "READY",
+    "production_domain_branch_binding": "mac/openai-review-contract",
+    "vercel_blob_env_var_exists": true,
+    "cloudflare_r2_enabled": false,
+    "approved_published_glb_count": 0
+  },
+  "open_gates": [
+    "Current ChatGPT connector reports Session terminated; reconnect/renew app session and test there",
+    "No approved, cloud-published furniture assets; human Studio review and release admission required",
+    "No production furnished-scene E2E with actual GLB on desktop/mobile",
+    "OpenAI submission test suite and dashboard review receipt not completed",
+    "Production domain is still branch-bound; avoid changing routing without isolated smoke tests"
+  ]
+}
