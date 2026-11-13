@@ -1,3 +1,5 @@
+> **2026-11-13 architecture update:** The canonical production lifecycle is [the five-stage pipeline](INTERIOR_FIVE_STAGE_PIPELINE_V1.md): 0 Catalog, 1 Worklist, 2 Execute, 3 AI Vision QA/Optimize/Ready, 4 Publish. Earlier S0-S10 tasks in this document remain internal implementation details or historical evidence, not separate external production stages. Human visual approval is by exception, not default.
+
 # Interior 模型生产主线：逐环节执行与交接手册 v1
 
 **S0`S2 ```````** [S0_S2_ACCEPTANCE_V1.md](S0_S2_ACCEPTANCE_V1.md)`[`` 24`44 ``](S0_CATEGORY_HIERARCHY.md)`S0 ````` `audit_s0_s2.py` ```S1 ```` Blender Registry`S2 `````` Windows `task_queue_s2.py` ` SQLite`````````````````````````````

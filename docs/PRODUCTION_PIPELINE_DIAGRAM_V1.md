@@ -1,3 +1,5 @@
+> **2026-11-13 architecture update:** The canonical production lifecycle is [the five-stage pipeline](INTERIOR_FIVE_STAGE_PIPELINE_V1.md): 0 Catalog, 1 Worklist, 2 Execute, 3 AI Vision QA/Optimize/Ready, 4 Publish. Earlier S0-S10 tasks in this document remain internal implementation details or historical evidence, not separate external production stages. Human visual approval is by exception, not default.
+
 # Interior 模型生产总流程图与交接入口 v1
 
 **范围校正：** 新 [全家居覆盖盘点 v4](HOME_INVENTORY_COVERAGE_REPORT_V4.md) 大于旧 S0 制作范围。旧 S1/S2 是 1,208 个历史 Form 的局部计划，在新 Form 枚举与全量 S1 重排完成前不可自动启动新模型任务。

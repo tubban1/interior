@@ -1,8 +1,8 @@
-﻿"""Fail-closed versioned GLB release gate, modeled on published Bloomroom.
+"""Fail-closed versioned GLB release gate, modeled on published Bloomroom.
 
 A QA result is NOT an admission. A source commit is NOT a GLB release.
 Every published Interior manifest entry must have a pinned, evidence-hashed
-human review receipt, verified staged remote bytes and browser/device proof.
+independent visual-model or human review receipt, verified staged remote bytes and browser/device proof.
 This script never approves a reviewer, uploads assets, or edits manifests.
 """
 from __future__ import annotations
@@ -15,6 +15,8 @@ from pathlib import Path
 import re
 import sys
 from urllib.parse import urlsplit
+
+from visual_review_contract import kind, validate_review, VisualReviewError
 
 ROOT = Path(__file__).resolve().parents[2]
 GATES = ("geometry", "visual", "rights", "studio", "devices", "staging", "rollback")
@@ -90,8 +92,8 @@ def verify_receipt(root: Path, rel: str, asset: dict) -> dict:
          and body.get("public_url") == asset.get("public_url"),
          "Admission identity/version/public URL mismatch")
     reviewer = body.get("reviewer")
-    need(isinstance(reviewer, str) and reviewer.startswith("human:") and len(reviewer) >= 9,
-         "An actual named human reviewer must attest the version")
+    need(kind(reviewer) in ("human", "vision"),
+         "A named human reviewer or vision model reviewer must attest the version")
     reviewed_at = body.get("reviewed_at")
     try:
         dt = datetime.fromisoformat(reviewed_at.replace("Z", "+00:00"))
@@ -106,9 +108,14 @@ def verify_receipt(root: Path, rel: str, asset: dict) -> dict:
         g = gates[gate]
         need(isinstance(g, dict) and g.get("status") == "PASS",
              "Release gate not PASS: " + gate)
-        reviewer = g.get("reviewer")
-        need(isinstance(reviewer, str) and reviewer.startswith("human:"),
-             "Gate reviewer missing: " + gate)
+        gate_reviewer = g.get("reviewer")
+        allowed = (("human", "vision") if gate == "visual" else
+                   ("human", "vision", "system") if gate == "studio" else
+                   ("human", "system"))
+        need(kind(gate_reviewer) in allowed,
+             "Wrong reviewer role for gate: " + gate)
+        if gate == "visual":
+            need(gate_reviewer == reviewer, "Visual model identity does not match admission reviewer")
         proofs = g.get("proofs")
         need(isinstance(proofs, list) and len(proofs) >= 1,
              "Gate evidence missing: " + gate)
@@ -120,6 +127,11 @@ def verify_receipt(root: Path, rel: str, asset: dict) -> dict:
             file = safe_evidence(root, proof.get("path"))
             need(sha_file(file) == value, "Evidence modified: " + gate)
             proof_count += 1
+    visual_hashes = [p["sha256"] for p in gates["visual"]["proofs"]]
+    try:
+        validate_review(body, sha, visual_hashes)
+    except VisualReviewError as exc:
+        raise ReleaseBlocked(str(exc)) from exc
     need(gates["geometry"].get("glb_validator_errors") == 0
          and gates["geometry"].get("reimport_material_fidelity") is True,
          "Geometry/material exporter verification missing")
