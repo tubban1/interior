@@ -7,14 +7,15 @@ cap/joint discs perpendicular to the segment direction). Bevels only shrink a bo
 an upper bound for boxes and exact for the tube discs. This is NOT a substitute for a Blender
 build + GLB measurement (see tools/check_p1_runs.py) or visual review.
 Run: python3 -m unittest discover -s tests -p test_p1_footprints.py   (from repo root)"""
-import importlib, math, sys, types, unittest
+import importlib, math, sys, types, unittest, subprocess
 from pathlib import Path
 from unittest import mock
 import os
 ROOT = Path(os.environ.get("INTERIOR_ROOT") or Path(__file__).resolve().parents[1])
 sys.path.insert(0, str(ROOT))
-for name in ("bpy", "mathutils", "bmesh"):
-    sys.modules.setdefault(name, mock.MagicMock())
+if os.environ.get("INTERIOR_P1_ISOLATED") == "1":
+    for name in ("bpy", "mathutils", "bmesh"):
+        sys.modules.setdefault(name, mock.MagicMock())
 
 class Rec:
     def __init__(self): self.parts = {}
@@ -71,6 +72,17 @@ def build(module, form_index=0, overrides=None):
     return defaults, lo, hi, captured["md"], dyn, captured["params"]
 
 class P1Footprints(unittest.TestCase):
+    def run_isolated_or_continue(self):
+        """Do not mutate shared CI test sys.modules; cloud has same package name."""
+        if os.environ.get("INTERIOR_P1_ISOLATED") == "1":
+            return True
+        method = self._testMethodName
+        env = dict(os.environ, INTERIOR_P1_ISOLATED="1")
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve()), "P1Footprints." + method],
+            cwd=str(ROOT), env=env, text=True, capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stdout + "\n" + result.stderr)
+        return False
     def check_md(self, md, lo, hi, tol):
         self.assertLessEqual(hi[2], md["bbox_cm"]["max"][2] + tol)  # z max is the nominal height
         for k in range(2):
@@ -78,6 +90,7 @@ class P1Footprints(unittest.TestCase):
             self.assertAlmostEqual(md["bbox_cm"]["max"][k], hi[k], delta=tol)
 
     def test_hammock_span_is_widest_ground_footprint_and_on_floor(self):
+        if not self.run_isolated_or_continue(): return
         for span in (145, 165, 195):
             p, lo, hi, md, _, _ = build("hammock_chair", overrides={"span": span})
             widest = max(hi[0] - lo[0], hi[1] - lo[1])
@@ -87,6 +100,7 @@ class P1Footprints(unittest.TestCase):
         self.check_md(md, lo, hi, 0.6)
 
     def test_breakfast_nook_footprint_matches_width_depth(self):
+        if not self.run_isolated_or_continue(): return
         for w, d in ((190, 145), (225, 165), (275, 205)):
             p, lo, hi, md, dyn, _ = build("breakfast_nook", overrides={"width": w, "depth": d})
             self.assertAlmostEqual(hi[0] - lo[0], w, delta=0.5); self.assertAlmostEqual(hi[1] - lo[1], d, delta=0.5)
@@ -98,6 +112,7 @@ class P1Footprints(unittest.TestCase):
         self.check_md(md, lo, hi, 0.6)
 
     def test_serving_cart_outside_depth_and_width(self):
+        if not self.run_isolated_or_continue(): return
         for w, d in ((60, 36), (70, 43), (88, 54)):
             p, lo, hi, md, dyn, _ = build("serving_cart", overrides={"width": w, "depth": d})
             self.assertAlmostEqual(hi[1] - lo[1], d, delta=0.3, msg=f"depth d={d}")
