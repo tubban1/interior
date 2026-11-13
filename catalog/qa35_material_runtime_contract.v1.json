@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "form": "floor_mat/door",
+  "product_semantics": "textile_entrance_mat_with_integrated_woven_scraper_ribs",
+  "binding": {
+    "param": "edge",
+    "default": "rubber_black",
+    "enum": [
+      "rubber_black",
+      "vinyl_charcoal",
+      "woven_binding_ink"
+    ],
+    "material_slot": "rubber_vinyl_or_woven"
+  },
+  "backing": {
+    "part": "non_slip_backing",
+    "material": "rubber_black",
+    "visual_simulation_only": true,
+    "certified_non_slip": false
+  },
+  "pile": {
+    "param": "pile",
+    "base_material": "fabric_ink",
+    "rib_material_source": "pile"
+  },
+  "hard_scraper_grate": {
+    "status": "separate_future_form",
+    "proposed": "floor_mat/scraper_grate",
+    "is_existing_approved": false
+  },
+  "scene_caveats": [
+    "Check door swing and sweep clearance",
+    "Do not assert a slip-resistance rating without measured product certification"
+  ]
+}

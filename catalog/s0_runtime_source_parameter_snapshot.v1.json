@@ -3115,12 +3115,12 @@
           "unit": "cm"
         },
         "edge": {
-          "default": "dark_wood",
-          "description": "Boundary and backing placeholder finish",
+          "default": "rubber_black",
+          "description": "Flexible border binding material; backing remains rubber_black",
           "enum": [
-            "dark_wood",
-            "metal_dark",
-            "walnut"
+            "rubber_black",
+            "vinyl_charcoal",
+            "woven_binding_ink"
           ],
           "type": "string",
           "unit": "unitless"
@@ -6210,10 +6210,10 @@
       }
     }
   ],
-  "items_tree_oid": "2551616093fbaaefe59cc31aa2b63496eac4426f",
+  "items_tree_oid": "e9dcd45fdfa8095cf2ef234f902415bb2a322127",
   "native_param_count": 601,
   "registry_blob_oid": "4a537ac9c2cdbcbd9afdaca05d61293fb38f8046",
   "schema_version": 1,
-  "source_commit": "fea840001c19bbd0d781df08d42a08273fd3708f",
+  "source_commit": "ab841c9695c65eae1457ab58a83c369c04102f9c",
   "status": "read_only_source_evidence_not_runtime_source_of_truth"
 }
