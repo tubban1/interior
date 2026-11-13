@@ -17,6 +17,7 @@ SCHEMA = "interior.five_stage.packet.v1"
 SHA = re.compile(r"^[a-f0-9]{64}$")
 COMMIT = re.compile(r"^[a-f0-9]{40}$")
 ID = re.compile(r"^[A-Za-z0-9_.:-]{3,120}$")
+TASK_ID = re.compile(r"^family:[a-z][a-z0-9_]{0,80}/form:(?:[A-Za-z][A-Za-z0-9_]{0,80}|undefined)$")
 ALLOWED_HOSTS = {"mac", "windows", "cloud"}
 ALLOWED_RESULTS = {
     0: {"complete", "blocked"},
@@ -76,7 +77,8 @@ def validate(packet: dict, folder: Path) -> dict:
         demand(isinstance(packet.get("reason"), str) and
                8 <= len(packet["reason"]) <= 500,
                "Blocked/failure/repair packet requires a substantive reason")
-    demand(isinstance(packet.get("task_id"), str) and ID.fullmatch(packet["task_id"]),
+    demand(isinstance(packet.get("task_id"), str) and
+           (ID.fullmatch(packet["task_id"]) or TASK_ID.fullmatch(packet["task_id"])),
            "Invalid task ID")
     demand(isinstance(packet.get("attempt_id"), str) and ID.fullmatch(packet["attempt_id"]),
            "Invalid attempt ID")
