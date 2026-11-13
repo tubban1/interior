@@ -114,6 +114,15 @@ def read_review_evidence(root: Path, ledger: Path, *, run_roots=None):
             "rejected_for_optimization":decisions.get("needs_optimization",0),
             "repair_budget_exhausted":sum(bool(x.get("repair_budget_exhausted")) for x in reviews)}
 
+def stage2_status(packet_evidence, technically_verified_forms):
+    """Keep GLB proofs separate from Stage-2 handoff packet acknowledgments."""
+    if packet_evidence and packet_evidence["results"].get((2,"completed"),0)>0:
+        return "completed_handoff_packets_verified"
+    if technically_verified_forms:
+        return "technical_glb_candidates_verified_handoff_unrecorded"
+    return "waiting_for_execution_handoffs"
+
+
 def build_report(root: Path, *, packets: Path | None = None,
                  run_roots: list[Path] | None = None,
                  review_ledger: Path | None = None) -> dict:
@@ -177,8 +186,10 @@ def build_report(root: Path, *, packets: Path | None = None,
          "input":"stage-0 current inventory + selected first-500 ranking",
          "output":"500 stable family task IDs, first-form proposals, dependencies and slots"},
         {"stage":2,"title":STAGES[2],
-         "status":"packet_verified" if pk else "waiting_for_execution_handoffs",
-         "metrics":{"verified_build_attempts":counts.get((2,"completed"),0) if pk else None,
+         "status":stage2_status(pk,live_forms["technically_verified_form_tasks"] if live_forms else 0),
+         "metrics":{"technically_verified_form_targets":
+                         live_forms["technically_verified_form_tasks"] if live_forms else None,
+                    "verified_build_attempts":counts.get((2,"completed"),0) if pk else None,
                     "failed_build_attempts":counts.get((2,"failed"),0) if pk else None,
                     "execution_by_agent":pk["agents"] if pk else None,
                     "execution_by_host":pk["hosts"] if pk else None,
@@ -190,7 +201,8 @@ def build_report(root: Path, *, packets: Path | None = None,
                   ("packet_verified" if pk else "waiting_for_real_vision_reviews"),
          "metrics":{"ai_or_human_ready_receipts":counts.get((3,"ready"),0) if pk else None,
                     "needs_optimization_receipts":counts.get((3,"needs_optimization"),0) if pk else None,
-                    "independent_vision_calls":None,
+                    "independent_vision_calls":
+                        reviewed["verified_actual_vision_reviews"] if reviewed else None,
                     "verified_actual_vision_reviews":reviewed["verified_actual_vision_reviews"] if reviewed else None,
                     "vision_needs_optimization":reviewed["rejected_for_optimization"] if reviewed else None,
                     "repair_budget_exhausted":reviewed["repair_budget_exhausted"] if reviewed else None},

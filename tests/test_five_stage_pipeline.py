@@ -131,6 +131,18 @@ class HandoffTests(unittest.TestCase):
             validate(packet,self.folder)
 
 
+class Stage2StatusTests(unittest.TestCase):
+    def test_source_and_binary_are_not_the_same_as_handoff_acknowledgment(self):
+        from five_stage_dashboard import stage2_status
+        self.assertEqual(stage2_status(None,0),"waiting_for_execution_handoffs")
+        self.assertEqual(stage2_status(None,12),
+                         "technical_glb_candidates_verified_handoff_unrecorded")
+        self.assertEqual(stage2_status({"count":0,"results":{}},12),
+                         "technical_glb_candidates_verified_handoff_unrecorded")
+        self.assertEqual(stage2_status({"count":1,"results":{(2,"completed"):1}},12),
+                         "completed_handoff_packets_verified")
+
+
 class DashboardTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory()
