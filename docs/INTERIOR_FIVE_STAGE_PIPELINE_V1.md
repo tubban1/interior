@@ -44,8 +44,10 @@ Unknown attempts, real model calls, Ready and live proof are null/unmeasured unl
 All discovered historical GLB file versions must be indexed by actual bytes before
 cleanup. The deduplicated index is assets/manifests/source_corpus.v1.json,
 produced and verified by tools/production/asset_corpus.py from host-local SHA
-receipts. It contains 752 unique SHA versions (1,735 historical file copies),
-including 36 Mac-only versions. This is NOT the number of successful Forms.
+receipts. Its initial audit had 752 unique SHA versions (1,735 historical file copies).
+After deleting 976 verified redundant/reproducible outputs, it tracks 643
+unique SHA versions / 759 local file copies, including 36 Mac-only versions.
+These are NOT counts of successful or approved Forms.
 The Stage-2 dashboard reports these numbers separately from technical
 candidates, Stage-3 independent Ready and Stage-4 Published.
 
@@ -53,9 +55,13 @@ Parameter source files remain canonical in Git main, not duplicate Neon rows.
 Each new verified GLB version must be included in the corpus before selecting
 an approved production candidate. After each model build, reconcile the two
 host metadata receipts and update the single Git index; no new job queue.
-An index is not a cloud backup: historical files must not be deleted until
-real off-device storage plus remote SHA GET verification exists. A rejected
-candidate must never enter the public Vercel Blob store or published Manifest.
+An index is not a cloud backup. The cleanup guard may immediately delete
+verified SHA-identical copies and reproducible test binaries, but it protects
+Ready/Manifest bytes and blocks removal of the last non-reproducible candidate
+before its Form QA disposition. A terminally rejected binary may be deleted
+once the generator source/parameters and rejection receipt are preserved.
+Only a signed Ready candidate may be staged for publication; public rollout
+requires real remote SHA GET plus the full seven-gate evidence and rollback.
 See docs/ASSET_CORPUS_CLOSEOUT_20261113.md for verified counts and remaining
 backups/connector/domain blockers.
 
