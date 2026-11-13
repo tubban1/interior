@@ -166,6 +166,15 @@ def build_report(root: Path, *, packets: Path | None = None,
         live_forms=build_form_worklist(root=root,inventory=inventory,ranking=ranking,
                                        run_roots=run_roots)
     reviewed=read_review_evidence(root,Path(review_ledger),run_roots=run_roots) if review_ledger else None
+    # Stage-2 historical corpus is a byte index, never a count of Ready Forms.
+    corpus_path=root/"assets/manifests/source_corpus.v1.json"
+    corpus_counts=None
+    if corpus_path.is_file():
+        if __package__:
+            from .asset_corpus import verify_corpus
+        else:
+            from asset_corpus import verify_corpus
+        corpus_counts=verify_corpus(read(corpus_path),root=root)
     stages=[
         {"stage":0,"title":STAGES[0],
          "status":"open_world_family_catalog_versioned",
@@ -194,7 +203,11 @@ def build_report(root: Path, *, packets: Path | None = None,
                     "failed_build_attempts":counts.get((2,"failed"),0) if pk else None,
                      "execution_by_agent":pk["build_agents"] if pk else None,
                     "execution_by_host":pk["build_hosts"] if pk else None,
-                    "rejected_handoff_packets":pk["rejected_count"] if pk else None},
+                    "rejected_handoff_packets":pk["rejected_count"] if pk else None,
+                    "historical_glb_sha_versions":corpus_counts["unique_glb_sha256"] if corpus_counts else None,
+                    "historical_file_copies":corpus_counts["file_copies"] if corpus_counts else None,
+                    "historical_mac_only_versions":corpus_counts["mac_only_unique"] if corpus_counts else None,
+                    "historical_versions_are_not_Ready":True},
          "input":"stage-1 task and authorized Agent/host (Mac or Windows)",
          "output":"pinned candidate GLB and actual Blender/re-import artifacts"},
         {"stage":3,"title":STAGES[3],
@@ -228,6 +241,7 @@ def build_report(root: Path, *, packets: Path | None = None,
             "stage_packets":str(packet_dir),
             "actual_review_ledger":str(review_ledger) if review_ledger else None,
             "cloud_manifest":str(root/"cloud/manifest.json"),
+            "source_glb_corpus":str(corpus_path) if corpus_counts else None,
         },
         "source_semantics":{"source_of_truth":"open_world_family_inventory",
                             "first500_is_a_target_not_a_finished_model_count":True,
