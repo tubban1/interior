@@ -41,7 +41,7 @@ On Windows use --verify-local windows after placing the same two metadata receip
 
     python tools/production/asset_corpus.py --verify-index assets/manifests/source_corpus.v1.json
 
-The five-stage dashboard validates the ledger when present. Update this census after each genuine new GLB source build, and commit only the stable manifest/index in one reviewed PR. All machine-specific evidence stays in ignored output or the existing archive. Sync both hosts to the same merged main and remove the temporary branch.
+The five-stage dashboard validates this **historical migration ledger** when present. Do NOT append each short-lived GLB iteration: the live work slot inspection is the current candidate SHA. Refresh the historical ledger only while cleaning pre-existing binaries. Once all Form candidates have been dispositioned and published assets verified, retire the migration ledger rather than maintaining a permanent copy history. Commit only signed Ready/Published versions and stable parameter source, not temporary build revisions. All machine-specific evidence stays in ignored output or the existing archive. Sync both hosts to the same merged main and remove the temporary branch.
 
 **Do not delete the last unrecoverable source of an unreviewed Form.** Proven SHA-identical duplicates and reproducible test copies do not need cloud backup and may be removed after the cleanup guard proves Manifest/Ready sources remain intact. Original source/parameter code and review receipts remain versioned. Do not keep every historical binary forever.
 

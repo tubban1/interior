@@ -1,6 +1,6 @@
 """Deterministically plan safe host dispatch; execute only with explicit local authorization."""
 from __future__ import annotations
-import argparse, hashlib, json, os, platform, subprocess, sys, time
+import argparse, hashlib, json, os, platform, subprocess, sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -20,10 +20,13 @@ def plan(tasks, hosts, min_ram=MIN_RAM):
 
 def run_local(task, workflow=ROOT/"tools/component_factory/workflow.py", runs=ROOT/"output/production/dispatch"):
     if not task.get("form"): raise ValueError("Task has no defined Form")
-    seed=f"{task['task_id']}:{time.time_ns()}"; run="dispatch-"+hashlib.sha256(seed.encode()).hexdigest()[:16]
-    folder=runs/run; folder.mkdir(parents=True,exist_ok=False)
+    # Same Form/profile uses the same working candidate across retries.
+    seed=json.dumps({"family":task["family_id"],"form":task["form"],
+                     "profile":task.get("profile_id","default")},sort_keys=True,separators=(",",":"))
+    run="work-"+hashlib.sha256(seed.encode()).hexdigest()[:20]
+    folder=runs/run; folder.mkdir(parents=True,exist_ok=True)
     log=folder/"dispatch.log"
-    cmds=[[sys.executable,str(workflow),"build","--run",run,"--family",task["family_id"],"--form",task["form"],"--params","{}"],[sys.executable,str(workflow),"verify","--run",run]]
+    cmds=[[sys.executable,str(workflow),"build","--run",run,"--family",task["family_id"],"--form",task["form"],"--params",json.dumps(task.get("params",{}),sort_keys=True)],[sys.executable,str(workflow),"verify","--run",run]]
     with log.open("w",encoding="utf8") as out:
         for cmd in cmds:
             proc=subprocess.run(cmd,cwd=ROOT,stdout=out,stderr=subprocess.STDOUT,check=False)

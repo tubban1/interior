@@ -20,7 +20,10 @@ import subprocess
 import sys
 from typing import Any
 
-from visual_review_contract import validate_review, VisualReviewError
+if __package__:
+    from .visual_review_contract import validate_review, VisualReviewError
+else:
+    from visual_review_contract import validate_review, VisualReviewError
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "output" / "component_factory"
@@ -279,16 +282,160 @@ def build(args: argparse.Namespace) -> dict:
         raise
 
 
+def _forbid_replacing_approved_candidate(run_id: str, folder: Path, family: str, form: str) -> None:
+    """A mutable work slot must never destroy a signed Ready/staged source."""
+    catalog_path = LIBRARY / "catalog.v1.json"
+    if catalog_path.is_file():
+        catalog = read_json(catalog_path)
+        for item in catalog.get("assets", []):
+            meta = LIBRARY / item["relative_metadata"]
+            if meta.is_file() and read_json(meta).get("source_run") == run_id:
+                raise FactoryError("This run is staged/approved; use a new version slot")
+    review = folder / "review.json"
+    if review.is_file() and read_json(review).get("approved") is True:
+        raise FactoryError("Reviewed candidate is locked; use a new version slot")
+    previous = next((folder / "items").glob("*/item.glb"), None)
+    if previous is None:
+        return
+    previous_sha = sha(previous)
+    for packet_file in (ROOT / "output").rglob("*.packet.json"):
+        packet = read_json(packet_file)
+        if packet.get("stage") == 3 and packet.get("result") == "ready":
+            if any(e.get("role") == "candidate_glb" and e.get("sha256") == previous_sha
+                   for e in packet.get("evidence", [])):
+                raise FactoryError("This source SHA has a signed Stage-3 Ready packet; cannot overwrite")
+
+
+def iterate(args: argparse.Namespace) -> dict:
+    """One active candidate for a Form/profile, replaced only after successful QA.
+
+    Blender writes to a disposable sibling; the current candidate survives a
+    failed build, reimport or process interruption. No growing attempt folder.
+    """
+    require(bool(RUN.fullmatch(args.run)), "Invalid work-slot run ID")
+    require(bool(SAFE.fullmatch(args.family)) and bool(FORM.fullmatch(args.form)),
+            "Invalid family/form")
+    folder = checked_run(args.run)
+    short = hashlib.sha256(args.run.encode("utf-8")).hexdigest()[:20]
+    scratch = RUNS / ("incoming-" + short)
+    backup = RUNS / ("previous-" + short)
+    with file_lock(".interior_work_slot_" + short + ".lock"):
+        # Restore from a crash between the two directory renames.
+        if backup.exists() and not folder.exists():
+            os.replace(backup, folder)
+        if backup.exists():
+            require(folder.exists(), "Missing current slot during interrupted rotation")
+            try:
+                inspect_run(args.run)
+            except Exception:
+                # A crash left an invalid promoted slot. Restore the old verified source.
+                require((backup / "build.json").is_file(), "Old rollback has no build evidence")
+                shutil.rmtree(folder)
+                os.replace(backup, folder)
+                inspect_run(args.run)
+            _forbid_replacing_approved_candidate(args.run, folder, args.family, args.form)
+            if backup.exists():
+                shutil.rmtree(backup)
+        if folder.exists():
+            old = read_json(folder / "request.json")
+            require(old["family"] == args.family and old["form"] == args.form,
+                    "Work slot belongs to a different Family/Form")
+            _forbid_replacing_approved_candidate(args.run, folder, args.family, args.form)
+        # Any old incoming dir is expendable: it was never promoted to active.
+        if scratch.exists():
+            shutil.rmtree(scratch)
+        temporary = argparse.Namespace(**vars(args))
+        temporary.run = scratch.name
+        try:
+            built = build(temporary)  # Generates + Blender reimports and inspects.
+            require(built["status"] == "candidate_verified", "New candidate not verified")
+            replaced_existing = folder.exists()
+            if replaced_existing:
+                os.replace(folder, backup)
+            try:
+                os.replace(scratch, folder)
+            except Exception:
+                if backup.exists() and not folder.exists():
+                    os.replace(backup, folder)
+                raise
+            # Verify the promoted folder before deleting the rollback candidate.
+            try:
+                inspected = inspect_run(args.run)
+                record = read_json(folder / "build.json")
+                record["run_id"] = args.run
+                record["mutable_work_slot"] = True
+                save_json(folder / "build.json", record)
+            except Exception:
+                shutil.rmtree(folder)
+                if backup.exists():
+                    os.replace(backup, folder)
+                raise
+            if backup.exists():
+                shutil.rmtree(backup)
+            last_failure = OUT / "failures" / (args.run + ".json")
+            if last_failure.exists():
+                last_failure.unlink()
+            return {"ok": True, "status": "candidate_verified",
+                    "work_slot": args.run, "revisions_retained": 1,
+                    "old_candidate_glb_removed": replaced_existing, **inspected}
+        except Exception as exc:
+            if scratch.exists():
+                shutil.rmtree(scratch)
+            save_json(OUT / "failures" / (args.run + ".json"),
+                      {"run_id": args.run, "family": args.family, "form": args.form,
+                       "at": now(), "reason": str(exc), "active_candidate_preserved": folder.exists()})
+            raise
+
+
 def qa_render(args: argparse.Namespace) -> dict:
     """Blender reimport + Cycles overview/close-up of the exact candidate GLB (no shader edits)."""
     folder, glb, _item = locate(args.run)
     blender = resolve_blender(args.blender)
-    dest = folder / args.out_name
     require(bool(re.fullmatch(r"qa[a-z0-9_]{0,20}", args.out_name)), "--out-name must look like qa or qa_xxx")
-    run_blender(blender, ROOT / "tools" / "component_factory" / "render_reimport.py",
-                ["--glb", str(glb), "--out", str(dest), "--samples", str(args.samples)] + (["--reflect"] if args.reflect else []) + sum((["--detail", d] for d in (args.detail or [])), []),
-                folder / "qa_render.log", args.timeout_seconds)
-    report = read_json(dest / "reimport_report.json")
+    mutable = read_json(folder / "build.json").get("mutable_work_slot") is True
+    dest = folder / ("qa" if mutable else args.out_name)
+    temp = folder / "qa_incoming"
+    # A mutable work slot keeps only its current QA renders, never qa_v1/v2/v3.
+    lock_name = ".interior_work_slot_" + hashlib.sha256(args.run.encode("utf-8")).hexdigest()[:20] + ".lock"
+    with file_lock(lock_name if mutable else ".interior_blender_qa_report.lock"):
+        if mutable:
+            request = read_json(folder / "request.json")
+            _forbid_replacing_approved_candidate(args.run, folder, request["family"], request["form"])
+            if temp.exists():
+                shutil.rmtree(temp)
+            old = folder / "qa_previous"
+            if old.exists():
+                if not dest.exists():
+                    os.replace(old, dest)
+                else:
+                    shutil.rmtree(old)
+        render_to = temp if mutable else dest
+        try:
+            run_blender(blender, ROOT / "tools" / "component_factory" / "render_reimport.py",
+                        ["--glb", str(glb), "--out", str(render_to), "--samples", str(args.samples)] + (["--reflect"] if args.reflect else []) + sum((["--detail", d] for d in (args.detail or [])), []),
+                        folder / "qa_render.log", args.timeout_seconds)
+            report = read_json(render_to / "reimport_report.json")
+            require(report.get("sha256") == sha(glb), "QA render hash does not match current GLB")
+            if mutable:
+                old = folder / "qa_previous"
+                if old.exists():
+                    shutil.rmtree(old)
+                if dest.exists():
+                    os.replace(dest, old)
+                try:
+                    os.replace(temp, dest)
+                except Exception:
+                    if old.exists() and not dest.exists():
+                        os.replace(old, dest)
+                    raise
+                if old.exists():
+                    shutil.rmtree(old)
+                for other in folder.iterdir():
+                    if other.is_dir() and re.fullmatch(r"qa[a-z0-9_]{0,20}", other.name) and other != dest:
+                        shutil.rmtree(other)
+        finally:
+            if mutable and temp.exists():
+                shutil.rmtree(temp)
     return {"ok": True, "run_id": args.run, "report": str(dest / "reimport_report.json"),
             "sha256": report["sha256"], "totals": report["totals"],
             "white_untextured_materials": report["white_untextured_materials"],
@@ -388,6 +535,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="command", required=True)
     b = sub.add_parser("build", help="Generate and Blender-reimport one item into local candidate output")
     b.add_argument("--run", required=True)
+    b.add_argument("--one-shot", action="store_true",
+                   help="Isolated regression fixture only; production must reuse one working slot")
     b.add_argument("--family", required=True)
     b.add_argument("--form", required=True)
     b.add_argument("--params", default="{}")
@@ -401,7 +550,7 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--blender", default=None)
     q.add_argument("--samples", type=int, default=24)
     q.add_argument("--timeout-seconds", type=int, default=900)
-    q.add_argument("--out-name", default="qa", help="Evidence subfolder (never overwrite older QA: use qa_v2 etc.)")
+    q.add_argument("--out-name", default="qa", help="Legacy one-shot evidence folder; mutable slots keep only qa/")
     q.add_argument("--reflect", action="store_true", help="Off-camera coloured reflection targets (mirror/glass/metal)")
     q.add_argument("--detail", action="append", help="Extra 30 cm detail shot of parts whose mesh name contains this text; optional @x,y,z view direction (repeatable)")
     s = sub.add_parser("stage", help="Manual QA approval into immutable local model library; NO cloud release")
@@ -412,7 +561,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if ns.command == "build" and not (60 <= ns.timeout_seconds <= 14400):
             raise FactoryError("Blender timeout must be between 60 and 14400 seconds")
-        result = build(ns) if ns.command == "build" else (
+        result = (build(ns) if ns.one_shot else iterate(ns)) if ns.command == "build" else (
             inspect_run(ns.run) if ns.command == "verify" else
             qa_render(ns) if ns.command == "qa-render" else stage(ns))
         print(json.dumps(result, sort_keys=True, ensure_ascii=False, indent=2))

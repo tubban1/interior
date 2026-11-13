@@ -159,6 +159,186 @@ class FactoryTests(unittest.TestCase):
         with self.assertRaises(factory.FactoryError):
             factory.inspect_glb(glb)
 
+    def _working_args(self, params=None):
+        return factory.argparse.Namespace(run="working-table-round", family="table",
+                                          form="round", params=json.dumps(params or {}),
+                                          blender=None, timeout_seconds=240)
+
+    def _fake_build_blender(self, fail=False):
+        def perform(_blender, script, argv, logfile, _seconds):
+            if fail:
+                raise factory.FactoryError("simulated blender failure")
+            if script.name == "item_cli.py":
+                request = factory.read_json(Path(argv[argv.index("--request-file") + 1]))
+                dest = Path(argv[argv.index("--dest") + 1])
+                unit = dest / "table_round_fake"
+                unit.mkdir(parents=True, exist_ok=True)
+                raw = fake_glb()
+                if request["params"].get("width") == 2:
+                    raw = raw.replace(b"test-fixture", b"test-fixtur2")
+                (unit / "item.glb").write_bytes(raw)
+                (unit / "preview.png").write_bytes(b"pretend_png")
+                factory.save_json(unit / "item.json", {
+                    "family": "table", "form": "round",
+                    "actual_params": request["params"],
+                    "bbox_cm": {"size": [90.0, 90.0, 74.0]},
+                })
+            elif script.name == "reimport_item.py":
+                glb = Path(argv[argv.index("--glb") + 1])
+                path = Path(argv[argv.index("--result") + 1])
+                factory.save_json(path, {"ok": True, "sha256": factory.sha(glb),
+                                         "material_fidelity": {"ok": True, "errors": []}})
+        return perform
+
+    def test_iterate_keeps_one_candidate_and_cleans_previous_glb(self):
+        args = self._working_args({"width": 1})
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=self._fake_build_blender()):
+            first = factory.iterate(args)
+            original = Path(first["file"])
+            old_sha = factory.sha(original)
+            second = factory.iterate(self._working_args({"width": 2}))
+        self.assertNotEqual(old_sha, second["file_sha256"])
+        folder = factory.checked_run(args.run)
+        self.assertEqual(len(list((folder / "items").rglob("*.glb"))), 1)
+        self.assertEqual(len(list(factory.RUNS.glob("incoming-*"))), 0)
+        self.assertEqual(len(list(factory.RUNS.glob("previous-*"))), 0)
+        self.assertEqual(factory.read_json(folder / "build.json")["run_id"], args.run)
+        self.assertEqual(factory.read_json(folder / "request.json")["params"]["width"], 2)
+
+    def test_failed_iteration_preserves_last_verified_glb(self):
+        args = self._working_args({"width": 1})
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=self._fake_build_blender()):
+            first = factory.iterate(args)
+        previous_sha = first["file_sha256"]
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=self._fake_build_blender(fail=True)):
+            with self.assertRaisesRegex(factory.FactoryError, "simulated blender failure"):
+                factory.iterate(self._working_args({"width": 2}))
+        self.assertEqual(factory.inspect_run(args.run)["file_sha256"], previous_sha)
+        self.assertFalse(any(factory.RUNS.glob("incoming-*")))
+        self.assertFalse(any(factory.RUNS.glob("previous-*")))
+        error = factory.read_json(factory.OUT / "failures" / (args.run + ".json"))
+        self.assertTrue(error["active_candidate_preserved"])
+
+    def test_iteration_rejects_wrong_family_and_reviewed_asset(self):
+        args = self._working_args()
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=self._fake_build_blender()):
+            first = factory.iterate(args)
+            with self.assertRaisesRegex(factory.FactoryError, "different Family/Form"):
+                factory.iterate(factory.argparse.Namespace(**{**vars(args), "form": "oval"}))
+            folder = factory.checked_run(args.run)
+            factory.save_json(folder / "review.json", {"approved": True})
+            with self.assertRaisesRegex(factory.FactoryError, "locked"):
+                factory.iterate(args)
+        self.assertEqual(factory.sha(Path(first["file"])), first["file_sha256"])
+
+    def test_iteration_rejects_signed_ready_hash(self):
+        args = self._working_args()
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=self._fake_build_blender()):
+            first = factory.iterate(args)
+            signed = self.root / "output" / "ready" / "3.packet.json"
+            factory.save_json(signed, {"stage": 3, "result": "ready", "evidence": [
+                {"role": "candidate_glb", "sha256": first["file_sha256"]}]})
+            with self.assertRaisesRegex(factory.FactoryError, "signed Stage-3 Ready"):
+                factory.iterate(args)
+        self.assertEqual(factory.sha(Path(first["file"])), first["file_sha256"])
+
+    def test_qa_render_keeps_one_current_report_and_cleans_old_sets(self):
+        args = self._working_args()
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=self._fake_build_blender()):
+            factory.iterate(args)
+        folder = factory.checked_run(args.run)
+        legacy = folder / "qa_v1"
+        legacy.mkdir()
+        (legacy / "old.png").write_bytes(b"old")
+        def render(_blender, _script, params, _log, _timeout):
+            out = Path(params[params.index("--out") + 1])
+            out.mkdir(parents=True, exist_ok=True)
+            glb = Path(params[params.index("--glb") + 1])
+            factory.save_json(out / "reimport_report.json", {
+                "sha256": factory.sha(glb), "totals": {"faces": 4},
+                "white_untextured_materials": [], "max_bbox_error_cm": 0})
+            (out / "reimport_cycles.png").write_bytes(b"current")
+        qa_args = factory.argparse.Namespace(run=args.run, blender=None, samples=8,
+                                             timeout_seconds=900, out_name="qa_v2",
+                                             reflect=False, detail=None)
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=render):
+            result = factory.qa_render(qa_args)
+        self.assertEqual(Path(result["report"]).name, "reimport_report.json")
+        self.assertEqual(Path(result["report"]).parent.name, "qa")
+        self.assertTrue((folder / "qa/reimport_cycles.png").exists())
+        self.assertFalse(legacy.exists())
+        self.assertEqual([p.name for p in folder.iterdir() if p.is_dir() and p.name.startswith("qa")], ["qa"])
+
+    def test_qa_render_failure_preserves_last_valid_images(self):
+        args = self._working_args()
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=self._fake_build_blender()):
+            factory.iterate(args)
+        folder = factory.checked_run(args.run)
+        qa = folder / "qa"
+        qa.mkdir()
+        (qa / "preserved.png").write_bytes(b"last-success")
+        request = factory.argparse.Namespace(run=args.run, blender=None, samples=8,
+                                             timeout_seconds=900, out_name="qa", reflect=False, detail=None)
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=RuntimeError("render fails")):
+            with self.assertRaisesRegex(RuntimeError, "render fails"):
+                factory.qa_render(request)
+        self.assertEqual((qa / "preserved.png").read_bytes(), b"last-success")
+        self.assertFalse((folder / "qa_incoming").exists())
+
+    def test_default_cli_build_uses_iterate_not_new_snapshot(self):
+        result = {"ok": True, "status": "candidate_verified"}
+        with mock.patch.object(factory, "iterate", return_value=result) as active, \
+             mock.patch.object(factory, "build") as snapshot:
+            status = factory.main(["build", "--run", "work-table-round-default",
+                                   "--family", "table", "--form", "round"])
+        self.assertEqual(status, 0)
+        active.assert_called_once()
+        snapshot.assert_not_called()
+
+    def test_recovers_interrupted_directory_swap_before_retry(self):
+        args = self._working_args()
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=self._fake_build_blender()):
+            first = factory.iterate(args)
+        folder = factory.checked_run(args.run)
+        short = hashlib.sha256(args.run.encode("utf8")).hexdigest()[:20]
+        backup = factory.RUNS / ("previous-" + short)
+        folder.rename(backup)
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=self._fake_build_blender(fail=True)):
+            with self.assertRaises(factory.FactoryError):
+                factory.iterate(args)
+        self.assertEqual(factory.inspect_run(args.run)["file_sha256"], first["file_sha256"])
+        self.assertFalse(backup.exists())
+
+    def test_stable_dispatch_run_id(self):
+        from production import dispatch_plan
+        task = {"task_id": "family:table/form:round", "family_id": "table",
+                "form": "round", "params": {"width": 90}}
+        with mock.patch.object(dispatch_plan, "ROOT", self.root), \
+             mock.patch.object(dispatch_plan.subprocess, "run",
+                               return_value=type("P", (), {"returncode": 0})()) as run:
+            first = dispatch_plan.run_local(task, workflow=Path("/mock/workflow.py"),
+                                            runs=self.root / "dispatch")
+            second = dispatch_plan.run_local(task, workflow=Path("/mock/workflow.py"),
+                                             runs=self.root / "dispatch")
+            tuned = {**task, "params": {"width": 110}}
+            third = dispatch_plan.run_local(tuned, workflow=Path("/mock/workflow.py"),
+                                            runs=self.root / "dispatch")
+        self.assertEqual(first["run_id"], second["run_id"])
+        self.assertEqual(second["run_id"], third["run_id"])
+        self.assertTrue(any("build" in call.args[0] and "--one-shot" not in call.args[0]
+                            for call in run.call_args_list))
+
 
 if __name__ == "__main__":
     unittest.main()
