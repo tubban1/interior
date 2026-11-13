@@ -84,6 +84,8 @@ def create(name):
       # 2026-11-12 task23 P1: finishes declared by night-sprint enums (bookend, boot tray, clock,
       # chest, bedside table, console, carafe, plant pot) that were missing here and raised
       # "Unknown material". Real finishes, not aliases: no requested name is silently replaced.
+      "rubber_black":("#24272A",.91,0),"vinyl_charcoal":("#373A3E",.69,0),
+      "woven_binding_ink":("#353F4C",.89,0),
       "metal_light":("#BDBCB6",.30,1),"stone_light":("#D5CBBB",.62,0),
       "marble_white":("#ECE8E0",.20,0),"concrete":("#A7A49D",.86,0)
     }
