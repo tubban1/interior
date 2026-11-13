@@ -270,7 +270,8 @@ class FactoryTests(unittest.TestCase):
         with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
              mock.patch.object(factory, "run_blender", side_effect=render):
             result = factory.qa_render(qa_args)
-        self.assertTrue(result["report"].endswith("/qa/reimport_report.json"))
+        self.assertEqual(Path(result["report"]).name, "reimport_report.json")
+        self.assertEqual(Path(result["report"]).parent.name, "qa")
         self.assertTrue((folder / "qa/reimport_cycles.png").exists())
         self.assertFalse(legacy.exists())
         self.assertEqual([p.name for p in folder.iterdir() if p.is_dir() and p.name.startswith("qa")], ["qa"])
