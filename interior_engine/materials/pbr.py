@@ -84,6 +84,8 @@ def create(name):
       # 2026-11-12 task23 P1: finishes declared by night-sprint enums (bookend, boot tray, clock,
       # chest, bedside table, console, carafe, plant pot) that were missing here and raised
       # "Unknown material". Real finishes, not aliases: no requested name is silently replaced.
+      "rubber_black":("#24272A",.91,0),"vinyl_charcoal":("#373A3E",.69,0),
+      "woven_binding_ink":("#353F4C",.89,0),
       "metal_light":("#BDBCB6",.30,1),"stone_light":("#D5CBBB",.62,0),
       "marble_white":("#ECE8E0",.20,0),"concrete":("#A7A49D",.86,0)
     }
@@ -396,7 +398,7 @@ def create(name):
     else:
         # Mapping in actual metres; sub-mm weave is visible in closeups, not exaggerated.
         tex=node(ns,"ShaderNodeTexNoise",-500,120)
-        tex.inputs["Scale"].default_value=FESTIVE_TEX[name][0] if name in FESTIVE_TEX else {"linen":1450,"linen_oat":1450,"sofa_fabric":690,"fabric_clay":690,"ceramic":950,"brass":340,"wall_paint":380,"cotton_white":1600,"metal_dark":340,"ceramic_sage":950,"lacquer_cream":520,"lacquer_sage":520,"travertine":38,"wool_rug":260,"wool_rug_clay":260,"wool_rug_sage":260,"wool_rug_charcoal":260,"jute_rug":170,"terracotta":620,"soil":240,"leaf_green":900,"leaf_dark":900,"leaf_sage":900,"leaf_olive":900,"stem_green":900,"petal_blush":1100,"ceramic_charcoal":950,"book_paper":1800,"book_cloth_sage":1300,"book_cloth_clay":1300,"book_cloth_oat":1300,"book_cloth_charcoal":1300,"book_cloth_ink":1300,"book_cloth_ochre":1300,"book_cloth_cream":1300,"fabric_ochre":900,"fabric_ink":900,"velvet_rust":2200,"wool_knit_oat":310,"wool_knit_charcoal":310,"stainless":420,"metal_light":420,"stone_light":48,"concrete":75}[name]
+        tex.inputs["Scale"].default_value=FESTIVE_TEX[name][0] if name in FESTIVE_TEX else {"linen":1450,"linen_oat":1450,"sofa_fabric":690,"fabric_clay":690,"ceramic":950,"brass":340,"wall_paint":380,"cotton_white":1600,"metal_dark":340,"ceramic_sage":950,"lacquer_cream":520,"lacquer_sage":520,"travertine":38,"wool_rug":260,"wool_rug_clay":260,"wool_rug_sage":260,"wool_rug_charcoal":260,"jute_rug":170,"terracotta":620,"soil":240,"leaf_green":900,"leaf_dark":900,"leaf_sage":900,"leaf_olive":900,"stem_green":900,"petal_blush":1100,"ceramic_charcoal":950,"book_paper":1800,"book_cloth_sage":1300,"book_cloth_clay":1300,"book_cloth_oat":1300,"book_cloth_charcoal":1300,"book_cloth_ink":1300,"book_cloth_ochre":1300,"book_cloth_cream":1300,"fabric_ochre":900,"fabric_ink":900,"velvet_rust":2200,"wool_knit_oat":310,"wool_knit_charcoal":310,"stainless":420,"metal_light":420,"stone_light":48,"concrete":75,"rubber_black":180,"vinyl_charcoal":220,"woven_binding_ink":900}[name]
         tex.inputs["Detail"].default_value=2
         tex.inputs["Roughness"].default_value=.55
         lk.new(vector,tex.inputs["Vector"])
@@ -428,9 +430,10 @@ def create(name):
             "book_cloth_ink":("#414B55","#535F6A"),"book_cloth_ochre":("#B0874A","#C9A15D"),
             "book_cloth_cream":("#E3DBCA","#F4EEE2"),
             "fabric_ochre":("#AD7A33","#CF9C52"),"fabric_ink":("#434D5A","#5A6675"),"velvet_rust":("#8A4D32","#AE6A4A"),"wool_knit_oat":("#C5B79E","#E8DECC"),"wool_knit_charcoal":("#4D4B47","#6C6A64"),"stainless":("#B5B4AF","#D6D5D1"),
-            "metal_light":("#A9A8A2","#CFCEC8"),"stone_light":("#C5B9A6","#E3DACB"),"concrete":("#8F8C85","#B8B5AE")
+            "metal_light":("#A9A8A2","#CFCEC8"),"stone_light":("#C5B9A6","#E3DACB"),"concrete":("#8F8C85","#B8B5AE"),
+            "rubber_black":("#1F2225","#2B2E31"),"vinyl_charcoal":("#303338","#414448"),"woven_binding_ink":("#293440","#414E5A")
         }[name]
-        strength=FESTIVE_TEX[name][3] if name in FESTIVE_TEX else {"linen":.00015,"linen_oat":.00015,"sofa_fabric":.00028,"fabric_clay":.00028,"ceramic":.00008,"brass":.00004,"wall_paint":.00007,"cotton_white":.00012,"metal_dark":.00004,"ceramic_sage":.00008,"lacquer_cream":.00005,"lacquer_sage":.00005,"travertine":.00010,"wool_rug":.0006,"wool_rug_clay":.0006,"wool_rug_sage":.0006,"wool_rug_charcoal":.0006,"jute_rug":.0007,"terracotta":.00035,"soil":.0008,"leaf_green":.00010,"leaf_dark":.00010,"leaf_sage":.00010,"leaf_olive":.00010,"stem_green":.00010,"petal_blush":.00010,"ceramic_charcoal":.00008,"book_paper":.00010,"book_cloth_sage":.00020,"book_cloth_clay":.00020,"book_cloth_oat":.00020,"book_cloth_charcoal":.00020,"book_cloth_ink":.00020,"book_cloth_ochre":.00020,"book_cloth_cream":.00020,"fabric_ochre":0.00025,"fabric_ink":0.00025,"velvet_rust":8e-05,"wool_knit_oat":0.0009,"wool_knit_charcoal":0.0009,"stainless":3e-05,"metal_light":3e-05,"stone_light":.00014,"concrete":.00040}[name]
+        strength=FESTIVE_TEX[name][3] if name in FESTIVE_TEX else {"linen":.00015,"linen_oat":.00015,"sofa_fabric":.00028,"fabric_clay":.00028,"ceramic":.00008,"brass":.00004,"wall_paint":.00007,"cotton_white":.00012,"metal_dark":.00004,"ceramic_sage":.00008,"lacquer_cream":.00005,"lacquer_sage":.00005,"travertine":.00010,"wool_rug":.0006,"wool_rug_clay":.0006,"wool_rug_sage":.0006,"wool_rug_charcoal":.0006,"jute_rug":.0007,"terracotta":.00035,"soil":.0008,"leaf_green":.00010,"leaf_dark":.00010,"leaf_sage":.00010,"leaf_olive":.00010,"stem_green":.00010,"petal_blush":.00010,"ceramic_charcoal":.00008,"book_paper":.00010,"book_cloth_sage":.00020,"book_cloth_clay":.00020,"book_cloth_oat":.00020,"book_cloth_charcoal":.00020,"book_cloth_ink":.00020,"book_cloth_ochre":.00020,"book_cloth_cream":.00020,"fabric_ochre":0.00025,"fabric_ink":0.00025,"velvet_rust":8e-05,"wool_knit_oat":0.0009,"wool_knit_charcoal":0.0009,"stainless":3e-05,"metal_light":3e-05,"stone_light":.00014,"concrete":.00040,"rubber_black":.000025,"vinyl_charcoal":.000035,"woven_binding_ink":.00018}[name]
     ramp=node(ns,"ShaderNodeValToRGB",-240,140)
     ramp.color_ramp.elements[0].position=.20
     ramp.color_ramp.elements[0].color=rgba(dark)

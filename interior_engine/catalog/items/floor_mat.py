@@ -6,7 +6,7 @@ from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
 
 FIBERS=("linen_oat","fabric_clay","fabric_ink","sofa_fabric")
-EDGES=("dark_wood","metal_dark","walnut")
+EDGES=("rubber_black","vinyl_charcoal","woven_binding_ink")
 
 def door(p):
     r=root("floor_mat_door")
@@ -15,7 +15,7 @@ def door(p):
     fabric=p["pile"]; edge=p["edge"]
     # Real low profile: backing, recessed field, four edge lips and repeated
     # scraper fibers are separate mesh parts with fixed thickness.
-    cube(r,"non_slip_backing",(w,d,.45),(0,0,.225),edge,bevel_mm=1)
+    cube(r,"non_slip_backing",(w,d,.45),(0,0,.225),"rubber_black",bevel_mm=1)
     cube(r,"fiber_field",(w-2*border,d-2*border,.7),(0,0,.80),fabric,bevel_mm=.6)
     for name,side in (("left",-1),("right",1)):
         cube(r,"bound_edge_"+name,(border,d,1.5),(side*(w-border)/2,0,.75),edge,bevel_mm=1.2)
@@ -29,7 +29,7 @@ def door(p):
         "fixed_parts":["non_slip_backing","bound_edge_left","bound_edge_right","bound_edge_front","bound_edge_rear"],
         "stretch_zone":["fiber_field","non_slip_backing","bound_edge_front","bound_edge_rear"],
         "repeat_modules":["scraper_ridge_%02d"%i for i in range(count)],
-        "material_slots":{"pile":"fabric","binding":"wood_or_metal_proxy","backing":"non_slip_unverified"},
+        "material_slots":{"pile":"fabric","binding":"rubber_vinyl_or_woven","backing":"rubber_black_visual_only_not_certified"},
         "anchor_rules":{"ground_contact":[0,0,0],"walkway_clearance_cm":60,
                         "slip_rating_requires_product_test":True}})
     return r
@@ -40,7 +40,7 @@ def install(register):
        "border_width":number("border_width",3.5,2.5,5,"Fixed edge binding strip width"),
        "ridge_pitch":number("ridge_pitch",3.4,2.5,5,"Actual scraper ridge repeat pitch"),
        "pile":choice("fabric_ink",FIBERS,"Woven/fiber field approximation"),
-       "edge":choice("dark_wood",EDGES,"Boundary and backing placeholder finish")}
+       "edge":choice("rubber_black",EDGES,"Flexible border binding material; backing remains rubber_black")}
     md={"bbox_cm":{"min":[-37.5,-22.5,0],"max":[37.5,22.5,1.66],"size":[75,45,1.66]},
         "mount":"floor","role":"decor","clearance_cm":{"front":0,"side":0,"behind":0},
         "support_surfaces":[],

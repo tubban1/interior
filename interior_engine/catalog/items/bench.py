@@ -55,7 +55,9 @@ def entry(p):
           "size_cm":[w-13,d-12],"center_cm":[0,0,rack_z+1],"max_load_kg":15}
     ],component_rules={
          "fixed_parts":["leg_0_0","leg_0_1","leg_1_0","leg_1_1"],
-         "stretch_zone":["seat_panel","seat_cushion","shoe_slat_00","shoe_slat_01","shoe_slat_02","shoe_slat_03"],
+         # Wood and upholstered tops are mutually exclusive instantiated parts.
+         "stretch_zone":["seat_panel" if top in WOODS else "seat_cushion",
+                         "shoe_slat_00","shoe_slat_01","shoe_slat_02","shoe_slat_03"],
          "reposition_supports":["leg_0_0","leg_0_1","leg_1_0","leg_1_1"],
          "conditional_extra_support_threshold_cm":130,
          "material_slots":{"seat":"wood_or_fabric","frame":"wood","shoe_rack":"wood"}
