@@ -42,6 +42,8 @@ jobs:
         run: python tools/component_factory/validate_manifest.py
       - name: Enforce Bloomroom-style pinned GLB release receipts
         run: python tools/component_factory/production_release_guard.py
+      - name: Verify canonical 2973-Family to 500-task execution list
+        run: python tools/production/build_execution_worklist.py --verify
       - name: Validate JSON Schema definitions
         run: python tools/verify_schema.py
       - name: Verify production handoff schema contracts

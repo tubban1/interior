@@ -1,6 +1,6 @@
 # Interior asset release pipeline
 
-Evidence 2026-11-12: 174 Claude build runs, 174 pending human visual QA,
+Evidence 2026-11-12: 174 Claude build runs, 174 pending independent visual QA,
 0 locally approved, 0 published. A build run is NOT a unique model.
 
 | Stage | Owner | Mandatory gate |
@@ -8,7 +8,7 @@ Evidence 2026-11-12: 174 Claude build runs, 174 pending human visual QA,
 | source_registered | Producer | committed Blender item source and parameter profile |
 | candidate_verified | Factory | GLB reimport, UV, material, size, SHA |
 | visual_review_required | Reviewer | before-after and 3D Studio appearance evidence |
-| local_approved_not_cloud_published | Human reviewer | explicit review.json with six QA booleans true and exact GLB SHA |
+| local_approved_not_cloud_published | Independent Vision Agent by default | source-pinned review.json, multi-angle evidence, six QA flags and exact GLB SHA |
 | cloud_binary_verified | Publisher | remote GLB upload, HTTPS GET and actual SHA-256 |
 | browser_verified | QA | real browser mesh, PBR, anchors, screenshot |
 | cloud_published | Integrator | immutable public manifest PR and live MCP furnished-scene check |
@@ -24,8 +24,8 @@ Published immutable catalog: assets/manifests/index.v1.json
 1. Readiness: python tools/component_factory/release_readiness.py --runs PATH_TO_CLAUDE_RUNS --library PATH_TO_LIBRARY --manifest cloud/manifest.json --out output/readiness.json --list 15
 2. Choose latest accurate model SHA for a cohesive room: tea table, four
    chairs, storage, light, teaware, plant. Never publish all duplicate runs.
-3. Human visually reviews actual geometry/materials and private 3D Studio.
-   Record reviewer, source SHA and visual evidence. Without all six QA gates,
+3. Independent vision model reviews actual geometry/materials and Browser Studio images; human only on exception.
+   Record reviewer, source SHA and visual evidence. Without independent visual and mechanical QA gates,
    keep stage visual_review_required.
 4. Stage immutable version with workflow.py stage --run RUN_ID --version
    1.0.0 --review PATH; check status local_approved_not_cloud_published.
@@ -36,7 +36,7 @@ Published immutable catalog: assets/manifests/index.v1.json
 7. ChatGPT must successfully furnish, view and modify real room. On error,
    rollback only manifest references, not the original inspected assets.
 
-Producer/Reviewer/Publisher/Integrator own distinct signed handoffs. An
+Producer/Vision Reviewer/Publisher/Integrator own distinct evidence-hashed handoffs. An
 automated machine PASS is never a human review. A parameter contract covering
 hundreds of families does not mean those families have approved real meshes.
 See docs/WHOLE_HOME_PARAMETER_CONTRACT_V1.md.
@@ -70,3 +70,20 @@ The cross-platform gate is:
 A GitHub CI pass is not a live binary readback. Revalidate public GET bytes
 and browser materials after production deployment. Never fabricate a
 human reviewer or overwrite previous versioned GLB bytes.
+
+
+
+## Five-stage workflow / AI-first review policy (2026-11-13)
+
+The canonical lifecycle is in docs/INTERIOR_FIVE_STAGE_PIPELINE_V1.md.
+Default visual reviewer is an independent, named vision-capable AI model.
+This **replaces the old per-model mandatory human visual approval rule**.
+The release gate still requires correct GLB hash, independent current
+render proof, scores and machine-bound rights, browser, staging and
+rollback evidence. A vision model cannot self-certify legal rights or
+remote binary SHA. Human review is exceptional escalation only.
+
+The in-process reviewer check is
+tools/component_factory/visual_review_contract.py.
+The portable cross-host handoff check is
+tools/production/five_stage_packet.py; both have negative tests.

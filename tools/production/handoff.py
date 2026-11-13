@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Interior production handoff adapter v1 (read-only inputs; writes isolated output snapshots).
 
-S4-S7 and S8/S9 readiness: ingest. S0-S2 is owned by audit_s0_s2.py and task_queue_s2.py. Does not call Blender,
+Internal technical-evidence ingestion for the canonical Stage 2/3 workflow. Planning is owned by execution_worklist.v1.json. Does not call Blender,
 invoke an AI provider, stage assets, publish, modify active workers, or approve reviews.
 One invocation is an immutable *observation*, not a real-time distributed queue.
 """
