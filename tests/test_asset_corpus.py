@@ -102,6 +102,15 @@ class AssetCorpusTests(unittest.TestCase):
         self.assertEqual({x["release_status"] for x in doc["glb_versions"]},
                          {"unapproved_source_only"})
 
+    def test_cli_writes_portable_lf_bytes(self):
+        result = self.root / "source_corpus.json"
+        code = corpus.main(["--windows", str(self.win_doc), "--mac", str(self.mac_doc),
+                            "--root", str(self.root), "--out", str(result)])
+        self.assertEqual(code, 0)
+        self.assertNotIn(bytes((13, 10)), result.read_bytes())
+        self.assertEqual(corpus.verify_corpus(json.loads(result.read_text()),
+                                              root=self.root)["unique_glb_sha256"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -188,8 +188,9 @@ def main(argv=None):
             # No manifest or GLB mutation. Atomic replace only this generated index.
             args.out.parent.mkdir(parents=True, exist_ok=True)
             temp = args.out.with_name(args.out.name + ".tmp")
-            temp.write_text(json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True)
-                            + "\n", encoding="utf-8")
+            # Explicit LF on Windows and macOS: the Git index must be byte-identical.
+            with temp.open("w", encoding="utf-8", newline="\n") as stream:
+                stream.write(json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
             temp.replace(args.out)
         print(json.dumps({"ok": True, "counts": counts}, sort_keys=True))
         return 0
