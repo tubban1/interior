@@ -46,11 +46,11 @@ def folding(p):
     # Crossing rear and front leg pairs support the seat when open;
     # visible pivots and rail distinguish this from a static dining chair.
     for i,x in enumerate((-w/2+7,w/2-7)):
-        front=cube(o,"front_folding_leg_%d"%i,(3.9,4.2,sh+5),
-                   (x,-d*.26,(sh+5)/2),wood,2.6)
+        front=cube(o,"front_folding_leg_%d"%i,(3.9,4.2,sh-4),
+                   (x,-d*.26,(sh-4)/2),wood,2.6)
         front.rotation_euler[0]=-.13
-        rear=cube(o,"rear_crossed_leg_%d"%i,(3.9,4.2,sh+5),
-                  (x,d*.26,(sh+5)/2),wood,2.6)
+        rear=cube(o,"rear_crossed_leg_%d"%i,(3.9,4.2,sh-4),
+                  (x,d*.26,(sh-4)/2),wood,2.6)
         rear.rotation_euler[0]=.13
         cylinder(o,"seat_pivot_hub_%d"%i,2.3,1.1,(x,0,sh-3),"brass",16,.3)
         cube(o,"upright_back_%d"%i,(3.7,4.1,bh-sh+8),
@@ -75,11 +75,13 @@ def rocking(p):
             yy=-d*.62+d*1.24*k/20
             zz=2.2+5.5*(yy/(d*.62))**2
             pts.append((x,yy,zz))
-        line(o,"curved_rocker_%d"%i,pts,3.1,wood)
+        line(o,"curved_rocker_%d"%i,pts,21.0,wood)
         cube(o,"upright_back_%d"%i,(4.3,4.8,bh-sh+8),
              (x,d*.32,(bh+sh)/2-1),wood,2.4).rotation_euler[0]=-.11
         cube(o,"wooden_arm_%d"%i,(6.5,d*.62,4),
              (x,-1,sh+18),wood,3.0)
+        cube(o,"arm_front_support_%d"%i,(4.2,4.2,19),
+             (x,-d*.24,sh+7.5),wood,2.0)
     for j,z in enumerate((sh+18,sh+31,bh-7)):
         cube(o,"curved_back_slat_%d"%j,(w-16,3.3,5),(0,d*.32,z),wood,2)
     return o
