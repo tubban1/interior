@@ -201,11 +201,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--manifest", type=Path, default=ROOT / "cloud" / "manifest.json")
     ap.add_argument("--root", type=Path, default=ROOT)
-    ap.add_argument("--host", action="append", default=["interior.world2.co"])
+    ap.add_argument("--host", action="append", default=[],
+                    help="Override configured Interior release storage hosts (testing only)")
     ns = ap.parse_args()
     try:
         result = verify_cloud_manifest(ns.manifest, root=ns.root.resolve(),
-                                       allowed_hosts=set(ns.host))
+                                       allowed_hosts=set(ns.host) if ns.host else None)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
         return 0
     except (ReleaseBlocked, OSError) as e:
