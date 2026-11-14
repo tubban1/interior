@@ -13,13 +13,52 @@ Neither this module nor the Vercel process creates fake geometry.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from collections import Counter
 import copy
 import json
 import hashlib
+import os
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
+from parameter_compiler import resolve as resolve_compiled, digest as compiler_digest
+# Production Vercel never parses the full native or compiled Form dictionary;
+# it loads the global index and only the needed per-Family recipe shard.
+USE_SHARDS=(os.getenv("INTERIOR_PARAMETER_REGISTRY_MODE")=="sharded"
+            or os.getenv("VERCEL_ENV") in ("production","preview"))
+if USE_SHARDS:
+    SHARD_ROOT=HERE/"parameter_registry"
+    with (SHARD_ROOT/"index.v1.json").open(encoding="utf-8") as fh:
+        SHARD_INDEX=json.load(fh)
+    if SHARD_INDEX.get("schema_version")!=1:
+        raise RuntimeError("Unsupported sharded parameter index")
+    SOURCE_DOCUMENT={
+        "source_git_commit":SHARD_INDEX["source_git_commit"],
+        "blender_version":SHARD_INDEX["source_blender_version"],
+        "native_param_count":SHARD_INDEX["source_native_param_count"],
+    }
+    SOURCE_INDEX={(family,form):None
+                  for family,profile in SHARD_INDEX["families"].items()
+                  for form in profile["forms"]}
+    COMPILED_PARAMETERS={"version":1,"source_sha256":SHARD_INDEX["source_sha256"],
+                         "metrics":{"forms":len(SOURCE_INDEX)}}
+else:
+    SHARD_INDEX=None
+    with (HERE/"compiled_parameter_registry.v1.json").open(encoding="utf-8") as fh:
+        COMPILED_PARAMETERS=json.load(fh)
+    with (HERE/"source_form_parameters.v1.json").open(encoding="utf-8") as fh:
+        SOURCE_DOCUMENT=json.load(fh)
+    if SOURCE_DOCUMENT.get("schema_version")!=1:
+        raise RuntimeError("Unsupported native Blender parameter catalog")
+    SOURCE_INDEX={(r["family"],r["form"]):r for r in SOURCE_DOCUMENT["forms"]}
+    assert len(SOURCE_INDEX)==SOURCE_DOCUMENT["count"]
+    assert sum(len(r["params"]) for r in SOURCE_DOCUMENT["forms"])==SOURCE_DOCUMENT["native_param_count"]
+    if COMPILED_PARAMETERS["source_sha256"]!=compiler_digest(SOURCE_DOCUMENT):
+        raise RuntimeError("P1 parameter compiler source hash mismatch")
+    if len(COMPILED_PARAMETERS["forms"])!=len(SOURCE_INDEX):
+        raise RuntimeError("P1 compiled Form set differs from Blender registry")
+
 with (HERE/"material_inventory.v1.json").open(encoding="utf-8") as fh:
     MATERIAL_DOCUMENT=json.load(fh)
 if MATERIAL_DOCUMENT.get("schema_version")!=1:
@@ -27,13 +66,6 @@ if MATERIAL_DOCUMENT.get("schema_version")!=1:
 MATERIAL_INDEX={(r["family"],r["form"],r["glb_sha256"]):r
                 for r in MATERIAL_DOCUMENT["assets"]}
 assert len(MATERIAL_INDEX)==len(MATERIAL_DOCUMENT["assets"])
-with (HERE/"source_form_parameters.v1.json").open(encoding="utf-8") as fh:
-    SOURCE_DOCUMENT=json.load(fh)
-if SOURCE_DOCUMENT.get("schema_version")!=1:
-    raise RuntimeError("Unsupported native Blender parameter catalog")
-SOURCE_INDEX={(r["family"],r["form"]):r for r in SOURCE_DOCUMENT["forms"]}
-assert len(SOURCE_INDEX)==SOURCE_DOCUMENT["count"]
-assert sum(len(r["params"]) for r in SOURCE_DOCUMENT["forms"])==SOURCE_DOCUMENT["native_param_count"]
 
 # A material's opaque colour is an editable *visual* channel; this does not
 # authorize replacement of its physical material family or prove structural
@@ -43,12 +75,46 @@ MAX_MATERIAL_COLORS=16
 
 
 def native_form(family: str,form: str) -> dict | None:
-    return SOURCE_INDEX.get((family,form))
+    if (family,form) not in SOURCE_INDEX:return None
+    if USE_SHARDS:
+        return {"family":family,"form":form,"params":_resolved_native(family,form)}
+    return SOURCE_INDEX[(family,form)]
+
+
+@lru_cache(maxsize=128)
+def _shard(family:str)->dict:
+    if not USE_SHARDS:raise RuntimeError("Not in shard mode")
+    if family not in SHARD_INDEX["families"]:raise KeyError(family)
+    path=SHARD_ROOT/"families"/(family+".json")
+    raw=path.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=SHARD_INDEX["families"][family].get("shard_sha256"):
+        raise RuntimeError("Parameter shard content hash mismatch: "+family)
+    data=json.loads(raw)
+    if data.get("version")!=1 or data.get("family")!=family:
+        raise RuntimeError("Untrusted parameter shard: "+family)
+    if set(data["forms"])!=set(SHARD_INDEX["families"][family]["forms"]):
+        raise RuntimeError("Parameter shard Form inventory mismatch")
+    return data
+
+
+@lru_cache(maxsize=2048)
+def _resolved_native(family: str,form: str) -> dict:
+    if USE_SHARDS:
+        profile=SHARD_INDEX["families"][family]
+        registry={
+            "version":1,
+            "global_parameters":SHARD_INDEX["global_parameters"],
+            "families":{family:{"traits":profile["traits"],"shared":profile["shared"]}},
+            "forms":{family+"/"+name:entry
+                     for name,entry in _shard(family)["forms"].items()},
+        }
+        return resolve_compiled(registry,family,form)
+    return resolve_compiled(COMPILED_PARAMETERS,family,form)
 
 
 def native_descriptors(family: str,form: str) -> dict | None:
-    value=native_form(family,form)
-    return value["params"] if value else None
+    if (family,form) not in SOURCE_INDEX:return None
+    return _resolved_native(family,form)
 
 
 def _normalize_source_params(family: str,form: str,requested: dict | None,
@@ -168,24 +234,13 @@ def parameter_contract(family: str, form: str, current_params: dict | None = Non
 
 
 def capability_summary() -> dict:
+    """Constant-size startup summary: 100k Forms must NOT grow this response."""
     import engine
     published=[a for a in engine.MANIFEST["assets"]
                if a.get("reviewed") and a.get("public_url")]
-    published_index={(a["family"],a["form"]):a for a in published}
-    all_forms=[]
-    for key,source in sorted(SOURCE_INDEX.items()):
-        a=published_index.get(key)
-        all_forms.append({
-            "family":key[0],"form":key[1],
-            "native_parameters":list(source["params"]),
-            "published_tiers":len([x for x in published
-                  if (x["family"],x["form"])==key]),
-            "runtime_geometry":"published_tiers_only" if a else "source_only",
-            "audited_material_colors":len(editable_slots(a)) if a else 0,
-        })
     return {
         "mode":"native_form_registry_plus_approved_glb_runtime",
-        "hierarchy":"category / optional subcategory / family / form / parameter",
+        "hierarchy":"global / trait / family / form_recipe / instance",
         "source_registered_forms":len(SOURCE_INDEX),
         "source_registered_families":len({x[0] for x in SOURCE_INDEX}),
         "native_source_parameters":SOURCE_DOCUMENT["native_param_count"],
@@ -196,10 +251,19 @@ def capability_summary() -> dict:
         "runtime_color_edits":"per-item material_colors on audited opaque material slots",
         "runtime_geometry_edits":"existing exact approved GLB parameter tuples ONLY",
         "nonrenderable_source_valid_params":"requires_generation_no_mutation",
-        "generation_pipeline":"Blender source -> GLB -> bbox/geometry QA -> visual QA -> approval -> CDN publication -> manifest",
+        "generation_pipeline":"Blender -> geometry/visual QA -> independent approval -> CDN publish",
         "design_only_s0_forms":1208,
-        "design_only_note":"S0 taxonomy and inherited parameter semantics are authoring contracts, not Blender/browser model implementations",
-        "catalog_forms":all_forms,
+        "discovery":{
+            "mode":"progressive_MCP_resource_templates",
+            "search_uri_template":"interior://catalog/search/{query}",
+            "family_uri_template":"interior://catalog/family/{family}/{offset}",
+            "form_uri_template":"interior://catalog/form/{family}/{form}",
+            "http_search":"/api/catalog/search?q=...",
+            "http_family":"/api/catalog/family/{family}?offset=0",
+            "http_form":"/api/catalog/form/{family}/{form}",
+            "max_search_results":8,
+            "note":"Only selected Form Schema is transmitted. Design-only candidates are never presented as published GLBs.",
+        },
     }
 
 

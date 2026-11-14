@@ -18,11 +18,8 @@ class UnifiedParameterTests(unittest.TestCase):
         self.assertEqual(caps["published_glb_tiers"],112)
         self.assertEqual(caps["published_material_assets_audited"],112)
         self.assertEqual(caps["material_channels_verified"],371)
-        self.assertEqual(len(caps["catalog_forms"]),223)
-        self.assertEqual(
-            sum(f["published_tiers"]>0 for f in caps["catalog_forms"]),112)
-        self.assertEqual(
-            sum(f["published_tiers"]==0 for f in caps["catalog_forms"]),111)
+        self.assertNotIn("catalog_forms",caps)
+        self.assertEqual(caps["discovery"]["max_search_results"],8)
         self.assertIn("Blender",caps["generation_pipeline"])
         self.assertEqual(caps["runtime_geometry_edits"],
                          "existing exact approved GLB parameter tuples ONLY")

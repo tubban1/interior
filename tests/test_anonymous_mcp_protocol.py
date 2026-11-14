@@ -154,6 +154,30 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         self.assertEqual(content.status_code,200,content.text)
         self.assertIn("text/html",content.json()["result"]["contents"][0]["mimeType"])
 
+    def test_progressive_catalog_mcp_resource_templates_end_to_end(self):
+        listed=self.client.post('/mcp',headers=HEADERS,json={
+            'jsonrpc':'2.0','id':61,'method':'resources/templates/list','params':{}})
+        self.assertEqual(listed.status_code,200,listed.text)
+        uris=[item.get("uriTemplate") for item in listed.json()["result"].get("resourceTemplates",[])]
+        for pattern in ("interior://catalog/search/{query}",
+                        "interior://catalog/family/{family}/{offset}",
+                        "interior://catalog/form/{family}/{form}"):
+            self.assertIn(pattern,uris)
+        def read(uri):
+            got=self.client.post('/mcp',headers=HEADERS,json={
+                'jsonrpc':'2.0','id':62,'method':'resources/read',
+                'params':{'uri':uri}})
+            self.assertEqual(got.status_code,200,got.text)
+            return json.loads(got.json()["result"]["contents"][0]["text"])
+        found=read("interior://catalog/search/sofa")
+        self.assertEqual(found["results"][0]["family"],"sofa")
+        self.assertLessEqual(len(found["results"]),8)
+        family=read("interior://catalog/family/sofa/0")
+        self.assertIn("three_seat",{x["form"] for x in family["forms"]})
+        full=read("interior://catalog/form/sofa/three_seat")
+        self.assertEqual(full["source_parameters"]["width"]["maximum"],290)
+        self.assertNotIn("design_key",str(found)+str(family)+str(full))
+
     def test_mcp_design_prompts_are_discoverable_and_actionable(self):
         listed=self.client.post('/mcp',headers=HEADERS,json={
             'jsonrpc':'2.0','id':10,'method':'prompts/list','params':{}})
@@ -221,8 +245,14 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         self.assertEqual(ps["native_source_parameters"],1237)
         self.assertEqual(ps["published_material_assets_audited"],112)
         self.assertEqual(ps["material_channels_verified"],371)
-        self.assertEqual(len(ps["catalog_forms"]),223)
-        self.assertIn("table", {x["family"] for x in ps["catalog_forms"]})
+        self.assertNotIn("catalog_forms",ps)
+        self.assertLess(len(json.dumps(caps,ensure_ascii=False).encode()),1800)
+        discovery=self.client.post('/mcp',headers=HEADERS,json={
+            'jsonrpc':'2.0','id':41,'method':'resources/read',
+            'params':{'uri':'interior://catalog/form/table/round'}})
+        self.assertEqual(discovery.status_code,200,discovery.text)
+        form=json.loads(discovery.json()["result"]["contents"][0]["text"])
+        self.assertEqual(form["source_parameters"]["diameter"]["maximum"],155)
         created=self.invoke("create_design",{
             "request":"QA 统一参数化圆桌", "room_width_cm":600,"room_depth_cm":500,
             "room_function":"dining","allow_empty_room":True})

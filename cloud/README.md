@@ -268,3 +268,7 @@ are not shown as applied. A new variant requires the offline Blender
 factory, independent QA and published admission. S0 taxonomy-only
 candidate forms are NOT automatically renderable. The separate signed
 viewer remains read-only; preexisting upholstery_color is compatible.
+
+### P0–P2 unified parameter compiler and low-token catalog (Nov 2026)
+
+See docs/PARAMETER_PLATFORM_P0_P1_P2.md. get_capabilities is now a compact fixed-size ~1.2KB startup summary. Actual 2,973 candidate Family search, paginated Form discovery and precise one-Form schema are available via read-only MCP resource templates and /api/catalog HTTP routes; no new registered MCP tool signatures. The compiler factors 223 native Form schemas into 278 global parameter profiles, 10 Traits, 176 Family profiles and Form-level deltas, verified losslessly against Blender. Vercel uses lazy per-Family recipe shards rather than loading the entire native schema on startup. Onboard new Forms with tools/onboard_model.py propose / sync-source (real Blender) and independently approved GLB material audit, with release-time matching catalog/manifest proposals. No unapproved model is silently published.

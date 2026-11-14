@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 import engine
 import store
 import agent_service
+import catalog_discovery
 import view_access
 import anonymous_mcp
 import tool_auth
@@ -71,6 +72,11 @@ async def bounds_and_rate(request:Request,call_next):
         if not request_limit.allow(ip, "account-"+request.method, limit):
             return JSONResponse({"error":"rate limit exceeded"},status_code=429)
     public_mcp = request.url.path in ("/mcp", "/anonymous/mcp")
+    catalog_read = request.url.path.startswith("/api/catalog/")
+    if catalog_read:
+        ip=request.client.host if request.client else "unknown"
+        if not request_limit.allow(ip, "catalog-read", 120):
+            return JSONResponse({"error":"rate limit exceeded"},status_code=429)
     if public_mcp and "authorization" in request.headers:
         return JSONResponse({"error": "MCP is no-auth; remove stale OAuth credentials"},
                             status_code=401, headers={"Cache-Control":"no-store"})
@@ -117,6 +123,33 @@ def health():
             "published_assets":agent_service.capabilities()["catalog"]["published_approved_assets"],
             "mcp":"/mcp","revision":os.getenv("VERCEL_GIT_COMMIT_SHA","")[:12]}
 
+
+@app.get("/api/catalog/search", include_in_schema=False)
+def public_catalog_search(q: str = "", limit: int = 8):
+    try:
+        return JSONResponse(catalog_discovery.search(q,limit),
+                            headers={"Cache-Control":"public,max-age=60"})
+    except ValueError as exc:
+        return JSONResponse({"ok":False,"error":{"code":"INVALID_CATALOG_QUERY",
+                             "message":str(exc)[:160]}},status_code=400)
+
+@app.get("/api/catalog/family/{family}", include_in_schema=False)
+def public_family_forms(family: str, offset: int = 0):
+    try:
+        return JSONResponse(catalog_discovery.family(family,offset),
+                            headers={"Cache-Control":"public,max-age=60"})
+    except ValueError as exc:
+        return JSONResponse({"ok":False,"error":{"code":"INVALID_CATALOG_FAMILY",
+                             "message":str(exc)[:160]}},status_code=404)
+
+@app.get("/api/catalog/form/{family}/{form}", include_in_schema=False)
+def public_form_parameter_contract(family: str, form: str):
+    try:
+        return JSONResponse(catalog_discovery.form(family,form),
+                            headers={"Cache-Control":"public,max-age=60"})
+    except (ValueError,engine.CloudError) as exc:
+        return JSONResponse({"ok":False,"error":{"code":"UNKNOWN_CATALOG_FORM",
+                             "message":str(exc)[:160]}},status_code=404)
 
 @app.get("/.well-known/openai-apps-challenge", include_in_schema=False)
 def openai_apps_challenge():
