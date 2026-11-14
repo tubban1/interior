@@ -15,6 +15,7 @@ from mcp.types import ToolAnnotations
 
 import agent_service
 import engine
+import room_styling
 import store
 import view_access
 
@@ -34,7 +35,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "Do not share keys or paste them in URLs. Viewer links are read-only. "
             "For a measured full-room design omit items to use the verified "
             "multi-candidate automatic layout planner; send items for exact "
-            "agent-selected furniture. No door or window is inferred."
+            "agent-selected furniture. refine_design also supports natural "
+            "dark-colour/children mural instructions or operations set_finishes "
+            "and set_wall_theme, without recolouring immutable GLBs. "
+            "No door or window is inferred."
         ),
     }
     if transport_security is not None:
@@ -134,6 +138,23 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                         raise engine.CloudError("AMBIGUOUS_REFINEMENT",
                                                 "Use either operations or single-item edit")
                     planned = operations
+                elif item_id is None and isinstance(changes, dict) and (
+                        "finishes" in changes or "accent_wall" in changes):
+                    if set(changes) - {"finishes", "accent_wall"}:
+                        raise engine.CloudError("AMBIGUOUS_REFINEMENT",
+                                                "Use only finishes and accent_wall for room edits")
+                    planned = []
+                    if "finishes" in changes:
+                        planned.append({"type": "set_finishes",
+                                        "changes": changes["finishes"]})
+                    if "accent_wall" in changes:
+                        planned.append({"type": "set_wall_theme",
+                                        "changes": changes["accent_wall"]})
+                elif item_id is None and changes is None:
+                    planned = room_styling.plan_natural(instruction)
+                    if planned is None:
+                        planned = [agent_service.plan_refinement(
+                            old, instruction, item_id, changes)]
                 else:
                     planned = [agent_service.plan_refinement(
                         old, instruction, item_id, changes)]
@@ -144,7 +165,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return agent_service.design_projection(row, viewer(design_id))
         except engine.CloudError as exc:
             if exc.code in ("REFINE_TARGET_REQUIRED", "REFINE_CHANGES_REQUIRED",
-                            "FURNITURE_NOT_READY", "NO_APPROVED_SIZE"):
+                            "FURNITURE_NOT_READY", "NO_APPROVED_SIZE",
+                            "FURNITURE_FINISH_UNAVAILABLE", "NO_ACCENT_WALL",
+                            "ACCENT_WALL_HAS_OPENINGS", "ACCENT_WALL_TOO_SHORT"):
                 return {"ok": True, "status": "needs_input",
                         "reason": exc.code.lower(), "question": str(exc)[:180]}
             return fail(exc)

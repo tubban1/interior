@@ -12,6 +12,7 @@ import uuid
 
 import engine
 import layout_planner
+import room_styling
 
 GOALS = {"new_design", "existing_space"}
 REQUEST_LIMIT = 3000
@@ -58,7 +59,17 @@ def capabilities() -> dict:
         "input_modes": ["text", "measured_dimensions_cm", "structured_space"],
         "supported_room_types": ["living","dining","bedroom","multi_use"],
         "natural_language_edits": ["add approved furniture","resize to approved tier",
-                                   "remove furniture","undo","resume saved design"],
+                                   "room colour palette", "procedural child-themed accent wall",
+                                   "remove wall decoration", "remove furniture","undo",
+                                   "resume saved design"],
+        "room_refinements": {
+            "operations": ["set_finishes", "set_wall_theme"],
+            "wall_themes": sorted(room_styling.THEMES),
+            "dark_palette": "dark_children",
+            "wall_mural": "generated geometry on an existing opening-free wall",
+            "furniture_recolouring": False,
+            "surface_material_textures": False,
+        },
         "style_note": "Limited surface palettes: Scandinavian, industrial, minimalist, neutral. Furniture styles depend on reviewed catalog variants.",
         "photo_upload_available": False,
         "catalog": {"published_approved_assets": published, "furniture_ready": published > 0,
@@ -590,6 +601,11 @@ def render_projection(row: dict) -> dict:
             },
         },
     }
+    # Wall art is a visual-only intent annotation: do not relax the strict
+    # physical space schema or expose the private scene intent/secret.
+    accent = ((row.get("data") or {}).get("intent") or {}).get("accent_wall")
+    if isinstance(accent, dict):
+        permitted_layout["parameters"]["accent_wall"] = copy.deepcopy(accent)
     permitted_items = []
     for item in solution.get("items", []):
         permitted_items.append({key: copy.deepcopy(item[key])
@@ -632,6 +648,8 @@ def design_projection(row: dict, viewer_url: str | None = None) -> dict:
         "item_count": len(((row.get("solution") or {}).get("items") or [])),
         "expires_at": row["expires_at"], "viewer_url": viewer_url,
         "assumptions": assumptions,
+        "room_finishes": copy.deepcopy(((row.get("data") or {}).get("space") or {}).get("surfaces", {})),
+        "accent_wall": copy.deepcopy((row.get("data") or {}).get("intent", {}).get("accent_wall")),
         "affected_item_ids": (row.get("data") or {}).get("intent", {}).get("affected_item_ids", []),
     }
 
@@ -651,7 +669,9 @@ def scene_projection(row: dict, viewer_url: str | None = None) -> dict:
         "room": {"outline_cm": full["layout"]["outline_cm"],
                  "room_function": full["layout"]["parameters"]["room_function"],
                  "floor_color": (full["layout"]["parameters"].get("surfaces") or {}).get("floor", {}).get("color","#C6AE8D"),
-                 "wall_color": (full["layout"]["parameters"].get("surfaces") or {}).get("wall", {}).get("color","#F0E7D9")},
+                 "wall_color": (full["layout"]["parameters"].get("surfaces") or {}).get("wall", {}).get("color","#F0E7D9"),
+                 "ceiling_color": (full["layout"]["parameters"].get("surfaces") or {}).get("ceiling", {}).get("color","#F3EDE2"),
+                 "accent_wall": copy.deepcopy(full["layout"]["parameters"].get("accent_wall"))},
         # These are PUBLIC placements necessary to reason about the result,
         # not raw solver internals, private catalog scores or full GLB URLs.
         "objects": [{key: item[key] for key in
@@ -749,7 +769,17 @@ def revision_transform(row: dict, expected_revision: int, instruction: str,
         if not isinstance(op, dict) or set(op) - {"type", "item_id", "item", "changes", "notes"}:
             raise engine.CloudError("INVALID_OPERATION", "Invalid structured change")
         action = op.get("type")
-        if action == "set_intent":
+        if action == "set_finishes":
+            if set(op) != {"type", "changes"}:
+                raise engine.CloudError("INVALID_OPERATION",
+                                        "set_finishes accepts changes only")
+            room_styling.apply_finishes(data["space"], op["changes"])
+        elif action == "set_wall_theme":
+            if set(op) != {"type", "changes"}:
+                raise engine.CloudError("INVALID_OPERATION",
+                                        "set_wall_theme accepts changes only")
+            room_styling.apply_accent(data, op["changes"])
+        elif action == "set_intent":
             if set(op) - {"type", "notes"}:
                 raise engine.CloudError("INVALID_OPERATION", "set_intent accepts notes only")
             notes = _valid_request(op.get("notes", ""))
@@ -782,7 +812,8 @@ def revision_transform(row: dict, expected_revision: int, instruction: str,
                 else:
                     target[key] = copy.deepcopy(value)
         else:
-            raise engine.CloudError("INVALID_OPERATION", "Allowed: set_intent, add, edit, remove")
+            raise engine.CloudError("INVALID_OPERATION",
+                                    "Allowed: set_intent, set_finishes, set_wall_theme, add, edit, remove")
     data["intent"]["notes"] = instruction
     compiled = engine.compile_scene(data)
     if not compiled.get("validation", {}).get("ok", False):

@@ -217,6 +217,19 @@ function drawFloorPlanDimensions() {
     for (const p of [a,b]) line({x:p.x-px,y:p.y-py},{x:p.x+px,y:p.y+py},
       {"stroke-width":1.7});
   }
+  // Accent-wall marking belongs to the room, not a furniture label.
+  // No extra text: keep the numeric-only dimension layout compact.
+  const accent = planLayout.parameters?.accent_wall;
+  if (accent?.wall_id) {
+    const wall = (planLayout.walls||[]).find(w=>w.id===accent.wall_id);
+    if (wall?.start_cm && wall?.end_cm) {
+      const a=project(wall.start_cm[0],wall.start_cm[1]);
+      const b=project(wall.end_cm[0],wall.end_cm[1]);
+      line(a,b,{stroke:accent.base_color||"#273e58","stroke-width":5,
+        "stroke-linecap":"round","data-wall-theme":accent.theme,
+        "data-wall-id":accent.wall_id});
+    }
+  }
   const placedLabels=[];
   // X/Y envelope dimensions also work for concave L and curved polygons.
   const gapX=Math.max(35,Math.min(75,(xmax-xmin)*0.09));
@@ -306,6 +319,108 @@ function physicalMaterial(color, roughness=0.87, opacity=1) {
   return new THREE.MeshStandardMaterial({color, roughness, metalness:0, transparent:opacity<1,
     opacity, side:THREE.DoubleSide, depthWrite:opacity>=1});
 }
+// Decorative mural is intentionally procedural, no remote media injection,
+// arbitrary HTML/texture URL, or new public GLB assets. The visual layer
+// follows cutaway visibility for its supporting physical wall.
+function addAccentWallMural(wall, accent, ceilingCm) {
+  if (!wall || (wall.openings||[]).length || !accent ||
+      !["hills_stars","night_sky","forest","clouds"].includes(accent.theme)) return;
+  const a=wall.start_cm, b=wall.end_cm;
+  const width=toM(wall.length_cm||Math.hypot(b[0]-a[0],b[1]-a[1]));
+  const height=toM(ceilingCm);
+  if (width<1.4 || height<1.2) return;
+  const group=new THREE.Group();
+  group.name="interior_accent_wall_"+wall.id;
+  group.userData.wallTheme=accent.theme;
+  group.position.set(toM((a[0]+b[0])/2),0,-toM((a[1]+b[1])/2));
+  group.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);
+  const base=accent.base_color||"#273e58";
+  const soft=accent.accent_color||"#9eb5a3";
+  const bright=accent.highlight_color||"#e9c97a";
+  function artwork(shape,color,depth=-0.047) {
+    const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),
+      new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,toneMapped:false}));
+    mesh.position.z=depth;
+    group.add(mesh);
+    return mesh;
+  }
+  function circle(x,y,r,color,z=-0.048,scaleX=1,scaleY=1) {
+    const shape=new THREE.Shape();
+    shape.absellipse(x,y,r*scaleX,r*scaleY,0,Math.PI*2,false,0);
+    artwork(shape,color,z);
+  }
+  function star(x,y,r) {
+    const shape=new THREE.Shape();
+    for(let i=0;i<10;i++) {
+      const ang=Math.PI/2+i*Math.PI/5;
+      const rad=i%2===0?r:r*0.44;
+      const px=x+Math.cos(ang)*rad, py=y+Math.sin(ang)*rad;
+      if(i===0)shape.moveTo(px,py);else shape.lineTo(px,py);
+    }
+    shape.closePath();
+    artwork(shape,bright,-0.053);
+  }
+  function hills(h,colour,z,reverse=false) {
+    const sh=new THREE.Shape(),x=width/2;
+    sh.moveTo(-x+0.01,0.03);
+    sh.lineTo(-x+0.01,h*0.88);
+    if(reverse) {
+      sh.bezierCurveTo(-x*0.44,h*1.40,x*0.02,h*0.55,x*0.27,h*0.92);
+      sh.bezierCurveTo(x*0.69,h*1.22,x*0.87,h*0.76,x-0.01,h*1.03);
+    } else {
+      sh.bezierCurveTo(-x*0.65,h*0.72,-x*0.42,h*1.25,-x*0.13,h*0.97);
+      sh.bezierCurveTo(x*0.45,h*0.68,x*0.77,h*1.24,x-0.01,h*0.91);
+    }
+    sh.lineTo(x-0.01,0.03);
+    sh.closePath();
+    artwork(sh,colour,z);
+  }
+  function cloud(x,y,scale) {
+    circle(x,y,0.17*scale,soft,-0.051,1.65,0.60);
+    circle(x-0.09*scale,y+0.065*scale,0.12*scale,soft,-0.052,1.0,0.88);
+    circle(x+0.10*scale,y+0.05*scale,0.14*scale,soft,-0.052,1.0,0.82);
+  }
+  if(["hills_stars","night_sky"].includes(accent.theme)) {
+    // Quiet, age-neutral constellation rather than dense childish wallpaper.
+    const count=Math.min(17,Math.max(7,Math.round(width*3)));
+    for(let i=0;i<count;i++) {
+      const x=(-0.46+(i+0.3)/count*0.92)*width;
+      const y=height*(0.53+0.34*((i*7%13)/13));
+      star(x,y,0.035+(i%3)*0.009);
+    }
+    const moonX=width*0.27,moonY=height*0.77;
+    circle(moonX,moonY,0.17,bright,-0.047);
+    circle(moonX+0.07,moonY+0.05,0.15,base,-0.054);
+  }
+  if(accent.theme==="hills_stars") {
+    hills(Math.min(1.20,height*.52),soft,-0.048);
+    hills(Math.min(.72,height*.34),"#D9B79A",-0.052,true);
+  } else if(accent.theme==="forest") {
+    const n=Math.min(12,Math.max(6,Math.round(width*2.5)));
+    for(let i=0;i<n;i++) {
+      const x=(-0.43+(i+.5)/n*.86)*width;
+      const treeH=Math.min(height*.69,0.80+(i*5%7)*0.12);
+      const sh=new THREE.Shape(),bw=0.18+(i%3)*0.025;
+      sh.moveTo(x-bw,0.13);sh.lineTo(x,treeH);
+      sh.lineTo(x+bw,0.13);sh.closePath();
+      artwork(sh,i%3===0?bright:soft,-0.048-i%2*.003);
+      const trunk=new THREE.Shape();
+      trunk.moveTo(x-.018,0.04);trunk.lineTo(x+.018,0.04);
+      trunk.lineTo(x+.018,0.20);trunk.lineTo(x-.018,0.20);
+      trunk.closePath();
+      artwork(trunk,"#D9B79A",-0.056);
+    }
+    circle(-width*.28,height*.77,.11,bright);
+    for(let i=0;i<7;i++)star((-0.32+i*.10)*width,height*(.65+(i%3)*.085),.031);
+  } else if(accent.theme==="clouds") {
+    for(let i=0;i<4;i++)cloud((-0.32+i*.21)*width,height*(.48+(i%2)*.14),
+                                .75+(i%3)*.18);
+    for(let i=0;i<6;i++)star((-0.35+i*.14)*width,height*(.76+(i%2)*.08),.030);
+  }
+  world.add(group);
+  world.userData.roomWallMeshes.push(group);
+}
+
 function roomGeometry(layout) {
   const outline = layout.outline_cm;
   if (!outline?.length) throw new Error("Room outline missing");
@@ -346,7 +461,11 @@ function roomGeometry(layout) {
       world.userData.roomWallMeshes.push(brick);
       world.add(brick);
     }
-    const mat=physicalMaterial(surfaces.wall?.color||"#f0e7d9",0.93,0.75);
+    const accent=layout.parameters?.accent_wall;
+    const muralHere=accent?.wall_id===wall.id && !(wall.openings||[]).length;
+    const mat=physicalMaterial(
+      muralHere?(accent.base_color||"#273e58"):(surfaces.wall?.color||"#f0e7d9"),
+      0.93,0.75);
     const glass=physicalMaterial("#b7d4db",0.16,0.22);
     let cursor=0;
     const openings=[...(wall.openings||[])].sort((x,y)=>x.offset_cm-y.offset_cm);
@@ -362,6 +481,7 @@ function roomGeometry(layout) {
       cursor=end;
     }
     addWall(cursor,L,0,ceilingCm,mat);
+    if(muralHere)addAccentWallMural(wall,accent,ceilingCm);
   }
 }
 async function addAsset(url,id,pos,rotation) {

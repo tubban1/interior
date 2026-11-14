@@ -69,3 +69,56 @@ Release blockers: docs/INTERIOR_NOAUTH_SUBMISSION_GATE_V1.md.
 The site account is NOT an OAuth substitute for an authenticated
 MCP design-account API. Existing OAuth and historic documents do not
 authorize a public noauth account data surface.
+
+### Refine room finishes and procedural accent walls (existing tool)
+
+`refine_design` now supports natural-language room styling, including
+“把儿童房改成深色组合，墙面增加儿童感，用山丘星空背景墙”.
+It modifies the current saved scene rather than rebuilding or moving the
+furniture, with normal `expected_revision` optimistic locking and
+`undo_design` support. No tenth tool, input-schema or tool-description
+change is required.
+
+For agents seeking explicit control, supply **one** existing
+`refine_design` call with `operations` (not `item_id`):
+
+```json
+{
+  "instruction": "深色儿童房、山丘星空背景墙",
+  "operations": [
+    {"type": "set_finishes", "changes": {
+      "floor": {"material": "walnut", "color": "#795640"},
+      "wall": {"material": "paint", "color": "#647184"},
+      "ceiling": {"material": "plaster", "color": "#F1E9DD"}
+    }},
+    {"type": "set_wall_theme", "changes": {
+      "theme": "hills_stars", "wall_id": "wall_A",
+      "base_color": "#273E58",
+      "accent_color": "#9EB5A3",
+      "highlight_color": "#E9C97A"
+    }}
+  ]
+}
+```
+
+`wall_id` may be omitted for automatic selection of a wall at least
+140 cm wide **without doors or windows**. Supported themes are
+`hills_stars`, `night_sky`, `forest`, `clouds`; removal is
+`{"type":"set_wall_theme","changes":{"theme":"none"}}`.
+Only valid 6-digit RGB colours and schema-listed room-surface materials
+are accepted. The `changes` shortcut also supports
+`{"finishes": {...}, "accent_wall": {...}}` when `item_id` is omitted.
+
+A decorative wall is geometrically anchored to the existing wall ID, stored
+under the scene's *visual* intent, projected into the signed read-only Viewer
+and rendered there as procedural vector meshes. Floor plan marks the themed
+wall without adding text labels. It does **not** change the physical wall,
+opening, room measurements, window positions or load new remote media.
+
+Limitations: furniture GLB materials are fixed to published reviewed models;
+requesting a recolour without a real approved tier is not claimed as completed.
+Room-surface material *names* are retained in the scene schema, while the
+open-top Viewer currently shades the floor and walls with colour-based PBR;
+it does not yet show wood-grain/paint textures or a visible ceiling plane.
+This is decorative geometry, not a photo-accurate mural or a verified
+construction design.
