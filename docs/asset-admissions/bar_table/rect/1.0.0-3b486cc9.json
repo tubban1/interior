@@ -1,0 +1,134 @@
+{
+  "asset_id": "bar_table_rect_0143edbfeb8ad9a4",
+  "family": "bar_table",
+  "form": "rect",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bar_table/rect/browser_bar_table.json",
+          "sha256": "44d70d84685e5becc6bb0e2b5979841af655448a6553de2eb3176d28fcee2016"
+        },
+        {
+          "path": "docs/asset-admissions/bar_table/rect/browser_bar_table_front.png",
+          "sha256": "9f8bd76d32fe3ed99935ea9d7b20996673db3db9061d186f62d92f0d58bf2241"
+        },
+        {
+          "path": "docs/asset-admissions/bar_table/rect/browser_bar_table-mobile.json",
+          "sha256": "fd2c263ba5fba7cba55cd2921aa2a6da3acebb6f0e338fd312857aa0fd0856f3"
+        },
+        {
+          "path": "docs/asset-admissions/bar_table/rect/browser_bar_table-mobile_front.png",
+          "sha256": "75875033bd158b411f476a08de4ea769a34f708eaf6067c12bfcfeb7479deb06"
+        }
+      ],
+      "qualification": "Mobile viewport + touch emulation on real Chromium WebGL, not physical iOS Safari",
+      "reviewer": "system:interior-browser-viewport-qa",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bar_table/rect/1.0.0-3b486cc9-machine.json",
+          "sha256": "0534487b4adde2126b5ca2f62c18a7b30faabf519919c3531b72e840ad51a27c"
+        },
+        {
+          "path": "docs/asset-admissions/bar_table/rect/1.0.0-3b486cc9-signed-ready.packet.json",
+          "sha256": "0faca5dce1cb8137815faeb226cec41ff7e9db74c173eee94d7b05e232d44e99"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-geometry-validator",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bar_table/rect/1.0.0-3b486cc9-rights.json",
+          "sha256": "45521bbedf0960d2cb9d18924be4b05539a365cbcab2aab21c51d642ee9b5e27"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bar_table/rect/1.0.0-3b486cc9-rollback-verified.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Tested real Vercel alias rollback and restore on previous production build",
+      "reviewer": "system:interior-vercel-deployment-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bar_table/rect/1.0.0-3b486cc9-blob-remote-readback.json",
+          "sha256": "9678427493457d0e0c9779f982952239b8f7df5e3e69bdb04f9c3b64ade5216d"
+        }
+      ],
+      "remote_sha256": "3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e",
+      "reviewer": "system:interior-blob-remote-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bar_table/rect/browser_bar_table.json",
+          "sha256": "44d70d84685e5becc6bb0e2b5979841af655448a6553de2eb3176d28fcee2016"
+        },
+        {
+          "path": "docs/asset-admissions/bar_table/rect/browser_bar_table_front.png",
+          "sha256": "9f8bd76d32fe3ed99935ea9d7b20996673db3db9061d186f62d92f0d58bf2241"
+        }
+      ],
+      "reviewer": "system:interior-playwright-webgl2",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bar_table/rect/1.0.0-3b486cc9-reviewed-viewer.jpg",
+          "sha256": "5467f7b16991bf065354ed68d760280cbf78e37f165f42b99f3d4be5877a244a"
+        },
+        {
+          "path": "docs/asset-admissions/bar_table/rect/1.0.0-3b486cc9-independent-review.json",
+          "sha256": "d5432c2abff9826d459e101733f1d5b404d5fc8717ef1d613966a06dbe528886"
+        }
+      ],
+      "reviewer": "vision:openai/gpt-6",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e",
+  "producer_agent": "anthropic/claude-sonnet-4",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bar_table/rect/1.0.0/3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e.glb",
+  "reviewed_at": "2026-11-13T17:36:37.364320+00:00",
+  "reviewer": "vision:openai/gpt-6",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e",
+    "issues": [],
+    "model_id": "vision:openai/gpt-6",
+    "scores": {
+      "material_fidelity": 4.0,
+      "proportions": 4.4,
+      "style_fit": 4.3,
+      "visible_geometry": 4.4
+    },
+    "visual_evidence_sha256": "5467f7b16991bf065354ed68d760280cbf78e37f165f42b99f3d4be5877a244a"
+  }
+}

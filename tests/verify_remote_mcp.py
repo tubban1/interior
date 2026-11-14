@@ -88,7 +88,7 @@ async def exercise(endpoint, secret, local_test):
 
                 catalog = await invoke("get_catalog", {})
                 report["catalog_size"] = len(json.dumps(catalog, ensure_ascii=False))
-                assert catalog["count"] == 72 and report["catalog_size"] < 20000
+                assert catalog["count"] == 74 and report["catalog_size"] < 20000
                 await invoke("create_space", {"params": space})
                 await invoke("create_scene", {"scene_id": request_id + "_scene",
                               "space": space["id"], "items": source["items"], "intent": source["intent"]})

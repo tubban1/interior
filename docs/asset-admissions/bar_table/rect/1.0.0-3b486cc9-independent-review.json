@@ -1,0 +1,41 @@
+{
+  "assessment_scope": "Independent visual-only review of actual Windows GLB and real Chrome screenshot; never certifies rights or remote deployment.",
+  "browser_screenshot_sha256": "5467f7b16991bf065354ed68d760280cbf78e37f165f42b99f3d4be5877a244a",
+  "producer_agent": "anthropic/claude-sonnet-4",
+  "reviewed_at": "2026-11-13T17:36:37.364320+00:00",
+  "reviewer": "vision:openai/gpt-6",
+  "source_glb_sha256": "3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e",
+    "issues": [],
+    "model_id": "vision:openai/gpt-6",
+    "scores": {
+      "material_fidelity": 4.0,
+      "proportions": 4.4,
+      "style_fit": 4.3,
+      "visible_geometry": 4.4
+    },
+    "visual_evidence_sha256": "5467f7b16991bf065354ed68d760280cbf78e37f165f42b99f3d4be5877a244a"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "c21464cd34b1db208d75a4979a272850099ece1879ac5092429de87b42ae4cf1"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "78657e1b0a117cf1bda5b52eefbfe12b7bf0b0134d96ca7d3d1cb99c08cbb4fc"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "2a398a4823b2fe187dadfb8e32103c85673fa362213d9800437efc0576a17fd5"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "2e216048ff8a481253370281b662e8944d30195c9ba53c47682b8528ebb136ba"
+    }
+  ],
+  "visual_observations": "Four actual Windows 5.2.3 viewpoints: symmetric lower wood ring and curved brass-colored footrest, no unconnected parts; wood top shows subtle longitudinal grain in top view with no clipping. Metallic reflections modest, acceptable as brushed satin finish."
+}

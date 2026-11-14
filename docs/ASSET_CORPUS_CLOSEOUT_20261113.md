@@ -50,8 +50,8 @@ The five-stage dashboard validates this **historical migration ledger** when pre
 ## Outstanding blockers (do not mark complete prematurely)
 
 - 36 Mac-only GLB SHAs lack proof of a Windows copy or independent off-device backup.
-- 643 remaining SHA variants include unreviewed candidates; only two signed Stage-3 Ready models have been verified, and neither is published.
-- The Ready models still need real Stage-4 upload, browser/devices/staging/rollback admissions and production Manifest integration. Vercel Blob production asset count is 0.
+- 643 historical SHA variants remain the legacy migration corpus; the two signed Stage-3 Ready models have now completed independent Stage-4 seven-gate admissions and immutable Blob SHA verification (2026-11-14). They are the only two formally Published models. The remaining historical variants are NOT yet approved.
+- Vercel Blob contains 2 uploaded, remote-SHA-verified GLB bytes; production manifest includes these same two pinned published entries. The 36 Mac-only legacy GLB versions were physically handed over to Windows with SHA-verified receipts on 2026-11-14. Do not count them as automatically Ready.
 - Public HTTPS MCP initialize and tools/list work, but ChatGPT's installed Interior connector returns a world2.co SSE 404. A native ChatGPT create/edit/get_scene/delete test is still blocked.
 - Vercel's saved domain branch mapping remains mac/openai-review-contract even though its current access alias is on main.
 - Neon Preview has 2 active drafts and 7 old auth users/sessions. These are not GLB or parameter tables, but must not be deleted as a side effect of catalog maintenance.

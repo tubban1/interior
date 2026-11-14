@@ -1,0 +1,57 @@
+{
+  "attempt_id": "release-20261113-007-bar-table-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-13T17:50:35.995371+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "0534487b4adde2126b5ca2f62c18a7b30faabf519919c3531b72e840ad51a27c"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "d5432c2abff9826d459e101733f1d5b404d5fc8717ef1d613966a06dbe528886"
+    },
+    {
+      "path": "viewer_capture.jpg",
+      "role": "viewer_capture",
+      "sha256": "5467f7b16991bf065354ed68d760280cbf78e37f165f42b99f3d4be5877a244a"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "c21464cd34b1db208d75a4979a272850099ece1879ac5092429de87b42ae4cf1"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "78657e1b0a117cf1bda5b52eefbfe12b7bf0b0134d96ca7d3d1cb99c08cbb4fc"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "2a398a4823b2fe187dadfb8e32103c85673fa362213d9800437efc0576a17fd5"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "2e216048ff8a481253370281b662e8944d30195c9ba53c47682b8528ebb136ba"
+    }
+  ],
+  "executor": {
+    "agent": "chatgpt/gpt-6-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "c5731ee0e44ae4551823f810f6d22b65054ecba42adc722e35fdf79351029d46",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "a0a1cad452f672948aeee44320f4b339223b4846",
+  "stage": 3,
+  "task_id": "family:bar_table/form:rect"
+}

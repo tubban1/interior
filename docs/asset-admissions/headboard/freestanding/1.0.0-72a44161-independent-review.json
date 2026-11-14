@@ -1,0 +1,41 @@
+{
+  "assessment_scope": "Independent visual-only review of actual Windows GLB and real Chrome screenshot; never certifies rights or remote deployment.",
+  "browser_screenshot_sha256": "ad0680368dbbf5371738b7bbbdc6b6ff304412e4b14741fff5a072350b4c18f5",
+  "producer_agent": "anthropic/claude-sonnet-4",
+  "reviewed_at": "2026-11-13T17:36:37.355474+00:00",
+  "reviewer": "vision:openai/gpt-6",
+  "source_glb_sha256": "72a44161caf3280610f01727ddd277a7d5794276864aeed29af08ffd6951e201",
+  "vision_assessment": {
+    "confidence": 0.89,
+    "decision": "approve",
+    "glb_sha256": "72a44161caf3280610f01727ddd277a7d5794276864aeed29af08ffd6951e201",
+    "issues": [],
+    "model_id": "vision:openai/gpt-6",
+    "scores": {
+      "material_fidelity": 4.0,
+      "proportions": 4.4,
+      "style_fit": 4.4,
+      "visible_geometry": 4.3
+    },
+    "visual_evidence_sha256": "ad0680368dbbf5371738b7bbbdc6b6ff304412e4b14741fff5a072350b4c18f5"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "be5f2f6def530237290529731ffca6962f456ff046652ed5e8524cc95fb07bcb"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "0005e4487cdf4f7c2852559921c01f94583d30d51bf3478a88f84dbd3009971f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "19232141099813e8a6a919832204375ddaf1368ab261462d84245c7ab5d79659"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "205e31839ecb35960ad73619fe7354452a9ca8faba41306e0152ed7bc53c02c9"
+    }
+  ],
+  "visual_observations": "Four actual Windows 5.2.3 viewpoints: upholstered vertical channels are attached to a full wooden rear board, support posts overlap the board, two floor feet visible, no former hanging piping or gaps visible. Simple beige textile surface rather than elaborate fabric but consistent with clean modern headboard."
+}

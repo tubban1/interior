@@ -1,0 +1,134 @@
+{
+  "asset_id": "headboard_freestanding_8d31376c20235ab4",
+  "family": "headboard",
+  "form": "freestanding",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/browser_headboard.json",
+          "sha256": "f2f738211a8cc6e20c8e97cb527d0cc985de1290330b8e0e28a3cf6a0b871107"
+        },
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/browser_headboard_front.png",
+          "sha256": "8adc8b2a16109fd4965215ba1918790495fd79096506a57ef0cb4dd540bd9ec0"
+        },
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/browser_headboard-mobile.json",
+          "sha256": "8420aeeaab3fd28c216bcd7264d9b62f8d7d90772993eb4570ac8db9609aae30"
+        },
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/browser_headboard-mobile_front.png",
+          "sha256": "4522d8db2dba1c99945e114ec9601d4ecc45566cd679d9212ba35b405a7f2c83"
+        }
+      ],
+      "qualification": "Mobile viewport + touch emulation on real Chromium WebGL, not physical iOS Safari",
+      "reviewer": "system:interior-browser-viewport-qa",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161-machine.json",
+          "sha256": "fac2985c43ed9403a7cf2661752a71ec30488617409a5470acb1cbf8730cd930"
+        },
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161-signed-ready.packet.json",
+          "sha256": "2ae3116860490babd971d2c3b9c2db35a5f65602936950c85e32e12ae9ec4fd3"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-geometry-validator",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161-rights.json",
+          "sha256": "2326b65101f036c7109734552088e688d80d902eda1f02aad04373b66818adca"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161-rollback-verified.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Tested real Vercel alias rollback and restore on previous production build",
+      "reviewer": "system:interior-vercel-deployment-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161-blob-remote-readback.json",
+          "sha256": "fb97219945c53eaeb978135c0bf82909c36567c3404c8029e3f78b38cd102807"
+        }
+      ],
+      "remote_sha256": "72a44161caf3280610f01727ddd277a7d5794276864aeed29af08ffd6951e201",
+      "reviewer": "system:interior-blob-remote-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/browser_headboard.json",
+          "sha256": "f2f738211a8cc6e20c8e97cb527d0cc985de1290330b8e0e28a3cf6a0b871107"
+        },
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/browser_headboard_front.png",
+          "sha256": "8adc8b2a16109fd4965215ba1918790495fd79096506a57ef0cb4dd540bd9ec0"
+        }
+      ],
+      "reviewer": "system:interior-playwright-webgl2",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161-reviewed-viewer.jpg",
+          "sha256": "ad0680368dbbf5371738b7bbbdc6b6ff304412e4b14741fff5a072350b4c18f5"
+        },
+        {
+          "path": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161-independent-review.json",
+          "sha256": "1a5ac5d23277a8f3df8b8ca58350f3d1fbb1c07250cd68e03e62b28a564c40e3"
+        }
+      ],
+      "reviewer": "vision:openai/gpt-6",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "72a44161caf3280610f01727ddd277a7d5794276864aeed29af08ffd6951e201",
+  "producer_agent": "anthropic/claude-sonnet-4",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/headboard/freestanding/1.0.0/72a44161caf3280610f01727ddd277a7d5794276864aeed29af08ffd6951e201.glb",
+  "reviewed_at": "2026-11-13T17:36:37.355474+00:00",
+  "reviewer": "vision:openai/gpt-6",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.89,
+    "decision": "approve",
+    "glb_sha256": "72a44161caf3280610f01727ddd277a7d5794276864aeed29af08ffd6951e201",
+    "issues": [],
+    "model_id": "vision:openai/gpt-6",
+    "scores": {
+      "material_fidelity": 4.0,
+      "proportions": 4.4,
+      "style_fit": 4.4,
+      "visible_geometry": 4.3
+    },
+    "visual_evidence_sha256": "ad0680368dbbf5371738b7bbbdc6b6ff304412e4b14741fff5a072350b4c18f5"
+  }
+}

@@ -109,8 +109,26 @@ def catalog_validate() -> dict:
     # Check independently against Mac's last admitted asset candidates.
     manifest = json.loads((ROOT / "cloud" / "manifest.json").read_text(encoding="utf-8"))
     declared = {(x["family"], x["form"]) for x in manifest["assets"]}
-    if set(index) != declared:
-        raise ContractError("Windows forms and current Mac asset candidates differ")
+    if not set(index).issubset(declared):
+        raise ContractError("Windows baseline Form registry missing from cloud manifest")
+    # The 72-form legacy Windows parameter snapshot is immutable historical
+    # source. New independently QA-admitted and already Published Forms may
+    # extend the cloud manifest; they must NOT be relabeled as part of the old
+    # Windows snapshot or bypass the seven real release gates.
+    extra = [a for a in manifest["assets"] if (a["family"], a["form"]) not in index]
+    if extra:
+        import sys
+        component_dir = ROOT / "tools/component_factory"
+        if str(component_dir) not in sys.path:
+            sys.path.insert(0, str(component_dir))
+        from production_release_guard import verify_cloud_manifest
+        try:
+            verified = verify_cloud_manifest(ROOT / "cloud/manifest.json", root=ROOT)
+        except Exception as exc:
+            raise ContractError("New cloud Form lacks valid signed publication proof") from exc
+        if (any(a.get("reviewed") is not True or not a.get("public_url") for a in extra)
+            or verified["published_with_pinned_admission"] < len(extra)):
+            raise ContractError("New Form must be actually published with seven signed gates")
 
     total_params = 0
     roles = ("geometry_dimensions", "geometry_structure", "appearance_selectors",
