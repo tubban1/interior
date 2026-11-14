@@ -72,7 +72,9 @@ def generate(p):
         lf.rotation_euler[1] = -a
     base.ring(o, "seal_gasket", R * .84, .9, (0, yfc - .9, zd), "rubber_black", "y")
     _disc_y(o, "door_window", R * .80, 1.0, 0, yfc - 2.3, zd, "glass", .8, 64)
-    base.ring(o, "outer_door_ring", R, 1.9, (0, yfc - 2.4, zd), "stainless", "y")
+    chrome = base.ring(o, "outer_door_ring", R, 1.9, (0, yfc - 2.4, zd), "stainless", "y")
+    for face in chrome.data.polygons:
+        face.use_smooth = True
     base.ring(o, "inner_door_ring", R * .82, .7, (0, yfc - 2.9, zd), "metal_dark", "y")
     cube(o, "door_hinge_block", (4.0, 2.6, 9.0), (-R - 1.0, yfc - 1.3, zd), "metal_dark", 4, 3)
     cube(o, "door_latch_handle", (2.4, 1.6, 6.0), (R + .2, yfc - 3.3, zd), "metal_dark", 5, 3)
