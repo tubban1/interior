@@ -2,7 +2,7 @@
 
 ## Provenance and status
 
-Inventory v4: 30 categories, 2,973 candidate families (2,473 still unenumerated). Actual Blender 5.2.1 source snapshot: 176 registered families, 223 registered forms, 1,237 native parameter field occurrences. Published immutable GLB tiers: 112, each independently admitted. An ontology identity or proposed Form is NOT automatically a verified geometry generator.
+Inventory v4: 30 categories, 2,973 candidate families (2,473 still unenumerated). Actual Blender 5.2.1 source snapshot: 176 registered families, 223 registered forms, 1,237 native parameter field occurrences. Published immutable GLB tiers: 115, each independently admitted. An ontology identity or proposed Form is NOT automatically a verified geometry generator.
 
 Existing nine OpenAI-reviewed MCP tool schemas remain frozen and unchanged. P3 / Code Mode is explicitly out of scope.
 
@@ -89,7 +89,7 @@ The audit compares exact GLB bytes SHA to the immutable reviewed manifest and al
 
 ## Required gates
 
-- Original 223 Form descriptors and 112 approved GLB identities must continue working with zero drift.
+- Original 223 Form descriptors and 115 approved GLB identities must continue working with zero drift.
 - get_capabilities payload remains bounded; search ≤8 and Form pages ≤12 even in future large catalogs.
 - Vercel must use lazy Family shards; selected Form parameter resolver is exact.
 - Proposal rejects non-ontology families, wrong enum/bounds/type, unknown source, duplicate or mutated Form.

@@ -251,7 +251,7 @@ advertise unrestricted per-material editing.
 See docs/UNIFIED_PARAMETER_RUNTIME_V1.md. The Mac Blender registry
 actually contains 223 forms and 1,237 native parameter definitions;
 the older 132-form cloud-indexed view had collapsed many valid numeric
-bounds to single published values. The 112 reviewed published GLBs each
+bounds to single published values. Every reviewed published GLB
 represent one complete exact parameter tuple.
 
 Agents can inspect the complete native Form registry through
@@ -260,7 +260,7 @@ enums, exact published tier choices and verified material slots in
 get_scene.objects[].parameter_contract. The MCP App exposes controls for
 these parameters. Existing refine_design operations support exact param
 tier selection and appearance.material_colors for SHA-verified opaque
-material channels across all 112 published GLBs; still no new tools.
+material channels across all published GLBs; still no new tools.
 
 Source-valid geometry, topology, mechanics or physical material changes
 with no actual published GLB return needs_generation/saved=false and

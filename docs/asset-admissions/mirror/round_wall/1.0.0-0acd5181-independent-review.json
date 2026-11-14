@@ -1,0 +1,52 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "0acd5181fc6858bdd21ba6bfeacc3d5c1f3c17a425e73def66fbfcad1603df98",
+    "key": "mirror__round_wall",
+    "observations": "Round wall mirror, about 70 cm, with a thin brushed-brass tube frame and a dark-wood backing board; Blender renders are clean and the glass reads reflective. The browser frame is continuous, with no hard light/dark seam (compared to before/), so the blocked_reason is resolved.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "source_review_record": "output\\component_factory\\form_qa_20261114\\forms_codex\\mirror__round_wall\\vision_review.json",
+    "viewer_capture_sha256": "dd1cad6216c41860d6de8919cbd2954dfafdea7595195e41ae224e6b02046c0d"
+  },
+  "browser_screenshot_sha256": "dd1cad6216c41860d6de8919cbd2954dfafdea7595195e41ae224e6b02046c0d",
+  "producer_agent": "openai/codex (shared pbr.py / gltf_materials.py changes, PR #56 779d2fb), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-codex-pr56",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "0acd5181fc6858bdd21ba6bfeacc3d5c1f3c17a425e73def66fbfcad1603df98",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "0acd5181fc6858bdd21ba6bfeacc3d5c1f3c17a425e73def66fbfcad1603df98",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "dd1cad6216c41860d6de8919cbd2954dfafdea7595195e41ae224e6b02046c0d"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "9fc4114f9ae0ad3ed29a5095d358200000f967e1d0dd13ebc5bc388197e62059"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "f3c9d0a063200919bee3bba2d14558ad2d4861d151dfbcd79e6acd6bb3b9d5e4"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "cd82db3eb4c076c39aec259e030931738e0ea5a833bad587e672a257474320e5"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "d98c62dafb8320e2eb4b589fc74a592a935583f7eba4b5f7e3c397a0e0db00bb"
+    }
+  ],
+  "visual_observations": "Round wall mirror, about 70 cm, with a thin brushed-brass tube frame and a dark-wood backing board; Blender renders are clean and the glass reads reflective. The browser frame is continuous, with no hard light/dark seam (compared to before/), so the blocked_reason is resolved."
+}

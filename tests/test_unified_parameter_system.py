@@ -15,9 +15,9 @@ class UnifiedParameterTests(unittest.TestCase):
         caps=parameter_system.capability_summary()
         self.assertEqual(caps["source_registered_forms"],223)
         self.assertEqual(caps["native_source_parameters"],1237)
-        self.assertEqual(caps["published_glb_tiers"],112)
-        self.assertEqual(caps["published_material_assets_audited"],112)
-        self.assertEqual(caps["material_channels_verified"],371)
+        self.assertEqual(caps["published_glb_tiers"],len([a for a in engine.MANIFEST["assets"] if a.get("reviewed") and a.get("public_url")]))
+        self.assertEqual(caps["published_material_assets_audited"],len(parameter_system.MATERIAL_DOCUMENT["assets"]))
+        self.assertEqual(caps["material_channels_verified"],sum(len(a["materials"]) for a in parameter_system.MATERIAL_DOCUMENT["assets"]))
         self.assertNotIn("catalog_forms",caps)
         self.assertEqual(caps["discovery"]["max_search_results"],8)
         self.assertIn("Blender",caps["generation_pipeline"])
@@ -96,7 +96,7 @@ class UnifiedParameterTests(unittest.TestCase):
                     engine.find_asset("sofa","three_seat",values)
                 self.assertEqual(cm.exception.code,code)
 
-    def test_all_105_material_profiles_bind_exact_immutable_approved_assets(self):
+    def test_all_published_material_profiles_bind_exact_immutable_approved_assets(self):
         for a in engine.MANIFEST["assets"]:
             if not (a.get("reviewed") and a.get("public_url")):continue
             with self.subTest(form=(a["family"],a["form"])):

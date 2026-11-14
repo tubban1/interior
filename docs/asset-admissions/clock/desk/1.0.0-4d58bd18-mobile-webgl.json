@@ -1,0 +1,31 @@
+{
+  "schema": "interior.qa180.remote_mobile_chrome.v1",
+  "family_form": "clock__desk",
+  "source_url": "http://127.0.0.1:8894/remote_qa_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Fclock%2Fdesk%2F1.0.0%2F4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb.glb&sha=4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb&mobile=1",
+  "blob_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/clock/desk/1.0.0/4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb.glb",
+  "expected_sha256": "4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb",
+  "browser": "Chrome/156.0.8078.79",
+  "platform": "Windows Chrome headless official browser process",
+  "emulation": {
+    "viewport_css_width": 390,
+    "viewport_css_height": 844,
+    "device_scale_factor": 2,
+    "mobile": true,
+    "touch_points": 1,
+    "user_agent": "Pixel 8 Chrome Android emulation"
+  },
+  "webgl2": true,
+  "actual_display_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:4d58bd18f8b4... | meshes=22 materials=4 PBR=22 base-color maps=8 normals=22 | bytes=683056",
+  "renderer_status": "PASS",
+  "actual_browser_sha256": "4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb",
+  "screenshot_file": "remote_mobile_chrome.png",
+  "screenshot_sha256": "f17b7c39db462e519a4588da12f87273951aa704a9d1853b889188bb81a9b65d",
+  "observed_errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1794688781430.276,\"url\":\"http://127.0.0.1:8894/favicon.ico\",\"networkRe"
+    }
+  ],
+  "observed_at": "2026-11-14T20:39:48.597Z",
+  "result": "PASS"
+}

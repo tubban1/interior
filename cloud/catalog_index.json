@@ -1,5 +1,5 @@
 {
-  "count": 137,
+  "count": 138,
   "families": [
     "air_purifier",
     "armchair",
@@ -23,6 +23,7 @@
     "chest_of_drawers",
     "child_bed",
     "children_desk",
+    "clock",
     "coat_rack",
     "coffee_table",
     "computer_keyboard",
@@ -6908,6 +6909,224 @@
           "minimum": 110,
           "type": "number",
           "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          10.0,
+          5.651,
+          22.2
+        ],
+        "min": [
+          -10.0,
+          -2.675,
+          0.0
+        ],
+        "size": [
+          20.0,
+          8.326,
+          22.2
+        ]
+      },
+      "default_params": {
+        "depth": 5,
+        "dial": "gift_cream",
+        "diameter": 20,
+        "frame": "brass",
+        "hands": "metal_dark",
+        "markers": 12,
+        "tilt_deg": 0
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 5,
+          "maximum": 7,
+          "minimum": 3.5,
+          "unit": "cm"
+        },
+        "diameter": {
+          "default": 20,
+          "maximum": 30,
+          "minimum": 14,
+          "unit": "cm"
+        },
+        "markers": {
+          "default": 12,
+          "maximum": 12,
+          "minimum": 12,
+          "unit": "count"
+        },
+        "tilt_deg": {
+          "default": 0,
+          "maximum": 0,
+          "minimum": 0,
+          "unit": "degrees"
+        }
+      },
+      "family": "clock",
+      "form": "desk",
+      "layout_rules": [
+        {
+          "description": "Place on stable desk or shelf, with actual support feet on the surface.",
+          "relation": "on"
+        },
+        {
+          "description": "Leave rear access space and avoid collision with other desk accessories.",
+          "relation": "near"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            10.0,
+            5.651,
+            22.2
+          ],
+          "min": [
+            -10.0,
+            -2.675,
+            0.0
+          ],
+          "size": [
+            20.0,
+            8.326,
+            22.2
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 5,
+          "side": 5
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "back_access": [
+              0,
+              2.25,
+              6.1
+            ],
+            "desk_contact": [
+              0,
+              0,
+              0
+            ],
+            "dial_center": [
+              0,
+              -2.02,
+              12.2
+            ],
+            "glass_cover_present": false,
+            "timekeeping_functionality_verified": false
+          },
+          "fixed_parts": [
+            "center_pivot",
+            "rear_kickstand",
+            "kickstand_hinge"
+          ],
+          "material_slots": {
+            "accent": "metal_indices",
+            "cover": "paper_or_fabric_dial",
+            "hardware": "metal",
+            "main": "metal"
+          },
+          "regenerated_parts": [
+            "raised_bezel_ring",
+            "dial_surface",
+            "rear_metal_housing"
+          ],
+          "repeat_modules": [
+            "hour_index_00",
+            "hour_index_01",
+            "hour_index_02",
+            "hour_index_03",
+            "hour_index_04",
+            "hour_index_05",
+            "hour_index_06",
+            "hour_index_07",
+            "hour_index_08",
+            "hour_index_09",
+            "hour_index_10",
+            "hour_index_11"
+          ],
+          "reposition_supports": [
+            "desk_foot_left",
+            "desk_foot_right"
+          ]
+        },
+        "description": "Analog desk clock with circular case, raised bezel, 12 radial hour indices, independent hands, rear kickstand and two tabletop feet; decorative static time only.",
+        "mount": "surface",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": {
+          "default": 5,
+          "description": "Desk clock rear housing depth in centimetres",
+          "maximum": 7,
+          "minimum": 3.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "dial": {
+          "default": "gift_cream",
+          "description": "Opaque dial face material",
+          "enum": [
+            "gift_cream",
+            "wall_paint",
+            "linen_oat"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "diameter": {
+          "default": 20,
+          "description": "Outside face diameter in centimetres",
+          "maximum": 30,
+          "minimum": 14,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "brass",
+          "description": "Bezel and rear housing finish",
+          "enum": [
+            "brass",
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "hands": {
+          "default": "metal_dark",
+          "description": "Independent clock hands and markers",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "markers": {
+          "default": 12,
+          "description": "Twelve independently modeled dial indices",
+          "maximum": 12,
+          "minimum": 12,
+          "type": "integer",
+          "unit": "count"
+        },
+        "tilt_deg": {
+          "default": 0,
+          "description": "Fixed vertical face; future adjustable tilt requires new geometry QA",
+          "maximum": 0,
+          "minimum": 0,
+          "type": "number",
+          "unit": "degrees"
         }
       },
       "support_surfaces": []

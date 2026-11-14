@@ -1,5 +1,5 @@
 {
-  "asset_count": 112,
+  "asset_count": 115,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -10834,10 +10834,309 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/clock/desk/1.0.0-4d58bd18.json",
+      "admission_sha256": "e684a40734458f07fd1f383ab5f1d79e984b6ebe241569f0e7b5d931a2790b84",
+      "bbox": {
+        "max": [
+          10.0,
+          5.651,
+          22.2
+        ],
+        "min": [
+          -10.0,
+          -2.675,
+          0.0
+        ],
+        "size": [
+          20.0,
+          8.326,
+          22.2
+        ]
+      },
+      "family": "clock",
+      "form": "desk",
+      "glb_relative_path": "interior/clock/desk/1.0.0/4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb.glb",
+      "glb_sha256": "4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb",
+      "id": "clock_desk_6ebd150cc05e3131",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            10.0,
+            5.651,
+            22.2
+          ],
+          "min": [
+            -10.0,
+            -2.675,
+            0.0
+          ],
+          "size": [
+            20.0,
+            8.326,
+            22.2
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 5,
+          "side": 5
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "back_access": [
+              0,
+              2.25,
+              6.1
+            ],
+            "desk_contact": [
+              0,
+              0,
+              0
+            ],
+            "dial_center": [
+              0,
+              -2.02,
+              12.2
+            ],
+            "glass_cover_present": false,
+            "timekeeping_functionality_verified": false
+          },
+          "fixed_parts": [
+            "center_pivot",
+            "rear_kickstand",
+            "kickstand_hinge"
+          ],
+          "material_slots": {
+            "accent": "metal_indices",
+            "cover": "paper_or_fabric_dial",
+            "hardware": "metal",
+            "main": "metal"
+          },
+          "regenerated_parts": [
+            "raised_bezel_ring",
+            "dial_surface",
+            "rear_metal_housing"
+          ],
+          "repeat_modules": [
+            "hour_index_00",
+            "hour_index_01",
+            "hour_index_02",
+            "hour_index_03",
+            "hour_index_04",
+            "hour_index_05",
+            "hour_index_06",
+            "hour_index_07",
+            "hour_index_08",
+            "hour_index_09",
+            "hour_index_10",
+            "hour_index_11"
+          ],
+          "reposition_supports": [
+            "desk_foot_left",
+            "desk_foot_right"
+          ]
+        },
+        "description": "Analog desk clock with circular case, raised bezel, 12 radial hour indices, independent hands, rear kickstand and two tabletop feet; decorative static time only.",
+        "mount": "surface",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": 5,
+        "dial": "gift_cream",
+        "diameter": 20,
+        "frame": "brass",
+        "hands": "metal_dark",
+        "markers": 12,
+        "tilt_deg": 0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/clock/desk/1.0.0/4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb.glb",
+      "reviewed": true,
+      "size_bytes": 683056,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825.json",
+      "admission_sha256": "1d2090852039f5996457cb58ad4426497dfacc52f51c7d26a5bc51ac5a3e94e3",
+      "bbox": {
+        "max": [
+          173.5,
+          19.5,
+          199.988
+        ],
+        "min": [
+          -17.0,
+          -19.5,
+          0.0
+        ],
+        "size": [
+          190.5,
+          39.0,
+          199.988
+        ]
+      },
+      "family": "lamp",
+      "form": "floor_arc",
+      "glb_relative_path": "interior/lamp/floor_arc/1.0.0/7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32.glb",
+      "glb_sha256": "7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32",
+      "id": "lamp_floor_arc_b37aea2bd44645f4",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            173.5,
+            19.5,
+            199.988
+          ],
+          "min": [
+            -17.0,
+            -19.5,
+            0.0
+          ],
+          "size": [
+            190.5,
+            39.0,
+            199.988
+          ]
+        },
+        "clearance_cm": {
+          "base_to_wall": 5,
+          "walkway_headroom": 195
+        },
+        "description": "Arc floor lamp: weighted base, brass arc tube reaching over a sofa or chair, hanging dome shade. Shade is on +X.",
+        "light_sources": [
+          {
+            "color_temperature_k": 2700,
+            "diffuser": "shade",
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "glow_objects": [
+              "bulb"
+            ],
+            "kind": "spot",
+            "luminous_flux_lm": 900,
+            "name": "main",
+            "object": "bulb",
+            "position_cm": [
+              154,
+              0,
+              178.9
+            ],
+            "power_w": 10
+          }
+        ],
+        "mount": "floor",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "color_temperature": 2700,
+        "height": 200,
+        "power": 10,
+        "reach": 150,
+        "shade_diameter": 38,
+        "shade_material": "brass"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/lamp/floor_arc/1.0.0/7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32.glb",
+      "reviewed": true,
+      "size_bytes": 822284,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/mirror/round_wall/1.0.0-0acd5181.json",
+      "admission_sha256": "c78df7412985c0df32a760372bb0c05df1eb6d789e5605b24c8e2f0a24b92f56",
+      "bbox": {
+        "max": [
+          34.886,
+          -0.05,
+          34.886
+        ],
+        "min": [
+          -34.886,
+          -2.699,
+          -34.886
+        ],
+        "size": [
+          69.773,
+          2.649,
+          69.773
+        ]
+      },
+      "family": "mirror",
+      "form": "round_wall",
+      "glb_relative_path": "interior/mirror/round_wall/1.0.0/0acd5181fc6858bdd21ba6bfeacc3d5c1f3c17a425e73def66fbfcad1603df98.glb",
+      "glb_sha256": "0acd5181fc6858bdd21ba6bfeacc3d5c1f3c17a425e73def66fbfcad1603df98",
+      "id": "mirror_round_wall_d6a0e6144184e9df",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            34.886,
+            -0.05,
+            34.886
+          ],
+          "min": [
+            -34.886,
+            -2.699,
+            -34.886
+          ],
+          "size": [
+            69.773,
+            2.649,
+            69.773
+          ]
+        },
+        "clearance_cm": {
+          "front": 40
+        },
+        "description": "Round wall mirror with a turned brass / wood / dark-metal frame or frameless bevelled glass. Origin = centre on the wall face; mirror on -Y.",
+        "mount": "wall",
+        "mount_height_cm": {
+          "above_furniture_gap": [
+            15,
+            30
+          ],
+          "centre_above_floor": 155
+        },
+        "reflective_surface": {
+          "diameter_cm": 65.0,
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "shape": "circle"
+        },
+        "role": "decor",
+        "support_surfaces": [],
+        "wall_projection_cm": 2.8
+      },
+      "mount": "wall",
+      "params": {
+        "diameter": 70,
+        "frame": "brass",
+        "frame_depth": 2.8,
+        "frame_width": 2.5
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/mirror/round_wall/1.0.0/0acd5181fc6858bdd21ba6bfeacc3d5c1f3c17a425e73def66fbfcad1603df98.glb",
+      "reviewed": true,
+      "size_bytes": 449848,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 90,
-  "catalog_forms": 137,
+  "catalog_families": 91,
+  "catalog_forms": 138,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -10872,6 +11171,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 137770152,
+  "total_glb_bytes": 139725340,
   "version": 1
 }

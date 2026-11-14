@@ -19,6 +19,7 @@ sys.path.insert(0,str(ROOT/"tests"))
 
 import anonymous_access
 import engine
+import parameter_system
 import main
 from fake_store import MemoryStore
 
@@ -243,8 +244,8 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         ps=caps["parameter_system"]
         self.assertEqual(ps["source_registered_forms"],223)
         self.assertEqual(ps["native_source_parameters"],1237)
-        self.assertEqual(ps["published_material_assets_audited"],112)
-        self.assertEqual(ps["material_channels_verified"],371)
+        self.assertEqual(ps["published_material_assets_audited"],len(parameter_system.MATERIAL_DOCUMENT["assets"]))
+        self.assertEqual(ps["material_channels_verified"],sum(len(a["materials"]) for a in parameter_system.MATERIAL_DOCUMENT["assets"]))
         self.assertNotIn("catalog_forms",ps)
         self.assertLess(len(json.dumps(caps,ensure_ascii=False).encode()),1800)
         discovery=self.client.post('/mcp',headers=HEADERS,json={

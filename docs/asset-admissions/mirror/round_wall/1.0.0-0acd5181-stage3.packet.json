@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-mirror-round_wall-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T20:19:11.077683+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "0acd5181fc6858bdd21ba6bfeacc3d5c1f3c17a425e73def66fbfcad1603df98"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "725ca51580ff9e6ce29cf4b02c8801788182b8537b8b6da1e6f97b35a25ec7cd"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "c333e577b51032c0453583a9b8dfe4eb5242fb5e85c6f468f02a2273aad1695b"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "dd1cad6216c41860d6de8919cbd2954dfafdea7595195e41ae224e6b02046c0d"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "da16c3eeec31ad349ba1c5e36225a7ae7d5183ce486c5ff35b7e9c496f577bce"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "9fc4114f9ae0ad3ed29a5095d358200000f967e1d0dd13ebc5bc388197e62059"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "f3c9d0a063200919bee3bba2d14558ad2d4861d151dfbcd79e6acd6bb3b9d5e4"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "cd82db3eb4c076c39aec259e030931738e0ea5a833bad587e672a257474320e5"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "d98c62dafb8320e2eb4b589fc74a592a935583f7eba4b5f7e3c397a0e0db00bb"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "7ca45c58b6c6abc9a7d45fc9cdc2308332b9208ebee23bf1e345e23c19e73cb8",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "a1e22d908adf4897107c7d944b3a892e7b6fdf41",
+  "stage": 3,
+  "task_id": "family:mirror/form:round_wall"
+}
