@@ -280,6 +280,11 @@ def select_starter_items(request: str, space: dict, brief: dict | None = None) -
 # Semantic furniture intents belong in the service, not the Agent's private
 # knowledge of catalog IDs, tiers, Blender internals or world coordinates.
 FURNITURE_REQUESTS = (
+    # The two real seven-gate published forms, before generic table/bed words.
+    (("吧台桌", "吧台台面", "bar table", "bar-height table"),
+     (("bar_table", "rect"),)),
+    (("床头板", "床头靠背", "headboard", "bed headboard"),
+     (("headboard", "freestanding"),)),
     (("落地灯", "floor lamp", "floor light", "floor standing lamp"),
      (("lamp", "floor_tripod"), ("lamp", "floor_arc"))),
     (("台灯", "table lamp", "desk lamp"),

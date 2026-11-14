@@ -43,6 +43,14 @@ class TwoSignedAssets(unittest.TestCase):
                     self.assertEqual(schema[pname]["maximum"],value)
         self.assertEqual(agent_service.capabilities()["catalog"]["published_approved_assets"],2)
 
+    def test_published_forms_are_selectable_from_natural_language(self):
+        self.assertEqual(agent_service._requested_asset_forms("Add a bar table"),
+                         (("bar_table","rect"),))
+        self.assertEqual(agent_service._requested_asset_forms("加一个床头板"),
+                         (("headboard","freestanding"),))
+        self.assertEqual(agent_service._requested_asset_forms("摆放吧台桌"),
+                         (("bar_table","rect"),))
+
     def test_seven_gates_have_committed_pinned_proofs(self):
         result=verify_cloud_manifest(ROOT/"cloud/manifest.json",root=ROOT)
         self.assertEqual(result["published_with_pinned_admission"],2)

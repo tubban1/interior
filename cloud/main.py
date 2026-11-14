@@ -70,7 +70,7 @@ async def bounds_and_rate(request:Request,call_next):
         limit = 10 if request.method in ("POST","DELETE") else 60
         if not request_limit.allow(ip, "account-"+request.method, limit):
             return JSONResponse({"error":"rate limit exceeded"},status_code=429)
-    public_mcp = request.url.path == "/mcp"
+    public_mcp = request.url.path in ("/mcp", "/anonymous/mcp")
     if public_mcp and "authorization" in request.headers:
         return JSONResponse({"error": "MCP is no-auth; remove stale OAuth credentials"},
                             status_code=401, headers={"Cache-Control":"no-store"})
@@ -162,5 +162,9 @@ def viewer_javascript():
 def viewer_stylesheet():
     return FileResponse(HERE / "public" / "viewer.css", media_type="text/css")
 
-# Single official MCP endpoint, as configured in the ChatGPT Interior plugin.
+# Both canonical /mcp and the installed ChatGPT app legacy /anonymous/mcp
+# use the exact same no-auth server, size limits and rate guards. Do not remove
+# /anonymous/mcp before an actual native ChatGPT app reconnection proves that
+# its registered URL has changed. Starlette requires specific mount first.
+app.mount("/anonymous", mcp.streamable_http_app())
 app.mount("/", mcp.streamable_http_app())

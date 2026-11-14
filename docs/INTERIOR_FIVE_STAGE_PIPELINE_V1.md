@@ -45,8 +45,10 @@ All discovered historical GLB file versions must be indexed by actual bytes befo
 cleanup. The deduplicated index is assets/manifests/source_corpus.v1.json,
 produced and verified by tools/production/asset_corpus.py from host-local SHA
 receipts. Its initial audit had 752 unique SHA versions (1,735 historical file copies).
-After deleting 976 verified redundant/reproducible outputs, it tracks 643
-unique SHA versions / 759 local file copies, including 36 Mac-only versions.
+After deleting 976 verified redundant/reproducible outputs, it tracked 643
+unique SHA versions / 759 local copies. The subsequent validated Mac-to-Windows
+handoff on 2026-11-14 transferred all 36 Mac-only unique GLBs: the current
+index tracks 795 cross-host copies / 643 unique SHA, zero Mac-only.
 These are NOT counts of successful or approved Forms.
 The Stage-2 dashboard reports these numbers separately from technical
 candidates, Stage-3 independent Ready and Stage-4 Published.
@@ -93,6 +95,14 @@ backups/connector/domain blockers.
 `interior_engine/catalog/items/` 的生成器、参数及材质，然后重新导出同一
 工作槽。只有 READY/Published 的 **SHA 地址**必须不可变，不能为“节省副本”
 破坏已审核或正在为用户服务的模型。
+
+**Production MCP connector compatibility:** The *installed* ChatGPT Interior app still
+registers `https://interior.world2.co/anonymous/mcp`. The official reviewer package
+uses `/mcp`; BOTH Streamable HTTP paths must stay served by the same nine-tool
+no-auth server until the user actually updates the installed plugin registration
+and a native ChatGPT call confirms the migration. Do not remove the legacy alias
+merely because a package file shows `/mcp`. CI must exercise both paths, identical
+auth rejection, request size and rate-limit guards.
 
 ## Resource and collaboration rules
 
