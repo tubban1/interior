@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-candle-taper-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:55.703530+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "fcb865e50640af786105254857b7ed6c9dcaf7532edcba211cdbd0455a155f7f"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "08c141c06278d356b92b46ca10d77927d19beda49238a95339ea776340d60373"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "340b9e310a7a4857bef3b1d1b80db3b8366f75cae0edf71bf65a2d3e0778eb37"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "1653d3774fca6ddf51c1e474374297df44748e0ba3c17a7a6350177af6c26bc4"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "5626d7b627f767c35b27a6d3760f26edb5605f0b1d236b89f5771d51cf190d3e"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "a590f4159aac2bd3549a56412f30677f0c030ff1cedae38e6a624a6c0694f6a7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "41b177c258a95643f4197b2fa0c1a0e60534587b0b637aa9bfdc48f08e52bdfd"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "43e9633f6d1aac2481a31fbb6ab5e3c0f1af6959ac2d2bedb3ab74106492cce9"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "fc9ff0c73913d575024d036bd12edde52e29917c835b884c6e5cb092dd9e929f"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "15fdb6228a7eddd9409f02d7ba82b2bbd184e970096351b2d8d72ed85460ff62",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:candle/form:taper"
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "8984cb240a853290c7dd72eaac1a7ae0adbba84b55e2ee2ac1a93538f700d884",
+    "key": "gift_box__cube",
+    "observations": "Sage gift box with lid, white ribbon and bow matches Blender; no shading or texture defects.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "707ef08c5e64ee09acdde729efbb426676e38775d238a89ee19f6aee22614762"
+  },
+  "browser_screenshot_sha256": "707ef08c5e64ee09acdde729efbb426676e38775d238a89ee19f6aee22614762",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "8984cb240a853290c7dd72eaac1a7ae0adbba84b55e2ee2ac1a93538f700d884",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "8984cb240a853290c7dd72eaac1a7ae0adbba84b55e2ee2ac1a93538f700d884",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "707ef08c5e64ee09acdde729efbb426676e38775d238a89ee19f6aee22614762"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "28c201b0eb4be06af5c5aecc175d19d91140175d7b40af2dc077a40b55a32974"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "1de20c7eabbde301d541d58c4b6906e87b03b5e11f965207edbd1a0728ade9b9"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "07a860679f25e7bb4a9f3013900602b6655e54c0b30416d072dc03795d7e11e3"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "b06a22f9badf9493374b83e708021a086a8380d6bd2f68de553cbe5324bfa424"
+    }
+  ],
+  "visual_observations": "Sage wrapped cube with overlapping lid, ivory satin ribbon crossing over lid and sides, and a two-loop bow with tails; sage and ivory are clearly separated and the top view is no longer blown out."
+}

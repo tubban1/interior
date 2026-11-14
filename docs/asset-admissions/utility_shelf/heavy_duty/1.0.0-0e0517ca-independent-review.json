@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "0e0517cad310946905a3f40789c3720e4872084a36001300e1f5cbe98cda34b7",
+    "key": "utility_shelf__heavy_duty",
+    "observations": "Black upright frame with bolt holes, bracing and five slatted metal decks render intact; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "562f1f2d8a518acd4665d1fe131ec08b471f2627c95c9659484c2f04ad7ae04a"
+  },
+  "browser_screenshot_sha256": "562f1f2d8a518acd4665d1fe131ec08b471f2627c95c9659484c2f04ad7ae04a",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "0e0517cad310946905a3f40789c3720e4872084a36001300e1f5cbe98cda34b7",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "0e0517cad310946905a3f40789c3720e4872084a36001300e1f5cbe98cda34b7",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "562f1f2d8a518acd4665d1fe131ec08b471f2627c95c9659484c2f04ad7ae04a"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "587cc275d10f734d6c4604d1302b300b336f4beda2cd1d7102f58d03802ccde1"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "3b4155a0f8dd1769951c0f42df245e8a8e01fa66bd598c0e199967623230a629"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "e53e1ae394624f0868f4ec696b4231ac60afc834c94b0e214bfb334235bcec5c"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "ffbb43f057af0e3a63b4916ece999b618a3a0198ab361fda0a953cc7dc254b4e"
+    }
+  ],
+  "visual_observations": "Five-tier black boltless shelving with perforated uprights, slatted metal decks and rear X-bracing; proportions plausible at 117x53x185 and all parts connected. One rear post is cropped by the render framing, not a model defect."
+}

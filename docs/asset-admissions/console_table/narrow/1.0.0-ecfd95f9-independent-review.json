@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "ecfd95f9d9be0cb1fbebd7c49a5b2528daad09c4f2fc30bfc0adb9ac3f172727",
+    "key": "console_table__narrow",
+    "observations": "Marble-veined top and walnut legs/lower shelf render with textures intact; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "5e78f32a1c6ea3351f5be32cf97f5b60f66a77fecdb77f32972efbaaac334b1c"
+  },
+  "browser_screenshot_sha256": "5e78f32a1c6ea3351f5be32cf97f5b60f66a77fecdb77f32972efbaaac334b1c",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "ecfd95f9d9be0cb1fbebd7c49a5b2528daad09c4f2fc30bfc0adb9ac3f172727",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "ecfd95f9d9be0cb1fbebd7c49a5b2528daad09c4f2fc30bfc0adb9ac3f172727",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "5e78f32a1c6ea3351f5be32cf97f5b60f66a77fecdb77f32972efbaaac334b1c"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "d272b6aa9be5794a8405d7ec341404a08f851a03e30009ed2983bab6e7ee2656"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "0c7f4a2a522237667db80678d84ed85826c6061685ee89e391e77a98250814e8"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "6b1d214264205056c780957eb896614bc8171a1205fc902bc1561ecb378a4327"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "19960b31430d8c8fe4eacd0d7f2d80289862922aa510875a7153d1447071706d"
+    }
+  ],
+  "visual_observations": "Narrow walnut-frame console with white veined marble top, apron/rear stiffener and a grain-textured lower shelf; proportions match 100x32x79 and all legs reach the floor."
+}

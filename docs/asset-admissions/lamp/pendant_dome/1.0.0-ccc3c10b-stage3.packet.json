@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-lamp-pendant_dome-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:51:53.514604+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "ccc3c10b22f41b6a863ff0bec07e0a916182ecdb857f3534cb95232c18e460a7"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "340b93525ed9464681570de6c6f226cf1df4c6cc692034862c2024cfaefb9175"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "0a11f173b461edb85984beb74d8055deb96e3c6e378df51b0704effb4cc3c0ff"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "c177f7e8fd98f2a2a37cd3a1ab38aa07214b32e84b6d2ced0e8859d169a4f368"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "378c1cf4fe14930bb87cb6e33998804d332393793e8af65870e654168a2a6625"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "0312127f17fe439e24b150cf8fd8cf3897c1e93212821f3394453162779ba639"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "3fe54ee820d7b38b13ba04ffec49500f5ccdebf1914245cf0692b014cb01299d"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "8638ad87d3d9fd2b899091cda2e3448e1ec7aa8b5ee7e07511914675b6758ffb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "aabad98a0b4d61d72507a8bb3fb7f88d340ba2afe61a7c819dd6ba00c38bd5ab"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "1fb68ef079d9be89aded15c9e8cbc69e85d07706069291c16fd80b1755ebfb59",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "d17e4a6295b12d5d7884d71f48e9aa950223750c",
+  "stage": 3,
+  "task_id": "family:lamp/form:pendant_dome"
+}

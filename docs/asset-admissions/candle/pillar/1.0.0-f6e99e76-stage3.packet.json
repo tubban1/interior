@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-candle-pillar-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:55.407053+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "f6e99e769f7ddb798833cb486705dc5829cbdc57679e113f3d788bc5f44e13d8"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "76dec1db678815293c3a8be82a963374fbbb41e32af0e23ec9c3d34455cff79f"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "6d67612d9804d7bdd1633823d109caf3856505d3d75971d2c568450ad98f389a"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "38b2c50db29999db959d8cd304a3320f2c2cf12ef5468e852fab2984a9bbce53"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "ff45f18e8bb926282c1815779ec4df06730ae10f3a6b0ea4d655374ee3df135c"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "62f6adf52796883ea5efebeff31b78e04840f3bddb1e0f87c750d291c8e51efe"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "8f01d817c56a4f34452df81a92418251ad9ea48c5acf1c07624723691113f517"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "3d11c29885ef5800758d4e98a53331af012d2ada0611948c4142f2a86028163d"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "8f7648aafd727131a1b3c08a2a31a2fc5e4f4f7352129786440f08ae9813e5aa"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "63a0128541252c8e8a9a48225f3bdcca312186169e18aa49aded2a9d799d53cc",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:candle/form:pillar"
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "8b97d64162d3692e1a7dcac402e9cc18dc374edc9e9321af2d5732836d96a114",
+    "key": "tool_chest__roller",
+    "observations": "Same five-drawer black roller tool chest with bar pulls, label plates, side handle, vents, mat top and casters; materials intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "03153b4d58b6e9fc1ad1ce0b05c51eef475cf2463a1f3c784e21b5034ff25766"
+  },
+  "browser_screenshot_sha256": "03153b4d58b6e9fc1ad1ce0b05c51eef475cf2463a1f3c784e21b5034ff25766",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "8b97d64162d3692e1a7dcac402e9cc18dc374edc9e9321af2d5732836d96a114",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "8b97d64162d3692e1a7dcac402e9cc18dc374edc9e9321af2d5732836d96a114",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "03153b4d58b6e9fc1ad1ce0b05c51eef475cf2463a1f3c784e21b5034ff25766"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "b89610361eb3accba2a61933be51092726c80302b190196bbbf8df0a043effa9"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "bb3809ba2950753c5bcb2580617fcc359f841638fc8ac70f3137e28583545658"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "be8cf21b1dfd7423fac267fed0bee7d76a6538e5292a63541458a54f521c3f52"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "6bad68c49f468c37d178232ba1d7bbdc68efe715b81fdd05e498a3a2760366e9"
+    }
+  ],
+  "visual_observations": "Dark-metal rolling tool chest with five drawers and full-width stainless pulls, ribbed rubber top mat, side handle, louvre vents and swivel casters with forks and mounting plates. Finish is now unified dark metal with subtle sheen."
+}

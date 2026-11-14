@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-fruit_bowl-round-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:06:01.606942+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "bd9862b742444a47a39decfd0d08464e21c06d0ce2dda9e210347f10389f7c95"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "4e656c6b523229cb910d698a0b4963721b9edf3e097d6e93207b2b6a405ec20f"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "5f281fdf09ac0ba0ee0a4e0fe636efde0c36549bdb259e9dc53c8091bc626886"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "dca54ff94e235f406746f506956e9d1ac3f9a44c03f2e1a428e11fe92ce0292a"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "1f18ea9c15b0f39754e0c1625170192326053c16ff4fee1c5ccab5fd1d50c297"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "6b35cac4887d05591549bbee0ae3a763a8cce64678944a7bb7d6b398bddcb3b7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "f51b6bfd58b950774e3b8a5c2e7b05396eac243dc96d02ec7c9ea815fea27c14"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "3364a26e204045dbd2e2a7e31aaf1050633e7ed15f856655f86eb6433b5cf544"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "b645e38d9746b39c23bd7f293ce2f4a36884dcd38ec7c234c482bccb5f08efaf"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "644bb53f5e4331076289b659ae38c9e25522eda7775125e4b14b48934b382235",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:fruit_bowl/form:round"
+}

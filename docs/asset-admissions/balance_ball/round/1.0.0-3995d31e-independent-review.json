@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "3995d31ec4ad6894989ffb8f14c59ad0859d710150361b25a501f81e64beeafa",
+    "key": "balance_ball__round",
+    "observations": "Sage exercise ball with faint panel seams and dark valve renders smoothly with no faceting or normal artefacts; matches Blender.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "4c2fd3487c4faefae3308cb5c315ef6763effa68f6e1de7dcc199a3810b207d9"
+  },
+  "browser_screenshot_sha256": "4c2fd3487c4faefae3308cb5c315ef6763effa68f6e1de7dcc199a3810b207d9",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "3995d31ec4ad6894989ffb8f14c59ad0859d710150361b25a501f81e64beeafa",
+  "vision_assessment": {
+    "confidence": 0.92,
+    "decision": "approve",
+    "glb_sha256": "3995d31ec4ad6894989ffb8f14c59ad0859d710150361b25a501f81e64beeafa",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "4c2fd3487c4faefae3308cb5c315ef6763effa68f6e1de7dcc199a3810b207d9"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "93002bc13d2a11541277853ef757029462c3ee774f8f417c9043057653c48fad"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "f05e4a360819ff512c15b5d21aa9414d7dbbd9b09ba5a0f4999d93fe2cacce07"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "563565705cb68220d69be4abac3fed28b1f8c3e0e72298ea6ab883f6ea0b1005"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "82b4a6fa470c6b31ef1769923ee01ef4a2d9adbb809c469c1f0772d352506edc"
+    }
+  ],
+  "visual_observations": "Closed matte sage sphere at the requested 65 cm with faint panel seams and a small valve; reads as a PVC exercise ball. The lattice/cage problem is fixed."
+}

@@ -1,0 +1,137 @@
+{
+  "asset_id": "sofa_L_corner_1c14a18d9f7e74a6",
+  "family": "sofa",
+  "form": "L_corner",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-desktop-webgl.json",
+          "sha256": "0105770b49f16233b56760b47a22487779d426dc6df2efe1b261e1be0bc478cf"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-desktop-front.jpg",
+          "sha256": "35db7537cca3200ae4d7f29dcb2a01bb6c0907c6e1400c6e3aae3eea7cf70cb0"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-mobile-webgl.json",
+          "sha256": "f8de8d47d4cb97ff7d7b90a7181ffce635858775c989a8df3a62a27f28043e6d"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-mobile-front.jpg",
+          "sha256": "022f979c9d89d03d8e68bce9c4992a5bc889716cbefd9e8a374aee6a84c96a3c"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-machine.json",
+          "sha256": "f1a6aa059158ea88593ade3d0857ad1f1980b3ade5b9eb5d039de372d0ba43db"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-stage3.packet.json",
+          "sha256": "b432617b9dd387fed6248544fe92d1ce19c5a6675fa5e12dae233e2f34bd8289"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-source-rights.json",
+          "sha256": "470507f0d3f1dcf34880106974e3d5a2bb042f50b1bf0cf00ea318843f969ff2"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-rights-release-audit.json",
+          "sha256": "d9bd78aadec1390812ab517a8312bf1b516dceaa643a908d71b1c901cc4519a5"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-blob-remote-sha.json",
+          "sha256": "e8385af784c7dd196aba42142fc0f6c770a7f4812ee0ff890c1d9f2531d9dbda"
+        }
+      ],
+      "remote_sha256": "1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-desktop-webgl.json",
+          "sha256": "0105770b49f16233b56760b47a22487779d426dc6df2efe1b261e1be0bc478cf"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-desktop-front.jpg",
+          "sha256": "35db7537cca3200ae4d7f29dcb2a01bb6c0907c6e1400c6e3aae3eea7cf70cb0"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-reviewed-viewer.png",
+          "sha256": "df722f895d998ca33273a710f03eb3a8cd010f6cb7d1b28a85ec065c83b31bad"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b-independent-review.json",
+          "sha256": "040c03897619b56151a3340786901d603a733040d4e29109a484810416cf0376"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/sofa/L_corner/1.0.0/1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T08:29:56.708622+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "df722f895d998ca33273a710f03eb3a8cd010f6cb7d1b28a85ec065c83b31bad"
+  }
+}

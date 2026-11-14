@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-workbench-metal-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:30:01.589240+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "921b2f1287228b93fdb604649e76ab4b50764b6a2115da677af3dc547ae910d6"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "50c85d27044dbba95090003c34f4efcab1c180acdb94df898a659a45b05cd634"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "c411f094b4f04a7ebeed40575086ce39c16e2b8ba14aa0978877a304f159e1bd"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "6b7a9500f10efb0992ea820dcf4fb340bbe8630d850c7c9a0d34eea55353b1c3"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "897eeeb9d03846be17c75ea1907be4efc0bf893ae541df7fb36f45db30998309"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "e08d832ea4149d82318434a84755fd193811e2ef0292ed98de19d398f885fa46"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "5d589700007128382839130ed5a4a39116337c5d0042594437c049b7d8685627"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "ccee17d957e3f1f323aff71295135ad56af97e929403f7a2485b6b48dd5cc266"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "324be8832b97b1d7752a0820d95ac8aee349bd4b5d228c1c1f3638939b827e17"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "c7d464d61f10018477ee2ecc7f49f80274a834956b2c72878ea37c0dceaf3be0",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:workbench/form:metal"
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "dd8b81a229792466ea8a50b53477024df83064309a7d96880c02e511345cf1d8",
+    "key": "picture_frame__rect",
+    "observations": "Same wood picture frame with mat and abstract print (orange circle, line, green block); wood grain and print texture load correctly.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "41fd247fed411df2c021794105839f5aa5999d259ab8c5d488f4583cb6bb26ee"
+  },
+  "browser_screenshot_sha256": "41fd247fed411df2c021794105839f5aa5999d259ab8c5d488f4583cb6bb26ee",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "dd8b81a229792466ea8a50b53477024df83064309a7d96880c02e511345cf1d8",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "dd8b81a229792466ea8a50b53477024df83064309a7d96880c02e511345cf1d8",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "41fd247fed411df2c021794105839f5aa5999d259ab8c5d488f4583cb6bb26ee"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "054ec645367dcf8e018c8e988163c06ca1ac7bb28b2bc191689ac6bf0c72d8e9"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "8c62568eacbbb91c4ca00b14c0d5c8b231e5dc209db0c48bbfcbb562e4a0315a"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "eceb31d3a8fbe5e7bb5228bddd25f03633e34eb0985dd0ede4e7acfc9d4401a8"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "4af4e91a73beead7762a114c8b2428d08afeb95ac39de2a8a77fa59a3e065e99"
+    }
+  ],
+  "visual_observations": "Walnut frame with visible mitred corners, oat linen mat, abstract insert and lightly reflective transparent glazing; back shows a dark backing board with two hangers. All three previous issues appear fixed."
+}

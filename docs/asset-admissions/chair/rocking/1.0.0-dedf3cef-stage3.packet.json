@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-chair-rocking-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:56.591211+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "fbcb258e08c5a1af87f2487730711bdd99d667b9c36504dc615f2a5851bd5f2f"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "9b582e9a2b090040c733ccddb2fefc463edb3618b87f37414c21bcfe09d5cbcf"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "8f651acbd8fd5631e8075ae43dbd2823d81202a9b9503e35fdcc7a680f95b062"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "1cbb044f2a64324b384f9c92bc69fd1caebd7aef91b39bb8ab82ec155970d359"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "df48fca8f04fb1cd4948bf14d41b132cf096c42071cfc7b37e966c4bcc3da6cf"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "65fb5c1ce672336540e7604c6df61917ce3336b1447f1bb35a46e5ad6011f3a5"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "3cc3890a128343c9a19badeca732c3eba265259001347e978c2432f24d95c88e"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "508edfd1169edf39e4ebecc4df826036d87ef424ba5b5aff573b818927dc387a"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "d0a0424a930922dc8e1a7df7a1c2d46236733960731b76b36d4a1e056af9a094",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:chair/form:rocking"
+}

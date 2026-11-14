@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-outdoor_rug-rect-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:54.122307+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "7f219f90fd87ee8128844b75f011991744b2a7b09242de81a979e5b7c14d5090"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "d2c211a32215056827f3ea2f12c4bc57ad48b60db56bf1d5bf51cf8622e0adc6"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "40ac7a7949797c1d5968f6c6ebf77df0c27b2986828a3d3a37e9ee91d97f47f7"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "ffc6083d8ffe522723c73893d6bcf180de98d3ece65f61456dbfe3a1a8d22cf9"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "6d79be606481ff8028ba28b267b3659c9de76099d56472d5b691b25cb98aa84b"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "859f64a1095d4dbdac329c5447084d2683e6646a6375b471577443e67d8d4dc7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "96f5b7198fb651540bdbe5bcb0ca3ef6feb0e5c69df3945724fca44bf0eac65d"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "97c520734290f7920fbbd39fe50764a20da8de328f10ca8910b68faee713c947"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "4f6db30cb69cc8ca0ac677712b7b24bb4f7c4b0d0d8f5bf2ca4d18696f46bba3"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "9dc775ffc54e3a904fa3e39bb9bc21981d88c833d6ec3684b0d63e924133b6ba",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:outdoor_rug/form:rect"
+}

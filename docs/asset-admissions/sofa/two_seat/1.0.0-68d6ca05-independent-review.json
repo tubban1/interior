@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061",
+    "key": "sofa__two_seat",
+    "observations": "Sage fabric body, cushions, bolsters, plinth and wood legs render with fabric texture; slightly paler under browser lighting, otherwise matches.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "b65abe37c1626c1faaf3da0eeac065a177f509b49f7b375756a4feba27960e64"
+  },
+  "browser_screenshot_sha256": "b65abe37c1626c1faaf3da0eeac065a177f509b49f7b375756a4feba27960e64",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "b65abe37c1626c1faaf3da0eeac065a177f509b49f7b375756a4feba27960e64"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "82be4f8ccbe865830a69f3726b682ce229a68cf69d62228e7192289fcb6c83be"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "1b28fdce05bbc819f3fab898db367fefc8a4d582328b447d451b357222a071c2"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "e88efd7e80fb4094f508663aa2811294d95a9f7771327815e597d7c9d20d17d6"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "1e11adee83678ab57f0c84f266e7417e09af3f3d754331e3993ce6796e100185"
+    }
+  ],
+  "visual_observations": "Sage two-seat sofa with two piped seat cushions, back pads, side bolsters, rounded arms and walnut legs; consistent with the three-seat model and plausible proportions."
+}

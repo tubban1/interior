@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-home_climbing_wall-panel-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:06:02.889436+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "fe12e20939331d93307e2f7786278a1f5358f58967115f36ca0b33cbc79115dd"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "bf46ae4ec4d0edb7f7739e9291986bb8d71dba2e9355872567fa26191ed570df"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "802613a6caf1748e4da08423c761cd36331227f69e30c4d0ecd612e3e40955c9"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "fdd3634a189ee177840e7fa39f4113cb7a02c32ced6857e839f9c6c738107d2c"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "e899b54d4c3f4362b84b9ce4d06724123d5435d2a1ee1a0787b84c00dd69c3b3"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "74c4f64e9d03e0e837d78b67e614c385607b1cb7cc8b78d079ac6c1260845115"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "62f62551921827b42b39eaa345f6a7899df4b2bdcf178a102dcabea44d1285b2"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "b443d6ab38a509c35c5291be01486bdcb821318a9eff60eb92b0b3083bd1da6f"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "b7f07a33f6daa2bbe1b92abb35d5e20f0174adee99a8ff45229c3ca7b09c1ca2"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "2c2492dcf5773e7e21f9005b9a4705c4e4ab0022f555e81fa2a90b45a7b00b3e",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:home_climbing_wall/form:panel"
+}

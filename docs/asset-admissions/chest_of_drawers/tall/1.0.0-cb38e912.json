@@ -1,0 +1,137 @@
+{
+  "asset_id": "chest_of_drawers_tall_300176f203231083",
+  "family": "chest_of_drawers",
+  "form": "tall",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-desktop-webgl.json",
+          "sha256": "491ab2a536083d82b1e3babdb2c9c38791621fb2807e7536ee23e988b563361d"
+        },
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-desktop-front.jpg",
+          "sha256": "30a67607a1b11d417b46363543fd1412370d9aa864ed4f4d178585971a9a3f1b"
+        },
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-mobile-webgl.json",
+          "sha256": "159df4e627eac6fe203afaef8f7e7804113b6114870211a1e28a0d3f8eb4b705"
+        },
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-mobile-front.jpg",
+          "sha256": "fdeec2021e0a043871adfb4a5307308f0865a3fc967dbf29b7d6ddb39698569a"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-machine.json",
+          "sha256": "db178d5663c9bacb3aa59d9f6f9742e00cef7e840d0d9166279c2dde3c2c2e54"
+        },
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-stage3.packet.json",
+          "sha256": "78bb07cdb3d7f0faea0c3d4f7d1b59edabc0ce1fd9cb04447a3b4c699d4f6456"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-source-rights.json",
+          "sha256": "7a885ea4709887cb6fdad347cd4b7b7ca7e49a7fe1183f3efd0ae69ce63fe06e"
+        },
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-rights-release-audit.json",
+          "sha256": "f1e104c14f5f1884622cd67896b40119349b33ca5c499756b6fef637f589da34"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-blob-remote-sha.json",
+          "sha256": "2ad9918dab114e8ef21e25f492a962bcff7f9213e9bd21f0231e19b0a97b031e"
+        }
+      ],
+      "remote_sha256": "cb38e9120206728a2721f12998733c83f0aeefa4e800cd7a7dd67aa105540bef",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-desktop-webgl.json",
+          "sha256": "491ab2a536083d82b1e3babdb2c9c38791621fb2807e7536ee23e988b563361d"
+        },
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-desktop-front.jpg",
+          "sha256": "30a67607a1b11d417b46363543fd1412370d9aa864ed4f4d178585971a9a3f1b"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-reviewed-viewer.png",
+          "sha256": "ae159b39ddc967732c655a758dd6d6aaf6b3d2d134591a2f4f0064527062a14d"
+        },
+        {
+          "path": "docs/asset-admissions/chest_of_drawers/tall/1.0.0-cb38e912-independent-review.json",
+          "sha256": "e63bffa333ab1ee5953deffcf69f3cfcb686e8026003aaeff15dd5368b0c9ee7"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "cb38e9120206728a2721f12998733c83f0aeefa4e800cd7a7dd67aa105540bef",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/chest_of_drawers/tall/1.0.0/cb38e9120206728a2721f12998733c83f0aeefa4e800cd7a7dd67aa105540bef.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T07:05:57.988387+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "cb38e9120206728a2721f12998733c83f0aeefa4e800cd7a7dd67aa105540bef",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "ae159b39ddc967732c655a758dd6d6aaf6b3d2d134591a2f4f0064527062a14d"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "57845a200c40bacb5b83c65002a80e87f047382a914f129f15cc98d12ec9977a",
+    "key": "cabinet__sideboard",
+    "observations": "Same fluted sideboard with two doors, six drawers, brass bar pulls and tapered legs; fluting normals and wood grain render correctly, lighter tone than Blender.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "dfe334c6d49df5b77b0a272785b5e7d8649e2baf6920e70f8666b5a9c4b53273"
+  },
+  "browser_screenshot_sha256": "dfe334c6d49df5b77b0a272785b5e7d8649e2baf6920e70f8666b5a9c4b53273",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "57845a200c40bacb5b83c65002a80e87f047382a914f129f15cc98d12ec9977a",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "57845a200c40bacb5b83c65002a80e87f047382a914f129f15cc98d12ec9977a",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "dfe334c6d49df5b77b0a272785b5e7d8649e2baf6920e70f8666b5a9c4b53273"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "6e5a344a3d5b7f3a8f455d00c8dabf3ef68c3da7b4e5e0f760a922cc1685aba5"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "0a1e8be0710c5292da0d910e689f0f4a7ed934a36f671ef55901518479e33cff"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "dd4638a12999a12ba065c43bf652ead31891231f76af09c9a22844cd7f301fd7"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "1d03f5416ec5f21b5ab76960e0d5a44491ed1b6c332dfe846de661b5ad4657c0"
+    }
+  ],
+  "visual_observations": "Oak sideboard with reeded door and drawer fronts, brass bar pulls and tapered legs; grain and brass read correctly, no floating parts observed."
+}

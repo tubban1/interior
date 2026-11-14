@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-bed-slatted_wood-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:44.384636+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "6ff940d30f80ac4516f0bc84b3015a9b7d180c946979ddc63ef5cfb6daba8813"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "4b3e792812ced9a3c7709e52a8f7cdb9efe0d6805832dc050aea9268d1182521"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "8387c03162abbb20166d499dac0d8b1e8c4d464e9d9c4fb88c10b5d8b4a473f4"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "f6e4b6b848cbcbd25bf65477c401c24b8015cb4d0eaf1ac452345126aabe9ea8"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "05bb2f3068ac7bf81a8d04ccfa08baf547c57cd426aea6f4cefbe3f17e1e078f"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "46155c5b61ead6afea2cfa6c6e96b1ab3f94c2bb4b015c936640c2d868b2b525"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "056ab32f5856e605f402c1f992f87a52341d61b481ee737196719e86974bee4c"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "dde86c22236c23e9d408d9e2a95c9836099c8aeadb3dd176acdc5c65c0312091"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "a1c7b9a024eb483442bec547845dc9250a5f37fe5e5ed895d54402ac32486411"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "ac9bd6c8ef5400cce44c4ada6c3c14fc917db570502b29c30c476d9688bdd1ae",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:bed/form:slatted_wood"
+}

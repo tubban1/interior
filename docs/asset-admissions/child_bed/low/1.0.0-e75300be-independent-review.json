@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "e75300be5288680af28f85207144a610f977867fa82322dec10e9831a4405a30",
+    "key": "child_bed__low",
+    "observations": "Low oak child bed with panel head/footboards, side guard rail, cream mattress and pillow matches Blender; materials intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "c3e5472685016b3d902a1ee002b35a318bb4b9f6810d9eee5b16f50e79efaee1"
+  },
+  "browser_screenshot_sha256": "c3e5472685016b3d902a1ee002b35a318bb4b9f6810d9eee5b16f50e79efaee1",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "e75300be5288680af28f85207144a610f977867fa82322dec10e9831a4405a30",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "e75300be5288680af28f85207144a610f977867fa82322dec10e9831a4405a30",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "c3e5472685016b3d902a1ee002b35a318bb4b9f6810d9eee5b16f50e79efaee1"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "78fff2b42a681ec268e0e17cbcae9a84935bf116da9fb314c6a3e19a9723c353"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "9708e329b3c5a5bcc07473176a7abd16bde63712d2250362a97a719281ff224b"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "ae054858d347dc428b78c855d92e58d3f06f17cf94b7f21d4bc0097be30c0f69"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "7c7f53894ec763496e2b17fdb155555b1200a9ed0a507dddfc30b01fb754db39"
+    }
+  ],
+  "visual_observations": "Low oak child bed with panel headboard and footboard, one spindle guard rail along the back side, posts reaching the floor, soft-edged mattress and pillow; previous detached leg and trough layout are resolved."
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-washing_utility_sink-floor-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:30:01.185674+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "87cd3ecb7a42b1060f97fcd68f9e3d7565af0c671ddec8a3c79b8e0093af8314"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "bc2b1445873eebcd8045e8a4c2de679fb844527f94788ade5ea72074a239eb12"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "f4f87a81f58e1eb4955654c3d757d7f5515a7239ca353d95774d65d186390480"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "863aba22da1d9d344528c7ca350dbecdd259a46a21bf71bb638597a2304bdbb9"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "c23de1d8f941bda954fdb5d2556d0e7de6bfb2dd7a57b3bec94c8d5e30fbb98e"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "9a12cd0fd90fe2ee385f7d7bf4a3b1756845907da2e64758121704105cc77edc"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "7f35172f3b7298fc98baeedea5a100b747d30f76777a4a6067a812d182222cb1"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "fee6111c7163afc7d97b0c00456f84d7869cc0c36e892f8eb3652443ae87159e"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "5e9226efad51ab7c4772aed97a8827290c1adedce4ebe320c0a8fc16e6e4e8d4"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "775d01227e16aafba493263ee5b0dcd7a0a80526f184478b43e3c74e1c8d3213",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:washing_utility_sink/form:floor"
+}

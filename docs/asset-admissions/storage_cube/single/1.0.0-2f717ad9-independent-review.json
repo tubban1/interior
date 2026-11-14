@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "2f717ad9eaa6d65586b4d8503da5b654a6014f0c5c78d169a14e1d4bd1a62860",
+    "key": "storage_cube__single",
+    "observations": "Open oak cube with visible interior renders with grain intact; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "e8fa5f29fe12b622460dcf32f4c990d9968d91aa83fcf4e6a3418fc632334005"
+  },
+  "browser_screenshot_sha256": "e8fa5f29fe12b622460dcf32f4c990d9968d91aa83fcf4e6a3418fc632334005",
+  "producer_agent": "windows factory run (agent per build.json)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "2f717ad9eaa6d65586b4d8503da5b654a6014f0c5c78d169a14e1d4bd1a62860",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "2f717ad9eaa6d65586b4d8503da5b654a6014f0c5c78d169a14e1d4bd1a62860",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "e8fa5f29fe12b622460dcf32f4c990d9968d91aa83fcf4e6a3418fc632334005"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "282ed6465b0dea199b3008421941aff8c824bc56cde348557cb3886ec709955c"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "7d7066b78ceac7a51ab43d22b009d178e24d02a2a2effbcf34c7bc9bc0114d91"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "192349c84d0cfef5259b457f929a5abf015dd978f802980f1a2ba35acdf5d553"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "cfa1672b461c9c40af3dd63ab7e76796a6d1edb9188ede5f0b64dfa89f5e05b7"
+    }
+  ],
+  "visual_observations": "Open-front light-oak carcass cube with visible grain, recessed back panel framed by the carcass edges, clean 2cm walls and a slight shadow gap at the base; no floating or broken geometry seen."
+}

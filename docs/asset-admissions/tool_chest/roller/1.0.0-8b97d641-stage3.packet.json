@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-tool_chest-roller-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:30:00.141587+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "8b97d64162d3692e1a7dcac402e9cc18dc374edc9e9321af2d5732836d96a114"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "2ae5d67feca491981e2d46a34bb3db1a0f23ae6967146d704ec293dfefafcce7"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "ab160518e05f7ff6b9e1607656d602b3e5dd601efdc45e20a8c9541a2a87cff4"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "03153b4d58b6e9fc1ad1ce0b05c51eef475cf2463a1f3c784e21b5034ff25766"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "a9f75e6d29e3e99e3cf273917d3d6a182fd95f8845b00f9ed9584005449e1d4d"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "b89610361eb3accba2a61933be51092726c80302b190196bbbf8df0a043effa9"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "bb3809ba2950753c5bcb2580617fcc359f841638fc8ac70f3137e28583545658"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "be8cf21b1dfd7423fac267fed0bee7d76a6538e5292a63541458a54f521c3f52"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "6bad68c49f468c37d178232ba1d7bbdc68efe715b81fdd05e498a3a2760366e9"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "e4835e0c2987428dc2acb52f73cbe8601c5d8204813df5540c429a7784c754cc",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:tool_chest/form:roller"
+}

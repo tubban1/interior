@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-sofa-L_corner-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:56.708622+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "f1a6aa059158ea88593ade3d0857ad1f1980b3ade5b9eb5d039de372d0ba43db"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "040c03897619b56151a3340786901d603a733040d4e29109a484810416cf0376"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "df722f895d998ca33273a710f03eb3a8cd010f6cb7d1b28a85ec065c83b31bad"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "470507f0d3f1dcf34880106974e3d5a2bb042f50b1bf0cf00ea318843f969ff2"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "ffc5ea0c03c0d5119c98f42c8c95e636d337ee2ecb3145a78b852cf2b6a02e28"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "74b45443cfaf06584f5f334b71e017a2d411f8d519f9e0453e34fc1627b70034"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "a9986d171efc940809f954b3e1bc09be778ce70f97c7152f5b6bdacd4a53ce6a"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "8c85124d4e7645a6342602a8ed148cf291f4ba1bbc79940f2ecc7df8f0fe4e1e"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "62bdfdb339c05bdb9becbac0502e97bccf4e9c8fd0cb7a77159d8e233b58d49a",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:sofa/form:L_corner"
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "f93f58df82ab59eb3b55038c33fb4e3ee2ea88c3336da553d101e4ce974f9612",
+    "key": "bench__entry",
+    "observations": "Cream upholstered top and walnut frame with lower slat shelf render correctly; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "136a7471b6d73423835d787c530a6f3e6761f890d7ade4be6480a891333d1861"
+  },
+  "browser_screenshot_sha256": "136a7471b6d73423835d787c530a6f3e6761f890d7ade4be6480a891333d1861",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "f93f58df82ab59eb3b55038c33fb4e3ee2ea88c3336da553d101e4ce974f9612",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "f93f58df82ab59eb3b55038c33fb4e3ee2ea88c3336da553d101e4ce974f9612",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "136a7471b6d73423835d787c530a6f3e6761f890d7ade4be6480a891333d1861"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "3b50964fbd94b19f3464e0a37bf72871801adfc5cd2c8f58bf915fb6c1ff6c6e"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "9818fbb2d040aa26e339b1a4571ed8750da1d584e787ea46207147e81a4d5e8f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "d3e812d981795d72b8a1c155098c2babec58743a88556dda11a4796d18c816f7"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "068f9d5a8963d88f6b33ae8d092317135c579373f00ea16f2f33540506abbf19"
+    }
+  ],
+  "visual_observations": "Walnut-frame entry bench with tapered legs, centre supports and a two-rail slatted shoe shelf under an oat linen upholstered seat pad. Coherent and plausible; fabric reads softly."
+}

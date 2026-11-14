@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "2c0c3c791bc37a37aa58b58d0781709615b7bc20bcd17cf9adf8be792f96c917",
+    "key": "screen_fabric__roller",
+    "observations": "Same floor pull-up roller screen with white surface, dark borders, top bar and wood base case with feet; borders read slightly bluer, lighting only.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "86276a9651fe4b51a4dffc6422bc49e61dba02526081e236b00b63be3cd7c2a9"
+  },
+  "browser_screenshot_sha256": "86276a9651fe4b51a4dffc6422bc49e61dba02526081e236b00b63be3cd7c2a9",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "2c0c3c791bc37a37aa58b58d0781709615b7bc20bcd17cf9adf8be792f96c917",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "2c0c3c791bc37a37aa58b58d0781709615b7bc20bcd17cf9adf8be792f96c917",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "86276a9651fe4b51a4dffc6422bc49e61dba02526081e236b00b63be3cd7c2a9"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "866236c4fdf54642f7f5eca3aac07b3e3c488cc81f6f7c7fab29257bb42fc1e3"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "619a27268747599d1efb3d1417e898cc1d073617e1a46e45acc11029c54a7c08"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "a0fc87ac7051129ed0e3bc878b9493b291362258956125ff4f95a30014e3c686"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "7989a019f54ad2aacb237bfac5a283856b611a435985badeacf750ad77cc2269"
+    }
+  ],
+  "visual_observations": "Pull-up roller screen: oak base cassette with dark end caps and feet, matte white fabric with black masking borders, top bar held by a telescoping rear pole with A-frame struts behind the fabric. Bbox now matches params."
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-coffee_table-round-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:51.232496+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "8dd6c4fe79b697a31cd057766b0cd648f674da94d410921ada302add795fe0a7"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "53faee9c736fa3d5839acfbd3f454f1acc92668abc657acd83a90f761b07ae0f"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "c0ed16a0cdfb812989f6831933901f97fbb995e0c4774d4c8c4c39670bda5235"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "d447dcf11d5fadcddf4240b7551c990df5d60c09548fb4cd313c40279906b273"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "627a693c95bfbd5e8e6f2fac8921142261dbe0147de0231dd487f59acd6584d4"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "17c1156fdf125f26f9a9d777bdb5be8ee9183a76b8eabce257d8f1da2fdaa44e"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "3a38d597d22daeac492bd23576fa3037e5138742e3a8590a7ccf1d3b20d8345f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "eba89be41390319a51463fdc71402c5709374f6ab8579c580ee3059165e18e4b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "90a30d04d6934260f901af0b039f1ff7711581100ce246df249bb463914fc3c3"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "db1d4defc9ecd7af3ce84b2c0a232cc60cb23524de303736fec782bae33edcf2",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:coffee_table/form:round"
+}

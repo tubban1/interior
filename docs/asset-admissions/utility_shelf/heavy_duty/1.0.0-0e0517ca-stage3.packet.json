@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-utility_shelf-heavy_duty-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:09.561637+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "0e0517cad310946905a3f40789c3720e4872084a36001300e1f5cbe98cda34b7"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "bcdd52a31f8500f58715bcc9e1e765e80815c50d79328179a2bd2004c876d3d0"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "f8390371e3871ec5a7fc723fe731d23ce62d335378ff1259b5261d545d657b9e"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "562f1f2d8a518acd4665d1fe131ec08b471f2627c95c9659484c2f04ad7ae04a"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "3adab6e00e5c16b6daf4f68fac8b1f37eb96bd66881e050a2b15cf4f8041e991"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "587cc275d10f734d6c4604d1302b300b336f4beda2cd1d7102f58d03802ccde1"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "3b4155a0f8dd1769951c0f42df245e8a8e01fa66bd598c0e199967623230a629"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "e53e1ae394624f0868f4ec696b4231ac60afc834c94b0e214bfb334235bcec5c"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "ffbb43f057af0e3a63b4916ece999b618a3a0198ab361fda0a953cc7dc254b4e"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "6652b90e67228723b5cede6673ed85a7743fc618e0c6df98a6519b58c938a98a",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "9862fba89fd4bf7121b9a4c83ca920066b5efa18",
+  "stage": 3,
+  "task_id": "family:utility_shelf/form:heavy_duty"
+}

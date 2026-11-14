@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-children_desk-adjustable-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:58.800582+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "be70aa5559ddced7454b9d9e68ad4fc4e5c8f7032f40358d6057f3a2ae34582e"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "034d9813a7875766e482252be0013563c1b13b4794329705a7ba35b7ff2edf53"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "a7520604c40e7ec71e317bcf196cf750b39ebdce7618d7e10f67dba60477689e"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "d64320ad0f41842f569aa3175358b839ef32da5bb4a5c5fc677b0c9097d1fbc4"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "f3c5030f61464354e9e33205094c9d3a352888795f811b484511b912777832cf"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "f0024340c0990254a2f792d93a7aff827c53d8659f93760258f7fb550fa76095"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "48a668e3ff7ba3c4ca1ab30260b92fa2bb9902f0df35d656129a19b0c41cd42d"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "6ddcbcf8a73ea663997aa66e48b3b9ecf7c43deeb2cff1d656036aedb49ac1bb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "1e4eb4bea886615d1f5e45b2459f408738abf7bbd02acd276108262c1b4531c2"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "d85518d7859db98438949f644bb772ed653dd62b3416b31a2e8d2d3b8e2918d4",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:children_desk/form:adjustable"
+}

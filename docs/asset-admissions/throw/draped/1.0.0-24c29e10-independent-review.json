@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "24c29e105f09f190d1222be4a273c525b56cdde0b59f741b9e1b53d603544e25",
+    "key": "throw__draped",
+    "observations": "Same grey fringed throw draped over an invisible bar with folds and tassels; fabric texture intact, no transparency errors.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "369fc06a2403beb7f70995fa66cd79af1c38bd737c0c6cfe26779245ab6ca3b8"
+  },
+  "browser_screenshot_sha256": "369fc06a2403beb7f70995fa66cd79af1c38bd737c0c6cfe26779245ab6ca3b8",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "24c29e105f09f190d1222be4a273c525b56cdde0b59f741b9e1b53d603544e25",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "24c29e105f09f190d1222be4a273c525b56cdde0b59f741b9e1b53d603544e25",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "369fc06a2403beb7f70995fa66cd79af1c38bd737c0c6cfe26779245ab6ca3b8"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "92fa9321b6b3184be649dd630aa0a6083f76b9045413c7af954bc21a5ea831b1"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "cc62f1db1b21411766ce8e8e0db48339d39d2df8f0bc5ffd5f793f2812004ab6"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "49e6327eee495bd2d743a647f4b0efe3b960346fad3642ff37f0d0cb031f2e54"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "07d4f9c830876a00fbf882739c7e1f207344e5c17606be9473e7351f0c61d487"
+    }
+  ],
+  "visual_observations": "Charcoal knit throw draped over an implied sofa back with long front drop, short back drop, soft hanging folds, visible vertical knit ribs and gravity-hanging fringe strands on both edges. No cracked or intersecting geometry visible."
+}

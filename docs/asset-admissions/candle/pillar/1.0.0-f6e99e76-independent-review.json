@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "f6e99e769f7ddb798833cb486705dc5829cbdc57679e113f3d788bc5f44e13d8",
+    "key": "candle__pillar",
+    "observations": "Ivory pillar candle with wax drips, wick, flame and saucer matches Blender; no transparency or blowout issues on the flame.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "38b2c50db29999db959d8cd304a3320f2c2cf12ef5468e852fab2984a9bbce53"
+  },
+  "browser_screenshot_sha256": "38b2c50db29999db959d8cd304a3320f2c2cf12ef5468e852fab2984a9bbce53",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "f6e99e769f7ddb798833cb486705dc5829cbdc57679e113f3d788bc5f44e13d8",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "f6e99e769f7ddb798833cb486705dc5829cbdc57679e113f3d788bc5f44e13d8",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "38b2c50db29999db959d8cd304a3320f2c2cf12ef5468e852fab2984a9bbce53"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "62f6adf52796883ea5efebeff31b78e04840f3bddb1e0f87c750d291c8e51efe"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "8f01d817c56a4f34452df81a92418251ad9ea48c5acf1c07624723691113f517"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "3d11c29885ef5800758d4e98a53331af012d2ada0611948c4142f2a86028163d"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "8f7648aafd727131a1b3c08a2a31a2fc5e4f4f7352129786440f08ae9813e5aa"
+    }
+  ],
+  "visual_observations": "Ivory pillar candle on a shallow ceramic dish with visible melted lip and drips, dark wick and teardrop flame; dish now separates from the floor with a soft shadow. Top view shows the pool and flame."
+}

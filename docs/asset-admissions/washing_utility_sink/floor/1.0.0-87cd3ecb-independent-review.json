@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "87cd3ecb7a42b1060f97fcd68f9e3d7565af0c671ddec8a3c79b8e0093af8314",
+    "key": "washing_utility_sink__floor",
+    "observations": "Same floor-standing stainless utility sink with backsplash, gooseneck tap, handles, legs and undershelf; stainless clean without streaks or seams.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "863aba22da1d9d344528c7ca350dbecdd259a46a21bf71bb638597a2304bdbb9"
+  },
+  "browser_screenshot_sha256": "863aba22da1d9d344528c7ca350dbecdd259a46a21bf71bb638597a2304bdbb9",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "87cd3ecb7a42b1060f97fcd68f9e3d7565af0c671ddec8a3c79b8e0093af8314",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "87cd3ecb7a42b1060f97fcd68f9e3d7565af0c671ddec8a3c79b8e0093af8314",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "863aba22da1d9d344528c7ca350dbecdd259a46a21bf71bb638597a2304bdbb9"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "9a12cd0fd90fe2ee385f7d7bf4a3b1756845907da2e64758121704105cc77edc"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "7f35172f3b7298fc98baeedea5a100b747d30f76777a4a6067a812d182222cb1"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "fee6111c7163afc7d97b0c00456f84d7869cc0c36e892f8eb3652443ae87159e"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "5e9226efad51ab7c4772aed97a8827290c1adedce4ebe320c0a8fc16e6e4e8d4"
+    }
+  ],
+  "visual_observations": "Stainless floor utility sink with a deep legible basin and drain, backsplash with faucet and taps on the rear deck, legs with lower shelf and a trap below; stainless has visible sheen. Previous issues fixed."
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "2b4d2e09d1114540b3463b1569842bd6d5066f1fb8e96741cee8b973d4405ceb",
+    "key": "art_table__drafting",
+    "observations": "Tilted oak drafting board with paper sheet, aluminium parallel rule, walnut pencil lip, white drawer with brass pull and lower shelf all present; materials intact and consistent with Blender.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "1b7daa3448b276ae212d7084095721ea0258c0461eff754289711cce41780329"
+  },
+  "browser_screenshot_sha256": "1b7daa3448b276ae212d7084095721ea0258c0461eff754289711cce41780329",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "2b4d2e09d1114540b3463b1569842bd6d5066f1fb8e96741cee8b973d4405ceb",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "2b4d2e09d1114540b3463b1569842bd6d5066f1fb8e96741cee8b973d4405ceb",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "1b7daa3448b276ae212d7084095721ea0258c0461eff754289711cce41780329"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "811ccbcfa7c73457a628b12d16e8600925b236541adfcf477a27da4dc6d37005"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "6495306276f326ad5a2fadc26e73bd279fce6737e80f231ab8b92b878ef516b0"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "e115c655d2ceea7a85c3ce13eb852ecd813677582f92be91a4b00a2165e916a1"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "78449aeddbba6d4d407ccff38ad9cc73b46508935f4875786f70465b3ff01424"
+    }
+  ],
+  "visual_observations": "Light-oak drafting table with tilted board, parallel rule, paper sheet, walnut pencil ledge, small drawer and lower shelf; thin brass struts prop the board onto the frame rails. Pegs no longer pierce the board and the frame now matches the oak home style."
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "45a6a5def60596f749f30da8cd2bb52201c7960e87ea089d0bcd685e19610a62",
+    "key": "brush_storage__cart",
+    "observations": "Black three-tier cart with steel handle, oak-lined top tray, sage tray, brushes, folded cloths and casters all present and matching Blender; fabric sheen renders cleanly.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "9dc3b1c63c7966fddf08b434863886966ed0e019522bbade6a0a51b21fee2fdc"
+  },
+  "browser_screenshot_sha256": "9dc3b1c63c7966fddf08b434863886966ed0e019522bbade6a0a51b21fee2fdc",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "45a6a5def60596f749f30da8cd2bb52201c7960e87ea089d0bcd685e19610a62",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "45a6a5def60596f749f30da8cd2bb52201c7960e87ea089d0bcd685e19610a62",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "9dc3b1c63c7966fddf08b434863886966ed0e019522bbade6a0a51b21fee2fdc"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "2a79189d1140d74f4f68175983d1df68234074745f19b9e0591a16506b1a9968"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "e0a8bd1cf34e5f89183e95f924989e1face3b7c95c486d7ecf17c9b1c59cb347"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "827786795022230048e0da714dadc1b717351e847b0b3cabdb88623fa8f85b78"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "9c56d056ac0624c97697593888f5d41fb3ddcf75c95c7a3fe6370c19ecb21c01"
+    }
+  ],
+  "visual_observations": "Three-tier dark metal cart on casters with oak top tray, side handle bar now carried by extended posts, readable bristle brushes, a sage caddy and folded cloths on the lower shelf. Previous floating rod, lollipop brushes and height mismatch (now 87.94 cm) are resolved; no loose block seen."
+}

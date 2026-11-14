@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-desk-with_drawers-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:06:03.260644+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "1bb60a7f26bd3e82615ea4e302808361e8079627affb5e612569b18f4ae69255"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "98cad852cdd197fff1a8622aeaa75305d1e108b1692ca7e3657fb475a440aec1"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "1dbff815c0189c74099602b69da984afd6f1eb0971d91c366fe3c6cbfde19093"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "ecf888a24498f9536ead2e72923f7e6604e0f9e8d5199e453ba756ab46c14c08"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "da05e0712cec14551f6fdbf2f4af42d58a66cfdc949c803acfed3c8b162524fe"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "28f180395678dbea0b30f582113a8265d845ab1a3bba519662a016ea79087bee"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "1cfd3a3c2dc077a6df72939181dba5b1672f4b7a6fda6bb3c9b06a898ec2aea9"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "6c8a5088e7381247db1d3b47a83e156aa5fd7b9459d186b291f6a957e4d5aeef"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "d51f3db87c3702c62d9901f29dae9a123c3377359f32f56b8fd2b3b62d0f966c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "8b4c1273d9751be48d0231b35ecab9d08537651497d33b06c1e43716f14977a9",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:desk/form:with_drawers"
+}

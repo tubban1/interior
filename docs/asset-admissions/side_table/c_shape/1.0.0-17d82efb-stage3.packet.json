@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-side_table-c_shape-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:51:54.480266+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "17d82efb3580c864396379cf0f35cfd4b0f204150a9020ea1eebee2cfeaeec82"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "580780669b459c6c1f3c5117088d581bb20d917e6f152b64ecd5eb022cd024af"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "f693b2fb2ef466518bc35807c5c095386c0d13b7acda250df98c7c6458fd0cb9"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "a73093bf935ad82d84f232a48095555dc980a202a27bc3aad0ea12eda9729174"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "0190e25c8ab5c74195bc4949889b7c6a27aed394e8721b4854943ae3937f755d"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "5dc349dc72a2ee8662204e7b5fe2e9c05c59741754b40183427cfde1d3ab6b11"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "41e0cd3c192570f11dcd5c550d8a14e5914cb2ce88ad60c782202cefa659d9c4"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "16ac8bc6115905fe610b84a91c150c2e8d45c5e0ca585e71d7d60e7d5620cdd6"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "e2194e07f03258d31ad049db3acc6078c9e3cea73b7015bb029846bd0bcf892e"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "1b728a49c08791cef3c4548573b7a3d8f8b04c36869425ddc8e41f64e258736e",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "bb252d2fee469ee091d324db68065e9b67509db1",
+  "stage": 3,
+  "task_id": "family:side_table/form:c_shape"
+}

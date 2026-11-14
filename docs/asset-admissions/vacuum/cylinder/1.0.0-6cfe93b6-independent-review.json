@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "6cfe93b6ffeaa0c3639f929e218f768de34bc8da84d774d04e015ac4ef7684d0",
+    "key": "vacuum__cylinder",
+    "observations": "Same cylinder vacuum with handle, cord-reel cap, ribbed hose, chrome wand, floor head and wheels; materials intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "37288df93ad183076504429f257270be5d6a1819cd60aecaceca890669b0e025"
+  },
+  "browser_screenshot_sha256": "37288df93ad183076504429f257270be5d6a1819cd60aecaceca890669b0e025",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "6cfe93b6ffeaa0c3639f929e218f768de34bc8da84d774d04e015ac4ef7684d0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "6cfe93b6ffeaa0c3639f929e218f768de34bc8da84d774d04e015ac4ef7684d0",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "37288df93ad183076504429f257270be5d6a1819cd60aecaceca890669b0e025"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "0cae5bc7adea25fec697b4d4211defee1fa1e1f0e9e932009ddf4f29be92476e"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "9b8e850877617b5e11a60ec780d12a7cf39d218230d22d05e17c2a1198a20cc4"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "fcdc9b0a242a2ddaf1660966c582a377c49b5796110c72e0c6bcfbdbba40ea3a"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "38df18e064dc2245a28a4a704437f90553fb816ebb2ecd95b6119bad1ead6a3b"
+    }
+  ],
+  "visual_observations": "Rounded single canister body with large rear wheels, front caster, carry handle, ribbed flexible hose from body port to a steel wand and a connected floor nozzle; no loose disc visible. All previous issues appear fixed."
+}

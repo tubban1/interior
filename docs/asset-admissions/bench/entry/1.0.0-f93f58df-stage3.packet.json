@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-bench-entry-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:04.388484+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "f93f58df82ab59eb3b55038c33fb4e3ee2ea88c3336da553d101e4ce974f9612"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "1cb1cb9a9c41c19bc767a43834d1f6eac9b20336588e21b87f1cebd28b8e1d0c"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "e4f4a4ca4b13de31fd523a84a93bd93e6a1e4769dfa450915b81d856dfd0a8e5"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "136a7471b6d73423835d787c530a6f3e6761f890d7ade4be6480a891333d1861"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "62ec53f9e157680367b21c1a0f6e564fd736a003f18b1c5f470bd0eda3183b45"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "3b50964fbd94b19f3464e0a37bf72871801adfc5cd2c8f58bf915fb6c1ff6c6e"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "9818fbb2d040aa26e339b1a4571ed8750da1d584e787ea46207147e81a4d5e8f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "d3e812d981795d72b8a1c155098c2babec58743a88556dda11a4796d18c816f7"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "068f9d5a8963d88f6b33ae8d092317135c579373f00ea16f2f33540506abbf19"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "fa1ed10ecab59a16d237c1c6802947b8c461bffa615c21a38804f9f53277a25c",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "a0432121213089557e87e84ce09ae10e4a04509c",
+  "stage": 3,
+  "task_id": "family:bench/form:entry"
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "1c0d3726c189808d3edcf4022056aa52d2319ad723705da425552dad70a9b99f",
+    "key": "table__oval",
+    "observations": "Same oval trestle table with shaped end supports, feet, stretcher and wedged tenons; wood texture intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "ed1f05b8b522b7fa577a744b0e4d40ebee139ad7666ea9376345ee5719d2b9f4"
+  },
+  "browser_screenshot_sha256": "ed1f05b8b522b7fa577a744b0e4d40ebee139ad7666ea9376345ee5719d2b9f4",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "1c0d3726c189808d3edcf4022056aa52d2319ad723705da425552dad70a9b99f",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "1c0d3726c189808d3edcf4022056aa52d2319ad723705da425552dad70a9b99f",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "ed1f05b8b522b7fa577a744b0e4d40ebee139ad7666ea9376345ee5719d2b9f4"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "28a0324c883d8e6823f6f7543ceb80a5dbfad96ae25a92f8341f792bc0a4865c"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "f4ea3d8812082546bc8255ab3ed685abd2be5915db5e26d129ca232fbd6d3f7b"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "e36badc07b112ff3116561d4af89e842b2d85d1e9bac0eb0a03c7fc4315692f4"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "f880c79865592aeecf55952aa9825ea0e43407cc69be5eda92ceab8a9b2ed270"
+    }
+  ],
+  "visual_observations": "Oval oak top on shaped, waisted trestle end panels with flared feet and a through-stretcher with wedged tusk tenons. Grain visible; no floating or intersecting parts seen."
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-bed-upholstered-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:45.648522+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "395edb4f3366ec5c95ee1851737f5c9d5f14cc5a5a5bce801929835032ed9197"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "f1ebc298ba3989641ae28a5d589a28c04fc153feda1bc6ae030180662f266583"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "63cfc60a5e29dc6f215d5eb110d1eaf888aaa41d57f648c11cc7535fa92911f9"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "1d1819efc5685a38c4c004f3fcf09a35975ce35b542aca8195b91eec830942bd"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "c78a36f7f7d97176bc4d3d4a68daa5190df6f1dc11303b68486f04198b5305fa"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "780a4d085640cfacb814310af8b9e48cf0b320cac22afa9b0da96ba36575a464"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "672434adb9621455bf0ad79a0793707e7a7674021c81769464c9f70500b47834"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "f8f1fe70065b15f4c984edf73a01ccb214c9033335c67331d48e1c6e5ce0bc0b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "fd1c2b9306746a0ad327aafdd137f535185416423db178879baab8be8a888ff0"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "3f030d85e4e2e07203cd112f877f45793225d6865e5914e24a5d5522dbdea26c",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:bed/form:upholstered"
+}

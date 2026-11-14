@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "9e7529dbb59976b30a3c9e17b8ebd9ea1b661952e4a0729d8b479ce6bd59a1d1",
+    "key": "chair__folding",
+    "observations": "Oak folding chair with crossed legs, brass pivots, two back slats, stretcher and feet matches Blender; no material faults.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "7867ba4d1665aa16091f9f0cb8f3b419ee18124ed6f34ebe9624f6f5f2675ce9"
+  },
+  "browser_screenshot_sha256": "7867ba4d1665aa16091f9f0cb8f3b419ee18124ed6f34ebe9624f6f5f2675ce9",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "9e7529dbb59976b30a3c9e17b8ebd9ea1b661952e4a0729d8b479ce6bd59a1d1",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "9e7529dbb59976b30a3c9e17b8ebd9ea1b661952e4a0729d8b479ce6bd59a1d1",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "7867ba4d1665aa16091f9f0cb8f3b419ee18124ed6f34ebe9624f6f5f2675ce9"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "c26f31d1e46399efbe5e3b6876c9b63f5f2e3a2f72aa63d232aa3a480dd3c8d2"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "ed62610447eba2a18a9a5be1f44963b04cb91cb3958b43f530d04ad06ead7554"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "9cec2e0a0ee5b2ad61a7e4f5e3425d1748c50618bc84ece24d85219190d14e21"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "126569b3d02dfa7374ca65efc25c39dc99b6dd2fef4823dc1e6fea4c52804f5c"
+    }
+  ],
+  "visual_observations": "Oak folding chair with X-frame legs, brass pivot hardware at the cross and seat sides, foot pads and a lower stretcher; back posts carry down to the pivot frame."
+}

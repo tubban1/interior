@@ -1,0 +1,137 @@
+{
+  "asset_id": "bench_dining_straight_6b4af884c2829ccc",
+  "family": "bench",
+  "form": "dining_straight",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-desktop-webgl.json",
+          "sha256": "768230ac5f83a166a3a90233ad48e7497a8390adcea12498a44bcac48772790f"
+        },
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-desktop-front.jpg",
+          "sha256": "66bc44c1a5c249fad5a1b8023e41acbdfabb404fea33b4e7177fa1b385a425de"
+        },
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-mobile-webgl.json",
+          "sha256": "7701b7e9e6785e40892f7e8f8b4776b88d8d39b11418472bc83db2dbca2d0e3c"
+        },
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-mobile-front.jpg",
+          "sha256": "774bc32f26e8b07dbc73a8979150d1751e958d27649c373007c51a1f1743bd46"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-machine.json",
+          "sha256": "a667a3cd04c4153b5acbe7a2a6b8d62e67d246e42b869608a108e4de16e22f0e"
+        },
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-stage3.packet.json",
+          "sha256": "452839e5b24efa093ef1ff93b79bcf7e40df0ac748197972faf01937dcd0347b"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-source-rights.json",
+          "sha256": "d28057ab2def276d9f9dc79ef4a645a233c28ebe7fa7dc9b750a7cb9385f8daa"
+        },
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-rights-release-audit.json",
+          "sha256": "684c9c31101d76ff8e1f41db7d169b920ec81f2b4c8060fa2295a260fed76a00"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-blob-remote-sha.json",
+          "sha256": "6fca481c39b2d39851930480c74a37fc2d3d8d903e1638c0fcf0655a1726488e"
+        }
+      ],
+      "remote_sha256": "8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-desktop-webgl.json",
+          "sha256": "768230ac5f83a166a3a90233ad48e7497a8390adcea12498a44bcac48772790f"
+        },
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-desktop-front.jpg",
+          "sha256": "66bc44c1a5c249fad5a1b8023e41acbdfabb404fea33b4e7177fa1b385a425de"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-reviewed-viewer.png",
+          "sha256": "e07111c4e252a0513bfcec134fa9c6f2a08078f7ddac20eb7d24e5e7aa19294f"
+        },
+        {
+          "path": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d-independent-review.json",
+          "sha256": "8aa3e4a2c8ba3aa5b8b4a05edaaa887fdf322b4c35c67132af5c3275eee923a0"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171",
+  "producer_agent": "openai/chatgpt",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bench/dining_straight/1.0.0/8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T01:37:04.062098+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "e07111c4e252a0513bfcec134fa9c6f2a08078f7ddac20eb7d24e5e7aa19294f"
+  }
+}

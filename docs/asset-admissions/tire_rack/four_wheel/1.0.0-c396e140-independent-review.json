@@ -1,0 +1,53 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [
+      "minor: smeared environment reflection on polished hubcaps, similar to Blender"
+    ],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "c396e1403d568f78f155289068545a1dc5e8c8f6b8602d5007b66a1a2fae17eb",
+    "key": "tire_rack__four_wheel",
+    "observations": "Same black steel tire rack with slatted top, cross bracing, rails and four tyres with silver hubs; materials consistent.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "e9f20723ebbba8ee8dbd23f1159d73cce35c178a5be6eb7431fe806cb861d074"
+  },
+  "browser_screenshot_sha256": "e9f20723ebbba8ee8dbd23f1159d73cce35c178a5be6eb7431fe806cb861d074",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "c396e1403d568f78f155289068545a1dc5e8c8f6b8602d5007b66a1a2fae17eb",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "c396e1403d568f78f155289068545a1dc5e8c8f6b8602d5007b66a1a2fae17eb",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "e9f20723ebbba8ee8dbd23f1159d73cce35c178a5be6eb7431fe806cb861d074"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "f2d7119e05599ea035f86112aaa605031f9520f110263b52db7525a0a577e49e"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "31a31c6e3e04395910330ac8a030ca75e876ca5007840c25439ba147fe08b04e"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "09c0d05a426282900914c07134fbe9b9e22f898a27906e6eee0d42e59e383490"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "998357b1b33c1cd8c7f1d3915dd8f7789eb70f22f1383a57128e7d807c61fbc9"
+    }
+  ],
+  "visual_observations": "Dark steel tire rack with welded posts, connected side rails, cross-bracing, slatted top shelf and four treaded tires with recessed silver rims on low rails. All rails meet posts; no floating bars seen."
+}

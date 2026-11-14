@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "ccc3c10b22f41b6a863ff0bec07e0a916182ecdb857f3534cb95232c18e460a7",
+    "key": "lamp__pendant_dome",
+    "observations": "Dark metal dome, cord and canopy render with textured metal finish; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "c177f7e8fd98f2a2a37cd3a1ab38aa07214b32e84b6d2ced0e8859d169a4f368"
+  },
+  "browser_screenshot_sha256": "c177f7e8fd98f2a2a37cd3a1ab38aa07214b32e84b6d2ced0e8859d169a4f368",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "ccc3c10b22f41b6a863ff0bec07e0a916182ecdb857f3534cb95232c18e460a7",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "ccc3c10b22f41b6a863ff0bec07e0a916182ecdb857f3534cb95232c18e460a7",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "c177f7e8fd98f2a2a37cd3a1ab38aa07214b32e84b6d2ced0e8859d169a4f368"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "0312127f17fe439e24b150cf8fd8cf3897c1e93212821f3394453162779ba639"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "3fe54ee820d7b38b13ba04ffec49500f5ccdebf1914245cf0692b014cb01299d"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "8638ad87d3d9fd2b899091cda2e3448e1ec7aa8b5ee7e07511914675b6758ffb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "aabad98a0b4d61d72507a8bb3fb7f88d340ba2afe61a7c819dd6ba00c38bd5ab"
+    }
+  ],
+  "visual_observations": "Dark spun-metal dome shade on a thin cord from a round canopy with a socket cap at the crown; clean silhouette with a rolled rim and believable 38 cm diameter. Simple but reads as a real dining pendant."
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-bed-platform-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:42.837356+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "8ee82c3791761ad85bdf89db5aa3c0a80b5b772d4ce010f5dc2784caf0e40b37"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "86aa9af0cf7fa6731f1e1e81ab99dcfc0c7aab16e81052aa276cea1f5801e4f1"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "37d08bff092b15f50a3691d670610d1a810a91fa1bb9531217f84cbbbca53122"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "8501d66059e775aaed65a1a120404560122ca7cb9adb64614891dc8a1e5f2fc6"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "5aae437a8e2631718757729f854ae7b2b710246918c87a4b911c982b09f1e646"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "f512ef999b4508c9c785c04b8e102518bc06f763516a76754397751ed1b3adce"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "66dd54a8fed8e63cd2dd355ba2a6348aa5d066dc69aaf7457c0021c62814a5c5"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "fdabd4233d2570da9dea4866c998dfa17121a1b840f73dca5b01b167f2a3bccf"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "396ffa73c125bdb27614c12ff3860c81f65a6cb358822d2a801ae730378cacee"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "1e3adfbeeb002542fc8d7692d9d89564a2b4bce94b64c26cae806bde941538d7",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:bed/form:platform"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-garden_bench-backless-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:05.908745+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "442263071fee5fc71de9065e755150d5566c97b9ac1b93d41db7995f1af05371"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "2a32b2b06d288c09e1aead357138dc58e8fd5996b596e39bc1303ebad72b9cb4"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "03e0315b1eb0609bb9291fcd86b906959594d28ad62034103ab7dd356472131c"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "2ce336b7615ffb4026819b8daf3cd46d3d8bcbb702e72590daf80b7f12abd103"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "e1129f74ac0aab2fe17daf5b1ad7ea7889ef28169de79506f8343fb91afcaa48"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "a5a25e85ab05ab89b86cb3909001e4d81dd0ef6b328cb3cb07fe9abb9002ee81"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "792ce17437e7e19bdfbe7dad28833520a4df0511e976e9cd9bb10bed1629b383"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "6e14aa71703b67bedbfc7d8758f71d4c15d300b70fdd21cb55c18b9a6e626cc0"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "eb3eff98cbe5edb9e3f008bc2d354522f8c58a82cba524e6bdc033e344baeba5"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "190d6929349d8be168657a4c229db7f237e38eff49fa92473a3a96a957786231",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "21291594193000c65d6aaaf39adbcc31445eb44c",
+  "stage": 3,
+  "task_id": "family:garden_bench/form:backless"
+}

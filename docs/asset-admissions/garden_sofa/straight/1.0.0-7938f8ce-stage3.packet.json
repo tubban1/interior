@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-garden_sofa-straight-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:06.560642+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "7938f8ce913d108d54c9999cbcec8ff488d9fca1f605bb855c152dc50c54da2b"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "9d1486c1bbd9e48db919b07c7680071613f9154397de11e9d2491a6b7666bfeb"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "ca8d2012b860c22a9644f77f0f68fbb9c778ac0716e9a5a13b9701131a1d6d56"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "9d13e090441f994919a681bc6577ec2c7d17b69eb66cbfb16c4fd11d1cb5f61c"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "f3c36a5dc20699690d966129e8cfc6c3390ae593681e5c5861873e080f1574db"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "112332550d0aa3286e4dd445a7119a0e892608e951f06ca8f0304ef3c30a7721"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "b1aea991d5dcdd357e9d065829eaef0a830674e7ebda0b91a6d833840531a0c7"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "3470f29bd4e0701bbe96c27469d66de83a1fedb433ffe22d4b2bd42eebd2c619"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "6b8ed6d2545edd92026c4de9ebc59492cbbb16bb6736605e4c549b43a3648939"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "c7f9ea9aa5f82bfbf283372a93bcfa308039c6854ec53ba5246580fb16970531",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "21291594193000c65d6aaaf39adbcc31445eb44c",
+  "stage": 3,
+  "task_id": "family:garden_sofa/form:straight"
+}

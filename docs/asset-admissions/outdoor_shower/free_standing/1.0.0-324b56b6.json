@@ -1,0 +1,137 @@
+{
+  "asset_id": "outdoor_shower_free_standing_89143991e3cad400",
+  "family": "outdoor_shower",
+  "form": "free_standing",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-desktop-webgl.json",
+          "sha256": "190abf3c87a2aea24ec37686bad7505461f2a926015d4febe3d66eb725cb0f2f"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-desktop-front.jpg",
+          "sha256": "3c0c0b255def41cc1e8e329cc729e63ec63b61d3ecf83ec2e2c64cdedc1ab907"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-mobile-webgl.json",
+          "sha256": "21767ee5abfb3e7b055ce0378ee85d0f795c9297080f20da0f24cf438b963fa9"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-mobile-front.jpg",
+          "sha256": "08137e2226a481afb6df75c33f085637f41df1798fef2bd2b1991f86e5914bb5"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-machine.json",
+          "sha256": "a035a28f4b5e2ba2845553757b2041d6698ea74b298f0017916a3e518681a8e6"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-stage3.packet.json",
+          "sha256": "67480983f777ff440e04006cd8069c88a6a2421f201ec3bd263ea9c821f6e825"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-source-rights.json",
+          "sha256": "953fb66a93f388e0b477bb7edb92ec5a7c2ce3d6258ec347ef95c6566a097281"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-rights-release-audit.json",
+          "sha256": "153cf8055091678090ba325a76ac81f7e03c7c06b8c7dcde2eb2c962c87c4be4"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-blob-remote-sha.json",
+          "sha256": "2d66e47f63c9fcbac9f7165ace7c8bd4e6a05ee19f83681dd99762ce28c2e474"
+        }
+      ],
+      "remote_sha256": "324b56b6eb70303e903b48712276e36fad5ee43097c51d5fa9238e3448418472",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-desktop-webgl.json",
+          "sha256": "190abf3c87a2aea24ec37686bad7505461f2a926015d4febe3d66eb725cb0f2f"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-desktop-front.jpg",
+          "sha256": "3c0c0b255def41cc1e8e329cc729e63ec63b61d3ecf83ec2e2c64cdedc1ab907"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-reviewed-viewer.png",
+          "sha256": "76367cb34be215e61cf8d3796ee22f422a15a194b288c2c46db290e5254481de"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_shower/free_standing/1.0.0-324b56b6-independent-review.json",
+          "sha256": "6b7afbb55dc95e98e34d43b4d5d2abc5dac6518c80473115c668169149b3da8a"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "324b56b6eb70303e903b48712276e36fad5ee43097c51d5fa9238e3448418472",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/outdoor_shower/free_standing/1.0.0/324b56b6eb70303e903b48712276e36fad5ee43097c51d5fa9238e3448418472.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T08:29:54.542965+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "324b56b6eb70303e903b48712276e36fad5ee43097c51d5fa9238e3448418472",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "76367cb34be215e61cf8d3796ee22f422a15a194b288c2c46db290e5254481de"
+  }
+}

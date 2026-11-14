@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "7f219f90fd87ee8128844b75f011991744b2a7b09242de81a979e5b7c14d5090",
+    "key": "outdoor_rug__rect",
+    "observations": "Same rectangular basket-weave outdoor rug with light binding, accent stripe and end fringe; weave texture crisp with no moire.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "ffc6083d8ffe522723c73893d6bcf180de98d3ece65f61456dbfe3a1a8d22cf9"
+  },
+  "browser_screenshot_sha256": "ffc6083d8ffe522723c73893d6bcf180de98d3ece65f61456dbfe3a1a8d22cf9",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "7f219f90fd87ee8128844b75f011991744b2a7b09242de81a979e5b7c14d5090",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "7f219f90fd87ee8128844b75f011991744b2a7b09242de81a979e5b7c14d5090",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "ffc6083d8ffe522723c73893d6bcf180de98d3ece65f61456dbfe3a1a8d22cf9"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "859f64a1095d4dbdac329c5447084d2683e6646a6375b471577443e67d8d4dc7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "96f5b7198fb651540bdbe5bcb0ca3ef6feb0e5c69df3945724fca44bf0eac65d"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "97c520734290f7920fbbd39fe50764a20da8de328f10ca8910b68faee713c947"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "4f6db30cb69cc8ca0ac677712b7b24bb4f7c4b0d0d8f5bf2ca4d18696f46bba3"
+    }
+  ],
+  "visual_observations": "Flat rectangular jute-tone rug with a crisp basket-weave pattern legible at rug scale, a pale bound edge and a dense fine fringe on the short ends. The sparse-pin fringe and blurry texture issues look fixed."
+}

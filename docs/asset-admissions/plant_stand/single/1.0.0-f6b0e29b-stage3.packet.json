@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-plant_stand-single-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:56.141550+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "f6b0e29b6f0cb526f864266330db64d123a3341f711c5b1f21cd2d8c46cbf00b"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "baeccdb1ed834a4d0ca8b59c5619198f12f0508c26fc571b853704d0b22a4430"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "cfea11d91e47d3182be3fe5069c07b5b406a28d243a95d33287c399e874e34b3"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "304c4ec21f190c499e8ad32d5f74eca9fd31e2bff76c35c85bd0ced03fde1233"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "03b007a5d1c07b8e77f2ce34a8a3b3d58b7c926acfa7b09be0c792455e41f385"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "2455a96af633d1347304b9de9ae943e1878ce131e660807e401fff5cd7718923"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "634a5ec7ad1ebe4232593908918f6e6957b496c6607f7017a6c1970b67fffca6"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "820f51375aa78b1987bfff19acea2e9a877c8bfae84a8d466d3a40a29512c9c1"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "c05494b3b7c4c7505dd5cbd67245a016d51f41d06984d1d6ac0dd9027fad8e89"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "af553a7e8883c253ebc26f8c3ace534ec096686721fb880077d9d25348cc3f42",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:plant_stand/form:single"
+}

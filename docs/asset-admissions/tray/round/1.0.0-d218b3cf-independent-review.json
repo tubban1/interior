@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "d218b3cfb844c85e4f7abaa97c463d28c1bc99509fce212f1db4a7099309be4b",
+    "key": "tray__round",
+    "observations": "Browser shows the same shallow round tray with low rim and light bamboo/oak grain on base and rim, matching Blender; no texture or normal defects.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "50ab58dc1b6afbe998a1c512d67396eb958a036226f8d07f8718bec2ac35d22b"
+  },
+  "browser_screenshot_sha256": "50ab58dc1b6afbe998a1c512d67396eb958a036226f8d07f8718bec2ac35d22b",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1b",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "d218b3cfb844c85e4f7abaa97c463d28c1bc99509fce212f1db4a7099309be4b",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "d218b3cfb844c85e4f7abaa97c463d28c1bc99509fce212f1db4a7099309be4b",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "50ab58dc1b6afbe998a1c512d67396eb958a036226f8d07f8718bec2ac35d22b"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "e538abcbf1c55fd1ef4b4030ef00267ed0790a4dae6409bc88a772358e23b625"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "e2b21c711ff52cf72bf4b02d3fe208ccbec4b74a83983f15c10ed79b6946dc2e"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "ebd5324f0f1a6fe92be8728dfc47ffa7927a0b002a6e6457dda37ad1ee63dac3"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "f335bc98e638b7b2f72b582a9221a65b5580493f3f11f734e99edaef907d3347"
+    }
+  ],
+  "visual_observations": "Round light-oak tray with visible grain, flared wall and rounded lip; previous untextured-white issue fixed. Simple but correct and realistic for a tray."
+}

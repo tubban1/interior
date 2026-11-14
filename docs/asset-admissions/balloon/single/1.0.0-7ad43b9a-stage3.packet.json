@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-balloon-single-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:54.241693+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "7ad43b9aac11a89e12a1235afeddf4062ced386207f0496dbadd9068746db6e2"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "2557f769bf2b309977df0cd39e8e56f878796d36b914988167f393bdea3a598f"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "9599b6506ce71e3e25df1d3c5072fe68996633c4262dfe403ff0ea89b39ee60a"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "e20c0e3d1d5eb80b8f7b17dfa49fc7e2de8fb522a5fe99755e78743258466913"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "88e6e415b8013f7cc7e151241317c6427dd96a98b85e076442eb3e3cce557ba1"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "cec1788917192b651223561f9a9d4237423e0813739ba0c70957827ff247c6db"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "7f5d9f4fba0afe95327fe8c439a55d3b6494408a852f2f592e8ed15afc3ef516"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "9fd03380f8f04fef30b489f414ea9e214e500c817b3bc8ff8d6c1dc7852ce404"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "e33049db7a9f12485847b9b2c922dd11e4e55312163485e05f1ef91fbbe08cf0"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "d3c285e64bfbf317126fd7ce230b5c208b6d0c26e4acf0ed2753196e55f5c60d",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:balloon/form:single"
+}

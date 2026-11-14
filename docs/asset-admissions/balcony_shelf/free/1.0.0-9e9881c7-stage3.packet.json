@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-balcony_shelf-free-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:03.772384+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "9e9881c7b4529f7d5fa47366dc1358a65729e8da0636dbdc5389709174d000fc"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "62c6096ddc627a8dd58f404e0e1ad274e1af000f603edeb6a2b007c51440ec23"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "abce6235932e97208acca1129b4a0f80a89f6d41418c1fe6e256c385bfdda5da"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "b328774d4ca00f0f7494cc18dc15a6f4987853323e97794a27011a6ac2f4a782"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "bd19f7feb7b525052fd383d8e61b65c700188922457ca7fe8c6459445b30bb59"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "539616975c97d13125ce49974366b110598e178bd2deb6c99c6e17ba7db772c8"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "520ab256302bc2eb4adaaede00e28cac90463c77e9c27cfb5a93285dabce3e33"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "179897c82343f0d4dcd132c11c56c2cdce382d01895d0870aa5080f2bf320861"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "54b340d39721e73aec9e88fd6639d3f86d29961347322ec17b680b4c7aac02c7"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "6ddf6034a3c37a81007caf5c0d3df4cee09f40d596343fe44e8e9a36d303c87e",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "21291594193000c65d6aaaf39adbcc31445eb44c",
+  "stage": 3,
+  "task_id": "family:balcony_shelf/form:free"
+}

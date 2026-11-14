@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-vase-bottle-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:30:10.909713+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "289f062f660e5d409a55bed7a7eed226dd0f5081b02987f34951d96082202149"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "0d06dd659dce4625443c1be06190d5bddb8f85d4e3db82365c5236525e4d0e40"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "7bdf2d4afd2de703352d5223d8df32b52481c5427f9b3cfc5d7fcb7e3970de93"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "16f68472915d243100af696496be433c158f496dab28b8f3896c4130fd27111f"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "ab8786b94dd9cc59c4fa4bced3dfe7cf20c6033ee608b6b3e79d47d0c74dcf67"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "921ba2b3bd0d3401ca9540fa2c11be6fde22f0333e457773455e985abe5927af"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "8d8a6b41f06adb029bb7a6eb27dfd0c4184dca890617e611baea538e66cec510"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "18d8e03bf3abe8f8b9590ded6acf61fd5771cd6e46ae7b3ee625faa3a449fd40"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "cba5b651519f27edc458c175d7e083c865410525bc18282469990e0b861053fa"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "8ccaaccd1b5cfa0135f27675de7932977551cd9f377edf4947bd92d8a57e61cd",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:vase/form:bottle"
+}

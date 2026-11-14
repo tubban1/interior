@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "b77c6dff9972e2f0dca91f6b25e4003ce18e80d8ed64a349e4091136671af483",
+    "key": "throw__folded",
+    "observations": "Browser shows the same tri-fold cream throw with the ribbed/waved fold edges visible in Blender; fabric texture present, no white blowout or transparency errors.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "b115dd1ac17116c99f112c4069b9bc37d48d0f4200cdea16bb040784074ddd17"
+  },
+  "browser_screenshot_sha256": "b115dd1ac17116c99f112c4069b9bc37d48d0f4200cdea16bb040784074ddd17",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1b",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "b77c6dff9972e2f0dca91f6b25e4003ce18e80d8ed64a349e4091136671af483",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "b77c6dff9972e2f0dca91f6b25e4003ce18e80d8ed64a349e4091136671af483",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "b115dd1ac17116c99f112c4069b9bc37d48d0f4200cdea16bb040784074ddd17"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "4bf5236e5b49c39189f08392518d6773e4e0c536bfef6c2fd4f659ad65064fd7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "797073279f859977acb7782664a0b0d9f4c0a9e6eb063bf21549f7ca0c847003"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "091946751661159d24e3a4f196ebfbce7c1fe3336d7504c2834330523d54b6ae"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "0c683d2fd7743eb1ed82dd7d7b2b8d3057c92e65b3ffc7bee264f73d5ad27673"
+    }
+  ],
+  "visual_observations": "Four-layer serpentine folded throw in warm off-white oat; fold loops and puffy layered edges read clearly, fine knit/weave texture visible on top and rib banding on the fold edges. No floating or intersecting parts; size plausible for a folded throw."
+}

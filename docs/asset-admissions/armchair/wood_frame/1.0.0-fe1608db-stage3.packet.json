@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-armchair-wood_frame-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:03.468622+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "c3c1b89cbaa92ce4e5ff8d6a6d213e30afefc0078d34608d2cb3317578a8587c"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "3846eae19beb5e4f4aa56545ca963043441e1f0c11f08b33829c4369be1330f5"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "b34fa923234812709e37747f3e2126f282513209af3f10d57a359a3013bc6b41"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "04a8385f4356b20d82664239dfc6937e5b4bb18cfb96656e74646972dbde8df8"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "b1996c831963de02110ee294a2d06a5ef18c6b560548e4ed9bd8ffc8f7786dd9"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "92dcaff748ec40aed37a0e214f9f40fb70883a438dce8de516712081fbd0347f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "51126a00259139a479eaba937a86e5780752d4b91e81064b4e511334e4f239d3"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "8496f635bf96f64c65a6411b246c1daf9aeea0fd3ba368db4cfd0ac255668c13"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "7438180f45d343b87b537ea40ad1f69125f1287e2fa859c3818a3c90ec4e988c",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "8ff38a2d488de53154c7e9441ecb60a12c83ffac",
+  "stage": 3,
+  "task_id": "family:armchair/form:wood_frame"
+}

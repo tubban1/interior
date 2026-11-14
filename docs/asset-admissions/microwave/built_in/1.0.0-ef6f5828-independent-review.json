@@ -1,0 +1,53 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [
+      "minor: door glass reads as flat light-grey panel rather than the darker glass in Blender (no transmission in viewer); not a defect"
+    ],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "ef6f582837279b60a0107e9e230d8f5255ae13d4a0a30d9d92c75e7b440dfcd5",
+    "key": "microwave__built_in",
+    "observations": "Same built-in microwave with trim flange, display, keypad, knob and bar handle; dark housing and brushed control panel render cleanly with no streaks or seams.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "eb60775e24bf42bb8dd225133b47fb329bb814af40c80465014de0b27f7aaf98"
+  },
+  "browser_screenshot_sha256": "eb60775e24bf42bb8dd225133b47fb329bb814af40c80465014de0b27f7aaf98",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "ef6f582837279b60a0107e9e230d8f5255ae13d4a0a30d9d92c75e7b440dfcd5",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "ef6f582837279b60a0107e9e230d8f5255ae13d4a0a30d9d92c75e7b440dfcd5",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "eb60775e24bf42bb8dd225133b47fb329bb814af40c80465014de0b27f7aaf98"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "1ed167e8ca560a4dda1c64b752ea56419c0986e008b80e9d1a0cdaebc2e36842"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "d6aeb9770bf465feb075e45c8467cdcce83be1afb45e69985d604cd8ee8e328a"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "10d2cc30efd9e36442e6e1e55b8800d81544ea29cc5e9d4bd177b766a7567dec"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "e0e09cca127d91d2d4bb8abaeed81b216e94f7509514166cc03155f7944c3b50"
+    }
+  ],
+  "visual_observations": "Dark built-in microwave with a flush glass door, a vertical stainless handle, an integrated keypad and dial in the front fascia, a vent strip and a slim trim flange. The control panel no longer protrudes, and there are no cavity gaps."
+}

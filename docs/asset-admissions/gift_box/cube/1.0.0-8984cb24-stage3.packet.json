@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-gift_box-cube-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:06:02.488201+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "8984cb240a853290c7dd72eaac1a7ae0adbba84b55e2ee2ac1a93538f700d884"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "59a1658c6a388a25ce3e0ff88f416a12aad34d18894343ef24c3931ee5fe4a6a"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "8ecaafb5f948f28097783358cd3838d57e82059fc457db492eea0b3eda72b5e9"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "707ef08c5e64ee09acdde729efbb426676e38775d238a89ee19f6aee22614762"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "326842f0aefb832bc7e980501e501ca1ed0fdeab5d788ec5b7f1fac32f3b8fa1"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "28c201b0eb4be06af5c5aecc175d19d91140175d7b40af2dc077a40b55a32974"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "1de20c7eabbde301d541d58c4b6906e87b03b5e11f965207edbd1a0728ade9b9"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "07a860679f25e7bb4a9f3013900602b6655e54c0b30416d072dc03795d7e11e3"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "b06a22f9badf9493374b83e708021a086a8380d6bd2f68de553cbe5324bfa424"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "bb090531c67c6d5eb3bd050053b0a4e7b775ce7913e7908c2fe2d99a4be1665f",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:gift_box/form:cube"
+}

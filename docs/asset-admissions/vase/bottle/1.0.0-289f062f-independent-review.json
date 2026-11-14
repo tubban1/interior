@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "289f062f660e5d409a55bed7a7eed226dd0f5081b02987f34951d96082202149",
+    "key": "vase__bottle",
+    "observations": "Browser shows the same sage-glazed bottle vase with lipped neck and three dried branches seated in the neck; glaze texture and smooth shading are intact with no seams, blowouts or missing parts. The tallest branch tip touches the top frame edge, a camera-framing matter only.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "16f68472915d243100af696496be433c158f496dab28b8f3896c4130fd27111f"
+  },
+  "browser_screenshot_sha256": "16f68472915d243100af696496be433c158f496dab28b8f3896c4130fd27111f",
+  "producer_agent": "windows work-slot rebuild from main (generator path not edited in this repair round)",
+  "review_attempt": "form-qa-20261114-r4",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "289f062f660e5d409a55bed7a7eed226dd0f5081b02987f34951d96082202149",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "289f062f660e5d409a55bed7a7eed226dd0f5081b02987f34951d96082202149",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "16f68472915d243100af696496be433c158f496dab28b8f3896c4130fd27111f"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "921ba2b3bd0d3401ca9540fa2c11be6fde22f0333e457773455e985abe5927af"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "8d8a6b41f06adb029bb7a6eb27dfd0c4184dca890617e611baea538e66cec510"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "18d8e03bf3abe8f8b9590ded6acf61fd5771cd6e46ae7b3ee625faa3a449fd40"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "cba5b651519f27edc458c175d7e083c865410525bc18282469990e0b861053fa"
+    }
+  ],
+  "visual_observations": "Sage-glazed ceramic bottle vase with a round shoulder and a narrow, lipped neck; three dried branches with side twigs rise from the neck. The silhouette is clean, the branches sit inside the neck, and no intersections are visible. The glaze is fairly smooth and uniform."
+}

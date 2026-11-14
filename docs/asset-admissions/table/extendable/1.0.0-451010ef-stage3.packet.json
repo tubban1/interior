@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-table-extendable-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:57.974704+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "451010ef6d61ab3fae1ea6e1679c5ff1eb88999c7ef816fbbfce3b27ae1aa524"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "d9582080397bb9559eb3dd2235dab398862988e65e9aa171bb38e8728eb02035"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "d0c02d3d19ac27a1956add3cc854aa8839e438d228543557dd063107bc068a17"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "3e0520ac4ba713f660e68b49ef5f24f3264bb605bc2729808ddcbe7a8a495788"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "28d427632d47d27888071e185dc507126446745703a6c7d7b50b495fd381141d"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "e8cc9693fe558fc1799af2338dfda0cd8b1a5229c8fd65288a42d40a1d2728b8"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "02ad15184d5310952a30592344a399f1a0809387056e6d093a2a9e31aaa05ff3"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "34961514c51f0cb72549e94acec8d4dcbe30a0a1ebd66622d311352162517269"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "a6405c351aa3e30d32982f6703ca3e8f84e61fc2f7e7297ca031fe0969f69a1b"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "eadbe483c380947c7ae127996fd1e2c46a2c40b64a0735bda947a77b8685b300",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:table/form:extendable"
+}

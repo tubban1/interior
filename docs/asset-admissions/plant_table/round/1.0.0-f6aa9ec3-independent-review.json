@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "f6aa9ec36d999f4589a2f0e41c7e0a69204b7f5ebe0c4d2dc41a2656a13bdc32",
+    "key": "plant_table__round",
+    "observations": "Oak top with brass rim, peach inset, legs with collars and lower shelf all present; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "98801004eb5ac5e4c5e6d0b0d83c9fdfa5287e1f6908b24076ed230baf2ab2c8"
+  },
+  "browser_screenshot_sha256": "98801004eb5ac5e4c5e6d0b0d83c9fdfa5287e1f6908b24076ed230baf2ab2c8",
+  "producer_agent": "windows factory run (agent per build.json)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "f6aa9ec36d999f4589a2f0e41c7e0a69204b7f5ebe0c4d2dc41a2656a13bdc32",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "f6aa9ec36d999f4589a2f0e41c7e0a69204b7f5ebe0c4d2dc41a2656a13bdc32",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "98801004eb5ac5e4c5e6d0b0d83c9fdfa5287e1f6908b24076ed230baf2ab2c8"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "26c98553248031f89aefdd7980563c4b44350731970baa67028a71c6a76711c0"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "f163c79d756528d9f7d5e6e534930a7a35ec72c2b5c9b6046665d01e0ebbfdb3"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "02e596e85fde4ca3c494c9f36eb23b092abcd8396cbb2bf3b12de56cbf9691bf"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "012c9a50769ece3279a6fc6d21ec2f1e5abc1675bc98325c6e6de54e07c1678f"
+    }
+  ],
+  "visual_observations": "Two-tier round oak plant table with brass edge rim on the top, a terracotta saucer insert, a lower shelf held by leg collars and three tapered legs; oak grain visible. Saucer is a plain thin disc but plausible."
+}

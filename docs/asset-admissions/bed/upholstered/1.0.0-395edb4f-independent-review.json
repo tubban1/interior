@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "395edb4f3366ec5c95ee1851737f5c9d5f14cc5a5a5bce801929835032ed9197",
+    "key": "bed__upholstered",
+    "observations": "Same upholstered bed with eight-channel headboard, fabric base, duvet, pillows and sage cushion; fabric textures intact, only lighter exposure than the Blender sheet.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "1d1819efc5685a38c4c004f3fcf09a35975ce35b542aca8195b91eec830942bd"
+  },
+  "browser_screenshot_sha256": "1d1819efc5685a38c4c004f3fcf09a35975ce35b542aca8195b91eec830942bd",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "395edb4f3366ec5c95ee1851737f5c9d5f14cc5a5a5bce801929835032ed9197",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "395edb4f3366ec5c95ee1851737f5c9d5f14cc5a5a5bce801929835032ed9197",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "1d1819efc5685a38c4c004f3fcf09a35975ce35b542aca8195b91eec830942bd"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "780a4d085640cfacb814310af8b9e48cf0b320cac22afa9b0da96ba36575a464"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "672434adb9621455bf0ad79a0793707e7a7674021c81769464c9f70500b47834"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "f8f1fe70065b15f4c984edf73a01ccb214c9033335c67331d48e1c6e5ce0bc0b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "fd1c2b9306746a0ad327aafdd137f535185416423db178879baab8be8a888ff0"
+    }
+  ],
+  "visual_observations": "Bed with tall channel-tufted oat linen headboard, upholstered base on short oak legs, white draped duvet with cuff, pillows and sage accent; materials restored and proportions plausible."
+}

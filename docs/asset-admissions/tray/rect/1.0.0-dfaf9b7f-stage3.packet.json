@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-tray-rect-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:56:04.922902+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "dfaf9b7f215e646a4200fa1971e0056db6f6965a119477fba08d64a13e39bfdf"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "70dc6e85a59627fb76f217f65a4ca1a34cb4bcc1b8c8beb2816d5b2083d7442b"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "d6309d4fd673ccc3ae643852aa5dfccec07a8f6605f3a2bd1f913f35ea21110e"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "8673436590fc37b2ee477171f256f0535c5e849647f23e0d511f646b0c3a7ea5"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "7ec5d8b2ff5ae2e2fb52667790bbaee7276095b01847854944509f8a3d7f07cf"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "b4ea33666a0957f7274be893aa955ea09f64aa26121963a8520192f58cd40240"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "b85669cdcac7e78021bd555bb90aa9a3e6d7f66d0262cfd1068433982515d813"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "724305af49f14171b1eaf21f14b491062b4368030dc685c47b50f61facc31b88"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "c7d1e7233446ce8d973a73cb437672e77dd0eeab04225b66495a32508549c78c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "21b54d5285bd3ba495e2ca8bc15d78fa9779a9e44a6a2ccee7a935cb0291b7c5",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:tray/form:rect"
+}

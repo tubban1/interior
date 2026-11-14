@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-dumbbell_rack-horizontal-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:06:01.132112+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "c4f4f0b53cd9c22a8ba695e3676f236f3eec3b3aeafffc845789739aa0027c20"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "77cfebbd92f6d082d10306be785a924a7d4a4b9963732f7294eb9e1953fd850e"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "3fe46e3da42f47046b087f60c3c7436236f335acad865dbc49dd48ffc03e5139"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "d0b0851286819bcfb3ab6d1a1b4529ca7057190bede1bcbec9893fe9cb423738"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "71c34dc55b303541b2f1369a1aaef248512112c9aa3eb75f04e6dfd7642b6702"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "022bd7f1115c1943f45a4caa95af91372fcb81db55138886631a411daabaefda"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "08e56daf890b0256bfa2351cd714b73b9d84cd832ca7e7b60d9b5af7c7256b8f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "ca4ed3ac31be66188c9b9f5c155ab3ab9500b3599dc5b3f9700832b98660166a"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "3e3aabc7f5649c9bb7a9ae55b43dc71d330d682c03b363a86b098f38cdcaf70a"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "eb2639cca1f459bcaa79207cbf1536a05e2d726d39707be8355db03b69fc9087",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:dumbbell_rack/form:horizontal"
+}

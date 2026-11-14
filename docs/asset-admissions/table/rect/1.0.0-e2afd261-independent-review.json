@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "e2afd261ac70d8b032988596fb79a3f88000313785d84becbc58a4a73422de4c",
+    "key": "table__rect",
+    "observations": "Oak top, apron and tapered legs render with grain intact; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "b96ea0135b46de15a1c6edd988e6cf707e86528aedb82773db9146702965d5e5"
+  },
+  "browser_screenshot_sha256": "b96ea0135b46de15a1c6edd988e6cf707e86528aedb82773db9146702965d5e5",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "e2afd261ac70d8b032988596fb79a3f88000313785d84becbc58a4a73422de4c",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "e2afd261ac70d8b032988596fb79a3f88000313785d84becbc58a4a73422de4c",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "b96ea0135b46de15a1c6edd988e6cf707e86528aedb82773db9146702965d5e5"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "743a36eac217a30344ef4c05cd018b97c959e7af1fea60b4182a02b736871472"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "bdeda5a997fea02e1ae73d0baa2e7e1e47b424dd4671d9c6228cb6aae34086f9"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "05553d6163f7532d09f7e553606d3088bfd5dfe022c36eeb8b8692c7fee7af73"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "32072c186594349e5c63780627ba9fc77fc08898babeee8f77e610f67727845c"
+    }
+  ],
+  "visual_observations": "Rectangular light-oak dining table with clear grain on the top, apron and four tapered round legs; proportions plausible at 160x84x75 and no floating or broken parts seen."
+}

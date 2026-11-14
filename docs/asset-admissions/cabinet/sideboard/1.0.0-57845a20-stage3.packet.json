@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-cabinet-sideboard-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:47.307781+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "57845a200c40bacb5b83c65002a80e87f047382a914f129f15cc98d12ec9977a"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "91ad02ac785f628329633c10034dd13290bd446036617efd939c30b67fd2badf"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "a594a0c88ceb8b2f8de4538be3fd22d8de1fe9de04b270030805e9997384c926"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "dfe334c6d49df5b77b0a272785b5e7d8649e2baf6920e70f8666b5a9c4b53273"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "2b268fc75523cfa92be31259b32289f4b209797469d717e75dddb1442b83fc30"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "6e5a344a3d5b7f3a8f455d00c8dabf3ef68c3da7b4e5e0f760a922cc1685aba5"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "0a1e8be0710c5292da0d910e689f0f4a7ed934a36f671ef55901518479e33cff"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "dd4638a12999a12ba065c43bf652ead31891231f76af09c9a22844cd7f301fd7"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "1d03f5416ec5f21b5ab76960e0d5a44491ed1b6c332dfe846de661b5ad4657c0"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "a4190b22b7461e14d9c071395a7c223af0beb2f805c0f189e9a73abb524bf521",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:cabinet/form:sideboard"
+}

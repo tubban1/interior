@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "3d7a5488ee2e6f2020e9e9efa61e518747882c34c32636a1dacf838a0c502cd8",
+    "key": "garden_chair__dining",
+    "observations": "Black frame with slatted wood seat and back renders intact; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "a402a361e6872f648752c789c431aee481a8bd3907b5204612f0bc8a425ea8a6"
+  },
+  "browser_screenshot_sha256": "a402a361e6872f648752c789c431aee481a8bd3907b5204612f0bc8a425ea8a6",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "3d7a5488ee2e6f2020e9e9efa61e518747882c34c32636a1dacf838a0c502cd8",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "3d7a5488ee2e6f2020e9e9efa61e518747882c34c32636a1dacf838a0c502cd8",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "a402a361e6872f648752c789c431aee481a8bd3907b5204612f0bc8a425ea8a6"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "40d18a167cb78393577d53135d2a67df11af1fa28025da62f4726f96367e039b"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "4122f9f69db1c730fe760ca6869bac47f104baa127dc8ef030afaeeadc7d3fe9"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "9a905f931948e27c0f4e92782c7b1a33caf9f592b8f3dc93fff498ccf3ab5c5c"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "f0022977bb0c9098dc6ca61b2b07ac01d8a63c3d8b65db7fe5a7682d18269f7c"
+    }
+  ],
+  "visual_observations": "Slatted oak seat and back on a dark square-tube frame with four legs and side rails; grain visible, joints read as attached, plausible dining height."
+}

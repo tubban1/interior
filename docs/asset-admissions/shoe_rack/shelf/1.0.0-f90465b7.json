@@ -1,0 +1,137 @@
+{
+  "asset_id": "shoe_rack_shelf_2519f8607c6e8d6e",
+  "family": "shoe_rack",
+  "form": "shelf",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-desktop-webgl.json",
+          "sha256": "a5c8d58279286a220ea57f28c7b9ad338033d6780123324ef8d023570c4a701b"
+        },
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-desktop-front.jpg",
+          "sha256": "79e9fb1ba90255511291795fe792f436d0a736deeeef7651d1f64cdfdf32a652"
+        },
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-mobile-webgl.json",
+          "sha256": "30db8e45e78ec492a7432ea1a4cb04d683579462d4e6952bed22f6db8c8cc0a7"
+        },
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-mobile-front.jpg",
+          "sha256": "6f2c55ed3718632dbcca6642ead4ee6c6e33d5bed72bdf8aa4818387ea732716"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-machine.json",
+          "sha256": "a2753e257b5fdb9a8cff6b753e9a1b2f3386dab44a03262229fd4e99087052db"
+        },
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-stage3.packet.json",
+          "sha256": "14398d5a633aa8600a42f8e5705d82047705458cd1084ceaf71a03df32c2a2c2"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-source-rights.json",
+          "sha256": "55f41a19b6b854049dba537f5142f1352336a25fbc5b1f116dcf35cba57d3e0f"
+        },
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-rights-release-audit.json",
+          "sha256": "3a5ec7c6a5e325a02679416c14bfebf1e3fce247edb33abe9c27fbefdf6810bd"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-blob-remote-sha.json",
+          "sha256": "efbfe353b343b989b5939049451409ab65289ce253d63b2c299f79b8468a1164"
+        }
+      ],
+      "remote_sha256": "f90465b77c7e6cd0057842ab4f5cbad57cf8b1c047043e503195804e47f1e565",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-desktop-webgl.json",
+          "sha256": "a5c8d58279286a220ea57f28c7b9ad338033d6780123324ef8d023570c4a701b"
+        },
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-desktop-front.jpg",
+          "sha256": "79e9fb1ba90255511291795fe792f436d0a736deeeef7651d1f64cdfdf32a652"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-reviewed-viewer.png",
+          "sha256": "590dc94a10445bf65fc3e91ea1cf7cb452c1284ebd5b89207d6b7f3c659c5d9a"
+        },
+        {
+          "path": "docs/asset-admissions/shoe_rack/shelf/1.0.0-f90465b7-independent-review.json",
+          "sha256": "2b4d2553d65d94b90cf457648e3eb9830440376b30f9ce03a68aa90d56fa1a04"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "f90465b77c7e6cd0057842ab4f5cbad57cf8b1c047043e503195804e47f1e565",
+  "producer_agent": "openai/chatgpt",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/shoe_rack/shelf/1.0.0/f90465b77c7e6cd0057842ab4f5cbad57cf8b1c047043e503195804e47f1e565.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T01:37:07.898204+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "f90465b77c7e6cd0057842ab4f5cbad57cf8b1c047043e503195804e47f1e565",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "590dc94a10445bf65fc3e91ea1cf7cb452c1284ebd5b89207d6b7f3c659c5d9a"
+  }
+}

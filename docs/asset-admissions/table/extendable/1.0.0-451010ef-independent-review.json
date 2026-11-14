@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "451010ef6d61ab3fae1ea6e1679c5ff1eb88999c7ef816fbbfce3b27ae1aa524",
+    "key": "table__extendable",
+    "observations": "Same extendable dining table with centre leaf seams, apron and tapered legs; wood texture intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "3e0520ac4ba713f660e68b49ef5f24f3264bb605bc2729808ddcbe7a8a495788"
+  },
+  "browser_screenshot_sha256": "3e0520ac4ba713f660e68b49ef5f24f3264bb605bc2729808ddcbe7a8a495788",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "451010ef6d61ab3fae1ea6e1679c5ff1eb88999c7ef816fbbfce3b27ae1aa524",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "451010ef6d61ab3fae1ea6e1679c5ff1eb88999c7ef816fbbfce3b27ae1aa524",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "3e0520ac4ba713f660e68b49ef5f24f3264bb605bc2729808ddcbe7a8a495788"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "e8cc9693fe558fc1799af2338dfda0cd8b1a5229c8fd65288a42d40a1d2728b8"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "02ad15184d5310952a30592344a399f1a0809387056e6d093a2a9e31aaa05ff3"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "34961514c51f0cb72549e94acec8d4dcbe30a0a1ebd66622d311352162517269"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "a6405c351aa3e30d32982f6703ca3e8f84e61fc2f7e7297ca031fe0969f69a1b"
+    }
+  ],
+  "visual_observations": "Light-oak extendable table shown extended with a centre insert leaf, apron rails and tapered legs; no runner protrudes below the apron in any view. Oak grain is pale but visible."
+}

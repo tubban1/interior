@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-chair-upholstered-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:56.897085+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "cd8d44ddfcbfe2bcb48a72b031cc05346da55505216ce14334b5676852556a26"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "3dc6a89961a5c32377e0721c2f6e8574c69db472948904766e288450add3dbce"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "da9d25cbed1f11ec96ba77507b45a71ed077f83aba8f6c22ffa48bc1b8a9fedb"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "85b3adb9dc816617bf1828be4bf3db4f5b87bc3b2bc552043ab2cbb1f48c6462"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "139c4486659c4fada19215fa5698476a1ac868f2943672beceb6c7d15fe0ebb3"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "b0edbdfd240186d2f500b7e2765c577d23fbe67976cc8d17a7a1f85e2d462035"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "f81a2d5fefd49372d1ba36ca3bc3a75e8cada1137d95ad89a281f8c9a80efad1"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "832882ee97bb7c5713320942d4ee748bbfd5eb7f572e9b401328b1771a9caae2"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "60334ddd25d763a2a08208534dfb492fd808659d687d5e7ae060917694f8b247"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "ca8483df0b16b940a065a33058a612ee841f227643b89ac74b9d3a3517d2ea75",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:chair/form:upholstered"
+}

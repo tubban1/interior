@@ -1,0 +1,137 @@
+{
+  "asset_id": "tire_rack_four_wheel_c4dcdfe82b41e04e",
+  "family": "tire_rack",
+  "form": "four_wheel",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-desktop-webgl.json",
+          "sha256": "5bcdcc1db87f343668a3a3c133a01203770207e49012c7e7fdd464eb21c18877"
+        },
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-desktop-front.jpg",
+          "sha256": "0e3f21a0ec6234fc8f6c5c8123c9a29bc5eea6133d46b8ff9f46e15a81236c15"
+        },
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-mobile-webgl.json",
+          "sha256": "6d67f10440a866267b08d023a9c2657ad44fb64ad6bb900e80ff387f717c2c1b"
+        },
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-mobile-front.jpg",
+          "sha256": "4ad0aaa40f69161a5e0fe0083459b8665175d9bb93cea5d98505409fd1c00229"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-machine.json",
+          "sha256": "05a77ae6fc7c410689df61582a5aea832c4f5521252fb7b483c82f8792daddba"
+        },
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-stage3.packet.json",
+          "sha256": "194739d41e135181e9a36a32f550321eded97eb92d8f4c0e3c8538f92578ea54"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-source-rights.json",
+          "sha256": "4f6d93db69a5c2e1eea23eb232ec1321386279f10364fc7ea6b7549b46f6211c"
+        },
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-rights-release-audit.json",
+          "sha256": "2fedf899970f9991e282128d173ad6467175dbba0d0d6829018548e4b6d2ec2a"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-blob-remote-sha.json",
+          "sha256": "faab31a92e4659079613e2018ae4701cc1887165bd08329b26c2709e0882dc11"
+        }
+      ],
+      "remote_sha256": "c396e1403d568f78f155289068545a1dc5e8c8f6b8602d5007b66a1a2fae17eb",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-desktop-webgl.json",
+          "sha256": "5bcdcc1db87f343668a3a3c133a01203770207e49012c7e7fdd464eb21c18877"
+        },
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-desktop-front.jpg",
+          "sha256": "0e3f21a0ec6234fc8f6c5c8123c9a29bc5eea6133d46b8ff9f46e15a81236c15"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-reviewed-viewer.png",
+          "sha256": "e9f20723ebbba8ee8dbd23f1159d73cce35c178a5be6eb7431fe806cb861d074"
+        },
+        {
+          "path": "docs/asset-admissions/tire_rack/four_wheel/1.0.0-c396e140-independent-review.json",
+          "sha256": "fac294da2dd700a7eb226d2ada801ad91591a011855be8040d08ad07eb5921fb"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "c396e1403d568f78f155289068545a1dc5e8c8f6b8602d5007b66a1a2fae17eb",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/tire_rack/four_wheel/1.0.0/c396e1403d568f78f155289068545a1dc5e8c8f6b8602d5007b66a1a2fae17eb.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T08:29:59.348453+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "c396e1403d568f78f155289068545a1dc5e8c8f6b8602d5007b66a1a2fae17eb",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "e9f20723ebbba8ee8dbd23f1159d73cce35c178a5be6eb7431fe806cb861d074"
+  }
+}

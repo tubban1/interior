@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "daf5547575d5ffa82db3441a01db258bdd8eb608f248f262ca3900a35c818a5d",
+    "key": "banner__bunting",
+    "observations": "Browser shows the same 11-pennant bunting with sage/cream/terracotta fabric textures, twine and end ties intact; slightly lighter tone mapping than Blender, no missing textures or normal artifacts.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "0b57ea4a3afa33c04d7dbc3e77845e6151eb26af95cdd3b31c1e188946a9decd"
+  },
+  "browser_screenshot_sha256": "0b57ea4a3afa33c04d7dbc3e77845e6151eb26af95cdd3b31c1e188946a9decd",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "daf5547575d5ffa82db3441a01db258bdd8eb608f248f262ca3900a35c818a5d",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "daf5547575d5ffa82db3441a01db258bdd8eb608f248f262ca3900a35c818a5d",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "0b57ea4a3afa33c04d7dbc3e77845e6151eb26af95cdd3b31c1e188946a9decd"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "bfc1aa0727eb3d16bbe7af1c240fb65cba266fec7ebc8396c45d11e3c57d7080"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "b2f335962382ec9f2826570bd7c60d5ca408d31804d3a9d964d1491e586bbded"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "b5395ae3c0ad26d16f42efd64d7ee09041694b5a6733bbd44748f23fc904f667"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "223eb0a8dd4e709d796b64446a746a5bd2224dc30cacbacdfa57da62160b9a97"
+    }
+  ],
+  "visual_observations": "Eleven sage/oat/clay triangular fabric pennants in a clean catenary on a thin cord with small hooks and short tails at each end; colours restored, no visible normal artifacts, hooks small but present and plausible at this scale."
+}

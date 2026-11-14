@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "2814c9f58551e47a77997ed6452cd1fd9933e4a2d76a3901e588c413c2e59c4a",
+    "key": "computer_keyboard__compact",
+    "observations": "Compact keyboard with oak case, white alpha keys with legends, sage modifiers and terracotta escape matches Blender; no faults.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "5a1ad1edd9b3848abde0cef9d766e1fd94d00b29713b002493a1f529127ec6e2"
+  },
+  "browser_screenshot_sha256": "5a1ad1edd9b3848abde0cef9d766e1fd94d00b29713b002493a1f529127ec6e2",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "2814c9f58551e47a77997ed6452cd1fd9933e4a2d76a3901e588c413c2e59c4a",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "2814c9f58551e47a77997ed6452cd1fd9933e4a2d76a3901e588c413c2e59c4a",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "5a1ad1edd9b3848abde0cef9d766e1fd94d00b29713b002493a1f529127ec6e2"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "5d523b7a89839191eedf1fd4853be4d0b05cb604962ed269c04fc0ba88278998"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "7dbfaee576d6d74614e896998272b8ac83f550bf5d97d84adb77ceac3312addb"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "40e338d0784db42dc7b9e1b7866bf4490c0e6213811ded0430d95309a8bc99ea"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "84e9d4e6a823b891de28f515917f55245111bc086b22f4bbfe7cef50f255e391"
+    }
+  ],
+  "visual_observations": "Compact keyboard in an oak case with cream alpha keys, sage modifiers and a terracotta accent key, small legends and a long spacebar; oak finish is now visible and keys sit in a single rounded case."
+}

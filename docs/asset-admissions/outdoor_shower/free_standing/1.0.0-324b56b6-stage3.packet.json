@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-outdoor_shower-free_standing-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:54.542965+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "324b56b6eb70303e903b48712276e36fad5ee43097c51d5fa9238e3448418472"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "a035a28f4b5e2ba2845553757b2041d6698ea74b298f0017916a3e518681a8e6"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "6b7afbb55dc95e98e34d43b4d5d2abc5dac6518c80473115c668169149b3da8a"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "76367cb34be215e61cf8d3796ee22f422a15a194b288c2c46db290e5254481de"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "953fb66a93f388e0b477bb7edb92ec5a7c2ce3d6258ec347ef95c6566a097281"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "6a9cded680a92c689311f8a3c4671dbf0ae0ca3f43f33e96e24aaf1b863539e7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "f549d08a9f6d930327c9ddd46ef07345bd486526cff641ef1b152881cd9dc62c"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "fd8a1d2fd9d39633d9a928344f9d06961ca6aee84d2d08fccfa6124a669e3dde"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "321b1d20c06fa304ee38151db65fe29813db64f6e96e20a79e1cdf971353b9d6"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "963409038c923a02dadad89a92a4bf014d17c14b777ca0c076a00bb804b05ec7",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:outdoor_shower/form:free_standing"
+}

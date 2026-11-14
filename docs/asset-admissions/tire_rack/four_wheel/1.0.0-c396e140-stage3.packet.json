@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-tire_rack-four_wheel-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:59.348453+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "c396e1403d568f78f155289068545a1dc5e8c8f6b8602d5007b66a1a2fae17eb"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "05a77ae6fc7c410689df61582a5aea832c4f5521252fb7b483c82f8792daddba"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "fac294da2dd700a7eb226d2ada801ad91591a011855be8040d08ad07eb5921fb"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "e9f20723ebbba8ee8dbd23f1159d73cce35c178a5be6eb7431fe806cb861d074"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "4f6d93db69a5c2e1eea23eb232ec1321386279f10364fc7ea6b7549b46f6211c"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "f2d7119e05599ea035f86112aaa605031f9520f110263b52db7525a0a577e49e"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "31a31c6e3e04395910330ac8a030ca75e876ca5007840c25439ba147fe08b04e"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "09c0d05a426282900914c07134fbe9b9e22f898a27906e6eee0d42e59e383490"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "998357b1b33c1cd8c7f1d3915dd8f7789eb70f22f1383a57128e7d807c61fbc9"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "a0173062c2089a42c71aeb9e5fb5630c4c837eaf8289976b4b46c072c1081765",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:tire_rack/form:four_wheel"
+}

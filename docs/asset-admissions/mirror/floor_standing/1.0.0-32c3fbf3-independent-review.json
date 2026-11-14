@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "32c3fbf332d85bdd50a2b4299e8d137a665037d05c9193dfccc39bb8d14e8b60",
+    "key": "mirror__floor_standing",
+    "observations": "Arched oak frame and flat mirror glass render correctly (glass normals verified flat); env-map reflection gradient is expected.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "c5f3d851a5af393c990a6834a64ae2a436e4af10e1411f841a7e758969182656"
+  },
+  "browser_screenshot_sha256": "c5f3d851a5af393c990a6834a64ae2a436e4af10e1411f841a7e758969182656",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "32c3fbf332d85bdd50a2b4299e8d137a665037d05c9193dfccc39bb8d14e8b60",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "32c3fbf332d85bdd50a2b4299e8d137a665037d05c9193dfccc39bb8d14e8b60",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "c5f3d851a5af393c990a6834a64ae2a436e4af10e1411f841a7e758969182656"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "24df7e0d930812f00c5f6805c59853a9cac596657c08adb03ca40da3dad80c61"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "b62ba7d6adeb551d71895be188c881acb946b97763d4a50c04170cc3b888d035"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "45adb85325a4398b6d5ed59236c5da67eab6150cceab4fbc0e255dfca6db6ddb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "2e29dc0baf7f2769f4fdacd017abd6fa989be7e5e78ac30f3646db15235a02ce"
+    }
+  ],
+  "visual_observations": "Tall arched leaning mirror with a slim light oak frame showing grain, grey reflective glass and a dark wood back panel; it leans toward the wall with small foot pads at the floor edge. Proportions match a 60x170 cm leaner."
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "471f04128458ae2f0ee2306d7f17ddfc2a33d8684df8225f70c594fabdee3385",
+    "key": "coat_rack__floor",
+    "observations": "Walnut pole, round base and black metal hook arms render with intact textures; top cap slightly cropped by viewer framing only, not an asset defect.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "32e7f1c65c74a38be0a4773a9b2e8bcf0e9d59679f42fe3d1973b77fa58347bf"
+  },
+  "browser_screenshot_sha256": "32e7f1c65c74a38be0a4773a9b2e8bcf0e9d59679f42fe3d1973b77fa58347bf",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "471f04128458ae2f0ee2306d7f17ddfc2a33d8684df8225f70c594fabdee3385",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "471f04128458ae2f0ee2306d7f17ddfc2a33d8684df8225f70c594fabdee3385",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "32e7f1c65c74a38be0a4773a9b2e8bcf0e9d59679f42fe3d1973b77fa58347bf"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "973f36fefdc1a9dcf61b5e4af502f32f4168cc9ef35bbb66ca085bbf4cb5821c"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "04eb8522a395bc85924ec6335d4e29331e98c940e55c199577879b69532a3c8f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "a91c1a4afccd20080b62e0475b2ba2782a88a9f67697cc65bc5e96bc2a0fc5fc"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "3580c399985155a7fdffefe65c78b264baab75613c0931c189e621089793e007"
+    }
+  ],
+  "visual_observations": "Walnut-grained turned mast on a stepped round base with six dark metal hooked arms on two tiers and a cap; proportions and materials read as a real floor coat tree, no floating parts seen."
+}

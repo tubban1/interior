@@ -103,6 +103,11 @@ def build(win, mac, *, root=ROOT, verify_host=None):
         need(sha in assets, "Manifest GLB is missing from both host inventories: " + sha)
         bound[sha].append({"asset_id": entry["id"],
                            "family": entry["family"], "form": entry["form"]})
+    # The byte corpus is provenance, not a publication verdict. Release state
+    # is borrowed only from the independently signed and hash-verified live
+    # Manifest, never from copied files or an unreviewed producer assertion.
+    published_shas={a["glb_sha256"] for a in manifest["assets"]
+                    if a.get("reviewed") is True and a.get("public_url")}
     rows = []
     for sha in sorted(assets):
         asset = assets[sha]
@@ -111,7 +116,8 @@ def build(win, mac, *, root=ROOT, verify_host=None):
                      "file_copies": sum(asset["copies_by_host"].values()),
                      "manifest_refs": sorted(bound.get(sha, []),
                                              key=lambda x: x["asset_id"]),
-                     "release_status": "unapproved_source_only"})
+                     "release_status": ("published_sha_locked" if sha in published_shas
+                                        else "unapproved_source_only")})
     counts_summary = {
         "file_copies": sum(counts.values()),
         "file_copies_windows": counts["windows"],
@@ -142,7 +148,7 @@ def build(win, mac, *, root=ROOT, verify_host=None):
         params[filename] = digest(root / filename)
     return {"schema_version": SCHEMA,
             "source": "Mac+Windows independently hashed GLB inventories",
-            "proof_limit": "historical GLB bytes only, not QA Ready, backed-up or cloud published",
+            "proof_limit": "GLB byte copies alone do not establish QA or publication. Published SHA markers are derived exclusively from the seven-gate-signed production Manifest.",
             "parameter_sources_sha256": params, "counts": counts_summary,
             "glb_versions": rows}
 

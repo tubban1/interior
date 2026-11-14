@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "1cf0ae8b973e1ba21c2968bb85c7e24b9e7e98ac755b041a45d8e490b67560fe",
+    "key": "pegboard__freestanding",
+    "observations": "Same freestanding pegboard with black steel frame and feet, wood board with holes, hooks, shelf, bin and base shelf; textures intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "096795adf82d3fcb2420bc6c0e867f40c2897a7fc35c67b1e72a74e6b3fbb94a"
+  },
+  "browser_screenshot_sha256": "096795adf82d3fcb2420bc6c0e867f40c2897a7fc35c67b1e72a74e6b3fbb94a",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "1cf0ae8b973e1ba21c2968bb85c7e24b9e7e98ac755b041a45d8e490b67560fe",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "1cf0ae8b973e1ba21c2968bb85c7e24b9e7e98ac755b041a45d8e490b67560fe",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "096795adf82d3fcb2420bc6c0e867f40c2897a7fc35c67b1e72a74e6b3fbb94a"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "fc535b8c5fc9d139a10e6f1b980cfac0000926ca1ed4381927c2b60614e4c7d3"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "b85b51485eafe227732e8ea415f8d83b527cb79f56ffa9e409e5327f8f92414f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "5e9188ab0757222855b99e1a80cddda6e88243d6935ee67199bd698d419d6c35"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "c4d8f5e1f952fd3148b64326769e8ef87f12b7a790ec60f9182fbf5655c7b44c"
+    }
+  ],
+  "visual_observations": "Oak perforated pegboard panel bracketed to two dark steel posts on sled feet with a cross rail, under an oak top rail, with an oak ledge, a white shelf, a sage bin and clearly visible black hooks. All previous issues look fixed."
+}

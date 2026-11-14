@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77",
+    "key": "chair__dining_wood",
+    "observations": "Oak ladder-back dining chair with curved top rail, two slats, seat apron and stretchers matches Blender; wood textures intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "caaad72ec859be4f1274820ee5709942fc0e7bc74fa3c82f7ab64f33ab626084"
+  },
+  "browser_screenshot_sha256": "caaad72ec859be4f1274820ee5709942fc0e7bc74fa3c82f7ab64f33ab626084",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "caaad72ec859be4f1274820ee5709942fc0e7bc74fa3c82f7ab64f33ab626084"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "918bf24b43396a283f455470248570b9c806eb1fafa9a6987f30b3c4333591bc"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "0e010eb9d8a90281e78eab48a1b109c1fd474ca38a780851952a8f2a815ebcbb"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "abca6edeb4967a8a5a6922723194314379ce4428cd17ea844b051ce5e8f07410"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "9a5cfa31d87c2cad2a8fe0ed3fce8b1f3aa5cdfcce80ed02bf8aac7506cfe240"
+    }
+  ],
+  "visual_observations": "Oak ladder-back dining chair with curved top rail, two slats, apron under the seat, side and front stretchers; rear legs continue into back posts and height now matches 84 cm."
+}

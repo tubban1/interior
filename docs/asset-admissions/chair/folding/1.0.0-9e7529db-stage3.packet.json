@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-chair-folding-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:56.301211+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "9e7529dbb59976b30a3c9e17b8ebd9ea1b661952e4a0729d8b479ce6bd59a1d1"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "96721c83a3b0dafb2d175c72769caa06bfd631600317a1b6ebd89bdc0d69bc65"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "e9243c0d739eec914232522bc78a77099f75bec4c44c6764d780e33970799f22"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "7867ba4d1665aa16091f9f0cb8f3b419ee18124ed6f34ebe9624f6f5f2675ce9"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "0ca4df889d89e920b9225eb3b52f1a39ffc94b89c8802a1a94cccb35f2f3ad10"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "c26f31d1e46399efbe5e3b6876c9b63f5f2e3a2f72aa63d232aa3a480dd3c8d2"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "ed62610447eba2a18a9a5be1f44963b04cb91cb3958b43f530d04ad06ead7554"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "9cec2e0a0ee5b2ad61a7e4f5e3425d1748c50618bc84ece24d85219190d14e21"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "126569b3d02dfa7374ca65efc25c39dc99b6dd2fef4823dc1e6fea4c52804f5c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "c793a7cbf320c22b0e8dfcf9642c44864b9e978a0a5c806f76459c7a651cacd1",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:chair/form:folding"
+}

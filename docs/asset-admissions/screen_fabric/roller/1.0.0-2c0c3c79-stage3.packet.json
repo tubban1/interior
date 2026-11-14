@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-screen_fabric-roller-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:56.421611+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "2c0c3c791bc37a37aa58b58d0781709615b7bc20bcd17cf9adf8be792f96c917"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "4c9529817a1b5cb4e77b74bd4f35817004869a4e8fb669984231cb664214ceb8"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "74c5653f64909b7d6e3ec45eacc98440b949f61ea679dde7e54d2e41ab3eb420"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "86276a9651fe4b51a4dffc6422bc49e61dba02526081e236b00b63be3cd7c2a9"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "f58bb7c5dcac5dad41a55bdbace098adf13adf19f666d29a7d7a9cbf827f9f33"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "866236c4fdf54642f7f5eca3aac07b3e3c488cc81f6f7c7fab29257bb42fc1e3"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "619a27268747599d1efb3d1417e898cc1d073617e1a46e45acc11029c54a7c08"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "a0fc87ac7051129ed0e3bc878b9493b291362258956125ff4f95a30014e3c686"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "7989a019f54ad2aacb237bfac5a283856b611a435985badeacf750ad77cc2269"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "b9c519f7883ba64c8e165fe9beeedb6da8e4a283139c3fe97f7a98ddba170bcf",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:screen_fabric/form:roller"
+}

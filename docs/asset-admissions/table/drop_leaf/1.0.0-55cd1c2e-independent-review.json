@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "55cd1c2e8bbff8af51ec11a0328e51ec25a35db9d82c37c573011f5118bfc996",
+    "key": "table__drop_leaf",
+    "observations": "Same drop-leaf dining table with raised leaves, apron and tapered legs; wood texture intact, leaf seams visible as in Blender.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "219b01428e443ceeccf432bcc8e642f53d6ac7a2986f0bd622582a46f1f2d05c"
+  },
+  "browser_screenshot_sha256": "219b01428e443ceeccf432bcc8e642f53d6ac7a2986f0bd622582a46f1f2d05c",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "55cd1c2e8bbff8af51ec11a0328e51ec25a35db9d82c37c573011f5118bfc996",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "55cd1c2e8bbff8af51ec11a0328e51ec25a35db9d82c37c573011f5118bfc996",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "219b01428e443ceeccf432bcc8e642f53d6ac7a2986f0bd622582a46f1f2d05c"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "c5f9a016b1f28b7d7bdf377090a39b34f096a8c184da14937c3082c5ebb21153"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "00740e97ae9d28fa37e8e1d264c9c08c41e2cb77f0580b711ce76b40374fa12b"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "d6646bf33ff56c585b46984e44dab038e0810f7b46b659d5ff833b4c7dce2d40"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "d578c1834d0b963771879b0bf4d56439eb94954bc8db2faa63b936cfe590a20e"
+    }
+  ],
+  "visual_observations": "Light-oak drop-leaf table with both leaves raised, visible hinge seams, an apron between tapered legs and a leaf support bracket under the open leaf. Grain visible on top; proportions plausible at 140x78x74."
+}

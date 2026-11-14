@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-desk-simple-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:05.353813+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "4e5396267b7e3f4de4c0598ab13c6e6f8ffdbdefc4d9a5ec10ad3a569e57a1f2"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "94d08192200056561bbb701cd99e3e34c0d36522ff66790458c07a9194b3a389"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "0b7c34b34505016cd36343a77709c65b5d7b4caeff1b0b264b4fb1bea7b0a766"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "0b3eb09ca173dbec79683f9ccc5a4ca2532a142b61dce700a3022c7ab39e90f7"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "c076d0b273a2a01f458d7a8366d9abecc24b43ff265544b511a67b99f3d9e4f6"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "7ba36b5f23749871f388040c96656dbc685ec9f0c862a85b4f2472f0d188ae6f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "d7ba2aecc468f84f08f8d3df0d1dd283444be3a38cf1e28dcaaf94da70fcb092"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "3b5f0e22b2d4ab341f77e6c51f7d22172231d230a11024fb2edcf88de7f3b144"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "2972e1310d74e592ec21f9e365927329fe1f71ae9f04e6fa9735e2ff8913a421"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "14c779fb737e936227bf7863202708ddda20ed358f0bdcc0dedc6a375a771b79",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "9f95ad6b1c57f76ae70acf8e45a715af5c8d8ede",
+  "stage": 3,
+  "task_id": "family:desk/form:simple"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-vacuum-cylinder-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:30:00.484480+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "6cfe93b6ffeaa0c3639f929e218f768de34bc8da84d774d04e015ac4ef7684d0"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "b85230114ebcc81fb17689312dfde9b039ec40a74c0f79f68224d2bfc69b7d76"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "17d13ee8eda94d41cdd72bc753618399708131b6495bc7e83941d3f581857044"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "37288df93ad183076504429f257270be5d6a1819cd60aecaceca890669b0e025"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "03ce12f614f57b77706c23b5813d05fedbeafe9ae8ac7c6d9ee8fe21111b6dcd"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "0cae5bc7adea25fec697b4d4211defee1fa1e1f0e9e932009ddf4f29be92476e"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "9b8e850877617b5e11a60ec780d12a7cf39d218230d22d05e17c2a1198a20cc4"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "fcdc9b0a242a2ddaf1660966c582a377c49b5796110c72e0c6bcfbdbba40ea3a"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "38df18e064dc2245a28a4a704437f90553fb816ebb2ecd95b6119bad1ead6a3b"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "ad8a43c42f9d7405ae419461a55a583b5713cefbb1fbb592525c7b9391faa6f3",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:vacuum/form:cylinder"
+}

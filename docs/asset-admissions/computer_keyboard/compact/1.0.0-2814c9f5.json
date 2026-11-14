@@ -1,0 +1,137 @@
+{
+  "asset_id": "computer_keyboard_compact_07e965940f0437bd",
+  "family": "computer_keyboard",
+  "form": "compact",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-desktop-webgl.json",
+          "sha256": "8805d78014a82cf86cd0737f75e6fc2e0921869b422fbc3ed81e526fc818399a"
+        },
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-desktop-front.jpg",
+          "sha256": "65b26e542e36c470f5616a7f010167c0a09ff803e02199040485f18e5d690f1d"
+        },
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-mobile-webgl.json",
+          "sha256": "a99e77f4430d966c9c584266e9f68fd3e9334cb76c3553d7ef381302652d83e3"
+        },
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-mobile-front.jpg",
+          "sha256": "c89e08e3f7a52a8b34c04e6ca16372e9d24f8763f21c00aa2780fe28428605d0"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-machine.json",
+          "sha256": "b282f93ffa0475c15712a549fe1f36d905bef88e9547e90ddf3edc8c0caf7f29"
+        },
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-stage3.packet.json",
+          "sha256": "78736ba8d58365e54a046918f7879519ecf98c6fca32dc5f4e10721f51d0f5f1"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-source-rights.json",
+          "sha256": "0628a435b8f98b1f038228aa7fd2758e1d6419778eeb3842f9b49160e2e46523"
+        },
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-rights-release-audit.json",
+          "sha256": "69dc33ec023d334ca13895bfa430b694c92353d140fb5cf816e0e3407cdaba21"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-blob-remote-sha.json",
+          "sha256": "30a71ce1985393254e65b676ef598a773c459248d033cdbff34cc6a92ae93bf0"
+        }
+      ],
+      "remote_sha256": "2814c9f58551e47a77997ed6452cd1fd9933e4a2d76a3901e588c413c2e59c4a",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-desktop-webgl.json",
+          "sha256": "8805d78014a82cf86cd0737f75e6fc2e0921869b422fbc3ed81e526fc818399a"
+        },
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-desktop-front.jpg",
+          "sha256": "65b26e542e36c470f5616a7f010167c0a09ff803e02199040485f18e5d690f1d"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-reviewed-viewer.png",
+          "sha256": "5a1ad1edd9b3848abde0cef9d766e1fd94d00b29713b002493a1f529127ec6e2"
+        },
+        {
+          "path": "docs/asset-admissions/computer_keyboard/compact/1.0.0-2814c9f5-independent-review.json",
+          "sha256": "3d2c7668b13ec5e6241da28d3a0f1065f6593a4d792f1f6dfbc8b0683b82df72"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "2814c9f58551e47a77997ed6452cd1fd9933e4a2d76a3901e588c413c2e59c4a",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/computer_keyboard/compact/1.0.0/2814c9f58551e47a77997ed6452cd1fd9933e4a2d76a3901e588c413c2e59c4a.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T07:05:59.272897+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "2814c9f58551e47a77997ed6452cd1fd9933e4a2d76a3901e588c413c2e59c4a",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "5a1ad1edd9b3848abde0cef9d766e1fd94d00b29713b002493a1f529127ec6e2"
+  }
+}

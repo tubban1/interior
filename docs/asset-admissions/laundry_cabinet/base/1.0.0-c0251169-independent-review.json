@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "c02511693302b24036749e77207bcf41560e8d80294eaa0f7d9cfa23f6c75fbb",
+    "key": "laundry_cabinet__base",
+    "observations": "Same two-door shaker base cabinet with wood worktop, brass bar pulls and dark plinth; textures load, worktop reads slightly warmer/yellower than Blender, which is tone-mapping only.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "c7523843cd4e34e8f0b0b2e51cff495b13ef7a0987a7c7cd1f9423dcd660c719"
+  },
+  "browser_screenshot_sha256": "c7523843cd4e34e8f0b0b2e51cff495b13ef7a0987a7c7cd1f9423dcd660c719",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "c02511693302b24036749e77207bcf41560e8d80294eaa0f7d9cfa23f6c75fbb",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "c02511693302b24036749e77207bcf41560e8d80294eaa0f7d9cfa23f6c75fbb",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "c7523843cd4e34e8f0b0b2e51cff495b13ef7a0987a7c7cd1f9423dcd660c719"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "6aa5f4c8f0091b259aa959c3ae1b7a0276678ff854ee169dbd6ef73d4474a428"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "baf8bca3b5bfc761f8eafb4d18424c5c6f617b26db63b886a11594c6a30ebda2"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "d8dc4e770970bcc5df29dd2abc6882aad9fc0c2c10326dd432b0b1ec2f2626d6"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "6c27b89c0f88587deb104ff30da35a80a6fa93902ed458af12b59d7dba840fab"
+    }
+  ],
+  "visual_observations": "Cream shaker two-door base cabinet with recessed panel doors, brass bar pulls, a dark recessed plinth and an oak worktop with visible grain and a slight overhang. Door tops sit flush under the worktop, and all previous issues look fixed."
+}

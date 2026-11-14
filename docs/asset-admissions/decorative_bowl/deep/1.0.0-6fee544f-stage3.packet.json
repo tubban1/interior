@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-decorative_bowl-deep-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:06:00.096051+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "6fee544f3aec485e5f77b33b6bf73814707e7676635cfbcd610695c5b8bbe56d"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "8d297bfe9165f6f4fc46ac5aa9a6ed925a45b612732d517098de42c89bd95b07"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "ee1b9d4e04646e6e3b1f668b7425b9861ac76d5a17b0f9c61771d1a156cee5d2"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "d81bf5f0e2b65ca7d3d956272f352b8a911bc1b19073a8830c9b8f42dfc77356"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "416e6911f0c0ec42b7edba0f1e15dfad3554843ea413716211dfa97d70cbc88d"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "4129550ac0a92384d83379fd3d8350352d6f9c86daeb98758931080ae8b1c379"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "8133aa29b3c95ff79cd76aa1d2cd9b0c9dce35f13123528363c71f2b840cba9e"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "d5d1463853c954dcc66779f637a65b5319b51f92c56facf80192c17e3344c402"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "ac6b819a245ba417d4d32abdf1dbaae7743a113d64b5f068d1bb5345eda4c482"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "136138cbe4de4192e117a8afdbba79048b78ac38d20cabe257da94a53495976e",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:decorative_bowl/form:deep"
+}

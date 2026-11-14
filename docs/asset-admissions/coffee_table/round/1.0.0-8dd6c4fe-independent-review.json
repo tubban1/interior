@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "8dd6c4fe79b697a31cd057766b0cd648f674da94d410921ada302add795fe0a7",
+    "key": "coffee_table__round",
+    "observations": "Same round coffee table with three splayed tapered legs; wood grain top and edge render cleanly.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "d447dcf11d5fadcddf4240b7551c990df5d60c09548fb4cd313c40279906b273"
+  },
+  "browser_screenshot_sha256": "d447dcf11d5fadcddf4240b7551c990df5d60c09548fb4cd313c40279906b273",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "8dd6c4fe79b697a31cd057766b0cd648f674da94d410921ada302add795fe0a7",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "8dd6c4fe79b697a31cd057766b0cd648f674da94d410921ada302add795fe0a7",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "d447dcf11d5fadcddf4240b7551c990df5d60c09548fb4cd313c40279906b273"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "17c1156fdf125f26f9a9d777bdb5be8ee9183a76b8eabce257d8f1da2fdaa44e"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "3a38d597d22daeac492bd23576fa3037e5138742e3a8590a7ccf1d3b20d8345f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "eba89be41390319a51463fdc71402c5709374f6ab8579c580ee3059165e18e4b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "90a30d04d6934260f901af0b039f1ff7711581100ce246df249bb463914fc3c3"
+    }
+  ],
+  "visual_observations": "Round light-oak top with visible grain and a thin darker edge band on three splayed tapered oak legs; previous flat-white oak is fixed and the piece reads as a realistic mid-century tripod coffee table."
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "babcbd0cc0c01a1d908cd6c5146c00407c79b8dd2fbc9e669d471dbd4f7c805e",
+    "key": "bedside_table__drawer",
+    "observations": "Oak bedside table with drawer, brass bar pull, open shelf and four legs matches Blender, including vertical side-panel grain; textures and normals intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "4315f217f38f735e4ef469cfffb0a354c33d92054e018392938b878e5e4c10f8"
+  },
+  "browser_screenshot_sha256": "4315f217f38f735e4ef469cfffb0a354c33d92054e018392938b878e5e4c10f8",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "babcbd0cc0c01a1d908cd6c5146c00407c79b8dd2fbc9e669d471dbd4f7c805e",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "babcbd0cc0c01a1d908cd6c5146c00407c79b8dd2fbc9e669d471dbd4f7c805e",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "4315f217f38f735e4ef469cfffb0a354c33d92054e018392938b878e5e4c10f8"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "153c3fe4439148d5d483bf86c43d94b3967851c24cb7050ce229ebff06caa3ff"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "5a843cce0ccd480837559bea3340ed897e2f49996f0f1b0d3ecda0a7ae0c5204"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "759fb9e1abd355b84e5d43e27a81016d5fec1dc2c756e13c833485721ee154d7"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "7fbfeb54f675659f494a9fcb67f80049ed115d9b1b72e667ee6de1af24bec70a"
+    }
+  ],
+  "visual_observations": "Light-oak nightstand with a flush inset drawer and brass bar pull, open lower niche with consistent oak grain, and four square legs. Drawer no longer looks ajar and the speckled niche texture is gone."
+}

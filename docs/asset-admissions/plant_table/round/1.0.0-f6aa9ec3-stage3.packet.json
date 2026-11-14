@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-plant_table-round-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:07.396977+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "f6aa9ec36d999f4589a2f0e41c7e0a69204b7f5ebe0c4d2dc41a2656a13bdc32"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "e56b240324d5aa7b968eb20e8d6cfb284e4be009316da249960e0444ed9188d2"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "bd272f49b47b46f70f242aac8310ecee96fca8b7167468ae450eb43c5696034e"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "98801004eb5ac5e4c5e6d0b0d83c9fdfa5287e1f6908b24076ed230baf2ab2c8"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "4ae148e4fd9ca59578250a7fcd005ddc6ddd3a25b39efe1a8caeb395c81e31dd"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "26c98553248031f89aefdd7980563c4b44350731970baa67028a71c6a76711c0"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "f163c79d756528d9f7d5e6e534930a7a35ec72c2b5c9b6046665d01e0ebbfdb3"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "02e596e85fde4ca3c494c9f36eb23b092abcd8396cbb2bf3b12de56cbf9691bf"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "012c9a50769ece3279a6fc6d21ec2f1e5abc1675bc98325c6e6de54e07c1678f"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "46dc5e08bc97eee5381b188405490dbd35f4bfd0b5f8096c81a4751a22ebdafc",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "a0a1cad452f672948aeee44320f4b339223b4846",
+  "stage": 3,
+  "task_id": "family:plant_table/form:round"
+}

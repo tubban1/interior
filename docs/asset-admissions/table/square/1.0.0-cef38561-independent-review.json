@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "cef38561b6fb1e47d0071862b138c6ffc1ffd39011ae80414ee0d4b73ef62a81",
+    "key": "table__square",
+    "observations": "Browser shows the same square table with apron and four tapered legs, oak texture on top, apron and legs consistent with Blender; slightly warmer tone only.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "3e45fd1881806cb34f2a9c64b585573314a2ada7fa4ce47dad12c34bc8e81378"
+  },
+  "browser_screenshot_sha256": "3e45fd1881806cb34f2a9c64b585573314a2ada7fa4ce47dad12c34bc8e81378",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1b",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "cef38561b6fb1e47d0071862b138c6ffc1ffd39011ae80414ee0d4b73ef62a81",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "cef38561b6fb1e47d0071862b138c6ffc1ffd39011ae80414ee0d4b73ef62a81",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "3e45fd1881806cb34f2a9c64b585573314a2ada7fa4ce47dad12c34bc8e81378"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "58f8f14ae09e1941fa74519d23bc4f641bc91a1e57f8ab8399424d4e0e21bb4f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "2da95f7d6aaf3d13ee0f547bc7e24930887893bdbd95d917edd64d3d523ddc10"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "5b4ff51025891e2d6441b01b57198edc521ba81a2863cea0c2ff38e372dbf41f"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "234cba25fcdc5de0f8f33664ba317fa5693504d7cdc81f62687b5a512c24e932"
+    }
+  ],
+  "visual_observations": "Square 90 cm oak table with tapered legs and apron; grain now visible on the top and legs, proportions and joints look clean."
+}

@@ -1,0 +1,137 @@
+{
+  "asset_id": "sofa_two_seat_40edc992db25e1a1",
+  "family": "sofa",
+  "form": "two_seat",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-desktop-webgl.json",
+          "sha256": "5cf97adbf042dde0029545e199a2d80a322baf9205466988bebe081a02fe0459"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-desktop-front.jpg",
+          "sha256": "373027e8bf5c5f8a9262dbb4e5bea56233c3c4d958b872188f167d4a095af848"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-mobile-webgl.json",
+          "sha256": "76f574a3a779b92019a423b876568775107d87e526f4c2cda18d404345f07256"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-mobile-front.jpg",
+          "sha256": "918f33e18d83b3e77f9e73923e7c1588b31401045e53f05932111df1c87ab73f"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-machine.json",
+          "sha256": "b5115688efa1537fc9b2cc28c573c95bec9308773f1a5d2a544a8d6e6e53e5b3"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-stage3.packet.json",
+          "sha256": "ac8bfae79e887ab05a5dc4b3080c70f803fc6f9e2a00f10f8a7ae89380f1e285"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-source-rights.json",
+          "sha256": "6a9188744c4754a4ae2b37ec92314fd5b48bb17b44876af5758d05f8a6cf3515"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-rights-release-audit.json",
+          "sha256": "566a421a5eabe3c8707d58a28a8907bd174115c150cb3b3d265aae8833b83fbf"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-blob-remote-sha.json",
+          "sha256": "7758f9c9440f3a65f50e702df25b1d8fc12d0cb2b4435ebbfb2a894e9982851e"
+        }
+      ],
+      "remote_sha256": "68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-desktop-webgl.json",
+          "sha256": "5cf97adbf042dde0029545e199a2d80a322baf9205466988bebe081a02fe0459"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-desktop-front.jpg",
+          "sha256": "373027e8bf5c5f8a9262dbb4e5bea56233c3c4d958b872188f167d4a095af848"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-reviewed-viewer.png",
+          "sha256": "b65abe37c1626c1faaf3da0eeac065a177f509b49f7b375756a4feba27960e64"
+        },
+        {
+          "path": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05-independent-review.json",
+          "sha256": "4782cca739c0606730fe6911f34384c29e764e96c76cf34492025303face73e1"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/sofa/two_seat/1.0.0/68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T04:51:55.704288+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "b65abe37c1626c1faaf3da0eeac065a177f509b49f7b375756a4feba27960e64"
+  }
+}

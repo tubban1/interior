@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "3164d9c6d19ef46bdb312e44a580681c10073e94c0723a94996176d508bd696d",
+    "key": "fan__ceiling",
+    "observations": "Dark motor housing, chrome downrod, light-kit and five wood blades all present with textures; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "8e008faf42a3ac1758b73cd80364090c158b022d0a14c762a05c86c1e52ed719"
+  },
+  "browser_screenshot_sha256": "8e008faf42a3ac1758b73cd80364090c158b022d0a14c762a05c86c1e52ed719",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "3164d9c6d19ef46bdb312e44a580681c10073e94c0723a94996176d508bd696d",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "3164d9c6d19ef46bdb312e44a580681c10073e94c0723a94996176d508bd696d",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "8e008faf42a3ac1758b73cd80364090c158b022d0a14c762a05c86c1e52ed719"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "97eee08e032fa9f2cc3ac10035262e432ec78d799c2b77660a2d1f92c593ad11"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "f561698679095b84d95147658eba288fba2c9f5e15fe0206a2b72d06e3a42375"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "c052cb2904199e04ad78dd8f939e8089395274e7f3ca73146b2ce25616d94334"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "a08012c59d72b3f306da51aced014ab0b289d59f3ed57e1fea1045e122485ec8"
+    }
+  ],
+  "visual_observations": "Five oak blades with visible grain attached by metal brackets to a dark motor housing, short downrod and ceiling canopy; proportions plausible for a ~105 cm fan, no floating parts seen."
+}

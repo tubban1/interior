@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-coffee_table-nesting-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:50.189024+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "774085663475957f242cf4f33ae8f2e2e68dbf98fe5491984d64ef21222d3dd4"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "a4a1a9b66995e704ac7ad6c89619b438c8c67abf76ded8169a8c4c2619d4d3c9"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "30b5586149a5d1e3c17311c1b12fcabf276659e92d36869a771bbacd4a6d749a"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "1aacd43203c703258e16192511123988cd432fc046c839de17631d9622a33956"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "83ae54bc2bbe29dcade64f29f4f84bd488bf818a271f17dd4032fe8fb3c7286c"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "ae91163be5af859ac840d3b74dce37e215e9c9f5257438eefb93d3c1f775d9b9"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "09734a64c6358f02c179745b611f3ea2421412289d9cdfb9cb1406a0751b4f8f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "cf873981ba4485f3285f28586a4b6bee2a08c3f4b4eb55de534e9b0ad1b11774"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "793283c02f07048e0c10f1211be3c272b205a36fde49980d6dc91d50fe12c8ba"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "e5fb53e725f33e95fa73f7006f6410d042b15421dc4a29aa3acc2a60e10aceb8",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:coffee_table/form:nesting"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-coat_rack-floor-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:04.748124+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "471f04128458ae2f0ee2306d7f17ddfc2a33d8684df8225f70c594fabdee3385"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "fd2d68a62a0cba711aed3d1b48246f6f9f0ce46e6b8c4f00de85c3f3ab35331c"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "df058c9d424b17d65b687c2b13603a4988df8ca0d6ee68297cde69ed7547ca76"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "32e7f1c65c74a38be0a4773a9b2e8bcf0e9d59679f42fe3d1973b77fa58347bf"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "5f3be4cb814f92200859e521ecc43ecabeea1abb014445e667dbe7c34e125b06"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "973f36fefdc1a9dcf61b5e4af502f32f4168cc9ef35bbb66ca085bbf4cb5821c"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "04eb8522a395bc85924ec6335d4e29331e98c940e55c199577879b69532a3c8f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "a91c1a4afccd20080b62e0475b2ba2782a88a9f67697cc65bc5e96bc2a0fc5fc"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "3580c399985155a7fdffefe65c78b264baab75613c0931c189e621089793e007"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "3f12aa269c73953cbb770e188ac134fb81f8828b7570490a793ee94f57574c20",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+  "stage": 3,
+  "task_id": "family:coat_rack/form:floor"
+}

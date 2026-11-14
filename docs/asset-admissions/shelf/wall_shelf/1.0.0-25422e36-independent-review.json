@@ -1,0 +1,53 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [
+      "brass brackets not visible at this single high-front camera angle (occluded under/behind the board; all 11 meshes and 3 materials reported loaded) - not a defect"
+    ],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "25422e361eeba11f50e6c42e8ec00af8e8056b7a5dc710651670b4d4aa3ac0e4",
+    "key": "shelf__wall_shelf",
+    "observations": "Browser shows the same 80x22 cm oak board with clean grain on top and edge-grain on the front edge; the rear brass brackets seen in the Blender views are hidden by the board at this viewpoint, with no material or geometry faults visible.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "51a67969369fd80f3bb471f63bd4854c5406a30f0cf196a7aedd3b8649db3aae"
+  },
+  "browser_screenshot_sha256": "51a67969369fd80f3bb471f63bd4854c5406a30f0cf196a7aedd3b8649db3aae",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1b",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "25422e361eeba11f50e6c42e8ec00af8e8056b7a5dc710651670b4d4aa3ac0e4",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "25422e361eeba11f50e6c42e8ec00af8e8056b7a5dc710651670b4d4aa3ac0e4",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "51a67969369fd80f3bb471f63bd4854c5406a30f0cf196a7aedd3b8649db3aae"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "d1814d759b032379b37e36a7d8c04a8d0a6ed803c69988f3694f8a9ba5dde259"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "090ed0aa6522851e49c4cc54246b7c64afe5f7db36f76d26a72e67ce20f3f55f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "946988d68e1258430ea6c7650ee4586d34ed450a0b0670ff45b2d42d52acb324"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "8e26810415405d33cfbebad0b1286945217794bba65fd86b566efb7bce6f5799"
+    }
+  ],
+  "visual_observations": "Single 80x22 oak board with visible grain and two slim brass L-brackets at the wall edge; reads as a wall shelf rather than a bench now. Brackets are slender and one renders with a pale highlight in front view but are attached."
+}

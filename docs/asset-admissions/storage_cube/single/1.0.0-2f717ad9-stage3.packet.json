@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-storage_cube-single-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:08.755840+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "2f717ad9eaa6d65586b4d8503da5b654a6014f0c5c78d169a14e1d4bd1a62860"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "cf8cd987271db0978bbb70c0354ac19697e91d0798b8320370e5846f0e2ffee1"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "5d2c538d47d21ad1566aac8dadde1c48b7f267bf5243f0547aa11dc9393c280c"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "e8fa5f29fe12b622460dcf32f4c990d9968d91aa83fcf4e6a3418fc632334005"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "485e1b384b8273b48304f9baef178c1c4df0cd49093301741b0b7ce26f4dda65"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "282ed6465b0dea199b3008421941aff8c824bc56cde348557cb3886ec709955c"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "7d7066b78ceac7a51ab43d22b009d178e24d02a2a2effbcf34c7bc9bc0114d91"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "192349c84d0cfef5259b457f929a5abf015dd978f802980f1a2ba35acdf5d553"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "cfa1672b461c9c40af3dd63ab7e76796a6d1edb9188ede5f0b64dfa89f5e05b7"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "5d698cc770a3e9754890f8ca12e5c6112439c0b1503d8502206b2b8c96ad0033",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "a0a1cad452f672948aeee44320f4b339223b4846",
+  "stage": 3,
+  "task_id": "family:storage_cube/form:single"
+}

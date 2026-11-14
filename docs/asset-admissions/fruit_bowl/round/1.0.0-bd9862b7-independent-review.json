@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "bd9862b742444a47a39decfd0d08464e21c06d0ce2dda9e210347f10389f7c95",
+    "key": "fruit_bowl__round",
+    "observations": "Oak turned fruit bowl with foot; the interior grain pattern discontinuities are the same as in the Blender renders, no browser-only artefacts.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "dca54ff94e235f406746f506956e9d1ac3f9a44c03f2e1a428e11fe92ce0292a"
+  },
+  "browser_screenshot_sha256": "dca54ff94e235f406746f506956e9d1ac3f9a44c03f2e1a428e11fe92ce0292a",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "bd9862b742444a47a39decfd0d08464e21c06d0ce2dda9e210347f10389f7c95",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "bd9862b742444a47a39decfd0d08464e21c06d0ce2dda9e210347f10389f7c95",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "dca54ff94e235f406746f506956e9d1ac3f9a44c03f2e1a428e11fe92ce0292a"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "6b35cac4887d05591549bbee0ae3a763a8cce64678944a7bb7d6b398bddcb3b7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "f51b6bfd58b950774e3b8a5c2e7b05396eac243dc96d02ec7c9ea815fea27c14"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "3364a26e204045dbd2e2a7e31aaf1050633e7ed15f856655f86eb6433b5cf544"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "b645e38d9746b39c23bd7f293ce2f4a36884dcd38ec7c234c482bccb5f08efaf"
+    }
+  ],
+  "visual_observations": "Solid turned oak bowl with a foot ring, visible wood grain and a modelled hollow interior; no rods or hub remain."
+}

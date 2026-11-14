@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-garden_table-dining-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:06:02.067400+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "25df6948fe5c254bd1e815a4771d2f1f932f2e32a0dee417c18a398b1152d600"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "95daf8a0441df138365c74d64c7e6d5e1a5686ae2623180ef287a3ebb671487d"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "a8eabecc5ac1c08d127a60d6b794be4a43af8d92a01bce8cd7c1bdcd26d5aa0b"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "d1fa1e462bfed86b46d03df57ec446695cf7ca145ef441c990bce3b4e8d8e34c"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "5259cda3a82a8c189e70322ab57384d98d9357ef9ad35a79f928b9b6c948955a"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "2685f860130322453cf71d5190fe8ef3878ef802a32184bc30ceeac870c85ff4"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "3c25c663f83776be88d572a282be0689d49ed5d12e2b38fd6dc9fdb04931c56f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "1caf3c2d7f3ed3460b3c96ec10081b604ef25d3f763292b231b2f516d73c1857"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "151a63c006ca3ee7ee7f05ee7a9dc0aea86fa5dbff6b208fec93a65e5e7c3409"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "5e3afd5f8532fa9d639e5994bd49530bc2578c23fad0cc85cda3f4d55883df7e",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:garden_table/form:dining"
+}

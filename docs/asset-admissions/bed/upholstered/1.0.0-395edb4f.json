@@ -1,0 +1,137 @@
+{
+  "asset_id": "bed_upholstered_8edbfab8b008996e",
+  "family": "bed",
+  "form": "upholstered",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-desktop-webgl.json",
+          "sha256": "79c19f56c7d3b2745f61c419a781c9b7c2d2d9faac7bb3800f8f86e871eb1481"
+        },
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-desktop-front.jpg",
+          "sha256": "6a819c8d7a3a0d9fa4535bb33c0078f792b48c492da0e1321445357dc8cd3268"
+        },
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-mobile-webgl.json",
+          "sha256": "6be6abe05a5819b248abbd8772c8cc55e9aaf195947f6df75dcca60fa73d5a16"
+        },
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-mobile-front.jpg",
+          "sha256": "f0e5ab148ba1633395ec7f46d2901bcb8e68854c12d32b543479e3a834aafaed"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-machine.json",
+          "sha256": "f1ebc298ba3989641ae28a5d589a28c04fc153feda1bc6ae030180662f266583"
+        },
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-stage3.packet.json",
+          "sha256": "ae664da5050bd64ee293aab26d9845087f34252cb9af434a632a8e0e5e7b663f"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-source-rights.json",
+          "sha256": "c78a36f7f7d97176bc4d3d4a68daa5190df6f1dc11303b68486f04198b5305fa"
+        },
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-rights-release-audit.json",
+          "sha256": "e61097b7029a4cde3117d3c22df9c199794bb4204ae94a494ba589f17d8ae46c"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-blob-remote-sha.json",
+          "sha256": "042d566e99fa5e55f4c4b3188f393c4c3de90b7b937ec06a459cc86885a907e0"
+        }
+      ],
+      "remote_sha256": "395edb4f3366ec5c95ee1851737f5c9d5f14cc5a5a5bce801929835032ed9197",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-desktop-webgl.json",
+          "sha256": "79c19f56c7d3b2745f61c419a781c9b7c2d2d9faac7bb3800f8f86e871eb1481"
+        },
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-desktop-front.jpg",
+          "sha256": "6a819c8d7a3a0d9fa4535bb33c0078f792b48c492da0e1321445357dc8cd3268"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-reviewed-viewer.png",
+          "sha256": "1d1819efc5685a38c4c004f3fcf09a35975ce35b542aca8195b91eec830942bd"
+        },
+        {
+          "path": "docs/asset-admissions/bed/upholstered/1.0.0-395edb4f-independent-review.json",
+          "sha256": "63cfc60a5e29dc6f215d5eb110d1eaf888aaa41d57f648c11cc7535fa92911f9"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "395edb4f3366ec5c95ee1851737f5c9d5f14cc5a5a5bce801929835032ed9197",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bed/upholstered/1.0.0/395edb4f3366ec5c95ee1851737f5c9d5f14cc5a5a5bce801929835032ed9197.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T03:35:45.648522+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "395edb4f3366ec5c95ee1851737f5c9d5f14cc5a5a5bce801929835032ed9197",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "1d1819efc5685a38c4c004f3fcf09a35975ce35b542aca8195b91eec830942bd"
+  }
+}

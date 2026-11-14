@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "cd8d44ddfcbfe2bcb48a72b031cc05346da55505216ce14334b5676852556a26",
+    "key": "chair__upholstered",
+    "observations": "Oat upholstered seat and back with piping on oak tapered legs matches Blender; fabric sheen renders evenly without blowout.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "85b3adb9dc816617bf1828be4bf3db4f5b87bc3b2bc552043ab2cbb1f48c6462"
+  },
+  "browser_screenshot_sha256": "85b3adb9dc816617bf1828be4bf3db4f5b87bc3b2bc552043ab2cbb1f48c6462",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "cd8d44ddfcbfe2bcb48a72b031cc05346da55505216ce14334b5676852556a26",
+  "vision_assessment": {
+    "confidence": 0.9,
+    "decision": "approve",
+    "glb_sha256": "cd8d44ddfcbfe2bcb48a72b031cc05346da55505216ce14334b5676852556a26",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "85b3adb9dc816617bf1828be4bf3db4f5b87bc3b2bc552043ab2cbb1f48c6462"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "b0edbdfd240186d2f500b7e2765c577d23fbe67976cc8d17a7a1f85e2d462035"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "f81a2d5fefd49372d1ba36ca3bc3a75e8cada1137d95ad89a281f8c9a80efad1"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "832882ee97bb7c5713320942d4ee748bbfd5eb7f572e9b401328b1771a9caae2"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "60334ddd25d763a2a08208534dfb492fd808659d687d5e7ae060917694f8b247"
+    }
+  ],
+  "visual_observations": "Upholstered dining chair with soft linen seat cushion with welt and padded back on tapered oak legs and apron; fabric reads as fabric, clean proportions."
+}

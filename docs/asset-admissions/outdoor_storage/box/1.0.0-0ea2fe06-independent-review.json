@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "0ea2fe068bd1ab3dca403b57fa9895aba7b62a2b5b5c0ac8b25271a5bb0a41cc",
+    "key": "outdoor_storage__box",
+    "observations": "Same sage slatted outdoor storage box with lid hasp and side handle; materials intact (feet just out of frame at this angle).",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "cbfb4697c04d75e8f46424e48f13354633b72686e1e386c36971971c6f49877f"
+  },
+  "browser_screenshot_sha256": "cbfb4697c04d75e8f46424e48f13354633b72686e1e386c36971971c6f49877f",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "0ea2fe068bd1ab3dca403b57fa9895aba7b62a2b5b5c0ac8b25271a5bb0a41cc",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "0ea2fe068bd1ab3dca403b57fa9895aba7b62a2b5b5c0ac8b25271a5bb0a41cc",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "cbfb4697c04d75e8f46424e48f13354633b72686e1e386c36971971c6f49877f"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "c80f9e5ebe5b72dccde31ccd4b0652aa8a1009facd39331a8cfdda08d3614c5a"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "ee2463b8ab2fe95ab9a118fbaae608e31608a4b84ce4a2554dac9a3c9a3736cd"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "f0b9eb9b9aa3940c7f3fc2cbcdee0262fe135519100f1cdfeb0965189bba9baf"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "c72cfb0d78be1cdd624b1a263a63b15411f4c6ac193cf5295ac9e89cdb1e0cca"
+    }
+  ],
+  "visual_observations": "Sage deck storage box with horizontal slat panelling on all sides, a slatted framed lid with a front latch, recessed side handles and small feet. The lid sits flush with a slight overhang and no dark gap."
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "72964d900e706f93c9094b0ae7ce1e98e16379e67e65688b89db406c8c6a3ad9",
+    "key": "plant_pot__round",
+    "observations": "Same sage tapered pot with brushed brass top and base rings; brushed streaks run consistently around the ring with no swirls or seams.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "998e115e559020b61136b83f5495cfefb3f6cdb6bb072ee054c64eeab093c2bc"
+  },
+  "browser_screenshot_sha256": "998e115e559020b61136b83f5495cfefb3f6cdb6bb072ee054c64eeab093c2bc",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "72964d900e706f93c9094b0ae7ce1e98e16379e67e65688b89db406c8c6a3ad9",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "72964d900e706f93c9094b0ae7ce1e98e16379e67e65688b89db406c8c6a3ad9",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "998e115e559020b61136b83f5495cfefb3f6cdb6bb072ee054c64eeab093c2bc"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "fb450e9fa98c679abb48b8337fed518810dabf6333009a6aff8a642a0deac074"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "ee2d769a8013276ced9975e53cdaca9e0ff8ac5d88f7d1b06426f545de5b13b1"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "d82be0d0baac96c9eb63610b3d3acabece674fdf16e121e9eed485abb87faf5b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "26b23cea3325f8965eed4f49e68522ac119c0f7f1036518a9ea9799929cdc95c"
+    }
+  ],
+  "visual_observations": "Even sage ceramic body, tapered, with brass rolled rim and base ring; interior wall and raised inner floor visible in top view. Dark blotchy lower gradient is gone."
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-tablecloth-fitted_drop-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:51:56.491254+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "d876ba93ee9b2c5c7260529371365e6ab193bb8a771116d302a458097802f06d"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "385379e157c208e6e5db2dc89fc38ab378054d7c4ee4647591304a2c54d9affe"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "1c653e4e912aec2e319374345e4b71f9c183d02effe8e048b4adba36c071004e"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "3471c24e764c0fcaa9263099489897f648847671f3d39b1334f493888770c027"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "395a266e61eabe313f2b1b7ea3c07006ca97f776ed42f9a00763e913bb2ea141"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "72ec4fb36c5e419c62fad9dcd6a256edf2d0493e8c0fa55e37c4fa89c5008ba3"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "49a2d9a41bba06fc15e22ae60c89fb256478368a406cc6c3e2cee0a419ed81eb"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "675b227ea7303bf476511ae67dcf060f0690fde4246df3cb423a566fc48aa654"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "836294bc218e7f891bc15329227043ef445056e6aae53ee458e461553720ff1a"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "e4e9936580831c247b8faca81a45eb7c4e64ae4f676b31f15dbf87663f31c012",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "a5c1d933c8638b36cb914df56cf4cfd066529c79",
+  "stage": 3,
+  "task_id": "family:tablecloth/form:fitted_drop"
+}

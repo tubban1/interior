@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-computer_keyboard-compact-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:59.272897+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "2814c9f58551e47a77997ed6452cd1fd9933e4a2d76a3901e588c413c2e59c4a"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "b282f93ffa0475c15712a549fe1f36d905bef88e9547e90ddf3edc8c0caf7f29"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "3d2c7668b13ec5e6241da28d3a0f1065f6593a4d792f1f6dfbc8b0683b82df72"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "5a1ad1edd9b3848abde0cef9d766e1fd94d00b29713b002493a1f529127ec6e2"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "0628a435b8f98b1f038228aa7fd2758e1d6419778eeb3842f9b49160e2e46523"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "5d523b7a89839191eedf1fd4853be4d0b05cb604962ed269c04fc0ba88278998"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "7dbfaee576d6d74614e896998272b8ac83f550bf5d97d84adb77ceac3312addb"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "40e338d0784db42dc7b9e1b7866bf4490c0e6213811ded0430d95309a8bc99ea"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "84e9d4e6a823b891de28f515917f55245111bc086b22f4bbfe7cef50f255e391"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "ff8018da05e3fd944d55151de5b3cec65117c3874bce54845caf6f292494866d",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:computer_keyboard/form:compact"
+}

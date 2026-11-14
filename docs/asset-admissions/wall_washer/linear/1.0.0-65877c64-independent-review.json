@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "65877c64d134ca49b6624a9ded0a593ef0c666d422146765f94d6010db21c050",
+    "key": "wall_washer__linear",
+    "observations": "Same linear wall-washer bar with dark housing, aluminium end caps and wall brackets; materials intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "971f75b633ff778fea41c935d775233db807e11568fa2f1520d02848a297d30e"
+  },
+  "browser_screenshot_sha256": "971f75b633ff778fea41c935d775233db807e11568fa2f1520d02848a297d30e",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "65877c64d134ca49b6624a9ded0a593ef0c666d422146765f94d6010db21c050",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "65877c64d134ca49b6624a9ded0a593ef0c666d422146765f94d6010db21c050",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "971f75b633ff778fea41c935d775233db807e11568fa2f1520d02848a297d30e"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "2b5ae1ace74f62aa4d9bceafdbf63c7fe209fa1678319f4bfbf44274fa792871"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "c1b89d9f53834937948effe7f259901ff35a12196c3587eebd48681d8068f31f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "eacfbe852828ea392641ca287d8705e179cd6dd3aa2331030229b3762c87522d"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "c5a71a04602fdf1bd52cec5439fbb08f772897f83e0a06da26e3089014ec8ee3"
+    }
+  ],
+  "visual_observations": "Profiled dark metal housing with rounded aluminium end caps, a full-length opal diffuser strip on the emitting face and two mounting brackets; reads as a real linear wall washer."
+}

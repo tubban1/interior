@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "fe12e20939331d93307e2f7786278a1f5358f58967115f36ca0b33cbc79115dd",
+    "key": "home_climbing_wall__panel",
+    "observations": "Oak climbing panel with T-nut grid and coloured holds on black A-frame support matches Blender front view; top cropped by framing only.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "fdd3634a189ee177840e7fa39f4113cb7a02c32ced6857e839f9c6c738107d2c"
+  },
+  "browser_screenshot_sha256": "fdd3634a189ee177840e7fa39f4113cb7a02c32ced6857e839f9c6c738107d2c",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "fe12e20939331d93307e2f7786278a1f5358f58967115f36ca0b33cbc79115dd",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "fe12e20939331d93307e2f7786278a1f5358f58967115f36ca0b33cbc79115dd",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "fdd3634a189ee177840e7fa39f4113cb7a02c32ced6857e839f9c6c738107d2c"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "74c4f64e9d03e0e837d78b67e614c385607b1cb7cc8b78d079ac6c1260845115"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "62f62551921827b42b39eaa345f6a7899df4b2bdcf178a102dcabea44d1285b2"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "b443d6ab38a509c35c5291be01486bdcb821318a9eff60eb92b0b3083bd1da6f"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "b7f07a33f6daa2bbe1b92abb35d5e20f0174adee99a8ff45229c3ca7b09c1ca2"
+    }
+  ],
+  "visual_observations": "Plywood panel with visible grain and T-nut grid, holds of varied shapes/sizes in sage, terracotta, white and charcoal, steel grid frame and A-brace kickstands on the back; no visible hold clipping or bolts poking through. Holds are small and sparse but plausible for a home wall."
+}

@@ -59,8 +59,15 @@ class AutoFurnishTests(unittest.TestCase):
             self.assertNotIn("data",result)
 
     def test_no_published_items_cannot_claim_furnished_room(self):
-        result=agent_service.prepare_design(
-            "Create a dining room for four people",space=copy.deepcopy(self.room))
+        # The real catalog now publishes 105 GLBs. Simulate unavailable
+        # dining furniture instead of assuming global published count is zero.
+        with ExitStack() as stack:
+            for family,form in (("table","drop_leaf"),("table","rect"),
+                                ("table","round"),("chair","dining_wood")):
+                for asset in engine.TIERS.get((family,form),[]):
+                    stack.enter_context(patch.dict(asset,{"reviewed":False,"public_url":None}))
+            result=agent_service.prepare_design(
+                "Create a dining room for four people",space=copy.deepcopy(self.room))
         self.assertEqual(result["status"],"needs_input")
         self.assertIn(result["reason"],{"approved_furniture_unavailable",
                                         "required_seating_unavailable"})
@@ -72,8 +79,11 @@ class AutoFurnishTests(unittest.TestCase):
             room["openings"]=json.loads((ROOT/"cases/spaces/04_narrow_dining.json").read_text())["openings"]
             result=agent_service.prepare_design(
                 "Dining room for four people",space=room)
-            self.assertEqual(result["status"],"needs_input")
-            self.assertNotIn("data",result)
+            # Newly published dining assets genuinely fit the measured
+            # entrance. Require solver validation, not an obsolete rejection.
+            self.assertEqual(result["status"],"ready")
+            self.assertTrue(result["compiled"]["validation"]["ok"])
+            self.assertEqual(len(result["compiled"]["solution"]["items"]),5)
 
 if __name__=="__main__":
     unittest.main()

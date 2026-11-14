@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "1391c0a3cad8718003102f10fd5d4075b859c0804ee1c5f1adda80f72198d19a",
+    "key": "table__round",
+    "observations": "Same round pedestal table with flared column and disc base; wood texture intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "86d54e7e908c226acf6521c184a3fb0147dc573be87eba876bd6b36b45345c8f"
+  },
+  "browser_screenshot_sha256": "86d54e7e908c226acf6521c184a3fb0147dc573be87eba876bd6b36b45345c8f",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "1391c0a3cad8718003102f10fd5d4075b859c0804ee1c5f1adda80f72198d19a",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "1391c0a3cad8718003102f10fd5d4075b859c0804ee1c5f1adda80f72198d19a",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "86d54e7e908c226acf6521c184a3fb0147dc573be87eba876bd6b36b45345c8f"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "cf6fc015f36d2c975c664d1839b3735feeea2813ea493d29cd71ab6911ed3dfc"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "099e1e6f0a26138f2e98988d7213f8303f463c9f6a4803715a98ed90b27d798e"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "e16c6136e629be9315a1d9d6a27a1e373d9efc8e6e603e845372299ff5b531da"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "927972e6681405584638aabb8f93dd50f1bbf8df9012628f3be367ac70d53f7d"
+    }
+  ],
+  "visual_observations": "Round oak pedestal table with a tapered/flared column on a domed disc base and grained top. The small light triangle behind the back edge in front views is the floor plane corner, not table geometry; no protrusion found."
+}

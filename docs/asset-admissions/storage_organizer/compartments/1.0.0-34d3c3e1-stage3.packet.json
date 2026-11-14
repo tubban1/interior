@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-storage_organizer-compartments-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:57.387610+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "34d3c3e19ea8c27f5a5257bed9744fa15b9c15d0243d8905710e571123f75afa"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "842d2ab723f64c8fda596af75c195ff89b24951c317504a38a1c062f8c957702"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "9f2dd0af5b6755a1a6b25c53d00f1c3d3083c473a7de615891ae5d472c7eb38d"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "5faf6e3697d05f46b181d654c30957396c930d2ad309e09b0e9db870dc5b531c"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "1f4e1b6e07214be6a152b5623e6c409647144c734133b4971ef927d456318bc8"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "e0ce7c7c83324a68b99795aa25700a916cfc3bd9412857774ee8fb657cec786f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "18fd4f98a0a91098a09870aab0886eb0e6764577e94a771ca4d08718a2f2ccec"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "a20ea4fc57fdb26c5d6e559d1ec863e8be6fbe5a8ba80229c969039c30de77b6"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "ce9e4da36b7e22af7ad1011c67b71596f3bcb3dca3552897aadc98b370492d1c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "237b6e9e06f7cd1319e2f9913527cbddb6ea32981df0fce3bfb36eb694254ac9",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:storage_organizer/form:compartments"
+}

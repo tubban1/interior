@@ -1,0 +1,137 @@
+{
+  "asset_id": "workbench_metal_f275e1f39494139f",
+  "family": "workbench",
+  "form": "metal",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-desktop-webgl.json",
+          "sha256": "0e9df7ed397e4ce2efde45db252ea4a69951506a3aea135f179c92168de0b149"
+        },
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-desktop-front.jpg",
+          "sha256": "6ad54617e73ed59395e8c99181fac8267fce54c942df9031833b2ff80a777e86"
+        },
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-mobile-webgl.json",
+          "sha256": "6d3a6845f4f1d47efcb57faf850f33e0b9d8f543137450f2af9fced04279767c"
+        },
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-mobile-front.jpg",
+          "sha256": "49babb283969aaffa1423e972f10745534989de6adf5276c98888797a3af71e8"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-machine.json",
+          "sha256": "50c85d27044dbba95090003c34f4efcab1c180acdb94df898a659a45b05cd634"
+        },
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-stage3.packet.json",
+          "sha256": "02af4a2614d09735ef8ab159d0165bf2f14c2a2574bce7bfe2ed184d63231d6a"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-source-rights.json",
+          "sha256": "897eeeb9d03846be17c75ea1907be4efc0bf893ae541df7fb36f45db30998309"
+        },
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-rights-release-audit.json",
+          "sha256": "81feadacf95aed118a13b87c4eb49b02d64cefb80d8419d0b0abc3242ac245ff"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-blob-remote-sha.json",
+          "sha256": "0450a28bf948e44fc7774d0cf08f0e3f758a413135bf006cfc5844b824663210"
+        }
+      ],
+      "remote_sha256": "921b2f1287228b93fdb604649e76ab4b50764b6a2115da677af3dc547ae910d6",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-desktop-webgl.json",
+          "sha256": "0e9df7ed397e4ce2efde45db252ea4a69951506a3aea135f179c92168de0b149"
+        },
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-desktop-front.jpg",
+          "sha256": "6ad54617e73ed59395e8c99181fac8267fce54c942df9031833b2ff80a777e86"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-reviewed-viewer.png",
+          "sha256": "6b7a9500f10efb0992ea820dcf4fb340bbe8630d850c7c9a0d34eea55353b1c3"
+        },
+        {
+          "path": "docs/asset-admissions/workbench/metal/1.0.0-921b2f12-independent-review.json",
+          "sha256": "c411f094b4f04a7ebeed40575086ce39c16e2b8ba14aa0978877a304f159e1bd"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "921b2f1287228b93fdb604649e76ab4b50764b6a2115da677af3dc547ae910d6",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/workbench/metal/1.0.0/921b2f1287228b93fdb604649e76ab4b50764b6a2115da677af3dc547ae910d6.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T08:30:01.589240+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "921b2f1287228b93fdb604649e76ab4b50764b6a2115da677af3dc547ae910d6",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "6b7a9500f10efb0992ea820dcf4fb340bbe8630d850c7c9a0d34eea55353b1c3"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "8ee82c3791761ad85bdf89db5aa3c0a80b5b772d4ce010f5dc2784caf0e40b37",
+    "key": "bed__platform",
+    "observations": "Same platform bed with wood headboard/frame, draped duvet, two pillows and sage cushion; duvet is bright but retains fold shading, wood texture intact, no transparency or normal issues.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "8501d66059e775aaed65a1a120404560122ca7cb9adb64614891dc8a1e5f2fc6"
+  },
+  "browser_screenshot_sha256": "8501d66059e775aaed65a1a120404560122ca7cb9adb64614891dc8a1e5f2fc6",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "8ee82c3791761ad85bdf89db5aa3c0a80b5b772d4ce010f5dc2784caf0e40b37",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "8ee82c3791761ad85bdf89db5aa3c0a80b5b772d4ce010f5dc2784caf0e40b37",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "8501d66059e775aaed65a1a120404560122ca7cb9adb64614891dc8a1e5f2fc6"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "f512ef999b4508c9c785c04b8e102518bc06f763516a76754397751ed1b3adce"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "66dd54a8fed8e63cd2dd355ba2a6348aa5d066dc69aaf7457c0021c62814a5c5"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "fdabd4233d2570da9dea4866c998dfa17121a1b840f73dca5b01b167f2a3bccf"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "396ffa73c125bdb27614c12ff3860c81f65a6cb358822d2a801ae730378cacee"
+    }
+  ],
+  "visual_observations": "Oak platform bed with panel headboard, white mattress and draped duvet with folds and turned-down cuff, two pillows plus a sage accent cushion; oak grain and fabric now read correctly."
+}

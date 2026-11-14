@@ -1,0 +1,137 @@
+{
+  "asset_id": "vacuum_cylinder_c5237e71a834a806",
+  "family": "vacuum",
+  "form": "cylinder",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-desktop-webgl.json",
+          "sha256": "febe294445fdef238d3a6661f4298ae887a2a0f9f89ea7c27f3115d65f9044ef"
+        },
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-desktop-front.jpg",
+          "sha256": "9ec369dd9557eb297ae24b993c5dc22b6bbea50f7cfa31634fb558ef35b7f477"
+        },
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-mobile-webgl.json",
+          "sha256": "bff4939956e58d91138ed36b05563b60608acdd9c2e1bf225d89d80302511dc5"
+        },
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-mobile-front.jpg",
+          "sha256": "b8d76ced92a7bac84f8c4b4ee2c6b359e816b92f5fdfe02c8119260dd6b3120d"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-machine.json",
+          "sha256": "b85230114ebcc81fb17689312dfde9b039ec40a74c0f79f68224d2bfc69b7d76"
+        },
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-stage3.packet.json",
+          "sha256": "ea20dd71ba4297047a7d5a6473631c215175a6b80600df8e644cba0750642d04"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-source-rights.json",
+          "sha256": "03ce12f614f57b77706c23b5813d05fedbeafe9ae8ac7c6d9ee8fe21111b6dcd"
+        },
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-rights-release-audit.json",
+          "sha256": "a258d98847b8bb3d7bb9237f217fd26b994565d292a8a98ced5f7aff65ebba94"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-blob-remote-sha.json",
+          "sha256": "2ae0732735887ba7ff655d791ccb78ef36b6d6705bb3c931e66ced90bec0e029"
+        }
+      ],
+      "remote_sha256": "6cfe93b6ffeaa0c3639f929e218f768de34bc8da84d774d04e015ac4ef7684d0",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-desktop-webgl.json",
+          "sha256": "febe294445fdef238d3a6661f4298ae887a2a0f9f89ea7c27f3115d65f9044ef"
+        },
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-desktop-front.jpg",
+          "sha256": "9ec369dd9557eb297ae24b993c5dc22b6bbea50f7cfa31634fb558ef35b7f477"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-reviewed-viewer.png",
+          "sha256": "37288df93ad183076504429f257270be5d6a1819cd60aecaceca890669b0e025"
+        },
+        {
+          "path": "docs/asset-admissions/vacuum/cylinder/1.0.0-6cfe93b6-independent-review.json",
+          "sha256": "17d13ee8eda94d41cdd72bc753618399708131b6495bc7e83941d3f581857044"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "6cfe93b6ffeaa0c3639f929e218f768de34bc8da84d774d04e015ac4ef7684d0",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/vacuum/cylinder/1.0.0/6cfe93b6ffeaa0c3639f929e218f768de34bc8da84d774d04e015ac4ef7684d0.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T08:30:00.484480+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "6cfe93b6ffeaa0c3639f929e218f768de34bc8da84d774d04e015ac4ef7684d0",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "37288df93ad183076504429f257270be5d6a1819cd60aecaceca890669b0e025"
+  }
+}
