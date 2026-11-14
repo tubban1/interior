@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import re
 
+import parameter_system
+
 # Frozen GLB hash -> exact exported material name. This is NOT a new published
 # asset or material variant; it is a scene-local, reversible viewer treatment.
 UPHOLSTERY_PROFILES = {
@@ -38,28 +40,74 @@ COLORS = {
     "sage": "#A1B39D",
     "forest": "#557667",
     "terracotta": "#B86F58",
+    "black": "#26282A",
+    "walnut_brown": "#72533C",
+    "oak_honey": "#C39762",
 }
 COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
 
 def validate(appearance: dict | None, asset: dict) -> dict | None:
     from engine import CloudError
-
     if appearance is None:
         return None
-    if not isinstance(appearance, dict) or set(appearance) != {"upholstery_color"}:
+    if not isinstance(appearance, dict) or not appearance:
         raise CloudError("INVALID_APPEARANCE",
-                         "Only upholstery_color is supported on verified upholstered models")
-    color = appearance["upholstery_color"]
-    if type(color) is not str or not COLOR_RE.fullmatch(color):
-        raise CloudError("INVALID_UPHOLSTERY_COLOR",
-                         "Use a six-digit #RRGGBB for upholstery_color")
-    profile = UPHOLSTERY_PROFILES.get((asset["family"], asset["form"]))
-    if (profile is None or asset.get("reviewed") is not True or
-            not asset.get("public_url") or asset.get("glb_sha256") != profile[0]):
+                         "Appearance requires material_colors or a legacy upholstery_color")
+    allowed={"upholstery_color","material_colors"}
+    if set(appearance) - allowed:
+        raise CloudError("INVALID_APPEARANCE",
+                         "Only approved material_colors and upholstery_color are supported")
+    colors=appearance.get("material_colors",{})
+    if not isinstance(colors,dict) or len(colors)>parameter_system.MAX_MATERIAL_COLORS:
+        raise CloudError("INVALID_APPEARANCE","material_colors must contain up to 16 material slots")
+    verified=parameter_system.editable_slots(asset)
+    if not verified:
         raise CloudError("FURNITURE_FINISH_UNAVAILABLE",
-                         "This exact published model has no verified editable upholstery slot")
-    return {"upholstery_color": color.upper()}
+                         "This exact published GLB has no audited editable material channels")
+    normalized={}
+    for name,value in colors.items():
+        if type(name) is not str or name not in verified:
+            raise CloudError("FURNITURE_FINISH_UNAVAILABLE",
+                             "Requested material slot is not audited or cannot be tinted")
+        if type(value) is not str or not COLOR_RE.fullmatch(value):
+            raise CloudError("INVALID_UPHOLSTERY_COLOR",
+                             "Material colors require six-digit #RRGGBB")
+        normalized[name]=value.upper()
+    out={}
+    if "upholstery_color" in appearance:
+        color=appearance["upholstery_color"]
+        if type(color) is not str or not COLOR_RE.fullmatch(color):
+            raise CloudError("INVALID_UPHOLSTERY_COLOR",
+                             "Use six-digit #RRGGBB for upholstery_color")
+        legacy=UPHOLSTERY_PROFILES.get((asset["family"],asset["form"]))
+        if not legacy or asset.get("glb_sha256")!=legacy[0] or legacy[1] not in verified.values():
+            raise CloudError("FURNITURE_FINISH_UNAVAILABLE",
+                             "This GLB has no audited legacy upholstery channel")
+        corresponding=legacy[1].removeprefix("Interior/")
+        if corresponding in normalized and normalized[corresponding]!=color.upper():
+            raise CloudError("INVALID_APPEARANCE",
+                             "Conflicting legacy upholstery and material_colors")
+        out["upholstery_color"]=color.upper()
+    if "material_colors" in appearance:
+        if not normalized:
+            raise CloudError("INVALID_APPEARANCE",
+                             "material_colors must specify at least one slot")
+        out["material_colors"]={key:normalized[key] for key in sorted(normalized)}
+    if not out:
+        raise CloudError("INVALID_APPEARANCE","No valid editable appearance provided")
+    return out
+
+
+def resolved_material_colors(appearance: dict, asset: dict) -> dict[str,str]:
+    """Render-friendly canonical semantic slot colours."""
+    value=validate(appearance,asset)
+    if not value:return {}
+    colors=dict(value.get("material_colors",{}))
+    if "upholstery_color" in value:
+        name=UPHOLSTERY_PROFILES[(asset["family"],asset["form"])][1].removeprefix("Interior/")
+        colors[name]=value["upholstery_color"]
+    return dict(sorted(colors.items()))
 
 
 def natural_color(text: str) -> str | None:
@@ -87,6 +135,9 @@ def natural_color(text: str) -> str | None:
         ("sage", ("鼠尾草绿", "sage", "浅绿")),
         ("terracotta", ("陶土", "terracotta")),
         ("beige", ("米色", "beige")),
+        ("black", ("黑色", "纯黑", "black")),
+        ("walnut_brown", ("胡桃色", "胡桃木色", "walnut brown")),
+        ("oak_honey", ("橡木色", "原木色", "oak honey")),
     ):
         if any(m in t for m in markers):
             return COLORS[name]

@@ -12,6 +12,7 @@ import uuid
 
 import engine
 import item_appearance
+import parameter_system
 import layout_planner
 import room_styling
 
@@ -52,7 +53,7 @@ def capabilities() -> dict:
                   "add_furniture", "remove_furniture", "undo_design", "delete_design",
                   "get_scene"],
         "design_prompts": ["design_room_concepts", "review_design_quality",
-                           "extract_reference_design_brief"],
+                           "extract_reference_design_brief", "edit_model_parameters"],
         "design_recipe_examples": ["children_bedroom", "tea_room", "living", "bedroom", "study",
                                   "convenience_cafe", "convenience_store", "bakery_cafe"],
         "automatic_layout": {"mode": "verified_multi_candidate",
@@ -68,6 +69,7 @@ def capabilities() -> dict:
             "photo_upload_bridge": False,
             "reference_image_handled_by": "calling_agent",
         },
+        "parameter_system": parameter_system.capability_summary(),
         "item_appearance": {
             "mode": "per_design_verified_material_override",
             "editable_models": [
@@ -78,6 +80,7 @@ def capabilities() -> dict:
             "named_colors": item_appearance.COLORS,
             "baked_geometry_required": True,
             "source_glb_unchanged": True,
+            "general_material_colors": "appearance.material_colors",
             "visual_only": True,
         },
         "natural_language_edits": ["add approved furniture","resize to approved tier",
@@ -98,7 +101,7 @@ def capabilities() -> dict:
             "wall_themes": sorted(room_styling.THEMES),
             "dark_palette": "dark_children",
             "wall_mural": "generated geometry on an existing opening-free wall",
-            "furniture_recolouring": "verified upholstery slots in signed GLBs",
+            "furniture_recolouring": "audited opaque material slots of all approved published GLBs",
             "surface_material_textures": False,
         },
         "style_note": "Limited surface palettes: Scandinavian, industrial, minimalist, neutral. Furniture styles depend on reviewed catalog variants.",
@@ -688,7 +691,7 @@ def render_projection(row: dict) -> dict:
         permitted_items.append({key: copy.deepcopy(item[key])
             for key in ("id", "family", "form", "asset_id", "glb_url",
                         "position_cm", "rotation_deg", "extent_xy_cm", "zone",
-                        "appearance", "appearance_material")
+                        "appearance", "appearance_material", "appearance_materials", "params")
             if key in item})
     return {
         "ok": True,
@@ -761,11 +764,15 @@ def scene_projection(row: dict, viewer_url: str | None = None) -> dict:
                  "accent_wall": copy.deepcopy(full["layout"]["parameters"].get("accent_wall"))},
         # These are PUBLIC placements necessary to reason about the result,
         # not raw solver internals, private catalog scores or full GLB URLs.
-        "objects": [{key: item[key] for key in
-                     ("id", "family", "form", "asset_id", "position_cm",
-                      "rotation_deg", "extent_xy_cm", "zone",
-                      "appearance", "appearance_material") if key in item}
-                    for item in full["solution"]["items"]],
+        "objects": [{
+            **{key: item[key] for key in
+                ("id", "family", "form", "asset_id", "position_cm",
+                 "rotation_deg", "extent_xy_cm", "zone",
+                 "appearance", "appearance_material",
+                 "appearance_materials", "params") if key in item},
+            "parameter_contract": parameter_system.parameter_contract(
+                item["family"],item["form"],item.get("params",{})),
+        } for item in full["solution"]["items"]],
     }
 
 def plan_appearance_refinement(row: dict, instruction: str,
@@ -778,6 +785,12 @@ def plan_appearance_refinement(row: dict, instruction: str,
     """
     text = _valid_request(instruction)
     if not item_appearance.wants_recolor(text):
+        return None
+    # A user explicitly asking for wood/metal/legs must be routed to
+    # semantic material slots, NOT silently recolored on the fabric channel.
+    if any(word in text.lower() for word in
+           ("木腿","木质","橡木","胡桃木","木头","脚架","金属","不锈钢",
+            "黄铜","wood","walnut","oak","legs","metal","brass","frame")):
         return None
     family = item_appearance.natural_target_kind(text)
     color = item_appearance.natural_color(text)
@@ -799,8 +812,110 @@ def plan_appearance_refinement(row: dict, instruction: str,
     if len(matches) != 1:
         raise engine.CloudError("REFINE_TARGET_REQUIRED",
                                 "Specify the sofa/armchair item_id when there are none or multiple")
+    current=matches[0].get("appearance") or {}
+    if "material_colors" in current:
+        # The newer universal material editor already uses semantic slots.
+        # Continue changing only the correct fabric material without writing
+        # a conflicting legacy key into the same item.
+        asset=engine.find_asset(matches[0]["family"],matches[0]["form"],
+                                matches[0].get("params",{}))
+        legacy=item_appearance.UPHOLSTERY_PROFILES.get(
+            (asset["family"],asset["form"]))
+        if legacy is None or asset.get("glb_sha256")!=legacy[0]:
+            raise engine.CloudError("FURNITURE_FINISH_UNAVAILABLE",
+                                    "No audited fabric channel for that model")
+        field=legacy[1].removeprefix("Interior/")
+        colors={**current["material_colors"],field:color}
+        return {"type":"edit","item_id":matches[0]["id"],
+                "changes":{"appearance":{"material_colors":colors}}}
     return {"type": "edit", "item_id": matches[0]["id"],
             "changes": {"appearance": {"upholstery_color": color}}}
+
+
+_FAMILY_ALIASES = {
+    "sofa": ("沙发","sofa","couch"),
+    "armchair": ("扶手椅","单人椅","armchair"),
+    "table": ("餐桌","圆桌","桌子","table"),
+    "coffee_table": ("茶几","coffee table"),
+    "desk": ("书桌","写字台","desk"),
+    "chair": ("椅子","餐椅","chair"),
+    "cabinet": ("柜子","柜体","床头柜","cabinet"),
+    "bed": ("床","bed"),
+    "lamp": ("灯","lamp"),
+    "curtain": ("窗帘","curtain"),
+    "shelf": ("架子","货架","shelf"),
+    "rug": ("地毯","rug"),
+    "banquette": ("卡座","banquette"),
+}
+_MATERIAL_ALIASES = {
+    "oak": ("橡木","木质","木头","oak"),
+    "walnut": ("胡桃木","木质","木头","walnut"),
+    "dark_wood": ("深木","木质","木头","dark wood"),
+    "brass": ("黄铜","金属","brass"),
+    "stainless": ("不锈钢","金属","stainless"),
+    "metal_dark": ("深金属","金属","metal dark"),
+    "metal_light": ("金属","metal light"),
+    "sofa_fabric": ("沙发布","布料","布面","面料","sofa fabric"),
+    "linen_oat": ("亚麻","布料","布面","面料","linen"),
+    "linen": ("亚麻","布料","布面","面料","linen"),
+    "fabric_clay": ("布料","布面","面料","fabric"),
+    "cotton_white": ("棉布","布料","面料","cotton"),
+    "lacquer_cream": ("漆面","涂层","lacquer"),
+    "lacquer_sage": ("漆面","涂层","lacquer"),
+}
+
+
+def plan_general_material_refinement(row: dict, instruction: str,
+                                     item_id: str | None = None) -> dict | None:
+    """One selected object, one audited semantic material slot.
+
+    This is NOT replacing the material family (oak -> walnut, linen -> leather),
+    which requires the Blender parameter generator and a new approved GLB.
+    """
+    text=_valid_request(instruction).lower()
+    color=item_appearance.natural_color(text)
+    commands=("改成","改为","换成","换为","变成","调成","涂成",
+              "recolor","recolour","change","paint","make","set ")
+    if not color or not any(word in text for word in commands):
+        return None
+    objects=(row.get("data") or {}).get("items") or []
+    if item_id:
+        target=next((x for x in objects if x["id"]==engine.safe_id(item_id)),None)
+        if target is None:
+            raise engine.CloudError("REFINE_TARGET_REQUIRED","Unknown item_id")
+    else:
+        explicit=[x for x in objects if x["id"].lower() in text]
+        if len(explicit)==1:
+            target=explicit[0]
+        else:
+            matches=[x for x in objects if any(
+                a in text for a in _FAMILY_ALIASES.get(
+                    x.get("family"),(x.get("family"),)))]
+            if len(matches)!=1:
+                return None
+            target=matches[0]
+    asset=engine.find_asset(target["family"],target["form"],target.get("params",{}))
+    slots=parameter_system.editable_slots(asset)
+    if not slots:
+        raise engine.CloudError("FURNITURE_FINISH_UNAVAILABLE",
+                                "This reviewed model has no color-editable material slots")
+    # Resolve exact source material names first, then semantic descriptions.
+    named=[name for name in slots if name in text]
+    if len(named)!=1:
+        named=[name for name in slots if any(
+            token in text for token in _MATERIAL_ALIASES.get(name,()))]
+    if len(named)>1:
+        raise engine.CloudError("REFINE_MATERIAL_REQUIRED",
+                                "Several material slots match; use get_scene material slots to choose")
+    if len(named)==1:
+        slot=named[0]
+    elif len(slots)==1:
+        slot=next(iter(slots))
+    else:
+        raise engine.CloudError("REFINE_MATERIAL_REQUIRED",
+                                "Specify which surface material to recolour, e.g. oak, brass, linen")
+    return {"type":"edit","item_id":target["id"],
+            "changes":{"appearance":{"material_colors":{slot:color}}}}
 
 
 def plan_refinement(row: dict, instruction: str,
@@ -844,6 +959,9 @@ def plan_refinement(row: dict, instruction: str,
     appearance_edit = plan_appearance_refinement(row, instruction, target["id"])
     if appearance_edit is not None:
         return appearance_edit
+    material_edit = plan_general_material_refinement(row, instruction, target["id"])
+    if material_edit is not None:
+        return material_edit
     size_down = any(w in text for w in
         ("smaller","shorter","narrower","缩小","小一点","小一些","更小","窄一点","短一点"))
     size_up = any(w in text for w in

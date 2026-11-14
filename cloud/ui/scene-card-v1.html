@@ -44,6 +44,15 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .editButton:disabled{opacity:.45;cursor:default}
 .editButton .ui-icon{width:18px;height:18px}
 .editButton:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.paramPanel{position:absolute;z-index:4;top:53px;right:9px;width:min(310px,calc(100% - 18px));max-height:152px;overflow-y:auto;padding:9px;background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 18px #0002}
+.paramPanel[hidden]{display:none}
+.paramRow{display:flex;gap:7px;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:11px}
+.paramRow label{display:flex;flex-direction:column;min-width:0;flex:1}
+.paramRow small{font-size:9px;color:var(--muted)}
+.paramRow input,.paramRow select{flex:0 0 102px;width:102px;min-height:31px;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:3px;font:12px system-ui}
+.paramRow input[type=color]{flex-basis:45px;width:45px;height:33px;padding:2px;cursor:pointer}
+.paramRow input:focus-visible,.paramRow select:focus-visible{outline:2px solid var(--accent)}
+.paramPanelFooter{font-size:10px;color:var(--muted);margin:5px 0 0}
 .action:disabled{opacity:.55;cursor:default}
 .error{color:#99524c;font-size:12px}
 @media(prefers-color-scheme:dark){
@@ -74,6 +83,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   <symbol id="ic-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 3v6h6M12 7v5l4 2"/></symbol>
   <symbol id="ic-save" viewBox="0 0 24 24"><path d="M4 3h14l3 3v15H3V3zM7 3v7h10V3M7 21v-8h10v8"/></symbol>
   <symbol id="ic-cancel" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="ic-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></symbol>
 </svg>
 <main class="card" aria-label="Interior 设计结果">
  <header>
@@ -87,11 +97,17 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
    <button type="button" id="iso" aria-label="立体示意" title="立体示意" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#ic-cube"></use></svg></button>
   </div>
   <span class="preview-note" id="note">示意布局 · 真实 GLB 请打开 3D Viewer</span>
+  <section id="paramPanel" class="paramPanel" aria-label="选中家具的参数" hidden>
+   <div style="font-size:12px;font-weight:700;margin-bottom:5px">模型参数 · <span id="paramForm">—</span></div>
+   <div id="paramFields"></div>
+   <p class="paramPanelFooter">颜色直接保存；几何/结构需匹配已审核 GLB，否则需 Blender 生成审核</p>
+  </section>
  </section>
  <div class="meta" id="meta" aria-live="polite"></div>
  <div class="items" id="items" aria-label="家具"></div>
  <div class="footer"><span class="hint" id="hint">继续在 Agent 对话中修改设计</span>
   <div class="editActions" id="editActions" hidden role="group" aria-label="家具调整">
+   <button class="editButton" type="button" id="paramToggle" aria-label="编辑选中家具的全部参数" aria-expanded="false" aria-controls="paramPanel" title="模型参数"><svg class="ui-icon" aria-hidden="true"><use href="#ic-settings"></use></svg></button>
    <button class="editButton" type="button" id="rotate" aria-label="将选中家具旋转90度" title="旋转90°"><svg class="ui-icon" aria-hidden="true"><use href="#ic-rotate"></use></svg></button>
    <button class="editButton" type="button" id="cancelEdit" aria-label="取消未保存的家具修改" title="取消修改"><svg class="ui-icon" aria-hidden="true"><use href="#ic-cancel"></use></svg></button>
    <button class="editButton primary" type="button" id="saveEdit" aria-label="验证并保存家具修改" title="验证并保存"><svg class="ui-icon" aria-hidden="true"><use href="#ic-save"></use></svg></button>
@@ -110,6 +126,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   // persist, log, include in Viewer URL, or send as ui/message.
   let editorKey = null;
   let draft = null, dragging = null, transform = null, busy = false;
+  let parameterDraft = null;
   const pending = new Map();
   let nextID = 1;
   function request(method, params) {
@@ -200,9 +217,14 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
       const c=Math.cos(angle),s=Math.sin(angle);
       const corners=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([dx,dy])=>xy(center[0]+dx*c-dy*s,center[1]+dx*s+dy*c));
       const isSelected=selected===object.id;
+      const appearanceColors=object.appearance?.material_colors||{};
+      const editedColors=parameterDraft?.id===object.id?parameterDraft.colors:{};
       const cloth=object.appearance?.upholstery_color;
-      const hasCloth=object.family==="sofa"||object.family==="armchair";
-      const renderCloth=hasCloth&&/^#[0-9a-fA-F]{6}$/.test(cloth||"")?cloth:null;
+      const materialSlots=object.parameter_contract?.current_material_slots||[];
+      const firstColor=materialSlots.map(m=>editedColors?.[m.slot]||appearanceColors[m.slot])
+        .find(v=>/^#[0-9a-fA-F]{6}$/.test(v||""));
+      const renderCloth=firstColor||((object.family==="sofa"||object.family==="armchair")&&
+        /^#[0-9a-fA-F]{6}$/.test(cloth||"")?cloth:null);
       polygon(corners,renderCloth||(isSelected?"#8daa94":(object.family==="sofa"?"#a4b6a6":object.family==="bed"?"#e5d6c1":"#dabd91")),isSelected?"#365b47":"#98846d",isSelected?2:1);
       if(mode==="iso")polygon(corners.map(([a,b])=>[a,b-8]),isSelected?"#b8d3bc":"#f0d7b2","#98846d",1);
       const cxy=xy(...center);
@@ -213,7 +235,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   }
   function draw(s) {
     scene = parseResult(s);
-    draft=null;dragging=null;busy=false;
+    draft=null;dragging=null;parameterDraft=null;busy=false;
+    $("paramPanel").hidden=true;$("paramToggle").setAttribute("aria-expanded","false");
     if (!scene || typeof scene!=="object") {paint(); return;}
     if(scene.ok === false) {
       $("state").textContent="未完成";$("heading").textContent="设计需要处理";
@@ -248,7 +271,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
       b.appendChild(name);
       b.setAttribute("aria-pressed",selected===o.id?"true":"false");
       b.addEventListener("click",()=>{
-        selected=selected===o.id?null:o.id;draft=null;dragging=null;
+        selected=selected===o.id?null:o.id;draft=null;dragging=null;parameterDraft=null;
+        $("paramPanel").hidden=true;$("paramToggle").setAttribute("aria-expanded","false");
         updateEditorControls();paint();
         for(const child of $("items").children) child.setAttribute("aria-pressed",
           child===b&&selected!==null?"true":"false");
@@ -256,8 +280,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
       $("items").append(b);
     }
     $("editActions").hidden=!selected || items.length===0;
-    $("saveEdit").disabled=!draft || busy;
-    $("cancelEdit").disabled=!draft || busy;
+    $("saveEdit").disabled=!hasPendingEdit() || busy;
+    $("cancelEdit").disabled=!hasPendingEdit() || busy;
     $("rotate").disabled=busy;
     $("hint").textContent=selected?"已选中："+label(selected)+" · 拖动预览或旋转，保存前会校验"
       :assumptions.length?"布局为概念方案，请先核实门窗和未测量尺寸"
@@ -278,13 +302,18 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     paint();
   }
 
+  function hasPendingEdit() {
+    return !!draft || !!(parameterDraft &&
+      (Object.keys(parameterDraft.params).length||Object.keys(parameterDraft.colors).length));
+  }
   function updateEditorControls() {
     $("editActions").hidden=!selected || !scene?.objects?.length;
-    $("saveEdit").disabled=!draft || busy;
-    $("cancelEdit").disabled=!draft || busy;
-    $("rotate").disabled=busy;
+    $("saveEdit").disabled=!hasPendingEdit() || busy;
+    $("cancelEdit").disabled=!hasPendingEdit() || busy;
+    $("rotate").disabled=busy;$("paramToggle").disabled=busy;
     if(draft) $("hint").textContent="未保存 · "+draft.x.toFixed(0)+", "+draft.y.toFixed(0)+" cm · 需服务端验证";
-    else if(selected) $("hint").textContent="已选："+label(selected)+" · 在图中拖动、旋转或让 Agent 修改";
+    else if(hasPendingEdit()) $("hint").textContent="参数修改待验证 · 点击保存";
+    else if(selected) $("hint").textContent="已选："+label(selected)+" · 可调整位置、旋转和模型参数";
   }
   function canvasPoint(event) {
     const rect=canvas.getBoundingClientRect();
@@ -315,6 +344,81 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     }
     return draft;
   }
+  function renderParameters(){
+    const obj=scene?.objects?.find(x=>x.id===selected);
+    const contract=obj?.parameter_contract;
+    const fields=$("paramFields");fields.replaceChildren();
+    if(!contract){$("paramForm").textContent="未提供参数合同";return;}
+    $("paramForm").textContent=label(obj.family)+"/"+label(obj.form);
+    if(!parameterDraft||parameterDraft.id!==selected)
+      parameterDraft={id:selected,params:{},colors:{}};
+    function field(name,note,control){
+      const row=document.createElement("div");row.className="paramRow";
+      const l=document.createElement("label");
+      const t=document.createElement("span");t.textContent=name;
+      const info=document.createElement("small");info.textContent=note;
+      l.append(t,info);row.append(l,control);fields.append(row);
+    }
+    for(const [key,spec] of Object.entries(contract.source_parameters||{})){
+      const current=spec.current;let input;
+      if(Array.isArray(spec.enum)){
+        input=document.createElement("select");
+        for(const choice of spec.enum){
+          const option=document.createElement("option");
+          option.value=String(choice);option.textContent=String(choice);input.append(option);
+        }
+        input.value=String(parameterDraft.params[key]??current);
+        input.addEventListener("change",()=>{
+          if(input.value===String(current))delete parameterDraft.params[key];
+          else parameterDraft.params[key]=input.value;
+          updateEditorControls();
+        });
+      } else if(spec.type==="number"||spec.type==="integer"){
+        input=document.createElement("input");input.type="number";
+        input.step=spec.type==="integer"?"1":"any";
+        if(Number.isFinite(spec.minimum))input.min=String(spec.minimum);
+        if(Number.isFinite(spec.maximum))input.max=String(spec.maximum);
+        input.value=String(parameterDraft.params[key]??current);
+        input.addEventListener("change",()=>{
+          const value=Number(input.value);
+          if(!input.value||!Number.isFinite(value)||!input.checkValidity()){
+            $("hint").textContent="参数值超出 Blender 原生范围";return;
+          }
+          if(value===Number(current))delete parameterDraft.params[key];
+          else parameterDraft.params[key]=value;
+          updateEditorControls();
+        });
+      } else if(spec.type==="boolean"){
+        input=document.createElement("input");input.type="checkbox";
+        input.checked=Boolean(parameterDraft.params[key]??current);
+        input.addEventListener("change",()=>{
+          if(input.checked===Boolean(current))delete parameterDraft.params[key];
+          else parameterDraft.params[key]=input.checked;
+          updateEditorControls();
+        });
+      } else continue;
+      const values=spec.renderable_values||[];
+      field(key,(spec.unit||"")+" · "+(values.length>1?"已发布多档":"其他值需要生成几何"),input);
+    }
+    for(const slot of contract.current_material_slots||[]){
+      if(slot.color_edit!=="ready")continue;
+      const input=document.createElement("input");input.type="color";
+      input.value=parameterDraft.colors[slot.slot]||
+        obj.appearance?.material_colors?.[slot.slot]||"#FFFFFF";
+      input.setAttribute("aria-label","材质颜色："+slot.slot);
+      input.addEventListener("input",()=>{
+        parameterDraft.colors[slot.slot]=input.value.toUpperCase();
+        updateEditorControls();paint();
+      });
+      field("材质 · "+slot.slot,"已审核 · 实时颜色参数",input);
+    }
+  }
+  $("paramToggle").addEventListener("click",()=>{
+    const next=$("paramPanel").hidden;
+    $("paramPanel").hidden=!next;
+    $("paramToggle").setAttribute("aria-expanded",next?"true":"false");
+    if(next)renderParameters();
+  });
   canvas.addEventListener("pointerdown", e=>{
     if(busy || !scene?.objects?.length)return;
     const point=canvasPoint(e), target=point&&selectAt(point);
@@ -360,7 +464,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     updateEditorControls();paint();
   });
   $("cancelEdit").addEventListener("click",()=>{
-    draft=null;dragging=null;updateEditorControls();paint();
+    draft=null;dragging=null;parameterDraft=null;
+    if(!$("paramPanel").hidden)renderParameters();
+    updateEditorControls();paint();
   });
   function centroid(poly) {
     // Shoelace centroid, including concave zone outlines.
@@ -392,17 +498,33 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     editorKey={design_id:args.design_id,key:args.design_key};
   }
   $("saveEdit").addEventListener("click",async()=>{
-    if(!draft ||busy ||!scene?.design_id)return;
-    const proposed=chooseZone(draft.x,draft.y);
-    if(!proposed) {
-      $("hint").textContent="该位置不在可编辑的空间分区内";
-      return;
+    if(!hasPendingEdit()||busy||!scene?.design_id||!selected)return;
+    const changes={};
+    if(draft){
+      const proposed=chooseZone(draft.x,draft.y);
+      if(!proposed){$("hint").textContent="该位置不在可编辑空间分区内";return;}
+      changes.place=proposed;
+      changes.rotation={yaw_quadrant:((Math.round(draft.rotation_deg/90)%4)+4)%4};
     }
-    const op={type:"edit",item_id:draft.id,changes:{
-      place:proposed,rotation:{yaw_quadrant:((Math.round(draft.rotation_deg/90)%4)+4)%4}
-    }};
+    if(parameterDraft?.id===selected){
+      if(Object.keys(parameterDraft.params).length)
+        changes.params={...parameterDraft.params};
+      if(Object.keys(parameterDraft.colors).length){
+        const obj=scene.objects.find(x=>x.id===selected);
+        const previous=obj?.appearance||{};
+        const colors={...(previous.material_colors||{})};
+        // Merge legacy sofa-only colour into the canonical semantic map
+        // before editing so this new UI does not accidentally reset it or
+        // create contradictory legacy/material_colors values.
+        if(previous.upholstery_color && obj?.appearance_material?.startsWith("Interior/"))
+          colors[obj.appearance_material.slice("Interior/".length)]=previous.upholstery_color;
+        Object.assign(colors,parameterDraft.colors);
+        changes.appearance={material_colors:colors};
+      }
+    }
+    const op={type:"edit",item_id:selected,changes};
     const params={design_id:scene.design_id,expected_revision:scene.revision,
-      instruction:"From Interior UI: move/rotate "+draft.id,operations:[op]};
+      instruction:"From Interior UI: adjust native model parameters "+selected,operations:[op]};
     busy=true;updateEditorControls();
     try {
       if(editorKey?.design_id===scene.design_id) {
@@ -410,6 +532,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
         const changed=parseResult(await request("tools/call",{
           name:"refine_design",arguments:{...params,design_key:editorKey.key}
         }));
+        if(changed?.status==="needs_generation"){
+          $("hint").textContent="参数合法，但尚无已审核几何模型；需 Blender 生成审核后才能保存";
+          return;
+        }
         if(!changed?.ok ||changed?.status!=="ready")
           throw new Error(changed?.error?.code||changed?.reason||"EDIT_REJECTED");
         const latest=parseResult(await request("tools/call",{
@@ -437,9 +563,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
       busy=false;
       // Never overwrite the actual save/reject/agent-queued status with a
       // generic "unsaved" hint on completion.
-      $("saveEdit").disabled=!draft;
-      $("cancelEdit").disabled=!draft;
-      $("rotate").disabled=false;
+      $("saveEdit").disabled=!hasPendingEdit();
+      $("cancelEdit").disabled=!hasPendingEdit();
+      $("rotate").disabled=false;$("paramToggle").disabled=false;
     }
   });
 

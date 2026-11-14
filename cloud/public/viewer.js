@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { applyVerifiedUpholstery } from "./item_appearance.js";
+import { applyVerifiedMaterials } from "./item_appearance.js";
 
 // Read-only Viewer. Browser fetches QA-approved GLB assets to render;
 // there is deliberately no exporter, no download button, and no write API.
@@ -499,10 +499,11 @@ function roomGeometry(layout) {
     if(muralHere)addAccentWallMural(wall,accent,ceilingCm);
   }
 }
-async function addAsset(url,id,pos,rotation,appearance,appearance_material,family,form) {
+async function addAsset(url,id,pos,rotation,appearance,appearance_material,appearance_materials,family,form) {
   if (!url || !/^https:\/\//.test(url)) throw new Error("Furniture asset not published on CDN");
   const gltf = await loader.loadAsync(url);
-  applyVerifiedUpholstery(gltf.scene,{appearance,appearance_material,family,form});
+  applyVerifiedMaterials(gltf.scene,{appearance,appearance_material,
+                                    appearance_materials,family,form});
   const root = new THREE.Group();
   root.name = id;
   root.add(gltf.scene);
@@ -576,7 +577,8 @@ async function loadViewer() {
       const outcomes=await Promise.allSettled(rows.map(async(row,i)=>{
         setMessage("Loading furniture " + (i+1) + "/" + rows.length);
         await addAsset(row.glb_url,row.id,row.position_cm,row.rotation_deg,
-                       row.appearance,row.appearance_material,row.family,row.form);
+                       row.appearance,row.appearance_material,
+                       row.appearance_materials,row.family,row.form);
       }));
       const broken=outcomes.filter(x=>x.status==="rejected").length;
       if(broken>0) {
