@@ -120,7 +120,10 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         # Isolated test host explicitly mounts the no-auth server. Production
         # app only mounts it when an operator enables the feature flag.
         routes=[getattr(route, "path", None) for route in main.app.routes]
-        self.assertNotIn("/anonymous", routes)
+        self.assertIn("/anonymous", routes)
+        # The homepage GET / exists separately; the final / is the MCP catchall mount.
+        self.assertEqual(routes[-1], "")  # Starlette canonicalizes the root mount to ""
+        self.assertLess(routes.index("/anonymous"), len(routes) - 1)
         self.assertIn("/", routes)
         response=self.client.post("/mcp",headers=HEADERS,json={
             "jsonrpc":"2.0","id":1,"method":"initialize",

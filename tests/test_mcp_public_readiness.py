@@ -63,6 +63,17 @@ def verify_handshake_child():
                             content=resp.json()["result"]["contents"][0]
                             assert content["mimeType"]=="text/html;profile=mcp-app"
                             assert len(content["text"])>3000
+                    # The installed ChatGPT 1.0.0 app still points to
+                    # /anonymous/mcp, whereas the new reviewer endpoint is /mcp.
+                    # Both must use the same no-auth server, rate and body guard.
+                    legacy=client.post("/anonymous/mcp",headers=HEADERS,json={
+                        "jsonrpc":"2.0","id":20,"method":"tools/list","params":{}})
+                    assert legacy.status_code==200,legacy.text
+                    assert len(legacy.json()["result"]["tools"])==9
+                    stale=client.post("/anonymous/mcp",headers={**HEADERS,
+                        "Authorization":"Bearer stale"},json={
+                        "jsonrpc":"2.0","id":19,"method":"tools/list","params":{}})
+                    assert stale.status_code==401,stale.text
                     result=client.post("/mcp",headers=HEADERS,json={
                         "jsonrpc":"2.0","id":21,"method":"tools/call",
                         "params":{"name":"get_capabilities","arguments":{}}})
