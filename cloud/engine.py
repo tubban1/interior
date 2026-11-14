@@ -9,6 +9,7 @@ import json
 import math
 import pathlib
 import re
+import item_appearance
 
 from interior_engine.space.layout import derive
 from interior_engine.solver.relations import resolve
@@ -168,6 +169,9 @@ def compile_scene(scene):
             if asset.get("metadata", {}).get("mount", "floor") != "floor":
                 raise CloudError("INVALID_EDITOR_PLACEMENT",
                                  "Direct drag edits are only supported for floor items")
+        # Appearance is independent of the immutable, reviewed GLB tier.
+        # Never substitute new params/asset IDs to fake a different finish.
+        item_appearance.validate(item.get("appearance"), asset)
         selected_assets[iid] = asset
         models[iid] = {"bbox_cm": asset["bbox"], "metadata": asset["metadata"],
                        "actual_params": asset["params"], "family": asset["family"], "form": asset["form"]}
@@ -177,4 +181,10 @@ def compile_scene(scene):
         asset = selected_assets[row["id"]]
         row["asset_id"] = asset["id"]
         row["glb_url"] = asset["public_url"]
+        source = next(x for x in items if x["id"] == row["id"])
+        appearance = item_appearance.validate(source.get("appearance"), asset)
+        if appearance is not None:
+            row["appearance"] = appearance
+            row["appearance_material"] = item_appearance.UPHOLSTERY_PROFILES[
+                (asset["family"], asset["form"])][1]
     return {"layout": layout, "solution": solved, "validation": checks}

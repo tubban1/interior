@@ -162,6 +162,14 @@ def viewer_javascript():
     return FileResponse(HERE / "public" / "viewer.js", media_type="application/javascript",
                         headers={"Cache-Control": "no-store"})
 
+@app.get("/item_appearance.js", include_in_schema=False)
+def viewer_appearance_javascript():
+    # Same-origin module used by the read-only GLB Viewer. Keep it no-store
+    # so an appearance-aware HTML bundle never loads a stale material shader.
+    return FileResponse(HERE / "public" / "item_appearance.js",
+                        media_type="application/javascript",
+                        headers={"Cache-Control": "no-store"})
+
 @app.get("/viewer.css", include_in_schema=False)
 def viewer_stylesheet():
     return FileResponse(HERE / "public" / "viewer.css", media_type="text/css",
