@@ -294,6 +294,16 @@ class FactoryTests(unittest.TestCase):
         self.assertEqual((qa / "preserved.png").read_bytes(), b"last-success")
         self.assertFalse((folder / "qa_incoming").exists())
 
+    def test_work_slot_cannot_change_material_preset(self):
+        args = self._working_args()
+        with mock.patch.object(factory, "resolve_blender", return_value=Path("/fake/blender")), \
+             mock.patch.object(factory, "run_blender", side_effect=self._fake_build_blender()):
+            first = factory.iterate(args)
+            args.material_preset = "string_lights_lit"
+            with self.assertRaisesRegex(factory.FactoryError, "different material preset"):
+                factory.iterate(args)
+            self.assertEqual(factory.sha(Path(first["file"])), first["file_sha256"])
+
     def test_default_cli_build_uses_iterate_not_new_snapshot(self):
         result = {"ok": True, "status": "candidate_verified"}
         with mock.patch.object(factory, "iterate", return_value=result) as active, \

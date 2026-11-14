@@ -255,10 +255,16 @@ def build(args: argparse.Namespace) -> dict:
     params = json.loads(args.params)
     require(isinstance(params, dict), "Params must be a JSON object")
     blender = resolve_blender(args.blender)
+    preset = getattr(args, "material_preset", None)
+    require(preset is None or (preset == "string_lights_lit"
+            and (args.family, args.form) == ("string_lights", "wall_drape")),
+            "string_lights_lit material preset is only valid for string_lights/wall_drape")
     folder = checked_run(args.run)
     require(not folder.exists(), "Run already exists: refusing to overwrite a previous build")
     folder.mkdir(parents=True)
     request = {"family": args.family, "form": args.form, "params": params}
+    if preset is not None:
+        request["material_preset"] = preset
     save_json(folder / "request.json", request)
     state = {"status": "started", "run_id": args.run, "request": request,
              "blender": str(blender), "source_commit": source_sha(), "started_at": now()}
@@ -340,6 +346,8 @@ def iterate(args: argparse.Namespace) -> dict:
             old = read_json(folder / "request.json")
             require(old["family"] == args.family and old["form"] == args.form,
                     "Work slot belongs to a different Family/Form")
+            require(old.get("material_preset") == getattr(args, "material_preset", None),
+                    "Work slot belongs to a different material preset")
             _forbid_replacing_approved_candidate(args.run, folder, args.family, args.form)
         # Any old incoming dir is expendable: it was never promoted to active.
         if scratch.exists():
@@ -540,6 +548,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--family", required=True)
     b.add_argument("--form", required=True)
     b.add_argument("--params", default="{}")
+    b.add_argument("--material-preset", choices=["string_lights_lit"])
     b.add_argument("--blender", default=None)
     b.add_argument("--timeout-seconds", type=int, default=240,
                    help="Per Blender subtask timeout; default 240s, max 14400s")

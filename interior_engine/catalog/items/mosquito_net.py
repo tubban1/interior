@@ -4,27 +4,22 @@
 Double-leaf insect-screen door in a closed outer frame: two jambs, header and a low bottom
 threshold rail. Each leaf is a complete frame (stiles, top / kick / bottom rails, finish
 selectable) that runs from the threshold to the header, so the two meeting stiles close the
-centre; a fine dark fibreglass fly-screen (0.8 cm pitch strands, one mesh per leaf) fills
+centre; a fine dark fibreglass fly-screen (one coverage surface per leaf) fills
 each opening top to bottom. Magnetic meeting strip, pull handles and jamb hinges.
 """
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.modeling import root,cube,cylinder
-from interior_engine.catalog.items._decor import mesh_object,add_sweep
+from interior_engine.catalog.items._decor import mesh_object
 from interior_engine.catalog.items._casework import set_dynamic
 
 FIN=("oak","walnut","lacquer_cream","lacquer_sage","metal_dark")
-FRAME="metal_dark"; SCREEN="cable_dark"
+FRAME="metal_dark"; SCREEN="insect_screen"
 
-def _screen(o,part,x0,x1,z0,z1,y,pitch=.8,r=.05):
-    V,F,FM=[],[],[]
-    nx=max(2,int(round((x1-x0)/pitch)));nz=max(2,int(round((z1-z0)/pitch)))
-    for i in range(nx+1):
-        x=x0+(x1-x0)*i/nx
-        add_sweep(V,F,FM,0,[(x,y-r*.6,z0),(x,y-r*.6,z1)],[r,r],sides=4)
-    for j in range(nz+1):
-        z=z0+(z1-z0)*j/nz
-        add_sweep(V,F,FM,0,[(x0,y+r*.6,z),(x1,y+r*.6,z)],[r,r],sides=4)
-    return mesh_object(o,part,V,F,[SCREEN],smooth=False)
+
+def _screen(o, part, x0, x1, z0, z1, y):
+    vertices = [(x0,y,z0),(x1,y,z0),(x1,y,z1),(x0,y,z1)]
+    return mesh_object(o, part, vertices, [(0,1,2,3)], [SCREEN], smooth=False)
+
 
 def generate(p):
     w,d,h,m=float(p["width"]),float(p["depth"]),float(p["height"]),p["finish"]

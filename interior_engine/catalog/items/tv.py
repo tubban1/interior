@@ -35,7 +35,7 @@ def wall_mount(p):
     for s in (-1,1):
         rounded_box(o,"bezel_side_%s"%("l" if s<0 else "r"),(bz,bt,h-.4),(s*(w/2-.2-bz/2),yf-bt/2+.05,zc),"metal_dark",radius=.12)
     # recessed active screen inside the bezel
-    cube(o,"front_active_display",(w-.4-2*bz,.12,h-.4-2*bz-.6),(0,yf-.02,zc+.3),"ceramic_charcoal",bevel_mm=0)
+    cube(o,"front_active_display",(w-.4-2*bz,.12,h-.4-2*bz-.6),(0,yf-.02,zc+.3),"display_gloss_black",bevel_mm=0)
     # small status LED / logo-free sensor bar under the screen
     cube(o,"ir_sensor_window",(3.0,.12,.35),(0,yf-.32,.2+(bz+.6)/2),"cable_dark",bevel_mm=0)
     # rear electronics hump with tapered (chamfered) sides

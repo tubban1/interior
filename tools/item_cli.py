@@ -7,6 +7,7 @@ import bpy
 from interior_engine.catalog import registry
 from interior_engine.catalog.modeling import select_only,bounds
 from interior_engine.export.gltf_materials import prepare_item_for_gltf
+from interior_engine.materials.pbr import create
 from interior_engine.render.studio import setup_item,render
 
 def serial(obj):return json.dumps(obj,sort_keys=True,separators=(",",":"),ensure_ascii=False)
@@ -19,11 +20,21 @@ def main():
     raw=json.loads(pathlib.Path(a.request_file).read_text(encoding="utf8")) if a.request_file else json.loads(a.request) if a.request else {"family":a.family,"form":a.form,"params":json.loads(a.params or "{}")}
     family,form,p=raw["family"],raw["form"],raw.get("params",{})
     actual,notes=registry.normalize(registry.get(family,form),p)
-    tag=hashlib.sha256(serial({"family":family,"form":form,"params":actual}).encode()).hexdigest()[:16]
+    identity = {"family":family,"form":form,"params":actual}
+    preset = raw.get("material_preset")
+    if preset is not None:
+        if preset != "string_lights_lit" or (family, form) != ("string_lights", "wall_drape"):
+            raise ValueError("Unsupported material preset for this Form")
+        identity["material_preset"] = preset
+    tag=hashlib.sha256(serial(identity).encode()).hexdigest()[:16]
     folder=(pathlib.Path(a.dest).resolve() if a.dest else BASE/"output"/"items")/(family+"_"+form+"_"+tag)
     folder.mkdir(parents=True,exist_ok=True)
     ob,record=registry.generate(family,form,p)
     record["item_id"]=folder.name;record["input_params"]=p
+    if preset == "string_lights_lit":
+        bulb = next(child for child in ob.children_recursive if child.name.endswith("__bulbs"))
+        bulb.data.materials[0] = create("bulb_string_lit")
+        record["material_preset"] = preset
     # P0 (2026-11-11): procedural materials -> baked, UV-mapped, glTF-native materials.
     # Without this the exporter drops baseColor and every GLB imports white.
     export_report=prepare_item_for_gltf(ob)

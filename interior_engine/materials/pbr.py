@@ -14,7 +14,7 @@ FESTIVE_TEX={
     "frosting_cream":(160,"#E6D8BF","#F8EEDC",.0004),"frosting_blush":(160,"#DDB2A3","#F1D0C4",.0004),
     "frosting_cocoa":(160,"#5E3B2C","#82563F",.0004),"frosting_sage":(160,"#AAB597","#C8D1B8",.0004),
     "cake_sponge":(900,"#C99F68","#E6C28E",.0005),"berry_red":(700,"#7A1D2B","#A3303F",.0001),
-    "wax_ivory":(500,"#E6DDCB","#F6EFE2",.00006),"wax_blush":(500,"#D8AE9E","#EAC5B8",.00006),
+    "wax_ivory":(500,"#E6DDCB","#F6EFE2",.00006),"wax_blush":(500,"#CA8F80","#DFAB99",.00006),
     "wax_sage":(500,"#9DA98B","#B5BFA3",.00006),"wax_charcoal":(500,"#46443F","#5A5852",.00006),
     "wick_black":(900,"#1E1B18","#34302B",.0001),
     "gift_kraft":(1400,"#AA8156","#C69E71",.00012),"gift_cream":(1400,"#E3DACA","#F5EEE2",.0001),
@@ -70,7 +70,10 @@ def create(name):
       "book_cloth_ink":("#4A5560",.74,0),"book_cloth_ochre":("#BE9550",.78,0),
       "book_cloth_cream":("#EDE6D6",.80,0),
       "fabric_ochre":("#C08A3E",0.8,0),"fabric_ink":("#4D5866",0.78,0),"velvet_rust":("#9C5A3C",0.62,0),"wool_knit_oat":("#D9CDB8",0.93,0),"wool_knit_charcoal":("#5B5954",0.93,0),"stainless":("#C9C8C4",0.22,1),
-      "water":("#FFFFFF",.02,0),
+      "water":("#FFFFFF",.02,0),"water_clear":("#FFFFFF",.008,0),
+      "glass_ceramic_black":("#141316",.16,0),"display_gloss_black":("#0C1015",.12,0),
+      "felt_sage":("#64705A",.91,0),
+      "insect_screen":("#272728",.86,0),"bulb_string_lit":("#FFF1D6",.25,0),
       # task08 festive set (noise look comes from FESTIVE_TEX below)
       "frosting_cream":("#F1E6D2",.55,0),"frosting_blush":("#E8C3B5",.55,0),"frosting_cocoa":("#6E4836",.50,0),
       "frosting_sage":("#B9C3A8",.55,0),"cake_sponge":("#D8B27C",.85,0),"berry_red":("#8E2433",.30,0),
@@ -121,6 +124,24 @@ def create(name):
     if name in ("glass","glass_clear"):
         m.diffuse_color=(.93,.95,.95,.22)  # Workbench preview: see-through glass
         return m
+    if name in ("glass_ceramic_black", "display_gloss_black"):
+        p.inputs["IOR"].default_value = 1.50
+        p.inputs["Coat Weight"].default_value = .25
+        p.inputs["Coat Roughness"].default_value = rough
+        return m
+    if name == "insect_screen":
+        # Subpixel coverage of intersecting strands without an aliasing grid.
+        p.inputs["Alpha"].default_value = .24
+        m.surface_render_method = "BLENDED"
+        m.diffuse_color = rgba(color)[:3] + (.24,)
+        return m
+    if name == "water_clear":
+        p.inputs["Transmission Weight"].default_value = 1.0
+        p.inputs["IOR"].default_value = 1.333
+        m.surface_render_method = "DITHERED"
+        m.use_raytrace_refraction = True
+        m.diffuse_color = (.80, .88, .92, .30)
+        return m
     if name=="water":
         # Still water in a glass: clear, IOR 1.33, faint blue in the Workbench preview.
         p.inputs["Transmission Weight"].default_value=1.0
@@ -153,12 +174,12 @@ def create(name):
         p.inputs["Transmission Weight"].default_value=.3
         m.diffuse_color=(1.0,.62,.18,1.0)
         return m
-    if name=="bulb_string":
+    if name in ("bulb_string", "bulb_string_lit"):
         # String-light bulb: 2200 K warm white glass; strength 0 = off (like bulb_opal), evening
         # / night presets raise "Emission Strength" on Interior/bulb_string.
         bb=node(ns,"ShaderNodeBlackbody",300,-300);bb.inputs["Temperature"].default_value=2200
         lk.new(bb.outputs["Color"],p.inputs["Emission Color"])
-        p.inputs["Emission Strength"].default_value=0.0
+        p.inputs["Emission Strength"].default_value=2.2 if name == "bulb_string_lit" else 0.0
         p.inputs["Transmission Weight"].default_value=.5
         m.diffuse_color=(1.0,.93,.78,1.0)
         return m
@@ -171,6 +192,46 @@ def create(name):
         p.inputs["Roughness"].default_value=.008
         p.inputs["Base Color"].default_value=rgba("#EEF1F2")
         m.diffuse_color=(.78,.82,.84,1.0)  # Workbench fallback, not actual EEVEE reflection
+        return m
+    if name == "felt_sage":
+        # Felt is an irregular mat of fibres rather than a repeated weave.
+        p.inputs["Sheen Weight"].default_value = .26
+        p.inputs["Sheen Tint"].default_value = rgba("#B2B9A0")
+        p.inputs["Sheen Roughness"].default_value = .83
+        fibres = node(ns, "ShaderNodeTexNoise", -500, 50)
+        fibres.inputs["Scale"].default_value = 1120
+        fibres.inputs["Detail"].default_value = 2
+        lk.new(vector, fibres.inputs["Vector"])
+        tones = node(ns, "ShaderNodeValToRGB", -240, 130)
+        tones.color_ramp.elements[0].color = rgba("#56624F")
+        tones.color_ramp.elements[1].color = rgba("#78846B")
+        lk.new(fibres.outputs["Fac"], tones.inputs["Fac"])
+        lk.new(tones.outputs["Color"], p.inputs["Base Color"])
+        bump = node(ns, "ShaderNodeBump", 270, -150)
+        bump.inputs["Strength"].default_value = .33
+        bump.inputs["Distance"].default_value = .00022
+        lk.new(fibres.outputs["Fac"], bump.inputs["Height"])
+        lk.new(bump.outputs["Normal"], p.inputs["Normal"])
+        return m
+    if name == "velvet_rust":
+        p.inputs["Sheen Weight"].default_value = .48
+        p.inputs["Sheen Tint"].default_value = rgba("#F3B69B")
+        p.inputs["Sheen Roughness"].default_value = .38
+    if name in ("stainless", "metal_dark"):
+        # Uniform alloy colour with fine directional relief, instead of broad colour speckle.
+        brush = node(ns, "ShaderNodeVectorMath", -720, 0)
+        brush.operation = "MULTIPLY"
+        brush.inputs[1].default_value = (.055, 1, .2)
+        lk.new(vector, brush.inputs[0])
+        grain = node(ns, "ShaderNodeTexNoise", -460, 0)
+        grain.inputs["Scale"].default_value = 820
+        grain.inputs["Detail"].default_value = 1
+        lk.new(brush.outputs["Vector"], grain.inputs["Vector"])
+        bump = node(ns, "ShaderNodeBump", 240, -150)
+        bump.inputs["Strength"].default_value = .08
+        bump.inputs["Distance"].default_value = .000012
+        lk.new(grain.outputs["Fac"], bump.inputs["Height"])
+        lk.new(bump.outputs["Normal"], p.inputs["Normal"])
         return m
     if name in ("oak","walnut","dark_wood"):
         # Elongated non-periodic procedural wood cells. No wave oscillator:
@@ -297,8 +358,14 @@ def create(name):
         lk.new(mixed.outputs["Color"],ramp.inputs["Fac"])
         lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
         p.inputs["Sheen Weight"].default_value=.2
+        stronger_weave = name in ("linen", "linen_oat", "sofa_fabric", "fabric_ochre")
+        if stronger_weave:
+            # Emphasize thread crossovers while keeping the physical pitch.
+            ramp.color_ramp.elements[0].position = .16
+            ramp.color_ramp.elements[1].position = .49
+            p.inputs["Sheen Tint"].default_value = rgba(colors[1])
         bump=node(ns,"ShaderNodeBump",315,-205)
-        bump.inputs["Strength"].default_value=.3
+        bump.inputs["Strength"].default_value=.46 if stronger_weave else .3
         bump.inputs["Distance"].default_value=.00016 if is_linen else .00026
         lk.new(mixed.outputs["Color"],bump.inputs["Height"])
         lk.new(bump.outputs["Normal"],p.inputs["Normal"])
@@ -343,7 +410,10 @@ def create(name):
         lk.new(mix.outputs["Color"],ramp.inputs["Fac"]);lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
         # Low sheen: white sheen dominated at the grazing angles rugs are seen from and bleached the
         # colour (jute turned grey in the 45 cm material check).
-        p.inputs["Sheen Weight"].default_value=.12 if name!="jute_rug" else 0.0
+        if name != "jute_rug":
+            p.inputs["Sheen Weight"].default_value = .29
+            p.inputs["Sheen Tint"].default_value = rgba(light)
+            p.inputs["Sheen Roughness"].default_value = .75
         bump=node(ns,"ShaderNodeBump",300,-200)
         bump.inputs["Strength"].default_value=.6;bump.inputs["Distance"].default_value=bump_d
         lk.new(height,bump.inputs["Height"]);lk.new(bump.outputs["Normal"],p.inputs["Normal"])
@@ -463,9 +533,16 @@ def create(name):
         lk.new(mix.outputs[2],p.inputs["Base Color"])
     else:
         lk.new(ramp.outputs["Color"],p.inputs["Base Color"])
+    if name in ("lacquer_cream", "lacquer_sage"):
+        p.inputs["Coat Weight"].default_value = .28
+        p.inputs["Coat Roughness"].default_value = .26
     bump=node(ns,"ShaderNodeBump",290,-280)
+    if name == "velvet_rust":
+        strength = .00013
     bump.inputs["Strength"].default_value=.20 if name not in ("brass","metal_dark","stainless","metal_light") else .12
     bump.inputs["Distance"].default_value=strength
+    if name == "velvet_rust":
+        bump.inputs["Strength"].default_value = .27
     lk.new(tex.outputs["Fac"],bump.inputs["Height"])
     lk.new(bump.outputs["Normal"],p.inputs["Normal"])
     if name.startswith("leaf_") or name.startswith("petal_"):

@@ -187,7 +187,7 @@ def build_glass(o, part, style, scale, wall_mm, fill, x=0.0, y=0.0, z=0.0):
             top = inner_floor + (H - inner_floor) * fill
             wp = [(0, inner_floor + .02)] + [(max(.1, r - wall - .03), zz) for r, zz in bowl if inner_floor < zz < top] + \
                  [(max(.1, _ring_r(bowl, top) - wall - .03), top), (0, top)]
-            _offset(lathe(o, part + "_water", wp, "water", 64), x, y, z)
+            _offset(lathe(o, part + "_water", wp, "water_clear", 64), x, y, z)
         return H
     floor_t = max(.6, .09 * H)
     outer_taper = .88
@@ -197,7 +197,7 @@ def build_glass(o, part, style, scale, wall_mm, fill, x=0.0, y=0.0, z=0.0):
         top = floor_t + (H - floor_t) * fill
         rb, rt = R * outer_taper - wall - .03, R * (outer_taper + (1 - outer_taper) * top / H) - wall - .03
         wp = [(0, floor_t + .02), (rb - .2, floor_t + .02), (rb, floor_t + .25), (rt, top), (0, top)]
-        _offset(lathe(o, part + "_water", wp, "water", 64), x, y, z)
+        _offset(lathe(o, part + "_water", wp, "water_clear", 64), x, y, z)
     return H
 
 

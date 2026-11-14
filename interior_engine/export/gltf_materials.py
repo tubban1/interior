@@ -142,6 +142,46 @@ def _offset(seed: str) -> tuple[float, float]:
 
 
 AUTHORED_UV = "authored_m"
+TURNED_GLAZES = {"ceramic", "ceramic_white", "ceramic_sage", "ceramic_charcoal", "ceramic_bisque"}
+
+
+def _turned_profile(vertices):
+    """Recognize complete, coaxial local-Z rings. Reject partial arcs and box sides."""
+    rings = {}
+    for x, y, z in vertices:
+        radius = math.hypot(x, y)
+        if radius > 1e-6:
+            ring = (round(z, 6), round(radius, 6))
+            rings.setdefault(ring, set()).add(round(math.atan2(y, x), 5))
+    if len(rings) < 2:
+        return None
+    for angles in rings.values():
+        if len(angles) < 12:
+            return None
+        ordered = sorted(angles)
+        gaps = [b - a for a, b in zip(ordered, ordered[1:])]
+        gaps.append(ordered[0] + math.tau - ordered[-1])
+        if max(gaps) > 1.15 * math.tau / len(ordered):
+            return None
+    profile = {}
+    for z, radius in rings:
+        profile[z] = max(profile.get(z, 0), radius)
+    arc = {}
+    distance = 0.0
+    previous = None
+    for z, radius in sorted(profile.items()):
+        if previous is not None:
+            distance += math.hypot(z - previous[0], radius - previous[1])
+        arc[z] = distance
+        previous = z, radius
+    return max(profile.values()), arc
+
+
+def _wrap_angles(angles):
+    """Unwrap one polygon at the branch cut without changing its angular span."""
+    reference = angles[0]
+    return [reference + (a - reference + math.pi) % math.tau - math.pi for a in angles]
+
 
 
 def box_uv(ob, tiles: dict[int, float]) -> None:
@@ -177,6 +217,24 @@ def box_uv(ob, tiles: dict[int, float]) -> None:
             for k in range(3):
                 lo[r][k] = min(lo[r][k], p[k])
                 hi[r][k] = max(hi[r][k], p[k])
+    turned = {}
+    if authored is None:
+        glaze_islands = {
+            roots[f.verts[0].index] for f in bm.faces
+            if f.material_index < len(ob.material_slots)
+            and ob.material_slots[f.material_index].material
+            and material_key(ob.material_slots[f.material_index].material) in TURNED_GLAZES
+        }
+        points = {r: [] for r in glaze_islands}
+        for v, r in zip(bm.verts, roots):
+            if r in points:
+                points[r].append(v.co)
+        # Local angular geometry survives a turned part being rotated as a whole.
+        # Restrict the metric mapping to uniform scale, where one tile has one physical size.
+        sx, sy, sz = mw.to_scale()
+        if max(sx, sy, sz) - min(sx, sy, sz) < 1e-5:
+            turned = {r: profile for r, vs in points.items()
+                      if (profile := _turned_profile(vs)) is not None}
     order = {r: n for n, r in enumerate(sorted(lo))}
     long_axis = {r: max(range(3), key=lambda k: hi[r][k] - lo[r][k]) for r in lo}
     for f in bm.faces:
@@ -191,6 +249,17 @@ def box_uv(ob, tiles: dict[int, float]) -> None:
             ua, va = sorted(others, key=lambda k: -(hi[r][k] - lo[r][k]))
         tile = tiles.get(f.material_index, 0.25)
         ou, ov = _offset(f"{ob.name}:{order[r]}")
+        if r in turned and len({round(v.co.z, 6) for v in f.verts}) > 1 and all(
+            math.hypot(v.co.x, v.co.y) > 1e-6 and round(v.co.z, 6) in turned[r][1]
+            for v in f.verts
+        ):
+            radius, arc = turned[r]
+            repeats = max(1, round(math.tau * radius * sx / tile))
+            angles = _wrap_angles([math.atan2(loop.vert.co.y, loop.vert.co.x) for loop in f.loops])
+            for loop, angle in zip(f.loops, angles):
+                loop[uv].uv = (angle / math.tau * repeats + ou,
+                               arc[round(loop.vert.co.z, 6)] * sx / tile + ov)
+            continue
         for loop in f.loops:
             if authored is not None:
                 a = loop[authored].uv
@@ -367,7 +436,7 @@ def _constant_colour(sock):
     return None
 
 
-def convert_material(mat, rig: _BakeRig) -> dict:
+def convert_material(mat, rig: _BakeRig, *, has_box_uv: bool = False) -> dict:
     p = _principled(mat)
     if p is None:
         return {"material": mat.name, "status": "no_principled"}
@@ -395,6 +464,13 @@ def convert_material(mat, rig: _BakeRig) -> dict:
         normal_img = _new_image(f"{key}_normal", rig.px, data=True)
         _bake_into(mat, normal_img, "NORMAL")
         info["normal"] = f"tangent {rig.px}px"
+    if has_box_uv and p.inputs["Anisotropic"].default_value > 0:
+        # Box projection has a discontinuous tangent field even on smooth geometry.
+        # Keep the brushed colour/normal tile but export an isotropic specular lobe.
+        info["anisotropy_source"] = float(p.inputs["Anisotropic"].default_value)
+        info["anisotropy_export"] = 0.0
+        constants["Anisotropic"] = 0.0
+        constants["Anisotropic Rotation"] = 0.0
     _rebuild(mat, base_img, normal_img, constants)
     _fold_sheen_weight(mat, info)
     # Workbench/solid display colour follows the baked average so previews match the GLB.
@@ -446,21 +522,25 @@ def _mean_srgb(img) -> list[float]:
 def prepare_item_for_gltf(root, px: int = 1024, samples: int = 4) -> dict:
     """Freeze meshes, add physical UVs and bake/rebuild every material of one item."""
     meshes = freeze_meshes(root)
-    mats = []
+    mats = set()
+    projected = set()
     for ob in meshes:
         # task23: only slots referenced by at least one face. glTF export drops unused slots (e.g. the
         # cake's drip-accent slot when drip is off), so baking/recording them made the re-import
         # fidelity check expect a material the GLB can never contain.
         used = {p.material_index for p in ob.data.polygons}
         for i, slot in enumerate(ob.material_slots):
-            if i in used and slot.material and slot.material not in mats:
-                mats.append(slot.material)
+            if i in used and slot.material:
+                mats.add(slot.material)
+                if ob.data.uv_layers.get(AUTHORED_UV) is None:
+                    projected.add(slot.material)
     tiles = {m.name: tile_size_m(m) for m in mats}
     for ob in meshes:
         box_uv(ob, {i: tiles.get(s.material.name, 0.25) for i, s in enumerate(ob.material_slots) if s.material})
     rig = _BakeRig(px, samples)
     try:
-        report = [convert_material(m, rig) for m in sorted(mats, key=lambda m: m.name)]
+        report = [convert_material(m, rig, has_box_uv=m in projected)
+                  for m in sorted(mats, key=lambda m: m.name)]
     finally:
         rig.close()
     return {"mesh_objects": len(meshes), "materials": report, "texture_px": px, "bake_samples": samples}
