@@ -1859,6 +1859,50 @@
         "structure.frame"
       ]
     },
+    "compost_bin": {
+      "shared": {
+        "body": {
+          "override": {},
+          "ref": "body::family::compost_bin"
+        },
+        "depth": {
+          "override": {
+            "default": 62,
+            "description": "External depth cm",
+            "maximum": 74.4,
+            "minimum": 49.6
+          },
+          "ref": "depth"
+        },
+        "height": {
+          "override": {
+            "default": 86,
+            "description": "External height cm",
+            "maximum": 103.2,
+            "minimum": 68.8
+          },
+          "ref": "height"
+        },
+        "trim": {
+          "override": {},
+          "ref": "trim::family::compost_bin"
+        },
+        "width": {
+          "override": {
+            "default": 70,
+            "description": "External width cm",
+            "maximum": 84.0,
+            "minimum": 56.0
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "design.detail",
+        "geometry.dimensions",
+        "model.other"
+      ]
+    },
     "computer_keyboard": {
       "shared": {
         "depth": {
@@ -8597,6 +8641,18 @@
       ],
       "schema_sha256": "8094a18ed47e1e9c7c45ffef61bfb69f252cd29fe0659f1995efe3cd3e3373a4"
     },
+    "compost_bin/open": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.compost_bin:open",
+      "param_keys": [
+        "body",
+        "depth",
+        "height",
+        "trim",
+        "width"
+      ],
+      "schema_sha256": "381edcd1dde05a27f0e4fbdb528cfb192662f311060c46b972201dbbc554c505"
+    },
     "computer_keyboard/compact": {
       "delta": {},
       "generator": "interior_engine.catalog.items.computer_keyboard:generate",
@@ -12324,6 +12380,25 @@
           "lacquer_cream",
           "oak",
           "walnut"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "body",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "body::family::compost_bin": {
+      "base": {
+        "default": "lacquer_sage",
+        "description": "Main surface",
+        "enum": [
+          "lacquer_sage",
+          "lacquer_cream",
+          "oak",
+          "metal_dark"
         ],
         "type": "string",
         "unit": "unitless"
@@ -20053,6 +20128,24 @@
       "type": "string",
       "unit": "unitless"
     },
+    "trim::family::compost_bin": {
+      "base": {
+        "default": "metal_dark",
+        "description": "Structural hardware",
+        "enum": [
+          "metal_dark",
+          "brass",
+          "oak"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "trim",
+      "scope": "family",
+      "trait": "design.detail",
+      "type": "string",
+      "unit": "unitless"
+    },
     "trim::family::plant_pot": {
       "base": {
         "default": "brass",
@@ -20556,16 +20649,16 @@
     }
   },
   "metrics": {
-    "families": 176,
-    "family_scoped_semantic_specs": 247,
+    "families": 177,
+    "family_scoped_semantic_specs": 249,
     "form_override_fields": 283,
-    "forms": 223,
-    "full_source_parameter_occurrences": 1237,
-    "semantic_parameter_specs": 494,
+    "forms": 224,
+    "full_source_parameter_occurrences": 1242,
+    "semantic_parameter_specs": 496,
     "trait_count": 10
   },
-  "source_blender_version": "5.2.1 LTS",
-  "source_sha256": "f5b17e915bcab1537db70232dd0a55f4596275909fb4baf7b43f63506fef6942",
+  "source_blender_version": "5.2.3 LTS",
+  "source_sha256": "bf44879da04a81c74d4d2d6f95a01d659d53b08498c7936c3fac521cb759b806",
   "traits": {
     "design.detail": {
       "parameter_refs": [
@@ -20588,6 +20681,7 @@
         "rim::family::storage_basket",
         "seed",
         "style",
+        "trim::family::compost_bin",
         "trim::family::plant_pot",
         "trim::family::refrigerator",
         "trim::family::step_light"
@@ -20898,6 +20992,7 @@
         "body::family::carafe",
         "body::family::chest_of_drawers",
         "body::family::closet_system",
+        "body::family::compost_bin",
         "body::family::desk_hutch",
         "body::family::dishwasher",
         "body::family::garage_cabinet",

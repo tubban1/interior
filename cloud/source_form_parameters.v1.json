@@ -1,6 +1,6 @@
 {
-  "blender_version": "5.2.1 LTS",
-  "count": 223,
+  "blender_version": "5.2.3 LTS",
+  "count": 224,
   "forms": [
     {
       "family": "air_fryer",
@@ -3939,6 +3939,60 @@
           ],
           "type": "string",
           "unit": "unitless"
+        }
+      }
+    },
+    {
+      "family": "compost_bin",
+      "form": "open",
+      "generator": "interior_engine.catalog.items.compost_bin:open",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 62,
+          "description": "External depth cm",
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 86,
+          "description": "External height cm",
+          "maximum": 103.2,
+          "minimum": 68.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 70,
+          "description": "External width cm",
+          "maximum": 84.0,
+          "minimum": 56.0,
+          "type": "number",
+          "unit": "cm"
         }
       }
     },
@@ -13086,10 +13140,9 @@
       }
     }
   ],
-  "native_param_count": 1237,
+  "native_param_count": 1242,
   "schema_version": 1,
-  "source": "live Blender registry.list_items() on Mac project checkout",
-  "source_git_commit": "0c27a6c6d4e9bbaf4a29b61ac8c2bde28ed1c0aa",
-  "source_regime": "authored_native_form_bounds_not_browser_geometry",
-  "status": "blender_registry_source_param_contract; not a pre-approved runtime geometry variant"
+  "source": "live Blender registry.list_items() on project checkout",
+  "source_git_commit": "265309bfd71170fdebf986e6446b8af10c58272d",
+  "source_regime": "authored_native_form_bounds_not_browser_geometry"
 }
