@@ -3,8 +3,7 @@
 2026-11-14 form QA round 2: standalone generator (no longer forwards to the shared batch
 builder). The previous build rendered as a light grey slab with thin metal ring outlines and
 white dashes. Now: an under-counter housing in the requested finish, a thin perimeter trim
-frame in the same finish, and a black glass-ceramic top panel (existing dark, low-texture
-`cable_dark` PBR slot) with four printed cooking zones (matte darker disc, fine light outline,
+frame in the same finish, and a black glass-ceramic top panel (`glass_ceramic_black` PBR slot) with four printed cooking zones (matte darker disc, fine light outline,
 inner ring on the two larger dual zones) and a front-centre touch-control strip (power key,
 four zone keys with indicator dots, a slider bar and a clay residual-heat dot). Every printed
 element is flush on the glass and inside the declared bbox. Visual reference only.
@@ -14,7 +13,7 @@ from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.modeling import root,cube,cylinder
 from interior_engine.catalog.items._casework import set_dynamic
 
-GLASS="cable_dark"
+GLASS="glass_ceramic_black"
 
 
 def generate(params):
