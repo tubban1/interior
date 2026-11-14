@@ -25,6 +25,7 @@ import tool_auth
 import request_limit
 import account_portal
 import legal_pages
+import one_time_bulk_stage_20261114
 
 HERE = pathlib.Path(__file__).resolve().parent
 BASE_URL = os.getenv("INTERIOR_PUBLIC_BASE_URL") or ("https://" + os.environ["VERCEL_URL"] if os.getenv("VERCEL_URL") else "http://127.0.0.1:8000")
@@ -51,6 +52,7 @@ app=FastAPI(title="Interior Cloud MCP",docs_url=None,redoc_url=None,
             openapi_url=None,lifespan=lifespan)
 app.include_router(account_portal.ROUTER)
 app.include_router(legal_pages.router)
+app.include_router(one_time_bulk_stage_20261114.router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[BASE_URL] + [
