@@ -272,3 +272,16 @@ viewer remains read-only; preexisting upholstery_color is compatible.
 ### P0–P2 unified parameter compiler and low-token catalog (Nov 2026)
 
 See docs/PARAMETER_PLATFORM_P0_P1_P2.md. get_capabilities is now a compact fixed-size ~1.2KB startup summary. Actual 2,973 candidate Family search, paginated Form discovery and precise one-Form schema are available via read-only MCP resource templates and /api/catalog HTTP routes; no new registered MCP tool signatures. The compiler factors 223 native Form schemas into 278 global parameter profiles, 10 Traits, 176 Family profiles and Form-level deltas, verified losslessly against Blender. Vercel uses lazy per-Family recipe shards rather than loading the entire native schema on startup. Onboard new Forms with tools/onboard_model.py propose / sync-source (real Blender) and independently approved GLB material audit, with release-time matching catalog/manifest proposals. No unapproved model is silently published.
+
+### 2026-11-14 comprehensive audit remediation (F01–F11)
+
+See docs/audits/INTERIOR_F01_F11_REMEDIATION_20261114.md.
+The seven-gate pipeline now requires independently SHA-pinned item.json
+metadata before a first-time Form release. Existing models are immutable.
+Tool-only Agents can invoke existing create_design(goal=catalog_search) for
+bounded read-only multilingual catalog discovery. get_design returns compact
+current scene facts; get_scene retains full interactive parameter contracts.
+Optional brief.retry_token enables private safe creation retry, and /ready
+checks Postgres separately from /health liveness. 2026-07-28 MCP is a tested
+limited stateless adapter alongside existing legacy SDK, not a claim of full
+official SDK 2 conformance.

@@ -169,6 +169,18 @@ class UnifiedParameterTests(unittest.TestCase):
         scene=agent_service.scene_projection({
             **row,"version":2,"data":updated,"layout":compiled["layout"],
             "solution":compiled["solution"]})
+        # F06: ordinary Agent reads no longer repeat the full Blender
+        # parameter schema for every placed object; MCP App still does.
+        import json
+        design=agent_service.design_projection({
+            **row,"version":2,"data":updated,"layout":compiled["layout"],
+            "solution":compiled["solution"]})
+        self.assertEqual(design["objects"][0]["params"]["diameter"],112)
+        self.assertEqual(design["objects"][0]["id"],"table_main")
+        self.assertNotIn("parameter_contract",design["objects"][0])
+        self.assertIn("position_cm",design["objects"][0])
+        self.assertLess(len(json.dumps(design,ensure_ascii=False).encode()),
+                        len(json.dumps(scene,ensure_ascii=False).encode()))
         self.assertEqual(scene["objects"][0]["params"]["diameter"],112)
         self.assertEqual(scene["objects"][0]["parameter_contract"]["source_parameters"]["diameter"]["maximum"],155)
         self.assertEqual(scene["objects"][0]["parameter_contract"]["current_material_slots"][0]["color_edit"],"ready")

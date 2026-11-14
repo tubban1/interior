@@ -122,7 +122,7 @@ def compact_capabilities() -> dict:
                  "add_furniture","remove_furniture","undo_design","delete_design","get_scene"],
         "room_types":["living","dining","bedroom","multi_use"],
         "automatic_layout":{"mode":"verified_multi_candidate","requires_published_assets":True},
-        "design":"Natural-language intent or explicit measured cm dimensions; never invent measurements",
+        "design":"Intent or measured cm; never invent dimensions",
         "catalog":{"categories":inventory()["category_count"],
                    "family_candidates":len(inventory()["families"]),
                    "native_forms":summary["source_registered_forms"],
@@ -132,15 +132,16 @@ def compact_capabilities() -> dict:
             "native_source_parameters":summary["native_source_parameters"],
             "published_material_assets_audited":summary["published_material_assets_audited"],
             "material_channels_verified":summary["material_channels_verified"],
-            "geometry":"Exact approved GLB tiers only; other source-valid values need_generation and are not saved",
+            "geometry":"Approved GLB tiers only; else needs_generation",
             "material_colors":"Audited opaque channels, #RRGGBB"},
         "discovery":{
             "search":"interior://catalog/search/{query}",
             "family":"interior://catalog/family/{family}/{offset}",
             "form":"interior://catalog/form/{family}/{form}",
-            "http":"/api/catalog/search?q={query}"},
-        "workflow":"create_design -> get_scene; edit: refine_design(expected_revision) -> get_scene",
-        "secret":"design_key returned once; keep private and never include in links",
+            "http":"/api/catalog/search?q={query}&offset=0",
+            "tool_only":"create_design(goal=catalog_search, request=query | family:<id> | form:<family>/<form>, brief={offset:0,limit:8})"},
+        "workflow":"create_design; get_design for summary; get_scene for full editor",
+        "secret":"Keep design_key private. For safe retry use brief.retry_token (32+ random base64url); repeat unchanged input.",
     }
 
 
@@ -756,6 +757,15 @@ def design_projection(row: dict, viewer_url: str | None = None) -> dict:
         "summary": _format_text((row.get("data") or {}).get("intent", {}).get("notes", ""),
                                 220),
         "item_count": len(((row.get("solution") or {}).get("items") or [])),
+        # F06: compact Agent scene facts (positions/current params) without
+        # embedding every Form's full native Schema for each placed item.
+        # MCP App still uses get_scene for full editor contract and GLB UI.
+        "objects": [{
+            key: copy.deepcopy(item[key])
+            for key in ("id","family","form","asset_id","position_cm",
+                        "rotation_deg","extent_xy_cm","params","zone")
+            if key in item
+        } for item in ((row.get("solution") or {}).get("items") or [])],
         "item_appearances": {
             item["id"]: copy.deepcopy(item["appearance"])
             for item in ((row.get("solution") or {}).get("items") or [])

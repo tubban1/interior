@@ -166,7 +166,8 @@ def _record_design_event(cur, row, kind):
         (row["handle"],row["version"],kind,Jsonb(design_learning.observation(row))))
 
 
-def create(owner_id, data, compiled, title="", idempotency_key=None):
+def create(owner_id, data, compiled, title="", idempotency_key=None,
+           *, request_fingerprint=None):
     """Create a design bound to a verified owner identity."""
     if not isinstance(owner_id,str) or not 1 <= len(owner_id) <= 180:
         raise CloudError("AUTH_IDENTITY_MISSING", "Verified owner identity is required")
@@ -176,7 +177,10 @@ def create(owner_id, data, compiled, title="", idempotency_key=None):
     ):
         raise CloudError("INVALID_IDEMPOTENCY_KEY",
                          "Use an opaque retry key of 8–128 safe characters")
-    fingerprint=_request_fingerprint(data) if idempotency_key else None
+    if request_fingerprint is not None and not (
+        isinstance(request_fingerprint,str) and re.fullmatch(r"[a-f0-9]{64}",request_fingerprint)):
+        raise CloudError("INVALID_IDEMPOTENCY_KEY","Invalid semantic retry fingerprint")
+    fingerprint=(request_fingerprint or _request_fingerprint(data)) if idempotency_key else None
     handle = "imd_" + secrets.token_hex(16)
     with db_connection() as conn, conn.cursor() as cur:
         cur.execute("SELECT pg_advisory_xact_lock(hashtext('interior:mcp:capacity'))")
@@ -207,10 +211,27 @@ def create(owner_id, data, compiled, title="", idempotency_key=None):
         conn.commit()
     return result
 
-def create_anonymous(data, compiled, title=""):
-    """Allocate the key before one atomic DB insert; return plaintext only once."""
-    key=anonymous_access.issue_key()
-    row=create(_anonymous_owner(key),data,compiled,title)
+def create_anonymous(data, compiled, title="", *, retry_token=None,
+                     request_fingerprint=None):
+    """Create idempotently when Agent supplies a high-entropy retry_token.
+
+    The DB stores only the derived owner digest and the opaque retry token.
+    The creator key is recreated from the trusted server signing secret, so a
+    timeout/retry recovers the original design, even across Vercel instances.
+    """
+    if retry_token is None:
+        key=anonymous_access.issue_key()
+        row=create(_anonymous_owner(key),data,compiled,title)
+    else:
+        if not isinstance(request_fingerprint,str):
+            raise CloudError("INVALID_RETRY_TOKEN","Retry requires semantic fingerprint")
+        key=anonymous_access.derive_retry_key(retry_token)
+        # Do not persist the raw client nonce: derive a stable, nonreversible
+        # DB idempotency key separately. Same nonce + different request
+        # detects conflict inside row lock.
+        record="a"+hashlib.sha256(("create:"+retry_token).encode()).hexdigest()
+        row=create(_anonymous_owner(key),data,compiled,title,
+                   idempotency_key=record,request_fingerprint=request_fingerprint)
     return row,key
 
 

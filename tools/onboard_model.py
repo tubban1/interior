@@ -15,6 +15,7 @@ from parameter_compiler import compile_registry,resolve,digest
 import catalog_discovery
 from production_release_guard import verify_receipt
 from build_parameter_shards import files as shard_files
+from production.atomic_checkout_update import apply as apply_atomic_registry, recover as recover_atomic_registry
 
 SAFE=re.compile(r"^[a-zA-Z][a-zA-Z0-9_]{0,80}$")
 GEN=re.compile(r"^interior_engine\.catalog\.items\.([_a-z][_a-z0-9]*):([a-zA-Z][_a-zA-Z0-9]*)$")
@@ -168,19 +169,13 @@ def sync_source(source:dict,*,apply:bool=False,blender_provenance:bool=False)->d
     if apply:
         if not blender_provenance:
             raise OnboardError("Apply requires fresh Blender execution, not arbitrary JSON")
-        # Checked-in provenance files are promoted in one PR/commit. Generate
-        # every sharded family before flipping the root source/compiled files.
+        # Stage all artifacts, durable backups, fail-closed crash marker.
+        # Git PR/CI then commits the complete verified metadata set.
         target=ROOT/"cloud/parameter_registry"
-        for rel,data in shards.items():
-            file=target/rel
-            file.parent.mkdir(parents=True,exist_ok=True)
-            temp=file.with_suffix(".tmp")
-            temp.write_text(data,encoding="utf-8")
-            temp.replace(file)
-        for file,obj in ((SOURCE,source),(COMPILED,compiled)):
-            temporary=file.with_suffix(".tmp")
-            temporary.write_text(json.dumps(obj,sort_keys=True,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-            temporary.replace(file)
+        staged={target/rel:raw for rel,raw in shards.items()}
+        staged[SOURCE]=json.dumps(source,sort_keys=True,ensure_ascii=False,indent=2)+"\n"
+        staged[COMPILED]=json.dumps(compiled,sort_keys=True,ensure_ascii=False,indent=2)+"\n"
+        apply_atomic_registry(ROOT,staged)
     return {"status":"source_synced" if apply else "sync_dry_run",
             "new_forms":[{"family":a,"form":b} for a,b in additions],
             "existing_forms_preserved":len(old),"compiled_forms":len(latest),
@@ -250,9 +245,12 @@ def main():
     b.add_argument("--apply",action="store_true")
     c=sub.add_parser("audit-asset");c.add_argument("--asset-id",required=True)
     c.add_argument("--glb",type=Path,required=True);c.add_argument("--apply",action="store_true")
+    sub.add_parser("recover-source",help="Restore metadata after interrupted apply")
     args=p.parse_args()
     try:
-        if args.op=="propose":
+        if args.op=="recover-source":
+            result=recover_atomic_registry(ROOT)
+        elif args.op=="propose":
             result=propose(json.loads(args.spec.read_text(encoding="utf-8")))
             if args.out:
                 if args.out.exists():raise OnboardError("Do not overwrite an immutable proposal")

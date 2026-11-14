@@ -114,8 +114,43 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             "params":{"name":name,"arguments":params}})
         self.assertEqual(resp.status_code,200,resp.text)
         result=resp.json()["result"]
-        self.assertFalse(result.get("isError"),result)
-        return json.loads(result["content"][0]["text"])
+        value=json.loads(result["content"][0]["text"])
+        self.assertEqual(bool(result.get("isError")),value.get("ok") is False,result)
+        return value
+
+    def test_safe_retry_token_is_stable_across_generated_room_ids(self):
+        # No database mutation: demonstrate same semantic request yields
+        # identical fingerprint despite freshly generated UUID room IDs.
+        calls=[]
+        from unittest.mock import patch
+        import anonymous_access
+        key=anonymous_access.derive_retry_key("R"*43)
+        row=None
+        original=self.memory.create_anonymous
+        def fake_create(data,compiled,title="",**kwargs):
+            nonlocal row
+            calls.append((kwargs,data))
+            if row is None:
+                row,ignored=original(data,compiled,title)
+            return row,key
+        with patch.object(main.store,"create_anonymous",side_effect=fake_create):
+            options={"request":"Create a measured 600 by 500 living room",
+                     "goal":"new_design","room_width_cm":600,
+                     "room_depth_cm":500,"room_function":"living",
+                     "allow_empty_room":True,
+                     "brief":{"retry_token":"R"*43}}
+            a=self.invoke("create_design",options)
+            b=self.invoke("create_design",options)
+        self.assertTrue(a["ok"])
+        self.assertEqual(a["design_id"],b["design_id"])
+        self.assertEqual(a["design_key"],b["design_key"])
+        self.assertEqual(len(calls),2)
+        self.assertEqual(calls[0][0]["request_fingerprint"],
+                         calls[1][0]["request_fingerprint"])
+        self.assertEqual(calls[0][0]["retry_token"],"R"*43)
+        for _,data in calls:
+            self.assertNotIn("retry_token",str(data))
+        self.assertNotIn("retry_token",str(a.get("brief",{})))
 
     def test_anonymous_tools_list_with_no_bearer_token(self):
         # Native installed ChatGPT still registers /anonymous/mcp. Keep it

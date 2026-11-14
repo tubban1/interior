@@ -22,6 +22,8 @@ import os
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
+if (HERE/".parameter_apply.pending").exists():
+    raise RuntimeError("Interrupted parameter registry update; recover before serving")
 from parameter_compiler import resolve as resolve_compiled, digest as compiler_digest
 # Production Vercel never parses the full native or compiled Form dictionary;
 # it loads the global index and only the needed per-Family recipe shard.

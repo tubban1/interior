@@ -1,6 +1,6 @@
 """Publish a fully admitted Ready GLB to immutable Vercel Blob and emit PR proposal files."""
 from __future__ import annotations
-import argparse, hashlib, json, shutil, sys, urllib.request
+import argparse, hashlib, json, math, shutil, sys, urllib.request
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/"tools/production"),str(ROOT/"tools/component_factory")]
@@ -14,6 +14,58 @@ def sha(path):
     with path.open("rb") as f:
         for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
     return h.hexdigest()
+def verify_admitted_item_metadata(packet:dict, packet_path:Path, glb:Path,
+                                  admission:dict)->dict:
+    """Bind the *actual* release metadata to both QA and independent admission.
+
+    Existing published assets are immutable; this stronger gate is only for
+    NEW publication proposals. A stale or substituted item.json fails before
+    the first remote GET and cannot be promoted into catalog dimensions.
+    """
+    path=glb.with_name("item.json")
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("Verified generated item.json metadata is required")
+    evidence=[e for e in packet.get("evidence",[])
+              if e.get("role")=="item_metadata"]
+    if len(evidence)!=1:
+        raise ValueError("Stage-3 Ready packet must pin item_metadata SHA")
+    record=evidence[0]
+    expected=sha(path)
+    candidate=(packet_path.resolve().parent/record["path"]).resolve()
+    if (candidate!=path.resolve() or expected!=record.get("sha256")):
+        raise ValueError("Item metadata SHA differs from Stage-3 Ready evidence")
+    geometry=(admission.get("gates") or {}).get("geometry") or {}
+    if geometry.get("item_metadata_sha256")!=expected:
+        raise ValueError("Independent geometry admission must pin exact item metadata SHA")
+    machines=[e for e in packet.get("evidence",[]) if e.get("role")=="machine_qa"]
+    if len(machines)!=1:
+        raise ValueError("Machine QA evidence missing")
+    machine_file=(packet_path.resolve().parent/machines[0]["path"]).resolve()
+    machine=json.loads(machine_file.read_text(encoding="utf-8-sig"))
+    if machine.get("item_metadata_sha256")!=expected:
+        raise ValueError("Machine QA must bind approved item metadata SHA")
+    item=json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(item,dict):
+        raise ValueError("Invalid item metadata")
+    bbox=item.get("bbox_cm") or (item.get("metadata") or {}).get("bbox_cm")
+    if not isinstance(bbox,dict):
+        raise ValueError("Bounding box metadata missing")
+    for key in ("min","max","size"):
+        vector=bbox.get(key)
+        if (not isinstance(vector,list) or len(vector)!=3 or any(
+                type(n) not in (int,float) or not math.isfinite(n) for n in vector)):
+            raise ValueError("Bounding box must contain finite min/max/size vectors")
+    if any(s<=0 or not math.isclose(mx-mn,s,abs_tol=0.6)
+           for mn,mx,s in zip(bbox["min"],bbox["max"],bbox["size"])):
+        raise ValueError("Bounding box dimensions not consistent with min/max")
+    params=item.get("actual_params") or item.get("params")
+    if not isinstance(params,dict) or not params:
+        raise ValueError("Blender actual parameter tuple missing")
+    if any(isinstance(x,float) and not math.isfinite(x) for x in params.values()):
+        raise ValueError("Non-finite parameter values in model release")
+    return item
+
+
 def prepare_catalog_proposal(root:Path, asset:dict, item:dict, previous:dict)->dict|None:
     """MCP requires manifest.catalog_forms == catalog_index.count on deploy.
 
@@ -133,6 +185,11 @@ def publish(packet_path,glb,admission_path,*,dry_run=True,out=ROOT/"output/produ
         raise ValueError("Staged URL must match exact configured Interior Blob host/path")
     if admission.get("public_url") and admission["public_url"]!=url:
         raise ValueError("Admission public URL differs from verified staging URL")
+    # Never trust a mutable sibling file after GLB/stage review. Bind its
+    # bytes to independent geometry admission and machine QA before network.
+    item=verify_admitted_item_metadata(packet,packet_path,glb,admission)
+    if item.get("family")!=admission["family"] or item.get("form")!=admission["form"]:
+        raise ValueError("Generated metadata Family/Form mismatch")
     h=hashlib.sha256()
     with urllib.request.urlopen(urllib.request.Request(url,method="GET"),timeout=90) as response:
         for part in iter(lambda:response.read(1048576),b""): h.update(part)
@@ -142,11 +199,6 @@ def publish(packet_path,glb,admission_path,*,dry_run=True,out=ROOT/"output/produ
     admission["public_url"]=url
     admission["glb_sha256"]=digest
     if out.exists(): raise ValueError("Manifest proposal path already exists; outputs are immutable")
-    meta_path=glb.with_name("item.json")
-    if not meta_path.is_file(): raise ValueError("Generated item.json is required for online GLB dimensions")
-    item=json.loads(meta_path.read_text(encoding="utf-8-sig"))
-    if item.get("family")!=admission["family"] or item.get("form")!=admission["form"]:
-        raise ValueError("Generated item metadata Family/Form mismatch")
     bbox=item.get("bbox_cm") or (item.get("metadata") or {}).get("bbox_cm")
     if not isinstance(bbox,dict) or not isinstance(bbox.get("size"),list):
         raise ValueError("Actual item bounding box required, not fabricated")
