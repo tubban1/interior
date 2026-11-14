@@ -11,6 +11,7 @@ import re
 import uuid
 
 import engine
+import layout_planner
 
 GOALS = {"new_design", "existing_space"}
 REQUEST_LIMIT = 3000
@@ -50,6 +51,10 @@ def capabilities() -> dict:
                   "get_scene"],
         "design_prompts": ["design_room_concepts", "review_design_quality"],
         "design_recipe_examples": ["children_bedroom", "tea_room", "living", "bedroom", "study"],
+        "automatic_layout": {"mode": "verified_multi_candidate",
+                             "strategies": 3, "max_trials_per_strategy": 85,
+                             "requires_published_assets": True,
+                             "honors_exact_items": True},
         "input_modes": ["text", "measured_dimensions_cm", "structured_space"],
         "supported_room_types": ["living","dining","bedroom","multi_use"],
         "natural_language_edits": ["add approved furniture","resize to approved tier",
@@ -239,50 +244,9 @@ def compact_room(request: str, *, width_cm: float | None,
 
 
 def select_starter_items(request: str, space: dict, brief: dict | None = None) -> list[dict]:
-    """Privately choose a tiny useful starter set from REAL approved GLBs.
-
-    The room resolver will still validate all anchors, collisions and paths.
-    This does not claim to solve arbitrary styles or reconstruct photographs.
-    """
-    room_type = _infer_room(request, space)
-    if not room_type:
-        return []
-    shell = space.get("shell") or {}
-    width, depth = shell.get("width"), shell.get("depth")
-    if type(width) not in (int, float) or type(depth) not in (int, float):
-        return []
-    roles = STARTER_ROLES[room_type]
-    primary = _available_asset(roles[0][1], room_width=width, room_depth=depth)
-    if not primary:
-        return []
-    main_id = roles[0][0]
-    items = [{
-        "id": main_id, "family": primary["family"], "form": primary["form"],
-        "params": copy.deepcopy(primary["params"]),
-        "place": {"zone": "zone_01", "at": "center"},
-    }]
-    secondary = _available_asset(roles[1][1], room_width=width, room_depth=depth)
-    if secondary:
-        if room_type == "dining":
-            needed = (brief or {}).get("capacity") or _requested_diners(request) or 2
-            for index in range(needed):
-                items.append({
-                    "id": f"dining_chair_{index+1}",
-                    "family": secondary["family"], "form": secondary["form"],
-                    "params": copy.deepcopy(secondary["params"]),
-                    "place": {"around": main_id, "count": needed, "index": index,
-                              "distance_cm": 10},
-                })
-        else:
-            relation = {"relative_to": main_id, "side": "front", "distance_cm": 45}
-            if room_type == "bedroom":
-                relation = {"relative_to": main_id, "side": "right", "distance_cm": 15}
-            items.append({
-                "id": roles[1][0], "family": secondary["family"],
-                "form": secondary["form"],
-                "params": copy.deepcopy(secondary["params"]), "place": relation,
-            })
-    return items
+    """Return the best fully validated room layout (legacy internal helper)."""
+    result = layout_planner.plan(request, space, brief)
+    return result["items"] if result["ok"] else []
 
 
 # Semantic furniture intents belong in the service, not the Agent's private
@@ -467,7 +431,9 @@ _REQUIRED_ROLES = (
     (("床", "sleeping bed", "bed"), {"bed", "child_bed"}),
     (("\u8336\u684c", "tea table", "dining table"), {"table"}),
     (("\u5ea7\u4f4d", "\u5ea7\u6905", "\u8336\u6905", "chair", "seating", "seats"), {"chair", "armchair", "stool", "bench"}),
-    (("\u6536\u7eb3", "storage", "sideboard", "cabinet"), {"cabinet", "shelf"}),
+    (("\u6536\u7eb3", "storage", "sideboard", "cabinet"),
+     {"cabinet", "shelf", "wardrobe", "toy_storage", "storage_cube",
+      "storage_organizer", "chest_of_drawers"}),
     (("\u7eff\u690d", "\u76c6\u683d", "plant", "bonsai"), {"plant"}),
     (("\u706f", "lighting", "lamp", "warm light"), {"lamp"}),
     (("\u8336\u5177", "tea set", "tableware"), {"tableware"}),
@@ -518,19 +484,37 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
     # Distinguish "Agent supplied exact furniture" from "please select
     # suitable furniture" (items=None). The user should never need to learn
     # internal model identifiers.
-    if items is None:
-        items = [] if allow_empty_room else select_starter_items(request, space, prepared_brief)
+    planned = None
+    if auto_select:
+        planned = layout_planner.plan(
+            request, space, prepared_brief,
+            required_check=lambda rows: missing_requirements(prepared_brief, rows),
+            requested_seats=_requested_diners(request))
+        if not planned["ok"]:
+            reason = planned["reason"]
+            if reason == "required_furniture_unavailable":
+                missing = planned.get("missing_roles", [])
+                if "dining_chair" in missing or "tea_chair" in missing:
+                    reason = "required_seating_unavailable"
+                elif not capabilities()["catalog"]["published_approved_assets"]:
+                    reason = "approved_furniture_unavailable"
+            return {"ok": True, "status": "needs_input", "reason": reason,
+                    "question": "The approved catalog or available safe floor area cannot fulfil all core furniture and seating roles. Try changing the measured room or requested capacity.",
+                    "missing_roles": planned.get("missing_roles", []),
+                    "candidates_checked": planned.get("candidates_checked", 0),
+                    "brief": prepared_brief}
+        items = planned["items"]
+        unmet = missing_requirements(prepared_brief, items)
+        if unmet:
+            return {"ok": True, "status": "needs_input",
+                    "reason": "required_furniture_not_placed",
+                    "question": "No validated arrangement fulfils every must-have furnishing.",
+                    "unmet_requirements": unmet, "brief": prepared_brief,
+                    "candidates_checked": planned["candidates_checked"]}
+    elif items is None:
+        items = []
     if not isinstance(items, list) or len(items) > engine.MAX_SCENE_ITEMS:
         raise engine.CloudError("INVALID_ITEMS", "Invalid furniture items list")
-    if auto_select and _infer_room(request, space) == "dining" and (
-        _requested_diners(request) or prepared_brief.get("capacity")
-    ):
-        needed = prepared_brief.get("capacity") or _requested_diners(request)
-        actual = sum(1 for i in items if i["id"].startswith("dining_chair_"))
-        if actual < needed:
-            return {"ok": True, "status": "needs_input",
-                    "reason": "required_seating_unavailable",
-                    "question": "There are not enough approved dining chairs for the requested seating; choose fewer seats or wait for approved furniture."}
     if not items and not allow_empty_room:
         published = capabilities()["catalog"]["published_approved_assets"]
         return {
@@ -554,6 +538,16 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
         "items": copy.deepcopy(items),
         "intent": {"goal": goal, "notes": request, "brief": prepared_brief},
     }
+    if planned:
+        # Internal evidence only; public MCP output stays unchanged.
+        content["intent"]["auto_layout"] = {
+            "strategy": planned["strategy"],
+            "recipe": planned["recipe"],
+            "valid_candidates": planned["valid_candidates"],
+            "candidates_checked": planned["candidates_checked"],
+            "score": planned["score"],
+            "alternatives": planned["alternatives"],
+        }
     try:
         compiled = engine.compile_scene(content)
     except engine.CloudError as exc:

@@ -1,4 +1,4 @@
-"""AI-independent minimal starter selection from a private, approved GLB catalog."""
+"""AI-independent multi-candidate layouts from a private, approved GLB catalog."""
 from __future__ import annotations
 
 from contextlib import ExitStack
@@ -40,18 +40,20 @@ class AutoFurnishTests(unittest.TestCase):
             self.assertEqual(result["status"],"ready")
             self.assertTrue(result["compiled"]["validation"]["ok"])
             ids=[x["id"] for x in result["data"]["items"]]
-            self.assertEqual(len(ids),5)
+            self.assertGreaterEqual(len(ids),5)
             self.assertEqual(ids[0],"dining_table")
-            self.assertEqual(set(ids[1:]),{
+            self.assertGreaterEqual(set(ids[1:]),{
                 "dining_chair_1","dining_chair_2",
                 "dining_chair_3","dining_chair_4",
             })
-            self.assertEqual(len(result["compiled"]["solution"]["items"]),5)
+            self.assertEqual(len(result["compiled"]["solution"]["items"]),len(ids))
 
     def test_never_claims_four_seats_with_unapproved_chairs(self):
         with self.approved():
-            chair=engine.TIERS[("chair","dining_wood")][0]
-            with patch.dict(chair,{"reviewed":False}):
+            with ExitStack() as stack:
+                for family,form in (("chair","dining_wood"),("chair","upholstered")):
+                    for asset in engine.TIERS.get((family,form),[]):
+                        stack.enter_context(patch.dict(asset,{"reviewed":False}))
                 result=agent_service.prepare_design(
                     "Dining room for 4 people",space=copy.deepcopy(self.room))
             self.assertEqual(result["status"],"needs_input")
@@ -63,13 +65,15 @@ class AutoFurnishTests(unittest.TestCase):
         # dining furniture instead of assuming global published count is zero.
         with ExitStack() as stack:
             for family,form in (("table","drop_leaf"),("table","rect"),
-                                ("table","round"),("chair","dining_wood")):
+                                ("table","round"),("table","square"),
+                                ("chair","dining_wood"),("chair","upholstered")):
                 for asset in engine.TIERS.get((family,form),[]):
                     stack.enter_context(patch.dict(asset,{"reviewed":False,"public_url":None}))
             result=agent_service.prepare_design(
                 "Create a dining room for four people",space=copy.deepcopy(self.room))
         self.assertEqual(result["status"],"needs_input")
         self.assertIn(result["reason"],{"approved_furniture_unavailable",
+                                        "required_furniture_unavailable",
                                         "required_seating_unavailable"})
         self.assertNotIn("data",result)
 
@@ -83,7 +87,7 @@ class AutoFurnishTests(unittest.TestCase):
             # entrance. Require solver validation, not an obsolete rejection.
             self.assertEqual(result["status"],"ready")
             self.assertTrue(result["compiled"]["validation"]["ok"])
-            self.assertEqual(len(result["compiled"]["solution"]["items"]),5)
+            self.assertGreaterEqual(len(result["compiled"]["solution"]["items"]),5)
 
 if __name__=="__main__":
     unittest.main()
