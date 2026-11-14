@@ -1,0 +1,96 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 62,
+    "height": 86,
+    "trim": "metal_dark",
+    "width": 70
+  },
+  "bbox_cm": {
+    "max": [
+      35.0,
+      31.0,
+      86.0
+    ],
+    "min": [
+      -35.0,
+      -31.0,
+      0.0
+    ],
+    "size": [
+      70.0,
+      62.0,
+      86.0
+    ]
+  },
+  "clamps": [],
+  "family": "compost_bin",
+  "form": "open",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2944,
+          0.2906,
+          0.2628
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 42,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "compost_bin_open_2d5be9896088a4d0",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        35.0,
+        31.0,
+        86.0
+      ],
+      "min": [
+        -35.0,
+        -31.0,
+        0.0
+      ],
+      "size": [
+        70.0,
+        62.0,
+        86.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Outdoor open-top compost bin with spaced timber slats, ventilated walls and corner stakes",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "af71b0185d1c99064ae9a819dfc50e1f6f9e5204c9ef379aa3e7da757353b73e",
+  "version": "1.0"
+}
