@@ -72,6 +72,7 @@ def create(name):
       "fabric_ochre":("#C08A3E",0.8,0),"fabric_ink":("#4D5866",0.78,0),"velvet_rust":("#9C5A3C",0.62,0),"wool_knit_oat":("#D9CDB8",0.93,0),"wool_knit_charcoal":("#5B5954",0.93,0),"stainless":("#C9C8C4",0.22,1),
       "water":("#FFFFFF",.02,0),"water_clear":("#FFFFFF",.008,0),
       "glass_ceramic_black":("#141316",.16,0),"display_gloss_black":("#0C1015",.12,0),
+      "felt_sage":("#64705A",.91,0),
       "insect_screen":("#272728",.86,0),"bulb_string_lit":("#FFF1D6",.25,0),
       # task08 festive set (noise look comes from FESTIVE_TEX below)
       "frosting_cream":("#F1E6D2",.55,0),"frosting_blush":("#E8C3B5",.55,0),"frosting_cocoa":("#6E4836",.50,0),
@@ -191,6 +192,26 @@ def create(name):
         p.inputs["Roughness"].default_value=.008
         p.inputs["Base Color"].default_value=rgba("#EEF1F2")
         m.diffuse_color=(.78,.82,.84,1.0)  # Workbench fallback, not actual EEVEE reflection
+        return m
+    if name == "felt_sage":
+        # Felt is an irregular mat of fibres rather than a repeated weave.
+        p.inputs["Sheen Weight"].default_value = .26
+        p.inputs["Sheen Tint"].default_value = rgba("#B2B9A0")
+        p.inputs["Sheen Roughness"].default_value = .83
+        fibres = node(ns, "ShaderNodeTexNoise", -500, 50)
+        fibres.inputs["Scale"].default_value = 1120
+        fibres.inputs["Detail"].default_value = 2
+        lk.new(vector, fibres.inputs["Vector"])
+        tones = node(ns, "ShaderNodeValToRGB", -240, 130)
+        tones.color_ramp.elements[0].color = rgba("#56624F")
+        tones.color_ramp.elements[1].color = rgba("#78846B")
+        lk.new(fibres.outputs["Fac"], tones.inputs["Fac"])
+        lk.new(tones.outputs["Color"], p.inputs["Base Color"])
+        bump = node(ns, "ShaderNodeBump", 270, -150)
+        bump.inputs["Strength"].default_value = .33
+        bump.inputs["Distance"].default_value = .00022
+        lk.new(fibres.outputs["Fac"], bump.inputs["Height"])
+        lk.new(bump.outputs["Normal"], p.inputs["Normal"])
         return m
     if name == "velvet_rust":
         p.inputs["Sheen Weight"].default_value = .48

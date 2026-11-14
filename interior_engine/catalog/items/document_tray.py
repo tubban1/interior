@@ -42,7 +42,7 @@ def generate(p):
     for lv in range(3):
         z=lv*pitch
         cube(o,"tray_floor_%d"%lv,(tw,td,.8),(0,0,z+.4),m,bevel_mm=1)
-        cube(o,"felt_liner_%d"%lv,(tw-2*t-.2,td-2*t-.2,.12),(0,0,z+.86),"book_cloth_sage",bevel_mm=0)
+        cube(o,"felt_liner_%d"%lv,(tw-2*t-.2,td-2*t-.2,.12),(0,0,z+.86),"felt_sage",bevel_mm=0)
         for side,x in (("l",-(tw-t)/2),("r",(tw-t)/2)):
             _side_wall(o,"tray_side_%d_%s"%(lv,side),x,t,y0,y1,z+.8,hw-.8,hf-.8,td*.45,m)
         cube(o,"tray_rear_%d"%lv,(tw-2*t,t,hw-.8),(0,y1-t/2,z+.8+(hw-.8)/2),m,bevel_mm=1)
@@ -64,7 +64,7 @@ def generate(p):
             for lv in (1,2):  # bracket tab under each upper tray floor, touching wall and post
                 cube(o,"post_bracket_%d_%s_%s"%(lv,sx,sy),(pr*2+.4,1.6,.5),(x-sx*.2,y,lv*pitch-.25),"stainless",bevel_mm=.5)
     set_dynamic(o,component_rules={"topology":"three open letter trays with sloped sides, felt liners and recessed label holders on four riser posts",
-                                   "material_slots":{"main":m,"liner":"book_cloth_sage","posts":"stainless","label":"brass"}},
+                                   "material_slots":{"main":m,"liner":"felt_sage","posts":"stainless","label":"brass"}},
                 support_surfaces=[])
     return o
 

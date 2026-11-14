@@ -40,7 +40,7 @@ def generate(p):
     iw,idp=w-2*rw,d-2*rw
     felt_top=h-4.0
     cube(o,"well_support_panel",(iw+.4,idp+.4,1.6),(0,0,felt_top-.6-.8),"oak" if rim!="oak" else "walnut",bevel_mm=.5)
-    cube(o,"felt_playfield",(iw+.2,idp+.2,.6),(0,0,felt_top-.3),"sofa_fabric",bevel_mm=1.5)
+    cube(o,"felt_playfield",(iw+.2,idp+.2,.6),(0,0,felt_top-.3),"felt_sage",bevel_mm=1.5)
     # ---- Cup holders in the four rim corners, recessed flush with brass rims ----
     for sx in (-1,1):
         for sy in (-1,1):
@@ -62,7 +62,7 @@ def generate(p):
         "size_cm":[round(iw,2),round(idp,2)],"center_cm":[0,0,round(felt_top,2)],"max_load_kg":45}],
         component_rules={"playfield":"inset sage woven felt 4 cm below the butt-jointed rim",
                          "cup_holders":4,"card_channels":2,"not_ordinary_table":True,
-                         "material_slots":{"rim":rim,"felt":"sofa_fabric","base":legs}})
+                         "material_slots":{"rim":rim,"felt":"felt_sage","base":legs}})
     return o
 
 def install(register):
