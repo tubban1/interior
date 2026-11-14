@@ -8,10 +8,12 @@ from __future__ import annotations
 
 from typing import Any
 import asyncio
+import hashlib
+import json
 import pathlib
 
 from mcp.server.fastmcp import FastMCP
-from mcp.types import ToolAnnotations
+from mcp.types import ToolAnnotations, CallToolRequest, CallToolResult, ServerResult
 
 import agent_service
 import engine
@@ -35,11 +37,17 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "returns a private design_key exactly once. Treat it as a secret; "
             "provide design_id and design_key on later reads, edits and deletes. "
             "Do not share keys or paste them in URLs. Viewer links are read-only. "
+            "For safe retries after network timeout, generate a cryptographically "
+            "random 32+ char base64url token and pass brief.retry_token; retry "
+            "with the exact same token and input to recover the same design. "
             "For a measured full-room design omit items to use the verified "
             "multi-candidate automatic layout planner; send items for exact "
             "agent-selected furniture. refine_design also supports natural "
             "dark-colour/children mural instructions or operations set_finishes "
             "and set_wall_theme. get_capabilities is a compact overview. "
+            "Tool-only Agents can search with create_design(goal=catalog_search, "
+            "request=natural-language query or family:<id> or form:<family>/<form>, "
+            "brief={offset:0,limit:8}); this performs NO writes. "
             "Use MCP resource templates interior://catalog/search/{query}, "
             "interior://catalog/family/{family}/{offset}, "
             "interior://catalog/form/{family}/{form} for bounded, on-demand "
@@ -81,7 +89,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     def viewer(design_id: str):
         return view_access.url(design_id, base_url)
 
-    @service.tool(name="get_capabilities", description="Public anonymous Interior room-design capabilities.",
+    @service.tool(name="get_capabilities", title="Interior capabilities and model discovery", description="Public anonymous Interior room-design capabilities.",
                   annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
     def get_capabilities() -> dict[str, Any]:
@@ -92,7 +100,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="create_design", description="Create a private anonymous room without OAuth. A secret design_key is returned only once; keep it for later edits and reads.",
+    @service.tool(name="create_design", title="Create room or discover model catalog", description="Create a private anonymous room; or use goal=catalog_search and request=query/family:<family>/form:<family>/<form> for a bounded READ-ONLY catalog lookup without creating a design. Private design_key is returned once for actual creation.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def create_design(request: str, goal: str = "new_design",
@@ -105,7 +113,34 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                             ceiling_height_cm: float | None = None,
                             brief: dict | None = None) -> dict[str, Any]:
         try:
+            # Existing frozen input schema, new read-only goal value:
+            # tool-only Hosts can discover the catalog without MCP resource
+            # API support or a direct HTTP/browser channel. Never creates a
+            # draft, returns no secret, and cannot affect published GLBs.
+            if goal=="catalog_search":
+                if space is not None or items is not None or media_refs or any(
+                    value is not None for value in (
+                        room_width_cm,room_depth_cm,room_function,ceiling_height_cm)
+                ):
+                    raise engine.CloudError("AMBIGUOUS_CATALOG_SEARCH",
+                                            "Catalog search accepts query only, no design inputs")
+                options=brief or {}
+                if not isinstance(options,dict):
+                    raise engine.CloudError("INVALID_CATALOG_SEARCH","Invalid search options")
+                offset=options.get("offset",0)
+                limit=options.get("limit",8)
+                if request.startswith("family:"):
+                    result=catalog_discovery.family(request[len("family:"):],offset)
+                elif request.startswith("form:"):
+                    parts=request[len("form:"):].split("/")
+                    if len(parts)!=2:raise ValueError("Use form:<family>/<form>")
+                    result=catalog_discovery.form(*parts)
+                else:
+                    result=catalog_discovery.search(request,limit,offset)
+                return {"ok":True,"status":"catalog_results","saved":False,
+                        "catalog":result}
             assumptions = []
+            original_space=space
             if space is None:
                 space, assumptions = agent_service.compact_room(
                     request, width_cm=room_width_cm, depth_cm=room_depth_cm,
@@ -115,8 +150,27 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                 raise engine.CloudError(
                     "AMBIGUOUS_ROOM_INPUT",
                     "Use either structured space or compact room dimensions")
+            # Optional retry_token rides in the already-reviewed brief
+            # dictionary: NO tool input schema change. Strip it before any
+            # persisted user design or public projection.
+            retry_token = brief.get("retry_token") if isinstance(brief,dict) else None
+            cleaned_brief={k:v for k,v in brief.items() if k!="retry_token"} if isinstance(brief,dict) else brief
+            if retry_token is not None:
+                # Validate BEFORE any source inference, geometry work or DB.
+                import anonymous_access
+                anonymous_access.derive_retry_key(retry_token)
+            fingerprint = None
+            if retry_token is not None:
+                canonical={"request":request,"goal":goal,"space":original_space,
+                           "items":items,"allow_empty_room":allow_empty_room,
+                           "room_width_cm":room_width_cm,"room_depth_cm":room_depth_cm,
+                           "room_function":room_function,"ceiling_height_cm":ceiling_height_cm,
+                           "brief":cleaned_brief}
+                fingerprint=hashlib.sha256(json.dumps(
+                    canonical,ensure_ascii=False,sort_keys=True,
+                    separators=(",",":")).encode("utf8")).hexdigest()
             prepared = agent_service.prepare_design(
-                request, goal, space, items, media_refs, allow_empty_room, brief)
+                request, goal, space, items, media_refs, allow_empty_room, cleaned_brief)
             if prepared["status"] == "ready" and prepared["ok"] and assumptions:
                 prepared["data"]["intent"]["assumptions"] = assumptions
             if prepared["status"] != "ready" or not prepared["ok"]:
@@ -124,12 +178,17 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             if viewer("imd_" + "0" * 32) is None:
                 raise engine.CloudError("VIEW_NOT_CONFIGURED",
                                         "Read-only viewer is not configured")
+            kw={} if retry_token is None else {
+                "retry_token":retry_token,"request_fingerprint":fingerprint}
             row, key = await run_blocking(
                 store.create_anonymous, prepared["data"], prepared["compiled"],
-                prepared["data"]["space"]["id"])
+                prepared["data"]["space"]["id"],**kw)
             result = agent_service.design_projection(row, viewer(row["handle"]))
             result["design_key"] = key
             return result
+        except (ValueError,TypeError) as exc:
+            return {"ok":False,"error":{"code":"INVALID_CATALOG_QUERY",
+                                         "message":str(exc)[:180]}}
         except engine.CloudError as exc:
             if exc.code=="PARAM_TIER_UNAVAILABLE" and exc.details:
                 return parameter_system.needs_generation(
@@ -138,7 +197,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="get_design", description="Read one anonymous design using its private design_key. No global anonymous design listing.",
+    @service.tool(name="get_design", title="Read private room design", description="Read compact room positions and current parameters without the large per-object editor Schema. Requires private design_key; preferred Agent read after edits. No listing.",
                   annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
     async def get_design(design_id: str, design_key: str) -> dict[str, Any]:
@@ -148,7 +207,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="refine_design", description="Change furniture in one anonymous design; requires the matching design_key and current revision.",
+    @service.tool(name="refine_design", title="Refine room and furniture", description="Change furniture in one anonymous design; requires the matching design_key and current revision.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def refine_design(design_id: str, design_key: str, expected_revision: int,
@@ -208,7 +267,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="add_furniture", description="Add a QA-approved piece of furniture to one anonymous design using its design_key.",
+    @service.tool(name="add_furniture", title="Add reviewed furniture", description="Add a QA-approved piece of furniture to one anonymous design using its design_key.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def add_furniture(design_id: str, design_key: str, expected_revision: int,
@@ -235,7 +294,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="remove_furniture", description="Remove one furniture item from a private anonymous design using its design_key.",
+    @service.tool(name="remove_furniture", title="Remove furniture", description="Remove one furniture item from a private anonymous design using its design_key.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def remove_furniture(design_id: str, design_key: str,
@@ -251,7 +310,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="undo_design", description="Undo the previous anonymous design revision using its design_key.",
+    @service.tool(name="undo_design", title="Undo room revision", description="Undo the previous anonymous design revision using its design_key.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def undo_design(design_id: str, design_key: str,
@@ -264,7 +323,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="delete_design", description="Permanently delete one anonymous design with its private design_key.",
+    @service.tool(name="delete_design", title="Permanently delete room design", description="Permanently delete one anonymous design with its private design_key.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def delete_design(design_id: str, design_key: str) -> dict[str, Any]:
@@ -274,7 +333,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="get_scene", description="Read the completed anonymous room and Viewer URL, requires its private design_key.",
+    @service.tool(name="get_scene", title="Open editable 3D room scene", description="Read full 3D room and per-object editor parameter contracts; use get_design for low-token Agent status and placements. Requires private design_key.",
                   meta={"ui": {"resourceUri": SCENE_CARD_URI}},
                   annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
@@ -409,6 +468,18 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except ValueError as exc:
             return __import__("json").dumps({"error":{"code":"INVALID_CATALOG_QUERY","message":str(exc)}})
 
+    @service.resource("interior://catalog/search-page/{query}/{offset}",
+                      name="Interior paged catalog search",
+                      description="Continue a bounded Family search at the given offset",
+                      mime_type="application/json")
+    def catalog_search_page_resource(query: str, offset: str) -> str:
+        try:
+            return __import__("json").dumps(
+                catalog_discovery.search(query,offset=int(offset)),ensure_ascii=False)
+        except (ValueError,TypeError) as exc:
+            return __import__("json").dumps(
+                {"error":{"code":"INVALID_CATALOG_QUERY","message":str(exc)}})
+
     @service.resource("interior://catalog/family/{family}/{offset}", name="Interior family forms",
                       description="At most twelve Forms of a Family, with source vs published status",
                       mime_type="application/json")
@@ -437,4 +508,19 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     def scene_card() -> str:
         return (HERE / "ui" / "scene-card-v1.html").read_text(encoding="utf-8")
 
+    # Keep successful tool contracts unchanged; align actual failures with
+    # MCP isError for Claude/Codex/Cursor/Gemini while preserving the original
+    # structured JSON {ok:false,error:{code,...}} for existing ChatGPT apps.
+    original_call=service._mcp_server.request_handlers[CallToolRequest]
+
+    async def signal_tool_failure(request):
+        response=await original_call(request)
+        result=getattr(response,"root",response)
+        if (isinstance(result,CallToolResult) and
+            isinstance(result.structuredContent,dict) and
+            result.structuredContent.get("ok") is False):
+            return ServerResult(result.model_copy(update={"isError":True}))
+        return response
+
+    service._mcp_server.request_handlers[CallToolRequest]=signal_tool_failure
     return service

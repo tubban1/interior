@@ -35,14 +35,15 @@ class FinalizeProofTests(unittest.TestCase):
         glb=struct.pack("<4sII",b"glTF",2,20+len(body))+struct.pack("<I4s",len(body),b"JSON")+body
         self.glb=self.write("item.glb",glb)
         self.s= digest(self.glb)
-        self.write("item.json",json.dumps({"family":"table","form":"square",
+        meta=self.write("item.json",json.dumps({"family":"table","form":"square",
             "bbox_cm":{"min":[-45,-45,0],"max":[45,45,74],"size":[90,90,74]},
             "actual_params":{"side":90},"metadata":{
                 "mount":"floor","role":"dining","support_surfaces":[],
                 "description":"synthetic test metadata"}}).encode())
         image=self.write("view.png",bytes.fromhex("89504e470d0a1a0a")+b"fixture-preview")
         isha=digest(image)
-        machine=self.write("machine.json",json.dumps({"ok":True,"sha256":self.s}).encode())
+        machine=self.write("machine.json",json.dumps({"ok":True,"sha256":self.s,
+            "item_metadata_sha256":digest(meta)}).encode())
         visual={
             "reviewer":"vision:openai/gpt-6","producer_agent":"anthropic/claude",
             "source_glb_sha256":self.s,
@@ -53,7 +54,8 @@ class FinalizeProofTests(unittest.TestCase):
         review=self.write("review.json",json.dumps(visual).encode())
         evidence=[{"role":role,"path":file.name,"sha256":digest(file)}
                   for role,file in (("candidate_glb",self.glb),("machine_qa",machine),
-                                   ("visual_review",review),("viewer_capture",image))]
+                                   ("visual_review",review),("viewer_capture",image),
+                                   ("item_metadata",meta))]
         packet={"schema_version":SCHEMA,"stage":3,"result":"ready",
                 "task_id":"family:table/form:square","attempt_id":"attempt.test",
                 "contract_sha256":SHA0,"source_commit":COMMIT,
@@ -74,7 +76,8 @@ class FinalizeProofTests(unittest.TestCase):
                 "reviewer":"vision:openai/gpt-6" if name=="visual" else "system:test-fixture",
                 "proofs":[{"path":path,"sha256":digest(self.root/path)}]}
         gates["visual"]["verdict"]="ADMITTED"
-        gates["geometry"].update(glb_validator_errors=0,reimport_material_fidelity=True)
+        gates["geometry"].update(glb_validator_errors=0,reimport_material_fidelity=True,
+                                item_metadata_sha256=digest(meta))
         gates["rights"].update(license_verified=True,reviewer="human:test-fixture")
         gates["studio"].update(browser_rendered=True)
         gates["devices"].update(desktop=True,mobile=True)
@@ -120,6 +123,36 @@ class FinalizeProofTests(unittest.TestCase):
         manifest=json.loads(Path(result["manifest_proposal"]).read_text())
         self.assertEqual(manifest["asset_count"],baseline["asset_count"]+1)
         self.assertEqual(sum(x.get("reviewed") is True for x in manifest["assets"]),prior+1)
+
+    def test_item_metadata_tamper_after_qa_is_rejected(self):
+        path=self.root/"item.json"
+        item=json.loads(path.read_text())
+        item["bbox_cm"]["max"]=[500,500,1000]
+        item["bbox_cm"]["size"]=[1000,1000,1000]
+        path.write_text(json.dumps(item))
+        with patch("tools.production.publish_ready.urllib.request.urlopen") as fetch:
+            with self.assertRaisesRegex(ValueError,"(?:metadata SHA|Evidence SHA)"):
+                self.publish()
+            fetch.assert_not_called()
+        self.assertFalse((self.root/"proposed").exists())
+
+    def test_missing_independent_metadata_sha_is_rejected(self):
+        admission=json.loads(self.admission.read_text())
+        admission["gates"]["geometry"].pop("item_metadata_sha256")
+        self.admission.write_text(json.dumps(admission))
+        with patch("tools.production.publish_ready.urllib.request.urlopen") as fetch:
+            with self.assertRaisesRegex(ValueError,"admission"):
+                self.publish()
+            fetch.assert_not_called()
+
+    def test_missing_ready_metadata_evidence_is_rejected(self):
+        packet=json.loads(self.packet.read_text())
+        packet["evidence"]=[x for x in packet["evidence"] if x["role"]!="item_metadata"]
+        self.packet.write_text(json.dumps(packet))
+        with patch("tools.production.publish_ready.urllib.request.urlopen") as fetch:
+            with self.assertRaisesRegex(ValueError,"Stage-3 Ready"):
+                self.publish()
+            fetch.assert_not_called()
 
     def test_no_staging_receipt_prevents_publication(self):
         with self.assertRaisesRegex(ValueError,"First stage"):

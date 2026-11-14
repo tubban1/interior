@@ -27,7 +27,7 @@
           "type": "noauth"
         }
       ],
-      "title": "Get Capabilities"
+      "title": "Interior capabilities and model discovery"
     },
     {
       "annotations": {
@@ -36,7 +36,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Create a private anonymous room without OAuth. A secret design_key is returned only once; keep it for later edits and reads.",
+      "description": "Create a private anonymous room; or use goal=catalog_search and request=query/family:<family>/form:<family>/<form> for a bounded READ-ONLY catalog lookup without creating a design. Private design_key is returned once for actual creation.",
       "input_schema": {
         "properties": {
           "allow_empty_room": {
@@ -177,7 +177,7 @@
           "type": "noauth"
         }
       ],
-      "title": "Create Design"
+      "title": "Create room or discover model catalog"
     },
     {
       "annotations": {
@@ -186,7 +186,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Read one anonymous design using its private design_key. No global anonymous design listing.",
+      "description": "Read compact room positions and current parameters without the large per-object editor Schema. Requires private design_key; preferred Agent read after edits. No listing.",
       "input_schema": {
         "properties": {
           "design_id": {
@@ -217,7 +217,7 @@
           "type": "noauth"
         }
       ],
-      "title": "Get Design"
+      "title": "Read private room design"
     },
     {
       "annotations": {
@@ -308,7 +308,7 @@
           "type": "noauth"
         }
       ],
-      "title": "Refine Design"
+      "title": "Refine room and furniture"
     },
     {
       "annotations": {
@@ -371,7 +371,7 @@
           "type": "noauth"
         }
       ],
-      "title": "Add Furniture"
+      "title": "Add reviewed furniture"
     },
     {
       "annotations": {
@@ -421,7 +421,7 @@
           "type": "noauth"
         }
       ],
-      "title": "Remove Furniture"
+      "title": "Remove furniture"
     },
     {
       "annotations": {
@@ -466,7 +466,7 @@
           "type": "noauth"
         }
       ],
-      "title": "Undo Design"
+      "title": "Undo room revision"
     },
     {
       "annotations": {
@@ -506,7 +506,7 @@
           "type": "noauth"
         }
       ],
-      "title": "Delete Design"
+      "title": "Permanently delete room design"
     },
     {
       "annotations": {
@@ -515,7 +515,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Read the completed anonymous room and Viewer URL, requires its private design_key.",
+      "description": "Read full 3D room and per-object editor parameter contracts; use get_design for low-token Agent status and placements. Requires private design_key.",
       "input_schema": {
         "properties": {
           "design_id": {
@@ -550,7 +550,7 @@
           "type": "noauth"
         }
       ],
-      "title": "Get Scene"
+      "title": "Open editable 3D room scene"
     }
   ]
 }

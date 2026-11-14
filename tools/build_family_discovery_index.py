@@ -16,6 +16,8 @@ def build(index_path:Path=ROOT/"catalog/home_inventory_open_world.v4.json")->dic
         if f["category"] not in categories:raise ValueError("Unknown category: "+f["category"])
         families.append({"family":fid,"category":f["category"],
                          "category_zh":categories[f["category"]],
+                         "name_zh":f.get("name_zh") or "",
+                         "name_en":f.get("name_en") or fid.replace("_"," "),
                          "candidate_forms":sorted(set(f.get("forms") or []))})
     return {"schema_version":1,"source":"catalog/home_inventory_open_world.v4.json",
             "category_count":len(categories),

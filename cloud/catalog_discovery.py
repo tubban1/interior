@@ -10,11 +10,34 @@ import re
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote
+import unicodedata
 
 HERE=Path(__file__).resolve().parent
 SAFE_ID=re.compile(r"^[a-zA-Z][a-zA-Z0-9_]{0,80}$")
 MAX_RESULTS=8
 MAX_FORMS_PAGE=12
+MAX_SEARCH_OFFSET=10000
+# Human synonyms that are semantically equivalent to a concrete ontology
+# Family. These are aliases for discovery, never proof of published geometry.
+PHRASE_ALIASES={
+    "沙发床":"sofa_bed","床头柜":"bedside_table","衣柜":"wardrobe",
+    "洗衣机":"washing_machine","淋浴":"shower","马桶":"toilet",
+    "电视":"tv","厨房水槽":"kitchen_sink","书架":"shelf",
+    "壁灯":"wall_sconce","茶几":"coffee_table","床垫":"mattress",
+    "烤箱":"oven","水龙头":"tap","儿童床":"child_bed",
+    "洗碗机":"dishwasher","空气净化器":"air_purifier",
+    "小户型收纳":"cabinet","嵌入式冰箱":"refrigerator",
+    "茶室":"tea_table","餐桌":"table","圆桌":"table",
+    "台灯":"desk_lamp","地毯":"rug",
+    "bedside table":"bedside_table","dining table":"table",
+    "coffee table":"coffee_table","kleiderschrank":"wardrobe",
+    "nachttisch":"bedside_table","esstisch":"table",
+    "sofa":"sofa","couch":"sofa","kühlschrank":"refrigerator",
+    "tischlampe":"desk_lamp",
+}
+def normalized(value:str)->str:
+    return unicodedata.normalize("NFKC",value).casefold().strip()
+
 ZH_ALIASES={
   "sofa":("沙发","贵妃椅","布艺沙发","转角沙发"),
   "table":("餐桌","桌子","圆桌","长桌"),
@@ -59,50 +82,68 @@ def _form_index():
     return native,published
 
 
-def search(query:str, limit:int=MAX_RESULTS)->dict:
+def search(query:str, limit:int=MAX_RESULTS, offset:int=0)->dict:
     import parameter_system
-    from engine import TIERS
     if not isinstance(query,str) or not query.strip() or len(query)>120:
         raise ValueError("Query must be 1–120 characters")
     query=unquote(query)
     if any(ord(ch)<32 for ch in query):
         raise ValueError("Invalid query")
-    query=query.strip().casefold()
+    query=normalized(query)
     if not query:raise ValueError("Empty search query")
-    if not type(limit) is int or not 1<=limit<=MAX_RESULTS:
+    if type(limit) is not int or not 1<=limit<=MAX_RESULTS:
         raise ValueError("Search limit outside bound")
+    if type(offset) is not int or not 0<=offset<=MAX_SEARCH_OFFSET:
+        raise ValueError("Search offset outside bound")
     terms=query.replace("_"," ").split()[:8]
+    alias=PHRASE_ALIASES.get(query,"")
     native_index,published_index=_form_index()
     candidates=[]
     for row in inventory()["families"]:
         family=row["family"]
         category=row["category"]
-        label=row.get("category_zh","")
-        aliases=ZH_ALIASES.get(family,())
-        form_names=native_index.get(family,[])
-        haystack=" ".join((family.replace("_"," "),category.replace("_"," "),label,*aliases,
-                           *(n.replace("_"," ") for n in form_names),
-                           *(n.replace("_"," ") for n in row.get("candidate_forms",())))).casefold()
-        # Exact Family name and token matches are strongly preferred to a
-        # broad category match. Retrieval never infers 'published'.
-        exact=query in (family, family.replace("_"," "))
-        score=(120 if exact else 0)+(35 if family.startswith(query.replace(" ","_")) else 0)
-        score+=20*sum(term in family.replace("_"," ") for term in terms)
-        score+=6*sum(term in haystack for term in terms)
-        if query in haystack and query not in family:score+=10
+        name_zh=normalized(row.get("name_zh",""))
+        name_en=normalized(row.get("name_en",family.replace("_"," ")))
+        label=normalized(row.get("category_zh",""))
+        family_words=family.replace("_"," ")
+        aliases=[normalized(x) for x in ZH_ALIASES.get(family,())]
+        native=native_index.get(family,[])
+        candidate=row.get("candidate_forms",())
+        names=[n.replace("_"," ") for n in (*native,*candidate)]
+        name_hits=(query==name_zh or query==name_en or query==family_words
+                   or query==family)
+        named_alias=(alias==family or query in aliases)
+        score=(200 if name_hits else 0)+(180 if named_alias else 0)
+        # A strict semantic name match wins over broad category relevance.
+        if query in (name_zh,name_en,family_words,family):score+=50
+        if query==family.replace("_"," "):score+=20
+        if family.startswith(query.replace(" ","_")):score+=24
+        match_sources=[name_zh,name_en,family_words,*aliases]
+        for text in match_sources:
+            if query and query in text:score+=14
+        score+=8*sum(query in text for text in names)
+        # If the query targets an exact Family or localized name, do not let
+        # category-only hits drown it out (e.g. 餐桌 -> mug).
+        if score==0:
+            if query in label:score=1
+            elif terms and all(any(term in text for text in match_sources)
+                               for term in terms):score=5
         if score<=0:continue
-        native=form_names
         published=published_index.get(family,0)
-        candidates.append((score,-len(family),family,{
+        candidates.append((-score,family,{
             "family":family,"category":category,
+            "name_zh":row.get("name_zh",""),"name_en":row.get("name_en",""),
             "state":"published" if published else ("native_source" if native else "design_only"),
             "native_form_count":len(native),"published_tiers":published,
             "form_discovery_uri":f"interior://catalog/family/{family}/0",
         }))
-    candidates.sort(key=lambda t:(-t[0],-t[1],t[2]))
-    return {"query":query,"results":[a[-1] for a in candidates[:limit]],
-            "returned":min(limit,len(candidates)),
-            "has_more":len(candidates)>limit,"max_results":MAX_RESULTS}
+    candidates.sort(key=lambda t:(t[0],t[1]))
+    total=len(candidates)
+    selected=[x[-1] for x in candidates[offset:offset+limit]]
+    next_offset=offset+limit if offset+limit<total else None
+    return {"query":query,"results":selected,"returned":len(selected),
+            "total":total,"offset":offset,"next_offset":next_offset,
+            "has_more":next_offset is not None,"max_results":MAX_RESULTS}
 
 def family(family:str, offset:int=0)->dict:
     import parameter_system
@@ -112,9 +153,8 @@ def family(family:str, offset:int=0)->dict:
         raise ValueError("Invalid offset")
     identity=next((r for r in inventory()["families"] if r["family"]==family),None)
     if identity is None: raise ValueError("Unknown family")
-    forms=sorted(f for ff,f in parameter_system.SOURCE_INDEX if ff==family)
-    if not forms:
-        forms=identity.get("candidate_forms",[])
+    native=set(_form_index()[0].get(family,[]))
+    forms=sorted(native | set(identity.get("candidate_forms",[])))
     page=forms[offset:offset+MAX_FORMS_PAGE]
     return {"family":family,"category":identity["category"],
             "forms":[{"form":form,

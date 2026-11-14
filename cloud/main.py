@@ -10,6 +10,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Header
 from fastapi.responses import HTMLResponse, JSONResponse, FileResponse, PlainTextResponse
+from starlette.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
@@ -26,6 +27,8 @@ import tool_auth
 import request_limit
 import account_portal
 import legal_pages
+import modern_mcp
+import parameter_system
 
 HERE = pathlib.Path(__file__).resolve().parent
 BASE_URL = os.getenv("INTERIOR_PUBLIC_BASE_URL") or ("https://" + os.environ["VERCEL_URL"] if os.getenv("VERCEL_URL") else "http://127.0.0.1:8000")
@@ -104,7 +107,10 @@ async def bounds_and_rate(request:Request,call_next):
                 return JSONResponse({"error":"rate limit exceeded"},status_code=429)
         except Exception:
             return JSONResponse({"error":"request temporarily unavailable"},status_code=503)
-    response = await call_next(request)
+    if public_mcp and request.headers.get("Mcp-Protocol-Version")=="2026-07-28":
+        response=await modern_mcp.handle(request,mcp)
+    else:
+        response = await call_next(request)
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
@@ -124,10 +130,31 @@ def health():
             "mcp":"/mcp","revision":os.getenv("VERCEL_GIT_COMMIT_SHA","")[:12]}
 
 
-@app.get("/api/catalog/search", include_in_schema=False)
-def public_catalog_search(q: str = "", limit: int = 8):
+@app.get("/ready", include_in_schema=False)
+async def readiness():
+    """Database/read-model readiness, separate from lightweight liveness."""
+    def probe_db():
+        with store.db_connection() as conn, conn.cursor() as cursor:
+            cursor.execute("SELECT 1")
+            return cursor.fetchone()
     try:
-        return JSONResponse(catalog_discovery.search(q,limit),
+        await run_in_threadpool(probe_db)
+        if len(catalog_discovery.inventory()["families"])<2900:
+            raise RuntimeError("Catalog index unavailable")
+        return JSONResponse({"status":"ready","database":"ok",
+                             "source_forms":len(parameter_system.SOURCE_INDEX),
+                             "published_assets":sum(bool(x.get("public_url")) and x.get("reviewed") is True
+                                                     for x in engine.MANIFEST["assets"])},
+                            headers={"Cache-Control":"no-store"})
+    except Exception:
+        return JSONResponse({"status":"unavailable","database":"unavailable"},
+                            status_code=503,headers={"Cache-Control":"no-store"})
+
+
+@app.get("/api/catalog/search", include_in_schema=False)
+def public_catalog_search(q: str = "", limit: int = 8, offset: int = 0):
+    try:
+        return JSONResponse(catalog_discovery.search(q,limit,offset),
                             headers={"Cache-Control":"public,max-age=60"})
     except ValueError as exc:
         return JSONResponse({"ok":False,"error":{"code":"INVALID_CATALOG_QUERY",

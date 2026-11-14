@@ -73,7 +73,7 @@ def compile_registry(source:dict)->dict:
     # semantic identity includes type and unit; future domain namespace may
     # further refine 'same spelling, different meaning' cases.
     variants=defaultdict(set)
-    values=defaultdict(list)
+    by_name=defaultdict(list)
     for f in forms:
         if not isinstance(f.get("params"),dict) or not f["params"]:
             raise ValueError("Empty native Form parameter schema")
@@ -82,16 +82,36 @@ def compile_registry(source:dict)->dict:
                 raise ValueError("Unsafe parameter name: "+k)
             signature=(d["type"],d.get("unit","unitless"))
             variants[k].add(signature)
-            values[(k,*signature)].append(d)
-    def pid(name:str,desc:dict)->str:
+            by_name[(k,*signature)].append((f["family"],d))
+    # Semantic collision defense: a common property name is not a global
+    # concept if its allowed choices vary between Families. Scope that
+    # parameter to the Family while retaining *exact* Form overrides.
+    # New independent domains require a reviewed explicit source change.
+    scoped=set()
+    for sig,rows in by_name.items():
+        families={f for f,_ in rows}
+        enums={tuple(d.get("enum",())) for _,d in rows}
+        if len(families)>1 and len(enums)>1 and any(enums):
+            scoped.add(sig)
+    def pid(name:str,desc:dict,family:str)->str:
         typ,unit=desc["type"],desc.get("unit","unitless")
-        return name if len(variants[name])==1 else f"{name}::{typ}::{unit}"
+        name_id=name if len(variants[name])==1 else f"{name}::{typ}::{unit}"
+        if (name,typ,unit) in scoped:
+            return f"{name_id}::family::{family}"
+        return name_id
+    values=defaultdict(list)
+    for f in forms:
+        for k,d in f["params"].items():
+            values[pid(k,d,f["family"])].append((k,d,f["family"]))
     global_params={}
-    for (k,typ,unit),specs in sorted(values.items()):
-        name=k if len(variants[k])==1 else f"{k}::{typ}::{unit}"
-        base=_choose(specs)
-        global_params[name]={
-            "name":k,"type":typ,"unit":unit,"trait":trait_for(k),
+    for sid,rows in sorted(values.items()):
+        name=rows[0][0]
+        descs=[d for _,d,_ in rows]
+        base=_choose(descs)
+        kind,unit=base["type"],base.get("unit","unitless")
+        global_params[sid]={
+            "name":name,"type":kind,"unit":unit,"trait":trait_for(name),
+            "scope":"family" if "::family::" in sid else "global",
             "base":base,
         }
     byfamily=defaultdict(list)
@@ -104,20 +124,20 @@ def compile_registry(source:dict)->dict:
         common=set.intersection(*(set(f["params"]) for f in arr))
         fields={}
         for key in sorted(common):
-            signatures={pid(key,f["params"][key]) for f in arr}
+            signatures={pid(key,f["params"][key],family) for f in arr}
             if len(signatures)!=1:continue
             sid=next(iter(signatures))
             baseline=_choose([f["params"][key] for f in arr])
             globalbase=global_params[sid]["base"]
             fields[key]={"ref":sid,"override":_diff(globalbase,baseline)}
-        family_traits=sorted({global_params[pid(k,v)]["trait"] for f in arr for k,v in f["params"].items()})
+        family_traits=sorted({global_params[pid(k,v,family)]["trait"] for f in arr for k,v in f["params"].items()})
         family_profiles[family]={"traits":family_traits,"shared":fields}
         for f in sorted(arr,key=lambda r:r["form"]):
             form_key=family+"/"+f["form"]
             if form_key in form_recipes:raise ValueError("Duplicate Form: "+form_key)
             recipe_fields={}
             for key,val in sorted(f["params"].items()):
-                sid=pid(key,val)
+                sid=pid(key,val,family)
                 inherited=fields.get(key)
                 if inherited and inherited["ref"]==sid:
                     base=_overlay(global_params[sid]["base"],inherited["override"])
@@ -142,7 +162,8 @@ def compile_registry(source:dict)->dict:
         "families":family_profiles,"forms":form_recipes,
         "metrics":{"forms":len(forms),"families":len(family_profiles),
                    "semantic_parameter_specs":len(global_params),
-                   "trait_count":len(trait_library),
+                    "trait_count":len(trait_library),
+                   "family_scoped_semantic_specs":sum(p["scope"]=="family" for p in global_params.values()),
                    "form_override_fields":sum(len(r["delta"]) for r in form_recipes.values()),
                    "full_source_parameter_occurrences":sum(len(f["params"]) for f in forms)}}
     return result

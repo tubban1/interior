@@ -29,12 +29,13 @@ class Stage4Tests(unittest.TestCase):
         self.glb_sha=digest(self.glb)
         self.png=self.write("capture.png",b"\x89PNG\r\n\x1a\n"+b"x"*400)
         self.png_sha=digest(self.png)
-        self.write("item.json",json.dumps({
+        meta=self.write("item.json",json.dumps({
             "family":"table","form":"square",
             "bbox_cm":{"size":[90,90,74],"min":[-45,-45,0],"max":[45,45,74]},
             "metadata":{"mount":"floor"},"actual_params":{"side":90}
         }).encode())
-        machine=self.write("machine.json",json.dumps({"ok":True,"sha256":self.glb_sha}).encode())
+        machine=self.write("machine.json",json.dumps({"ok":True,"sha256":self.glb_sha,
+            "item_metadata_sha256":digest(meta)}).encode())
         reviewer="vision:openai/codex-cli"
         producer="anthropic/claude"
         assessment={"model_id":reviewer,"glb_sha256":self.glb_sha,
@@ -47,7 +48,8 @@ class Stage4Tests(unittest.TestCase):
         }).encode())
         proof=[{"role":role,"path":path.name,"sha256":digest(path)} for role,path in
                (("candidate_glb",self.glb),("machine_qa",machine),
-                ("visual_review",visual),("viewer_capture",self.png))]
+                ("visual_review",visual),("viewer_capture",self.png),
+                ("item_metadata",meta))]
         self.packet=self.write("ready.packet.json",json.dumps({
             "schema_version":SCHEMA,"stage":3,"result":"ready",
             "task_id":"family:table/form:square","attempt_id":"attempt-r1",
@@ -79,7 +81,8 @@ class Stage4Tests(unittest.TestCase):
         gates={k:{"status":"PASS","reviewer":"system:verified",
                    "proofs":[{"path":rel,"sha256":digest(proof_path)}]} for k in GATES}
         gates["visual"].update({"reviewer":reviewer,"verdict":"ADMITTED"})
-        gates["geometry"].update({"glb_validator_errors":0,"reimport_material_fidelity":True})
+        gates["geometry"].update({"glb_validator_errors":0,"reimport_material_fidelity":True,
+                                   "item_metadata_sha256":digest(meta)})
         gates["rights"]["license_verified"]=True
         gates["studio"]["browser_rendered"]=True
         gates["devices"].update({"desktop":True,"mobile":True})

@@ -80,7 +80,72 @@ class P0CompactDiscoveryTests(unittest.TestCase):
         self.assertTrue(any("catalog/form" in x for x in uris),uris)
 
 
+class P0NewSearchTests(unittest.TestCase):
+    def test_all_candidate_forms_appeared_with_native_on_mixed_families(self):
+        import catalog_discovery as catalog
+        for family_id in ("armchair","air_fryer","sofa","balcony_table"):
+            native={form for family,form in parameter_system.SOURCE_INDEX if family==family_id}
+            candidate=next(row["candidate_forms"] for row in catalog.inventory()["families"]
+                           if row["family"]==family_id)
+            expected=native|set(candidate)
+            actual=[]
+            offset=0
+            while True:
+                page=catalog.family(family_id,offset)
+                actual.extend(x["form"] for x in page["forms"])
+                if page["next_offset"] is None:break
+                offset=page["next_offset"]
+            self.assertEqual(set(actual),expected)
+            self.assertEqual(len(actual),len(set(actual)))
+
+    def test_chinese_furniture_benchmark_and_paginated_results(self):
+        import catalog_discovery as c
+        targets={
+            "沙发":"sofa","圆桌":"table","餐桌":"table","床":"bed","床头柜":"bedside_table",
+            "衣柜":"wardrobe","冰箱":"refrigerator","洗衣机":"washing_machine",
+            "淋浴":"shower","马桶":"toilet","电视":"tv","厨房水槽":"kitchen_sink",
+            "书架":"shelf","窗帘":"curtain","台灯":"desk_lamp","壁灯":"sconce",
+            "地毯":"rug","书桌":"desk","茶室":"tea_table","茶几":"coffee_table",
+            "床垫":"mattress","烤箱":"oven","水龙头":"tap","儿童床":"child_bed",
+            "餐椅":"chair","沙发床":"sofa_bed","洗碗机":"dishwasher",
+            "空气净化器":"air_purifier","小户型收纳":"cabinet","嵌入式冰箱":"refrigerator"}
+        for query,family in targets.items():
+            result=c.search(query)
+            self.assertIn(family,[r["family"] for r in result["results"]],query)
+        first=c.search("bed",limit=4)
+        second=c.search("bed",limit=4,offset=4)
+        self.assertLessEqual(len(first["results"]),4)
+        self.assertTrue(first["has_more"])
+        self.assertEqual(first["next_offset"],4)
+        self.assertTrue(set(x["family"] for x in first["results"]).isdisjoint(
+            x["family"] for x in second["results"]))
+
+    def test_tool_only_catalog_read_no_db_or_new_tool_schema(self):
+        import asyncio
+        async def call(args):
+            tool=main.mcp._tool_manager.get_tool("create_design")
+            return await tool.run(args,convert_result=False)
+        with patch.object(main.store,"create_anonymous",side_effect=AssertionError("catalog search wrote DB")):
+            search=asyncio.run(call({"request":"茶几","goal":"catalog_search"}))
+            self.assertEqual(search["status"],"catalog_results")
+            self.assertFalse(search["saved"])
+            self.assertEqual(search["catalog"]["results"][0]["family"],"coffee_table")
+            forms=asyncio.run(call({"request":"family:armchair","goal":"catalog_search"}))
+            self.assertIn("recliner",{f["form"] for f in forms["catalog"]["forms"]})
+            one=asyncio.run(call({"request":"form:sofa/three_seat","goal":"catalog_search"}))
+            self.assertEqual(one["catalog"]["source_parameters"]["width"]["maximum"],290)
+
+
 class P1CompilerTests(unittest.TestCase):
+    def test_semantic_namespaced_cross_family_collision(self):
+        data=parameter_system.COMPILED_PARAMETERS
+        self.assertGreater(data["metrics"]["family_scoped_semantic_specs"],0)
+        self.assertIn("finish::family::air_fryer",data["global_parameters"])
+        self.assertIn("finish::family::air_purifier",data["global_parameters"])
+        left=parameter_compiler.resolve(data,"air_fryer","basket")
+        right=parameter_compiler.resolve(data,"air_purifier","box")
+        self.assertNotEqual(left["finish"]["enum"],right["finish"]["enum"])
+
     def test_all_223_source_forms_exact_roundtrip(self):
         source=parameter_system.SOURCE_DOCUMENT
         compiled=parameter_system.COMPILED_PARAMETERS
