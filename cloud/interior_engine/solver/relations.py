@@ -116,7 +116,10 @@ def resolve(scene,space,models):
             zone=zones[zoneid];poly=zone["polygon_cm"];x,y=centroid(poly)
             region=zone["bounds_cm"];at=p.get("at","center")
             dx=region["max_x"]-region["min_x"];dy=region["max_y"]-region["min_y"]
-            if at=="window_side":y=min(y+min(dy*.16,25),region["max_y"]-size[1]/2-8)
+            if at=="editor":
+                off=p["offset_cm"]
+                x+=off[0];y+=off[1]
+            elif at=="window_side":y=min(y+min(dy*.16,25),region["max_y"]-size[1]/2-8)
             elif at=="wall_side":x-=min(dx*.2,45)
             elif at.startswith("corner_"):
                 x=region["max_x"]-size[0]/2-10 if at.endswith("e") else region["min_x"]+size[0]/2+10
@@ -183,7 +186,9 @@ def resolve(scene,space,models):
         # Face overrides do not store Euler angles in the input.
         face=item.get("rotation")
         if isinstance(face,dict):
-            if "face_item" in face:
+            if "yaw_quadrant" in face:
+                rotation=face["yaw_quadrant"]*90.
+            elif "face_item" in face:
                 target=results.get(face["face_item"])
                 if target:
                     dx=target["position_cm"][0]-x;dy=target["position_cm"][1]-y

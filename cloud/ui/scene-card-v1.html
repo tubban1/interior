@@ -36,6 +36,14 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
 .action{display:grid;place-items:center;width:42px;height:42px;min-width:42px;min-height:42px;color:white;background:var(--accent);border:0;border-radius:9px;padding:0;cursor:pointer}
 .action:hover:not(:disabled){filter:brightness(1.12)}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#plan{touch-action:none}
+.editActions{display:flex;align-items:center;gap:5px;margin-left:auto}
+.editActions[hidden]{display:none}
+.editButton{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer}
+.editButton.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.editButton:disabled{opacity:.45;cursor:default}
+.editButton .ui-icon{width:18px;height:18px}
+.editButton:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .action:disabled{opacity:.55;cursor:default}
 .error{color:#99524c;font-size:12px}
 @media(prefers-color-scheme:dark){
@@ -63,6 +71,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   <symbol id="ic-storage" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 12h16M10 7h4M10 16h4"/></symbol>
   <symbol id="ic-plant" viewBox="0 0 24 24"><path d="M7 15h10l-1.3 6H8.3zM12 15V5M12 11c-5 0-7-3-7-7 5 0 7 3 7 7ZM12 13c4.5 0 7-3 7-7-4.5 0-7 3-7 7Z"/></symbol>
   <symbol id="ic-item" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></symbol>
+  <symbol id="ic-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 3v6h6M12 7v5l4 2"/></symbol>
+  <symbol id="ic-save" viewBox="0 0 24 24"><path d="M4 3h14l3 3v15H3V3zM7 3v7h10V3M7 21v-8h10v8"/></symbol>
+  <symbol id="ic-cancel" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
 </svg>
 <main class="card" aria-label="Interior 设计结果">
  <header>
@@ -79,7 +90,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
  </section>
  <div class="meta" id="meta" aria-live="polite"></div>
  <div class="items" id="items" aria-label="家具"></div>
- <div class="footer"><span class="hint" id="hint">继续在 Agent 对话中修改设计</span><button id="open" class="action" type="button" aria-label="打开交互式 3D Viewer" title="打开交互式 3D Viewer" disabled><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#ic-open"></use></svg></button></div>
+ <div class="footer"><span class="hint" id="hint">继续在 Agent 对话中修改设计</span>
+  <div class="editActions" id="editActions" hidden role="group" aria-label="家具调整">
+   <button class="editButton" type="button" id="rotate" aria-label="将选中家具旋转90度" title="旋转90°"><svg class="ui-icon" aria-hidden="true"><use href="#ic-rotate"></use></svg></button>
+   <button class="editButton" type="button" id="cancelEdit" aria-label="取消未保存的家具修改" title="取消修改"><svg class="ui-icon" aria-hidden="true"><use href="#ic-cancel"></use></svg></button>
+   <button class="editButton primary" type="button" id="saveEdit" aria-label="验证并保存家具修改" title="验证并保存"><svg class="ui-icon" aria-hidden="true"><use href="#ic-save"></use></svg></button>
+  </div><button id="open" class="action" type="button" aria-label="打开交互式 3D Viewer" title="打开交互式 3D Viewer" disabled><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#ic-open"></use></svg></button></div>
 </main>
 <script>
 "use strict";
@@ -89,6 +105,11 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   const $ = (id) => document.getElementById(id);
   const canvas = $("plan"), context = canvas.getContext("2d");
   let scene = null, mode = "floor", selected = null, painted = [];
+  // Owner key comes only from the MCP host's tool-input notification for
+  // get_scene (or its optional official ChatGPT bridge). Never render,
+  // persist, log, include in Viewer URL, or send as ui/message.
+  let editorKey = null;
+  let draft = null, dragging = null, transform = null, busy = false;
   const pending = new Map();
   let nextID = 1;
   function request(method, params) {
@@ -146,6 +167,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     // Floor: exact top-down coordinate projection; Iso: schematic axonometry.
     const scale=mode==="iso"?Math.min(275/spanx,155/spany):Math.min(370/spanx,160/spany);
     const tx=(W-scale*spanx)/2,ty=(H-scale*spany)/2+8;
+    transform={scale,tx,ty,mode};
     const xy=(x,y)=>{
       const a=(x-minx)*scale,b=(y-miny)*scale;
       return mode==="iso"?[W/2+(a-b)*.64,(a+b)*.31+34]:[tx+a,ty+b];
@@ -169,11 +191,13 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     const objects=Array.isArray(scene.objects)?scene.objects.slice(0,55):[];
     for(const object of objects){
       const pos=object.position_cm||[];
-      const center=Array.isArray(pos)?[val(pos[0]),val(pos[1])]:[val(pos.x),val(pos.y)];
+      const origin=Array.isArray(pos)?[val(pos[0]),val(pos[1])]:[val(pos.x),val(pos.y)];
+      const center=(draft?.id===object.id)?[draft.x,draft.y]:origin;
       const ext=object.extent_xy_cm||[];
       const size=Array.isArray(ext)?[Math.abs(val(ext[0],65)),Math.abs(val(ext[1],55))]:[Math.abs(val(ext.x,65)),Math.abs(val(ext.y,55))];
       const hw=Math.max(9,size[0])*0.5, hh=Math.max(9,size[1])*0.5;
-      const angle=val(object.rotation_deg)*Math.PI/180, c=Math.cos(angle),s=Math.sin(angle);
+      const angle=(draft?.id===object.id?draft.rotation_deg:val(object.rotation_deg))*Math.PI/180;
+      const c=Math.cos(angle),s=Math.sin(angle);
       const corners=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([dx,dy])=>xy(center[0]+dx*c-dy*s,center[1]+dx*s+dy*c));
       const isSelected=selected===object.id;
       polygon(corners,isSelected?"#8daa94":(object.family==="sofa"?"#a4b6a6":object.family==="bed"?"#e5d6c1":"#dabd91"),isSelected?"#365b47":"#98846d",isSelected?2:1);
@@ -181,11 +205,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
       const cxy=xy(...center);
       context.font="600 10px system-ui";context.textAlign="center";context.fillStyle="#35443c";
       context.fillText(label(object.family).slice(0,14),cxy[0],cxy[1]-2);
-      painted.push({id:object.id,x:cxy[0],y:cxy[1]});
+      painted.push({id:object.id,x:cxy[0],y:cxy[1],corners});
     }
   }
   function draw(s) {
     scene = parseResult(s);
+    draft=null;dragging=null;busy=false;
     if (!scene || typeof scene!=="object") {paint(); return;}
     if(scene.ok === false) {
       $("state").textContent="未完成";$("heading").textContent="设计需要处理";
@@ -219,10 +244,19 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
       name.textContent=label(o.family);
       b.appendChild(name);
       b.setAttribute("aria-pressed",selected===o.id?"true":"false");
-      b.addEventListener("click",()=>{selected=selected===o.id?null:o.id;draw(scene);});
+      b.addEventListener("click",()=>{
+        selected=selected===o.id?null:o.id;draft=null;dragging=null;
+        updateEditorControls();paint();
+        for(const child of $("items").children) child.setAttribute("aria-pressed",
+          child===b&&selected!==null?"true":"false");
+      });
       $("items").append(b);
     }
-    $("hint").textContent=selected?"已选中："+label(selected)+" · 向 Agent 描述修改"
+    $("editActions").hidden=!selected || items.length===0;
+    $("saveEdit").disabled=!draft || busy;
+    $("cancelEdit").disabled=!draft || busy;
+    $("rotate").disabled=busy;
+    $("hint").textContent=selected?"已选中："+label(selected)+" · 拖动预览或旋转，保存前会校验"
       :assumptions.length?"布局为概念方案，请先核实门窗和未测量尺寸"
       :"继续在 Agent 对话中修改设计";
     if(scene.completion==="room_shell_only" || items.length===0){
@@ -240,6 +274,172 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     $("open").disabled=!valid;
     paint();
   }
+
+  function updateEditorControls() {
+    $("editActions").hidden=!selected || !scene?.objects?.length;
+    $("saveEdit").disabled=!draft || busy;
+    $("cancelEdit").disabled=!draft || busy;
+    $("rotate").disabled=busy;
+    if(draft) $("hint").textContent="未保存 · "+draft.x.toFixed(0)+", "+draft.y.toFixed(0)+" cm · 需服务端验证";
+    else if(selected) $("hint").textContent="已选："+label(selected)+" · 在图中拖动、旋转或让 Agent 修改";
+  }
+  function canvasPoint(event) {
+    const rect=canvas.getBoundingClientRect();
+    if(!rect.width||!rect.height)return null;
+    return {x:(event.clientX-rect.left)*450/rect.width,
+            y:(event.clientY-rect.top)*220/rect.height};
+  }
+  function containsPolygon(points,x,y) {
+    let inside=false;
+    for(let i=0,j=points.length-1;i<points.length;j=i++) {
+      const a=points[i],b=points[j];
+      if((a[1]>y)!==(b[1]>y) &&
+         x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+    }
+    return inside;
+  }
+  function selectAt(point) {
+    // Last rendered object is drawn on top; prefer that polygon over the nearest centre.
+    return painted.slice().reverse().find(p=>containsPolygon(p.corners,point.x,point.y)||
+      Math.hypot(p.x-point.x,p.y-point.y)<9);
+  }
+  function startDraft() {
+    const item=scene?.objects?.find(o=>o.id===selected);
+    if(!item)return null;
+    if(!draft || draft.id!==selected) {
+      draft={id:selected,x:val(item.position_cm?.[0]),
+        y:val(item.position_cm?.[1]),rotation_deg:val(item.rotation_deg)};
+    }
+    return draft;
+  }
+  canvas.addEventListener("pointerdown", e=>{
+    if(busy || !scene?.objects?.length)return;
+    const point=canvasPoint(e), target=point&&selectAt(point);
+    if(!target)return;
+    selected=target.id;
+    startDraft();
+    dragging={pointerId:e.pointerId,start:point,x:draft.x,y:draft.y};
+    canvas.setPointerCapture(e.pointerId);
+    canvas.style.cursor="grabbing";
+    for(const button of $("items").children)
+      button.setAttribute("aria-pressed",
+        button.getAttribute("aria-label")?.includes(" / "+selected)?"true":"false");
+    updateEditorControls();paint();
+  });
+  canvas.addEventListener("pointermove",e=>{
+    if(!dragging||dragging.pointerId!==e.pointerId||!draft||!transform)return;
+    const point=canvasPoint(e);
+    if(!point)return;
+    const sx=point.x-dragging.start.x,sy=point.y-dragging.start.y;
+    let dx,dy;
+    if(transform.mode==="iso") {
+      const da=(sy/.31+sx/.64)/2,db=(sy/.31-sx/.64)/2;
+      dx=da/transform.scale;dy=db/transform.scale;
+    } else {
+      dx=sx/transform.scale;dy=sy/transform.scale;
+    }
+    // Snap to 5cm locally; the server uses exact zone-relative offsets and
+    // checks walls, clearance and 3D collision before any persistence.
+    draft.x=Math.round((dragging.x+dx)/5)*5;
+    draft.y=Math.round((dragging.y+dy)/5)*5;
+    updateEditorControls();paint();
+  });
+  function endDrag(e) {
+    if(dragging?.pointerId!==e.pointerId)return;
+    dragging=null;canvas.style.cursor="crosshair";
+    updateEditorControls();
+  }
+  canvas.addEventListener("pointerup",endDrag);
+  canvas.addEventListener("pointercancel",endDrag);
+  $("rotate").addEventListener("click",()=>{
+    if(!selected||busy||!startDraft())return;
+    draft.rotation_deg=(Math.round(draft.rotation_deg/90)*90+90)%360;
+    updateEditorControls();paint();
+  });
+  $("cancelEdit").addEventListener("click",()=>{
+    draft=null;dragging=null;updateEditorControls();paint();
+  });
+  function centroid(poly) {
+    // Shoelace centroid, including concave zone outlines.
+    let sum=0,cx=0,cy=0;
+    for(let i=0;i<poly.length;i++) {
+      const a=poly[i],b=poly[(i+1)%poly.length],cross=a[0]*b[1]-b[0]*a[1];
+      sum+=cross;cx+=(a[0]+b[0])*cross;cy+=(a[1]+b[1])*cross;
+    }
+    if(Math.abs(sum)<1e-6)
+      return [poly.reduce((v,p)=>v+p[0],0)/poly.length,
+              poly.reduce((v,p)=>v+p[1],0)/poly.length];
+    return [cx/(3*sum),cy/(3*sum)];
+  }
+  function chooseZone(x,y) {
+    const zones=Array.isArray(scene?.room?.zones)?scene.room.zones:[];
+    const picked=zones.find(z=>Array.isArray(z.polygon_cm)&&
+      z.polygon_cm.length>=3&&containsPolygon(z.polygon_cm,x,y));
+    if(!picked)return null;
+    const mid=centroid(picked.polygon_cm);
+    return {zone:picked.id,at:"editor",
+      offset_cm:[Math.round((x-mid[0])*10)/10,Math.round((y-mid[1])*10)/10]};
+  }
+  function releaseKeyFromHost(args) {
+    if(!args || typeof args!=="object")return;
+    if(typeof args.design_key!=="string"||typeof args.design_id!=="string")return;
+    if(!/^imd_[a-f0-9]{32}$/.test(args.design_id))return;
+    if(scene?.design_id && scene.design_id!==args.design_id)return;
+    // This secret is only in the in-memory component scope.
+    editorKey={design_id:args.design_id,key:args.design_key};
+  }
+  $("saveEdit").addEventListener("click",async()=>{
+    if(!draft ||busy ||!scene?.design_id)return;
+    const proposed=chooseZone(draft.x,draft.y);
+    if(!proposed) {
+      $("hint").textContent="该位置不在可编辑的空间分区内";
+      return;
+    }
+    const op={type:"edit",item_id:draft.id,changes:{
+      place:proposed,rotation:{yaw_quadrant:((Math.round(draft.rotation_deg/90)%4)+4)%4}
+    }};
+    const params={design_id:scene.design_id,expected_revision:scene.revision,
+      instruction:"From Interior UI: move/rotate "+draft.id,operations:[op]};
+    busy=true;updateEditorControls();
+    try {
+      if(editorKey?.design_id===scene.design_id) {
+        // MCP Apps official host bridge. Never directly fetch from the iframe.
+        const changed=parseResult(await request("tools/call",{
+          name:"refine_design",arguments:{...params,design_key:editorKey.key}
+        }));
+        if(!changed?.ok ||changed?.status!=="ready")
+          throw new Error(changed?.error?.code||changed?.reason||"EDIT_REJECTED");
+        const latest=parseResult(await request("tools/call",{
+          name:"get_scene",arguments:{design_id:scene.design_id,design_key:editorKey.key}
+        }));
+        if(!latest?.ok)throw new Error(latest?.error?.code||"REFRESH_FAILED");
+        draw(latest);
+        $("hint").textContent="修改已验证并保存 · 版本 "+String(latest.revision);
+      } else {
+        // Some hosts deliberately withhold owner tool input. No implicit
+        // write authority and NEVER send design_key into conversation.
+        const instruction="请用已有的 Interior 设计权限调用 refine_design "+
+          "修改 "+params.design_id+" 第"+params.expected_revision+"版，operations="+
+          JSON.stringify(params.operations)+"，然后 get_scene 检查；"+
+          "此操作需要原设计密钥，不能把密钥显示在对话或链接中。";
+        await request("ui/message",{role:"user",content:[{type:"text",text:instruction}]});
+        $("hint").textContent="已向 Agent 请求保存；等待它确认，当前预览尚未写入";
+      }
+    }catch(err){
+      const code=String(err?.message||err||"SAVE_FAILED").slice(0,85);
+      $("hint").textContent=/VERSION_CONFLICT/.test(code)
+        ?"设计版本有变化：请让 Agent 读取最新版本后重试"
+        :"未保存，服务端校验/权限失败："+code;
+    } finally {
+      busy=false;
+      // Never overwrite the actual save/reject/agent-queued status with a
+      // generic "unsaved" hint on completion.
+      $("saveEdit").disabled=!draft;
+      $("cancelEdit").disabled=!draft;
+      $("rotate").disabled=false;
+    }
+  });
+
   window.addEventListener("message", (event)=>{
     if(event.source!==window.parent)return;
     const message=event.data;
@@ -249,6 +449,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
       if(message.error)p.reject(message.error);else p.resolve(message.result);
       return;
     }
+    if(message.method==="ui/notifications/tool-input")
+      releaseKeyFromHost(message.params?.arguments);
     if(message.method==="ui/notifications/tool-result")draw(message.params);
   },{passive:true});
   $("floor").addEventListener("click",()=>{mode="floor";$("floor").setAttribute("aria-pressed","true");$("iso").setAttribute("aria-pressed","false");paint();});
@@ -262,6 +464,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
       await request("ui/open-link",{url});
     }catch(e){$("hint").textContent="无法打开链接，请让 Agent 重新获取 Viewer 链接";}
   });
+  // ChatGPT compatibility bridge may have the signed tool invocation input
+  // before standard tool-input notification. Never add this to DOM or URLs.
+  if(window.openai?.toolInput)releaseKeyFromHost(window.openai.toolInput);
   // Proactive MCP Apps handshake. No direct access to model credentials.
   request("ui/initialize",{
     protocolVersion:"2026-01-26",

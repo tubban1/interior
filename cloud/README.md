@@ -137,3 +137,64 @@ frozen MCP tool contracts.
 Regression: `python -m unittest tests.test_mcp_app_icon_controls`, with a
 separate optional Chromium/Playwright iframe/mobile-desktop interaction probe
 (`node tests/browser_icon_ui_qa.js` on developer machines).
+
+### Reference image → factual brief → functional room (November 2026)
+
+No extra MCP tools are required. The calling multimodal Agent sees a reference
+image in ChatGPT, invokes the optional \`extract_reference_design_brief\` prompt
+if available, and sends *only extracted evidence* to the existing
+\`create_design(request, brief=...)\` method. The server **cannot ingest raw
+image bytes or \`media_refs\`**, so never claim it performed computer vision on
+its own. The accepted \`brief\` map may include:
+
+- \`space_type\`: e.g. \`convenience_cafe\`, \`convenience_store\`, \`bakery_cafe\`;
+- \`reference_kind: chat_image_observation\` and honest \`measurement_status\`;
+- \`reference_observations\`, \`functional_zones\`, \`uncertainties\` (bounded
+  arrays of user-visible phrases, no raw media);
+- \`evidence_summary\`, \`must_have\`, \`purpose\`, \`style\`, \`palette\`.
+
+The commercial planner runs *before* generic \`dining\` or \`multi_use\` room
+recipes. It cross-checks role identity against **approved and published** GLB
+forms. Existing published \`utility_shelf/heavy_duty\` and
+\`bar_table/rect\` provide a limited retail shelf and service bar, but as
+of this release the required commercial drink cooler, genuine checkout/POS
+counter and bakery glass display case are NOT approved/published. Such a
+request returns \`status=needs_input\`, \`saved=false\`,
+\`missing_roles=[drink_cooler,checkout_register,bakery_display]\`, and
+\`available_roles\` so agents can plan real model additions. It MUST NOT be
+silently replaced by \`multi_use\` desk + chair + armchair, nor labelled
+\`furnished_scene\`. Once these roles receive real reviewed GLBs, the same
+commercial planner can select them without a new tool or invented URLs. See
+\`docs/COMMERCIAL_ASSET_REQUIREMENTS_20261114.md\`.
+
+If no measured room footprint was provided, only a conceptual brief is
+returned. Any dimensions chosen for exploration must be explicitly marked
+\`estimated\` and are not a surveyed plan.
+
+### Direct furniture editing in the MCP App
+
+The **embedded** \`get_scene\` card now supports select, drag (floor/axonometric
+preview), quarter-turn, cancel, and explicit Save. The host provides the owner
+\`design_key\` to the first-party card via standard
+\`ui/notifications/tool-input\` for the get_scene invocation; it is held only
+in an in-memory closure (not shown in DOM or any URL). Save calls the existing
+\`refine_design\` via the MCP Apps \`tools/call\` bridge with
+\`expected_revision\`, then refreshes through \`get_scene\` and shows a
+successful revision only after the server acknowledges. Servers reject
+out-of-bounds placements, door clearance, collisions, invalid offsets and
+stale versions. \`undo_design\` retains history. Edit anchors are bounded
+\`{"zone":"zone_01","at":"editor","offset_cm":[dx,dy]}\` with optional
+\`rotation:{"yaw_quadrant":0..3}\`, not raw/global XYZ.
+
+If a host withholds get_scene tool input, the card can **request** a change
+using \`ui/message\`; it explicitly says the preview has *not been saved*
+until an agent completes the operation. Host support for message-triggered
+agent continuation varies; don't count an accepted message as a write. The
+separately opened, signed **GLB 3D Viewer remains read-only** by design; the
+new drag/save interactions are in the editable embedded floor and axonometric
+preview, not in the full GLB Viewer. No write capability is added to the
+public Viewer link or to the external signed token.
+
+Checks: Python \`tests/test_commercial_reference_editor.py\` and in-process
+MCP \`tests/test_anonymous_mcp_protocol.py\`; browser iframe interactions at
+390px / 1440px: \`node tests/browser_icon_ui_qa.js\`.

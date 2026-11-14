@@ -14,6 +14,29 @@ import engine
 # Role order matters: required furniture is placed before secondary details.
 # Each tuple: stable item id, preferred published family/forms, mandatory.
 RECIPES = {
+    # Commercial use must never fall back to a generic office arrangement.
+    # These are functional identities, not misleading substitutes for missing
+    # approved refrigeration/POS/glass-display hardware.
+    "convenience_cafe": (
+        ("retail_shelving", (("utility_shelf", "heavy_duty"),), True),
+        ("service_counter", (("bar_table", "rect"),), True),
+        ("drink_cooler", (("beverage_cooler", "upright"), ("display_fridge", "glass_door")), True),
+        ("checkout_register", (("checkout_counter", "pos"),), True),
+        ("bakery_display", (("bakery_display", "glass_case"),), True),
+        ("cafe_table", (("table", "square"), ("table", "round")), False),
+        ("cafe_chair", (("chair", "dining_wood"), ("chair", "upholstered")), False),
+    ),
+    "convenience_store": (
+        ("retail_shelving", (("utility_shelf", "heavy_duty"),), True),
+        ("drink_cooler", (("beverage_cooler", "upright"), ("display_fridge", "glass_door")), True),
+        ("checkout_register", (("checkout_counter", "pos"),), True),
+    ),
+    "bakery_cafe": (
+        ("service_counter", (("bar_table", "rect"),), True),
+        ("bakery_display", (("bakery_display", "glass_case"),), True),
+        ("cafe_table", (("table", "square"),), True),
+        ("cafe_chair", (("chair", "dining_wood"),), True),
+    ),
     "children_bedroom": (
         ("child_bed", (("child_bed", "low"),), True),
         ("children_desk", (("children_desk", "adjustable"),), True),
@@ -67,8 +90,36 @@ MAX_TRIALS = 85  # per distinct spatial strategy; bounded total 255
 STRATEGIES = ("balanced", "perimeter", "opposite")
 
 
-def classify(request: str, space: dict) -> str | None:
-    t = request.lower()
+def classify(request: str, space: dict, brief: dict | None = None) -> str | None:
+    """Resolve actual function before broad dining/study keyword matching.
+
+    User-provided image observations are text, not verified camera measurements.
+    Commercial intent wins over generic 'multi_use' or a cafe's 'dining'.
+    """
+    brief = brief or {}
+    kind = brief.get("space_type")
+    if kind in ("convenience_cafe", "convenience_store", "bakery_cafe"):
+        return kind
+    t = " ".join((request, str(brief.get("purpose") or ""),
+                  str(brief.get("evidence_summary") or ""))).lower()
+    shop = any(x in t for x in (
+        "便利店", "零售", "小超市", "货架", "收银", "冷柜", "饮料柜",
+        "convenience", "retail", "grocery", "checkout", "shelves"))
+    cafe = any(x in t for x in (
+        "咖啡店", "咖啡厅", "咖啡馆", "咖啡空间", "轻食", "烘焙",
+        "糕点", "面包店", "吧台", "cafe", "café",
+        "coffee shop", "bakery", "pastry", "coffee bar"))
+    if shop and cafe:
+        return "convenience_cafe"
+    if shop:
+        return "convenience_store"
+    if cafe:
+        return "bakery_cafe"
+    # An Agent may have tentatively chosen multi_use for an image-derived
+    # design. Only honor generic room labels AFTER detecting real functional
+    # requests, otherwise commercial use can still degrade to an office.
+    if kind in RECIPES:
+        return kind
     if any(v in t for v in ("儿童卧室", "儿童房", "儿童睡", "kids room", "kid's bedroom",
                             "children bedroom", "children's bedroom", "child bedroom",
                             "nursery", "kid bedroom", "children's room")):
@@ -241,7 +292,7 @@ def plan(request: str, space: dict, brief: dict | None = None,
     If no complete set of mandatory room functions fits, return a typed
     needs_input result. Never delete requested seating/furniture to fake success.
     """
-    kind = classify(request, space)
+    kind = classify(request, space, brief)
     if kind not in RECIPES:
         return {"ok": False, "reason": "room_recipe_unavailable", "candidates_checked": 0}
     layout = engine.make_space(space)
@@ -253,7 +304,9 @@ def plan(request: str, space: dict, brief: dict | None = None,
     missing_assets = [role for role, _, required in recipe if required and not available[role]]
     if missing_assets:
         return {"ok": False, "reason": "required_furniture_unavailable",
-                "missing_roles": missing_assets, "candidates_checked": 0}
+                "recipe": kind, "missing_roles": missing_assets,
+                "available_roles": [role for role,_,_ in recipe if available[role]],
+                "candidates_checked": 0}
     people = None
     if kind in ("dining", "tea_room"):
         people = (brief or {}).get("capacity") or requested_seats or 2
