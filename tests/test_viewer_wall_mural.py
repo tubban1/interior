@@ -33,12 +33,20 @@ class WallMuralBrowserContracts(unittest.TestCase):
         self.assertIn('if(muralHere)addAccentWallMural(wall,accent,ceilingCm)',js)
         self.assertIn('wall.visible = current==="plan"',js)
 
+    def test_initial_camera_faces_the_accent_wall_from_the_room_interior(self):
+        js=self.js
+        self.assertIn('const accentId=planLayout?.parameters?.accent_wall?.wall_id',js)
+        self.assertIn('const accentWall=(planLayout?.walls||[]).find(w=>w.id===accentId)',js)
+        self.assertIn('const nx=-Math.sin(angle), nz=-Math.cos(angle)',js)
+        self.assertIn('camera.position.set(target.x+extent*(nx*1.25+tx*0.40)',js)
+        self.assertIn('target.z+extent*(nz*1.25+tz*0.40)',js)
+
     def test_floor_plan_indicates_theme_without_naming_furniture(self):
         js=self.js
         self.assertIn('planLayout.parameters?.accent_wall',js)
         self.assertIn('"data-wall-theme":accent.theme',js)
         self.assertIn('"data-wall-id":accent.wall_id',js)
         self.assertIn('const sizeText=fmtCm(it.w)+" × "+fmtCm(it.d)',js)
-        self.assertIn('viewer.js?v=20261114-room-style',self.html)
+        self.assertIn('viewer.js?v=20261114-mural-camera',self.html)
 
 if __name__=="__main__": unittest.main()
