@@ -18,6 +18,9 @@ def cube(parent,part,size,center,material,bevel_mm=2.5,segments=3):
     o=attach(bpy.context.object,parent,part)
     o.dimensions=tuple(v/100 for v in size);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     if bevel_mm:
+        # A bevel >= half the thinnest side collapses the slab into zero-area/opposed faces
+        # (QA180: thin fascia, display and plinth plates). Clamp below half the thinnest size.
+        bevel_mm=min(bevel_mm,.4*min(size)*10)
         b=o.modifiers.new("real_edge_radius","BEVEL");b.width=bevel_mm/1000;b.segments=segments
         b.affect='EDGES'
         n=o.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
