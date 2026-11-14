@@ -20,7 +20,7 @@ class ViewerBundleTests(unittest.TestCase):
         r=client.get("/view/imd_"+"0"*32)
         self.assertEqual(r.status_code,200,r.text[:200])
         self.assertIn('id="stage"',r.text)
-        self.assertIn('/viewer.js?v=20261114-upholstery',r.text)
+        self.assertIn('/viewer.js?v=20261114-params',r.text)
         self.assertIn('/viewer.css?v=20261114-icons',r.text)
         self.assertEqual(r.headers.get("Cache-Control"),"no-store")
         # JS/CSS used to be cached for one hour, leaving opaque walls visible
@@ -29,7 +29,7 @@ class ViewerBundleTests(unittest.TestCase):
         self.assertEqual(js.status_code,200)
         self.assertEqual(js.headers.get("Cache-Control"),"no-store")
         self.assertIn("syncCutawayWalls()",js.text)
-        self.assertIn('applyVerifiedUpholstery',js.text)
+        self.assertIn('applyVerifiedMaterials',js.text)
         appearance=client.get("/item_appearance.js")
         self.assertEqual(appearance.status_code,200)
         self.assertIn('Interior/sofa_fabric',appearance.text)

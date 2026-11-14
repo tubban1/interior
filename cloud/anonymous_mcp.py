@@ -15,6 +15,7 @@ from mcp.types import ToolAnnotations
 
 import agent_service
 import engine
+import parameter_system
 import room_styling
 import store
 import view_access
@@ -37,9 +38,17 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "multi-candidate automatic layout planner; send items for exact "
             "agent-selected furniture. refine_design also supports natural "
             "dark-colour/children mural instructions or operations set_finishes "
-            "and set_wall_theme. refine_design can also update verified "
-            "sofa/armchair upholstery colour as a scene-level visual parameter; "
-            "this leaves published GLB geometry and wood materials unchanged. "
+            "and set_wall_theme. Use get_capabilities.parameter_system to "
+            "discover the full Blender source Form parameter names and true "
+            "types/ranges and get_scene.objects[].parameter_contract to see "
+            "effective params, published tiers and audited material slots. "
+            "For geometry/structure/form parameter edits use refine_design "
+            "changes.params with native Blender names: if no approved GLB "
+            "exists, needs_generation and saved=false means NO changes applied. "
+            "For material colour edits use appearance.material_colors "
+            "{audited_slot:'#RRGGBB'} on any approved form with verified opaque "
+            "materials; changing physical material type or model geometry "
+            "requires Blender build, QA and publication. "
             "When a user provides a reference photo, the CALLING AGENT should "
             "describe visible evidence and uncertainty, set brief.space_type "
             "and required functional zones, and never guess measured dimensions; "
@@ -122,6 +131,11 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             result = agent_service.design_projection(row, viewer(row["handle"]))
             result["design_key"] = key
             return result
+        except engine.CloudError as exc:
+            if exc.code=="PARAM_TIER_UNAVAILABLE" and exc.details:
+                return parameter_system.needs_generation(
+                    exc.details["family"],exc.details["form"],exc.details["params"])
+            return fail(exc)
         except Exception as exc:
             return fail(exc)
 
@@ -164,6 +178,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                 elif item_id is None and changes is None:
                     planned = room_styling.plan_natural(instruction)
                     colour_edit = agent_service.plan_appearance_refinement(old, instruction)
+                    if colour_edit is None:
+                        colour_edit = agent_service.plan_general_material_refinement(
+                            old, instruction)
                     if colour_edit is not None:
                         planned = (planned or []) + [colour_edit]
                     if not planned:
@@ -178,9 +195,13 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                                      transform, False, expected_revision)
             return agent_service.design_projection(row, viewer(design_id))
         except engine.CloudError as exc:
+            if exc.code=="PARAM_TIER_UNAVAILABLE" and exc.details:
+                return parameter_system.needs_generation(
+                    exc.details["family"],exc.details["form"],exc.details["params"])
             if exc.code in ("REFINE_TARGET_REQUIRED", "REFINE_CHANGES_REQUIRED",
                             "FURNITURE_NOT_READY", "NO_APPROVED_SIZE",
-                            "FURNITURE_FINISH_UNAVAILABLE", "NO_ACCENT_WALL",
+                            "FURNITURE_FINISH_UNAVAILABLE", "REFINE_MATERIAL_REQUIRED",
+                            "NO_ACCENT_WALL",
                             "ACCENT_WALL_HAS_OPENINGS", "ACCENT_WALL_TOO_SHORT"):
                 return {"ok": True, "status": "needs_input",
                         "reason": exc.code.lower(), "question": str(exc)[:180]}
@@ -204,6 +225,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                                      transform, False, expected_revision)
             return agent_service.design_projection(row, viewer(design_id))
         except engine.CloudError as exc:
+            if exc.code=="PARAM_TIER_UNAVAILABLE" and exc.details:
+                return parameter_system.needs_generation(
+                    exc.details["family"],exc.details["form"],exc.details["params"])
             if exc.code in ("FURNITURE_TYPE_REQUIRED", "FURNITURE_NOT_READY",
                             "FURNITURE_NO_FIT"):
                 return {"ok": True, "status": "needs_input",
@@ -333,6 +357,32 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "缺少已批准的冷柜、收银台或玻璃展示柜时必须报告 missing_roles，"
             "不能拿普通桌子伪装成冷柜/收银台，也不能声称完整设计已保存。"
             "照片分析由 Agent 执行，不使用未开放的 media_refs 上传途径。"
+        )
+
+    @service.prompt(name="edit_model_parameters",
+                    title="Interior · Native model parameter editing",
+                    description="Use actual Blender source dimensions and published GLB material slots, never invent geometry.")
+    def edit_model_parameters(family: str, form: str,
+                              request: str = "Inspect and edit the selected model") -> str:
+        return (
+            "Interior 通用参数修改。目标模型："+family[:70]+"/"+form[:70]+
+            "；用户需求："+request[:750]+"。禁止继续为单个模型写特例。"
+            "先 get_capabilities 查看 parameter_system.catalog_forms，区分 "
+            "source_registered_forms 与 published GLB tiers。再 get_scene 读取 "
+            "objects 的 item_id、有效 params 和 parameter_contract.source_parameters；"
+            "逐项尊重类型、单位、上下限、enum、renderable_values。"
+            "材质颜色使用 refine_design 的 operations 指定 type=edit、item_id、"
+            "changes.appearance.material_colors，例如 oak 对应 #F6F3EC。"
+            "只有 parameter_contract.current_material_slots 中 color_edit=ready "
+            "的实际 GLB 材质槽才可改变颜色；不可冒充已改变物理材质种类。"
+            "尺寸、结构、抽屉数或部件类型使用 changes:{params:{width:260}} "
+            "（实际键由 Form 合同决定）。若返回 needs_generation/saved=false，"
+            "说明原生 Blender 参数合法但未有已审核发布的 GLB，不能声称尺寸已修改。"
+            "必须走 Blender 真实生成、bbox/几何与视觉 QA、独立审核和发布流程，"
+            "然后重新调用 refine_design。"
+            "S0 设计候选没有真实 Blender 源时不能声明运行时已实现。"
+            "每次修改成功后 get_scene 核对实际参数、GLB asset_id、空间净空，"
+            "必要时 undo_design。不得输出设计密钥。"
         )
 
     @service.prompt(name="review_design_quality", title="Interior · Design quality review",

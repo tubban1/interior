@@ -245,3 +245,26 @@ five-stage QA. Then other furniture materials can become editable without
 generating a new GLB for every shade; geometry changes still require a
 reviewed GLB tier. Until a channel has been explicitly audited, do not
 advertise unrestricted per-material editing.
+
+### Unified Blender parametric system (November 2026)
+
+See docs/UNIFIED_PARAMETER_RUNTIME_V1.md. The Mac Blender registry
+actually contains 223 forms and 1,237 native parameter definitions;
+the older 132-form cloud-indexed view had collapsed many valid numeric
+bounds to single published values. The 112 reviewed published GLBs each
+represent one complete exact parameter tuple.
+
+Agents can inspect the complete native Form registry through
+get_capabilities.parameter_system, and individual item source ranges,
+enums, exact published tier choices and verified material slots in
+get_scene.objects[].parameter_contract. The MCP App exposes controls for
+these parameters. Existing refine_design operations support exact param
+tier selection and appearance.material_colors for SHA-verified opaque
+material channels across all 112 published GLBs; still no new tools.
+
+Source-valid geometry, topology, mechanics or physical material changes
+with no actual published GLB return needs_generation/saved=false and
+are not shown as applied. A new variant requires the offline Blender
+factory, independent QA and published admission. S0 taxonomy-only
+candidate forms are NOT automatically renderable. The separate signed
+viewer remains read-only; preexisting upholstery_color is compatible.

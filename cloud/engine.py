@@ -10,6 +10,7 @@ import math
 import pathlib
 import re
 import item_appearance
+import parameter_system
 
 from interior_engine.space.layout import derive
 from interior_engine.solver.relations import resolve
@@ -21,10 +22,11 @@ _FORBIDDEN = {"x", "y", "z", "xyz", "position", "position_cm", "rotation_deg", "
 MAX_SCENE_ITEMS = 40
 
 class CloudError(ValueError):
-    def __init__(self, code: str, message: str, *, reference=None):
+    def __init__(self, code: str, message: str, *, reference=None, details=None):
         super().__init__(message)
         self.code = code
         self.reference = reference
+        self.details = details
 
 def load_data():
     with (HERE / "manifest.json").open("r", encoding="utf-8") as stream:
@@ -63,43 +65,33 @@ def _entry(family, form):
         raise CloudError("UNKNOWN_FORM", "Unknown catalog family/form", reference=str(family)+"/"+str(form))
 
 def _validated_params(entry, supplied):
-    if supplied is None:
-        supplied = {}
-    if not isinstance(supplied, dict):
-        raise CloudError("INVALID_PARAMS", "params must be an object")
-    reject_coordinates(supplied)
-    descriptors = entry["params"]
-    unknown = set(supplied) - set(descriptors)
-    if unknown:
-        raise CloudError("UNKNOWN_PARAMETER", "Unknown parameters: " + ", ".join(sorted(unknown)),
-                         reference="params")
-    actual = {}
-    for name, descriptor in descriptors.items():
-        value = supplied.get(name, descriptor["default"])
-        kind = descriptor["type"]
-        ok = (kind == "number" and type(value) in (int, float)) or (
-            kind == "integer" and type(value) is int) or (
-            kind == "boolean" and type(value) is bool) or (
-            kind == "string" and type(value) is str)
-        if not ok:
-            raise CloudError("INVALID_TYPE", "Invalid type for " + name, reference=name)
-        if kind in ("number", "integer") and not (
-            descriptor.get("minimum", float("-inf")) <= value <= descriptor.get("maximum", float("inf"))):
-            raise CloudError("PARAM_OUT_OF_RANGE", "Outside schema range: " + name, reference=name)
-        if "enum" in descriptor and value not in descriptor["enum"]:
-            raise CloudError("INVALID_ENUM", "Unavailable enumeration value: " + name, reference=name)
-        actual[name] = value
-    return actual
+    # Published catalog_index is a SINGLE frozen tier and must not collapse
+    # the legal range of the *actual* Blender generator. The live source
+    # registry is authoritative for type, numeric bounds and choices.
+    return parameter_system._normalize_source_params(
+        entry["family"],entry["form"],supplied,entry.get("default_params",{}))
+
 
 def find_asset(family, form, params=None):
+    if (family,form) not in ENTRIES:
+        # Blender source may already implement the form although no approved
+        # GLB was selected for the offline cloud manifest.
+        if parameter_system.native_form(family,form):
+            actual=parameter_system._normalize_source_params(family,form,params)
+            raise CloudError("PARAM_TIER_UNAVAILABLE",
+                             "Blender-native form exists but has no approved published GLB",
+                             reference=str(family)+"/"+str(form),
+                             details={"family":family,"form":form,"params":actual})
+        return _entry(family,form)  # Raises UNKNOWN_FORM
     entry = _entry(family, form)
     actual = _validated_params(entry, params)
     tiers = TIERS.get((family, form), [])
     asset = next((a for a in tiers if a["params"] == actual), None)
     if not asset:
         raise CloudError("PARAM_TIER_UNAVAILABLE",
-                         "No approved asset exists for that combination",
-                         reference=str(family)+"/"+str(form))
+                         "Source-valid parameter combination requires a reviewed, published GLB",
+                         reference=str(family)+"/"+str(form),
+                         details={"family":family,"form":form,"params":actual})
     if not asset.get("public_url") or asset.get("reviewed") is not True:
         raise CloudError("ASSET_NOT_PUBLISHED", "Asset not QA-approved and available on CDN", reference=asset["id"])
     return asset
@@ -180,11 +172,21 @@ def compile_scene(scene):
     for row in solved.get("items", []):
         asset = selected_assets[row["id"]]
         row["asset_id"] = asset["id"]
+        # Effective geometry params are the audited *whole* published tier,
+        # not a partial/empty request. Agents and UI need the real values.
+        row["params"] = copy.deepcopy(asset["params"])
         row["glb_url"] = asset["public_url"]
         source = next(x for x in items if x["id"] == row["id"])
         appearance = item_appearance.validate(source.get("appearance"), asset)
         if appearance is not None:
             row["appearance"] = appearance
-            row["appearance_material"] = item_appearance.UPHOLSTERY_PROFILES[
-                (asset["family"], asset["form"])][1]
+            # Trusted names are extracted from actual immutable GLB JSON
+            # chunks. Nothing in the browser may guess an unrelated slot.
+            names=parameter_system.editable_slots(asset)
+            colors=item_appearance.resolved_material_colors(appearance,asset)
+            row["appearance_materials"]={name:names[name] for name in colors}
+            legacy=item_appearance.UPHOLSTERY_PROFILES.get(
+                (asset["family"],asset["form"]))
+            if "upholstery_color" in appearance and legacy:
+                row["appearance_material"]=legacy[1]
     return {"layout": layout, "solution": solved, "validation": checks}

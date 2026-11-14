@@ -47,6 +47,6 @@ class WallMuralBrowserContracts(unittest.TestCase):
         self.assertIn('"data-wall-theme":accent.theme',js)
         self.assertIn('"data-wall-id":accent.wall_id',js)
         self.assertIn('const sizeText=fmtCm(it.w)+" × "+fmtCm(it.d)',js)
-        self.assertIn('viewer.js?v=20261114-upholstery',self.html)
+        self.assertIn('viewer.js?v=20261114-params',self.html)
 
 if __name__=="__main__": unittest.main()

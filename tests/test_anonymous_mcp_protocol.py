@@ -159,7 +159,7 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             'jsonrpc':'2.0','id':10,'method':'prompts/list','params':{}})
         self.assertEqual(listed.status_code,200,listed.text)
         names=[p['name'] for p in listed.json()['result']['prompts']]
-        self.assertEqual(names,['design_room_concepts','extract_reference_design_brief','review_design_quality'])
+        self.assertEqual(names,['design_room_concepts','extract_reference_design_brief','edit_model_parameters','review_design_quality'])
         result=self.client.post('/mcp',headers=HEADERS,json={
             'jsonrpc':'2.0','id':11,'method':'prompts/get',
             'params':{'name':'design_room_concepts','arguments':{
@@ -213,6 +213,88 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             "design_id":created["design_id"],
             "design_key":created["design_key"]})
         self.assertTrue(deleted["deleted"])
+
+    def test_unified_param_contract_and_material_edits_in_real_mcp(self):
+        caps=self.invoke("get_capabilities",{})
+        ps=caps["parameter_system"]
+        self.assertEqual(ps["source_registered_forms"],223)
+        self.assertEqual(ps["native_source_parameters"],1237)
+        self.assertEqual(ps["published_material_assets_audited"],112)
+        self.assertEqual(ps["material_channels_verified"],371)
+        self.assertEqual(len(ps["catalog_forms"]),223)
+        self.assertIn("table", {x["family"] for x in ps["catalog_forms"]})
+        created=self.invoke("create_design",{
+            "request":"QA 统一参数化圆桌", "room_width_cm":600,"room_depth_cm":500,
+            "room_function":"dining","allow_empty_room":True})
+        self.assertEqual(created["status"],"ready")
+        iid,key=created["design_id"],created["design_key"]
+        add=self.invoke("add_furniture",{
+            "design_id":iid,"design_key":key,"expected_revision":1,
+            "item":{"id":"dining_table","family":"table","form":"round",
+                    "params":{},"place":{"zone":"zone_01","at":"center"}}})
+        self.assertEqual(add["revision"],2)
+        before=self.invoke("get_scene",{"design_id":iid,"design_key":key})
+        obj=before["objects"][0]
+        self.assertEqual(obj["parameter_contract"]["source_parameters"]["diameter"]["maximum"],155)
+        self.assertEqual(obj["parameter_contract"]["source_parameters"]["diameter"]["renderable_values"],[112])
+        self.assertEqual(obj["params"]["diameter"],112)
+        self.assertIn("oak",{m["slot"] for m in obj["parameter_contract"]["current_material_slots"]})
+        tinted=self.invoke("refine_design",{
+            "design_id":iid,"design_key":key,"expected_revision":2,
+            "instruction":"把餐桌的橡木改成黑色"})
+        self.assertEqual(tinted["status"],"ready",tinted)
+        self.assertEqual(tinted["item_appearances"],
+                         {"dining_table":{"material_colors":{"oak":"#26282A"}}})
+        colored=self.invoke("get_scene",{"design_id":iid,"design_key":key})
+        self.assertEqual(colored["objects"][0]["appearance_materials"],{"oak":"Interior/oak"})
+        self.assertEqual(colored["objects"][0]["asset_id"],obj["asset_id"])
+        self.assertEqual(colored["objects"][0]["position_cm"],obj["position_cm"])
+        # Legal authored diameter 132cm has no approved GLB, so edits must
+        # explicitly request generation and MUST NOT save or claim geometry.
+        pending=self.invoke("refine_design",{
+            "design_id":iid,"design_key":key,"expected_revision":3,
+            "instruction":"把餐桌直径调整到132cm", "item_id":"dining_table",
+            "changes":{"params":{"diameter":132}}})
+        self.assertEqual(pending["status"],"needs_generation",pending)
+        self.assertFalse(pending["saved"])
+        self.assertEqual(pending["requested_parameters"]["diameter"],132)
+        self.assertIn("Blender",pending["required_workflow"])
+        self.assertNotIn("glb_url",str(pending))
+        self.assertEqual(self.invoke("get_scene",{
+            "design_id":iid,"design_key":key})["revision"],3)
+        invalid=self.invoke("refine_design",{
+            "design_id":iid,"design_key":key,"expected_revision":3,
+            "instruction":"不合法的直径", "item_id":"dining_table",
+            "changes":{"params":{"diameter":999}}})
+        self.assertEqual(invalid["error"]["code"],"PARAM_OUT_OF_RANGE",invalid)
+        self.assertEqual(self.invoke("get_scene",{
+            "design_id":iid,"design_key":key})["revision"],3)
+        undo=self.invoke("undo_design",{
+            "design_id":iid,"design_key":key,"expected_revision":3})
+        self.assertEqual(undo["revision"],4)
+        restored=self.invoke("get_scene",{"design_id":iid,"design_key":key})
+        self.assertNotIn("appearance",restored["objects"][0])
+        self.assertTrue(self.invoke("delete_design",{
+            "design_id":iid,"design_key":key})["deleted"])
+
+    def test_source_only_form_can_request_generation_but_not_fake_scene(self):
+        created=self.invoke("create_design",{
+            "request":"QA 临时源注册模型", "room_width_cm":600,"room_depth_cm":500,
+            "room_function":"multi_use","allow_empty_room":True})
+        self.assertEqual(created["status"],"ready")
+        handle,key=created["design_id"],created["design_key"]
+        request=self.invoke("add_furniture",{
+            "design_id":handle,"design_key":key,"expected_revision":1,
+            "item":{"id":"appliance","family":"coffee_machine","form":"drip",
+                    "params":{},"place":{"zone":"zone_01","at":"center"}}})
+        self.assertEqual(request["status"],"needs_generation")
+        self.assertFalse(request["saved"])
+        self.assertEqual(request["published_tiers"],0)
+        scene=self.invoke("get_scene",{"design_id":handle,"design_key":key})
+        self.assertEqual(scene["revision"],1)
+        self.assertEqual(scene["objects"],[])
+        self.assertTrue(self.invoke("delete_design",{
+            "design_id":handle,"design_key":key})["deleted"])
 
     def test_white_sofa_natural_refinement_via_real_mcp_and_undo(self):
         created=self.invoke("create_design",{

@@ -8,12 +8,16 @@ import * as THREE from "three";
  * additionally pins every supported appearance to an audited GLB SHA-256.
  * Only upholstery is replaced. Original wood/metal/trim materials stay intact.
  */
-const ALLOWED_MATERIALS = new Map([
+// Legacy upholstery adapters retained for older scene projections; all new
+// per-form material channels are dynamically verified by the server against
+// cloud/material_inventory.v1.json and signed into the read-only Viewer.
+const LEGACY_UPHOLSTERY = new Map([
   ["sofa:two_seat", "Interior/sofa_fabric"],
   ["sofa:three_seat", "Interior/sofa_fabric"],
   ["sofa:L_corner", "Interior/sofa_fabric"],
   ["armchair:wood_frame", "Interior/linen_oat"],
 ]);
+const SLOT = /^[a-z][a-z0-9_]*$/;
 const COLOR = /^#[0-9A-Fa-f]{6}$/;
 const CLAMP = (n,low,high) => Math.max(low,Math.min(high,n));
 
@@ -70,39 +74,72 @@ function neutralizeColorTexture(source) {
   return texture;
 }
 
-export function applyVerifiedUpholstery(scene, row) {
-  if (!row?.appearance) return {applied:0};
-  const color = row.appearance.upholstery_color;
-  const expected=ALLOWED_MATERIALS.get(row.family+":"+row.form);
-  if (!expected || expected!==row.appearance_material ||
-      !COLOR.test(color||"") ||
-      Object.keys(row.appearance).length!==1) {
-    throw new Error("Requested furniture material override is not verified");
+export function applyVerifiedMaterials(scene,row) {
+  if(!row?.appearance)return {applied:0,materials:[],colors:{}};
+  const requested=new Map();
+  const legacyColor=row.appearance.upholstery_color;
+  if(legacyColor!==undefined) {
+    const expected=LEGACY_UPHOLSTERY.get(row.family+":"+row.form);
+    if(!expected || row.appearance_material!==expected ||
+        !COLOR.test(legacyColor)) {
+      throw new Error("Legacy upholstery material override is not verified");
+    }
+    requested.set(expected,legacyColor);
   }
-  // All sofa cushion meshes share the exact audited glTF material name.
-  // Cloning once per material avoids touching the glTF source cache.
-  const clones=new Map();
-  let applied=0;
-  scene.traverse(child=>{
-    if(!child.isMesh) return;
-    const original=child.material;
-    const materials=Array.isArray(original)?original:[original];
-    const mapped=materials.map(source=>{
-      if(!source || source.name!==expected)return source;
-      if(!clones.has(source)) {
-        const material=source.clone();
-        material.color.set(color);
-        // Keep normalMap, roughnessMap, metalness, transparency & UVs;
-        // remove only baked pigment from baseColorTexture.
-        if(source.map)material.map=neutralizeColorTexture(source.map);
-        material.needsUpdate=true;
-        clones.set(source,material);
+  const materialColors=row.appearance.material_colors;
+  if(materialColors!==undefined) {
+    if(!materialColors||typeof materialColors!=="object"||
+       Array.isArray(materialColors)||!Object.keys(materialColors).length||
+       Object.keys(materialColors).length>16)
+      throw new Error("Invalid material_colors map");
+    const audited=row.appearance_materials;
+    if(!audited||typeof audited!=="object"||Array.isArray(audited))
+      throw new Error("No audited material slot projection");
+    for(const [name,color] of Object.entries(materialColors)) {
+      const materialName=audited[name];
+      if(!SLOT.test(name)||materialName!=="Interior/"+name||
+         !COLOR.test(color)||!Object.hasOwn(audited,name)) {
+        throw new Error("Requested material color slot is not verified");
       }
-      applied++;
-      return clones.get(source);
+      if(requested.has(materialName)&&requested.get(materialName)!==color)
+        throw new Error("Contradictory material color overrides");
+      requested.set(materialName,color);
+    }
+  }
+  if(requested.size===0)throw new Error("Unsupported scene appearance");
+  // One material can be shared across multiple meshes. Clone it once and
+  // use the colorway only for the *exact* audited slot; preserve all others.
+  const clones=new Map();
+  const hits=new Map([...requested.keys()].map(name=>[name,0]));
+  scene.traverse(child=>{
+    if(!child.isMesh)return;
+    const previous=child.material;
+    const parts=Array.isArray(previous)?previous:[previous];
+    const changed=parts.map(original=>{
+      if(!original||!requested.has(original.name))return original;
+      if(!clones.has(original)) {
+        const material=original.clone();
+        material.color.set(requested.get(original.name));
+        if(original.map)material.map=neutralizeColorTexture(original.map);
+        material.needsUpdate=true;
+        clones.set(original,material);
+      }
+      hits.set(original.name,hits.get(original.name)+1);
+      return clones.get(original);
     });
-    child.material=Array.isArray(original)?mapped:mapped[0];
+    child.material=Array.isArray(previous)?changed:changed[0];
   });
-  if(applied===0)throw new Error("Published GLB has no verified upholstery material slot");
-  return {applied,material:expected,color};
+  if([...hits.values()].some(count=>count===0))
+    throw new Error("Published GLB is missing an audited requested material slot");
+  const legacyMaterial=legacyColor===undefined?undefined:
+    LEGACY_UPHOLSTERY.get(row.family+":"+row.form);
+  return {
+    applied:[...hits.values()].reduce((sum,n)=>sum+n,0),
+    materials:[...requested.keys()],colors:Object.fromEntries(requested),
+    ...(legacyColor!==undefined?{material:legacyMaterial,color:legacyColor}:{})
+  };
 }
+
+// Preserve the historic function name for external QA imports; it now
+// delegates to the general material-channel engine, not a sofa-only handler.
+export const applyVerifiedUpholstery=applyVerifiedMaterials;
