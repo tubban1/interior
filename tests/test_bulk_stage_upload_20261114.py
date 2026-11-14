@@ -17,7 +17,7 @@ class StagingIngressTests(unittest.TestCase):
         self.secret.start()
         self.addCleanup(self.secret.stop)
         self.valid={"x-interior-batch-capability":self.token,"content-type":"application/zlib"}
-        self.glb=b"glTF"+(2).to_bytes(4,"little")+(512).to_bytes(4,"little")+b"\\x00"*500
+        self.glb=b"glTF"+(2).to_bytes(4,"little")+(512).to_bytes(4,"little")+bytes(500)
         self.digest=hashlib.sha256(self.glb).hexdigest()
         self.allowed=patch.object(ingress,"ALLOWED",{self.digest:{"family":"table","form":"rect","bytes":len(self.glb)}})
         self.allowed.start()
