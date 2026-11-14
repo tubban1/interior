@@ -205,6 +205,81 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             "design_key":created["design_key"]})
         self.assertTrue(deleted["deleted"])
 
+    def test_room_style_natural_refinement_undo_roundtrip(self):
+        created=self.invoke("create_design",{
+            "request":"儿童卧室，学习睡眠收纳",
+            "room_width_cm":400,"room_depth_cm":350,
+            "room_function":"bedroom","ceiling_height_cm":260})
+        self.assertTrue(created["ok"],created)
+        design_id,key=created["design_id"],created["design_key"]
+        before=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+        self.assertIsNone(before["room"]["accent_wall"])
+        self.assertEqual(len(before["objects"]),5)
+        updated=self.invoke("refine_design",{
+            "design_id":design_id,"design_key":key,"expected_revision":1,
+            "instruction":"把儿童房改成深色组合，墙面增加儿童感，用山丘和星空做主题墙"})
+        self.assertTrue(updated["ok"],updated)
+        self.assertEqual(updated["revision"],2)
+        self.assertEqual(updated["room_finishes"]["floor"]["material"],"walnut")
+        self.assertEqual(updated["accent_wall"]["theme"],"hills_stars")
+        scene=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+        self.assertEqual(scene["room"]["wall_color"],"#647184")
+        self.assertEqual(scene["room"]["accent_wall"]["theme"],"hills_stars")
+        self.assertEqual(scene["objects"],before["objects"],
+                         "No furniture should move when only room style is edited")
+        self.assertNotIn("design_key",scene)
+        self.assertNotIn(key,repr(scene))
+        stale=self.invoke("refine_design",{
+            "design_id":design_id,"design_key":key,"expected_revision":1,
+            "instruction":"取消主题墙"})
+        self.assertEqual(stale["error"]["code"],"VERSION_CONFLICT")
+        undone=self.invoke("undo_design",{"design_id":design_id,
+            "design_key":key,"expected_revision":2})
+        self.assertTrue(undone["ok"],undone)
+        self.assertEqual(undone["revision"],3)
+        restored=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+        self.assertEqual(restored["room"]["wall_color"],before["room"]["wall_color"])
+        self.assertEqual(restored["room"]["floor_color"],before["room"]["floor_color"])
+        self.assertIsNone(restored["room"]["accent_wall"])
+        self.assertEqual(restored["objects"],before["objects"])
+        deleted=self.invoke("delete_design",{"design_id":design_id,"design_key":key})
+        self.assertTrue(deleted["deleted"])
+
+    def test_room_style_explicit_ops_reject_invalid_color_without_mutation(self):
+        created=self.invoke("create_design",{
+            "request":"测试房间","room_width_cm":400,
+            "room_depth_cm":350,"room_function":"bedroom","allow_empty_room":True})
+        self.assertTrue(created["ok"],created)
+        design_id,key=created["design_id"],created["design_key"]
+        bad=self.invoke("refine_design",{"design_id":design_id,"design_key":key,
+            "expected_revision":1,"instruction":"Bad wall finish",
+            "operations":[{"type":"set_finishes","changes":{
+                "wall":{"color":"background:url(https://x.example/x)"}}}]})
+        self.assertFalse(bad["ok"])
+        self.assertEqual(bad["error"]["code"],"INVALID_FINISH_COLOR")
+        self.assertEqual(self.invoke("get_design",{
+            "design_id":design_id,"design_key":key})["revision"],1)
+        styled=self.invoke("refine_design",{
+            "design_id":design_id,"design_key":key,"expected_revision":1,
+            "instruction":"Blue wall with clouds",
+            "changes":{"finishes":{"wall":{"color":"#263C54"}},
+                "accent_wall":{"wall_id":"wall_A","theme":"clouds",
+                    "base_color":"#263C54","highlight_color":"#F4CE8D"}}})
+        self.assertTrue(styled["ok"],styled)
+        self.assertEqual(styled["revision"],2)
+        scene=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+        self.assertEqual(scene["room"]["wall_color"],"#263C54")
+        self.assertEqual(scene["room"]["accent_wall"]["theme"],"clouds")
+        self.assertEqual(scene["room"]["accent_wall"]["wall_id"],"wall_A")
+        removed=self.invoke("refine_design",{"design_id":design_id,
+            "design_key":key,"expected_revision":2,
+            "instruction":"清除主题墙"})
+        self.assertTrue(removed["ok"],removed)
+        self.assertIsNone(self.invoke("get_scene",{
+            "design_id":design_id,"design_key":key})["room"]["accent_wall"])
+        deleted=self.invoke("delete_design",{"design_id":design_id,"design_key":key})
+        self.assertTrue(deleted["deleted"])
+
     def test_full_nine_tool_design_revision_and_undo(self):
         """No OAuth; real MCP JSON-RPC lifecycle with fake-approved catalog."""
         from contextlib import ExitStack

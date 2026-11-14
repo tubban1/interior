@@ -31,6 +31,6 @@ class ViewerStabilityTests(unittest.TestCase):
         self.assertNotIn("new ResizeObserver(resize)",self.js)
 
     def test_script_cache_key_updated(self):
-        self.assertIn("/viewer.js?v=20261114-numeric-plan",self.html)
+        self.assertIn("/viewer.js?v=20261114-room-style",self.html)
 
 if __name__=="__main__": unittest.main()
