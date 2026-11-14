@@ -43,7 +43,8 @@ class FinalizeProofTests(unittest.TestCase):
         image=self.write("view.png",bytes.fromhex("89504e470d0a1a0a")+b"fixture-preview")
         isha=digest(image)
         machine=self.write("machine.json",json.dumps({"ok":True,"sha256":self.s,
-            "item_metadata_sha256":digest(meta)}).encode())
+            "item_metadata_sha256":digest(meta),
+            "blender_reimport":True,"facts":{"bbox_cm":[90,90,74]}}).encode())
         visual={
             "reviewer":"vision:openai/gpt-6","producer_agent":"anthropic/claude",
             "source_glb_sha256":self.s,
@@ -77,7 +78,8 @@ class FinalizeProofTests(unittest.TestCase):
                 "proofs":[{"path":path,"sha256":digest(self.root/path)}]}
         gates["visual"]["verdict"]="ADMITTED"
         gates["geometry"].update(glb_validator_errors=0,reimport_material_fidelity=True,
-                                item_metadata_sha256=digest(meta))
+                                item_metadata_sha256=digest(meta),
+                                measured_bbox_cm=[90,90,74])
         gates["rights"].update(license_verified=True,reviewer="human:test-fixture")
         gates["studio"].update(browser_rendered=True)
         gates["devices"].update(desktop=True,mobile=True)
@@ -135,6 +137,32 @@ class FinalizeProofTests(unittest.TestCase):
                 self.publish()
             fetch.assert_not_called()
         self.assertFalse((self.root/"proposed").exists())
+
+    def test_disagreement_with_real_blender_reimport_bbox_is_rejected(self):
+        # Stage-3 machine GLB SHA remains exact but the *reported* geometry
+        # is not the same size as source's approved item.json.
+        machine_path=self.root/"machine.json"
+        machine=json.loads(machine_path.read_text())
+        machine["facts"]["bbox_cm"]=[600,600,600]
+        machine_path.write_text(json.dumps(machine))
+        packet=json.loads(self.packet.read_text())
+        for evidence in packet["evidence"]:
+            if evidence["role"]=="machine_qa":
+                evidence["sha256"]=digest(machine_path)
+        self.packet.write_text(json.dumps(packet))
+        with patch("tools.production.publish_ready.urllib.request.urlopen") as fetch:
+            with self.assertRaisesRegex(ValueError,"reimport bbox"):
+                self.publish()
+            fetch.assert_not_called()
+
+    def test_falsified_approved_reimport_dimensions_are_rejected(self):
+        admission=json.loads(self.admission.read_text())
+        admission["gates"]["geometry"]["measured_bbox_cm"]=[1000,1000,1000]
+        self.admission.write_text(json.dumps(admission))
+        with patch("tools.production.publish_ready.urllib.request.urlopen") as fetch:
+            with self.assertRaisesRegex(ValueError,"measured reimport bbox"):
+                self.publish()
+            fetch.assert_not_called()
 
     def test_missing_independent_metadata_sha_is_rejected(self):
         admission=json.loads(self.admission.read_text())

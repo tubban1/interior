@@ -4,7 +4,7 @@
 
 ## F01 / P0 — 新 Form 首次发布 SHA 证据
 
-tools/production/publish_ready.py 在 remote GET 和发布提案前强制核对 item.json 的 Stage-3 item_metadata evidence SHA、machine QA 的 item_metadata_sha256 及独立 admission.gates.geometry.item_metadata_sha256；同时要求与 GLB 同目录、无符号链接、完整有限 bbox min/max/size、正数和相符的物理外延、有效参数 tuple。审核后修改 JSON 会 fail closed，不接纳未签名的尺寸。负面测试使用完全合成的七门禁夹具；不是实际用户资产篡改。
+tools/production/publish_ready.py 在 remote GET 和发布提案前强制核对 item.json 的 Stage-3 item_metadata evidence SHA、machine QA 的 item_metadata_sha256 及独立 admission.gates.geometry.item_metadata_sha256；同时要求与 GLB 同目录、无符号链接、完整有限 bbox min/max/size、正数和相符的物理外延、有效参数 tuple、机器 QA 对同一个 GLB SHA 的真实 Blender reimport bbox_cm 三维测量及 geometry gate 独立确认的 measured_bbox_cm；实际重导入与发布 meta 尺寸偏差超过 max(2cm,2%) 将被拒绝。审核后修改 JSON 会 fail closed，不接纳未签名的尺寸。负面测试使用完全合成的七门禁夹具；不是实际用户资产篡改。
 
 以前未发布的旧 Stage-3 数据没有这些字段时必须回到真实 Blender 重导入、机器 QA 和独立几何审核重建证据，严禁在发布器中补造证明。已经发布的 115 件资产保持原哈希与门禁。
 

@@ -35,7 +35,8 @@ class Stage4Tests(unittest.TestCase):
             "metadata":{"mount":"floor"},"actual_params":{"side":90}
         }).encode())
         machine=self.write("machine.json",json.dumps({"ok":True,"sha256":self.glb_sha,
-            "item_metadata_sha256":digest(meta)}).encode())
+            "item_metadata_sha256":digest(meta),
+            "blender_reimport":True,"facts":{"bbox_cm":[90,90,74]}}).encode())
         reviewer="vision:openai/codex-cli"
         producer="anthropic/claude"
         assessment={"model_id":reviewer,"glb_sha256":self.glb_sha,
@@ -82,7 +83,8 @@ class Stage4Tests(unittest.TestCase):
                    "proofs":[{"path":rel,"sha256":digest(proof_path)}]} for k in GATES}
         gates["visual"].update({"reviewer":reviewer,"verdict":"ADMITTED"})
         gates["geometry"].update({"glb_validator_errors":0,"reimport_material_fidelity":True,
-                                   "item_metadata_sha256":digest(meta)})
+                                   "item_metadata_sha256":digest(meta),
+                                   "measured_bbox_cm":[90,90,74]})
         gates["rights"]["license_verified"]=True
         gates["studio"]["browser_rendered"]=True
         gates["devices"].update({"desktop":True,"mobile":True})
