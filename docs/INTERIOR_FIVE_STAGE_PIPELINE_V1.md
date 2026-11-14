@@ -1,13 +1,16 @@
 ﻿# Interior | Canonical Five-Stage Production Contract v2
-Date: 2026-11-13. Old S0-S10 steps are internal implementation history, not the active production queue.
+Date: 2026-11-14. Old S0-S10 steps are internal implementation history, not the active production queue.
+
+**唯一对外阶段编号：1–5。第四阶段 = 独立审核 → 优化 → 再审核 → Ready；第五阶段 = 上传 → 远端验证 → 生产目录/ChatGPT/Viewer 测试 → Published。** 曾用的内部 0–4 编号、`stage3.packet.json` 和 `Stage-3 Ready` 表示同一套步骤的零起始内部历史编号；其中旧 Stage 3 对应用户阶段四，旧 Stage 4 对应用户阶段五。不得再向用户把审核称为第三阶段；已签 SHA 的旧回执不重写。
+
 
 ## Source of truth
 
-0. **Universe and parameter contract:** catalog/home_inventory_open_world.v4.json has 2,973 currently named Family entries in 30 categories, with source provenance and parameter-semantic links. It is extensible. The complete number of independent Form models is still unknown. Retain useful old Form geometry parameters as source facts only.
-1. **Execution worklist:** catalog/execution_worklist.v1.json generated deterministically by tools/production/build_execution_worklist.py from the current 2,973-Family inventory and catalog/model_500_priority_plan.v1.json. Contains exactly 500 unique first-form targets with stable task_id (family:<family_id>), optional real first-Form proposal, rank, blocker, planned batch and pinned source hash. No old 1,208 Form planner or IR-xxx queue is an active input.
-2. **Execution:** ChatGPT/Claude/Codex on Mac/Windows can author code, call host-local Blender under its single-process lock, re-import GLB, check materials and geometry and record source commit, attempt ID and SHA of each candidate.
-3. **QA / optimization / QA / Ready:** deterministic geometry/material checks plus an independent vision-capable Agent reviewing real multiple-angle images tied to the exact GLB SHA. If defective, create a new repair attempt; two retries by default, then another reviewer or exceptional human escalation. Vision approval requires all four scores >=4/5, confidence >=0.85, image proof SHA and no unresolved issues. Rights and remote hashes are NOT verifiable from an image.
-4. **Publish:** SHA-addressed immutable GLB URL, pinned approval receipt, real remote GET hash, browser/mobile Viewer smoke, MCP check and rollback evidence. Git merge is not publication proof.
+1. **Universe and parameter contract / 需求与优先级：** catalog/home_inventory_open_world.v4.json has 2,973 currently named Family entries in 30 categories, with source provenance and parameter-semantic links. It is extensible. The complete number of independent Form models is still unknown. Retain useful old Form geometry parameters as source facts only.
+2. **Execution worklist / Form 与参数定义：** catalog/execution_worklist.v1.json generated deterministically by tools/production/build_execution_worklist.py from the current 2,973-Family inventory and catalog/model_500_priority_plan.v1.json. Contains exactly 500 unique first-form targets with stable task_id (family:<family_id>), optional real first-Form proposal, rank, blocker, planned batch and pinned source hash. No old 1,208 Form planner or IR-xxx queue is an active input.
+3. **Execution / Blender 生产：** ChatGPT/Claude/Codex on Mac/Windows can author code, call host-local Blender under its single-process lock, re-import GLB, check materials and geometry and record source commit, attempt ID and SHA of each candidate.
+4. **QA / optimization / QA / Ready（审核 → 优化 → 再审核）：** deterministic geometry/material checks plus an independent vision-capable Agent reviewing real multiple-angle images tied to the exact GLB SHA. If defective, create a new repair attempt; two retries by default, then another reviewer or exceptional human escalation. Vision approval requires all four scores >=4/5, confidence >=0.85, image proof SHA and no unresolved issues. Rights and remote hashes are NOT verifiable from an image.
+5. **Publish / 正式上线：** SHA-addressed immutable GLB URL, pinned approval receipt, real remote GET hash, browser/mobile Viewer smoke, MCP check and rollback evidence. Git merge is not publication proof.
 
 ## Numbers with distinct meanings
 
