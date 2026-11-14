@@ -36,11 +36,6 @@ def _format_text(value, max_len=180):
     return str(value or "").strip()[:max_len]
 
 def capabilities() -> dict:
-    approved_forms = sorted({
-        (a["family"],a["form"])
-        for a in engine.MANIFEST.get("assets", [])
-        if a.get("reviewed") is True and a.get("public_url")
-    })
     published = sum(
         bool(a.get("public_url")) and a.get("reviewed") is True
         for a in engine.MANIFEST.get("assets", [])
@@ -107,13 +102,47 @@ def capabilities() -> dict:
         "style_note": "Limited surface palettes: Scandinavian, industrial, minimalist, neutral. Furniture styles depend on reviewed catalog variants.",
         "photo_upload_available": False,
         "catalog": {"published_approved_assets": published, "furniture_ready": published > 0,
-                    "published_forms": [{"family":f,"form":v} for f,v in approved_forms]},
+                    "form_discovery": "interior://catalog/search/{query}",
+                    "note": "Use bounded catalog discovery, not a full Form list"},
         "notes": "The calling Agent may read a reference image and pass its factual "
                  "observations as a structured brief; the server cannot ingest raw "
                  "image bytes/media_refs. Missing commercial fixtures block a final "
                  "design instead of being silently substituted by a home-office kit. "
                  "No unreviewed GLBs are published."
     }
+
+def compact_capabilities() -> dict:
+    """P0 model-friendly startup envelope; no O(number of Forms) arrays."""
+    from catalog_discovery import inventory
+    summary=parameter_system.capability_summary()
+    return {
+        "ok":True,
+        "version":"parameter-platform-p0-v1",
+        "tools":["get_capabilities","create_design","get_design","refine_design",
+                 "add_furniture","remove_furniture","undo_design","delete_design","get_scene"],
+        "room_types":["living","dining","bedroom","multi_use"],
+        "automatic_layout":{"mode":"verified_multi_candidate","requires_published_assets":True},
+        "design":"Natural-language intent or explicit measured cm dimensions; never invent measurements",
+        "catalog":{"categories":inventory()["category_count"],
+                   "family_candidates":len(inventory()["families"]),
+                   "native_forms":summary["source_registered_forms"],
+                   "published_assets":summary["published_glb_tiers"]},
+        "parameter_system":{
+            "source_registered_forms":summary["source_registered_forms"],
+            "native_source_parameters":summary["native_source_parameters"],
+            "published_material_assets_audited":summary["published_material_assets_audited"],
+            "material_channels_verified":summary["material_channels_verified"],
+            "geometry":"Exact approved GLB tiers only; other source-valid values need_generation and are not saved",
+            "material_colors":"Audited opaque channels, #RRGGBB"},
+        "discovery":{
+            "search":"interior://catalog/search/{query}",
+            "family":"interior://catalog/family/{family}/{offset}",
+            "form":"interior://catalog/form/{family}/{form}",
+            "http":"/api/catalog/search?q={query}"},
+        "workflow":"create_design -> get_scene; edit: refine_design(expected_revision) -> get_scene",
+        "secret":"design_key returned once; keep private and never include in links",
+    }
+
 
 # Deterministic initial retrieval stays SERVER-SIDE. Agents never need the
 # full private asset manifest or its scoring rules. Selection is intentionally

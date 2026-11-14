@@ -49,10 +49,14 @@ class TwoSignedAssets(unittest.TestCase):
         approved=[a for a in engine.MANIFEST["assets"] if a.get("reviewed") is True and a.get("public_url")]
         self.assertEqual(len(approved),engine.MANIFEST["asset_count"])
         self.assertEqual(len({(a["family"],a["form"]) for a in approved}),len(approved))
-        exposed=agent_service.capabilities()["catalog"]["published_forms"]
-        self.assertEqual(len(exposed),len(approved))
-        self.assertEqual({(x["family"],x["form"]) for x in exposed},
-                         {(a["family"],a["form"]) for a in approved})
+        # P0 no longer transmits all Form names in a startup response.
+        # The authoritative manifest remains exact and small discovery
+        # requests expose individual Family/Form publication state.
+        from catalog_discovery import family as family_discover
+        for a in approved:
+            visible=family_discover(a["family"])["forms"]
+            self.assertTrue(any(f["form"]==a["form"] and f["state"]=="published"
+                                for f in visible),a["family"]+"/"+a["form"])
         # This additionally detects hidden conflicts between old unapproved
         # GLB tiers and the exact newly approved default parameter selection.
         for asset in approved:

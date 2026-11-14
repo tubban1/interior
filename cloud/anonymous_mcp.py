@@ -15,6 +15,7 @@ from mcp.types import ToolAnnotations
 
 import agent_service
 import engine
+import catalog_discovery
 import parameter_system
 import room_styling
 import store
@@ -38,9 +39,12 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "multi-candidate automatic layout planner; send items for exact "
             "agent-selected furniture. refine_design also supports natural "
             "dark-colour/children mural instructions or operations set_finishes "
-            "and set_wall_theme. Use get_capabilities.parameter_system to "
-            "discover the full Blender source Form parameter names and true "
-            "types/ranges and get_scene.objects[].parameter_contract to see "
+            "and set_wall_theme. get_capabilities is a compact overview. "
+            "Use MCP resource templates interior://catalog/search/{query}, "
+            "interior://catalog/family/{family}/{offset}, "
+            "interior://catalog/form/{family}/{form} for bounded, on-demand "
+            "discovery of Blender Form parameters; never load the full catalog. "
+            "Use get_scene.objects[].parameter_contract to see "
             "effective params, published tiers and audited material slots. "
             "For geometry/structure/form parameter edits use refine_design "
             "changes.params with native Blender names: if no approved GLB "
@@ -82,13 +86,8 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                                               destructiveHint=False, openWorldHint=False))
     def get_capabilities() -> dict[str, Any]:
         try:
-            response = dict(agent_service.capabilities())
+            response = dict(agent_service.compact_capabilities())
             response["mcp_endpoint"] = "/mcp"
-            response["notes"] = (
-                "No login required. Keep the design_key returned at creation: "
-                "it is required for all later operations on that design. "
-                "Unapproved furniture assets cannot be used."
-            )
             return response
         except Exception as exc:
             return fail(exc)
@@ -320,7 +319,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         return (
             "你正在为 Interior MCP 规划空间：" + kind + "。用户需求：" + requirements[:1200] +
             "。尺寸(cm)：" + dimensions_cm[:120] + "。\n"
-            "先调用 get_capabilities，确认已发布的家具类型；不要声称未发布家具可用。\n"
+            "先调用 get_capabilities 获取精简摘要，再经 catalog 搜索资源按需找到已发布的家具；不要声称未发布家具可用。\n"
             "先提出两套真正不同的方案：A 动线/功能优先、B 氛围/收纳优先，"
             "每套列出核心家具、功能分区、邻接关系与可能冲突；"
             "根据动线、完整功能、视觉平衡、风险和已批准模型的可用性选择方案。\n"
@@ -367,7 +366,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         return (
             "Interior 通用参数修改。目标模型："+family[:70]+"/"+form[:70]+
             "；用户需求："+request[:750]+"。禁止继续为单个模型写特例。"
-            "先 get_capabilities 查看 parameter_system.catalog_forms，区分 "
+            "先 get_capabilities 查找渐进资源 URI，并通过搜索/Family/Form 资源区分 "
             "source_registered_forms 与 published GLB tiers。再 get_scene 读取 "
             "objects 的 item_id、有效 params 和 parameter_contract.source_parameters；"
             "逐项尊重类型、单位、上下限、enum、renderable_values。"
@@ -398,6 +397,35 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "再使用 refine_design/add_furniture 逐次改动，最后调用 get_scene。"
             "若已无安全位置，不要伪称全部完成；解释哪些目标尚未满足。"
         )
+
+    # Resource templates are distinct from the frozen 9 MCP tools. They
+    # expose bounded public catalog slices and never request design keys.
+    @service.resource("interior://catalog/search/{query}", name="Interior catalog search",
+                      description="Search 2973 candidate families, maximum eight ranked results",
+                      mime_type="application/json")
+    def catalog_search_resource(query: str) -> str:
+        try:
+            return __import__("json").dumps(catalog_discovery.search(query),ensure_ascii=False)
+        except ValueError as exc:
+            return __import__("json").dumps({"error":{"code":"INVALID_CATALOG_QUERY","message":str(exc)}})
+
+    @service.resource("interior://catalog/family/{family}/{offset}", name="Interior family forms",
+                      description="At most twelve Forms of a Family, with source vs published status",
+                      mime_type="application/json")
+    def catalog_family_resource(family: str, offset: str) -> str:
+        try:
+            return __import__("json").dumps(catalog_discovery.family(family,int(offset)),ensure_ascii=False)
+        except (ValueError,TypeError) as exc:
+            return __import__("json").dumps({"error":{"code":"INVALID_CATALOG_FAMILY","message":str(exc)}})
+
+    @service.resource("interior://catalog/form/{family}/{form}", name="Interior Form parameter contract",
+                      description="Actual bounded native parameter schema for one Form only",
+                      mime_type="application/json")
+    def catalog_form_resource(family: str, form: str) -> str:
+        try:
+            return __import__("json").dumps(catalog_discovery.form(family,form),ensure_ascii=False)
+        except (ValueError,engine.CloudError) as exc:
+            return __import__("json").dumps({"error":{"code":"UNKNOWN_CATALOG_FORM","message":str(exc)}})
 
     @service.resource(SCENE_CARD_URI, name="Interior anonymous room result",
                       description="Private read-only room result card",

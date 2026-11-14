@@ -15,14 +15,11 @@ class UnifiedParameterTests(unittest.TestCase):
         caps=parameter_system.capability_summary()
         self.assertEqual(caps["source_registered_forms"],223)
         self.assertEqual(caps["native_source_parameters"],1237)
-        self.assertEqual(caps["published_glb_tiers"], len([a for a in engine.MANIFEST["assets"] if a.get("reviewed") and a.get("public_url")]))
-        self.assertEqual(caps["published_material_assets_audited"], len(parameter_system.MATERIAL_DOCUMENT["assets"]))
-        self.assertEqual(caps["material_channels_verified"], sum(len(a["materials"]) for a in parameter_system.MATERIAL_DOCUMENT["assets"]))
-        self.assertEqual(len(caps["catalog_forms"]),223)
-        self.assertEqual(
-            sum(f["published_tiers"]>0 for f in caps["catalog_forms"]), len({(a["family"], a["form"]) for a in engine.MANIFEST["assets"] if a.get("reviewed") and a.get("public_url")}))
-        self.assertEqual(
-            sum(f["published_tiers"]==0 for f in caps["catalog_forms"]), caps["source_registered_forms"]-len({(a["family"], a["form"]) for a in engine.MANIFEST["assets"] if a.get("reviewed") and a.get("public_url")}))
+        self.assertEqual(caps["published_glb_tiers"],len([a for a in engine.MANIFEST["assets"] if a.get("reviewed") and a.get("public_url")]))
+        self.assertEqual(caps["published_material_assets_audited"],len(parameter_system.MATERIAL_DOCUMENT["assets"]))
+        self.assertEqual(caps["material_channels_verified"],sum(len(a["materials"]) for a in parameter_system.MATERIAL_DOCUMENT["assets"]))
+        self.assertNotIn("catalog_forms",caps)
+        self.assertEqual(caps["discovery"]["max_search_results"],8)
         self.assertIn("Blender",caps["generation_pipeline"])
         self.assertEqual(caps["runtime_geometry_edits"],
                          "existing exact approved GLB parameter tuples ONLY")
