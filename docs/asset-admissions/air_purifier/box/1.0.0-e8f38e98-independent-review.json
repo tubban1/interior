@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b",
+    "key": "air_purifier__box",
+    "observations": "Browser capture matches the Blender renders: same cream body, sage louvres, top grille and controls, plinth; textures load and nothing is missing.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "55005a0f5f83dbc852ea3293ce6589e6d2597fbbe8959987ed33264fcf740d97"
+  },
+  "browser_screenshot_sha256": "55005a0f5f83dbc852ea3293ce6589e6d2597fbbe8959987ed33264fcf740d97",
+  "producer_agent": "anthropic/claude-opus-5-5 operator (thin-part bevel / quad-cap fix to clear degenerate faces), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r5",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "55005a0f5f83dbc852ea3293ce6589e6d2597fbbe8959987ed33264fcf740d97"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "9e53c957b185ea3e1d82f33e142e33107eca2ff156aaf328895212111b9b7f3f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "7058af2f507247d88bbaf35db9a4ee68ddd721fe792a42ff7063726bf1f09909"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "a7e39dd167eec4248ccb40178b8910fead01fd44d8fa6f3033a2c3b621c6278b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "41ac864cb51b1f01d0e5263577412de62d706340b40ccf081a54edf8e3fc9088"
+    }
+  ],
+  "visual_observations": "Cream rounded-edge tower with framed sage louvred front grille, top exhaust louvres and control strip, rear handle slot and power port, dark recessed plinth; no floating or cracked parts visible in any of the four views."
+}

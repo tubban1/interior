@@ -1,6 +1,7 @@
 {
-  "count": 132,
+  "count": 137,
   "families": [
+    "air_purifier",
     "armchair",
     "art_table",
     "balance_ball",
@@ -30,11 +31,13 @@
     "curtain",
     "cushion",
     "decorative_bowl",
+    "dehumidifier",
     "desk",
     "detergent_shelf",
     "dumbbell_rack",
     "fan",
     "flowers",
+    "freezer",
     "fruit_bowl",
     "garden_bench",
     "garden_chair",
@@ -81,6 +84,8 @@
     "utility_shelf",
     "vacuum",
     "vase",
+    "vase_table",
+    "vehicle_shelter",
     "wall_washer",
     "wardrobe",
     "washing_utility_sink",
@@ -88,6 +93,141 @@
     "workbench_desk"
   ],
   "items": [
+    {
+      "bbox_cm": {
+        "max": [
+          17.0,
+          13.49,
+          63.975
+        ],
+        "min": [
+          -17.0,
+          -13.5,
+          0.0
+        ],
+        "size": [
+          34.0,
+          26.99,
+          63.975
+        ]
+      },
+      "default_params": {
+        "depth": 27,
+        "finish": "lacquer_cream",
+        "height": 64,
+        "width": 34
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 27,
+          "maximum": 32.4,
+          "minimum": 21.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 64,
+          "maximum": 75.5,
+          "minimum": 52.5,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 34,
+          "maximum": 40.8,
+          "minimum": 27.2,
+          "unit": "cm"
+        }
+      },
+      "family": "air_purifier",
+      "form": "box",
+      "layout_rules": [
+        {
+          "description": "Functional clearance and mounting conditions to be checked against actual room and manufacturer.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.0,
+            13.49,
+            63.975
+          ],
+          "min": [
+            -17.0,
+            -13.5,
+            0.0
+          ],
+          "size": [
+            34.0,
+            26.99,
+            63.975
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "exhaust": "top louvred outlet",
+          "intake": "front grille with textile pre-filter",
+          "material_slots": {
+            "case": "lacquer_cream",
+            "filter": "sofa_fabric"
+          },
+          "removable": [
+            "fabric_prefilter"
+          ]
+        },
+        "description": "air_purifier/box: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 27,
+          "description": "Outside physical depth (cm)",
+          "maximum": 32.4,
+          "minimum": 21.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "lacquer_cream",
+          "description": "Approved visible PBR material slot",
+          "enum": [
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark",
+            "stainless",
+            "oak",
+            "walnut",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 64,
+          "description": "Outside physical height (cm)",
+          "maximum": 75.5,
+          "minimum": 52.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 34,
+          "description": "Outside physical width (cm)",
+          "maximum": 40.8,
+          "minimum": 27.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
     {
       "bbox_cm": {
         "max": [
@@ -9046,6 +9186,140 @@
     {
       "bbox_cm": {
         "max": [
+          22.0,
+          16.319,
+          72.0
+        ],
+        "min": [
+          -22.0,
+          -16.5,
+          -0.0
+        ],
+        "size": [
+          44.0,
+          32.819,
+          72.0
+        ]
+      },
+      "default_params": {
+        "depth": 33,
+        "finish": "lacquer_cream",
+        "height": 72,
+        "width": 44
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 33,
+          "maximum": 39.6,
+          "minimum": 26.4,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 72,
+          "maximum": 85.0,
+          "minimum": 59.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 44,
+          "maximum": 52.8,
+          "minimum": 35.2,
+          "unit": "cm"
+        }
+      },
+      "family": "dehumidifier",
+      "form": "ducted",
+      "layout_rules": [
+        {
+          "description": "Functional clearance and mounting conditions to be checked against actual room and manufacturer.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            22.0,
+            16.319,
+            72.0
+          ],
+          "min": [
+            -22.0,
+            -16.5,
+            -0.0
+          ],
+          "size": [
+            44.0,
+            32.819,
+            72.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "controls": "top front panel with display and buttons",
+          "drain_drawer": "removable water tank",
+          "duct_port": "round spigot on upper back with flexible duct stub",
+          "material_slots": {
+            "grille": "metal_dark",
+            "shell": "lacquer_cream",
+            "tank": "lacquer_cream"
+          }
+        },
+        "description": "dehumidifier/ducted: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 33,
+          "description": "Outside physical depth (cm)",
+          "maximum": 39.6,
+          "minimum": 26.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "lacquer_cream",
+          "description": "Approved visible PBR material slot",
+          "enum": [
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark",
+            "stainless",
+            "oak",
+            "walnut",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 72,
+          "description": "Outside physical height (cm)",
+          "maximum": 85.0,
+          "minimum": 59.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 44,
+          "description": "Outside physical width (cm)",
+          "maximum": 52.8,
+          "minimum": 35.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           60.0,
           34.5,
           75.0
@@ -10031,6 +10305,168 @@
         }
       },
       "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          54.0,
+          32.0,
+          87.0
+        ],
+        "min": [
+          -54.0,
+          -32.45,
+          0.0
+        ],
+        "size": [
+          108.0,
+          64.45,
+          87.0
+        ]
+      },
+      "default_params": {
+        "depth": 64,
+        "finish": "lacquer_cream",
+        "height": 87,
+        "width": 108
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 64,
+          "maximum": 76.8,
+          "minimum": 51.2,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 87,
+          "maximum": 102.7,
+          "minimum": 71.3,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 108,
+          "maximum": 129.6,
+          "minimum": 86.4,
+          "unit": "cm"
+        }
+      },
+      "family": "freezer",
+      "form": "chest",
+      "layout_rules": [
+        {
+          "description": "Functional clearance and mounting conditions to be checked against actual room and manufacturer.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            54.0,
+            32.0,
+            87.0
+          ],
+          "min": [
+            -54.0,
+            -32.45,
+            0.0
+          ],
+          "size": [
+            108.0,
+            64.45,
+            87.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "compressor": "side vent grille detail only",
+          "gasket": "continuous seal band",
+          "hinged_lid": "opens toward rear; not animated",
+          "thermal_function": "not simulated"
+        },
+        "description": "freezer/chest: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              87
+            ],
+            "kind": "top",
+            "max_load_kg": 25,
+            "name": "top",
+            "size_cm": [
+              108,
+              64
+            ],
+            "surface_height_cm": 87
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 64,
+          "description": "Outside physical depth (cm)",
+          "maximum": 76.8,
+          "minimum": 51.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "lacquer_cream",
+          "description": "Approved visible PBR material slot",
+          "enum": [
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark",
+            "stainless",
+            "oak",
+            "walnut",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 87,
+          "description": "Outside physical height (cm)",
+          "maximum": 102.7,
+          "minimum": 71.3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 108,
+          "description": "Outside physical width (cm)",
+          "maximum": 129.6,
+          "minimum": 86.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            87
+          ],
+          "kind": "top",
+          "max_load_kg": 25,
+          "name": "top",
+          "size_cm": [
+            108,
+            64
+          ],
+          "surface_height_cm": 87
+        }
+      ]
     },
     {
       "bbox_cm": {
@@ -22142,6 +22578,261 @@
           "minimum": 1,
           "type": "integer",
           "unit": "unitless"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          12.5,
+          12.5,
+          43.0
+        ],
+        "min": [
+          -12.5,
+          -12.5,
+          0.015
+        ],
+        "size": [
+          25.0,
+          25.0,
+          42.985
+        ]
+      },
+      "default_params": {
+        "depth": 25,
+        "finish": "oak",
+        "height": 43,
+        "width": 25
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 25,
+          "maximum": 28.75,
+          "minimum": 21.25,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 43,
+          "maximum": 49.45,
+          "minimum": 36.55,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 25,
+          "maximum": 28.75,
+          "minimum": 21.25,
+          "unit": "cm"
+        }
+      },
+      "family": "vase_table",
+      "form": "small",
+      "layout_rules": [
+        {
+          "description": "Reference clearance and placement only",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            12.5,
+            12.5,
+            43.0
+          ],
+          "min": [
+            -12.5,
+            -12.5,
+            0.015
+          ],
+          "size": [
+            25.0,
+            25.0,
+            42.985
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "detail": "existing_pbr",
+            "main": "wood_or_metal"
+          },
+          "topology": "square slab-top vase stand on four tapered splayed legs with apron and lower shelf"
+        },
+        "description": "Distinct functional topology for vase_table/small; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 25,
+          "description": "Assembled depth cm",
+          "maximum": 28.75,
+          "minimum": 21.25,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Existing PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 43,
+          "description": "Assembled height cm",
+          "maximum": 49.45,
+          "minimum": 36.55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 25,
+          "description": "Assembled width cm",
+          "maximum": 28.75,
+          "minimum": 21.25,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          160.0,
+          275.0,
+          264.26
+        ],
+        "min": [
+          -160.0,
+          -275.0,
+          0.0
+        ],
+        "size": [
+          320.0,
+          550.0,
+          264.26
+        ]
+      },
+      "default_params": {
+        "depth": 550,
+        "finish": "metal_dark",
+        "height": 265,
+        "width": 320
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 550,
+          "maximum": 687.5,
+          "minimum": 429.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 265,
+          "maximum": 318.0,
+          "minimum": 212.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 320,
+          "maximum": 409.6,
+          "minimum": 249.6,
+          "unit": "cm"
+        }
+      },
+      "family": "vehicle_shelter",
+      "form": "carport",
+      "layout_rules": [
+        {
+          "description": "Keep access space and verify real installation dimensions.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            160.0,
+            275.0,
+            264.26
+          ],
+          "min": [
+            -160.0,
+            -275.0,
+            0.0
+          ],
+          "size": [
+            320.0,
+            550.0,
+            264.26
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "load_warning": "Illustrative only; no wind/snow/building-code certification",
+          "roof_pitch": "gable, 8.9 deg, corrugated sheet on purlins and rafters"
+        },
+        "description": "Parametric distinct vehicle_shelter/carport topology; illustrative geometry, not structural or electrical certification.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 550,
+          "description": "Outside front-to-back depth in cm",
+          "maximum": 687.5,
+          "minimum": 429.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "metal_dark",
+          "description": "Main PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "metal_dark",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 265,
+          "description": "Overall model height in cm",
+          "maximum": 318.0,
+          "minimum": 212.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 320,
+          "description": "Overall assembled outside width in cm",
+          "maximum": 409.6,
+          "minimum": 249.6,
+          "type": "number",
+          "unit": "cm"
         }
       },
       "support_surfaces": []

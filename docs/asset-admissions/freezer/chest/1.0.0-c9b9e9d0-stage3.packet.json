@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-freezer-chest-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T16:14:25.847382+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "c9b9e9d0715efbad42ce4c1a9659256f67bf20bbb55b4a9604f9aa1f0b4eecdf"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "00f3ae611147baab379092e3ef9caba2c12005756db2d62b863c6198d79381a9"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "72ec57ff236214cdf64be573c36073c1814fd0017ed0cfbd14496c65390b4776"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "eb780711018becbcab499d69400805bbc7c3f830af217fa51d497a3869ed4d01"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "cb5a87d425f2206d85b45862fd4953a3fcd29ce0b94e3cc1e38ce83ff3c531a1"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "cb314c0b04f9cd7c639e475b9fe514bcaedccb5af7d023698050038603c4c237"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "ce0715bf8cf706bbe3d46858c3338ae5ad9eddeb92fffce0551d1afbce2aa0ba"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "908177693f9c59ddafadfec1d4b832bd84dbb440e165e7df91b38ba79a53c1c4"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "59635d6325d4f1a4a8a4314cd01ac463d7295a713af351108d257406753f64b2"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "140f359efb2e645e8a63001da846243cfdd6bd493f6f028b5133b1ce1c4f27cb",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "91dadd87dd2147aaac38873229649c9dbe4aa12f",
+  "stage": 3,
+  "task_id": "family:freezer/form:chest"
+}

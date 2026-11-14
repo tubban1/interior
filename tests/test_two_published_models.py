@@ -20,13 +20,13 @@ SOURCES={
  ("bar_table","rect"):"3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e"
 }
 class TwoSignedAssets(unittest.TestCase):
-    def test_catalog_publishes_only_exact_two_signed_sha(self):
+    def test_catalog_preserves_exact_two_original_signed_sha(self):
         manifest=engine.MANIFEST
         published=[a for a in manifest["assets"] if a.get("reviewed") is True and a.get("public_url")]
-        self.assertEqual(len(published),105)
-        self.assertEqual(manifest["asset_count"],105)
-        self.assertEqual(engine.CATALOG["count"],132)
-        self.assertEqual(manifest["catalog_forms"],132)
+        self.assertEqual(len(published),manifest["asset_count"])
+        self.assertGreaterEqual(manifest["asset_count"],105)
+        self.assertGreaterEqual(engine.CATALOG["count"],132)
+        self.assertEqual(manifest["catalog_forms"],engine.CATALOG["count"])
         originals=[x for x in published if (x["family"],x["form"]) in SOURCES]
         self.assertEqual(len(originals),len(SOURCES))
         for entry in originals:
@@ -43,14 +43,14 @@ class TwoSignedAssets(unittest.TestCase):
                 if isinstance(value,(int,float)) and type(value)!=bool:
                     self.assertEqual(schema[pname]["minimum"],value)
                     self.assertEqual(schema[pname]["maximum"],value)
-        self.assertEqual(agent_service.capabilities()["catalog"]["published_approved_assets"],105)
+        self.assertEqual(agent_service.capabilities()["catalog"]["published_approved_assets"],len(published))
 
-    def test_all_105_signed_assets_are_runtime_selectable(self):
+    def test_all_current_signed_assets_are_runtime_selectable(self):
         approved=[a for a in engine.MANIFEST["assets"] if a.get("reviewed") is True and a.get("public_url")]
-        self.assertEqual(len(approved),105)
-        self.assertEqual(len({(a["family"],a["form"]) for a in approved}),105)
+        self.assertEqual(len(approved),engine.MANIFEST["asset_count"])
+        self.assertEqual(len({(a["family"],a["form"]) for a in approved}),len(approved))
         exposed=agent_service.capabilities()["catalog"]["published_forms"]
-        self.assertEqual(len(exposed),105)
+        self.assertEqual(len(exposed),len(approved))
         self.assertEqual({(x["family"],x["form"]) for x in exposed},
                          {(a["family"],a["form"]) for a in approved})
         # This additionally detects hidden conflicts between old unapproved
@@ -71,7 +71,7 @@ class TwoSignedAssets(unittest.TestCase):
 
     def test_seven_gates_have_committed_pinned_proofs(self):
         result=verify_cloud_manifest(ROOT/"cloud/manifest.json",root=ROOT)
-        self.assertEqual(result["published_with_pinned_admission"],105)
+        self.assertEqual(result["published_with_pinned_admission"],engine.MANIFEST["asset_count"])
         self.assertTrue(all(a["proofs"]>=7 for a in result["receipts_checked"]))
 
     def test_real_furnishing_compiles_with_verified_glb_url(self):

@@ -1,0 +1,152 @@
+{
+  "asset_id": "vase_table_small_0e5431fa94443cfc",
+  "family": "vase_table",
+  "form": "small",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-desktop-webgl.json",
+          "sha256": "9f5c39e7e5a287565909afbc6976b6e8aab04a682bea7e8e43e72b143dadb01e"
+        },
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-desktop-chrome.png",
+          "sha256": "44098933bbaae59f401eb1025256b9be26aef19fbfb694cd503de13991da763c"
+        },
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-mobile-webgl.json",
+          "sha256": "ecb1f24740430e8c1dfac6d4025cef1548efe4cff360f2ed3efd6b34d313c5e4"
+        },
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-mobile-chrome.png",
+          "sha256": "a9a2261085c259542a84973911ae1447e93684737501ec26b7148721c290e022"
+        }
+      ],
+      "qualification": "Actual Chrome WebGL2 desktop + mobile touchscreen emulation; no physical iOS claim",
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-machine.json",
+          "sha256": "40334fb8737f42b2522c19a202de37f1f42809bce51f52c21fcd5ab3b58c291d"
+        },
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-stage3.packet.json",
+          "sha256": "5215e8da93f050cd7517ae78d8cffa422566b78a9ae7fa73ec6e54796ee9c18a"
+        },
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-reimport.json",
+          "sha256": "a4b241ef44fb2eda1667e1510e2795bfb156a4b8a0ab35ac24cdafa5bd23240c"
+        },
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-inspection.json",
+          "sha256": "0eae5c0bf02e5d020d8289a336f214f716877aa6ac7e4e886cac4b10c1a4c221"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-rights.json",
+          "sha256": "846c58ae50bbaa3ad8757fcb102b5563a361fc6159949e4ab0bb0dcb39e7d8c4"
+        },
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-original-rights.json",
+          "sha256": "418b4521128fd7164f7e19156eba86b6e84912dfdcee7121f3f9d166cf991471"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project. No new production rollback exercise for these assets.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-blob-remote-sha.json",
+          "sha256": "16e1ae980eb37ddbfa8e5a60044e6dbe75b249973b8e8febbee7f59782295033"
+        },
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-mac-real-sdk-ledger.json",
+          "sha256": "2273ec11fc80ce4015cb7a268f74331a431744373e4c4b4b80689f97e3be7fb0"
+        }
+      ],
+      "qualification": "Actual @vercel/blob upload from Mac authorized CLI environment + independent Windows full-byte GET SHA",
+      "remote_sha256": "0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-desktop-webgl.json",
+          "sha256": "9f5c39e7e5a287565909afbc6976b6e8aab04a682bea7e8e43e72b143dadb01e"
+        },
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-desktop-chrome.png",
+          "sha256": "44098933bbaae59f401eb1025256b9be26aef19fbfb694cd503de13991da763c"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-reviewed-viewer.png",
+          "sha256": "235b03e266b7b0803cdf67c191ba377c96f82d173e8811edf11f9d6d5461f5e1"
+        },
+        {
+          "path": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa-independent-review.json",
+          "sha256": "037532d3b160973c83b91f81e614f087ae4aa5ab645b987b286a33577b085e4c"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/vase_table/small/1.0.0/0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at",
+  "reviewed_at": "2026-11-14T16:02:46.919035+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "235b03e266b7b0803cdf67c191ba377c96f82d173e8811edf11f9d6d5461f5e1"
+  }
+}
