@@ -10,6 +10,7 @@ way. Centred on x=y=0, floor at z=0, long axis = depth (Y). Inputs in cm.
 import math
 from interior_engine.catalog.modeling import root, cube, line
 from interior_engine.catalog.items._casework import set_dynamic, prism
+from interior_engine.catalog.items._decor import mesh_object
 from interior_engine.catalog.items import _win_night_20261113 as base
 
 
@@ -23,8 +24,26 @@ def _corrugated(o, name, length_x, span_y, mat):
     # trapezoid wave: low crest, rise, high crest, fall
     lvl = [0.0, .5, 1.0, .5]
     bottom = [(y, amp * lvl[i % 4] - amp / 2) for i, y in enumerate(ys)]
-    top = [(y, z + t) for y, z in reversed(bottom)]
-    return prism(o, name, bottom + top, -length_x / 2, length_x / 2, mat, 0)
+    # 2026-11-14 machine QA: a single concave n-gon end cap triangulated into zero-area
+    # triangles along the flat crests (12 degenerate faces per sheet). Build the closed
+    # section explicitly: wave faces top and bottom, two edge strips, and quad-strip end caps.
+    m = len(bottom)
+    x0, x1 = -length_x / 2, length_x / 2
+    V = []
+    for x in (x0, x1):
+        V += [(x, y, z) for y, z in bottom]          # bottom row
+        V += [(x, y, z + t) for y, z in bottom]      # top row
+    b0, t0, b1, t1 = 0, m, 2 * m, 3 * m
+    F = []
+    for i in range(m - 1):
+        F.append((b0 + i, b1 + i, b1 + i + 1, b0 + i + 1))      # underside
+        F.append((t0 + i, t0 + i + 1, t1 + i + 1, t1 + i))      # top side
+        F.append((b0 + i, b0 + i + 1, t0 + i + 1, t0 + i))      # end cap at x0
+        F.append((b1 + i, t1 + i, t1 + i + 1, b1 + i + 1))      # end cap at x1
+    F.append((b0, t0, t1, b1))                                   # edge strip at -y
+    F.append((b0 + m - 1, b1 + m - 1, t1 + m - 1, t0 + m - 1))   # edge strip at +y
+    F = [tuple(reversed(f)) for f in F]                          # outward-facing winding
+    return mesh_object(o, name, V, F, [mat], smooth=False)
 
 
 def generate(p):
