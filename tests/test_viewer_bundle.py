@@ -20,7 +20,17 @@ class ViewerBundleTests(unittest.TestCase):
         r=client.get("/view/imd_"+"0"*32)
         self.assertEqual(r.status_code,200,r.text[:200])
         self.assertIn('id="stage"',r.text)
+        self.assertIn('/viewer.js?v=20261114-cutaway',r.text)
         self.assertEqual(r.headers.get("Cache-Control"),"no-store")
+        # JS/CSS used to be cached for one hour, leaving opaque walls visible
+        # even after a deployment fixed camera-aware cutaway rendering.
+        js=client.get("/viewer.js")
+        self.assertEqual(js.status_code,200)
+        self.assertEqual(js.headers.get("Cache-Control"),"no-store")
+        self.assertIn("syncCutawayWalls()",js.text)
+        css=client.get("/viewer.css")
+        self.assertEqual(css.status_code,200)
+        self.assertEqual(css.headers.get("Cache-Control"),"no-store")
         self.assertIn("noindex",r.headers.get("X-Robots-Tag",""))
 
     def test_authorized_view_fetches_real_scene_and_glb_url(self):
