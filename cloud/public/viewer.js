@@ -20,6 +20,8 @@ const loadWarning = document.getElementById("loadWarning");
 const list = document.getElementById("itemList");
 const btn3d = document.getElementById("interiorView");
 const btnPlan = document.getElementById("planView");
+const planDimensions = document.getElementById("planDimensions");
+let planLayout = null, planItems = [], dimensionFramePending = false;
 
 let renderer, world, camera, orbit, perspective, ortho, current = "interior";
 let target = new THREE.Vector3(0, 0, 0), extent = 5;
@@ -61,6 +63,7 @@ function setupThree() {
   ortho = new THREE.OrthographicCamera(-4, 4, 4, -4, 0.02, 200);
   camera = perspective;
   orbit = new OrbitControls(camera, stage);
+  orbit.addEventListener("change", queueFloorPlanDimensions);
   orbit.enableDamping = true;
   orbit.dampingFactor = 0.09;
   orbit.minDistance = 0.5;
@@ -76,9 +79,16 @@ function resize() {
   const w = stage.clientWidth || 800, h = stage.clientHeight || 550;
   renderer.setSize(w, h, false);
   perspective.aspect = w/h; perspective.updateProjectionMatrix();
-  const half = Math.max(1, extent*0.8);
-  ortho.left = -half * w/h; ortho.right = half*w/h;
+  const aspect = w/h;
+  const outline = planLayout?.outline_cm || [];
+  const spanX = outline.length ? (Math.max(...outline.map(p=>p[0]))-Math.min(...outline.map(p=>p[0])))/100 : extent;
+  const spanY = outline.length ? (Math.max(...outline.map(p=>p[1]))-Math.min(...outline.map(p=>p[1])))/100 : extent;
+  // Reserve a readable border for architectural dimensions even on narrow phones.
+  const horizontalPaddingM = w < 600 ? 3.4 : 1.6;
+  const half = Math.max(1, extent*0.8, (spanY+1.6)/2, (spanX+horizontalPaddingM)/(2*aspect));
+  ortho.left = -half * aspect; ortho.right = half*aspect;
   ortho.top = half; ortho.bottom = -half; ortho.updateProjectionMatrix();
+  queueFloorPlanDimensions();
 }
 function syncCutawayWalls() {
   const walls = world?.userData?.roomWallMeshes;
@@ -109,6 +119,7 @@ function chooseView(which) {
   orbit.dispose();
   camera = plan ? ortho : perspective;
   orbit = new OrbitControls(camera, stage);
+  orbit.addEventListener("change", queueFloorPlanDimensions);
   orbit.enableDamping = true;
   orbit.dampingFactor = 0.09;
   orbit.minDistance = 0.5; orbit.maxDistance = 80;
@@ -127,10 +138,160 @@ function chooseView(which) {
   btnPlan.classList.toggle("active", plan);
   btn3d.setAttribute("aria-pressed", String(!plan));
   btnPlan.setAttribute("aria-pressed", String(plan));
+  // SVGElement.hidden is not uniformly reflected as an HTML attribute.
+  planDimensions.toggleAttribute("hidden", !plan);
+  planDimensions.setAttribute("aria-hidden", String(!plan));
   resize();
+  queueFloorPlanDimensions();
 }
 btn3d.addEventListener("click", () => chooseView("interior"));
 btnPlan.addEventListener("click", () => chooseView("plan"));
+
+// Architectural measurements use real scene coordinates (centimetres).
+// Solver extent_xy_cm is already the rotated axis-aligned footprint.
+const SVG_NS = "http://www.w3.org/2000/svg";
+function queueFloorPlanDimensions() {
+  if (current !== "plan" || !planLayout || dimensionFramePending) return;
+  dimensionFramePending = true;
+  requestAnimationFrame(() => {
+    dimensionFramePending = false;
+    drawFloorPlanDimensions();
+  });
+}
+function drawFloorPlanDimensions() {
+  if (current !== "plan" || !camera || !planLayout || !planDimensions) return;
+  const outline = planLayout.outline_cm;
+  const width = stage.clientWidth, height = stage.clientHeight;
+  if (!Array.isArray(outline) || outline.length < 3 || width < 1 || height < 1) return;
+  const points = outline.map(p => [Number(p?.[0]), Number(p?.[1])]);
+  if (!points.every(p => p.every(Number.isFinite))) return;
+  const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+  const xmin = Math.min(...xs), xmax = Math.max(...xs);
+  const ymin = Math.min(...ys), ymax = Math.max(...ys);
+  if (xmax <= xmin || ymax <= ymin) return;
+  camera.updateMatrixWorld();
+  planDimensions.setAttribute("viewBox", "0 0 "+width+" "+height);
+  planDimensions.replaceChildren();
+  const project = (x, y) => {
+    const pt = new THREE.Vector3(toM(x), 0.03, -toM(y)).project(camera);
+    return {x: (pt.x + 1)*width/2, y: (1 - pt.y)*height/2};
+  };
+  function svg(tag, attributes={}, parent=planDimensions) {
+    const node = document.createElementNS(SVG_NS,tag);
+    for (const [name,value] of Object.entries(attributes)) node.setAttribute(name,String(value));
+    parent.appendChild(node);
+    return node;
+  }
+  function line(a,b,attributes={}) {
+    return svg("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:"#605c53",
+      "stroke-width":1.3,"stroke-linecap":"round",...attributes});
+  }
+  const labelWidth = value =>
+    Math.ceil([...String(value)].reduce((n,ch) => n + (ch.charCodeAt(0)>255?11:6.4),0)+18);
+  function label(text,x,y,{vertical=false,fill="#fffdf8",stroke="#bcb3a6",size=12}={}) {
+    const g=svg("g",vertical?{transform:"rotate(-90 "+x+" "+y+")"}:{});
+    const w=labelWidth(text), h=23;
+    svg("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:5,fill,
+      stroke,"stroke-width":0.8,opacity:0.96},g);
+    const t=svg("text",{x,y:y+4,"text-anchor":"middle",
+      "font-size":size,"font-weight":650,"font-family":"system-ui, sans-serif",
+      fill:"#393630"},g);
+    t.textContent=text;
+    return {left:x-w/2,top:y-h/2,right:x+w/2,bottom:y+h/2};
+  }
+  function ticks(a,b) {
+    const length=Math.hypot(b.x-a.x,b.y-a.y);
+    if (!length) return;
+    const px=-(b.y-a.y)/length*5,py=(b.x-a.x)/length*5;
+    for (const p of [a,b]) line({x:p.x-px,y:p.y-py},{x:p.x+px,y:p.y+py},
+      {"stroke-width":1.7});
+  }
+  const placedLabels=[];
+  // X/Y envelope dimensions also work for concave L and curved polygons.
+  const gapX=Math.max(35,Math.min(75,(xmax-xmin)*0.09));
+  const gapY=Math.max(35,Math.min(75,(ymax-ymin)*0.11));
+  const hStart=project(xmin,ymin-gapY),hEnd=project(xmax,ymin-gapY);
+  const vStart=project(xmin-gapX,ymin),vEnd=project(xmin-gapX,ymax);
+  for(const [a,b,c,d] of [
+    [project(xmin,ymin),hStart,project(xmax,ymin),hEnd],
+    [project(xmin,ymin),vStart,project(xmin,ymax),vEnd]
+  ]) {
+    line(a,b,{stroke:"#9d8d77","stroke-width":0.9});
+    line(c,d,{stroke:"#9d8d77","stroke-width":0.9});
+  }
+  line(hStart,hEnd,{"stroke-width":1.6}); ticks(hStart,hEnd);
+  line(vStart,vEnd,{"stroke-width":1.6}); ticks(vStart,vEnd);
+  const hMid={x:(hStart.x+hEnd.x)/2,y:(hStart.y+hEnd.y)/2+14};
+  const vMid={x:(vStart.x+vEnd.x)/2-14,y:(vStart.y+vEnd.y)/2};
+  label("总宽 "+((xmax-xmin)/100).toFixed(2)+" m",hMid.x,hMid.y);
+  label("总深 "+((ymax-ymin)/100).toFixed(2)+" m",vMid.x,vMid.y,{vertical:true});
+  placedLabels.push({left:hMid.x-65,right:hMid.x+65,top:hMid.y-15,bottom:hMid.y+15});
+
+  const fmtCm = value => Number(value.toFixed(1)).toLocaleString("zh-CN",{maximumFractionDigits:1});
+  const furniture=[];
+  for (const item of planItems) {
+    const pos=item.position_cm, extent=item.extent_xy_cm;
+    if (!Array.isArray(pos) || !Array.isArray(extent)) continue;
+    const cx=Number(pos[0]),cy=Number(pos[1]),w=Number(extent[0]),d=Number(extent[1]);
+    if (![cx,cy,w,d].every(Number.isFinite) || w<=0 || d<=0) continue;
+    const corners=[
+      project(cx-w/2,cy-d/2),project(cx+w/2,cy-d/2),
+      project(cx+w/2,cy+d/2),project(cx-w/2,cy+d/2)
+    ];
+    svg("polygon",{points:corners.map(p=>p.x+","+p.y).join(" "),
+      fill:"none",stroke:"#527363","stroke-width":1.15,"stroke-dasharray":"4 3",opacity:0.85,
+      "data-object-id":String(item.id||"")});
+    furniture.push({id:String(item.id||item.family+"/"+item.form),cx,cy,w,d,
+      center:project(cx,cy)});
+  }
+  // Callouts are placed by their projected object centers. The footprint
+  // rectangle and leader stay attached during zoom, pan and plan rotation.
+  const overlaps=(a,b)=>a.left < b.right+5 && a.right+5 > b.left
+    && a.top < b.bottom+5 && a.bottom+5 > b.top;
+  furniture.sort((a,b)=>a.center.y-b.center.y || a.center.x-b.center.x);
+  for (const it of furniture) {
+    const itemTitle=it.id.length>26?it.id.slice(0,25)+"…":it.id.replaceAll("_"," ");
+    const sizeText="长 "+fmtCm(it.w)+" × 宽 "+fmtCm(it.d)+" cm";
+    const cardW=Math.min(width-16,Math.max(132,labelWidth(itemTitle)+5,labelWidth(sizeText)+9));
+    const cardH=43, rightSide=it.center.x < width*0.57;
+    const desiredX=rightSide?it.center.x+24:it.center.x-cardW-24;
+    const left=Math.max(8,Math.min(width-cardW-8,desiredX));
+    const desiredY=it.center.y-cardH/2;
+    let best=null;
+    for(let step=0;step<24;step++) {
+      for(const shift of (step===0?[0]:[step,-step])) {
+        const y=Math.max(70,Math.min(height-cardH-8,desiredY+shift*17));
+        const candidate={left,right:left+cardW,top:y,bottom:y+cardH};
+        const bad=placedLabels.filter(p=>overlaps(candidate,p)).length;
+        const score=bad*10000+Math.abs(y-desiredY);
+        if(!best || score<best.score) best={...candidate,score};
+        if(!bad) break;
+      }
+      if(best.score<10000) break;
+    }
+    const box=best, edge=rightSide
+      ?{x:box.left,y:(box.top+box.bottom)/2}
+      :{x:box.right,y:(box.top+box.bottom)/2};
+    line(it.center,edge,{stroke:"#648273","stroke-width":1.1});
+    svg("circle",{cx:it.center.x,cy:it.center.y,r:3,fill:"#466858",
+      stroke:"#fffdf8","stroke-width":1});
+    const group=svg("g",{"data-measured-item":it.id});
+    svg("rect",{x:box.left,y:box.top,width:cardW,height:cardH,rx:7,
+      fill:"#fffdf8",stroke:"#b2bcb2","stroke-width":0.9,opacity:0.97},group);
+    const nameText=svg("text",{x:box.left+9,y:box.top+16,
+      "font-family":"system-ui,sans-serif","font-size":11,"font-weight":650,
+      fill:"#3e5047"},group);
+    nameText.textContent=itemTitle;
+    const dimText=svg("text",{x:box.left+9,y:box.top+33,
+      "font-family":"system-ui,sans-serif","font-size":11,"font-weight":550,
+      fill:"#554d42"},group);
+    dimText.textContent=sizeText;
+    placedLabels.push(box);
+  }
+  planDimensions.setAttribute("data-room-width-cm",String(xmax-xmin));
+  planDimensions.setAttribute("data-room-depth-cm",String(ymax-ymin));
+  planDimensions.setAttribute("data-measured-furniture-count",String(furniture.length));
+}
 
 function physicalMaterial(color, roughness=0.87, opacity=1) {
   return new THREE.MeshStandardMaterial({color, roughness, metalness:0, transparent:opacity<1,
@@ -259,6 +420,8 @@ async function loadViewer() {
       count.textContent=rows.length;
       expiry.textContent=new Date(doc.expires_at).toLocaleString();
       fillItems(rows);
+      planLayout = layout;
+      planItems = rows;
       const provisional=Array.isArray(doc.assumptions) ? doc.assumptions.slice(0,6) : [];
       description.textContent=(rows.length
         ? "Browse your AI-designed arrangement in 3D or from above."

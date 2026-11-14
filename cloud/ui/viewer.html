@@ -15,6 +15,7 @@
 <main>
   <section class="viewport">
     <canvas id="stage" aria-label="Interactive 3D interior scene"></canvas>
+    <svg id="planDimensions" class="planDimensions" aria-label="Floor plan: measured room and furniture dimensions" role="img" hidden></svg>
     <div id="loading" class="overlay"><div class="spinner"></div><strong>Preparing your space</strong><p id="loadMessage">Loading room and furniture assets</p></div>
     <div class="cameraControls" role="group" aria-label="Camera viewpoint">
       <button id="interiorView" class="active" aria-pressed="true">3D room</button>
@@ -38,6 +39,6 @@
   </aside>
 </main>
 <footer>Interior · AI-directed design · All 3D rendering takes place on this device</footer>
-<script type="module" src="/viewer.js?v=20261114-cutaway"></script>
+<script type="module" src="/viewer.js?v=20261114-measurements"></script>
 </body>
 </html>

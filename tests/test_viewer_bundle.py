@@ -20,7 +20,7 @@ class ViewerBundleTests(unittest.TestCase):
         r=client.get("/view/imd_"+"0"*32)
         self.assertEqual(r.status_code,200,r.text[:200])
         self.assertIn('id="stage"',r.text)
-        self.assertIn('/viewer.js?v=20261114-cutaway',r.text)
+        self.assertIn('/viewer.js?v=20261114-measurements',r.text)
         self.assertEqual(r.headers.get("Cache-Control"),"no-store")
         # JS/CSS used to be cached for one hour, leaving opaque walls visible
         # even after a deployment fixed camera-aware cutaway rendering.
