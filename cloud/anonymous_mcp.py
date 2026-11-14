@@ -31,7 +31,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "Interior: design rooms without an account. Creating a design "
             "returns a private design_key exactly once. Treat it as a secret; "
             "provide design_id and design_key on later reads, edits and deletes. "
-            "Do not share keys or paste them in URLs. Viewer links are read-only."
+            "Do not share keys or paste them in URLs. Viewer links are read-only. "
+            "For a measured full-room design omit items to use the verified "
+            "multi-candidate automatic layout planner; send items for exact "
+            "agent-selected furniture. No door or window is inferred."
         ),
     }
     if transport_security is not None:
@@ -66,7 +69,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="create_design", description="Create a private anonymous room without OAuth. A secret design_key is returned only once; keep it for later edits and reads.",
+    @service.tool(name="create_design", description="Create a private room without OAuth. Omit items to auto-select a validated multi-candidate furnishing layout; explicit items retain exact control. A secret design_key is returned only once.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def create_design(request: str, goal: str = "new_design",

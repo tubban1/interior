@@ -178,6 +178,33 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         self.assertEqual(review.status_code,200,review.text)
         self.assertIn('功能完整度',str(review.json()))
 
+    def test_auto_furnished_children_room_via_real_noauth_mcp(self):
+        capabilities=self.invoke("get_capabilities",{})
+        self.assertEqual(capabilities["automatic_layout"]["mode"],
+                         "verified_multi_candidate")
+        created=self.invoke("create_design",{
+            "request":"为8岁儿童设计北欧风格儿童卧室",
+            "room_width_cm":400,"room_depth_cm":350,
+            "room_function":"bedroom",
+            "brief":{"measurement_status":"estimated", "must_have":[
+                "儿童床","可调节书桌","衣柜","玩具收纳"]},
+        })
+        self.assertEqual(created["status"],"ready",created)
+        self.assertEqual(created["completion"],"furnished_scene",created)
+        self.assertGreaterEqual(created["item_count"],4)
+        self.assertNotIn(created["design_key"],created["viewer_url"])
+        scene=self.invoke("get_scene",{
+            "design_id":created["design_id"],
+            "design_key":created["design_key"]})
+        self.assertTrue(scene["ok"])
+        self.assertEqual(len(scene["objects"]),created["item_count"])
+        self.assertEqual(scene["unmet_requirements"],[])
+        self.assertNotIn("design_key",scene)
+        deleted=self.invoke("delete_design",{
+            "design_id":created["design_id"],
+            "design_key":created["design_key"]})
+        self.assertTrue(deleted["deleted"])
+
     def test_full_nine_tool_design_revision_and_undo(self):
         """No OAuth; real MCP JSON-RPC lifecycle with fake-approved catalog."""
         from contextlib import ExitStack

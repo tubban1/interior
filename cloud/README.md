@@ -20,11 +20,23 @@ on the same `/mcp` endpoint. These are **not** additional tools:
 - `review_design_quality(room_type, requirements)`: evaluates functional coverage,
   clearances, storage, visual balance and style, beyond geometry pass/fail.
 
-These optional prompts do not themselves place furniture or automatically run
-in all MCP hosts. Agents must explicitly use them (if supported); the existing
-server-side fallback `select_starter_items` is still a conservative two-role
-initializer, not a full interior designer. The local `prompts/` task archive is
-not a public MCP prompt registry. `get_capabilities` lists both public prompts.
+Optional prompts only guide hosts that implement MCP prompts. They are not
+required for automatic layout: when `create_design` receives measured space
+and omits `items`, the Python server now generates and validates multiple
+candidate arrangements from approved GLBs, using room-specific roles for
+children's bedrooms, adult bedrooms, living rooms, dining rooms, tea rooms and
+studies and generic multi-use rooms. Up to 85 placement trials per spatial strategy (three strategies) are
+bounded by strict production collision/clearance checks. Candidate scores weigh
+functional completeness, approved model preferences, furniture usefulness,
+central room openness and validation warnings. Required roles and explicitly
+requested dining seats cannot be silently dropped. Auto-layout evidence is
+stored internally; existing MCP tools/return DTOs are unchanged. Passing the
+`items` list explicitly opts out and preserves agent-chosen placements.
+
+This heuristic is not a continuous egress/accessibility certification, does not
+infer missing doors/windows, and may truthfully request a larger room or other
+approved furniture. The local `prompts/` development archive is not a public
+MCP prompt registry. `get_capabilities` lists both public prompts.
 
 Floor-plan overlay convention: room envelope numbers use metres (two decimal
 places); furniture footprint pairs use centimetres (up to one decimal place).
