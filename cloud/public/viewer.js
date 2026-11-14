@@ -80,9 +80,26 @@ function resize() {
   ortho.left = -half * w/h; ortho.right = half*w/h;
   ortho.top = half; ortho.bottom = -half; ortho.updateProjectionMatrix();
 }
+function syncCutawayWalls() {
+  const walls = world?.userData?.roomWallMeshes;
+  if (!walls?.length || !camera) return;
+  const vx = camera.position.x-target.x, vz = camera.position.z-target.z;
+  const viewLength = Math.hypot(vx,vz);
+  for (const wall of walls) {
+    const dx = wall.position.x-target.x, dz = wall.position.z-target.z;
+    const wallLength = Math.hypot(dx,dz);
+    // Orthographic floor plan retains every wall; orbiting the perspective
+    // camera updates the cutaway so furniture remains visible from any side.
+    wall.visible = current==="plan" || viewLength<0.001 || wallLength<0.001
+      || (dx*vx+dz*vz) <= 0.08*viewLength*wallLength;
+  }
+}
 function tick() {
   requestAnimationFrame(tick);
   if (orbit) orbit.update();
+  // A room photographed from outside must be a cutaway: the nearest walls
+  // otherwise hide every loaded GLB, despite successful fetch and QA.
+  syncCutawayWalls();
   if (renderer && world && camera) renderer.render(world, camera);
 }
 function chooseView(which) {
@@ -140,6 +157,7 @@ function roomGeometry(layout) {
   ground.name = "interior_floor";
   world.add(ground);
   const ceilingCm = layout.parameters?.ceiling?.height_cm || 260;
+  world.userData.roomWallMeshes = [];
   for (const wall of (layout.walls || [])) {
     const a = wall.start_cm, b = wall.end_cm;
     const L = wall.length_cm || Math.hypot(b[0]-a[0],b[1]-a[1]);
@@ -155,6 +173,7 @@ function roomGeometry(layout) {
       brick.castShadow = true;
       brick.receiveShadow = true;
       brick.name = wall.id + "_segment";
+      world.userData.roomWallMeshes.push(brick);
       world.add(brick);
     }
     const mat=physicalMaterial(surfaces.wall?.color||"#f0e7d9",0.93,0.75);
@@ -227,7 +246,7 @@ async function loadViewer() {
         const xs=outline.map(p=>Number(p[0])), ys=outline.map(p=>Number(p[1]));
         if([...xs,...ys].every(Number.isFinite)) {
           roomFootprint.textContent=((Math.max(...xs)-Math.min(...xs))/100).toFixed(2)
-            +" ? "+((Math.max(...ys)-Math.min(...ys))/100).toFixed(2)+" m (bounding rectangle)";
+            +" × "+((Math.max(...ys)-Math.min(...ys))/100).toFixed(2)+" m (bounding rectangle)";
         }
       }
       const missing=Array.isArray(doc.unmet_requirements)?doc.unmet_requirements:[];
