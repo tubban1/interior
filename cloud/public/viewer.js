@@ -234,9 +234,9 @@ function drawFloorPlanDimensions() {
   line(vStart,vEnd,{"stroke-width":1.6}); ticks(vStart,vEnd);
   const hMid={x:(hStart.x+hEnd.x)/2,y:(hStart.y+hEnd.y)/2+14};
   const vMid={x:(vStart.x+vEnd.x)/2-14,y:(vStart.y+vEnd.y)/2};
-  label("总宽 "+((xmax-xmin)/100).toFixed(2)+" m",hMid.x,hMid.y);
-  label("总深 "+((ymax-ymin)/100).toFixed(2)+" m",vMid.x,vMid.y,{vertical:true});
-  placedLabels.push({left:hMid.x-65,right:hMid.x+65,top:hMid.y-15,bottom:hMid.y+15});
+  const hLabel=label(((xmax-xmin)/100).toFixed(2),hMid.x,hMid.y);
+  const vLabel=label(((ymax-ymin)/100).toFixed(2),vMid.x,vMid.y,{vertical:true});
+  placedLabels.push(hLabel,vLabel);
 
   const fmtCm = value => Number(value.toFixed(1)).toLocaleString("zh-CN",{maximumFractionDigits:1});
   const furniture=[];
@@ -261,17 +261,18 @@ function drawFloorPlanDimensions() {
     && a.top < b.bottom+5 && a.bottom+5 > b.top;
   furniture.sort((a,b)=>a.center.y-b.center.y || a.center.x-b.center.x);
   for (const it of furniture) {
-    const itemTitle=it.id.length>26?it.id.slice(0,25)+"…":it.id.replaceAll("_"," ");
-    const sizeText="长 "+fmtCm(it.w)+" × 宽 "+fmtCm(it.d)+" cm";
-    const cardW=Math.min(width-16,Math.max(132,labelWidth(itemTitle)+5,labelWidth(sizeText)+9));
-    const cardH=43, rightSide=it.center.x < width*0.57;
+    // Only numerical dimensions are shown; unit semantics stay in metadata.
+    // This keeps callouts compact even with several pieces in a small room.
+    const sizeText=fmtCm(it.w)+" × "+fmtCm(it.d);
+    const cardW=Math.min(width-16,Math.max(72,labelWidth(sizeText)+8));
+    const cardH=25, rightSide=it.center.x < width*0.57;
     const desiredX=rightSide?it.center.x+24:it.center.x-cardW-24;
     const left=Math.max(8,Math.min(width-cardW-8,desiredX));
     const desiredY=it.center.y-cardH/2;
     let best=null;
     for(let step=0;step<24;step++) {
       for(const shift of (step===0?[0]:[step,-step])) {
-        const y=Math.max(70,Math.min(height-cardH-8,desiredY+shift*17));
+        const y=Math.max(38,Math.min(height-cardH-8,desiredY+shift*16));
         const candidate={left,right:left+cardW,top:y,bottom:y+cardH};
         const bad=placedLabels.filter(p=>overlaps(candidate,p)).length;
         const score=bad*10000+Math.abs(y-desiredY);
@@ -286,16 +287,13 @@ function drawFloorPlanDimensions() {
     line(it.center,edge,{stroke:"#648273","stroke-width":1.1});
     svg("circle",{cx:it.center.x,cy:it.center.y,r:3,fill:"#466858",
       stroke:"#fffdf8","stroke-width":1});
-    const group=svg("g",{"data-measured-item":it.id});
-    svg("rect",{x:box.left,y:box.top,width:cardW,height:cardH,rx:7,
+    const group=svg("g",{"data-measured-item":it.id,"data-unit":"cm",
+      "aria-label":it.id+": "+fmtCm(it.w)+" by "+fmtCm(it.d)+" centimetres"});
+    svg("rect",{x:box.left,y:box.top,width:cardW,height:cardH,rx:6,
       fill:"#fffdf8",stroke:"#b2bcb2","stroke-width":0.9,opacity:0.97},group);
-    const nameText=svg("text",{x:box.left+9,y:box.top+16,
-      "font-family":"system-ui,sans-serif","font-size":11,"font-weight":650,
-      fill:"#3e5047"},group);
-    nameText.textContent=itemTitle;
-    const dimText=svg("text",{x:box.left+9,y:box.top+33,
-      "font-family":"system-ui,sans-serif","font-size":11,"font-weight":550,
-      fill:"#554d42"},group);
+    const dimText=svg("text",{x:box.left+cardW/2,y:box.top+17,
+      "text-anchor":"middle","font-family":"system-ui,sans-serif",
+      "font-size":12,"font-weight":600,fill:"#3e5047"},group);
     dimText.textContent=sizeText;
     placedLabels.push(box);
   }

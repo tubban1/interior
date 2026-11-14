@@ -154,6 +154,30 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         self.assertEqual(content.status_code,200,content.text)
         self.assertIn("text/html",content.json()["result"]["contents"][0]["mimeType"])
 
+    def test_mcp_design_prompts_are_discoverable_and_actionable(self):
+        listed=self.client.post('/mcp',headers=HEADERS,json={
+            'jsonrpc':'2.0','id':10,'method':'prompts/list','params':{}})
+        self.assertEqual(listed.status_code,200,listed.text)
+        names=[p['name'] for p in listed.json()['result']['prompts']]
+        self.assertEqual(names,['design_room_concepts','review_design_quality'])
+        result=self.client.post('/mcp',headers=HEADERS,json={
+            'jsonrpc':'2.0','id':11,'method':'prompts/get',
+            'params':{'name':'design_room_concepts','arguments':{
+                'room_type':'children_bedroom', 'requirements':'适合8岁儿童的学习与睡眠',
+                'dimensions_cm':'400 x 350'}}})
+        self.assertEqual(result.status_code,200,result.text)
+        messages=result.json()['result']['messages']
+        text=' '.join(m['content'].get('text','') for m in messages)
+        for key in ('儿童床','可调节儿童书桌','两套','get_capabilities','get_scene','estimated'):
+            self.assertIn(key,text)
+        self.assertNotIn('design_key=',text)
+        review=self.client.post('/mcp',headers=HEADERS,json={
+            'jsonrpc':'2.0','id':12,'method':'prompts/get',
+            'params':{'name':'review_design_quality', 'arguments':{
+                'room_type':'bedroom', 'requirements':'收纳和动线'}}})
+        self.assertEqual(review.status_code,200,review.text)
+        self.assertIn('功能完整度',str(review.json()))
+
     def test_full_nine_tool_design_revision_and_undo(self):
         """No OAuth; real MCP JSON-RPC lifecycle with fake-approved catalog."""
         from contextlib import ExitStack

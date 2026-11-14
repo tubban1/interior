@@ -10,6 +10,27 @@ The database stores only a digest-derived owner; design ID alone is not
 authority. Exports and private Blender source downloads are not offered.
 Room Viewer links are reusable read-only bearer capabilities, valid up to 30 days or until the underlying draft expires/deletes. They never grant editing rights.
 
+Optional MCP design prompts are exposed through `prompts/list` and `prompts/get`
+on the same `/mcp` endpoint. These are **not** additional tools:
+
+- `design_room_concepts(room_type, requirements, dimensions_cm="unknown")`:
+  compares two functional/visual directions using approved catalog capabilities,
+  known room dimensions, actual openings and verified placement. Recipes include
+  `children_bedroom`, `tea_room`, `living`, `bedroom`, `study`.
+- `review_design_quality(room_type, requirements)`: evaluates functional coverage,
+  clearances, storage, visual balance and style, beyond geometry pass/fail.
+
+These optional prompts do not themselves place furniture or automatically run
+in all MCP hosts. Agents must explicitly use them (if supported); the existing
+server-side fallback `select_starter_items` is still a conservative two-role
+initializer, not a full interior designer. The local `prompts/` task archive is
+not a public MCP prompt registry. `get_capabilities` lists both public prompts.
+
+Floor-plan overlay convention: room envelope numbers use metres (two decimal
+places); furniture footprint pairs use centimetres (up to one decimal place).
+Visible labels are numeric only to reduce clutter. Source units remain in the
+scene metadata and accessibility description.
+
 The optional Interior Account website uses Neon Managed Auth behind its
 own first-party sign-in UI. The site validates a managed session server
 side before listing, claiming or deleting account-owned designs.
@@ -28,7 +49,8 @@ Review package: review_package/plugin.json, review_package/mcp.json,
 review_package/review_test_cases.json (exactly 5 positive and 3 negative).
 Provisional brand icon must be replaced by the approved logo.
 No demo recording or verified operator identity has been supplied.
-Published QA-reviewed cloud furniture GLBs remain zero.
+Published QA-reviewed cloud furniture GLB counts are read live from the
+manifest through `get_capabilities` and `/health`; do not rely on old report counts.
 
 Tool schema: docs/contracts/openai_mcp_v3_noauth_candidate.json.
 Release blockers: docs/INTERIOR_NOAUTH_SUBMISSION_GATE_V1.md.
