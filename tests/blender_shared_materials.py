@@ -24,7 +24,7 @@ profile = [v.co for v in vessel.data.vertices if v.co.y >= -1e-8]
 assert _turned_profile(profile) is None, "partial revolution must keep the fallback"
 box_uv(vessel, {0: .25})
 uv = vessel.data.uv_layers.active
-expected_step = 1 / 32
+expected_step = 2 / 32  # 0.377 m circumference snaps to two 0.25 m tiles
 side_quads = [p for p in vessel.data.polygons if len(p.vertices) == 4]
 assert len(side_quads) == 96
 for face in side_quads:
