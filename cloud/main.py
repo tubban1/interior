@@ -159,11 +159,13 @@ def viewer_shell(handle: str):
 
 @app.get("/viewer.js", include_in_schema=False)
 def viewer_javascript():
-    return FileResponse(HERE / "public" / "viewer.js", media_type="application/javascript")
+    return FileResponse(HERE / "public" / "viewer.js", media_type="application/javascript",
+                        headers={"Cache-Control": "no-store"})
 
 @app.get("/viewer.css", include_in_schema=False)
 def viewer_stylesheet():
-    return FileResponse(HERE / "public" / "viewer.css", media_type="text/css")
+    return FileResponse(HERE / "public" / "viewer.css", media_type="text/css",
+                        headers={"Cache-Control": "no-store"})
 
 # Both canonical /mcp and the installed ChatGPT app legacy /anonymous/mcp
 # use the exact same no-auth server, size limits and rate guards. Do not remove
