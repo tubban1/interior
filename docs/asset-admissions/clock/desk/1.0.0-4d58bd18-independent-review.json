@@ -1,0 +1,52 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb",
+    "key": "clock__desk",
+    "observations": "Round brushed-brass desk clock with white dial, black indices and hands, two cone feet and a rear strut; Blender renders are clean. The browser capture no longer shows the hard light/dark seam visible in before/ (only a smooth reflection gradient), so the blocked_reason is resolved.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "source_review_record": "output\\component_factory\\form_qa_20261114\\forms_codex\\clock__desk\\vision_review.json",
+    "viewer_capture_sha256": "d1f57b2ca61bab7e164cf2a7eafa42ba257531fdb1dee81e0fa5cf82dfcb6079"
+  },
+  "browser_screenshot_sha256": "d1f57b2ca61bab7e164cf2a7eafa42ba257531fdb1dee81e0fa5cf82dfcb6079",
+  "producer_agent": "openai/codex (shared pbr.py / gltf_materials.py changes, PR #56 779d2fb), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-codex-pr56",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "d1f57b2ca61bab7e164cf2a7eafa42ba257531fdb1dee81e0fa5cf82dfcb6079"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "210ac7e0456642c00303e16ace71e49600f85562250b934aaea43ecbb475cf5d"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "74651dc91dbce2bb284df1510d6b958e528607b5ada6fdac4ff949f1250196da"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "d7df5db43103ee52b22a6b651e3f329b3582fcfa58dc04e477fa62e5d4361536"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "e02d0033dcdaeb2ea6a82485b3f8b9b9613fdc20ecd60ee120a748b3f6ca5586"
+    }
+  ],
+  "visual_observations": "Round brushed-brass desk clock with white dial, black indices and hands, two cone feet and a rear strut; Blender renders are clean. The browser capture no longer shows the hard light/dark seam visible in before/ (only a smooth reflection gradient), so the blocked_reason is resolved."
+}

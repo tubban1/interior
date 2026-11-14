@@ -1,0 +1,52 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32",
+    "key": "lamp__floor_arc",
+    "observations": "Arc floor lamp with slender brass arc, polished brass dome shade and dark round base, about 2 m tall with 1.9 m reach; Blender renders are clean. The browser dome now shows smooth soft highlights with no swirled anisotropic streaks (compared to before/), so the blocked_reason is resolved.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "source_review_record": "output\\component_factory\\form_qa_20261114\\forms_codex\\lamp__floor_arc\\vision_review.json",
+    "viewer_capture_sha256": "bb7cb1f2792625c2bb31ce8fa37b0bdd712193b0596442f52a1279439c768e46"
+  },
+  "browser_screenshot_sha256": "bb7cb1f2792625c2bb31ce8fa37b0bdd712193b0596442f52a1279439c768e46",
+  "producer_agent": "openai/codex (shared pbr.py / gltf_materials.py changes, PR #56 779d2fb), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-codex-pr56",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "bb7cb1f2792625c2bb31ce8fa37b0bdd712193b0596442f52a1279439c768e46"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "83cd7e5de6bc2fe4bef877f7f80b117ec50201c0ad579e7a393112d39e559efe"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "744e714f7194454147216ef2f853d54ffa9448bc787c0a7a2403a63c2d556c03"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "df0cb6326940f92d141d75d8b94acf90a83dc968358723ccb6800de49bce5f3b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "f554225dccc81933ab723ee0b0114cc9969da0d90539bd288822178b0eda4352"
+    }
+  ],
+  "visual_observations": "Arc floor lamp with slender brass arc, polished brass dome shade and dark round base, about 2 m tall with 1.9 m reach; Blender renders are clean. The browser dome now shows smooth soft highlights with no swirled anisotropic streaks (compared to before/), so the blocked_reason is resolved."
+}

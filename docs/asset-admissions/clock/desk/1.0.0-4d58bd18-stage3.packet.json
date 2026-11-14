@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-clock-desk-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T20:19:10.637098+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "4d58bd18f8b4a95915c0b8bfd69e899272a7df13facfd52eb67735af281102eb"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "04efeaa73c52c04f57436173b43b5a4e806f4ea87b14140fd786b4149c31799c"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "ea31477e66cc256b37dfa5e25a9a0506df3c52c0983b9e11b54e10efb73b849f"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "d1f57b2ca61bab7e164cf2a7eafa42ba257531fdb1dee81e0fa5cf82dfcb6079"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "c1d4e42cbed5b092e163ab1911fdcb48c11e7e69337428efca1bfa6b136cf7e8"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "210ac7e0456642c00303e16ace71e49600f85562250b934aaea43ecbb475cf5d"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "74651dc91dbce2bb284df1510d6b958e528607b5ada6fdac4ff949f1250196da"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "d7df5db43103ee52b22a6b651e3f329b3582fcfa58dc04e477fa62e5d4361536"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "e02d0033dcdaeb2ea6a82485b3f8b9b9613fdc20ecd60ee120a748b3f6ca5586"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "38a6c0b100db644b9679aaad75fc1ae990b291a8db5770b27c37c599ca129291",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "a1e22d908adf4897107c7d944b3a892e7b6fdf41",
+  "stage": 3,
+  "task_id": "family:clock/form:desk"
+}

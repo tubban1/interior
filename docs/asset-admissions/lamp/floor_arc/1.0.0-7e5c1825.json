@@ -1,0 +1,152 @@
+{
+  "asset_id": "lamp_floor_arc_b37aea2bd44645f4",
+  "family": "lamp",
+  "form": "floor_arc",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-desktop-webgl.json",
+          "sha256": "4e826e90198c665fb33f7a49101c9aa93b1e4a3774d5bdc292de08b94ee8acdd"
+        },
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-desktop-chrome.jpg",
+          "sha256": "d590b987d035e85158be692cbead14985fd7f960d18bc7e931669da66338e4b5"
+        },
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-mobile-webgl.json",
+          "sha256": "2e56c482ce21051ffdc78bf2c4f4886d254c6e50aa3dad625139ab5de012c8c1"
+        },
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-mobile-chrome.png",
+          "sha256": "32a9c77e1865f8c8c7fff58f1ebd433ed39b9b3bb7bbd8bc186a9ce74b5d54d5"
+        }
+      ],
+      "qualification": "Real Chrome Windows WebGL2 desktop + Chrome 156 Android Pixel 8 CDP touch/390px viewport emulation (not a physical phone); local QA favicon 404 is non-GLB benign.",
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-machine.json",
+          "sha256": "5ce430a28bd3242ad3e5a1206b4932ebc3f4e481f460db9c08936b3487c3d877"
+        },
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-stage3.packet.json",
+          "sha256": "6a5781274d0b30098222dc28ebf6056139d2ecae50921bbba5621397b2b0078c"
+        },
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-reimport.json",
+          "sha256": "a3373add7107aff755e66a869dbd6a505d2bdefcfdee8ffdd9536a3e5514b33d"
+        },
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-inspection.json",
+          "sha256": "93939804e0c42b295ec35f4770f608fad063f5ee8fe7f87f14290a1cbd8ea285"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-original-rights.json",
+          "sha256": "fea58ae06a60d95e8c39e612f2060cb3cdc706e34bc7120b19dd02a642ee8a54"
+        },
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-rights.json",
+          "sha256": "1ec7eb301e9f02caba895dc2f3649ef5f6ae3a1d223b01b6bb3f7b832118136c"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reused executed Nov 14 actual Vercel alias rollback/restore evidence for same Interior domain; no new rollback performed for this GLB.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-blob-remote-sha.json",
+          "sha256": "c6de74b5cfeb2f8eb91cc76a45607b730b49115cdf148a7e46d3a3f3665b7c76"
+        },
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-windows-independent-remote-sha.json",
+          "sha256": "34cf7c1a34bf8077b7ce95345f43fe62f3dfbb314b9fde49c1c84a51dc009661"
+        }
+      ],
+      "qualification": "Actual Mac authorized @vercel/blob SDK immutable upload with full-byte GET SHA; Windows independent fresh HTTPS GET+SHA.",
+      "remote_sha256": "7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-desktop-webgl.json",
+          "sha256": "4e826e90198c665fb33f7a49101c9aa93b1e4a3774d5bdc292de08b94ee8acdd"
+        },
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-desktop-chrome.jpg",
+          "sha256": "d590b987d035e85158be692cbead14985fd7f960d18bc7e931669da66338e4b5"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-reviewed-viewer.png",
+          "sha256": "bb7cb1f2792625c2bb31ce8fa37b0bdd712193b0596442f52a1279439c768e46"
+        },
+        {
+          "path": "docs/asset-admissions/lamp/floor_arc/1.0.0-7e5c1825-independent-review.json",
+          "sha256": "a3a55afab174bcfd91f9d60bbc98882063aed9b9dbd2c6d6e8e08c495252b698"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32",
+  "producer_agent": "openai/codex (shared pbr.py / gltf_materials.py changes, PR #56 779d2fb), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/lamp/floor_arc/1.0.0/7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at",
+  "reviewed_at": "2026-11-14T20:19:10.860183+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "bb7cb1f2792625c2bb31ce8fa37b0bdd712193b0596442f52a1279439c768e46"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-lamp-floor_arc-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T20:19:10.860183+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "7e5c18251f51182e029d5156ad87ee45140869e88db777936c6bd1310dd8cf32"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "5ce430a28bd3242ad3e5a1206b4932ebc3f4e481f460db9c08936b3487c3d877"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "a3a55afab174bcfd91f9d60bbc98882063aed9b9dbd2c6d6e8e08c495252b698"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "bb7cb1f2792625c2bb31ce8fa37b0bdd712193b0596442f52a1279439c768e46"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "fea58ae06a60d95e8c39e612f2060cb3cdc706e34bc7120b19dd02a642ee8a54"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "83cd7e5de6bc2fe4bef877f7f80b117ec50201c0ad579e7a393112d39e559efe"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "744e714f7194454147216ef2f853d54ffa9448bc787c0a7a2403a63c2d556c03"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "df0cb6326940f92d141d75d8b94acf90a83dc968358723ccb6800de49bce5f3b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "f554225dccc81933ab723ee0b0114cc9969da0d90539bd288822178b0eda4352"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "5a518c399f84a0459488db4324a1e6403b3de9269a2257e027110916b7c173e9",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "a1e22d908adf4897107c7d944b3a892e7b6fdf41",
+  "stage": 3,
+  "task_id": "family:lamp/form:floor_arc"
+}
