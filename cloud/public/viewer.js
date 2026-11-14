@@ -22,6 +22,7 @@ const btn3d = document.getElementById("interiorView");
 const btnPlan = document.getElementById("planView");
 const planDimensions = document.getElementById("planDimensions");
 let planLayout = null, planItems = [], dimensionFramePending = false;
+let resizeFramePending = false, renderedWidth = 0, renderedHeight = 0;
 
 let renderer, world, camera, orbit, perspective, ortho, current = "interior";
 let target = new THREE.Vector3(0, 0, 0), extent = 5;
@@ -70,14 +71,24 @@ function setupThree() {
   orbit.maxDistance = 80;
   orbit.maxPolarAngle = Math.PI / 2 - 0.025;
   stage.addEventListener("contextmenu", e => e.preventDefault());
-  window.addEventListener("resize", resize);
-  new ResizeObserver(resize).observe(stage.parentElement);
+  // Coalesce ResizeObserver notifications; never synchronously rewrite the
+  // canvas size from inside the observer and feed another resize cycle.
+  window.addEventListener("resize", queueResize);
+  new ResizeObserver(queueResize).observe(stage.parentElement);
   requestAnimationFrame(tick);
+}
+function queueResize() {
+  if (resizeFramePending) return;
+  resizeFramePending = true;
+  requestAnimationFrame(() => { resizeFramePending = false; resize(); });
 }
 function resize() {
   if (!renderer) return;
   const w = stage.clientWidth || 800, h = stage.clientHeight || 550;
-  renderer.setSize(w, h, false);
+  if (w !== renderedWidth || h !== renderedHeight) {
+    renderer.setSize(w, h, false);
+    renderedWidth = w; renderedHeight = h;
+  }
   perspective.aspect = w/h; perspective.updateProjectionMatrix();
   const aspect = w/h;
   const outline = planLayout?.outline_cm || [];
