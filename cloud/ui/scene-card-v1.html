@@ -17,18 +17,25 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .status:before{content:"";height:7px;width:7px;background:#528a68;border-radius:50%}
 .preview{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:13px;background:linear-gradient(135deg,#f1f0eb,#e9e7e2)}
 canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y}
+.icon-sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.ui-icon{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .controls{display:flex;position:absolute;top:9px;right:9px;gap:3px;background:#ffffffdd;padding:3px;border:1px solid #e3e2dc;border-radius:9px}
-.controls button{border:0;border-radius:6px;background:none;color:#5d6763;padding:6px 10px;font:600 11px system-ui;cursor:pointer}
+.controls button{display:grid;place-items:center;flex:none;width:38px;height:38px;min-width:38px;min-height:38px;border:0;border-radius:7px;background:none;color:#5d6763;padding:0;cursor:pointer}
+.controls button:hover{background:#e7eee8}
 .controls button[aria-pressed=true]{background:#dde9df;color:#275841}
 .preview-note{position:absolute;left:10px;bottom:10px;background:#fffdfaeb;color:#61716a;padding:4px 7px;border-radius:6px;font-size:10px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .meta span{border:1px solid var(--border);border-radius:99px;color:var(--muted);padding:5px 9px;font-size:11px}
 .items{display:flex;flex-wrap:wrap;gap:6px;min-height:25px}
-.items button{font:600 11px system-ui;color:var(--ink);border:1px solid var(--border);background:transparent;padding:5px 9px;border-radius:8px;cursor:pointer}
+.items button{display:inline-flex;align-items:center;gap:6px;min-height:34px;font:600 11px system-ui;color:var(--ink);border:1px solid var(--border);background:transparent;padding:5px 9px;border-radius:8px;cursor:pointer}
+.items button .ui-icon{width:16px;height:16px}
+.items button:hover{border-color:var(--accent)}
 .items button[aria-pressed=true]{border-color:var(--accent);background:var(--accentbg)}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .hint{font-size:12px;color:var(--muted)}
-.action{font:650 12px system-ui;color:white;background:var(--accent);border:0;border-radius:9px;padding:10px 14px;cursor:pointer}
+.action{display:grid;place-items:center;width:42px;height:42px;min-width:42px;min-height:42px;color:white;background:var(--accent);border:0;border-radius:9px;padding:0;cursor:pointer}
+.action:hover:not(:disabled){filter:brightness(1.12)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .action:disabled{opacity:.55;cursor:default}
 .error{color:#99524c;font-size:12px}
 @media(prefers-color-scheme:dark){
@@ -36,6 +43,7 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
  .preview{background:linear-gradient(135deg,#323c34,#2a3430)}
  .controls{background:#2e3c34dd;border-color:#485d50}
  .controls button{color:#d1dcd4}
+ .controls button:hover{background:#425348}
  .controls button[aria-pressed=true]{background:#405f49;color:#e0f6e3}
  .preview-note{background:#2e3c34de;color:#d1dcd4}
  .action{background:#527961;color:#fff}
@@ -44,6 +52,18 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
 </style>
 </head>
 <body>
+<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="ic-plan" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h8V3M11 10v11M11 15h10M16 15v-5"/></symbol>
+  <symbol id="ic-cube" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10"/></symbol>
+  <symbol id="ic-open" viewBox="0 0 24 24"><path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M14 3h7v7M21 3l-11 11"/></symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.3v.5"/></symbol>
+  <symbol id="ic-bed" viewBox="0 0 24 24"><path d="M3 19V7M3 15h18v4M21 15v4M7 12h6a3 3 0 0 1 3 3M7 11h4M3 10h4"/></symbol>
+  <symbol id="ic-seat" viewBox="0 0 24 24"><path d="M6 14V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9M4 14h16v4H4zM6 18v3M18 18v3"/></symbol>
+  <symbol id="ic-table" viewBox="0 0 24 24"><path d="M3 9h18v4H3zM6 13v8M18 13v8"/></symbol>
+  <symbol id="ic-storage" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 12h16M10 7h4M10 16h4"/></symbol>
+  <symbol id="ic-plant" viewBox="0 0 24 24"><path d="M7 15h10l-1.3 6H8.3zM12 15V5M12 11c-5 0-7-3-7-7 5 0 7 3 7 7ZM12 13c4.5 0 7-3 7-7-4.5 0-7 3-7 7Z"/></symbol>
+  <symbol id="ic-item" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></symbol>
+</svg>
 <main class="card" aria-label="Interior 设计结果">
  <header>
   <div><div class="brand">INTERIOR · AGENT DESIGN</div><h1 class="title" id="heading">正在读取设计…</h1></div>
@@ -52,14 +72,14 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
  <section class="preview" aria-label="房间预览">
   <canvas id="plan" width="900" height="440" aria-label="设计示意，可选择家具"></canvas>
   <div class="controls" role="group" aria-label="预览模式">
-   <button type="button" id="floor" aria-pressed="true">平面</button>
-   <button type="button" id="iso" aria-pressed="false">立体示意</button>
+   <button type="button" id="floor" aria-label="平面布局" title="平面布局" aria-pressed="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#ic-plan"></use></svg></button>
+   <button type="button" id="iso" aria-label="立体示意" title="立体示意" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#ic-cube"></use></svg></button>
   </div>
   <span class="preview-note" id="note">示意布局 · 真实 GLB 请打开 3D Viewer</span>
  </section>
  <div class="meta" id="meta" aria-live="polite"></div>
  <div class="items" id="items" aria-label="家具"></div>
- <div class="footer"><span class="hint" id="hint">继续在 Agent 对话中修改设计</span><button id="open" class="action" type="button" disabled>打开 3D Viewer</button></div>
+ <div class="footer"><span class="hint" id="hint">继续在 Agent 对话中修改设计</span><button id="open" class="action" type="button" aria-label="打开交互式 3D Viewer" title="打开交互式 3D Viewer" disabled><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#ic-open"></use></svg></button></div>
 </main>
 <script>
 "use strict";
@@ -81,6 +101,22 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
   }
   function val(v, otherwise=0) { return Number.isFinite(Number(v)) ? Number(v) : otherwise; }
   function label(v) { return String(v == null ? "" : v).replace(/[_-]/g," ").slice(0,55); }
+  function itemIcon(family) {
+    const f=String(family||"").toLowerCase();
+    const id=/(bed|mattress|crib)/.test(f)?"ic-bed":
+      /(chair|sofa|armchair|stool|bench|seat)/.test(f)?"ic-seat":
+      /(table|desk|counter)/.test(f)?"ic-table":
+      /(wardrobe|shelf|cabinet|storage|bookcase|drawers)/.test(f)?"ic-storage":
+      /(plant|flower|bonsai)/.test(f)?"ic-plant":"ic-item";
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("class","ui-icon");
+    svg.setAttribute("aria-hidden","true");
+    svg.setAttribute("focusable","false");
+    const use=document.createElementNS("http://www.w3.org/2000/svg","use");
+    use.setAttribute("href","#"+id);
+    svg.appendChild(use);
+    return svg;
+  }
   function parseResult(raw) {
     if(raw && raw.structuredContent) return raw.structuredContent;
     if(raw && Array.isArray(raw.content)) {
@@ -176,7 +212,12 @@ canvas{display:block;width:100%;height:210px;cursor:crosshair;touch-action:pan-y
     $("items").replaceChildren();
     for(const o of items.slice(0,25)){
       const b=document.createElement("button");b.type="button";
-      b.textContent=label(o.family)+" · "+label(o.form);
+      b.setAttribute("title",label(o.family)+" · "+label(o.form)+" · "+label(o.id));
+      b.setAttribute("aria-label","选择家具："+label(o.family)+" / "+label(o.form)+" / "+label(o.id));
+      b.appendChild(itemIcon(o.family));
+      const name=document.createElement("span");
+      name.textContent=label(o.family);
+      b.appendChild(name);
       b.setAttribute("aria-pressed",selected===o.id?"true":"false");
       b.addEventListener("click",()=>{selected=selected===o.id?null:o.id;draw(scene);});
       $("items").append(b);

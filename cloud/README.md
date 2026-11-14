@@ -122,3 +122,18 @@ open-top Viewer currently shades the floor and walls with colour-based PBR;
 it does not yet show wood-grain/paint textures or a visible ceiling plane.
 This is decorative geometry, not a photo-accurate mural or a verified
 construction design.
+
+### Icon-first MCP App controls
+
+The embedded `ui://interior/scene-card-v1.html` scene card and the separate
+signed 3D Viewer use inline, self-hosted SVG icons for **floor plan**, **3D
+view**, **open interactive Viewer** and **About** controls. Furniture chips
+have a category icon and a short visible name; the full form and item ID stay
+available through `title` and `aria-label`. Every icon-only action includes
+a tooltip, accessible name, visible keyboard focus and native button semantics.
+Icons require no external CDN, JavaScript icon runtime, or changes to the 9
+frozen MCP tool contracts.
+
+Regression: `python -m unittest tests.test_mcp_app_icon_controls`, with a
+separate optional Chromium/Playwright iframe/mobile-desktop interaction probe
+(`node tests/browser_icon_ui_qa.js` on developer machines).
