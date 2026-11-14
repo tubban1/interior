@@ -346,6 +346,8 @@ def iterate(args: argparse.Namespace) -> dict:
             old = read_json(folder / "request.json")
             require(old["family"] == args.family and old["form"] == args.form,
                     "Work slot belongs to a different Family/Form")
+            require(old.get("material_preset") == getattr(args, "material_preset", None),
+                    "Work slot belongs to a different material preset")
             _forbid_replacing_approved_candidate(args.run, folder, args.family, args.form)
         # Any old incoming dir is expendable: it was never promoted to active.
         if scratch.exists():
