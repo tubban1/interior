@@ -69,7 +69,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="create_design", description="Create a private room without OAuth. Omit items to auto-select a validated multi-candidate furnishing layout; explicit items retain exact control. A secret design_key is returned only once.",
+    @service.tool(name="create_design", description="Create a private anonymous room without OAuth. A secret design_key is returned only once; keep it for later edits and reads.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def create_design(request: str, goal: str = "new_design",
