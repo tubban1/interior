@@ -1,0 +1,122 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.52905,
+    0.85803,
+    1.5817
+  ],
+  "imported_object_count": 22,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 5,
+    "materials": {
+      "Interior/brass": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0054,
+        "mean_srgb": [
+          0.8997,
+          0.7624,
+          0.4448
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/bulb_opal": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.9843,
+          0.9529,
+          0.8941
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.9843,
+          0.9529,
+          0.8941
+        ],
+        "normal_map": false,
+        "transmission": 0.0,
+        "uses_image": false
+      },
+      "Interior/dark_wood": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.2472,
+          0.2598,
+          0.2188
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0054,
+        "mean_srgb": [
+          0.2481,
+          0.2599,
+          0.2242
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/linen_oat": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7577,
+          0.6818,
+          0.5684
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0041,
+        "mean_srgb": [
+          0.7564,
+          0.6819,
+          0.5643
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/oak": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0021,
+        "mean_srgb": [
+          0.7156,
+          0.564,
+          0.3902
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 21,
+  "ok": true,
+  "sha256": "f8ce23831640d26bba1c7dcbad963b94db95792f27243111d769e66a3dfb4135"
+}

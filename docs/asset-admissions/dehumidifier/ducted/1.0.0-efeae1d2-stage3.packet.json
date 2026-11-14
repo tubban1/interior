@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-dehumidifier-ducted-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T16:14:25.585784+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "3e55491ce4d40401bce4d1372de4fb3e45df5ff9b4b7dee3fae896e50d83049c"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "33c9b3dee3b2d9ddb2fbe40602bc1f7dbbdd853f46a1755460207a6d29851c1d"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "43032e4b8335dc548f4b6a35448eed14a60d1cc9112122b3f3872ab96d2822c8"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "eff424ff1cd33a23feaa923f6231f4c40dbc737fbfbb82842fbf76e710b1aeb3"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "5574795d4bb1dc4edb42fcc73d6078ce1cff23dc0d335a7183dbc88bbc9ccefb"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "50c6b16accae33d89a94bae58b6d0e57f65d328190286bfd5bf8d5267b005e2c"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "0323bc02d28fada0f317b22620f1ce7ca299f8d11d290345b08836513432babb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "c29eaced8ec2ea058d6204704551ed1be51434608915aa50b0399d38039603ce"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "ebc15deb89edc2841390f85a3c9e0f47f6ac8f0ab1a18a4e2bf225299e8c9b15",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "91dadd87dd2147aaac38873229649c9dbe4aa12f",
+  "stage": 3,
+  "task_id": "family:dehumidifier/form:ducted"
+}

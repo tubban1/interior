@@ -1,0 +1,152 @@
+{
+  "asset_id": "vehicle_shelter_carport_75b01e6b0f603590",
+  "family": "vehicle_shelter",
+  "form": "carport",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-desktop-webgl.json",
+          "sha256": "cbc2d45eb0054e9ab73c21357d96fb62e8db7c3e65155ea63d80834cd8411b25"
+        },
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-desktop-chrome.png",
+          "sha256": "1e0efc36c0abd43486ad9fb4db7b0e9b29b024a91479b13fa768b2d693fbdf29"
+        },
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-mobile-webgl.json",
+          "sha256": "474d2cd421d875fb7cfd4fe6e1bcb79de5f5101ea0cd8db03f0ce48983260286"
+        },
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-mobile-chrome.png",
+          "sha256": "1d8c79c2dfeb3bbda9e6bc2affdf3496d3c2477877ef13a9e73d71a87d97aa2e"
+        }
+      ],
+      "qualification": "Actual Chrome WebGL2 desktop + mobile touchscreen emulation; no physical iOS claim",
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-machine.json",
+          "sha256": "317887464498fad53f50fe317b4c3d81b3fbb5351be752927a9cae5651984554"
+        },
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-stage3.packet.json",
+          "sha256": "aff08be5129487c222a3726910f22898a058a479b0b87abbc002e49bc27c00e1"
+        },
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-reimport.json",
+          "sha256": "020850031bd2614016d71f5869c92e987c4581078b7df7b4bf592d9d0222cb60"
+        },
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-inspection.json",
+          "sha256": "d4a5066b541870593e9a76796dc8ed6a2641488ef63c3f28987fb58d5f3bdab7"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-rights.json",
+          "sha256": "c21b94dd53c0d8ca5cf2bf15aa7270ff33f0d3bf6961f22fa7052ea8d46d21be"
+        },
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-original-rights.json",
+          "sha256": "d4d48cbec577ecb8089f3b864e4d5ce082423db41cd40337808326cb654095af"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project. No new production rollback exercise for these assets.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-blob-remote-sha.json",
+          "sha256": "a1a408cfbcfb41c03a5e47678b7c4e775fc0ae2e1109504ba0eeea31fe749e8e"
+        },
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-mac-real-sdk-ledger.json",
+          "sha256": "2273ec11fc80ce4015cb7a268f74331a431744373e4c4b4b80689f97e3be7fb0"
+        }
+      ],
+      "qualification": "Actual @vercel/blob upload from Mac authorized CLI environment + independent Windows full-byte GET SHA",
+      "remote_sha256": "75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-desktop-webgl.json",
+          "sha256": "cbc2d45eb0054e9ab73c21357d96fb62e8db7c3e65155ea63d80834cd8411b25"
+        },
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-desktop-chrome.png",
+          "sha256": "1e0efc36c0abd43486ad9fb4db7b0e9b29b024a91479b13fa768b2d693fbdf29"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-reviewed-viewer.png",
+          "sha256": "d9fa3d7e065dab52432203bc3f885e8ec89da549314f325916553431d153b052"
+        },
+        {
+          "path": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b-independent-review.json",
+          "sha256": "187eb9c4f09f35968045bc7eedd91e0043d0548332ce654445d6c678e1697e1b"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431",
+  "producer_agent": "anthropic/claude-opus-5-5 operator (thin-part bevel / quad-cap fix to clear degenerate faces), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/vehicle_shelter/carport/1.0.0/75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at",
+  "reviewed_at": "2026-11-14T16:14:26.105005+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "d9fa3d7e065dab52432203bc3f885e8ec89da549314f325916553431d153b052"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-books-stack-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T16:14:25.315571+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "8fc55b7baaabd88d5da129b7b405b17f86341873f8744de25c961fcec29c2183"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "385f9d47859dc2637a2a812fbf7b737d54bae75ec59b791f847f605d2b785936"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "f8ec0b008b2673f402934427f7fc9cd7dc7a34fdc43b964c5ce3ac21426ad15e"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "2d602804d229e59c6f04fe7e25a13027224b5aa06635da01ba86b84cd9e70f11"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "8322b6eab2713dfa3c05b9aa12a3e41c3732eddb73eefa0bed584fd3741bc3cc"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "2ce5cb7180ccc6a2e6da09d9fbed287c6e492004f55ae4195d4b15b46abd26fb"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "1462dc06cb14eaf9a46d4d3a4468dbff75237f9716b10400779b1d2ae84ca2b6"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "548f0facb6f63f5aff1e2938e0dd9814ede7a9d8d9affddf2fc9ac1cc827f529"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "5defed073182ab37cfc6bf20cedd9e22fcb0e254f1755c3930c0755b7b3573c5"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "f4721ea559ccd6cb49343b0cf945027eeb461f0efd063783f85d13ffb1c32c49",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "91dadd87dd2147aaac38873229649c9dbe4aa12f",
+  "stage": 3,
+  "task_id": "family:books/form:stack"
+}

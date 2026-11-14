@@ -1,0 +1,152 @@
+{
+  "asset_id": "dehumidifier_ducted_efeae1d2119acb49",
+  "family": "dehumidifier",
+  "form": "ducted",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-desktop-webgl.json",
+          "sha256": "1b68152ee7e431824e671b2b7c5aa04f531259ac27b23f3846b0cccc6197542c"
+        },
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-desktop-chrome.png",
+          "sha256": "5875e646f7812e2d91a211a0983275bac0554cd2c7fc6c9a9e6f8cca2cb67b31"
+        },
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-mobile-webgl.json",
+          "sha256": "79006ebe040c37d8426f102626b0b4309a72a5e80aa99d1703095073a927f2c0"
+        },
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-mobile-chrome.png",
+          "sha256": "5d564f77b8a874ad8844919767b8658b5c6f6b03b730d3f41dffff0ecf46958d"
+        }
+      ],
+      "qualification": "Actual Chrome WebGL2 desktop + mobile touchscreen emulation; no physical iOS claim",
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-machine.json",
+          "sha256": "3e55491ce4d40401bce4d1372de4fb3e45df5ff9b4b7dee3fae896e50d83049c"
+        },
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-stage3.packet.json",
+          "sha256": "5bab83091c6698fd4f78a48c9e0e23e9bbcdc29eafda126b883ae8b25d08827c"
+        },
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-reimport.json",
+          "sha256": "6194229e15e32ced946bdbf158b81a50e89e3d449eff6c602bff774934ceae8e"
+        },
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-inspection.json",
+          "sha256": "fc8ecc396110a9ee3aaa27fea624dadf180a95012532d65f0c329a5d18d097f8"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-rights.json",
+          "sha256": "124be98ea9b6f90b6393aec6610dc16054ee2ec1c2f35078bcaaa44b22776067"
+        },
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-original-rights.json",
+          "sha256": "eff424ff1cd33a23feaa923f6231f4c40dbc737fbfbb82842fbf76e710b1aeb3"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project. No new production rollback exercise for these assets.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-blob-remote-sha.json",
+          "sha256": "a87747eb3dbfeb068bc88a056216eea23b9a03ba3edcf0c629764a36e7b1e03f"
+        },
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-mac-real-sdk-ledger.json",
+          "sha256": "2273ec11fc80ce4015cb7a268f74331a431744373e4c4b4b80689f97e3be7fb0"
+        }
+      ],
+      "qualification": "Actual @vercel/blob upload from Mac authorized CLI environment + independent Windows full-byte GET SHA",
+      "remote_sha256": "efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-desktop-webgl.json",
+          "sha256": "1b68152ee7e431824e671b2b7c5aa04f531259ac27b23f3846b0cccc6197542c"
+        },
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-desktop-chrome.png",
+          "sha256": "5875e646f7812e2d91a211a0983275bac0554cd2c7fc6c9a9e6f8cca2cb67b31"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-reviewed-viewer.png",
+          "sha256": "43032e4b8335dc548f4b6a35448eed14a60d1cc9112122b3f3872ab96d2822c8"
+        },
+        {
+          "path": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2-independent-review.json",
+          "sha256": "33c9b3dee3b2d9ddb2fbe40602bc1f7dbbdd853f46a1755460207a6d29851c1d"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855",
+  "producer_agent": "anthropic/claude-opus-5-5 operator (thin-part bevel / quad-cap fix to clear degenerate faces), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/dehumidifier/ducted/1.0.0/efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at",
+  "reviewed_at": "2026-11-14T16:14:25.585784+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "43032e4b8335dc548f4b6a35448eed14a60d1cc9112122b3f3872ab96d2822c8"
+  }
+}

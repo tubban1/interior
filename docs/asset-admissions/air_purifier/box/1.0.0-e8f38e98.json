@@ -1,0 +1,152 @@
+{
+  "asset_id": "air_purifier_box_e8f38e987c8a4d08",
+  "family": "air_purifier",
+  "form": "box",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-desktop-webgl.json",
+          "sha256": "7704ef0a3ced8ede408b7862f4832ecd90c0855c9958dccca492b21aadeae86c"
+        },
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-desktop-chrome.png",
+          "sha256": "966e2d2db3484e0cda33f5de257890597d315324eb46cf226bf216dab9b544b2"
+        },
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-mobile-webgl.json",
+          "sha256": "7337a770be879fbc7d59e8be3071398670583184de895437fbaef97acc1f3291"
+        },
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-mobile-chrome.png",
+          "sha256": "7f7e677157cdf83fb429e79b143c3f9b24c0ed885a8509efce17313b85a40761"
+        }
+      ],
+      "qualification": "Actual Chrome WebGL2 desktop + mobile touchscreen emulation; no physical iOS claim",
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-machine.json",
+          "sha256": "ffb44cc7aa058e026a7e824ef5367ba90efcd7464a35050c1ad9fa70e69c061b"
+        },
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-stage3.packet.json",
+          "sha256": "61aafa7eded6f1b2dbf24cd04d31586aac10c1dd0ebf30ba138f4d05b24fb1a3"
+        },
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-reimport.json",
+          "sha256": "44d73389df918781d50dcb8a2fdf0427f6e8772137d36017b7a7887cdb31418e"
+        },
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-inspection.json",
+          "sha256": "b3b679273e34636364600dfb218ed0147f0084fb87778a15225c0043963c4008"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-rights.json",
+          "sha256": "de30c4f9cd09030e7008741fd2b4ea0cffb205cc7a4c2e29554a810d3adb9de6"
+        },
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-original-rights.json",
+          "sha256": "7cc333499876a44d7702003cc243178a66a6fbf6b170d6ba74d5e157adade254"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project. No new production rollback exercise for these assets.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-blob-remote-sha.json",
+          "sha256": "03367c2fe83b8883b1f3ca85f20ed5db8f49f36d47a6248b9d119a56f77fabc9"
+        },
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-mac-real-sdk-ledger.json",
+          "sha256": "2273ec11fc80ce4015cb7a268f74331a431744373e4c4b4b80689f97e3be7fb0"
+        }
+      ],
+      "qualification": "Actual @vercel/blob upload from Mac authorized CLI environment + independent Windows full-byte GET SHA",
+      "remote_sha256": "e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-desktop-webgl.json",
+          "sha256": "7704ef0a3ced8ede408b7862f4832ecd90c0855c9958dccca492b21aadeae86c"
+        },
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-desktop-chrome.png",
+          "sha256": "966e2d2db3484e0cda33f5de257890597d315324eb46cf226bf216dab9b544b2"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-reviewed-viewer.png",
+          "sha256": "55005a0f5f83dbc852ea3293ce6589e6d2597fbbe8959987ed33264fcf740d97"
+        },
+        {
+          "path": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98-independent-review.json",
+          "sha256": "39493d3f0352cfc464bef9597f289dab17a22b00b98565d845754e730c78affd"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b",
+  "producer_agent": "anthropic/claude-opus-5-5 operator (thin-part bevel / quad-cap fix to clear degenerate faces), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/air_purifier/box/1.0.0/e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at",
+  "reviewed_at": "2026-11-14T16:14:25.033087+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "55005a0f5f83dbc852ea3293ce6589e6d2597fbbe8959987ed33264fcf740d97"
+  }
+}

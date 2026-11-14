@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da",
+    "key": "vase_table__small",
+    "observations": "Same small square side table with apron, tapered legs and lower shelf; wood texture intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "235b03e266b7b0803cdf67c191ba377c96f82d173e8811edf11f9d6d5461f5e1"
+  },
+  "browser_screenshot_sha256": "235b03e266b7b0803cdf67c191ba377c96f82d173e8811edf11f9d6d5461f5e1",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "235b03e266b7b0803cdf67c191ba377c96f82d173e8811edf11f9d6d5461f5e1"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "8d0e50bfa409033ea870fa09623fde5275cffdfd73f7cf0ef2c8df88dbf44ff3"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "9f437ed1dae37e5bfc66a06e72ae117fa9c2bb587b78dda834b02efae407d297"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "c72b8f1706c4e05d7788789caebaf3b8c0a59906e36da05cc504e1ed8d4ce1ac"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "6357996e1416ca78d816c09ab83ea4363b6c7033b7d48f2902fb1b7421943213"
+    }
+  ],
+  "visual_observations": "Light oak side table with visible grain, eased-edge top, apron, lower shelf and four thicker tapered splayed legs reaching the floor; the unexplained cup is gone. Note tech bbox is 26.2 cm vs expected 25 cm because the splayed legs extend past the top."
+}
