@@ -115,8 +115,13 @@ and rendered there as procedural vector meshes. Floor plan marks the themed
 wall without adding text labels. It does **not** change the physical wall,
 opening, room measurements, window positions or load new remote media.
 
-Limitations: furniture GLB materials are fixed to published reviewed models;
-requesting a recolour without a real approved tier is not claimed as completed.
+Limitations: geometry and base GLB materials are fixed to published reviewed
+models, but verified upholstery material slots now support reversible
+scene-local \`appearance.upholstery_color\` changes without a new Blender tier.
+The renderer neutralizes the original baked fabric pigment while preserving
+woven contrast, PBR roughness/normal maps and separate wood/metal materials.
+Other furniture/material channels remain unavailable until their real
+GLB material names and immutable hashes have been audited.
 Room-surface material *names* are retained in the scene schema, while the
 open-top Viewer currently shades the floor and walls with colour-based PBR;
 it does not yet show wood-grain/paint textures or a visible ceiling plane.
@@ -198,3 +203,45 @@ public Viewer link or to the external signed token.
 Checks: Python \`tests/test_commercial_reference_editor.py\` and in-process
 MCP \`tests/test_anonymous_mcp_protocol.py\`; browser iframe interactions at
 390px / 1440px: \`node tests/browser_icon_ui_qa.js\`.
+
+
+### Editable upholstery material parameter (November 2026)
+
+The published Blender GLB and its strict \`params\` and measured bounding box
+stay unchanged. For the audited, approved \`sofa/two_seat\`, \`sofa/three_seat\`,
+\`sofa/L_corner\` and \`armchair/wood_frame\` variants, a design item may store:
+
+\`\`\`json
+{"id":"sofa_main","family":"sofa","form":"three_seat","params":{},
+ "place":{"zone":"zone_01","at":"center"},
+ "appearance":{"upholstery_color":"#FFFFFF"}}
+\`\`\`
+
+The existing \`refine_design\` accepts \`changes={"appearance":
+{"upholstery_color":"#FFFFFF"}}\` with an \`item_id\`, or natural-language
+instructions such as “把客厅三人沙发改成白色” for a single unambiguous sofa.
+For mixed edits use \`operations=[{"type":"edit","item_id":"sofa_main",
+"changes":{"appearance":{"upholstery_color":"#FFFFFF"}}}]\`. Existing
+\`get_scene\` and signed read-only Viewer project the appearance channel;
+\`get_design\` and refine acknowledgments include a compact per-item
+appearance summary. This is a genuine visual material edit, **not a new
+GLB/Blender export** or an alteration of underlying geometry.
+
+Security: The server checks every appearance override against an exact
+\`glb_sha256\` and independently verified material slot name (one of
+\`Interior/sofa_fabric\`, \`Interior/linen_oat\`). Only bounded #RRGGBB
+upholstery colors are allowed. Browser material rendering clones and
+neutralizes *only* the matching fabric albedo map; the original fabric
+normal/roughness and all wood/metal materials are preserved. Fabric previews
+in the MCP card use the same scene-projected color; the standalone GLB Viewer
+is still view-only. Unknown/missing slots, future changed GLB hashes,
+arbitrary texture URLs and unsafely broad finish modifications **fail
+closed**. \`undo_design\` reverts the scene-level color. Neither any source GLB
+nor the 9-tool OpenAI registration contract is modified.
+
+Future model-publishing work: attach a trusted semantic material-channel
+mapping and audit it against each published GLB hash as part of the existing
+five-stage QA. Then other furniture materials can become editable without
+generating a new GLB for every shade; geometry changes still require a
+reviewed GLB tier. Until a channel has been explicitly audited, do not
+advertise unrestricted per-material editing.

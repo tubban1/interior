@@ -200,7 +200,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
       const c=Math.cos(angle),s=Math.sin(angle);
       const corners=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([dx,dy])=>xy(center[0]+dx*c-dy*s,center[1]+dx*s+dy*c));
       const isSelected=selected===object.id;
-      polygon(corners,isSelected?"#8daa94":(object.family==="sofa"?"#a4b6a6":object.family==="bed"?"#e5d6c1":"#dabd91"),isSelected?"#365b47":"#98846d",isSelected?2:1);
+      const cloth=object.appearance?.upholstery_color;
+      const hasCloth=object.family==="sofa"||object.family==="armchair";
+      const renderCloth=hasCloth&&/^#[0-9a-fA-F]{6}$/.test(cloth||"")?cloth:null;
+      polygon(corners,renderCloth||(isSelected?"#8daa94":(object.family==="sofa"?"#a4b6a6":object.family==="bed"?"#e5d6c1":"#dabd91")),isSelected?"#365b47":"#98846d",isSelected?2:1);
       if(mode==="iso")polygon(corners.map(([a,b])=>[a,b-8]),isSelected?"#b8d3bc":"#f0d7b2","#98846d",1);
       const cxy=xy(...center);
       context.font="600 10px system-ui";context.textAlign="center";context.fillStyle="#35443c";

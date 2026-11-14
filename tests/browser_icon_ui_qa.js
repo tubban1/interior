@@ -42,7 +42,8 @@ fs.writeFileSync(harnessPath, `<!doctype html><html><head><meta name="viewport" 
     const url=(req.url||'').split('?')[0];
     const target=url.startsWith('/view/') ? viewer :
       url==='/viewer.css' ? path.join(root,'cloud/public/viewer.css') :
-      url==='/viewer.js' ? path.join(root,'cloud/public/viewer.js') : null;
+      url==='/viewer.js' ? path.join(root,'cloud/public/viewer.js') :
+      url==='/item_appearance.js' ? path.join(root,'cloud/public/item_appearance.js') : null;
     if(!target){res.writeHead(404);res.end('Not found');return;}
     res.writeHead(200,{'Content-Type':target.endsWith('.css')?'text/css':target.endsWith('.js')?'text/javascript':'text/html'});
     fs.createReadStream(target).pipe(res);

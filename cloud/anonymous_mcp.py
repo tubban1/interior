@@ -37,7 +37,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "multi-candidate automatic layout planner; send items for exact "
             "agent-selected furniture. refine_design also supports natural "
             "dark-colour/children mural instructions or operations set_finishes "
-            "and set_wall_theme, without recolouring immutable GLBs. "
+            "and set_wall_theme. refine_design can also update verified "
+            "sofa/armchair upholstery colour as a scene-level visual parameter; "
+            "this leaves published GLB geometry and wood materials unchanged. "
             "When a user provides a reference photo, the CALLING AGENT should "
             "describe visible evidence and uncertainty, set brief.space_type "
             "and required functional zones, and never guess measured dimensions; "
@@ -161,7 +163,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                                         "changes": changes["accent_wall"]})
                 elif item_id is None and changes is None:
                     planned = room_styling.plan_natural(instruction)
-                    if planned is None:
+                    colour_edit = agent_service.plan_appearance_refinement(old, instruction)
+                    if colour_edit is not None:
+                        planned = (planned or []) + [colour_edit]
+                    if not planned:
                         planned = [agent_service.plan_refinement(
                             old, instruction, item_id, changes)]
                 else:

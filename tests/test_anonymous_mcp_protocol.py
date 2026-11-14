@@ -214,6 +214,45 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             "design_key":created["design_key"]})
         self.assertTrue(deleted["deleted"])
 
+    def test_white_sofa_natural_refinement_via_real_mcp_and_undo(self):
+        created=self.invoke("create_design",{
+            "request":"临时QA客厅：真白色沙发参数修改",
+            "room_width_cm":600,"room_depth_cm":500,
+            "room_function":"living","allow_empty_room":True})
+        self.assertEqual(created["status"],"ready")
+        design_id,key=created["design_id"],created["design_key"]
+        inserted=self.invoke("add_furniture",{
+            "design_id":design_id,"design_key":key,"expected_revision":1,
+            "item":{"id":"sofa_main","family":"sofa","form":"three_seat",
+                    "params":{},"place":{"zone":"zone_01","at":"center"}}})
+        self.assertEqual(inserted["revision"],2,inserted)
+        earlier=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+        changed=self.invoke("refine_design",{
+            "design_id":design_id,"design_key":key,"expected_revision":2,
+            "instruction":"把客厅三人沙发改成白色"})
+        self.assertEqual(changed["status"],"ready",changed)
+        self.assertEqual(changed["item_appearances"],
+                         {"sofa_main":{"upholstery_color":"#FFFFFF"}})
+        scene=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+        self.assertEqual(scene["objects"][0]["appearance"],
+                         {"upholstery_color":"#FFFFFF"})
+        self.assertEqual(scene["objects"][0]["appearance_material"],
+                         "Interior/sofa_fabric")
+        self.assertEqual(scene["objects"][0]["asset_id"],earlier["objects"][0]["asset_id"])
+        self.assertEqual(scene["objects"][0]["position_cm"],earlier["objects"][0]["position_cm"])
+        self.assertNotIn(key,str(scene))
+        stale=self.invoke("refine_design",{
+            "design_id":design_id,"design_key":key,"expected_revision":2,
+            "instruction":"换成米白色"})
+        self.assertEqual(stale["error"]["code"],"VERSION_CONFLICT")
+        undone=self.invoke("undo_design",{
+            "design_id":design_id,"design_key":key,"expected_revision":3})
+        self.assertEqual(undone["revision"],4)
+        restored=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+        self.assertNotIn("appearance",restored["objects"][0])
+        deleted=self.invoke("delete_design",{"design_id":design_id,"design_key":key})
+        self.assertTrue(deleted["deleted"])
+
     def test_user_drags_furniture_refine_via_owner_key_and_can_undo(self):
         created=self.invoke("create_design",{
             "request":"儿童卧室空房，测试3D家具直接编辑",

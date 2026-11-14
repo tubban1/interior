@@ -11,6 +11,7 @@ import re
 import uuid
 
 import engine
+import item_appearance
 import layout_planner
 import room_styling
 
@@ -67,10 +68,23 @@ def capabilities() -> dict:
             "photo_upload_bridge": False,
             "reference_image_handled_by": "calling_agent",
         },
+        "item_appearance": {
+            "mode": "per_design_verified_material_override",
+            "editable_models": [
+                {"family": f, "form": form, "channel": "upholstery_color"}
+                for f, form in sorted(item_appearance.UPHOLSTERY_PROFILES)
+            ],
+            "color_format": "#RRGGBB",
+            "named_colors": item_appearance.COLORS,
+            "baked_geometry_required": True,
+            "source_glb_unchanged": True,
+            "visual_only": True,
+        },
         "natural_language_edits": ["add approved furniture","resize to approved tier",
                                    "room colour palette", "procedural child-themed accent wall",
                                    "remove wall decoration", "remove furniture","undo",
-                                   "resume saved design"],
+                                   "resume saved design","recolour sofa upholstery",
+                                   "recolour verified armchair cushions"],
         "interactive_editing": {
             "surface": "embedded_mcp_app_card",
             "views": ["floor_preview", "axonometric_preview"],
@@ -84,7 +98,7 @@ def capabilities() -> dict:
             "wall_themes": sorted(room_styling.THEMES),
             "dark_palette": "dark_children",
             "wall_mural": "generated geometry on an existing opening-free wall",
-            "furniture_recolouring": False,
+            "furniture_recolouring": "verified upholstery slots in signed GLBs",
             "surface_material_textures": False,
         },
         "style_note": "Limited surface palettes: Scandinavian, industrial, minimalist, neutral. Furniture styles depend on reviewed catalog variants.",
@@ -673,7 +687,8 @@ def render_projection(row: dict) -> dict:
     for item in solution.get("items", []):
         permitted_items.append({key: copy.deepcopy(item[key])
             for key in ("id", "family", "form", "asset_id", "glb_url",
-                        "position_cm", "rotation_deg", "extent_xy_cm", "zone")
+                        "position_cm", "rotation_deg", "extent_xy_cm", "zone",
+                        "appearance", "appearance_material")
             if key in item})
     return {
         "ok": True,
@@ -709,6 +724,11 @@ def design_projection(row: dict, viewer_url: str | None = None) -> dict:
         "summary": _format_text((row.get("data") or {}).get("intent", {}).get("notes", ""),
                                 220),
         "item_count": len(((row.get("solution") or {}).get("items") or [])),
+        "item_appearances": {
+            item["id"]: copy.deepcopy(item["appearance"])
+            for item in ((row.get("solution") or {}).get("items") or [])
+            if item.get("appearance")
+        },
         "expires_at": row["expires_at"], "viewer_url": viewer_url,
         "assumptions": assumptions,
         "room_finishes": copy.deepcopy(((row.get("data") or {}).get("space") or {}).get("surfaces", {})),
@@ -743,9 +763,45 @@ def scene_projection(row: dict, viewer_url: str | None = None) -> dict:
         # not raw solver internals, private catalog scores or full GLB URLs.
         "objects": [{key: item[key] for key in
                      ("id", "family", "form", "asset_id", "position_cm",
-                      "rotation_deg", "extent_xy_cm", "zone") if key in item}
+                      "rotation_deg", "extent_xy_cm", "zone",
+                      "appearance", "appearance_material") if key in item}
                     for item in full["solution"]["items"]],
     }
+
+def plan_appearance_refinement(row: dict, instruction: str,
+                               item_id: str | None = None) -> dict | None:
+    """Natural colour edits are scene-local and target ONE verified model.
+
+    Resolve the target against existing design items before touching the DB.
+    For multiple matching sofas, require item_id to avoid silently recoloring
+    only the first one. Non-sofa room-colour requests are not interpreted here.
+    """
+    text = _valid_request(instruction)
+    if not item_appearance.wants_recolor(text):
+        return None
+    family = item_appearance.natural_target_kind(text)
+    color = item_appearance.natural_color(text)
+    items = (row.get("data") or {}).get("items") or []
+    exact = next((x for x in items if x.get("id") == item_id), None) if item_id else None
+    if item_id is not None and exact is None:
+        raise engine.CloudError("REFINE_TARGET_REQUIRED", "Requested furniture ID was not found")
+    if exact is not None:
+        if exact.get("family") != family:
+            raise engine.CloudError("FURNITURE_FINISH_UNAVAILABLE",
+                                    "Requested item does not have that upholstery channel")
+        matches = [exact]
+    else:
+        # Explicit ID in an instruction is allowed when it is unique.
+        matches = [x for x in items if x.get("family") == family]
+        named = [x for x in matches if x.get("id", "").lower() in text.lower()]
+        if named:
+            matches = named
+    if len(matches) != 1:
+        raise engine.CloudError("REFINE_TARGET_REQUIRED",
+                                "Specify the sofa/armchair item_id when there are none or multiple")
+    return {"type": "edit", "item_id": matches[0]["id"],
+            "changes": {"appearance": {"upholstery_color": color}}}
+
 
 def plan_refinement(row: dict, instruction: str,
                     item_id: str | None, changes: dict | None) -> dict:
@@ -785,6 +841,9 @@ def plan_refinement(row: dict, instruction: str,
             raise engine.CloudError("REFINE_CHANGES_REQUIRED",
                                     "Specify the desired furniture changes")
         return {"type":"edit", "item_id":target["id"],"changes":changes}
+    appearance_edit = plan_appearance_refinement(row, instruction, target["id"])
+    if appearance_edit is not None:
+        return appearance_edit
     size_down = any(w in text for w in
         ("smaller","shorter","narrower","缩小","小一点","小一些","更小","窄一点","短一点"))
     size_up = any(w in text for w in
@@ -871,7 +930,7 @@ def revision_transform(row: dict, expected_revision: int, instruction: str,
             if target is None:
                 raise engine.CloudError("UNKNOWN_ITEM", "Target furniture is not present")
             changes = op.get("changes")
-            if not isinstance(changes, dict) or not changes or set(changes) - {"params", "place", "rotation", "form", "family"}:
+            if not isinstance(changes, dict) or not changes or set(changes) - {"params", "place", "rotation", "form", "family", "appearance"}:
                 raise engine.CloudError("INVALID_CHANGES", "Only approved item fields may change")
             for key, value in changes.items():
                 # A new zone editor anchor REPLACES the old wall/relative/on
@@ -882,7 +941,7 @@ def revision_transform(row: dict, expected_revision: int, instruction: str,
                                 ("zone","wall","walls","relative_to","around",
                                  "on","attach_to"))):
                     target[key] = copy.deepcopy(value)
-                elif key in ("params", "place") and isinstance(value, dict):
+                elif key in ("params", "place", "appearance") and isinstance(value, dict):
                     target.setdefault(key, {}).update(copy.deepcopy(value))
                 else:
                     target[key] = copy.deepcopy(value)
