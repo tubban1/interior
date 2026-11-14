@@ -1,5 +1,5 @@
 {
-  "count": 138,
+  "count": 139,
   "families": [
     "air_purifier",
     "armchair",
@@ -26,6 +26,7 @@
     "clock",
     "coat_rack",
     "coffee_table",
+    "compost_bin",
     "computer_keyboard",
     "computer_station",
     "console_table",
@@ -7929,6 +7930,138 @@
           "surface_height_cm": 40
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          35.0,
+          31.0,
+          86.0
+        ],
+        "min": [
+          -35.0,
+          -31.0,
+          0.0
+        ],
+        "size": [
+          70.0,
+          62.0,
+          86.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 62,
+        "height": 86,
+        "trim": "metal_dark",
+        "width": 70
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 62,
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 86,
+          "maximum": 103.2,
+          "minimum": 68.8,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 70,
+          "maximum": 84.0,
+          "minimum": 56.0,
+          "unit": "cm"
+        }
+      },
+      "family": "compost_bin",
+      "form": "open",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            35.0,
+            31.0,
+            86.0
+          ],
+          "min": [
+            -35.0,
+            -31.0,
+            0.0
+          ],
+          "size": [
+            70.0,
+            62.0,
+            86.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Outdoor open-top compost bin with spaced timber slats, ventilated walls and corner stakes",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 62,
+          "description": "External depth cm",
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 86,
+          "description": "External height cm",
+          "maximum": 103.2,
+          "minimum": 68.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 70,
+          "description": "External width cm",
+          "maximum": 84.0,
+          "minimum": 56.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {

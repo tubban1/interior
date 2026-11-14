@@ -1,0 +1,26 @@
+{
+  "assessment_scope": "Claude Opus 5.5 independent verdict based on original exact GLB Blender four-angle renders and previous SHA verified Chrome; camera cropped in ORIGINAL test; camera corrected later by ChatGPT separately on SAME GLB SHA without model edits.",
+  "independent_source_review": "claude_original_visual.json",
+  "independent_source_visual_evidence": "claude_original_browser.png",
+  "new_fitted_qa": [
+    "fitted_desktop.json",
+    "fitted_mobile.json"
+  ],
+  "producer_agent": "openai/gpt-6-mac-night-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "cc4d4f3226e9b1b580630a18e52a29c4dd6cdf512c9abe120f3aac634280f999",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "cc4d4f3226e9b1b580630a18e52a29c4dd6cdf512c9abe120f3aac634280f999",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "5b44a8d522595f3fe63a50c5f232b8ad0f15bb46ede6c6bb7e606ee72dcf8c68"
+  }
+}

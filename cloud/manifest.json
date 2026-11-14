@@ -1,5 +1,5 @@
 {
-  "asset_count": 115,
+  "asset_count": 116,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -11133,10 +11133,77 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/compost_bin/open/1.0.0-cc4d4f32.json",
+      "admission_sha256": "ebc7075e76a4c220d806a2c6df9b097f89c1f67c15ab3071b9530570430cd265",
+      "bbox": {
+        "max": [
+          35.0,
+          31.0,
+          86.0
+        ],
+        "min": [
+          -35.0,
+          -31.0,
+          0.0
+        ],
+        "size": [
+          70.0,
+          62.0,
+          86.0
+        ]
+      },
+      "family": "compost_bin",
+      "form": "open",
+      "glb_relative_path": "interior/compost_bin/open/1.0.0/cc4d4f3226e9b1b580630a18e52a29c4dd6cdf512c9abe120f3aac634280f999.glb",
+      "glb_sha256": "cc4d4f3226e9b1b580630a18e52a29c4dd6cdf512c9abe120f3aac634280f999",
+      "id": "compost_bin_open_2d5be9896088a4d0",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            35.0,
+            31.0,
+            86.0
+          ],
+          "min": [
+            -35.0,
+            -31.0,
+            0.0
+          ],
+          "size": [
+            70.0,
+            62.0,
+            86.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Outdoor open-top compost bin with spaced timber slats, ventilated walls and corner stakes",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 62,
+        "height": 86,
+        "trim": "metal_dark",
+        "width": 70
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/compost_bin/open/1.0.0/cc4d4f3226e9b1b580630a18e52a29c4dd6cdf512c9abe120f3aac634280f999.glb",
+      "reviewed": true,
+      "size_bytes": 860780,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 91,
-  "catalog_forms": 138,
+  "catalog_families": 92,
+  "catalog_forms": 139,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -11171,6 +11238,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 139725340,
+  "total_glb_bytes": 140586120,
   "version": 1
 }

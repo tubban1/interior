@@ -1,0 +1,77 @@
+{
+  "attempt_id": "mac80compost161s3",
+  "contract_sha256": "0ebf2e37c880b1c30c63a8304c8f1f96a6b3af905889532df07d6b7d5296ac8e",
+  "created_at": "2026-11-14T23:11:49.351695+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "cc4d4f3226e9b1b580630a18e52a29c4dd6cdf512c9abe120f3aac634280f999"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "6793ef1cc23cb71edd6ce5acbe7aff7059ccde16d20052da27c1e5dab5732043"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "df7efed0cea9c8f3be37d731d7265f0ded925ed1d599c3f481ce33577c2a9bcd"
+    },
+    {
+      "path": "claude_original_browser.png",
+      "role": "viewer_capture",
+      "sha256": "5b44a8d522595f3fe63a50c5f232b8ad0f15bb46ede6c6bb7e606ee72dcf8c68"
+    },
+    {
+      "path": "item.json",
+      "role": "item_metadata",
+      "sha256": "e4fb1fe0e7fad30f2e6fb1f26ad3d7f8a06e3f192244dda192eaa1cbc75ec10d"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "1e47ec6722c80cb8eb253b15ec3fc337f5aa90f5a705fa571e5184966d4e84d1"
+    },
+    {
+      "path": "codex_original_technical.json",
+      "role": "codex_original",
+      "sha256": "5712093ab608b37a6269b96703aca9e5ca398ebf589b8f1f453fca20f3e06bf1"
+    },
+    {
+      "path": "claude_original_visual.json",
+      "role": "claude_original",
+      "sha256": "3d601ef8e5d7094bb6eeb7699cf42f3f6761a05002066a0e70f7e20d2171bd42"
+    },
+    {
+      "path": "fitted_desktop.png",
+      "role": "fitted_desktop",
+      "sha256": "e5084ff33d67ba4dc8dbab165939b36bf99188152de4050c828a555594b940b8"
+    },
+    {
+      "path": "fitted_mobile.png",
+      "role": "fitted_mobile",
+      "sha256": "2217f9b92e42a28ed56e4703d5e6ce0999e2c31805c86273f321c72acb98e755"
+    },
+    {
+      "path": "fitted_desktop.json",
+      "role": "fitted_desktop_status",
+      "sha256": "3df68d8cb27ab4927aa91185ff9b4a5d19d69bcfbfc7111afb2f9e01333faded"
+    },
+    {
+      "path": "fitted_mobile.json",
+      "role": "fitted_mobile_status",
+      "sha256": "7a2bf27dbb39d309816aa0f0fe84e5a1e1a788efbc1d22b3c72d84ba703e1d78"
+    }
+  ],
+  "executor": {
+    "agent": "openai/gpt-6-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "951cd76f3051b34a2ae46ffc4dbd02f313f79a3f6895a24ce175d9d9a611d84f",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "89183582dfd9f13a665d876bb19c4a015db4b154",
+  "stage": 3,
+  "task_id": "family:compost_bin/form:open"
+}
