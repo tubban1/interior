@@ -1,6 +1,6 @@
 {
   "blender_version": "5.2.3 LTS",
-  "count": 224,
+  "count": 226,
   "forms": [
     {
       "family": "air_fryer",
@@ -9771,6 +9771,60 @@
       }
     },
     {
+      "family": "seedling_tray",
+      "form": "cell_grid",
+      "generator": "interior_engine.catalog.items.seedling_tray:cell_grid",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 32,
+          "description": "External depth cm",
+          "maximum": 38.4,
+          "minimum": 25.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 11,
+          "description": "External height cm",
+          "maximum": 13.2,
+          "minimum": 8.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 54,
+          "description": "External width cm",
+          "maximum": 64.8,
+          "minimum": 43.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "serving_cart",
       "form": "two_tier",
       "generator": "interior_engine.catalog.items.serving_cart:two_tier",
@@ -12657,6 +12711,60 @@
       }
     },
     {
+      "family": "wall_clock",
+      "form": "round",
+      "generator": "interior_engine.catalog.items.wall_clock:round",
+      "params": {
+        "body": {
+          "default": "metal_dark",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 6,
+          "description": "External depth cm",
+          "maximum": 7.2,
+          "minimum": 4.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 38,
+          "description": "External height cm",
+          "maximum": 45.6,
+          "minimum": 30.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 38,
+          "description": "External width cm",
+          "maximum": 45.6,
+          "minimum": 30.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "wall_key_panel",
       "form": "hooks",
       "generator": "interior_engine.catalog.items.wall_key_panel:generate",
@@ -13140,9 +13248,9 @@
       }
     }
   ],
-  "native_param_count": 1242,
+  "native_param_count": 1252,
   "schema_version": 1,
   "source": "live Blender registry.list_items() on project checkout",
-  "source_git_commit": "265309bfd71170fdebf986e6446b8af10c58272d",
+  "source_git_commit": "422f4e1ce48096ea20cb632e4509a13964cab75c",
   "source_regime": "authored_native_form_bounds_not_browser_geometry"
 }
