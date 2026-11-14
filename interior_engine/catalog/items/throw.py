@@ -159,12 +159,31 @@ def draped(p):
     ph = [r.uniform(0, 6.28) for _ in range(10)]
     nf, fdep = p["folds"], p["fold_depth"]
     ribs = p["knit_ribs"] == "on"
+    # 2026-11-14 form-QA r2 (knit read as a grey sheet with faint ribs): draped-only knit relief -
+    # deeper rounded rib columns (2.5 cm pitch) crossed by stitch rows every ~2.4 cm along the
+    # cloth, giving a chunky knit surface; the shared _rib() used by `folded` is unchanged.
+    acc = [0.0]
+    for a_, b_ in zip(P, P[1:]):
+        acc.append(acc[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
+    if ribs:
+        Pd = [P[0]]
+        for a_, b_ in zip(P, P[1:]):
+            seg = math.hypot(b_[0] - a_[0], b_[1] - a_[1]); k = max(1, int(round(seg / .8)))
+            Pd += [(a_[0] + (b_[0] - a_[0]) * j / k, a_[1] + (b_[1] - a_[1]) * j / k) for j in range(1, k + 1)]
+        P = Pd
+        acc = [0.0]
+        for a_, b_ in zip(P, P[1:]):
+            acc.append(acc[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
 
     def hang(z):
         return max(0.0, -z - R) if z < -R else 0.0
 
     def thick(x, i):
-        return th * _rib(x, ribs)
+        if not ribs:
+            return th
+        col = abs(math.cos(math.pi * x / RIB_PITCH)) ** .6            # rounded rib columns
+        row = .5 + .5 * math.cos(2 * math.pi * acc[i] / 2.4 + (math.pi if (x // RIB_PITCH) % 2 else 0))
+        return th * (.62 + .52 * col) * (.86 + .22 * row)
 
     def deform(x, y, z, i, nrm):
         xn = 2 * x / W
@@ -190,26 +209,30 @@ def draped(p):
     V, F = _sheet(P, W, _cols(W, ribs), thick, deform)
     mesh_object(o, "cloth", V, F, [p["fabric"]])
     if p["fringe"] == "on":
+        # 2026-11-14 form-QA r2 (stiff needle spikes): each tassel is a knot bead tied at the hem
+        # and a bundle of three soft, thick, blunt-ended yarn strands that hang straight down
+        # under gravity with a slight twist and an outward kink, ~3 cm apart.
+        from interior_engine.catalog.items._festive import lathe_into, sphere_profile
         FV, FF, FM = [], [], []
-        hem_idx = []
-        # hem stations: the last path point (front) and the first (back, if hanging)
         cols = _cols(W, ribs); S = len(P)
-        for c in range(cols + 1):
-            hem_idx.append(c * 2 * S + (S - 1))          # front hem, upper face
-            if bd > R + .5:
-                hem_idx.append(c * 2 * S)                   # back hem
-        step = max(1, int(round(2.4 / (W / cols))))
-        for c, vi in enumerate(hem_idx):
-            if (c // (2 if bd > R + .5 else 1)) % step:
-                continue
-            x, y, z = V[vi]
-            # Loose knotted tassels: varied length, lean and bend (was an even comb of rods).
-            L = 4.6 + 2.6 * abs(math.sin(c * 2.399 + ph[9]))
-            dx = .9 * math.sin(c * 1.31 + ph[5]); dy = .55 * math.sin(c * .77 + ph[6])
-            pts = [Vector((x, y, z + .4)), Vector((x, y, z - .5)),
-                   Vector((x + dx * .35, y + dy * .4, z - L * .55)), Vector((x + dx, y + dy, z - L))]
-            add_sweep(FV, FF, FM, 0, pts, [.42, .36, .24, .17], 5)
-        mesh_object(o, "fringe", FV, FF, [p["fabric"]])
+        hems = [(S - 1, -1)] + ([(0, 1)] if bd > R + .5 else [])
+        step = max(1, int(round(3.0 / (W / cols))))
+        for si, side in hems:
+            for c in range(step // 2, cols + 1, step):
+                x, y, z = V[c * 2 * S + si]
+                x = max(-W / 2 + 1.0, min(W / 2 - 1.0, x)) if abs(x) > W / 2 - 1.0 else x
+                L = 5.4 + 1.8 * abs(math.sin(c * 2.399 + ph[9]))
+                knot = Vector((x, y + side * .05, z - .7))
+                lathe_into(FV, FF, FM, 0, sphere_profile(.55, 6, 0), knot - Vector((0, 0, .55)), 10)
+                sway = .35 * math.sin(c * 1.31 + ph[5])
+                for k, (ox, oy) in enumerate(((-.3, 0), (.3, 0), (0, side * .28))):
+                    tw = .2 * math.sin(c * .9 + k * 2.2)
+                    pts = [Vector((x + ox * .4, y + oy * .4, z + .3)), knot + Vector((ox * .6, oy * .6, -.3)),
+                           knot + Vector((ox + tw, oy + side * .25, -L * .45)),
+                           knot + Vector((ox * 1.25 + sway + tw, oy * 1.2 + side * .45, -L * .85)),
+                           knot + Vector((ox * 1.3 + sway, oy * 1.25 + side * .5, -L))]
+                    add_sweep(FV, FF, FM, 0, pts, [.2, .21, .21, .2, .19], 7)
+        mesh_object(o, "fringe", FV, FF, [p["fabric"]], FM)
     set_dynamic(o, decor=decor_meta(o, "throw", "rect", "surface"))
     return o
 

@@ -41,12 +41,20 @@ def _ring_loop(V, F, x, yc, zc, R, r, seg=20, sides=8):
             F.append((base + k * sides + m, base + k * sides + m2, base + k2 * sides + m2, base + k2 * sides + m))
 
 
-def _arc_len(A, lam, n=48):
-    """Length of one wavelength of y = A sin(2 pi x / lam)."""
+ROUND_K = .55     # crest rounding: x is re-timed so crests are wide arcs, not knife creases
+
+
+def _round_f(f):
+    """Monotone re-timing of one pleat (0..1 -> 0..1): slow x on the flanks, fast at the crests."""
+    return f - ROUND_K * math.sin(4 * math.pi * f) / (4 * math.pi)
+
+
+def _arc_len(A, lam, n=96):
+    """Length of one wavelength of the rounded ripple profile (x re-timed by _round_f)."""
     s = 0.0
     for i in range(n):
         a, b = i / n, (i + 1) / n
-        dx = lam / n; dy = A * (math.sin(2 * math.pi * b) - math.sin(2 * math.pi * a))
+        dx = lam * (_round_f(b) - _round_f(a)); dy = A * (math.sin(2 * math.pi * b) - math.sin(2 * math.pi * a))
         s += math.hypot(dx, dy)
     return s
 
@@ -90,6 +98,9 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
     # the whole panel bows gently out of plane under its own weight.
     drift = [r.uniform(-.14, .14) for _ in range(N + 1)]
     bow = r.uniform(.8, 1.8) * (1 if r.random() < .5 else -1)
+    # 2026-11-14 form QA r2 (read as rigid accordion blinds): every pleat changes depth from rod to
+    # hem on its own (some open up, some close), so the folds are not identical extrusions.
+    amp_hem = [.82 + .36 * r.random() for _ in range(N + 1)]
     cols = N * 14; rows = 46
     z_top, z_bot = -TOP_GAP, -drop
     # the hem edge away from the stack swings slightly (hem_side = +1 / -1: direction of the free edge)
@@ -107,13 +118,15 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
             u = i / cols * N
             k = min(int(u), N - 1)
             f = u - k
-            a = amp[k] * (1 - f) + amp[k + 1] * f
+            a_top = amp[k] * (1 - f) + amp[k + 1] * f
+            a_hem = amp_hem[k] * (1 - f) + amp_hem[k + 1] * f
+            a = a_top + (a_hem - a_top) * ease
             sw = (sway[k] * (1 - f) + sway[k + 1] * f) * 1.2 * ease
             dr = (drift[k] * (1 - f) + drift[k + 1] * f) * ease
             ph = 2 * math.pi * (u + dr)
             y = y_rod - A * a * (math.sin(ph) + .18 * math.sin(2 * ph + .7)) / 1.08 + sw * .3
             y -= bow * math.sin(math.pi * i / cols) * ease
-            x = x0 + (knots[k] + f * pitches[k]) * lam + sw * .6
+            x = x0 + (knots[k] + _round_f(f) * pitches[k]) * lam + sw * .6
             # hem dips 0-0.8 cm where pleats are deepest (cloth weight), top stays on the rings
             zz = z - .8 * ease * (.5 + .5 * math.sin(ph + 1.3)) * a
             V.append((x, y, zz))
@@ -141,8 +154,9 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
     # rolled hem along the bottom row
     HV, HF, HM = [], [], []
     hem = [V[rows * (cols + 1) + i] for i in range(0, cols + 1)]
-    hem = [(x, y, z + .22) for x, y, z in hem]
-    add_sweep(HV, HF, HM, 0, hem, [.22] * len(hem), sides=8)
+    # visible rolled hem (0.8 cm roll), tucked up so its underside is level with the cloth edge
+    hem = [(x, y, z + .4) for x, y, z in hem]
+    add_sweep(HV, HF, HM, 0, hem, [.4] * len(hem), sides=10)
     mesh_object(o, part + "_hem", HV, HF, [p["fabric"]], smooth=True)
     # ring x positions: one ring per wavelength at the top edge
     xs = [x_stack0 + v * lam_top for v in knots]

@@ -2,7 +2,9 @@
 True open cavity and bottom panel, not a recolored cylinder or scaled pot.
 """
 import math
-from interior_engine.catalog.modeling import root,cylinder,line
+import bpy,bmesh
+from interior_engine.catalog.modeling import root,cylinder,line,attach
+from interior_engine.materials.pbr import create
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
 
@@ -30,27 +32,52 @@ def round_basket(p):
         c,s=math.cos(theta),math.sin(theta)
         points=[(rr*c,rr*s,z) for z,rr in profile]
         line(r,"woven_upright_%02d"%j,points,RIB_MM,material)
-    count=max(3,int((height-5)/spacing))
-    # 2026-11-12 task23 P2 (QA: sin(n*theta) is zero at every upright, so each course ran straight
-    # through the ribs): over-under weave. At upright j a course passes outside (+1) or inside (-1)
-    # by rib radius + strand radius (+0.2 mm clearance), sign (-1)^(j+k) so neighbouring courses
-    # alternate; between uprights it eases with a half-cosine. Odd rib counts get one "skip" where
-    # two adjacent uprights see the same side (as in ring-woven baskets); it rotates per course.
-    amp=(RIB_MM+STRAND_MM)/10+.02
-    seg=12
+    # 2026-11-14 form QA r1b (round 4.5 mm courses at 2.8 cm pitch left ~1.9 cm open gaps: the
+    # basket read as a cage; strands were smooth tubes): each course is now a FLAT woven rattan /
+    # seagrass band, 86 % of the pitch tall and 3.6 mm thick, so neighbouring courses nearly touch.
+    # Over-under weave as before (sign (-1)^(j+k) at each upright, half-cosine between), with the
+    # in/out excursion = rib radius + half band thickness. A fine longitudinal fibre ripple
+    # (0.3 mm, ~1.4 cm wavelength) gives the strand a fibrous highlight instead of a smooth tube.
+    # One closed manifold ring band per course.
+    band_h=spacing*.86; band_t=.36
+    # Courses now fill the wall up to just under the mouth cords (no bare rib zone at the top).
+    count=max(3,int((height-2.6-3.5-band_h/2)/spacing)+1)
+    amp=RIB_MM/10+band_t/2+.03
+    seg=16
     for k in range(count):
         z=3.5+k*spacing
         rad=rib_radius(z)
-        points=[]
-        for i in range(n*seg+1):
+        N=n*seg
+        sec=[]          # (radial offset, dz) section, rounded rectangle, CCW in (r, z)
+        for q in range(8):
+            t=2*math.pi*q/8
+            cr,sr=math.cos(t),math.sin(t)
+            sec.append((band_t/2*math.copysign(abs(cr)**.35,cr),band_h/2*math.copysign(abs(sr)**.25,sr)))
+        V=[];F=[]
+        for i in range(N):
             j,u=divmod(i,seg);u/=seg
             s0=-1 if (j+k)%n%2 else 1
             s1=-1 if (j+1+k)%n%2 else 1
             e=(1-math.cos(math.pi*u))/2
-            rho=rad+amp*(s0*(1-e)+s1*e)
-            theta=2*math.pi*i/(n*seg)
-            points.append((rho*math.cos(theta),rho*math.sin(theta),z))
-        line(r,"weave_course_%02d"%k,points,STRAND_MM,material)
+            theta=2*math.pi*i/N
+            ripple=.03*math.sin(2*math.pi*theta*rad/1.4+k*1.3)   # fibre nodes, 1.4 cm wavelength
+            rho=rad+amp*(s0*(1-e)+s1*e)+ripple
+            c,sn=math.cos(theta),math.sin(theta)
+            for dr,dz in sec:
+                rr=rho+dr
+                V.append((rr*c/100,rr*sn/100,(z+dz)/100))
+        m=len(sec)
+        for i in range(N):
+            i2=(i+1)%N
+            for q in range(m):
+                q2=(q+1)%m
+                F.append((i*m+q,i2*m+q,i2*m+q2,i*m+q2))
+        me=bpy.data.meshes.new("weave_course_%02d"%k);me.from_pydata(V,[],F);me.update()
+        bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
+        ob=bpy.data.objects.new("weave_course_%02d"%k,me);bpy.context.collection.objects.link(ob)
+        attach(ob,r,"weave_course_%02d"%k)
+        for poly in me.polygons:poly.use_smooth=True
+        me.materials.append(create(material))
     # Two concentric mouth cords make the upper rim legible.
     for k,z in enumerate((height-1.6,height-.8)):
         pts=[((radius-.65)*math.cos(2*math.pi*i/96),

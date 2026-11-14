@@ -1,14 +1,70 @@
-"""Independent S1 parametric form mouse_pad/standard, Windows slots 121-130."""
+"""Independent S1 parametric form mouse_pad/standard, Windows slots 121-130.
+
+2026-11-14 form QA r1b: self-contained generator (no longer forwards to _win_batch_121_130).
+One soft cloth pad (no stacked plates): a single rounded-corner body in woven fabric whose
+rim is wrapped by a continuous round stitched binding (closed tube, welded ring), so the edge
+reads as a soft overlocked cloth border rather than a rigid layered board.
+"""
+import math
 from interior_engine.catalog.registry import number,choice
-from interior_engine.catalog.items import _win_batch_121_130 as base
+from interior_engine.catalog.modeling import root
+from interior_engine.catalog.items._decor import mesh_object
+from interior_engine.catalog.items._casework import set_dynamic
+
+FIN=("oak","walnut","lacquer_cream","lacquer_sage","metal_dark")
+TOP="sofa_fabric"; BIND="woven_binding_ink"
+
+def _rrect(w,d,rc,seg=6):
+    pts=[]
+    for cx,cy,a0 in ((w/2-rc,d/2-rc,0),(-w/2+rc,d/2-rc,90),(-w/2+rc,-d/2+rc,180),(w/2-rc,-d/2+rc,270)):
+        for k in range(seg+1):
+            a=math.radians(a0+90*k/seg)
+            pts.append((cx+rc*math.cos(a),cy+rc*math.sin(a)))
+    return pts
+
 def generate(p):
-    return base.mouse_pad(p)
+    w,d,h=float(p["width"]),float(p["depth"]),float(p["height"])
+    o=root("mouse_pad_standard")
+    rb=min(.32,h*.42)            # binding tube radius
+    rc=min(2.0,min(w,d)*.08)     # corner radius
+    body_t=h-.12                 # cloth top sits just under the binding crown
+    # Body: rounded-rect prism, inset so the binding's outer edge equals the bbox.
+    path=_rrect(w-2*rb,d-2*rb,max(.3,rc-rb))
+    n=len(path)
+    V=[(x,y,0.0) for x,y in path]+[(x,y,body_t) for x,y in path]
+    F=[tuple(reversed(range(n))),tuple(range(n,2*n))]
+    for i in range(n):
+        j=(i+1)%n
+        F.append((i,j,n+j,n+i))
+    mesh_object(o,"cloth_body",V,F,[TOP],smooth=False,bevel_mm=1.2)
+    # Stitched binding: welded closed ring tube following the rounded outline (outward normals).
+    # The binding wraps the full edge height (floor to crown) so no layer edge is exposed.
+    sides=10;BV=[];BF=[]
+    zc=h/2;rv=h/2
+    for i in range(n):
+        x,y=path[i]
+        px,py=path[i-1];qx,qy=path[(i+1)%n]
+        tx,ty=qx-px,qy-py;L=math.hypot(tx,ty) or 1.0
+        nx,ny=ty/L,-tx/L          # outward for a counter-clockwise path
+        for k in range(sides):
+            a=2*math.pi*k/sides
+            BV.append((x+nx*rb*math.cos(a)*.6,y+ny*rb*math.cos(a)*.6,zc+rv*math.sin(a)))
+    for i in range(n):
+        j=(i+1)%n
+        for k in range(sides):
+            kk=(k+1)%sides
+            BF.append((i*sides+k,j*sides+k,j*sides+kk,i*sides+kk))
+    mesh_object(o,"stitched_binding",BV,BF,[BIND],smooth=True)
+    set_dynamic(o,component_rules={"topology":"single woven cloth body with a continuous welded stitched binding",
+        "material_slots":{"cloth":TOP,"binding":BIND}},support_surfaces=[])
+    return o
+
 def install(register):
     w,d,h=30,24,1
     params={"width":number("width",w,round(w*.85,2),round(w*1.15,2),"Assembled width cm"),
             "depth":number("depth",d,round(d*.85,2),round(d*1.15,2),"Assembled depth cm"),
             "height":number("height",h,round(h*.85,2),round(h*1.15,2),"Assembled height cm"),
-            "finish":choice("oak",base.FIN,"Existing PBR finish")}
+            "finish":choice("oak",FIN,"Existing PBR finish")}
     metadata={"bbox_cm":{"min":[-w/2,-d/2,0],"max":[w/2,d/2,h],"size":[w,d,h]},
               "mount":"floor","role":"accessories",
               "clearance_cm":{"front":40,"side":10,"behind":10},

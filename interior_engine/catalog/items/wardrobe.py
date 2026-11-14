@@ -9,7 +9,7 @@ from interior_engine.catalog.modeling import root
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.lamp import rod
 from interior_engine.catalog.items._casework import (panel, carcass, base, front, handle, surface, set_dynamic,
-                                                     frame_material, FINISHES, PANEL_T, BACK_T, TOP_T, FRONT_T)
+                                                     frame_material, FINISHES, PANEL_T, BACK_T, TOP_T, FRONT_T, boxes)
 
 
 def _interior(o, w, d, zi1, fin, rail_mat="brass"):
@@ -22,6 +22,38 @@ def _interior(o, w, d, zi1, fin, rail_mat="brass"):
 
 def _top_surface(w, d, h):
     return [surface("top", "top", h, (w, d + .8), (0, -.4, h), 10)]
+
+
+def _tall_door(o, part, x0, x1, z0, z1, yf, fin, style, handle_kind, side):
+    """2026-11-14 form QA r1b (two_door only): inset door with a 4 mm reveal and a 3 mm edge radius
+    so the seams read, and a full-length bar pull (30-45 cm) centred ~105 cm above the floor
+    instead of the 16 cm cabinet pull. Used for the bar handles only; other pulls use front()."""
+    g = .4
+    fx0, fx1, fz0, fz1 = x0 + g, x1 - g, z0 + g, z1 - g
+    w, h = fx1 - fx0, fz1 - fz0; cx, cz = (fx0 + fx1) / 2, (fz0 + fz1) / 2
+    panel(o, part, (w, FRONT_T, h), (cx, yf + FRONT_T / 2, cz), fin, 3.0)
+    face = yf
+    if style == "reeded":
+        pitch = 1.6; n = max(3, int((w - 1.6) / pitch))
+        start = cx - (n - 1) * pitch / 2
+        boxes(o, part + "_reeds", [((1.3, .6, h - 1.6), (start + i * pitch, yf - .3, cz)) for i in range(n)], fin, 2.8, 3)
+        face = yf - .6
+    L = min(45.0, max(30.0, h * .22))
+    hz = min(fz1 - L / 2 - 8, max(fz0 + L / 2 + 8, 105.0))
+    hx = fx1 - 4.5 if side > 0 else fx0 + 4.5
+    handle(o, part + "_pull", hx, hz, face, handle_kind, False, L, fin)
+
+
+def _reveal_shadows(o, w, z0, z1, yf):
+    """Dark strips just behind every door seam (inside the carcass) so the reveals read as real
+    shadow gaps instead of cream-on-cream lines."""
+    yb = yf + FRONT_T + .2
+    xi = w / 2 - PANEL_T
+    hz = z1 - z0
+    for k, (x, sx) in enumerate(((-xi + .9, 1.8), (0.0, 2.4), (xi - .9, 1.8))):
+        panel(o, "reveal_shadow_v%d" % k, (sx, .3, hz), (x, yb, (z0 + z1) / 2), "ceramic_charcoal", 0)
+    for k, z in enumerate((z0 + .9, z1 - .9)):
+        panel(o, "reveal_shadow_h%d" % k, (2 * xi, .3, 1.8), (0, yb, z), "ceramic_charcoal", 0)
 
 
 def two_door(p):
@@ -40,12 +72,18 @@ def two_door(p):
     for i, (x0, x1) in enumerate(((-w / 2 + PANEL_T, 0), (0, w / 2 - PANEL_T))):
         # meeting stiles: each door stops 1.5 mm short of the centre line
         a, b = (x0, x1 + .15) if i == 0 else (x0 - .15, x1)
-        front(o, "door_%d" % i, a, b, zdoor0, zi1, yf, fin, p["front_style"], "door", p["handle"], 1 if i == 0 else -1)
-        # 2026-11-11 P2: inset doors hang on knuckle hinges that sit in the reveal at the outer edge
-        hm = "metal_dark" if p["handle"] == "bar_dark" else "brass"
-        xh = x0 + .15 if i == 0 else x1 - .15
+        if p["handle"] in ("bar_brass", "bar_dark"):
+            _tall_door(o, "door_%d" % i, a, b, zdoor0, zi1, yf, fin, p["front_style"], p["handle"], 1 if i == 0 else -1)
+        else:
+            front(o, "door_%d" % i, a, b, zdoor0, zi1, yf, fin, p["front_style"], "door", p["handle"], 1 if i == 0 else -1)
+        # 2026-11-14 form QA r1b: inset doors hang on CONCEALED cup hinges (mounting plate on the
+        # side panel's inner face + cup on the door back), so nothing shows on the outer edge.
+        xs = -w / 2 + PANEL_T if i == 0 else w / 2 - PANEL_T
+        sgn = 1 if i == 0 else -1
         for k, zh in enumerate((zi1 - 14, (zdoor0 + zi1) / 2, zdoor0 + 14)):
-            rod(o, "door_%d_hinge_%d" % (i, k), (xh, yf - .25, zh - 3.5), (xh, yf - .25, zh + 3.5), .32, .32, hm, 16, .12)
+            panel(o, "door_%d_hinge_%d" % (i, k), (1.0, 5.0, 6.0), (xs + sgn * .5, yf + FRONT_T + 3.0, zh), "stainless", .5)
+            panel(o, "door_%d_hinge_cup_%d" % (i, k), (4.0, 1.2, 4.0), (xs + sgn * 2.6, yf + FRONT_T + .6, zh), "stainless", .5)
+    _reveal_shadows(o, w, zdoor0, zi1, yf)
     if drawer:
         front(o, "drawer", -w / 2 + PANEL_T, w / 2 - PANEL_T, zi0, zd, yf, fin, p["front_style"], "drawer", p["handle"])
     set_dynamic(o, support_surfaces=_top_surface(w, d, h), hanging_length_cm=round(zi1 - 36 - zdoor0, 1))

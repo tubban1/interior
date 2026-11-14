@@ -43,7 +43,10 @@ def _panel_rect(W, H, T, dimple, pinch, crease, r, N=36):
                     continue
                 x = W / 2 * u * (1 - pinch * (1 - v * v))
                 y = H / 2 * v * (1 - pinch * (1 - u * u) * W / max(W, H) * 1.4)
-                g = max(0.0, (1 - u * u) * (1 - v * v))
+                # 2026-11-14 form QA r2 (thin wedge profile, ears pinched to points): quartic
+                # fall-off keeps the fill out toward the sides and corners (a stuffed cushion, not
+                # a pillow case) while the cover still closes at the seam.
+                g = max(0.0, (1 - u ** 4) * (1 - v ** 4))
                 h = T / 2 * g ** 0.32 * (1 - dimple * math.exp(-(u * u + v * v) / .16))
                 # soft irregular fill + corner creases (tension lines towards the ears)
                 h *= 1 + .05 * math.sin(2.3 * u + ph[0]) * math.sin(2.9 * v + ph[1])
@@ -108,9 +111,33 @@ def _panel_round(D, T, dimple, crease, r, M=22, K=64):
     return V, F, rings[0][-1]
 
 
-def _piping(V_src, loop, radius, sides=8):
+def _resample_smooth(pts, step, passes=4):
+    """Closed polyline -> evenly spaced points (about `step` cm apart), lightly smoothed.
+    The rect seam loop is sampled densely near the corners (_ease) and turns 90 deg there; a tube
+    swept along it folded through itself (inner side of each corner turned inside out: the opposed
+    normals reported on square/lumbar, QA 2026-11-14). Even spacing >= the tube diameter plus a
+    small corner radius keeps every ring of the cord ahead of the previous one."""
+    n = len(pts)
+    seg = [(pts[(i + 1) % n] - pts[i]).length for i in range(n)]
+    total = sum(seg)
+    m = max(24, int(total / step))
+    out, i, acc = [], 0, 0.0
+    for k in range(m):
+        target = total * k / m
+        while acc + seg[i] < target and i < n - 1:
+            acc += seg[i]; i += 1
+        t = 0.0 if seg[i] <= 1e-9 else (target - acc) / seg[i]
+        out.append(pts[i].lerp(pts[(i + 1) % n], t))
+    for _ in range(passes):
+        out = [(out[k - 1] + out[k] * 2 + out[(k + 1) % m]) / 4 for k in range(m)]
+    return out
+
+
+def _piping(V_src, loop, radius, sides=8, even=False):
     """Closed welt cord along the seam loop (cm)."""
     pts = [Vector(V_src[i]) for i in loop]
+    if even:
+        pts = _resample_smooth(pts, max(.8, radius * 2.2))
     n = len(pts)
     V, F = [], []
     rings = []
@@ -171,12 +198,13 @@ def _sharp_seam(ob, loop):
     me.update()
 
 
-def _build(o, body, loop, p, pipe_r=.38):
+def _build(o, body, loop, p, pipe_r=.55):
     V, F = body
     parts = [V]
     pv = pf = None
     if p["piping"] != "none":
-        pv, pf = _piping(V, loop, pipe_r)
+        # thicker, evenly swept welt cord so the piped edge reads (was a 3.8 mm knife edge)
+        pv, pf = _piping(V, loop, pipe_r, sides=10, even=True)
         parts.append(pv)
     posed = _pose(parts, p["pose"], p["lean"])
     _sharp_seam(mesh_object(o, "cover", posed[0], F, [p["fabric"]]), loop)

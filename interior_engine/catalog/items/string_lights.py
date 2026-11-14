@@ -2,8 +2,9 @@
 
 Origin = centre of the hook line on the wall face: the wall is the plane y=0, the item sits in
 front of it (-Y side), hooks at z=0 and the cable sags below them (geometry hangs to -Z).
-Parts: ``hooks`` (small brass cup hooks), ``cable`` (dark flex along true catenaries, plus a
-short lead hanging from the right end), ``sockets`` and ``bulbs`` (Interior/bulb_string, 2200 K,
+Parts: ``hooks`` (brass cup hooks), ``cable`` (6 mm dark flex along true catenaries riding over
+each hook cup, end cap on the left, a lead with a moulded plug on the right), ``plug_pins``,
+``sockets``, ``filaments`` (visible inside the glass) and ``bulbs`` (Interior/bulb_string, 2200 K,
 emission 0 = off; evening / night presets raise its strength). Bulbs are spaced evenly along the
 cable length; every bulb is listed in metadata.light_sources. Deterministic (no random numbers).
 """
@@ -32,41 +33,89 @@ def _bulb_profile(style):
     return sphere_profile(.5, 8, 0), 1.0
 
 
+def _cat(t, a, sag):
+    return -sag * (math.cosh(a) - math.cosh(a * (2 * t - 1))) / (math.cosh(a) - 1)
+
+
 def wall_drape(p):
     o = root("string_lights_wall_drape")
     L, sag, n, swags = p["length"], p["sag"], int(p["bulbs"]), int(p["swags"])
     style = p["bulb_style"]
     hooks = [-L / 2 + L * i / swags for i in range(swags + 1)]
+    span = L / swags
     # catenary per swag: z = -sag * (cosh(a) - cosh(a(2t-1))) / (cosh(a) - 1)
-    a = 1.4; pts = []
-    for s in range(swags):
-        x0, x1 = hooks[s], hooks[s + 1]
-        m = 24
-        for k in range(m + (1 if s == swags - 1 else 0)):
-            t = k / m
-            z = -sag * (math.cosh(a) - math.cosh(a * (2 * t - 1))) / (math.cosh(a) - 1)
-            pts.append(Vector((x0 + (x1 - x0) * t, Y_CABLE, z - .3)))
-    lead = [pts[-1] + Vector((.8 * math.sin(math.pi * k / 8), 0, -p["lead"] * k / 8)) for k in range(1, 9)]
+    # 2026-11-14 form-QA r2: the cable no longer meets each hook in a sharp V (folded tube rings ->
+    # opposed normals): within R0 of a hook it rides over the hook cup on a parabola tangent to both
+    # catenaries, its underside resting in the cup. Thicker 6 mm flex (was 4.4 mm, read as hairline).
+    a = 1.4; R0 = min(.6, span * .05); CR = .3
+    t0 = R0 / span
+    slope = (_cat(t0 + 1e-4, a, sag) - _cat(t0, a, sag)) / (1e-4 * span)       # dz/dx just past a hook (<0)
+    s = abs(slope)
+    zoff = .1 - (_cat(t0, a, sag) + s * R0 / 2)                                # parabola apex at z = +0.1
+    apex = .1
+
+    def over_hook(xh, x0, x1, k=7):
+        c = s / (2 * R0)
+        return [Vector((x0 + (x1 - x0) * j / k, Y_CABLE, apex - c * (x0 + (x1 - x0) * j / k - xh) ** 2)) for j in range(k + 1)]
+
+    m = 28
+    pts = []
+    # left end: cable rides over the first hook and ends in a moulded end cap just beyond it
+    pts += over_hook(hooks[0], hooks[0] - .8 * R0, hooks[0] + R0, 6)
+    for sw in range(swags):
+        x0 = hooks[sw]
+        for k in range(1, m):
+            u = k / m
+            t = t0 + (1 - 2 * t0) * (1 - math.cos(math.pi * u)) / 2          # denser near the hooks
+            pts.append(Vector((x0 + span * t, Y_CABLE, _cat(t, a, sag) + zoff)))
+        xh = hooks[sw + 1]
+        if sw < swags - 1:
+            pts += over_hook(xh, xh - R0, xh + R0, 8)
+        else:
+            pts += over_hook(xh, xh - R0, xh + .8 * R0, 6)
+    end_l, end_r = pts[0], pts[-1]
+    # power lead: drops off the right hook with a soft bend and ends in a moulded plug
+    lead = []
+    if p["lead"] > .5:
+        ld = p["lead"]
+        for k in range(1, 11):
+            u = k / 10
+            lead.append(end_r + Vector((.9 * math.sin(math.pi / 2 * min(1, u * 3)) + .25 * u, 0, -ld * u ** 1.15)))
     V, F, FM = [], [], []
-    add_sweep(V, F, FM, 0, pts + lead, [.22] * (len(pts) + len(lead)), 6)
+    add_sweep(V, F, FM, 0, pts + lead, [CR] * (len(pts) + len(lead)), 8)
+    # end cap on the left end (moulded strain relief)
+    cap = [end_l + Vector((-.05, 0, -.05)), end_l + Vector((-.9, 0, -.45)), end_l + Vector((-1.5, 0, -.8))]
+    add_sweep(V, F, FM, 0, cap, [.42, .45, .38], 10)
+    if lead:
+        tip = lead[-1]
+        add_sweep(V, F, FM, 0, [tip + Vector((0, 0, .3)), tip + Vector((0, 0, -.6))], [.45, .45], 10)   # strain relief
+        add_sweep(V, F, FM, 0, [tip + Vector((0, 0, -.6)), tip + Vector((0, 0, -3.2))], [.85, .85], 12)  # plug body
     mesh_object(o, "cable", V, F, ["cable_dark"], FM)
-    # hooks: screw cup hooks into the wall
+    if lead:
+        PV, PF, PM = [], [], []
+        tip = lead[-1]
+        for dx in (-.32, .32):
+            add_sweep(PV, PF, PM, 0, [tip + Vector((dx, 0, -3.1)), tip + Vector((dx, 0, -4.1))], [.1, .1], 6)
+        mesh_object(o, "plug_pins", PV, PF, ["brass"], PM)
+    # hooks: screw cup hooks into the wall (thicker 4.4 mm brass wire, round wall rose)
     V, F, FM = [], [], []
     for x in hooks:
-        hk = [Vector((x, 0, 0)), Vector((x, -1.4, 0)), Vector((x, -2.8, -.35)), Vector((x, -3.4, .1)), Vector((x, -3.4, .8))]
-        add_sweep(V, F, FM, 0, hk, [.14] * len(hk), 6)
-        add_sweep(V, F, FM, 0, [Vector((x, 0, 0)), Vector((x, -.25, 0))], [.45, .45], 12)
+        hk = [Vector((x, 0, 0)), Vector((x, -1.4, 0)), Vector((x, -2.4, -.38)), Vector((x, -2.8, -.45)),
+              Vector((x, -3.3, -.3)), Vector((x, -3.62, .15)), Vector((x, -3.62, 1.0))]
+        add_sweep(V, F, FM, 0, hk, [.22] * len(hk), 10)
+        add_sweep(V, F, FM, 0, [Vector((x, 0, 0)), Vector((x, -.35, 0))], [.6, .55], 16)
     mesh_object(o, "hooks", V, F, ["brass"], FM)
-    # bulbs evenly by arc length (skip the very ends so none sits on a hook)
+    # bulbs evenly by arc length along the swags (not on the hooks / lead)
     seg = [(b - a_).length for a_, b in zip(pts, pts[1:])]
     total = sum(seg)
     prof, bh = _bulb_profile(style)
     sock_l = 0 if style == "fairy" else 2.2
-    V, F, FM = [], [], []; SV, SF, SM = [], [], []
+    V, F, FM = [], [], []; SV, SF, SM = [], [], []; WV, WF, WM = [], [], []
     lights = []
     for i in range(n):
         target = total * (i + .5) / n
         acc = 0.0
+        q = pts[-1]
         for j, sl in enumerate(seg):
             if acc + sl >= target:
                 q = pts[j].lerp(pts[j + 1], (target - acc) / sl); break
@@ -78,6 +127,13 @@ def wall_drape(p):
         base = top - Vector((0, 0, sock_l + bh)) if sock_l else top - Vector((0, 0, bh))
         lathe_into(V, F, FM, 0, prof, base, 20)
         c = base + Vector((0, 0, bh * .5))
+        if sock_l:
+            # visible filament: two lead-in wires and a short coil bridge inside the glass
+            nk = base + Vector((0, 0, bh))
+            for dx in (-.32, .32):
+                add_sweep(WV, WF, WM, 0, [nk + Vector((dx * .6, 0, .05)), c + Vector((dx, 0, .15))], [.035, .035], 5)
+            add_sweep(WV, WF, WM, 0, [c + Vector((-.32, 0, .15)), c + Vector((0, 0, .05)), c + Vector((.32, 0, .15))],
+                      [.05, .05, .05], 5)
         lights.append({"name": "bulb_%02d" % i, "object": "bulbs", "kind": "point",
                        "position_cm": [round(c.x, 2), round(c.y, 2), round(c.z, 2)],
                        "color_temperature_k": p["color_temperature"], "power_w": .5 if style != "fairy" else .06,
@@ -85,6 +141,8 @@ def wall_drape(p):
     mesh_object(o, "bulbs", V, F, ["bulb_string"], FM)
     if SV:
         mesh_object(o, "sockets", SV, SF, ["cable_dark"], SM)
+    if WV:
+        mesh_object(o, "filaments", WV, WF, ["brass"], WM)
     dm = decor_meta(o, "wall_lights", "rect", "wall", 1)
     set_dynamic(o, light_sources=lights, decor=dm)
     return o

@@ -17,9 +17,18 @@ def tall(p):
     usable=inner_top-toe-1.4
     pitch=usable/n
     if pitch<13 or w<45 or d<32:raise ValueError("Unsafe chest/drawer proportions")
-    cube(r,"top_panel",(w,d,top),(0,0,h-top/2),body,bevel_mm=2)
+    # Profiled top: overhangs the drawer fronts (no exposed slot above the
+    # top drawer), rounded thumbnail edge plus a stepped sub-moulding.
+    over=2.2;mould=1.2
+    cube(r,"top_panel",(w,d+over,top),(0,-over/2,h-top/2),body,bevel_mm=6)
+    cube(r,"top_moulding",(w-1.2,d+1.0,mould),(0,-.5,h-top-mould/2+.05),body,bevel_mm=4)
+    # Wooden front rail closes the carcass between the moulding and top drawer.
+    cube(r,"top_front_rail",(w-2*side,2,1.9),(0,-d/2+1,h-top-.95),body,bevel_mm=.5)
     for sign,lab in ((-1,"left"),(1,"right")):
-        cube(r,"carcass_"+lab,(side,d,h-toe-top),(sign*(w-side)/2,0,(h+toe-top)/2),body,bevel_mm=1)
+        cube(r,"carcass_"+lab,(side,d,h-toe-top),(sign*(w-side)/2,0,(h+toe-top)/2),body,bevel_mm=3)
+        # Rounded front edge-banding stile profiles the side panel edge.
+        cube(r,"side_stile_"+lab,(side,1.4,h-toe-top-mould),
+             (sign*(w-side)/2,-d/2-.2,(h+toe-top-mould)/2),body,bevel_mm=5)
     cube(r,"back_panel",(w-2*side,back,h-toe-top),(0,(d-back)/2,(h+toe-top)/2),body,bevel_mm=.6)
     cube(r,"bottom_panel",(w-2*side,d-back,1.8),(0,-back/2,toe+1),body,bevel_mm=.8)
     cube(r,"recessed_toe_kick",(w-8,1.7,toe),(0,-d/2+5,toe/2),body,bevel_mm=.7)
@@ -45,7 +54,7 @@ def tall(p):
             cube(r,f"carcass_rail_{i+1}",(w-2*side,2,1.8),(0,-d/2+3,lo+pitch),body,bevel_mm=.5)
     set_dynamic(r,support_surfaces=[{"name":"top","kind":"shelf","surface_height_cm":h,
          "size_cm":[w,d],"center_cm":[0,0,h],"max_load_kg":5}],
-         component_rules={"fixed_parts":["top_panel","back_panel","bottom_panel","recessed_toe_kick"],
+         component_rules={"fixed_parts":["top_panel","top_moulding","top_front_rail","back_panel","bottom_panel","recessed_toe_kick"],
          "repeat_modules":[f"drawer_{i+1}_face" for i in range(n)],
          "stretch_zone":["top_panel","bottom_panel","back_panel"],
          "reposition_supports":[f"carcass_rail_{i+1}" for i in range(n-1)],

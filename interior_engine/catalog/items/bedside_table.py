@@ -39,14 +39,20 @@ def drawer(p):
              (s*(drawer_width-1.1)/2,cy,drawer_bottom+1.1+(inner_h-1.1)/2),wood,bevel_mm=.6)
     cube(r,"drawer_box_rear",(drawer_width-2.2,1.1,inner_h-1.1),
          (0,cy+drawer_depth/2-.55,drawer_bottom+1.1+(inner_h-1.1)/2),wood,bevel_mm=.6)
-    front_y=-d/2-.45
-    cube(r,"drawer_inset_front",(w-2*panel-.65,1.6,drawer_h-1.2),
-         (0,front_y,drawer_bottom+drawer_h/2-.2),wood,bevel_mm=1.4)
-    # Real inset horizontal pull, not a black decal. Brass/dark bar and two standoffs.
+    # 2026-11-14 form QA: the front used to sit 1.25 cm proud with a 0.8 cm gap under the top,
+    # reading as an ajar drawer. It is now truly inset: its face is flush with the carcass front
+    # (y=-d/2), with an even 2 mm reveal to the top board, the sides and the separator.
+    front_t=1.6
+    front_y=-d/2+front_t/2
+    front_z0=drawer_bottom+panel/2+.2; front_z1=top_z-.2
+    cube(r,"drawer_inset_front",(w-2*panel-.4,front_t,front_z1-front_z0),
+         (0,front_y,(front_z0+front_z1)/2),wood,bevel_mm=1.0)
+    # Real horizontal pull, not a black decal. Brass/dark bar on two standoffs from the face.
     pull_z=drawer_bottom+drawer_h*.52
-    cube(r,"drawer_pull_bar",(min(w*.35,18),1.1,.9),(0,front_y-1.4,pull_z),accent,bevel_mm=.8)
+    pull_y=-d/2-1.6
+    cube(r,"drawer_pull_bar",(min(w*.35,18),1.1,.9),(0,pull_y,pull_z),accent,bevel_mm=.8)
     for s,label in ((-1,"left"),(1,"right")):
-        cube(r,"pull_mount_"+label,(.8,1.5,.8),(s*min(w*.14,7),front_y-.9,pull_z),accent,bevel_mm=.3)
+        cube(r,"pull_mount_"+label,(.8,1.5,.8),(s*min(w*.14,7),-d/2-.75,pull_z),accent,bevel_mm=.3)
     # Actual visible lower niche. Independent four tapered-looking rectangular legs.
     for s,label in ((-1,"left"),(1,"right")):
         for t,edge in ((-1,"front"),(1,"rear")):
@@ -64,7 +70,7 @@ def drawer(p):
         "reposition_supports":["leg_left_front","leg_left_rear","leg_right_front","leg_right_rear"],
         "material_slots":{"casework":"wood_or_lacquer","drawer":"wood_or_lacquer","pull":"metal"},
         "anchor_rules":{"floor_contact":[0,0,0],"top_center":[0,0,h],
-                        "drawer_pull":[0,front_y-1.4,pull_z],
+                        "drawer_pull":[0,pull_y,pull_z],
                         "open_niche":[0,-d/2,base_z+panel],
                         "drawer_travel_verified":False,
                         "wall_anchor_engineering_verified":False}})

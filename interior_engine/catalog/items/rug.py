@@ -10,11 +10,12 @@ engine sizes / positions the rug from the target footprint; width/depth here are
 Rugs are centred on x=y=0, lying on z=0, long axis along X. Inputs in cm. No random numbers.
 """
 import math
-from interior_engine.catalog.modeling import root
+import bpy, bmesh
+from interior_engine.catalog.modeling import root, attach
+from interior_engine.materials.pbr import create
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items._casework import boxes, set_dynamic
 from interior_engine.catalog.items._occasional import outline_rrect, slab, sweep_closed
-from interior_engine.catalog.items._soft import tuft_wave
 from interior_engine.catalog.items._decor import add_sweep, mesh_object
 
 COLORWAYS = {  # field, border / binding
@@ -28,7 +29,116 @@ CORNER = 1.5  # plan corner radius of rect rugs (cm)
 
 
 def _edge_radius(th, edge):
-    return th * .62 if edge == "whipped" else th * .5 + .1
+    # 2026-11-14 form QA r1b ("razor-sharp" bound edge): the bound tape is a fuller rolled edge.
+    return th * .62 if edge == "whipped" else th * .55 + .25
+
+
+def _hash(i, j):
+    """Deterministic 0..1 value per grid cell (no random module, platform-stable)."""
+    v = math.sin(i * 127.1 + j * 311.7) * 43758.5453
+    return v - math.floor(v)
+
+
+def _pile_surface(o, part, w, d, height, material, circular=False, border=0, weave=False):
+    """2026-11-14 form QA r1b (wool read as flat felt / paper; jute as mottled noise): replaces the
+    smooth tuft_wave sheet with a real pile / weave relief. Wool: per-tuft height jitter (~0.7 mm)
+    on a ~0.8 cm tuft grid plus the old gentle undulation. Jute / flatweave:
+    a basket-weave of raised strands (~1.6 cm strand pitch, cells alternate direction) that reads
+    as woven jute. Relief fades to the base height at the edge (no exposed step under the binding).
+    Vertex budget capped (~45-60 k) by coarsening the grid on very large rugs."""
+    a = max(4.0, w / 2 - border - 1.2); b = max(4.0, d / 2 - border - 1.2)
+    if weave:
+        step = max(.53, math.sqrt(4 * a * b / 60000.0)); period = max(1.6, 3 * step); cell = 2 * period
+    else:
+        step = max(.8, math.sqrt(4 * a * b / 45000.0))
+
+    def relief(x, y, i, j, edge):
+        if weave:
+            cx, cy = math.floor((x + a) / cell), math.floor((y + b) / cell)
+            if (cx + cy) % 2:
+                r = math.sin(math.pi * x / period) ** 2
+            else:
+                r = math.sin(math.pi * y / period) ** 2
+            z = .05 + edge * (.14 * r + .02 * _hash(i, j))
+        else:
+            und = .10 * math.sin(x * .077 + y * .041) ** 2 + .08 * math.sin(y * .083 - x * .031) ** 2
+            z = .06 + edge * (und + .07 * _hash(i, j))
+        return height + z
+
+    V = []; F = []
+    if circular:
+        R = min(a, b); nr = max(4, int(R / step)); ns = max(48, min(720, int(2 * math.pi * R / (step * 1.4))))
+        V.append((0, 0, relief(0, 0, 0, 0, 1.0) / 100))
+        for j in range(1, nr + 1):
+            rr = R * j / nr; edge = min(1.0, (R - rr) / 3.0 + .15) if j < nr else 0.0
+            for i in range(ns):
+                t = 2 * math.pi * i / ns
+                x, y = rr * math.cos(t), rr * math.sin(t)
+                V.append((x / 100, y / 100, relief(x, y, i, j, edge) / 100))
+        for i in range(ns):
+            F.append((0, 1 + i, 1 + (i + 1) % ns))
+        for j in range(1, nr):
+            r0 = 1 + (j - 1) * ns; r1 = 1 + j * ns
+            for i in range(ns):
+                i2 = (i + 1) % ns
+                F.append((r0 + i, r1 + i, r1 + i2, r0 + i2))
+    else:
+        nx = max(4, int(2 * a / step)); ny = max(4, int(2 * b / step))
+        for j in range(ny + 1):
+            y = -b + 2 * b * j / ny
+            for i in range(nx + 1):
+                x = -a + 2 * a * i / nx
+                edge = 0.0 if i in (0, nx) or j in (0, ny) else min(1.0, (a - abs(x)) / 3.0 + .15, (b - abs(y)) / 3.0 + .15)
+                V.append((x / 100, y / 100, relief(x, y, i, j, edge) / 100))
+        for j in range(ny):
+            for i in range(nx):
+                k = j * (nx + 1) + i
+                F.append((k, k + 1, k + nx + 2, k + nx + 1))
+    me = bpy.data.meshes.new(part); me.from_pydata(V, [], F); me.update()
+    bm = bmesh.new(); bm.from_mesh(me)
+    for f in bm.faces:
+        if f.normal.z < 0:
+            f.normal_flip()
+    bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(part, me); bpy.context.collection.objects.link(ob); attach(ob, o, part)
+    for f in me.polygons:
+        f.use_smooth = True
+    me.materials.append(create(material))
+    return ob
+
+
+def _resample_closed(outline, pitch):
+    """Points every ~`pitch` cm along a closed (x, y) outline, with the outward normal at each
+    (outline is counter-clockwise, as outline_rrect / the round-rug circle are)."""
+    n = len(outline); segs = []; total = 0.0
+    for i in range(n):
+        (x0, y0), (x1, y1) = outline[i], outline[(i + 1) % n]
+        L = math.hypot(x1 - x0, y1 - y0); segs.append((x0, y0, x1, y1, L)); total += L
+    count = max(8, int(total / pitch)); out = []; si = 0; acc = 0.0
+    for k in range(count):
+        s = total * k / count
+        while si < n - 1 and acc + segs[si][4] < s:
+            acc += segs[si][4]; si += 1
+        x0, y0, x1, y1, L = segs[si]; t = (s - acc) / L if L else 0.0
+        out.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, (y1 - y0) / (L or 1), -(x1 - x0) / (L or 1)))
+    return out
+
+
+def _whip_stitch(o, outline, zc, rb, squash, mat):
+    """2026-11-14 form QA r1b (whipped edge was a plain thin rim): real whip-stitch yarn wrapped
+    helically around the round edge cord, ~0.9 cm stitch pitch, slightly sunk into the cord."""
+    pitch = .9; per = 5
+    pts = _resample_closed(outline, pitch / per)
+    V, F, FM = [], [], []
+    run = []
+    for k, (x, y, ex, ey) in enumerate(pts):
+        phi = 2 * math.pi * k / per
+        rr = rb * .93
+        c, s_ = math.cos(phi) * rr, math.sin(phi) * rr * squash
+        run.append((x + ex * c, y + ey * c, max(.12, zc + s_)))
+    run.append(run[0])
+    add_sweep(V, F, FM, 0, run, [.12] * len(run), sides=4)
+    mesh_object(o, "whip_stitch", V, F, [mat], FM, smooth=True)
 
 
 def _build(o, outline_fn, w, d, p, round_shape=False):
@@ -42,34 +152,37 @@ def _build(o, outline_fn, w, d, p, round_shape=False):
     if p["pattern"] == "border":
         bw = min(p["border_width"], min(w, d) * .25)
         slab(o, "field", outline_fn(w - 2 * (inset + bw), d - 2 * (inset + bw)), th * .4, th + .1, field, 3.0)
-    squash = 1.0 if edge == "whipped" else .62
-    sweep_closed(o, "edge_binding", outline_fn(w - 2 * rb, d - 2 * rb), max(th * .5, rb * squash), rb, binding_mat, 10, squash)
-    # Add a dense, subtly undulating tuft surface above the original sound backing.
-    # Border relief stays visible; height remains below ordinary door-sweep clearance.
+    squash = 1.0 if edge == "whipped" else .78
+    zc = max(th * .5, rb * squash)
+    sweep_closed(o, "edge_binding", outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, binding_mat, 12, squash)
+    if edge == "whipped":
+        _whip_stitch(o, outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, squash, field if binding_mat != field else border)
     field_inset = min(p["border_width"], min(w, d) * .25) if p["pattern"] == "border" else 0
-    tuft_wave(o, "surface_relief", w - 2 * inset, d - 2 * inset,
-              th + (.1 if p["pattern"] == "border" else 0), field,
-              circular=round_shape, border=field_inset)
+    _pile_surface(o, "surface_relief", w - 2 * inset, d - 2 * inset,
+                  th + (.1 if p["pattern"] == "border" else 0), field,
+                  circular=round_shape, border=field_inset, weave=(field == "jute_rug"))
     if edge == "fringe" and not round_shape:
-        L = 6.0; pitch = 1.1; n = int((d - 2 * rb) / pitch)
+        # 2026-11-14 form QA r1b (fringe invisible: 1.2 mm single threads lying flat): knotted
+        # bundles every 1.6 cm, each a knot at the rug end plus three 2-2.4 mm cotton strands
+        # splaying out ~6 cm (same projection as before), resting on the floor.
+        L = 6.0; pitch = 1.6; n = int((d - 2 * rb) / pitch)
         y0 = -(n - 1) * pitch / 2
-        items = []
+        V, F, FM = [], [], []
         for s in (-1, 1):
             for i in range(n):
-                items.append(((L, .32, .22), (s * (w / 2 + L / 2 - .5), y0 + i * pitch, .14)))
-        # Bent fibre bundles with stable staggered lengths instead of straight bars.
-        V, F, FM = [], [], []
-        for k, (size, center) in enumerate(items):
-            s = -1 if center[0] < 0 else 1
-            length = size[0] * (.82 + .18 * (1 + math.sin(k * 2.399)) / 2)
-            start_x = s * (w / 2 - .7)
-            y = center[1]
-            wiggle = .19 * math.sin(k * 1.67)
-            pts = [(start_x, y, .17),
-                   (start_x + s * length * .34, y + wiggle * .25, .14),
-                   (start_x + s * length * .7, y + wiggle, .12),
-                   (start_x + s * length, y + wiggle * .68 + .09 * math.sin(k), .10)]
-            add_sweep(V, F, FM, 0, pts, [.12, .105, .085, .055], sides=5)
+                k = i + (0 if s < 0 else n)
+                y = y0 + i * pitch
+                kx = s * (w / 2 + .15)   # knot just outside the bound edge (visible)
+                add_sweep(V, F, FM, 0, [(kx - s * .45, y, .42), (kx + s * .35, y, .40)], [.40, .36], sides=8)
+                for q, dy in enumerate((-.32, 0.0, .32)):
+                    length = L * (.80 + .20 * (1 + math.sin(k * 2.399 + q * 1.7)) / 2) - 1.4
+                    wig = .25 * math.sin(k * 1.67 + q * 2.1)
+                    sx = kx + s * .3
+                    pts = [(sx, y + dy * .4, .36),
+                           (sx + s * length * .35, y + dy + wig * .3, .24),
+                           (sx + s * length * .7, y + dy * 1.3 + wig, .19),
+                           (sx + s * length, y + dy * 1.5 + wig * .7, .14)]
+                    add_sweep(V, F, FM, 0, pts, [.24, .21, .17, .12], sides=6)
         mesh_object(o, "fringe", V, F, ["cotton_white"], FM, smooth=True)
 
 

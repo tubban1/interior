@@ -18,14 +18,28 @@ from interior_engine.catalog.items._festive import lathe_into, flame_profile, wi
 WAX = ["wax_ivory", "wax_blush", "wax_sage", "wax_charcoal"]
 
 
-def _wick_flame(o, z_pool, fw, fh, lit, lean=.12):
+def _wick(V, F, FM, base, h, lean, r0):
+    """Local wick (form QA r2: the shared 0.5 mm wick vanished under the flame): same curved
+    cord, but thicker (r0 cm at the root) with a charred, slightly tapered tip."""
+    from mathutils import Vector
+    from interior_engine.catalog.items._decor import add_sweep
+    b = Vector(base)
+    pts = [b + Vector((lean * h * (k / 4) ** 2, 0, h * k / 4)) for k in range(5)]
+    add_sweep(V, F, FM, 0, pts, [r0, r0 * .95, r0 * .9, r0 * .85, r0 * .7], 8)
+    return pts[-1]
+
+
+def _wick_flame(o, z_pool, fw, fh, lit, lean=.12, wl=1.0, overlap=.45, wr=None):
     V, F, FM = [], [], []
-    tip = wick(V, F, FM, 0, (0, 0, z_pool - .1), 1.0, lean)
+    if wr is None:
+        tip = wick(V, F, FM, 0, (0, 0, z_pool - .1), wl, lean)
+    else:
+        tip = _wick(V, F, FM, (0, 0, z_pool - .1), wl, lean, wr)
     mesh_object(o, "wick", V, F, ["wick_black"], FM)
     lights = []
     if lit == "on":
         V, F, FM = [], [], []
-        base = (tip.x * .6, tip.y, tip.z - .45)
+        base = (tip.x * .6, tip.y, tip.z - overlap)
         lathe_into(V, F, FM, 0, flame_profile(fw, fh), base, 20)
         mesh_object(o, "flame", V, F, ["flame"], FM)
         lights.append(flame_light("flame", (base[0], base[1], base[2] + fh * .35)))
@@ -47,9 +61,20 @@ def pillar(p):
         prof, hd = dish_profile(Rd, .72, 1.3, .45, .55, .25, 14)
         lathe(o, "dish", prof, "ceramic" if p["dish"] == "ceramic" else "brass", 64)
         z0 = .25 + .45
-    prof = [(0, z0), (R - .4, z0), (R - .1, z0 + .08), (R, z0 + .4)] + [(r, z + z0) for r, z in _melt_top(R, H)]
+    # Form QA r2: melt detail was too shallow to read -> deeper pool (1.2 cm) under a taller
+    # rounded lip, a few wax runs over the rim, and a thicker wick standing clear of the flame.
+    pool = 1.2
+    prof = [(0, z0), (R - .4, z0), (R - .1, z0 + .08), (R, z0 + .4)] + [(r, z + z0) for r, z in _melt_top(R, H, pool, .55)]
     lathe(o, "wax", prof, p["wax"], 64)
-    lights = _wick_flame(o, z0 + H - .7, 1.05, 2.7, p["lit"])
+    V, F, FM = [], [], []
+    for k, (a, ln) in enumerate(((.4, 2.6), (2.3, 1.5), (4.1, 3.4))):
+        # each run: a slim teardrop hugging the side wall, starting just under the lip
+        zt = z0 + H - .45; zb = zt - ln
+        cx, cy = (R - .02) * math.cos(a), (R - .02) * math.sin(a)
+        drip = [(0, zb), (.18, zb + .12), (.24, zb + .4), (.2, zb + ln * .6), (.16, zt - .1), (0, zt)]
+        lathe_into(V, F, FM, 0, drip, (cx, cy, 0), 12)
+    mesh_object(o, "wax_drips", V, F, [p["wax"]], FM)
+    lights = _wick_flame(o, z0 + H - pool, 1.05, 2.7, p["lit"], wl=1.25, overlap=.25, wr=.1)
     set_dynamic(o, light_sources=lights, decor=decor_meta(o, "candle", "round", "surface", 1, base_part="dish" if p["dish"] != "none" else "wax"))
     return o
 
@@ -71,7 +96,9 @@ def taper(p):
     side = _spline([(R0, zb), (R0, zb + Ht * .35), (R0 * .9, zb + Ht * .8), (R0 * .78, zb + Ht - .3)], 10)
     prof = [(0, zb), (R0 - .1, zb)] + side + [(R0 * .55, zb + Ht - .05), (R0 * .25, zb + Ht), (0, zb + Ht)]
     lathe(o, "wax", prof, p["wax"], 40)
-    lights = _wick_flame(o, zb + Ht + .05, .85, 2.4, p["lit"], .08)
+    # Form QA r2: wick was hidden inside the flame -> thicker charred wick with ~0.8 cm
+    # showing between the wax tip and the flame base (flame top stays < declared 38 cm).
+    lights = _wick_flame(o, zb + Ht + .05, .85, 2.4, p["lit"], .08, wl=1.1, overlap=.15, wr=.085)
     set_dynamic(o, light_sources=lights, decor=decor_meta(o, "candle", "round", "surface", 1, base_part="holder"))
     return o
 

@@ -22,7 +22,10 @@ def two_tier(p):
    tire=cylinder(o,"caster_wheel_%d_%d"%(i,j),3.5,2.7,(sx*(x-1.5),sy*y,3.5),"metal_dark",32,.6)
    tire.rotation_euler[0]=math.pi/2
    cube(o,"caster_mount_%d_%d"%(i,j),(3.5,3.6,2),(sx*x,sy*y,7),f,.6)
- line(o,"push_handle",[(x,0,h-1),(x+10,0,h+2),(x+10,-d*.23,h+2)],9.5,f)
+ # 2026-11-14 form QA r1b (L handle floated above the top tray corner: it started at y=0 where no
+ # upright exists): U push handle whose two posts continue the right-hand uprights (tube 0.95 cm
+ # radius inside the 2.8 cm upright section), cranked out 10 cm (bbox max x unchanged) and joined by a grip rail.
+ line(o,"push_handle",[(x,-y,h-5),(x,-y,h-.5),(x+10,-y,h+1),(x+10,y,h+1),(x,y,h-.5),(x,y,h-5)],9.5,f)
  set_dynamic(o,support_surfaces=[{"name":"upper","kind":"shelf","surface_height_cm":h-7,"size_cm":[w-4,d-4],"center_cm":[0,0,h-7],"max_load_kg":9},{"name":"lower","kind":"shelf","surface_height_cm":h*.29,"size_cm":[w-4,d-4],"center_cm":[0,0,h*.29],"max_load_kg":10}],component_rules={"fixed_parts":["upright_0_0","upright_0_1","upright_1_0","upright_1_1"],"stretch_zone":["tray_base_upper","tray_base_lower"],"repeat_modules":["caster_wheel_%d_%d"%(i,j) for i in range(2) for j in range(2)],"material_slots":{"shelves":"wood","frame":"metal","wheels":"dark_metal"}})
  return o
 def install(register):

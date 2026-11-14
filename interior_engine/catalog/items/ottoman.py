@@ -25,18 +25,25 @@ def round_ottoman(p):
         # Form contract restricts leg height independently; layout remains physically valid.
         raise ValueError("ottoman clearance: height insufficient for leg height and cushion")
     frame_h=plinth_top-leg_h
-    cylinder(o,"frame_substructure",d/2-1.5,frame_h,(0,0,leg_h+frame_h/2), "dark_wood",vertices=64,bevel_mm=5)
+    # 2026-11-14 form QA r1b: the drum is upholstered (wrapped in the seat fabric, not a bare
+    # wood-grain shell); a recessed dark-wood base plate under it carries the legs, which now
+    # stand well inside the drum footprint and visibly screw into that plate.
+    base_t=1.8
+    cylinder(o,"frame_substructure",d/2-.8,frame_h-base_t+.2,(0,0,leg_h+base_t+(frame_h-base_t+.2)/2-.2),fab,vertices=80,bevel_mm=10)
+    cylinder(o,"base_plate",d/2-4.0,base_t,(0,0,leg_h+base_t/2),"dark_wood",vertices=64,bevel_mm=3)
     # Upholstered cushion is a separated component. Only its valid diameter & loft are regenerated.
     cylinder(o,"upholstery_cushion",d/2,cushion_h,(0,0,plinth_top+cushion_h/2),fab,vertices=80,bevel_mm=18)
-    # Piping and seam form local geometry, not a scaled/painted line.
-    r=d/2-.5
-    for name,z in (("upper_piping",h-2.0),("lower_piping",plinth_top+.7)):
+    # Piping: a 1 cm cord sewn into the seam groove between cushion and drum, and one along the
+    # top edge of the drum skirt; local geometry, not a painted line.
+    for name,r,z,rad in (("upper_piping",d/2-.45,h-1.9,4.5),("lower_piping",d/2-.9,plinth_top+.05,5.0)):
         points=[(r*math.cos(2*math.pi*k/96),r*math.sin(2*math.pi*k/96),z) for k in range(97)]
-        line(o,name,points,2.4,fab)
-    span=max(9,d*.34)
-    for i,(x,y) in enumerate(((-span,-span),(-span,span),(span,-span),(span,span))):
-        tapered_leg(o,"leg_%d"%i,4.2,3.1,leg_h,(x,y,leg_h/2),wood,vertices=16)
-        # Fixed-size hardware anchor and contact pad. Only their locations change with diameter.
+        line(o,name,points,rad,fab)
+    rl=(d/2-4.0)*.72
+    for i,a in enumerate((45,135,225,315)):
+        x,y=rl*math.cos(math.radians(a)),rl*math.sin(math.radians(a))
+        tapered_leg(o,"leg_%d"%i,4.2,3.1,leg_h,(x,y,leg_h/2),wood,vertices=24)
+        # Fixed-size mounting plate (screwed to the base plate) and floor contact pad.
+        cylinder(o,"leg_mount_plate_%d"%i,3.0,.5,(x,y,leg_h-.25),"metal_dark",vertices=24,bevel_mm=.5)
         cylinder(o,"foot_pad_%d"%i,1.65,.45,(x,y,.225),"dark_wood",vertices=20,bevel_mm=.4)
     # Provenance-friendly semantic information for a future Three.js component assembler.
     set_dynamic(o,support_surfaces=[{"name":"seat","kind":"seat",
@@ -45,7 +52,7 @@ def round_ottoman(p):
          component_rules={"fixed_parts":["leg_0","leg_1","leg_2","leg_3"],
              "regenerated_parts":["upholstery_cushion","upper_piping","lower_piping"],
              "reposition_supports":["leg_0","leg_1","leg_2","leg_3"],
-             "material_slots":{"upholstery":"fabric","legs":"wood_or_metal","frame":"wood"}})
+             "material_slots":{"upholstery":"fabric","legs":"wood_or_metal","drum":"fabric","base_plate":"wood"}})
     return o
 
 def install(register):

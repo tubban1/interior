@@ -23,6 +23,12 @@ def _lathe_y(o, part, prof, mat, seg=96):
     """Revolve (r, depth) around the wall normal: depth 0 = wall face, growing toward -Y (the room)."""
     ob = lathe(o, part, prof, mat, seg)
     ob.rotation_euler[0] = math.pi / 2   # local +Z -> world -Y
+    if mat == "mirror":
+        # Flat reflective faces must keep axial normals: smooth shading blends the centre fan with
+        # the rim and bends glTF vertex normals 45-85 deg, so WebGL shows a convex "fisheye" mirror.
+        for poly in ob.data.polygons:
+            if abs(poly.normal.z) > 0.999:
+                poly.use_smooth = False
     return ob
 
 

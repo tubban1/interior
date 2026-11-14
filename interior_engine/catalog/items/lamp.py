@@ -287,7 +287,38 @@ def table_ceramic(p):
     lathe(o,"unglazed_foot",_round([(0,0),(Rb*.56,0),(Rb*.58,.9),(0,.9)],.25),"ceramic",64)
     ctrl=[(Rb*.58,.9),(Rb*.80,hb*.10),(Rb*.98,hb*.30),(Rb*1.0,hb*.42),(Rb*.90,hb*.62),(Rb*.55,hb*.82),(Rb*.30,hb*.93),(Rb*.29,hb*.985),(Rb*.33,hb)]
     body=[(0,.9)]+_spline(ctrl,40)+[(Rb*.31,hb+.3),(0,hb+.3)]
-    lathe(o,"ceramic_body",_round(body,.3),p["glaze"],96)
+    cb=lathe(o,"ceramic_body",_round(body,.3),p["glaze"],96)
+    # 2026-11-14 form QA r1b: the exporter's box projection split this round body into flat-looking
+    # bands (baked glaze/normal changed at every axis switch). Author wrap-around UVs in metres
+    # (u = angle on a circumference snapped to a whole number of 0.316 m glaze tiles, v = meridian
+    # arc length) in the exporter's AUTHORED_UV layer "authored_m", so the glaze runs seamlessly.
+    me=cb.data;uvl=me.uv_layers.new(name="authored_m")
+    tile=300.0/950.0
+    circ=max(1,round(2*math.pi*(Rb/100)/tile))*tile
+    zs_=sorted({round(v.co.z,6) for v in me.vertices})
+    prof_r={}
+    for v in me.vertices:
+        k=round(v.co.z,6);prof_r[k]=max(prof_r.get(k,0.0),math.hypot(v.co.x,v.co.y))
+    arc={};acc=0.0;prev=None
+    for k in zs_:
+        if prev is not None:acc+=math.hypot(k-prev,prof_r[k]-prof_r[prev])
+        arc[k]=acc;prev=k
+    for poly in me.polygons:
+        angs=[]
+        for li in poly.loop_indices:
+            co=me.vertices[me.loops[li].vertex_index].co
+            angs.append(None if math.hypot(co.x,co.y)<1e-6 else math.atan2(co.y,co.x)%(2*math.pi))
+        known=[a for a in angs if a is not None]
+        ref=known[0] if known else 0.0
+        fixed=[]
+        for a in angs:
+            if a is None:a=sum(known)/len(known) if known else 0.0
+            if a-ref>math.pi:a-=2*math.pi
+            elif ref-a>math.pi:a+=2*math.pi
+            fixed.append(a)
+        for li,a in zip(poly.loop_indices,fixed):
+            co=me.vertices[me.loops[li].vertex_index].co
+            uvl.data[li].uv=(a/(2*math.pi)*circ,arc[round(co.z,6)])
     lathe(o,"neck_cap",_round([(0,hb+.2),(Rb*.36,hb+.2),(Rb*.30,hb+1.6),(1.1,hb+2.4),(0,hb+2.4)],.3),"brass",48)
     zs=zb+hs*.30
     rod(o,"stem",(0,0,hb+2.2),(0,0,zs-4.0),.55,.55,"brass",20,.15)
@@ -301,6 +332,12 @@ def table_ceramic(p):
     lathe(o,"harp_saddle",_round([(0,hz-.6),(hr+.4,hz-.6),(hr+.4,hz+.6),(0,hz+.6)],.2),"brass",32)
     lathe(o,"finial",_round([(0,sad),(.6,sad),(.6,sad+.5)],.1)+[(1.0*math.cos(a),sad+1.0+1.0*math.sin(a)) for a in [math.radians(-80+170*k/8) for k in range(9)]],"brass",32)
     drum_shade(o,zb,hs,R,R*.80,p["shade_fabric"],"brass")
+    # 2026-11-14 form QA r1b: on this tapered shade the proud glue-seam strip read as a light stripe
+    # in back views; drop it for this form only (drum_shade itself is shared and unchanged).
+    for ch in list(o.children):
+        if ch.name.split(".")[0].endswith("__shade_seam"):
+            me_=ch.data;bpy.data.objects.remove(ch,do_unlink=True)
+            if me_ is not None and me_.users==0:bpy.data.meshes.remove(me_)
     line(o,"power_cord",[(0,Rb*.5,.45),(0,Rb*1.05,.4),(2,Rb+8,.4),(6,Rb+20,.4)],2.4,"dark_wood")
     light_meta(o,(0,0,c),"point",None,p,"shade_glow",["bulb","shade_glow"])
     return o

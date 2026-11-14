@@ -35,7 +35,9 @@ def body_profile(Dm):
 # Rolled knot; the last ring (r .36 at the neck) sits inside the closed body neck (r ~.035 D,
 # body pole 1.5 mm lower). The (0, .05) pole caps it so every shell is closed (2026-11-11 QA:
 # the former open rim was a hidden overlap join, not a visible hole).
-KNOT = [(0, -1.3), (.32, -1.25), (.52, -1.0), (.55, -.65), (.42, -.3), (.3, -.1), (.36, 0), (0, .05)]
+# 2026-11-14 form QA: radii x1.45 so the rolled lip reads at room scale (~1.6 cm wide); the neck
+# ring (r .52) still sits inside the body neck (r >= .035 D = .7 cm at the smallest diameter).
+KNOT = [(0, -1.3), (.46, -1.25), (.75, -1.0), (.8, -.65), (.61, -.3), (.44, -.1), (.52, 0), (0, .05)]
 
 
 def _balloon(V, F, FM, mi, base, Dm, lean_axis, lean):
@@ -51,8 +53,9 @@ def _balloon(V, F, FM, mi, base, Dm, lean_axis, lean):
     return Vector(base), top, ctr
 
 
-def _string(V, F, FM, a, b, r, curls=True):
-    """Curling-ribbon string from knot a down to anchor b (cm), gentle sway, spiral curls above b."""
+def _string(V, F, FM, a, b, r, curls=True, idx=0, axis=None):
+    """Curling-ribbon string from knot a down to anchor b (cm), gentle sway, spiral curls above b.
+    With a weight (b.z > 0) a curled ribbon tail also spills from the weight top onto the surface."""
     pts = []
     n = 24
     sway = Vector((r.uniform(-1, 1), r.uniform(-1, 1), 0)) * 2.0
@@ -61,25 +64,55 @@ def _string(V, F, FM, a, b, r, curls=True):
         q = a.lerp(b, t) + sway * math.sin(math.pi * t)
         pts.append(q)
     if curls:
-        # replace the last 12 cm above the anchor by 3 loose spiral turns
-        cut = max(2, int(n * (1 - min(.5, 12 / max(1, (a - b).length)))))
+        # 2026-11-14 form QA: curls were 1.1 cm spirals of a 0.7 mm string (invisible). Now the
+        # last ~22 cm above the anchor is 4 loose turns of ~4.5 cm diameter curling ribbon.
+        cut = max(2, int(n * (1 - min(.5, 22 / max(1, (a - b).length)))))
         c0 = pts[cut]; pts = pts[:cut + 1]
-        turns = 2.5; m = 30; rad = 1.1
+        turns = 4.0; m = 64; rad = 2.3
         for k in range(1, m + 1):
             t = k / m
             ang = 2 * math.pi * turns * t
             q = c0.lerp(b + Vector((0, 0, 1.5)), t) + Vector((math.cos(ang) - 1, math.sin(ang), 0)) * rad * math.sin(math.pi * min(1, t * 1.15))
             pts.append(q)
         pts.append(b + Vector((0, 0, .3 if b.z > .01 else .08)))
-    add_sweep(V, F, FM, 0, pts, [.07] * len(pts), 5)
+    add_sweep(V, F, FM, 0, pts, [.1] * len(pts), 6)
+    # Ribbon tie round the knot neck (r .44 at 1.2 cm above the knot bottom), following the lean.
+    ax = (axis or Vector((0, 0, 1))).normalized()
+    e1 = ax.cross(Vector((1, 0, 0)) if abs(ax.x) < .9 else Vector((0, 1, 0))).normalized(); e2 = ax.cross(e1)
+    c = a - Vector((0, 0, .1)) + ax * 1.2
+    tie = [c + (e1 * math.cos(2 * math.pi * k / 16) + e2 * math.sin(2 * math.pi * k / 16)) * .5 for k in range(17)]
+    add_sweep(V, F, FM, 0, tie, [.1] * len(tie), 6)
+    if curls and b.z > .01:
+        # Curled tail: leaves the weight top horizontally above its shoulder, then drops in a
+        # helix to rest on the surface 8-9 cm out. Direction from the string index (no rng use).
+        ang0 = math.radians(40 + 137.5 * idx)
+        u = Vector((math.cos(ang0), math.sin(ang0), 0))
+        tail = []
+        m = 70
+        for k in range(m + 1):
+            t = k / m
+            if t < .4:
+                s_ = t / .4; rr = .5 + 5.0 * s_; z = b.z + .3 - 1.3 * s_
+            else:
+                s_ = (t - .4) / .6; rr = 5.5 + 3.5 * s_; z = (b.z - 1.0) * (1 - s_) ** 1.3 + .25 * s_
+            pc = b.xy.to_3d() + u * rr; pc.z = z
+            amp = 1.1 * min(1.0, t / .25) * min(1.0, (1 - t) * 6)
+            side = Vector((-u.y, u.x, 0))
+            ph = 2 * math.pi * 5 * t
+            q = pc + side * amp * math.cos(ph) + Vector((0, 0, amp * math.sin(ph)))
+            q.z = max(.12, q.z)
+            tail.append(q)
+        add_sweep(V, F, FM, 0, tail, [.1] * len(tail), 6)
 
 
 def _weight(o, mat, at):
+    """Realistic turned balloon weight, ~6.8 cm across x 7.9 cm tall (was 4.5 x 5.25 cm)."""
     V, F, FM = [], [], []
     prof = [(0, 0), (1.9, 0), (2.2, .25), (2.25, .9), (1.9, 2.2), (1.2, 3.3), (.6, 3.9), (.35, 4.6), (.5, 4.9), (.45, 5.2), (0, 5.25)]
+    prof = [(rr * 1.5, z * 1.5) for rr, z in prof]
     lathe_into(V, F, FM, 0, prof, at, 32)
     mesh_object(o, "weight", V, F, [mat], FM)
-    return 5.0
+    return 5.25 * 1.5
 
 
 def _build(o, specs, anchor_mat, r):
@@ -89,12 +122,12 @@ def _build(o, specs, anchor_mat, r):
     tops = []
     for mat, Dm, base, ax, ln in specs:
         k, top, ctr = _balloon(V, F, FM, mats.index(mat), base, Dm, ax, ln)
-        tops.append(k)
+        tops.append((k, ctr - k))
     mesh_object(o, "balloons", V, F, mats, FM)
     hz = _weight(o, anchor_mat, (0, 0, 0)) if anchor_mat != "none" else 0.0
     V, F, FM = [], [], []
-    for k in tops:
-        _string(V, F, FM, k + Vector((0, 0, .1)), Vector((0, 0, hz)), r, curls=True)
+    for i, (k, axis) in enumerate(tops):
+        _string(V, F, FM, k + Vector((0, 0, .1)), Vector((0, 0, hz)), r, curls=True, idx=i, axis=axis)
     rib = RIBBON.get(specs[0][0], "ribbon_ivory")
     mesh_object(o, "strings", V, F, [rib], FM)
 
