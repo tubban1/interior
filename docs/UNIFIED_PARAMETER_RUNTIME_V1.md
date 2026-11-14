@@ -11,8 +11,8 @@ misrepresent a static GLB as an arbitrarily deformable object.**
 | S0 design taxonomy | 1,208 candidate forms, 500 families, 173 semantic types | Design-only; not an implemented Blender/Three.js promise |
 | Live Blender 5.2.1 LTS source registry | 223 registered forms, 1,237 native source parameter definitions | Authoritative form-specific types, defaults, min/max, enum and units; can generate offline |
 | Older cloud catalog index | 132 registered forms, 772 parameter descriptions | Previously collapsed 571 parameter ranges/choices to a single published GLB tier |
-| Published GLB manifest | 105 reviewed and published immutable GLBs | 105 exact baked parameter tuples; no arbitrary geometry at runtime |
-| Audited published material channels | 105/105 real GLB JSON chunks checked; 338 occupied material slots; 53 material names | Per-item visual color on verified opaque material slots, preserving PBR normal/roughness and unrelated materials |
+| Published GLB manifest | 112 reviewed and published immutable GLBs | 112 exact baked parameter tuples; no arbitrary geometry at runtime |
+| Audited published material channels | 112/112 real GLB JSON chunks checked; 371 occupied material slots; 57 material names | Per-item visual color on verified opaque material slots, preserving PBR normal/roughness and unrelated materials |
 | New Blender geometry candidate | 260-cm sofa exported and reimported locally, exactly 260.0 cm wide | Real candidate, NOT approved/published yet |
 
 Of the 223 native source forms, 105 currently have one published tier each;

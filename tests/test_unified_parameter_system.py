@@ -15,14 +15,14 @@ class UnifiedParameterTests(unittest.TestCase):
         caps=parameter_system.capability_summary()
         self.assertEqual(caps["source_registered_forms"],223)
         self.assertEqual(caps["native_source_parameters"],1237)
-        self.assertEqual(caps["published_glb_tiers"],105)
-        self.assertEqual(caps["published_material_assets_audited"],105)
-        self.assertEqual(caps["material_channels_verified"],338)
+        self.assertEqual(caps["published_glb_tiers"],112)
+        self.assertEqual(caps["published_material_assets_audited"],112)
+        self.assertEqual(caps["material_channels_verified"],371)
         self.assertEqual(len(caps["catalog_forms"]),223)
         self.assertEqual(
-            sum(f["published_tiers"]>0 for f in caps["catalog_forms"]),105)
+            sum(f["published_tiers"]>0 for f in caps["catalog_forms"]),112)
         self.assertEqual(
-            sum(f["published_tiers"]==0 for f in caps["catalog_forms"]),118)
+            sum(f["published_tiers"]==0 for f in caps["catalog_forms"]),111)
         self.assertIn("Blender",caps["generation_pipeline"])
         self.assertEqual(caps["runtime_geometry_edits"],
                          "existing exact approved GLB parameter tuples ONLY")

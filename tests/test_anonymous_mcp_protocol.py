@@ -219,8 +219,8 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         ps=caps["parameter_system"]
         self.assertEqual(ps["source_registered_forms"],223)
         self.assertEqual(ps["native_source_parameters"],1237)
-        self.assertEqual(ps["published_material_assets_audited"],105)
-        self.assertEqual(ps["material_channels_verified"],338)
+        self.assertEqual(ps["published_material_assets_audited"],112)
+        self.assertEqual(ps["material_channels_verified"],371)
         self.assertEqual(len(ps["catalog_forms"]),223)
         self.assertIn("table", {x["family"] for x in ps["catalog_forms"]})
         created=self.invoke("create_design",{
