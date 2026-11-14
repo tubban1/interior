@@ -135,7 +135,10 @@ async def authorized_view(handle: str, x_viewer_capability: str | None = Header(
         return JSONResponse({"ok": False, "error": {"code": "VIEW_FORBIDDEN"}},
                             status_code=403, headers={"Cache-Control": "no-store"})
     try:
-        row = await _work(store.get, handle)
+        # Run the synchronous Postgres read off the event loop.  The former
+        # `_work` helper was undefined, silently turning every live Viewer
+        # request into a misleading 404 SCENE_UNAVAILABLE response.
+        row = await asyncio.to_thread(store.get, handle)
         return JSONResponse(agent_service.render_projection(row),
                             headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"})
     except Exception:

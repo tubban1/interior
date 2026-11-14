@@ -23,4 +23,42 @@ class ViewerBundleTests(unittest.TestCase):
         self.assertEqual(r.headers.get("Cache-Control"),"no-store")
         self.assertIn("noindex",r.headers.get("X-Robots-Tag",""))
 
+    def test_authorized_view_fetches_real_scene_and_glb_url(self):
+        # Regression: the old handler invoked an undefined _work function and
+        # swallowed NameError as SCENE_UNAVAILABLE/404 for every valid draft.
+        from unittest.mock import patch
+        client=TestClient(main.app,base_url="https://interior.world2.co")
+        handle="imd_"+"a"*32
+        glb_url="https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bar_table/rect/1.0.0/"+"3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e"+".glb"
+        row={
+            "handle":handle,"version":2,"title":"Actual GLB viewer",
+            "expires_at":"2026-12-14T00:00:00+00:00",
+            "data":{"intent":{"brief":{},"assumptions":[]}},
+            "layout":{"outline_cm":[[0,0],[500,0],[500,400],[0,400]],
+                      "walls":[],"parameters":{"ceiling":{"height_cm":260},
+                      "room_function":"dining","surfaces":{}}},
+            "solution":{"items":[{"id":"bar_table_01","family":"bar_table",
+                     "form":"rect","glb_url":glb_url,
+                     "position_cm":[250,200,0],"rotation_deg":0,
+                     "asset_id":"table_ready","extent_xy_cm":[100,50]}]}
+        }
+        with patch.object(main.view_access,"authorize",return_value=True), \
+             patch.object(main.store,"get",return_value=row) as fetch:
+            response=client.get("/api/view/"+handle,
+                                headers={"X-Viewer-Capability":"signed-test"})
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertTrue(response.json()["ok"])
+        self.assertEqual(response.json()["solution"]["items"][0]["glb_url"],glb_url)
+        fetch.assert_called_once_with(handle)
+
+    def test_viewer_read_does_not_bypass_capability(self):
+        from unittest.mock import patch
+        client=TestClient(main.app,base_url="https://interior.world2.co")
+        handle="imd_"+"b"*32
+        with patch.object(main.view_access,"authorize",return_value=False), \
+             patch.object(main.store,"get") as fetch:
+            response=client.get("/api/view/"+handle)
+        self.assertEqual(response.status_code,403)
+        fetch.assert_not_called()
+
 if __name__=="__main__": unittest.main()
