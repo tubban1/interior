@@ -8,7 +8,7 @@ private design to be read, modified or deleted. The key is returned once
 in model-visible tool output, so it remains an explicit OpenAI review risk.
 The database stores only a digest-derived owner; design ID alone is not
 authority. Exports and private Blender source downloads are not offered.
-Room Viewer links are short-lived read-only bearer capabilities.
+Room Viewer links are reusable read-only bearer capabilities, valid up to 30 days or until the underlying draft expires/deletes. They never grant editing rights.
 
 The optional Interior Account website uses Neon Managed Auth behind its
 own first-party sign-in UI. The site validates a managed session server

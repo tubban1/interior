@@ -151,7 +151,7 @@ def viewer_html():
 @app.get("/view/{handle}")
 def viewer_shell(handle: str):
     # The HTML shell is public; actual design data is withheld until the
-    # browser presents the short-lived capability from the URL fragment.
+    # browser presents the signed read-only capability from the URL fragment.
     return HTMLResponse(viewer_html(),headers={
         "Cache-Control":"no-store", "Referrer-Policy":"no-referrer",
         "X-Robots-Tag":"noindex, nofollow",

@@ -123,7 +123,11 @@ class ViewerCapabilityTests(unittest.TestCase):
             token=view_access.issue(handle,now=1_800_000_000)
             self.assertTrue(view_access.authorize(handle,token,now=1_800_000_100))
             self.assertFalse(view_access.authorize("imd_"+"b"*32,token,now=1_800_000_100))
-            self.assertFalse(view_access.authorize(handle,token,now=1_800_001_000))
+            # Reusable share link works across reloads/devices, not one-time.
+            self.assertTrue(view_access.authorize(handle,token,now=1_800_001_000))
+            self.assertTrue(view_access.authorize(handle,token,now=1_800_001_000))
+            self.assertTrue(view_access.authorize(handle,token,now=1_800_000_000 + 29*86400))
+            self.assertFalse(view_access.authorize(handle,token,now=1_800_000_000 + 30*86400 + 1))
             self.assertFalse(view_access.authorize(handle,token[:-1]+"0",now=1_800_000_100)
                              if token[-1]!="0" else view_access.authorize(handle,token[:-1]+"1",now=1_800_000_100))
             url=view_access.url(handle,"https://interior.world2.co",now=1_800_000_000)

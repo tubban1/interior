@@ -1,7 +1,7 @@
 """30-day owner-bound and anonymous-capability Postgres designs.
 
 No OAuth tokens are put in tool inputs, data records, URLs or logs.
-An independently signed, short-lived viewer capability authorizes read-only
+An independently signed, reusable 30-day viewer capability authorizes read-only
 browser rendering. Account models use a verified OAuth subject. Anonymous
 models use one high-entropy per-design key, stored only as a digest.
 """
