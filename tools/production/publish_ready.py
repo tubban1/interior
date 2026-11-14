@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/"tools/production"),str(ROOT/"tools/component_factory")]
 from five_stage_packet import validate, HandoffRejected
-from production_release_guard import verify_cloud_manifest, ReleaseBlocked
+from production_release_guard import verify_cloud_manifest, verify_receipt, ReleaseBlocked
 from production_release_guard import GATES
 from visual_review_contract import validate_review, kind
 
@@ -121,6 +121,23 @@ def publish(packet_path,glb,admission_path,*,dry_run=True,out=ROOT/"output/produ
     asset["admission_receipt"]=receipt.relative_to(out).as_posix()
     asset["admission_sha256"]=sha(receipt)
     current=json.loads((ROOT/"cloud/manifest.json").read_text(encoding="utf-8-sig"))
+    # Existing published GLBs must keep all signed receipts and gate proofs
+    # when a new proposal includes them in its combined offline manifest.
+    for old_asset in current["assets"]:
+        if old_asset.get("reviewed") is not True or not old_asset.get("public_url"):
+            continue
+        old_receipt=old_asset.get("admission_receipt")
+        verify_receipt(ROOT,old_receipt,old_asset)
+        prior=json.loads((ROOT/old_receipt).read_text(encoding="utf-8-sig"))
+        carry=[old_receipt]+[proof["path"] for gate in prior["gates"].values()
+                             for proof in gate["proofs"]]
+        for relative in sorted(set(carry)):
+            source=ROOT/relative
+            target=out/relative
+            target.parent.mkdir(parents=True,exist_ok=True)
+            if not target.exists(): shutil.copyfile(source,target)
+            if sha(target)!=sha(source):
+                raise ValueError("Existing published model gate evidence changed: "+relative)
     entries=current["assets"]
     if any(x.get("id")==asset["id"] for x in entries):
         raise ValueError("Asset ID already in production manifest; do not mutate immutable version")

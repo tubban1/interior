@@ -41,10 +41,10 @@ class AgentServiceTests(unittest.TestCase):
     def test_tools_public_contract_and_no_unreviewed_assets(self):
         caps=agent_service.capabilities()
         self.assertEqual(caps["tools"],["get_capabilities","create_design","get_design","refine_design","add_furniture","remove_furniture","undo_design","delete_design","get_scene"])
-        self.assertEqual(caps["catalog"]["published_approved_assets"],0)
+        self.assertEqual(caps["catalog"]["published_approved_assets"],2)
         self.assertFalse(caps["photo_upload_available"])
         missing=agent_service.prepare_design("Please furnish the room",space=self.space,items=[])
-        self.assertEqual(missing["reason"],"approved_furniture_unavailable")
+        self.assertEqual(missing["reason"],"furniture_selection_required")
         self.assertNotIn("assets",caps)
 
     def test_text_without_measurements_needs_input(self):

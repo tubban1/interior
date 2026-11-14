@@ -24,10 +24,12 @@ class CategoryRoadmapTest(unittest.TestCase):
         fs=[family for c in self.taxonomy["categories"] for family in c["existing_families"]]
         self.assertEqual(len(fs),31)
         self.assertEqual(len(set(fs)),31)
-        # Old Windows/Blender forms are read-only ground truth for category overlay.
-        assets=json.loads((ROOT/"cloud"/"manifest.json").read_text(encoding="utf-8"))["assets"]
-        self.assertEqual(set(fs),{a["family"] for a in assets})
-        self.assertEqual(len({(a["family"],a["form"]) for a in assets}),72)
+        # This old taxonomy owns only the canonical 72-form Windows snapshot.
+        # Independently admitted and published new Forms live in the current
+        # cloud index; they must not be retroactively inserted into history.
+        source=json.loads((ROOT/"catalog/form_parameters_windows.v1.json").read_text(encoding="utf-8"))["forms"]
+        self.assertEqual(set(fs),{a["family"] for a in source})
+        self.assertEqual(len({(a["family"],a["form"]) for a in source}),72)
 
     def test_new_form_is_not_called_existing(self):
         jobs=self.plan["jobs"]

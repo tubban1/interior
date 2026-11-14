@@ -20,7 +20,7 @@ Date: 2026-11-13. Old S0-S10 steps are internal implementation history, not the 
 | Blocked on geometry foundation | 121 | Engine dependencies before building |
 | Target rate | 50/night | Capacity plan, not guaranteed QA Ready |
 | Planned nights | 10 | Schedule targets, not execution results |
-| Published assets | 0 | Until verified cloud publication |
+| Published assets | **2** | 2026-11-14 Stage-4 seven-gate admission and real remote Blob SHA; headboard/freestanding and bar_table/rect v1.0.0 |
 
 The historical 1,208 original Form enumerations and 37 old IR tasks are no longer the Stage-1 backlog. Original geometry/ontology data may still inform a Form definition, but cannot be used as dispatch authority. Deleted old queue/planner modules must not be reintroduced for compatibility.
 

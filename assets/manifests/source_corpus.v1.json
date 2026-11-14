@@ -4,11 +4,11 @@
     "file_copies_mac": 74,
     "file_copies_windows": 685,
     "mac_only_unique": 36,
-    "manifest_entries": 90,
+    "manifest_entries": 92,
     "manifest_missing_sha": 0,
     "named_families": 2973,
-    "published_assets": 0,
-    "runtime_forms": 72,
+    "published_assets": 2,
+    "runtime_forms": 74,
     "s0_reference_forms_not_built_claims": 1208,
     "shared_unique": 37,
     "unique_glb_sha256": 643,
@@ -1623,7 +1623,13 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [],
+      "manifest_refs": [
+        {
+          "asset_id": "bar_table_rect_0143edbfeb8ad9a4",
+          "family": "bar_table",
+          "form": "rect"
+        }
+      ],
       "release_status": "unapproved_source_only",
       "sha256": "3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e"
     },
@@ -3122,7 +3128,13 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [],
+      "manifest_refs": [
+        {
+          "asset_id": "headboard_freestanding_8d31376c20235ab4",
+          "family": "headboard",
+          "form": "freestanding"
+        }
+      ],
       "release_status": "unapproved_source_only",
       "sha256": "72a44161caf3280610f01727ddd277a7d5794276864aeed29af08ffd6951e201"
     },
@@ -7030,8 +7042,8 @@
     "catalog/model_500_priority_plan.v1.json": "c0d99df51db8e96aff1c618fe690c2172a19f1f5fb4367909f6a50af4c026dcd",
     "catalog/s0_item_model_inventory.v1.json": "51e96ac13b8e815f098a2baaeca05dfff14ae8951ded57f17b0ee2c5f7e289d8",
     "catalog/s0_runtime_source_parameter_snapshot.v1.json": "dcbaaca8bc6105f49c6981e67b9e7b324cf671d0d9a846b3ee85966acc8e751c",
-    "cloud/catalog_index.json": "b0775f7c8b31f72ae6dff6368f9b30890f6fa353c8066a1e3fa81cf0307aa0db",
-    "cloud/manifest.json": "be7d334876da0a0deac7e7035d94048bab33089c1dfdebc794c652378a677e39"
+    "cloud/catalog_index.json": "e1ea8d59bdf1662f7753257e4234bee20ae5d676c542ae7402022292a2d5d814",
+    "cloud/manifest.json": "8f8566071c224a2393a1934177d89c3b5cd7cf94ca61032c118b66f91b9cf11b"
   },
   "proof_limit": "historical GLB bytes only, not QA Ready, backed-up or cloud published",
   "schema_version": "interior.source-glb-corpus.v1",

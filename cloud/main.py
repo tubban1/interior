@@ -25,7 +25,6 @@ import tool_auth
 import request_limit
 import account_portal
 import legal_pages
-import one_time_ready_ingress
 
 HERE = pathlib.Path(__file__).resolve().parent
 BASE_URL = os.getenv("INTERIOR_PUBLIC_BASE_URL") or ("https://" + os.environ["VERCEL_URL"] if os.getenv("VERCEL_URL") else "http://127.0.0.1:8000")
@@ -52,7 +51,6 @@ app=FastAPI(title="Interior Cloud MCP",docs_url=None,redoc_url=None,
             openapi_url=None,lifespan=lifespan)
 app.include_router(account_portal.ROUTER)
 app.include_router(legal_pages.router)
-app.include_router(one_time_ready_ingress.router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[BASE_URL] + [
@@ -72,7 +70,7 @@ async def bounds_and_rate(request:Request,call_next):
         limit = 10 if request.method in ("POST","DELETE") else 60
         if not request_limit.allow(ip, "account-"+request.method, limit):
             return JSONResponse({"error":"rate limit exceeded"},status_code=429)
-    public_mcp = request.url.path in ("/mcp", "/anonymous/mcp")
+    public_mcp = request.url.path == "/mcp"
     if public_mcp and "authorization" in request.headers:
         return JSONResponse({"error": "MCP is no-auth; remove stale OAuth credentials"},
                             status_code=401, headers={"Cache-Control":"no-store"})
@@ -164,9 +162,5 @@ def viewer_javascript():
 def viewer_stylesheet():
     return FileResponse(HERE / "public" / "viewer.css", media_type="text/css")
 
-# Existing ChatGPT developer app v1.0.0 was registered with the historical
-# /anonymous/mcp URL. Keep the exact same no-auth tool server at both paths;
-# both share the same request bounds, auth rejection and rate limiter.
-# Starlette mounts must be ordered most-specific first.
-app.mount("/anonymous", mcp.streamable_http_app())
+# Single official MCP endpoint, as configured in the ChatGPT Interior plugin.
 app.mount("/", mcp.streamable_http_app())

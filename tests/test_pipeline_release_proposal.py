@@ -13,7 +13,7 @@ import unittest
 from unittest.mock import patch
 
 from tools.production.five_stage_packet import SCHEMA,digest,validate
-from tools.production.publish_ready import publish
+from tools.production.publish_ready import publish, ROOT
 from tools.component_factory.visual_review_contract import SCORES
 from tools.component_factory.production_release_guard import GATES,verify_cloud_manifest
 
@@ -113,10 +113,13 @@ class FinalizeProofTests(unittest.TestCase):
         self.assertEqual(result["status"],"remote_verified_manifest_proposal_not_live")
         self.assertEqual(result["remote_sha256"],self.s)
         self.assertTrue(Path(result["manifest_proposal"]).is_file())
-        self.assertEqual(result["release_guard"]["published_with_pinned_admission"],1)
+        baseline=json.loads((ROOT/"cloud/manifest.json").read_text(encoding="utf-8"))
+        prior=sum(x.get("reviewed") is True for x in baseline["assets"])
+        # A new release preserves every previous pinned admission and proof.
+        self.assertEqual(result["release_guard"]["published_with_pinned_admission"],prior+1)
         manifest=json.loads(Path(result["manifest_proposal"]).read_text())
-        self.assertEqual(manifest["asset_count"],91)
-        self.assertEqual(sum(bool(x.get("reviewed")) for x in manifest["assets"]),1)
+        self.assertEqual(manifest["asset_count"],baseline["asset_count"]+1)
+        self.assertEqual(sum(x.get("reviewed") is True for x in manifest["assets"]),prior+1)
 
     def test_no_staging_receipt_prevents_publication(self):
         with self.assertRaisesRegex(ValueError,"First stage"):
