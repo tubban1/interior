@@ -13,8 +13,9 @@ import engine,agent_service,parameter_system,item_appearance
 class UnifiedParameterTests(unittest.TestCase):
     def test_all_live_blender_native_forms_are_discoverable_not_faked(self):
         caps=parameter_system.capability_summary()
-        self.assertEqual(caps["source_registered_forms"],223)
-        self.assertEqual(caps["native_source_parameters"],1237)
+        self.assertEqual(caps["source_registered_forms"],len(parameter_system.SOURCE_DOCUMENT["forms"]))
+        self.assertGreaterEqual(caps["source_registered_forms"],224)
+        self.assertEqual(caps["native_source_parameters"],sum(len(f["params"]) for f in parameter_system.SOURCE_DOCUMENT["forms"]))
         self.assertEqual(caps["published_glb_tiers"],len([a for a in engine.MANIFEST["assets"] if a.get("reviewed") and a.get("public_url")]))
         self.assertEqual(caps["published_material_assets_audited"],len(parameter_system.MATERIAL_DOCUMENT["assets"]))
         self.assertEqual(caps["material_channels_verified"],sum(len(a["materials"]) for a in parameter_system.MATERIAL_DOCUMENT["assets"]))

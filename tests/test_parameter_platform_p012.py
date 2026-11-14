@@ -146,15 +146,16 @@ class P1CompilerTests(unittest.TestCase):
         right=parameter_compiler.resolve(data,"air_purifier","box")
         self.assertNotEqual(left["finish"]["enum"],right["finish"]["enum"])
 
-    def test_all_223_source_forms_exact_roundtrip(self):
+    def test_all_source_forms_exact_roundtrip(self):
         source=parameter_system.SOURCE_DOCUMENT
         compiled=parameter_system.COMPILED_PARAMETERS
         self.assertEqual(compiled["source_sha256"],parameter_compiler.digest(source))
-        self.assertEqual(compiled["metrics"]["forms"],223)
-        self.assertEqual(compiled["metrics"]["full_source_parameter_occurrences"],1237)
+        self.assertEqual(compiled["metrics"]["forms"],len(source["forms"]))
+        self.assertGreaterEqual(compiled["metrics"]["forms"],224)
+        self.assertEqual(compiled["metrics"]["full_source_parameter_occurrences"],sum(len(f["params"]) for f in source["forms"]))
         self.assertEqual(compiled["metrics"]["form_override_fields"],283)
         self.assertGreaterEqual(compiled["metrics"]["trait_count"],8)
-        self.assertLess(compiled["metrics"]["form_override_fields"],1237)
+        self.assertLess(compiled["metrics"]["form_override_fields"],compiled["metrics"]["full_source_parameter_occurrences"])
         for f in source["forms"]:
             with self.subTest(family=f["family"],form=f["form"]):
                 self.assertEqual(parameter_compiler.resolve(compiled,f["family"],f["form"]),f["params"])
@@ -238,7 +239,7 @@ class P2OnboardingTests(unittest.TestCase):
     def test_sync_source_preserves_existing_forms_and_dry_run(self):
         original=copy.deepcopy(parameter_system.SOURCE_DOCUMENT)
         result=onboard_model.sync_source(original)
-        self.assertEqual(result["compiled_forms"],223)
+        self.assertEqual(result["compiled_forms"],len(original["forms"]))
         self.assertEqual(result["new_forms"],[])
         self.assertFalse(result["asset_published"])
         self.assertFalse(result["approval_bypassed"])

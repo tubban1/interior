@@ -277,8 +277,8 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
     def test_unified_param_contract_and_material_edits_in_real_mcp(self):
         caps=self.invoke("get_capabilities",{})
         ps=caps["parameter_system"]
-        self.assertEqual(ps["source_registered_forms"],223)
-        self.assertEqual(ps["native_source_parameters"],1237)
+        self.assertEqual(ps["source_registered_forms"],len(parameter_system.SOURCE_DOCUMENT["forms"]))
+        self.assertEqual(ps["native_source_parameters"],sum(len(f["params"]) for f in parameter_system.SOURCE_DOCUMENT["forms"]))
         self.assertEqual(ps["published_material_assets_audited"],len(parameter_system.MATERIAL_DOCUMENT["assets"]))
         self.assertEqual(ps["material_channels_verified"],sum(len(a["materials"]) for a in parameter_system.MATERIAL_DOCUMENT["assets"]))
         self.assertNotIn("catalog_forms",ps)
