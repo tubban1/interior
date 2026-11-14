@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "64b211d15a583ceb361f96b1d8a6ec0cf12ee0b4965cc6558dccd83027c49356",
+    "key": "workbench_desk__fixed",
+    "observations": "Oak top, riser shelf and black legs render correctly; underside drawer not visible from this angle but no missing parts seen.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "f82d193a47b8e91f3e82512c52dbb19f903818bd871ce16bd648705d834478c5"
+  },
+  "browser_screenshot_sha256": "f82d193a47b8e91f3e82512c52dbb19f903818bd871ce16bd648705d834478c5",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "64b211d15a583ceb361f96b1d8a6ec0cf12ee0b4965cc6558dccd83027c49356",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "64b211d15a583ceb361f96b1d8a6ec0cf12ee0b4965cc6558dccd83027c49356",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "f82d193a47b8e91f3e82512c52dbb19f903818bd871ce16bd648705d834478c5"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "f4d5c0febbde6745ea69ebfdb234f5f286e26c0f58a9153100719fe05d1efec7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "a1c88360e3d3291796e2c2d02f52761723d13c8c3723293ebf67048964279e11"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "27c6c16d786b06f5de3f3d1a3443c123d6c9b6447bf0c4d17e5e4d8052d0776f"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "edd2f7844ca8c7aa82ad1841ce1c3e84a2f4b9527bb7ce5d6debd48555840cea"
+    }
+  ],
+  "visual_observations": "Oak-top desk on black steel legs with a raised monitor riser and an under-top cable tray; grain reads as wood, parts connected, proportions plausible at 145x68."
+}

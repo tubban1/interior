@@ -157,10 +157,19 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
     def test_full_nine_tool_design_revision_and_undo(self):
         """No OAuth; real MCP JSON-RPC lifecycle with fake-approved catalog."""
         from contextlib import ExitStack
-        import engine
-        tiers=engine.TIERS[("table","drop_leaf")]
-        self.assertGreaterEqual(len(tiers),2)
+        import copy, engine
+        original=engine.TIERS[("table","drop_leaf")][0]
+        synthetic_narrow=copy.deepcopy(original)
+        synthetic_narrow["id"]=original["id"]+"_synthetic_test_narrow"
+        synthetic_narrow["params"]["width"]=original["params"]["width"]-10
+        tiers=[original,synthetic_narrow]
+        # This test's *isolated* in-memory fake catalog exercises revision
+        # mechanics; production only exposes one exact approved GLB tier.
         with ExitStack() as stack:
+            stack.enter_context(patch.dict(engine.TIERS,{("table","drop_leaf"):tiers}))
+            width_rule=engine.ENTRIES[("table","drop_leaf")]["params"]["width"]
+            stack.enter_context(patch.dict(width_rule,{"minimum":tiers[1]["params"]["width"],
+                                                       "maximum":tiers[0]["params"]["width"]}))
             for i,a in enumerate(tiers[:2]):
                 stack.enter_context(patch.dict(a,{"reviewed":True,
                     "public_url":"https://approved.example.invalid/table/"+str(i)+".glb"}))

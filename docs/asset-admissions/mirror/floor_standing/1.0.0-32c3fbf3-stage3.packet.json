@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-mirror-floor_standing-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:51:53.990038+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "32c3fbf332d85bdd50a2b4299e8d137a665037d05c9193dfccc39bb8d14e8b60"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "8f02fd7d20c807734f6bd531d12f47c472eb29c3bc849eac9453b202e946948b"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "bca017659ce693da1cccb9a2bd8db9dbba891ddf57ebd0da7bdbf4228871f7ff"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "c5f3d851a5af393c990a6834a64ae2a436e4af10e1411f841a7e758969182656"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "956530f0975248e2b8bff237192589e39206d27d40bd055bb74ed11449dc472f"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "24df7e0d930812f00c5f6805c59853a9cac596657c08adb03ca40da3dad80c61"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "b62ba7d6adeb551d71895be188c881acb946b97763d4a50c04170cc3b888d035"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "45adb85325a4398b6d5ed59236c5da67eab6150cceab4fbc0e255dfca6db6ddb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "2e29dc0baf7f2769f4fdacd017abd6fa989be7e5e78ac30f3646db15235a02ce"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "c1eff34acbf425c0427c924ab2f7deb9be26079105e59cb28a5276b9e43dca4f",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "6146509ed7eb448fb510034be6182bbe9bb993a6",
+  "stage": 3,
+  "task_id": "family:mirror/form:floor_standing"
+}

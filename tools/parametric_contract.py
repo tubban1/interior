@@ -109,12 +109,17 @@ def catalog_validate() -> dict:
     # Check independently against Mac's last admitted asset candidates.
     manifest = json.loads((ROOT / "cloud" / "manifest.json").read_text(encoding="utf-8"))
     declared = {(x["family"], x["form"]) for x in manifest["assets"]}
-    if not set(index).issubset(declared):
-        raise ContractError("Windows baseline Form registry missing from cloud manifest")
-    # The 72-form legacy Windows parameter snapshot is immutable historical
-    # source. New independently QA-admitted and already Published Forms may
-    # extend the cloud manifest; they must NOT be relabeled as part of the old
-    # Windows snapshot or bypass the seven real release gates.
+    runtime_catalog=json.loads((ROOT/"cloud/catalog_index.json").read_text(encoding="utf-8"))
+    known={(x["family"],x["form"]) for x in runtime_catalog["items"]}
+    # Historical 72-form metadata is retained for schema compatibility, but
+    # production Manifest is a *release ledger*, not storage for 90 unapproved
+    # temporary candidates. They must not appear as public/selectable GLBs.
+    if not set(index).issubset(known) or not declared.issubset(known):
+        raise ContractError("Source and published Family/Form identities missing from catalog")
+    if any(x.get("reviewed") is not True or not x.get("public_url") for x in manifest["assets"]):
+        raise ContractError("Production Manifest may only contain fully published GLBs")
+    # The 72-form historical source snapshot must remain immutable, and
+    # every additional released Family/Form needs seven independent gates.
     extra = [a for a in manifest["assets"] if (a["family"], a["form"]) not in index]
     if extra:
         import sys

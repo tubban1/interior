@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "fcb865e50640af786105254857b7ed6c9dcaf7532edcba211cdbd0455a155f7f",
+    "key": "candle__taper",
+    "observations": "Ivory taper with flame in a turned brass holder matches Blender; brushed-brass anisotropy reads as linear brushing with no swirl or hard seams of note.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "1653d3774fca6ddf51c1e474374297df44748e0ba3c17a7a6350177af6c26bc4"
+  },
+  "browser_screenshot_sha256": "1653d3774fca6ddf51c1e474374297df44748e0ba3c17a7a6350177af6c26bc4",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "fcb865e50640af786105254857b7ed6c9dcaf7532edcba211cdbd0455a155f7f",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "fcb865e50640af786105254857b7ed6c9dcaf7532edcba211cdbd0455a155f7f",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "1653d3774fca6ddf51c1e474374297df44748e0ba3c17a7a6350177af6c26bc4"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "a590f4159aac2bd3549a56412f30677f0c030ff1cedae38e6a624a6c0694f6a7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "41b177c258a95643f4197b2fa0c1a0e60534587b0b637aa9bfdc48f08e52bdfd"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "43e9633f6d1aac2481a31fbb6ab5e3c0f1af6959ac2d2bedb3ab74106492cce9"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "fc9ff0c73913d575024d036bd12edde52e29917c835b884c6e5cb092dd9e929f"
+    }
+  ],
+  "visual_observations": "Ivory taper in a turned brass candlestick with stepped foot, knopped column and drip pan; a thin dark wick is now visible between wax tip and flame in all side views."
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-balance_ball-round-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:53.609286+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "3995d31ec4ad6894989ffb8f14c59ad0859d710150361b25a501f81e64beeafa"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "cf5168aae39ef974e3bd75da644577a50e120047c105d02e60f354af0c38afb6"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "221b983f6f78f1416969f12cc47339e32c25811d703e64a0b9f8afa835b42afd"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "4c2fd3487c4faefae3308cb5c315ef6763effa68f6e1de7dcc199a3810b207d9"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "9e9aa7b021ea3af6daa65c8501c94b9eda3bdba5f37aa0893d6dbb9358881600"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "93002bc13d2a11541277853ef757029462c3ee774f8f417c9043057653c48fad"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "f05e4a360819ff512c15b5d21aa9414d7dbbd9b09ba5a0f4999d93fe2cacce07"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "563565705cb68220d69be4abac3fed28b1f8c3e0e72298ea6ab883f6ea0b1005"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "82b4a6fa470c6b31ef1769923ee01ef4a2d9adbb809c469c1f0772d352506edc"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "11b66f42dc4dc2315ba11d95caa673e957a57fc778b15043391f5876be960e56",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:balance_ball/form:round"
+}

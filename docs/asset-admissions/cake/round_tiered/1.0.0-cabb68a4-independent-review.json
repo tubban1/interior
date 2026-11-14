@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "cabb68a4d4d6f07123335b508d03e45a45068c0e6f8c4a9ee6adfd8a87e269cd",
+    "key": "cake__round_tiered",
+    "observations": "Same three-tier frosted cake on a plate with piped bead borders and a berry ring; berries render a deeper red (material is berry_red) than the pinkish Blender look, a lighting difference rather than a defect.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "e810aca572dbd7658e24914c4a9a3ef07173d097f32618f0e12b11353276b629"
+  },
+  "browser_screenshot_sha256": "e810aca572dbd7658e24914c4a9a3ef07173d097f32618f0e12b11353276b629",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "cabb68a4d4d6f07123335b508d03e45a45068c0e6f8c4a9ee6adfd8a87e269cd",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "cabb68a4d4d6f07123335b508d03e45a45068c0e6f8c4a9ee6adfd8a87e269cd",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "e810aca572dbd7658e24914c4a9a3ef07173d097f32618f0e12b11353276b629"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "561943cff291a5af405d668b28fdb4823438998a56566687f1be2fa540b25628"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "2a198e75baae2e773fef24c4cd96092ad89e85068db3da2798719d8ba021f5d8"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "9d55c1806657faf03e7fa56b796d5f5ac4f741f7dc198c8cfb8f2695e330614a"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "9d01a4900b1c2ef32b0afdd0470fae1bab79f24f07aa4686f1aa4da28e541586"
+    }
+  ],
+  "visual_observations": "Three-tier white frosted cake on a plate with bead borders and a ring of pink berries on top; berries now clearly distinguished from borders."
+}

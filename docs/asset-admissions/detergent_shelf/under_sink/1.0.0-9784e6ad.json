@@ -1,0 +1,137 @@
+{
+  "asset_id": "detergent_shelf_under_sink_3bb721568e35bf5b",
+  "family": "detergent_shelf",
+  "form": "under_sink",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-desktop-webgl.json",
+          "sha256": "3d51a882f955cc51231aa63a629931e39e014cb19f88c6c68c46155e28fb25ff"
+        },
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-desktop-front.jpg",
+          "sha256": "b65def49addd5ef0a40e3a4bcb04ea6e42e951894d07b428becc830a5a323810"
+        },
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-mobile-webgl.json",
+          "sha256": "6cc4f842d6a68a40ee6eae9025d0e27f823e95adef7dabcc1362ffbcf0e363bb"
+        },
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-mobile-front.jpg",
+          "sha256": "9b50906c7231cc5e2d413dea166307056bf86ca01d66c40ea0040df4a10a3097"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-machine.json",
+          "sha256": "04a0be6611e96cf6fe80bff09360cd0473f1f9d746524265551f49f8d5fd4294"
+        },
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-stage3.packet.json",
+          "sha256": "b8249276479e045b2383858e031314e0ffc4ea343bdb0574205e72ab9f003e50"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-source-rights.json",
+          "sha256": "c74302d3260cf71baed8a353bde371bc5b669c7881e198600989dcbb62afeb02"
+        },
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-rights-release-audit.json",
+          "sha256": "9688c7c6eee65383b7c36ed36ba1615aa6a2759ccd5332cc14fe2707f07286d1"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-blob-remote-sha.json",
+          "sha256": "abf693d2e1e83c70d22a152a426f9a6af7671bbe77a30f3a15d9da59360e480e"
+        }
+      ],
+      "remote_sha256": "9784e6ad321aed42ee532e77ebfed6ae4ec3f248b272128e9b044113b217787e",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-desktop-webgl.json",
+          "sha256": "3d51a882f955cc51231aa63a629931e39e014cb19f88c6c68c46155e28fb25ff"
+        },
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-desktop-front.jpg",
+          "sha256": "b65def49addd5ef0a40e3a4bcb04ea6e42e951894d07b428becc830a5a323810"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-reviewed-viewer.png",
+          "sha256": "5e5070625247d31dbee2ccbe7ed37196beb792bee97f15ef1ed75a49cd8c5785"
+        },
+        {
+          "path": "docs/asset-admissions/detergent_shelf/under_sink/1.0.0-9784e6ad-independent-review.json",
+          "sha256": "8585702e97d41a63951d991a4b20a56ee805343c2f1f78fc584979b7d96c037d"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "9784e6ad321aed42ee532e77ebfed6ae4ec3f248b272128e9b044113b217787e",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/detergent_shelf/under_sink/1.0.0/9784e6ad321aed42ee532e77ebfed6ae4ec3f248b272128e9b044113b217787e.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T07:06:00.620512+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "9784e6ad321aed42ee532e77ebfed6ae4ec3f248b272128e9b044113b217787e",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "5e5070625247d31dbee2ccbe7ed37196beb792bee97f15ef1ed75a49cd8c5785"
+  }
+}

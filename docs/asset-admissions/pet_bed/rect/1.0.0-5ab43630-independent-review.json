@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "5ab436302dbdf114ec8a9b5e5e92f3b8af70d36d0c78bc39484302fa10cf841c",
+    "key": "pet_bed__rect",
+    "observations": "Plush bolsters and base cushion render with fabric texture; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "6ecc844e7484c7d15c4c5a640a1db5409f41bfe6fe36bb3dc9eded589faa9682"
+  },
+  "browser_screenshot_sha256": "6ecc844e7484c7d15c4c5a640a1db5409f41bfe6fe36bb3dc9eded589faa9682",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "5ab436302dbdf114ec8a9b5e5e92f3b8af70d36d0c78bc39484302fa10cf841c",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "5ab436302dbdf114ec8a9b5e5e92f3b8af70d36d0c78bc39484302fa10cf841c",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "6ecc844e7484c7d15c4c5a640a1db5409f41bfe6fe36bb3dc9eded589faa9682"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "68fc1e7763a43eb2682d492a0c6ec97e7de63824b43de6bc08e74f9df5a8f519"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "b73c1b93c0cc3a781d35bac812d35b14e3cc90c6af2f6f650b228e1a1bfb89b7"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "106aecb2ede6c36c7491b3d1713059ee615b4a331dc404472e0998702048cd50"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "414edd1fdd9ed0e5feabfdbe4bed7d45f62043ad0ca2e230e582e9385ce50b21"
+    }
+  ],
+  "visual_observations": "Rectangular pet bed with four soft boucle-look bolsters arranged pinwheel-style around a cream base cushion on small dark feet; fabric reads as fabric and proportions fit a medium dog bed."
+}

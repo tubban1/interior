@@ -1,18 +1,18 @@
 {
   "counts": {
-    "file_copies": 795,
-    "file_copies_mac": 74,
-    "file_copies_windows": 721,
+    "file_copies": 1001,
+    "file_copies_mac": 177,
+    "file_copies_windows": 824,
     "mac_only_unique": 0,
-    "manifest_entries": 92,
+    "manifest_entries": 105,
     "manifest_missing_sha": 0,
     "named_families": 2973,
-    "published_assets": 2,
-    "runtime_forms": 74,
+    "published_assets": 105,
+    "runtime_forms": 132,
     "s0_reference_forms_not_built_claims": 1208,
-    "shared_unique": 73,
-    "unique_glb_sha256": 643,
-    "windows_only_unique": 570
+    "shared_unique": 174,
+    "unique_glb_sha256": 715,
+    "windows_only_unique": 541
   },
   "glb_versions": [
     {
@@ -81,13 +81,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "plant_hanging_cbc6b999d8d8145d8f79",
-          "family": "plant",
-          "form": "hanging"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "02adfe85aa72d151d7be217deb2725b3c213f94026882974fd030aba267871bb"
     },
@@ -177,13 +171,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "coffee_table_round_5cc39def0d588e2e99af",
-          "family": "coffee_table",
-          "form": "round"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "04641247ff65ef1ee55fb1618538e42111ef33bd1610d90b6d25470e999808d6"
     },
@@ -274,13 +262,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "shelf_bookcase_dde97409f4ef52016fd5",
-          "family": "shelf",
-          "form": "bookcase"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "080528ba5806c04c1f8f87a939a2a4015e94a99c436b1fe64267c9756b4daf1c"
     },
@@ -301,13 +283,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "table_drop_leaf_b2eb99054b2fe52ca52d",
-          "family": "table",
-          "form": "drop_leaf"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "0a39ffd1423e0cd64e1d13b52013613ca8afd5fc9eff64524f81f2f04c48b791"
     },
@@ -337,13 +313,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "desk_simple_86b1247914c26e3af844",
-          "family": "desk",
-          "form": "simple"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "0b500fc22eeb1fd233049ad8950c2896ab73d10abbe1442e9cd8fdfc68410100"
     },
@@ -358,18 +328,29 @@
       "sha256": "0bbc4cfcadedd553e84cd03a7bee1f53bce700498ea63305aa4e13cfdfd5a4d3"
     },
     {
+      "bytes": 1693104,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "balloon_cluster_955702de8bbd680c",
+          "family": "balloon",
+          "form": "cluster"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "0c11cb8dd4d10558483cbe5d15fd8e2fbf1b471fe3692a34ca250256f95aa435"
+    },
+    {
       "bytes": 50008,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "table_rect_3d9e36f52de023a0dc3c",
-          "family": "table",
-          "form": "rect"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "0d1feb2f404fb93f37ee70647356c9af6fea7c5bed492a7c8292ea529b08d0bc"
     },
@@ -395,12 +376,19 @@
     },
     {
       "bytes": 2092380,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "utility_shelf_heavy_duty_adbb44c87bab9fec",
+          "family": "utility_shelf",
+          "form": "heavy_duty"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "0e0517cad310946905a3f40789c3720e4872084a36001300e1f5cbe98cda34b7"
     },
     {
@@ -420,15 +408,26 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "rug_round_951e14c2902b590202ab",
-          "family": "rug",
-          "form": "round"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "0e459e9e0a1baadf94ae1e3488dbebb29ab90345631c1f22d9e03e59efe4610d"
+    },
+    {
+      "bytes": 1151912,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "outdoor_storage_box_dc8017d069d4d2c5",
+          "family": "outdoor_storage",
+          "form": "box"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "0ea2fe068bd1ab3dca403b57fa9895aba7b62a2b5b5c0ac8b25271a5bb0a41cc"
     },
     {
       "bytes": 377084,
@@ -626,6 +625,23 @@
       "sha256": "136e651d3f195cbb0ac32e78b3761783d3348cc689dbd0efa81500b968a6cfb8"
     },
     {
+      "bytes": 444048,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "table_round_b27c632dd9a72080",
+          "family": "table",
+          "form": "round"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "1391c0a3cad8718003102f10fd5d4075b859c0804ee1c5f1adda80f72198d19a"
+    },
+    {
       "bytes": 301528,
       "file_copies": 2,
       "hosts": [
@@ -693,13 +709,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
-          "family": "armchair",
-          "form": "lounge"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "16a8d826d4b0536b201cf0e6ab57df1082872e559746c9247ac73350e6aa761f"
     },
@@ -745,12 +755,19 @@
     },
     {
       "bytes": 660420,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "side_table_c_shape_d4bd4e4b53fdc6bd",
+          "family": "side_table",
+          "form": "c_shape"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "17d82efb3580c864396379cf0f35cfd4b0f204150a9020ea1eebee2cfeaeec82"
     },
     {
@@ -769,13 +786,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "cushion_lumbar_a4c08b1c4506bbbffe5d",
-          "family": "cushion",
-          "form": "lumbar"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "18d31efff4f76bf5b46ca2ba49bc88a2a68fde8f11dac1e4f6daf927e76b3559"
     },
@@ -852,6 +863,23 @@
       "sha256": "1b0feba76ca3ddf46c83387272352c1febc906d11f73cd853629b182be369924"
     },
     {
+      "bytes": 602344,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "desk_with_drawers_15faf4875baaf4a7",
+          "family": "desk",
+          "form": "with_drawers"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "1bb60a7f26bd3e82615ea4e302808361e8079627affb5e612569b18f4ae69255"
+    },
+    {
       "bytes": 297328,
       "file_copies": 1,
       "hosts": [
@@ -872,18 +900,29 @@
       "sha256": "1bd98775d314a613a6177d829aaa4b2f6db1f29cd12cf9313d7cddb720486008"
     },
     {
+      "bytes": 388604,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "table_oval_eb9a7de6211b45e0",
+          "family": "table",
+          "form": "oval"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "1c0d3726c189808d3edcf4022056aa52d2319ad723705da425552dad70a9b99f"
+    },
+    {
       "bytes": 97968,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "banquette_L_corner_3e8e349e06017c3f6b44",
-          "family": "banquette",
-          "form": "L_corner"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "1c184e5c6a6831b54a3e0a877313ef0eedb164f9552792fee3f6521a0ddaee8f"
     },
@@ -916,6 +955,40 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "1ce3bff2a1d1776138da4659d5326e9b0ebad96ee61d4664151d6c653ba71f4c"
+    },
+    {
+      "bytes": 3534848,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "pegboard_freestanding_292766c7926086d3",
+          "family": "pegboard",
+          "form": "freestanding"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "1cf0ae8b973e1ba21c2968bb85c7e24b9e7e98ac755b041a45d8e490b67560fe"
+    },
+    {
+      "bytes": 2003120,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "sofa_L_corner_1c14a18d9f7e74a6",
+          "family": "sofa",
+          "form": "L_corner"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f"
     },
     {
       "bytes": 44928,
@@ -963,13 +1036,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "gift_box_flat_e35f9080e20c0d68eb79",
-          "family": "gift_box",
-          "form": "flat"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "2156f7077f9d457df10b9d17ab640c1fb1ab6b77547f0d2bb7781e3c244bbeae"
     },
@@ -1070,15 +1137,26 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "sofa_L_corner_fd60cccca72c5844521c",
-          "family": "sofa",
-          "form": "L_corner"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "249b1e7cf15f0e95137054e7d077fa452a223bdc056e63c70434bb7b3a57ba2a"
+    },
+    {
+      "bytes": 4161448,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "throw_draped_086cb970411bc0b3",
+          "family": "throw",
+          "form": "draped"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "24c29e105f09f190d1222be4a273c525b56cdde0b59f741b9e1b53d603544e25"
     },
     {
       "bytes": 72172,
@@ -1092,13 +1170,37 @@
     },
     {
       "bytes": 633388,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "toy_storage_open_bin_128897a447a4a3bf",
+          "family": "toy_storage",
+          "form": "open_bin"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "2501e55bf9c4becfc97ab2403ff11a4805a22e36dce9c96c4efb6cc4adcbd720"
+    },
+    {
+      "bytes": 373748,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "shelf_wall_shelf_c85a185933b82b7e",
+          "family": "shelf",
+          "form": "wall_shelf"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "25422e361eeba11f50e6c42e8ec00af8e8056b7a5dc710651670b4d4aa3ac0e4"
     },
     {
       "bytes": 359800,
@@ -1120,6 +1222,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "25a17ba7bf4a4cc76b0cb8045b0c93ac94c149da1f74489b31b51dd9e4ee3b32"
+    },
+    {
+      "bytes": 651040,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "garden_table_dining_37635a27f23dee3c",
+          "family": "garden_table",
+          "form": "dining"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "25df6948fe5c254bd1e815a4771d2f1f932f2e32a0dee417c18a398b1152d600"
     },
     {
       "bytes": 597416,
@@ -1162,6 +1281,40 @@
       "sha256": "273ffd3d0b594929507f3971f79b355c40bff2973f241205a02aec5eb2191a93"
     },
     {
+      "bytes": 2103468,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "computer_keyboard_compact_07e965940f0437bd",
+          "family": "computer_keyboard",
+          "form": "compact"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "2814c9f58551e47a77997ed6452cd1fd9933e4a2d76a3901e588c413c2e59c4a"
+    },
+    {
+      "bytes": 759408,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "vase_bottle_171e114571ee6304",
+          "family": "vase",
+          "form": "bottle"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "289f062f660e5d409a55bed7a7eed226dd0f5081b02987f34951d96082202149"
+    },
+    {
       "bytes": 69300,
       "file_copies": 1,
       "hosts": [
@@ -1197,15 +1350,26 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "cushion_square_4892ecaa5c6c4d9346fe",
-          "family": "cushion",
-          "form": "square"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "2a978c94c6aac1f77bea357604b72394caf75879d2e481e3254e88ccd5b8323b"
+    },
+    {
+      "bytes": 1302032,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "art_table_drafting_b7930c91d6b07e19",
+          "family": "art_table",
+          "form": "drafting"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "2b4d2e09d1114540b3463b1569842bd6d5066f1fb8e96741cee8b973d4405ceb"
     },
     {
       "bytes": 101928,
@@ -1216,6 +1380,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "2b869d67683324257cab663ac33c9e0bb6c740f2613367ec9d7a338d9713ceac"
+    },
+    {
+      "bytes": 817456,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "screen_fabric_roller_83e3e892de40ce9d",
+          "family": "screen_fabric",
+          "form": "roller"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "2c0c3c791bc37a37aa58b58d0781709615b7bc20bcd17cf9adf8be792f96c917"
     },
     {
       "bytes": 138028,
@@ -1263,13 +1444,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "table_drop_leaf_b7bd723882877b48d319",
-          "family": "table",
-          "form": "drop_leaf"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "2e01fc09631ec4e02c23deaa942b76214a79ff4d7ec1bf0140d531be89e7b87b"
     },
@@ -1285,12 +1460,19 @@
     },
     {
       "bytes": 302924,
-      "file_copies": 2,
+      "file_copies": 4,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "storage_cube_single_0f802440bd7228f2",
+          "family": "storage_cube",
+          "form": "single"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "2f717ad9eaa6d65586b4d8503da5b654a6014f0c5c78d169a14e1d4bd1a62860"
     },
     {
@@ -1345,12 +1527,19 @@
     },
     {
       "bytes": 752744,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "fan_ceiling_e08839aec2bd4e2e",
+          "family": "fan",
+          "form": "ceiling"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "3164d9c6d19ef46bdb312e44a580681c10073e94c0723a94996176d508bd696d"
     },
     {
@@ -1359,15 +1548,26 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "table_round_d76ed3152eb5994fcfec",
-          "family": "table",
-          "form": "round"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "31f514ce8f50c16823704b3f28b8082b15f3ab0766cd9ad24b275dbf956baff1"
+    },
+    {
+      "bytes": 1095876,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "outdoor_shower_free_standing_89143991e3cad400",
+          "family": "outdoor_shower",
+          "form": "free_standing"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "324b56b6eb70303e903b48712276e36fad5ee43097c51d5fa9238e3448418472"
     },
     {
       "bytes": 3325692,
@@ -1381,13 +1581,37 @@
     },
     {
       "bytes": 466244,
-      "file_copies": 2,
+      "file_copies": 4,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "mirror_floor_standing_9650488056272fbc",
+          "family": "mirror",
+          "form": "floor_standing"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "32c3fbf332d85bdd50a2b4299e8d137a665037d05c9193dfccc39bb8d14e8b60"
+    },
+    {
+      "bytes": 1095764,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "changing_table_dresser_1fc428eb949a974c",
+          "family": "changing_table",
+          "form": "dresser"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "32fd7b8dd4579b7ba4e8657a59b3035f30063ab9c8ef1b46785af9128f730be1"
     },
     {
       "bytes": 476784,
@@ -1440,6 +1664,23 @@
       "sha256": "342976dfa1e3a7eaf453ebdc822de39c2d33e774a7f2791427a7b571e2982ed4"
     },
     {
+      "bytes": 1629760,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "storage_organizer_compartments_52ad1abb9b4e0b18",
+          "family": "storage_organizer",
+          "form": "compartments"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "34d3c3e19ea8c27f5a5257bed9744fa15b9c15d0243d8905710e571123f75afa"
+    },
+    {
       "bytes": 2120848,
       "file_copies": 1,
       "hosts": [
@@ -1475,13 +1716,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "wardrobe_two_door_2bb4de73bdf402204b05",
-          "family": "wardrobe",
-          "form": "two_door"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "356f2fe49581cbb68c37d33907bd576d08c042102d692752e4721bc1570b6ac8"
     },
@@ -1607,6 +1842,57 @@
       "sha256": "394ef1e9173d8c4ab91a43cef0571e14d48f740905c01b31950968272fdba2aa"
     },
     {
+      "bytes": 4662184,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "bed_upholstered_8edbfab8b008996e",
+          "family": "bed",
+          "form": "upholstered"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "395edb4f3366ec5c95ee1851737f5c9d5f14cc5a5a5bce801929835032ed9197"
+    },
+    {
+      "bytes": 316488,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "coffee_table_rect_0542a57e0f9ed19f",
+          "family": "coffee_table",
+          "form": "rect"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "397f27049b669ad06824dc3682705acb4a4054a251c698f57386ec3c6ff3a1db"
+    },
+    {
+      "bytes": 502080,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "balance_ball_round_1c7b4233dabb1053",
+          "family": "balance_ball",
+          "form": "round"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "3995d31ec4ad6894989ffb8f14c59ad0859d710150361b25a501f81e64beeafa"
+    },
+    {
       "bytes": 65616,
       "file_copies": 2,
       "hosts": [
@@ -1640,7 +1926,7 @@
           "form": "rect"
         }
       ],
-      "release_status": "unapproved_source_only",
+      "release_status": "published_sha_locked",
       "sha256": "3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e"
     },
     {
@@ -1685,12 +1971,19 @@
     },
     {
       "bytes": 587468,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "garden_chair_dining_e0c9f6b7b8730766",
+          "family": "garden_chair",
+          "form": "dining"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "3d7a5488ee2e6f2020e9e9efa61e518747882c34c32636a1dacf838a0c502cd8"
     },
     {
@@ -1719,26 +2012,43 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "mirror_round_wall_d6a0e6144184e9df89de",
-          "family": "mirror",
-          "form": "round_wall"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "3e4fb6f0b682b5ce630b001c25652674d73ec7690cbcce028f0173578b0c4f3a"
     },
     {
       "bytes": 421988,
+      "file_copies": 4,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "stool_backless_6b3e5723ae6f2831",
+          "family": "stool",
+          "form": "backless"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "3f94ae771793a3116d54799b2c52a3c69b1bb9bb894df2696b69a89eab747253"
+    },
+    {
+      "bytes": 1370892,
       "file_copies": 2,
       "hosts": [
         "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
-      "sha256": "3f94ae771793a3116d54799b2c52a3c69b1bb9bb894df2696b69a89eab747253"
+      "manifest_refs": [
+        {
+          "asset_id": "plant_hanging_cbc6b999d8d8145d",
+          "family": "plant",
+          "form": "hanging"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "40137d24b504a27169c6c59f6945290e3f961248a965a2740bf15a6a49c17b70"
     },
     {
       "bytes": 1514068,
@@ -1848,13 +2158,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "cabinet_tv_console_b6c9e4d29fe84b961c74",
-          "family": "cabinet",
-          "form": "tv_console"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "43496f6756302ade1f184692d4b5c74e6adf903977b88614558ea002c6e1dc0d"
     },
@@ -1864,13 +2168,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "sofa_two_seat_5f86f1c0f93160c2be55",
-          "family": "sofa",
-          "form": "two_seat"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "4393277138152fac653ca6361bf3906dc5a6327c771398a130bd26f20c2f55fe"
     },
@@ -1886,12 +2184,19 @@
     },
     {
       "bytes": 537820,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "garden_bench_backless_f0957c675893f0c1",
+          "family": "garden_bench",
+          "form": "backless"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "442263071fee5fc71de9065e755150d5566c97b9ac1b93d41db7995f1af05371"
     },
     {
@@ -1915,6 +2220,23 @@
       "sha256": "44d887b255dc88b35527428efdd8ca052d72c158a9eb23efacfdfde1984fe051"
     },
     {
+      "bytes": 573500,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "table_extendable_643a56f3c9581dff",
+          "family": "table",
+          "form": "extendable"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "451010ef6d61ab3fae1ea6e1679c5ff1eb88999c7ef816fbbfce3b27ae1aa524"
+    },
+    {
       "bytes": 1198644,
       "file_copies": 2,
       "hosts": [
@@ -1926,20 +2248,48 @@
       "sha256": "45199dfd9214dabc489abfe8e314627f5365174286378e79e6b9da4980e362f3"
     },
     {
+      "bytes": 363056,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "cabinet_tv_console_b6c9e4d29fe84b96",
+          "family": "cabinet",
+          "form": "tv_console"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "45395ff839cabe5cccb643ff1d9b69e820770eaf4a971aecfd4c2741a6d54a64"
+    },
+    {
       "bytes": 1494256,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "bed_slatted_wood_01ef94409969e523e485",
-          "family": "bed",
-          "form": "slatted_wood"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "453c876d37ba9e65994d930f96d6563bbf5c5667ee324a47306f875bc2543f2d"
+    },
+    {
+      "bytes": 2511872,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "brush_storage_cart_3b6d668d54d6eb84",
+          "family": "brush_storage",
+          "form": "cart"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "45a6a5def60596f749f30da8cd2bb52201c7960e87ea089d0bcd685e19610a62"
     },
     {
       "bytes": 121648,
@@ -1950,6 +2300,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "45d9b518f9a104b1983bf88cc046671938078444be5e6771158b2345b123aba9"
+    },
+    {
+      "bytes": 433556,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "cabinet_nightstand_cd5fbbd0b8fc8aef",
+          "family": "cabinet",
+          "form": "nightstand"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "460b5b73e89dc2414b41ebf3a87a4987123834941a3a529c7dab3093b2a3059f"
     },
     {
       "bytes": 700624,
@@ -1984,13 +2351,19 @@
     },
     {
       "bytes": 413920,
-      "file_copies": 2,
+      "file_copies": 4,
       "hosts": [
         "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "coat_rack_floor_810dd0d133e4cd72",
+          "family": "coat_rack",
+          "form": "floor"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "471f04128458ae2f0ee2306d7f17ddfc2a33d8684df8225f70c594fabdee3385"
     },
     {
@@ -2019,13 +2392,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "wardrobe_sliding_7329194068189b24e5b8",
-          "family": "wardrobe",
-          "form": "sliding"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "47c5628acacc29f2ae0c328b5a9e262326ad895cd85838c99ee6d3fdcc0bb6fe"
     },
@@ -2132,12 +2499,19 @@
     },
     {
       "bytes": 267464,
-      "file_copies": 2,
+      "file_copies": 4,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "desk_simple_2e35b07f487adc4a",
+          "family": "desk",
+          "form": "simple"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "4e5396267b7e3f4de4c0598ab13c6e6f8ffdbdefc4d9a5ec10ad3a569e57a1f2"
     },
     {
@@ -2176,13 +2550,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "cabinet_sideboard_2c4ee2d5878478fd4436",
-          "family": "cabinet",
-          "form": "sideboard"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "508e6858e82b1fa277e575fbe98da253c50d51e99cb520bb867922cd66ff6d37"
     },
@@ -2223,13 +2591,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "bed_platform_378a28b0056e3388f774",
-          "family": "bed",
-          "form": "platform"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "51bb8a781c0a6ef80acb3f26d467eb99b40229ed44c88877db02eecfdd737271"
     },
@@ -2305,6 +2667,23 @@
       "sha256": "5322e54dc2b87f0eb06162544ff8fe2769c4366ab98fc5aa25d055d7e8a3551e"
     },
     {
+      "bytes": 1905988,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "banquette_straight_9bb9a8e04e1bda7c",
+          "family": "banquette",
+          "form": "straight"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "5385728505de45498bc1d0fbf455fb83ec6e74e977a5892636e3855037ac61f7"
+    },
+    {
       "bytes": 378192,
       "file_copies": 1,
       "hosts": [
@@ -2325,6 +2704,23 @@
       "sha256": "55409f52c7b50df7e5fe0790a50ee2ba18b1fda243a608b6d906b26e9e1154c4"
     },
     {
+      "bytes": 618288,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "table_drop_leaf_b7bd723882877b48",
+          "family": "table",
+          "form": "drop_leaf"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "55cd1c2e8bbff8af51ec11a0328e51ec25a35db9d82c37c573011f5118bfc996"
+    },
+    {
       "bytes": 1070624,
       "file_copies": 1,
       "hosts": [
@@ -2343,6 +2739,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "576868abb4159143f32701134703fd15a09c6bbf54233db9a4f44974c3cd13ff"
+    },
+    {
+      "bytes": 4640244,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "cabinet_sideboard_2c4ee2d5878478fd",
+          "family": "cabinet",
+          "form": "sideboard"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "57845a200c40bacb5b83c65002a80e87f047382a914f129f15cc98d12ec9977a"
     },
     {
       "bytes": 1927276,
@@ -2429,6 +2842,23 @@
       "sha256": "59c440f836405900bbf84863d78517a6f49fd8b26bd35b764cb6aa3a13a606a8"
     },
     {
+      "bytes": 2689608,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "banquette_L_corner_3e8e349e06017c3f",
+          "family": "banquette",
+          "form": "L_corner"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "59ce6771df158c1339c4137ca651ed83f3fc2d527d5bf6437397067408ab9f8e"
+    },
+    {
       "bytes": 315584,
       "file_copies": 1,
       "hosts": [
@@ -2440,12 +2870,19 @@
     },
     {
       "bytes": 893976,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "pet_bed_rect_e0ac23b1251da4dc",
+          "family": "pet_bed",
+          "form": "rect"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "5ab436302dbdf114ec8a9b5e5e92f3b8af70d36d0c78bc39484302fa10cf841c"
     },
     {
@@ -2454,13 +2891,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "candle_pillar_825808210eb2d9c557a2",
-          "family": "candle",
-          "form": "pillar"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "5ba6b65017bc510da61c13025231981de5509c45070d3fc9fd19e924ab07b016"
     },
@@ -2481,13 +2912,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "cake_round_single_052251bcf523bef312af",
-          "family": "cake",
-          "form": "round_single"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "5bc2f354964ea138d3e1503bf73727e366efd6d9a0b1c27f8f86d1d3bc6ff73a"
     },
@@ -2557,13 +2982,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "rug_rect_04c50176318e9661e021",
-          "family": "rug",
-          "form": "rect"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "5e6bab120b42a12a99e56a8791c3f2c4aafe9b8722ef2ad6dd2748ea61b01dfc"
     },
@@ -2598,18 +3017,29 @@
       "sha256": "60bac412dff66f28a35c3bc1d16a8434573f503225689596c7bb1f5c97bcdf9e"
     },
     {
+      "bytes": 453076,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "side_table_round_pedestal_5bed4c786f1021ad",
+          "family": "side_table",
+          "form": "round_pedestal"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "60c4d4dd3c4dc83e7bbe734b21de0060a139d82669947730619429f0b92ed6a3"
+    },
+    {
       "bytes": 46604,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "tableware_glass_01126c9695b31300bfce",
-          "family": "tableware",
-          "form": "glass"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "613660dab2e65642881847d564da4175ca409b15173ce0582a0817d1f429225b"
     },
@@ -2689,13 +3119,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "tray_round_49a06ae115fa79bb83cf",
-          "family": "tray",
-          "form": "round"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "63f3cbde811acc77b06c3efa43269a26f7d671fcebd38d8d5006dba9a5be2252"
     },
@@ -2742,12 +3166,19 @@
     },
     {
       "bytes": 611844,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "workbench_desk_fixed_a8dd5f6faefd4429",
+          "family": "workbench_desk",
+          "form": "fixed"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "64b211d15a583ceb361f96b1d8a6ec0cf12ee0b4965cc6558dccd83027c49356"
     },
     {
@@ -2756,13 +3187,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "coffee_table_nesting_b34199e02b4686500359",
-          "family": "coffee_table",
-          "form": "nesting"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "65230260a85d2b0eb23ee71cbbbb5ed639f1e544de498835927ed7c39a89eaad"
     },
@@ -2772,13 +3197,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "vase_bottle_171e114571ee63041832",
-          "family": "vase",
-          "form": "bottle"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "654390f779d4620982018d3d023b7e7111c6275dd3b8767d1098d99f27765368"
     },
@@ -2791,6 +3210,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "6566a50e1035fb80eda2e929b51984bdb05646686e74f241b04a8f17c7074559"
+    },
+    {
+      "bytes": 510908,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "wall_washer_linear_9e893c671e88eac2",
+          "family": "wall_washer",
+          "form": "linear"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "65877c64d134ca49b6624a9ded0a593ef0c666d422146765f94d6010db21c050"
     },
     {
       "bytes": 297016,
@@ -2828,13 +3264,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "tableware_place_setting_3dcf5a29e0de52970c41",
-          "family": "tableware",
-          "form": "place_setting"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "65e360de1623d40d4b89c64821c51b3692eccb749cfb2ab2fe951d12e6892f1d"
     },
@@ -2901,12 +3331,19 @@
     },
     {
       "bytes": 1433360,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "sofa_two_seat_40edc992db25e1a1",
+          "family": "sofa",
+          "form": "two_seat"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061"
     },
     {
@@ -2925,13 +3362,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "plant_tabletop_170c87cd50c0b0ddb435",
-          "family": "plant",
-          "form": "tabletop"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "6a85a3820da6a0bf7c1608ff10b03e48e4efd8e9bc2aa02d22cdc633d3dba758"
     },
@@ -3006,6 +3437,23 @@
       "sha256": "6be18c390ddddfd8c44ad3c656f0823a4fed5cfb9a6aee82b3685bc2126f621d"
     },
     {
+      "bytes": 793700,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "vacuum_cylinder_c5237e71a834a806",
+          "family": "vacuum",
+          "form": "cylinder"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "6cfe93b6ffeaa0c3639f929e218f768de34bc8da84d774d04e015ac4ef7684d0"
+    },
+    {
       "bytes": 101200,
       "file_copies": 2,
       "hosts": [
@@ -3021,13 +3469,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "cushion_round_be5ca11509f36b136e41",
-          "family": "cushion",
-          "form": "round"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "6d8c72a6ab180bc698d5a3bfba7d506c2dd1e0924d9b14f9748155b9405e1cb5"
     },
@@ -3053,20 +3495,82 @@
       "sha256": "6e3f0a802e72744dd0350e7951228f659fa7bd5b127ad8e5eeb802dc61d7d3fc"
     },
     {
+      "bytes": 505080,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "shelf_bookcase_dde97409f4ef5201",
+          "family": "shelf",
+          "form": "bookcase"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "6e462ea39467c08bfd28949eb2ccb9e4643e01eade363f230ff2178cc831e084"
+    },
+    {
+      "bytes": 992448,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "decorative_bowl_deep_b7cb2dfba708a6be",
+          "family": "decorative_bowl",
+          "form": "deep"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "6fee544f3aec485e5f77b33b6bf73814707e7676635cfbcd610695c5b8bbe56d"
+    },
+    {
+      "bytes": 4661052,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "bed_slatted_wood_8c11085d5d86a428",
+          "family": "bed",
+          "form": "slatted_wood"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "6ff940d30f80ac4516f0bc84b3015a9b7d180c946979ddc63ef5cfb6daba8813"
+    },
+    {
       "bytes": 80440,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "banner_bunting_0d8b521d52a7b684e70a",
-          "family": "banner",
-          "form": "bunting"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "6ffb260180c1449147236b32b7b888e2f522337a86a569a4ab8565436992cf42"
+    },
+    {
+      "bytes": 1042448,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "computer_station_cabinet_c3b3c2379847b27d",
+          "family": "computer_station",
+          "form": "cabinet"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "704066a3223ea47d14d6a226855185d1b277aeac3841cdf5b06a55fa67a9f5c7"
     },
     {
       "bytes": 72948,
@@ -3074,13 +3578,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "chair_upholstered_813b66de1dcba29e8826",
-          "family": "chair",
-          "form": "upholstered"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "7085b3d81e4ccc155f29e8bae9fc98a8191616679b635f135d7fb33041bb38f3"
     },
@@ -3110,13 +3608,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "cake_round_tiered_3e4a2d8a898138fe0e6d",
-          "family": "cake",
-          "form": "round_tiered"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "7250bf5aae766dae8bdbf781d7a32c0c53b77fba5f0a06485206196522031569"
     },
@@ -3129,6 +3621,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "7284937008c49961248c0cf00dfe01f87253c7cac4b796a81ec7b48933671a0a"
+    },
+    {
+      "bytes": 454036,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "plant_pot_round_1c27016709cb3600",
+          "family": "plant_pot",
+          "form": "round"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "72964d900e706f93c9094b0ae7ce1e98e16379e67e65688b89db406c8c6a3ad9"
     },
     {
       "bytes": 543920,
@@ -3153,7 +3662,7 @@
           "form": "freestanding"
         }
       ],
-      "release_status": "unapproved_source_only",
+      "release_status": "published_sha_locked",
       "sha256": "72a44161caf3280610f01727ddd277a7d5794276864aeed29af08ffd6951e201"
     },
     {
@@ -3263,13 +3772,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "lamp_table_ceramic_d84a85d4a2dc5ba17f53",
-          "family": "lamp",
-          "form": "table_ceramic"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "7562c79ea3e5b98e8b1c19980e02cc449c6cb2662d8c4f909e049245443efb44"
     },
@@ -3299,13 +3802,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "plant_floor_pot_a59ec23c81c8e376e6b8",
-          "family": "plant",
-          "form": "floor_pot"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "76170ce18aea6671537f8678fadb9f4608cbb8c1dd28e13f385da532c41c70e7"
     },
@@ -3325,24 +3822,42 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "bed_upholstered_8edbfab8b008996e2a3a",
-          "family": "bed",
-          "form": "upholstered"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "768cf75cfba1667dc9e1993ca7040ebdaccb94fd7a88a95ef0374b55fb1c2e99"
     },
     {
-      "bytes": 503896,
-      "file_copies": 1,
+      "bytes": 350656,
+      "file_copies": 2,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "chair_dining_wood_4f2593547e25098c",
+          "family": "chair",
+          "form": "dining_wood"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77"
+    },
+    {
+      "bytes": 503896,
+      "file_copies": 3,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "coffee_table_nesting_b34199e02b468650",
+          "family": "coffee_table",
+          "form": "nesting"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "774085663475957f242cf4f33ae8f2e2e68dbf98fe5491984d64ef21222d3dd4"
     },
     {
@@ -3351,13 +3866,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "candle_tealight_8ffd1e65d531007949ed",
-          "family": "candle",
-          "form": "tealight"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "7755c4617a6a430f0566695aa9c89df417508f76480ec6674a8ceb79753e0025"
     },
@@ -3377,13 +3886,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "lamp_pendant_globe_bfa8b37e6647c33be90c",
-          "family": "lamp",
-          "form": "pendant_globe"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "789fd78f3538c4d3db17e13cda0b965089c4c342e2ec23ba8c5cc9d4f42eeb0c"
     },
@@ -3399,12 +3902,19 @@
     },
     {
       "bytes": 1280528,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "garden_sofa_straight_c97e673df69d1586",
+          "family": "garden_sofa",
+          "form": "straight"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "7938f8ce913d108d54c9999cbcec8ff488d9fca1f605bb855c152dc50c54da2b"
     },
     {
@@ -3454,15 +3964,26 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "lamp_floor_tripod_fbda540c48f3389dbdd7",
-          "family": "lamp",
-          "form": "floor_tripod"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "7ab24248644c699976cec764d6db39892955da67c54e3871c78165764d581b2f"
+    },
+    {
+      "bytes": 502468,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "balloon_single_85686b4dc92f0728",
+          "family": "balloon",
+          "form": "single"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "7ad43b9aac11a89e12a1235afeddf4062ced386207f0496dbadd9068746db6e2"
     },
     {
       "bytes": 171588,
@@ -3501,13 +4022,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "table_drop_leaf_4239863bcb9dba5e89f1",
-          "family": "table",
-          "form": "drop_leaf"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "7e0876302a8a8ce8008b8d056ed97fa6a52f120371e206924a431851046ae1ef"
     },
@@ -3531,6 +4046,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "7e44091455a3140103d81332f08825de62d21680ee1395824f6b7cc4789bfa55"
+    },
+    {
+      "bytes": 6764388,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "outdoor_rug_rect_e263ab00b789a788",
+          "family": "outdoor_rug",
+          "form": "rect"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "7f219f90fd87ee8128844b75f011991744b2a7b09242de81a979e5b7c14d5090"
     },
     {
       "bytes": 1972492,
@@ -3656,6 +4188,23 @@
       "sha256": "8731771ff523813bd55515169c01a20fb26f5c5a578206f3e9ae12a0c7e9636f"
     },
     {
+      "bytes": 1212848,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "washing_utility_sink_floor_efd5a5f60c183a17",
+          "family": "washing_utility_sink",
+          "form": "floor"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "87cd3ecb7a42b1060f97fcd68f9e3d7565af0c671ddec8a3c79b8e0093af8314"
+    },
+    {
       "bytes": 390668,
       "file_copies": 2,
       "hosts": [
@@ -3672,15 +4221,26 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "chair_dining_wood_4f2593547e25098c0f58",
-          "family": "chair",
-          "form": "dining_wood"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "88ef669944b8888e38ffc2830078c9b4a4c010dbfbd6b967de64e712f501eb28"
+    },
+    {
+      "bytes": 268120,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "gift_box_cube_f5338d6721be3f5c",
+          "family": "gift_box",
+          "form": "cube"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "8984cb240a853290c7dd72eaac1a7ae0adbba84b55e2ee2ac1a93538f700d884"
     },
     {
       "bytes": 51244,
@@ -3694,12 +4254,19 @@
     },
     {
       "bytes": 772932,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "wardrobe_sliding_7329194068189b24",
+          "family": "wardrobe",
+          "form": "sliding"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "8b5bfe35ffeea6933eca023949d77f027feb7a12a4017c956c076fd20b08752d"
     },
     {
@@ -3714,13 +4281,37 @@
     },
     {
       "bytes": 477528,
-      "file_copies": 2,
+      "file_copies": 4,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "bench_dining_straight_6b4af884c2829ccc",
+          "family": "bench",
+          "form": "dining_straight"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171"
+    },
+    {
+      "bytes": 2010240,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "tool_chest_roller_97cd7e96536f8291",
+          "family": "tool_chest",
+          "form": "roller"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "8b97d64162d3692e1a7dcac402e9cc18dc374edc9e9321af2d5732836d96a114"
     },
     {
       "bytes": 338536,
@@ -3728,13 +4319,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "sofa_three_seat_077921a870b556d27f50",
-          "family": "sofa",
-          "form": "three_seat"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "8b9ead98017708e71defdf1329522ccd559ad89f7e99af419b01fd93f9a977e7"
     },
@@ -3764,13 +4349,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "lamp_pendant_dome_1163e06d94adbc80152f",
-          "family": "lamp",
-          "form": "pendant_dome"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "8c72d18c6422c6491b74366faf063216236c6e08db260ccfc9bcc01d8c370df9"
     },
@@ -3780,13 +4359,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "bed_slatted_wood_b1df23648db8c17ee14c",
-          "family": "bed",
-          "form": "slatted_wood"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "8cc31f3a09b5080daf3b4f481668efdb7393e6367cd579cb385d8e7eb3c38c9a"
     },
@@ -3799,6 +4372,40 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "8d83aa2615aa48beb4cafb5f5ed1edac4f682d5fd98edb724e4fe2c626aa8a20"
+    },
+    {
+      "bytes": 349252,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "coffee_table_round_5cc39def0d588e2e",
+          "family": "coffee_table",
+          "form": "round"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "8dd6c4fe79b697a31cd057766b0cd648f674da94d410921ada302add795fe0a7"
+    },
+    {
+      "bytes": 4395764,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "bed_platform_9056d7dc27e8640f",
+          "family": "bed",
+          "form": "platform"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "8ee82c3791761ad85bdf89db5aa3c0a80b5b772d4ce010f5dc2784caf0e40b37"
     },
     {
       "bytes": 2011876,
@@ -3867,13 +4474,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "sofa_three_seat_78b94810b724945495e4",
-          "family": "sofa",
-          "form": "three_seat"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "9176dee5593fc25022eb05a8854710d8d6fe90b3dc9d1d62645d066b6b844645"
     },
@@ -3886,6 +4487,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "91c5fa67cfbfdc72a717721dc5361db1a56f2bcb73ec584e084ac4cfd66b4bca"
+    },
+    {
+      "bytes": 905008,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "workbench_metal_f275e1f39494139f",
+          "family": "workbench",
+          "form": "metal"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "921b2f1287228b93fdb604649e76ab4b50764b6a2115da677af3dc547ae910d6"
     },
     {
       "bytes": 703116,
@@ -3934,13 +4552,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "gift_box_cube_f5338d6721be3f5cf1c7",
-          "family": "gift_box",
-          "form": "cube"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "9470533800c6677cf4b56c7300ea5f0bf317f7aaa92092f47e1147258e9cf067"
     },
@@ -3984,6 +4596,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "9696de60e98130008e8bbbc8ecb2356b837b81af46af9cd1f608aa3054006173"
+    },
+    {
+      "bytes": 1227552,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "detergent_shelf_under_sink_3bb721568e35bf5b",
+          "family": "detergent_shelf",
+          "form": "under_sink"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "9784e6ad321aed42ee532e77ebfed6ae4ec3f248b272128e9b044113b217787e"
     },
     {
       "bytes": 349620,
@@ -4053,13 +4682,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "balloon_single_85686b4dc92f072837b7",
-          "family": "balloon",
-          "form": "single"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "9b7c7f1bf31d7ab558e3fda446e69ced772f3052027b4a0e9386e3554f1e11c1"
     },
@@ -4119,13 +4742,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "side_table_c_shape_d4bd4e4b53fdc6bdcd9d",
-          "family": "side_table",
-          "form": "c_shape"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "9d93a807f93c162a95d800df88f2e837bfbc647830630d431070dc185f926b5a"
     },
@@ -4156,24 +4773,42 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "shelf_wall_shelf_c85a185933b82b7e2375",
-          "family": "shelf",
-          "form": "wall_shelf"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "9e4b7f74d5efdefa13e165ff1bfed64a48d116744519fa838092d199f7867bc3"
     },
     {
-      "bytes": 991612,
-      "file_copies": 1,
+      "bytes": 527896,
+      "file_copies": 2,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "chair_folding_d5d347daf45dc658",
+          "family": "chair",
+          "form": "folding"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "9e7529dbb59976b30a3c9e17b8ebd9ea1b661952e4a0729d8b479ce6bd59a1d1"
+    },
+    {
+      "bytes": 991612,
+      "file_copies": 3,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "balcony_shelf_free_9f9886ef31c95eb9",
+          "family": "balcony_shelf",
+          "form": "free"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "9e9881c7b4529f7d5fa47366dc1358a65729e8da0636dbdc5389709174d000fc"
     },
     {
@@ -4203,13 +4838,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "bed_upholstered_da4bcbf39b2e4d0eee38",
-          "family": "bed",
-          "form": "upholstered"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "9eccf8d830830e9fc5b74d72b8b0363b5e6f38a66f31ede2edc38e262fec8e03"
     },
@@ -4442,13 +5071,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "bed_platform_9056d7dc27e8640f0cbe",
-          "family": "bed",
-          "form": "platform"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "a6cc5e0cec24f20aa5e67506d685172565649e9e2e5bab6a2ecc7b0f5198919d"
     },
@@ -4539,13 +5162,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "candle_taper_51fbf73737e1162ce4de",
-          "family": "candle",
-          "form": "taper"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "a8a44d6425bc43dc426a79384ca62d2a474ea93357194283a5b18c25a3415aed"
     },
@@ -4555,13 +5172,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "string_lights_wall_drape_93f66a1ca05d7094fa5a",
-          "family": "string_lights",
-          "form": "wall_drape"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "a8a62ba2b9458c4e276cda1483153722e3f897f6947186feac5d50a91263afaf"
     },
@@ -4581,13 +5192,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "flowers_bouquet_in_vase_6bd8119becb547d01456",
-          "family": "flowers",
-          "form": "bouquet_in_vase"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "aa61c727ceee849e658348cd7b563453453113f945e0fa8c4c9847d29bdc001f"
     },
@@ -4640,6 +5245,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "acbb4a025dd2cdcb832a7b6721f68bd2305b0034eb7283dfe0fd3547d7459998"
+    },
+    {
+      "bytes": 954412,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "monitor_arm_single_97d4691d090722cd",
+          "family": "monitor_arm",
+          "form": "single"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "ad5877c7c9d3eeabf554745a3a6828f2fec80c523af270ea4d68e80c62a5a47e"
     },
     {
       "bytes": 348860,
@@ -4697,13 +5319,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "armchair_wood_frame_6b9448702200af16cc24",
-          "family": "armchair",
-          "form": "wood_frame"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "afd18286b013eab4080f799ed6f57a08ce340304bc93c088d0e7719c85cc301c"
     },
@@ -4773,13 +5389,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "throw_draped_086cb970411bc0b3db78",
-          "family": "throw",
-          "form": "draped"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "b2ab692fb6fb9216101f7c6a07719ae57002c51b92989de2803af38167975066"
     },
@@ -4898,12 +5508,19 @@
     },
     {
       "bytes": 1729992,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "sofa_three_seat_b874b48a69db155b",
+          "family": "sofa",
+          "form": "three_seat"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "b540be287978e1ac1067bf9a53744d51b20a2f88b51a6b99b12abf1ccc310479"
     },
     {
@@ -5030,12 +5647,19 @@
     },
     {
       "bytes": 1224496,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "throw_folded_f46071cbc1a2c07e",
+          "family": "throw",
+          "form": "folded"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "b77c6dff9972e2f0dca91f6b25e4003ce18e80d8ed64a349e4091136671af483"
     },
     {
@@ -5095,13 +5719,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "curtain_straight_36569b221e27756e1c6a",
-          "family": "curtain",
-          "form": "straight"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "b97e7c965c0246a96ebaf2524484294d483b9d1da52ff588434d2beb3920ec1a"
     },
@@ -5131,13 +5749,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "coffee_table_rect_0542a57e0f9ed19f0973",
-          "family": "coffee_table",
-          "form": "rect"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "ba29d81d87baa5cefdb05ad01ff3f5f965084d5bff25d10756b1a68d35a2e97b"
     },
@@ -5150,6 +5762,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "ba68b0fbfdfed1b5a205000eacc9561782741419f7e7ed753c0b4db2b90f16c1"
+    },
+    {
+      "bytes": 605548,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "bedside_table_drawer_40d67587684e89ed",
+          "family": "bedside_table",
+          "form": "drawer"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "babcbd0cc0c01a1d908cd6c5146c00407c79b8dd2fbc9e669d471dbd4f7c805e"
     },
     {
       "bytes": 1077036,
@@ -5177,13 +5806,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "sofa_two_seat_40edc992db25e1a16188",
-          "family": "sofa",
-          "form": "two_seat"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "bbbc90f3159a61fa8e14a9ee6c26997c8232c3acaf94631d883b621e63381867"
     },
@@ -5213,13 +5836,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "sofa_L_corner_c8a30fbee79449182df2",
-          "family": "sofa",
-          "form": "L_corner"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "bc9f8d1237b1cf1ee43456c0e97a3621a4dbbc3dbd879763b2ad31ef056dda96"
     },
@@ -5229,13 +5846,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "tableware_teapot_set_0b7e44dbcbf147c1b1e1",
-          "family": "tableware",
-          "form": "teapot_set"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "bcfc292221d4c3f8718d66a64061d2234ae82b7334a316eac1ce2cce37c489f4"
     },
@@ -5250,6 +5861,23 @@
       "sha256": "bd4622812448b87e8cbd0d702fb13ae3989447419c314748a43399de02b4345d"
     },
     {
+      "bytes": 779776,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "fruit_bowl_round_ec0ec2ad9a2ab25c",
+          "family": "fruit_bowl",
+          "form": "round"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "bd9862b742444a47a39decfd0d08464e21c06d0ce2dda9e210347f10389f7c95"
+    },
+    {
       "bytes": 182440,
       "file_copies": 1,
       "hosts": [
@@ -5258,6 +5886,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "be20ad28ab0c9e2d34d8e7637e66c187c480bd2d18066e389bdb1575a86f357d"
+    },
+    {
+      "bytes": 1069472,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "children_desk_adjustable_cfd558a42df6e53a",
+          "family": "children_desk",
+          "form": "adjustable"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "be70aa5559ddced7454b9d9e68ad4fc4e5c8f7032f40358d6057f3a2ae34582e"
     },
     {
       "bytes": 1693776,
@@ -5291,20 +5936,48 @@
       "sha256": "bffad59e5ed7da841751a095f148e6754388d21d721f9add582f0181a953f44b"
     },
     {
+      "bytes": 778996,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "laundry_cabinet_base_82f0446cb992288b",
+          "family": "laundry_cabinet",
+          "form": "base"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "c02511693302b24036749e77207bcf41560e8d80294eaa0f7d9cfa23f6c75fbb"
+    },
+    {
       "bytes": 65552,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "cabinet_nightstand_cd5fbbd0b8fc8aefb85d",
-          "family": "cabinet",
-          "form": "nightstand"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "c23d81947f8f38c4d5dc683b55fe353f543a77b2d692fb573b3bfe8a2cd34979"
+    },
+    {
+      "bytes": 2656708,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "storage_basket_round_b6e7908a156f538b",
+          "family": "storage_basket",
+          "form": "round"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "c29c5caac67a09db2664f3c5f848a9632128dcf4c1f736bc372bfdae9bbeec17"
     },
     {
       "bytes": 606004,
@@ -5312,13 +5985,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "throw_folded_f46071cbc1a2c07e486e",
-          "family": "throw",
-          "form": "folded"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "c2d5064c28faf651bfa18526ab2413c6c254da121862f007f2d661ef38f841bc"
     },
@@ -5353,6 +6020,23 @@
       "sha256": "c37d98f3ed9decaecc801119ddcc337bf4c2ec48341978deb2db591b83a88183"
     },
     {
+      "bytes": 1385024,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "tire_rack_four_wheel_c4dcdfe82b41e04e",
+          "family": "tire_rack",
+          "form": "four_wheel"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "c396e1403d568f78f155289068545a1dc5e8c8f6b8602d5007b66a1a2fae17eb"
+    },
+    {
       "bytes": 2266676,
       "file_copies": 1,
       "hosts": [
@@ -5378,13 +6062,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "banquette_straight_9bb9a8e04e1bda7cebcc",
-          "family": "banquette",
-          "form": "straight"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "c3b813bf9f71b0f7c017cb1e83ea6359cdf5e88d7759e7d60b24533ff1b872a4"
     },
@@ -5404,13 +6082,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "lamp_floor_arc_b37aea2bd44645f41d6b",
-          "family": "lamp",
-          "form": "floor_arc"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "c3d27b953ba9ca9881791ad67dfef0390a904feaebd638af03bc400ef15dded8"
     },
@@ -5430,13 +6102,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "books_row_aae45faa408c0f4abed9",
-          "family": "books",
-          "form": "row"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "c3da35c0af8b450442be4d06f6aad6a3cfa3e0492af33bc6dd6582c61e6b545b"
     },
@@ -5446,13 +6112,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "vase_bud_de00bdc1c9d5efa139c1",
-          "family": "vase",
-          "form": "bud"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "c3e062719ff5dff71214256d3b73ca5ac8dd2cc45834c7e235a76257f8fbb51c"
     },
@@ -5465,6 +6125,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "c49d7d06da792b7097724bd2bec4513338e9c55af917a0010c0571c4e9d6dfb3"
+    },
+    {
+      "bytes": 1901948,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "dumbbell_rack_horizontal_5ff9b7aabe4dbab0",
+          "family": "dumbbell_rack",
+          "form": "horizontal"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "c4f4f0b53cd9c22a8ba695e3676f236f3eec3b3aeafffc845789739aa0027c20"
     },
     {
       "bytes": 714820,
@@ -5523,13 +6200,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "mirror_floor_standing_9650488056272fbc17ee",
-          "family": "mirror",
-          "form": "floor_standing"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "c6ffc65bcfb56face2d11fecc9a511761011d5f6492d1f0ba2339cbeff93d5d6"
     },
@@ -5549,13 +6220,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "side_table_round_pedestal_5bed4c786f1021adf195",
-          "family": "side_table",
-          "form": "round_pedestal"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "c75d0dbf812d443cbae4a2ee7bf46d2c0b578b437ba2a817c144dc263ec3df14"
     },
@@ -5616,15 +6281,43 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "bed_upholstered_54a7e3d0401829a1fb3b",
-          "family": "bed",
-          "form": "upholstered"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "ca69ccc5bd4ab5bc62be382d9669de89a5c269590fdf6caa824c05111746b73a"
+    },
+    {
+      "bytes": 7791736,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "cake_round_tiered_3e4a2d8a898138fe",
+          "family": "cake",
+          "form": "round_tiered"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "cabb68a4d4d6f07123335b508d03e45a45068c0e6f8c4a9ee6adfd8a87e269cd"
+    },
+    {
+      "bytes": 1270452,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "chest_of_drawers_tall_300176f203231083",
+          "family": "chest_of_drawers",
+          "form": "tall"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "cb38e9120206728a2721f12998733c83f0aeefa4e800cd7a7dd67aa105540bef"
     },
     {
       "bytes": 289896,
@@ -5648,12 +6341,19 @@
     },
     {
       "bytes": 671028,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "lamp_pendant_dome_1163e06d94adbc80",
+          "family": "lamp",
+          "form": "pendant_dome"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "ccc3c10b22f41b6a863ff0bec07e0a916182ecdb857f3534cb95232c18e460a7"
     },
     {
@@ -5675,6 +6375,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "cd665e9626b9d107ec7686d54381f4aa3303aec59ba7f4735970281f3bce65d6"
+    },
+    {
+      "bytes": 715060,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "chair_upholstered_813b66de1dcba29e",
+          "family": "chair",
+          "form": "upholstered"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "cd8d44ddfcbfe2bcb48a72b031cc05346da55505216ce14334b5676852556a26"
     },
     {
       "bytes": 4512248,
@@ -5709,12 +6426,19 @@
     },
     {
       "bytes": 308316,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "table_square_36389ca7dad795a9",
+          "family": "table",
+          "form": "square"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "cef38561b6fb1e47d0071862b138c6ffc1ffd39011ae80414ee0d4b73ef62a81"
     },
     {
@@ -5743,13 +6467,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "rug_runner_0bc8905807faf12d3cae",
-          "family": "rug",
-          "form": "runner"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "d0205c31d585663c410a3b0ca40232891d4a3861869caf3b6f325fcd1b406fd1"
     },
@@ -5782,6 +6500,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "d216612f19a006d35a2b87443035c739bf7592884efdd0b2e4235948307301cb"
+    },
+    {
+      "bytes": 314488,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "tray_round_49a06ae115fa79bb",
+          "family": "tray",
+          "form": "round"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "d218b3cfb844c85e4f7abaa97c463d28c1bc99509fce212f1db4a7099309be4b"
     },
     {
       "bytes": 501328,
@@ -5819,13 +6554,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "table_rect_4fc595e51f9171d593d4",
-          "family": "table",
-          "form": "rect"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "d30c8795e2719df0d53cf5d7721791d333ddaaf26eb02140a399d2173e32209b"
     },
@@ -5891,12 +6620,19 @@
     },
     {
       "bytes": 1116744,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "tableware_teapot_set_0b7e44dbcbf147c1",
+          "family": "tableware",
+          "form": "teapot_set"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "d71584584bc4a146dda3751f50956b6b88e306464d774d92297f676bdae799e3"
     },
     {
@@ -5911,12 +6647,19 @@
     },
     {
       "bytes": 1015700,
-      "file_copies": 2,
+      "file_copies": 4,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "tablecloth_fitted_drop_566f824d349ea8b5",
+          "family": "tablecloth",
+          "form": "fitted_drop"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "d876ba93ee9b2c5c7260529371365e6ab193bb8a771116d302a458097802f06d"
     },
     {
@@ -5925,13 +6668,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "sofa_three_seat_b874b48a69db155b5f66",
-          "family": "sofa",
-          "form": "three_seat"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "d89c2b65c5f6e9468cedf3375cb5cf3ef478f3d473c6a0e83023c4f585628ab8"
     },
@@ -5966,6 +6703,23 @@
       "sha256": "da7c0e4b5c52ca91379eb79ec6d0aa51d11127fcae094306c8d219db84d54800"
     },
     {
+      "bytes": 1630944,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "banner_bunting_0d8b521d52a7b684",
+          "family": "banner",
+          "form": "bunting"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "daf5547575d5ffa82db3441a01db258bdd8eb608f248f262ca3900a35c818a5d"
+    },
+    {
       "bytes": 298736,
       "file_copies": 1,
       "hosts": [
@@ -5991,13 +6745,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "desk_with_drawers_15faf4875baaf4a794fb",
-          "family": "desk",
-          "form": "with_drawers"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "dc2a229a2cd3f7266fdd9c3ae6ade7a4279a9d2c7d274ecc1caa93c8f2b0b339"
     },
@@ -6023,18 +6771,29 @@
       "sha256": "dd3dc6eeae8be9f2d60f91f415073c1448ad0c70d4a261534c6b87c4589819d6"
     },
     {
+      "bytes": 1315056,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "picture_frame_rect_f029f741d418a920",
+          "family": "picture_frame",
+          "form": "rect"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "dd8b81a229792466ea8a50b53477024df83064309a7d96880c02e511345cf1d8"
+    },
+    {
       "bytes": 359816,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "balloon_cluster_955702de8bbd680c904c",
-          "family": "balloon",
-          "form": "cluster"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "de019778df68ff1a09c6295d45bb642c9abe3ff58bc2d729981283daf66809ec"
     },
@@ -6067,6 +6826,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "deb368b0e6a8db2bb5cf528390ee50a4773b2be60ebebdfa302f7a69d2632e8e"
+    },
+    {
+      "bytes": 566500,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "chair_rocking_58114e6f6a0824a6",
+          "family": "chair",
+          "form": "rocking"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba"
     },
     {
       "bytes": 172420,
@@ -6118,6 +6894,23 @@
       "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "df962ee4ee5a0e830ef011f4dd810d6255b194f8b0830d4526cff68946d9d249"
+    },
+    {
+      "bytes": 407864,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "tray_rect_567ad07a295a2785",
+          "family": "tray",
+          "form": "rect"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "dfaf9b7f215e646a4200fa1971e0056db6f6965a119477fba08d64a13e39bfdf"
     },
     {
       "bytes": 147444,
@@ -6222,12 +7015,19 @@
     },
     {
       "bytes": 177804,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "table_rect_4d1d18156f0df3b5",
+          "family": "table",
+          "form": "rect"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "e2afd261ac70d8b032988596fb79a3f88000313785d84becbc58a4a73422de4c"
     },
     {
@@ -6271,6 +7071,23 @@
       "sha256": "e69a2d1f1ecc3534e5c71e16370ee10452357e251ca9be2522e9711c151a67dc"
     },
     {
+      "bytes": 1623708,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "child_bed_low_a6d8475a355d102b",
+          "family": "child_bed",
+          "form": "low"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "e75300be5288680af28f85207144a610f977867fa82322dec10e9831a4405a30"
+    },
+    {
       "bytes": 268596,
       "file_copies": 1,
       "hosts": [
@@ -6286,13 +7103,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "bed_platform_e865864d6a3b1a610933",
-          "family": "bed",
-          "form": "platform"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "e91b6aa941dd5dd1492b338ea5ce3a479407ed809f35cbe7c9ae269b8d2bc98a"
     },
@@ -6353,13 +7164,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "table_round_b27c632dd9a7208045ec",
-          "family": "table",
-          "form": "round"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "ea691567769ce45eda3a0649a149d1a8a0393990ce740843e0d3fd565d0dcaf1"
     },
@@ -6457,12 +7262,19 @@
     },
     {
       "bytes": 397644,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "console_table_narrow_122bead2f15f7501",
+          "family": "console_table",
+          "form": "narrow"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "ecfd95f9d9be0cb1fbebd7c49a5b2528daad09c4f2fc30bfc0adb9ac3f172727"
     },
     {
@@ -6527,18 +7339,29 @@
       "sha256": "ee639278dbec262f31c1f3469cef56fb16118fa484418dc0a7d5a15cb04dd11f"
     },
     {
+      "bytes": 1007180,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "microwave_built_in_0fad08eeefc90e4c",
+          "family": "microwave",
+          "form": "built_in"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "ef6f582837279b60a0107e9e230d8f5255ae13d4a0a30d9d92c75e7b440dfcd5"
+    },
+    {
       "bytes": 1927520,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "bed_slatted_wood_8c11085d5d86a428c17e",
-          "family": "bed",
-          "form": "slatted_wood"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "ef7a3c422aca25a0b4c5d9f5e817fbc4eb959acc5b52a87f6427647501352048"
     },
@@ -6548,13 +7371,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "sofa_two_seat_279fe3aa2b7f040ef4c4",
-          "family": "sofa",
-          "form": "two_seat"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "ef8d0f1633169b04daebef161dee26117cc9857efa3ccd003cefd39a27cf7598"
     },
@@ -6585,13 +7402,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "table_round_9c5792a21f46a8f754a5",
-          "family": "table",
-          "form": "round"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "f1643dff7a4cbe54f6537953acbb305aad1dbfbcde3577620877ebb72cf78033"
     },
@@ -6621,13 +7432,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "tray_rect_567ad07a295a27856114",
-          "family": "tray",
-          "form": "rect"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "f2ea908a5e64fe2793fe7ff8bec501d9f468203e2809ce3f5e3634663f52fd67"
     },
@@ -6642,18 +7447,29 @@
       "sha256": "f377acfbb939e3057f1beedece7b28d947f716829f98c0f7baeaed602dd53fff"
     },
     {
+      "bytes": 1696708,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "plant_floor_pot_a59ec23c81c8e376",
+          "family": "plant",
+          "form": "floor_pot"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "f40a4c06f5cc1059411603d7fd686866bca4fecd5f62343583dc728edc6107d0"
+    },
+    {
       "bytes": 392884,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "sofa_L_corner_1c14a18d9f7e74a6484d",
-          "family": "sofa",
-          "form": "L_corner"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "f4a34a1ca7e2d58fceeb4112eebb56f07e56c0e3cf8e68b77e83bb2155c8dd52"
     },
@@ -6668,18 +7484,29 @@
       "sha256": "f534bd07ccb68c4b759435c0f0e1750e797b370c93bf17450d449a00ac1cde92"
     },
     {
+      "bytes": 691892,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "toaster_four_slot_25dd95f2e85a40c3",
+          "family": "toaster",
+          "form": "four_slot"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "f5426ffde4b4e17780f76da2a9c7a192a953dfcb880b32fd456e50d8531781cc"
+    },
+    {
       "bytes": 564908,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "tablecloth_fitted_drop_566f824d349ea8b53824",
-          "family": "tablecloth",
-          "form": "fitted_drop"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "f5967a0c31c89bf97e0dee4ff0ca9327ba62ef593128902fa05c2cf81dc98200"
     },
@@ -6736,13 +7563,54 @@
     },
     {
       "bytes": 580320,
-      "file_copies": 2,
+      "file_copies": 4,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "plant_table_round_1bb02658c82aee40",
+          "family": "plant_table",
+          "form": "round"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "f6aa9ec36d999f4589a2f0e41c7e0a69204b7f5ebe0c4d2dc41a2656a13bdc32"
+    },
+    {
+      "bytes": 486080,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "plant_stand_single_1a76da791845e284",
+          "family": "plant_stand",
+          "form": "single"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "f6b0e29b6f0cb526f864266330db64d123a3341f711c5b1f21cd2d8c46cbf00b"
+    },
+    {
+      "bytes": 513368,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "candle_pillar_825808210eb2d9c5",
+          "family": "candle",
+          "form": "pillar"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "f6e99e769f7ddb798833cb486705dc5829cbdc57679e113f3d788bc5f44e13d8"
     },
     {
       "bytes": 869100,
@@ -6767,22 +7635,36 @@
     },
     {
       "bytes": 838272,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "shoe_rack_shelf_2519f8607c6e8d6e",
+          "family": "shoe_rack",
+          "form": "shelf"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "f90465b77c7e6cd0057842ab4f5cbad57cf8b1c047043e503195804e47f1e565"
     },
     {
       "bytes": 700672,
-      "file_copies": 1,
+      "file_copies": 3,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "bench_entry_2007edd5b748833b",
+          "family": "bench",
+          "form": "entry"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "f93f58df82ab59eb3b55038c33fb4e3ee2ea88c3336da553d101e4ce974f9612"
     },
     {
@@ -6831,13 +7713,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "vase_cylinder_edc7b7864332d9804ed6",
-          "family": "vase",
-          "form": "cylinder"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "f9be1cf1a4127a4095f153d07fe523f5fa3061aadccc558366fabc9227477da1"
     },
@@ -6922,18 +7798,29 @@
       "sha256": "fc64415d8bc694eb48be0ecedcf9c47501d18616b7a23ec0154880dc766ac530"
     },
     {
+      "bytes": 565976,
+      "file_copies": 2,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "candle_taper_51fbf73737e1162c",
+          "family": "candle",
+          "form": "taper"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "fcb865e50640af786105254857b7ed6c9dcaf7532edcba211cdbd0455a155f7f"
+    },
+    {
       "bytes": 138176,
       "file_copies": 1,
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "tablecloth_runner_3e0c24a29276c8ba24aa",
-          "family": "tablecloth",
-          "form": "runner"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "fd583d6650c37b49096b4c5b26fbe547d98582be2be2369e6fd7f95886fea65d"
     },
@@ -6948,13 +7835,37 @@
       "sha256": "fda971b1040c274a34a9f17e37d9714021d4ac934395e37990f1d873a3ac44ce"
     },
     {
-      "bytes": 1247632,
-      "file_copies": 1,
+      "bytes": 1609684,
+      "file_copies": 2,
       "hosts": [
+        "mac",
         "windows"
       ],
-      "manifest_refs": [],
-      "release_status": "unapproved_source_only",
+      "manifest_refs": [
+        {
+          "asset_id": "home_climbing_wall_panel_4c16a94f6befe68d",
+          "family": "home_climbing_wall",
+          "form": "panel"
+        }
+      ],
+      "release_status": "published_sha_locked",
+      "sha256": "fe12e20939331d93307e2f7786278a1f5358f58967115f36ca0b33cbc79115dd"
+    },
+    {
+      "bytes": 1247632,
+      "file_copies": 3,
+      "hosts": [
+        "mac",
+        "windows"
+      ],
+      "manifest_refs": [
+        {
+          "asset_id": "armchair_wood_frame_6b9448702200af16",
+          "family": "armchair",
+          "form": "wood_frame"
+        }
+      ],
+      "release_status": "published_sha_locked",
       "sha256": "fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20"
     },
     {
@@ -6983,13 +7894,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "books_stack_a10d9adaa9650433b133",
-          "family": "books",
-          "form": "stack"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "fe80b6bbaeb4bc70310c9d2c1dbbaf7eea9702ba0ed5955119148168c3d3a5d4"
     },
@@ -7019,13 +7924,7 @@
       "hosts": [
         "windows"
       ],
-      "manifest_refs": [
-        {
-          "asset_id": "table_rect_4d1d18156f0df3b5b939",
-          "family": "table",
-          "form": "rect"
-        }
-      ],
+      "manifest_refs": [],
       "release_status": "unapproved_source_only",
       "sha256": "fecaf1184d13b63e72b9e90a9a6920f6062330f0c34d67e92e9ca616976f880a"
     },
@@ -7078,10 +7977,10 @@
     "catalog/model_500_priority_plan.v1.json": "c0d99df51db8e96aff1c618fe690c2172a19f1f5fb4367909f6a50af4c026dcd",
     "catalog/s0_item_model_inventory.v1.json": "51e96ac13b8e815f098a2baaeca05dfff14ae8951ded57f17b0ee2c5f7e289d8",
     "catalog/s0_runtime_source_parameter_snapshot.v1.json": "dcbaaca8bc6105f49c6981e67b9e7b324cf671d0d9a846b3ee85966acc8e751c",
-    "cloud/catalog_index.json": "8f8a9a427003b14420ca2029fe6cb999552dc35007953b03bcedeec0c2418079",
-    "cloud/manifest.json": "d8eb6f617a577ecf3df4865046c79387218309b4f1499691f42a1df8a2cb4993"
+    "cloud/catalog_index.json": "0cb006d9b442bf91e0970ac1ff28689860dd9c2bb63f0148be12874507b9d048",
+    "cloud/manifest.json": "b2b728b15005c3aa8ac1b794f1cd56dfbc85d7d4057da57bae9bf4572fcddca2"
   },
-  "proof_limit": "historical GLB bytes only, not QA Ready, backed-up or cloud published",
+  "proof_limit": "GLB byte copies alone do not establish QA or publication. Published SHA markers are derived exclusively from the seven-gate-signed production Manifest.",
   "schema_version": "interior.source-glb-corpus.v1",
   "source": "Mac+Windows independently hashed GLB inventories"
 }

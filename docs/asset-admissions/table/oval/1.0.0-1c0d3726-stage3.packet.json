@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-table-oval-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:58.288803+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "1c0d3726c189808d3edcf4022056aa52d2319ad723705da425552dad70a9b99f"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "9d07aff0f00988065b4328c23d948fcc4c4b6bf958f4cd35092c2cdcb257e606"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "449c26f907312dee8c756eb876e6a8513959312825c49201f81ae8bd77a9c720"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "ed1f05b8b522b7fa577a744b0e4d40ebee139ad7666ea9376345ee5719d2b9f4"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "e11cf14701ed234115895a11e02417c51fb63bb82aad331c0559315ed2bf3443"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "28a0324c883d8e6823f6f7543ceb80a5dbfad96ae25a92f8341f792bc0a4865c"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "f4ea3d8812082546bc8255ab3ed685abd2be5915db5e26d129ca232fbd6d3f7b"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "e36badc07b112ff3116561d4af89e842b2d85d1e9bac0eb0a03c7fc4315692f4"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "f880c79865592aeecf55952aa9825ea0e43407cc69be5eda92ceab8a9b2ed270"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "054bf60e1444398865e55e6b64a2767dce0b859eaccdd4f2e84f709f6a63228f",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:table/form:oval"
+}

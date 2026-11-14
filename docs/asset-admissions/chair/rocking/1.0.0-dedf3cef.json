@@ -1,0 +1,137 @@
+{
+  "asset_id": "chair_rocking_58114e6f6a0824a6",
+  "family": "chair",
+  "form": "rocking",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-desktop-webgl.json",
+          "sha256": "34fa8a29e0ae35bf3a5856123def00169e32a8e69badca96f76ff467c2426cee"
+        },
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-desktop-front.jpg",
+          "sha256": "6ccc8be6f2d8c88fb9f1d4aaf9b1f6f8bc6a61488a2ae0c9639412133e699af0"
+        },
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-mobile-webgl.json",
+          "sha256": "d0c8acedd6c6743c252c85484d269d93305228a4691ec03a27eda4594649ed63"
+        },
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-mobile-front.jpg",
+          "sha256": "4bc2937db7fb4b9fd5351a2f0b1491ca415c470889ce430c7d3f87a021f44bf5"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-machine.json",
+          "sha256": "fbcb258e08c5a1af87f2487730711bdd99d667b9c36504dc615f2a5851bd5f2f"
+        },
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-stage3.packet.json",
+          "sha256": "231c58fecc074b78d8cc1005224633da7283c9a903f9a9492e4505594dfdf740"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-source-rights.json",
+          "sha256": "1cbb044f2a64324b384f9c92bc69fd1caebd7aef91b39bb8ab82ec155970d359"
+        },
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-rights-release-audit.json",
+          "sha256": "4ec65709be76e68d466bfa410c5c6a2e2d80d4ebbd456021feacf70d03828562"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-blob-remote-sha.json",
+          "sha256": "e3903dcf54e3c04e2c6b7fe58cfce7af0d409dc7b57f285ed5a3a06ff4acf5ed"
+        }
+      ],
+      "remote_sha256": "dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-desktop-webgl.json",
+          "sha256": "34fa8a29e0ae35bf3a5856123def00169e32a8e69badca96f76ff467c2426cee"
+        },
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-desktop-front.jpg",
+          "sha256": "6ccc8be6f2d8c88fb9f1d4aaf9b1f6f8bc6a61488a2ae0c9639412133e699af0"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-reviewed-viewer.png",
+          "sha256": "8f651acbd8fd5631e8075ae43dbd2823d81202a9b9503e35fdcc7a680f95b062"
+        },
+        {
+          "path": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef-independent-review.json",
+          "sha256": "9b582e9a2b090040c733ccddb2fefc463edb3618b87f37414c21bcfe09d5cbcf"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/chair/rocking/1.0.0/dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T07:05:56.591211+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "8f651acbd8fd5631e8075ae43dbd2823d81202a9b9503e35fdcc7a680f95b062"
+  }
+}

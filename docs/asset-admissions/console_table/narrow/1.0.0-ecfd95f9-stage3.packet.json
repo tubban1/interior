@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-console_table-narrow-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:05.088628+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "ecfd95f9d9be0cb1fbebd7c49a5b2528daad09c4f2fc30bfc0adb9ac3f172727"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "2d064259b27330a7d7ac23f673c0d05f25cc88c67d22bab98f15c51e4344e23d"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "b223ee081439411616b1528923ac916038925b74ed1d1e312511ebce3b6b62ea"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "5e78f32a1c6ea3351f5be32cf97f5b60f66a77fecdb77f32972efbaaac334b1c"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "394e27ab396ace53ff8a8e585bedfb7c9657e926e9c63bdb0d5937afaeb9d03f"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "d272b6aa9be5794a8405d7ec341404a08f851a03e30009ed2983bab6e7ee2656"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "0c7f4a2a522237667db80678d84ed85826c6061685ee89e391e77a98250814e8"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "6b1d214264205056c780957eb896614bc8171a1205fc902bc1561ecb378a4327"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "19960b31430d8c8fe4eacd0d7f2d80289862922aa510875a7153d1447071706d"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "ab259b2d1edd6ed9815c41267fd6ae95ad2060db06d9ce4302fb69a847ad9391",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "2b8e42979c4ef9b5284437621eee586277f39cc7",
+  "stage": 3,
+  "task_id": "family:console_table/form:narrow"
+}

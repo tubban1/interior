@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "c4f4f0b53cd9c22a8ba695e3676f236f3eec3b3aeafffc845789739aa0027c20",
+    "key": "dumbbell_rack__horizontal",
+    "observations": "Oak A-frame rack with three black rails holding hex dumbbells with chrome handles matches Blender; no missing parts or material faults.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "d0b0851286819bcfb3ab6d1a1b4529ca7057190bede1bcbec9893fe9cb423738"
+  },
+  "browser_screenshot_sha256": "d0b0851286819bcfb3ab6d1a1b4529ca7057190bede1bcbec9893fe9cb423738",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "c4f4f0b53cd9c22a8ba695e3676f236f3eec3b3aeafffc845789739aa0027c20",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "c4f4f0b53cd9c22a8ba695e3676f236f3eec3b3aeafffc845789739aa0027c20",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "d0b0851286819bcfb3ab6d1a1b4529ca7057190bede1bcbec9893fe9cb423738"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "022bd7f1115c1943f45a4caa95af91372fcb81db55138886631a411daabaefda"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "08e56daf890b0256bfa2351cd714b73b9d84cd832ca7e7b60d9b5af7c7256b8f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "ca4ed3ac31be66188c9b9f5c155ab3ab9500b3599dc5b3f9700832b98660166a"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "3e3aabc7f5649c9bb7a9ae55b43dc71d330d682c03b363a86b098f38cdcaf70a"
+    }
+  ],
+  "visual_observations": "Oak A-frame ends with ladder rungs and a floor stretcher carry three tilted pairs of black steel rails holding hex rubber dumbbells with chrome handles; bbox 121x54x105 matches."
+}

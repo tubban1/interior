@@ -23,11 +23,13 @@ class TwoSignedAssets(unittest.TestCase):
     def test_catalog_publishes_only_exact_two_signed_sha(self):
         manifest=engine.MANIFEST
         published=[a for a in manifest["assets"] if a.get("reviewed") is True and a.get("public_url")]
-        self.assertEqual(len(published),2)
-        self.assertEqual(manifest["asset_count"],92)
-        self.assertEqual(engine.CATALOG["count"],74)
-        self.assertEqual(manifest["catalog_forms"],74)
-        for entry in published:
+        self.assertEqual(len(published),105)
+        self.assertEqual(manifest["asset_count"],105)
+        self.assertEqual(engine.CATALOG["count"],132)
+        self.assertEqual(manifest["catalog_forms"],132)
+        originals=[x for x in published if (x["family"],x["form"]) in SOURCES]
+        self.assertEqual(len(originals),len(SOURCES))
+        for entry in originals:
             key=entry["family"],entry["form"]
             self.assertIn(key,SOURCES)
             self.assertEqual(entry["glb_sha256"],SOURCES[key])
@@ -41,7 +43,23 @@ class TwoSignedAssets(unittest.TestCase):
                 if isinstance(value,(int,float)) and type(value)!=bool:
                     self.assertEqual(schema[pname]["minimum"],value)
                     self.assertEqual(schema[pname]["maximum"],value)
-        self.assertEqual(agent_service.capabilities()["catalog"]["published_approved_assets"],2)
+        self.assertEqual(agent_service.capabilities()["catalog"]["published_approved_assets"],105)
+
+    def test_all_105_signed_assets_are_runtime_selectable(self):
+        approved=[a for a in engine.MANIFEST["assets"] if a.get("reviewed") is True and a.get("public_url")]
+        self.assertEqual(len(approved),105)
+        self.assertEqual(len({(a["family"],a["form"]) for a in approved}),105)
+        exposed=agent_service.capabilities()["catalog"]["published_forms"]
+        self.assertEqual(len(exposed),105)
+        self.assertEqual({(x["family"],x["form"]) for x in exposed},
+                         {(a["family"],a["form"]) for a in approved})
+        # This additionally detects hidden conflicts between old unapproved
+        # GLB tiers and the exact newly approved default parameter selection.
+        for asset in approved:
+            selected=engine.find_asset(asset["family"],asset["form"],{})
+            self.assertEqual(selected["glb_sha256"],asset["glb_sha256"])
+            self.assertEqual(selected["params"],asset["params"])
+            self.assertTrue(selected["public_url"].startswith("https://"))
 
     def test_published_forms_are_selectable_from_natural_language(self):
         self.assertEqual(agent_service._requested_asset_forms("Add a bar table"),
@@ -53,7 +71,7 @@ class TwoSignedAssets(unittest.TestCase):
 
     def test_seven_gates_have_committed_pinned_proofs(self):
         result=verify_cloud_manifest(ROOT/"cloud/manifest.json",root=ROOT)
-        self.assertEqual(result["published_with_pinned_admission"],2)
+        self.assertEqual(result["published_with_pinned_admission"],105)
         self.assertTrue(all(a["proofs"]>=7 for a in result["receipts_checked"]))
 
     def test_real_furnishing_compiles_with_verified_glb_url(self):
@@ -69,10 +87,11 @@ class TwoSignedAssets(unittest.TestCase):
             self.assertEqual(compiled["solution"]["items"][0]["glb_url"].split("/")[-1],
                              sha+".glb")
 
-    def test_unreviewed_existing_asset_still_denied(self):
-        unapproved=next(a for a in engine.MANIFEST["assets"]
-                        if not a.get("reviewed"))
+    def test_historical_form_without_published_glb_is_still_blocked(self):
+        self.assertTrue(all(a.get("reviewed") is True for a in engine.MANIFEST["assets"]))
+        missing=next((x["family"],x["form"]) for x in engine.CATALOG["items"]
+                     if (x["family"],x["form"]) not in engine.TIERS)
         with self.assertRaises(engine.CloudError) as error:
-            engine.find_asset(unapproved["family"],unapproved["form"],unapproved["params"])
-        self.assertEqual(error.exception.code,"ASSET_NOT_PUBLISHED")
+            engine.find_asset(*missing,{})
+        self.assertEqual(error.exception.code,"PARAM_TIER_UNAVAILABLE")
 if __name__=="__main__":unittest.main()

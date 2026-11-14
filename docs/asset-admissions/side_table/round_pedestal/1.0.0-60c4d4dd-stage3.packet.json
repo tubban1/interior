@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-side_table-round_pedestal-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:56:03.839795+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "60c4d4dd3c4dc83e7bbe734b21de0060a139d82669947730619429f0b92ed6a3"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "663ca82a3c211bbf27a72db0ff35abffc15111201c302f3a98eeff64d63ca529"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "95ca1a87ecdf19b8eb19d9cda85e3df7b30b5bc443cd748bf57f1cdac3a28d34"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "ee234b6018370d2e0e3eb4e241926446c26b720e8684009ea8b7bb3f09c21447"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "38e41c9962bb57d764774b407e57483602f8f77905c0670279beb96eefbdb890"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "065ab49387f6fbf3c9909559f7d5bae94b5f6c5aa12b0bb753ef27740340f667"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "1e597112ea02df1e2be5c4d170c878e73f31dd37ab10d5cb5e765afa13cd2a58"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "c961e85cececef94a53a10d29a8f67c01df9691e4ce61c5bcbc3069db8c7e74b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "eb81d2367e2d5b64cd0c0c7871fbfbe67c0a677787398b14b30c25e85a132d79"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "ac448bd2148e8830867d9fcd5f9e169e7d233c6a5250634963a0482da32e175d",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:side_table/form:round_pedestal"
+}

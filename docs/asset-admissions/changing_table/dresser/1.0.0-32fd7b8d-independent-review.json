@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "32fd7b8dd4579b7ba4e8657a59b3035f30063ab9c8ef1b46785af9128f730be1",
+    "key": "changing_table__dresser",
+    "observations": "Oak changing dresser with white three-drawer front, black bar pulls, raised rails and cream changing pad matches Blender; textures intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "9557fdcd48f18f1d9d2bea829f0fb27f3f5a3eaafbe0aa7244a92fce7e3a1014"
+  },
+  "browser_screenshot_sha256": "9557fdcd48f18f1d9d2bea829f0fb27f3f5a3eaafbe0aa7244a92fce7e3a1014",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "32fd7b8dd4579b7ba4e8657a59b3035f30063ab9c8ef1b46785af9128f730be1",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "32fd7b8dd4579b7ba4e8657a59b3035f30063ab9c8ef1b46785af9128f730be1",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "9557fdcd48f18f1d9d2bea829f0fb27f3f5a3eaafbe0aa7244a92fce7e3a1014"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "d71c9737df73ac18c64e4df9ffd47b54a5081fab5262a4035904f9c386eae47e"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "81a01ac325090c6a22800cea3a9fa42e5003cd036e2f90c14973b2feaad9f9d7"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "7b9c6f087a49752289fa733e35141f11118cbfd50cf45ecc0a6f74418998181c"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "45ae07812b6b6a60ab001786a24a8cf2369d9e2994e7bf7e6dfab43b16bba214"
+    }
+  ],
+  "visual_observations": "Oak carcass with three cream drawer fronts and dark bar pulls, topped by a low oak guard rail containing a linen changing pad with bolster; tray is seated on the top, drawers sit flush, model on the floor."
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "59ce6771df158c1339c4137ca651ed83f3fc2d527d5bf6437397067408ab9f8e",
+    "key": "banquette__L_corner",
+    "observations": "Same L-shaped banquette with channel-tufted back, three seat cushions with welts and wood-grain plinth; wood reads lighter/warmer under the viewer's tone mapping but textures and normals are clean.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "1b017d85c0d20b87208cfd807c40fb3684248d06ffb240c1fb511550e9b523f5"
+  },
+  "browser_screenshot_sha256": "1b017d85c0d20b87208cfd807c40fb3684248d06ffb240c1fb511550e9b523f5",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "59ce6771df158c1339c4137ca651ed83f3fc2d527d5bf6437397067408ab9f8e",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "59ce6771df158c1339c4137ca651ed83f3fc2d527d5bf6437397067408ab9f8e",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "1b017d85c0d20b87208cfd807c40fb3684248d06ffb240c1fb511550e9b523f5"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "a83de56d637b5cdac5797b4faf93d8a877d974baebe5d7793985033b6be56ee4"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "a89035703a62e18628e5e782f7ec00acd36638bb6115ff0d22d42abf2d57dc4c"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "884c004cfd39ccc080f8fd703ea94ae115a4754cb8f8f6151b2808ababb4b732"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "63882ca3589336fd460eaa30714f451980ca51d91c90dc608acacda8438ec54b"
+    }
+  ],
+  "visual_observations": "L-shaped linen banquette with channel-tufted backs that now meet at the corner along two walls, piped seat cushions and an oak-grain plinth; reads as a built-in dining banquette with plain wall-facing backs."
+}

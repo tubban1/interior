@@ -1,0 +1,137 @@
+{
+  "asset_id": "plant_pot_round_1c27016709cb3600",
+  "family": "plant_pot",
+  "form": "round",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-desktop-webgl.json",
+          "sha256": "f7e6734a21f5c826534f591ba98356cc828e2d6c1ecc0ce4bfc1ab6a3365ca2f"
+        },
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-desktop-front.jpg",
+          "sha256": "87ae06ad47c047320143e64cbce9daeebcc01c5e08e1ed63f04db11b9240e501"
+        },
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-mobile-webgl.json",
+          "sha256": "29c4ffc47d1a87f3908785f4e009b175a2df94f0a6d53d5d23a905c81593bf1b"
+        },
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-mobile-front.jpg",
+          "sha256": "7353e69d1be1feb751a6767400c777ee65403d194fba2e1c2a087745ddbc19eb"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-machine.json",
+          "sha256": "280d439c33dc5f5a472683d7c7d2afe093d1353ab1310b8dae3d286fc1736f66"
+        },
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-stage3.packet.json",
+          "sha256": "283c7d6be59f0f8622f638b25d755f2071c477ac05977138252b13a0ede0a67b"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-source-rights.json",
+          "sha256": "200e19214e1d490eb2bb983c9e566ac4a59bded6bd7adc3e3a8710a6522f9360"
+        },
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-rights-release-audit.json",
+          "sha256": "72720fac6d786a55b24cfc3e1d549fcad77cc9a69f92874913c7cc7187971cfa"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-blob-remote-sha.json",
+          "sha256": "ec97b1860b11f6ce57dd691300a90febab815b54d1866ac072b6701a3ce8335b"
+        }
+      ],
+      "remote_sha256": "72964d900e706f93c9094b0ae7ce1e98e16379e67e65688b89db406c8c6a3ad9",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-desktop-webgl.json",
+          "sha256": "f7e6734a21f5c826534f591ba98356cc828e2d6c1ecc0ce4bfc1ab6a3365ca2f"
+        },
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-desktop-front.jpg",
+          "sha256": "87ae06ad47c047320143e64cbce9daeebcc01c5e08e1ed63f04db11b9240e501"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-reviewed-viewer.png",
+          "sha256": "998e115e559020b61136b83f5495cfefb3f6cdb6bb072ee054c64eeab093c2bc"
+        },
+        {
+          "path": "docs/asset-admissions/plant_pot/round/1.0.0-72964d90-independent-review.json",
+          "sha256": "4bafe844c11eecf4539bc9eca4f0c4ceed073c252b8df4b3237855fbd94e4830"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "72964d900e706f93c9094b0ae7ce1e98e16379e67e65688b89db406c8c6a3ad9",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/plant_pot/round/1.0.0/72964d900e706f93c9094b0ae7ce1e98e16379e67e65688b89db406c8c6a3ad9.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T08:29:55.884700+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "72964d900e706f93c9094b0ae7ce1e98e16379e67e65688b89db406c8c6a3ad9",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "998e115e559020b61136b83f5495cfefb3f6cdb6bb072ee054c64eeab093c2bc"
+  }
+}

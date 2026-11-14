@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-fan-ceiling-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:05.627683+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "3164d9c6d19ef46bdb312e44a580681c10073e94c0723a94996176d508bd696d"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "77ca29e99e631a3e0e8e49be96beb273538016402cabf3715bb7bec880bb2bdf"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "f3dc008088ebb9a4b316c41e5a1aa5c28761740941c0fb78c1b8bcb2726fa479"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "8e008faf42a3ac1758b73cd80364090c158b022d0a14c762a05c86c1e52ed719"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "f2ba4552be78eb1e93f0dbe59baf8db479dc48ddf4ce9ee01d7fe2831982aa96"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "97eee08e032fa9f2cc3ac10035262e432ec78d799c2b77660a2d1f92c593ad11"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "f561698679095b84d95147658eba288fba2c9f5e15fe0206a2b72d06e3a42375"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "c052cb2904199e04ad78dd8f939e8089395274e7f3ca73146b2ce25616d94334"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "a08012c59d72b3f306da51aced014ab0b289d59f3ed57e1fea1045e122485ec8"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "1de54814d116a24aa0497e84cac79875332d0af3c5a62ac506325c39a23dc111",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "7bddfbf60eae5909b3ec914fb0b417ed30dbd321",
+  "stage": 3,
+  "task_id": "family:fan/form:ceiling"
+}

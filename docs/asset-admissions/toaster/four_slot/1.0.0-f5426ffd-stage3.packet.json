@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-toaster-four_slot-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:59.756689+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "f5426ffde4b4e17780f76da2a9c7a192a953dfcb880b32fd456e50d8531781cc"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "2fd726a6dfbc4b4031b5e3ab39f505dfe423464ddc8fc7a8fc8642c90639d3ca"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "b0d7885e4a5ab61859a389a3ec0e54aceeda8b4d9ea60c8b972fafe80e192eb5"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "08ebb58da3d6fee1fb823ee4536005aa93cd6fbcfcbc9bc8c3e2453ffb5c6b20"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "9aceba8e5627b3d25a6899dc004e389a2d0e2ea1a4538e379b10dbacc4aaae7c"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "bb07d26a544d2983668a1facb9d5ff103f4a9648e2b0741e030906c7b3ea8a2f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "eb5c3b73de602350722d21db255cd00f57e1ed508c61df572c159ef51297ae96"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "b37efcab8cfe52c9afed16823eac37d0dec7d60153b5780b184efa4b5bebb868"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "7a3e01da3b76f0b09f8900634f8ef13f45af29af6d7d93fe7d1fc30c5bc5159b"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "d34b6623c546757d0f4a5e15c74c07b8a60ae5a1eecb2edd584c0718eadb1966",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:toaster/form:four_slot"
+}

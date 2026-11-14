@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "6e462ea39467c08bfd28949eb2ccb9e4643e01eade363f230ff2178cc831e084",
+    "key": "shelf__bookcase",
+    "observations": "Browser shows the same open 5-shelf bookcase with back panel, plinth and continuous light-oak grain on all panels; only a warmer/more saturated tone-mapping vs Blender, no texture, normal or transparency defects.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "ae5f88dc2130a5f2f4555b646be441633be2874f151805170bad7a19f9285b0c"
+  },
+  "browser_screenshot_sha256": "ae5f88dc2130a5f2f4555b646be441633be2874f151805170bad7a19f9285b0c",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1b",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "6e462ea39467c08bfd28949eb2ccb9e4643e01eade363f230ff2178cc831e084",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "6e462ea39467c08bfd28949eb2ccb9e4643e01eade363f230ff2178cc831e084",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "ae5f88dc2130a5f2f4555b646be441633be2874f151805170bad7a19f9285b0c"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "09191a8a7f9ab1e049374a500d04293eff957fdf3e2118f3db5543ad21a2857a"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "c29e5e096483b820970b46fb82780fee4b18595c965486992d011d0333295a98"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "9e7615a7a2a37d32db47fffe93e599356daaf446bdb6d51a0e4e5878db6f3cc3"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "a2fc29070af6628141b5b977ebbea08bd51926351f5a1211318e5b1e79057a78"
+    }
+  ],
+  "visual_observations": "Oak floor bookcase 80x32x190 with five shelf levels, kick plinth and now a full back panel visible in back views; clean geometry and visible grain, simple but realistic."
+}

@@ -1,0 +1,137 @@
+{
+  "asset_id": "home_climbing_wall_panel_4c16a94f6befe68d",
+  "family": "home_climbing_wall",
+  "form": "panel",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-desktop-webgl.json",
+          "sha256": "96f4e53ec4fdee3bc4b9ba5f75a3f3ab593cb3f761dce13b7b0397861374b5f0"
+        },
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-desktop-front.jpg",
+          "sha256": "aa5bfd4eb56c37c1ed96014c36d91e781b9c91518d42e01afd54d2f3a7c1201e"
+        },
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-mobile-webgl.json",
+          "sha256": "0d98bb72ef0bc1a06acad8d78bb43be20a9ae81ea7de845de57f5b0e2f6bc7df"
+        },
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-mobile-front.jpg",
+          "sha256": "cfb5f57175dc144ffb2cebef369910734eaf03916f267f3b72628e8b908c3934"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-machine.json",
+          "sha256": "bf46ae4ec4d0edb7f7739e9291986bb8d71dba2e9355872567fa26191ed570df"
+        },
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-stage3.packet.json",
+          "sha256": "b339766b08132a3d3d759243912a6fe77301fe8b3d4252d1272bb5987af45cce"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-source-rights.json",
+          "sha256": "e899b54d4c3f4362b84b9ce4d06724123d5435d2a1ee1a0787b84c00dd69c3b3"
+        },
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-rights-release-audit.json",
+          "sha256": "343360628afccb804b43d0ea08c2f233a627b9b5554ceb41070f666dd3299786"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-blob-remote-sha.json",
+          "sha256": "1461a87b7cd49a0c5ff1452b38934d24b9fa2203863d58cf220cb8dcd3c38fa5"
+        }
+      ],
+      "remote_sha256": "fe12e20939331d93307e2f7786278a1f5358f58967115f36ca0b33cbc79115dd",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-desktop-webgl.json",
+          "sha256": "96f4e53ec4fdee3bc4b9ba5f75a3f3ab593cb3f761dce13b7b0397861374b5f0"
+        },
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-desktop-front.jpg",
+          "sha256": "aa5bfd4eb56c37c1ed96014c36d91e781b9c91518d42e01afd54d2f3a7c1201e"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-reviewed-viewer.png",
+          "sha256": "fdd3634a189ee177840e7fa39f4113cb7a02c32ced6857e839f9c6c738107d2c"
+        },
+        {
+          "path": "docs/asset-admissions/home_climbing_wall/panel/1.0.0-fe12e209-independent-review.json",
+          "sha256": "802613a6caf1748e4da08423c761cd36331227f69e30c4d0ecd612e3e40955c9"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "fe12e20939331d93307e2f7786278a1f5358f58967115f36ca0b33cbc79115dd",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/home_climbing_wall/panel/1.0.0/fe12e20939331d93307e2f7786278a1f5358f58967115f36ca0b33cbc79115dd.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T07:06:02.889436+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "fe12e20939331d93307e2f7786278a1f5358f58967115f36ca0b33cbc79115dd",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "fdd3634a189ee177840e7fa39f4113cb7a02c32ced6857e839f9c6c738107d2c"
+  }
+}

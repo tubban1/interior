@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-workbench_desk-fixed-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:09.952528+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "64b211d15a583ceb361f96b1d8a6ec0cf12ee0b4965cc6558dccd83027c49356"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "b9545cd32fe59ab6306c02a6c8476359f558eeb4b1de6e66a66c8a935e2a1d8a"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "0d50eda2fc70d16885436ffd556c026f7ee6536456587b0581299efdc7ac94ed"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "f82d193a47b8e91f3e82512c52dbb19f903818bd871ce16bd648705d834478c5"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "55ed3dc567378a928fad4d4e81731a9cf05a5810a0b278cc4fefc094bc409374"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "f4d5c0febbde6745ea69ebfdb234f5f286e26c0f58a9153100719fe05d1efec7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "a1c88360e3d3291796e2c2d02f52761723d13c8c3723293ebf67048964279e11"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "27c6c16d786b06f5de3f3d1a3443c123d6c9b6447bf0c4d17e5e4d8052d0776f"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "edd2f7844ca8c7aa82ad1841ce1c3e84a2f4b9527bb7ce5d6debd48555840cea"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "d82dcd6a2adccf0bd492834bfd6ad1d73807b2a91cb0bfa3c3af879a48f64ce0",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "991de2222869cabe16e921f2591ca7e8ac98f185",
+  "stage": 3,
+  "task_id": "family:workbench_desk/form:fixed"
+}

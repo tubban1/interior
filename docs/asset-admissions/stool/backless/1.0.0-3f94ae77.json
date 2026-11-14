@@ -1,0 +1,137 @@
+{
+  "asset_id": "stool_backless_6b3e5723ae6f2831",
+  "family": "stool",
+  "form": "backless",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-desktop-webgl.json",
+          "sha256": "ca5d3e77e18239b6d7a06dfce3b719ad27969134889860861c0a09b673c4a540"
+        },
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-desktop-front.jpg",
+          "sha256": "c0a3359054363443cf677aaa82b3986d2ae65a4988fe4fe7b5417887e0ee1fcc"
+        },
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-mobile-webgl.json",
+          "sha256": "50f5503bf848e3353c8550441bf3393a02ad20fd5dc3d9e9704cbebc6831002b"
+        },
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-mobile-front.jpg",
+          "sha256": "e35c11af831d54e433ca035db3cd4d210c073202a131cf17d4414ba14a2ddc61"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-machine.json",
+          "sha256": "273cc4e82b5e759e0b9876328b289c147715c2e319d6b9862ab0d728c2a14733"
+        },
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-stage3.packet.json",
+          "sha256": "71a221c88f663cd5bad8a817f9d8eafc9639105f206b398b46754baa54a6ad74"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-source-rights.json",
+          "sha256": "e2fe5c1dc3c3f9d1fae0d57038b0da1431af3a9acf58bea34157841817dbd0d2"
+        },
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-rights-release-audit.json",
+          "sha256": "7620f07c5c2c2d2027767045713da53ebb1bd454ecd83bda99a8509448cc3d93"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-blob-remote-sha.json",
+          "sha256": "8e4be9c66e3a1fdefdae7056f9e68a3afda57719c26f3ddddc533961f3097650"
+        }
+      ],
+      "remote_sha256": "3f94ae771793a3116d54799b2c52a3c69b1bb9bb894df2696b69a89eab747253",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-desktop-webgl.json",
+          "sha256": "ca5d3e77e18239b6d7a06dfce3b719ad27969134889860861c0a09b673c4a540"
+        },
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-desktop-front.jpg",
+          "sha256": "c0a3359054363443cf677aaa82b3986d2ae65a4988fe4fe7b5417887e0ee1fcc"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-reviewed-viewer.png",
+          "sha256": "3a901c755033079c7fab2f0cc7803a7000e5335daeaf4ae494d81db9e7871f5d"
+        },
+        {
+          "path": "docs/asset-admissions/stool/backless/1.0.0-3f94ae77-independent-review.json",
+          "sha256": "7cb3a7afcd18aa29a9ee32b1542b14c997e93c75e22654e0865943680fa2aef3"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "3f94ae771793a3116d54799b2c52a3c69b1bb9bb894df2696b69a89eab747253",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/stool/backless/1.0.0/3f94ae771793a3116d54799b2c52a3c69b1bb9bb894df2696b69a89eab747253.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T01:37:08.452127+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "3f94ae771793a3116d54799b2c52a3c69b1bb9bb894df2696b69a89eab747253",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "3a901c755033079c7fab2f0cc7803a7000e5335daeaf4ae494d81db9e7871f5d"
+  }
+}

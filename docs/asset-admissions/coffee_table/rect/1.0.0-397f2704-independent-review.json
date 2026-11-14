@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "397f27049b669ad06824dc3682705acb4a4054a251c698f57386ec3c6ff3a1db",
+    "key": "coffee_table__rect",
+    "observations": "Same rectangular coffee table with rounded corners, apron and four tapered legs; wood grain texture intact, lighter tone than Blender.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "478c28f3fa6952c01720c638a4d279375e75c737fa120525daf66384065214de"
+  },
+  "browser_screenshot_sha256": "478c28f3fa6952c01720c638a4d279375e75c737fa120525daf66384065214de",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "397f27049b669ad06824dc3682705acb4a4054a251c698f57386ec3c6ff3a1db",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "397f27049b669ad06824dc3682705acb4a4054a251c698f57386ec3c6ff3a1db",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "478c28f3fa6952c01720c638a4d279375e75c737fa120525daf66384065214de"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "01fe52ab8365572d717477214499f9a00070b166aabeafba31561ca448fd4528"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "322ec1b3ed7ba33494155541a908acf011aa6f03c01a1aef595d859a76b323de"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "65ee10ce88decb2b8c1ed737a218437d879eed519a7722cd7e612330c96f7b33"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "bbaac90fd863d355676e49a2e5c363965409c3bd47a7ed21470ab48162aa0c38"
+    }
+  ],
+  "visual_observations": "Light oak rectangular top with visible grain and rounded plan corners, thin apron and four tapered round legs; clean, realistic Scandinavian coffee table, previous untextured-oak issue fixed."
+}

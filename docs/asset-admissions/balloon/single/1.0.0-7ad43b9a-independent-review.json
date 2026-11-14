@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "7ad43b9aac11a89e12a1235afeddf4062ced386207f0496dbadd9068746db6e2",
+    "key": "balloon__single",
+    "observations": "Blush balloon on a long string with curl and brass weight matches Blender; balloon top is cropped by the viewer framing only, no material faults.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "e20c0e3d1d5eb80b8f7b17dfa49fc7e2de8fb522a5fe99755e78743258466913"
+  },
+  "browser_screenshot_sha256": "e20c0e3d1d5eb80b8f7b17dfa49fc7e2de8fb522a5fe99755e78743258466913",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "7ad43b9aac11a89e12a1235afeddf4062ced386207f0496dbadd9068746db6e2",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "7ad43b9aac11a89e12a1235afeddf4062ced386207f0496dbadd9068746db6e2",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "e20c0e3d1d5eb80b8f7b17dfa49fc7e2de8fb522a5fe99755e78743258466913"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "cec1788917192b651223561f9a9d4237423e0813739ba0c70957827ff247c6db"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "7f5d9f4fba0afe95327fe8c439a55d3b6494408a852f2f592e8ed15afc3ef516"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "9fd03380f8f04fef30b489f414ea9e214e500c817b3bc8ff8d6c1dc7852ce404"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "e33049db7a9f12485847b9b2c922dd11e4e55312163485e05f1ef91fbbe08cf0"
+    }
+  ],
+  "visual_observations": "Blush satin teardrop balloon with a small rolled knot, thin string with curling loops near the base and a brass weight with a tie loop. Previous knot/curl and tiny-anchor issues are addressed."
+}

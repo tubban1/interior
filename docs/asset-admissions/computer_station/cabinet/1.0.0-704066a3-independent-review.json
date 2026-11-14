@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "704066a3223ea47d14d6a226855185d1b277aeac3841cdf5b06a55fa67a9f5c7",
+    "key": "computer_station__cabinet",
+    "observations": "Oak computer cabinet with upper doors, open shelf, pull-out tray, drawer and vented CPU door with black hardware matches Blender; textures intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "c373af4c125395db65523b9219c3f642d37b515bbb75f51e4acdccfc0189e3dc"
+  },
+  "browser_screenshot_sha256": "c373af4c125395db65523b9219c3f642d37b515bbb75f51e4acdccfc0189e3dc",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "704066a3223ea47d14d6a226855185d1b277aeac3841cdf5b06a55fa67a9f5c7",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "704066a3223ea47d14d6a226855185d1b277aeac3841cdf5b06a55fa67a9f5c7",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "c373af4c125395db65523b9219c3f642d37b515bbb75f51e4acdccfc0189e3dc"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "6112eb5d828413d80a0e61560da160f80ae026d499d4f1f3f66894d31864d89f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "4795741b4647216c0bc86b590767d141305abb3ba528b781b3c4b6a176e302c3"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "b506ba8db260919c36a97173e8d9b71d54b5f439158e70c83516523557cd77fb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "1b2c65d1d1171b2d339ba8a5195dece27c9b49aa38fe0d26ecda3d5b04e8695b"
+    }
+  ],
+  "visual_observations": "Oak computer cabinet with upper double doors, open work bay with pull-out keyboard tray, a front drawer and a vented CPU door, and closed back and sides; reads as a computer armoire rather than a bare bookcase."
+}

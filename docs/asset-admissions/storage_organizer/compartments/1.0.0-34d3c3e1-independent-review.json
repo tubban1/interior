@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "34d3c3e19ea8c27f5a5257bed9744fa15b9c15d0243d8905710e571123f75afa",
+    "key": "storage_organizer__compartments",
+    "observations": "Same 3x3 cube organizer with three open cubbies and six fabric bins (cream and sage) with handles and label plates; textures intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "5faf6e3697d05f46b181d654c30957396c930d2ad309e09b0e9db870dc5b531c"
+  },
+  "browser_screenshot_sha256": "5faf6e3697d05f46b181d654c30957396c930d2ad309e09b0e9db870dc5b531c",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "34d3c3e19ea8c27f5a5257bed9744fa15b9c15d0243d8905710e571123f75afa",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "34d3c3e19ea8c27f5a5257bed9744fa15b9c15d0243d8905710e571123f75afa",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "5faf6e3697d05f46b181d654c30957396c930d2ad309e09b0e9db870dc5b531c"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "e0ce7c7c83324a68b99795aa25700a916cfc3bd9412857774ee8fb657cec786f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "18fd4f98a0a91098a09870aab0886eb0e6764577e94a771ca4d08718a2f2ccec"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "a20ea4fc57fdb26c5d6e559d1ec863e8be6fbe5a8ba80229c969039c30de77b6"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "ce9e4da36b7e22af7ad1011c67b71596f3bcb3dca3552897aadc98b370492d1c"
+    }
+  ],
+  "visual_observations": "3x3 light-oak cube organizer: top row open cubbies, six fabric bins (four oat, two sage) with brass pulls and label plates fill the lower cubbies; top view is consistent with front. Back and sides are grained oak panels with no floating parts."
+}

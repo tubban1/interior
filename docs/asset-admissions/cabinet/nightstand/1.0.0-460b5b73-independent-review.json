@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "460b5b73e89dc2414b41ebf3a87a4987123834941a3a529c7dab3093b2a3059f",
+    "key": "cabinet__nightstand",
+    "observations": "Same nightstand with drawer, brass knob, open shelf and tapered legs; wood grain texture crisp, brass knob reads metallic, no defects.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "b569e17cb9c1d24334be972280972af2f04622c8fb6bcd41cdb530b84582e846"
+  },
+  "browser_screenshot_sha256": "b569e17cb9c1d24334be972280972af2f04622c8fb6bcd41cdb530b84582e846",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "460b5b73e89dc2414b41ebf3a87a4987123834941a3a529c7dab3093b2a3059f",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "460b5b73e89dc2414b41ebf3a87a4987123834941a3a529c7dab3093b2a3059f",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "b569e17cb9c1d24334be972280972af2f04622c8fb6bcd41cdb530b84582e846"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "8efdcd092dbcd6eb7403cc12575f3171d6d6950aebde1737dbc58568ef76abde"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "76a5f2e7be702c7835085a83850cc53ab9913fd58b763030ab3fbd6947ff3eeb"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "1e378529f4a41fe6860377091e8bafd8a04df079a46e45622e8a39d2f56f2a8f"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "58eb099931b0523ca0a32ebe496a0257ea266c75bcf81a1d894b554e9623b8d2"
+    }
+  ],
+  "visual_observations": "Oak nightstand with visible grain, one drawer with brass knob, open niche below and tapered legs; materials now render correctly and proportions are plausible."
+}

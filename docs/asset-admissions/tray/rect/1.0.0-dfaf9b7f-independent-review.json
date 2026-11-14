@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "dfaf9b7f215e646a4200fa1971e0056db6f6965a119477fba08d64a13e39bfdf",
+    "key": "tray__rect",
+    "observations": "Browser shows the same rounded-rectangle walnut tray with both brass wire handles intact, wood grain on base and rim and metallic brass shading; no missing parts or reflection artifacts.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "8673436590fc37b2ee477171f256f0535c5e849647f23e0d511f646b0c3a7ea5"
+  },
+  "browser_screenshot_sha256": "8673436590fc37b2ee477171f256f0535c5e849647f23e0d511f646b0c3a7ea5",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1b",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "dfaf9b7f215e646a4200fa1971e0056db6f6965a119477fba08d64a13e39bfdf",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "dfaf9b7f215e646a4200fa1971e0056db6f6965a119477fba08d64a13e39bfdf",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 5,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "8673436590fc37b2ee477171f256f0535c5e849647f23e0d511f646b0c3a7ea5"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "b4ea33666a0957f7274be893aa955ea09f64aa26121963a8520192f58cd40240"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "b85669cdcac7e78021bd555bb90aa9a3e6d7f66d0262cfd1068433982515d813"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "724305af49f14171b1eaf21f14b491062b4368030dc685c47b50f61facc31b88"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "c7d1e7233446ce8d973a73cb437672e77dd0eeab04225b66495a32508549c78c"
+    }
+  ],
+  "visual_observations": "Rounded-rectangle walnut tray with visible grain, wall thickness and brass bent-bar handles on the short ends; previous untextured-white issue is fixed. Clean geometry, no floating parts."
+}

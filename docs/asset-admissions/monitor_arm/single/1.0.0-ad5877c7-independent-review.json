@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "ad5877c7c9d3eeabf554745a3a6828f2fec80c523af270ea4d68e80c62a5a47e",
+    "key": "monitor_arm__single",
+    "observations": "Same single clamp-mounted monitor arm with pole, cork collar, gas-spring arm and VESA plate; metal and dark finishes intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "de5e7318c48307754b05225852d65cbe603f619d8bf9f0b78061f931031c8d6c"
+  },
+  "browser_screenshot_sha256": "de5e7318c48307754b05225852d65cbe603f619d8bf9f0b78061f931031c8d6c",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "ad5877c7c9d3eeabf554745a3a6828f2fec80c523af270ea4d68e80c62a5a47e",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "ad5877c7c9d3eeabf554745a3a6828f2fec80c523af270ea4d68e80c62a5a47e",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "de5e7318c48307754b05225852d65cbe603f619d8bf9f0b78061f931031c8d6c"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "10b40b59889edcf3b5459d3aecfa4f9b491da23fc971f91cf62d613b063d9722"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "c0e9fa2b3061297ec0d20dbd47a64e8e88d41e93bcee0055d62729caa1aa96fb"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "ab70975b49237a4769debbb4343d7999ab8914f8e66f73194c6b4e192595709a"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "500a6aca741f427f02fe8dfad0ab6dc9ec8c7e4066cf67cd981db1b71125d6c7"
+    }
+  ],
+  "visual_observations": "Real monitor-arm layout: C-clamp desk mount with screw, stainless pole with oak collar, two dark box-section arm links with silver pivot caps, under-arm cable clips, and a tilt head on a VESA plate. The parts are connected and nothing floats."
+}

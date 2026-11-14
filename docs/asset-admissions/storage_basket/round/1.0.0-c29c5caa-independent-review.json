@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "c29c5caac67a09db2664f3c5f848a9632128dcf4c1f736bc372bfdae9bbeec17",
+    "key": "storage_basket__round",
+    "observations": "Same round woven basket with dark wood rim, base band and floor; weave and stakes intact with no missing parts.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "09406390d9b2b7af4d19181a703febcdd85f33417eb77b6dd93d8c9afd55b2b1"
+  },
+  "browser_screenshot_sha256": "09406390d9b2b7af4d19181a703febcdd85f33417eb77b6dd93d8c9afd55b2b1",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "c29c5caac67a09db2664f3c5f848a9632128dcf4c1f736bc372bfdae9bbeec17",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "c29c5caac67a09db2664f3c5f848a9632128dcf4c1f736bc372bfdae9bbeec17",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "09406390d9b2b7af4d19181a703febcdd85f33417eb77b6dd93d8c9afd55b2b1"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "933f46f026187703f3d45e38296994484bef5e1eb85e5428c09c3a36cfb78956"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "2e6f65e4e90cad07b86323126e2c6e707dd7e241b0b3ac42538dbb843ea51193"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "bdd2cf5a9c66be1a7a6a4a23e1de22d599e02110d0ff80037e658399ddb3f0c4"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "d03b2d629d288c13b1e02e801aa92077a82f135676c36627e5e8daaf36675066"
+    }
+  ],
+  "visual_observations": "Round open-weave basket with oak-toned horizontal strands woven over/under vertical ribs, walnut rim and walnut base; strands show fibre grain and the weave is much denser than the old cage look."
+}

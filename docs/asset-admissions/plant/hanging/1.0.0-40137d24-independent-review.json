@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "40137d24b504a27169c6c59f6945290e3f961248a965a2740bf15a6a49c17b70",
+    "key": "plant__hanging",
+    "observations": "Browser shows the same white ceramic hanging pot with soil, pothos, linen cords converging at a brass ceiling hook and trailing heart-leaf strands; all parts present, leaves render double-sided with intact textures and no transparency or shading errors.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "ed243a76112b8e1a22c24636acf71dba2bf690ba6948481e3b54a6350701bbcc"
+  },
+  "browser_screenshot_sha256": "ed243a76112b8e1a22c24636acf71dba2bf690ba6948481e3b54a6350701bbcc",
+  "producer_agent": "windows work-slot rebuild from main (generator path not edited in this repair round)",
+  "review_attempt": "form-qa-20261114-r4",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "40137d24b504a27169c6c59f6945290e3f961248a965a2740bf15a6a49c17b70",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "40137d24b504a27169c6c59f6945290e3f961248a965a2740bf15a6a49c17b70",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "ed243a76112b8e1a22c24636acf71dba2bf690ba6948481e3b54a6350701bbcc"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "b7785d78a7638d1bbf376cb21ce4c76dbfe321493a91d975fe6726ba902d9136"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "ec4f85ad3d356037ee1bf55c86c59a6e1681245673eacae66543ba5119a9cdba"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "e0233282999332b71dabd399abc2e93a81f08bb8e65d90d4a749fb61e78eb299"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "22b552c0d3b9301c2876519c94d24c48dbec49151cbf7a8cbfc9279c6fde8a39"
+    }
+  ],
+  "visual_observations": "White ceramic bowl pot holding soil and a pothos, carried by three linen cords that meet at a brass ceiling hook; seven trailing strands of heart-shaped leaves hang below the pot. The cords wrap the pot cleanly and nothing looks detached; the trailing strands are a little sparse."
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-throw-folded-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:56:04.482271+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "b77c6dff9972e2f0dca91f6b25e4003ce18e80d8ed64a349e4091136671af483"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "54c4d8be03bc75b91897875323ba092ea87a4e0a1b64735dce2be1c38f21685c"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "3077196638ce49b39ecc488fa63c832aeb97d8f29b94cd7326c61bd7f5c9494f"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "b115dd1ac17116c99f112c4069b9bc37d48d0f4200cdea16bb040784074ddd17"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "e60674361f07f5ba04b0db7fe30ec8101000e6c770b4ee76997f41e2248abca5"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "4bf5236e5b49c39189f08392518d6773e4e0c536bfef6c2fd4f659ad65064fd7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "797073279f859977acb7782664a0b0d9f4c0a9e6eb063bf21549f7ca0c847003"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "091946751661159d24e3a4f196ebfbce7c1fe3336d7504c2834330523d54b6ae"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "0c683d2fd7743eb1ed82dd7d7b2b8d3057c92e65b3ffc7bee264f73d5ad27673"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "d0f76c6ae97ab72018d63d688a46bcb5b615a549e0c6ee3df066aced325d953c",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:throw/form:folded"
+}

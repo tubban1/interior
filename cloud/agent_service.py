@@ -32,6 +32,11 @@ def _format_text(value, max_len=180):
     return str(value or "").strip()[:max_len]
 
 def capabilities() -> dict:
+    approved_forms = sorted({
+        (a["family"],a["form"])
+        for a in engine.MANIFEST.get("assets", [])
+        if a.get("reviewed") is True and a.get("public_url")
+    })
     published = sum(
         bool(a.get("public_url")) and a.get("reviewed") is True
         for a in engine.MANIFEST.get("assets", [])
@@ -49,7 +54,8 @@ def capabilities() -> dict:
                                    "remove furniture","undo","resume saved design"],
         "style_note": "Limited surface palettes: Scandinavian, industrial, minimalist, neutral. Furniture styles depend on reviewed catalog variants.",
         "photo_upload_available": False,
-        "catalog": {"published_approved_assets": published, "furniture_ready": published > 0},
+        "catalog": {"published_approved_assets": published, "furniture_ready": published > 0,
+                    "published_forms": [{"family":f,"form":v} for f,v in approved_forms]},
         "notes": "An Agent translates user requests into a structured room and edits. "
                  "Existing photos/blueprints require a future authorized media_ref bridge; "
                  "unreviewed GLBs are never published."

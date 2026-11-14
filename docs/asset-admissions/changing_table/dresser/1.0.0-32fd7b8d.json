@@ -1,0 +1,137 @@
+{
+  "asset_id": "changing_table_dresser_1fc428eb949a974c",
+  "family": "changing_table",
+  "form": "dresser",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-desktop-webgl.json",
+          "sha256": "8226d8a9ff602915fefebe7a19e5691fa5c00a1ed6dcd71c76bc27bc77d876c0"
+        },
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-desktop-front.jpg",
+          "sha256": "79cea13e5fb29115db378512706f17e471926f7120a17cdc76db08a3603c2d64"
+        },
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-mobile-webgl.json",
+          "sha256": "23e415f26961d9b7439f91335c8682528ec6e87403c7bf0ace1040025baad10a"
+        },
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-mobile-front.jpg",
+          "sha256": "61106314023622787a84cb4e10ec35aeca1a486c9846f493af538de056ed5ff6"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-machine.json",
+          "sha256": "02e916daa0f05d285e612daa9c11994b71891d4ae1c4bb64d609a13adaabfc11"
+        },
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-stage3.packet.json",
+          "sha256": "ab4c56c27304f61f7a5b2f289b94153d7fb08e24146686251cc4c466645c7ba9"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-source-rights.json",
+          "sha256": "4d97dfda996d8b00ceacabf83ee7f16393225ad6a92022b8ca275c75d897546f"
+        },
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-rights-release-audit.json",
+          "sha256": "6169b3ae70435289f59953d5290d78595192fdb8537b6d374ef99578f6468319"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-blob-remote-sha.json",
+          "sha256": "067a30fb7678d6357509eb75bc45c3db50509b5f59cf3741e5435119535c7e1f"
+        }
+      ],
+      "remote_sha256": "32fd7b8dd4579b7ba4e8657a59b3035f30063ab9c8ef1b46785af9128f730be1",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-desktop-webgl.json",
+          "sha256": "8226d8a9ff602915fefebe7a19e5691fa5c00a1ed6dcd71c76bc27bc77d876c0"
+        },
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-desktop-front.jpg",
+          "sha256": "79cea13e5fb29115db378512706f17e471926f7120a17cdc76db08a3603c2d64"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-reviewed-viewer.png",
+          "sha256": "9557fdcd48f18f1d9d2bea829f0fb27f3f5a3eaafbe0aa7244a92fce7e3a1014"
+        },
+        {
+          "path": "docs/asset-admissions/changing_table/dresser/1.0.0-32fd7b8d-independent-review.json",
+          "sha256": "f466607a6f9aa98edfd9561c84136bdd1e4190652c7776b6f228774dcad699cd"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "32fd7b8dd4579b7ba4e8657a59b3035f30063ab9c8ef1b46785af9128f730be1",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/changing_table/dresser/1.0.0/32fd7b8dd4579b7ba4e8657a59b3035f30063ab9c8ef1b46785af9128f730be1.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T07:05:57.262158+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "32fd7b8dd4579b7ba4e8657a59b3035f30063ab9c8ef1b46785af9128f730be1",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "9557fdcd48f18f1d9d2bea829f0fb27f3f5a3eaafbe0aa7244a92fce7e3a1014"
+  }
+}

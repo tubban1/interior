@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20",
+    "key": "armchair__wood_frame",
+    "observations": "Wood frame, woven seat panel and both cream cushions render with grain and fabric textures intact; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "b34fa923234812709e37747f3e2126f282513209af3f10d57a359a3013bc6b41"
+  },
+  "browser_screenshot_sha256": "b34fa923234812709e37747f3e2126f282513209af3f10d57a359a3013bc6b41",
+  "producer_agent": "unknown",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "b34fa923234812709e37747f3e2126f282513209af3f10d57a359a3013bc6b41"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "b1996c831963de02110ee294a2d06a5ef18c6b560548e4ed9bd8ffc8f7786dd9"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "92dcaff748ec40aed37a0e214f9f40fb70883a438dce8de516712081fbd0347f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "51126a00259139a479eaba937a86e5780752d4b91e81064b4e511334e4f239d3"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "8496f635bf96f64c65a6411b246c1daf9aeea0fd3ba368db4cfd0ac255668c13"
+    }
+  ],
+  "visual_observations": "Light oak open-frame armchair with board arms, raked back rails, stretchers and loose oat linen seat and back cushions. Proportions and joints look plausible; wood shows light grain and cushions read as fabric."
+}

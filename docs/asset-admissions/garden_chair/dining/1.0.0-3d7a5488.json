@@ -1,0 +1,137 @@
+{
+  "asset_id": "garden_chair_dining_e0c9f6b7b8730766",
+  "family": "garden_chair",
+  "form": "dining",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-desktop-webgl.json",
+          "sha256": "bf381fd04f5f6a97faa122ae71dde53067e4a7c1c249207bf02f81b123066b3c"
+        },
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-desktop-front.jpg",
+          "sha256": "322b3f9dabfef48fda963a89df0abf88f5d9c8643f715b4dfce0fe7488420723"
+        },
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-mobile-webgl.json",
+          "sha256": "8346010e4be052b26c53d1cfec38a093b4f2089762219c7a4c530c6aae0d3815"
+        },
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-mobile-front.jpg",
+          "sha256": "6a017281e1c992d15bbea20e24aca31997a559c24dda92062bea38c0f84119fe"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-machine.json",
+          "sha256": "a389e4867207f2f19db391be8bfdbae3cf6a642da1c719afdaaa17186cbbeb81"
+        },
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-stage3.packet.json",
+          "sha256": "4d74f1868d6bf9e8e42f7fa6e8e410d064482d80ff3862f429ed2ae173290609"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-source-rights.json",
+          "sha256": "a97296746e6c1b3c4df6ef268f2cda145a45ccdf3d8875c5ffd66e0584122d5a"
+        },
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-rights-release-audit.json",
+          "sha256": "4c71ac9fb01f0f01b38c6d6edb598e388fe00019e1a2ae25bae96bcd82f54999"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-blob-remote-sha.json",
+          "sha256": "fbb83be46060009ed4744b3cb82b7b247b58c14b9dc32ca1c52d3c963a4cab85"
+        }
+      ],
+      "remote_sha256": "3d7a5488ee2e6f2020e9e9efa61e518747882c34c32636a1dacf838a0c502cd8",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-desktop-webgl.json",
+          "sha256": "bf381fd04f5f6a97faa122ae71dde53067e4a7c1c249207bf02f81b123066b3c"
+        },
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-desktop-front.jpg",
+          "sha256": "322b3f9dabfef48fda963a89df0abf88f5d9c8643f715b4dfce0fe7488420723"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-reviewed-viewer.png",
+          "sha256": "a402a361e6872f648752c789c431aee481a8bd3907b5204612f0bc8a425ea8a6"
+        },
+        {
+          "path": "docs/asset-admissions/garden_chair/dining/1.0.0-3d7a5488-independent-review.json",
+          "sha256": "3e2aa6d7a4b59a1c699fa3cb83bad4ca53fca0219f3862130bda36f4fa525743"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "3d7a5488ee2e6f2020e9e9efa61e518747882c34c32636a1dacf838a0c502cd8",
+  "producer_agent": "openai/chatgpt",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/garden_chair/dining/1.0.0/3d7a5488ee2e6f2020e9e9efa61e518747882c34c32636a1dacf838a0c502cd8.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T01:37:06.244429+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "3d7a5488ee2e6f2020e9e9efa61e518747882c34c32636a1dacf838a0c502cd8",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "a402a361e6872f648752c789c431aee481a8bd3907b5204612f0bc8a425ea8a6"
+  }
+}

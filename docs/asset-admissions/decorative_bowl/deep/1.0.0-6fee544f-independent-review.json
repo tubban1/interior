@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "6fee544f3aec485e5f77b33b6bf73814707e7676635cfbcd610695c5b8bbe56d",
+    "key": "decorative_bowl__deep",
+    "observations": "White ceramic deep bowl with brushed-brass rim and terracotta foot matches Blender; rim anisotropy is continuous apart from a negligible tiny notch.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "d81bf5f0e2b65ca7d3d956272f352b8a911bc1b19073a8830c9b8f42dfc77356"
+  },
+  "browser_screenshot_sha256": "d81bf5f0e2b65ca7d3d956272f352b8a911bc1b19073a8830c9b8f42dfc77356",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "6fee544f3aec485e5f77b33b6bf73814707e7676635cfbcd610695c5b8bbe56d",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "6fee544f3aec485e5f77b33b6bf73814707e7676635cfbcd610695c5b8bbe56d",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "d81bf5f0e2b65ca7d3d956272f352b8a911bc1b19073a8830c9b8f42dfc77356"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "4129550ac0a92384d83379fd3d8350352d6f9c86daeb98758931080ae8b1c379"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "8133aa29b3c95ff79cd76aa1d2cd9b0c9dce35f13123528363c71f2b840cba9e"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "d5d1463853c954dcc66779f637a65b5319b51f92c56facf80192c17e3344c402"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "ac6b819a245ba417d4d32abdf1dbaae7743a113d64b5f068d1bb5345eda4c482"
+    }
+  ],
+  "visual_observations": "Hollow deep white ceramic bowl with a smooth brass rim ring and terracotta foot ring; interior is modelled, rim is round with no visible faceting, foot clearly visible."
+}

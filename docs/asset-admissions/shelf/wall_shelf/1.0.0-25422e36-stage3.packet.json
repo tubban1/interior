@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-shelf-wall_shelf-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:56:03.434189+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "25422e361eeba11f50e6c42e8ec00af8e8056b7a5dc710651670b4d4aa3ac0e4"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "041398cd447159c332d6621942447d220a79c1989b80984d32eb638e07aa12dc"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "7fc286ae531105153facb491a21e50d5ed5295dd922151df5b60e596dc8ccba0"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "51a67969369fd80f3bb471f63bd4854c5406a30f0cf196a7aedd3b8649db3aae"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "753f2b633d4a953c1b91ea52933d1c66d49c622f7d6f80b74002fd8f50954efb"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "d1814d759b032379b37e36a7d8c04a8d0a6ed803c69988f3694f8a9ba5dde259"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "090ed0aa6522851e49c4cc54246b7c64afe5f7db36f76d26a72e67ce20f3f55f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "946988d68e1258430ea6c7650ee4586d34ed450a0b0670ff45b2d42d52acb324"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "8e26810415405d33cfbebad0b1286945217794bba65fd86b566efb7bce6f5799"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "c198e80ed9a7b42d427145c965fda4e8264b1190d3a6ff615ad427f9b8ac783d",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:shelf/form:wall_shelf"
+}

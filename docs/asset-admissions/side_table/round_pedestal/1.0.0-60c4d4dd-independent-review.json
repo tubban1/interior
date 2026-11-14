@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "60c4d4dd3c4dc83e7bbe734b21de0060a139d82669947730619429f0b92ed6a3",
+    "key": "side_table__round_pedestal",
+    "observations": "Browser shows the same round-top pedestal side table with flared column and disc base, walnut grain intact and smooth shading on the column flare; no blowouts or bent normals.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "ee234b6018370d2e0e3eb4e241926446c26b720e8684009ea8b7bb3f09c21447"
+  },
+  "browser_screenshot_sha256": "ee234b6018370d2e0e3eb4e241926446c26b720e8684009ea8b7bb3f09c21447",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1b",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "60c4d4dd3c4dc83e7bbe734b21de0060a139d82669947730619429f0b92ed6a3",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "60c4d4dd3c4dc83e7bbe734b21de0060a139d82669947730619429f0b92ed6a3",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "ee234b6018370d2e0e3eb4e241926446c26b720e8684009ea8b7bb3f09c21447"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "065ab49387f6fbf3c9909559f7d5bae94b5f6c5aa12b0bb753ef27740340f667"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "1e597112ea02df1e2be5c4d170c878e73f31dd37ab10d5cb5e765afa13cd2a58"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "c961e85cececef94a53a10d29a8f67c01df9691e4ce61c5bcbc3069db8c7e74b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "eb81d2367e2d5b64cd0c0c7871fbfbe67c0a677787398b14b30c25e85a132d79"
+    }
+  ],
+  "visual_observations": "Walnut round side table with flared turned column on a bevelled disc foot; colour now reads as walnut with visible grain (slightly streaky on the top but acceptable)."
+}

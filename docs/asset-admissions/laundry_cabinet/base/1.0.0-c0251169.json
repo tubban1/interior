@@ -1,0 +1,137 @@
+{
+  "asset_id": "laundry_cabinet_base_82f0446cb992288b",
+  "family": "laundry_cabinet",
+  "form": "base",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-desktop-webgl.json",
+          "sha256": "1643b742e0fb448d8f33e31e6ce0cfb65fffd5adac31a9b57784a18bcb0de952"
+        },
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-desktop-front.jpg",
+          "sha256": "64044c09463f558f854ed11267d9d76908eeb3bed52f2679e565e1fd28cef163"
+        },
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-mobile-webgl.json",
+          "sha256": "45cb95e4ea414f5f997ffcbeaf9d3a4d91fb80b3c1d451fecd9e57083ee97454"
+        },
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-mobile-front.jpg",
+          "sha256": "c38a856a15fd6025695302d9f220414df8b6a2f44cd4cf095ea1cd91488ed344"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-machine.json",
+          "sha256": "c588f1393fb7b0937520b090a7ff018d384fb8825cf81b6124959b2e5ebd7257"
+        },
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-stage3.packet.json",
+          "sha256": "a4f03e0fcb8bbe63bb44eaf157184a5d38e4e58df76dc022138a44cde82022b6"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-source-rights.json",
+          "sha256": "2fe5711fd115a59f937cb60141b766c87d599df4f6065d21c683b4a176f29705"
+        },
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-rights-release-audit.json",
+          "sha256": "5d06cdec404af4de95cf441a953e427c9967a860ab0df04bf1bf6958cac15a32"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-blob-remote-sha.json",
+          "sha256": "9b7cb714b1e31ef7d9421c783b87718802010d27eb9fbab1a7b68b4b834c2ddc"
+        }
+      ],
+      "remote_sha256": "c02511693302b24036749e77207bcf41560e8d80294eaa0f7d9cfa23f6c75fbb",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-desktop-webgl.json",
+          "sha256": "1643b742e0fb448d8f33e31e6ce0cfb65fffd5adac31a9b57784a18bcb0de952"
+        },
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-desktop-front.jpg",
+          "sha256": "64044c09463f558f854ed11267d9d76908eeb3bed52f2679e565e1fd28cef163"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-reviewed-viewer.png",
+          "sha256": "c7523843cd4e34e8f0b0b2e51cff495b13ef7a0987a7c7cd1f9423dcd660c719"
+        },
+        {
+          "path": "docs/asset-admissions/laundry_cabinet/base/1.0.0-c0251169-independent-review.json",
+          "sha256": "8455a0c336dab220d29ceadeab388f7cb5c3514a1be0b678d522230f3f23195c"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "c02511693302b24036749e77207bcf41560e8d80294eaa0f7d9cfa23f6c75fbb",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/laundry_cabinet/base/1.0.0/c02511693302b24036749e77207bcf41560e8d80294eaa0f7d9cfa23f6c75fbb.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T08:29:53.145952+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "c02511693302b24036749e77207bcf41560e8d80294eaa0f7d9cfa23f6c75fbb",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "c7523843cd4e34e8f0b0b2e51cff495b13ef7a0987a7c7cd1f9423dcd660c719"
+  }
+}

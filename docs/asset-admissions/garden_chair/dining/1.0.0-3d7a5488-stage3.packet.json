@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-garden_chair-dining-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:06.244429+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "3d7a5488ee2e6f2020e9e9efa61e518747882c34c32636a1dacf838a0c502cd8"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "a389e4867207f2f19db391be8bfdbae3cf6a642da1c719afdaaa17186cbbeb81"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "3e2aa6d7a4b59a1c699fa3cb83bad4ca53fca0219f3862130bda36f4fa525743"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "a402a361e6872f648752c789c431aee481a8bd3907b5204612f0bc8a425ea8a6"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "a97296746e6c1b3c4df6ef268f2cda145a45ccdf3d8875c5ffd66e0584122d5a"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "40d18a167cb78393577d53135d2a67df11af1fa28025da62f4726f96367e039b"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "4122f9f69db1c730fe760ca6869bac47f104baa127dc8ef030afaeeadc7d3fe9"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "9a905f931948e27c0f4e92782c7b1a33caf9f592b8f3dc93fff498ccf3ab5c5c"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "f0022977bb0c9098dc6ca61b2b07ac01d8a63c3d8b65db7fe5a7682d18269f7c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "0ecf97f52295f794a3d066116865d28b68855a6733fcf4f445dde13887f349ef",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "21291594193000c65d6aaaf39adbcc31445eb44c",
+  "stage": 3,
+  "task_id": "family:garden_chair/form:dining"
+}

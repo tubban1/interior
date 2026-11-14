@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "17d82efb3580c864396379cf0f35cfd4b0f204150a9020ea1eebee2cfeaeec82",
+    "key": "side_table__c_shape",
+    "observations": "Wood top and black tubular C-frame render correctly; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "a73093bf935ad82d84f232a48095555dc980a202a27bc3aad0ea12eda9729174"
+  },
+  "browser_screenshot_sha256": "a73093bf935ad82d84f232a48095555dc980a202a27bc3aad0ea12eda9729174",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "17d82efb3580c864396379cf0f35cfd4b0f204150a9020ea1eebee2cfeaeec82",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "17d82efb3580c864396379cf0f35cfd4b0f204150a9020ea1eebee2cfeaeec82",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "a73093bf935ad82d84f232a48095555dc980a202a27bc3aad0ea12eda9729174"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "5dc349dc72a2ee8662204e7b5fe2e9c05c59741754b40183427cfde1d3ab6b11"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "41e0cd3c192570f11dcd5c550d8a14e5914cb2ce88ad60c782202cefa659d9c4"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "16ac8bc6115905fe610b84a91c150c2e8d45c5e0ca585e71d7d60e7d5620cdd6"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "e2194e07f03258d31ad049db3acc6078c9e3cea73b7015bb029846bd0bcf892e"
+    }
+  ],
+  "visual_observations": "C-shaped side table with rounded pale oak top and a continuous dark metal tube frame forming upright and floor runners; clean and realistic. Frame is dark metal despite frame=match_top param."
+}

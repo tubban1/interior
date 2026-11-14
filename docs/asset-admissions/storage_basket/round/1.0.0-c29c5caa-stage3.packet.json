@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-storage_basket-round-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:57.032853+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "c29c5caac67a09db2664f3c5f848a9632128dcf4c1f736bc372bfdae9bbeec17"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "d7b3cc54146241d6c85957966ef47f0481125f00c374d6d67bd9403c77ce49c0"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "42b5743aee82bad833516580fafa849ee0a1280dbf121bb1fdf0f3a594e1df08"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "09406390d9b2b7af4d19181a703febcdd85f33417eb77b6dd93d8c9afd55b2b1"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "7ce3a4ef82b85ad53e0f5803e77944067d79e60fb8ec101931f9231acdeb7b9b"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "933f46f026187703f3d45e38296994484bef5e1eb85e5428c09c3a36cfb78956"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "2e6f65e4e90cad07b86323126e2c6e707dd7e241b0b3ac42538dbb843ea51193"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "bdd2cf5a9c66be1a7a6a4a23e1de22d599e02110d0ff80037e658399ddb3f0c4"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "d03b2d629d288c13b1e02e801aa92077a82f135676c36627e5e8daaf36675066"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "b64839ed9ec96f0b39db7aa6d9ad4e4dc12e251e08fb97918034b8e21dc2a6b2",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:storage_basket/form:round"
+}

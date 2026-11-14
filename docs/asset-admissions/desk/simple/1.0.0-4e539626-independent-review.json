@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "4e5396267b7e3f4de4c0598ab13c6e6f8ffdbdefc4d9a5ec10ad3a569e57a1f2",
+    "key": "desk__simple",
+    "observations": "Light oak top and tapered legs render with grain intact; same form as Blender renders.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "0b3eb09ca173dbec79683f9ccc5a4ca2532a142b61dce700a3022c7ab39e90f7"
+  },
+  "browser_screenshot_sha256": "0b3eb09ca173dbec79683f9ccc5a4ca2532a142b61dce700a3022c7ab39e90f7",
+  "producer_agent": "system:night-factory (registry source)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "4e5396267b7e3f4de4c0598ab13c6e6f8ffdbdefc4d9a5ec10ad3a569e57a1f2",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "4e5396267b7e3f4de4c0598ab13c6e6f8ffdbdefc4d9a5ec10ad3a569e57a1f2",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "0b3eb09ca173dbec79683f9ccc5a4ca2532a142b61dce700a3022c7ab39e90f7"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "7ba36b5f23749871f388040c96656dbc685ec9f0c862a85b4f2472f0d188ae6f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "d7ba2aecc468f84f08f8d3df0d1dd283444be3a38cf1e28dcaaf94da70fcb092"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "3b5f0e22b2d4ab341f77e6c51f7d22172231d230a11024fb2edcf88de7f3b144"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "2972e1310d74e592ec21f9e365927329fe1f71ae9f04e6fa9735e2ff8913a421"
+    }
+  ],
+  "visual_observations": "Light oak writing desk with grain-textured top, aprons and four tapered legs at 120x69x75; clean, grounded and on-style."
+}

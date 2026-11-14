@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-chest_of_drawers-tall-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:57.988387+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "cb38e9120206728a2721f12998733c83f0aeefa4e800cd7a7dd67aa105540bef"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "db178d5663c9bacb3aa59d9f6f9742e00cef7e840d0d9166279c2dde3c2c2e54"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "e63bffa333ab1ee5953deffcf69f3cfcb686e8026003aaeff15dd5368b0c9ee7"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "ae159b39ddc967732c655a758dd6d6aaf6b3d2d134591a2f4f0064527062a14d"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "7a885ea4709887cb6fdad347cd4b7b7ca7e49a7fe1183f3efd0ae69ce63fe06e"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "8744c4182334f55fee27bccefb019b71d4eaf87722f2763307f33506e9361a3b"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "daef0cde7a8ea3d95d5fd74716488e2f46dfe8b42edc678c209704d759bcc727"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "44a3711be16af69a20d05857e60333c6e80449a0d0b57b5b100cf1b548959e33"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "928db2ea7b4992338554ee4d2c5da922285a54ef883a772a21fe469b09cd62a0"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "086504007fde7361a082b69128905437cee863162a677d143ae566a9cd4e14b9",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:chest_of_drawers/form:tall"
+}

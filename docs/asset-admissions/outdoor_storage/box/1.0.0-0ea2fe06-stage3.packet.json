@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-outdoor_storage-box-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:54.854202+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "0ea2fe068bd1ab3dca403b57fa9895aba7b62a2b5b5c0ac8b25271a5bb0a41cc"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "1ff3819a580c0bbed08b2a572369a5e1c76bc9831303e87c8ad698366159dfe2"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "264a37da6dc91cb4466c2402513cf98591e5ca7d2254d8ca2f8f45fd3386a39a"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "cbfb4697c04d75e8f46424e48f13354633b72686e1e386c36971971c6f49877f"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "b0c05f6d9cddc46bf9da6b8e464ba7a3167c67337f49504d8b4e0a03a72f54d6"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "c80f9e5ebe5b72dccde31ccd4b0652aa8a1009facd39331a8cfdda08d3614c5a"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "ee2463b8ab2fe95ab9a118fbaae608e31608a4b84ce4a2554dac9a3c9a3736cd"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "f0b9eb9b9aa3940c7f3fc2cbcdee0262fe135519100f1cdfeb0965189bba9baf"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "c72cfb0d78be1cdd624b1a263a63b15411f4c6ac193cf5295ac9e89cdb1e0cca"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "11f028568a865dcef4733f4cb3344de3f925e8361360bba02e6e15b4db05e204",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:outdoor_storage/form:box"
+}

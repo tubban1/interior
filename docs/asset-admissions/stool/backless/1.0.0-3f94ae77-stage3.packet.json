@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-stool-backless-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:08.452127+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "3f94ae771793a3116d54799b2c52a3c69b1bb9bb894df2696b69a89eab747253"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "273cc4e82b5e759e0b9876328b289c147715c2e319d6b9862ab0d728c2a14733"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "7cb3a7afcd18aa29a9ee32b1542b14c997e93c75e22654e0865943680fa2aef3"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "3a901c755033079c7fab2f0cc7803a7000e5335daeaf4ae494d81db9e7871f5d"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "e2fe5c1dc3c3f9d1fae0d57038b0da1431af3a9acf58bea34157841817dbd0d2"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "9fbafec2db873c6ab6169a24ca461686185ec0516d9d14addbda66f380537f74"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "628a51add0cf620ff869e109e74c2877251214fe9f38eedb38d4d1d37ba9bd52"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "51c943aeac282a0b9ca040f99f780181cca13b297707144ccacd359044545357"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "409402502bb9a931960ec23612a84f7e1ea9e0e49d58a89546a6f2445f2bf6ac"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "46a25d87f78698906dfa0844dd8c38bf22b52e98ce906e7568cf5d4e1e637a0b",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "ef8924e63169c7bf9bea4d77e12612a8c8494c00",
+  "stage": 3,
+  "task_id": "family:stool/form:backless"
+}

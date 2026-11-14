@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-plant-floor_pot-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:30:10.330642+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "f40a4c06f5cc1059411603d7fd686866bca4fecd5f62343583dc728edc6107d0"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "b9968d01fb4b2b76dff4a3a8f93051b1f8b861cb4c3b2828a04d1544b874e3c7"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "ea3f74b2fc9a296256b7d5644d41b830f581654269bdebd52a9daea87f246e17"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "81f7f11a1d9cb645f7278de2cfe3983d0ba645e8c2f802819772957ea31d8744"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "36b9cc7495f1ee0480ff96e565caa3a674db736ec26df18d916d78e1086c29b6"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "63979c206affd53ccaca27c4b0eb905a5f7a7ef66952427e63555ed167e1b343"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "8c1549eeb9dc8d0b050b3c8866957c208b678a35f36572d3f7a67203c471869c"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "951a563070054e7bef2d364e1db2c41ac33471b7c99921fdc9e08378fa46d094"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "43324ed9fa3b7f41f536133c41559069580cc40ac204949384394521c95f3071"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "d4af5ec4b4aea5695d1c32a7c7020d7b5119f9399765a811eed9a3f004530440",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:plant/form:floor_pot"
+}

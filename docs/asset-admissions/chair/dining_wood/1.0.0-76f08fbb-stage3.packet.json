@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-chair-dining_wood-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:55.993025+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "440035a66b9bec3bf91ff7fd0b4720141235cc483473f0c2b7de343519322b76"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "b8924551be9fb1379972e8e6ccd690ca86a0aefdff6fdf02a0e053b24b5d18f2"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "caaad72ec859be4f1274820ee5709942fc0e7bc74fa3c82f7ab64f33ab626084"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "32e5a5c56c61b774aa0b58078df73e1a097da46d326de32440d87e8377c6cc81"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "918bf24b43396a283f455470248570b9c806eb1fafa9a6987f30b3c4333591bc"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "0e010eb9d8a90281e78eab48a1b109c1fd474ca38a780851952a8f2a815ebcbb"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "abca6edeb4967a8a5a6922723194314379ce4428cd17ea844b051ce5e8f07410"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "9a5cfa31d87c2cad2a8fe0ed3fce8b1f3aa5cdfcce80ed02bf8aac7506cfe240"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "98d279d478d1969462f2d5f560d4a1648194b10a1ada377b74f13bc695657d0c",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:chair/form:dining_wood"
+}

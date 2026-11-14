@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-toy_storage-open_bin-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:09.144453+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "2501e55bf9c4becfc97ab2403ff11a4805a22e36dce9c96c4efb6cc4adcbd720"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "1864bda3d10c2d41d6b2f1e5162abcff734309b22eeee5d262ced80c202519e0"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "b2e960e4be3a03e5f8a1eb38c7da430a35a76110c617d0b423efbe9c565afa9a"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "4e0e6402953e7f171e89948822f394ee21309221a7286bfc74736c120787cd1f"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "cf0f9c8aa0fbe3f9daa8e0ab9005b6fa96709705952449e794cf3933d3dea319"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "a7606e0a1bf9f22b8841621124f45f10be800e1a90e771ce836c9ef2b7e45d52"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "17135c9aa1a5b18f024f9f7d3d5076f88219c7108cb7cbcbcb05c8e3ea4ecfdf"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "2057a06e008b7a2da177349668923b6f6d098735ecfbd1e6fe13cbd662a8cf30"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "131853133fadf49d1a265d2030dc48fab52017346b8788541747fb92e45b815c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "129d84bd39cbf89f5ef827e4c56d6cc0cb79863e7d21604ea437efc95659c768",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "8aa707538144f405e20514ce91c5ad82c892d19b",
+  "stage": 3,
+  "task_id": "family:toy_storage/form:open_bin"
+}

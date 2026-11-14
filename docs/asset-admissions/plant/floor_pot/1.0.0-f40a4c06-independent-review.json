@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "f40a4c06f5cc1059411603d7fd686866bca4fecd5f62343583dc728edc6107d0",
+    "key": "plant__floor_pot",
+    "observations": "Browser shows the same fiddle-leaf fig in a terracotta rim pot with textured soil, woody trunk and attached leaves; leaves render on both sides with no missing textures, blowouts or normal artifacts. Pot and trunk read slightly warmer/lighter under the viewer's lighting, which is a tone-mapping difference, not a defect.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "81f7f11a1d9cb645f7278de2cfe3983d0ba645e8c2f802819772957ea31d8744"
+  },
+  "browser_screenshot_sha256": "81f7f11a1d9cb645f7278de2cfe3983d0ba645e8c2f802819772957ea31d8744",
+  "producer_agent": "windows work-slot rebuild from main (generator path not edited in this repair round)",
+  "review_attempt": "form-qa-20261114-r4",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "f40a4c06f5cc1059411603d7fd686866bca4fecd5f62343583dc728edc6107d0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "f40a4c06f5cc1059411603d7fd686866bca4fecd5f62343583dc728edc6107d0",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "81f7f11a1d9cb645f7278de2cfe3983d0ba645e8c2f802819772957ea31d8744"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "63979c206affd53ccaca27c4b0eb905a5f7a7ef66952427e63555ed167e1b343"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "8c1549eeb9dc8d0b050b3c8866957c208b678a35f36572d3f7a67203c471869c"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "951a563070054e7bef2d364e1db2c41ac33471b7c99921fdc9e08378fa46d094"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "43324ed9fa3b7f41f536133c41559069580cc40ac204949384394521c95f3071"
+    }
+  ],
+  "visual_observations": "Fiddle-leaf fig about 150 cm tall in a terracotta rim pot with textured soil; a woody trunk splits into two stems, and varied leaves attach along it with nothing floating. The terracotta reads as clay. The leaves are slightly pale and matte but still convincing."
+}

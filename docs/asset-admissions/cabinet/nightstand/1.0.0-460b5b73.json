@@ -1,0 +1,137 @@
+{
+  "asset_id": "cabinet_nightstand_cd5fbbd0b8fc8aef",
+  "family": "cabinet",
+  "form": "nightstand",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-desktop-webgl.json",
+          "sha256": "642d9409b2fb335061e9c030a61f2186f3550f7ba6433200ff643912aa37351c"
+        },
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-desktop-front.jpg",
+          "sha256": "53ba1372f8102d3bb42a8976e54ae7973fc8f1c968f4901c167875452f38f112"
+        },
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-mobile-webgl.json",
+          "sha256": "446ca5516b6a00f2edcee75878066681d091b596b469ca8911488cea2fd8d4d4"
+        },
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-mobile-front.jpg",
+          "sha256": "453743502d4486ebb52a5d9ee7c66a840f82c909613fc6406239297e0088f9c6"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-machine.json",
+          "sha256": "1bf8ede7e3c5448cf7af905b821b72456449bf10c645edc0a37b63338378f9f6"
+        },
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-stage3.packet.json",
+          "sha256": "c427e23cf92849c7d08548c4b0e264692f67283273ced5fdd4dba4cfe016d97d"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-source-rights.json",
+          "sha256": "fdf67065c41ee747f78f2cbff62080b9dfae8c92a1213154c47ed92916aa7566"
+        },
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-rights-release-audit.json",
+          "sha256": "103bd934c25f90be93fb4fc0990f7b151fc0aa54ea60b7f7e21922a868345825"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-blob-remote-sha.json",
+          "sha256": "2fdaf93f9bbe1beef892770d09b5e3f59f34a5a64cd3891d1439ff480c3dfb8b"
+        }
+      ],
+      "remote_sha256": "460b5b73e89dc2414b41ebf3a87a4987123834941a3a529c7dab3093b2a3059f",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-desktop-webgl.json",
+          "sha256": "642d9409b2fb335061e9c030a61f2186f3550f7ba6433200ff643912aa37351c"
+        },
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-desktop-front.jpg",
+          "sha256": "53ba1372f8102d3bb42a8976e54ae7973fc8f1c968f4901c167875452f38f112"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-reviewed-viewer.png",
+          "sha256": "b569e17cb9c1d24334be972280972af2f04622c8fb6bcd41cdb530b84582e846"
+        },
+        {
+          "path": "docs/asset-admissions/cabinet/nightstand/1.0.0-460b5b73-independent-review.json",
+          "sha256": "c8177582618d307d150d33078888693e95862f27ef29ff4312a3689c16e405a8"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "460b5b73e89dc2414b41ebf3a87a4987123834941a3a529c7dab3093b2a3059f",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cabinet/nightstand/1.0.0/460b5b73e89dc2414b41ebf3a87a4987123834941a3a529c7dab3093b2a3059f.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T03:35:46.563189+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "460b5b73e89dc2414b41ebf3a87a4987123834941a3a529c7dab3093b2a3059f",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "b569e17cb9c1d24334be972280972af2f04622c8fb6bcd41cdb530b84582e846"
+  }
+}

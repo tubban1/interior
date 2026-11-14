@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "9e9881c7b4529f7d5fa47366dc1358a65729e8da0636dbdc5389709174d000fc",
+    "key": "balcony_shelf__free",
+    "observations": "Black steel frame, X-bracing and five slatted oak shelves all present with correct textures; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "b328774d4ca00f0f7494cc18dc15a6f4987853323e97794a27011a6ac2f4a782"
+  },
+  "browser_screenshot_sha256": "b328774d4ca00f0f7494cc18dc15a6f4987853323e97794a27011a6ac2f4a782",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "9e9881c7b4529f7d5fa47366dc1358a65729e8da0636dbdc5389709174d000fc",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "9e9881c7b4529f7d5fa47366dc1358a65729e8da0636dbdc5389709174d000fc",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "b328774d4ca00f0f7494cc18dc15a6f4987853323e97794a27011a6ac2f4a782"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "539616975c97d13125ce49974366b110598e178bd2deb6c99c6e17ba7db772c8"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "520ab256302bc2eb4adaaede00e28cac90463c77e9c27cfb5a93285dabce3e33"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "179897c82343f0d4dcd132c11c56c2cdce382d01895d0870aa5080f2bf320861"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "54b340d39721e73aec9e88fd6639d3f86d29961347322ec17b680b4c7aac02c7"
+    }
+  ],
+  "visual_observations": "Five-tier freestanding rack with black square steel uprights, side rails and diagonal cross bracing, carrying oak slat shelves. Structurally coherent and plausible for balcony use; oak slats show grain."
+}

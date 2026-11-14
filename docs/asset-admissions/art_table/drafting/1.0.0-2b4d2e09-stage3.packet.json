@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-art_table-drafting-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:53.295453+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "2b4d2e09d1114540b3463b1569842bd6d5066f1fb8e96741cee8b973d4405ceb"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "7d4b737ba6671bb7f5b9de7300aaa9ad55ff2413db32930eb25a09b2a1707e8a"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "d37346b6bf5a777c788b5e3988334befbd240af34b449914bd523c41e9bb6f13"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "1b7daa3448b276ae212d7084095721ea0258c0461eff754289711cce41780329"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "62697ba31fb5e7af4cd67f83ce44017a4e29382bceb1a506746a96a2c7816059"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "811ccbcfa7c73457a628b12d16e8600925b236541adfcf477a27da4dc6d37005"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "6495306276f326ad5a2fadc26e73bd279fce6737e80f231ab8b92b878ef516b0"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "e115c655d2ceea7a85c3ce13eb852ecd813677582f92be91a4b00a2165e916a1"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "78449aeddbba6d4d407ccff38ad9cc73b46508935f4875786f70465b3ff01424"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "938d31dca3d1b275df312a6203438995afb420698c9b627441c953361a32689b",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:art_table/form:drafting"
+}

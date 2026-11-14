@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-coffee_table-rect-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:50.770736+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "397f27049b669ad06824dc3682705acb4a4054a251c698f57386ec3c6ff3a1db"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "099598e0cb5c3926391632baa11f4fd9903b2d6b970fc55062882f1792f63804"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "3d8831e564b22b3ed61a84345bb9f6257893062ba6817585b5ee46751c6bd30c"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "478c28f3fa6952c01720c638a4d279375e75c737fa120525daf66384065214de"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "71060fd0981cdf098b2007042c2ddd117caa016f7b053f348a88713f96ee89a1"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "01fe52ab8365572d717477214499f9a00070b166aabeafba31561ca448fd4528"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "322ec1b3ed7ba33494155541a908acf011aa6f03c01a1aef595d859a76b323de"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "65ee10ce88decb2b8c1ed737a218437d879eed519a7722cd7e612330c96f7b33"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "bbaac90fd863d355676e49a2e5c363965409c3bd47a7ed21470ab48162aa0c38"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "8519c57ab5b64ff05e739916f2959d0d9efcc210b8cf9b86adf6efb0dfb3d38c",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:coffee_table/form:rect"
+}

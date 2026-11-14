@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-shoe_rack-shelf-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:07.898204+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "f90465b77c7e6cd0057842ab4f5cbad57cf8b1c047043e503195804e47f1e565"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "a2753e257b5fdb9a8cff6b753e9a1b2f3386dab44a03262229fd4e99087052db"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "2b4d2553d65d94b90cf457648e3eb9830440376b30f9ce03a68aa90d56fa1a04"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "590dc94a10445bf65fc3e91ea1cf7cb452c1284ebd5b89207d6b7f3c659c5d9a"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "55f41a19b6b854049dba537f5142f1352336a25fbc5b1f116dcf35cba57d3e0f"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "f979786d8911116a9abcfccd44b14a58a8f806136b8ad87045b7a68e6adad704"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "e0f97d01af721f3710d837fd0285d0bb52f0841043bf9d5083e1d42cb6db7765"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "07e935f43fac05334710c51eeed2667e3304729dc23c7d5d40da4877c8157857"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "fec8b2fabe50d40f04a8dfd3ed15e15951a970fc3a46dbecf8c1eb1bc08045fd"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "ee2a384c295b6473b466d40c06045f1e90de6cc01a1122bfd249789c69d8fc11",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "991de2222869cabe16e921f2591ca7e8ac98f185",
+  "stage": 3,
+  "task_id": "family:shoe_rack/form:shelf"
+}

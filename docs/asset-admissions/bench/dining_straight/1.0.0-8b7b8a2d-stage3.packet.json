@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-bench-dining_straight-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:04.062098+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "a667a3cd04c4153b5acbe7a2a6b8d62e67d246e42b869608a108e4de16e22f0e"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "8aa3e4a2c8ba3aa5b8b4a05edaaa887fdf322b4c35c67132af5c3275eee923a0"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "e07111c4e252a0513bfcec134fa9c6f2a08078f7ddac20eb7d24e5e7aa19294f"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "d28057ab2def276d9f9dc79ef4a645a233c28ebe7fa7dc9b750a7cb9385f8daa"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "7c12b2e0ff396008cd3da08fdbdfc0678dcdfb273925ae02f5989dd8b44f54a1"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "af534b8c3fcc18a6b03ac316c91a2be7098f57bd9a69538b4c0f076abe6cc4c1"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "2e03d18cba2e95f18b9efae8d4a0edf64e2465b00458ff5bb38250f2b65149be"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "deb25b0d042a7ae85d5af700efcf9fd5a49ad4f18adbd69ec5376216efb579d0"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "150381f42f5845b92a2f74275a318beaefa5591a18ba7afef40ea4a5a49097e1",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "8101febd6b665945cd0d41d45ca36dab09084551",
+  "stage": 3,
+  "task_id": "family:bench/form:dining_straight"
+}

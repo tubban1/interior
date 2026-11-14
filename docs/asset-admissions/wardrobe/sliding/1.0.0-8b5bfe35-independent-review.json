@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "8b5bfe35ffeea6933eca023949d77f027feb7a12a4017c956c076fd20b08752d",
+    "key": "wardrobe__sliding",
+    "observations": "Oak carcass, crown, two sliding doors and black pulls render with grain intact; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "5358002f3c35795f11dee99a31f1b233462ab15568358b66811c8291332bbe3b"
+  },
+  "browser_screenshot_sha256": "5358002f3c35795f11dee99a31f1b233462ab15568358b66811c8291332bbe3b",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "8b5bfe35ffeea6933eca023949d77f027feb7a12a4017c956c076fd20b08752d",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "8b5bfe35ffeea6933eca023949d77f027feb7a12a4017c956c076fd20b08752d",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "5358002f3c35795f11dee99a31f1b233462ab15568358b66811c8291332bbe3b"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "03dd07bd319e347bc3d7041877aa6d8f7ba069257fe640068a2e350b06e3cd2f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "fa2fc77ab1cc37df6a25ce59329863f544945079ba909d264065dd8ec97aae04"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "5ad25cbabb40398d64931a278611b7e442cf9f18d00f74d484592f1e936c163c"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "7ea4311bc23beedc509cb34802b20030224f42f11abe0296dbfe8af437e5e15f"
+    }
+  ],
+  "visual_observations": "Oak sliding-door wardrobe with two overlapping framed doors, dark bar handles, top cornice and plinth; grain reads as wood and proportions match 180x68x210."
+}

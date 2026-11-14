@@ -1,0 +1,137 @@
+{
+  "asset_id": "armchair_wood_frame_6b9448702200af16",
+  "family": "armchair",
+  "form": "wood_frame",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-desktop-webgl.json",
+          "sha256": "a32052b2e129a45bb3e2713da26ffb7082fcf0a3b652add7d50935a4e9cea22e"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-desktop-front.jpg",
+          "sha256": "a7c686f1ad31857626c51d028b930e3306a5757011fd1d5b69d67f704467b7aa"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-mobile-webgl.json",
+          "sha256": "3129a0ce1ed3aedf1fe25a24f97053b43c86b4fb14383414a76d3777c8479909"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-mobile-front.jpg",
+          "sha256": "70c28cde552f4c19e128b07656daa7cf54734779dc70de9dff86ee57e0530eb4"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-machine.json",
+          "sha256": "c3c1b89cbaa92ce4e5ff8d6a6d213e30afefc0078d34608d2cb3317578a8587c"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-stage3.packet.json",
+          "sha256": "7a3e095ca98866b1d5ab9ca2b868083b29c3f20c4d502f4b5048ce5cbfe5f358"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-source-rights.json",
+          "sha256": "04a8385f4356b20d82664239dfc6937e5b4bb18cfb96656e74646972dbde8df8"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-rights-release-audit.json",
+          "sha256": "ed5dc8be449b9d0e8e5193159cade55d3fe0fc2c7c03f14b1f0566da428cca16"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-blob-remote-sha.json",
+          "sha256": "9d448d9501ec51e84825c09b8afc2ef919d243129ccf9942b49c97c772675156"
+        }
+      ],
+      "remote_sha256": "fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-desktop-webgl.json",
+          "sha256": "a32052b2e129a45bb3e2713da26ffb7082fcf0a3b652add7d50935a4e9cea22e"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-desktop-front.jpg",
+          "sha256": "a7c686f1ad31857626c51d028b930e3306a5757011fd1d5b69d67f704467b7aa"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-reviewed-viewer.png",
+          "sha256": "b34fa923234812709e37747f3e2126f282513209af3f10d57a359a3013bc6b41"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-independent-review.json",
+          "sha256": "3846eae19beb5e4f4aa56545ca963043441e1f0c11f08b33829c4369be1330f5"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20",
+  "producer_agent": "unknown",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/armchair/wood_frame/1.0.0/fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T01:37:03.468622+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "b34fa923234812709e37747f3e2126f282513209af3f10d57a359a3013bc6b41"
+  }
+}

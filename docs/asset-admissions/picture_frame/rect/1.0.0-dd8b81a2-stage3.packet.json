@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-picture_frame-rect-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:55.611287+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "dd8b81a229792466ea8a50b53477024df83064309a7d96880c02e511345cf1d8"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "363e7101cae36aebcf2bf40be1071e5428e68e2e921596269710f27aeb2b7d36"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "0a9f1c006c16b33d9f1c5a4370c040ba5e93eda20e91c5799f70fe69206fcc6e"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "41fd247fed411df2c021794105839f5aa5999d259ab8c5d488f4583cb6bb26ee"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "670c60694f80541a6073556ac528d16a4e8e609f4b6d036ef065d5c7d40acf65"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "054ec645367dcf8e018c8e988163c06ca1ac7bb28b2bc191689ac6bf0c72d8e9"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "8c62568eacbbb91c4ca00b14c0d5c8b231e5dc209db0c48bbfcbb562e4a0315a"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "eceb31d3a8fbe5e7bb5228bddd25f03633e34eb0985dd0ede4e7acfc9d4401a8"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "4af4e91a73beead7762a114c8b2428d08afeb95ac39de2a8a77fa59a3e065e99"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "ca7cfe0a5e8343eb665cd75e18e4b23da268770806a4980fdf2a9dae1880103b",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:picture_frame/form:rect"
+}

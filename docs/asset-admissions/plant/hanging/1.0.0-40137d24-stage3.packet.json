@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-plant-hanging-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:30:10.636542+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "40137d24b504a27169c6c59f6945290e3f961248a965a2740bf15a6a49c17b70"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "d9fa26a0df421a736ac8d188b5c108ee7106691a0e6569c28d52fd370738f0e5"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "85897376317e48114cdc0c192622eff8afb3b741d7afb5c0d97624ae5e100ed3"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "ed243a76112b8e1a22c24636acf71dba2bf690ba6948481e3b54a6350701bbcc"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "fd348a35549b08c177dc3f322a10a6e33c0cd350592c0f854e729bc8b1817f21"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "b7785d78a7638d1bbf376cb21ce4c76dbfe321493a91d975fe6726ba902d9136"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "ec4f85ad3d356037ee1bf55c86c59a6e1681245673eacae66543ba5119a9cdba"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "e0233282999332b71dabd399abc2e93a81f08bb8e65d90d4a749fb61e78eb299"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "22b552c0d3b9301c2876519c94d24c48dbec49151cbf7a8cbfc9279c6fde8a39"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "561fe4b184eeaebba5c2d4217b8aae59233bf2b23a8cab4e64f417cea96e5e17",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:plant/form:hanging"
+}

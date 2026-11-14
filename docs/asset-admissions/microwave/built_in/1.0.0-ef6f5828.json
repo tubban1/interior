@@ -1,0 +1,137 @@
+{
+  "asset_id": "microwave_built_in_0fad08eeefc90e4c",
+  "family": "microwave",
+  "form": "built_in",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-desktop-webgl.json",
+          "sha256": "4c21f27ea1553bb4c75d357456592d03ad72720b1c0ac9414fc659b13d30f177"
+        },
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-desktop-front.jpg",
+          "sha256": "6d077f72cfc84be208433612392c23bec4dab61e28986b8534900cd91f73a85a"
+        },
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-mobile-webgl.json",
+          "sha256": "a3162605795881b9115ac7620f2d31cb28c7512045293d53f22839f1302182f5"
+        },
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-mobile-front.jpg",
+          "sha256": "9d0fd82f30db5055be4e4e6a5c96226153ceafa20c5893661c561852cc08885d"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-machine.json",
+          "sha256": "9262d11812dec0b9f79916ca52402b305b88623a19705b0f436e08866f7b4470"
+        },
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-stage3.packet.json",
+          "sha256": "cc3abb8c1044f08e89ed2f00778d9713217e6868cdabe6fa06cdc533e2ec611d"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-source-rights.json",
+          "sha256": "315f6b760036dea2c597212eb54404cb346139bc7ea76d29ff70656d145ec5c3"
+        },
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-rights-release-audit.json",
+          "sha256": "ecf2fc94a2330462f32549112fa9cbc8a7244c83b9bac6bfcbc64eff0e9756df"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-blob-remote-sha.json",
+          "sha256": "ca557a9655310fc3e12512b9bd37b51f8a564b33bfa0e536390a10e5f190a5d8"
+        }
+      ],
+      "remote_sha256": "ef6f582837279b60a0107e9e230d8f5255ae13d4a0a30d9d92c75e7b440dfcd5",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-desktop-webgl.json",
+          "sha256": "4c21f27ea1553bb4c75d357456592d03ad72720b1c0ac9414fc659b13d30f177"
+        },
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-desktop-front.jpg",
+          "sha256": "6d077f72cfc84be208433612392c23bec4dab61e28986b8534900cd91f73a85a"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-reviewed-viewer.png",
+          "sha256": "eb60775e24bf42bb8dd225133b47fb329bb814af40c80465014de0b27f7aaf98"
+        },
+        {
+          "path": "docs/asset-admissions/microwave/built_in/1.0.0-ef6f5828-independent-review.json",
+          "sha256": "8dd22aedea7343b5991cded2cb56ad59ad1ef3304324e6702531f794ed18462d"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "ef6f582837279b60a0107e9e230d8f5255ae13d4a0a30d9d92c75e7b440dfcd5",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/microwave/built_in/1.0.0/ef6f582837279b60a0107e9e230d8f5255ae13d4a0a30d9d92c75e7b440dfcd5.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T08:29:53.431433+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "ef6f582837279b60a0107e9e230d8f5255ae13d4a0a30d9d92c75e7b440dfcd5",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "eb60775e24bf42bb8dd225133b47fb329bb814af40c80465014de0b27f7aaf98"
+  }
+}

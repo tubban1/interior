@@ -1,5 +1,7 @@
 # Interior asset closeout (2026-11-13)
 
+**Release update (2026-11-14):** 103 additional independently approved Form assets passed real desktop/mobile Chrome and remote Vercel Blob GET/SHA. The fully signed release proposes **105 Published** assets / **132 schema Forms**; the latest source inventory is **715 unique GLB SHA / 1,001 historical copies**, zero Mac-only. All former 90 unreviewed candidate rows are removed from the production Manifest; their historical provenance remains outside runtime. See docs/RELEASE_105_20261114.md. The numbers below describe the original 2026-11-13 audit unless explicitly dated otherwise.
+
 The existing 0–4 stages remain authoritative. This is not a sixth stage, a new job queue or another permanent worktree.
 
 ## Authority by stage

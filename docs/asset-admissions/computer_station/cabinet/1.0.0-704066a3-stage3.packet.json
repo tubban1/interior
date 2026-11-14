@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-computer_station-cabinet-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:59.753295+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "704066a3223ea47d14d6a226855185d1b277aeac3841cdf5b06a55fa67a9f5c7"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "45f0c98bbb674e27166919ec2b75fbbae1e0623e252dab3e44e1d31e9a475485"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "3f54c37251e9b8b75c4a694c1c8c67e4440a4314a7a76cf8151280a990915544"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "c373af4c125395db65523b9219c3f642d37b515bbb75f51e4acdccfc0189e3dc"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "dfab2c585fe470c68b1384b3ac5f1c5d93808d06686dcdca176b67c2df2d9fa5"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "6112eb5d828413d80a0e61560da160f80ae026d499d4f1f3f66894d31864d89f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "4795741b4647216c0bc86b590767d141305abb3ba528b781b3c4b6a176e302c3"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "b506ba8db260919c36a97173e8d9b71d54b5f439158e70c83516523557cd77fb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "1b2c65d1d1171b2d339ba8a5195dece27c9b49aa38fe0d26ecda3d5b04e8695b"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "5a50c363de4b9886662758dc83c9006fbb3aa781391238aa1a07290d87aaa615",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:computer_station/form:cabinet"
+}

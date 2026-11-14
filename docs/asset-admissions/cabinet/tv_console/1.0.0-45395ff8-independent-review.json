@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "45395ff839cabe5cccb643ff1d9b69e820770eaf4a971aecfd4c2741a6d54a64",
+    "key": "cabinet__tv_console",
+    "observations": "Same low TV console with two doors, open shelf bay, slim pulls and tapered legs; wood texture intact and geometry complete.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "1d35187d746e9593ab2944bc1ea8cd10b4a8a18a7429d8a26e1fd8af1418017e"
+  },
+  "browser_screenshot_sha256": "1d35187d746e9593ab2944bc1ea8cd10b4a8a18a7429d8a26e1fd8af1418017e",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "45395ff839cabe5cccb643ff1d9b69e820770eaf4a971aecfd4c2741a6d54a64",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "45395ff839cabe5cccb643ff1d9b69e820770eaf4a971aecfd4c2741a6d54a64",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "1d35187d746e9593ab2944bc1ea8cd10b4a8a18a7429d8a26e1fd8af1418017e"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "07940e8853006494b59b0827ca200a936c06550e0d8fff0796e464ea480771d3"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "b7588043a0e9845da3b784aaad0273148e41f76a3ac17db4138ad2d5f14b77ca"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "0ff943c3627111294b981c3c80cfd723c507ecc6017058673095335529b019fb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "f20249cd26661d87199cca7cd7c3654c92d976d5203016361bee4a67e999d24c"
+    }
+  ],
+  "visual_observations": "Low oak media console with two flap doors with edge pulls, open centre niche with shelf and tapered legs; grain visible and pulls now distinguishable."
+}

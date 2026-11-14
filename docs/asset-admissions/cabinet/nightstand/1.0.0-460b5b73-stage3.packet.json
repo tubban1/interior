@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-cabinet-nightstand-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:46.563189+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "460b5b73e89dc2414b41ebf3a87a4987123834941a3a529c7dab3093b2a3059f"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "1bf8ede7e3c5448cf7af905b821b72456449bf10c645edc0a37b63338378f9f6"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "c8177582618d307d150d33078888693e95862f27ef29ff4312a3689c16e405a8"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "b569e17cb9c1d24334be972280972af2f04622c8fb6bcd41cdb530b84582e846"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "fdf67065c41ee747f78f2cbff62080b9dfae8c92a1213154c47ed92916aa7566"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "8efdcd092dbcd6eb7403cc12575f3171d6d6950aebde1737dbc58568ef76abde"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "76a5f2e7be702c7835085a83850cc53ab9913fd58b763030ab3fbd6947ff3eeb"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "1e378529f4a41fe6860377091e8bafd8a04df079a46e45622e8a39d2f56f2a8f"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "58eb099931b0523ca0a32ebe496a0257ea266c75bcf81a1d894b554e9623b8d2"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "873c0f36fb0fe1c3a98356d07e6c39d52a658c06a50cda7d72b8ecb8d299916d",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:cabinet/form:nightstand"
+}

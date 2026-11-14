@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-bedside_table-drawer-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:54.603841+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "babcbd0cc0c01a1d908cd6c5146c00407c79b8dd2fbc9e669d471dbd4f7c805e"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "951b3f9abcf36714c1730d1630b431ff82ba07c5eefb60387b84b0bd6b366ebf"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "54e800b0e573f4e3e34aef709cb9688deb50d5796aa5dc9aa84ae01b3dfffb17"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "4315f217f38f735e4ef469cfffb0a354c33d92054e018392938b878e5e4c10f8"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "215889a9e7df37e8e5013a0f2b9f6f195ec773825e2c3f96ac337a462bbedaac"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "153c3fe4439148d5d483bf86c43d94b3967851c24cb7050ce229ebff06caa3ff"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "5a843cce0ccd480837559bea3340ed897e2f49996f0f1b0d3ecda0a7ae0c5204"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "759fb9e1abd355b84e5d43e27a81016d5fec1dc2c756e13c833485721ee154d7"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "7fbfeb54f675659f494a9fcb67f80049ed115d9b1b72e667ee6de1af24bec70a"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "a26a00ab0617b6cc935e4789690c4d0b30622e71e97c1381b0344fb21c234e6b",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:bedside_table/form:drawer"
+}

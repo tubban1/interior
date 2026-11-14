@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-plant_pot-round-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:55.884700+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "72964d900e706f93c9094b0ae7ce1e98e16379e67e65688b89db406c8c6a3ad9"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "280d439c33dc5f5a472683d7c7d2afe093d1353ab1310b8dae3d286fc1736f66"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "4bafe844c11eecf4539bc9eca4f0c4ceed073c252b8df4b3237855fbd94e4830"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "998e115e559020b61136b83f5495cfefb3f6cdb6bb072ee054c64eeab093c2bc"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "200e19214e1d490eb2bb983c9e566ac4a59bded6bd7adc3e3a8710a6522f9360"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "fb450e9fa98c679abb48b8337fed518810dabf6333009a6aff8a642a0deac074"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "ee2d769a8013276ced9975e53cdaca9e0ff8ac5d88f7d1b06426f545de5b13b1"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "d82be0d0baac96c9eb63610b3d3acabece674fdf16e121e9eed485abb87faf5b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "26b23cea3325f8965eed4f49e68522ac119c0f7f1036518a9ea9799929cdc95c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "783c7a5a9da837731286ccba0e4fa57a7a2f7174a4fb400467a761b5cf5de821",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:plant_pot/form:round"
+}

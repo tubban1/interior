@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "324b56b6eb70303e903b48712276e36fad5ee43097c51d5fa9238e3448418472",
+    "key": "outdoor_shower__free_standing",
+    "observations": "Same free-standing shower with square steel post, arched arm, rain head, brass mixer and slatted stone base; metals render without streaks or blowouts.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "76367cb34be215e61cf8d3796ee22f422a15a194b288c2c46db290e5254481de"
+  },
+  "browser_screenshot_sha256": "76367cb34be215e61cf8d3796ee22f422a15a194b288c2c46db290e5254481de",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "324b56b6eb70303e903b48712276e36fad5ee43097c51d5fa9238e3448418472",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "324b56b6eb70303e903b48712276e36fad5ee43097c51d5fa9238e3448418472",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "76367cb34be215e61cf8d3796ee22f422a15a194b288c2c46db290e5254481de"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "6a9cded680a92c689311f8a3c4671dbf0ae0ca3f43f33e96e24aaf1b863539e7"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "f549d08a9f6d930327c9ddd46ef07345bd486526cff641ef1b152881cd9dc62c"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "fd8a1d2fd9d39633d9a928344f9d06961ca6aee84d2d08fccfa6124a669e3dde"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "321b1d20c06fa304ee38151db65fe29813db64f6e96e20a79e1cdf971353b9d6"
+    }
+  ],
+  "visual_observations": "Square stainless column with metallic reflections, a curved gooseneck arm with a domed rose of real thickness, a brass lever valve, a foot tap, and a travertine base with drain slots. The previous issues look fixed."
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "9784e6ad321aed42ee532e77ebfed6ae4ec3f248b272128e9b044113b217787e",
+    "key": "detergent_shelf__under_sink",
+    "observations": "Black steel under-sink frame with notched oak top boards, lower oak shelf, rails and four sage bottles matches Blender; materials intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "5e5070625247d31dbee2ccbe7ed37196beb792bee97f15ef1ed75a49cd8c5785"
+  },
+  "browser_screenshot_sha256": "5e5070625247d31dbee2ccbe7ed37196beb792bee97f15ef1ed75a49cd8c5785",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "9784e6ad321aed42ee532e77ebfed6ae4ec3f248b272128e9b044113b217787e",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "9784e6ad321aed42ee532e77ebfed6ae4ec3f248b272128e9b044113b217787e",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "5e5070625247d31dbee2ccbe7ed37196beb792bee97f15ef1ed75a49cd8c5785"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "df27d76576b3f8fa23649888d488751729f75bb3b47c9913deb9fb47debc28a6"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "3ad1f97e9d88ee2c849e0132d183a9b089227fb417aaedde5c8b8ba507507940"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "c3f8d03db16aa4096fb8ecdae5e3a7c47f85e0a9a84e06ed5525902f11401e37"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "d61d6bd8abaa9868461ff0c8bba294c472dcfbbfde6ccba453f03e2cfbae3ccb"
+    }
+  ],
+  "visual_observations": "Black metal frame with oak top boards cut around a rear plumbing notch, oak lower shelf with guard rails and sage bottles; boards sit on the frame rails and bbox matches 75x43x59."
+}

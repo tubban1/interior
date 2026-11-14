@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "f5426ffde4b4e17780f76da2a9c7a192a953dfcb880b32fd456e50d8531781cc",
+    "key": "toaster__four_slot",
+    "observations": "Same four-slot stainless toaster with rounded body, lever, knob and crumb tray; polished metal clean with no anisotropic streaks or seams.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "08ebb58da3d6fee1fb823ee4536005aa93cd6fbcfcbc9bc8c3e2453ffb5c6b20"
+  },
+  "browser_screenshot_sha256": "08ebb58da3d6fee1fb823ee4536005aa93cd6fbcfcbc9bc8c3e2453ffb5c6b20",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "f5426ffde4b4e17780f76da2a9c7a192a953dfcb880b32fd456e50d8531781cc",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "f5426ffde4b4e17780f76da2a9c7a192a953dfcb880b32fd456e50d8531781cc",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "08ebb58da3d6fee1fb823ee4536005aa93cd6fbcfcbc9bc8c3e2453ffb5c6b20"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "bb07d26a544d2983668a1facb9d5ff103f4a9648e2b0741e030906c7b3ea8a2f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "eb5c3b73de602350722d21db255cd00f57e1ed508c61df572c159ef51297ae96"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "b37efcab8cfe52c9afed16823eac37d0dec7d60153b5780b184efa4b5bebb868"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "7a3e01da3b76f0b09f8900634f8ef13f45af29af6d7d93fe7d1fc30c5bc5159b"
+    }
+  ],
+  "visual_observations": "Rounded polished stainless four-slot toaster with recessed dark slots showing heating-wire guards, side lever with dark knob, front round browning dial and a flush crumb tray. Reads as a real appliance."
+}

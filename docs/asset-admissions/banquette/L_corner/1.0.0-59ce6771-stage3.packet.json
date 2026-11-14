@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-banquette-L_corner-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:41.503177+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "59ce6771df158c1339c4137ca651ed83f3fc2d527d5bf6437397067408ab9f8e"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "8575d6377748a93bd955796286c6af63259463c7b9dafd011e89a92165bf9bdf"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "49e8827bf330f57c2cb018d41a286ff18a2db8fc0d7c3733e6e5d925bb70d164"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "1b017d85c0d20b87208cfd807c40fb3684248d06ffb240c1fb511550e9b523f5"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "e9f31cd7872571525b366a24e363e9862e12dbb99713d9b87a2f9abe8f2926fc"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "a83de56d637b5cdac5797b4faf93d8a877d974baebe5d7793985033b6be56ee4"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "a89035703a62e18628e5e782f7ec00acd36638bb6115ff0d22d42abf2d57dc4c"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "884c004cfd39ccc080f8fd703ea94ae115a4754cb8f8f6151b2808ababb4b732"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "63882ca3589336fd460eaa30714f451980ca51d91c90dc608acacda8438ec54b"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "b193b6a21fcec8a86e7009ca9577c6bab74f8749a5e7273d48d0a1038160c107",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:banquette/form:L_corner"
+}

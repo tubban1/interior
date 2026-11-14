@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-detergent_shelf-under_sink-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:06:00.620512+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "9784e6ad321aed42ee532e77ebfed6ae4ec3f248b272128e9b044113b217787e"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "04a0be6611e96cf6fe80bff09360cd0473f1f9d746524265551f49f8d5fd4294"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "8585702e97d41a63951d991a4b20a56ee805343c2f1f78fc584979b7d96c037d"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "5e5070625247d31dbee2ccbe7ed37196beb792bee97f15ef1ed75a49cd8c5785"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "c74302d3260cf71baed8a353bde371bc5b669c7881e198600989dcbb62afeb02"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "df27d76576b3f8fa23649888d488751729f75bb3b47c9913deb9fb47debc28a6"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "3ad1f97e9d88ee2c849e0132d183a9b089227fb417aaedde5c8b8ba507507940"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "c3f8d03db16aa4096fb8ecdae5e3a7c47f85e0a9a84e06ed5525902f11401e37"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "d61d6bd8abaa9868461ff0c8bba294c472dcfbbfde6ccba453f03e2cfbae3ccb"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "5a8038c36f28f93a9e533c36faf8d13b0614eddd67b2f83861294ff57a3f8259",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:detergent_shelf/form:under_sink"
+}

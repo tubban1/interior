@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-tableware-teapot_set-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:51:56.905595+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "d71584584bc4a146dda3751f50956b6b88e306464d774d92297f676bdae799e3"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "389d6c040fdecbedbe443aba0d1d81d27e56e3dedbbe02095467e5a434c06450"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "9269a061d1e1c97e223e05f391d0e634f58993e763f08f95a18fef6ae2bde18d"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "be5c75501264e6087ae06bc6510d9acb3fe349c5da94b055390633aba5f23c90"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "03aa74c66656a2bd20206fdb3e4fedcb68394e3ad8a7d26c328629dbc65bb7ea"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "39c25cb3329a41d1ccd00d68d9c2248b0750ec3e9ad5ba88b7feadd2bd3c2e21"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "9a7bb5d3a0c154e4a9a05831257457a8514db92cc49de1fe13991a1c87c6d752"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "d2ab7229c4df1a7dabfa099f32da6d97689a04b2d7a28a8503da286b724da305"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "79c2905cd2279cce326779ed3e980d83cc6acda444cf60d8e3da248bd8fc5ec3"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "fcf8522d331b1d80f3998143c16cb133e7cff248a92a5ad0179c9e595e97047e",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "bb252d2fee469ee091d324db68065e9b67509db1",
+  "stage": 3,
+  "task_id": "family:tableware/form:teapot_set"
+}

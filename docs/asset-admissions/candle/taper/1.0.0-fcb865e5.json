@@ -1,0 +1,137 @@
+{
+  "asset_id": "candle_taper_51fbf73737e1162c",
+  "family": "candle",
+  "form": "taper",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-desktop-webgl.json",
+          "sha256": "a4cfbc1f4a48a514d9874d955778e8935967e20e06e947bcfc645e06ea45775a"
+        },
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-desktop-front.jpg",
+          "sha256": "730e1fdfbb990280bc9669964c24d8e4562c1230bf2378ee214ac29ce510dfc8"
+        },
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-mobile-webgl.json",
+          "sha256": "56f95d05c40e8fd7de01906bcb6779af4c79a9adfddc8ef77fa52ede2a7463b6"
+        },
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-mobile-front.jpg",
+          "sha256": "f250bb81cb5b2ce2ce33851d826def301df1e721528e229ac8190e3d297bd599"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-machine.json",
+          "sha256": "08c141c06278d356b92b46ca10d77927d19beda49238a95339ea776340d60373"
+        },
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-stage3.packet.json",
+          "sha256": "cd9b30a8c1dfe0afa6247dc7865b225befa469d468ceedd0b239a925bb1b4e16"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-source-rights.json",
+          "sha256": "5626d7b627f767c35b27a6d3760f26edb5605f0b1d236b89f5771d51cf190d3e"
+        },
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-rights-release-audit.json",
+          "sha256": "93ad2540f8671f142ca41f67da064dec9d2c7dd949a7c47b4bd1f1d22cf38152"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-blob-remote-sha.json",
+          "sha256": "a9d2f282d2a3ceda5f83b888c9a7fec5adb92710b0ff5fbb04abacfdff493e44"
+        }
+      ],
+      "remote_sha256": "fcb865e50640af786105254857b7ed6c9dcaf7532edcba211cdbd0455a155f7f",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-desktop-webgl.json",
+          "sha256": "a4cfbc1f4a48a514d9874d955778e8935967e20e06e947bcfc645e06ea45775a"
+        },
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-desktop-front.jpg",
+          "sha256": "730e1fdfbb990280bc9669964c24d8e4562c1230bf2378ee214ac29ce510dfc8"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-reviewed-viewer.png",
+          "sha256": "1653d3774fca6ddf51c1e474374297df44748e0ba3c17a7a6350177af6c26bc4"
+        },
+        {
+          "path": "docs/asset-admissions/candle/taper/1.0.0-fcb865e5-independent-review.json",
+          "sha256": "340b9e310a7a4857bef3b1d1b80db3b8366f75cae0edf71bf65a2d3e0778eb37"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "fcb865e50640af786105254857b7ed6c9dcaf7532edcba211cdbd0455a155f7f",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/candle/taper/1.0.0/fcb865e50640af786105254857b7ed6c9dcaf7532edcba211cdbd0455a155f7f.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T07:05:55.703530+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "fcb865e50640af786105254857b7ed6c9dcaf7532edcba211cdbd0455a155f7f",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "1653d3774fca6ddf51c1e474374297df44748e0ba3c17a7a6350177af6c26bc4"
+  }
+}

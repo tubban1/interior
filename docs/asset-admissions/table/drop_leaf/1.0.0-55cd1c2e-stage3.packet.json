@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-table-drop_leaf-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:57.671427+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "55cd1c2e8bbff8af51ec11a0328e51ec25a35db9d82c37c573011f5118bfc996"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "e52371b3ac002468d849afb499b27427ffa78e8d6fba5bba88725dd108365d98"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "ec8defe3b9708038d3270b1cbc7362d3b2c517e3169ef7cb36a00108db3ef244"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "219b01428e443ceeccf432bcc8e642f53d6ac7a2986f0bd622582a46f1f2d05c"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "f0da22c0ccab954c208dc1b35a47967b626109e0c6b137a67e44dd6a43a8141b"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "c5f9a016b1f28b7d7bdf377090a39b34f096a8c184da14937c3082c5ebb21153"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "00740e97ae9d28fa37e8e1d264c9c08c41e2cb77f0580b711ce76b40374fa12b"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "d6646bf33ff56c585b46984e44dab038e0810f7b46b659d5ff833b4c7dce2d40"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "d578c1834d0b963771879b0bf4d56439eb94954bc8db2faa63b936cfe590a20e"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "57dc2f0b68c465f6620fa262f85b1a72765c41f2bc596d18b46892e9ef8cd73f",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:table/form:drop_leaf"
+}

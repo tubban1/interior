@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "0c11cb8dd4d10558483cbe5d15fd8e2fbf1b471fe3692a34ca250256f95aa435",
+    "key": "balloon__cluster",
+    "observations": "Five balloons (cream, two blush, sage, metallic gold) on thin strings to a brass weight match the Blender cluster; the gold balloon shows plausible environment reflections, no blowout or missing parts.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "fbd73806dffa12c0bb98ab626e57ef7ae292e366994828355165011d82d3841f"
+  },
+  "browser_screenshot_sha256": "fbd73806dffa12c0bb98ab626e57ef7ae292e366994828355165011d82d3841f",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "0c11cb8dd4d10558483cbe5d15fd8e2fbf1b471fe3692a34ca250256f95aa435",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "0c11cb8dd4d10558483cbe5d15fd8e2fbf1b471fe3692a34ca250256f95aa435",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "fbd73806dffa12c0bb98ab626e57ef7ae292e366994828355165011d82d3841f"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "c85b3e41a16ee8279b0701ff2bed32c53982ed7cb034dd799b928a6cbba159cc"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "1d3e33c61ccd3390701dd265493f5f16f13c414ba4e57087f27ace8cb7c34754"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "4efb720119409ee4909975fc21206bf7860632ea521a2999c5158d39064819c4"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "19b313f0d7f60e80412c854643313e1ce07e4a41527237c43ed15c3f9dce3080"
+    }
+  ],
+  "visual_observations": "Five balloons (sage, cream, gold metallic, two blush) in two tiers on thin ivory strings that converge to visible ribbon curls and a brass teardrop weight of plausible size. Balloon heads do not intersect in the top view."
+}

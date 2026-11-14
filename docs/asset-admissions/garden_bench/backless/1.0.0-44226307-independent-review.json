@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "442263071fee5fc71de9065e755150d5566c97b9ac1b93d41db7995f1af05371",
+    "key": "garden_bench__backless",
+    "observations": "Wood seat slats and black metal frame render correctly with grain; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "2ce336b7615ffb4026819b8daf3cd46d3d8bcbb702e72590daf80b7f12abd103"
+  },
+  "browser_screenshot_sha256": "2ce336b7615ffb4026819b8daf3cd46d3d8bcbb702e72590daf80b7f12abd103",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "442263071fee5fc71de9065e755150d5566c97b9ac1b93d41db7995f1af05371",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "442263071fee5fc71de9065e755150d5566c97b9ac1b93d41db7995f1af05371",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "2ce336b7615ffb4026819b8daf3cd46d3d8bcbb702e72590daf80b7f12abd103"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "a5a25e85ab05ab89b86cb3909001e4d81dd0ef6b328cb3cb07fe9abb9002ee81"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "792ce17437e7e19bdfbe7dad28833520a4df0511e976e9cd9bb10bed1629b383"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "6e14aa71703b67bedbfc7d8758f71d4c15d300b70fdd21cb55c18b9a6e626cc0"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "eb3eff98cbe5edb9e3f008bc2d354522f8c58a82cba524e6bdc033e344baeba5"
+    }
+  ],
+  "visual_observations": "Seven oak slats with visible grain on a dark metal four-leg frame with side rails; plausible 147 cm backless garden bench, no floating parts seen."
+}

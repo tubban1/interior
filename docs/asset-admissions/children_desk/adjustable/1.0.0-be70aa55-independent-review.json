@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "be70aa5559ddced7454b9d9e68ad4fc4e5c8f7032f40358d6057f3a2ae34582e",
+    "key": "children_desk__adjustable",
+    "observations": "Oak desktop with back lip and under-shelf on black T-legs with silver telescoping posts and knobs matches Blender; no defects.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "d64320ad0f41842f569aa3175358b839ef32da5bb4a5c5fc677b0c9097d1fbc4"
+  },
+  "browser_screenshot_sha256": "d64320ad0f41842f569aa3175358b839ef32da5bb4a5c5fc677b0c9097d1fbc4",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "be70aa5559ddced7454b9d9e68ad4fc4e5c8f7032f40358d6057f3a2ae34582e",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "be70aa5559ddced7454b9d9e68ad4fc4e5c8f7032f40358d6057f3a2ae34582e",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "d64320ad0f41842f569aa3175358b839ef32da5bb4a5c5fc677b0c9097d1fbc4"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "f0024340c0990254a2f792d93a7aff827c53d8659f93760258f7fb550fa76095"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "48a668e3ff7ba3c4ca1ab30260b92fa2bb9902f0df35d656129a19b0c41cd42d"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "6ddcbcf8a73ea663997aa66e48b3b9ecf7c43deeb2cff1d656036aedb49ac1bb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "1e4eb4bea886615d1f5e45b2459f408738abf7bbd02acd276108262c1b4531c2"
+    }
+  ],
+  "visual_observations": "Oak desktop with rear pencil lip on two telescoping columns (stainless upper, dark lower) with T-feet, height knobs, a metal crossbar and a small oak drawer under the top."
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "2501e55bf9c4becfc97ab2403ff11a4805a22e36dce9c96c4efb6cc4adcbd720",
+    "key": "toy_storage__open_bin",
+    "observations": "Oak bin, white dividers and black handle slots render correctly; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "4e0e6402953e7f171e89948822f394ee21309221a7286bfc74736c120787cd1f"
+  },
+  "browser_screenshot_sha256": "4e0e6402953e7f171e89948822f394ee21309221a7286bfc74736c120787cd1f",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "2501e55bf9c4becfc97ab2403ff11a4805a22e36dce9c96c4efb6cc4adcbd720",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "2501e55bf9c4becfc97ab2403ff11a4805a22e36dce9c96c4efb6cc4adcbd720",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "4e0e6402953e7f171e89948822f394ee21309221a7286bfc74736c120787cd1f"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "a7606e0a1bf9f22b8841621124f45f10be800e1a90e771ce836c9ef2b7e45d52"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "17135c9aa1a5b18f024f9f7d3d5076f88219c7108cb7cbcbcb05c8e3ea4ecfdf"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "2057a06e008b7a2da177349668923b6f6d098735ecfbd1e6fe13cbd662a8cf30"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "131853133fadf49d1a265d2030dc48fab52017346b8788541747fb92e45b815c"
+    }
+  ],
+  "visual_observations": "Open light-oak toy bin with taller back/sides, a lower front panel with black slot pulls and three cream dividers on a grained floor; parts are attached and proportions are plausible."
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-monitor_arm-single-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:53.707000+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "ad5877c7c9d3eeabf554745a3a6828f2fec80c523af270ea4d68e80c62a5a47e"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "26073bd138c03e505d3d7ac3f5feef63abfe0ec3de68c645145c54651542bd5c"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "91870c4399f1214ac4fa32661bb114d2fae1573d6f6167bcf2d22d12f29b89a9"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "de5e7318c48307754b05225852d65cbe603f619d8bf9f0b78061f931031c8d6c"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "0bcc7db38acbc3879c8bbc849f50173774b8e4be1a1551c1ef9cfcdcf1b15ef0"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "10b40b59889edcf3b5459d3aecfa4f9b491da23fc971f91cf62d613b063d9722"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "c0e9fa2b3061297ec0d20dbd47a64e8e88d41e93bcee0055d62729caa1aa96fb"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "ab70975b49237a4769debbb4343d7999ab8914f8e66f73194c6b4e192595709a"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "500a6aca741f427f02fe8dfad0ab6dc9ec8c7e4066cf67cd981db1b71125d6c7"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "2fe2dbdc5c6ca064577d4e17eb12866f5ba0ee05ae21977cd1c3238e7f63f8c0",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:monitor_arm/form:single"
+}

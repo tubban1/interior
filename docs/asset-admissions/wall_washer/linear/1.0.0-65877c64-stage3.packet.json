@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-wall_washer-linear-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:30:00.856806+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "65877c64d134ca49b6624a9ded0a593ef0c666d422146765f94d6010db21c050"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "7783a243fa3996b61ba80e443173c0d47f8090766391f290511782947564ec7a"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "46b64072ee9d5f589d195a5126bbb51d68167e9883e832c2f39195d948e8ad6a"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "971f75b633ff778fea41c935d775233db807e11568fa2f1520d02848a297d30e"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "25dc50eaa53fa48f3b2b68b76a3d94d6221c14876582417f4f5d735690ee98ed"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "2b5ae1ace74f62aa4d9bceafdbf63c7fe209fa1678319f4bfbf44274fa792871"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "c1b89d9f53834937948effe7f259901ff35a12196c3587eebd48681d8068f31f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "eacfbe852828ea392641ca287d8705e179cd6dd3aa2331030229b3762c87522d"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "c5a71a04602fdf1bd52cec5439fbb08f772897f83e0a06da26e3089014ec8ee3"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "c3cd28a4124168a2c19a0cdace9568c1ebfcffcaf35be99f49f9ef323721f362",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:wall_washer/form:linear"
+}

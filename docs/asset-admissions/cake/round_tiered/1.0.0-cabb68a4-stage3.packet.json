@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-cake-round_tiered-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:49.386228+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "cabb68a4d4d6f07123335b508d03e45a45068c0e6f8c4a9ee6adfd8a87e269cd"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "f8a06cf67925e03b66308395e4eb39ad85650714176b047f26318f0399880fd7"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "7c89fdee02269c506b9fdff5aea8886227499bd6443881c847f03f405ef189f6"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "e810aca572dbd7658e24914c4a9a3ef07173d097f32618f0e12b11353276b629"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "652dbe261d0166e12a719189c7517e8502e13de82747d3cb4c1cc2e41da8a145"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "561943cff291a5af405d668b28fdb4823438998a56566687f1be2fa540b25628"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "2a198e75baae2e773fef24c4cd96092ad89e85068db3da2798719d8ba021f5d8"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "9d55c1806657faf03e7fa56b796d5f5ac4f741f7dc198c8cfb8f2695e330614a"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "9d01a4900b1c2ef32b0afdd0470fae1bab79f24f07aa4686f1aa4da28e541586"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "de0d92ae8a4c2a998b41719ba27e0ac20c69c008d158019ba252e357073863ad",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:cake/form:round_tiered"
+}

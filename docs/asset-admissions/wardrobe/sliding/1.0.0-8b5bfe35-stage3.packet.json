@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-wardrobe-sliding-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:51:57.419675+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "8b5bfe35ffeea6933eca023949d77f027feb7a12a4017c956c076fd20b08752d"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "99da60255546ca61b776fdfecfbd99bbdb05d6f1c27bea348a33a34824fb0dbf"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "b0f7f0706405c59e431b98a6fff504e45abecd22a1832ce20642360110b5ce1f"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "5358002f3c35795f11dee99a31f1b233462ab15568358b66811c8291332bbe3b"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "726395d83be8f1f9302fb2f751abc25cb067946577b687b43e74a53a44d3c276"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "03dd07bd319e347bc3d7041877aa6d8f7ba069257fe640068a2e350b06e3cd2f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "fa2fc77ab1cc37df6a25ce59329863f544945079ba909d264065dd8ec97aae04"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "5ad25cbabb40398d64931a278611b7e442cf9f18d00f74d484592f1e936c163c"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "7ea4311bc23beedc509cb34802b20030224f42f11abe0296dbfe8af437e5e15f"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "8ac80c7b41cab584c1a117b4d34524240c304ad2a5b977376040dab9ecf8f6aa",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "bb252d2fee469ee091d324db68065e9b67509db1",
+  "stage": 3,
+  "task_id": "family:wardrobe/form:sliding"
+}

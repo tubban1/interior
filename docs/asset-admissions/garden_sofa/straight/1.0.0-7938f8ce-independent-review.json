@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "7938f8ce913d108d54c9999cbcec8ff488d9fca1f605bb855c152dc50c54da2b",
+    "key": "garden_sofa__straight",
+    "observations": "Wood frame, cream seat cushions, sage back cushions and black legs all render with textures; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "9d13e090441f994919a681bc6577ec2c7d17b69eb66cbfb16c4fd11d1cb5f61c"
+  },
+  "browser_screenshot_sha256": "9d13e090441f994919a681bc6577ec2c7d17b69eb66cbfb16c4fd11d1cb5f61c",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "7938f8ce913d108d54c9999cbcec8ff488d9fca1f605bb855c152dc50c54da2b",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "7938f8ce913d108d54c9999cbcec8ff488d9fca1f605bb855c152dc50c54da2b",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "9d13e090441f994919a681bc6577ec2c7d17b69eb66cbfb16c4fd11d1cb5f61c"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "112332550d0aa3286e4dd445a7119a0e892608e951f06ca8f0304ef3c30a7721"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "b1aea991d5dcdd357e9d065829eaef0a830674e7ebda0b91a6d833840531a0c7"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "3470f29bd4e0701bbe96c27469d66de83a1fedb433ffe22d4b2bd42eebd2c619"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "6b8ed6d2545edd92026c4de9ebc59492cbbb16bb6736605e4c549b43a3648939"
+    }
+  ],
+  "visual_observations": "Oak frame sofa on black legs with three oat seat cushions, three sage back cushions, slab arms on posts and a solid oak back panel; fabric and wood read correctly."
+}

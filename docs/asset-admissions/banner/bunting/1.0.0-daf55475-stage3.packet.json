@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-banner-bunting-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:40.664725+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "daf5547575d5ffa82db3441a01db258bdd8eb608f248f262ca3900a35c818a5d"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "33d2bc99492bbcc2f514fb1cc6e627aae8676ef1adb8eb784d9718b5e24e3763"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "1c976a24a2a5f302c5b66f236a47574718ad3c3ea4b01fa621f67db8f703d41f"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "0b57ea4a3afa33c04d7dbc3e77845e6151eb26af95cdd3b31c1e188946a9decd"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "5f7969c8aa20b231bb68e4a57d5d7791e0e644ef611a57f007e4f9d44ad33b08"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "bfc1aa0727eb3d16bbe7af1c240fb65cba266fec7ebc8396c45d11e3c57d7080"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "b2f335962382ec9f2826570bd7c60d5ca408d31804d3a9d964d1491e586bbded"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "b5395ae3c0ad26d16f42efd64d7ee09041694b5a6733bbd44748f23fc904f667"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "223eb0a8dd4e709d796b64446a746a5bd2224dc30cacbacdfa57da62160b9a97"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "89b7bca79fbd4e3857746cd935c452c3c78adc0f0c82c094bdff40d4ba7ccbdc",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:banner/form:bunting"
+}

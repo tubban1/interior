@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "1bb60a7f26bd3e82615ea4e302808361e8079627affb5e612569b18f4ae69255",
+    "key": "desk__with_drawers",
+    "observations": "Oak desk with tapered legs, three-drawer pedestal with brass pulls and plinth matches Blender; textures intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "ecf888a24498f9536ead2e72923f7e6604e0f9e8d5199e453ba756ab46c14c08"
+  },
+  "browser_screenshot_sha256": "ecf888a24498f9536ead2e72923f7e6604e0f9e8d5199e453ba756ab46c14c08",
+  "producer_agent": "windows work-slot rebuild from main (generator source not edited in this repair round)",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "1bb60a7f26bd3e82615ea4e302808361e8079627affb5e612569b18f4ae69255",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "1bb60a7f26bd3e82615ea4e302808361e8079627affb5e612569b18f4ae69255",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "ecf888a24498f9536ead2e72923f7e6604e0f9e8d5199e453ba756ab46c14c08"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "28f180395678dbea0b30f582113a8265d845ab1a3bba519662a016ea79087bee"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "1cfd3a3c2dc077a6df72939181dba5b1672f4b7a6fda6bb3c9b06a898ec2aea9"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "6c8a5088e7381247db1d3b47a83e156aa5fd7b9459d186b291f6a957e4d5aeef"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "d51f3db87c3702c62d9901f29dae9a123c3377359f32f56b8fd2b3b62d0f966c"
+    }
+  ],
+  "visual_observations": "Light-oak desk with a three-drawer pedestal on the right (inset fronts, brass bar pulls, recessed plinth), apron and two tapered legs on the left; grain visible and proportions right for 140x60x75 cm."
+}

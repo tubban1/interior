@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-sofa-two_seat-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:51:55.704288+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "b5115688efa1537fc9b2cc28c573c95bec9308773f1a5d2a544a8d6e6e53e5b3"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "4782cca739c0606730fe6911f34384c29e764e96c76cf34492025303face73e1"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "b65abe37c1626c1faaf3da0eeac065a177f509b49f7b375756a4feba27960e64"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "6a9188744c4754a4ae2b37ec92314fd5b48bb17b44876af5758d05f8a6cf3515"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "82be4f8ccbe865830a69f3726b682ce229a68cf69d62228e7192289fcb6c83be"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "1b28fdce05bbc819f3fab898db367fefc8a4d582328b447d451b357222a071c2"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "e88efd7e80fb4094f508663aa2811294d95a9f7771327815e597d7c9d20d17d6"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "1e11adee83678ab57f0c84f266e7417e09af3f3d754331e3993ce6796e100185"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "09daf215f86ef86f74ef86105bf5f6b36fba03b4d871d63df41f109990323495",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "ac3460eae2b25686d0093d56afb1550999a2e74c",
+  "stage": 3,
+  "task_id": "family:sofa/form:two_seat"
+}

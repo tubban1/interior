@@ -1,0 +1,137 @@
+{
+  "asset_id": "outdoor_rug_rect_e263ab00b789a788",
+  "family": "outdoor_rug",
+  "form": "rect",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-desktop-webgl.json",
+          "sha256": "8c147208e8cfa99cc91e940d80e6805d125cc8d80f15b1300206655d2d2e3602"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-desktop-front.jpg",
+          "sha256": "1856d13f5eb70375781ce3494b1f520a99b3d34c344f3b03241830e78f0cfd9f"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-mobile-webgl.json",
+          "sha256": "a498dcb624ed5754b4f5d5b14a51d23b604590bff07bc7c44e5e413a89f3c2b7"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-mobile-front.jpg",
+          "sha256": "8589f8c5c91789f97415c4ea9e3ed81a1c9969bfd14ceb53cdbfd61ccd277dd1"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-machine.json",
+          "sha256": "d2c211a32215056827f3ea2f12c4bc57ad48b60db56bf1d5bf51cf8622e0adc6"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-stage3.packet.json",
+          "sha256": "75a307f04174ef535bddee704280fea3911c3f74ad947534b58c4572d05e5b28"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-source-rights.json",
+          "sha256": "6d79be606481ff8028ba28b267b3659c9de76099d56472d5b691b25cb98aa84b"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-rights-release-audit.json",
+          "sha256": "851f3d1041db3d5c675e6e66c551319fa742573d97989cc5a8f3168890ca9742"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-blob-remote-sha.json",
+          "sha256": "477617ccaa70c18ac70a860138a31097274c5e335ac25284e496be854001b43d"
+        }
+      ],
+      "remote_sha256": "7f219f90fd87ee8128844b75f011991744b2a7b09242de81a979e5b7c14d5090",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-desktop-webgl.json",
+          "sha256": "8c147208e8cfa99cc91e940d80e6805d125cc8d80f15b1300206655d2d2e3602"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-desktop-front.jpg",
+          "sha256": "1856d13f5eb70375781ce3494b1f520a99b3d34c344f3b03241830e78f0cfd9f"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-reviewed-viewer.png",
+          "sha256": "ffc6083d8ffe522723c73893d6bcf180de98d3ece65f61456dbfe3a1a8d22cf9"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_rug/rect/1.0.0-7f219f90-independent-review.json",
+          "sha256": "40ac7a7949797c1d5968f6c6ebf77df0c27b2986828a3d3a37e9ee91d97f47f7"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "7f219f90fd87ee8128844b75f011991744b2a7b09242de81a979e5b7c14d5090",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/outdoor_rug/rect/1.0.0/7f219f90fd87ee8128844b75f011991744b2a7b09242de81a979e5b7c14d5090.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T08:29:54.122307+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "7f219f90fd87ee8128844b75f011991744b2a7b09242de81a979e5b7c14d5090",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "ffc6083d8ffe522723c73893d6bcf180de98d3ece65f61456dbfe3a1a8d22cf9"
+  }
+}

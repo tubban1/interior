@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-child_bed-low-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:58.399051+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "e75300be5288680af28f85207144a610f977867fa82322dec10e9831a4405a30"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "7c08726b15933402ea767d9c775fa23d8d3a165a64529603933cc1ec22a20dce"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "90da8cbce32bee48ec0dd0188670dfbb6570402ae5de9855440dc87baf3f9c40"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "c3e5472685016b3d902a1ee002b35a318bb4b9f6810d9eee5b16f50e79efaee1"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "2533f817afe5b57aef54923474682b090ac0c862fc70a1eb8c0b07d9712453c9"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "78fff2b42a681ec268e0e17cbcae9a84935bf116da9fb314c6a3e19a9723c353"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "9708e329b3c5a5bcc07473176a7abd16bde63712d2250362a97a719281ff224b"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "ae054858d347dc428b78c855d92e58d3f06f17cf94b7f21d4bc0097be30c0f69"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "7c7f53894ec763496e2b17fdb155555b1200a9ed0a507dddfc30b01fb754db39"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "945aa0d2b7a010a3bf73892b3f984caf18f0d35667765c4788c3ed94d9294b0f",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:child_bed/form:low"
+}

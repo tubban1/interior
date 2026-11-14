@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "921b2f1287228b93fdb604649e76ab4b50764b6a2115da677af3dc547ae910d6",
+    "key": "workbench__metal",
+    "observations": "Same metal workbench with wood top, black frame, drawer with pull and steel undershelf; materials intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "6b7a9500f10efb0992ea820dcf4fb340bbe8630d850c7c9a0d34eea55353b1c3"
+  },
+  "browser_screenshot_sha256": "6b7a9500f10efb0992ea820dcf4fb340bbe8630d850c7c9a0d34eea55353b1c3",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "921b2f1287228b93fdb604649e76ab4b50764b6a2115da677af3dc547ae910d6",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "921b2f1287228b93fdb604649e76ab4b50764b6a2115da677af3dc547ae910d6",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "6b7a9500f10efb0992ea820dcf4fb340bbe8630d850c7c9a0d34eea55353b1c3"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "e08d832ea4149d82318434a84755fd193811e2ef0292ed98de19d398f885fa46"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "5d589700007128382839130ed5a4a39116337c5d0042594437c049b7d8685627"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "ccee17d957e3f1f323aff71295135ad56af97e929403f7a2485b6b48dd5cc266"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "324be8832b97b1d7752a0820d95ac8aee349bd4b5d228c1c1f3638939b827e17"
+    }
+  ],
+  "visual_observations": "Black steel frame workbench with grained light-oak top, front drawer, modesty panel and a lower galvanised-looking shelf; placeholder box is gone. Reads as a plausible metal workbench."
+}

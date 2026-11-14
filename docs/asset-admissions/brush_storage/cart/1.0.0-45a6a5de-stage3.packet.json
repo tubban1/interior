@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-brush_storage-cart-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:55.053051+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "45a6a5def60596f749f30da8cd2bb52201c7960e87ea089d0bcd685e19610a62"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "fb5feb191b2a64388feaebbf62d09afa555714d093bda9345276a4217d69a9f4"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "e80dbf2752ffea153253f796585802de822ae17791c694692efdb95e58592d34"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "9dc3b1c63c7966fddf08b434863886966ed0e019522bbade6a0a51b21fee2fdc"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "c55c62964c7eeee57a902968d675e9b2d404634042110b074ace38904680530c"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "2a79189d1140d74f4f68175983d1df68234074745f19b9e0591a16506b1a9968"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "e0a8bd1cf34e5f89183e95f924989e1face3b7c95c486d7ecf17c9b1c59cb347"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "827786795022230048e0da714dadc1b717351e847b0b3cabdb88623fa8f85b78"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "9c56d056ac0624c97697593888f5d41fb3ddcf75c95c7a3fe6370c19ecb21c01"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "1a2b221a7a0b0f207f96ba190c29e94a4212a03238e5bd50da902e3695b2a4fd",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:brush_storage/form:cart"
+}

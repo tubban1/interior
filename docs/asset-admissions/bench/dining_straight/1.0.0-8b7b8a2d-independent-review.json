@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171",
+    "key": "bench__dining_straight",
+    "observations": "Light oak top and walnut legs/apron render with grain intact; same geometry as Blender renders.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "e07111c4e252a0513bfcec134fa9c6f2a08078f7ddac20eb7d24e5e7aa19294f"
+  },
+  "browser_screenshot_sha256": "e07111c4e252a0513bfcec134fa9c6f2a08078f7ddac20eb7d24e5e7aa19294f",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "e07111c4e252a0513bfcec134fa9c6f2a08078f7ddac20eb7d24e5e7aa19294f"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "7c12b2e0ff396008cd3da08fdbdfc0678dcdfb273925ae02f5989dd8b44f54a1"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "af534b8c3fcc18a6b03ac316c91a2be7098f57bd9a69538b4c0f076abe6cc4c1"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "2e03d18cba2e95f18b9efae8d4a0edf64e2465b00458ff5bb38250f2b65149be"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "deb25b0d042a7ae85d5af700efcf9fd5a49ad4f18adbd69ec5376216efb579d0"
+    }
+  ],
+  "visual_observations": "Long oak-topped dining bench on four tapered walnut legs with walnut aprons. Clean, plausible proportions at 140x43x46 cm with visible wood grain."
+}

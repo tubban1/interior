@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "25df6948fe5c254bd1e815a4771d2f1f932f2e32a0dee417c18a398b1152d600",
+    "key": "garden_table__dining",
+    "observations": "Slatted oak tabletop on black metal frame with H stretcher matches Blender; textures intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "d1fa1e462bfed86b46d03df57ec446695cf7ca145ef441c990bce3b4e8d8e34c"
+  },
+  "browser_screenshot_sha256": "d1fa1e462bfed86b46d03df57ec446695cf7ca145ef441c990bce3b4e8d8e34c",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "25df6948fe5c254bd1e815a4771d2f1f932f2e32a0dee417c18a398b1152d600",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "25df6948fe5c254bd1e815a4771d2f1f932f2e32a0dee417c18a398b1152d600",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "d1fa1e462bfed86b46d03df57ec446695cf7ca145ef441c990bce3b4e8d8e34c"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "2685f860130322453cf71d5190fe8ef3878ef802a32184bc30ceeac870c85ff4"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "3c25c663f83776be88d572a282be0689d49ed5d12e2b38fd6dc9fdb04931c56f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "1caf3c2d7f3ed3460b3c96ec10081b604ef25d3f763292b231b2f516d73c1857"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "151a63c006ca3ee7ee7f05ee7a9dc0aea86fa5dbff6b208fec93a65e5e7c3409"
+    }
+  ],
+  "visual_observations": "Slatted light-oak top with visible grain on a dark square-steel frame with apron and H-stretcher connected to the legs; no floating rods and the parasol cap is gone. Proportions plausible for a 154x91 cm garden dining table."
+}

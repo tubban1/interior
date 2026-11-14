@@ -1,0 +1,137 @@
+{
+  "asset_id": "coat_rack_floor_810dd0d133e4cd72",
+  "family": "coat_rack",
+  "form": "floor",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-desktop-webgl.json",
+          "sha256": "09ae0b38bd0663f1eb7fe166764463db10b2fbc1b0d1b96173768c7f934e3528"
+        },
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-desktop-front.jpg",
+          "sha256": "10b6538154abd2bc8e428b065e08bb9363724d144288a813529f0e61a64f65da"
+        },
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-mobile-webgl.json",
+          "sha256": "c5ff2d6afa4e77c92b539c44a022d98642f220dee1d8f8c92600569bc4c3cabc"
+        },
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-mobile-front.jpg",
+          "sha256": "698ba0e470dfcd5b18629b784d51e15c424f7f21b014d7d440c7d591c451a6c6"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-machine.json",
+          "sha256": "fd2d68a62a0cba711aed3d1b48246f6f9f0ce46e6b8c4f00de85c3f3ab35331c"
+        },
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-stage3.packet.json",
+          "sha256": "9454d47956f7bf2a6fb99166c3484425142a933b62e6675d11a488166e936353"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-source-rights.json",
+          "sha256": "5f3be4cb814f92200859e521ecc43ecabeea1abb014445e667dbe7c34e125b06"
+        },
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-rights-release-audit.json",
+          "sha256": "4a3ef565c090689743ce1b0ff4aa63c6cbe700175dc7f13d851970160b7833ea"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-blob-remote-sha.json",
+          "sha256": "a91321507ab19a2e756433d7020dd337e55dae6ad77957dd27753464cdf8da8a"
+        }
+      ],
+      "remote_sha256": "471f04128458ae2f0ee2306d7f17ddfc2a33d8684df8225f70c594fabdee3385",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-desktop-webgl.json",
+          "sha256": "09ae0b38bd0663f1eb7fe166764463db10b2fbc1b0d1b96173768c7f934e3528"
+        },
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-desktop-front.jpg",
+          "sha256": "10b6538154abd2bc8e428b065e08bb9363724d144288a813529f0e61a64f65da"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-reviewed-viewer.png",
+          "sha256": "32e7f1c65c74a38be0a4773a9b2e8bcf0e9d59679f42fe3d1973b77fa58347bf"
+        },
+        {
+          "path": "docs/asset-admissions/coat_rack/floor/1.0.0-471f0412-independent-review.json",
+          "sha256": "df058c9d424b17d65b687c2b13603a4988df8ca0d6ee68297cde69ed7547ca76"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "471f04128458ae2f0ee2306d7f17ddfc2a33d8684df8225f70c594fabdee3385",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/coat_rack/floor/1.0.0/471f04128458ae2f0ee2306d7f17ddfc2a33d8684df8225f70c594fabdee3385.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T01:37:04.748124+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "471f04128458ae2f0ee2306d7f17ddfc2a33d8684df8225f70c594fabdee3385",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "32e7f1c65c74a38be0a4773a9b2e8bcf0e9d59679f42fe3d1973b77fa58347bf"
+  }
+}

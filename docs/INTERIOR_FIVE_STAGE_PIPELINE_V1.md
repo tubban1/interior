@@ -20,7 +20,7 @@ Date: 2026-11-13. Old S0-S10 steps are internal implementation history, not the 
 | Blocked on geometry foundation | 121 | Engine dependencies before building |
 | Target rate | 50/night | Capacity plan, not guaranteed QA Ready |
 | Planned nights | 10 | Schedule targets, not execution results |
-| Published assets | **2** | 2026-11-14 Stage-4 seven-gate admission and real remote Blob SHA; headboard/freestanding and bar_table/rect v1.0.0 |
+| Published assets | **105** | 2026-11-14 signed seven-gate release: initial headboard/freestanding + bar_table/rect, plus 103 independent Claude Stage-3 Ready GLBs, all 103 tested in actual desktop/mobile Chrome and GET/SHA verified on Vercel Blob |
 
 The historical 1,208 original Form enumerations and 37 old IR tasks are no longer the Stage-1 backlog. Original geometry/ontology data may still inform a Form definition, but cannot be used as dispatch authority. Deleted old queue/planner modules must not be reintroduced for compatibility.
 
@@ -46,9 +46,13 @@ cleanup. The deduplicated index is assets/manifests/source_corpus.v1.json,
 produced and verified by tools/production/asset_corpus.py from host-local SHA
 receipts. Its initial audit had 752 unique SHA versions (1,735 historical file copies).
 After deleting 976 verified redundant/reproducible outputs, it tracked 643
-unique SHA versions / 759 local copies. The subsequent validated Mac-to-Windows
-handoff on 2026-11-14 transferred all 36 Mac-only unique GLBs: the current
-index tracks 795 cross-host copies / 643 unique SHA, zero Mac-only.
+unique SHA versions / 759 local copies. A validated Mac-to-Windows handoff
+transferred all 36 Mac-only versions; a subsequent 103-model independent
+Stage-3 release batch expanded the verified source snapshot. The **latest**
+release index is **1,001 host-local file copies / 715 unique SHA versions**
+(Windows 824 copies; Mac 177; zero Mac-only), of which **105 exact versions**
+are truly Published and seven-gate signed. Unapproved historical SHA variants
+remain migration-only, never exposed as runtime model variants.
 These are NOT counts of successful or approved Forms.
 The Stage-2 dashboard reports these numbers separately from technical
 candidates, Stage-3 independent Ready and Stage-4 Published.

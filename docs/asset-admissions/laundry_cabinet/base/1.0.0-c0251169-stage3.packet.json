@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-laundry_cabinet-base-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:53.145952+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "c02511693302b24036749e77207bcf41560e8d80294eaa0f7d9cfa23f6c75fbb"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "c588f1393fb7b0937520b090a7ff018d384fb8825cf81b6124959b2e5ebd7257"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "8455a0c336dab220d29ceadeab388f7cb5c3514a1be0b678d522230f3f23195c"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "c7523843cd4e34e8f0b0b2e51cff495b13ef7a0987a7c7cd1f9423dcd660c719"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "2fe5711fd115a59f937cb60141b766c87d599df4f6065d21c683b4a176f29705"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "6aa5f4c8f0091b259aa959c3ae1b7a0276678ff854ee169dbd6ef73d4474a428"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "baf8bca3b5bfc761f8eafb4d18424c5c6f617b26db63b886a11594c6a30ebda2"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "d8dc4e770970bcc5df29dd2abc6882aad9fc0c2c10326dd432b0b1ec2f2626d6"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "6c27b89c0f88587deb104ff30da35a80a6fa93902ed458af12b59d7dba840fab"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "a4f3855ca0f2de79d5e5b4e5fbe9a174522e5c650044c8589929abd5148c60da",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:laundry_cabinet/form:base"
+}

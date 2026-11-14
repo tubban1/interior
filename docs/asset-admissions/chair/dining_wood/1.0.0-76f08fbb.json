@@ -1,0 +1,137 @@
+{
+  "asset_id": "chair_dining_wood_4f2593547e25098c",
+  "family": "chair",
+  "form": "dining_wood",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-desktop-webgl.json",
+          "sha256": "443c949f19bffcb039ad5f4338e22c3f175d551adf9a51cfa7e89cc58fb80b34"
+        },
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-desktop-front.jpg",
+          "sha256": "d8e61902c9a69a50f04f9c50933089791bda98d24ee6dcee6a0494754de8fcb7"
+        },
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-mobile-webgl.json",
+          "sha256": "eddd9aa1d83eb382071d0cad41c9639fc704c25aa41bb3bf6b60e0c484f16380"
+        },
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-mobile-front.jpg",
+          "sha256": "22ed3620eeea3e73873087b47890da64d97330d316b20668c3b1efdee8924ab1"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-machine.json",
+          "sha256": "440035a66b9bec3bf91ff7fd0b4720141235cc483473f0c2b7de343519322b76"
+        },
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-stage3.packet.json",
+          "sha256": "a4b95030437bcb42bd3d79c6ec42485c9e8eeb556d40d79f897072a7b72eacc4"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-source-rights.json",
+          "sha256": "32e5a5c56c61b774aa0b58078df73e1a097da46d326de32440d87e8377c6cc81"
+        },
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-rights-release-audit.json",
+          "sha256": "585b63b557788fb8c248ce2542da8a757a7df733b034c342455b7982f3e76974"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-blob-remote-sha.json",
+          "sha256": "a9fc0accfb0885469870f6e1b8047eacab393289901d17d0a19fda491378e5a4"
+        }
+      ],
+      "remote_sha256": "76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-desktop-webgl.json",
+          "sha256": "443c949f19bffcb039ad5f4338e22c3f175d551adf9a51cfa7e89cc58fb80b34"
+        },
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-desktop-front.jpg",
+          "sha256": "d8e61902c9a69a50f04f9c50933089791bda98d24ee6dcee6a0494754de8fcb7"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-reviewed-viewer.png",
+          "sha256": "caaad72ec859be4f1274820ee5709942fc0e7bc74fa3c82f7ab64f33ab626084"
+        },
+        {
+          "path": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb-independent-review.json",
+          "sha256": "b8924551be9fb1379972e8e6ccd690ca86a0aefdff6fdf02a0e053b24b5d18f2"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/chair/dining_wood/1.0.0/76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T07:05:55.993025+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "caaad72ec859be4f1274820ee5709942fc0e7bc74fa3c82f7ab64f33ab626084"
+  }
+}

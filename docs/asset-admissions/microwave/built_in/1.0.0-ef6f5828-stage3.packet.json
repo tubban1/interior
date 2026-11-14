@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-microwave-built_in-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:53.431433+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "ef6f582837279b60a0107e9e230d8f5255ae13d4a0a30d9d92c75e7b440dfcd5"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "9262d11812dec0b9f79916ca52402b305b88623a19705b0f436e08866f7b4470"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "8dd22aedea7343b5991cded2cb56ad59ad1ef3304324e6702531f794ed18462d"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "eb60775e24bf42bb8dd225133b47fb329bb814af40c80465014de0b27f7aaf98"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "315f6b760036dea2c597212eb54404cb346139bc7ea76d29ff70656d145ec5c3"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "1ed167e8ca560a4dda1c64b752ea56419c0986e008b80e9d1a0cdaebc2e36842"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "d6aeb9770bf465feb075e45c8467cdcce83be1afb45e69985d604cd8ee8e328a"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "10d2cc30efd9e36442e6e1e55b8800d81544ea29cc5e9d4bd177b766a7567dec"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "e0e09cca127d91d2d4bb8abaeed81b216e94f7509514166cc03155f7944c3b50"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "d0c4883a1e71acc83445ed7c813639b2c9c5437178fafb9ef8d7f7af38545b62",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:microwave/form:built_in"
+}

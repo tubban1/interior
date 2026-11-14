@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "d71584584bc4a146dda3751f50956b6b88e306464d774d92297f676bdae799e3",
+    "key": "tableware__teapot_set",
+    "observations": "Sage ceramic teapot, two cups and wood tray render with textures; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "be5c75501264e6087ae06bc6510d9acb3fe349c5da94b055390633aba5f23c90"
+  },
+  "browser_screenshot_sha256": "be5c75501264e6087ae06bc6510d9acb3fe349c5da94b055390633aba5f23c90",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "d71584584bc4a146dda3751f50956b6b88e306464d774d92297f676bdae799e3",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "d71584584bc4a146dda3751f50956b6b88e306464d774d92297f676bdae799e3",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "be5c75501264e6087ae06bc6510d9acb3fe349c5da94b055390633aba5f23c90"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "39c25cb3329a41d1ccd00d68d9c2248b0750ec3e9ad5ba88b7feadd2bd3c2e21"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "9a7bb5d3a0c154e4a9a05831257457a8514db92cc49de1fe13991a1c87c6d752"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "d2ab7229c4df1a7dabfa099f32da6d97689a04b2d7a28a8503da286b724da305"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "79c2905cd2279cce326779ed3e980d83cc6acda444cf60d8e3da248bd8fc5ec3"
+    }
+  ],
+  "visual_observations": "Pale sage teapot with lid, knob, spout and loop handle plus two handled cups on a round light-oak tray; parts are attached and proportions are plausible."
+}

@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-table-rect-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T04:51:56.129735+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "e2afd261ac70d8b032988596fb79a3f88000313785d84becbc58a4a73422de4c"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "ef209954593ea586146d9da7cd5aaf3172aabf20e554e35812d33c0dcca30997"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "804d6d670d06156aadef1a5e29db561062feeba346f3842c20ed334e5b7aabc0"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "b96ea0135b46de15a1c6edd988e6cf707e86528aedb82773db9146702965d5e5"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "9d64bb36018ff945c70eafdb51a89df2a7923470235ca3fb70c5f3be4d0dba86"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "743a36eac217a30344ef4c05cd018b97c959e7af1fea60b4182a02b736871472"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "bdeda5a997fea02e1ae73d0baa2e7e1e47b424dd4671d9c6228cb6aae34086f9"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "05553d6163f7532d09f7e553606d3088bfd5dfe022c36eeb8b8692c7fee7af73"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "32072c186594349e5c63780627ba9fc77fc08898babeee8f77e610f67727845c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "bd0d2c7f9335c83befb71669e462e60bd319edbb7015b51876b417da53753348",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "d17e4a6295b12d5d7884d71f48e9aa950223750c",
+  "stage": 3,
+  "task_id": "family:table/form:rect"
+}

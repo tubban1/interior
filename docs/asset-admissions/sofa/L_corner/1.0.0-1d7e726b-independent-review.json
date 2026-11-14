@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f",
+    "key": "sofa__L_corner",
+    "observations": "Same sage L-corner sofa with chaise, three back cushions, seat cushions, arms, dark plinth and tapered legs; fine weave texture uniform, no moire.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "df722f895d998ca33273a710f03eb3a8cd010f6cb7d1b28a85ec065c83b31bad"
+  },
+  "browser_screenshot_sha256": "df722f895d998ca33273a710f03eb3a8cd010f6cb7d1b28a85ec065c83b31bad",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r3",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "df722f895d998ca33273a710f03eb3a8cd010f6cb7d1b28a85ec065c83b31bad"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "ffc5ea0c03c0d5119c98f42c8c95e636d337ee2ecb3145a78b852cf2b6a02e28"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "74b45443cfaf06584f5f334b71e017a2d411f8d519f9e0453e34fc1627b70034"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "a9986d171efc940809f954b3e1bc09be778ce70f97c7152f5b6bdacd4a53ce6a"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "8c85124d4e7645a6342602a8ed148cf291f4ba1bbc79940f2ecc7df8f0fe4e1e"
+    }
+  ],
+  "visual_observations": "Sage fabric L-sofa with integrated left chaise, rounded back and seat cushions, arms, dark plinth and tapered walnut legs under both the main section and the chaise; base is now unified."
+}

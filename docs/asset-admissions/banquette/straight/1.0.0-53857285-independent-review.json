@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "5385728505de45498bc1d0fbf455fb83ec6e74e977a5892636e3855037ac61f7",
+    "key": "banquette__straight",
+    "observations": "Same straight banquette with eight back channels, three welted seat cushions and wood-grain base; materials intact, only a lighter overall exposure vs Blender.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "51c1de08f568180564be45b638112afcc5a5261aab2b112fe8eb1f5c09780c42"
+  },
+  "browser_screenshot_sha256": "51c1de08f568180564be45b638112afcc5a5261aab2b112fe8eb1f5c09780c42",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "5385728505de45498bc1d0fbf455fb83ec6e74e977a5892636e3855037ac61f7",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "5385728505de45498bc1d0fbf455fb83ec6e74e977a5892636e3855037ac61f7",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "51c1de08f568180564be45b638112afcc5a5261aab2b112fe8eb1f5c09780c42"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "bbd70ad3230d133b802fdcbad03e87d4753547ab7337d323ef6b206c8ba00a31"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "86581083fe9397b7cb697c06ddf9fc85f32e765b47fe1b1e54b585f16a6921a0"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "ec06292a9d6081ef2abacca9807f789c3dc538aa45c836540395c3b331a710df"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "37f21be14cced9c5aaea9576f2c33ca4291d7f75a9014ca962fffeb46fe235fc"
+    }
+  ],
+  "visual_observations": "Straight linen banquette with channel-tufted back, three piped seat cushions and an oak-grain timber plinth; materials restored and proportions plausible for a wall-backed bench."
+}

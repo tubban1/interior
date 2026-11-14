@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba",
+    "key": "chair__rocking",
+    "observations": "Oak spindle-back rocking chair with arms, seat and rockers matches Blender; geometry and textures intact.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "8f651acbd8fd5631e8075ae43dbd2823d81202a9b9503e35fdcc7a680f95b062"
+  },
+  "browser_screenshot_sha256": "8f651acbd8fd5631e8075ae43dbd2823d81202a9b9503e35fdcc7a680f95b062",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "8f651acbd8fd5631e8075ae43dbd2823d81202a9b9503e35fdcc7a680f95b062"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "df48fca8f04fb1cd4948bf14d41b132cf096c42071cfc7b37e966c4bcc3da6cf"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "65fb5c1ce672336540e7604c6df61917ce3336b1447f1bb35a46e5ad6011f3a5"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "3cc3890a128343c9a19badeca732c3eba265259001347e978c2432f24d95c88e"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "508edfd1169edf39e4ebecc4df826036d87ef424ba5b5aff573b818927dc387a"
+    }
+  ],
+  "visual_observations": "Oak spindle-back rocking chair with arms, apron, round posts and wider shaped curved rockers joined by small blocks; reads as a plausible Scandinavian rocker though the seat is a plain plank."
+}

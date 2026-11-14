@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "f90465b77c7e6cd0057842ab4f5cbad57cf8b1c047043e503195804e47f1e565",
+    "key": "shoe_rack__shelf",
+    "observations": "Pine posts and four slatted shelves render with grain intact; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "590dc94a10445bf65fc3e91ea1cf7cb452c1284ebd5b89207d6b7f3c659c5d9a"
+  },
+  "browser_screenshot_sha256": "590dc94a10445bf65fc3e91ea1cf7cb452c1284ebd5b89207d6b7f3c659c5d9a",
+  "producer_agent": "openai/chatgpt",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "f90465b77c7e6cd0057842ab4f5cbad57cf8b1c047043e503195804e47f1e565",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "f90465b77c7e6cd0057842ab4f5cbad57cf8b1c047043e503195804e47f1e565",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "590dc94a10445bf65fc3e91ea1cf7cb452c1284ebd5b89207d6b7f3c659c5d9a"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "f979786d8911116a9abcfccd44b14a58a8f806136b8ad87045b7a68e6adad704"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "e0f97d01af721f3710d837fd0285d0bb52f0841043bf9d5083e1d42cb6db7765"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "07e935f43fac05334710c51eeed2667e3304729dc23c7d5d40da4877c8157857"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "fec8b2fabe50d40f04a8dfd3ed15e15951a970fc3a46dbecf8c1eb1bc08045fd"
+    }
+  ],
+  "visual_observations": "Four-tier slatted oak shoe rack with square posts and slat shelves; grain visible, all tiers connected to posts, plausible proportions."
+}

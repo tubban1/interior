@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "6ff940d30f80ac4516f0bc84b3015a9b7d180c946979ddc63ef5cfb6daba8813",
+    "key": "bed__slatted_wood",
+    "observations": "Same slatted-headboard wood bed with legs, duvet, pillows and sage cushion; all slats and legs present, wood grain and fabric render cleanly.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "f6e4b6b848cbcbd25bf65477c401c24b8015cb4d0eaf1ac452345126aabe9ea8"
+  },
+  "browser_screenshot_sha256": "f6e4b6b848cbcbd25bf65477c401c24b8015cb4d0eaf1ac452345126aabe9ea8",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "6ff940d30f80ac4516f0bc84b3015a9b7d180c946979ddc63ef5cfb6daba8813",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "6ff940d30f80ac4516f0bc84b3015a9b7d180c946979ddc63ef5cfb6daba8813",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "f6e4b6b848cbcbd25bf65477c401c24b8015cb4d0eaf1ac452345126aabe9ea8"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "46155c5b61ead6afea2cfa6c6e96b1ab3f94c2bb4b015c936640c2d868b2b525"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "056ab32f5856e605f402c1f992f87a52341d61b481ee737196719e86974bee4c"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "dde86c22236c23e9d408d9e2a95c9836099c8aeadb3dd176acdc5c65c0312091"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "a1c7b9a024eb483442bec547845dc9250a5f37fe5e5ed895d54402ac32486411"
+    }
+  ],
+  "visual_observations": "Oak bed with vertical-slatted headboard, legs and side rails, white layered bedding with draped duvet and cuff, two pillows and sage accent; wood grain and bedding read well."
+}

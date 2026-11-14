@@ -1,0 +1,137 @@
+{
+  "asset_id": "bed_slatted_wood_8c11085d5d86a428",
+  "family": "bed",
+  "form": "slatted_wood",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-desktop-webgl.json",
+          "sha256": "23703e7d250db282d52bfab165ac581517335130ac408cf6a261bb22a7e0d0ed"
+        },
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-desktop-front.jpg",
+          "sha256": "374ae2e6d937d3c5914df7326ce4a781598ee6a2e003b8a7155d4a1e6393aa54"
+        },
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-mobile-webgl.json",
+          "sha256": "013bc5c9379bb408519f3d49f49af024744d8d89075b4c0023858d7015e01967"
+        },
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-mobile-front.jpg",
+          "sha256": "335d94ace9627793f35c02ea74ff4a9fc6c99d6f863f7e3081d03da2125f3106"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-machine.json",
+          "sha256": "4b3e792812ced9a3c7709e52a8f7cdb9efe0d6805832dc050aea9268d1182521"
+        },
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-stage3.packet.json",
+          "sha256": "7f7594a01254ef4b4b892ebf106de3a652885aeb76489764afca984b574d0f05"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-source-rights.json",
+          "sha256": "05bb2f3068ac7bf81a8d04ccfa08baf547c57cd426aea6f4cefbe3f17e1e078f"
+        },
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-rights-release-audit.json",
+          "sha256": "e344f70cde1f72c45f0abbaaa4621b3da5f4e6570b67750a1fa796d1b86b4c4e"
+        }
+      ],
+      "reviewer": "system:interior-source-rights-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-blob-remote-sha.json",
+          "sha256": "e192de618c8f84071771711e63a80cf875352f7c79f6096a5c59bf336d900e07"
+        }
+      ],
+      "remote_sha256": "6ff940d30f80ac4516f0bc84b3015a9b7d180c946979ddc63ef5cfb6daba8813",
+      "reviewer": "system:interior-remote-blob-get-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-desktop-webgl.json",
+          "sha256": "23703e7d250db282d52bfab165ac581517335130ac408cf6a261bb22a7e0d0ed"
+        },
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-desktop-front.jpg",
+          "sha256": "374ae2e6d937d3c5914df7326ce4a781598ee6a2e003b8a7155d4a1e6393aa54"
+        }
+      ],
+      "reviewer": "system:interior-actual-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-reviewed-viewer.png",
+          "sha256": "f6e4b6b848cbcbd25bf65477c401c24b8015cb4d0eaf1ac452345126aabe9ea8"
+        },
+        {
+          "path": "docs/asset-admissions/bed/slatted_wood/1.0.0-6ff940d3-independent-review.json",
+          "sha256": "8387c03162abbb20166d499dac0d8b1e8c4d464e9d9c4fb88c10b5d8b4a473f4"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "6ff940d30f80ac4516f0bc84b3015a9b7d180c946979ddc63ef5cfb6daba8813",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bed/slatted_wood/1.0.0/6ff940d30f80ac4516f0bc84b3015a9b7d180c946979ddc63ef5cfb6daba8813.glb",
+  "review_timestamp_source": "signed_stage3_packet_created_at_when_review_has_no_timestamp",
+  "reviewed_at": "2026-11-14T03:35:44.384636+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "6ff940d30f80ac4516f0bc84b3015a9b7d180c946979ddc63ef5cfb6daba8813",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "f6e4b6b848cbcbd25bf65477c401c24b8015cb4d0eaf1ac452345126aabe9ea8"
+  }
+}

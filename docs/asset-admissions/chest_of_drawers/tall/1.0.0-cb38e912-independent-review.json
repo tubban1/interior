@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "cb38e9120206728a2721f12998733c83f0aeefa4e800cd7a7dd67aa105540bef",
+    "key": "chest_of_drawers__tall",
+    "observations": "Tall oak five-drawer chest with brass bar pulls, top overhang and recessed plinth matches Blender; no texture or normal faults.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "ae159b39ddc967732c655a758dd6d6aaf6b3d2d134591a2f4f0064527062a14d"
+  },
+  "browser_screenshot_sha256": "ae159b39ddc967732c655a758dd6d6aaf6b3d2d134591a2f4f0064527062a14d",
+  "producer_agent": "anthropic/claude-opus-5-5 source-fix subagent (generator edited 2026-11-14), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "cb38e9120206728a2721f12998733c83f0aeefa4e800cd7a7dd67aa105540bef",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "cb38e9120206728a2721f12998733c83f0aeefa4e800cd7a7dd67aa105540bef",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "ae159b39ddc967732c655a758dd6d6aaf6b3d2d134591a2f4f0064527062a14d"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "8744c4182334f55fee27bccefb019b71d4eaf87722f2763307f33506e9361a3b"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "daef0cde7a8ea3d95d5fd74716488e2f46dfe8b42edc678c209704d759bcc727"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "44a3711be16af69a20d05857e60333c6e80449a0d0b57b5b100cf1b548959e33"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "928db2ea7b4992338554ee4d2c5da922285a54ef883a772a21fe469b09cd62a0"
+    }
+  ],
+  "visual_observations": "Tall oak five-drawer chest with recessed plinth, slightly overhanging top, evenly gapped drawer fronts and brass bar pulls; no wedge gap visible at the top drawer."
+}

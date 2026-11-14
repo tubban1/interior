@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-cabinet-tv_console-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T03:35:48.247060+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "45395ff839cabe5cccb643ff1d9b69e820770eaf4a971aecfd4c2741a6d54a64"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "dd2d878db4f7806972a816b61fe5e8efb0027db17d1280dc8d6badc8c230147f"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "ad73065d6872e834202af0326428b6bd3f64c4aa2bf33cfca0abfca8c7fe0d28"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "1d35187d746e9593ab2944bc1ea8cd10b4a8a18a7429d8a26e1fd8af1418017e"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "8451180a98948b83b3a3dea6f90deb2e56fdcbdd28dffed9699371e6ed926021"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "07940e8853006494b59b0827ca200a936c06550e0d8fff0796e464ea480771d3"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "b7588043a0e9845da3b784aaad0273148e41f76a3ac17db4138ad2d5f14b77ca"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "0ff943c3627111294b981c3c80cfd723c507ecc6017058673095335529b019fb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "f20249cd26661d87199cca7cd7c3654c92d976d5203016361bee4a67e999d24c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "056502c249afe8dd371c0f2c4535850f310d05a9fc2cfbc1fcff22ecf1f6be81",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:cabinet/form:tv_console"
+}

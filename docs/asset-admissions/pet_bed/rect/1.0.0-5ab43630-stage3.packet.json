@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-pet_bed-rect-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T01:37:06.950975+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "5ab436302dbdf114ec8a9b5e5e92f3b8af70d36d0c78bc39484302fa10cf841c"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "187696836a1f1bb9c336c7a5f3669703caa130e8f23a3d5e019ed12e6ac52a63"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "d803122066c98ff71d02517b7d6d8978ef782735110408e653fed722096ad897"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "6ecc844e7484c7d15c4c5a640a1db5409f41bfe6fe36bb3dc9eded589faa9682"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "b44b6e77efece3d4de7bdfe2cfcdc0f54e04c37726a36120e725c439ccef9de1"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "68fc1e7763a43eb2682d492a0c6ec97e7de63824b43de6bc08e74f9df5a8f519"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "b73c1b93c0cc3a781d35bac812d35b14e3cc90c6af2f6f650b228e1a1bfb89b7"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "106aecb2ede6c36c7491b3d1713059ee615b4a331dc404472e0998702048cd50"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "414edd1fdd9ed0e5feabfdbe4bed7d45f62043ad0ca2e230e582e9385ce50b21"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "8de097357b083ce943b55a641f0322c422323e999eaf325d24a9efff6dd92bcf",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "8aa707538144f405e20514ce91c5ad82c892d19b",
+  "stage": 3,
+  "task_id": "family:pet_bed/form:rect"
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "774085663475957f242cf4f33ae8f2e2e68dbf98fe5491984d64ef21222d3dd4",
+    "key": "coffee_table__nesting",
+    "observations": "Same pair of nesting round tables with mottled stone tops and thin dark metal legs; top texture and all eight legs present, no artifacts.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "1aacd43203c703258e16192511123988cd432fc046c839de17631d9622a33956"
+  },
+  "browser_screenshot_sha256": "1aacd43203c703258e16192511123988cd432fc046c839de17631d9622a33956",
+  "producer_agent": "windows work-slot rebuild from main (anthropic/claude-opus-5-5 orchestrated workflow.py build)",
+  "review_attempt": "form-qa-20261114-r1",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "774085663475957f242cf4f33ae8f2e2e68dbf98fe5491984d64ef21222d3dd4",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "774085663475957f242cf4f33ae8f2e2e68dbf98fe5491984d64ef21222d3dd4",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "1aacd43203c703258e16192511123988cd432fc046c839de17631d9622a33956"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "ae91163be5af859ac840d3b74dce37e215e9c9f5257438eefb93d3c1f775d9b9"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "09734a64c6358f02c179745b611f3ea2421412289d9cdfb9cb1406a0751b4f8f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "cf873981ba4485f3285f28586a4b6bee2a08c3f4b4eb55de534e9b0ad1b11774"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "793283c02f07048e0c10f1211be3c272b205a36fde49980d6dc91d50fe12c8ba"
+    }
+  ],
+  "visual_observations": "Two round pale travertine tops with faint visible pores on slim black metal legs, the smaller table nested partly under the larger; legs meet the tops cleanly and proportions are plausible. Edge profile is plain but acceptable for a minimalist piece."
+}

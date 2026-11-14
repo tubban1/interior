@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "d876ba93ee9b2c5c7260529371365e6ab193bb8a771116d302a458097802f06d",
+    "key": "tablecloth__fitted_drop",
+    "observations": "Draped cloth with folds renders without holes, normal or backface issues; matches Blender views.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "3471c24e764c0fcaa9263099489897f648847671f3d39b1334f493888770c027"
+  },
+  "browser_screenshot_sha256": "3471c24e764c0fcaa9263099489897f648847671f3d39b1334f493888770c027",
+  "producer_agent": "anthropic/claude (earlier session)",
+  "review_attempt": "form-qa-20261114",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "d876ba93ee9b2c5c7260529371365e6ab193bb8a771116d302a458097802f06d",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "d876ba93ee9b2c5c7260529371365e6ab193bb8a771116d302a458097802f06d",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "3471c24e764c0fcaa9263099489897f648847671f3d39b1334f493888770c027"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "72ec4fb36c5e419c62fad9dcd6a256edf2d0493e8c0fa55e37c4fa89c5008ba3"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "49a2d9a41bba06fc15e22ae60c89fb256478368a406cc6c3e2cee0a419ed81eb"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "675b227ea7303bf476511ae67dcf060f0690fde4246df3cb423a566fc48aa654"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "836294bc218e7f891bc15329227043ef445056e6aae53ee458e461553720ff1a"
+    }
+  ],
+  "visual_observations": "Linen-coloured rectangular cloth with flat top and soft gravity folds dropping about 25cm with lower corner cascades; reads as fabric, no tears or intersections seen; hem detail is subtle."
+}

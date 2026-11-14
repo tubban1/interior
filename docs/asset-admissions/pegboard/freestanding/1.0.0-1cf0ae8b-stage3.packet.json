@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-pegboard-freestanding-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T08:29:55.273314+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "1cf0ae8b973e1ba21c2968bb85c7e24b9e7e98ac755b041a45d8e490b67560fe"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "a45f5cee84c592894960adb5bec92deaaaa22722ca7adbbf25e81f7e6ec6121b"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "a2deda72b0ee4dd5001e45cac0a0a9076b286a803d6746a36e4ae232d917eaf5"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "096795adf82d3fcb2420bc6c0e867f40c2897a7fc35c67b1e72a74e6b3fbb94a"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "2d60d9be442f3a76534486bea9407f1074324de93d70ce7910d37e3d6bb9013f"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "fc535b8c5fc9d139a10e6f1b980cfac0000926ca1ed4381927c2b60614e4c7d3"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "b85b51485eafe227732e8ea415f8d83b527cb79f56ffa9e409e5327f8f92414f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "5e9188ab0757222855b99e1a80cddda6e88243d6935ee67199bd698d419d6c35"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "c4d8f5e1f952fd3148b64326769e8ef87f12b7a790ec60f9182fbf5655c7b44c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "5cb54e5df454d9d38035bf3576601611d9674b6e3ebad8593824bfc90f6bd46c",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:pegboard/form:freestanding"
+}

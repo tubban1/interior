@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-changing_table-dresser-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T07:05:57.262158+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "32fd7b8dd4579b7ba4e8657a59b3035f30063ab9c8ef1b46785af9128f730be1"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "02e916daa0f05d285e612daa9c11994b71891d4ae1c4bb64d609a13adaabfc11"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "f466607a6f9aa98edfd9561c84136bdd1e4190652c7776b6f228774dcad699cd"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "9557fdcd48f18f1d9d2bea829f0fb27f3f5a3eaafbe0aa7244a92fce7e3a1014"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "4d97dfda996d8b00ceacabf83ee7f16393225ad6a92022b8ca275c75d897546f"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "d71c9737df73ac18c64e4df9ffd47b54a5081fab5262a4035904f9c386eae47e"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "81a01ac325090c6a22800cea3a9fa42e5003cd036e2f90c14973b2feaad9f9d7"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "7b9c6f087a49752289fa733e35141f11118cbfd50cf45ecc0a6f74418998181c"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "45ae07812b6b6a60ab001786a24a8cf2369d9e2994e7bf7e6dfab43b16bba214"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "c7337d2fcc988fc30e32a204a976c2925bd51220feb14bb6994d83f65ad54cd7",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:changing_table/form:dresser"
+}
