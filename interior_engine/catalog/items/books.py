@@ -102,10 +102,14 @@ def _spine_bands(o, idx, h, t, M, cloth):
         for z in (zb, zb + .4):
             for x, y in poly:
                 q = M @ Vector((x, y, z)); V.append((q.x, q.y, q.z))
-        F.append(tuple(s0 + k for k in reversed(range(n))))
-        F.append(tuple(s0 + n + k for k in range(n)))
+        # 2026-11-14 machine QA: the concave 18-gon caps triangulated into degenerate and
+        # flipped triangles; cap each end with quads between matching outer/inner points.
+        for k in range(8):
+            q = (s0 + k, s0 + k + 1, s0 + 9 + (7 - k), s0 + 9 + (8 - k))
+            F.append(tuple(reversed(q)))                      # bottom cap (z = zb)
+            F.append(tuple(c + n for c in q))                 # top cap (z = zb + .4)
         F += [(s0 + k, s0 + (k + 1) % n, s0 + n + (k + 1) % n, s0 + n + k) for k in range(n)]
-    mesh_object(o, "book_%d_spine_bands" % idx, V, F, [cloth], smooth=False, bevel_mm=.3)
+    mesh_object(o, "book_%d_spine_bands" % idx, V, F, [cloth], smooth=False, bevel_mm=0)
 
 
 def stack(p):

@@ -31,7 +31,7 @@ def generate(p):
     _box(o,"housing_shell",(w,d-1.3,body_h),(0,.35,plinth+body_h/2),m,14,4)
     # Front intake: framed panel, fabric pre-filter, horizontal louvre ribs, all flush.
     gz0=plinth+h*.10;gz1=plinth+h*.78;gh=gz1-gz0;gw=w-6
-    _box(o,"intake_bezel",(gw+2.4,.6,gh+2.4),(0,front-.3,(gz0+gz1)/2),m,3)
+    _box(o,"intake_bezel",(gw+2.4,.6,gh+2.4),(0,front-.3,(gz0+gz1)/2),m,2)
     _box(o,"fabric_prefilter",(gw,.5,gh),(0,front-.55,(gz0+gz1)/2),fabric,1.5)
     n=max(10,int(gh/2.6))
     for i in range(n):

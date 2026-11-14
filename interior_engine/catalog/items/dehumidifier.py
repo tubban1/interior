@@ -36,7 +36,7 @@ def generate(p):
     cube(o,"display_window",(w*.18,cd*.12,.2),(-w*.18,py,top+.3),"glass_opal",bevel_mm=.5)
     for i in range(4):
         cylinder(o,"control_button_%d"%i,1.1,.4,(w*.02+i*w*.09,py,top+.2),"lacquer_cream",vertices=32,bevel_mm=1)
-    cube(o,"carry_handle_recess",(w*.42,cd*.14,.4),(0,yb-cd*.30,top),"ceramic_charcoal",bevel_mm=2)
+    cube(o,"carry_handle_recess",(w*.42,cd*.14,.4),(0,yb-cd*.30,top),"ceramic_charcoal",bevel_mm=1.5)
     # front intake grille: frame + louvres
     gz0,gz1=h*.48,h*.86
     gh=gz1-gz0;gw=w*.76
@@ -49,8 +49,8 @@ def generate(p):
         cube(o,"intake_louvre_%02d"%i,(gw-2.8,.5,1.0),(0,yf-.3,gz0+1.9+i*2.2),"metal_light",bevel_mm=.8)
     # water tank: separate drawer front with seam, finger pull and level window
     tz0,tz1=cz+3,h*.42
-    cube(o,"water_tank_front",(w*.80,.6,tz1-tz0),(0,yf-.3,(tz0+tz1)/2),m,bevel_mm=8)
-    cube(o,"tank_finger_pull",(w*.30,.4,1.6),(0,yf-.4,tz1-3),"ceramic_charcoal",bevel_mm=3)
+    cube(o,"water_tank_front",(w*.80,.6,tz1-tz0),(0,yf-.3,(tz0+tz1)/2),m,bevel_mm=2.2)
+    cube(o,"tank_finger_pull",(w*.30,.4,1.6),(0,yf-.4,tz1-3),"ceramic_charcoal",bevel_mm=1.5)
     cube(o,"tank_level_window",(2.2,.3,(tz1-tz0)*.55),(w*.30,yf-.45,(tz0+tz1)/2-1),"glass_opal",bevel_mm=1)
     # rear filter grille
     for i in range(8):

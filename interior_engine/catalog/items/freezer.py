@@ -33,7 +33,7 @@ def generate(p):
         for sy in (-1,1):
             cylinder(o,"levelling_foot_%d_%d"%(sx,sy),1.8,foot+.3,(sx*(w/2-6),cy+sy*(cd/2-6),(foot+.3)/2),"metal_dark",vertices=24,bevel_mm=1)
     cube(o,"insulated_cabinet",(w,cd,zc1-zc0),(0,cy,(zc0+zc1)/2),m,bevel_mm=30,segments=5)
-    cube(o,"lid_gasket",(w-1.6,cd-1.6,gasket+.4),(0,cy,zc1+gasket/2),"rubber_black",bevel_mm=6)
+    cube(o,"lid_gasket",(w-1.6,cd-1.6,gasket+.4),(0,cy,zc1+gasket/2),"rubber_black",bevel_mm=4.5)
     cube(o,"lid",(w,cd,lid),(0,cy,zg+lid/2),m,bevel_mm=25,segments=5)
     # integrated handle moulding along the lid front
     cube(o,"lid_handle_moulding",(w*.55,1.2,2.2),(0,yf,zg+1.6),m,bevel_mm=5)
@@ -46,7 +46,7 @@ def generate(p):
         bar.rotation_euler[1]=math.pi/2
     # front control panel (recessed dark plate), dial, indicator lights, lock
     px,pz=w*.36,zc1-8
-    cube(o,"control_panel",(13,.4,6),(px,yf-.1,pz),"ceramic_charcoal",bevel_mm=2)
+    cube(o,"control_panel",(13,.4,6),(px,yf-.1,pz),"ceramic_charcoal",bevel_mm=1.5)
     _cyl_y(o,"thermostat_dial",1.8,.9,(px-3,yf-.6,pz),"stainless",48,1.5)
     _cyl_y(o,"indicator_power",.45,.3,(px+2.5,yf-.4,pz+1.2),"leaf_green",16,0)
     _cyl_y(o,"indicator_alarm",.45,.3,(px+2.5,yf-.4,pz-1.2),"terracotta",16,0)
