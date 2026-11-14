@@ -140,7 +140,21 @@ function chooseView(which) {
     camera.up.set(0, 0, -1);
   } else {
     camera.up.set(0, 1, 0);
-    camera.position.set(target.x+extent*1.05, Math.max(2,extent*0.72), target.z+extent*1.25);
+    // The near room walls are intentionally cut away to expose furniture.
+    // If the user chose an accent wall, look from the *opposite* side so
+    // the artwork is visible immediately instead of being cut away too.
+    const accentId=planLayout?.parameters?.accent_wall?.wall_id;
+    const accentWall=(planLayout?.walls||[]).find(w=>w.id===accentId);
+    if (accentWall) {
+      const a=accentWall.start_cm,b=accentWall.end_cm;
+      const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+      const nx=-Math.sin(angle), nz=-Math.cos(angle);
+      const tx=Math.cos(angle), tz=-Math.sin(angle);
+      camera.position.set(target.x+extent*(nx*1.25+tx*0.40),
+        Math.max(2,extent*0.72),target.z+extent*(nz*1.25+tz*0.40));
+    } else {
+      camera.position.set(target.x+extent*1.05, Math.max(2,extent*0.72), target.z+extent*1.25);
+    }
   }
   camera.lookAt(target);
   orbit.target.copy(target);
