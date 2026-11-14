@@ -5513,6 +5513,50 @@
         "material.finish"
       ]
     },
+    "seedling_tray": {
+      "shared": {
+        "body": {
+          "override": {},
+          "ref": "body::family::seedling_tray"
+        },
+        "depth": {
+          "override": {
+            "default": 32,
+            "description": "External depth cm",
+            "maximum": 38.4,
+            "minimum": 25.6
+          },
+          "ref": "depth"
+        },
+        "height": {
+          "override": {
+            "default": 11,
+            "description": "External height cm",
+            "maximum": 13.2,
+            "minimum": 8.8
+          },
+          "ref": "height"
+        },
+        "trim": {
+          "override": {},
+          "ref": "trim::family::seedling_tray"
+        },
+        "width": {
+          "override": {
+            "default": 54,
+            "description": "External width cm",
+            "maximum": 64.8,
+            "minimum": 43.2
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "design.detail",
+        "geometry.dimensions",
+        "model.other"
+      ]
+    },
     "serving_cart": {
       "shared": {
         "depth": {
@@ -6918,6 +6962,50 @@
       "traits": [
         "geometry.dimensions",
         "material.finish"
+      ]
+    },
+    "wall_clock": {
+      "shared": {
+        "body": {
+          "override": {},
+          "ref": "body::family::wall_clock"
+        },
+        "depth": {
+          "override": {
+            "default": 6,
+            "description": "External depth cm",
+            "maximum": 7.2,
+            "minimum": 4.8
+          },
+          "ref": "depth"
+        },
+        "height": {
+          "override": {
+            "default": 38,
+            "description": "External height cm",
+            "maximum": 45.6,
+            "minimum": 30.4
+          },
+          "ref": "height"
+        },
+        "trim": {
+          "override": {},
+          "ref": "trim::family::wall_clock"
+        },
+        "width": {
+          "override": {
+            "default": 38,
+            "description": "External width cm",
+            "maximum": 45.6,
+            "minimum": 30.4
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "design.detail",
+        "geometry.dimensions",
+        "model.other"
       ]
     },
     "wall_key_panel": {
@@ -10491,6 +10579,18 @@
       ],
       "schema_sha256": "9408104cb8f780493ac205ace4277be556d5620d9ffaeb99776253d4b094dbd6"
     },
+    "seedling_tray/cell_grid": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.seedling_tray:cell_grid",
+      "param_keys": [
+        "body",
+        "depth",
+        "height",
+        "trim",
+        "width"
+      ],
+      "schema_sha256": "45cdfa0a77cfcadb7ddc44d59e692ee48d8349f0ecde76229d2dded2bd72b42d"
+    },
     "serving_cart/two_tier": {
       "delta": {},
       "generator": "interior_engine.catalog.items.serving_cart:two_tier",
@@ -11738,6 +11838,18 @@
       ],
       "schema_sha256": "23545ac791f6385209ef1884c204d5bd0eca54dd963f65b01b7f05a32efb18e7"
     },
+    "wall_clock/round": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.wall_clock:round",
+      "param_keys": [
+        "body",
+        "depth",
+        "height",
+        "trim",
+        "width"
+      ],
+      "schema_sha256": "2e6d64b73096ccd7181461eb765fe816c2f7512f29dd79aeb534332a57741f3f"
+    },
     "wall_key_panel/hooks": {
       "delta": {},
       "generator": "interior_engine.catalog.items.wall_key_panel:generate",
@@ -12553,6 +12665,25 @@
       "type": "string",
       "unit": "unitless"
     },
+    "body::family::seedling_tray": {
+      "base": {
+        "default": "lacquer_sage",
+        "description": "Main surface",
+        "enum": [
+          "lacquer_sage",
+          "lacquer_cream",
+          "oak",
+          "metal_dark"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "body",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
     "body::family::shoe_cabinet": {
       "base": {
         "default": "oak",
@@ -12598,6 +12729,25 @@
           "walnut",
           "lacquer_cream",
           "lacquer_sage"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "body",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "body::family::wall_clock": {
+      "base": {
+        "default": "metal_dark",
+        "description": "Main surface",
+        "enum": [
+          "lacquer_sage",
+          "lacquer_cream",
+          "oak",
+          "metal_dark"
         ],
         "type": "string",
         "unit": "unitless"
@@ -20182,6 +20332,24 @@
       "type": "string",
       "unit": "unitless"
     },
+    "trim::family::seedling_tray": {
+      "base": {
+        "default": "metal_dark",
+        "description": "Structural hardware",
+        "enum": [
+          "metal_dark",
+          "brass",
+          "oak"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "trim",
+      "scope": "family",
+      "trait": "design.detail",
+      "type": "string",
+      "unit": "unitless"
+    },
     "trim::family::step_light": {
       "base": {
         "default": "metal_dark",
@@ -20190,6 +20358,24 @@
           "metal_dark",
           "brass",
           "stainless"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "trim",
+      "scope": "family",
+      "trait": "design.detail",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "trim::family::wall_clock": {
+      "base": {
+        "default": "metal_dark",
+        "description": "Structural hardware",
+        "enum": [
+          "metal_dark",
+          "brass",
+          "oak"
         ],
         "type": "string",
         "unit": "unitless"
@@ -20649,16 +20835,16 @@
     }
   },
   "metrics": {
-    "families": 177,
-    "family_scoped_semantic_specs": 249,
+    "families": 179,
+    "family_scoped_semantic_specs": 253,
     "form_override_fields": 283,
-    "forms": 224,
-    "full_source_parameter_occurrences": 1242,
-    "semantic_parameter_specs": 496,
+    "forms": 226,
+    "full_source_parameter_occurrences": 1252,
+    "semantic_parameter_specs": 500,
     "trait_count": 10
   },
   "source_blender_version": "5.2.3 LTS",
-  "source_sha256": "bf44879da04a81c74d4d2d6f95a01d659d53b08498c7936c3fac521cb759b806",
+  "source_sha256": "cbddea6569443d4ae1ac6a688e51ae576538c17f23449a5c2803cdd12fc6f390",
   "traits": {
     "design.detail": {
       "parameter_refs": [
@@ -20684,7 +20870,9 @@
         "trim::family::compost_bin",
         "trim::family::plant_pot",
         "trim::family::refrigerator",
-        "trim::family::step_light"
+        "trim::family::seedling_tray",
+        "trim::family::step_light",
+        "trim::family::wall_clock"
       ]
     },
     "geometry.dimensions": {
@@ -21001,9 +21189,11 @@
         "body::family::parking_stop",
         "body::family::plant_pot",
         "body::family::refrigerator",
+        "body::family::seedling_tray",
         "body::family::shoe_cabinet",
         "body::family::storage_bench",
         "body::family::storage_cube",
+        "body::family::wall_clock",
         "bolster",
         "bookends",
         "bow",
