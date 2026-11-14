@@ -6,7 +6,7 @@ piping along the front edge so the upholstery reads as sewn panels, not blocks. 
 turned rods / boards with 2-4 mm edge radii. No random numbers: output is deterministic.
 """
 import math
-from interior_engine.catalog.modeling import root, soft, tapered_leg, cube
+from interior_engine.catalog.modeling import root, soft, tapered_leg, cube, cylinder
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.lamp import rod
 from interior_engine.catalog.items._casework import set_dynamic
@@ -35,6 +35,10 @@ def lounge(p):
     for i, x in enumerate((-w / 2 + 7, w / 2 - 7)):
         for j, y in enumerate((-d / 2 + 7, d / 2 - 7)):
             tapered_leg(o, "leg_%d_%d" % (i, j), 4.6, 3.0, leg_h, (x, y, leg_h / 2), wood, 16)
+            # Turned detail: a bead collar just under the frame and a smaller bead near the foot,
+            # both sitting on (half embedded in) the tapered spindle so the leg reads as lathe-turned.
+            cylinder(o, "leg_collar_%d_%d" % (i, j), 2.55, 1.3, (x, y, leg_h - 1.6), wood, 24, .5)
+            cylinder(o, "leg_bead_%d_%d" % (i, j), 1.95, .9, (x, y, leg_h * .22), wood, 24, .4)
     body_top = sh - 12
     soft(o, "base_frame", (w - 3, d - 3, body_top - leg_h), (0, 0, (leg_h + body_top) / 2), fab, 4)
     for s, name in ((-1, "arm_left"), (1, "arm_right")):
@@ -48,8 +52,14 @@ def lounge(p):
     # former straight front piping rods read as loose sticks in front of the curved cushion).
     puffed(o, "seat_cushion", (inner - 1, seat_d, 12.5), (0, -d / 2 + seat_d / 2 + .5, body_top + 6.0), fab, .085, 4,
            welts=(7, 21))
-    bc = puffed(o, "back_cushion", (inner - 2, 15, bh - sh - 3), (0, d / 2 - 20, sh + (bh - sh) / 2 - 2), fab, .05, 8,
+    # 2026-11-14 form QA: puffed() writes vertices in item space, so rotating the object pivoted
+    # the cushion about the floor origin and swung it ~12 cm back through the outer back shell.
+    # Build it around its own origin, then place and tilt it about its centre (as in wood_frame),
+    # and keep it slightly thinner so its rear face stays inside the shell at the 12 deg rake.
+    bc_h = bh - sh - 3
+    bc = puffed(o, "back_cushion", (inner - 2, 13, bc_h), (0, 0, 0), fab, .05, 8,
                 welts=(7, 21), welt_r=.38)
+    bc.location = (0, (d / 2 - 20) / 100, (sh + (bh - sh) / 2 - 2) / 100)
     bc.rotation_euler[0] = -math.radians(12)
     set_dynamic(o, support_surfaces=[_seat_surface(inner, seat_d, sh)],
                 arm_height_cm=round(arm_top, 2))

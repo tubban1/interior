@@ -87,10 +87,21 @@ def cylinder(p):
     o = root("vase_cylinder")
     d, h, mat = p["diameter"], p["height"], p["finish"]
     R = d / 2
-    outer = _round([(R * .97, 0), (R, h * .06), (R, h * .5), (R * (1 + p["flare"] / 100), h)], 1.0)
+    # 2026-11-14 form QA r1b: legible silhouette - a slight waist, the flare opening over the top
+    # third, and a visible rolled (beaded) lip instead of a straight tube.
+    Rt = R * (1 + p["flare"] / 100)
+    bead = max(.8, _wall(mat, d) * 1.8)
+    outer = _round([(R * .97, 0), (R, h * .06), (R * .975, h * .42), (R * .985, h * .62), (Rt, h - bead - .6),
+                    (Rt + .36, h - bead * .55), (Rt + .40, h - bead * .2), (Rt + .22, h)], 1.0)
     _body(o, outer, mat, d)
     if p["contents"] != "none":
         _contents(o, p["contents"], rng(p["seed"], 71), R - _wall(mat, d), h, .9, h * .9, int(p["stems"]))
+        if p["contents"] == "eucalyptus":
+            # silver-dollar eucalyptus reads blue-grey: swap the olive leaf slot for a blue-grey one
+            from interior_engine.materials.pbr import create
+            for ch in o.children:
+                if "__foliage" in ch.name and len(ch.data.materials) > 1:
+                    ch.data.materials[1] = create("fabric_ink")
     set_dynamic(o, decor=decor_meta(o, "vase", "round", "surface", base_part="vase"))
     return o
 
@@ -113,7 +124,16 @@ def bud(p):
     d, h, mat = p["diameter"], p["height"], p["finish"]
     R = d / 2; nr = max(.9, R * .3)
     ctrl = [(R * .62, 0), (R * .95, h * .2), (R, h * .38), (R * .78, h * .6), (nr, h * .82), (nr * 1.25, h)]
-    _body(o, _spline(ctrl, 24), mat, d)
+    outer = _spline(ctrl, 24)
+    _body(o, outer, mat, d)
+    if mat == "glass":
+        # 2026-11-14 form QA r1b: water to ~45 % inside the clear glass (stem visible through it)
+        lvl = h * .45; wall = _wall(mat, d); z_floor = .6 + .35
+        pts = [(r - wall - .06, z) for r, z in outer if z_floor < z < lvl]
+        if pts:
+            # flat water bottom just above the inner floor, kept inside the floor fillet
+            wprof = [(0.0, .62), (max(.1, pts[0][0] - .32), .62)] + pts + [(pts[-1][0], lvl), (0.0, lvl)]
+            lathe(o, "water", wprof, "water", 48)
     if p["contents"] == "flower":
         _contents(o, "flower", rng(p["seed"], 97), max(.35, nr - _wall(mat, d)), h, .9, h * 1.4, 1)
     set_dynamic(o, decor=decor_meta(o, "vase", "round", "surface", base_part="vase"))

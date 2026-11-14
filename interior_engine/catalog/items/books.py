@@ -85,6 +85,29 @@ def _stand_matrix(xl, w, t):
     return Matrix.Translation((xl + t / 2, 0, 0)) @ R @ C
 
 
+def _spine_bands(o, idx, h, t, M, cloth):
+    """Stack only (form QA r2: spine rounding barely readable): two raised cloth bands across the
+    rounded spine near head and tail, following the spine arc, like a bound cloth spine's
+    ribs. Same cloth as the cover (geometry relief only, no colour change)."""
+    b = BOARD
+    sb = min(.45, t * .18)
+    e = .09
+    V, F = [], []
+    for zb in (h * .07, h * .93 - .4):
+        outer = [(b - (sb + e * (.3 + .7 * math.sin(math.pi * k / 8))) * math.sin(math.pi * k / 8) - e * .3 * (1 - math.sin(math.pi * k / 8)),
+                  t / 2 * math.cos(math.pi * k / 8)) for k in range(9)]
+        inner = [(b - sb * math.sin(math.pi * k / 8) + .03, (t / 2 - .03) * math.cos(math.pi * k / 8)) for k in range(8, -1, -1)]
+        poly = outer + inner
+        n = len(poly); s0 = len(V)
+        for z in (zb, zb + .4):
+            for x, y in poly:
+                q = M @ Vector((x, y, z)); V.append((q.x, q.y, q.z))
+        F.append(tuple(s0 + k for k in reversed(range(n))))
+        F.append(tuple(s0 + n + k for k in range(n)))
+        F += [(s0 + k, s0 + (k + 1) % n, s0 + n + (k + 1) % n, s0 + n + k) for k in range(n)]
+    mesh_object(o, "book_%d_spine_bands" % idx, V, F, [cloth], smooth=False, bevel_mm=.3)
+
+
 def stack(p):
     o = root("books_stack")
     r = rng(p["seed"], 11)
@@ -103,7 +126,9 @@ def stack(p):
         yaw = math.radians(r.uniform(-p["jitter"], p["jitter"])) if i else 0.0
         cx = r.uniform(-1.2, 1.2) if i else 0.0
         cy = r.uniform(-.8, .8) if i else 0.0
-        _book(o, i, w, h, t, _flat_matrix(cx, cy, z, w, h, t, yaw), cols[i])
+        M = _flat_matrix(cx, cy, z, w, h, t, yaw)
+        _book(o, i, w, h, t, M, cols[i])
+        _spine_bands(o, i, h, t, M, cols[i])
         z += t
     wt, ht, tt = dims[-1]
     sup = surface("stack_top", "top", z, (ht * .8, wt * .8), (0, 0, z), 3)
@@ -114,6 +139,29 @@ def stack(p):
 def row(p):
     o = root("books_row")
     r = rng(p["seed"], 23)
+    light = {"book_cloth_oat", "book_cloth_cream", "book_paper", "book_cloth_sage", "book_cloth_ochre"}
+
+    def spine_detail(idx, w, h, t, M, cloth):
+        """2026-11-14 form QA (row only): raised foil bands near head/tail and a title label on the
+        spine, built in the book frame (x=spine) so standing and leaning books both carry them.
+        Each block is 0.12 cm proud of the spine crown and sinks 0.18 cm into the cover board."""
+        b = BOARD
+        sb = min(.45, t * .18)
+        xs = b - sb
+        yh = max(.25, t * .30)
+        label = "book_cloth_charcoal" if cloth in light else "book_paper"
+        parts = (("band_tail", h * .09, h * .09 + .35, "brass"),
+                 ("band_head", h * .91 - .35, h * .91, "brass"),
+                 ("title", h * .58, h * .58 + max(2.2, h * .16), label))
+        pf = [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)]
+        for name, z0, z1, mat in parts:
+            pv = []
+            for z in (z0, z1):
+                for y in (-yh, yh):
+                    for x in (xs - .12, xs + .18):
+                        q = M @ Vector((x, y, z)); pv.append((q.x, q.y, q.z))
+            mesh_object(o, "book_%d_spine_%s" % (idx, name), pv, pf, [mat], smooth=False, bevel_mm=.3)
+
     n = int(p["count"])
     tall = p["height"]
     books = []
@@ -131,7 +179,9 @@ def row(p):
     for i, (w, h, t) in enumerate(books):
         if lean and i == n - 1:
             break
-        _book(o, i, w, h, t, Matrix.Translation((0, 0, zb)) @ _stand_matrix(x, w, t), cols[i])
+        M = Matrix.Translation((0, 0, zb)) @ _stand_matrix(x, w, t)
+        _book(o, i, w, h, t, M, cols[i])
+        spine_detail(i, w, h, t, M, cols[i])
         x += t + .15
     x_right = x - .15
     if lean:
@@ -141,7 +191,9 @@ def row(p):
         h = min(h, (prev_h - .5) / math.cos(a)); w = min(w, h * .78)
         # top-left corner touches the neighbour's right face: bottom-left at x_right + h*sin(a)
         xl = x_right + h * math.sin(a)
-        _book(o, n - 1, w, h, t, Matrix.Translation((0, 0, zb)) @ _lean_matrix(xl, w, h, t, a), cols[-1])
+        M = Matrix.Translation((0, 0, zb)) @ _lean_matrix(xl, w, h, t, a)
+        _book(o, n - 1, w, h, t, M, cols[-1])
+        spine_detail(n - 1, w, h, t, M, cols[-1])
         x_right = xl + t * math.cos(a)
     if ends != "none":
         dep = min(13.0, max(b[0] for b in books) * .7)

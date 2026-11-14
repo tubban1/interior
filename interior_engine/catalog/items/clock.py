@@ -2,7 +2,7 @@
 Original local geometry. Display-only; no working timekeeping or electrical claims.
 """
 import math
-from interior_engine.catalog.modeling import root, cylinder, cube, line
+from interior_engine.catalog.modeling import root, cylinder, cube, line, tapered_leg
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items._casework import set_dynamic
 
@@ -23,46 +23,65 @@ def desk(p):
         o=cylinder(r,part,radius,thickness,(0,y,z),material,vertices=96,bevel_mm=.6)
         o.rotation_euler[0]=math.pi/2
         return o
-    # Face centre at 11 cm above tabletop, with a shallow rear enclosure.
+    # Face centre above tabletop, with a shallow rear enclosure.  All front
+    # parts are stacked flush on the housing front face (yf) so nothing floats.
     center_z=rad+2.2
-    disk("rear_metal_housing",rad,depth*.8,depth*.15,center_z,frame)
-    disk("dial_surface",rad-1.15,.24,-depth*.32,center_z,dial)
-    # Real ring: slender 96-segment radial torus made from a curve, not
-    # a filled disc hiding the dial.
+    yf=-depth*.35;yb=depth*.45
+    disk("rear_metal_housing",rad,yb-yf,(yf+yb)/2,center_z,frame)
+    disk("dial_surface",rad-1.15,.30,yf-.12,center_z,dial)
+    # Real ring: slender 96-segment radial torus seated on (and partly sunk
+    # into) the housing front rim, so there is no air gap between ring and case.
+    ring_y=yf-.18
     pts=[((rad-.40)*math.cos(2*math.pi*i/96),
-          -depth*.55,center_z+(rad-.40)*math.sin(2*math.pi*i/96)) for i in range(97)]
+          ring_y,center_z+(rad-.40)*math.sin(2*math.pi*i/96)) for i in range(97)]
     line(r,"raised_bezel_ring",pts,3.8,frame)
-    # Individually placed metallic indices on the front of the face.
+    # Individually placed metallic indices printed/raised on the dial face.
     for i in range(marker_count):
         a=2*math.pi*i/marker_count
         rr=rad-2.25
         x=rr*math.sin(a);z=center_z+rr*math.cos(a)
         bar=cube(r,"hour_index_%02d"%i,(.25,.22,.85 if i%3==0 else .48),
-                 (x,-depth*.58,z),hands,bevel_mm=.3)
+                 (x,yf-.33,z),hands,bevel_mm=.3)
         bar.rotation_euler[1]=a
     # Clock hands are separate physical parts, centered at hub and angled
     # within the clock face. Their tips never exceed the dial radius.
-    def hand(name,length,angle,thick):
+    def hand(name,length,angle,thick,y):
         x=length*math.sin(angle)/2
         z=center_z+length*math.cos(angle)/2
-        ob=cube(r,name,(thick,.18,length),(x,-depth*.68,z),hands,bevel_mm=.25)
+        ob=cube(r,name,(thick,.18,length),(x,y,z),hands,bevel_mm=.25)
         ob.rotation_euler[1]=angle
-    hand("hour_hand",rad*.42,-math.pi/3,.5)
-    hand("minute_hand",rad*.69,math.pi*.28,.30)
-    disk("center_pivot",.55,.45,-depth*.73,center_z,frame)
-    # Stable desk contact: actual two feet and a rear kickstand.
+    hand("hour_hand",rad*.42,-math.pi/3,.5,yf-.52)
+    hand("minute_hand",rad*.69,math.pi*.28,.30,yf-.68)
+    # Pivot spans from the dial through both hands.
+    disk("center_pivot",.55,.75,yf-.55,center_z,frame)
+    # Stable desk contact: two turned tapered feet whose tops sink into the
+    # curved underside of the case (no loose blocks), plus a hinged, angled,
+    # tapered rear kickstand.
+    fx=rad*.42
+    foot_top=center_z-math.sqrt(max(0.0,rad*rad-fx*fx))+.6
     for s in (-1,1):
-        cube(r,"desk_foot_"+("left" if s<0 else "right"),
-             (2.8,depth+1,1.2),(s*rad*.55,0,.6),frame,bevel_mm=.9)
-    cube(r,"rear_kickstand",(1.4,2.1,center_z*.75),(0,depth*.6,center_z*.4),frame,bevel_mm=.8)
+        tapered_leg(r,"desk_foot_"+("left" if s<0 else "right"),
+                    1.5,2.4,foot_top,(s*fx,(yf+yb)/2,foot_top/2),frame,vertices=24)
+    hinge_z=center_z+rad*.2
+    cylinder(r,"kickstand_hinge",.45,3.2,(0,yb+.35,hinge_z),frame,vertices=24,bevel_mm=.3).rotation_euler[1]=math.pi/2
+    reach=depth*.45
+    tilt_a=math.atan2(reach,hinge_z)
+    bot_r=1.2
+    foot_y=yb+.35+reach;foot_z=bot_r*math.sin(tilt_a)+.02
+    length=math.hypot(foot_y-(yb+.35),hinge_z-foot_z)
+    tilt_a=math.atan2(foot_y-(yb+.35),hinge_z-foot_z)
+    ks=tapered_leg(r,"rear_kickstand",1.4,2*bot_r,length,
+                   (0,(foot_y+yb+.35)/2,(foot_z+hinge_z)/2),frame,vertices=4)
+    ks.rotation_mode='ZYX'
+    ks.rotation_euler=(tilt_a,0,math.pi/4)
     set_dynamic(r,component_rules={
-      "fixed_parts":["center_pivot","rear_kickstand"],
+      "fixed_parts":["center_pivot","rear_kickstand","kickstand_hinge"],
       "repeat_modules":["hour_index_%02d"%i for i in range(marker_count)],
       "regenerated_parts":["raised_bezel_ring","dial_surface","rear_metal_housing"],
       "reposition_supports":["desk_foot_left","desk_foot_right"],
       "material_slots":{"main":"metal","cover":"paper_or_fabric_dial","accent":"metal_indices","hardware":"metal"},
-      "anchor_rules":{"desk_contact":[0,0,0],"dial_center":[0,-depth*.55,center_z],
-                      "back_access":[0,depth*.6,center_z*.5],
+      "anchor_rules":{"desk_contact":[0,0,0],"dial_center":[0,yf-.27,center_z],
+                      "back_access":[0,yb,center_z*.5],
                       "timekeeping_functionality_verified":False,
                       "glass_cover_present":False}})
     return r

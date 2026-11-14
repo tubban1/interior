@@ -41,6 +41,12 @@ def _bow(V, F, FM, H, rw, size, r, axis_yaw):
         yaw = axis_yaw + math.pi * s + r.uniform(-.12, .12)
         u = Vector((math.cos(yaw), math.sin(yaw), 0)); side = Vector((-math.sin(yaw), math.cos(yaw), 0))
         L = size * r.uniform(.46, .52); hl = size * .22; tilt = math.radians(r.uniform(18, 28))
+        # 2026-11-14 form QA r2 (bow_loop: seen end-on a loop stood up like a flat tag): roll each
+        # loop plane ~32 deg about its own axis so the loop opens sideways and reads as a loop from
+        # every view. Fixed angle (no extra random draw) keeps the seeded tail angles unchanged.
+        roll = math.radians(32)
+        up_r = Vector((0, 0, 1)) * math.cos(roll) + side * math.sin(roll)
+        side_r = side * math.cos(roll) - Vector((0, 0, 1)) * math.sin(roll)
         pts = []
         for i in range(33):
             ph = 2 * math.pi * i / 32
@@ -48,9 +54,9 @@ def _bow(V, F, FM, H, rw, size, r, axis_yaw):
             z = hl * math.sin(ph) * ((1 - math.cos(ph)) / 2) ** .6
             x, z = x * math.cos(tilt) - z * math.sin(tilt), x * math.sin(tilt) + z * math.cos(tilt)
             z = max(z, H + 2 * RT + .2 - zk)
-            pts.append(Vector((0, 0, zk)) + u * x + Vector((0, 0, z)))
+            pts.append(Vector((0, 0, zk)) + u * x + up_r * z)
         # slight twist toward the knot keeps the two loop ends from coinciding
-        sides = [side.lerp(Vector((0, 0, 1)), .15 * math.sin(math.pi * i / 32)) for i in range(33)]
+        sides = [side_r.lerp(up_r, .15 * math.sin(math.pi * i / 32)) for i in range(33)]
         strip(V, F, FM, 0, pts, sides, rw * 1.05, RT)
         # tail: from the knot down onto the lid, lying on it, ending in a soft curl
         ty = yaw + math.radians(r.uniform(28, 40)) * (1 if s else -1)

@@ -19,7 +19,7 @@ from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.lamp import lathe, _round
 from interior_engine.catalog.items._casework import set_dynamic
 from interior_engine.catalog.items._decor import (rng, mesh_object, add_leaf, add_sweep, curve_pts,
-                                                   vessel_profile, decor_meta, GOLDEN)
+                                                   vessel_profile, decor_meta, GOLDEN, SHAPES)
 
 POTS = ["terracotta_rim", "ceramic_cylinder", "ceramic_bowl"]
 GLAZES = ["ceramic", "ceramic_sage", "ceramic_charcoal", "terracotta"]
@@ -121,6 +121,53 @@ def _snake(r, base, top, spread, V, F, FM, n, rad):
                  waves=r.uniform(2, 3.5), wave_phase=r.uniform(0, 6.28))
 
 
+SNAKE_MATS = ["leaf_dark", "leaf_green", "leaf_sage", "book_cloth_ochre"]
+
+
+def _snake_banded(r, base, top, spread, V, F, FM, n, rad):
+    """tabletop-only Sansevieria (2026-11-14 form QA r1b: blades were plain two-tone strips without
+    the snake-plant cross-banding / yellow margin). Same rng call order and blade parameters as
+    _snake (floor_pot / hanging never use either), but each blade is finer (nu 60, nv 5) and every
+    face gets a material from its position: irregular zig-zag pale cross-bands (leaf_sage) over a
+    dark / mid green ground, and a narrow yellow (book_cloth_ochre) margin on the outer columns.
+    FM indices refer to SNAKE_MATS. Deterministic (bands from the leaf index, no extra rng draws)."""
+    NU, NV = 60, 5
+    w_of = SHAPES["sword"]
+    for i in range(n):
+        yaw = i * GOLDEN + r.uniform(-.4, .4)
+        off = r.uniform(.2, .75) * rad
+        b = base + Vector((math.cos(yaw), math.sin(yaw), -.3)) * 1.0 + Vector((math.cos(yaw) * off, math.sin(yaw) * off, 0))
+        L = (top - base.z) * r.uniform(.6, 1.0)
+        pitch = math.radians(90 - r.uniform(3, 14) * spread)
+        ground = r.randrange(2)
+        f0 = len(F)
+        add_leaf(V, F, FM, ground, b, yaw, pitch, L, L * r.uniform(.14, .19), "sword",
+                 r.uniform(.05, .3), r.uniform(.45, .65), NU, NV, r.uniform(-.6, .6),
+                 twist=r.uniform(.35, .9) * (1 if r.random() < .5 else -1), wave=r.uniform(.03, .07),
+                 waves=r.uniform(2, 3.5), wave_phase=r.uniform(0, 6.28))
+        # Face labels in add_leaf's emission order: (row u, column k) for front then back layer.
+        single = [w_of(q / NU) < .015 for q in range(NU + 1)]
+        labels = []
+        for q in range(NU):
+            if single[q] and single[q + 1]:
+                continue
+            for k in range(2 * NV):
+                labels.append(((q + .5) / NU, k))
+        labels = labels + labels
+        period = 1.5 / max(L, 1.0)          # ~1.5 cm band pitch along the blade
+        for fi, (u, k) in zip(range(f0, len(F)), labels):
+            if k == 0 or k == 2 * NV - 1:
+                if u > .08:
+                    FM[fi] = 3                  # yellow margin
+                continue
+            zig = .35 * abs(((k * .37 + i * .61) % 1.0) - .5) + .12 * math.sin(i * 2.1 + k * 1.3)
+            ph = (u / period + zig + i * .29) % 1.0
+            if ph < .34:
+                FM[fi] = 2                      # pale grey-green cross-band
+            elif ph < .42 and ground == 1:
+                FM[fi] = 0
+
+
 def _rosette(r, base, top, spread, V, F, FM, SV, SF, SM, n, leaf_scale):
     for i in range(n):
         yaw = i * GOLDEN + r.uniform(-.3, .3)
@@ -190,7 +237,10 @@ def tabletop(p):
     base = Vector((0, 0, soil_z))
     sp = p["species"]
     if sp == "snake":
-        _snake(r, base, p["height"], p["spread"], V, F, FM, 9, r_in)
+        _snake_banded(r, base, p["height"], p["spread"], V, F, FM, 9, r_in)
+        mesh_object(o, "leaves", V, F, SNAKE_MATS, FM)
+        set_dynamic(o, decor=decor_meta(o, "plant", "round", "surface", base_part="pot"))
+        return o
     elif sp == "rosette":
         _rosette(r, base, p["height"], p["spread"], V, F, FM, SV, SF, SM, 15, p["leaf_scale"])
     else:  # trailing pothos on a shelf edge

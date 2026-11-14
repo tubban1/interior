@@ -17,8 +17,20 @@ def round_pot(p):
     thickness=float(p["wall_thickness"]);taper=float(p["taper_ratio"])
     material=p["body"]; trim=p["trim"]
     ro=dia/2; rb=ro*taper; n=64
-    # Exterior lower, exterior upper, interior upper, interior bottom.
-    rings=[(rb,1.2),(ro,h-.6),(ro-thickness,h-.6),(rb-thickness*.75,3.2)]
+    # 2026-11-14 form QA r1b (lower half of the sage body showed a heavy dark blotchy gradient):
+    # the wall was ONE tall quad band whose smooth vertex normals were averaged with the bottom
+    # cap (-Z) and the top land (+Z), so normals tilted ~45 deg and shaded the lower body dark.
+    # The wall is now one closed manifold ring stack (outer wall 14 bands along a gently convex
+    # belly, top land, inner wall 10 bands, inner floor, outer base) with the four crease rings
+    # marked sharp, so smooth shading never blends across the rim / base corners.
+    z0,z1=1.2,h-.6
+    def outer_r(u):
+        return rb+(ro-rb)*u+ro*.035*math.sin(math.pi*u)     # slight belly, exact at both ends
+    ri0=rb-thickness*.75; zi=3.2; rit=ro-thickness
+    rings=[(outer_r(k/14),z0+(z1-z0)*k/14) for k in range(15)]          # outer, bottom -> top
+    rings+=[(ri0+(rit-ri0)*u+ro*.025*math.sin(math.pi*u),zi+(z1-zi)*u)
+            for u in (1-k/10 for k in range(11))]                       # inner, top -> bottom
+    crease={0,14,15,len(rings)-1}
     verts=[]
     for radius,z in rings:
         verts.extend([(radius*math.cos(2*math.pi*i/n)/100,
@@ -28,15 +40,18 @@ def round_pot(p):
         for i in range(n):
             j=(i+1)%n
             faces.append((k*n+i,k*n+j,(k+1)*n+j,(k+1)*n+i))
-    # Actual bottom cap; interior remains visibly open.
-    faces.append(tuple(range(3*n,4*n)))
-    faces.append(tuple(reversed(tuple(range(n)))))
+    last=len(rings)-1
+    faces.append(tuple(range(last*n,(last+1)*n)))          # inner floor, faces up
+    faces.append(tuple(reversed(tuple(range(n)))))          # outer base, faces down
     mesh=bpy.data.meshes.new("pot_wall_mesh")
     mesh.from_pydata(verts,[],faces);mesh.update()
     o=bpy.data.objects.new("pot_wall",mesh);bpy.context.collection.objects.link(o)
     attach(o,r,"tapered_open_pot_wall")
     o.data.materials.append(create(material))
     for f in mesh.polygons:f.use_smooth=True
+    for e in mesh.edges:
+        a,b=e.vertices[0]//n,e.vertices[1]//n
+        if a==b and a in crease:e.use_edge_sharp=True
     # Rounded visible mouth and foot ring are separate real components.
     for name,rad,z,wire in (("rolled_mouth",ro-thickness*.5,h-.6,10),
                             ("base_foot_ring",rb-.5,1.1,8)):

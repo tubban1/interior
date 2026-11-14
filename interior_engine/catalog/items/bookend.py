@@ -3,7 +3,7 @@ triangular stiffener gussets and felt contact pads. Centimetre parametric model.
 Not a recolour or resize of an existing catalog form.
 """
 import bpy
-from interior_engine.catalog.modeling import root, cube, attach
+from interior_engine.catalog.modeling import root, cube, attach, cylinder
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items._casework import set_dynamic
 from interior_engine.materials.pbr import create
@@ -11,42 +11,59 @@ from interior_engine.materials.pbr import create
 METAL=("metal_dark","brass","metal_light")
 PAD=("fabric_ink","linen_oat","dark_wood")
 
-def _gusset(r,name,x,y,thickness,depth,height,material,side):
-    # Vertical triangular side plate, triangulated and physically thick.
-    # X thickness, Y foot run, Z brace height; local side points towards centre.
-    a=x-thickness/2;b=x+thickness/2
-    pts=[(a,y,0.4),(a,y+side*depth,0.4),(a,y,height),
-         (b,y,0.4),(b,y+side*depth,0.4),(b,y,height)]
-    verts=[tuple(c/100 for c in p) for p in pts]
-    faces=[(0,2,1),(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)]
+def _gusset(r,name,pts2,y,thickness,material):
+    # Solid triangular stiffener plate: triangle pts2 [(x,z)*3] in the XZ plane, extruded
+    # +-thickness/2 in Y. Winding is fixed per face against the centroid so every face points
+    # outward for both (mirrored) bookends (2026-11-14 QA: the mirrored set rendered as sticks).
+    pts=[(x,y-thickness/2,z) for x,z in pts2]+[(x,y+thickness/2,z) for x,z in pts2]
+    faces=[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]]
+    cx=sum(q[0] for q in pts)/6;cy=sum(q[1] for q in pts)/6;cz=sum(q[2] for q in pts)/6
+    fixed=[]
+    for f in faces:
+        a,b,c=(pts[i] for i in f[:3])
+        u=(b[0]-a[0],b[1]-a[1],b[2]-a[2]);v=(c[0]-a[0],c[1]-a[1],c[2]-a[2])
+        n=(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+        fc=[sum(pts[i][k] for i in f)/len(f) for k in range(3)]
+        if n[0]*(fc[0]-cx)+n[1]*(fc[1]-cy)+n[2]*(fc[2]-cz)<0:f=list(reversed(f))
+        fixed.append(tuple(f))
+    verts=[tuple(c/100 for c in q) for q in pts]
     mesh=bpy.data.meshes.new(name+"_mesh")
-    mesh.from_pydata(verts,[],faces);mesh.update()
+    mesh.from_pydata(verts,[],fixed);mesh.update()
     ob=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(ob)
     attach(ob,r,name);ob.data.materials.append(create(material))
+    bv=ob.modifiers.new("real_edge_radius","BEVEL");bv.width=.0008;bv.segments=2
 
 def pair(p):
     r=root("bookend_pair")
     width=float(p["plate_width"]);depth=float(p["foot_depth"])
     height=float(p["height"]);gap=float(p["pair_spacing"])
     thick=float(p["plate_thickness"]);metal=p["body"];felt=p["pads"]
-    # Pair spacing is distance between upright plate centres, not overall footprint.
+    pad_t=.25
+    # 2026-11-14 form QA: the uprights used to face +-Y while the pair was spaced along X, so no
+    # book could stand between them. Uprights are now normal to X at x=+-pair_spacing/2 (centres)
+    # and each foot runs inward under the books; four felt pads lift the steel off the shelf.
     for side in (-1,1):
         name="left" if side<0 else "right"
-        x=side*gap/2
-        # The foot extends inward to support books; backplate stands at outside end.
-        y=0
-        cube(r,name+"_foot_plate",(width,depth,thick),(x,side*(depth/2-thick),thick/2),metal,bevel_mm=.8)
-        cube(r,name+"_upright_plate",(width,thick,height),(x,side*(depth-thick),height/2),metal,bevel_mm=.8)
-        # Both upright and foot need physically connected corner.
-        cube(r,name+"_corner_fillet",(width,thick*1.5,thick*1.5),(x,side*(depth-thick),thick*.75),metal,bevel_mm=.6)
-        for offset in (-width*.32,width*.32):
-            _gusset(r,name+"_gusset_"+("a" if offset<0 else "b"),x+offset,
-                    side*(depth-thick),.65,depth*.30,height*.28,metal,-side)
-        cube(r,name+"_felt_contact",(width*.72,depth*.64,.22),
-             (x,side*(depth/2-thick),.11),felt,bevel_mm=.25)
+        xu=side*gap/2
+        inner=xu-side*thick/2            # book-side face of the upright
+        outer=xu+side*thick/2
+        z0=pad_t
+        cube(r,name+"_foot_plate",(depth,width,thick),(outer-side*depth/2,0,z0+thick/2),metal,bevel_mm=.8)
+        cube(r,name+"_upright_plate",(thick,width,height-z0),(xu,0,z0+(height-z0)/2),metal,bevel_mm=.8)
+        # Folded inside corner bead joining upright and foot.
+        cube(r,name+"_corner_fillet",(thick*1.2,width,thick*1.2),(inner-side*thick*.5,0,z0+thick+thick*.5),metal,bevel_mm=.6)
+        run=depth*.36;gh=height*.36
+        for k,yy in (("a",-width/2+.6),("b",width/2-.6)):
+            zb=z0+thick-.05
+            _gusset(r,name+"_gusset_"+k,[(inner+side*.05,zb),(inner-side*run,zb),(inner+side*.05,zb+gh)],
+                    yy,.55,metal)
+        # Round felt pads under the foot corners (visible as a dark line at the shelf).
+        for i,(fx,fy) in enumerate(((outer-side*1.6,-width/2+1.6),(outer-side*1.6,width/2-1.6),
+                                    (outer-side*(depth-1.6),-width/2+1.6),(outer-side*(depth-1.6),width/2-1.6))):
+            cylinder(r,"%s_felt_pad_%d"%(name,i),1.1,pad_t,(fx,fy,pad_t/2),felt,24,.3)
     set_dynamic(r,component_rules={
         "fixed_parts":["left_upright_plate","right_upright_plate"],
-        "repeat_modules":["left_foot_plate","right_foot_plate","left_felt_contact","right_felt_contact"],
+        "repeat_modules":["left_foot_plate","right_foot_plate"]+["%s_felt_pad_%d"%(n,i) for n in ("left","right") for i in range(4)],
         "reposition_supports":["left_gusset_a","left_gusset_b","right_gusset_a","right_gusset_b"],
         "stretch_zone":["left_foot_plate","right_foot_plate","left_upright_plate","right_upright_plate"],
         "material_slots":{"body":"metal","contact_pads":"fabric_or_rubber_requires_QA"},
