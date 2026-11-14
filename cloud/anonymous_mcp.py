@@ -222,6 +222,66 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
+    # Optional MCP prompts are design-method guidance, not additional tools.
+    # Hosts that do not expose prompts can still call the nine existing tools.
+    @service.prompt(name="design_room_concepts", title="Interior · Room concept options",
+                    description="Compare functional layout concepts before creating a measured 3D room.")
+    def design_room_concepts(room_type: str, requirements: str,
+                             dimensions_cm: str = "unknown") -> str:
+        patterns = {
+            "children_bedroom": (
+                "睡眠区：优先低矮儿童床；学习区：可调节儿童书桌；"
+                "收纳区：低位玩具收纳及衣柜；活动区：保留连续净空。"
+                "不要把窗、门、插座位置当成已知；避免高处攀爬风险。"
+            ),
+            "tea_room": (
+                "饮茶区：茶桌及适量座椅；备茶/收纳区：柜体；"
+                "动线区：进出与倒水路线；氛围区：克制的灯光和陈设。"
+            ),
+            "living": (
+                "会客区：沙发与茶几的观看和交流关系；通道区：出入口净空；"
+                "储物区：适度的柜架；景观区：不要以家具阻挡已知开窗。"
+            ),
+            "bedroom": (
+                "睡眠区：床与床侧通行；收纳区：衣柜和床头辅助家具；"
+                "使用区：采光及日常活动，不让柜门开启阻挡通道。"
+            ),
+            "study": (
+                "专注区：桌面与座椅；资料区：书架及收纳；"
+                "活动区：保留走动与取物空间；光环境按已知窗口设计。"
+            ),
+        }
+        kind = room_type.strip().lower()[:60]
+        detail = patterns.get(kind, "区分主要功能、次要功能、收纳、通行及空白区域。")
+        return (
+            "你正在为 Interior MCP 规划空间：" + kind + "。用户需求：" + requirements[:1200] +
+            "。尺寸(cm)：" + dimensions_cm[:120] + "。\n"
+            "先调用 get_capabilities，确认已发布的家具类型；不要声称未发布家具可用。\n"
+            "先提出两套真正不同的方案：A 动线/功能优先、B 氛围/收纳优先，"
+            "每套列出核心家具、功能分区、邻接关系与可能冲突；"
+            "根据动线、完整功能、视觉平衡、风险和已批准模型的可用性选择方案。\n"
+            "针对该空间：" + detail + "\n"
+            "没有实测尺寸时只能讨论概念；示例尺寸必须明确标注 estimated，不能假装实测。"
+            "门窗/电源位置未知时不要虚构。根据用户目标优先满足核心家具，"
+            "可用 create_design 的结构化 items 或分次 add_furniture；"
+            "发生碰撞必须调整关系/规格，不能悄悄删掉必要家具。"
+            "设计完成后调用 get_scene，注明尚未满足的需求。"
+        )
+
+    @service.prompt(name="review_design_quality", title="Interior · Design quality review",
+                    description="Critique a room's furnishing quality beyond geometric validation.")
+    def review_design_quality(room_type: str, requirements: str) -> str:
+        return (
+            "请评估 Interior 已创建的 " + room_type[:80] + " 方案；原始要求：" +
+            requirements[:1200] + "。先通过有权限的 get_design/get_scene 读取事实，"
+            "不要请求或输出设计私钥。区分几何验证合格和设计质量合格。"
+            "分别以 1–5 分评价：功能完整度、通行与安全、布局比例/留白、"
+            "收纳与日常使用、风格/材料协调、需求覆盖；注明证据及未知门窗/净空。"
+            "给出至少两项可执行的改进，先确认每个要求的家具确实放入并通过验证，"
+            "再使用 refine_design/add_furniture 逐次改动，最后调用 get_scene。"
+            "若已无安全位置，不要伪称全部完成；解释哪些目标尚未满足。"
+        )
+
     @service.resource(SCENE_CARD_URI, name="Interior anonymous room result",
                       description="Private read-only room result card",
                       mime_type="text/html;profile=mcp-app",

@@ -46,6 +46,16 @@ class DesignBriefTests(unittest.TestCase):
         complete=partial+[{"family":"cabinet"},{"family":"plant"}]
         self.assertEqual(agent_service.completion_state(complete,brief),"furnished_scene")
 
+    def test_children_bedroom_requirements_match_actual_child_furniture(self):
+        brief={"must_have":["儿童床", "可调节书桌", "衣柜", "玩具收纳"]}
+        partial=[{"family":"child_bed"}, {"family":"children_desk"}]
+        self.assertEqual(agent_service.missing_requirements(brief,partial),
+                         ["衣柜", "玩具收纳"])
+        full=partial+[{'family':'wardrobe'},{'family':'toy_storage'}]
+        self.assertEqual(agent_service.completion_state(full,brief),"furnished_scene")
+        self.assertEqual(agent_service.missing_requirements(
+            {"must_have":["床头柜"]}, [{"family":"bed"}]), ["床头柜"])
+
     def test_browser_viewer_truthfully_shows_incomplete_scene(self):
         from pathlib import Path
         root=Path(__file__).resolve().parents[1]

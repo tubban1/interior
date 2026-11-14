@@ -48,6 +48,8 @@ def capabilities() -> dict:
         "tools": ["get_capabilities", "create_design", "get_design", "refine_design",
                   "add_furniture", "remove_furniture", "undo_design", "delete_design",
                   "get_scene"],
+        "design_prompts": ["design_room_concepts", "review_design_quality"],
+        "design_recipe_examples": ["children_bedroom", "tea_room", "living", "bedroom", "study"],
         "input_modes": ["text", "measured_dimensions_cm", "structured_space"],
         "supported_room_types": ["living","dining","bedroom","multi_use"],
         "natural_language_edits": ["add approved furniture","resize to approved tier",
@@ -455,6 +457,14 @@ def normalized_brief(brief: dict | None) -> dict:
 
 
 _REQUIRED_ROLES = (
+    # More specific needs must precede generic 'bed' and 'storage' matching.
+    (("儿童床", "child bed", "children's bed", "kids bed"), {"child_bed"}),
+    (("床头柜", "nightstand", "bedside table"), {"cabinet", "bedside_table"}),
+    (("学习桌", "儿童书桌", "可调节书桌", "书桌", "desk"),
+     {"children_desk", "desk", "workbench_desk"}),
+    (("衣柜", "wardrobe", "closet"), {"wardrobe"}),
+    (("玩具收纳", "toy storage"), {"toy_storage", "storage_cube", "storage_organizer"}),
+    (("床", "sleeping bed", "bed"), {"bed", "child_bed"}),
     (("\u8336\u684c", "tea table", "dining table"), {"table"}),
     (("\u5ea7\u4f4d", "\u5ea7\u6905", "\u8336\u6905", "chair", "seating", "seats"), {"chair", "armchair", "stool", "bench"}),
     (("\u6536\u7eb3", "storage", "sideboard", "cabinet"), {"cabinet", "shelf"}),
