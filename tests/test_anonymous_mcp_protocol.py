@@ -19,6 +19,7 @@ sys.path.insert(0,str(ROOT/"tests"))
 
 import anonymous_access
 import engine
+import parameter_system
 import main
 from fake_store import MemoryStore
 
