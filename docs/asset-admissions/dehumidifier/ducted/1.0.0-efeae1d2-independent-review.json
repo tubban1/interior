@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855",
+    "key": "dehumidifier__ducted",
+    "observations": "Browser matches Blender: cream body, framed louvre grille, tank drawer, top controls and casters all present; rear duct not in this camera angle but nothing inconsistent.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "43032e4b8335dc548f4b6a35448eed14a60d1cc9112122b3f3872ab96d2822c8"
+  },
+  "browser_screenshot_sha256": "43032e4b8335dc548f4b6a35448eed14a60d1cc9112122b3f3872ab96d2822c8",
+  "producer_agent": "anthropic/claude-opus-5-5 operator (thin-part bevel / quad-cap fix to clear degenerate faces), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r5",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "43032e4b8335dc548f4b6a35448eed14a60d1cc9112122b3f3872ab96d2822c8"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "5574795d4bb1dc4edb42fcc73d6078ce1cff23dc0d335a7183dbc88bbc9ccefb"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "50c6b16accae33d89a94bae58b6d0e57f65d328190286bfd5bf8d5267b005e2c"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "0323bc02d28fada0f317b22620f1ce7ca299f8d11d290345b08836513432babb"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "c29eaced8ec2ea058d6204704551ed1be51434608915aa50b0399d38039603ce"
+    }
+  ],
+  "visual_observations": "Cream rounded cabinet on four black casters with dark-framed front louvre grille, water tank drawer with handle and level window, top control panel, and rear duct collar plus intake slots; casters sit on the floor and duct collar is attached."
+}

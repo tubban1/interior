@@ -1,0 +1,53 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [
+      "minor_aliasing: side vent slats render as broken dotted lines at capture distance (sub-pixel thin geometry, no MSAA); cosmetic, not a geometry defect"
+    ],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "c9b9e9d0715efbad42ce4c1a9659256f67bf20bbb55b4a9604f9aa1f0b4eecdf",
+    "key": "freezer__chest",
+    "observations": "Browser matches Blender (lid, gasket, handle, lock, control plate, plinth). The thin side vent slats break up into dotted fragments in WebGL at this distance, which looks like sub-pixel aliasing on very fine geometry rather than a model defect.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "eb780711018becbcab499d69400805bbc7c3f830af217fa51d497a3869ed4d01"
+  },
+  "browser_screenshot_sha256": "eb780711018becbcab499d69400805bbc7c3f830af217fa51d497a3869ed4d01",
+  "producer_agent": "anthropic/claude-opus-5-5 operator (thin-part bevel / quad-cap fix to clear degenerate faces), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r5",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "c9b9e9d0715efbad42ce4c1a9659256f67bf20bbb55b4a9604f9aa1f0b4eecdf",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "c9b9e9d0715efbad42ce4c1a9659256f67bf20bbb55b4a9604f9aa1f0b4eecdf",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "eb780711018becbcab499d69400805bbc7c3f830af217fa51d497a3869ed4d01"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "cb314c0b04f9cd7c639e475b9fe514bcaedccb5af7d023698050038603c4c237"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "ce0715bf8cf706bbe3d46858c3338ae5ad9eddeb92fffce0551d1afbce2aa0ba"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "908177693f9c59ddafadfec1d4b832bd84dbb440e165e7df91b38ba79a53c1c4"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "59635d6325d4f1a4a8a4314cd01ac463d7295a713af351108d257406753f64b2"
+    }
+  ],
+  "visual_observations": "Cream chest freezer with soft-edged overhanging lid, dark gasket line, lid handle strip, brass lock, control/thermostat plate, side vent slats, back hinges and dark plinth; the previous opposed-normals issue shows no visible shading artifacts and tech reports 0."
+}

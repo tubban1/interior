@@ -1,0 +1,53 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [
+      "minor_aliasing: fine roof corrugation shows moire/dotted lines toward far end in WebGL; cosmetic rasterisation effect"
+    ],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431",
+    "key": "vehicle_shelter__carport",
+    "observations": "Browser matches Blender: same post/brace frame, gabled corrugated roof, ridge cap and downpipe. Fine corrugation shows mild moire/dotted aliasing on the far roof slope, which is a rasterisation effect, not a geometry gap.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "d9fa3d7e065dab52432203bc3f885e8ec89da549314f325916553431d153b052"
+  },
+  "browser_screenshot_sha256": "d9fa3d7e065dab52432203bc3f885e8ec89da549314f325916553431d153b052",
+  "producer_agent": "anthropic/claude-opus-5-5 operator (thin-part bevel / quad-cap fix to clear degenerate faces), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r5",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "d9fa3d7e065dab52432203bc3f885e8ec89da549314f325916553431d153b052"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "659455b0e6cfba1d867ab756d6aa6fc7261edb2c4c2cb9f785a955ed8846666b"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "1ea8bf0816c36a3cbded994aa417689c40721c02b128e48848b130baad372df6"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "e3edd8d0a451fd00181854859f3ebd68ec649d4883fc6bf637d134136c417f19"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "6bee462b579bdbc4852619d5dd32070e29d1ee07b8345bfd51a2f3ebe2eb3c4d"
+    }
+  ],
+  "visual_observations": "Six dark steel posts with base plates, knee braces and eave beams carrying a gabled corrugated metal roof with ridge cap; one post has a stainless downpipe. Posts reach the ground, roof sits on the beams, and corrugation shows clearly in the top view."
+}

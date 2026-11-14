@@ -1,5 +1,5 @@
 {
-  "asset_count": 105,
+  "asset_count": 112,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -10224,10 +10224,620 @@
       ],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/air_purifier/box/1.0.0-e8f38e98.json",
+      "admission_sha256": "2c40c1ce19ebf62145c9a2d446c23bc9900dd59a9a5334ee4c75407799e99071",
+      "bbox": {
+        "max": [
+          17.0,
+          13.49,
+          63.975
+        ],
+        "min": [
+          -17.0,
+          -13.5,
+          0.0
+        ],
+        "size": [
+          34.0,
+          26.99,
+          63.975
+        ]
+      },
+      "family": "air_purifier",
+      "form": "box",
+      "glb_relative_path": "interior/air_purifier/box/1.0.0/e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b.glb",
+      "glb_sha256": "e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b",
+      "id": "air_purifier_box_e8f38e987c8a4d08",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.0,
+            13.49,
+            63.975
+          ],
+          "min": [
+            -17.0,
+            -13.5,
+            0.0
+          ],
+          "size": [
+            34.0,
+            26.99,
+            63.975
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "exhaust": "top louvred outlet",
+          "intake": "front grille with textile pre-filter",
+          "material_slots": {
+            "case": "lacquer_cream",
+            "filter": "sofa_fabric"
+          },
+          "removable": [
+            "fabric_prefilter"
+          ]
+        },
+        "description": "air_purifier/box: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 27,
+        "finish": "lacquer_cream",
+        "height": 64,
+        "width": 34
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/air_purifier/box/1.0.0/e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b.glb",
+      "reviewed": true,
+      "size_bytes": 1023856,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/books/stack/1.0.0-8fc55b7b.json",
+      "admission_sha256": "72e4c186d857b5963f11d30212cc19988dd78e2043b1306835bb7e032c98190c",
+      "bbox": {
+        "max": [
+          13.291,
+          10.273,
+          10.233
+        ],
+        "min": [
+          -14.173,
+          -10.49,
+          0.0
+        ],
+        "size": [
+          27.464,
+          20.763,
+          10.233
+        ]
+      },
+      "family": "books",
+      "form": "stack",
+      "glb_relative_path": "interior/books/stack/1.0.0/8fc55b7baaabd88d5da129b7b405b17f86341873f8744de25c961fcec29c2183.glb",
+      "glb_sha256": "8fc55b7baaabd88d5da129b7b405b17f86341873f8744de25c961fcec29c2183",
+      "id": "books_stack_8fc55b7baaabd88d",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            13.291,
+            10.273,
+            10.233
+          ],
+          "min": [
+            -14.173,
+            -10.49,
+            0.0
+          ],
+          "size": [
+            27.464,
+            20.763,
+            10.233
+          ]
+        },
+        "clearance_cm": {
+          "top": 2
+        },
+        "decor": {
+          "canopy_cm": [
+            27.46,
+            20.76
+          ],
+          "category": "books",
+          "footprint_area_cm2": 570.2,
+          "footprint_cm": [
+            27.46,
+            20.76
+          ],
+          "footprint_shape": "rect",
+          "groups": 1,
+          "host_surface": "surface"
+        },
+        "description": "Stack of 3-7 cloth-bound books lying flat, largest at the bottom, seeded colours and offsets.",
+        "mount": "surface",
+        "role": "decor",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              10.23
+            ],
+            "kind": "top",
+            "max_load_kg": 3,
+            "name": "stack_top",
+            "shape": "rect",
+            "size_cm": [
+              16.66,
+              11.62
+            ],
+            "surface_height_cm": 10.23
+          }
+        ]
+      },
+      "mount": "surface",
+      "params": {
+        "count": 4,
+        "jitter": 6,
+        "palette": "mixed",
+        "seed": 7,
+        "size": 28,
+        "thickness_scale": 1.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/books/stack/1.0.0/8fc55b7baaabd88d5da129b7b405b17f86341873f8744de25c961fcec29c2183.glb",
+      "reviewed": true,
+      "size_bytes": 591896,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            10.23
+          ],
+          "kind": "top",
+          "max_load_kg": 3,
+          "name": "stack_top",
+          "shape": "rect",
+          "size_cm": [
+            16.66,
+            11.62
+          ],
+          "surface_height_cm": 10.23
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/dehumidifier/ducted/1.0.0-efeae1d2.json",
+      "admission_sha256": "646009903093147de5a04550a7f405ec2eac62feef790cf1152b78fa9391365d",
+      "bbox": {
+        "max": [
+          22.0,
+          16.319,
+          72.0
+        ],
+        "min": [
+          -22.0,
+          -16.5,
+          -0.0
+        ],
+        "size": [
+          44.0,
+          32.819,
+          72.0
+        ]
+      },
+      "family": "dehumidifier",
+      "form": "ducted",
+      "glb_relative_path": "interior/dehumidifier/ducted/1.0.0/efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855.glb",
+      "glb_sha256": "efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855",
+      "id": "dehumidifier_ducted_efeae1d2119acb49",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            22.0,
+            16.319,
+            72.0
+          ],
+          "min": [
+            -22.0,
+            -16.5,
+            -0.0
+          ],
+          "size": [
+            44.0,
+            32.819,
+            72.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "controls": "top front panel with display and buttons",
+          "drain_drawer": "removable water tank",
+          "duct_port": "round spigot on upper back with flexible duct stub",
+          "material_slots": {
+            "grille": "metal_dark",
+            "shell": "lacquer_cream",
+            "tank": "lacquer_cream"
+          }
+        },
+        "description": "dehumidifier/ducted: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 33,
+        "finish": "lacquer_cream",
+        "height": 72,
+        "width": 44
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/dehumidifier/ducted/1.0.0/efeae1d2119acb49ec4291163cc711ce85d5f1da5689a3ebf5672d4778e8e855.glb",
+      "reviewed": true,
+      "size_bytes": 1420812,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/freezer/chest/1.0.0-c9b9e9d0.json",
+      "admission_sha256": "03e21f2bf3b9cf6ef8b2fb122a861d310679c3ba5a0766a84bdcac2b0efaedc4",
+      "bbox": {
+        "max": [
+          54.0,
+          32.0,
+          87.0
+        ],
+        "min": [
+          -54.0,
+          -32.45,
+          0.0
+        ],
+        "size": [
+          108.0,
+          64.45,
+          87.0
+        ]
+      },
+      "family": "freezer",
+      "form": "chest",
+      "glb_relative_path": "interior/freezer/chest/1.0.0/c9b9e9d0715efbad42ce4c1a9659256f67bf20bbb55b4a9604f9aa1f0b4eecdf.glb",
+      "glb_sha256": "c9b9e9d0715efbad42ce4c1a9659256f67bf20bbb55b4a9604f9aa1f0b4eecdf",
+      "id": "freezer_chest_c9b9e9d0715efbad",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            54.0,
+            32.0,
+            87.0
+          ],
+          "min": [
+            -54.0,
+            -32.45,
+            0.0
+          ],
+          "size": [
+            108.0,
+            64.45,
+            87.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "compressor": "side vent grille detail only",
+          "gasket": "continuous seal band",
+          "hinged_lid": "opens toward rear; not animated",
+          "thermal_function": "not simulated"
+        },
+        "description": "freezer/chest: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              87
+            ],
+            "kind": "top",
+            "max_load_kg": 25,
+            "name": "top",
+            "size_cm": [
+              108,
+              64
+            ],
+            "surface_height_cm": 87
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 64,
+        "finish": "lacquer_cream",
+        "height": 87,
+        "width": 108
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/freezer/chest/1.0.0/c9b9e9d0715efbad42ce4c1a9659256f67bf20bbb55b4a9604f9aa1f0b4eecdf.glb",
+      "reviewed": true,
+      "size_bytes": 1153128,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            87
+          ],
+          "kind": "top",
+          "max_load_kg": 25,
+          "name": "top",
+          "size_cm": [
+            108,
+            64
+          ],
+          "surface_height_cm": 87
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/vehicle_shelter/carport/1.0.0-75b01e6b.json",
+      "admission_sha256": "d732d006257a439ac7a1ab9613da437b2dfa3b487c85901b29ee1f73ee72b01e",
+      "bbox": {
+        "max": [
+          160.0,
+          275.0,
+          264.26
+        ],
+        "min": [
+          -160.0,
+          -275.0,
+          0.0
+        ],
+        "size": [
+          320.0,
+          550.0,
+          264.26
+        ]
+      },
+      "family": "vehicle_shelter",
+      "form": "carport",
+      "glb_relative_path": "interior/vehicle_shelter/carport/1.0.0/75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431.glb",
+      "glb_sha256": "75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431",
+      "id": "vehicle_shelter_carport_75b01e6b0f603590",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            160.0,
+            275.0,
+            264.26
+          ],
+          "min": [
+            -160.0,
+            -275.0,
+            0.0
+          ],
+          "size": [
+            320.0,
+            550.0,
+            264.26
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "load_warning": "Illustrative only; no wind/snow/building-code certification",
+          "roof_pitch": "gable, 8.9 deg, corrugated sheet on purlins and rafters"
+        },
+        "description": "Parametric distinct vehicle_shelter/carport topology; illustrative geometry, not structural or electrical certification.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 550,
+        "finish": "metal_dark",
+        "height": 265,
+        "width": 320
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/vehicle_shelter/carport/1.0.0/75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431.glb",
+      "reviewed": true,
+      "size_bytes": 1642032,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/lamp/floor_tripod/1.0.0-f8ce2383.json",
+      "admission_sha256": "e79f1ffb1531a24160781f1eaf6461e04da363853169ce2f091537d3086882d1",
+      "bbox": {
+        "max": [
+          25.749,
+          63.083,
+          158.17
+        ],
+        "min": [
+          -25.749,
+          -22.72,
+          -0.0
+        ],
+        "size": [
+          51.497,
+          85.803,
+          158.17
+        ]
+      },
+      "family": "lamp",
+      "form": "floor_tripod",
+      "glb_relative_path": "interior/lamp/floor_tripod/1.0.0/f8ce23831640d26bba1c7dcbad963b94db95792f27243111d769e66a3dfb4135.glb",
+      "glb_sha256": "f8ce23831640d26bba1c7dcbad963b94db95792f27243111d769e66a3dfb4135",
+      "id": "lamp_floor_tripod_f8ce23831640d26b",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            25.749,
+            63.083,
+            158.17
+          ],
+          "min": [
+            -25.749,
+            -22.72,
+            -0.0
+          ],
+          "size": [
+            51.497,
+            85.803,
+            158.17
+          ]
+        },
+        "clearance_cm": {
+          "to_wall": 5,
+          "walkway": 40
+        },
+        "description": "Tripod floor lamp: three turned wooden legs gathered by a brass collar, brass stem, linen drum shade with hems and spider, opal bulb, cord with inline switch.",
+        "light_sources": [
+          {
+            "color_temperature_k": 2700,
+            "diffuser": "shade_glow",
+            "glow_objects": [
+              "bulb",
+              "shade_glow"
+            ],
+            "kind": "point",
+            "luminous_flux_lm": 810,
+            "name": "main",
+            "object": "bulb",
+            "position_cm": [
+              0,
+              0,
+              148.7
+            ],
+            "power_w": 9
+          }
+        ],
+        "mount": "floor",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "color_temperature": 2700,
+        "height": 158,
+        "leg_spread": 28,
+        "power": 9,
+        "shade_diameter": 45,
+        "shade_fabric": "linen_oat",
+        "wood": "oak"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/lamp/floor_tripod/1.0.0/f8ce23831640d26bba1c7dcbad963b94db95792f27243111d769e66a3dfb4135.glb",
+      "reviewed": true,
+      "size_bytes": 1273816,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/vase_table/small/1.0.0-0e5431fa.json",
+      "admission_sha256": "d6119b3f172f506f9805317b081a55d679135be00cef8e2e6b64c2c2a6500f91",
+      "bbox": {
+        "max": [
+          12.5,
+          12.5,
+          43.0
+        ],
+        "min": [
+          -12.5,
+          -12.5,
+          0.015
+        ],
+        "size": [
+          25.0,
+          25.0,
+          42.985
+        ]
+      },
+      "family": "vase_table",
+      "form": "small",
+      "glb_relative_path": "interior/vase_table/small/1.0.0/0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da.glb",
+      "glb_sha256": "0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da",
+      "id": "vase_table_small_0e5431fa94443cfc",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            12.5,
+            12.5,
+            43.0
+          ],
+          "min": [
+            -12.5,
+            -12.5,
+            0.015
+          ],
+          "size": [
+            25.0,
+            25.0,
+            42.985
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "detail": "existing_pbr",
+            "main": "wood_or_metal"
+          },
+          "topology": "square slab-top vase stand on four tapered splayed legs with apron and lower shelf"
+        },
+        "description": "Distinct functional topology for vase_table/small; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 25,
+        "finish": "oak",
+        "height": 43,
+        "width": 25
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/vase_table/small/1.0.0/0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da.glb",
+      "reviewed": true,
+      "size_bytes": 339104,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 85,
-  "catalog_forms": 132,
+  "catalog_families": 91,
+  "catalog_forms": 139,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -10262,6 +10872,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 130325508,
+  "total_glb_bytes": 137770152,
   "version": 1
 }

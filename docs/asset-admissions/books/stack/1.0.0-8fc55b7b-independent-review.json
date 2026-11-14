@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "8fc55b7baaabd88d5da129b7b405b17f86341873f8744de25c961fcec29c2183",
+    "key": "books__stack",
+    "observations": "Browser shows the same four books, colours, offsets and page blocks as Blender; cloth texture and spine grooves visible.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "2d602804d229e59c6f04fe7e25a13027224b5aa06635da01ba86b84cd9e70f11"
+  },
+  "browser_screenshot_sha256": "2d602804d229e59c6f04fe7e25a13027224b5aa06635da01ba86b84cd9e70f11",
+  "producer_agent": "anthropic/claude-opus-5-5 operator (thin-part bevel / quad-cap fix to clear degenerate faces), built by windows workflow.py work slot",
+  "review_attempt": "form-qa-20261114-r5",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "8fc55b7baaabd88d5da129b7b405b17f86341873f8744de25c961fcec29c2183",
+  "vision_assessment": {
+    "confidence": 0.9,
+    "decision": "approve",
+    "glb_sha256": "8fc55b7baaabd88d5da129b7b405b17f86341873f8744de25c961fcec29c2183",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "2d602804d229e59c6f04fe7e25a13027224b5aa06635da01ba86b84cd9e70f11"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "2ce5cb7180ccc6a2e6da09d9fbed287c6e492004f55ae4195d4b15b46abd26fb"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "1462dc06cb14eaf9a46d4d3a4468dbff75237f9716b10400779b1d2ae84ca2b6"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "548f0facb6f63f5aff1e2938e0dd9814ede7a9d8d9affddf2fc9ac1cc827f529"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "5defed073182ab37cfc6bf20cedd9e22fcb0e254f1755c3930c0755b7b3573c5"
+    }
+  ],
+  "visual_observations": "Four hard-cover books (terracotta largest at bottom, white, slate blue, cream on top) with offsets, distinct cloth covers with spine hinge grooves and recessed page blocks; resting cleanly on each other with no intersections or floating."
+}

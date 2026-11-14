@@ -1,0 +1,67 @@
+{
+  "attempt_id": "formqa-20261114-vase_table-small-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T16:02:46.919035+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "0e5431fa94443cfcd80836b9f9ed56902c02ee385160c4a0b25e6311de1240da"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "40334fb8737f42b2522c19a202de37f1f42809bce51f52c21fcd5ab3b58c291d"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "037532d3b160973c83b91f81e614f087ae4aa5ab645b987b286a33577b085e4c"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "235b03e266b7b0803cdf67c191ba377c96f82d173e8811edf11f9d6d5461f5e1"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "418b4521128fd7164f7e19156eba86b6e84912dfdcee7121f3f9d166cf991471"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "8d0e50bfa409033ea870fa09623fde5275cffdfd73f7cf0ef2c8df88dbf44ff3"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "9f437ed1dae37e5bfc66a06e72ae117fa9c2bb587b78dda834b02efae407d297"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "c72b8f1706c4e05d7788789caebaf3b8c0a59906e36da05cc504e1ed8d4ce1ac"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "6357996e1416ca78d816c09ab83ea4363b6c7033b7d48f2902fb1b7421943213"
+    },
+    {
+      "path": "vertex_bbox.json",
+      "role": "vertex_bbox",
+      "sha256": "bd858322e3e141e5fd27d4257d412a45c277ab9099ab2cf1766a598cb2811c10"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "3a69364f46f9482351084e960e9113557341085bc227a42d8c6933a99919a625",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:vase_table/form:small"
+}

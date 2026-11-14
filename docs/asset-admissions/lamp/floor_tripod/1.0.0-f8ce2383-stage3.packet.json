@@ -1,0 +1,67 @@
+{
+  "attempt_id": "formqa-20261114-lamp-floor_tripod-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T16:02:46.587148+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "f8ce23831640d26bba1c7dcbad963b94db95792f27243111d769e66a3dfb4135"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "2a4b127f8a9affb59b5936f2f963f53dce566341ec93bee3e0f264523b36ddd9"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "6ac2940c81c07ca79c5a374b738c172b13206a81620f2d704ed802f7d5f9bbc3"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "e7d783307b55750b376c95e08aa53e26b6bd40db1111cad2466ed03fab95d5c8"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "3627cfc2f3bb006ce4f49f6fb8fae6fe960642f0378c597e00496459894502d4"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "4138b977138f74560c38d2348da21e7f3afb1c936792688758e9c4fb7522cb79"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "3c3b8f502f33fc6097452853d10b80b56630e4c8b474b55cc0dfb22d9731d6a5"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "fd94aee9aac8c2ba5e805915032518064166121084a0f55e25451bfaefe390c1"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "269e10cedc04dc1a2026eee90d45c4c6ce211136ccfd3a1694a3b89a8021ce29"
+    },
+    {
+      "path": "vertex_bbox.json",
+      "role": "vertex_bbox",
+      "sha256": "47dc9680c58ebc3365eb853657b1d2783b6175b482e618f5f24da0328c113b4c"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "058c9f341c38d3a1774eb0b59b12b1e290445aa02c2dbe25892025d6f3ae329c",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "99bf7bbac334f934000b42339a954a6e372bb7cc",
+  "stage": 3,
+  "task_id": "family:lamp/form:floor_tripod"
+}

@@ -1,0 +1,51 @@
+{
+  "assessment_scope": "Independent visual-only review of exact GLB Blender renders and real browser WebGL capture; does not certify rights or deployment.",
+  "browser_confirmation": {
+    "browser_only_issues": [],
+    "confirm_approval": true,
+    "consistent_with_blender_renders": true,
+    "glb_sha256": "f8ce23831640d26bba1c7dcbad963b94db95792f27243111d769e66a3dfb4135",
+    "key": "lamp__floor_tripod",
+    "observations": "Oak tripod floor lamp with brass collar and stem, oat drum shade with brass trim and cord with switch matches Blender; shade is opaque by design (sheen, no transmission) and renders cleanly.",
+    "reviewer": "vision:anthropic/claude-opus-5-5",
+    "viewer_capture_sha256": "e7d783307b55750b376c95e08aa53e26b6bd40db1111cad2466ed03fab95d5c8"
+  },
+  "browser_screenshot_sha256": "e7d783307b55750b376c95e08aa53e26b6bd40db1111cad2466ed03fab95d5c8",
+  "producer_agent": "windows work-slot rebuild from main (generator source not edited in this repair round)",
+  "review_attempt": "form-qa-20261114-r2",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "f8ce23831640d26bba1c7dcbad963b94db95792f27243111d769e66a3dfb4135",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "f8ce23831640d26bba1c7dcbad963b94db95792f27243111d769e66a3dfb4135",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "e7d783307b55750b376c95e08aa53e26b6bd40db1111cad2466ed03fab95d5c8"
+  },
+  "visual_inspected_blender_angles": [
+    {
+      "path": "angles/view_1.png",
+      "sha256": "4138b977138f74560c38d2348da21e7f3afb1c936792688758e9c4fb7522cb79"
+    },
+    {
+      "path": "angles/view_2.png",
+      "sha256": "3c3b8f502f33fc6097452853d10b80b56630e4c8b474b55cc0dfb22d9731d6a5"
+    },
+    {
+      "path": "angles/view_3.png",
+      "sha256": "fd94aee9aac8c2ba5e805915032518064166121084a0f55e25451bfaefe390c1"
+    },
+    {
+      "path": "angles/view_4.png",
+      "sha256": "269e10cedc04dc1a2026eee90d45c4c6ce211136ccfd3a1694a3b89a8021ce29"
+    }
+  ],
+  "visual_observations": "Oak tripod legs gathered at a brass collar, brass stem, linen drum shade with spider and opal bulb, and a cord with inline switch running to the floor. Small shade seam visible; tech.json notes a 1.41 cm bbox difference."
+}

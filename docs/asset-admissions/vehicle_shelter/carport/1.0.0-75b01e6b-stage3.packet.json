@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-vehicle_shelter-carport-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T16:14:26.105005+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "75b01e6b0f6035902ba31b23d3ce1d9d3f54f2612209c4ae9ebb4b3dfd42f431"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "317887464498fad53f50fe317b4c3d81b3fbb5351be752927a9cae5651984554"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "187eb9c4f09f35968045bc7eedd91e0043d0548332ce654445d6c678e1697e1b"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "d9fa3d7e065dab52432203bc3f885e8ec89da549314f325916553431d153b052"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "d4d48cbec577ecb8089f3b864e4d5ce082423db41cd40337808326cb654095af"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "659455b0e6cfba1d867ab756d6aa6fc7261edb2c4c2cb9f785a955ed8846666b"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "1ea8bf0816c36a3cbded994aa417689c40721c02b128e48848b130baad372df6"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "e3edd8d0a451fd00181854859f3ebd68ec649d4883fc6bf637d134136c417f19"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "6bee462b579bdbc4852619d5dd32070e29d1ee07b8345bfd51a2f3ebe2eb3c4d"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "1b3c7080efa1bd08c0146a225ed2c58ca8cfa33b216dbfa6ae45da17863a20bd",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "91dadd87dd2147aaac38873229649c9dbe4aa12f",
+  "stage": 3,
+  "task_id": "family:vehicle_shelter/form:carport"
+}

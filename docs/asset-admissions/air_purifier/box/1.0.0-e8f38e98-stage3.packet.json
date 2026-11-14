@@ -1,0 +1,62 @@
+{
+  "attempt_id": "formqa-20261114-air_purifier-box-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-14T16:14:25.033087+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "e8f38e987c8a4d08500157a37128400402bcd4ebe30109aae6da5010e302a51b"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "ffb44cc7aa058e026a7e824ef5367ba90efcd7464a35050c1ad9fa70e69c061b"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "39493d3f0352cfc464bef9597f289dab17a22b00b98565d845754e730c78affd"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "55005a0f5f83dbc852ea3293ce6589e6d2597fbbe8959987ed33264fcf740d97"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "7cc333499876a44d7702003cc243178a66a6fbf6b170d6ba74d5e157adade254"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "9e53c957b185ea3e1d82f33e142e33107eca2ff156aaf328895212111b9b7f3f"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "7058af2f507247d88bbaf35db9a4ee68ddd721fe792a42ff7063726bf1f09909"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "a7e39dd167eec4248ccb40178b8910fead01fd44d8fa6f3033a2c3b621c6278b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "41ac864cb51b1f01d0e5263577412de62d706340b40ccf081a54edf8e3fc9088"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-evidence-assembler",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "17f8a0194fb4abe3e98944a74b732e4564ec9b8c9bfbd45a4d4998f24aebb30a",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "91dadd87dd2147aaac38873229649c9dbe4aa12f",
+  "stage": 3,
+  "task_id": "family:air_purifier/form:box"
+}
