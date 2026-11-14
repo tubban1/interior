@@ -58,6 +58,23 @@ def verify_admitted_item_metadata(packet:dict, packet_path:Path, glb:Path,
     if any(s<=0 or not math.isclose(mx-mn,s,abs_tol=0.6)
            for mn,mx,s in zip(bbox["min"],bbox["max"],bbox["size"])):
         raise ValueError("Bounding box dimensions not consistent with min/max")
+    # An item SHA binds metadata bytes, but does not by itself prove its
+    # *physical* dimensions. Compare it with the exact GLB's independent
+    # Blender reimport measurements from machine QA, also approved at the
+    # geometry gate. This prevents a false bbox pinned before review.
+    if machine.get("sha256")!=admission.get("glb_sha256") or (
+            machine.get("blender_reimport") is not True):
+        raise ValueError("Machine QA must reimport the exact approved GLB")
+    measured=(machine.get("facts") or {}).get("bbox_cm")
+    if (not isinstance(measured,list) or len(measured)!=3 or any(
+            type(v) not in (int,float) or not math.isfinite(v) or v<=0
+            for v in measured)):
+        raise ValueError("Independent Blender reimport bbox evidence missing")
+    if geometry.get("measured_bbox_cm")!=measured:
+        raise ValueError("Independent geometry admission must approve measured reimport bbox")
+    if any(abs(actual-reported)>max(2.0,0.02*reported)
+           for actual,reported in zip(measured,bbox["size"])):
+        raise ValueError("Metadata bbox contradicts exact GLB Blender reimport measurement")
     params=item.get("actual_params") or item.get("params")
     if not isinstance(params,dict) or not params:
         raise ValueError("Blender actual parameter tuple missing")
