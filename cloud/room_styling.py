@@ -114,14 +114,15 @@ def apply_accent(data: dict, changes: dict) -> None:
 def plan_natural(instruction: str) -> list[dict] | None:
     """Conservatively recognize room styling requests, not arbitrary English.
 
-    Furniture recolouring is *not* supported: GLB source materials are immutable
-    and changing an intent label must never masquerade as a visual edit.
+    Verified sofa upholstery recoloring is handled by agent_service as a
+    scene-local appearance parameter. Unsupported furniture finishes still
+    fail closed; no GLB source material is silently replaced.
     """
     t = instruction.lower()
-    # Do not silently pretend that a single furniture GLB has been recolored.
-    if any(word in t for word in ("把床改成", "家具改成", "沙发改成", "衣柜改成",
+    # Do not silently claim other, unaudited materials can be recolored.
+    if any(word in t for word in ("把床改成", "家具改成", "衣柜改成",
                                   "recolor furniture", "recolour furniture",
-                                  "recolor sofa", "recolor bed")):
+                                  "recolor bed")):
         raise engine.CloudError("FURNITURE_FINISH_UNAVAILABLE",
                                 "Published GLB furniture finishes are fixed. Choose a reviewed variant.")
     dark = any(word in t for word in ("深色", "深蓝", "深灰", "深胡桃", "墨绿",
