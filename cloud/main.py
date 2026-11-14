@@ -70,10 +70,11 @@ async def bounds_and_rate(request:Request,call_next):
         limit = 10 if request.method in ("POST","DELETE") else 60
         if not request_limit.allow(ip, "account-"+request.method, limit):
             return JSONResponse({"error":"rate limit exceeded"},status_code=429)
-    if request.url.path.startswith("/mcp") and "authorization" in request.headers:
+    public_mcp = request.url.path in ("/mcp", "/anonymous/mcp")
+    if public_mcp and "authorization" in request.headers:
         return JSONResponse({"error": "MCP is no-auth; remove stale OAuth credentials"},
                             status_code=401, headers={"Cache-Control":"no-store"})
-    if request.url.path.startswith(("/mcp", "/api/view/")):
+    if public_mcp or request.url.path.startswith("/api/view/"):
         try:
             if int(request.headers.get("content-length") or 0)>HTTP_MAX_BODY:
                 return JSONResponse({"error":"payload too large"},status_code=413)
@@ -91,7 +92,7 @@ async def bounds_and_rate(request:Request,call_next):
             # The public MCP handshake must not depend on Postgres uptime.
             # This is only a per-instance burst guard, not a global WAF quota.
             allowed=request_limit.allow(
-                ip, "mcp-" + request.method if request.url.path.startswith("/mcp")
+                ip, "mcp-" + request.method if public_mcp
                 else "viewer-" + request.method, 30 if request.method=="POST" else 60)
             if not allowed:
                 return JSONResponse({"error":"rate limit exceeded"},status_code=429)
@@ -161,5 +162,9 @@ def viewer_javascript():
 def viewer_stylesheet():
     return FileResponse(HERE / "public" / "viewer.css", media_type="text/css")
 
-# One public no-auth endpoint. Stale OAuth connections must be reconfigured.
-app.mount("/",mcp.streamable_http_app())
+# Existing ChatGPT developer app v1.0.0 was registered with the historical
+# /anonymous/mcp URL. Keep the exact same no-auth tool server at both paths;
+# both share the same request bounds, auth rejection and rate limiter.
+# Starlette mounts must be ordered most-specific first.
+app.mount("/anonymous", mcp.streamable_http_app())
+app.mount("/", mcp.streamable_http_app())
