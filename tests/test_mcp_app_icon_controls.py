@@ -92,6 +92,9 @@ class IconControlTests(unittest.TestCase):
         self.assertIn('width:44px;height:44px', self.css)
         self.assertIn('width:42px;height:42px', self.css)
         self.assertIn('id="planDimensions"', self.viewer_html)
+        # Vercel's static CSS path may be cached for an hour. A release key
+        # prevents giant unstyled SVGs when only HTML refreshed.
+        self.assertIn('href="/viewer.css?v=20261114-icons"', self.viewer_html)
 
     def test_furniture_selector_has_icon_and_full_disambiguating_label(self):
         self.assertIn('function itemIcon(family)', self.card_html)
