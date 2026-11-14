@@ -117,10 +117,11 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         return json.loads(result["content"][0]["text"])
 
     def test_anonymous_tools_list_with_no_bearer_token(self):
-        # Isolated test host explicitly mounts the no-auth server. Production
-        # app only mounts it when an operator enables the feature flag.
+        # Native installed ChatGPT still registers /anonymous/mcp. Keep it
+        # mounted until a real native app migration is verified.
         routes=[getattr(route, "path", None) for route in main.app.routes]
-        self.assertNotIn("/anonymous", routes)
+        self.assertIn("/anonymous", routes)
+        self.assertLess(routes.index("/anonymous"),len(routes)-1)
         self.assertEqual(routes[-1], "")  # MCP root mount
         self.assertIn("/", routes)
         response=self.client.post("/mcp",headers=HEADERS,json={

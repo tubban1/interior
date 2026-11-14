@@ -63,11 +63,16 @@ def verify_handshake_child():
                             content=resp.json()["result"]["contents"][0]
                             assert content["mimeType"]=="text/html;profile=mcp-app"
                             assert len(content["text"])>3000
-                    # The user has updated the app to /mcp. Remove the obsolete
-                    # /anonymous/mcp alias while retaining no-OAuth design keys.
+                    # The *installed* ChatGPT app still registers /anonymous/mcp;
+                    # do not assume the user migrated it to the canonical /mcp.
                     legacy=client.post("/anonymous/mcp",headers=HEADERS,json={
                         "jsonrpc":"2.0","id":20,"method":"tools/list","params":{}})
-                    assert legacy.status_code==404,legacy.text
+                    assert legacy.status_code==200,legacy.text
+                    assert len(legacy.json()["result"]["tools"])==9
+                    stale_legacy=client.post("/anonymous/mcp",headers={**HEADERS,
+                        "Authorization":"Bearer stale"},json={
+                        "jsonrpc":"2.0","id":18,"method":"tools/list","params":{}})
+                    assert stale_legacy.status_code==401,stale_legacy.text
                     stale=client.post("/mcp",headers={**HEADERS,
                         "Authorization":"Bearer stale"},json={
                         "jsonrpc":"2.0","id":19,"method":"tools/list","params":{}})

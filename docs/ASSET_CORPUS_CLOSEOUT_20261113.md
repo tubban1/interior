@@ -49,9 +49,9 @@ The five-stage dashboard validates this **historical migration ledger** when pre
 
 ## Outstanding blockers (do not mark complete prematurely)
 
-- 36 Mac-only GLB SHAs lack proof of a Windows copy or independent off-device backup.
+- **Resolved 2026-11-14:** all 73 Mac GLB SHA versions are now held by Windows, including 36 transferred and verified byte-for-byte. The remaining 643 historical unique SHA variants are *not* 643 approved furniture forms and require Family/Form candidate disposition. Historical cleanup is separate from published catalog.
 - 643 historical SHA variants remain the legacy migration corpus; the two signed Stage-3 Ready models have now completed independent Stage-4 seven-gate admissions and immutable Blob SHA verification (2026-11-14). They are the only two formally Published models. The remaining historical variants are NOT yet approved.
-- Vercel Blob contains 2 uploaded, remote-SHA-verified GLB bytes; production manifest includes these same two pinned published entries. The 36 Mac-only legacy GLB versions were physically handed over to Windows with SHA-verified receipts on 2026-11-14. Do not count them as automatically Ready.
+- Vercel Blob contains 2 uploaded, remote-SHA-verified GLB bytes; production manifest includes these same two pinned published entries. The 36 Mac-only legacy GLB versions were physically handed over to Windows with SHA-verified receipts on 2026-11-14. Latest physical census: Windows 721 files/643 SHA, Mac 74 files/73 SHA, 73 hashes shared, zero Mac-only, combined 795 copies / 643 unique SHA; 92/92 cloud Manifest SHA locally found. Do not count any unreviewed historic copies as Ready.
 - Public HTTPS MCP initialize and tools/list work, but ChatGPT's installed Interior connector returns a world2.co SSE 404. A native ChatGPT create/edit/get_scene/delete test is still blocked.
 - Vercel's saved domain branch mapping remains mac/openai-review-contract even though its current access alias is on main.
 - Neon Preview has 2 active drafts and 7 old auth users/sessions. These are not GLB or parameter tables, but must not be deleted as a side effect of catalog maintenance.
