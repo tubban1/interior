@@ -15,12 +15,12 @@ const card = path.join(root, 'cloud/ui/scene-card-v1.html');
 const viewer = path.join(root, 'cloud/ui/viewer.html');
 const scene = {
   ok: true, status: 'ready', completion: 'furnished_scene',
-  revision: 4, design_id: 'imd_browser_icon_qa',
+  revision: 4, design_id: 'imd_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
   viewer_url: 'https://interior.world2.co/view/imd_browser_icon_qa#v=test-signed-view-only',
-  room: {outline_cm:[[0,0],[400,0],[400,350],[0,350]],
+  room: {zones:[{id:'zone_01',polygon_cm:[[0,0],[400,0],[400,350],[0,350]]}],outline_cm:[[0,0],[400,0],[400,350],[0,350]],
     floor_color:'#795640', wall_color:'#647184', room_function:'bedroom'},
   objects: [
-    {id:'child_bed', family:'child_bed', form:'low', position_cm:[115,95,0],extent_xy_cm:[155,83]},
+    {id:'child_bed', family:'child_bed', form:'low', position_cm:[115,95,0],rotation_deg:0,zone:'zone_01',extent_xy_cm:[155,83]},
     {id:'children_desk',family:'children_desk',form:'adjustable',position_cm:[310,80,0],extent_xy_cm:[110,65]},
     {id:'wardrobe',family:'wardrobe',form:'sliding',position_cm:[120,270,0],extent_xy_cm:[180,68]},
     {id:'bookcase',family:'shelf',form:'bookcase',position_cm:[335,255,0],extent_xy_cm:[80,32]},
@@ -86,6 +86,64 @@ fs.writeFileSync(harnessPath, `<!doctype html><html><head><meta name="viewport" 
       const opens=await page.evaluate(()=>window.__hostMessages.filter(x=>x.method==='ui/open-link'));
       assert.equal(opens.length,1);
       assert.equal(opens[0].params.url,scene.viewer_url);
+      // MCP Apps host tool-input grants editing only to this first-party
+      // in-memory widget. No URL or DOM ever receives the owner key.
+      await page.evaluate((seed)=>{
+        window.__qaScene=seed;
+        window.addEventListener('message',event=>{
+          if(event.source!==document.querySelector('iframe').contentWindow) return;
+          const m=event.data;
+          if(m.method!=='tools/call')return;
+          let payload;
+          if(m.params.name==='refine_design') {
+            const op=m.params.arguments.operations[0];
+            window.__qaScene={...window.__qaScene,revision:5,
+              objects:window.__qaScene.objects.map(o=>o.id===op.item_id?{
+                ...o,position_cm:[
+                  200+op.changes.place.offset_cm[0],
+                  175+op.changes.place.offset_cm[1],0],
+                rotation_deg:op.changes.rotation.yaw_quadrant*90
+              }:o)};
+            payload={ok:true,status:'ready',revision:5};
+          } else if (m.params.name==='get_scene')payload=window.__qaScene;
+          else payload={ok:false,error:{code:'UNKNOWN_TOOL'}};
+          event.source.postMessage({jsonrpc:'2.0',id:m.id,
+            result:{structuredContent:payload}},'*');
+        });
+        document.querySelector('iframe').contentWindow.postMessage({
+          jsonrpc:'2.0',method:'ui/notifications/tool-input',
+          params:{arguments:{design_id:seed.design_id,design_key:'private-test-owner-key'}}},'*');
+      },scene);
+      const canvas=frame.locator('#plan');
+      const clickPoint=await canvas.evaluate(el=>{
+        const rect=el.getBoundingClientRect();
+        const scale=Math.min(370/400,160/350);
+        const tx=(450-scale*400)/2,ty=(220-scale*350)/2+8;
+        return {x:rect.x+(tx+115*scale)*rect.width/450,
+                y:rect.y+(ty+95*scale)*rect.height/220};
+      });
+      const frameBox=await page.locator('#app').boundingBox();
+      await page.mouse.move(frameBox.x+clickPoint.x,frameBox.y+clickPoint.y);
+      await page.mouse.down();
+      await page.mouse.move(frameBox.x+clickPoint.x+15,frameBox.y+clickPoint.y,{steps:3});
+      await page.mouse.up();
+      assert.equal(await frame.locator('#saveEdit').isDisabled(),false);
+      await frame.locator('#rotate').click();
+      await frame.locator('#saveEdit').click();
+      await page.waitForFunction(()=>window.__hostMessages.some(
+        x=>x.method==='tools/call'&&x.params.name==='get_scene'));
+      const edits=await page.evaluate(()=>window.__hostMessages.filter(
+        x=>x.method==='tools/call'));
+      assert.deepEqual(edits.map(x=>x.params.name),['refine_design','get_scene']);
+      assert.equal(edits[0].params.arguments.design_key,'private-test-owner-key');
+      assert.equal(edits[0].params.arguments.expected_revision,4);
+      assert.equal(edits[0].params.arguments.operations[0].changes.place.zone,'zone_01');
+      assert.equal(edits[0].params.arguments.operations[0].changes.place.at,'editor');
+      assert.equal(edits[0].params.arguments.operations[0].changes.rotation.yaw_quadrant,1);
+      await frame.locator('#hint').getByText('修改已验证并保存',{exact:false}).waitFor();
+      assert.equal(await frame.locator('#saveEdit').isDisabled(),true);
+      const visibleBody=await frame.locator('body').textContent();
+      assert(!visibleBody.includes('private-test-owner-key'));
       const widthInfo=await page.evaluate(()=>{
         const f=document.querySelector('#app');
         return {outer:document.documentElement.scrollWidth, viewport:window.innerWidth, iframe:f.getBoundingClientRect().width};

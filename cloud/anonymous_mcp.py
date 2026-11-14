@@ -38,6 +38,15 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "agent-selected furniture. refine_design also supports natural "
             "dark-colour/children mural instructions or operations set_finishes "
             "and set_wall_theme, without recolouring immutable GLBs. "
+            "When a user provides a reference photo, the CALLING AGENT should "
+            "describe visible evidence and uncertainty, set brief.space_type "
+            "and required functional zones, and never guess measured dimensions; "
+            "reference imagery is not ingested by this MCP server. "
+            "Commercial spaces must not fall back to generic study/office "
+            "furniture; missing refrigeration, POS and display fixtures "
+            "must be disclosed. Existing get_scene UI supports owner-authorized "
+            "drag/quarter-turn through refine_design on hosts delivering "
+            "tool-input; signed external Viewer remains read-only. "
             "No door or window is inferred."
         ),
     }
@@ -292,6 +301,33 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "可用 create_design 的结构化 items 或分次 add_furniture；"
             "发生碰撞必须调整关系/规格，不能悄悄删掉必要家具。"
             "设计完成后调用 get_scene，注明尚未满足的需求。"
+        )
+
+    @service.prompt(name="extract_reference_design_brief",
+                    title="Interior · Reference image to factual design brief",
+                    description="Translate an image the calling Agent can see into bounded design evidence, without guessing dimensions or nonexistent furniture.")
+    def extract_reference_design_brief(requirements: str,
+                                       observed_image: str = "image in current chat") -> str:
+        return (
+            "Interior 图片参考设计流程。先仔细观察用户在聊天中上传的原始图片，"
+            "只描述明确可见的事实，不猜测物理尺寸、隐藏门窗、家具品牌或商品材质。"
+            "如图片看不清，明确写未知，不要声称服务端已经接收图片。"
+            "用户目标：" + requirements[:1000] + "；图片说明：" + observed_image[:300] + "。"
+            "向 create_design 的 brief 传入：space_type（从 convenience_cafe、"
+            "convenience_store、bakery_cafe 或普通家居房型选择）、"
+            "reference_kind='chat_image_observation'、"
+            "measurement_status='unknown'（除非用户另行实测）、"
+            "evidence_summary、reference_observations（明确看见的特征）、"
+            "functional_zones（空间分区）、must_have（不可省略的功能设备）、"
+            "uncertainties（未知信息），并将客户说的风格配色放入 style、palette。"
+            "案例：便利店+轻食咖啡必须识别零售货架、收银、饮料冷柜、咖啡吧台、"
+            "烘焙展示区、客人动线与座位，不能自动退化成 multi_use 的书桌和扶手椅。"
+            "请调用 get_capabilities 核对已发布的具体模型。"
+            "没有尺寸时只返回概念并请用户确认空间宽深；"
+            "用户明确同意使用示例尺寸时标为 estimated。"
+            "缺少已批准的冷柜、收银台或玻璃展示柜时必须报告 missing_roles，"
+            "不能拿普通桌子伪装成冷柜/收银台，也不能声称完整设计已保存。"
+            "照片分析由 Agent 执行，不使用未开放的 media_refs 上传途径。"
         )
 
     @service.prompt(name="review_design_quality", title="Interior · Design quality review",

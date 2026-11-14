@@ -159,7 +159,7 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             'jsonrpc':'2.0','id':10,'method':'prompts/list','params':{}})
         self.assertEqual(listed.status_code,200,listed.text)
         names=[p['name'] for p in listed.json()['result']['prompts']]
-        self.assertEqual(names,['design_room_concepts','review_design_quality'])
+        self.assertEqual(names,['design_room_concepts','extract_reference_design_brief','review_design_quality'])
         result=self.client.post('/mcp',headers=HEADERS,json={
             'jsonrpc':'2.0','id':11,'method':'prompts/get',
             'params':{'name':'design_room_concepts','arguments':{
@@ -171,6 +171,15 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         for key in ('儿童床','可调节儿童书桌','两套','get_capabilities','get_scene','estimated'):
             self.assertIn(key,text)
         self.assertNotIn('design_key=',text)
+        image_guide=self.client.post('/mcp',headers=HEADERS,json={
+            'jsonrpc':'2.0','id':13,'method':'prompts/get',
+            'params':{'name':'extract_reference_design_brief','arguments':{
+                'requirements':'参考图设计便利店+轻食咖啡'}}})
+        self.assertEqual(image_guide.status_code,200,image_guide.text)
+        guide=str(image_guide.json())
+        for term in ('reference_observations','must_have','convenience_cafe',
+                     'get_capabilities','missing_roles'):
+            self.assertIn(term,guide)
         review=self.client.post('/mcp',headers=HEADERS,json={
             'jsonrpc':'2.0','id':12,'method':'prompts/get',
             'params':{'name':'review_design_quality', 'arguments':{
@@ -204,6 +213,68 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             "design_id":created["design_id"],
             "design_key":created["design_key"]})
         self.assertTrue(deleted["deleted"])
+
+    def test_user_drags_furniture_refine_via_owner_key_and_can_undo(self):
+        created=self.invoke("create_design",{
+            "request":"儿童卧室空房，测试3D家具直接编辑",
+            "room_width_cm":600,"room_depth_cm":500,"room_function":"bedroom",
+            "allow_empty_room":True})
+        self.assertEqual(created["status"],"ready",created)
+        design_id,key=created["design_id"],created["design_key"]
+        added=self.invoke("add_furniture",{
+            "design_id":design_id,"design_key":key,
+            "expected_revision":1,"item":{
+                "id":"bed_test","family":"child_bed","form":"low",
+                "params":{},"place":{"zone":"zone_01","at":"center"}}})
+        self.assertEqual(added["revision"],2,added)
+        prior=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+        self.assertEqual(prior["objects"][0]["zone"],"zone_01")
+        self.assertEqual(prior["room"]["zones"][0]["id"],"zone_01")
+        self.assertNotIn(key,repr(prior))
+        changed=self.invoke("refine_design",{
+            "design_id":design_id,"design_key":key,"expected_revision":2,
+            "instruction":"在MCP App中拖动儿童床并旋转90度",
+            "operations":[{"type":"edit","item_id":"bed_test","changes":{
+                "place":{"zone":"zone_01","at":"editor","offset_cm":[55,-40]},
+                "rotation":{"yaw_quadrant":1}
+            }}]})
+        self.assertEqual(changed["status"],"ready",changed)
+        self.assertEqual(changed["revision"],3)
+        saved=self.invoke("get_scene",{"design_id":design_id,"design_key":key})
+        self.assertEqual(saved["objects"][0]["position_cm"][:2],[55,-40])
+        self.assertEqual(saved["objects"][0]["rotation_deg"],90)
+        self.assertEqual(saved["affected_item_ids"],["bed_test"])
+        stale=self.invoke("refine_design",{
+            "design_id":design_id,"design_key":key,"expected_revision":2,
+            "instruction":"stale move",
+            "operations":[{"type":"edit","item_id":"bed_test","changes":{
+                "place":{"zone":"zone_01","at":"editor","offset_cm":[60,-40]}
+            }}]})
+        self.assertEqual(stale["error"]["code"],"VERSION_CONFLICT")
+        bad=self.invoke("refine_design",{
+            "design_id":design_id,"design_key":key,"expected_revision":3,
+            "instruction":"Move into wall",
+            "operations":[{"type":"edit","item_id":"bed_test","changes":{
+                "place":{"zone":"zone_01","at":"editor","offset_cm":[295,0]}
+            }}]})
+        self.assertEqual(bad["error"]["code"],"INVALID_LAYOUT")
+        self.assertEqual(self.invoke("get_scene",{
+            "design_id":design_id,"design_key":key})["revision"],3)
+        denied=self.invoke("refine_design",{
+            "design_id":design_id,"design_key":"wrong-design-key",
+            "expected_revision":3,"instruction":"hijack",
+            "operations":[{"type":"edit","item_id":"bed_test","changes":{
+                "place":{"zone":"zone_01","at":"editor","offset_cm":[0,0]}
+            }}]})
+        self.assertEqual(denied["error"]["code"],"DESIGN_ACCESS_DENIED")
+        undone=self.invoke("undo_design",{
+            "design_id":design_id,"design_key":key,"expected_revision":3})
+        self.assertEqual(undone["revision"],4)
+        restored=self.invoke("get_scene",{
+            "design_id":design_id,"design_key":key})
+        self.assertEqual(restored["objects"],prior["objects"])
+        self.assertTrue(self.invoke("delete_design",{
+            "design_id":design_id,"design_key":key})["deleted"])
 
     def test_room_style_natural_refinement_undo_roundtrip(self):
         created=self.invoke("create_design",{

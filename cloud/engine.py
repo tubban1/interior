@@ -6,6 +6,7 @@ Only exact pre-baked parameter tiers may be referenced.
 from __future__ import annotations
 import copy
 import json
+import math
 import pathlib
 import re
 
@@ -138,7 +139,35 @@ def compile_scene(scene):
         rel = item.get("place")
         if not isinstance(rel, dict) or len(set(rel) & {"wall","walls","zone","relative_to","around","on","attach_to"}) != 1:
             raise CloudError("AMBIGUOUS_ANCHOR", "Exactly one primary anchor is required", reference=iid)
+        # Bounded UI editing uses a zone-relative offset, NEVER a raw global
+        # position. Full scene validation (bounds/collisions/doors/clearance)
+        # still runs. This is the only supported point-placement relation.
+        if "zone" in rel and rel.get("at") == "editor":
+            offset = rel.get("offset_cm")
+            if not (isinstance(offset, list) and len(offset) == 2
+                    and all(type(n) in (int, float) and math.isfinite(n)
+                            and -2000 <= n <= 2000 for n in offset)
+                    and set(rel) == {"zone", "at", "offset_cm"}):
+                raise CloudError("INVALID_EDITOR_PLACEMENT",
+                                 "Editor point requires finite zone-relative [dx,dy] offsets")
+        if "offset_cm" in rel and rel.get("at") != "editor":
+            raise CloudError("INVALID_EDITOR_PLACEMENT", "Offsets are only valid for editor anchors")
+        rotation = item.get("rotation")
+        if isinstance(rotation, dict) and "yaw_quadrant" in rotation:
+            if (set(rotation) != {"yaw_quadrant"}
+                    or type(rotation["yaw_quadrant"]) is not int
+                    or rotation["yaw_quadrant"] not in range(4)):
+                raise CloudError("INVALID_EDITOR_ROTATION",
+                                 "Use a 0–3 quarter-turn for floor furniture")
+            # Keep rotation/pivot safe and predictable for user edits.
+            if "zone" not in rel:
+                raise CloudError("INVALID_EDITOR_ROTATION",
+                                 "Quarter-turn edits require a zone anchor")
         asset = find_asset(item["family"], item["form"], item.get("params", {}))
+        if "zone" in rel and rel.get("at") == "editor":
+            if asset.get("metadata", {}).get("mount", "floor") != "floor":
+                raise CloudError("INVALID_EDITOR_PLACEMENT",
+                                 "Direct drag edits are only supported for floor items")
         selected_assets[iid] = asset
         models[iid] = {"bbox_cm": asset["bbox"], "metadata": asset["metadata"],
                        "actual_params": asset["params"], "family": asset["family"], "form": asset["form"]}

@@ -105,6 +105,27 @@ class IconControlTests(unittest.TestCase):
         self.assertIn('b.setAttribute("aria-pressed",selected===o.id?', self.card_html)
         self.assertIn('context.fillText(label(object.family)', self.card_html)
 
+    def test_editor_controls_use_host_tool_bridge_and_never_embed_owner_key(self):
+        html=self.card_html
+        for label in ("将选中家具旋转90度","取消未保存的家具修改",
+                      "验证并保存家具修改"):
+            self.assertIn('aria-label="'+label+'"',html)
+        self.assertIn('method==="ui/notifications/tool-input"',html)
+        self.assertIn('window.openai?.toolInput',html)
+        self.assertIn('name:"refine_design"',html)
+        self.assertIn('name:"get_scene"',html)
+        self.assertIn('await request("ui/message",{role:"user"',html)
+        self.assertIn('offset_cm:[Math.round((x-mid[0])*10)/10',html)
+        self.assertIn('yaw_quadrant:',html)
+        self.assertIn('修改已验证并保存',html)
+        self.assertIn('当前预览尚未写入',html)
+        self.assertIn('Never render,',html)
+        self.assertNotIn('localStorage',html)
+        self.assertNotIn('sessionStorage',html)
+        self.assertNotIn('fetch(',html)
+        self.assertIn('canvas.addEventListener("pointerdown"',html)
+        self.assertIn('canvas.addEventListener("pointermove"',html)
+
     def test_mcp_resource_keeps_isolated_messaging_not_external_scripts(self):
         self.assertEqual(self.app.external_scripts, [])
         self.assertIn('window.parent.postMessage({jsonrpc:"2.0"', self.card_html)

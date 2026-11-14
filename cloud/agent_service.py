@@ -50,18 +50,35 @@ def capabilities() -> dict:
         "tools": ["get_capabilities", "create_design", "get_design", "refine_design",
                   "add_furniture", "remove_furniture", "undo_design", "delete_design",
                   "get_scene"],
-        "design_prompts": ["design_room_concepts", "review_design_quality"],
-        "design_recipe_examples": ["children_bedroom", "tea_room", "living", "bedroom", "study"],
+        "design_prompts": ["design_room_concepts", "review_design_quality",
+                           "extract_reference_design_brief"],
+        "design_recipe_examples": ["children_bedroom", "tea_room", "living", "bedroom", "study",
+                                  "convenience_cafe", "convenience_store", "bakery_cafe"],
         "automatic_layout": {"mode": "verified_multi_candidate",
                              "strategies": 3, "max_trials_per_strategy": 85,
                              "requires_published_assets": True,
                              "honors_exact_items": True},
-        "input_modes": ["text", "measured_dimensions_cm", "structured_space"],
+        "input_modes": ["text", "measured_dimensions_cm", "structured_space",
+                        "agent_extracted_image_observations"],
         "supported_room_types": ["living","dining","bedroom","multi_use"],
+        "commercial_design": {
+            "recognized_uses": ["convenience_cafe","convenience_store","bakery_cafe"],
+            "catalog_gap_policy": "needs_input: no fallback to generic multi_use",
+            "photo_upload_bridge": False,
+            "reference_image_handled_by": "calling_agent",
+        },
         "natural_language_edits": ["add approved furniture","resize to approved tier",
                                    "room colour palette", "procedural child-themed accent wall",
                                    "remove wall decoration", "remove furniture","undo",
                                    "resume saved design"],
+        "interactive_editing": {
+            "surface": "embedded_mcp_app_card",
+            "views": ["floor_preview", "axonometric_preview"],
+            "actions": ["select", "drag", "rotate_quarter_turn", "cancel", "save"],
+            "save_via": "refine_design with owner key and expected_revision",
+            "host_tool_input_required": True,
+            "external_glb_viewer_read_only": True,
+        },
         "room_refinements": {
             "operations": ["set_finishes", "set_wall_theme"],
             "wall_themes": sorted(room_styling.THEMES),
@@ -74,9 +91,11 @@ def capabilities() -> dict:
         "photo_upload_available": False,
         "catalog": {"published_approved_assets": published, "furniture_ready": published > 0,
                     "published_forms": [{"family":f,"form":v} for f,v in approved_forms]},
-        "notes": "An Agent translates user requests into a structured room and edits. "
-                 "Existing photos/blueprints require a future authorized media_ref bridge; "
-                 "unreviewed GLBs are never published."
+        "notes": "The calling Agent may read a reference image and pass its factual "
+                 "observations as a structured brief; the server cannot ingest raw "
+                 "image bytes/media_refs. Missing commercial fixtures block a final "
+                 "design instead of being silently substituted by a home-office kit. "
+                 "No unreviewed GLBs are published."
     }
 
 # Deterministic initial retrieval stays SERVER-SIDE. Agents never need the
@@ -397,6 +416,8 @@ def select_added_furniture(row: dict, instruction: str) -> dict:
 _BRIEF_KEYS = {
     "purpose", "style", "mood", "palette", "capacity", "must_have",
     "avoid", "evidence_summary", "measurement_status",
+    "space_type", "functional_zones", "reference_observations",
+    "uncertainties", "reference_kind",
 }
 
 
@@ -408,7 +429,8 @@ def normalized_brief(brief: dict | None) -> dict:
                                 "Provide only supported design-brief fields")
     result = {}
     for key, value in brief.items():
-        if key in ("must_have", "avoid", "palette"):
+        if key in ("must_have", "avoid", "palette", "functional_zones",
+                   "reference_observations", "uncertainties"):
             if not isinstance(value, list) or len(value) > 12 or any(
                 not isinstance(x, str) or not 1 <= len(x.strip()) <= 80
                 for x in value
@@ -418,6 +440,14 @@ def normalized_brief(brief: dict | None) -> dict:
         elif key == "capacity":
             if type(value) is not int or not 1 <= value <= 30:
                 raise engine.CloudError("INVALID_DESIGN_BRIEF", "capacity must be 1?30")
+            result[key] = value
+        elif key == "space_type":
+            if value not in (set(layout_planner.RECIPES) | {"living", "dining", "bedroom", "multi_use"}):
+                raise engine.CloudError("INVALID_DESIGN_BRIEF", "Unknown room use")
+            result[key] = value
+        elif key == "reference_kind":
+            if value not in ("chat_image_observation", "text", "floorplan"):
+                raise engine.CloudError("INVALID_DESIGN_BRIEF", "Invalid reference type")
             result[key] = value
         elif key == "measurement_status":
             if value not in ("verified", "estimated", "unknown"):
@@ -432,6 +462,16 @@ def normalized_brief(brief: dict | None) -> dict:
 
 
 _REQUIRED_ROLES = (
+    (("饮料冷柜", "冷藏饮料柜", "饮料冰柜", "drink cooler", "beverage cooler",
+      "refrigerated drinks", "glass-door fridge", "玻璃门冷柜"), {"beverage_cooler", "display_fridge"}),
+    (("烘焙展示柜", "面包展示柜", "玻璃烘焙柜", "bakery display", "pastry display",
+      "glass bakery case"), {"bakery_display"}),
+    (("收银台", "收银柜", "收银机", "收银区域", "checkout counter", "checkout register", "pos terminal"),
+     {"checkout_counter"}),
+    (("零售货架", "商品货架", "便利店货架", "retail shelves", "store shelving", "shelf racks"),
+     {"utility_shelf", "retail_shelf", "gondola_shelf"}),
+    (("咖啡吧台", "轻食吧台", "吧台", "coffee counter", "service counter"),
+     {"bar_table", "coffee_counter"}),
     # More specific needs must precede generic 'bed' and 'storage' matching.
     (("儿童床", "child bed", "children's bed", "kids bed"), {"child_bed"}),
     (("床头柜", "nightstand", "bedside table"), {"cabinet", "bedside_table"}),
@@ -481,10 +521,20 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
                 "question": "Image ingestion is not enabled in this release. Please describe the room and provide measurements.",
                 "reason": "media_upload_not_available"}
     if space is None:
+        concept_type = layout_planner.classify(request, {}, prepared_brief)
+        unavailable = []
+        if concept_type in ("convenience_cafe", "convenience_store", "bakery_cafe"):
+            unavailable = [role for role, forms, required in layout_planner.RECIPES[concept_type]
+                           if required and not any(
+                               a.get("reviewed") and a.get("public_url")
+                               for family, form in forms
+                               for a in engine.TIERS.get((family, form), ()))]
         return {"ok": True, "status": "concept",
                 "saved": False, "completion": "concept_only",
                 "summary": request,
                 "brief": prepared_brief,
+                "room_recipe": concept_type,
+                "missing_roles": unavailable,
                 "question": "For a measured layout, what are the room width and depth in centimetres?",
                 "reason": "space_measurements_required",
                 "required": ["room_width_cm", "room_depth_cm"],
@@ -509,11 +559,24 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
                     reason = "required_seating_unavailable"
                 elif not capabilities()["catalog"]["published_approved_assets"]:
                     reason = "approved_furniture_unavailable"
+            missing = planned.get("missing_roles", [])
+            if reason == "required_furniture_unavailable":
+                question = ("Required furniture roles are not yet QA-approved and "
+                            "published. Changing room dimensions cannot produce "
+                            "missing models; publish the missing roles or "
+                            "explicitly revise the design requirements.")
+            else:
+                question = ("No validated layout fits the approved furniture, "
+                            "room clearance and requested seating. Change room "
+                            "dimensions or a requirement and retry.")
             return {"ok": True, "status": "needs_input", "reason": reason,
-                    "question": "The approved catalog or available safe floor area cannot fulfil all core furniture and seating roles. Try changing the measured room or requested capacity.",
-                    "missing_roles": planned.get("missing_roles", []),
+                    "question": question,
+                    "missing_roles": missing,
+                    "available_roles": planned.get("available_roles", []),
+                    "room_recipe": planned.get("recipe"),
                     "candidates_checked": planned.get("candidates_checked", 0),
-                    "brief": prepared_brief}
+                    "brief": prepared_brief, "saved": False,
+                    "completion": "awaiting_approved_furniture"}
         items = planned["items"]
         unmet = missing_requirements(prepared_brief, items)
         if unmet:
@@ -610,7 +673,7 @@ def render_projection(row: dict) -> dict:
     for item in solution.get("items", []):
         permitted_items.append({key: copy.deepcopy(item[key])
             for key in ("id", "family", "form", "asset_id", "glb_url",
-                        "position_cm", "rotation_deg", "extent_xy_cm")
+                        "position_cm", "rotation_deg", "extent_xy_cm", "zone")
             if key in item})
     return {
         "ok": True,
@@ -667,6 +730,10 @@ def scene_projection(row: dict, viewer_url: str | None = None) -> dict:
         "assumptions": (row.get("data") or {}).get("intent", {}).get("assumptions", []),
         "affected_item_ids": (row.get("data") or {}).get("intent", {}).get("affected_item_ids", []),
         "room": {"outline_cm": full["layout"]["outline_cm"],
+                 "zones": [
+                     {"id": z["id"], "polygon_cm": copy.deepcopy(z["polygon_cm"])}
+                     for z in (row.get("layout") or {}).get("zones", [])
+                 ],
                  "room_function": full["layout"]["parameters"]["room_function"],
                  "floor_color": (full["layout"]["parameters"].get("surfaces") or {}).get("floor", {}).get("color","#C6AE8D"),
                  "wall_color": (full["layout"]["parameters"].get("surfaces") or {}).get("wall", {}).get("color","#F0E7D9"),
@@ -676,7 +743,7 @@ def scene_projection(row: dict, viewer_url: str | None = None) -> dict:
         # not raw solver internals, private catalog scores or full GLB URLs.
         "objects": [{key: item[key] for key in
                      ("id", "family", "form", "asset_id", "position_cm",
-                      "rotation_deg", "extent_xy_cm") if key in item}
+                      "rotation_deg", "extent_xy_cm", "zone") if key in item}
                     for item in full["solution"]["items"]],
     }
 
@@ -807,7 +874,15 @@ def revision_transform(row: dict, expected_revision: int, instruction: str,
             if not isinstance(changes, dict) or not changes or set(changes) - {"params", "place", "rotation", "form", "family"}:
                 raise engine.CloudError("INVALID_CHANGES", "Only approved item fields may change")
             for key, value in changes.items():
-                if key in ("params", "place") and isinstance(value, dict):
+                # A new zone editor anchor REPLACES the old wall/relative/on
+                # relation. Merging would leave two anchors and reject a valid
+                # user move. Partial legacy edits still merge as before.
+                if (key == "place" and isinstance(value, dict)
+                        and any(k in value for k in
+                                ("zone","wall","walls","relative_to","around",
+                                 "on","attach_to"))):
+                    target[key] = copy.deepcopy(value)
+                elif key in ("params", "place") and isinstance(value, dict):
                     target.setdefault(key, {}).update(copy.deepcopy(value))
                 else:
                     target[key] = copy.deepcopy(value)
