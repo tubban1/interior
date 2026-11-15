@@ -1,4 +1,4 @@
-﻿"""Interior no-auth MCP with design-scoped capabilities.
+"""Interior no-auth MCP with design-scoped capabilities.
 
 No account IDs or client-supplied owners. Read/write/delete require a private
 random design key, verified against a digest inside the database transaction.
@@ -40,6 +40,14 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "For safe retries after network timeout, generate a cryptographically "
             "random 32+ char base64url token and pass brief.retry_token; retry "
             "with the exact same token and input to recover the same design. "
+            "Choose a TOOL by intent: NEW ROOM -> create_design; ADD one new "
+            "furniture item -> add_furniture (never refine_design); CHANGE an "
+            "existing item or room finish -> refine_design; REMOVE an existing "
+            "item -> remove_furniture; UNDO latest change -> undo_design; "
+            "permanently DELETE draft -> delete_design. Read get_design first "
+            "to obtain item IDs and current revision, then get_scene after "
+            "successful edits. A needs_input, needs_generation or error result "
+            "is NOT a completed design. "
             "For a measured full-room design omit items to use the verified "
             "multi-candidate automatic layout planner; send items for exact "
             "agent-selected furniture. refine_design also supports natural "
@@ -89,7 +97,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     def viewer(design_id: str):
         return view_access.url(design_id, base_url)
 
-    @service.tool(name="get_capabilities", title="Interior capabilities and model discovery", description="Public anonymous Interior room-design capabilities.",
+    @service.tool(name="get_capabilities", title="Interior capabilities and model discovery", description="Read this compact capability summary first to learn the supported room types, published furniture coverage, tool-selection workflow, catalog discovery and limitations. Read-only.",
                   annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
     def get_capabilities() -> dict[str, Any]:
@@ -100,7 +108,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="create_design", title="Create room or discover model catalog", description="Create a private anonymous room; or use goal=catalog_search and request=query/family:<family>/form:<family>/<form> for a bounded READ-ONLY catalog lookup without creating a design. Private design_key is returned once for actual creation.",
+    @service.tool(name="create_design", title="Create room or discover model catalog", description="Create a NEW private room from measured dimensions and design intent. Do not use to change an existing draft. Alternatively goal=catalog_search performs a bounded READ-ONLY model lookup (no draft created). For a created draft the private design_key is returned once; protect it.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def create_design(request: str, goal: str = "new_design",
@@ -197,7 +205,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="get_design", title="Read private room design", description="Read compact room positions and current parameters without the large per-object editor Schema. Requires private design_key; preferred Agent read after edits. No listing.",
+    @service.tool(name="get_design", title="Read private room design", description="READ an existing authorized draft with design_id and private design_key. Return compact item IDs, positions and latest revision; call before versioned edits or to confirm an edit. No changes or global listing.",
                   annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
     async def get_design(design_id: str, design_key: str) -> dict[str, Any]:
@@ -207,7 +215,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="refine_design", title="Refine room and furniture", description="Change furniture in one anonymous design; requires the matching design_key and current revision.",
+    @service.tool(name="refine_design", title="Refine room and furniture", description="CHANGE an EXISTING furniture item (position, parameter, material) or room finish. Requires design_id, private design_key and expected_revision; use an observed item_id for item edits. To ADD a new chair/table/lamp use add_furniture instead, NOT refine_design. To REMOVE use remove_furniture. No new-item creation by natural refine instructions.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def refine_design(design_id: str, design_key: str, expected_revision: int,
@@ -238,6 +246,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                         planned.append({"type": "set_wall_theme",
                                         "changes": changes["accent_wall"]})
                 elif item_id is None and changes is None:
+                    if agent_service.is_add_furniture_intent(instruction):
+                        raise engine.CloudError(
+                            "USE_ADD_FURNITURE",
+                            "This asks to ADD a new item: use add_furniture with the current revision, not refine_design")
                     planned = room_styling.plan_natural(instruction)
                     colour_edit = agent_service.plan_appearance_refinement(old, instruction)
                     if colour_edit is None:
@@ -261,17 +273,20 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                 return parameter_system.needs_generation(
                     exc.details["family"],exc.details["form"],exc.details["params"])
             if exc.code in ("WINDOW_LOCATION_REQUIRED","REFINE_TARGET_REQUIRED", "REFINE_CHANGES_REQUIRED",
-                            "FURNITURE_NOT_READY", "NO_APPROVED_SIZE",
+                            "USE_ADD_FURNITURE", "FURNITURE_NOT_READY", "NO_APPROVED_SIZE",
                             "FURNITURE_FINISH_UNAVAILABLE", "REFINE_MATERIAL_REQUIRED",
                             "NO_ACCENT_WALL",
                             "ACCENT_WALL_HAS_OPENINGS", "ACCENT_WALL_TOO_SHORT"):
-                return {"ok": True, "status": "needs_input",
-                        "reason": exc.code.lower(), "question": str(exc)[:180]}
+                answer = {"ok": True, "status": "needs_input",
+                          "reason": exc.code.lower(), "question": str(exc)[:180]}
+                if exc.code == "USE_ADD_FURNITURE":
+                    answer["suggested_tool"] = "add_furniture"
+                return answer
             return fail(exc)
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="add_furniture", title="Add reviewed furniture", description="Add a QA-approved piece of furniture to one anonymous design using its design_key.",
+    @service.tool(name="add_furniture", title="Add reviewed furniture", description="ADD exactly ONE new QA-approved furniture item to an EXISTING draft. Use this tool when the user says add, place or insert a new chair, lamp, table, etc., not refine_design. Provide natural-language instruction or an approved item, design_id, private design_key and current expected_revision. Keep existing items unchanged; if unavailable or no fit, report needs_input.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def add_furniture(design_id: str, design_key: str, expected_revision: int,
@@ -298,7 +313,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="remove_furniture", title="Remove furniture", description="Remove one furniture item from a private anonymous design using its design_key.",
+    @service.tool(name="remove_furniture", title="Remove furniture", description="REMOVE one existing furniture item by its exact item_id from get_design or get_scene, using the private design_key and current expected_revision. This is a state-changing edit, not permanent deletion of the whole draft.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def remove_furniture(design_id: str, design_key: str,
@@ -314,7 +329,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="undo_design", title="Undo room revision", description="Undo the previous anonymous design revision using its design_key.",
+    @service.tool(name="undo_design", title="Undo room revision", description="UNDO the immediately previous edit of an authorized draft by adding a new revision. Requires design_id, private design_key and the latest expected_revision; use get_design to check revision first.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def undo_design(design_id: str, design_key: str,
@@ -327,7 +342,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="delete_design", title="Permanently delete room design", description="Permanently delete one anonymous design with its private design_key.",
+    @service.tool(name="delete_design", title="Permanently delete room design", description="PERMANENTLY DELETE the entire authorized private draft and its history using design_id and private design_key. Irreversible; confirm user intent first. Do not use to remove a single furniture item.",
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def delete_design(design_id: str, design_key: str) -> dict[str, Any]:
@@ -337,7 +352,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="get_scene", title="Open editable 3D room scene", description="Read full 3D room and per-object editor parameter contracts; use get_design for low-token Agent status and placements. Requires private design_key.",
+    @service.tool(name="get_scene", title="View 3D room scene and parameters", description="READ the final authorized 3D room, objects, parameter contracts and read-only Viewer URL after creating/editing. Requires design_id and private design_key. For low-token item IDs and revisions prefer get_design. Never assume the design is complete if its status is needs_input.",
                   meta={"ui": {"resourceUri": SCENE_CARD_URI}},
                   annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
