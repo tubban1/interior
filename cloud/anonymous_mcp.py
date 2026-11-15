@@ -6,7 +6,7 @@ Interior website account sessions are never accepted through MCP.
 """
 from __future__ import annotations
 
-from typing import Any
+from typing import Annotated, Any
 import asyncio
 import hashlib
 import json
@@ -14,6 +14,7 @@ import pathlib
 
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations, CallToolRequest, CallToolResult, ServerResult
+from pydantic import Field
 
 import agent_service
 import engine
@@ -286,12 +287,26 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="add_furniture", title="Add reviewed furniture", description="ADD exactly ONE new QA-approved furniture item to an EXISTING draft. Use this tool when the user says add, place or insert a new chair, lamp, table, etc., not refine_design. Provide natural-language instruction or an approved item, design_id, private design_key and current expected_revision. Keep existing items unchanged; if unavailable or no fit, report needs_input.",
+    @service.tool(name="add_furniture", title="Add reviewed furniture",
+                  description=("ADD exactly ONE new QA-approved furniture item to an EXISTING draft; "
+                               "use this tool, not refine_design. For normal requests pass instruction "
+                               "(e.g. 'Add one wooden dining chair') and omit item to let Interior choose "
+                               "a published asset and safe placement. Reuse the current design_id, private "
+                               "design_key and expected_revision. Existing furniture stays in place."),
                   annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def add_furniture(design_id: str, design_key: str, expected_revision: int,
-                            item: dict | None = None,
-                            instruction: str = "Add selected furniture") -> dict[str, Any]:
+                            item: Annotated[dict | None, Field(description=(
+                                "Optional exact catalog item and placement. Omit for natural-language requests. "
+                                'Example: {"id":"chair_1","family":"chair","form":"dining_wood",'
+                                '"params":{},"place":{"zone":"zone_01","at":"center"}}. '
+                                "Use a unique safe ASCII id and exactly one supported anchor in place. "
+                                "Use the room's actual zone IDs and avoid raw coordinates."
+                            ))] = None,
+                            instruction: Annotated[str, Field(description=(
+                                "Describe the single piece of furniture in plain language. Omit item "
+                                "to let Interior select the approved asset and place it safely."
+                            ))] = "Add selected furniture") -> dict[str, Any]:
         try:
             def transform(old):
                 chosen = item if item is not None else agent_service.select_added_furniture(old, instruction)
@@ -309,6 +324,11 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                             "FURNITURE_NO_FIT"):
                 return {"ok": True, "status": "needs_input",
                         "reason": exc.code.lower(), "question": str(exc)[:180]}
+            if exc.code in ("INVALID_ID", "AMBIGUOUS_ANCHOR", "RAW_COORDINATES_FORBIDDEN"):
+                return {"ok": False, "error": {"code": exc.code, "message": (
+                    f"{exc}. No change saved. Retry on this draft with a plain-language "
+                    "instruction and omit item to use automatic placement."
+                )[:180]}}
             return fail(exc)
         except Exception as exc:
             return fail(exc)

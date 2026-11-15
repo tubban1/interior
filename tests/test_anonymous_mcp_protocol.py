@@ -631,6 +631,35 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         self.assertTrue(self.invoke("delete_design",{
             "design_id":design_id,"design_key":key})["deleted"])
 
+    def test_invalid_add_placement_guides_same_draft_retry_with_exact_wood_chair(self):
+        draft = self.invoke("create_design", {
+            "request": "Create an empty measured multi-use room",
+            "room_width_cm": 400, "room_depth_cm": 350,
+            "room_function": "multi_use", "allow_empty_room": True,
+        })
+        credentials = {"design_id": draft["design_id"], "design_key": draft["design_key"]}
+        self.addCleanup(self.invoke, "delete_design", credentials)
+        self.assertEqual(draft["revision"], 1)
+
+        args = {**credentials, "expected_revision": 1,
+                "instruction": "Add one wooden dining chair"}
+        result = self.invoke("add_furniture", {
+            **args,
+            "item": {"id": "chair_1", "family": "chair", "form": "dining_wood",
+                     "place": {"floor": "center"}},
+        })
+        self.assertEqual(result["error"]["code"], "AMBIGUOUS_ANCHOR")
+        self.assertIn("omit item", result["error"]["message"])
+        before_retry = self.invoke("get_design", credentials)
+        self.assertEqual(before_retry["revision"], 1)
+        self.assertEqual(before_retry["objects"], [])
+
+        added = self.invoke("add_furniture", args)
+        self.assertEqual(added["status"], "ready", added)
+        self.assertEqual(added["revision"], 2)
+        self.assertEqual([(obj["family"], obj["form"]) for obj in added["objects"]],
+                         [("chair", "dining_wood")])
+
     def test_design_key_is_required_and_designs_are_isolated(self):
         def create():
             return self.invoke("create_design",{
