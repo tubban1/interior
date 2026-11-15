@@ -1,0 +1,87 @@
+{
+  "attempt_id": "stage4-claude-drawing_table-fixed-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-15T20:45:58.451476+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "67f472d3ad188db9e02edb96aba9e4ca23fb4a31eba0982b5c1acdd3e16ae80b"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "170fbd1d74e47fd9c0dfbbbc9b2be7f78ad0e302e267dfed07fa0bf956fefd85"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "62b84d23b40241f9979ede916e82b67b23c31eb0a8a98f436e4a946eccf7eb17"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "e7e45a9c47352726f81c8fed55a0133841e02a465cca2ab7b58e07982840d4ec"
+    },
+    {
+      "path": "viewer_capture_mobile.png",
+      "role": "viewer_capture_mobile",
+      "sha256": "f0511ca4cdce489129be330724af9928eafc460b2f5f18be13f34c2909cc51a1"
+    },
+    {
+      "path": "browser_status.json",
+      "role": "browser_status",
+      "sha256": "8b290033e96e9b6244b85275eb72ee1824be8426cc11e49843093656289cbba1"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "bdcbd6aadfd5891b53c1c4c0dcfc2c740f0f08605013e33a75d71a3d5a4b07c3"
+    },
+    {
+      "path": "same_source_reproduction.json",
+      "role": "reproduction",
+      "sha256": "f571746ff630175aa6fd5698813cb69ee4365d009c90e33a963b80261467fd0a"
+    },
+    {
+      "path": "native_parameter_cases.json",
+      "role": "native_parameters",
+      "sha256": "50ef3f0c130b399573e2c5b7dc31cd330f9bdd8ecc0bd2a91698c5959f16ee7a"
+    },
+    {
+      "path": "claude_reimport_tech.json",
+      "role": "claude_reimport_tech",
+      "sha256": "b8d0e0f2bba73b408ce09e9a737b70c2464e4843f3bc69c2cc47833efef1ef63"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "ce5e1ed57c39004b06d15b19da5c9b7dda8d644863934afabdc37a9093cdf255"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "bf8d089a36dcf78c321a259a5d3751570a591d8ece1969cd2b3abcac7ae8a46f"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "72fcec3df0aeb599c45be30336492eb9d6a44af0c375ac4d69ae4b7d8354292b"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "bc2d64212b29ea00bd557a7504668b340bbf5d9d9431b10a48b77feff6f23df8"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-stage4-closure",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "7f8f07339f5da07e1898a2d057f49d1f9c0bac623cddc2f9976c95be784de8c1",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "0b1803bdb5a5adb7e795aa656da22959b016fdbd",
+  "stage": 3,
+  "task_id": "family:drawing_table/form:fixed"
+}

@@ -1,0 +1,96 @@
+{
+  "actual_params": {
+    "bowl_depth": 20,
+    "depth": 48,
+    "finish": "stainless",
+    "width": 58
+  },
+  "bbox_cm": {
+    "max": [
+      29.0,
+      24.0,
+      0.0
+    ],
+    "min": [
+      -29.0,
+      -24.0,
+      -20.22
+    ],
+    "size": [
+      58.0,
+      48.0,
+      20.22
+    ]
+  },
+  "clamps": [],
+  "family": "kitchen_sink",
+  "form": "single_bowl",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 1,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "kitchen_sink_single_bowl_b3d56433f54012dc",
+  "layout_rules": [
+    {
+      "description": "Illustrative non-engineered kitchen component; verify clearance and installation.",
+      "relation": "countertop"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        29.0,
+        24.0,
+        0.0
+      ],
+      "min": [
+        -29.0,
+        -24.0,
+        -20.22
+      ],
+      "size": [
+        58.0,
+        48.0,
+        20.22
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 60
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "countertop_cutout_required": true,
+        "plumbing_connection": "illustrative_only"
+      },
+      "fixed_parts": [
+        "formed_basin"
+      ],
+      "material_slots": {
+        "basin": "stainless"
+      }
+    },
+    "description": "Open top single bowl sink with real walls, drain and flange",
+    "mount": "countertop",
+    "role": "plumbing",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "62556e521b0c3e2f67497fc2816134eb50ff39a144884942d15656c79abfcff8",
+  "version": "1.0"
+}

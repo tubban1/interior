@@ -1,5 +1,5 @@
 {
-  "count": 139,
+  "count": 141,
   "families": [
     "air_purifier",
     "armchair",
@@ -36,6 +36,7 @@
     "dehumidifier",
     "desk",
     "detergent_shelf",
+    "drawing_table",
     "dumbbell_rack",
     "fan",
     "flowers",
@@ -48,6 +49,7 @@
     "gift_box",
     "headboard",
     "home_climbing_wall",
+    "kitchen_sink",
     "lamp",
     "laundry_cabinet",
     "microwave",
@@ -10189,6 +10191,216 @@
     {
       "bbox_cm": {
         "max": [
+          64.0,
+          37.467,
+          98.327
+        ],
+        "min": [
+          -64.0,
+          -40.341,
+          0.0
+        ],
+        "size": [
+          128.0,
+          77.809,
+          98.327
+        ]
+      },
+      "default_params": {
+        "board": "oak",
+        "depth": 78,
+        "frame": "walnut",
+        "hardware": "brass",
+        "height": 83,
+        "tilt_deg": 18,
+        "width": 128
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 78,
+          "maximum": 95,
+          "minimum": 65,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 83,
+          "maximum": 98,
+          "minimum": 75,
+          "unit": "cm"
+        },
+        "tilt_deg": {
+          "default": 18,
+          "maximum": 30,
+          "minimum": 10,
+          "unit": "degrees"
+        },
+        "width": {
+          "default": 128,
+          "maximum": 165,
+          "minimum": 100,
+          "unit": "cm"
+        }
+      },
+      "family": "drawing_table",
+      "form": "fixed",
+      "layout_rules": [
+        {
+          "description": "Clear seated drawing access and back-board tilt clearance.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            64.0,
+            37.467,
+            98.327
+          ],
+          "min": [
+            -64.0,
+            -40.341,
+            0.0
+          ],
+          "size": [
+            128.0,
+            77.809,
+            98.327
+          ]
+        },
+        "clearance_cm": {
+          "front": 75,
+          "side": 35
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "tilt_degree_design_static": true
+          },
+          "fixed_parts": [
+            "angled_drawing_board",
+            "front_pencil_trough"
+          ],
+          "material_slots": {
+            "board": "wood_or_lacquer",
+            "hardware": "metal",
+            "legs": "wood"
+          },
+          "reposition_supports": [
+            "drafting_leg_0_0",
+            "drafting_leg_0_1",
+            "drafting_leg_1_0",
+            "drafting_leg_1_1"
+          ]
+        },
+        "description": "Angled drafting desk with real tilted wood board, sloped support rails, four legs and fixed pencil-catching trough.",
+        "mount": "floor",
+        "role": "workstations",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              85
+            ],
+            "kind": "worktop",
+            "max_load_kg": 20,
+            "name": "drafting_surface",
+            "size_cm": [
+              120,
+              70
+            ],
+            "surface_height_cm": 85
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "board": {
+          "default": "oak",
+          "description": "Surface wood",
+          "enum": [
+            "oak",
+            "lacquer_cream",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 78,
+          "description": "Drawing board working depth",
+          "maximum": 95,
+          "minimum": 65,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "walnut",
+          "description": "Structural leg frame",
+          "enum": [
+            "walnut",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "hardware": {
+          "default": "brass",
+          "description": "Pencil lip and angle plates",
+          "enum": [
+            "brass",
+            "metal_dark",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 83,
+          "description": "Base drafting hinge height",
+          "maximum": 98,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "tilt_deg": {
+          "default": 18,
+          "description": "Static angled drafting face",
+          "maximum": 30,
+          "minimum": 10,
+          "type": "number",
+          "unit": "degrees"
+        },
+        "width": {
+          "default": 128,
+          "description": "Drafting board outside width",
+          "maximum": 165,
+          "minimum": 100,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            85
+          ],
+          "kind": "worktop",
+          "max_load_kg": 20,
+          "name": "drafting_surface",
+          "size_cm": [
+            120,
+            70
+          ],
+          "surface_height_cm": 85
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
           60.5,
           27.0,
           105.0
@@ -12261,6 +12473,136 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 120,
           "minimum": 120,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          29.0,
+          24.0,
+          0.0
+        ],
+        "min": [
+          -29.0,
+          -24.0,
+          -20.22
+        ],
+        "size": [
+          58.0,
+          48.0,
+          20.22
+        ]
+      },
+      "default_params": {
+        "bowl_depth": 20,
+        "depth": 48,
+        "finish": "stainless",
+        "width": 58
+      },
+      "dimension_parameters": {
+        "bowl_depth": {
+          "default": 20,
+          "maximum": 28,
+          "minimum": 15,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 48,
+          "maximum": 58,
+          "minimum": 38,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 58,
+          "maximum": 85,
+          "minimum": 45,
+          "unit": "cm"
+        }
+      },
+      "family": "kitchen_sink",
+      "form": "single_bowl",
+      "layout_rules": [
+        {
+          "description": "Illustrative non-engineered kitchen component; verify clearance and installation.",
+          "relation": "countertop"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            29.0,
+            24.0,
+            0.0
+          ],
+          "min": [
+            -29.0,
+            -24.0,
+            -20.22
+          ],
+          "size": [
+            58.0,
+            48.0,
+            20.22
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 60
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "countertop_cutout_required": true,
+            "plumbing_connection": "illustrative_only"
+          },
+          "fixed_parts": [
+            "formed_basin"
+          ],
+          "material_slots": {
+            "basin": "stainless"
+          }
+        },
+        "description": "Open top single bowl sink with real walls, drain and flange",
+        "mount": "countertop",
+        "role": "plumbing",
+        "support_surfaces": []
+      },
+      "mount": "countertop",
+      "params": {
+        "bowl_depth": {
+          "default": 20,
+          "description": "Sink bowl depth",
+          "maximum": 28,
+          "minimum": 15,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 48,
+          "description": "Sink outer depth",
+          "maximum": 58,
+          "minimum": 38,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "stainless",
+          "description": "Sink material",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 58,
+          "description": "Sink outer width",
+          "maximum": 85,
+          "minimum": 45,
           "type": "number",
           "unit": "cm"
         }

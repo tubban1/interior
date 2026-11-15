@@ -1,0 +1,74 @@
+{
+  "blender_views_checked": [
+    {
+      "path": "renders/repairs_7/drawing_table__fixed/front_threequarter.png",
+      "sha256": "ce5e1ed57c39004b06d15b19da5c9b7dda8d644863934afabdc37a9093cdf255"
+    },
+    {
+      "path": "renders/repairs_7/drawing_table__fixed/right_threequarter.png",
+      "sha256": "bf8d089a36dcf78c321a259a5d3751570a591d8ece1969cd2b3abcac7ae8a46f"
+    },
+    {
+      "path": "renders/repairs_7/drawing_table__fixed/back_threequarter.png",
+      "sha256": "72fcec3df0aeb599c45be30336492eb9d6a44af0c375ac4d69ae4b7d8354292b"
+    },
+    {
+      "path": "renders/repairs_7/drawing_table__fixed/top.png",
+      "sha256": "bc2d64212b29ea00bd557a7504668b340bbf5d9d9431b10a48b77feff6f23df8"
+    },
+    {
+      "path": "../stage4_codex/renders/drawing_table__fixed/front.png (BEFORE, original GLB)",
+      "sha256": "26d844bd776815b4faa5920ffb86e7da00bd764fd9896eb38c544662d2e734b3"
+    },
+    {
+      "path": "../stage4_codex/renders/drawing_table__fixed/rear.png (BEFORE, original GLB)",
+      "sha256": "7472646f1d34141c762f5cb018decdeaf830489cf3e8afd189947a46b1633ef1"
+    },
+    {
+      "path": "../stage4_codex/renders/drawing_table__fixed/side.png (BEFORE, original GLB)",
+      "sha256": "0e2568325de7c75a64c186c517b2a5446884c1315c24f93851b0f208d98c02ff"
+    },
+    {
+      "path": "../stage4_codex/renders/drawing_table__fixed/three_quarter.png (BEFORE, original GLB)",
+      "sha256": "4a5fdca060baa3b5b96b0e43d2e9f7edbb8d95187bf0f37c74106a6ac94de67c"
+    }
+  ],
+  "browser_capture_mobile_sha256": "f0511ca4cdce489129be330724af9928eafc460b2f5f18be13f34c2909cc51a1",
+  "browser_captures_checked": [
+    {
+      "path": "browser/drawing_table__fixed/viewer_capture.png",
+      "sha256": "e7e45a9c47352726f81c8fed55a0133841e02a465cca2ab7b58e07982840d4ec"
+    },
+    {
+      "path": "browser/drawing_table__fixed/viewer_capture_mobile.png",
+      "sha256": "f0511ca4cdce489129be330724af9928eafc460b2f5f18be13f34c2909cc51a1"
+    }
+  ],
+  "fix_suggestions_for_chatgpt": [],
+  "observations": "Tilt geometry is now consistent: 18 deg board, front-low, carried on two walnut side rails that land on the legs, with a brass pencil ledge at the low edge. Proportions read correctly in Blender and Chromium.",
+  "original_issues_resolved": [
+    {
+      "evidence": "right_threequarter/back_threequarter: board slopes down to the front, walnut side tilt rails follow the underside from front leg tops (69.6 cm) to rear leg tops (89 cm); nothing protrudes above the board in any Blender view or the browser captures; pencil trough sits at the low front edge",
+      "issue": "Board slope opposed to supports; struts pierce or poke above the board",
+      "resolved": true
+    }
+  ],
+  "producer_agent": "openai/codex-stage4-repair",
+  "review_attempt": "stage4-claude-repairs-7",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "67f472d3ad188db9e02edb96aba9e4ca23fb4a31eba0982b5c1acdd3e16ae80b",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "67f472d3ad188db9e02edb96aba9e4ca23fb4a31eba0982b5c1acdd3e16ae80b",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 5,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "e7e45a9c47352726f81c8fed55a0133841e02a465cca2ab7b58e07982840d4ec"
+  }
+}

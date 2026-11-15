@@ -1,0 +1,74 @@
+{
+  "blender_views_checked": [
+    {
+      "path": "renders/repairs_7/kitchen_sink__single_bowl/front_threequarter.png",
+      "sha256": "c77dee816413cc58b87cc7eb953f295171ef4fd600ee3a2ab20ced52d9505ffa"
+    },
+    {
+      "path": "renders/repairs_7/kitchen_sink__single_bowl/right_threequarter.png",
+      "sha256": "35a4b8fe62f7f9b8b2c0d7ed048be06893f697f936d44e596473738d7ae316f9"
+    },
+    {
+      "path": "renders/repairs_7/kitchen_sink__single_bowl/back_threequarter.png",
+      "sha256": "4c0e037a692d85896bb6e4d5f052d2bdff456f7c0cc7affef23f339ead0ef01c"
+    },
+    {
+      "path": "renders/repairs_7/kitchen_sink__single_bowl/top.png",
+      "sha256": "f0169e30fd13045352d2580afdb56b22681038fefeda8ad57655589508e528fc"
+    },
+    {
+      "path": "../stage4_codex/renders/kitchen_sink__single_bowl/front.png (BEFORE, original GLB)",
+      "sha256": "0e767b8382a25e0358bfc7dffc3e861eb010775dadfd384a02152a2286696c97"
+    },
+    {
+      "path": "../stage4_codex/renders/kitchen_sink__single_bowl/rear.png (BEFORE, original GLB)",
+      "sha256": "32afe5a4baba3a573aecc4e155418f5f43ce4aead0bb1ecc4fa16a506339df39"
+    },
+    {
+      "path": "../stage4_codex/renders/kitchen_sink__single_bowl/side.png (BEFORE, original GLB)",
+      "sha256": "8567b4c2edf6e6d3b1e2b6973e08510520e5b483f9505ac52e90c312059eb985"
+    },
+    {
+      "path": "../stage4_codex/renders/kitchen_sink__single_bowl/three_quarter.png (BEFORE, original GLB)",
+      "sha256": "b5a7ae4f06c7992ab68a801581060f9933cbd280bad961f11eb23d11146f29a3"
+    }
+  ],
+  "browser_capture_mobile_sha256": "cd3dcf6ba2783c4032ca2d2559a559fa8a0e158fc86f84b4f058640af8be265c",
+  "browser_captures_checked": [
+    {
+      "path": "browser/kitchen_sink__single_bowl/viewer_capture.png",
+      "sha256": "45dc09a7e2ec0d0630769a9df1709a8c2482bee732335516addc3245967a04f2"
+    },
+    {
+      "path": "browser/kitchen_sink__single_bowl/viewer_capture_mobile.png",
+      "sha256": "cd3dcf6ba2783c4032ca2d2559a559fa8a0e158fc86f84b4f058640af8be265c"
+    }
+  ],
+  "fix_suggestions_for_chatgpt": [],
+  "observations": "The sink is now a continuous formed stainless shell with a perimeter flange, an open bowl about 20 cm deep and a through-drain. Dimensions match 58x48x20.2 and the WebGL captures show no extra defects.",
+  "original_issues_resolved": [
+    {
+      "evidence": "front/right/back_threequarter and both browser captures show an open basin under a 58x48 flange with rounded corners; top.png shows the floor drain opening",
+      "issue": "Solid uninterrupted top plate covers the whole sink; needs rim with open basin and visible drain",
+      "resolved": true
+    }
+  ],
+  "producer_agent": "openai/codex-stage4-repair",
+  "review_attempt": "stage4-claude-repairs-7",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "source_glb_sha256": "4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 5,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "45dc09a7e2ec0d0630769a9df1709a8c2482bee732335516addc3245967a04f2"
+  }
+}
