@@ -52,6 +52,7 @@ def validate_shape(snapshot: dict) -> None:
         n = t["name"]
         assert t["title"] and t["description"] and len(t["description"]) >= 45, n
         hint = t["annotations"]
+        assert hint.get("title") == t["title"], (n, "annotation title")
         assert hint.get("readOnlyHint") is (n in READ_ONLY), (n, "readOnly")
         assert hint.get("destructiveHint") is (n in DESTRUCTIVE), (n, "destructive")
         assert hint.get("openWorldHint") is False, (n, "openWorld")
@@ -64,9 +65,9 @@ def validate_shape(snapshot: dict) -> None:
             assert "operations" not in props, n
         assert t["output_schema"] and t["output_schema"]["type"] == "object", n
         if n == "add_furniture":
-            assert "ADD exactly ONE" in t["description"] and "not refine_design" in t["description"], n
+            assert "ADD exactly ONE" in t["description"] and "omit item" in t["description"], n
         if n == "refine_design":
-            assert "CHANGE an EXISTING" in t["description"] and "add_furniture" in t["description"], n
+            assert "CHANGE an EXISTING" in t["description"] and "room finish" in t["description"], n
         if n == "delete_design":
             assert "PERMANENTLY DELETE" in t["description"], n
         assert not any("secret" in name.lower() for name in

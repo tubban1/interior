@@ -7,7 +7,8 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "Interior capabilities and model discovery"
       },
       "description": "Read this compact capability summary first to learn the supported room types, published furniture coverage, tool-selection workflow, catalog discovery and limitations. Read-only.",
       "input_schema": {
@@ -34,7 +35,8 @@
         "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Create room or discover model catalog"
       },
       "description": "Create a NEW private room from measured dimensions and design intent. Do not use to change an existing draft. Alternatively goal=catalog_search performs a bounded READ-ONLY model lookup (no draft created). For a created draft the private design_key is returned once; protect it.",
       "input_schema": {
@@ -184,7 +186,8 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "Read private room design"
       },
       "description": "READ an existing authorized draft with design_id and private design_key. Return compact item IDs, positions and latest revision; call before versioned edits or to confirm an edit. No changes or global listing.",
       "input_schema": {
@@ -224,9 +227,10 @@
         "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Refine room and furniture"
       },
-      "description": "CHANGE an EXISTING furniture item (position, parameter, material) or room finish. Requires design_id, private design_key and expected_revision; use an observed item_id for item edits. To ADD a new chair/table/lamp use add_furniture instead, NOT refine_design. To REMOVE use remove_furniture. No new-item creation by natural refine instructions.",
+      "description": "CHANGE an EXISTING furniture item (position, parameter, material) or room finish. Requires design_id, private design_key and expected_revision. An existing item ID identifies furniture edits. This operation changes furniture already present or a room finish.",
       "input_schema": {
         "properties": {
           "changes": {
@@ -315,9 +319,10 @@
         "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Add reviewed furniture"
       },
-      "description": "ADD exactly ONE new QA-approved furniture item to an EXISTING draft; use this tool, not refine_design. For normal requests pass instruction (e.g. 'Add one wooden dining chair') and omit item to let Interior choose a published asset and safe placement. Reuse the current design_id, private design_key and expected_revision. Existing furniture stays in place.",
+      "description": "ADD exactly ONE new QA-approved furniture item to an EXISTING draft; for new furniture. For normal requests pass instruction (e.g. 'Add one wooden dining chair') and omit item to let Interior choose a published asset and safe placement. Reuse the current design_id, private design_key and expected_revision. Existing furniture stays in place.",
       "input_schema": {
         "properties": {
           "design_id": {
@@ -380,9 +385,10 @@
         "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Remove furniture"
       },
-      "description": "REMOVE one existing furniture item by its exact item_id from get_design or get_scene, using the private design_key and current expected_revision. This is a state-changing edit, not permanent deletion of the whole draft.",
+      "description": "REMOVE one existing furniture item by its exact existing item_id, using the private design_key and current expected_revision. This is a state-changing edit, not permanent deletion of the whole draft.",
       "input_schema": {
         "properties": {
           "design_id": {
@@ -430,9 +436,10 @@
         "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Undo room revision"
       },
-      "description": "UNDO the immediately previous edit of an authorized draft by adding a new revision. Requires design_id, private design_key and the latest expected_revision; use get_design to check revision first.",
+      "description": "UNDO the immediately previous edit of an authorized draft by adding a new revision. Requires design_id, private design_key and the latest expected_revision.",
       "input_schema": {
         "properties": {
           "design_id": {
@@ -475,7 +482,8 @@
         "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Permanently delete room design"
       },
       "description": "PERMANENTLY DELETE the entire authorized private draft and its history using design_id and private design_key. Irreversible; confirm user intent first. Do not use to remove a single furniture item.",
       "input_schema": {
@@ -515,9 +523,10 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "View 3D room scene and parameters"
       },
-      "description": "READ the final authorized 3D room, objects, parameter contracts and read-only Viewer URL after creating/editing. Requires design_id and private design_key. For low-token item IDs and revisions prefer get_design. Never assume the design is complete if its status is needs_input.",
+      "description": "READ the final authorized 3D room, objects, parameter contracts and read-only Viewer URL after creating/editing. Requires design_id and private design_key. The result includes the observed status and scene revision.",
       "input_schema": {
         "properties": {
           "design_id": {
