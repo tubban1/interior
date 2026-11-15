@@ -6,23 +6,36 @@ import math
 
 def breakfast_bar(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("breakfast_bar_island")
- cube(o,"countertop",(w,d,4),(0,0,h-2),p["top"],1)
+ top="marble_white" if p["top"]=="marble" else p["top"]
+ cube(o,"countertop",(w,d,4),(0,0,h-2),top,1)
  for x in (-w/2+5,w/2-5):
   cube(o,"end_gable_"+str(x),(5,d-14,h-6),(x,4,(h-6)/2),p["body"],.7)
  cube(o,"rear_modesty",(w-12,3,h*.68),(0,d/2-8,h*.38),p["body"],.5)
  for z in (h*.26,h*.52):
   cube(o,"open_shelf_"+str(z),(w*.35,d*.65,2),(-w*.24,0,z),p["body"],.4)
- for z in (h*.3,h*.56):
-  cube(o,"drawer_front_"+str(z),(w*.38,2,h*.18),(w*.25,-d/2+9,z),p["body"],.7)
-  cube(o,"drawer_handle_"+str(z),(w*.18,2,1),(w*.25,-d/2+7,z),"stainless",.2)
- for x in (-w*.35,w*.35):cube(o,"footrail_mount_"+str(x),(3,3,14),(x,-d/2+7,12),"stainless",.3)
- line(o,"footrest",[(-w*.37,-d/2+7,15),(w*.37,-d/2+7,15)],2,"stainless")
+ drawer_depth=d*.55
+ drawer_front_y=-d/2+9
+ for i,z in enumerate((h*.3,h*.56)):
+  cube(o,"drawer_%d_floor"%i,(w*.36,drawer_depth,1.6),(w*.25,drawer_front_y+drawer_depth/2,z-h*.08),p["body"],.4)
+  cube(o,"drawer_%d_back"%i,(w*.36,1.8,h*.15),(w*.25,drawer_front_y+drawer_depth-.9,z),p["body"],.4)
+  for sign in (-1,1):
+   x=w*(.25+sign*.18)
+   cube(o,"drawer_%d_wall_%d"%(i,sign),(1.8,drawer_depth,h*.15),(x,drawer_front_y+drawer_depth/2,z),p["body"],.4)
+  cube(o,"drawer_bearing_rail_%d"%i,(w-11,7,3),(0,drawer_front_y+drawer_depth*.66,z-h*.08-1.8),p["body"],.4)
+  cube(o,"drawer_front_"+str(z),(w*.38,2,h*.18),(w*.25,drawer_front_y,z),p["body"],.7)
+  cube(o,"drawer_handle_"+str(z),(w*.18,2.5,1),(w*.25,drawer_front_y-1.6,z),"stainless",.3)
+ rail_y=-d/2+8
+ rail_x=w/2-5
+ for x in (-rail_x,rail_x):
+  cube(o,"footrail_mount_"+str(x),(3,8,4),(x,rail_y,15),"stainless",.3)
+ line(o,"footrest",[(-rail_x,rail_y,15),(rail_x,rail_y,15)],12,"stainless")
  return o
 
 def countertop(p):
  w,d,t=p["width"],p["depth"],p["thickness"];o=root("countertop_straight")
- cube(o,"solid_counter_slab",(w,d,t),(0,0,t/2),p["finish"],.7)
- cube(o,"rear_upstand",(w,2,10),(0,d/2-1,t+5),p["finish"],.5)
+ finish="marble_white" if p["finish"]=="marble" else p["finish"]
+ cube(o,"solid_counter_slab",(w,d,t),(0,0,t/2),finish,.7)
+ cube(o,"rear_upstand",(w,2,10),(0,d/2-1,t+5),finish,.5)
  for x in (-w/2+4,w/2-4):
   cube(o,"end_cap_"+str(x),(1,d,t),(x,0,t/2),"stainless",.1)
  for x in (-w*.32,0,w*.32):
