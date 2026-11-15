@@ -50,6 +50,13 @@ RECIPES = {
         ("wardrobe", (("wardrobe", "sliding"),), True),
         ("drawers", (("chest_of_drawers", "tall"),), False),
     ),
+    "bedroom_work": (
+        ("bed", (("bed", "platform"), ("bed", "slatted_wood"), ("bed", "upholstered")), True),
+        ("work_desk", (("desk", "simple"), ("desk", "with_drawers")), True),
+        ("work_chair", (("chair", "dining_wood"), ("chair", "upholstered")), True),
+        ("reading_lamp", (("lamp", "table_ceramic"), ("lamp", "floor_tripod")), True),
+        ("nightstand", (("cabinet", "nightstand"),), False),
+    ),
     "living": (
         ("sofa", (("sofa", "three_seat"), ("sofa", "two_seat"), ("sofa", "L_corner")), True),
         ("coffee_table", (("coffee_table", "round"), ("coffee_table", "rect"),
@@ -57,6 +64,14 @@ RECIPES = {
         ("sideboard", (("cabinet", "tv_console"), ("cabinet", "sideboard")), False),
         ("armchair", (("armchair", "wood_frame"),), False),
         ("plant", (("plant", "floor_pot"),), False),
+    ),
+    "living_dining": (
+        ("sofa", (("sofa", "three_seat"), ("sofa", "two_seat")), True),
+        ("coffee_table", (("coffee_table", "round"), ("coffee_table", "rect")), True),
+        ("rug", (("rug", "rect"), ("rug", "round")), False),
+        ("reading_lamp", (("lamp", "floor_tripod"), ("lamp", "floor_arc")), False),
+        ("dining_table", (("table", "round"), ("table", "drop_leaf"), ("table", "square")), True),
+        ("dining_chair", (("chair", "dining_wood"), ("chair", "upholstered")), True),
     ),
     "dining": (
         ("dining_table", (("table", "drop_leaf"), ("table", "round"),
@@ -115,9 +130,21 @@ def classify(request: str, space: dict, brief: dict | None = None) -> str | None
         return "convenience_store"
     if cafe:
         return "bakery_cafe"
+    if space.get("zone_plan")=="living_dining":
+        return "living_dining"
     # An Agent may have tentatively chosen multi_use for an image-derived
     # design. Only honor generic room labels AFTER detecting real functional
     # requests, otherwise commercial use can still degrade to an office.
+    # Children's plans are specialized and must not be silently changed to
+    # the adult work-bedroom recipe just because "学习/工作" was also mentioned.
+    children_room=(kind=="children_bedroom" or any(x in t for x in
+                   ("儿童卧室","儿童房","儿童睡","kids room","children bedroom",
+                    "children's bedroom","child bedroom","nursery")))
+    bedroom_work=(not children_room and
+                  ("卧室" in t or "bedroom" in t or kind=="bedroom") and
+                  any(x in t for x in ("工作","办公","电脑","work","desk","书桌","阅读","reading")))
+    if bedroom_work:
+        return "bedroom_work"
     if kind in RECIPES:
         return kind
     if any(v in t for v in ("儿童卧室", "儿童房", "儿童睡", "kids room", "kid's bedroom",
@@ -167,11 +194,27 @@ def _zone_anchors(zones: tuple[str, ...], strategy: str, role: str, primary: boo
 
 def _anchors(strategy: str, role: str, layout: dict, items: list, primary: bool):
     zones = tuple(z["id"] for z in layout["zones"])
+    if (layout.get("parameters") or {}).get("zone_plan")=="living_dining":
+        if role in ("dining_table","dining_chair"):
+            zones=("zone_02",)
+        else:
+            zones=("zone_01",)
     walls = tuple(w["id"] for w in layout["walls"])
     anchors = []
     # Hosts get priority for place-dependent assets; free-standing decor never
     # enters this branch unless the reviewed manifest says it is on a surface.
     host = items[0]["id"] if items else None
+    work_surface = next((item["id"] for item in items
+                         if item.get("family") in ("desk","children_desk")),None)
+    if role=="work_chair" and work_surface:
+        anchors.extend({"relative_to":work_surface,"side":side,"distance_cm":distance}
+                       for side,distance in (("front",8),("front",15),("front",25),
+                                             ("back",8),("left",8),("right",8)))
+    if role=="reading_lamp" and work_surface:
+        anchors.extend({"relative_to":work_surface,"side":side,"distance_cm":distance}
+                       for side,distance in (("left",10),("right",10),("back",10)))
+    if role=="dining_table" and (layout.get("parameters") or {}).get("zone_plan")=="living_dining":
+        anchors.insert(0,{"zone":"zone_02","at":"center"})
     if role == "tea_set" and host:
         anchors.append({"on": host, "at": "center"})
     if role in ("coffee_table", "nightstand", "chair") and host:
@@ -270,6 +313,8 @@ def _score(items: list, compiled: dict, recipe: str, space: dict) -> float:
 def _seat_items(space, request, base, role, approved, count, attempts, *, max_count=8):
     if not 1 <= count <= max_count:
         return None
+    anchor_table=next((item["id"] for item in reversed(base)
+                       if item["id"] in ("dining_table","tea_table")),base[0]["id"])
     for asset in approved:
         if attempts[0] >= MAX_TRIALS:
             return None
@@ -277,7 +322,7 @@ def _seat_items(space, request, base, role, approved, count, attempts, *, max_co
             "id": role+"_"+str(i+1),
             "family": asset["family"], "form": asset["form"],
             "params": copy.deepcopy(asset["params"]),
-            "place": {"around": base[0]["id"], "count": count, "index": i, "distance_cm": 12},
+            "place": {"around": anchor_table, "count": count, "index": i, "distance_cm": 12},
         } for i in range(count)]
         attempts[0] += 1
         if _valid(space, base+proposed, request, people=count):
@@ -308,13 +353,14 @@ def plan(request: str, space: dict, brief: dict | None = None,
                 "available_roles": [role for role,_,_ in recipe if available[role]],
                 "candidates_checked": 0}
     people = None
-    if kind in ("dining", "tea_room"):
+    if kind in ("dining", "tea_room","living_dining"):
         people = (brief or {}).get("capacity") or requested_seats or 2
         if type(people) is not int or people > 8 or people < 1:
             return {"ok": False, "reason": "required_seating_unavailable",
                     "candidates_checked": 0}
     candidates, total_checked = [], 0
     unmet_required = False
+    unmet_labels=set()
     for strategy in STRATEGIES:
         attempted = [0]
         strategy_count = 0
@@ -360,9 +406,12 @@ def plan(request: str, space: dict, brief: dict | None = None,
                 compiled = _valid(space, rows, request, people=people)
                 if compiled is None:
                     continue
-                if required_check is not None and required_check(rows):
-                    unmet_required = True
-                    continue
+                if required_check is not None:
+                    missing=required_check(rows)
+                    if missing:
+                        unmet_required = True
+                        unmet_labels.update(missing)
+                        continue
                 candidates.append((rows, compiled, _score(rows, compiled, kind, space), strategy))
                 strategy_count += 1
                 # Keep runtime bounded; different first orientations and
@@ -376,7 +425,8 @@ def plan(request: str, space: dict, brief: dict | None = None,
         return {"ok": False,
                 "reason": "required_furniture_not_placed" if unmet_required else
                 ("requested_seating_not_feasible" if people else "required_layout_not_feasible"),
-                "candidates_checked": total_checked}
+                "candidates_checked": total_checked,
+                "unmet_requirements":sorted(unmet_labels)}
     candidates.sort(key=lambda row: (-row[2], row[3], repr(row[0])))
     chosen = candidates[0]
     best_by_strategy = {}

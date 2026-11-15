@@ -65,7 +65,13 @@ def zones_for(params,polygon):
                   "bounds_cm":{"min_x":round(min(p[0] for p in poly),4),"max_x":round(max(p[0] for p in poly),4),
                                "min_y":round(min(p[1] for p in poly),4),"max_y":round(max(p[1] for p in poly),4)},
                   "area_m2":round(area2(poly)/1e4,4),"notes":notes})
-    if t=="L":
+    if t=="rect" and params.get("zone_plan")=="living_dining":
+        # Virtual functional regions do not imply a wall or opening.
+        add("living","living",[[-x,-y],[0,-y],[0,y],[-x,y]],
+            "Virtual living zone, no measured divider")
+        add("dining","dining",[[0,-y],[x,-y],[x,y],[0,y]],
+            "Virtual dining zone, no measured divider")
+    elif t=="L":
         aw=float(s.get("arm_width",200));ad=float(s.get("arm_depth",180))
         add("main_living","living",[[-x,-y],[x,-y],[x,y],[-x,y]],"Main lounge")
         mn=(-x if s.get("corner","right")=="left" else x-aw)
@@ -173,6 +179,12 @@ def schema_errors(params):
     if not isinstance(params,dict):return errs
     sh=params.get("shell",{})
     ce=params.get("ceiling",{})
+    if params.get("zone_plan")=="living_dining" and (
+            not isinstance(sh,dict) or sh.get("type")!="rect" or
+            params.get("room_function")!="multi_use"):
+        add("INVALID_ZONE_PLAN","zone_plan",
+            "Dual functional zoning requires rectangular multi_use room",
+            "Use rect+multi_use or omit zone_plan")
     if isinstance(sh,dict):
         t=sh.get("type")
         req={"L":["arm_width","arm_depth"],"bay":["bay_width","bay_depth"],"polygon":["vertices"]}.get(t,[])
@@ -212,4 +224,3 @@ def derive(params):
     return {"id":params.get("id","space"),"parameters":params,"outline_cm":polygon,"walls":walls,"zones":zs,
             "floor_area_m2":floor_area,"usable_floor_area_m2":round(max(0,floor_area-col_area),4),
             "validation":validate(params,walls)}
-

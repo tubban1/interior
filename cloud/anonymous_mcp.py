@@ -216,6 +216,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                             operations: list[dict] | None = None) -> dict[str, Any]:
         try:
             def transform(old):
+                if agent_service.design_requirements.missing_opening_for_instruction(
+                        instruction,(old.get("data") or {}).get("space") or {}):
+                    raise engine.CloudError("WINDOW_LOCATION_REQUIRED",
+                                            "Window location is not measured; provide a window opening before moving furniture near it")
                 if operations is not None:
                     if item_id is not None or changes is not None:
                         raise engine.CloudError("AMBIGUOUS_REFINEMENT",
@@ -256,7 +260,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             if exc.code=="PARAM_TIER_UNAVAILABLE" and exc.details:
                 return parameter_system.needs_generation(
                     exc.details["family"],exc.details["form"],exc.details["params"])
-            if exc.code in ("REFINE_TARGET_REQUIRED", "REFINE_CHANGES_REQUIRED",
+            if exc.code in ("WINDOW_LOCATION_REQUIRED","REFINE_TARGET_REQUIRED", "REFINE_CHANGES_REQUIRED",
                             "FURNITURE_NOT_READY", "NO_APPROVED_SIZE",
                             "FURNITURE_FINISH_UNAVAILABLE", "REFINE_MATERIAL_REQUIRED",
                             "NO_ACCENT_WALL",
@@ -286,7 +290,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             if exc.code=="PARAM_TIER_UNAVAILABLE" and exc.details:
                 return parameter_system.needs_generation(
                     exc.details["family"],exc.details["form"],exc.details["params"])
-            if exc.code in ("FURNITURE_TYPE_REQUIRED", "FURNITURE_NOT_READY",
+            if exc.code in ("FURNITURE_QUANTITY_REQUIRED","FURNITURE_TYPE_REQUIRED", "FURNITURE_NOT_READY",
                             "FURNITURE_NO_FIT"):
                 return {"ok": True, "status": "needs_input",
                         "reason": exc.code.lower(), "question": str(exc)[:180]}
