@@ -395,9 +395,13 @@ def _requested_asset_forms(instruction: str):
     if matches:
         chosen=min(matches)
         options=chosen[3]
-        if any(x in first_clause for x in ("木椅","wooden chair","wood chair","实木椅")):
-            options=tuple((f,form) for f,form in options
-                          if (f,form)==("chair","dining_wood"))
+        wooden_chair = ("chair", "dining_wood")
+        if wooden_chair in options and (
+            re.search(r"\b(?:(?:solid[- ]wood|wooden|wood)\s+(?:dining\s+)?chair|dining_wood)\b",
+                      first_clause)
+            or any(phrase in first_clause for phrase in ("木椅", "木餐椅"))
+        ):
+            return (wooden_chair,)
         return options
     for terms, options in FURNITURE_REQUESTS:
         if any(term in text for term in terms):
