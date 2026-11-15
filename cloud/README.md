@@ -285,3 +285,15 @@ Optional brief.retry_token enables private safe creation retry, and /ready
 checks Postgres separately from /health liveness. 2026-07-28 MCP is a tested
 limited stateless adapter alongside existing legacy SDK, not a claim of full
 official SDK 2 conformance.
+
+### ARE user-value correction (2026-11-15)
+
+A rectangular multi_use room with an explicit left-living/right-dining
+requirement can use zone_plan=living_dining: two virtual functional zones,
+not a surveyed partition or a certified accessible corridor. The planner
+anchors dining chairs around the real dining table rather than the first sofa.
+A bedroom_work recipe uses reviewed bed, desk, chair and lamp assets.
+A scene becomes ready only if recognized required furniture and requested
+functional zones exist; missing reviewed assets return needs_input, never a
+fake published model. Missing measured windows prevent window-relative edits.
+See docs/audits/ARE_INTERIOR_REMEDIATION_PLAN_20261115.md for limits.

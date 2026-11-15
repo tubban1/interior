@@ -11,6 +11,7 @@ import re
 import uuid
 
 import engine
+import design_requirements
 import item_appearance
 import parameter_system
 import layout_planner
@@ -303,6 +304,9 @@ def compact_room(request: str, *, width_cm: float | None,
     }[style]
     assumptions.append(
         "Visual style "+style+" applies to suggested room surfaces; furniture matching remains limited by approved GLB variants.")
+    dual_function=bool(re.search(design_requirements.MULTI_ZONE_RE,request.casefold()))
+    if dual_function and room_type=="multi_use":
+        assumptions.append("Living and dining zones are virtual design regions; no partition, door, window or walking-clearance survey was inferred.")
     room = {
         "id": "room_main",
         "shell": {"type": "rect", "width": width_cm, "depth": depth_cm},
@@ -317,6 +321,8 @@ def compact_room(request: str, *, width_cm: float | None,
         "context": {"orientation": "north", "time": "day"},
         "room_function": room_type,
     }
+    if dual_function and room_type=="multi_use":
+        room["zone_plan"]="living_dining"
     return room, assumptions
 
 
@@ -373,6 +379,26 @@ FURNITURE_REQUESTS = (
 
 def _requested_asset_forms(instruction: str):
     text = instruction.lower()
+    # The object AFTER "add" is the target; objects before it are context
+    # (e.g. "near tea table add a wooden chair"). For single-object add,
+    # prefer the first named noun after the verb, not the first matching
+    # family in a static priority table.
+    action=re.search(r"增加|添加|添置|再加|放一|放置|加一|add\b|place\b",text)
+    target=text[action.end():] if action else text
+    first_clause=re.split(r"[,，。.;；]|\b(?:then|and then)\b",target,maxsplit=1)[0]
+    matches=[]
+    for index,(terms,options) in enumerate(FURNITURE_REQUESTS):
+        for term in terms:
+            pos=first_clause.find(term)
+            if pos>=0:
+                matches.append((pos,-len(term),index,options))
+    if matches:
+        chosen=min(matches)
+        options=chosen[3]
+        if any(x in first_clause for x in ("木椅","wooden chair","wood chair","实木椅")):
+            options=tuple((f,form) for f,form in options
+                          if (f,form)==("chair","dining_wood"))
+        return options
     for terms, options in FURNITURE_REQUESTS:
         if any(term in text for term in terms):
             return options
@@ -386,7 +412,11 @@ def select_added_furniture(row: dict, instruction: str) -> dict:
     Never move existing objects, and never expose the private directory,
     generator internals or rejected asset IDs to the calling Agent.
     """
-    options = _requested_asset_forms(_valid_request(instruction))
+    instruction=_valid_request(instruction)
+    if re.search(r"(?:增加|添加|加上|add)\s*(?:两|二|2|三|3|四|4|two|three|four).{0,12}(?:椅|chair)",instruction,re.I):
+        raise engine.CloudError("FURNITURE_QUANTITY_REQUIRED",
+                                "add_furniture adds exactly one item; use two separate versioned calls or explicit structured operations")
+    options = _requested_asset_forms(instruction)
     src = row.get("data") or {}
     if not isinstance(src.get("items"), list):
         raise engine.CloudError("INVALID_SCENE", "Original room data is unavailable")
@@ -537,22 +567,28 @@ _REQUIRED_ROLES = (
     (("\u8336\u5177", "tea set", "tableware"), {"tableware"}),
 )
 
-def missing_requirements(brief: dict, items: list[dict]) -> list[str]:
-    families = {i.get("family") for i in items}
-    missing = []
+def missing_requirements(brief: dict, items: list[dict],
+                         request: str = "", layout: dict | None = None) -> list[str]:
+    # Legacy explicit must-have labels are preserved for older designs, while
+    # natural-language requirements are parsed from the stored original intent.
+    legacy=[]
+    families={i.get("family") for i in items}
     for label in brief.get("must_have", []):
-        name = label.lower()
-        role = next((roles for words, roles in _REQUIRED_ROLES
-                     if any(word in name for word in words)), None)
-        if role is None or not (families & role):
-            missing.append(label)
-    return missing
+        name=label.lower()
+        roles=next((roles for words,roles in _REQUIRED_ROLES
+                    if any(word in name for word in words)),None)
+        if roles is None or not (families & roles):
+            legacy.append(label)
+    derived=design_requirements.unmet(request,None,items,layout)
+    return list(dict.fromkeys([*legacy,*derived]))
 
 
-def completion_state(items: list[dict], brief: dict | None = None) -> str:
+def completion_state(items: list[dict], brief: dict | None = None,
+                     request: str = "", layout: dict | None = None) -> str:
     if not items:
         return "room_shell_only"
-    return "partially_furnished" if missing_requirements(brief or {}, items) else "furnished_scene"
+    return "partially_furnished" if missing_requirements(
+        brief or {},items,request,layout) else "furnished_scene"
 
 
 def prepare_design(request: str, goal: str = "new_design", space: dict | None = None,
@@ -589,6 +625,18 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
     if not isinstance(space, dict):
         raise engine.CloudError("INVALID_SPACE", "Space must be a structured room object")
     auto_select = items is None and not allow_empty_room
+    if auto_select:
+        constraints=design_requirements.explicit_requirements(request,prepared_brief)
+        if any(x["name"]=="multi_zone" for x in constraints):
+            zones=engine.make_space(space).get("zones",[])
+            if not (len(zones)>=2 and {"living","dining"} <=
+                    {z.get("function") for z in zones}):
+                return {"ok":True,"status":"needs_input","saved":False,
+                        "completion":"awaiting_multizone_layout",
+                        "reason":"required_functional_zones_unavailable",
+                        "unmet_requirements":["独立客厅及餐区"],
+                        "missing_roles":[x["label"] for x in constraints],
+                        "question":"The current room geometry does not supply separate validated living and dining zones. Provide a supported zoned space; no single-zone room will be marked ready."}
     # Distinguish "Agent supplied exact furniture" from "please select
     # suitable furniture" (items=None). The user should never need to learn
     # internal model identifiers.
@@ -596,7 +644,8 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
     if auto_select:
         planned = layout_planner.plan(
             request, space, prepared_brief,
-            required_check=lambda rows: missing_requirements(prepared_brief, rows),
+            required_check=lambda rows: missing_requirements(
+                prepared_brief,rows,request,engine.make_space(space)),
             requested_seats=_requested_diners(request))
         if not planned["ok"]:
             reason = planned["reason"]
@@ -607,6 +656,9 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
                 elif not capabilities()["catalog"]["published_approved_assets"]:
                     reason = "approved_furniture_unavailable"
             missing = planned.get("missing_roles", [])
+            inferred=planned.get("unmet_requirements") or (
+                [role["label"] for role in design_requirements.explicit_requirements(
+                    request,prepared_brief)] if not missing else [])
             if reason == "required_furniture_unavailable":
                 question = ("Required furniture roles are not yet QA-approved and "
                             "published. Changing room dimensions cannot produce "
@@ -619,13 +671,14 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
             return {"ok": True, "status": "needs_input", "reason": reason,
                     "question": question,
                     "missing_roles": missing,
+                    "unmet_requirements": inferred or missing,
                     "available_roles": planned.get("available_roles", []),
                     "room_recipe": planned.get("recipe"),
                     "candidates_checked": planned.get("candidates_checked", 0),
                     "brief": prepared_brief, "saved": False,
                     "completion": "awaiting_approved_furniture"}
         items = planned["items"]
-        unmet = missing_requirements(prepared_brief, items)
+        unmet = missing_requirements(prepared_brief, items,request,engine.make_space(space))
         if unmet:
             return {"ok": True, "status": "needs_input",
                     "reason": "required_furniture_not_placed",
@@ -657,8 +710,13 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
         "id": "scene_" + uuid.uuid4().hex[:12],
         "space": copy.deepcopy(space),
         "items": copy.deepcopy(items),
-        "intent": {"goal": goal, "notes": request, "brief": prepared_brief},
+        "intent": {"goal": goal, "notes": request, "brief": prepared_brief,
+                   "allow_empty_room": bool(allow_empty_room)},
     }
+    if space.get("zone_plan")=="living_dining":
+        content["intent"]["assumptions"]=[
+            "Functional living/dining regions are virtual planning zones, not surveyed walls, openings or a certified accessible circulation route."
+        ]
     if planned:
         # Internal evidence only; public MCP output stays unchanged.
         content["intent"]["auto_layout"] = {
@@ -687,6 +745,17 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
                 "question": "Selected furniture does not fit safely. Change the room plan, furniture tier or seating requirement.",
                 "details": [{"code": exc.code}],
                 "brief": prepared_brief}
+    # Last-metre value gate: the final *compiled* geometry, not the
+    # selected recipe names, must fulfill explicit user requirements.
+    if not allow_empty_room:
+        unmet=missing_requirements(prepared_brief,compiled["solution"]["items"],
+                                   request,compiled["layout"])
+        if unmet:
+            return {"ok":True,"status":"needs_input","saved":False,
+                    "completion":"awaiting_approved_furniture",
+                    "reason":"user_requirements_not_satisfied",
+                    "unmet_requirements":unmet,
+                    "question":"Requested furniture or functional zones are missing from the verified design. Change requirements or provide a more explicit layout; nothing was saved."}
     if not compiled.get("validation", {}).get("ok", False):
         return {"ok": False, "status": "needs_input",
                 "reason": "invalid_layout",
@@ -694,6 +763,16 @@ def prepare_design(request: str, goal: str = "new_design", space: dict | None = 
     return {"ok": True, "status": "ready", "data": content, "compiled": compiled,
             "summary": "Space constraints validated; " + str(len(items)) +
                        " published furniture items selected."}
+
+def _row_unmet(row: dict) -> list[str]:
+    intent=(row.get("data") or {}).get("intent") or {}
+    items=(row.get("solution") or {}).get("items") or []
+    if (intent.get("allow_empty_room") and not items) or (
+            not items and not intent.get("auto_layout")):
+        return []
+    return missing_requirements(intent.get("brief") or {},items,
+                                intent.get("notes") or "",row.get("layout") or {})
+
 
 def render_projection(row: dict) -> dict:
     """Only fields required for viewer, never full DB row or internal manifest."""
@@ -733,10 +812,9 @@ def render_projection(row: dict) -> dict:
         "solution": {"items": permitted_items},
         # Never imply that provisional ceiling/door locations were surveyed.
         "completion": completion_state(solution.get("items", []),
-                                       (row.get("data") or {}).get("intent", {}).get("brief", {})),
-        "unmet_requirements": missing_requirements(
-            (row.get("data") or {}).get("intent", {}).get("brief", {}),
-            solution.get("items", [])),
+                                       (row.get("data") or {}).get("intent", {}).get("brief", {}),
+                                       (row.get("data") or {}).get("intent", {}).get("notes",""),layout),
+        "unmet_requirements": _row_unmet(row),
         "assumptions": [
             _format_text(note, 180)
             for note in (row.get("data") or {}).get("intent", {}).get("assumptions", [])[:6]
@@ -747,12 +825,12 @@ def design_projection(row: dict, viewer_url: str | None = None) -> dict:
     assumptions = (row.get("data") or {}).get("intent", {}).get("assumptions", [])
     return {
         "ok": True, "design_id": row["handle"], "revision": row["version"],
-        "status": "ready",
+        "status": "partial" if _row_unmet(row) else "ready",
         "completion": completion_state(((row.get("solution") or {}).get("items") or []),
-                                       (row.get("data") or {}).get("intent", {}).get("brief", {})),
-        "unmet_requirements": missing_requirements(
-            (row.get("data") or {}).get("intent", {}).get("brief", {}),
-            (row.get("solution") or {}).get("items", [])),
+                                       (row.get("data") or {}).get("intent", {}).get("brief", {}),
+                                       (row.get("data") or {}).get("intent", {}).get("notes",""),
+                                       row.get("layout") or {}),
+        "unmet_requirements": _row_unmet(row),
         "brief": (row.get("data") or {}).get("intent", {}).get("brief", {}),
         "summary": _format_text((row.get("data") or {}).get("intent", {}).get("notes", ""),
                                 220),
@@ -782,12 +860,12 @@ def scene_projection(row: dict, viewer_url: str | None = None) -> dict:
     full = render_projection(row)
     return {
         "ok": True, "design_id": row["handle"], "revision": row["version"],
-        "status": "ready", "viewer_url": viewer_url,
+        "status": "partial" if _row_unmet(row) else "ready", "viewer_url": viewer_url,
         "completion": completion_state(full["solution"]["items"],
-                                       (row.get("data") or {}).get("intent", {}).get("brief", {})),
-        "unmet_requirements": missing_requirements(
-            (row.get("data") or {}).get("intent", {}).get("brief", {}),
-            full["solution"]["items"]),
+                                       (row.get("data") or {}).get("intent", {}).get("brief", {}),
+                                       (row.get("data") or {}).get("intent", {}).get("notes",""),
+                                       row.get("layout") or {}),
+        "unmet_requirements": _row_unmet(row),
         "brief": (row.get("data") or {}).get("intent", {}).get("brief", {}),
         "assumptions": (row.get("data") or {}).get("intent", {}).get("assumptions", []),
         "affected_item_ids": (row.get("data") or {}).get("intent", {}).get("affected_item_ids", []),
