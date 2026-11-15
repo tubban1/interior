@@ -1024,6 +1024,49 @@
         "material.finish"
       ]
     },
+    "breakfast_bar": {
+      "shared": {
+        "body": {
+          "override": {},
+          "ref": "body::family::breakfast_bar"
+        },
+        "depth": {
+          "override": {
+            "default": 75,
+            "description": "Depth",
+            "maximum": 110,
+            "minimum": 50
+          },
+          "ref": "depth"
+        },
+        "height": {
+          "override": {
+            "default": 95,
+            "description": "Height",
+            "maximum": 115,
+            "minimum": 80
+          },
+          "ref": "height"
+        },
+        "top": {
+          "override": {},
+          "ref": "top::family::breakfast_bar"
+        },
+        "width": {
+          "override": {
+            "default": 150,
+            "description": "Width",
+            "maximum": 260,
+            "minimum": 100
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "model.other"
+      ]
+    },
     "breakfast_nook": {
       "shared": {
         "depth": {
@@ -2146,6 +2189,45 @@
         "structure.frame"
       ]
     },
+    "countertop": {
+      "shared": {
+        "depth": {
+          "override": {
+            "default": 62,
+            "description": "Depth",
+            "maximum": 90,
+            "minimum": 45
+          },
+          "ref": "depth"
+        },
+        "finish": {
+          "override": {},
+          "ref": "finish::family::countertop"
+        },
+        "thickness": {
+          "override": {
+            "default": 4,
+            "description": "Thickness",
+            "maximum": 8,
+            "minimum": 2
+          },
+          "ref": "thickness"
+        },
+        "width": {
+          "override": {
+            "default": 180,
+            "description": "Width",
+            "maximum": 350,
+            "minimum": 60
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "material.finish"
+      ]
+    },
     "cpu_tower": {
       "shared": {
         "depth": {
@@ -2633,6 +2715,45 @@
         "material.finish"
       ]
     },
+    "dish_rack": {
+      "shared": {
+        "depth": {
+          "override": {
+            "default": 35,
+            "description": "Depth",
+            "maximum": 55,
+            "minimum": 24
+          },
+          "ref": "depth"
+        },
+        "height": {
+          "override": {
+            "default": 28,
+            "description": "Height",
+            "maximum": 45,
+            "minimum": 18
+          },
+          "ref": "height"
+        },
+        "tray": {
+          "override": {},
+          "ref": "tray::family::dish_rack"
+        },
+        "width": {
+          "override": {
+            "default": 48,
+            "description": "Width",
+            "maximum": 80,
+            "minimum": 30
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "model.other"
+      ]
+    },
     "dishwasher": {
       "shared": {
         "body": {
@@ -2707,6 +2828,45 @@
             "default": 35,
             "maximum": 40.25,
             "minimum": 29.75
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "material.finish"
+      ]
+    },
+    "door": {
+      "shared": {
+        "finish": {
+          "override": {},
+          "ref": "finish::family::door"
+        },
+        "height": {
+          "override": {
+            "default": 210,
+            "description": "Height",
+            "maximum": 250,
+            "minimum": 180
+          },
+          "ref": "height"
+        },
+        "thickness": {
+          "override": {
+            "default": 4,
+            "description": "Thickness",
+            "maximum": 8,
+            "minimum": 3
+          },
+          "ref": "thickness"
+        },
+        "width": {
+          "override": {
+            "default": 90,
+            "description": "Width",
+            "maximum": 120,
+            "minimum": 65
           },
           "ref": "width"
         }
@@ -3269,6 +3429,44 @@
         "geometry.dimensions",
         "material.finish",
         "model.other"
+      ]
+    },
+    "food_prep_station": {
+      "shared": {
+        "depth": {
+          "override": {
+            "description": "Depth",
+            "maximum": 95,
+            "minimum": 45
+          },
+          "ref": "depth"
+        },
+        "height": {
+          "override": {
+            "default": 92,
+            "description": "Height",
+            "maximum": 110,
+            "minimum": 75
+          },
+          "ref": "height"
+        },
+        "width": {
+          "override": {
+            "default": 100,
+            "description": "Width",
+            "maximum": 180,
+            "minimum": 65
+          },
+          "ref": "width"
+        },
+        "wood": {
+          "override": {},
+          "ref": "wood::family::food_prep_station"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "material.finish"
       ]
     },
     "freezer": {
@@ -4135,6 +4333,195 @@
         "material.finish"
       ]
     },
+    "kitchen_base": {
+      "shared": {
+        "carcass": {
+          "override": {},
+          "ref": "carcass"
+        },
+        "depth": {
+          "override": {
+            "default": 60,
+            "description": "Base cabinet depth",
+            "maximum": 70,
+            "minimum": 50
+          },
+          "ref": "depth"
+        },
+        "door": {
+          "override": {},
+          "ref": "door::family::kitchen_base"
+        },
+        "height": {
+          "override": {
+            "default": 87,
+            "description": "Base cabinet height",
+            "maximum": 95,
+            "minimum": 75
+          },
+          "ref": "height"
+        },
+        "width": {
+          "override": {
+            "default": 60,
+            "description": "Base cabinet width",
+            "maximum": 90,
+            "minimum": 45
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "model.other"
+      ]
+    },
+    "kitchen_faucet": {
+      "shared": {
+        "finish": {
+          "override": {},
+          "ref": "finish::family::kitchen_faucet"
+        },
+        "height": {
+          "override": {
+            "default": 42,
+            "description": "Faucet top height",
+            "maximum": 55,
+            "minimum": 30
+          },
+          "ref": "height"
+        },
+        "reach": {
+          "override": {
+            "default": 23,
+            "description": "Pullout spout reach",
+            "maximum": 32,
+            "minimum": 16
+          },
+          "ref": "reach"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "material.finish"
+      ]
+    },
+    "kitchen_island": {
+      "shared": {
+        "cabinet": {
+          "override": {},
+          "ref": "cabinet"
+        },
+        "depth": {
+          "override": {
+            "default": 95,
+            "description": "Island depth",
+            "maximum": 115,
+            "minimum": 75
+          },
+          "ref": "depth"
+        },
+        "height": {
+          "override": {
+            "default": 92,
+            "description": "Worktop height",
+            "maximum": 100,
+            "minimum": 85
+          },
+          "ref": "height"
+        },
+        "top": {
+          "override": {},
+          "ref": "top::family::kitchen_island"
+        },
+        "width": {
+          "override": {
+            "default": 180,
+            "description": "Island width",
+            "maximum": 240,
+            "minimum": 140
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "model.other"
+      ]
+    },
+    "kitchen_sink": {
+      "shared": {
+        "bowl_depth": {
+          "override": {},
+          "ref": "bowl_depth"
+        },
+        "depth": {
+          "override": {
+            "default": 48,
+            "description": "Sink outer depth",
+            "maximum": 58,
+            "minimum": 38
+          },
+          "ref": "depth"
+        },
+        "finish": {
+          "override": {},
+          "ref": "finish::family::kitchen_sink"
+        },
+        "width": {
+          "override": {
+            "default": 58,
+            "description": "Sink outer width",
+            "maximum": 85,
+            "minimum": 45
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "material.finish"
+      ]
+    },
+    "kitchen_tall": {
+      "shared": {
+        "body": {
+          "override": {},
+          "ref": "body::family::kitchen_tall"
+        },
+        "depth": {
+          "override": {
+            "default": 62,
+            "description": "Appliance tower depth",
+            "maximum": 75,
+            "minimum": 55
+          },
+          "ref": "depth"
+        },
+        "height": {
+          "override": {
+            "default": 215,
+            "description": "Tower height",
+            "maximum": 240,
+            "minimum": 190
+          },
+          "ref": "height"
+        },
+        "width": {
+          "override": {
+            "default": 65,
+            "description": "Appliance tower width",
+            "maximum": 85,
+            "minimum": 55
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "model.other"
+      ]
+    },
     "ladder_rack": {
       "shared": {
         "crossbars": {
@@ -4935,6 +5322,49 @@
         "model.other"
       ]
     },
+    "pantry_pullout": {
+      "shared": {
+        "body": {
+          "override": {},
+          "ref": "body::family::pantry_pullout"
+        },
+        "depth": {
+          "override": {
+            "default": 55,
+            "description": "Depth",
+            "maximum": 70,
+            "minimum": 40
+          },
+          "ref": "depth"
+        },
+        "front": {
+          "override": {},
+          "ref": "front::family::pantry_pullout"
+        },
+        "height": {
+          "override": {
+            "default": 180,
+            "description": "Height",
+            "maximum": 230,
+            "minimum": 140
+          },
+          "ref": "height"
+        },
+        "width": {
+          "override": {
+            "default": 35,
+            "description": "Width",
+            "maximum": 55,
+            "minimum": 25
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "model.other"
+      ]
+    },
     "parking_stop": {
       "shared": {
         "body": {
@@ -5394,6 +5824,45 @@
         "model.other"
       ]
     },
+    "range_hood": {
+      "shared": {
+        "depth": {
+          "override": {
+            "default": 45,
+            "description": "Depth",
+            "maximum": 65,
+            "minimum": 35
+          },
+          "ref": "depth"
+        },
+        "finish": {
+          "override": {},
+          "ref": "finish::family::range_hood"
+        },
+        "height": {
+          "override": {
+            "default": 45,
+            "description": "Height",
+            "maximum": 90,
+            "minimum": 28
+          },
+          "ref": "height"
+        },
+        "width": {
+          "override": {
+            "default": 60,
+            "description": "Width",
+            "maximum": 120,
+            "minimum": 45
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "material.finish"
+      ]
+    },
     "refrigerator": {
       "shared": {
         "body": {
@@ -5834,6 +6303,45 @@
         "geometry.dimensions",
         "model.other",
         "structure.frame"
+      ]
+    },
+    "soap_holder": {
+      "shared": {
+        "depth": {
+          "override": {
+            "default": 10,
+            "description": "Depth",
+            "maximum": 18,
+            "minimum": 8
+          },
+          "ref": "depth"
+        },
+        "finish": {
+          "override": {},
+          "ref": "finish::family::soap_holder"
+        },
+        "height": {
+          "override": {
+            "default": 7,
+            "description": "Height",
+            "maximum": 13,
+            "minimum": 5
+          },
+          "ref": "height"
+        },
+        "width": {
+          "override": {
+            "default": 14,
+            "description": "Width",
+            "maximum": 25,
+            "minimum": 10
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "material.finish"
       ]
     },
     "sofa": {
@@ -6386,6 +6894,36 @@
         "material.finish",
         "material.upholstery",
         "model.other"
+      ]
+    },
+    "tap": {
+      "shared": {
+        "finish": {
+          "override": {},
+          "ref": "finish::family::tap"
+        },
+        "height": {
+          "override": {
+            "default": 32,
+            "description": "Height",
+            "maximum": 48,
+            "minimum": 22
+          },
+          "ref": "height"
+        },
+        "reach": {
+          "override": {
+            "default": 20,
+            "description": "Reach",
+            "maximum": 32,
+            "minimum": 12
+          },
+          "ref": "reach"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "material.finish"
       ]
     },
     "throw": {
@@ -7253,6 +7791,45 @@
         "material.finish"
       ]
     },
+    "window": {
+      "shared": {
+        "depth": {
+          "override": {
+            "default": 12,
+            "description": "Depth",
+            "maximum": 25,
+            "minimum": 8
+          },
+          "ref": "depth"
+        },
+        "frame": {
+          "override": {},
+          "ref": "frame::family::window"
+        },
+        "height": {
+          "override": {
+            "default": 140,
+            "description": "Height",
+            "maximum": 250,
+            "minimum": 70
+          },
+          "ref": "height"
+        },
+        "width": {
+          "override": {
+            "default": 120,
+            "description": "Width",
+            "maximum": 280,
+            "minimum": 60
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "geometry.dimensions",
+        "structure.frame"
+      ]
+    },
     "workbench": {
       "shared": {
         "depth": {
@@ -7961,6 +8538,18 @@
         "width"
       ],
       "schema_sha256": "d23fc28386aa23829d2c6c56a84394b5cabd92117f95c8453789aab32371d2ed"
+    },
+    "breakfast_bar/island": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:breakfast_bar",
+      "param_keys": [
+        "body",
+        "depth",
+        "height",
+        "top",
+        "width"
+      ],
+      "schema_sha256": "7656c531ccd199e6fdd259548951f37199189845e82002ae656286239efb582d"
     },
     "breakfast_nook/fixed": {
       "delta": {},
@@ -8811,6 +9400,17 @@
       ],
       "schema_sha256": "acfbf432eda4b184baa704ab81f82526339d493f043d62cc54b66473028c982c"
     },
+    "countertop/straight": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:countertop",
+      "param_keys": [
+        "depth",
+        "finish",
+        "thickness",
+        "width"
+      ],
+      "schema_sha256": "009333a922ddc3d3d47a3cb2f6b69209dab48cd77596704a054d0dc1ff29c5e3"
+    },
     "cpu_tower/full": {
       "delta": {},
       "generator": "interior_engine.catalog.items.cpu_tower:generate",
@@ -9088,6 +9688,17 @@
       ],
       "schema_sha256": "b0ca28230099f5c15b625ecb2627510a7465df3541cf3424a56fc08d1eb9016f"
     },
+    "dish_rack/countertop": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:dish_rack",
+      "param_keys": [
+        "depth",
+        "height",
+        "tray",
+        "width"
+      ],
+      "schema_sha256": "a4557b4dd4ab26d637c27e786dfd5ffcd925a2de8672c79e49f538029c85c0fe"
+    },
     "dishwasher/freestanding": {
       "delta": {},
       "generator": "interior_engine.catalog.items.dishwasher:freestanding",
@@ -9111,6 +9722,17 @@
         "width"
       ],
       "schema_sha256": "10a01218cc7c985fae28b8bdb35c22c9b77d50b94afddcb0f56bcd1f7f59f174"
+    },
+    "door/flush": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:door",
+      "param_keys": [
+        "finish",
+        "height",
+        "thickness",
+        "width"
+      ],
+      "schema_sha256": "37aee858d728ea63a3f62471bff5aa96dd630c92c7825819dd98bbc2e19cfea1"
     },
     "drawing_table/fixed": {
       "delta": {},
@@ -9265,6 +9887,17 @@
         "vase_height"
       ],
       "schema_sha256": "6fae1cab38f1c79493c30d408c4ffa5550b0ab687f5d85f94efb1c242f97b18c"
+    },
+    "food_prep_station/butcher_block": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:food_prep_station",
+      "param_keys": [
+        "depth",
+        "height",
+        "width",
+        "wood"
+      ],
+      "schema_sha256": "411217dae3e9b9db6129fafea0cacb81b4c01cebd63234a3da38cf1b7afee21c"
     },
     "freezer/chest": {
       "delta": {},
@@ -9563,6 +10196,62 @@
         "width"
       ],
       "schema_sha256": "ff83f418a42751ca3b023a3d357e5a3486634b9372816f232fab1e6fef1fddc9"
+    },
+    "kitchen_base/door": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_base_door",
+      "param_keys": [
+        "carcass",
+        "depth",
+        "door",
+        "height",
+        "width"
+      ],
+      "schema_sha256": "f056b000666f31688a8a3a4203b988e2e5822c76326a7dc5b33124e89400c84b"
+    },
+    "kitchen_faucet/pullout": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_faucet_pullout",
+      "param_keys": [
+        "finish",
+        "height",
+        "reach"
+      ],
+      "schema_sha256": "f830b703276a4b72a73b4f2ae062693816b1a47d240142b7bcd36510ceb5980e"
+    },
+    "kitchen_island/cooktop": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_island_cooktop",
+      "param_keys": [
+        "cabinet",
+        "depth",
+        "height",
+        "top",
+        "width"
+      ],
+      "schema_sha256": "c23725a35e3bb535253f37bfda0fb43435d73d2cb818c20ba2b65f203f47d95e"
+    },
+    "kitchen_sink/single_bowl": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_sink_single_bowl",
+      "param_keys": [
+        "bowl_depth",
+        "depth",
+        "finish",
+        "width"
+      ],
+      "schema_sha256": "ab55d465e0a7dbfbd80f69f56b6f78fe8d28074d1ac38bbabe35a6bc98b1e14a"
+    },
+    "kitchen_tall/appliance": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_tall_appliance",
+      "param_keys": [
+        "body",
+        "depth",
+        "height",
+        "width"
+      ],
+      "schema_sha256": "6662367ff16042234029a297c878b61068a27d8c6bc0402a497dcddecf39a6b2"
     },
     "ladder_rack/ceiling": {
       "delta": {},
@@ -10106,6 +10795,18 @@
       ],
       "schema_sha256": "447592cb61ea5d5c62b0d2f61230558daf570f844ccccd86074e1b76d1b7ab74"
     },
+    "pantry_pullout/narrow": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:pantry_pullout",
+      "param_keys": [
+        "body",
+        "depth",
+        "front",
+        "height",
+        "width"
+      ],
+      "schema_sha256": "05cedd7d175ee40a0d803e31f60894b6c18f3696d3d1c6230a0126d48f6333e6"
+    },
     "parking_stop/concrete": {
       "delta": {},
       "generator": "interior_engine.catalog.items.parking_stop:concrete",
@@ -10410,6 +11111,17 @@
         "lens"
       ],
       "schema_sha256": "bc7630df4470ddd5179361f13093910f08df684c479f6c7cfab34415bdb293ab"
+    },
+    "range_hood/integrated": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:range_hood",
+      "param_keys": [
+        "depth",
+        "finish",
+        "height",
+        "width"
+      ],
+      "schema_sha256": "199b17cde85c98f36615eed746ebb8f9179e1df6180ab42ae120eeba1bc82e19"
     },
     "refrigerator/freestanding": {
       "delta": {},
@@ -10828,6 +11540,17 @@
         "width"
       ],
       "schema_sha256": "dd7e27ed16e2b9071b000158fc0975d1f93c9cbe93daeeac51741860eec1471c"
+    },
+    "soap_holder/freestanding": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:soap_holder",
+      "param_keys": [
+        "depth",
+        "finish",
+        "height",
+        "width"
+      ],
+      "schema_sha256": "abc5fba3f6cd8e913e82a5495c6571aa232cf2b3bd6b52850d1d6551752f4e13"
     },
     "sofa/L_corner": {
       "delta": {
@@ -11402,6 +12125,16 @@
         "tray"
       ],
       "schema_sha256": "7b7d681b5327969a60d17c01a123292a79e2952bad05024ef5e9804c711f19c5"
+    },
+    "tap/single_lever": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:tap",
+      "param_keys": [
+        "finish",
+        "height",
+        "reach"
+      ],
+      "schema_sha256": "ee6e652fae5947c16996ae5bf4de6fe89ce69a964d83eaa5cf1050a6fad987a3"
     },
     "throw/draped": {
       "delta": {
@@ -11979,6 +12712,17 @@
       ],
       "schema_sha256": "30416264be027f47d92fcb9ad3cd3e8a002eefd40f2047ed7fe004062fe83b0f"
     },
+    "window/fixed": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:window",
+      "param_keys": [
+        "depth",
+        "frame",
+        "height",
+        "width"
+      ],
+      "schema_sha256": "166bd10dd0098d8e261c072267e94fc69309b4acfe648adb110faaca157e0465"
+    },
     "workbench/metal": {
       "delta": {},
       "generator": "interior_engine.catalog.items.workbench:generate",
@@ -12445,6 +13189,24 @@
       "type": "string",
       "unit": "unitless"
     },
+    "body::family::breakfast_bar": {
+      "base": {
+        "default": "oak",
+        "description": "Body",
+        "enum": [
+          "oak",
+          "walnut",
+          "lacquer_cream"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "body",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
     "body::family::carafe": {
       "base": {
         "default": "ceramic_sage",
@@ -12575,6 +13337,24 @@
       "type": "string",
       "unit": "unitless"
     },
+    "body::family::kitchen_tall": {
+      "base": {
+        "default": "oak",
+        "description": "Cabinet finish",
+        "enum": [
+          "oak",
+          "walnut",
+          "lacquer_cream"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "body",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
     "body::family::media_console": {
       "base": {
         "default": "oak",
@@ -12602,6 +13382,23 @@
           "lacquer_cream",
           "stainless",
           "metal_dark"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "body",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "body::family::pantry_pullout": {
+      "base": {
+        "default": "oak",
+        "description": "Body",
+        "enum": [
+          "oak",
+          "walnut"
         ],
         "type": "string",
         "unit": "unitless"
@@ -12858,6 +13655,21 @@
       "type": "string",
       "unit": "unitless"
     },
+    "bowl_depth": {
+      "base": {
+        "default": 20,
+        "description": "Sink bowl depth",
+        "maximum": 28,
+        "minimum": 15,
+        "type": "number",
+        "unit": "cm"
+      },
+      "name": "bowl_depth",
+      "scope": "global",
+      "trait": "geometry.dimensions",
+      "type": "number",
+      "unit": "cm"
+    },
     "bowl_diameter": {
       "base": {
         "default": 15,
@@ -12942,6 +13754,24 @@
       "type": "integer",
       "unit": "unitless"
     },
+    "cabinet": {
+      "base": {
+        "default": "oak",
+        "description": "Island base",
+        "enum": [
+          "oak",
+          "walnut",
+          "lacquer_cream"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "cabinet",
+      "scope": "global",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
     "candle_diameter": {
       "base": {
         "default": 2.2,
@@ -13004,6 +13834,24 @@
       "scope": "global",
       "trait": "model.other",
       "type": "integer",
+      "unit": "unitless"
+    },
+    "carcass": {
+      "base": {
+        "default": "oak",
+        "description": "Carcass material",
+        "enum": [
+          "oak",
+          "walnut",
+          "lacquer_cream"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "carcass",
+      "scope": "global",
+      "trait": "model.other",
+      "type": "string",
       "unit": "unitless"
     },
     "ceramic": {
@@ -13569,6 +14417,24 @@
           "lacquer_sage",
           "metal_dark",
           "lacquer_cream"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "door",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "door::family::kitchen_base": {
+      "base": {
+        "default": "lacquer_cream",
+        "description": "Door material",
+        "enum": [
+          "lacquer_cream",
+          "oak",
+          "walnut"
         ],
         "type": "string",
         "unit": "unitless"
@@ -14737,6 +15603,24 @@
       "type": "string",
       "unit": "unitless"
     },
+    "finish::family::countertop": {
+      "base": {
+        "default": "oak",
+        "description": "Finish",
+        "enum": [
+          "oak",
+          "walnut",
+          "marble"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "finish",
+      "scope": "family",
+      "trait": "material.finish",
+      "type": "string",
+      "unit": "unitless"
+    },
     "finish::family::cpu_tower": {
       "base": {
         "default": "oak",
@@ -14851,6 +15735,24 @@
           "lacquer_cream",
           "lacquer_sage",
           "metal_dark"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "finish",
+      "scope": "family",
+      "trait": "material.finish",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "finish::family::door": {
+      "base": {
+        "default": "oak",
+        "description": "Finish",
+        "enum": [
+          "oak",
+          "walnut",
+          "lacquer_cream"
         ],
         "type": "string",
         "unit": "unitless"
@@ -15288,6 +16190,40 @@
       "type": "string",
       "unit": "unitless"
     },
+    "finish::family::kitchen_faucet": {
+      "base": {
+        "default": "stainless",
+        "description": "Faucet finish",
+        "enum": [
+          "stainless",
+          "metal_dark"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "finish",
+      "scope": "family",
+      "trait": "material.finish",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "finish::family::kitchen_sink": {
+      "base": {
+        "default": "stainless",
+        "description": "Sink material",
+        "enum": [
+          "stainless",
+          "metal_dark"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "finish",
+      "scope": "family",
+      "trait": "material.finish",
+      "type": "string",
+      "unit": "unitless"
+    },
     "finish::family::laundry_cabinet": {
       "base": {
         "default": "lacquer_cream",
@@ -15594,6 +16530,23 @@
       "type": "string",
       "unit": "unitless"
     },
+    "finish::family::range_hood": {
+      "base": {
+        "default": "stainless",
+        "description": "Finish",
+        "enum": [
+          "stainless",
+          "metal_dark"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "finish",
+      "scope": "family",
+      "trait": "material.finish",
+      "type": "string",
+      "unit": "unitless"
+    },
     "finish::family::screen_fabric": {
       "base": {
         "default": "oak",
@@ -15673,6 +16626,23 @@
       "type": "string",
       "unit": "unitless"
     },
+    "finish::family::soap_holder": {
+      "base": {
+        "default": "ceramic_white",
+        "description": "Finish",
+        "enum": [
+          "ceramic_white",
+          "stainless"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "finish",
+      "scope": "family",
+      "trait": "material.finish",
+      "type": "string",
+      "unit": "unitless"
+    },
     "finish::family::storage_organizer": {
       "base": {
         "default": "oak",
@@ -15682,6 +16652,23 @@
           "walnut",
           "lacquer_cream",
           "lacquer_sage",
+          "metal_dark"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "finish",
+      "scope": "family",
+      "trait": "material.finish",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "finish::family::tap": {
+      "base": {
+        "default": "stainless",
+        "description": "Finish",
+        "enum": [
+          "stainless",
           "metal_dark"
         ],
         "type": "string",
@@ -16689,6 +17676,24 @@
       "type": "string",
       "unit": "unitless"
     },
+    "frame::family::window": {
+      "base": {
+        "default": "oak",
+        "description": "Frame",
+        "enum": [
+          "oak",
+          "metal_dark",
+          "lacquer_cream"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "frame",
+      "scope": "family",
+      "trait": "structure.frame",
+      "type": "string",
+      "unit": "unitless"
+    },
     "frame_depth": {
       "base": {
         "default": 2.8,
@@ -16810,6 +17815,23 @@
           "lacquer_sage",
           "lacquer_cream",
           "walnut",
+          "oak"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "front",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "front::family::pantry_pullout": {
+      "base": {
+        "default": "lacquer_cream",
+        "description": "Front",
+        "enum": [
+          "lacquer_cream",
           "oak"
         ],
         "type": "string",
@@ -20046,6 +21068,24 @@
       "type": "string",
       "unit": "unitless"
     },
+    "top::family::breakfast_bar": {
+      "base": {
+        "default": "oak",
+        "description": "Top",
+        "enum": [
+          "oak",
+          "walnut",
+          "marble"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "top",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
     "top::family::breakfast_nook": {
       "base": {
         "default": "oak",
@@ -20111,6 +21151,24 @@
           "oak",
           "walnut",
           "lacquer_cream"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "top",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "top::family::kitchen_island": {
+      "base": {
+        "default": "marble_white",
+        "description": "Worktop",
+        "enum": [
+          "marble_white",
+          "oak",
+          "walnut"
         ],
         "type": "string",
         "unit": "unitless"
@@ -20206,6 +21264,23 @@
       "trait": "structure.frame",
       "type": "number",
       "unit": "cm"
+    },
+    "tray::family::dish_rack": {
+      "base": {
+        "default": "stainless",
+        "description": "Tray",
+        "enum": [
+          "stainless",
+          "metal_dark"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "tray",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
     },
     "tray::family::ski_storage": {
       "base": {
@@ -20744,6 +21819,23 @@
       "type": "string",
       "unit": "unitless"
     },
+    "wood::family::food_prep_station": {
+      "base": {
+        "default": "oak",
+        "description": "Wood",
+        "enum": [
+          "oak",
+          "walnut"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "wood",
+      "scope": "family",
+      "trait": "material.finish",
+      "type": "string",
+      "unit": "unitless"
+    },
     "wood::family::lamp": {
       "base": {
         "default": "oak",
@@ -20835,16 +21927,16 @@
     }
   },
   "metrics": {
-    "families": 179,
-    "family_scoped_semantic_specs": 253,
+    "families": 194,
+    "family_scoped_semantic_specs": 270,
     "form_override_fields": 283,
-    "forms": 226,
-    "full_source_parameter_occurrences": 1252,
-    "semantic_parameter_specs": 500,
+    "forms": 241,
+    "full_source_parameter_occurrences": 1314,
+    "semantic_parameter_specs": 520,
     "trait_count": 10
   },
   "source_blender_version": "5.2.3 LTS",
-  "source_sha256": "cbddea6569443d4ae1ac6a688e51ae576538c17f23449a5c2803cdd12fc6f390",
+  "source_sha256": "2165d221bca869fab7511cef5420821ec6b0ea12cf6ed03581f5fccfbdefa376",
   "traits": {
     "design.detail": {
       "parameter_refs": [
@@ -20884,6 +21976,7 @@
         "base_height",
         "body_diameter",
         "border_width",
+        "bowl_depth",
         "bowl_diameter",
         "candle_diameter",
         "candle_height",
@@ -21017,12 +22110,14 @@
         "finish::family::computer_keyboard",
         "finish::family::computer_station",
         "finish::family::cooktop",
+        "finish::family::countertop",
         "finish::family::cpu_tower",
         "finish::family::decorative_bowl",
         "finish::family::dehumidifier",
         "finish::family::desk",
         "finish::family::detergent_shelf",
         "finish::family::document_tray",
+        "finish::family::door",
         "finish::family::dryer",
         "finish::family::dumbbell_rack",
         "finish::family::exercise_bike",
@@ -21043,6 +22138,8 @@
         "finish::family::humidifier",
         "finish::family::kettle",
         "finish::family::keyboard_tray",
+        "finish::family::kitchen_faucet",
+        "finish::family::kitchen_sink",
         "finish::family::laundry_cabinet",
         "finish::family::microwave",
         "finish::family::monitor",
@@ -21057,11 +22154,14 @@
         "finish::family::pet_door",
         "finish::family::plant_stand",
         "finish::family::planter",
+        "finish::family::range_hood",
         "finish::family::screen_fabric",
         "finish::family::sewing_cabinet",
         "finish::family::shelf",
         "finish::family::shoe_rack",
+        "finish::family::soap_holder",
         "finish::family::storage_organizer",
+        "finish::family::tap",
         "finish::family::tire_rack",
         "finish::family::toaster",
         "finish::family::tool_chest",
@@ -21109,6 +22209,7 @@
         "wood::family::chair",
         "wood::family::crib",
         "wood::family::entryway_unit",
+        "wood::family::food_prep_station",
         "wood::family::lamp",
         "wood::family::mail_sorter",
         "wood::family::picnic_table",
@@ -21177,6 +22278,7 @@
         "body::family::bedside_table",
         "body::family::bookend",
         "body::family::boot_tray",
+        "body::family::breakfast_bar",
         "body::family::carafe",
         "body::family::chest_of_drawers",
         "body::family::closet_system",
@@ -21184,8 +22286,10 @@
         "body::family::desk_hutch",
         "body::family::dishwasher",
         "body::family::garage_cabinet",
+        "body::family::kitchen_tall",
         "body::family::media_console",
         "body::family::oven",
+        "body::family::pantry_pullout",
         "body::family::parking_stop",
         "body::family::plant_pot",
         "body::family::refrigerator",
@@ -21198,8 +22302,10 @@
         "bookends",
         "bow",
         "bowl",
+        "cabinet",
         "candle_wax",
         "candles",
+        "carcass",
         "ceramic",
         "clips",
         "cloth",
@@ -21221,6 +22327,7 @@
         "dish",
         "divider",
         "door::family::garage_cabinet",
+        "door::family::kitchen_base",
         "door::family::refrigerator",
         "drip",
         "end",
@@ -21235,6 +22342,7 @@
         "front::family::dishwasher",
         "front::family::hallway_console",
         "front::family::media_console",
+        "front::family::pantry_pullout",
         "front::family::shoe_cabinet",
         "frosting",
         "fullness",
@@ -21328,12 +22436,15 @@
         "tier_ratio",
         "tier_spacing",
         "top::family::bar_table",
+        "top::family::breakfast_bar",
         "top::family::breakfast_nook",
         "top::family::coffee_table",
         "top::family::counter_table",
         "top::family::hallway_console",
+        "top::family::kitchen_island",
         "top::family::side_table",
         "topping",
+        "tray::family::dish_rack",
         "tray::family::ski_storage",
         "tray::family::tableware",
         "tray::family::tray_table",
@@ -21378,6 +22489,7 @@
         "frame::family::sofa_bed",
         "frame::family::strip_light",
         "frame::family::tray_table",
+        "frame::family::window",
         "legs::family::armchair",
         "legs::family::media_console",
         "legs::family::ottoman",

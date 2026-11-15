@@ -1,6 +1,6 @@
 {
   "blender_version": "5.2.3 LTS",
-  "count": 226,
+  "count": 241,
   "forms": [
     {
       "family": "air_fryer",
@@ -1962,6 +1962,59 @@
           "description": "Assembled width cm",
           "maximum": 43.7,
           "minimum": 32.3,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "breakfast_bar",
+      "form": "island",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:breakfast_bar",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Body",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 75,
+          "description": "Depth",
+          "maximum": 110,
+          "minimum": 50,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 95,
+          "description": "Height",
+          "maximum": 115,
+          "minimum": 80,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "oak",
+          "description": "Top",
+          "enum": [
+            "oak",
+            "walnut",
+            "marble"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 150,
+          "description": "Width",
+          "maximum": 260,
+          "minimum": 100,
           "type": "number",
           "unit": "cm"
         }
@@ -4300,6 +4353,48 @@
       }
     },
     {
+      "family": "countertop",
+      "form": "straight",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:countertop",
+      "params": {
+        "depth": {
+          "default": 62,
+          "description": "Depth",
+          "maximum": 90,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "marble"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "thickness": {
+          "default": 4,
+          "description": "Thickness",
+          "maximum": 8,
+          "minimum": 2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 180,
+          "description": "Width",
+          "maximum": 350,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "cpu_tower",
       "form": "full",
       "generator": "interior_engine.catalog.items.cpu_tower:generate",
@@ -5238,6 +5333,47 @@
       }
     },
     {
+      "family": "dish_rack",
+      "form": "countertop",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:dish_rack",
+      "params": {
+        "depth": {
+          "default": 35,
+          "description": "Depth",
+          "maximum": 55,
+          "minimum": 24,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 28,
+          "description": "Height",
+          "maximum": 45,
+          "minimum": 18,
+          "type": "number",
+          "unit": "cm"
+        },
+        "tray": {
+          "default": "stainless",
+          "description": "Tray",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 48,
+          "description": "Width",
+          "maximum": 80,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "dishwasher",
       "form": "freestanding",
       "generator": "interior_engine.catalog.items.dishwasher:freestanding",
@@ -5339,6 +5475,48 @@
           "description": "Assembled width cm",
           "maximum": 40.25,
           "minimum": 29.75,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "door",
+      "form": "flush",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:door",
+      "params": {
+        "finish": {
+          "default": "oak",
+          "description": "Finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 210,
+          "description": "Height",
+          "maximum": 250,
+          "minimum": 180,
+          "type": "number",
+          "unit": "cm"
+        },
+        "thickness": {
+          "default": 4,
+          "description": "Thickness",
+          "maximum": 8,
+          "minimum": 3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 90,
+          "description": "Width",
+          "maximum": 120,
+          "minimum": 65,
           "type": "number",
           "unit": "cm"
         }
@@ -6067,6 +6245,47 @@
           "minimum": 10,
           "type": "number",
           "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "food_prep_station",
+      "form": "butcher_block",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:food_prep_station",
+      "params": {
+        "depth": {
+          "default": 65,
+          "description": "Depth",
+          "maximum": 95,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 92,
+          "description": "Height",
+          "maximum": 110,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 100,
+          "description": "Width",
+          "maximum": 180,
+          "minimum": 65,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wood": {
+          "default": "oak",
+          "description": "Wood",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
         }
       }
     },
@@ -7229,6 +7448,228 @@
           "description": "Assembled width cm",
           "maximum": 86.25,
           "minimum": 63.75,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "kitchen_base",
+      "form": "door",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_base_door",
+      "params": {
+        "carcass": {
+          "default": "oak",
+          "description": "Carcass material",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 60,
+          "description": "Base cabinet depth",
+          "maximum": 70,
+          "minimum": 50,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door": {
+          "default": "lacquer_cream",
+          "description": "Door material",
+          "enum": [
+            "lacquer_cream",
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 87,
+          "description": "Base cabinet height",
+          "maximum": 95,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "description": "Base cabinet width",
+          "maximum": 90,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "kitchen_faucet",
+      "form": "pullout",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_faucet_pullout",
+      "params": {
+        "finish": {
+          "default": "stainless",
+          "description": "Faucet finish",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 42,
+          "description": "Faucet top height",
+          "maximum": 55,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        },
+        "reach": {
+          "default": 23,
+          "description": "Pullout spout reach",
+          "maximum": 32,
+          "minimum": 16,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "kitchen_island",
+      "form": "cooktop",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_island_cooktop",
+      "params": {
+        "cabinet": {
+          "default": "oak",
+          "description": "Island base",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 95,
+          "description": "Island depth",
+          "maximum": 115,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 92,
+          "description": "Worktop height",
+          "maximum": 100,
+          "minimum": 85,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "marble_white",
+          "description": "Worktop",
+          "enum": [
+            "marble_white",
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 180,
+          "description": "Island width",
+          "maximum": 240,
+          "minimum": 140,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "kitchen_sink",
+      "form": "single_bowl",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_sink_single_bowl",
+      "params": {
+        "bowl_depth": {
+          "default": 20,
+          "description": "Sink bowl depth",
+          "maximum": 28,
+          "minimum": 15,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 48,
+          "description": "Sink outer depth",
+          "maximum": 58,
+          "minimum": 38,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "stainless",
+          "description": "Sink material",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 58,
+          "description": "Sink outer width",
+          "maximum": 85,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "kitchen_tall",
+      "form": "appliance",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_tall_appliance",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Cabinet finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 62,
+          "description": "Appliance tower depth",
+          "maximum": 75,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 215,
+          "description": "Tower height",
+          "maximum": 240,
+          "minimum": 190,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 65,
+          "description": "Appliance tower width",
+          "maximum": 85,
+          "minimum": 55,
           "type": "number",
           "unit": "cm"
         }
@@ -8595,6 +9036,57 @@
       }
     },
     {
+      "family": "pantry_pullout",
+      "form": "narrow",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:pantry_pullout",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Body",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 55,
+          "description": "Depth",
+          "maximum": 70,
+          "minimum": 40,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front": {
+          "default": "lacquer_cream",
+          "description": "Front",
+          "enum": [
+            "lacquer_cream",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 180,
+          "description": "Height",
+          "maximum": 230,
+          "minimum": 140,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 35,
+          "description": "Width",
+          "maximum": 55,
+          "minimum": 25,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "parking_stop",
       "form": "concrete",
       "generator": "interior_engine.catalog.items.parking_stop:concrete",
@@ -9402,6 +9894,47 @@
           ],
           "type": "string",
           "unit": "unitless"
+        }
+      }
+    },
+    {
+      "family": "range_hood",
+      "form": "integrated",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:range_hood",
+      "params": {
+        "depth": {
+          "default": 45,
+          "description": "Depth",
+          "maximum": 65,
+          "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "stainless",
+          "description": "Finish",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 45,
+          "description": "Height",
+          "maximum": 90,
+          "minimum": 28,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "description": "Width",
+          "maximum": 120,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
         }
       }
     },
@@ -10350,6 +10883,47 @@
           "description": "Wall ski rack width",
           "maximum": 165,
           "minimum": 82,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "soap_holder",
+      "form": "freestanding",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:soap_holder",
+      "params": {
+        "depth": {
+          "default": 10,
+          "description": "Depth",
+          "maximum": 18,
+          "minimum": 8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "ceramic_white",
+          "description": "Finish",
+          "enum": [
+            "ceramic_white",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 7,
+          "description": "Height",
+          "maximum": 13,
+          "minimum": 5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 14,
+          "description": "Width",
+          "maximum": 25,
+          "minimum": 10,
           "type": "number",
           "unit": "cm"
         }
@@ -11652,6 +12226,39 @@
           ],
           "type": "string",
           "unit": "unitless"
+        }
+      }
+    },
+    {
+      "family": "tap",
+      "form": "single_lever",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:tap",
+      "params": {
+        "finish": {
+          "default": "stainless",
+          "description": "Finish",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 32,
+          "description": "Height",
+          "maximum": 48,
+          "minimum": 22,
+          "type": "number",
+          "unit": "cm"
+        },
+        "reach": {
+          "default": 20,
+          "description": "Reach",
+          "maximum": 32,
+          "minimum": 12,
+          "type": "number",
+          "unit": "cm"
         }
       }
     },
@@ -13160,6 +13767,48 @@
       }
     },
     {
+      "family": "window",
+      "form": "fixed",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:window",
+      "params": {
+        "depth": {
+          "default": 12,
+          "description": "Depth",
+          "maximum": 25,
+          "minimum": 8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "oak",
+          "description": "Frame",
+          "enum": [
+            "oak",
+            "metal_dark",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 140,
+          "description": "Height",
+          "maximum": 250,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "description": "Width",
+          "maximum": 280,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "workbench",
       "form": "metal",
       "generator": "interior_engine.catalog.items.workbench:generate",
@@ -13248,9 +13897,9 @@
       }
     }
   ],
-  "native_param_count": 1252,
+  "native_param_count": 1314,
   "schema_version": 1,
   "source": "live Blender registry.list_items() on project checkout",
-  "source_git_commit": "422f4e1ce48096ea20cb632e4509a13964cab75c",
+  "source_git_commit": "a932ed5bb974320118c66fc18d9361577da9ef5e",
   "source_regime": "authored_native_form_bounds_not_browser_geometry"
 }
