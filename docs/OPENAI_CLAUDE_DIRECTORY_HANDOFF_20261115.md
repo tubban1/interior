@@ -33,6 +33,8 @@
 - `tools/review/check_submission_package.py` **PASS** — 5 positive/3 negative package cases, legal URL shapes, icons, and package integrity.
 - Static schema, production release guard, family index, parameter registry and parameter shards **PASS**.
 - Production Vercel environment metadata confirms `INTERIOR_VIEW_SIGNING_KEY` is configured (value not read or printed). The signed-off live acceptance record is still missing, so `--submission-gate` remains **BLOCKED**. Do not check secrets into Git or fabricate the record.
+- Production commit `3f2a46ba353d87b5430c4915291b25cd9eb2d090`: `/health` and `/ready` returned 200; `/health` reported revision `3f2a46ba353d` and 118 published assets.
+- Codex MCP-client smoke test (not a substitute for ChatGPT or Claude): all nine tool actions were exercised on a disposable draft. Create/read/add/refine/remove/undo/get-scene/delete succeeded; furniture stayed unchanged during the finish edit; an invalid-key read was denied. An unmeasured photo request returned `concept`, `saved=false`; a required unavailable rug returned `needs_input`, `saved=false`. The disposable draft was deleted and no key or Viewer URL was recorded.
 
 ## Local verification commands (run these again before releasing)
 
