@@ -141,7 +141,7 @@ def compact_capabilities() -> dict:
             "form":"interior://catalog/form/{family}/{form}",
             "http":"/api/catalog/search?q={query}&offset=0",
             "tool_only":"create_design(goal=catalog_search, request=query | family:<id> | form:<family>/<form>, brief={offset:0,limit:8})"},
-        "workflow":"create_design; get_design for summary; get_scene for full editor",
+        "workflow":"create_design; add_furniture=add; refine_design=edit; get_scene=finish",
         "secret":"Keep design_key private. For safe retry use brief.retry_token (32+ random base64url); repeat unchanged input.",
     }
 
@@ -404,6 +404,22 @@ def _requested_asset_forms(instruction: str):
             return options
     raise engine.CloudError("FURNITURE_TYPE_REQUIRED",
                             "Describe the furniture type (for example, floor lamp, chair or plant)")
+
+
+def is_add_furniture_intent(instruction: str) -> bool:
+    """Detect an explicit new-furniture request for safe tool redirection.
+
+    This does not change a draft or choose an asset. It distinguishes an
+    accidental refine_design call from a valid appearance or layout edit.
+    """
+    if not isinstance(instruction, str):
+        return False
+    text=instruction.casefold()
+    action=re.search(r"增加|添加|添置|再加|加一|加上|放一|放置|\badd\b|\bplace\b|\binsert\b",text)
+    if not action:
+        return False
+    after=re.split(r"[,，。;；]|\b(?:then|and then)\b",text[action.end():],maxsplit=1)[0]
+    return any(term in after for terms,_ in FURNITURE_REQUESTS for term in terms)
 
 
 def select_added_furniture(row: dict, instruction: str) -> dict:

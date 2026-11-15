@@ -63,6 +63,12 @@ def validate_shape(snapshot: dict) -> None:
         else:
             assert "operations" not in props, n
         assert t["output_schema"] and t["output_schema"]["type"] == "object", n
+        if n == "add_furniture":
+            assert "ADD exactly ONE" in t["description"] and "not refine_design" in t["description"], n
+        if n == "refine_design":
+            assert "CHANGE an EXISTING" in t["description"] and "add_furniture" in t["description"], n
+        if n == "delete_design":
+            assert "PERMANENTLY DELETE" in t["description"], n
         assert not any("secret" in name.lower() for name in
                        t["input_schema"].get("properties", {})), n
         ui=(t["meta"] or {}).get("ui")

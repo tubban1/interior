@@ -92,6 +92,21 @@ class AREUserValueP0Tests(unittest.TestCase):
         self.assertEqual(c["layout"]["floor_area_m2"],12.0)
         self.assertTrue(c["validation"]["ok"])
 
+    def test_explicit_add_intent_distinguishes_edit_from_new_object(self):
+        cases={
+            "在茶桌旁添加一张木椅": True,
+            "为茶桌增加一张木椅，原桌不变": True,
+            "Add a wooden chair near the tea table": True,
+            "Place a floor lamp in the room": True,
+            "把茶桌靠窗摆放": False,
+            "把木椅改成白色": False,
+            "为茶室增加温馨氛围": False,
+            "Change the wall color to white": False,
+        }
+        for sentence,expected in cases.items():
+            with self.subTest(sentence=sentence):
+                self.assertEqual(agent_service.is_add_furniture_intent(sentence),expected)
+
     def test_t2_chair_intent_not_mistaken_for_context_table(self):
         phrases=[
             "为茶桌增加第一张与现代宋式风格相符的木椅，优先放茶桌南侧",

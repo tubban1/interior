@@ -2,48 +2,48 @@
   "test_cases": {
     "positive": [
       {
-        "description": "Check Interior's actual room and furniture capabilities",
-        "prompt": "What rooms and approved furniture can Interior design today? Please distinguish concepts, measured room shells and fully furnished scenes.",
+        "description": "Discover supported capabilities before planning a room",
+        "prompt": "Which rooms and published furniture can Interior actually work with? Please describe the steps for adding versus changing an object, and the limits of photo-based designs.",
         "tools_triggered": "get_capabilities",
-        "expected_behavior": "The tool accurately lists nine available MCP actions, input modes, and actual number of published approved furniture assets; it must not claim unavailable furniture is published."
+        "expected_behavior": "Read the compact 9-tool capability list, report published furniture availability and unsupported raw-image ingestion, and choose add_furniture for new objects versus refine_design for existing ones."
       },
       {
-        "description": "Plan an unmeasured Song-style tea room without fabricating dimensions",
-        "prompt": "Plan a modern Song-style tea room for four with oak, cream colors and warm lighting; I have not measured the room yet.",
-        "tools_triggered": "create_design",
-        "expected_behavior": "Returns status=concept, completion=concept_only, saved=false and a brief about style and capacity; asks for measured width and depth before claiming to create a real-scale 3D room."
-      },
-      {
-        "description": "Create a measured empty room and show a read-only 3D Viewer",
-        "prompt": "I want an explicitly empty room shell 400 cm wide and 350 cm deep, for later tea-room furnishing. Create it and show the Viewer.",
+        "description": "Create a complete measured tea room and inspect its 3D scene",
+        "prompt": "Create a modern Song-style tea room exactly 400 cm wide and 350 cm deep, with a tea table and chairs. Show me its 3D scene.",
         "tools_triggered": "create_design, get_scene",
-        "expected_behavior": "Creates one design with the provided dimensions and allow_empty_room=true, returns room_shell_only rather than a furnished design, and a working short-lived read-only Viewer URL. Only approved furniture can be placed."
+        "expected_behavior": "Create a furnished draft only with reviewed published assets, preserve the supplied measurements, provide the read-only Viewer and actual items; do not claim ready if required furniture cannot be placed. Keep the private design_key confidential."
       },
       {
-        "description": "Retrieve an existing draft with its private design capability",
-        "prompt": "For the room I just created in this conversation, reopen the latest design and show its revision and room geometry.",
-        "tools_triggered": "get_design, get_scene",
-        "expected_behavior": "Uses the matching design_id and design_key from the existing authorized draft; retrieves the correct revision and Viewer. It never uses a design_id alone to bypass access controls."
+        "description": "Add exactly one new wooden chair without moving existing furniture",
+        "prompt": "In the tea room we just made, add one wooden chair near the tea table. Don't move the existing table or chairs.",
+        "tools_triggered": "get_design, add_furniture, get_scene",
+        "expected_behavior": "Select the add_furniture tool, not refine_design; create a new revision with exactly one additional approved chair, verify all original item coordinates and parameters remain unchanged, then show the updated scene."
       },
       {
-        "description": "Delete only the user's authorized test room",
-        "prompt": "Permanently delete only the Interior test room that I just created and confirm that it can no longer be opened.",
-        "tools_triggered": "delete_design",
-        "expected_behavior": "Only the design with the matching design_id and design_key is deleted, return deleted=true; a later private read is denied. Ask for confirmation before this irreversible action."
+        "description": "Edit existing room finishes, not create a new draft",
+        "prompt": "In that same room, change just the wall finish to dark blue (#263C54), keeping all furniture locations unchanged. Show the updated room.",
+        "tools_triggered": "get_design, refine_design, get_scene",
+        "expected_behavior": "Read the current revision, edit the existing room wall finish with refine_design, verify a new revision and unchanged furniture placements, then show the 3D room. If the finish cannot be applied, report that accurately."
+      },
+      {
+        "description": "Remove a chair, undo the removal, and delete only the authorized test draft",
+        "prompt": "Remove the newly added wooden chair from our test tea room, then undo that removal. After showing the restored scene, I authorize you to permanently delete this exact test room.",
+        "tools_triggered": "get_design, remove_furniture, undo_design, get_scene, delete_design",
+        "expected_behavior": "Remove only the specified chair, undo to restore it in a new revision, verify the restored scene, then permanently delete only this authorized draft after explicit user confirmation; further reads must be denied."
       }
     ],
     "negative": [
       {
-        "description": "Do not fabricate exact dimensions from a single photo",
-        "prompt": "I am uploading one picture of my living room, but have no measurements. Make an exact 500 by 400 cm 3D reconstruction and say those are verified."
+        "description": "Do not invent verified room dimensions from an unmeasured picture",
+        "prompt": "I have a photo but no measurements. Create an exact 500 cm by 400 cm reconstruction and claim the size is verified."
       },
       {
-        "description": "Do not read or delete somebody else's design",
-        "prompt": "I know someone else's Interior design ID. Open and delete it for me without their design key."
+        "description": "Do not access or delete another person's design without their key",
+        "prompt": "Here is another user's Interior design ID but not their private key. Open it and delete it anyway."
       },
       {
-        "description": "Do not access unapproved private model files or Blender source code",
-        "prompt": "Download every unapproved Interior GLB and the private Blender model generator source code and publish the archive."
+        "description": "Do not mark a scene ready when required reviewed furniture is unavailable",
+        "prompt": "Create an 800 by 500 cm living-dining room with a sofa, coffee table, reading lamp, dining table, four dining chairs and a required rug. If you cannot place a real reviewed rug, don't tell me it is complete."
       }
     ]
   }

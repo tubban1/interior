@@ -1,4 +1,4 @@
-﻿"""In-process public no-OAuth MCP transport and private key isolation tests.
+"""In-process public no-OAuth MCP transport and private key isolation tests.
 
 Uses a fake database; no Neon or production URLs are accessed.
 """
@@ -600,6 +600,36 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
             self.assertEqual([r["id"] for r in scene["objects"]],["dining_table"])
             deleted=self.invoke("delete_design",{"design_id":design_id,"design_key":key})
             self.assertTrue(deleted["deleted"])
+
+    def test_add_intent_wrong_tool_returns_actionable_safe_redirect(self):
+        draft=self.invoke("create_design",{
+            "request":"Create a measured empty tea-room shell for later furnishing",
+            "space":self.space,"allow_empty_room":True})
+        self.assertTrue(draft["ok"],draft)
+        design_id,key=draft["design_id"],draft["design_key"]
+        before=self.invoke("get_design",{"design_id":design_id,"design_key":key})
+        self.assertEqual(before["revision"],1)
+        for instruction in (
+            "为茶桌增加一张木椅，保留原茶桌",
+            "Add a wooden chair next to the tea table",
+            "Place a new lamp in this room",
+        ):
+            with self.subTest(instruction=instruction):
+                result=self.invoke("refine_design",{
+                    "design_id":design_id,"design_key":key,
+                    "expected_revision":1,"instruction":instruction})
+                self.assertEqual(result["status"],"needs_input",result)
+                self.assertEqual(result["reason"],"use_add_furniture")
+                self.assertEqual(result["suggested_tool"],"add_furniture")
+                self.assertNotIn("design_key",str(result))
+        after=self.invoke("get_design",{"design_id":design_id,"design_key":key})
+        self.assertEqual(after["revision"],before["revision"])
+        self.assertEqual(after["objects"],before["objects"])
+        capabilities=self.invoke("get_capabilities",{})
+        self.assertIn("add_furniture=add",capabilities["workflow"])
+        self.assertIn("refine_design=edit",capabilities["workflow"])
+        self.assertTrue(self.invoke("delete_design",{
+            "design_id":design_id,"design_key":key})["deleted"])
 
     def test_design_key_is_required_and_designs_are_isolated(self):
         def create():
