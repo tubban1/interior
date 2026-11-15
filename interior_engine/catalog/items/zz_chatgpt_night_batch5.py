@@ -9,7 +9,7 @@ def breakfast_bar(p):
  top="marble_white" if p["top"]=="marble" else p["top"]
  cube(o,"countertop",(w,d,4),(0,0,h-2),top,1)
  for x in (-w/2+5,w/2-5):
-  cube(o,"end_gable_"+str(x),(5,d-14,h-6),(x,4,(h-6)/2),p["body"],.7)
+  cube(o,"end_gable_"+str(x),(5,d-14,h-3.85),(x,4,(h-3.85)/2),p["body"],.7)
  cube(o,"rear_modesty",(w-12,3,h*.68),(0,d/2-8,h*.38),p["body"],.5)
  for z in (h*.26,h*.52):
   cube(o,"open_shelf_"+str(z),(w*.35,d*.65,2),(-w*.24,0,z),p["body"],.4)
