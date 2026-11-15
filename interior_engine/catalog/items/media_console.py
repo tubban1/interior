@@ -13,9 +13,14 @@ def low(p):
  for s,side in ((-1,"left"),(1,"right")):
   x=s*(w*.17)
   cube(o,"bay_partition_"+side,(2.0,d-5,body_h-5),(x,0,z0+body_h/2),m,.8)
-  xx=s*w*.36
-  cube(o,"cabinet_door_"+side,(w*.31,2.1,body_h-8),(xx,-d/2-1.1,z0+body_h/2),front,1.1)
-  cube(o,"recess_pull_"+side,(w*.11,1,.8),(xx,-d/2-2.3,h-13),"brass",.2)
+  # Cabinet fronts fit *inside* declared outside width: .335+.155=.49 of w.
+  # Former .36+.155=.515 w pushed both fronts beyond the cabinet by 3%.
+  xx=s*w*.335
+  # Inset cabinet fronts rather than projecting 2.15 cm ahead of the top.
+  cube(o,"cabinet_door_"+side,(w*.31,2.1,body_h-8),(xx,-d/2+1.1,z0+body_h/2),front,1.1)
+  # A thin flush metal pull occupies the front face without changing the
+  # declared outer depth; 0.05cm proud of the door, 0cm beyond the top.
+  cube(o,"recess_pull_"+side,(w*.11,.1,.8),(xx,-d/2+.05,h-13),"brass",.2)
  cube(o,"open_av_shelf",(w*.32,d-4,2),(0,-.3,z0+body_h*.53),m,.8)
  for x,sx in ((-w/2+13,"far_left"),(-w*.14,"left"),(w*.14,"right"),(w/2-13,"far_right")):
   cube(o,"leg_"+sx,(4.7,4.7,z0),(x,0,z0/2),p["legs"],1.2)
@@ -23,5 +28,5 @@ def low(p):
  return o
 def install(register):
  p={"width":number("width",172,135,215,"Low AV console outside width"),"depth":number("depth",43,36,55,"Console outside depth"),"height":number("height",54,44,64,"Console top height"),"body":choice("oak",("oak","walnut","lacquer_cream","lacquer_sage"),"Carcass body"),"front":choice("lacquer_sage",("lacquer_sage","lacquer_cream","walnut","oak"),"Door panels"),"legs":choice("walnut",("walnut","oak","dark_wood"),"Under-console fixed-height timber feet")}
- md={"bbox_cm":{"min":[-86,-23,0],"max":[86,23,54],"size":[172,46,54]},"mount":"floor","role":"media_storage","clearance_cm":{"front":70,"behind":15},"support_surfaces":[],"description":"TV cabinet with two distinct swing-door fronts, open central AV bay, raised legs and support top. Hinges/electrics not simulated."}
+ md={"bbox_cm":{"min":[-86,-21.5,0],"max":[86,21.5,54],"size":[172,43,54]},"mount":"floor","role":"media_storage","clearance_cm":{"front":70,"behind":15},"support_surfaces":[],"description":"TV cabinet with two distinct swing-door fronts, open central AV bay, raised legs and support top. Hinges/electrics not simulated."}
  register("media_console","low",low,p,md,[{"relation":"floor","description":"Keep rear ventilation gap and cabinet-door swing access; wall anti-tip fixings may be necessary."}],catalog_label_params=["width","height","front"])
