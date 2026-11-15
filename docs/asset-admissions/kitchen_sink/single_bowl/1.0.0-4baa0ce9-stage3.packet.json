@@ -1,0 +1,87 @@
+{
+  "attempt_id": "stage4-claude-kitchen_sink-single_bowl-s3",
+  "contract_sha256": "94c17d7a6e0b8074d19b7eb202a6ab2ae74c462ccf40674989fc68e108dad050",
+  "created_at": "2026-11-15T20:45:59.168170+00:00",
+  "evidence": [
+    {
+      "path": "asset.glb",
+      "role": "candidate_glb",
+      "sha256": "4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "82bcfae400c597f52c4d04d1d75db9bcce4ed0312c4a33bea9921b26ef09bc86"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "6fa6372cb7838925f33af367f66ce2dba9ce266b3957d7027291ca310bda93b9"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "45dc09a7e2ec0d0630769a9df1709a8c2482bee732335516addc3245967a04f2"
+    },
+    {
+      "path": "viewer_capture_mobile.png",
+      "role": "viewer_capture_mobile",
+      "sha256": "cd3dcf6ba2783c4032ca2d2559a559fa8a0e158fc86f84b4f058640af8be265c"
+    },
+    {
+      "path": "browser_status.json",
+      "role": "browser_status",
+      "sha256": "a06158dada74e9975fc27def93072c27cf4b803bbd214029a3692c1784701ecf"
+    },
+    {
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "e7fc604975e4f1d87b78fd9ce491ace8c1b69ce54306c99fb7120b6098c38490"
+    },
+    {
+      "path": "same_source_reproduction.json",
+      "role": "reproduction",
+      "sha256": "d57cd62586bafec83f385a3abbb5c00d0ee304de243922185d582f7fa12d38f2"
+    },
+    {
+      "path": "native_parameter_cases.json",
+      "role": "native_parameters",
+      "sha256": "b2f90d03315cb78a66ea2b26c8cf3d9d97cc655c45afaa8c3ebdb3e9a7505cbe"
+    },
+    {
+      "path": "claude_reimport_tech.json",
+      "role": "claude_reimport_tech",
+      "sha256": "cce4d52f17095c918ea9fe0e2357e76d060996e41c04048849b655d78defbbd4"
+    },
+    {
+      "path": "angles/view_1.png",
+      "role": "angle_1",
+      "sha256": "c77dee816413cc58b87cc7eb953f295171ef4fd600ee3a2ab20ced52d9505ffa"
+    },
+    {
+      "path": "angles/view_2.png",
+      "role": "angle_2",
+      "sha256": "35a4b8fe62f7f9b8b2c0d7ed048be06893f697f936d44e596473738d7ae316f9"
+    },
+    {
+      "path": "angles/view_3.png",
+      "role": "angle_3",
+      "sha256": "4c0e037a692d85896bb6e4d5f052d2bdff456f7c0cc7affef23f339ead0ef01c"
+    },
+    {
+      "path": "angles/view_4.png",
+      "role": "angle_4",
+      "sha256": "f0169e30fd13045352d2580afdb56b22681038fefeda8ad57655589508e528fc"
+    }
+  ],
+  "executor": {
+    "agent": "anthropic/claude-opus-5-5-stage4-closure",
+    "host": "windows"
+  },
+  "previous_packet_sha256": "468e899fd9d114e52aebc0feb7a27414cb3e3e6daf9e74321bcf6d5426e959e9",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "f3ca3fd1afeff45f4e48e3a7b71dc25b76ec608f",
+  "stage": 3,
+  "task_id": "family:kitchen_sink/form:single_bowl"
+}

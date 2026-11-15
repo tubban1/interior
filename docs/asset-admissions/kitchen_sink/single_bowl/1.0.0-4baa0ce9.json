@@ -1,0 +1,201 @@
+{
+  "asset_id": "kitchen_sink_single_bowl_b3d56433f54012dc",
+  "family": "kitchen_sink",
+  "form": "single_bowl",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-desktop.json",
+          "sha256": "5108d4cede3b344a8f5250f254dbb0a3090c3961658689ce34bfa0b39b2fdbf0"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-desktop.png",
+          "sha256": "5692c1c08b6683f46b06ad014cfd038153adbd755b45f551a888a84bf4bc8fc2"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-mobile.json",
+          "sha256": "98c74d1546f7bc7cbe74db110ab48b2101f6f34beeeee59cc1894c1a6d82423c"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-mobile.png",
+          "sha256": "db4be986a6aa8e67fd8d7adc47bdc7c9395a46ee4eeef320f47d24aa025aa967"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-stage4-mobile.png",
+          "sha256": "cd3dcf6ba2783c4032ca2d2559a559fa8a0e158fc86f84b4f058640af8be265c"
+        }
+      ],
+      "qualification": "Real Windows Chrome GLTFLoader/PBR WebGL2; actual HTTPS content-addressed Vercel GLB. 1000x760 desktop and 390x844 mobile touch-emulated viewport (not physical phone). SHA and complete bounding box verified on both.",
+      "reviewer": "system:interior-actual-remote-chrome-webgl",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "3b372a4a9f051fb437854e2a322bc757c6f7be5b17bae4ade03d79575d85a4d8",
+      "measured_bbox_cm": [
+        58.0,
+        48.0,
+        20.22
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-machine.json",
+          "sha256": "82bcfae400c597f52c4d04d1d75db9bcce4ed0312c4a33bea9921b26ef09bc86"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-item.json",
+          "sha256": "3b372a4a9f051fb437854e2a322bc757c6f7be5b17bae4ade03d79575d85a4d8"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-reimport-tech.json",
+          "sha256": "cce4d52f17095c918ea9fe0e2357e76d060996e41c04048849b655d78defbbd4"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-native-params.json",
+          "sha256": "b2f90d03315cb78a66ea2b26c8cf3d9d97cc655c45afaa8c3ebdb3e9a7505cbe"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-stage3.packet.json",
+          "sha256": "0ba5a0b819efdc23dbbcd919e010f31ce6c7f84fb28abef800c4787801fd7ed4"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-reimport-record.json",
+          "sha256": "bbeff477522582bd982c7deb7e50e5ec02a504db595c333fd4e116fcaf8c816d"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-stage5-metadata-machine.json",
+          "sha256": "b1a565c977dc4a12d3613eb06bb11611c4bb8a0e66834ab7a312365dad55866d"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-stage5-metadata-packet.json",
+          "sha256": "80655239799d78ba44801370d901617acd0d11088579b89608c7f700a7e17f2d"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:interior-blender-reimport-geometry",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-source-rights.json",
+          "sha256": "e942cc9a159886d69bfec66daea300cc9b6f410969817d647352b1402da732ec"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-claude-rights-original.json",
+          "sha256": "e7fc604975e4f1d87b78fd9ce491ace8c1b69ce54306c99fb7120b6098c38490"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-clean-source-reproduction.json",
+          "sha256": "d57cd62586bafec83f385a3abbb5c00d0ee304de243922185d582f7fa12d38f2"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project. No new production rollback exercise for these assets.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-vercel-blob-stage.json",
+          "sha256": "b2c9f895db2fd3666146e9f057120b144a94cb2474af0fcae3d48c862eddd22a"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-windows-independent-https.json",
+          "sha256": "214a334191ae40564c59d614a4581642ddd2cb67a13a613611c5a0aeee78aec0"
+        }
+      ],
+      "qualification": "Vercel Blob SDK immutable SHA-addressed upload, Mac full remote GET; independent Windows full GET exact SHA and browser WebCrypto checks.",
+      "remote_sha256": "4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776",
+      "reviewer": "system:interior-cross-platform-blob-sha",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-remote-desktop-test.json",
+          "sha256": "5108d4cede3b344a8f5250f254dbb0a3090c3961658689ce34bfa0b39b2fdbf0"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-remote-desktop-test.png",
+          "sha256": "5692c1c08b6683f46b06ad014cfd038153adbd755b45f551a888a84bf4bc8fc2"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-stage4-local-browser-status.json",
+          "sha256": "a06158dada74e9975fc27def93072c27cf4b803bbd214029a3692c1784701ecf"
+        }
+      ],
+      "reviewer": "system:interior-actual-remote-chrome-webgl",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-claude-independent.json",
+          "sha256": "6fa6372cb7838925f33af367f66ce2dba9ce266b3957d7027291ca310bda93b9"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-claude-viewport.png",
+          "sha256": "45dc09a7e2ec0d0630769a9df1709a8c2482bee732335516addc3245967a04f2"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-claude-view1.png",
+          "sha256": "c77dee816413cc58b87cc7eb953f295171ef4fd600ee3a2ab20ced52d9505ffa"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-claude-view2.png",
+          "sha256": "35a4b8fe62f7f9b8b2c0d7ed048be06893f697f936d44e596473738d7ae316f9"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-claude-view3.png",
+          "sha256": "4c0e037a692d85896bb6e4d5f052d2bdff456f7c0cc7affef23f339ead0ef01c"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9-claude-view4.png",
+          "sha256": "f0169e30fd13045352d2580afdb56b22681038fefeda8ad57655589508e528fc"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-opus-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776",
+  "producer_agent": "openai/codex-stage4-repair",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/kitchen_sink/single_bowl/1.0.0/4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776.glb",
+  "reviewed_at": "2026-11-15T20:45:59.168170+00:00",
+  "reviewer": "vision:anthropic/claude-opus-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-opus-5-5",
+    "scores": {
+      "material_fidelity": 5,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "45dc09a7e2ec0d0630769a9df1709a8c2482bee732335516addc3245967a04f2"
+  }
+}

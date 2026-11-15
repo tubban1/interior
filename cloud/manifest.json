@@ -1,5 +1,5 @@
 {
-  "asset_count": 116,
+  "asset_count": 118,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -11200,10 +11200,209 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/drawing_table/fixed/1.0.0-67f472d3.json",
+      "admission_sha256": "b0fa025ec0d6ee8232c8de903fdac2ec8a0410b683b8eba442d17c85f40f9609",
+      "bbox": {
+        "max": [
+          64.0,
+          37.467,
+          98.327
+        ],
+        "min": [
+          -64.0,
+          -40.341,
+          0.0
+        ],
+        "size": [
+          128.0,
+          77.809,
+          98.327
+        ]
+      },
+      "family": "drawing_table",
+      "form": "fixed",
+      "glb_relative_path": "interior/drawing_table/fixed/1.0.0/67f472d3ad188db9e02edb96aba9e4ca23fb4a31eba0982b5c1acdd3e16ae80b.glb",
+      "glb_sha256": "67f472d3ad188db9e02edb96aba9e4ca23fb4a31eba0982b5c1acdd3e16ae80b",
+      "id": "drawing_table_fixed_69888a24e9df0312",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            64.0,
+            37.467,
+            98.327
+          ],
+          "min": [
+            -64.0,
+            -40.341,
+            0.0
+          ],
+          "size": [
+            128.0,
+            77.809,
+            98.327
+          ]
+        },
+        "clearance_cm": {
+          "front": 75,
+          "side": 35
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "tilt_degree_design_static": true
+          },
+          "fixed_parts": [
+            "angled_drawing_board",
+            "front_pencil_trough"
+          ],
+          "material_slots": {
+            "board": "wood_or_lacquer",
+            "hardware": "metal",
+            "legs": "wood"
+          },
+          "reposition_supports": [
+            "drafting_leg_0_0",
+            "drafting_leg_0_1",
+            "drafting_leg_1_0",
+            "drafting_leg_1_1"
+          ]
+        },
+        "description": "Angled drafting desk with real tilted wood board, sloped support rails, four legs and fixed pencil-catching trough.",
+        "mount": "floor",
+        "role": "workstations",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              85
+            ],
+            "kind": "worktop",
+            "max_load_kg": 20,
+            "name": "drafting_surface",
+            "size_cm": [
+              120,
+              70
+            ],
+            "surface_height_cm": 85
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "board": "oak",
+        "depth": 78,
+        "frame": "walnut",
+        "hardware": "brass",
+        "height": 83,
+        "tilt_deg": 18,
+        "width": 128
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/drawing_table/fixed/1.0.0/67f472d3ad188db9e02edb96aba9e4ca23fb4a31eba0982b5c1acdd3e16ae80b.glb",
+      "reviewed": true,
+      "size_bytes": 632412,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            85
+          ],
+          "kind": "worktop",
+          "max_load_kg": 20,
+          "name": "drafting_surface",
+          "size_cm": [
+            120,
+            70
+          ],
+          "surface_height_cm": 85
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/kitchen_sink/single_bowl/1.0.0-4baa0ce9.json",
+      "admission_sha256": "c567f17410fb81af639b895733a71985f87c06b70ac6951db563f28ae785842d",
+      "bbox": {
+        "max": [
+          29.0,
+          24.0,
+          0.0
+        ],
+        "min": [
+          -29.0,
+          -24.0,
+          -20.22
+        ],
+        "size": [
+          58.0,
+          48.0,
+          20.22
+        ]
+      },
+      "family": "kitchen_sink",
+      "form": "single_bowl",
+      "glb_relative_path": "interior/kitchen_sink/single_bowl/1.0.0/4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776.glb",
+      "glb_sha256": "4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776",
+      "id": "kitchen_sink_single_bowl_b3d56433f54012dc",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            29.0,
+            24.0,
+            0.0
+          ],
+          "min": [
+            -29.0,
+            -24.0,
+            -20.22
+          ],
+          "size": [
+            58.0,
+            48.0,
+            20.22
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 60
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "countertop_cutout_required": true,
+            "plumbing_connection": "illustrative_only"
+          },
+          "fixed_parts": [
+            "formed_basin"
+          ],
+          "material_slots": {
+            "basin": "stainless"
+          }
+        },
+        "description": "Open top single bowl sink with real walls, drain and flange",
+        "mount": "countertop",
+        "role": "plumbing",
+        "support_surfaces": []
+      },
+      "mount": "countertop",
+      "params": {
+        "bowl_depth": 20,
+        "depth": 48,
+        "finish": "stainless",
+        "width": 58
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/kitchen_sink/single_bowl/1.0.0/4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776.glb",
+      "reviewed": true,
+      "size_bytes": 85368,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 92,
-  "catalog_forms": 139,
+  "catalog_families": 94,
+  "catalog_forms": 141,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -11238,6 +11437,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 140586120,
+  "total_glb_bytes": 141303900,
   "version": 1
 }

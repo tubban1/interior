@@ -1,0 +1,147 @@
+{
+  "actual_params": {
+    "board": "oak",
+    "depth": 78,
+    "frame": "walnut",
+    "hardware": "brass",
+    "height": 83,
+    "tilt_deg": 18,
+    "width": 128
+  },
+  "bbox_cm": {
+    "max": [
+      64.0,
+      37.467,
+      98.327
+    ],
+    "min": [
+      -64.0,
+      -40.341,
+      0.0
+    ],
+    "size": [
+      128.0,
+      77.809,
+      98.327
+    ]
+  },
+  "clamps": [],
+  "family": "drawing_table",
+  "form": "fixed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 12,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "drawing_table_fixed_69888a24e9df0312",
+  "layout_rules": [
+    {
+      "description": "Clear seated drawing access and back-board tilt clearance.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        64.0,
+        37.467,
+        98.327
+      ],
+      "min": [
+        -64.0,
+        -40.341,
+        0.0
+      ],
+      "size": [
+        128.0,
+        77.809,
+        98.327
+      ]
+    },
+    "clearance_cm": {
+      "front": 75,
+      "side": 35
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "tilt_degree_design_static": true
+      },
+      "fixed_parts": [
+        "angled_drawing_board",
+        "front_pencil_trough"
+      ],
+      "material_slots": {
+        "board": "wood_or_lacquer",
+        "hardware": "metal",
+        "legs": "wood"
+      },
+      "reposition_supports": [
+        "drafting_leg_0_0",
+        "drafting_leg_0_1",
+        "drafting_leg_1_0",
+        "drafting_leg_1_1"
+      ]
+    },
+    "description": "Angled drafting desk with real tilted wood board, sloped support rails, four legs and fixed pencil-catching trough.",
+    "mount": "floor",
+    "role": "workstations",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          85
+        ],
+        "kind": "worktop",
+        "max_load_kg": 20,
+        "name": "drafting_surface",
+        "size_cm": [
+          120,
+          70
+        ],
+        "surface_height_cm": 85
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3e02918a2a98479954072031b74f6e0090ab80975ccb85b5b0ddb006cb3c438b",
+  "version": "1.0"
+}

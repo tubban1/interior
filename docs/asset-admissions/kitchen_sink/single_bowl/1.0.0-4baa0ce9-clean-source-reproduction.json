@@ -1,0 +1,36 @@
+{
+ "schema": "interior.same_source_reproduction.v1",
+ "key": "kitchen_sink__single_bowl",
+ "run_id": "work-stage4-kitchen-sink-single-bowl-repair",
+ "original_glb": "C:\\Users\\i95i\\.codex\\worktrees\\stage4-night70-codex\\interior-chatgpt-night-20261115\\output\\component_factory\\runs\\work-stage4-kitchen-sink-single-bowl-repair\\items\\kitchen_sink_single_bowl_b3d56433f54012dc\\item.glb",
+ "original_sha256": "4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776",
+ "reproduced_glb": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\chatgpt_indoor_night_20261115\\stage4_claude\\evidence\\repro_commit\\f3ca3fd\\kitchen_sink__single_bowl\\build\\kitchen_sink_single_bowl_b3d56433f54012dc\\item.glb",
+ "reproduced_sha256": "4baa0ce9dd17e98e33f6093f26827e6a680adcea1a38042f6c3da92cdb465776",
+ "identical": true,
+ "request": {
+  "family": "kitchen_sink",
+  "form": "single_bowl",
+  "params": {}
+ },
+ "original_build_record": {
+  "blender": "C:\\Users\\i95i\\AppData\\Local\\Programs\\Blender\\blender-5.2.3-windows-x64\\blender.exe",
+  "completed_at": "2026-11-15T19:21:30+00:00",
+  "mutable_work_slot": true,
+  "request": {
+   "family": "kitchen_sink",
+   "form": "single_bowl",
+   "params": {}
+  },
+  "run_id": "work-stage4-kitchen-sink-single-bowl-repair",
+  "source_commit": "f3ca3fd1afeff45f4e48e3a7b71dc25b76ec608f",
+  "started_at": "2026-11-15T19:21:19+00:00",
+  "status": "built"
+ },
+ "source_tree": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\chatgpt_indoor_night_20261115\\stage4_claude\\evidence\\src_exports\\f3ca3fd",
+ "source_commit_exported": "f3ca3fd",
+ "export_method": "git archive <commit> (clean tree, no untracked files)",
+ "blender": "C:\\Users\\i95i\\AppData\\Local\\Programs\\Blender\\blender-5.2.3-windows-x64\\blender.exe",
+ "exit_code": 0,
+ "reproduced_at_utc": "2026-11-15T20:42:13.205019+00:00",
+ "note": "Reproduction performed now; no historical timestamp or commit is asserted beyond the original build.json."
+}
