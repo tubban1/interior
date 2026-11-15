@@ -4,6 +4,8 @@ All 3D is rendered client-side. No export tool and no user GLB download.
 """
 from __future__ import annotations
 import asyncio
+import json
+import logging
 import pathlib
 import os
 from contextlib import asynccontextmanager
@@ -35,6 +37,25 @@ BASE_URL = os.getenv("INTERIOR_PUBLIC_BASE_URL") or ("https://" + os.environ["VE
 # MCP Apps: one read-only inline result card, not a second UI service.
 SCENE_CARD_URI = "ui://interior/scene-card-v1.html"
 HTTP_MAX_BODY = 100_000
+MCP_DISCOVERY_METHODS = frozenset({
+    "initialize", "notifications/initialized", "server/discover", "tools/list",
+    "resources/list", "resources/templates/list", "prompts/list", "ping",
+})
+MCP_LOG = logging.getLogger("uvicorn.error")
+
+
+def log_mcp_discovery(request: Request, trace: tuple[str, str], response) -> None:
+    method, protocol = trace
+    accept = request.headers.get("accept", "")
+    content_type = response.headers.get("content-type", "")
+    MCP_LOG.info(
+        "MCP discovery method=%s protocol=%s status=%s accept_json=%s accept_sse=%s "
+        "response_json=%s response_sse=%s origin_present=%s",
+        method, protocol, response.status_code,
+        "application/json" in accept, "text/event-stream" in accept,
+        "application/json" in content_type, "text/event-stream" in content_type,
+        "origin" in request.headers,
+    )
 
 # Public MCP has no OAuth. Website account sessions are never trusted by MCP.
 mcp = anonymous_mcp.create_server(BASE_URL, TransportSecuritySettings(
@@ -75,12 +96,14 @@ async def bounds_and_rate(request:Request,call_next):
         if not request_limit.allow(ip, "account-"+request.method, limit):
             return JSONResponse({"error":"rate limit exceeded"},status_code=429)
     public_mcp = request.url.path in ("/mcp", "/anonymous/mcp")
+    discovery = None
     catalog_read = request.url.path.startswith("/api/catalog/")
     if catalog_read:
         ip=request.client.host if request.client else "unknown"
         if not request_limit.allow(ip, "catalog-read", 120):
             return JSONResponse({"error":"rate limit exceeded"},status_code=429)
     if public_mcp and "authorization" in request.headers:
+        MCP_LOG.info("MCP request rejected: no-auth endpoint received authorization header")
         return JSONResponse({"error": "MCP is no-auth; remove stale OAuth credentials"},
                             status_code=401, headers={"Cache-Control":"no-store"})
     if public_mcp or request.url.path.startswith("/api/view/"):
@@ -94,6 +117,20 @@ async def bounds_and_rate(request:Request,call_next):
                     if len(data)>HTTP_MAX_BODY:
                         return JSONResponse({"error":"payload too large"},status_code=413)
                 request._body=bytes(data)
+                if public_mcp and request.method == "POST":
+                    try:
+                        message = json.loads(request._body)
+                    except (ValueError, RecursionError):
+                        message = None
+                    method = message.get("method") if isinstance(message, dict) else None
+                    if isinstance(method, str) and method in MCP_DISCOVERY_METHODS:
+                        version = request.headers.get("Mcp-Protocol-Version")
+                        if method == "initialize" and not version:
+                            params = message.get("params")
+                            if isinstance(params, dict):
+                                version = params.get("protocolVersion")
+                        protocol = version if version in modern_mcp.VERSIONS else "other-or-absent"
+                        discovery = (method, protocol)
             # Never trust arbitrary client-provided forwarding headers.
             # Configure explicit trusted-proxy parsing separately if deployed
             # behind a provider which does not expose individual client IPs.
@@ -104,6 +141,8 @@ async def bounds_and_rate(request:Request,call_next):
                 ip, "mcp-" + request.method if public_mcp
                 else "viewer-" + request.method, 30 if request.method=="POST" else 60)
             if not allowed:
+                if discovery:
+                    MCP_LOG.info("MCP discovery method=%s status=429", discovery[0])
                 return JSONResponse({"error":"rate limit exceeded"},status_code=429)
         except Exception:
             return JSONResponse({"error":"request temporarily unavailable"},status_code=503)
@@ -111,6 +150,8 @@ async def bounds_and_rate(request:Request,call_next):
         response=await modern_mcp.handle(request,mcp)
     else:
         response = await call_next(request)
+    if discovery:
+        log_mcp_discovery(request, discovery, response)
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
