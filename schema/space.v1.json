@@ -466,6 +466,13 @@
       ],
       "default": "living",
       "description": "Primary semantic function drives zone generation"
+    },
+    "zone_plan": {
+      "type": "string",
+      "enum": [
+        "living_dining"
+      ],
+      "description": "Optional virtual functional zoning of a measured rectangular multi_use room: left living, right dining. Zones do not imply measured walls, doors or independently verified circulation."
     }
   },
   "allOf": [
