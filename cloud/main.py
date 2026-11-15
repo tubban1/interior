@@ -118,10 +118,22 @@ async def bounds_and_rate(request:Request,call_next):
 @app.get("/")
 def home():
     return HTMLResponse("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Interior · Agent-driven spaces</title><style>body{font:18px system-ui;background:#f4f1eb;color:#39342e;max-width:740px;margin:16vh auto;padding:20px}h1{font-size:3rem}</style>
-<h1>Interior</h1><p>Build room scenes with an AI agent. Open the design result in a simple read-only 3D viewer.</p>
+<link rel="icon" type="image/png" href="/favicon.png"><title>interior · Agent-driven spaces</title><style>body{font:18px system-ui;background:#f4f1eb;color:#39342e;max-width:740px;margin:16vh auto;padding:20px}h1{font-size:3rem}.brand{display:flex;align-items:center;gap:18px}.brand img{width:72px;height:72px;object-fit:contain}</style>
+<div class="brand"><img src="/logo.png" alt="interior logo"><h1>interior</h1></div><p>Build room scenes with an AI agent. Open the design result in a simple read-only 3D viewer.</p>
 <p>MCP endpoint: <code>https://interior.world2.co/mcp</code></p>
 <p>Connect your Agent with No authentication. Personal accounts are separate from the MCP connection. <a href="/account">Manage your Interior account</a>.</p><nav><a href="/privacy">Privacy</a> ? <a href="/terms">Terms</a> ? <a href="/support">Support</a></nav></html>""")
+
+@app.get("/favicon.png", include_in_schema=False)
+def favicon():
+    return FileResponse(HERE / "ui" / "favicon.png", media_type="image/png",
+                        headers={"Cache-Control":"public,max-age=86400"})
+
+
+@app.get("/logo.png", include_in_schema=False)
+def logo():
+    return FileResponse(HERE / "ui" / "logo.png", media_type="image/png",
+                        headers={"Cache-Control":"public,max-age=86400"})
+
 
 @app.get("/health")
 def health():

@@ -25,6 +25,7 @@ def validate() -> None:
     ext = plugin["extensions"]["com.openai"]
     interface = ext["interface"]
     review = ext["review"]
+    assert plugin["name"] == interface["displayName"] == "interior"
     assert cases["test_cases"] == review["test_cases"], "Review case mirror drift"
     positive = review["test_cases"]["positive"]
     negative = review["test_cases"]["negative"]
@@ -50,6 +51,8 @@ def validate() -> None:
     assert mcp["mcpServers"]["interior"]["extensions"]["com.openai"]["auth"]["type"] == "none"
     for filename in ("privacy.html", "terms.html", "support.html"):
         assert (ROOT / "cloud/ui" / filename).is_file(), filename
+    assert (ROOT / "cloud/ui/favicon.png").is_file()
+    assert (ROOT / "cloud/ui/logo.png").is_file()
     # A secure code path allows 30-day Viewer capabilities: documentation must agree.
     assert "up to 30 days" in (ROOT / "cloud/ui/support.html").read_text()
     assert "30 days" in (ROOT / "cloud/ui/privacy.html").read_text()
