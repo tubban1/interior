@@ -83,7 +83,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     }
     if transport_security is not None:
         kwargs["transport_security"] = transport_security
-    service = FastMCP("Interior", **kwargs)
+    service = FastMCP("interior", **kwargs)
 
     async def run_blocking(fn, *args, **kwargs):
         return await asyncio.to_thread(fn, *args, **kwargs)

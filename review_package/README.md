@@ -3,7 +3,7 @@
 This directory contains an **unsubmitted** portable plugin ZIP source:
 - `plugin.json`: listing, icons, five positive/three negative review cases, release notes
 - `mcp.json`: remote Streamable HTTP endpoint `https://interior.world2.co/mcp`
-- `assets/logo.png`, `assets/icon.png`: existing draft brand imagery
+- `assets/logo.png`, `assets/icon.png`: owner-provided `interior` mark
 - `review_test_cases.json`: exact review-case mirror for verification
 
 Static validation: `python tools/review/check_submission_package.py` from repository root.

@@ -5,7 +5,7 @@ Use this as a **draft** in https://claude.ai/directory/manage. It does not grant
 ## Connection
 
 - Connector type: remote MCP server (with MCP App response for `get_scene`)
-- Name: Interior
+- Name: interior
 - Endpoint: `https://interior.world2.co/mcp`
 - Authentication: currently **No sign in**, anonymous per-draft capability only. Verify this model is acceptable for private write actions with Anthropic before making a public listing.
 - Do not advertise access to separate Interior Account data through MCP.
@@ -20,7 +20,7 @@ Use this as a **draft** in https://claude.ai/directory/manage. It does not grant
 - **Privacy policy:** https://interior.world2.co/privacy
 - **Terms:** https://interior.world2.co/terms
 - **Support:** agent@world2.co
-- **Icon:** existing `review_package/assets/logo.png`, 1024x1024 PNG; confirm brand-owner approval
+- **Icon:** owner-provided `review_package/assets/logo.png`, 1024x1024 PNG
 - **Company:** **PENDING VERIFIED OWNER INPUT** — do not invent a legal entity name or signatory
 - **Primary review contact:** **PENDING VERIFIED OWNER INPUT**
 

@@ -1,18 +1,19 @@
 # Interior — OpenAI & Claude directory pre-submission handoff (2026-11-15)
 
-**State: local P0 review candidate, NOT deployed, NOT published or submitted.** This document is for Codex release/submission work after owner approval.
+**State: P0 repair merged and deployed to production; NOT published in OpenAI or Claude directories and NOT submitted.** Branding follow-up is tracked separately.
 
 ## Pinned engineering state
 
 - Repository: `https://github.com/tubban1/interior`
-- Base: `main` at `2eba266`, already live before these changes
+- P0 merge: `3f2a46ba353d87b5430c4915291b25cd9eb2d090` (squash of PR #98), deployed READY to Vercel production on 2026-11-15
 - Candidate branch: `fix/interior-directory-p0-20261115`
 - Local worktree: `/Users/wahaha/interior-directory-p0-20261115`
-- Target production endpoint (after authorized deployment): `https://interior.world2.co/mcp`
+- Production endpoint: `https://interior.world2.co/mcp` (health and readiness return 200 at the deployed commit)
+- Canonical MCP server/listing name: `interior`
 - Existing nine tool names are unchanged; no GLB production or catalog publication was carried out.
 - Original `main` working tree's untracked ARE reports were not touched.
-- Portable OpenAI ZIP: `/Users/wahaha/interior-directory-p0-20261115/output/review/interior-openai-plugin-0.1.1.zip`
-- ZIP SHA-256: `56496099dad942a8c59951d1612a8c161ac76424e11396cf0121ab0258b73220`
+- Portable OpenAI ZIP, refreshed with owner-provided logo: `/private/tmp/interior-brand-assets-20261115/output/review/interior-openai-plugin-0.1.1.zip`
+- ZIP SHA-256: `92fc61b118951e4c881f99f6f7cf8235d2b47c8eadaeb6f22ffb086bbcb7c329`
 - Claude listing draft: `docs/CLAUDE_CONNECTOR_LISTING_DRAFT_20261115.md`
 
 ## What changed and why
@@ -23,6 +24,7 @@
 4. Public Support page correctly says Viewer bearer links can remain valid up to 30 days, consistent with `cloud/view_access.py` and the Privacy Policy. Previously it incorrectly claimed about 15 minutes.
 5. OpenAI candidate contract snapshot updated; 5 positive + 3 negative real-world review cases updated. Added static package verification to CI, preserving the original 9-tool and asset gates.
 6. Added in-process MCP/ARE regressions for safe error redirection, Chinese/English intent, and no silent draft mutation.
+7. Branding follow-up uses the owner-provided transparent mark for OpenAI logo/icon and website logo/favicon; serverInfo, OpenAI display name and Claude draft name are `interior`.
 
 ## Tests completed on the Mac candidate worktree
 
@@ -30,7 +32,9 @@
 - `tools/review/check_tool_contract.py` **PASS** — exactly nine matching tools and explicit annotation/schema snapshot.
 - `tools/review/check_submission_package.py` **PASS** — 5 positive/3 negative package cases, legal URL shapes, icons, and package integrity.
 - Static schema, production release guard, family index, parameter registry and parameter shards **PASS**.
-- `--submission-gate` currently intentionally **BLOCKED** without the local Viewer signer environment and a signed-off live acceptance record. Do not check secrets into Git or fabricate the record. In production, verify that the configured signer is present without printing it. This is not a failed unit test or evidence that production lacks a signer.
+- Production Vercel environment metadata confirms `INTERIOR_VIEW_SIGNING_KEY` is configured (value not read or printed). The signed-off live acceptance record is still missing, so `--submission-gate` remains **BLOCKED**. Do not check secrets into Git or fabricate the record.
+- Production commit `3f2a46ba353d87b5430c4915291b25cd9eb2d090`: `/health` and `/ready` returned 200; `/health` reported revision `3f2a46ba353d` and 118 published assets.
+- Codex MCP-client smoke test (not a substitute for ChatGPT or Claude): all nine tool actions were exercised on a disposable draft. Create/read/add/refine/remove/undo/get-scene/delete succeeded; furniture stayed unchanged during the finish edit; an invalid-key read was denied. An unmeasured photo request returned `concept`, `saved=false`; a required unavailable rug returned `needs_input`, `saved=false`. The disposable draft was deleted and no key or Viewer URL was recorded.
 
 ## Local verification commands (run these again before releasing)
 
@@ -51,7 +55,7 @@ Use the repository's **3.14 environment with `cloud/requirements.txt` and `requi
 - **Review platform:** OpenAI publisher identity/organization must be verified. Confirm actual individual or legal entity, developer identity and permission to submit. Do not invent a corporate name.
 - **Auth and private drafts:** Interior's anonymous per-draft `design_key` is an authorization capability returned through the agent. Confirm OpenAI and Anthropic reviewer policy acceptance for this design. Do not assume no-auth automatically proves safety; demonstrate unauthorized reads/deletes rejected and no keys in URLs/logs.
 - **Security and privacy:** Verify public privacy/terms/support pages against actual retention, operator identity, data processing and global abuse controls. An application-level per-instance rate limiter is not global edge protection; configure/verify edge protection for public scale, confirm no sensitive logs.
-- **OpenAI:** Package is `review_package/` (`plugin.json`, `mcp.json`, 256/1024 PNG icons, review cases). After authorized deploy, scan nine production tools, verify annotations/schema against reviewed snapshot, complete five positive and three negative cases with a real ChatGPT Agent, attach a reviewer-accessible walkthrough **video URL** (not yet provided), submit with genuine company and privacy details. Domain challenge/verification is portal-driven; never fabricate a token. Review portal may require additional changes. `review_package/README.md` tracks missing artifacts.
+- **OpenAI:** Package is `review_package/` (`plugin.json`, `mcp.json`, 256/1024 PNG icons, review cases). At deployed commit `3f2a46ba353d87b5430c4915291b25cd9eb2d090`, scan nine production tools, verify annotations/schema against reviewed snapshot, complete five positive and three negative cases with a real ChatGPT Agent, attach a reviewer-accessible walkthrough **video URL** (not yet provided), submit with genuine company and privacy details. Domain challenge/verification is portal-driven; never fabricate a token. Review portal may require additional changes. `review_package/README.md` tracks missing artifacts.
 - **Claude:** Use `https://claude.ai/directory/manage` and choose MCP connector. Test every operation in Claude as a custom connector (not just a local tool caller). Provide documentation/privacy/support/icon/company contact; if the `get_scene` MCP App card is included in listing, prepare **3–5 genuine response-only PNG screenshots at least 1000 px wide** with corresponding prompts. These were not generated or verified in this branch.
 - **Asset / layout limitations:** 116 production GLB tiers at prior live review are not evidence of full furniture coverage. User-required unavailable rugs must return `needs_input`, not `ready`. Never claim photo upload or construction-certified measurements.
 - **ARE:** Full 39-item maturity certification is a separate program, not synonymous with OpenAI/Claude directory acceptance. Do not falsify L1–L4 certification or a Benchmark run id.
