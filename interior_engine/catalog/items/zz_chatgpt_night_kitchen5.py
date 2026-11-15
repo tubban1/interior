@@ -62,22 +62,56 @@ def kitchen_island_cooktop(p):
  return o
 
 def kitchen_sink_single_bowl(p):
- o=root("kitchen_sink_single_bowl");w,d=p["width"],p["depth"];dep=p["bowl_depth"];m=p["finish"]
- cube(o,"sink_flange",(w,d,2),(0,0,0),m,.7)
- # Construct an actual open-topped bowl: four walls and a bottom, not a solid placeholder.
- iw=w-9;id=d-9;t=1.5
- cube(o,"bowl_floor",(iw,id,t),(0,0,-dep+t/2),m,.5)
- for s in (-1,1):
-  cube(o,"long_bowl_wall_"+str(s),(iw,t,dep),(0,s*(id-t)/2,-dep/2),m,.5)
-  cube(o,"short_bowl_wall_"+str(s),(t,id-2*t,dep),(s*(iw-t)/2,0,-dep/2),m,.5)
- cylinder(o,"drain_flange",4.2,.8,(0,0,-dep+1.4),"stainless",48,.3)
- cylinder(o,"drain_grate",2.3,.7,(0,0,-dep+1.9),"metal_dark",32,.2)
- for i in range(8):
-  import math
-  a=2*math.pi*i/8
-  cylinder(o,"drain_perforation_%02d"%i,.27,.25,(math.cos(a)*1.35,math.sin(a)*1.35,-dep+2.3),"stainless",12,.1)
- cube(o,"rear_tap_hole_surround",(9,5,.6),(0,d/2-3,1.3),m,.2)
- set_dynamic(o,component_rules={"fixed_parts":["sink_flange","bowl_floor","long_bowl_wall_-1","long_bowl_wall_1"],"material_slots":{"basin":"stainless"},"anchor_rules":{"countertop_cutout_required":True,"plumbing_connection":"illustrative_only"}})
+ from math import cos, pi, sin
+ import bpy
+ from interior_engine.catalog.modeling import attach
+ from interior_engine.materials.pbr import create
+
+ o=root("kitchen_sink_single_bowl")
+ width,depth,bowl_depth=p["width"],p["depth"],p["bowl_depth"]
+ half_w,half_d=width/2,depth/2
+ steps=8
+ rings=[]
+
+ def rounded_ring(x,y,r,z):
+  points=[]
+  for corner,(cx,cy) in enumerate(((x-r,y-r),(-x+r,y-r),(-x+r,-y+r),(x-r,-y+r))):
+   for i in range(steps):
+    angle=(corner+i/(steps-1))*pi/2
+    points.append((cx+r*cos(angle),cy+r*sin(angle),z))
+  rings.append(points)
+
+ def drain_ring(z):
+  rings.append([(3.2*cos(2*pi*i/(4*steps)),3.2*sin(2*pi*i/(4*steps)),z)
+                for i in range(4*steps)])
+
+ drain_ring(-bowl_depth)
+ rounded_ring(half_w-8,half_d-8,4,-bowl_depth)
+ rounded_ring(half_w-5,half_d-5,5,-bowl_depth+2.5)
+ rounded_ring(half_w-4.5,half_d-4.5,5,-.4)
+ rounded_ring(half_w-4,half_d-4,5,0)
+ rounded_ring(half_w,half_d,2.3,0)
+ rounded_ring(half_w,half_d,2.3,-.22)
+ rounded_ring(half_w-4.2,half_d-4.2,5.3,-.22)
+ rounded_ring(half_w-4.28,half_d-4.28,5.22,-.42)
+ rounded_ring(half_w-4.78,half_d-4.78,5.22,-bowl_depth+2.42)
+ rounded_ring(half_w-8,half_d-8,4,-bowl_depth-.22)
+ drain_ring(-bowl_depth-.22)
+ count=4*steps
+ faces=[]
+ for r in range(len(rings)):
+  a,b=r*count,((r+1)%len(rings))*count
+  for i in range(count):
+   j=(i+1)%count
+   faces.append((a+i,b+i,b+j,a+j))
+ mesh=bpy.data.meshes.new("formed_basin")
+ mesh.from_pydata([tuple(v/100 for v in point) for ring in rings for point in ring],[],faces)
+ mesh.update()
+ basin=bpy.data.objects.new("formed_basin",mesh)
+ bpy.context.collection.objects.link(basin)
+ attach(basin,o,"formed_basin")
+ mesh.materials.append(create(p["finish"]))
+ set_dynamic(o,component_rules={"fixed_parts":["formed_basin"],"material_slots":{"basin":p["finish"]},"anchor_rules":{"countertop_cutout_required":True,"plumbing_connection":"illustrative_only"}})
  return o
 
 def kitchen_tall_appliance(p):
