@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 from mcp import types
 
 VERSION="2026-07-28"
-SERVER_INFO={"name":"Interior","version":"1.0.0"}
+SERVER_INFO={"name":"interior","version":"1.0.0"}
 META={"io.modelcontextprotocol/serverInfo":SERVER_INFO}
 VERSIONS=[VERSION,"2025-11-25","2025-06-18","2025-03-26"]
 
