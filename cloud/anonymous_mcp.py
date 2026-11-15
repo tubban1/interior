@@ -99,7 +99,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         return view_access.url(design_id, base_url)
 
     @service.tool(name="get_capabilities", title="Interior capabilities and model discovery", description="Read this compact capability summary first to learn the supported room types, published furniture coverage, tool-selection workflow, catalog discovery and limitations. Read-only.",
-                  annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
+                  annotations=ToolAnnotations(title="Interior capabilities and model discovery", readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
     def get_capabilities() -> dict[str, Any]:
         try:
@@ -110,7 +110,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="create_design", title="Create room or discover model catalog", description="Create a NEW private room from measured dimensions and design intent. Do not use to change an existing draft. Alternatively goal=catalog_search performs a bounded READ-ONLY model lookup (no draft created). For a created draft the private design_key is returned once; protect it.",
-                  annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
+                  annotations=ToolAnnotations(title="Create room or discover model catalog", readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def create_design(request: str, goal: str = "new_design",
                             space: dict | None = None, items: list[dict] | None = None,
@@ -207,7 +207,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="get_design", title="Read private room design", description="READ an existing authorized draft with design_id and private design_key. Return compact item IDs, positions and latest revision; call before versioned edits or to confirm an edit. No changes or global listing.",
-                  annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
+                  annotations=ToolAnnotations(title="Read private room design", readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
     async def get_design(design_id: str, design_key: str) -> dict[str, Any]:
         try:
@@ -216,8 +216,8 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="refine_design", title="Refine room and furniture", description="CHANGE an EXISTING furniture item (position, parameter, material) or room finish. Requires design_id, private design_key and expected_revision; use an observed item_id for item edits. To ADD a new chair/table/lamp use add_furniture instead, NOT refine_design. To REMOVE use remove_furniture. No new-item creation by natural refine instructions.",
-                  annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
+    @service.tool(name="refine_design", title="Refine room and furniture", description="CHANGE an EXISTING furniture item (position, parameter, material) or room finish. Requires design_id, private design_key and expected_revision. An existing item ID identifies furniture edits. This operation changes furniture already present or a room finish.",
+                  annotations=ToolAnnotations(title="Refine room and furniture", readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def refine_design(design_id: str, design_key: str, expected_revision: int,
                             instruction: str, item_id: str | None = None,
@@ -289,11 +289,11 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
 
     @service.tool(name="add_furniture", title="Add reviewed furniture",
                   description=("ADD exactly ONE new QA-approved furniture item to an EXISTING draft; "
-                               "use this tool, not refine_design. For normal requests pass instruction "
+                               "for new furniture. For normal requests pass instruction "
                                "(e.g. 'Add one wooden dining chair') and omit item to let Interior choose "
                                "a published asset and safe placement. Reuse the current design_id, private "
                                "design_key and expected_revision. Existing furniture stays in place."),
-                  annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
+                  annotations=ToolAnnotations(title="Add reviewed furniture", readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def add_furniture(design_id: str, design_key: str, expected_revision: int,
                             item: Annotated[dict | None, Field(description=(
@@ -333,8 +333,8 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="remove_furniture", title="Remove furniture", description="REMOVE one existing furniture item by its exact item_id from get_design or get_scene, using the private design_key and current expected_revision. This is a state-changing edit, not permanent deletion of the whole draft.",
-                  annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
+    @service.tool(name="remove_furniture", title="Remove furniture", description="REMOVE one existing furniture item by its exact existing item_id, using the private design_key and current expected_revision. This is a state-changing edit, not permanent deletion of the whole draft.",
+                  annotations=ToolAnnotations(title="Remove furniture", readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def remove_furniture(design_id: str, design_key: str,
                                expected_revision: int, item_id: str) -> dict[str, Any]:
@@ -349,8 +349,8 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="undo_design", title="Undo room revision", description="UNDO the immediately previous edit of an authorized draft by adding a new revision. Requires design_id, private design_key and the latest expected_revision; use get_design to check revision first.",
-                  annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
+    @service.tool(name="undo_design", title="Undo room revision", description="UNDO the immediately previous edit of an authorized draft by adding a new revision. Requires design_id, private design_key and the latest expected_revision.",
+                  annotations=ToolAnnotations(title="Undo room revision", readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def undo_design(design_id: str, design_key: str,
                           expected_revision: int) -> dict[str, Any]:
@@ -363,7 +363,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="delete_design", title="Permanently delete room design", description="PERMANENTLY DELETE the entire authorized private draft and its history using design_id and private design_key. Irreversible; confirm user intent first. Do not use to remove a single furniture item.",
-                  annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True,
+                  annotations=ToolAnnotations(title="Permanently delete room design", readOnlyHint=False, destructiveHint=True,
                                               idempotentHint=False, openWorldHint=False))
     async def delete_design(design_id: str, design_key: str) -> dict[str, Any]:
         try:
@@ -372,9 +372,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="get_scene", title="View 3D room scene and parameters", description="READ the final authorized 3D room, objects, parameter contracts and read-only Viewer URL after creating/editing. Requires design_id and private design_key. For low-token item IDs and revisions prefer get_design. Never assume the design is complete if its status is needs_input.",
+    @service.tool(name="get_scene", title="View 3D room scene and parameters", description="READ the final authorized 3D room, objects, parameter contracts and read-only Viewer URL after creating/editing. Requires design_id and private design_key. The result includes the observed status and scene revision.",
                   meta={"ui": {"resourceUri": SCENE_CARD_URI}},
-                  annotations=ToolAnnotations(readOnlyHint=True, idempotentHint=True,
+                  annotations=ToolAnnotations(title="View 3D room scene and parameters", readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
     async def get_scene(design_id: str, design_key: str) -> dict[str, Any]:
         try:
