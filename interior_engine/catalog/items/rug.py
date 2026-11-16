@@ -39,7 +39,7 @@ def _hash(i, j):
     return v - math.floor(v)
 
 
-def _pile_surface(o, part, w, d, height, material, circular=False, border=0, weave=False):
+def _pile_surface(o, part, w, d, height, material, circular=False, border=0, weave=False, relief_gain=1.0):
     """2026-11-14 form QA r1b (wool read as flat felt / paper; jute as mottled noise): replaces the
     smooth tuft_wave sheet with a real pile / weave relief. Wool: per-tuft height jitter (~0.7 mm)
     on a ~0.8 cm tuft grid plus the old gentle undulation. Jute / flatweave:
@@ -62,7 +62,7 @@ def _pile_surface(o, part, w, d, height, material, circular=False, border=0, wea
             z = .05 + edge * (.14 * r + .02 * jit * _hash(i, j))
         else:
             und = .10 * math.sin(x * .077 + y * .041) ** 2 + .08 * math.sin(y * .083 - x * .031) ** 2
-            z = .06 + edge * (und + .07 * jit * _hash(i, j))
+            z = .06 + edge * relief_gain * (und + .07 * jit * _hash(i, j))
         return height + z
 
     V = []; F = []
@@ -128,7 +128,7 @@ def _resample_closed(outline, pitch):
     return out
 
 
-def _whip_stitch(o, outline, zc, rb, squash, mat):
+def _whip_stitch(o, outline, zc, rb, squash, mat, yarn=.12):
     """2026-11-14 form QA r1b (whipped edge was a plain thin rim): real whip-stitch yarn wrapped
     helically around the round edge cord, ~0.9 cm stitch pitch, slightly sunk into the cord."""
     pitch = .9; per = 5
@@ -146,7 +146,7 @@ def _whip_stitch(o, outline, zc, rb, squash, mat):
         c, s_ = math.cos(phi) * rr, math.sin(phi) * rr * squash
         run.append((x + ex * c, y + ey * c, max(.12, zc + s_)))
     run.append(run[0])
-    add_sweep(V, F, FM, 0, run, [.12] * len(run), sides=4)
+    add_sweep(V, F, FM, 0, run, [yarn] * len(run), sides=6 if yarn > .12 else 4)
     mesh_object(o, "whip_stitch", V, F, [mat], FM, smooth=True)
 
 
@@ -165,11 +165,15 @@ def _build(o, outline_fn, w, d, p, round_shape=False):
     zc = max(th * .5, rb * squash)
     sweep_closed(o, "edge_binding", outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, binding_mat, 12, squash)
     if edge == "whipped":
-        _whip_stitch(o, outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, squash, field if binding_mat != field else border)
+        # 2026-11-16 batch1 QA r2 (round rug edge invisible, pile read as flat felt): the round rug
+        # uses a fuller 2 mm whip yarn and 1.8x pile relief; rect/runner keep their published look.
+        _whip_stitch(o, outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, squash, field if binding_mat != field else border,
+                     yarn=.2 if round_shape else .12)
     field_inset = min(p["border_width"], min(w, d) * .25) if p["pattern"] == "border" else 0
     _pile_surface(o, "surface_relief", w - 2 * inset, d - 2 * inset,
                   th + (.1 if p["pattern"] == "border" else 0), field,
-                  circular=round_shape, border=field_inset, weave=(field == "jute_rug"))
+                  circular=round_shape, border=field_inset, weave=(field == "jute_rug"),
+                  relief_gain=1.8 if round_shape else 1.0)
     if edge == "fringe" and not round_shape:
         # 2026-11-14 form QA r1b (fringe invisible: 1.2 mm single threads lying flat): knotted
         # bundles every 1.6 cm, each a knot at the rug end plus three 2-2.4 mm cotton strands
