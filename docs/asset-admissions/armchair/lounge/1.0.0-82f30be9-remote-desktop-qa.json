@@ -1,0 +1,29 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "armchair/lounge",
+  "expected_sha256": "82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de",
+  "actual_sha256": "82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.6705,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Farmchair%2Flounge%2F1.0.0%2F82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de.glb&sha=82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de",
+  "chrome_version": "Chrome/156.0.8078.79",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:82f30be97877... | meshes=20 materials=2 PBR=20 base-color maps=20 normals=20 | bytes=1078684",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "2d8b3efd0d703d883662b527e8d96c69ca2919db770824cc4de4f575821e2a91",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1794852738152.97,\"url\":\"http://127.0.0.1:8915/favi"
+    }
+  ],
+  "checked_at": "2026-11-16T18:12:25.298Z"
+}

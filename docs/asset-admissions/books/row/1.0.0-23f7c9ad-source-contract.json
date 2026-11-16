@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "family": "books",
+  "form": "row",
+  "generator": "interior_engine.catalog.items.books:row",
+  "params": {
+    "bookends": {
+      "default": "metal_dark",
+      "description": "L-shaped bookends at both ends (base plate under the books)",
+      "enum": [
+        "none",
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "count": {
+      "default": 8,
+      "description": "Number of books in the row",
+      "maximum": 16,
+      "minimum": 3,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 24,
+      "description": "Height of the tallest book (cm)",
+      "maximum": 34,
+      "minimum": 16,
+      "type": "number",
+      "unit": "cm"
+    },
+    "lean": {
+      "default": "none",
+      "description": "last = the last book leans against the row (14 deg)",
+      "enum": [
+        "none",
+        "last"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "palette": {
+      "default": "mixed",
+      "description": "Cover colour family; neighbours never share a colour",
+      "enum": [
+        "mixed",
+        "neutral",
+        "warm",
+        "cool"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "seed": {
+      "default": 7,
+      "description": "Variation seed: book sizes, thickness, cover colours, stack offsets (deterministic)",
+      "maximum": 9999,
+      "minimum": 0,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "thickness_scale": {
+      "default": 1.0,
+      "description": "Multiplier on book thickness (1.6-4.2 cm base)",
+      "maximum": 1.6,
+      "minimum": 0.6,
+      "type": "number",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "bookends": {
+        "override": {},
+        "ref": "bookends"
+      },
+      "count": {
+        "override": {
+          "default": 8,
+          "description": "Number of books in the row",
+          "maximum": 16
+        }
+      },
+      "height": {
+        "override": {
+          "default": 24,
+          "description": "Height of the tallest book (cm)",
+          "maximum": 34,
+          "minimum": 16
+        },
+        "ref": "height"
+      },
+      "lean": {
+        "override": {},
+        "ref": "lean::string::unitless"
+      },
+      "thickness_scale": {
+        "override": {
+          "description": "Multiplier on book thickness (1.6-4.2 cm base)"
+        }
+      }
+    },
+    "generator": "interior_engine.catalog.items.books:row",
+    "param_keys": [
+      "bookends",
+      "count",
+      "height",
+      "lean",
+      "palette",
+      "seed",
+      "thickness_scale"
+    ],
+    "schema_sha256": "4ac3db593f3eefeb79517dd5efc091df852eab2dbf78c3a6a7ff08ba3a7e83dd"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/books.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}

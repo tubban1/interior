@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "cake/round_single",
+  "source_commit": "ca4d86b1d33a2dc6df032b60b0b206d221a46c38",
+  "source_glb_sha256": "2a2cbeb4fc43078f0152c81c332533c8e7942abe11dda86715fc98b7fca043c6",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch1\\renders\\cake__round_single\\sheet.png",
+  "observations": "Single-layer frosted round cake on a pedestal cake stand with piped borders, berry ring and six lit candles; 26x26x26.5 cm is realistic. Candles are seated into the frosting, stand is a continuous profile, and materials are textured with no visible defects.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "2a2cbeb4fc43078f0152c81c332533c8e7942abe11dda86715fc98b7fca043c6",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "c8db11609f2187d4bfa0a781155376b859f10857cb3b9f9ecba6694e4b19e538"
+  },
+  "reviewed_utc": "2026-11-16T16:12:34.551278+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

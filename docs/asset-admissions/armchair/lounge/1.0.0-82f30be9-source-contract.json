@@ -1,0 +1,143 @@
+{
+  "version": "1.0",
+  "family": "armchair",
+  "form": "lounge",
+  "generator": "interior_engine.catalog.items.armchair:lounge",
+  "params": {
+    "arm_width": {
+      "default": 14,
+      "description": "Width of each padded arm",
+      "maximum": 20,
+      "minimum": 9,
+      "type": "number",
+      "unit": "cm"
+    },
+    "back_height": {
+      "default": 80,
+      "description": "Top of the back shell",
+      "maximum": 100,
+      "minimum": 70,
+      "type": "number",
+      "unit": "cm"
+    },
+    "depth": {
+      "default": 84,
+      "description": "Overall depth",
+      "maximum": 98,
+      "minimum": 74,
+      "type": "number",
+      "unit": "cm"
+    },
+    "fabric": {
+      "default": "sofa_fabric",
+      "description": "Upholstery",
+      "enum": [
+        "sofa_fabric",
+        "linen",
+        "linen_oat",
+        "fabric_clay",
+        "fabric_ochre",
+        "fabric_ink",
+        "velvet_rust"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "leg_height": {
+      "default": 13,
+      "description": "Visible turned leg height",
+      "maximum": 20,
+      "minimum": 6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "legs": {
+      "default": "walnut",
+      "description": "Leg wood",
+      "enum": [
+        "oak",
+        "walnut",
+        "dark_wood"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "seat_height": {
+      "default": 42,
+      "description": "Top of the seat cushion",
+      "maximum": 47,
+      "minimum": 38,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 82,
+      "description": "Overall width incl. arms",
+      "maximum": 100,
+      "minimum": 68,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "arm_width": {
+        "override": {},
+        "ref": "arm_width"
+      },
+      "depth": {
+        "override": {
+          "default": 84,
+          "maximum": 98,
+          "minimum": 74
+        }
+      },
+      "fabric": {
+        "override": {
+          "default": "sofa_fabric",
+          "description": "Upholstery"
+        }
+      },
+      "leg_height": {
+        "override": {
+          "description": "Visible turned leg height",
+          "maximum": 20,
+          "minimum": 6
+        },
+        "ref": "leg_height"
+      },
+      "legs": {
+        "override": {},
+        "ref": "legs::family::armchair"
+      },
+      "seat_height": {
+        "override": {
+          "default": 42,
+          "maximum": 47,
+          "minimum": 38
+        }
+      },
+      "width": {
+        "override": {
+          "default": 82,
+          "description": "Overall width incl. arms",
+          "maximum": 100,
+          "minimum": 68
+        }
+      }
+    },
+    "generator": "interior_engine.catalog.items.armchair:lounge",
+    "param_keys": [
+      "arm_width",
+      "back_height",
+      "depth",
+      "fabric",
+      "leg_height",
+      "legs",
+      "seat_height",
+      "width"
+    ],
+    "schema_sha256": "e8e3eba400df6416eebe382532ed6122108225d52a3f676d716f715ce3fca64c"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/armchair.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}

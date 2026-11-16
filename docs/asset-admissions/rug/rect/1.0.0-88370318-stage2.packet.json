@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:rug/form:rect",
+  "attempt_id": "claude-c1-rug-rect-ca4d86b",
+  "contract_sha256": "b0be5dced7f996f4edffdec4ab40c7ce7cd89f922d54ecdedcf9900e916acc5c",
+  "source_commit": "ca4d86b1d33a2dc6df032b60b0b206d221a46c38",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T16:12:55.454888+00:00",
+  "previous_packet_sha256": "096f9a26ec5266297dc964d4ca195701eef9b5c6292b9b8aa8ccd9c0841febcc",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8837031854ce63b00990180d8f2e1c64948cff030ba436a64547e97fc4a6fd7b"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "3249f3fb9c453888aa8bea6c0d40490c094e718ac265cae3add104911c555d87"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "1035e14b850ab0371eadb42d2f11a9e85058a173d6330993026858b1e536400c"
+    }
+  ]
+}

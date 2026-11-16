@@ -1,0 +1,63 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.95,
+    0.95,
+    0.59111
+  ],
+  "imported_object_count": 12,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 2,
+    "materials": {
+      "Interior/linen_oat": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0028,
+        "mean_srgb": [
+          0.771,
+          0.6965,
+          0.5788
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/sofa_fabric": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.4997,
+          0.5613,
+          0.4587
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0019,
+        "mean_srgb": [
+          0.4998,
+          0.5626,
+          0.4606
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 11,
+  "ok": true,
+  "sha256": "b48689214921c613e14d08936c3bf05482b07bd70f093feea8da7fffb4152267"
+}

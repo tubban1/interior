@@ -1,0 +1,179 @@
+{
+  "actual_params": {
+    "body_diameter": 19,
+    "color_temperature": 2700,
+    "glaze": "ceramic_sage",
+    "height": 54,
+    "power": 5,
+    "shade_diameter": 36,
+    "shade_fabric": "linen"
+  },
+  "bbox_cm": {
+    "max": [
+      18.22,
+      29.576,
+      54.0
+    ],
+    "min": [
+      -18.22,
+      -18.22,
+      0.0
+    ],
+    "size": [
+      36.44,
+      47.796,
+      54.0
+    ]
+  },
+  "clamps": [],
+  "family": "lamp",
+  "form": "table_ceramic",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/bulb_opal",
+        "mean_srgb": [
+          0.9843,
+          0.9529,
+          0.8941
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic",
+        "mean_srgb": [
+          0.8678,
+          0.8351,
+          0.7788
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_sage",
+        "mean_srgb": [
+          0.561,
+          0.6048,
+          0.5145
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/dark_wood",
+        "mean_srgb": [
+          0.2472,
+          0.2598,
+          0.2188
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "lamp_table_ceramic_d84a85d4a2dc5ba1",
+  "layout_rules": [
+    {
+      "description": "Stands on a side table, nightstand or console (support_surfaces); base fully on the surface, at least 3 cm from its edges",
+      "relation": "on_top",
+      "room_functions": [
+        "living",
+        "bedroom",
+        "multi_use",
+        "attic_study"
+      ]
+    },
+    {
+      "description": "Next to the bed head or the sofa end it serves; pairs symmetrically on two nightstands",
+      "relation": "beside"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        18.22,
+        29.576,
+        54.0
+      ],
+      "min": [
+        -18.22,
+        -18.22,
+        0.0
+      ],
+      "size": [
+        36.44,
+        47.796,
+        54.0
+      ]
+    },
+    "clearance_cm": {
+      "to_wall": 5,
+      "top": 15
+    },
+    "description": "Ceramic table lamp: thrown glazed body with unglazed foot, brass neck, harp and finial, tapered linen shade, opal bulb.",
+    "light_sources": [
+      {
+        "color_temperature_k": 2700,
+        "diffuser": "shade_glow",
+        "glow_objects": [
+          "bulb",
+          "shade_glow"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 450,
+        "name": "main",
+        "object": "bulb",
+        "position_cm": [
+          0,
+          0,
+          42.77
+        ],
+        "power_w": 5
+      }
+    ],
+    "mount": "surface",
+    "role": "lighting",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "7653df244d110652c93d0d9446765a5bc2e2d7928bc7325fde29ab0f85140ffa",
+  "version": "1.0"
+}

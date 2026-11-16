@@ -1,0 +1,197 @@
+{
+  "actual_params": {
+    "bookends": "metal_dark",
+    "count": 8,
+    "height": 24,
+    "lean": "none",
+    "palette": "mixed",
+    "seed": 7,
+    "thickness_scale": 1.0
+  },
+  "bbox_cm": {
+    "max": [
+      13.325,
+      9.062,
+      23.898
+    ],
+    "min": [
+      -13.325,
+      -9.412,
+      0.0
+    ],
+    "size": [
+      26.651,
+      18.475,
+      23.898
+    ]
+  },
+  "clamps": [],
+  "family": "books",
+  "form": "row",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/book_cloth_charcoal",
+        "mean_srgb": [
+          0.308,
+          0.3002,
+          0.2802
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2308
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/book_cloth_clay",
+        "mean_srgb": [
+          0.6901,
+          0.4436,
+          0.3556
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2308
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/book_cloth_ink",
+        "mean_srgb": [
+          0.2924,
+          0.3357,
+          0.3769
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2308
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/book_cloth_oat",
+        "mean_srgb": [
+          0.8365,
+          0.778,
+          0.6671
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2308
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/book_cloth_ochre",
+        "mean_srgb": [
+          0.7409,
+          0.5828,
+          0.3297
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2308
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/book_cloth_sage",
+        "mean_srgb": [
+          0.549,
+          0.596,
+          0.5022
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2308
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/book_paper",
+        "mean_srgb": [
+          0.9241,
+          0.889,
+          0.8171
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.1667
+      },
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 44,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "books_row_aae45faa408c0f4a",
+  "layout_rules": [
+    {
+      "description": "Standing on a shelf / sideboard support_surface; needs clear_height_cm >= book height + 2; spines face the room (-Y)",
+      "relation": "on_top",
+      "room_functions": [
+        "living",
+        "bedroom",
+        "study",
+        "multi_use"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        13.325,
+        9.062,
+        23.898
+      ],
+      "min": [
+        -13.325,
+        -9.412,
+        0.0
+      ],
+      "size": [
+        26.651,
+        18.475,
+        23.898
+      ]
+    },
+    "clearance_cm": {
+      "top": 2
+    },
+    "decor": {
+      "canopy_cm": [
+        26.65,
+        18.48
+      ],
+      "category": "books",
+      "footprint_area_cm2": 492.4,
+      "footprint_cm": [
+        26.65,
+        18.48
+      ],
+      "footprint_shape": "rect",
+      "groups": 1,
+      "host_surface": "surface"
+    },
+    "description": "Row of standing books, spines to -Y, optional L bookends and a leaning last book.",
+    "mount": "surface",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "1bfffad6769b00b99468c64f4b0c1907200afd1cbb15ba7b00c95ac049b27efa",
+  "version": "1.0"
+}

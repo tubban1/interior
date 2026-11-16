@@ -1,0 +1,134 @@
+{
+  "actual_params": {
+    "border_width": 12,
+    "colorway": "oat",
+    "depth": 170,
+    "edge": "bound",
+    "extend_front": 30,
+    "extend_side": 25,
+    "pattern": "border",
+    "thickness": 1.4,
+    "under_depth": 20,
+    "width": 240
+  },
+  "bbox_cm": {
+    "max": [
+      120.0,
+      85.0,
+      1.81
+    ],
+    "min": [
+      -120.0,
+      -85.0,
+      0.0
+    ],
+    "size": [
+      240.0,
+      170.0,
+      1.81
+    ]
+  },
+  "clamps": [],
+  "family": "rug",
+  "form": "rect",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/wool_rug",
+        "mean_srgb": [
+          0.8206,
+          0.769,
+          0.677
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2456,
+          0.2228,
+          0.1849
+        ],
+        "tile_m": 0.4
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/wool_rug_clay",
+        "mean_srgb": [
+          0.6661,
+          0.4471,
+          0.3388
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1638,
+          0.0809,
+          0.0488
+        ],
+        "tile_m": 0.4
+      }
+    ],
+    "mesh_objects": 4,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "rug_rect_04c50176318e9661",
+  "layout_rules": [
+    {
+      "description": "Follows the living seating group (sofa + coffee table + chairs): centred under the coffee table on the sofa axis, size = group footprint + extend_side / extend_front; sofa front legs on the rug by under_depth",
+      "relation": "attach_to",
+      "room_functions": [
+        "living",
+        "multi_use",
+        "bedroom"
+      ]
+    },
+    {
+      "description": "Lies flat on the floor; furniture legs may stand on it; keep door sweeps clear (rug thickness + 0.5 cm)",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "attach": {
+      "extend_cm": {
+        "back": 0,
+        "front": 30,
+        "left": 25,
+        "right": 25
+      },
+      "size_rule": "rug = footprint of the target group + extend_cm per side; the main sofa's / chairs' front legs sit under_cm onto the rug",
+      "targets": [
+        "sofa",
+        "coffee_table",
+        "chair"
+      ],
+      "under_cm": 20
+    },
+    "bbox_cm": {
+      "max": [
+        120.0,
+        85.0,
+        1.81
+      ],
+      "min": [
+        -120.0,
+        -85.0,
+        0.0
+      ],
+      "size": [
+        240.0,
+        170.0,
+        1.81
+      ]
+    },
+    "clearance_cm": {
+      "door_sweep": 1.5
+    },
+    "description": "Rectangular wool rug: pile, soft edge, bound / whipped / fringed finish, optional carved border.",
+    "mount": "floor",
+    "role": "rug",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "fce01aee53c4152828697a7f62566ac97b52d79080b49516f50fb3f3c37e85aa",
+  "version": "1.0"
+}

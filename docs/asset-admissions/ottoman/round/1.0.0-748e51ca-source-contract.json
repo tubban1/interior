@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "family": "ottoman",
+  "form": "round",
+  "generator": "interior_engine.catalog.items.ottoman:round_ottoman",
+  "params": {
+    "diameter": {
+      "default": 60,
+      "description": "Overall external diameter",
+      "maximum": 95,
+      "minimum": 45,
+      "type": "number",
+      "unit": "cm"
+    },
+    "fabric": {
+      "default": "linen_oat",
+      "description": "Upholstery material selector, colorway is separate surface contract",
+      "enum": [
+        "linen_oat",
+        "sofa_fabric",
+        "linen",
+        "fabric_clay",
+        "fabric_ink",
+        "velvet_rust"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 42,
+      "description": "Top of cushion above floor",
+      "maximum": 52,
+      "minimum": 36,
+      "type": "number",
+      "unit": "cm"
+    },
+    "leg_height": {
+      "default": 13,
+      "description": "Visible leg height (fixed hardware module)",
+      "maximum": 16,
+      "minimum": 8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "legs": {
+      "default": "walnut",
+      "description": "Support leg material",
+      "enum": [
+        "oak",
+        "walnut",
+        "dark_wood",
+        "brass"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.ottoman:round_ottoman",
+    "param_keys": [
+      "diameter",
+      "fabric",
+      "height",
+      "leg_height",
+      "legs"
+    ],
+    "schema_sha256": "3e77df665d51e738fe390173a22fe62ef915bfbeed4cd66c46155ec6428dbfc1"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/ottoman.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}

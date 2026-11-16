@@ -1,0 +1,145 @@
+{
+  "actual_params": {
+    "depth": 27,
+    "finish": "oak",
+    "height": 24,
+    "width": 35
+  },
+  "bbox_cm": {
+    "max": [
+      17.53,
+      13.3,
+      24.0
+    ],
+    "min": [
+      -17.53,
+      -13.5,
+      0.0
+    ],
+    "size": [
+      35.06,
+      26.8,
+      24.0
+    ]
+  },
+  "clamps": [],
+  "family": "document_tray",
+  "form": "desktop",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/book_paper",
+        "mean_srgb": [
+          0.9241,
+          0.889,
+          0.8171
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.1667
+      },
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/felt_sage",
+        "mean_srgb": [
+          0.4102,
+          0.4567,
+          0.3695
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1158,
+          0.1261,
+          0.0914
+        ],
+        "tile_m": 0.2679
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 49,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "document_tray_desktop_e847d0d7467b4afb",
+  "layout_rules": [
+    {
+      "description": "Reference clearance and placement only",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        17.53,
+        13.3,
+        24.0
+      ],
+      "min": [
+        -17.53,
+        -13.5,
+        0.0
+      ],
+      "size": [
+        35.06,
+        26.8,
+        24.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "material_slots": {
+        "label": "brass",
+        "liner": "felt_sage",
+        "main": "oak",
+        "posts": "stainless"
+      },
+      "topology": "three open letter trays with sloped sides, felt liners and recessed label holders on four riser posts"
+    },
+    "description": "Distinct functional topology for document_tray/desktop; reference asset only, no safety certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "11b00bdc0070a8d290a309decbbc42e00b14c2c0f5c375c49e63152ce9079c05",
+  "version": "1.0"
+}

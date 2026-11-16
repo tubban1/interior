@@ -1,0 +1,126 @@
+{
+  "version": "1.0",
+  "family": "rug",
+  "form": "runner",
+  "generator": "interior_engine.catalog.items.rug:runner",
+  "params": {
+    "border_width": {
+      "default": 12,
+      "description": "Border band width (pattern=border)",
+      "maximum": 30,
+      "minimum": 4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "colorway": {
+      "default": "jute",
+      "description": "Field colour (border / binding take a matching contrast)",
+      "enum": [
+        "oat",
+        "clay",
+        "sage",
+        "charcoal",
+        "jute"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "edge": {
+      "default": "fringe",
+      "description": "Edge finish: flat bound tape, round whipped cord, or bound + fringe on the short ends",
+      "enum": [
+        "bound",
+        "whipped",
+        "fringe"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "extend_end": {
+      "default": 10,
+      "description": "Attach: extension past each end of the target length",
+      "maximum": 60,
+      "minimum": 0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "length": {
+      "default": 240,
+      "description": "Stand-alone length (x)",
+      "maximum": 450,
+      "minimum": 150,
+      "type": "number",
+      "unit": "cm"
+    },
+    "pattern": {
+      "default": "plain",
+      "description": "Plain field, or a raised (carved) field inside a contrasting border band",
+      "enum": [
+        "plain",
+        "border"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "thickness": {
+      "default": 1.4,
+      "description": "Pile thickness (flatweave ~0.6, wool tufted 1.2-2, shag 3)",
+      "maximum": 3.0,
+      "minimum": 0.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 75,
+      "description": "Width (y)",
+      "maximum": 100,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "edge": {
+        "override": {
+          "default": "fringe"
+        }
+      },
+      "extend_end": {
+        "override": {},
+        "ref": "extend_end"
+      },
+      "length": {
+        "override": {
+          "default": 240,
+          "description": "Stand-alone length (x)",
+          "maximum": 450,
+          "minimum": 150
+        },
+        "ref": "length"
+      },
+      "width": {
+        "override": {
+          "default": 75,
+          "description": "Width (y)",
+          "maximum": 100,
+          "minimum": 55
+        },
+        "ref": "width"
+      }
+    },
+    "generator": "interior_engine.catalog.items.rug:runner",
+    "param_keys": [
+      "border_width",
+      "colorway",
+      "edge",
+      "extend_end",
+      "length",
+      "pattern",
+      "thickness",
+      "width"
+    ],
+    "schema_sha256": "fdd8a36590a2f7e75e664880522e60804ba0bfd5fee47724362e1ef685f01bbb"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/rug.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}

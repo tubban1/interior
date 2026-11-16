@@ -1,0 +1,113 @@
+{
+  "actual_params": {
+    "creases": 1.0,
+    "diameter": 40,
+    "dimple": 0.28,
+    "fabric": "velvet_rust",
+    "fill": 13,
+    "lean": 14,
+    "piping": "self",
+    "pose": "upright",
+    "seed": 2
+  },
+  "bbox_cm": {
+    "max": [
+      20.589,
+      8.153,
+      38.755
+    ],
+    "min": [
+      -20.589,
+      -8.153,
+      0.0
+    ],
+    "size": [
+      41.177,
+      16.305,
+      38.755
+    ]
+  },
+  "clamps": [],
+  "family": "cushion",
+  "form": "round",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/velvet_rust",
+        "mean_srgb": [
+          0.6163,
+          0.3636,
+          0.2478
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.4302,
+          0.2245,
+          0.1573
+        ],
+        "tile_m": 0.1364
+      }
+    ],
+    "mesh_objects": 3,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "cushion_round_be5ca11509f36b13",
+  "layout_rules": [
+    {
+      "description": "On a sofa / armchair seat against the back (pose upright) or on a bed against the headboard; 2-5 per sofa, mixed sizes, larger behind smaller; the whole cushion set on one host counts as ONE decor group (metadata.decor.groups = 0 per cushion, count the set once)",
+      "relation": "on_top",
+      "room_functions": [
+        "living",
+        "bedroom",
+        "multi_use"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        20.589,
+        8.153,
+        38.755
+      ],
+      "min": [
+        -20.589,
+        -8.153,
+        0.0
+      ],
+      "size": [
+        41.177,
+        16.305,
+        38.755
+      ]
+    },
+    "clearance_cm": {
+      "front": 5
+    },
+    "decor": {
+      "canopy_cm": [
+        41.18,
+        16.3
+      ],
+      "category": "cushion",
+      "footprint_area_cm2": 1331.7,
+      "footprint_cm": [
+        41.18,
+        16.3
+      ],
+      "footprint_shape": "round",
+      "groups": 0,
+      "host_surface": "surface"
+    },
+    "description": "Round tufted cushion with covered centre buttons and piped seam.",
+    "mount": "surface",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "9354e2a7fd902632e030ad0db26dba1f0599bbe0b71a07dcb62c211051efc797",
+  "version": "1.0"
+}

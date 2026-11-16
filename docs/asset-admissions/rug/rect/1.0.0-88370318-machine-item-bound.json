@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "sha256": "8837031854ce63b00990180d8f2e1c64948cff030ba436a64547e97fc4a6fd7b",
+  "blender_reimport": true,
+  "item_metadata_sha256": "edc1b185018a4ade5574fff1095d5f36e23807617a1438be0285697b41c31dce",
+  "facts": {
+    "bbox_cm": [
+      240.0,
+      170.0,
+      1.81
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 2,
+        "materials": {
+          "Interior/wool_rug": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8206,
+              0.769,
+              0.677
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0014,
+            "mean_srgb": [
+              0.8192,
+              0.769,
+              0.6783
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/wool_rug_clay": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.6661,
+              0.4471,
+              0.3388
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0079,
+            "mean_srgb": [
+              0.6656,
+              0.4462,
+              0.3467
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 24,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-16T16:12:55.419485+00:00"
+}

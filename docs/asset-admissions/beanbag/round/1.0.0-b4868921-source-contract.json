@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "family": "beanbag",
+  "form": "round",
+  "generator": "interior_engine.catalog.items.beanbag:round",
+  "params": {
+    "cloth": {
+      "default": "sofa_fabric",
+      "description": "Sack upholstery",
+      "enum": [
+        "sofa_fabric",
+        "linen_oat",
+        "fabric_clay"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "diameter": {
+      "default": 95,
+      "description": "Occupied outside diameter",
+      "maximum": 120,
+      "minimum": 75,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 59,
+      "description": "Soft beanbag height",
+      "maximum": 74,
+      "minimum": 48,
+      "type": "number",
+      "unit": "cm"
+    },
+    "piping": {
+      "default": "linen_oat",
+      "description": "Seam cord",
+      "enum": [
+        "linen_oat",
+        "fabric_ink",
+        "sofa_fabric"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "seams": {
+      "default": 8,
+      "description": "Actual radial stitched gussets",
+      "maximum": 10,
+      "minimum": 6,
+      "type": "integer",
+      "unit": "count"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.beanbag:round",
+    "param_keys": [
+      "cloth",
+      "diameter",
+      "height",
+      "piping",
+      "seams"
+    ],
+    "schema_sha256": "99a6579a8b64939d92d41978e15c7b4aaee8df5f99d1c53c8ca4077e3183558a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/beanbag.json + parameter_system.native_descriptors at 0eac2d7bd4b6a5e2304de3cf1d75b383fba06544"
+}

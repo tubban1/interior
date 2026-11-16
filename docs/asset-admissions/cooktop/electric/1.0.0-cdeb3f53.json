@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-16T18:16:53.660945+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "cooktop_electric_77a72e749b400da1",
+  "family": "cooktop",
+  "form": "electric",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-desktop-browser.json",
+          "sha256": "6f6cf84d12f53cb8c0b0574c1037bcb1bc467b4c6f1ac12246eb09811dee7f2b"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-desktop-browser.png",
+          "sha256": "98e1a80c8b57045bbc2fe6efefd25303f3401a4ec83157f6219fd2cdac8ade73"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-mobile-browser.json",
+          "sha256": "30a13533ea39d11d781053799008005c4f7b914603d51ad5ec78de627772017a"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-mobile-browser.png",
+          "sha256": "28ade472c1548be974839da5fedc7311df3b6923fcb003c417a05e300bca8fdd"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "e148b189fac9c6bda149ea18dbbe9c29bf2c5b61319d864f91ad70f6a7c6371e",
+      "measured_bbox_cm": [
+        61.0,
+        53.0,
+        4.99
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-machine-item-bound.json",
+          "sha256": "be082b308e62fcc9546d8905b89cac1843a82e801f8b72f4e5cb6420ca48e87e"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-item-metadata-bound.json",
+          "sha256": "e148b189fac9c6bda149ea18dbbe9c29bf2c5b61319d864f91ad70f6a7c6371e"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-inspection.json",
+          "sha256": "8113dddee872df5674cc08aaefea66c59c959ce71a7cfdaba92e79b801a17406"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-blender-reimport.json",
+          "sha256": "d395766975678a6b9e82997d9ed74639b0bb6f57b942b50b705d77485d1f1857"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-parameter-sweep.json",
+          "sha256": "e54c008e84cc7c1bf9861410e662d0cb12b76230bdbb768275b8f379d4272918"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-source-contract.json",
+          "sha256": "43a14c567ebc071ef5b8b2cb013958f0821da47f0c3bce88d16d89733cc15ba0"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-stage2.packet.json",
+          "sha256": "90398cd810624ff90365ee278f829e1b87edd8762753978bd711012d817ee826"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-stage3-ready.json",
+          "sha256": "75e07c26b691e7d78080badbcdc93838f1dd36044497362292cf2efd79e23fcb"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-amended-stage3.json",
+          "sha256": "6cd7362b8a6e3e17f95adfc6b4f066f16683c3e8889fc0315ff9c52368df3b4d"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-source-provenance.json",
+          "sha256": "cef360f7512086ee287a3671aceb79e6d0d1a70449d8e84beed4f105522094e6"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-source-build.json",
+          "sha256": "685d2462d84bcd7f9eacf07b98947f30fa35102f67b71dde7d3f68313282bbdd"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-rights-recheck.json",
+          "sha256": "7bd2bc697af9d6c2980b64b65c14eda194a10e7ec8268df912e7639993bcea23"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as assets 119-126). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-staging-receipt-remote-sha.json",
+          "sha256": "d53374bc9ea994df76e2967bfd52fb43a2fc4cb1084cdd017816af8288268782"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-claude-windows-remote-get.json",
+          "sha256": "6e600dfad0e586cb79b35db0c78f90a4af055527e5d0db751a1fa2b345800909"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-ingress-closed-410.json",
+          "sha256": "f468c023810540c38a22c566669c16e4e1b5c3af18bfbf0ffbb4f0fdb463fbc1"
+        }
+      ],
+      "remote_sha256": "cdeb3f53b683ee24ac448bdfeb9d5d79d84e62e5a8fe481ef78598fb24391e31",
+      "reviewer": "system:interior-ingress-remote-sha-claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-remote-desktop-qa.json",
+          "sha256": "6f6cf84d12f53cb8c0b0574c1037bcb1bc467b4c6f1ac12246eb09811dee7f2b"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-remote-desktop-qa.png",
+          "sha256": "98e1a80c8b57045bbc2fe6efefd25303f3401a4ec83157f6219fd2cdac8ade73"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-independent-vision-review.json",
+          "sha256": "4f1395083b758ddda5fa14791eabf7b8ac1858b85141820a3acdcadd7c0c9f30"
+        },
+        {
+          "path": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53-independent-reviewed-sheet.png",
+          "sha256": "50c79fbc8178045f8e6d86c95b1187a4b1f7653281708c6b344c67026447c81a"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "cdeb3f53b683ee24ac448bdfeb9d5d79d84e62e5a8fe481ef78598fb24391e31",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cooktop/electric/1.0.0/cdeb3f53b683ee24ac448bdfeb9d5d79d84e62e5a8fe481ef78598fb24391e31.glb",
+  "reviewed_at": "2026-11-16T16:12:29.768258+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "cdeb3f53b683ee24ac448bdfeb9d5d79d84e62e5a8fe481ef78598fb24391e31",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "50c79fbc8178045f8e6d86c95b1187a4b1f7653281708c6b344c67026447c81a"
+  }
+}

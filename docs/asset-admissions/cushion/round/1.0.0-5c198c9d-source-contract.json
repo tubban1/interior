@@ -1,0 +1,129 @@
+{
+  "version": "1.0",
+  "family": "cushion",
+  "form": "round",
+  "generator": "interior_engine.catalog.items.cushion:round_",
+  "params": {
+    "creases": {
+      "default": 1.0,
+      "description": "Corner crease strength (0 = taut, 2.5 = slouchy)",
+      "maximum": 2.5,
+      "minimum": 0,
+      "type": "number",
+      "unit": "unitless"
+    },
+    "diameter": {
+      "default": 40,
+      "description": "Cover diameter",
+      "maximum": 55,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    },
+    "dimple": {
+      "default": 0.28,
+      "description": "Centre dip as a fraction of the thickness (hand-pressed look)",
+      "maximum": 0.35,
+      "minimum": 0,
+      "type": "number",
+      "unit": "unitless"
+    },
+    "fabric": {
+      "default": "velvet_rust",
+      "description": "Cover fabric from the shared material library",
+      "enum": [
+        "linen_oat",
+        "cotton_white",
+        "fabric_clay",
+        "sofa_fabric",
+        "fabric_ochre",
+        "fabric_ink",
+        "velvet_rust"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "fill": {
+      "default": 13,
+      "description": "Loft: centre thickness of the filled cushion",
+      "maximum": 20,
+      "minimum": 8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "lean": {
+      "default": 14,
+      "description": "Backward lean of the upright pose",
+      "maximum": 30,
+      "minimum": 0,
+      "type": "number",
+      "unit": "degrees"
+    },
+    "piping": {
+      "default": "self",
+      "description": "Welt cord on the seam: same fabric, contrast colour, or knife edge",
+      "enum": [
+        "self",
+        "contrast",
+        "none"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "pose": {
+      "default": "upright",
+      "description": "upright: standing on its lower edge leaning back (on a sofa seat); flat: lying on its back panel",
+      "enum": [
+        "upright",
+        "flat"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "seed": {
+      "default": 2,
+      "description": "Variation seed for fill irregularity and crease phase (deterministic)",
+      "maximum": 9999,
+      "minimum": 0,
+      "type": "integer",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "diameter": {
+        "override": {
+          "default": 40,
+          "description": "Cover diameter",
+          "maximum": 55,
+          "minimum": 30
+        },
+        "ref": "diameter"
+      },
+      "dimple": {
+        "override": {
+          "default": 0.28
+        }
+      },
+      "fabric": {
+        "override": {
+          "default": "velvet_rust"
+        }
+      }
+    },
+    "generator": "interior_engine.catalog.items.cushion:round_",
+    "param_keys": [
+      "creases",
+      "diameter",
+      "dimple",
+      "fabric",
+      "fill",
+      "lean",
+      "piping",
+      "pose",
+      "seed"
+    ],
+    "schema_sha256": "ed14418d233e977941f03d7fee402225f67a6e261561a2702d04e6500c63badb"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/cushion.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}

@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "family": "board_game_table",
+  "form": "rect",
+  "generator": "interior_engine.catalog.items.board_game_table:generate",
+  "params": {
+    "depth": {
+      "default": 93,
+      "description": "Physical assembled depth in cm",
+      "maximum": 109.7,
+      "minimum": 76.3,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Existing PBR finish for primary material",
+      "enum": [
+        "jute_rug",
+        "wool_rug",
+        "oak",
+        "walnut",
+        "lacquer_sage",
+        "metal_dark",
+        "stainless",
+        "terracotta",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 77,
+      "description": "Physical assembled height in cm",
+      "maximum": 88.55,
+      "minimum": 65.45,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 119,
+      "description": "Physical assembled width in cm",
+      "maximum": 140.4,
+      "minimum": 97.6,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.board_game_table:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "ed6e173159f109aedb8ea081be28970c643eb82519cf5c34013f4ed23a7efc3d"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/board_game_table.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}
