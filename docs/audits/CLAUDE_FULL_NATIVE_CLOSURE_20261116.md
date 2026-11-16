@@ -52,7 +52,7 @@ So "all 241 published" requires: (a) onboarding ~90 candidate forms into the fro
 | Blender version | all | Mac is 5.2.1; AGENTS.md makes Windows 5.2.3 the only canonical generator. All my builds are exploratory. |
 | No signed Ready packet for any of the 7 Codex repairs | 7 | Stage 4 remaining sign-off; Windows GLB SHAs not accessible on Mac. |
 | Stage 5 credentials | all | No Blob/Vercel token in this environment, no `gh` or `vercel` CLI. Per `RELEASE_CONTINUATION_AUTO_V1.md` this is a platform-integrator step; no upload, PR or CI was attempted. |
-| Material/PBR evidence for the batch | 111 | The batch skipped the ~3 min/item texture bake. Only the beanbag and chaise went through the official bake path. Needs the official Windows run. |
+| Material/PBR evidence for the batch | 119 listed (all except beanbag and chaise) + 90 omitted | The batch skipped the ~3 min/item texture bake. Only the beanbag and chaise went through the official bake path. Needs the official Windows run. |
 | Unit tests needing `mcp` | env | `requirements-dev.txt` needs Python ≥3.10; with a 3.13 venv all 421 pass (system Python 3.9 gives 12 import errors). |
 
 False alarm worth recording: my first pass flagged `chaise_longue`, `fitness_bench`, `sofa_bed` and `kettle` for 0.7–1 cm dimension mismatch. A vertex-level bbox shows the GLBs match the declared bbox exactly; the discrepancy was my object-level `bound_box` check. The chaise official-path reimport passed.
