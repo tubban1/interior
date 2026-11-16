@@ -5,10 +5,10 @@ from interior_engine.catalog.modeling import root,cube,cylinder,line,soft,attach
 from interior_engine.materials.pbr import create
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
-def _curved_back_shell(parent, width_cm, seat_cm, rise_cm, fabric):
+def _curved_back_shell(parent, width_cm, seat_cm, rise_cm, fabric, lumbar):
     """Closed double-surface thoracic back with lateral wings and lumbar contour."""
     cols=16; rows=14
-    verts=[]; faces=[]
+    verts=[]; faces=[]; lumbar_face_ids=[]
     for j in range(rows+1):
         v=j/rows
         z=seat_cm+4.5+rise_cm*.67*v
@@ -16,13 +16,21 @@ def _curved_back_shell(parent, width_cm, seat_cm, rise_cm, fabric):
         for i in range(cols+1):
             u=2*i/cols-1
             x=half*u
+            # Negative u^2 moves the WINGS FORWARD toward the occupant;
+            # the old +u^2 mistakenly formed a convex thoracic hump.
+            lumbar_lift=2.25*math.exp(-((v-.34)/.16)**2)*max(0,1-(u/.76)**4)
             front_y=(24.5+2.0*math.sin(math.pi*v)+1.5*v
-                     -3.1*math.exp(-((v-.36)/.19)**2)+2.4*u*u)
+                     -3.1*math.exp(-((v-.36)/.19)**2)-3.15*u*u-lumbar_lift)
             verts.extend([(x/100,front_y/100,z/100),
                           (x/100,(front_y+3.8)/100,z/100)])
     def idx(j,i,side):return (j*(cols+1)+i)*2+side
     for j in range(rows):
         for i in range(cols):
+            # Integrated contour-following lumbar MATERIAL region on the
+            # closed shell. No detached rectangular cushion or daylight gap.
+            v_mid=(j+.5)/rows; u_mid=(2*(i+.5)/cols-1)
+            if .22<v_mid<.48 and abs(u_mid)<.67:
+                lumbar_face_ids.append(len(faces))
             faces.append((idx(j,i,0),idx(j,i+1,0),idx(j+1,i+1,0),idx(j+1,i,0)))
             faces.append((idx(j,i,1),idx(j+1,i,1),idx(j+1,i+1,1),idx(j,i+1,1)))
     for j in range(rows):
@@ -37,7 +45,9 @@ def _curved_back_shell(parent, width_cm, seat_cm, rise_cm, fabric):
     bpy.context.collection.objects.link(ob)
     attach(ob,parent,"curved_thoracic_back")
     mesh.materials.append(create(fabric))
+    mesh.materials.append(create(lumbar))
     for poly in mesh.polygons:poly.use_smooth=True
+    for i in lumbar_face_ids:mesh.polygons[i].material_index=1
     bevel=ob.modifiers.new("rounded_shell_edges","BEVEL")
     bevel.width=.0035;bevel.segments=3
     weighted=ob.modifiers.new("supportive_shell_normals","WEIGHTED_NORMAL")
@@ -58,15 +68,16 @@ def ergonomic(p):
   caster.rotation_euler[0]=math.pi/2
   cube(o,"wheel_fork_%d"%i,(4,4,2.2),(x,y,7),m,.5)
  soft(o,"ergonomic_seat_pad",(w,52,10),(0,5,seat+2),cloth,3.3)
- _curved_back_shell(o,w,seat,back,cloth)
- # Integrated lumbar contour: pad rear face overlaps the actual curved shell,
- # rather than a freestanding rectangular pillow in front of a flat back.
- soft(o,"lumbar_support_separate",(w*.53,5.5,12),(0,22,seat+back*.36),p["lumbar"],2.8)
- # Rear spine links under-seat metal to the REAR of the back shell.
- # End tubes stop within the rear shell; no dark rods poke through upholstery.
- # Routes BEHIND the cushion rather than relying on upholstered parts to carry load.
- line(o,"seat_to_back_spine",[(0,8,seat-3),(0,34,seat+8),
-                              (0,31.5,seat+back*.50)],14,m)
+ _curved_back_shell(o,w,seat,back,cloth,p["lumbar"])
+ # The lumbar zone is now a smooth, closed part of the contoured shell.
+ # It keeps a separate PBR material parameter WITHOUT a floating pillow.
+ # Horizontal steel carrier stays BELOW the upholstered seat pad; all three
+ # load paths move behind the rear cushion edge (y >= 36) BEFORE rising.
+ # At default seat=48, carrier top is 44.5cm, soft pad starts at z~45cm.
+ cube(o,"spine_underseat_bridge",(13,32,4),(0,19,seat-5.5),m,.6)
+ line(o,"seat_to_back_spine",[(0,8,seat-5.5),(0,36,seat-5.5),
+                              (0,36,seat+9),(0,31.5,seat+back*.50)],12,m)
+ cube(o,"spine_back_mount_boss",(8,2.4,9),(0,31,seat+back*.50),m,.5)
  for sign,side in ((-1,"left"),(1,"right")):
   # Bolted brackets project beyond the upholstered seat edge and support arms.
   ax=sign*(w/2+4)
@@ -76,15 +87,17 @@ def ergonomic(p):
   soft(o,"padded_arm_rest_"+side,(6.2,27,4),(ax,4,seat+29),cloth,1.4)
   # The lower brace has its own metal under-seat anchor, not a free tube.
   bx=sign*(w*.20)
-  cube(o,"rear_back_bracket_"+side,(9.2,24,3.2),(bx,17,seat-3.1),m,.7)
-  line(o,"back_brace_"+side,[(bx,27,seat-2.7),
-                              (bx,34.5,seat+8),
-                              (bx*.94,32.0,seat+back*.49)],13,m)
+  cube(o,"rear_back_bracket_"+side,(9.2,34,4),(bx,19,seat-5.5),m,.7)
+  line(o,"back_brace_"+side,[(bx,31,seat-5.5),
+                              (bx,36,seat-5.5),(bx,36,seat+9),
+                              (bx*.94,31.4,seat+back*.49)],12,m)
+  cube(o,"back_brace_mount_boss_"+side,(7,2.5,8),
+       (bx*.94,31,seat+back*.49),m,.5)
  # Horizontal control lever emerges from the under-seat mounting plate.
  line(o,"height_adjust_lever",[(w*.12,-3,seat-2),(w*.27,-7,seat-4)],6.5,"metal_dark")
- set_dynamic(o,support_surfaces=[{"name":"seat","kind":"seat","surface_height_cm":seat+7,"size_cm":[w-6,47],"center_cm":[0,5,seat+7],"max_load_kg":0}],component_rules={"fixed_parts":["swivel_column","pneumatic_upper_spindle","seat_tilt_mount_plate","seat_to_back_spine","ergonomic_seat_pad","curved_thoracic_back","rear_back_bracket_left","rear_back_bracket_right"],"repeat_modules":["five_star_spoke_%d"%i for i in range(5)],"material_slots":{"base":"metal","upholstery":"fabric","lumbar":"fabric"},"anchor_rules":{"ergonomic_standard_certification":False,"recline_animation_not_supported":True}})
+ set_dynamic(o,support_surfaces=[{"name":"seat","kind":"seat","surface_height_cm":seat+7,"size_cm":[w-6,47],"center_cm":[0,5,seat+7],"max_load_kg":0}],component_rules={"fixed_parts":["swivel_column","pneumatic_upper_spindle","seat_tilt_mount_plate","seat_to_back_spine","spine_underseat_bridge","spine_back_mount_boss","ergonomic_seat_pad","curved_thoracic_back","rear_back_bracket_left","rear_back_bracket_right"],"repeat_modules":["five_star_spoke_%d"%i for i in range(5)],"material_slots":{"base":"metal","upholstery":"fabric","lumbar":"fabric"},"anchor_rules":{"ergonomic_standard_certification":False,"recline_animation_not_supported":True}})
  return o
 def install(register):
  p={"width":number("width",60,53,70,"Office chair seat width"),"seat_height":number("seat_height",48,42,58,"Office seat above floor"),"back_height":number("back_height",69,60,87,"Ergonomic backrest rise"),"frame":choice("metal_dark",("metal_dark","stainless","brass"),"Five-star frame and arm supports"),"fabric":choice("sofa_fabric",("sofa_fabric","linen_oat","fabric_ink"),"Seat and mesh-like back"),"lumbar":choice("linen_oat",("linen_oat","fabric_clay"),"Lumbar pad contrast")}
- md={"bbox_cm":{"min":[-37.1,-33.385,0],"max":[37.1,35.698,98.73],"size":[74.2,69.083,98.73]},"mount":"floor","role":"workstations","clearance_cm":{"front":75,"side":55},"support_surfaces":[],"description":"Fully modeled ergonomic office chair with five-star caster foundation, reclining back proxy, adjustable-height pneumatic column, armrests and lumbar zone. Ergonomic safety ratings unverified."}
+ md={"bbox_cm":{"min":[-37.1,-33.385,0],"max":[37.1,37.138,98.73],"size":[74.2,70.523,98.73]},"mount":"floor","role":"workstations","clearance_cm":{"front":75,"side":55},"support_surfaces":[],"description":"Fully modeled ergonomic office chair with five-star caster foundation, reclining back proxy, adjustable-height pneumatic column, armrests and lumbar zone. Ergonomic safety ratings unverified."}
  register("office_chair","ergonomic",ergonomic,p,md,[{"relation":"floor","description":"Swivel desk chair needs leg clearance and independent load/roll test."}],catalog_label_params=["seat_height","back_height","fabric"])
