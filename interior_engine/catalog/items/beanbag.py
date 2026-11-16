@@ -18,17 +18,19 @@ def round(p):
  segments=96
  # Control profile (r,z) from the sewn base disc, over the full belly, a soft rolled
  # shoulder and down into a settled seat dish that closes at the top centre button.
- control=((.40,0),(.60,.012),(.80,.06),(.93,.16),(.995,.30),(1,.43),(.975,.56),(.92,.69),
-          (.83,.81),(.72,.905),(.60,.965),(.47,.975),(.33,.945),(.19,.918),(.07,.905),(0,.902))
- raw=_catmull(control,6)
+ control=((.40,0),(.60,.012),(.80,.06),(.93,.16),(.995,.30),(1,.43),(.97,.57),(.90,.70),
+          (.80,.81),(.68,.895),(.55,.95),(.42,.975),(.29,.978),(.17,.972),(.06,.968),(0,.967))
+ raw=_catmull(control,10)
  rmax=max(r for r,_ in raw);zmax=max(z for _,z in raw)
  profile=[(r/rmax,z/zmax) for r,z in raw]
  base_ring=next(i for i,(r,z) in enumerate(profile) if z>=.02)
  button_r=.05
+ half=math.pi/n
  def surface(r,z,a):
   belly=math.sin(math.pi*min(1,z/.95))
-  # Gores bulge between seams; seams are pulled into soft creases (not ridges).
-  gore=1-.032*(1+math.cos(n*a))*.5*(.35+.65*belly)*min(1,r/.3)
+  # Round plan; only a narrow soft crease is pulled in along each stitched seam.
+  off=(a+half)%(2*half)-half
+  gore=1-.014*math.exp(-(off/(.22*half))**2)*(.35+.65*belly)*min(1,r/.3)
   # Low-frequency settling so the sack is not a perfect lathe solid.
   slump=1+.014*math.cos(2*a+.6)*belly
   radius=.5*d*r*gore*slump
