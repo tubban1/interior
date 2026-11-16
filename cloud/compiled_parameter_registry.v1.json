@@ -2973,6 +2973,50 @@
         "material.finish"
       ]
     },
+    "drying_rack": {
+      "shared": {
+        "body": {
+          "override": {},
+          "ref": "body::family::drying_rack"
+        },
+        "depth": {
+          "override": {
+            "default": 60,
+            "description": "External depth cm",
+            "maximum": 72.0,
+            "minimum": 48.0
+          },
+          "ref": "depth"
+        },
+        "height": {
+          "override": {
+            "default": 99,
+            "description": "External height cm",
+            "maximum": 118.8,
+            "minimum": 79.2
+          },
+          "ref": "height"
+        },
+        "trim": {
+          "override": {},
+          "ref": "trim::family::drying_rack"
+        },
+        "width": {
+          "override": {
+            "default": 128,
+            "description": "External width cm",
+            "maximum": 153.6,
+            "minimum": 102.4
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "design.detail",
+        "geometry.dimensions",
+        "model.other"
+      ]
+    },
     "dumbbell_rack": {
       "shared": {
         "depth": {
@@ -4518,6 +4562,50 @@
         }
       },
       "traits": [
+        "geometry.dimensions",
+        "model.other"
+      ]
+    },
+    "knife_block": {
+      "shared": {
+        "body": {
+          "override": {},
+          "ref": "body::family::knife_block"
+        },
+        "depth": {
+          "override": {
+            "default": 13,
+            "description": "External depth cm",
+            "maximum": 15.6,
+            "minimum": 10.4
+          },
+          "ref": "depth"
+        },
+        "height": {
+          "override": {
+            "default": 30,
+            "description": "External height cm",
+            "maximum": 36.0,
+            "minimum": 24.0
+          },
+          "ref": "height"
+        },
+        "trim": {
+          "override": {},
+          "ref": "trim::family::knife_block"
+        },
+        "width": {
+          "override": {
+            "default": 35,
+            "description": "External width cm",
+            "maximum": 42.0,
+            "minimum": 28.0
+          },
+          "ref": "width"
+        }
+      },
+      "traits": [
+        "design.detail",
         "geometry.dimensions",
         "model.other"
       ]
@@ -9759,6 +9847,18 @@
       ],
       "schema_sha256": "92e5c52a28feac9e145e826856388839e5f19a5d4d9f50f86d711d50538e5e5b"
     },
+    "drying_rack/freestanding": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.drying_rack:freestanding",
+      "param_keys": [
+        "body",
+        "depth",
+        "height",
+        "trim",
+        "width"
+      ],
+      "schema_sha256": "e69341f0c0d5c596e9fc29435df5a8a577f8f84adc9cc801df094fcae5a450d5"
+    },
     "dumbbell_rack/horizontal": {
       "delta": {},
       "generator": "interior_engine.catalog.items.dumbbell_rack:generate",
@@ -10252,6 +10352,18 @@
         "width"
       ],
       "schema_sha256": "6662367ff16042234029a297c878b61068a27d8c6bc0402a497dcddecf39a6b2"
+    },
+    "knife_block/magnetic": {
+      "delta": {},
+      "generator": "interior_engine.catalog.items.knife_block:magnetic",
+      "param_keys": [
+        "body",
+        "depth",
+        "height",
+        "trim",
+        "width"
+      ],
+      "schema_sha256": "62d864d464f58180d6051c47684b22149cee75ee8f892ac43418fa0e11e9424f"
     },
     "ladder_rack/ceiling": {
       "delta": {},
@@ -13319,6 +13431,25 @@
       "type": "string",
       "unit": "unitless"
     },
+    "body::family::drying_rack": {
+      "base": {
+        "default": "lacquer_sage",
+        "description": "Main surface",
+        "enum": [
+          "lacquer_sage",
+          "lacquer_cream",
+          "oak",
+          "metal_dark"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "body",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
     "body::family::garage_cabinet": {
       "base": {
         "default": "metal_dark",
@@ -13345,6 +13476,25 @@
           "oak",
           "walnut",
           "lacquer_cream"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "body",
+      "scope": "family",
+      "trait": "model.other",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "body::family::knife_block": {
+      "base": {
+        "default": "lacquer_sage",
+        "description": "Main surface",
+        "enum": [
+          "lacquer_sage",
+          "lacquer_cream",
+          "oak",
+          "metal_dark"
         ],
         "type": "string",
         "unit": "unitless"
@@ -21371,6 +21521,42 @@
       "type": "string",
       "unit": "unitless"
     },
+    "trim::family::drying_rack": {
+      "base": {
+        "default": "metal_dark",
+        "description": "Structural hardware",
+        "enum": [
+          "metal_dark",
+          "brass",
+          "oak"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "trim",
+      "scope": "family",
+      "trait": "design.detail",
+      "type": "string",
+      "unit": "unitless"
+    },
+    "trim::family::knife_block": {
+      "base": {
+        "default": "metal_dark",
+        "description": "Structural hardware",
+        "enum": [
+          "metal_dark",
+          "brass",
+          "oak"
+        ],
+        "type": "string",
+        "unit": "unitless"
+      },
+      "name": "trim",
+      "scope": "family",
+      "trait": "design.detail",
+      "type": "string",
+      "unit": "unitless"
+    },
     "trim::family::plant_pot": {
       "base": {
         "default": "brass",
@@ -21927,16 +22113,16 @@
     }
   },
   "metrics": {
-    "families": 194,
-    "family_scoped_semantic_specs": 270,
+    "families": 196,
+    "family_scoped_semantic_specs": 274,
     "form_override_fields": 283,
-    "forms": 241,
-    "full_source_parameter_occurrences": 1314,
-    "semantic_parameter_specs": 520,
+    "forms": 243,
+    "full_source_parameter_occurrences": 1324,
+    "semantic_parameter_specs": 524,
     "trait_count": 10
   },
   "source_blender_version": "5.2.3 LTS",
-  "source_sha256": "2165d221bca869fab7511cef5420821ec6b0ea12cf6ed03581f5fccfbdefa376",
+  "source_sha256": "40f719b8b045ee3e47304a9a26da1315b08aad6f6c0a620bcc8dbc6df22cd0be",
   "traits": {
     "design.detail": {
       "parameter_refs": [
@@ -21960,6 +22146,8 @@
         "seed",
         "style",
         "trim::family::compost_bin",
+        "trim::family::drying_rack",
+        "trim::family::knife_block",
         "trim::family::plant_pot",
         "trim::family::refrigerator",
         "trim::family::seedling_tray",
@@ -22285,8 +22473,10 @@
         "body::family::compost_bin",
         "body::family::desk_hutch",
         "body::family::dishwasher",
+        "body::family::drying_rack",
         "body::family::garage_cabinet",
         "body::family::kitchen_tall",
+        "body::family::knife_block",
         "body::family::media_console",
         "body::family::oven",
         "body::family::pantry_pullout",
