@@ -51,13 +51,18 @@ class AREUserValueP0Tests(unittest.TestCase):
         self.assertEqual(design_requirements.unmet(self.COMPOSITE,None,objs,c["layout"]),[])
         self.assertIn("virtual",str(result["data"]["intent"]["assumptions"]).lower())
 
-    def test_t3_unavailable_rug_fails_closed_instead_of_ready(self):
+    def test_t3_requested_rug_is_a_real_published_rug_item(self):
+        # Until 2026-11-16 no rug was published and this request had to fail closed
+        # (needs_input, unmet 地毯). rug/rect is now a published asset, so "ready" is only
+        # allowed when the scene really contains a published rug with its immutable GLB URL.
         result=agent_service.prepare_design(self.COMPOSITE_WITH_RUG,
                        space=measured(self.COMPOSITE_WITH_RUG,800,500,"multi_use"))
-        self.assertEqual(result["status"],"needs_input",result)
-        self.assertFalse(result["saved"])
-        self.assertEqual(result["unmet_requirements"],["地毯"])
-        self.assertNotIn("data",result)
+        self.assertEqual(result["status"],"ready",result)
+        objs=result["compiled"]["solution"]["items"]
+        rugs=[o for o in objs if o["family"]=="rug"]
+        self.assertEqual(len(rugs),1)
+        self.assertTrue(rugs[0]["glb_url"].startswith("https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/rug/"))
+        self.assertEqual(design_requirements.unmet(self.COMPOSITE_WITH_RUG,None,objs,result["compiled"]["layout"]),[])
 
     def test_virtual_zones_not_allowed_on_nonrect_or_nonmultiuse(self):
         space=measured("普通客餐厅",800,500,"multi_use")

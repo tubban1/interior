@@ -1,0 +1,157 @@
+{
+  "version": "1.0",
+  "family": "rug",
+  "form": "rect",
+  "generator": "interior_engine.catalog.items.rug:rect_rug",
+  "params": {
+    "border_width": {
+      "default": 12,
+      "description": "Border band width (pattern=border)",
+      "maximum": 30,
+      "minimum": 4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "colorway": {
+      "default": "oat",
+      "description": "Field colour (border / binding take a matching contrast)",
+      "enum": [
+        "oat",
+        "clay",
+        "sage",
+        "charcoal",
+        "jute"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 170,
+      "description": "Stand-alone width (y)",
+      "maximum": 300,
+      "minimum": 90,
+      "type": "number",
+      "unit": "cm"
+    },
+    "edge": {
+      "default": "bound",
+      "description": "Edge finish: flat bound tape, round whipped cord, or bound + fringe on the short ends",
+      "enum": [
+        "bound",
+        "whipped",
+        "fringe"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "extend_front": {
+      "default": 30,
+      "description": "Attach: extension past the front of the coffee table / seating group",
+      "maximum": 100,
+      "minimum": 0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "extend_side": {
+      "default": 25,
+      "description": "Attach: extension past the target group on the left and right",
+      "maximum": 80,
+      "minimum": 0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "pattern": {
+      "default": "border",
+      "description": "Plain field, or a raised (carved) field inside a contrasting border band",
+      "enum": [
+        "plain",
+        "border"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "thickness": {
+      "default": 1.4,
+      "description": "Pile thickness (flatweave ~0.6, wool tufted 1.2-2, shag 3)",
+      "maximum": 3.0,
+      "minimum": 0.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "under_depth": {
+      "default": 20,
+      "description": "Attach: how far the sofa / chair front legs sit on the rug",
+      "maximum": 60,
+      "minimum": 0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 240,
+      "description": "Stand-alone length (x, long side)",
+      "maximum": 400,
+      "minimum": 140,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "colorway": {
+        "override": {
+          "default": "oat"
+        }
+      },
+      "depth": {
+        "override": {
+          "default": 170,
+          "description": "Stand-alone width (y)",
+          "maximum": 300,
+          "minimum": 90
+        },
+        "ref": "depth"
+      },
+      "extend_front": {
+        "override": {},
+        "ref": "extend_front"
+      },
+      "extend_side": {
+        "override": {},
+        "ref": "extend_side"
+      },
+      "pattern": {
+        "override": {
+          "default": "border"
+        }
+      },
+      "under_depth": {
+        "override": {},
+        "ref": "under_depth"
+      },
+      "width": {
+        "override": {
+          "default": 240,
+          "description": "Stand-alone length (x, long side)",
+          "maximum": 400,
+          "minimum": 140
+        },
+        "ref": "width"
+      }
+    },
+    "generator": "interior_engine.catalog.items.rug:rect_rug",
+    "param_keys": [
+      "border_width",
+      "colorway",
+      "depth",
+      "edge",
+      "extend_front",
+      "extend_side",
+      "pattern",
+      "thickness",
+      "under_depth",
+      "width"
+    ],
+    "schema_sha256": "1143eabe3431228e93d6550b8c2e112852db0a59133b2cca0fd4d2dc74d68c2f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/rug.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}

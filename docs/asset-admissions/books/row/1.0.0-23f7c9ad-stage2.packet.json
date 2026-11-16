@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:books/form:row",
+  "attempt_id": "claude-c1-books-row-ca4d86b",
+  "contract_sha256": "6bf17737f98b6441d53b9538f232fbe647a2e46adb2be7e4a87efdcf6eec7cc4",
+  "source_commit": "ca4d86b1d33a2dc6df032b60b0b206d221a46c38",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T16:12:50.716390+00:00",
+  "previous_packet_sha256": "9bc304dc92dd298fcd5421f8933514448d505d9802ac2b29c26698b5a161e04a",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "23f7c9ad3ead0256aecec0eda6702e864d2c004bcd4e7cd1a02960a62f596ce7"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "05d96d4d1d8ee291e509ca030c4405946fc741378fcca685ce6cc517c9976f18"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "2eb7bfdf28626fd9126a8070c44bd65fed28410e7d47b5cbfeed1101fcf23d50"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "actual_params": {
+    "cloth": "sofa_fabric",
+    "diameter": 95,
+    "height": 59,
+    "piping": "linen_oat",
+    "seams": 8
+  },
+  "bbox_cm": {
+    "max": [
+      47.5,
+      47.5,
+      59.111
+    ],
+    "min": [
+      -47.5,
+      -47.5,
+      0.0
+    ],
+    "size": [
+      95.0,
+      95.0,
+      59.111
+    ]
+  },
+  "clamps": [],
+  "family": "beanbag",
+  "form": "round",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/sofa_fabric",
+        "mean_srgb": [
+          0.4997,
+          0.5613,
+          0.4587
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0763,
+          0.0913,
+          0.0637
+        ],
+        "tile_m": 0.2
+      }
+    ],
+    "mesh_objects": 11,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "beanbag_round_20ad69147d692c1d",
+  "layout_rules": [
+    {
+      "description": "Place in an open lounge area; no fixed frame or load certification.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        47.5,
+        47.5,
+        59.111
+      ],
+      "min": [
+        -47.5,
+        -47.5,
+        0.0
+      ],
+      "size": [
+        95.0,
+        95.0,
+        59.111
+      ]
+    },
+    "clearance_cm": {
+      "perimeter": 30
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "soft_furniture_not_structural": true
+      },
+      "fixed_parts": [
+        "sculpted_sewn_sack",
+        "base_welt",
+        "top_center_button"
+      ],
+      "material_slots": {
+        "cover": "fabric",
+        "seam": "fabric"
+      },
+      "repeat_modules": [
+        "hand_seam_0",
+        "hand_seam_1",
+        "hand_seam_2",
+        "hand_seam_3",
+        "hand_seam_4",
+        "hand_seam_5",
+        "hand_seam_6",
+        "hand_seam_7"
+      ]
+    },
+    "description": "Low sculpted beanbag with distinct soft-poly shell, actual stitched gussets and padded top; volume and foam are illustrative.",
+    "mount": "floor",
+    "role": "seating",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "97b9be6e22a067b1339d047dd940b5e2bb4d67024af7fd858948856e89c15a27",
+  "version": "1.0"
+}

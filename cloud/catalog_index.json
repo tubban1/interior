@@ -1,5 +1,5 @@
 {
-  "count": 149,
+  "count": 154,
   "families": [
     "air_purifier",
     "armchair",
@@ -10,9 +10,11 @@
     "banner",
     "banquette",
     "bar_table",
+    "beanbag",
     "bed",
     "bedside_table",
     "bench",
+    "board_game_table",
     "books",
     "brush_storage",
     "cabinet",
@@ -31,12 +33,14 @@
     "computer_keyboard",
     "computer_station",
     "console_table",
+    "cooktop",
     "curtain",
     "cushion",
     "decorative_bowl",
     "dehumidifier",
     "desk",
     "detergent_shelf",
+    "document_tray",
     "drawing_table",
     "drying_rack",
     "dumbbell_rack",
@@ -60,6 +64,7 @@
     "mirror",
     "monitor_arm",
     "office_chair",
+    "ottoman",
     "outdoor_rug",
     "outdoor_shower",
     "outdoor_storage",
@@ -2127,6 +2132,160 @@
     {
       "bbox_cm": {
         "max": [
+          47.5,
+          47.5,
+          59.111
+        ],
+        "min": [
+          -47.5,
+          -47.5,
+          0.0
+        ],
+        "size": [
+          95.0,
+          95.0,
+          59.111
+        ]
+      },
+      "default_params": {
+        "cloth": "sofa_fabric",
+        "diameter": 95,
+        "height": 59,
+        "piping": "linen_oat",
+        "seams": 8
+      },
+      "dimension_parameters": {
+        "diameter": {
+          "default": 95,
+          "maximum": 120,
+          "minimum": 75,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 59,
+          "maximum": 74,
+          "minimum": 48,
+          "unit": "cm"
+        },
+        "seams": {
+          "default": 8,
+          "maximum": 10,
+          "minimum": 6,
+          "unit": "count"
+        }
+      },
+      "family": "beanbag",
+      "form": "round",
+      "layout_rules": [
+        {
+          "description": "Place in an open lounge area; no fixed frame or load certification.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.5,
+            47.5,
+            59.111
+          ],
+          "min": [
+            -47.5,
+            -47.5,
+            0.0
+          ],
+          "size": [
+            95.0,
+            95.0,
+            59.111
+          ]
+        },
+        "clearance_cm": {
+          "perimeter": 30
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "soft_furniture_not_structural": true
+          },
+          "fixed_parts": [
+            "sculpted_sewn_sack",
+            "base_welt",
+            "top_center_button"
+          ],
+          "material_slots": {
+            "cover": "fabric",
+            "seam": "fabric"
+          },
+          "repeat_modules": [
+            "hand_seam_0",
+            "hand_seam_1",
+            "hand_seam_2",
+            "hand_seam_3",
+            "hand_seam_4",
+            "hand_seam_5",
+            "hand_seam_6",
+            "hand_seam_7"
+          ]
+        },
+        "description": "Low sculpted beanbag with distinct soft-poly shell, actual stitched gussets and padded top; volume and foam are illustrative.",
+        "mount": "floor",
+        "role": "seating",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "cloth": {
+          "default": "sofa_fabric",
+          "description": "Sack upholstery",
+          "enum": [
+            "sofa_fabric",
+            "linen_oat",
+            "fabric_clay"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "diameter": {
+          "default": 95,
+          "description": "Occupied outside diameter",
+          "maximum": 120,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 59,
+          "description": "Soft beanbag height",
+          "maximum": 74,
+          "minimum": 48,
+          "type": "number",
+          "unit": "cm"
+        },
+        "piping": {
+          "default": "linen_oat",
+          "description": "Seam cord",
+          "enum": [
+            "linen_oat",
+            "fabric_ink",
+            "sofa_fabric"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "seams": {
+          "default": 8,
+          "description": "Actual radial stitched gussets",
+          "maximum": 10,
+          "minimum": 6,
+          "type": "integer",
+          "unit": "count"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           89.498,
           108.0,
           80.4
@@ -3405,6 +3564,175 @@
             37.0
           ],
           "surface_height_cm": 16
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          59.5,
+          46.5,
+          77.05
+        ],
+        "min": [
+          -59.5,
+          -46.5,
+          0.0
+        ],
+        "size": [
+          119.0,
+          93.0,
+          77.05
+        ]
+      },
+      "default_params": {
+        "depth": 93,
+        "finish": "oak",
+        "height": 77,
+        "width": 119
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 93,
+          "maximum": 109.7,
+          "minimum": 76.3,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 77,
+          "maximum": 88.55,
+          "minimum": 65.45,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 119,
+          "maximum": 140.4,
+          "minimum": 97.6,
+          "unit": "cm"
+        }
+      },
+      "family": "board_game_table",
+      "form": "rect",
+      "layout_rules": [
+        {
+          "description": "Observe independent mounting and access requirements; reference-scale asset only.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            59.5,
+            46.5,
+            77.05
+          ],
+          "min": [
+            -59.5,
+            -46.5,
+            0.0
+          ],
+          "size": [
+            119.0,
+            93.0,
+            77.05
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "card_channels": 2,
+          "cup_holders": 4,
+          "material_slots": {
+            "base": "walnut",
+            "felt": "felt_sage",
+            "rim": "oak"
+          },
+          "not_ordinary_table": true,
+          "playfield": "inset sage woven felt 4 cm below the butt-jointed rim"
+        },
+        "description": "board_game_table/rect, independent functional geometry with component identities and material slots. No building-code/structural certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              73.0
+            ],
+            "kind": "game",
+            "max_load_kg": 45,
+            "name": "main",
+            "size_cm": [
+              99.0,
+              73.0
+            ],
+            "surface_height_cm": 73.0
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 93,
+          "description": "Physical assembled depth in cm",
+          "maximum": 109.7,
+          "minimum": 76.3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Existing PBR finish for primary material",
+          "enum": [
+            "jute_rug",
+            "wool_rug",
+            "oak",
+            "walnut",
+            "lacquer_sage",
+            "metal_dark",
+            "stainless",
+            "terracotta",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 77,
+          "description": "Physical assembled height in cm",
+          "maximum": 88.55,
+          "minimum": 65.45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 119,
+          "description": "Physical assembled width in cm",
+          "maximum": 140.4,
+          "minimum": 97.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            73.0
+          ],
+          "kind": "game",
+          "max_load_kg": 45,
+          "name": "main",
+          "size_cm": [
+            99.0,
+            73.0
+          ],
+          "surface_height_cm": 73.0
         }
       ]
     },
@@ -8768,6 +9096,140 @@
     {
       "bbox_cm": {
         "max": [
+          30.5,
+          26.5,
+          4.99
+        ],
+        "min": [
+          -30.5,
+          -26.5,
+          0.0
+        ],
+        "size": [
+          61.0,
+          53.0,
+          4.99
+        ]
+      },
+      "default_params": {
+        "depth": 53,
+        "finish": "ceramic_charcoal",
+        "height": 5,
+        "width": 61
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 53,
+          "maximum": 63.6,
+          "minimum": 42.4,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 5,
+          "maximum": 5.9,
+          "minimum": 4.1,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 61,
+          "maximum": 73.2,
+          "minimum": 48.8,
+          "unit": "cm"
+        }
+      },
+      "family": "cooktop",
+      "form": "electric",
+      "layout_rules": [
+        {
+          "description": "Functional clearance and mounting conditions to be checked against actual room and manufacturer.",
+          "relation": "surface"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.5,
+            26.5,
+            4.99
+          ],
+          "min": [
+            -30.5,
+            -26.5,
+            0.0
+          ],
+          "size": [
+            61.0,
+            53.0,
+            4.99
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "cooking_zones": 4,
+          "heat_not_simulated": true,
+          "installation": "countertop_cutout_required",
+          "material_slots": {
+            "glass_top": "glass_ceramic_black",
+            "housing_and_trim": "ceramic_charcoal"
+          },
+          "topology": "black glass-ceramic hob with trim frame, printed zones and front touch-control strip"
+        },
+        "description": "cooktop/electric: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "surface",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": {
+          "default": 53,
+          "description": "Outside physical depth (cm)",
+          "maximum": 63.6,
+          "minimum": 42.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "ceramic_charcoal",
+          "description": "Approved visible PBR material slot",
+          "enum": [
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark",
+            "stainless",
+            "oak",
+            "walnut",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 5,
+          "description": "Outside physical height (cm)",
+          "maximum": 5.9,
+          "minimum": 4.1,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 61,
+          "description": "Outside physical width (cm)",
+          "maximum": 73.2,
+          "minimum": 48.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           115.0,
           0.0,
           2.6
@@ -10411,6 +10873,137 @@
           "surface_height_cm": 59
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          17.53,
+          13.3,
+          24.0
+        ],
+        "min": [
+          -17.53,
+          -13.5,
+          0.0
+        ],
+        "size": [
+          35.06,
+          26.8,
+          24.0
+        ]
+      },
+      "default_params": {
+        "depth": 27,
+        "finish": "oak",
+        "height": 24,
+        "width": 35
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 27,
+          "maximum": 31.05,
+          "minimum": 22.95,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 24,
+          "maximum": 27.6,
+          "minimum": 20.4,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 35,
+          "maximum": 40.25,
+          "minimum": 29.75,
+          "unit": "cm"
+        }
+      },
+      "family": "document_tray",
+      "form": "desktop",
+      "layout_rules": [
+        {
+          "description": "Reference clearance and placement only",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.53,
+            13.3,
+            24.0
+          ],
+          "min": [
+            -17.53,
+            -13.5,
+            0.0
+          ],
+          "size": [
+            35.06,
+            26.8,
+            24.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "label": "brass",
+            "liner": "felt_sage",
+            "main": "oak",
+            "posts": "stainless"
+          },
+          "topology": "three open letter trays with sloped sides, felt liners and recessed label holders on four riser posts"
+        },
+        "description": "Distinct functional topology for document_tray/desktop; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 27,
+          "description": "Assembled depth cm",
+          "maximum": 31.05,
+          "minimum": 22.95,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Existing PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 24,
+          "description": "Assembled height cm",
+          "maximum": 27.6,
+          "minimum": 20.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 35,
+          "description": "Assembled width cm",
+          "maximum": 40.25,
+          "minimum": 29.75,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {
@@ -15149,6 +15742,203 @@
             47
           ],
           "surface_height_cm": 55
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          30.0,
+          30.0,
+          42.0
+        ],
+        "min": [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        "size": [
+          60.0,
+          60.0,
+          42.0
+        ]
+      },
+      "default_params": {
+        "diameter": 60,
+        "fabric": "linen_oat",
+        "height": 42,
+        "leg_height": 13,
+        "legs": "walnut"
+      },
+      "dimension_parameters": {
+        "diameter": {
+          "default": 60,
+          "maximum": 95,
+          "minimum": 45,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 42,
+          "maximum": 52,
+          "minimum": 36,
+          "unit": "cm"
+        },
+        "leg_height": {
+          "default": 13,
+          "maximum": 16,
+          "minimum": 8,
+          "unit": "cm"
+        }
+      },
+      "family": "ottoman",
+      "form": "round",
+      "layout_rules": [
+        {
+          "description": "Four feet on level floor with front space to use seat.",
+          "relation": "floor"
+        },
+        {
+          "description": "Can be positioned beside sofa or armchair, leave passage clearance.",
+          "relation": "beside"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.0,
+            30.0,
+            42.0
+          ],
+          "min": [
+            -30.0,
+            -30.0,
+            0.0
+          ],
+          "size": [
+            60.0,
+            60.0,
+            42.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 25
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "leg_0",
+            "leg_1",
+            "leg_2",
+            "leg_3"
+          ],
+          "material_slots": {
+            "base_plate": "wood",
+            "drum": "fabric",
+            "legs": "wood_or_metal",
+            "upholstery": "fabric"
+          },
+          "regenerated_parts": [
+            "upholstery_cushion",
+            "upper_piping",
+            "lower_piping"
+          ],
+          "reposition_supports": [
+            "leg_0",
+            "leg_1",
+            "leg_2",
+            "leg_3"
+          ]
+        },
+        "description": "Round upholstered ottoman with fixed-scale legs, separate cushion, piping and repositioning support anchors.",
+        "mount": "floor",
+        "role": "seating",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              42.0
+            ],
+            "kind": "seat",
+            "max_load_kg": 100,
+            "name": "seat",
+            "size_cm": [
+              54.0,
+              54.0
+            ],
+            "surface_height_cm": 42.0
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "diameter": {
+          "default": 60,
+          "description": "Overall external diameter",
+          "maximum": 95,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "fabric": {
+          "default": "linen_oat",
+          "description": "Upholstery material selector, colorway is separate surface contract",
+          "enum": [
+            "linen_oat",
+            "sofa_fabric",
+            "linen",
+            "fabric_clay",
+            "fabric_ink",
+            "velvet_rust"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 42,
+          "description": "Top of cushion above floor",
+          "maximum": 52,
+          "minimum": 36,
+          "type": "number",
+          "unit": "cm"
+        },
+        "leg_height": {
+          "default": 13,
+          "description": "Visible leg height (fixed hardware module)",
+          "maximum": 16,
+          "minimum": 8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "legs": {
+          "default": "walnut",
+          "description": "Support leg material",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood",
+            "brass"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            42.0
+          ],
+          "kind": "seat",
+          "max_load_kg": 100,
+          "name": "seat",
+          "size_cm": [
+            54.0,
+            54.0
+          ],
+          "surface_height_cm": 42.0
         }
       ]
     },

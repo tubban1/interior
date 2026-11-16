@@ -1,5 +1,5 @@
 {
-  "asset_count": 126,
+  "asset_count": 138,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -12242,10 +12242,1203 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9.json",
+      "admission_sha256": "a755a944ff571f89a059f437d0371e063d77861b29a166cbe265e2274f34552a",
+      "bbox": {
+        "max": [
+          41.0,
+          43.455,
+          80.09
+        ],
+        "min": [
+          -41.0,
+          -41.631,
+          0.0
+        ],
+        "size": [
+          82.0,
+          85.086,
+          80.09
+        ]
+      },
+      "family": "armchair",
+      "form": "lounge",
+      "glb_relative_path": "interior/armchair/lounge/1.0.0/82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de.glb",
+      "glb_sha256": "82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de",
+      "id": "armchair_lounge_856ce6958e6b0fa7",
+      "metadata": {
+        "arm_height_cm": 61,
+        "bbox_cm": {
+          "max": [
+            41.0,
+            43.455,
+            80.09
+          ],
+          "min": [
+            -41.0,
+            -41.631,
+            0.0
+          ],
+          "size": [
+            82.0,
+            85.086,
+            80.09
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 60,
+          "side": 10
+        },
+        "description": "Fully upholstered lounge armchair: padded arms, tilted back shell, loose seat and back cushions with piping, turned wood legs. Back on +Y.",
+        "mount": "floor",
+        "role": "seating",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              42
+            ],
+            "kind": "seat",
+            "max_load_kg": 120,
+            "name": "seat",
+            "size_cm": [
+              54,
+              60
+            ],
+            "surface_height_cm": 42
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "arm_width": 14,
+        "back_height": 80,
+        "depth": 84,
+        "fabric": "sofa_fabric",
+        "leg_height": 13,
+        "legs": "walnut",
+        "seat_height": 42,
+        "width": 82
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/armchair/lounge/1.0.0/82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de.glb",
+      "reviewed": true,
+      "size_bytes": 1078684,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            42
+          ],
+          "kind": "seat",
+          "max_load_kg": 120,
+          "name": "seat",
+          "size_cm": [
+            54,
+            60
+          ],
+          "surface_height_cm": 42
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/beanbag/round/1.0.0-b4868921.json",
+      "admission_sha256": "1bf6ec25516768c7fa209ab02686da3ccf54d100a52a31d773d9ddb88515e3af",
+      "bbox": {
+        "max": [
+          47.5,
+          47.5,
+          59.111
+        ],
+        "min": [
+          -47.5,
+          -47.5,
+          0.0
+        ],
+        "size": [
+          95.0,
+          95.0,
+          59.111
+        ]
+      },
+      "family": "beanbag",
+      "form": "round",
+      "glb_relative_path": "interior/beanbag/round/1.0.0/b48689214921c613e14d08936c3bf05482b07bd70f093feea8da7fffb4152267.glb",
+      "glb_sha256": "b48689214921c613e14d08936c3bf05482b07bd70f093feea8da7fffb4152267",
+      "id": "beanbag_round_20ad69147d692c1d",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.5,
+            47.5,
+            59.111
+          ],
+          "min": [
+            -47.5,
+            -47.5,
+            0.0
+          ],
+          "size": [
+            95.0,
+            95.0,
+            59.111
+          ]
+        },
+        "clearance_cm": {
+          "perimeter": 30
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "soft_furniture_not_structural": true
+          },
+          "fixed_parts": [
+            "sculpted_sewn_sack",
+            "base_welt",
+            "top_center_button"
+          ],
+          "material_slots": {
+            "cover": "fabric",
+            "seam": "fabric"
+          },
+          "repeat_modules": [
+            "hand_seam_0",
+            "hand_seam_1",
+            "hand_seam_2",
+            "hand_seam_3",
+            "hand_seam_4",
+            "hand_seam_5",
+            "hand_seam_6",
+            "hand_seam_7"
+          ]
+        },
+        "description": "Low sculpted beanbag with distinct soft-poly shell, actual stitched gussets and padded top; volume and foam are illustrative.",
+        "mount": "floor",
+        "role": "seating",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "cloth": "sofa_fabric",
+        "diameter": 95,
+        "height": 59,
+        "piping": "linen_oat",
+        "seams": 8
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/beanbag/round/1.0.0/b48689214921c613e14d08936c3bf05482b07bd70f093feea8da7fffb4152267.glb",
+      "reviewed": true,
+      "size_bytes": 2534828,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/board_game_table/rect/1.0.0-63a682ff.json",
+      "admission_sha256": "4b3ed8d78bd61b91a5b3a9942e5757a6699f7c4a68636418a7a6278896881711",
+      "bbox": {
+        "max": [
+          59.5,
+          46.5,
+          77.05
+        ],
+        "min": [
+          -59.5,
+          -46.5,
+          0.0
+        ],
+        "size": [
+          119.0,
+          93.0,
+          77.05
+        ]
+      },
+      "family": "board_game_table",
+      "form": "rect",
+      "glb_relative_path": "interior/board_game_table/rect/1.0.0/63a682ff9dc895d387684d24c58b5a124f458e536ab0427eee25678dead3df49.glb",
+      "glb_sha256": "63a682ff9dc895d387684d24c58b5a124f458e536ab0427eee25678dead3df49",
+      "id": "board_game_table_rect_c48ee5d72264cdae",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            59.5,
+            46.5,
+            77.05
+          ],
+          "min": [
+            -59.5,
+            -46.5,
+            0.0
+          ],
+          "size": [
+            119.0,
+            93.0,
+            77.05
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "card_channels": 2,
+          "cup_holders": 4,
+          "material_slots": {
+            "base": "walnut",
+            "felt": "felt_sage",
+            "rim": "oak"
+          },
+          "not_ordinary_table": true,
+          "playfield": "inset sage woven felt 4 cm below the butt-jointed rim"
+        },
+        "description": "board_game_table/rect, independent functional geometry with component identities and material slots. No building-code/structural certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              73.0
+            ],
+            "kind": "game",
+            "max_load_kg": 45,
+            "name": "main",
+            "size_cm": [
+              99.0,
+              73.0
+            ],
+            "surface_height_cm": 73.0
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 93,
+        "finish": "oak",
+        "height": 77,
+        "width": 119
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/board_game_table/rect/1.0.0/63a682ff9dc895d387684d24c58b5a124f458e536ab0427eee25678dead3df49.glb",
+      "reviewed": true,
+      "size_bytes": 1520304,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            73.0
+          ],
+          "kind": "game",
+          "max_load_kg": 45,
+          "name": "main",
+          "size_cm": [
+            99.0,
+            73.0
+          ],
+          "surface_height_cm": 73.0
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/books/row/1.0.0-23f7c9ad.json",
+      "admission_sha256": "f4da0c43a7ad667dad32d75dcd6203c04c819ff2a2a28f8482bc56d659735ee1",
+      "bbox": {
+        "max": [
+          13.325,
+          9.062,
+          23.898
+        ],
+        "min": [
+          -13.325,
+          -9.412,
+          0.0
+        ],
+        "size": [
+          26.651,
+          18.475,
+          23.898
+        ]
+      },
+      "family": "books",
+      "form": "row",
+      "glb_relative_path": "interior/books/row/1.0.0/23f7c9ad3ead0256aecec0eda6702e864d2c004bcd4e7cd1a02960a62f596ce7.glb",
+      "glb_sha256": "23f7c9ad3ead0256aecec0eda6702e864d2c004bcd4e7cd1a02960a62f596ce7",
+      "id": "books_row_aae45faa408c0f4a",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            13.325,
+            9.062,
+            23.898
+          ],
+          "min": [
+            -13.325,
+            -9.412,
+            0.0
+          ],
+          "size": [
+            26.651,
+            18.475,
+            23.898
+          ]
+        },
+        "clearance_cm": {
+          "top": 2
+        },
+        "decor": {
+          "canopy_cm": [
+            26.65,
+            18.48
+          ],
+          "category": "books",
+          "footprint_area_cm2": 492.4,
+          "footprint_cm": [
+            26.65,
+            18.48
+          ],
+          "footprint_shape": "rect",
+          "groups": 1,
+          "host_surface": "surface"
+        },
+        "description": "Row of standing books, spines to -Y, optional L bookends and a leaning last book.",
+        "mount": "surface",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "bookends": "metal_dark",
+        "count": 8,
+        "height": 24,
+        "lean": "none",
+        "palette": "mixed",
+        "seed": 7,
+        "thickness_scale": 1.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/books/row/1.0.0/23f7c9ad3ead0256aecec0eda6702e864d2c004bcd4e7cd1a02960a62f596ce7.glb",
+      "reviewed": true,
+      "size_bytes": 1273156,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/cake/round_single/1.0.0-2a2cbeb4.json",
+      "admission_sha256": "074571e8c92bc657921d1ed2e4530cffb076a97371d9453a16dfc4be6c2ff006",
+      "bbox": {
+        "max": [
+          13.0,
+          13.0,
+          26.5
+        ],
+        "min": [
+          -13.0,
+          -13.0,
+          0.0
+        ],
+        "size": [
+          26.0,
+          26.0,
+          26.5
+        ]
+      },
+      "family": "cake",
+      "form": "round_single",
+      "glb_relative_path": "interior/cake/round_single/1.0.0/2a2cbeb4fc43078f0152c81c332533c8e7942abe11dda86715fc98b7fca043c6.glb",
+      "glb_sha256": "2a2cbeb4fc43078f0152c81c332533c8e7942abe11dda86715fc98b7fca043c6",
+      "id": "cake_round_single_052251bcf523bef3",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            13.0,
+            13.0,
+            26.5
+          ],
+          "min": [
+            -13.0,
+            -13.0,
+            0.0
+          ],
+          "size": [
+            26.0,
+            26.0,
+            26.5
+          ]
+        },
+        "clearance_cm": {
+          "top": 30
+        },
+        "decor": {
+          "canopy_cm": [
+            26.0,
+            26.0
+          ],
+          "category": "cake",
+          "footprint_area_cm2": 530.9,
+          "footprint_cm": [
+            26.0,
+            26.0
+          ],
+          "footprint_shape": "round",
+          "groups": 1,
+          "host_surface": "surface"
+        },
+        "description": "Round frosted birthday cake: soft top edge, piped bead borders, optional ganache drip, berries and lit candles, on a pedestal stand or plate.",
+        "light_sources": [
+          {
+            "color_temperature_k": 1900,
+            "glow_objects": [
+              "flame"
+            ],
+            "kind": "point",
+            "luminous_flux_lm": 12,
+            "name": "flame_0",
+            "object": "flame",
+            "position_cm": [
+              3.21,
+              0.98,
+              25.4
+            ],
+            "power_w": 0
+          },
+          {
+            "color_temperature_k": 1900,
+            "glow_objects": [
+              "flame"
+            ],
+            "kind": "point",
+            "luminous_flux_lm": 12,
+            "name": "flame_1",
+            "object": "flame",
+            "position_cm": [
+              0.79,
+              3.22,
+              25.4
+            ],
+            "power_w": 0
+          },
+          {
+            "color_temperature_k": 1900,
+            "glow_objects": [
+              "flame"
+            ],
+            "kind": "point",
+            "luminous_flux_lm": 12,
+            "name": "flame_2",
+            "object": "flame",
+            "position_cm": [
+              -2.36,
+              2.24,
+              25.4
+            ],
+            "power_w": 0
+          },
+          {
+            "color_temperature_k": 1900,
+            "glow_objects": [
+              "flame"
+            ],
+            "kind": "point",
+            "luminous_flux_lm": 12,
+            "name": "flame_3",
+            "object": "flame",
+            "position_cm": [
+              -3.09,
+              -0.98,
+              25.4
+            ],
+            "power_w": 0
+          },
+          {
+            "color_temperature_k": 1900,
+            "glow_objects": [
+              "flame"
+            ],
+            "kind": "point",
+            "luminous_flux_lm": 12,
+            "name": "flame_4",
+            "object": "flame",
+            "position_cm": [
+              -0.67,
+              -3.22,
+              25.4
+            ],
+            "power_w": 0
+          },
+          {
+            "color_temperature_k": 1900,
+            "glow_objects": [
+              "flame"
+            ],
+            "kind": "point",
+            "luminous_flux_lm": 12,
+            "name": "flame_5",
+            "object": "flame",
+            "position_cm": [
+              2.48,
+              -2.24,
+              25.4
+            ],
+            "power_w": 0
+          }
+        ],
+        "mount": "surface",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "candle_wax": "wax_blush",
+        "candles": 6,
+        "diameter": 20,
+        "drip": "off",
+        "frosting": "cream",
+        "height": 10,
+        "lit": "on",
+        "seed": 3,
+        "stand": "stand",
+        "topping": "berries"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cake/round_single/1.0.0/2a2cbeb4fc43078f0152c81c332533c8e7942abe11dda86715fc98b7fca043c6.glb",
+      "reviewed": true,
+      "size_bytes": 3315608,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/cooktop/electric/1.0.0-cdeb3f53.json",
+      "admission_sha256": "86d6c416984ec7e2175760c280bbf9a50ec4caaee127f079b140e4ae0732aeee",
+      "bbox": {
+        "max": [
+          30.5,
+          26.5,
+          4.99
+        ],
+        "min": [
+          -30.5,
+          -26.5,
+          0.0
+        ],
+        "size": [
+          61.0,
+          53.0,
+          4.99
+        ]
+      },
+      "family": "cooktop",
+      "form": "electric",
+      "glb_relative_path": "interior/cooktop/electric/1.0.0/cdeb3f53b683ee24ac448bdfeb9d5d79d84e62e5a8fe481ef78598fb24391e31.glb",
+      "glb_sha256": "cdeb3f53b683ee24ac448bdfeb9d5d79d84e62e5a8fe481ef78598fb24391e31",
+      "id": "cooktop_electric_77a72e749b400da1",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.5,
+            26.5,
+            4.99
+          ],
+          "min": [
+            -30.5,
+            -26.5,
+            0.0
+          ],
+          "size": [
+            61.0,
+            53.0,
+            4.99
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "cooking_zones": 4,
+          "heat_not_simulated": true,
+          "installation": "countertop_cutout_required",
+          "material_slots": {
+            "glass_top": "glass_ceramic_black",
+            "housing_and_trim": "ceramic_charcoal"
+          },
+          "topology": "black glass-ceramic hob with trim frame, printed zones and front touch-control strip"
+        },
+        "description": "cooktop/electric: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "surface",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": 53,
+        "finish": "ceramic_charcoal",
+        "height": 5,
+        "width": 61
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cooktop/electric/1.0.0/cdeb3f53b683ee24ac448bdfeb9d5d79d84e62e5a8fe481ef78598fb24391e31.glb",
+      "reviewed": true,
+      "size_bytes": 2408172,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/cushion/round/1.0.0-5c198c9d.json",
+      "admission_sha256": "9e81ef210cd02bbb59a3a2eaebeba89f87e940c9163b4cdeb6d752cfcad136e3",
+      "bbox": {
+        "max": [
+          20.589,
+          8.153,
+          38.755
+        ],
+        "min": [
+          -20.589,
+          -8.153,
+          0.0
+        ],
+        "size": [
+          41.177,
+          16.305,
+          38.755
+        ]
+      },
+      "family": "cushion",
+      "form": "round",
+      "glb_relative_path": "interior/cushion/round/1.0.0/5c198c9d802778addcffa1f1cb86fd5f606d6881be2f84eac777d85b8b615225.glb",
+      "glb_sha256": "5c198c9d802778addcffa1f1cb86fd5f606d6881be2f84eac777d85b8b615225",
+      "id": "cushion_round_be5ca11509f36b13",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            20.589,
+            8.153,
+            38.755
+          ],
+          "min": [
+            -20.589,
+            -8.153,
+            0.0
+          ],
+          "size": [
+            41.177,
+            16.305,
+            38.755
+          ]
+        },
+        "clearance_cm": {
+          "front": 5
+        },
+        "decor": {
+          "canopy_cm": [
+            41.18,
+            16.3
+          ],
+          "category": "cushion",
+          "footprint_area_cm2": 1331.7,
+          "footprint_cm": [
+            41.18,
+            16.3
+          ],
+          "footprint_shape": "round",
+          "groups": 0,
+          "host_surface": "surface"
+        },
+        "description": "Round tufted cushion with covered centre buttons and piped seam.",
+        "mount": "surface",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "creases": 1.0,
+        "diameter": 40,
+        "dimple": 0.28,
+        "fabric": "velvet_rust",
+        "fill": 13,
+        "lean": 14,
+        "piping": "self",
+        "pose": "upright",
+        "seed": 2
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cushion/round/1.0.0/5c198c9d802778addcffa1f1cb86fd5f606d6881be2f84eac777d85b8b615225.glb",
+      "reviewed": true,
+      "size_bytes": 357824,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/document_tray/desktop/1.0.0-e1d3da02.json",
+      "admission_sha256": "484b51b64435445f1dd062a6911426776f9768dcfbbe7a496bb19dfea30adce7",
+      "bbox": {
+        "max": [
+          17.53,
+          13.3,
+          24.0
+        ],
+        "min": [
+          -17.53,
+          -13.5,
+          0.0
+        ],
+        "size": [
+          35.06,
+          26.8,
+          24.0
+        ]
+      },
+      "family": "document_tray",
+      "form": "desktop",
+      "glb_relative_path": "interior/document_tray/desktop/1.0.0/e1d3da02ef76bd0a19af6b20a78a701e1f1d3318516697d03f5985d0a1848fb9.glb",
+      "glb_sha256": "e1d3da02ef76bd0a19af6b20a78a701e1f1d3318516697d03f5985d0a1848fb9",
+      "id": "document_tray_desktop_e847d0d7467b4afb",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.53,
+            13.3,
+            24.0
+          ],
+          "min": [
+            -17.53,
+            -13.5,
+            0.0
+          ],
+          "size": [
+            35.06,
+            26.8,
+            24.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "label": "brass",
+            "liner": "felt_sage",
+            "main": "oak",
+            "posts": "stainless"
+          },
+          "topology": "three open letter trays with sloped sides, felt liners and recessed label holders on four riser posts"
+        },
+        "description": "Distinct functional topology for document_tray/desktop; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 27,
+        "finish": "oak",
+        "height": 24,
+        "width": 35
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/document_tray/desktop/1.0.0/e1d3da02ef76bd0a19af6b20a78a701e1f1d3318516697d03f5985d0a1848fb9.glb",
+      "reviewed": true,
+      "size_bytes": 945476,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/lamp/table_ceramic/1.0.0-009d5520.json",
+      "admission_sha256": "e8be17b760ad2e6909282080e6ce19745712cf948158605576a265ec330163e4",
+      "bbox": {
+        "max": [
+          18.22,
+          29.576,
+          54.0
+        ],
+        "min": [
+          -18.22,
+          -18.22,
+          0.0
+        ],
+        "size": [
+          36.44,
+          47.796,
+          54.0
+        ]
+      },
+      "family": "lamp",
+      "form": "table_ceramic",
+      "glb_relative_path": "interior/lamp/table_ceramic/1.0.0/009d5520536d9a108b78810e58bb37033155c2480cb5697cd74b4ba4c89a4cf7.glb",
+      "glb_sha256": "009d5520536d9a108b78810e58bb37033155c2480cb5697cd74b4ba4c89a4cf7",
+      "id": "lamp_table_ceramic_d84a85d4a2dc5ba1",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            18.22,
+            29.576,
+            54.0
+          ],
+          "min": [
+            -18.22,
+            -18.22,
+            0.0
+          ],
+          "size": [
+            36.44,
+            47.796,
+            54.0
+          ]
+        },
+        "clearance_cm": {
+          "to_wall": 5,
+          "top": 15
+        },
+        "description": "Ceramic table lamp: thrown glazed body with unglazed foot, brass neck, harp and finial, tapered linen shade, opal bulb.",
+        "light_sources": [
+          {
+            "color_temperature_k": 2700,
+            "diffuser": "shade_glow",
+            "glow_objects": [
+              "bulb",
+              "shade_glow"
+            ],
+            "kind": "point",
+            "luminous_flux_lm": 450,
+            "name": "main",
+            "object": "bulb",
+            "position_cm": [
+              0,
+              0,
+              42.77
+            ],
+            "power_w": 5
+          }
+        ],
+        "mount": "surface",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "body_diameter": 19,
+        "color_temperature": 2700,
+        "glaze": "ceramic_sage",
+        "height": 54,
+        "power": 5,
+        "shade_diameter": 36,
+        "shade_fabric": "linen"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/lamp/table_ceramic/1.0.0/009d5520536d9a108b78810e58bb37033155c2480cb5697cd74b4ba4c89a4cf7.glb",
+      "reviewed": true,
+      "size_bytes": 1919808,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/ottoman/round/1.0.0-748e51ca.json",
+      "admission_sha256": "9d1795cc229c3bf800ca09c386e2f82b3efe40262bb792e9d84d56c3a6da121f",
+      "bbox": {
+        "max": [
+          30.0,
+          30.0,
+          42.0
+        ],
+        "min": [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        "size": [
+          60.0,
+          60.0,
+          42.0
+        ]
+      },
+      "family": "ottoman",
+      "form": "round",
+      "glb_relative_path": "interior/ottoman/round/1.0.0/748e51caa8c31418425e1dc71c802a72e62ba4419c7f64700fd4bcc7be4b8202.glb",
+      "glb_sha256": "748e51caa8c31418425e1dc71c802a72e62ba4419c7f64700fd4bcc7be4b8202",
+      "id": "ottoman_round_221aaddb6cf1ce0b",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.0,
+            30.0,
+            42.0
+          ],
+          "min": [
+            -30.0,
+            -30.0,
+            0.0
+          ],
+          "size": [
+            60.0,
+            60.0,
+            42.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 25
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "leg_0",
+            "leg_1",
+            "leg_2",
+            "leg_3"
+          ],
+          "material_slots": {
+            "base_plate": "wood",
+            "drum": "fabric",
+            "legs": "wood_or_metal",
+            "upholstery": "fabric"
+          },
+          "regenerated_parts": [
+            "upholstery_cushion",
+            "upper_piping",
+            "lower_piping"
+          ],
+          "reposition_supports": [
+            "leg_0",
+            "leg_1",
+            "leg_2",
+            "leg_3"
+          ]
+        },
+        "description": "Round upholstered ottoman with fixed-scale legs, separate cushion, piping and repositioning support anchors.",
+        "mount": "floor",
+        "role": "seating",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              42.0
+            ],
+            "kind": "seat",
+            "max_load_kg": 100,
+            "name": "seat",
+            "size_cm": [
+              54.0,
+              54.0
+            ],
+            "surface_height_cm": 42.0
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "diameter": 60,
+        "fabric": "linen_oat",
+        "height": 42,
+        "leg_height": 13,
+        "legs": "walnut"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/ottoman/round/1.0.0/748e51caa8c31418425e1dc71c802a72e62ba4419c7f64700fd4bcc7be4b8202.glb",
+      "reviewed": true,
+      "size_bytes": 1020368,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            42.0
+          ],
+          "kind": "seat",
+          "max_load_kg": 100,
+          "name": "seat",
+          "size_cm": [
+            54.0,
+            54.0
+          ],
+          "surface_height_cm": 42.0
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/rug/rect/1.0.0-88370318.json",
+      "admission_sha256": "ac619519e44d5dae470cd144a6cb74b942dba60e3d87d19bdf0bab5d4fed43bb",
+      "bbox": {
+        "max": [
+          120.0,
+          85.0,
+          1.81
+        ],
+        "min": [
+          -120.0,
+          -85.0,
+          0.0
+        ],
+        "size": [
+          240.0,
+          170.0,
+          1.81
+        ]
+      },
+      "family": "rug",
+      "form": "rect",
+      "glb_relative_path": "interior/rug/rect/1.0.0/8837031854ce63b00990180d8f2e1c64948cff030ba436a64547e97fc4a6fd7b.glb",
+      "glb_sha256": "8837031854ce63b00990180d8f2e1c64948cff030ba436a64547e97fc4a6fd7b",
+      "id": "rug_rect_04c50176318e9661",
+      "metadata": {
+        "attach": {
+          "extend_cm": {
+            "back": 0,
+            "front": 30,
+            "left": 25,
+            "right": 25
+          },
+          "size_rule": "rug = footprint of the target group + extend_cm per side; the main sofa's / chairs' front legs sit under_cm onto the rug",
+          "targets": [
+            "sofa",
+            "coffee_table",
+            "chair"
+          ],
+          "under_cm": 20
+        },
+        "bbox_cm": {
+          "max": [
+            120.0,
+            85.0,
+            1.81
+          ],
+          "min": [
+            -120.0,
+            -85.0,
+            0.0
+          ],
+          "size": [
+            240.0,
+            170.0,
+            1.81
+          ]
+        },
+        "clearance_cm": {
+          "door_sweep": 1.5
+        },
+        "description": "Rectangular wool rug: pile, soft edge, bound / whipped / fringed finish, optional carved border.",
+        "mount": "floor",
+        "role": "rug",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "border_width": 12,
+        "colorway": "oat",
+        "depth": 170,
+        "edge": "bound",
+        "extend_front": 30,
+        "extend_side": 25,
+        "pattern": "border",
+        "thickness": 1.4,
+        "under_depth": 20,
+        "width": 240
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/rug/rect/1.0.0/8837031854ce63b00990180d8f2e1c64948cff030ba436a64547e97fc4a6fd7b.glb",
+      "reviewed": true,
+      "size_bytes": 3264928,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/rug/runner/1.0.0-75ef7fdf.json",
+      "admission_sha256": "bcfaef1a9c69fff37cf3e979ad841ec4f63186824b850028f40c1d7c74b22bbf",
+      "bbox": {
+        "max": [
+          125.062,
+          37.5,
+          1.61
+        ],
+        "min": [
+          -125.058,
+          -37.5,
+          0.0
+        ],
+        "size": [
+          250.121,
+          75.0,
+          1.61
+        ]
+      },
+      "family": "rug",
+      "form": "runner",
+      "glb_relative_path": "interior/rug/runner/1.0.0/75ef7fdf9792a12f38a6213e2d685e9c7c4388f932311a907ddf9b5a9610b246.glb",
+      "glb_sha256": "75ef7fdf9792a12f38a6213e2d685e9c7c4388f932311a907ddf9b5a9610b246",
+      "id": "rug_runner_0bc8905807faf12d",
+      "metadata": {
+        "attach": {
+          "extend_cm": {
+            "back": 0,
+            "front": 0,
+            "left": 10,
+            "right": 10
+          },
+          "size_rule": "runner along the long side of the target (bed side / counter / corridor), long axis parallel to it, extend_cm past each end of the target length",
+          "targets": [
+            "bed",
+            "kitchen_counter",
+            "corridor"
+          ],
+          "under_cm": 0
+        },
+        "bbox_cm": {
+          "max": [
+            125.062,
+            37.5,
+            1.61
+          ],
+          "min": [
+            -125.058,
+            -37.5,
+            0.0
+          ],
+          "size": [
+            250.121,
+            75.0,
+            1.61
+          ]
+        },
+        "clearance_cm": {
+          "door_sweep": 1.5
+        },
+        "description": "Runner (flatweave jute or wool) for bed sides, kitchen and corridors.",
+        "mount": "floor",
+        "role": "rug",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "border_width": 12,
+        "colorway": "jute",
+        "edge": "fringe",
+        "extend_end": 10,
+        "length": 240,
+        "pattern": "plain",
+        "thickness": 1.4,
+        "width": 75
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/rug/runner/1.0.0/75ef7fdf9792a12f38a6213e2d685e9c7c4388f932311a907ddf9b5a9610b246.glb",
+      "reviewed": true,
+      "size_bytes": 4921760,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 102,
-  "catalog_forms": 149,
+  "catalog_families": 107,
+  "catalog_forms": 154,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -12280,6 +13473,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 146666240,
+  "total_glb_bytes": 171227156,
   "version": 1
 }

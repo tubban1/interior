@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "books/row",
+  "source_commit": "ca4d86b1d33a2dc6df032b60b0b206d221a46c38",
+  "source_glb_sha256": "23f7c9ad3ead0256aecec0eda6702e864d2c004bcd4e7cd1a02960a62f596ce7",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch1\\renders\\books__row\\sheet.png",
+  "observations": "Eight cloth-bound books of varied height/thickness with exposed page blocks, brass spine bands and title labels, held between two thin dark metal bookends; 26.7x18.5x23.9 cm is realistic. Books sit on the floor plane, nothing floats; blank title plates are slightly placeholder-like but acceptable.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "23f7c9ad3ead0256aecec0eda6702e864d2c004bcd4e7cd1a02960a62f596ce7",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "f0ce7031c6eeba463c37cb30a5dd188fbfb39cb634831440e33800f30fea263b"
+  },
+  "reviewed_utc": "2026-11-16T16:12:34.501830+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

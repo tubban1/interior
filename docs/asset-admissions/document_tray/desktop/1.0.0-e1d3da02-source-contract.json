@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "family": "document_tray",
+  "form": "desktop",
+  "generator": "interior_engine.catalog.items.document_tray:generate",
+  "params": {
+    "depth": {
+      "default": 27,
+      "description": "Assembled depth cm",
+      "maximum": 31.05,
+      "minimum": 22.95,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Existing PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 24,
+      "description": "Assembled height cm",
+      "maximum": 27.6,
+      "minimum": 20.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 35,
+      "description": "Assembled width cm",
+      "maximum": 40.25,
+      "minimum": 29.75,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.document_tray:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "10a01218cc7c985fae28b8bdb35c22c9b77d50b94afddcb0f56bcd1f7f59f174"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/document_tray.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}

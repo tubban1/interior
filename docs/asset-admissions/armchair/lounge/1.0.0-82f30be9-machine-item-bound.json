@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "sha256": "82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de",
+  "blender_reimport": true,
+  "item_metadata_sha256": "7cb13bf33cbfccfed28bd74992f2fdc850cdca17cbcb73d919e7de262d5dde05",
+  "facts": {
+    "bbox_cm": [
+      82.0,
+      85.086,
+      80.09
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 2,
+        "materials": {
+          "Interior/sofa_fabric": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.4997,
+              0.5613,
+              0.4587
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0019,
+            "mean_srgb": [
+              0.4998,
+              0.5626,
+              0.4606
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/walnut": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.4134,
+              0.2831,
+              0.1945
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0005,
+            "mean_srgb": [
+              0.4129,
+              0.2835,
+              0.1946
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 23,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-16T16:12:49.441453+00:00"
+}

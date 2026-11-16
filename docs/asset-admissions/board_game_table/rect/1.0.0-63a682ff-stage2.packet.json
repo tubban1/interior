@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:board_game_table/form:rect",
+  "attempt_id": "claude-c1-board-game-table-rect-ca4d86b",
+  "contract_sha256": "e23b3610c09e2a7638e4a3e5ac0beda797224046b3233be74902ffb93c9a5ee9",
+  "source_commit": "ca4d86b1d33a2dc6df032b60b0b206d221a46c38",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T16:12:50.078555+00:00",
+  "previous_packet_sha256": "3b5b49805e2b6b8af325239c2df0c9bfb92c98529e23f9f1c76b0b2edf4e913d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "63a682ff9dc895d387684d24c58b5a124f458e536ab0427eee25678dead3df49"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "5abda1113912f3f71c533e902b07554475385f72cbe92843721a5f30d65f7b53"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "092b3f866ec638d4afe6bac6ad8a8ea88bc467353cfd3c2a55be9fdd2e0b56ef"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "actual_params": {
+    "depth": 53,
+    "finish": "ceramic_charcoal",
+    "height": 5,
+    "width": 61
+  },
+  "bbox_cm": {
+    "max": [
+      30.5,
+      26.5,
+      4.99
+    ],
+    "min": [
+      -30.5,
+      -26.5,
+      0.0
+    ],
+    "size": [
+      61.0,
+      53.0,
+      4.99
+    ]
+  },
+  "clamps": [],
+  "family": "cooktop",
+  "form": "electric",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fabric_clay",
+        "mean_srgb": [
+          0.6447,
+          0.4094,
+          0.3235
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_ceramic_black",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 36,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "cooktop_electric_77a72e749b400da1",
+  "layout_rules": [
+    {
+      "description": "Functional clearance and mounting conditions to be checked against actual room and manufacturer.",
+      "relation": "surface"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        30.5,
+        26.5,
+        4.99
+      ],
+      "min": [
+        -30.5,
+        -26.5,
+        0.0
+      ],
+      "size": [
+        61.0,
+        53.0,
+        4.99
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "cooking_zones": 4,
+      "heat_not_simulated": true,
+      "installation": "countertop_cutout_required",
+      "material_slots": {
+        "glass_top": "glass_ceramic_black",
+        "housing_and_trim": "ceramic_charcoal"
+      },
+      "topology": "black glass-ceramic hob with trim frame, printed zones and front touch-control strip"
+    },
+    "description": "cooktop/electric: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+    "mount": "surface",
+    "role": "appliances",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "6049747d2ae9781f1e659b02cf67bd3ee4b72746c348523d23a04a774501070f",
+  "version": "1.0"
+}

@@ -1,0 +1,174 @@
+{
+  "ok": true,
+  "sha256": "2a2cbeb4fc43078f0152c81c332533c8e7942abe11dda86715fc98b7fca043c6",
+  "blender_reimport": true,
+  "item_metadata_sha256": "a544162ea144ed7ad6b7573ef8bb52c870095cc8e2439531d3eb453676fd180a",
+  "facts": {
+    "bbox_cm": [
+      26.0,
+      26.0,
+      26.5
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 6,
+        "materials": {
+          "Interior/berry_red": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5653,
+              0.1552,
+              0.2115
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0021,
+            "mean_srgb": [
+              0.5669,
+              0.1544,
+              0.2136
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/ceramic": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8678,
+              0.8351,
+              0.7788
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0027,
+            "mean_srgb": [
+              0.8705,
+              0.8351,
+              0.7764
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/flame": {
+            "base_color": "factor",
+            "mean_srgb": [
+              1.0,
+              0.5137,
+              0.0
+            ],
+            "normal_map": false,
+            "transmission": 0.3,
+            "uses_image": false
+          },
+          "Interior/frosting_cream": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9381,
+              0.8916,
+              0.8085
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.9386,
+              0.888,
+              0.8125
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/wax_blush": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8343,
+              0.6183,
+              0.5533
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0027,
+            "mean_srgb": [
+              0.837,
+              0.6174,
+              0.5507
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/wax_ivory": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9338,
+              0.9027,
+              0.8423
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0025,
+            "mean_srgb": [
+              0.9335,
+              0.9052,
+              0.8429
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/wick_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.1662,
+              0.1522,
+              0.136
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0021,
+            "mean_srgb": [
+              0.1661,
+              0.1543,
+              0.1347
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 22,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-16T16:12:51.323593+00:00"
+}

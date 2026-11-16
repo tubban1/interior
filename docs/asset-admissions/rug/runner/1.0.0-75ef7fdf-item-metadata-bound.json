@@ -1,0 +1,123 @@
+{
+  "actual_params": {
+    "border_width": 12,
+    "colorway": "jute",
+    "edge": "fringe",
+    "extend_end": 10,
+    "length": 240,
+    "pattern": "plain",
+    "thickness": 1.4,
+    "width": 75
+  },
+  "bbox_cm": {
+    "max": [
+      125.062,
+      37.5,
+      1.61
+    ],
+    "min": [
+      -125.058,
+      -37.5,
+      0.0
+    ],
+    "size": [
+      250.121,
+      75.0,
+      1.61
+    ]
+  },
+  "clamps": [],
+  "family": "rug",
+  "form": "runner",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cotton_white",
+        "mean_srgb": [
+          0.9321,
+          0.9109,
+          0.8743
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.1875
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/jute_rug",
+        "mean_srgb": [
+          0.5776,
+          0.4734,
+          0.3356
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.32
+      }
+    ],
+    "mesh_objects": 4,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "rug_runner_0bc8905807faf12d",
+  "layout_rules": [
+    {
+      "description": "Follows the long side of a bed (one per side, foot end flush with or past the bed foot), a kitchen counter or a corridor; long axis parallel to the target",
+      "relation": "attach_to",
+      "room_functions": [
+        "bedroom",
+        "kitchen",
+        "corridor",
+        "multi_use"
+      ]
+    },
+    {
+      "description": "Lies flat on the floor; furniture legs may stand on it; keep door sweeps clear (rug thickness + 0.5 cm)",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "attach": {
+      "extend_cm": {
+        "back": 0,
+        "front": 0,
+        "left": 10,
+        "right": 10
+      },
+      "size_rule": "runner along the long side of the target (bed side / counter / corridor), long axis parallel to it, extend_cm past each end of the target length",
+      "targets": [
+        "bed",
+        "kitchen_counter",
+        "corridor"
+      ],
+      "under_cm": 0
+    },
+    "bbox_cm": {
+      "max": [
+        125.062,
+        37.5,
+        1.61
+      ],
+      "min": [
+        -125.058,
+        -37.5,
+        0.0
+      ],
+      "size": [
+        250.121,
+        75.0,
+        1.61
+      ]
+    },
+    "clearance_cm": {
+      "door_sweep": 1.5
+    },
+    "description": "Runner (flatweave jute or wool) for bed sides, kitchen and corridors.",
+    "mount": "floor",
+    "role": "rug",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "7a54b4fcf493bfb99320a172fb492301a51eb6da88277d91385decaa511c388b",
+  "version": "1.0"
+}

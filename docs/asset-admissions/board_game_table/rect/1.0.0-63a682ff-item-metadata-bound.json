@@ -1,0 +1,163 @@
+{
+  "actual_params": {
+    "depth": 93,
+    "finish": "oak",
+    "height": 77,
+    "width": 119
+  },
+  "bbox_cm": {
+    "max": [
+      59.5,
+      46.5,
+      77.05
+    ],
+    "min": [
+      -59.5,
+      -46.5,
+      0.0
+    ],
+    "size": [
+      119.0,
+      93.0,
+      77.05
+    ]
+  },
+  "clamps": [],
+  "family": "board_game_table",
+  "form": "rect",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/felt_sage",
+        "mean_srgb": [
+          0.4102,
+          0.4567,
+          0.3695
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1158,
+          0.1261,
+          0.0914
+        ],
+        "tile_m": 0.2679
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 24,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "board_game_table_rect_c48ee5d72264cdae",
+  "layout_rules": [
+    {
+      "description": "Observe independent mounting and access requirements; reference-scale asset only.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        59.5,
+        46.5,
+        77.05
+      ],
+      "min": [
+        -59.5,
+        -46.5,
+        0.0
+      ],
+      "size": [
+        119.0,
+        93.0,
+        77.05
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "card_channels": 2,
+      "cup_holders": 4,
+      "material_slots": {
+        "base": "walnut",
+        "felt": "felt_sage",
+        "rim": "oak"
+      },
+      "not_ordinary_table": true,
+      "playfield": "inset sage woven felt 4 cm below the butt-jointed rim"
+    },
+    "description": "board_game_table/rect, independent functional geometry with component identities and material slots. No building-code/structural certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          73.0
+        ],
+        "kind": "game",
+        "max_load_kg": 45,
+        "name": "main",
+        "size_cm": [
+          99.0,
+          73.0
+        ],
+        "surface_height_cm": 73.0
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "a9355fc7be508b9eb57c2306e589d7756974c6f0764810e5ed16553afba22ee0",
+  "version": "1.0"
+}
