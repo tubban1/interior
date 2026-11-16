@@ -12,7 +12,10 @@ from interior_engine.catalog.items._decor import mesh_object
 from interior_engine.catalog.items._casework import set_dynamic
 
 FIN=("oak","walnut","lacquer_cream","lacquer_sage","metal_dark")
-TOP="sofa_fabric"; BIND="woven_binding_ink"
+# 2026-11-16 batch1 QA (sage tile with a pixelated checker, 0.98 cm cushion slab, thick dark rim):
+# dark fine-woven cloth top and a slim overlocked binding. The 1 cm default thickness is part of the
+# registered parameter contract (0.85-1.15 cm); thinning it needs a contract migration, not a silent edit.
+TOP="fabric_ink"; BIND="woven_binding_ink"
 
 def _rrect(w,d,rc,seg=6):
     pts=[]
@@ -25,9 +28,9 @@ def _rrect(w,d,rc,seg=6):
 def generate(p):
     w,d,h=float(p["width"]),float(p["depth"]),float(p["height"])
     o=root("mouse_pad_standard")
-    rb=min(.32,h*.42)            # binding tube radius
+    rb=min(.22,h*.5)             # binding tube radius (slim overlock seam)
     rc=min(2.0,min(w,d)*.08)     # corner radius
-    body_t=h-.12                 # cloth top sits just under the binding crown
+    body_t=h-.04                 # cloth top sits just under the binding crown
     # Body: rounded-rect prism, inset so the binding's outer edge equals the bbox.
     path=_rrect(w-2*rb,d-2*rb,max(.3,rc-rb))
     n=len(path)
@@ -36,7 +39,7 @@ def generate(p):
     for i in range(n):
         j=(i+1)%n
         F.append((i,j,n+j,n+i))
-    mesh_object(o,"cloth_body",V,F,[TOP],smooth=False,bevel_mm=1.2)
+    mesh_object(o,"cloth_body",V,F,[TOP],smooth=False,bevel_mm=.6)
     # Stitched binding: welded closed ring tube following the rounded outline (outward normals).
     # The binding wraps the full edge height (floor to crown) so no layer edge is exposed.
     sides=10;BV=[];BF=[]
@@ -48,7 +51,7 @@ def generate(p):
         nx,ny=ty/L,-tx/L          # outward for a counter-clockwise path
         for k in range(sides):
             a=2*math.pi*k/sides
-            BV.append((x+nx*rb*math.cos(a)*.6,y+ny*rb*math.cos(a)*.6,zc+rv*math.sin(a)))
+            BV.append((x+nx*rb*math.cos(a)*.45,y+ny*rb*math.cos(a)*.45,zc+rv*math.sin(a)))
     for i in range(n):
         j=(i+1)%n
         for k in range(sides):

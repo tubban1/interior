@@ -161,7 +161,7 @@ def _piping(V_src, loop, radius, sides=8, even=False):
     return V, F
 
 
-def _pose(parts, pose, lean_deg, sink=1.2):
+def _pose(parts, pose, lean_deg, sink=1.2, floor_slope=0.0):
     """Transform local (x, y face-height, z thickness) to item space and rest on z=0."""
     if pose == "upright":
         R = Matrix.Rotation(math.radians(-lean_deg), 3, "X") @ Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
@@ -179,7 +179,17 @@ def _pose(parts, pose, lean_deg, sink=1.2):
         # Contact flattening without folding faces: the former max(0, t) crushed the lowest band
         # onto z=0 and flipped tiny faces (opposed normals, QA 2026-11-11). Quadratic ease on
         # t in [-s, s] (f(-s)=0, f(s)=s, f'(s)=1) is monotonic, so orientation is preserved.
-        return t if t >= s else (t + s) ** 2 / (4 * s)
+        if t >= s:
+            return t
+        u = (t + s) / (2 * s)
+        if floor_slope:
+            # 2026-11-16 batch1 QA (2 opposed corner normals at the bottom ear of square/lumbar):
+            # the quadratic ease has zero slope at the contact line, crushing the lowest band of
+            # the ear into slivers whose smooth normals fold back. Cubic ease with f(0)=0, f(1)=s,
+            # f'(1)=1 and a non-zero contact slope `floor_slope` (monotonic for .1 <= k <= .5).
+            k = floor_slope
+            return 2 * s * (k * u + (.5 - 2 * k) * u * u + k * u ** 3)
+        return (t + s) ** 2 / (4 * s)
     res = []
     for V in out:
         res.append([(p.x - cx, p.y - cy, settle(p.z - zmin - s)) for p in V])
@@ -198,7 +208,7 @@ def _sharp_seam(ob, loop):
     me.update()
 
 
-def _build(o, body, loop, p, pipe_r=.55):
+def _build(o, body, loop, p, pipe_r=.55, floor_slope=0.0):
     V, F = body
     parts = [V]
     pv = pf = None
@@ -206,7 +216,7 @@ def _build(o, body, loop, p, pipe_r=.55):
         # thicker, evenly swept welt cord so the piped edge reads (was a 3.8 mm knife edge)
         pv, pf = _piping(V, loop, pipe_r, sides=10, even=True)
         parts.append(pv)
-    posed = _pose(parts, p["pose"], p["lean"])
+    posed = _pose(parts, p["pose"], p["lean"], floor_slope=floor_slope)
     _sharp_seam(mesh_object(o, "cover", posed[0], F, [p["fabric"]]), loop)
     if pv is not None:
         mat = p["fabric"] if p["piping"] == "self" else CONTRAST[p["fabric"]]
@@ -218,7 +228,7 @@ def square(p):
     o = root("cushion_square")
     S = p["size"]
     body = _panel_rect(S, S, p["fill"], p["dimple"], .045, p["creases"], rng(p["seed"], 11))
-    _build(o, body[:2], body[2], p)
+    _build(o, body[:2], body[2], p, floor_slope=.35)
     set_dynamic(o, decor=decor_meta(o, "cushion", "rect", "surface", groups=0))
     return o
 
@@ -226,7 +236,7 @@ def square(p):
 def lumbar(p):
     o = root("cushion_lumbar")
     body = _panel_rect(p["width"], p["height"], p["fill"], p["dimple"], .04, p["creases"], rng(p["seed"], 13))
-    _build(o, body[:2], body[2], p)
+    _build(o, body[:2], body[2], p, floor_slope=.35)
     set_dynamic(o, decor=decor_meta(o, "cushion", "rect", "surface", groups=0))
     return o
 

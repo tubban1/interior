@@ -52,17 +52,17 @@ def _pile_surface(o, part, w, d, height, material, circular=False, border=0, wea
     else:
         step = max(.8, math.sqrt(4 * a * b / 45000.0))
 
-    def relief(x, y, i, j, edge):
+    def relief(x, y, i, j, edge, jit=1.0):
         if weave:
             cx, cy = math.floor((x + a) / cell), math.floor((y + b) / cell)
             if (cx + cy) % 2:
                 r = math.sin(math.pi * x / period) ** 2
             else:
                 r = math.sin(math.pi * y / period) ** 2
-            z = .05 + edge * (.14 * r + .02 * _hash(i, j))
+            z = .05 + edge * (.14 * r + .02 * jit * _hash(i, j))
         else:
             und = .10 * math.sin(x * .077 + y * .041) ** 2 + .08 * math.sin(y * .083 - x * .031) ** 2
-            z = .06 + edge * (und + .07 * _hash(i, j))
+            z = .06 + edge * (und + .07 * jit * _hash(i, j))
         return height + z
 
     V = []; F = []
@@ -71,10 +71,14 @@ def _pile_surface(o, part, w, d, height, material, circular=False, border=0, wea
         V.append((0, 0, relief(0, 0, 0, 0, 1.0) / 100))
         for j in range(1, nr + 1):
             rr = R * j / nr; edge = min(1.0, (R - rr) / 3.0 + .15) if j < nr else 0.0
+            # 2026-11-16 batch1 QA (54 opposed corner normals at the centre fan): rings near the pole
+            # have hundreds of sliver triangles, and per-tuft jitter tilted them past their smooth
+            # neighbours. Fade the jitter in over the first few rings (undulation stays).
+            jit = min(1.0, max(0.0, (rr - 2 * step) / (4 * step)))
             for i in range(ns):
                 t = 2 * math.pi * i / ns
                 x, y = rr * math.cos(t), rr * math.sin(t)
-                V.append((x / 100, y / 100, relief(x, y, i, j, edge) / 100))
+                V.append((x / 100, y / 100, relief(x, y, i, j, edge, jit) / 100))
         for i in range(ns):
             F.append((0, 1 + i, 1 + (i + 1) % ns))
         for j in range(1, nr):
@@ -128,7 +132,12 @@ def _whip_stitch(o, outline, zc, rb, squash, mat):
     """2026-11-14 form QA r1b (whipped edge was a plain thin rim): real whip-stitch yarn wrapped
     helically around the round edge cord, ~0.9 cm stitch pitch, slightly sunk into the cord."""
     pitch = .9; per = 5
-    pts = _resample_closed(outline, pitch / per)
+    # 2026-11-16 batch1 QA (one folded face where the helix closed): the stitch count must be a
+    # whole number of turns, or the phase jumps at the seam and the closing segment kinks.
+    total = sum(math.hypot(outline[(i + 1) % len(outline)][0] - outline[i][0],
+                           outline[(i + 1) % len(outline)][1] - outline[i][1]) for i in range(len(outline)))
+    turns = max(2, round(total / pitch))
+    pts = _resample_closed(outline, total / (turns * per) * (1 - 1e-9))
     V, F, FM = [], [], []
     run = []
     for k, (x, y, ex, ey) in enumerate(pts):
