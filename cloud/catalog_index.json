@@ -1,5 +1,5 @@
 {
-  "count": 141,
+  "count": 142,
   "families": [
     "air_purifier",
     "armchair",
@@ -52,6 +52,7 @@
     "kitchen_sink",
     "lamp",
     "laundry_cabinet",
+    "media_console",
     "microwave",
     "mirror",
     "monitor_arm",
@@ -13663,6 +13664,231 @@
             59.0
           ],
           "surface_height_cm": 86.0
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          86.0,
+          21.5,
+          54.0
+        ],
+        "min": [
+          -86.0,
+          -21.5,
+          0.0
+        ],
+        "size": [
+          172.0,
+          43.0,
+          54.0
+        ]
+      },
+      "default_params": {
+        "body": "oak",
+        "depth": 43,
+        "front": "lacquer_sage",
+        "height": 54,
+        "legs": "walnut",
+        "width": 172
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 43,
+          "maximum": 55,
+          "minimum": 36,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 54,
+          "maximum": 64,
+          "minimum": 44,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 172,
+          "maximum": 215,
+          "minimum": 135,
+          "unit": "cm"
+        }
+      },
+      "family": "media_console",
+      "form": "low",
+      "layout_rules": [
+        {
+          "description": "Keep rear ventilation gap and cabinet-door swing access; wall anti-tip fixings may be necessary.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            86.0,
+            21.5,
+            54.0
+          ],
+          "min": [
+            -86.0,
+            -21.5,
+            0.0
+          ],
+          "size": [
+            172.0,
+            43.0,
+            54.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 70
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "outer_side_left",
+            "outer_side_right",
+            "bay_partition_left",
+            "bay_partition_right"
+          ],
+          "material_slots": {
+            "body": "wood_or_lacquer",
+            "front": "wood_or_lacquer",
+            "legs": "wood"
+          },
+          "stretch_zone": [
+            "large_top",
+            "base_floor",
+            "open_av_shelf"
+          ]
+        },
+        "description": "TV cabinet with two distinct swing-door fronts, open central AV bay, raised legs and support top. Hinges/electrics not simulated.",
+        "mount": "floor",
+        "role": "media_storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              54
+            ],
+            "kind": "shelf",
+            "max_load_kg": 25,
+            "name": "media_top",
+            "size_cm": [
+              165,
+              36
+            ],
+            "surface_height_cm": 54
+          },
+          {
+            "center_cm": [
+              0,
+              0,
+              34.730000000000004
+            ],
+            "kind": "shelf",
+            "max_load_kg": 12,
+            "name": "av_bay",
+            "size_cm": [
+              48.160000000000004,
+              36
+            ],
+            "surface_height_cm": 34.730000000000004
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Carcass body",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream",
+            "lacquer_sage"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 43,
+          "description": "Console outside depth",
+          "maximum": 55,
+          "minimum": 36,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front": {
+          "default": "lacquer_sage",
+          "description": "Door panels",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "walnut",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 54,
+          "description": "Console top height",
+          "maximum": 64,
+          "minimum": 44,
+          "type": "number",
+          "unit": "cm"
+        },
+        "legs": {
+          "default": "walnut",
+          "description": "Under-console fixed-height timber feet",
+          "enum": [
+            "walnut",
+            "oak",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 172,
+          "description": "Low AV console outside width",
+          "maximum": 215,
+          "minimum": 135,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            54
+          ],
+          "kind": "shelf",
+          "max_load_kg": 25,
+          "name": "media_top",
+          "size_cm": [
+            165,
+            36
+          ],
+          "surface_height_cm": 54
+        },
+        {
+          "center_cm": [
+            0,
+            0,
+            34.730000000000004
+          ],
+          "kind": "shelf",
+          "max_load_kg": 12,
+          "name": "av_bay",
+          "size_cm": [
+            48.160000000000004,
+            36
+          ],
+          "surface_height_cm": 34.730000000000004
         }
       ]
     },

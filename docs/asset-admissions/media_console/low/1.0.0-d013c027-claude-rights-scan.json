@@ -1,0 +1,247 @@
+{
+ "schema": "interior.stage4.claude_round2.v1",
+ "generated_utc": "2026-11-16T01:08:27.162057+00:00",
+ "source_commit": "259338610aaa1da5ec95d1b446678f3b2b895eae",
+ "merged_main_commit": "67ae6aa3c9195193f68472de568a2450e40f932e",
+ "chatgpt_evidence_check": {
+  "manifest_sha_match": true,
+  "valid_param_cases": 43,
+  "invalid_rejected": 68,
+  "aabb_contact_pairs": 114,
+  "consistency": "All package SHAs match manifest.json; counts 43/68/114 match the files. The 114 checks are AABB overlaps: they report contact for the chair spine/braces but cannot see that those tubes pass through the seat cushion, nor the reversed back curvature."
+ },
+ "summary": {
+  "READY": 1,
+  "VISUAL_PASS_HANDOFF_BLOCKED": 1,
+  "NEEDS_FIX": 1
+ },
+ "models": [
+  {
+   "key": "ladder_rack/ceiling",
+   "priority": "P0",
+   "glb_sha256": "efdf5080ebde8af509bf907006b179bef27539fbe773b8c75170f9f6191ee018",
+   "previous_rejected_sha256": "b34a3290860d4aff6f5b7b51cff2b0aa4c56655c10578ffae9a9fc08f69137cf",
+   "glb": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\chatgpt_indoor_night_20261115\\stage4_chatgpt_round2_three_20261116\\ladder_rack__ceiling\\item.glb",
+   "source_commit": "259338610aaa1da5ec95d1b446678f3b2b895eae",
+   "merged_via": "67ae6aa3c9195193f68472de568a2450e40f932e",
+   "generator": {
+    "path": "interior_engine/catalog/items/ladder_rack.py",
+    "blob_at_commit": "8559b45b4c9f837b457e0b86867a7c1746b64700"
+   },
+   "measured_bbox_cm": [
+    135.0,
+    47.0,
+    41.61
+   ],
+   "claimed_bbox_cm": {
+    "depth": 47.0,
+    "height": 41.614,
+    "width": 135.0
+   },
+   "tech": {
+    "tris": 2920,
+    "meshes": 14,
+    "degenerate_faces": 0,
+    "faces_with_opposed_normals": 0,
+    "nonmanifold_edges": 0,
+    "min_z_cm": 3.39
+   },
+   "param_sweep": {
+    "valid_ok": 12,
+    "valid": 12,
+    "invalid_rejected": 24,
+    "invalid": 24
+   },
+   "rights_scan": {
+    "external_uris": [],
+    "embedded_images": 4,
+    "materials": [
+     "Interior/stainless",
+     "Interior/metal_dark",
+     "Interior/brass"
+    ],
+    "statement": "self-generated procedural geometry and baked material maps; provenance record, not a legal guarantee"
+   },
+   "gates": {
+    "exact_sha_manifest_package_reimport": true,
+    "source_commit_in_build_record": true,
+    "source_commit_on_origin_main_via_merge": true,
+    "byte_identical_reproduction_from_clean_git_archive": true,
+    "producer_build_reimport_inspection": true,
+    "claude_reimport_tech": true,
+    "measured_bbox_matches_claim": true,
+    "no_floating_parts_real_mesh": true,
+    "native_param_sweep": true,
+    "browser_desktop_mobile_sha": true,
+    "rights_scan_no_external_uri": true,
+    "parameter_contract_truthful": false,
+    "claude_independent_vision": "pass"
+   },
+   "vision": {
+    "decision": "approve",
+    "scores": {
+     "proportions": 4,
+     "material_fidelity": 4,
+     "style_fit": 4,
+     "visible_geometry": 4
+    },
+    "confidence": 0.88,
+    "issue_count": 0,
+    "record": "renders/ladder_rack__ceiling/vision_review.json"
+   },
+   "status": "VISUAL_PASS_HANDOFF_BLOCKED",
+   "handoff_blocker": "Frozen parameter contract: width is still described as 'Overall two-hanger clear span', but width = outer edge of the ceiling shoes (135 cm); the actual clear span between the hanger tubes is 117.2 cm (inner faces x +-58.6). 'Overall' fits, 'clear span' does not, so the text cannot be explained truthfully. Claude did not change the frozen contract; ChatGPT/owner must decide a contract amendment (description only, e.g. 'Overall width across both ceiling shoes') through the formal contract process."
+  },
+  {
+   "key": "office_chair/ergonomic",
+   "priority": "P0",
+   "glb_sha256": "67b46f722ed1fffdbfe8534825cdbdab066c43c662cb0fc4d6399d8ff715186e",
+   "previous_rejected_sha256": "10672450b4351fe07d7961ae8c71a3972bf6e07ae16a9e411ac4869d91343cde",
+   "glb": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\chatgpt_indoor_night_20261115\\stage4_chatgpt_round2_three_20261116\\office_chair__ergonomic\\item.glb",
+   "source_commit": "259338610aaa1da5ec95d1b446678f3b2b895eae",
+   "merged_via": "67ae6aa3c9195193f68472de568a2450e40f932e",
+   "generator": {
+    "path": "interior_engine/catalog/items/office_chair.py",
+    "blob_at_commit": "0e24b562f9fe04fbf56db0ee32452f5b3cb2c147"
+   },
+   "measured_bbox_cm": [
+    74.2,
+    69.08,
+    98.73
+   ],
+   "claimed_bbox_cm": {
+    "depth": 69.083,
+    "height": 98.73,
+    "width": 74.2
+   },
+   "tech": {
+    "tris": 9132,
+    "meshes": 33,
+    "degenerate_faces": 0,
+    "faces_with_opposed_normals": 0,
+    "nonmanifold_edges": 0,
+    "min_z_cm": -0.0
+   },
+   "param_sweep": {
+    "valid_ok": 14,
+    "valid": 14,
+    "invalid_rejected": 22,
+    "invalid": 22
+   },
+   "rights_scan": {
+    "external_uris": [],
+    "embedded_images": 5,
+    "materials": [
+     "Interior/metal_dark",
+     "Interior/sofa_fabric",
+     "Interior/linen_oat"
+    ],
+    "statement": "self-generated procedural geometry and baked material maps; provenance record, not a legal guarantee"
+   },
+   "gates": {
+    "exact_sha_manifest_package_reimport": true,
+    "source_commit_in_build_record": true,
+    "source_commit_on_origin_main_via_merge": true,
+    "byte_identical_reproduction_from_clean_git_archive": true,
+    "producer_build_reimport_inspection": true,
+    "claude_reimport_tech": true,
+    "measured_bbox_matches_claim": true,
+    "no_floating_parts_real_mesh": true,
+    "native_param_sweep": true,
+    "browser_desktop_mobile_sha": true,
+    "rights_scan_no_external_uri": true,
+    "parameter_contract_truthful": true,
+    "claude_independent_vision": "fail: Vision reviewer did not approve"
+   },
+   "vision": {
+    "decision": "needs_optimization",
+    "scores": {
+     "proportions": 4,
+     "material_fidelity": 4,
+     "style_fit": 3,
+     "visible_geometry": 3
+    },
+    "confidence": 0.9,
+    "issue_count": 4,
+    "record": "renders/office_chair__ergonomic/vision_review.json"
+   },
+   "status": "NEEDS_FIX"
+  },
+  {
+   "key": "media_console/low",
+   "priority": "P1",
+   "glb_sha256": "d013c027f4e813429288a217fc5d122ed417790e04a6c74d805085d3ba468971",
+   "previous_rejected_sha256": "586b925e5237480013c29a39820bfa3271e89f220214edd541e938927d96328c",
+   "glb": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\chatgpt_indoor_night_20261115\\stage4_chatgpt_round2_three_20261116\\media_console__low\\item.glb",
+   "source_commit": "259338610aaa1da5ec95d1b446678f3b2b895eae",
+   "merged_via": "67ae6aa3c9195193f68472de568a2450e40f932e",
+   "generator": {
+    "path": "interior_engine/catalog/items/media_console.py",
+    "blob_at_commit": "6d0f4ee551bbdba5ec4d94eaa791857dc75ecf5a"
+   },
+   "measured_bbox_cm": [
+    172.0,
+    43.0,
+    54.0
+   ],
+   "claimed_bbox_cm": {
+    "depth": 43.0,
+    "height": 54.0,
+    "width": 172.0
+   },
+   "tech": {
+    "tris": 3008,
+    "meshes": 16,
+    "degenerate_faces": 0,
+    "faces_with_opposed_normals": 0,
+    "nonmanifold_edges": 0,
+    "min_z_cm": 0.0
+   },
+   "param_sweep": {
+    "valid_ok": 17,
+    "valid": 17,
+    "invalid_rejected": 22,
+    "invalid": 22
+   },
+   "rights_scan": {
+    "external_uris": [],
+    "embedded_images": 8,
+    "materials": [
+     "Interior/oak",
+     "Interior/lacquer_sage",
+     "Interior/walnut",
+     "Interior/brass"
+    ],
+    "statement": "self-generated procedural geometry and baked material maps; provenance record, not a legal guarantee"
+   },
+   "gates": {
+    "exact_sha_manifest_package_reimport": true,
+    "source_commit_in_build_record": true,
+    "source_commit_on_origin_main_via_merge": true,
+    "byte_identical_reproduction_from_clean_git_archive": true,
+    "producer_build_reimport_inspection": true,
+    "claude_reimport_tech": true,
+    "measured_bbox_matches_claim": true,
+    "no_floating_parts_real_mesh": true,
+    "native_param_sweep": true,
+    "browser_desktop_mobile_sha": true,
+    "rights_scan_no_external_uri": true,
+    "parameter_contract_truthful": true,
+    "claude_independent_vision": "pass"
+   },
+   "vision": {
+    "decision": "approve",
+    "scores": {
+     "proportions": 4,
+     "material_fidelity": 4,
+     "style_fit": 4,
+     "visible_geometry": 4
+    },
+    "confidence": 0.9,
+    "issue_count": 0,
+    "record": "renders/media_console__low/vision_review.json"
+   },
+   "status": "READY"
+  }
+ ]
+}
