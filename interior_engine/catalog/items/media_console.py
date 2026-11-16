@@ -6,13 +6,15 @@ def low(p):
  o=root("media_console_low");w=p["width"];d=p["depth"];h=p["height"];m=p["body"];front=p["front"]
  z0=13;body_h=h-z0
  cube(o,"large_top",(w,d,2.7),(0,0,h-1.35),m,2)
- cube(o,"base_floor",(w-3,d-2,2.2),(0,0,z0+1.1),m,1)
+ cube(o,"base_floor",(w-3,d-1,2.2),(0,0,z0+1.1),m,1)
  for side,s in (("left",-1),("right",1)):
-  cube(o,"outer_side_"+side,(2.3,d-2,body_h-2.7),(s*(w/2-1.15),0,z0+(body_h-2.7)/2),m,1)
- cube(o,"rear_panel",(w-4,1,body_h-5),(0,d/2-.5,z0+(body_h-5)/2),m,1)
+  cube(o,"outer_side_"+side,(2.3,d-1,body_h-2.7),(s*(w/2-1.15),0,z0+(body_h-2.7)/2),m,1)
+ # Back closes against the top underside and floor, not a full-length gap.
+ cube(o,"rear_panel",(w-4,1,body_h-2),(0,d/2-.5,z0+(body_h-2)/2),m,1)
  for s,side in ((-1,"left"),(1,"right")):
   x=s*(w*.17)
-  cube(o,"bay_partition_"+side,(2.0,d-5,body_h-5),(x,0,z0+body_h/2),m,.8)
+  # Overlap both the floor (top at z0+2.2) and the top panel (bottom h-2.7).
+  cube(o,"bay_partition_"+side,(2.0,d-1,body_h-4),(x,0,z0+body_h/2),m,.8)
   # Cabinet fronts fit *inside* declared outside width: .335+.155=.49 of w.
   # Former .36+.155=.515 w pushed both fronts beyond the cabinet by 3%.
   xx=s*w*.335
@@ -21,9 +23,13 @@ def low(p):
   # A thin flush metal pull occupies the front face without changing the
   # declared outer depth; 0.05cm proud of the door, 0cm beyond the top.
   cube(o,"recess_pull_"+side,(w*.11,.1,.8),(xx,-d/2+.05,h-13),"brass",.2)
- cube(o,"open_av_shelf",(w*.32,d-4,2),(0,-.3,z0+body_h*.53),m,.8)
- for x,sx in ((-w/2+13,"far_left"),(-w*.14,"left"),(w*.14,"right"),(w/2-13,"far_right")):
-  cube(o,"leg_"+sx,(4.7,4.7,z0),(x,0,z0/2),p["legs"],1.2)
+ # Positive joints at both partitions and the rear wall, without changing bbox.
+ cube(o,"open_av_shelf",(w*.34,d-1.0,2),(0,-.3,z0+body_h*.53),m,.8)
+ # Four actual corner feet: two front + two rear, not a single depth-centre line.
+ for x,sx in ((-w/2+13,"left"),(w/2-13,"right")):
+  for y,fy in ((-d/2+6,"front"),(d/2-6,"rear")):
+   # Foot top embeds 1cm into the actual carcass base; no unsupported row.
+   cube(o,"leg_"+sx+"_"+fy,(4.7,4.7,z0+1),(x,y,(z0+1)/2),p["legs"],1.2)
  set_dynamic(o,support_surfaces=[{"name":"media_top","kind":"shelf","surface_height_cm":h,"size_cm":[w-7,d-7],"center_cm":[0,0,h],"max_load_kg":25},{"name":"av_bay","kind":"shelf","surface_height_cm":z0+body_h*.53,"size_cm":[w*.28,d-7],"center_cm":[0,0,z0+body_h*.53],"max_load_kg":12}],component_rules={"fixed_parts":["outer_side_left","outer_side_right","bay_partition_left","bay_partition_right"],"stretch_zone":["large_top","base_floor","open_av_shelf"],"material_slots":{"body":"wood_or_lacquer","front":"wood_or_lacquer","legs":"wood"}})
  return o
 def install(register):

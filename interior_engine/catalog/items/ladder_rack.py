@@ -15,7 +15,9 @@ def ceiling(p):
   # Put actual ladder anti-slip stops at the lower support, not the ceiling.
   cube(o,"end_safety_retainer_"+side,(8,6,3),(x,d/2-3,7),"brass",.7)
   for i,y in enumerate((-d*.26,d*.26)):
-   cylinder(o,"ceiling_bolt_%s_%d"%(side,i),1.8,.6,(x,y,drop+3.4),"stainless",20,.3)
+   # Real underside-visible countersunk head: overlaps the fixing rail by 2mm.
+   # Nothing protrudes through the ceiling-contacting TOP face (z=drop+3).
+   cylinder(o,"ceiling_bolt_%s_%d"%(side,i),1.8,.6,(x,y,drop-.1),"stainless",20,.3)
  for i in range(p["crossbars"]):
   y=-d*.3+i*(d*.6)/(p["crossbars"]-1)
   # Ends overlap the U-hanger centreline on both sides, instead of floating.
@@ -24,5 +26,5 @@ def ceiling(p):
  return o
 def install(register):
  p={"width":number("width",135,105,180,"Overall two-hanger clear span"),"depth":number("depth",47,35,66,"Overhead ladder rack outside depth"),"drop":number("drop",42,30,58,"Ceiling shoe to hanger base drop"),"crossbars":{"type":"integer","default":4,"minimum":3,"maximum":6,"description":"Independent rack transverse supports","unit":"count"},"metal":choice("metal_dark",("metal_dark","stainless"),"Ceiling hanger material")}
- md={"bbox_cm":{"min":[-67.5,-23.5,3.386],"max":[67.5,23.5,45.7],"size":[135,47,42.314]},"mount":"ceiling","role":"storage","clearance_cm":{"below":65},"support_surfaces":[],"description":"True hanging overhead ladder rack with four structural crossbars, twin ceiling shoes, two retaining hooks and load-warning metadata."}
+ md={"bbox_cm":{"min":[-67.5,-23.5,3.386],"max":[67.5,23.5,45.0],"size":[135,47,41.614]},"mount":"ceiling","role":"storage","clearance_cm":{"below":65},"support_surfaces":[],"description":"True hanging overhead ladder rack with four structural crossbars, twin ceiling shoes, two lower corner safety collars and load-warning metadata."}
  register("ladder_rack","ceiling",ceiling,p,md,[{"relation":"ceiling","description":"Requires certified attachment to known ceiling structure, never infer permitted load from model."}],catalog_label_params=["width","drop","metal"])

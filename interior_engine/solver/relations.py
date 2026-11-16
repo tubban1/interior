@@ -108,7 +108,8 @@ def resolve(scene,space,models):
             if mount=="wall":
                 z=float(p.get("height_cm",150))-size[2]/2-base["min"][2]
             elif mount=="ceiling":
-                z=float(space["parameters"]["ceiling"]["height_cm"])-size[2]
+                # Anchor by actual object-space top, even for nonzero bbox.min.z.
+                z=float(space["parameters"]["ceiling"]["height_cm"])-base["max"][2]
         elif relation=="zone":
             zoneid=p["zone"]
             if zoneid not in zones:
@@ -116,7 +117,10 @@ def resolve(scene,space,models):
             zone=zones[zoneid];poly=zone["polygon_cm"];x,y=centroid(poly)
             region=zone["bounds_cm"];at=p.get("at","center")
             dx=region["max_x"]-region["min_x"];dy=region["max_y"]-region["min_y"]
-            if at=="window_side":y=min(y+min(dy*.16,25),region["max_y"]-size[1]/2-8)
+            if at=="editor":
+                off=p["offset_cm"]
+                x+=off[0];y+=off[1]
+            elif at=="window_side":y=min(y+min(dy*.16,25),region["max_y"]-size[1]/2-8)
             elif at=="wall_side":x-=min(dx*.2,45)
             elif at.startswith("corner_"):
                 x=region["max_x"]-size[0]/2-10 if at.endswith("e") else region["min_x"]+size[0]/2+10
@@ -124,7 +128,8 @@ def resolve(scene,space,models):
             reason=f"zone {zoneid} at {at}"
             if mount=="ceiling":
                 from interior_engine.space.layout import roof_height
-                z=roof_height(space["parameters"],x,y)-size[2]-8
+                # Keep the existing 8cm clearance but measure from actual local top.
+                z=roof_height(space["parameters"],x,y)-base["max"][2]-8
             elif mount=="wall":
                 z=float(p.get("height_cm",150))-size[2]/2
         else:
@@ -183,7 +188,9 @@ def resolve(scene,space,models):
         # Face overrides do not store Euler angles in the input.
         face=item.get("rotation")
         if isinstance(face,dict):
-            if "face_item" in face:
+            if "yaw_quadrant" in face:
+                rotation=face["yaw_quadrant"]*90.
+            elif "face_item" in face:
                 target=results.get(face["face_item"])
                 if target:
                     dx=target["position_cm"][0]-x;dy=target["position_cm"][1]-y

@@ -1,6 +1,6 @@
 """P0 fixed-token discovery; P1 exact compiler; P2 safe onboarding and admission."""
 from __future__ import annotations
-from contextlib import contextmanager
+from contextlib import contextmanager, closing
 import copy,json,sys,tempfile,time,unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -51,7 +51,12 @@ class P0CompactDiscoveryTests(unittest.TestCase):
         self.assertEqual(result["results"][0]["state"],"design_only")
 
     def test_validation_and_public_readonly_http(self):
-        with TestClient(main.app) as client:
+        # These are public read-only GET endpoints, not MCP protocol tests.
+        # The shared FastMCP streamable-HTTP manager is single-use: entering
+        # main.app's lifespan again after another test causes RuntimeError.
+        # An unentered TestClient exercises the exact public ASGI routes
+        # without restarting the shared global MCP session manager.
+        with closing(TestClient(main.app)) as client:
             for url in ["/api/catalog/search?q=sofa",
                         "/api/catalog/family/sofa?offset=0",
                         "/api/catalog/form/sofa/three_seat"]:
