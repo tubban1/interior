@@ -208,6 +208,25 @@ def _sharp_seam(ob, loop):
     me.update()
 
 
+def _split_folded(ob, passes=3):
+    """2026-11-16 batch1 QA r2: a few sliver faces at the bottom ear of rect cushions still had a
+    smooth corner normal pointing against the face (opposed normals). Mark those faces' edges
+    sharp so their corners use the face's own normal; repeat because splitting can expose a
+    neighbour. Geometry is untouched; only shading normals change."""
+    me = ob.data
+    attr = me.attributes.get("sharp_edge") or me.attributes.new("sharp_edge", "BOOLEAN", "EDGE")
+    for _ in range(passes):
+        cn = me.corner_normals
+        bad = [poly for poly in me.polygons
+               if any(cn[li].vector.dot(poly.normal) < 0.05 for li in poly.loop_indices)]
+        if not bad:
+            return
+        for poly in bad:
+            for li in poly.loop_indices:
+                attr.data[me.loops[li].edge_index].value = True
+        me.update()
+
+
 def _build(o, body, loop, p, pipe_r=.55, floor_slope=0.0):
     V, F = body
     parts = [V]
@@ -217,7 +236,10 @@ def _build(o, body, loop, p, pipe_r=.55, floor_slope=0.0):
         pv, pf = _piping(V, loop, pipe_r, sides=10, even=True)
         parts.append(pv)
     posed = _pose(parts, p["pose"], p["lean"], floor_slope=floor_slope)
-    _sharp_seam(mesh_object(o, "cover", posed[0], F, [p["fabric"]]), loop)
+    cover = mesh_object(o, "cover", posed[0], F, [p["fabric"]])
+    _sharp_seam(cover, loop)
+    if floor_slope:
+        _split_folded(cover)
     if pv is not None:
         mat = p["fabric"] if p["piping"] == "self" else CONTRAST[p["fabric"]]
         mesh_object(o, "piping", posed[1], pf, [mat])
