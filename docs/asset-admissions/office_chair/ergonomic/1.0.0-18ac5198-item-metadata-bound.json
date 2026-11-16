@@ -1,0 +1,164 @@
+{
+  "actual_params": {
+    "back_height": 69,
+    "fabric": "sofa_fabric",
+    "frame": "metal_dark",
+    "lumbar": "linen_oat",
+    "seat_height": 48,
+    "width": 60
+  },
+  "bbox_cm": {
+    "max": [
+      37.1,
+      37.138,
+      98.73
+    ],
+    "min": [
+      -37.1,
+      -33.385,
+      -0.0
+    ],
+    "size": [
+      74.2,
+      70.523,
+      98.73
+    ]
+  },
+  "clamps": [],
+  "family": "office_chair",
+  "form": "ergonomic",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/sofa_fabric",
+        "mean_srgb": [
+          0.4997,
+          0.5613,
+          0.4587
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0763,
+          0.0913,
+          0.0637
+        ],
+        "tile_m": 0.2
+      }
+    ],
+    "mesh_objects": 36,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_chair_ergonomic_769c047c244dc558",
+  "layout_rules": [
+    {
+      "description": "Swivel desk chair needs leg clearance and independent load/roll test.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        37.1,
+        37.138,
+        98.73
+      ],
+      "min": [
+        -37.1,
+        -33.385,
+        -0.0
+      ],
+      "size": [
+        74.2,
+        70.523,
+        98.73
+      ]
+    },
+    "clearance_cm": {
+      "front": 75,
+      "side": 55
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "ergonomic_standard_certification": false,
+        "recline_animation_not_supported": true
+      },
+      "fixed_parts": [
+        "swivel_column",
+        "pneumatic_upper_spindle",
+        "seat_tilt_mount_plate",
+        "seat_to_back_spine",
+        "spine_underseat_bridge",
+        "spine_back_mount_boss",
+        "ergonomic_seat_pad",
+        "curved_thoracic_back",
+        "rear_back_bracket_left",
+        "rear_back_bracket_right"
+      ],
+      "material_slots": {
+        "base": "metal",
+        "lumbar": "fabric",
+        "upholstery": "fabric"
+      },
+      "repeat_modules": [
+        "five_star_spoke_0",
+        "five_star_spoke_1",
+        "five_star_spoke_2",
+        "five_star_spoke_3",
+        "five_star_spoke_4"
+      ]
+    },
+    "description": "Fully modeled ergonomic office chair with five-star caster foundation, reclining back proxy, adjustable-height pneumatic column, armrests and lumbar zone. Ergonomic safety ratings unverified.",
+    "mount": "floor",
+    "role": "workstations",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          5,
+          55
+        ],
+        "kind": "seat",
+        "max_load_kg": 0,
+        "name": "seat",
+        "size_cm": [
+          54,
+          47
+        ],
+        "surface_height_cm": 55
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "23c8976afcee581c06c18970071f2217886c98ebb841ed869434f3ec7412e62e",
+  "version": "1.0"
+}

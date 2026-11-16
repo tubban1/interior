@@ -1,0 +1,53 @@
+{
+  "schema_version": "interior.stage4.local_exact_sha_browser.v1",
+  "started": "2026-11-16T10:40:34.722Z",
+  "items": {
+    "office_chair__ergonomic": {
+      "glb_sha256": "18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15",
+      "url": "http://127.0.0.1:8918/18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15.glb",
+      "devices": {
+        "desktop": {
+          "state": "PASS",
+          "measured": {
+            "status": "READY / SHA VERIFIED",
+            "details": "sha256:18ac51981c76... | meshes=37 materials=4 PBR=37 base-color maps=5 normals=37 | bytes=1285484",
+            "sha": "18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15",
+            "context_present": true,
+            "gl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "canvas_width": 1280,
+            "canvas_height": 732,
+            "page_qa": "PASS",
+            "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+            "touch": false
+          },
+          "remote_http_status": 200,
+          "screenshot": "office_chair__ergonomic-desktop-fit.png",
+          "screenshot_sha256": "c56612506faf72231bf49591947ca224df050d58f1501f96868ab0ea97f67095",
+          "captured_at": "2026-11-16T10:40:41.699Z",
+          "page_errors": []
+        },
+        "mobile": {
+          "state": "PASS",
+          "measured": {
+            "status": "READY / SHA VERIFIED",
+            "details": "sha256:18ac51981c76... | meshes=37 materials=4 PBR=37 base-color maps=5 normals=37 | bytes=1285484",
+            "sha": "18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15",
+            "context_present": true,
+            "gl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "canvas_width": 390,
+            "canvas_height": 776,
+            "page_qa": "PASS",
+            "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+            "touch": true
+          },
+          "remote_http_status": 200,
+          "screenshot": "office_chair__ergonomic-mobile-fit.png",
+          "screenshot_sha256": "7c6312c7b200433e5d7fec9b0cae488fce267fb15584ec7d5dbd57f915ba15ce",
+          "captured_at": "2026-11-16T10:40:47.701Z",
+          "page_errors": []
+        }
+      }
+    }
+  },
+  "finished": "2026-11-16T10:40:48.390Z"
+}
