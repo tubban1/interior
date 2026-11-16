@@ -34,3 +34,18 @@ storage permissions and automatic revocation. Do not retain this date-specific
 HTTP endpoint or broaden its allowlist. Standing authorization of the release
 workflow covers ordinary future batches; account access changes still need the
 account owner. Reuse stage_blob and publish_ready rather than another publisher.
+
+## Removal (2026-11-16)
+
+- **Batch closed.** The close marker was written and an authenticated replay returned HTTP 410. Receipts are in the Windows release worktree under `output/release12/closed_verified.json`.
+- **Published.** The twelve staged GLBs went live as assets 127–138 (PR #117), with no re-upload.
+- **Removed:**
+  - the router;
+  - the SHA allowlist;
+  - the ingress tests;
+  - the `vercel-blob` runtime dependency.
+- **Kept, regression-tested.** `tests/test_release_ingress_removed_20261116.py` keeps the path rejecting uploads.
+- **Not deleted:**
+  - the immutable close marker;
+  - the staged GLBs, which signed admissions still reference.
+- **Still to do.** The verifier variable `INTERIOR_RELEASE_20261116_AUTH_SHA256` no longer has any code that reads it. The account owner can delete it from the Vercel project settings.
