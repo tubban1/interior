@@ -1,0 +1,63 @@
+{
+  "family": "office_chair",
+  "form": "ergonomic",
+  "registered_params": {
+    "back_height": {
+      "default": 69,
+      "description": "Ergonomic backrest rise",
+      "maximum": 87,
+      "minimum": 60,
+      "type": "number",
+      "unit": "cm"
+    },
+    "fabric": {
+      "default": "sofa_fabric",
+      "description": "Seat and mesh-like back",
+      "enum": [
+        "sofa_fabric",
+        "linen_oat",
+        "fabric_ink"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "frame": {
+      "default": "metal_dark",
+      "description": "Five-star frame and arm supports",
+      "enum": [
+        "metal_dark",
+        "stainless",
+        "brass"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "lumbar": {
+      "default": "linen_oat",
+      "description": "Lumbar pad contrast",
+      "enum": [
+        "linen_oat",
+        "fabric_clay"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "seat_height": {
+      "default": 48,
+      "description": "Office seat above floor",
+      "maximum": 58,
+      "minimum": 42,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 60,
+      "description": "Office chair seat width",
+      "maximum": 70,
+      "minimum": 53,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "source_commit": "0d54e5a4af1cb619fd4c040684b8d21cb4d23ec8"
+}

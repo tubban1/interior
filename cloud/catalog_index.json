@@ -1,5 +1,5 @@
 {
-  "count": 142,
+  "count": 143,
   "families": [
     "air_purifier",
     "armchair",
@@ -56,6 +56,7 @@
     "microwave",
     "mirror",
     "monitor_arm",
+    "office_chair",
     "outdoor_rug",
     "outdoor_shower",
     "outdoor_storage",
@@ -14460,6 +14461,210 @@
         }
       },
       "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          37.1,
+          37.138,
+          98.73
+        ],
+        "min": [
+          -37.1,
+          -33.385,
+          -0.0
+        ],
+        "size": [
+          74.2,
+          70.523,
+          98.73
+        ]
+      },
+      "default_params": {
+        "back_height": 69,
+        "fabric": "sofa_fabric",
+        "frame": "metal_dark",
+        "lumbar": "linen_oat",
+        "seat_height": 48,
+        "width": 60
+      },
+      "dimension_parameters": {
+        "back_height": {
+          "default": 69,
+          "maximum": 87,
+          "minimum": 60,
+          "unit": "cm"
+        },
+        "seat_height": {
+          "default": 48,
+          "maximum": 58,
+          "minimum": 42,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "maximum": 70,
+          "minimum": 53,
+          "unit": "cm"
+        }
+      },
+      "family": "office_chair",
+      "form": "ergonomic",
+      "layout_rules": [
+        {
+          "description": "Swivel desk chair needs leg clearance and independent load/roll test.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            37.1,
+            37.138,
+            98.73
+          ],
+          "min": [
+            -37.1,
+            -33.385,
+            -0.0
+          ],
+          "size": [
+            74.2,
+            70.523,
+            98.73
+          ]
+        },
+        "clearance_cm": {
+          "front": 75,
+          "side": 55
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "ergonomic_standard_certification": false,
+            "recline_animation_not_supported": true
+          },
+          "fixed_parts": [
+            "swivel_column",
+            "pneumatic_upper_spindle",
+            "seat_tilt_mount_plate",
+            "seat_to_back_spine",
+            "spine_underseat_bridge",
+            "spine_back_mount_boss",
+            "ergonomic_seat_pad",
+            "curved_thoracic_back",
+            "rear_back_bracket_left",
+            "rear_back_bracket_right"
+          ],
+          "material_slots": {
+            "base": "metal",
+            "lumbar": "fabric",
+            "upholstery": "fabric"
+          },
+          "repeat_modules": [
+            "five_star_spoke_0",
+            "five_star_spoke_1",
+            "five_star_spoke_2",
+            "five_star_spoke_3",
+            "five_star_spoke_4"
+          ]
+        },
+        "description": "Fully modeled ergonomic office chair with five-star caster foundation, reclining back proxy, adjustable-height pneumatic column, armrests and lumbar zone. Ergonomic safety ratings unverified.",
+        "mount": "floor",
+        "role": "workstations",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              5,
+              55
+            ],
+            "kind": "seat",
+            "max_load_kg": 0,
+            "name": "seat",
+            "size_cm": [
+              54,
+              47
+            ],
+            "surface_height_cm": 55
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "back_height": {
+          "default": 69,
+          "description": "Ergonomic backrest rise",
+          "maximum": 87,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        },
+        "fabric": {
+          "default": "sofa_fabric",
+          "description": "Seat and mesh-like back",
+          "enum": [
+            "sofa_fabric",
+            "linen_oat",
+            "fabric_ink"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "frame": {
+          "default": "metal_dark",
+          "description": "Five-star frame and arm supports",
+          "enum": [
+            "metal_dark",
+            "stainless",
+            "brass"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "lumbar": {
+          "default": "linen_oat",
+          "description": "Lumbar pad contrast",
+          "enum": [
+            "linen_oat",
+            "fabric_clay"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "seat_height": {
+          "default": 48,
+          "description": "Office seat above floor",
+          "maximum": 58,
+          "minimum": 42,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "description": "Office chair seat width",
+          "maximum": 70,
+          "minimum": 53,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            5,
+            55
+          ],
+          "kind": "seat",
+          "max_load_kg": 0,
+          "name": "seat",
+          "size_cm": [
+            54,
+            47
+          ],
+          "surface_height_cm": 55
+        }
+      ]
     },
     {
       "bbox_cm": {

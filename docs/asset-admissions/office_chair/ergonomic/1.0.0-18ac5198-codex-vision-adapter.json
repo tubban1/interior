@@ -1,0 +1,24 @@
+{
+  "normalization_note": "Faithful, hash-linked adapter to Codex's actual independent visual PASS. The original Codex JSON has ready=false because Stage4/Stage5 handoff was pending; this adapter is not a claim that Codex issued a release receipt.",
+  "producer_agent": "openai/chatgpt",
+  "reviewer": "vision:openai/codex",
+  "source_glb_sha256": "18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15",
+  "source_independent_review_path": "codex-original-independent-review.json",
+  "source_independent_review_sha256": "364d8ef6bc117956f090a05af0634bde7efed34cc34a9b04541b75bfdc83af8f",
+  "source_review_was_ready": false,
+  "source_reviewer_conclusion": "independent_visual_PASS; release and admission handoff pending",
+  "vision_assessment": {
+    "confidence": 0.94,
+    "decision": "approve",
+    "glb_sha256": "18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15",
+    "issues": [],
+    "model_id": "vision:openai/codex",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "c56612506faf72231bf49591947ca224df050d58f1501f96868ab0ea97f67095"
+  }
+}

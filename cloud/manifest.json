@@ -1,5 +1,5 @@
 {
-  "asset_count": 119,
+  "asset_count": 120,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -11547,10 +11547,140 @@
       ],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/office_chair/ergonomic/1.0.0-18ac5198.json",
+      "admission_sha256": "e72d628c477cb6b9bea8b55f614f01de53d66cad0c67530d8ce81372cf101575",
+      "bbox": {
+        "max": [
+          37.1,
+          37.138,
+          98.73
+        ],
+        "min": [
+          -37.1,
+          -33.385,
+          -0.0
+        ],
+        "size": [
+          74.2,
+          70.523,
+          98.73
+        ]
+      },
+      "family": "office_chair",
+      "form": "ergonomic",
+      "glb_relative_path": "interior/office_chair/ergonomic/1.0.0/18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15.glb",
+      "glb_sha256": "18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15",
+      "id": "office_chair_ergonomic_769c047c244dc558",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            37.1,
+            37.138,
+            98.73
+          ],
+          "min": [
+            -37.1,
+            -33.385,
+            -0.0
+          ],
+          "size": [
+            74.2,
+            70.523,
+            98.73
+          ]
+        },
+        "clearance_cm": {
+          "front": 75,
+          "side": 55
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "ergonomic_standard_certification": false,
+            "recline_animation_not_supported": true
+          },
+          "fixed_parts": [
+            "swivel_column",
+            "pneumatic_upper_spindle",
+            "seat_tilt_mount_plate",
+            "seat_to_back_spine",
+            "spine_underseat_bridge",
+            "spine_back_mount_boss",
+            "ergonomic_seat_pad",
+            "curved_thoracic_back",
+            "rear_back_bracket_left",
+            "rear_back_bracket_right"
+          ],
+          "material_slots": {
+            "base": "metal",
+            "lumbar": "fabric",
+            "upholstery": "fabric"
+          },
+          "repeat_modules": [
+            "five_star_spoke_0",
+            "five_star_spoke_1",
+            "five_star_spoke_2",
+            "five_star_spoke_3",
+            "five_star_spoke_4"
+          ]
+        },
+        "description": "Fully modeled ergonomic office chair with five-star caster foundation, reclining back proxy, adjustable-height pneumatic column, armrests and lumbar zone. Ergonomic safety ratings unverified.",
+        "mount": "floor",
+        "role": "workstations",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              5,
+              55
+            ],
+            "kind": "seat",
+            "max_load_kg": 0,
+            "name": "seat",
+            "size_cm": [
+              54,
+              47
+            ],
+            "surface_height_cm": 55
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "back_height": 69,
+        "fabric": "sofa_fabric",
+        "frame": "metal_dark",
+        "lumbar": "linen_oat",
+        "seat_height": 48,
+        "width": 60
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/office_chair/ergonomic/1.0.0/18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15.glb",
+      "reviewed": true,
+      "size_bytes": 1285484,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            5,
+            55
+          ],
+          "kind": "seat",
+          "max_load_kg": 0,
+          "name": "seat",
+          "size_cm": [
+            54,
+            47
+          ],
+          "surface_height_cm": 55
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 95,
-  "catalog_forms": 142,
+  "catalog_families": 96,
+  "catalog_forms": 143,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -11585,6 +11715,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 142117040,
+  "total_glb_bytes": 143402524,
   "version": 1
 }

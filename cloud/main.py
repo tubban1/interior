@@ -141,6 +141,12 @@ def favicon():
                         headers={"Cache-Control":"public,max-age=86400"})
 
 
+@app.get("/brand/claude-directory-icon-v1.png", include_in_schema=False)
+def claude_directory_icon():
+    return FileResponse(HERE / "ui" / "claude-directory-icon-v1.png", media_type="image/png",
+                        headers={"Cache-Control": "public, max-age=3600",
+                                 "X-Content-Type-Options": "nosniff"})
+
 @app.get("/logo.png", include_in_schema=False)
 def logo():
     return FileResponse(HERE / "ui" / "logo.png", media_type="image/png",

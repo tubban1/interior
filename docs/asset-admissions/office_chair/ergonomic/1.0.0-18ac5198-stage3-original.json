@@ -1,0 +1,92 @@
+{
+  "attempt_id": "office-chair-stage5-20261116-3",
+  "contract_sha256": "6877b9d9bf5cc730a8ba63da95d90e9fcedc5089f9864559454e3c4fce46db0f",
+  "created_at": "2026-11-16T11:15:13.242200+00:00",
+  "evidence": [
+    {
+      "path": "item.glb",
+      "role": "candidate_glb",
+      "sha256": "18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "74e16dcf544aa7190a6941c6c124385488ad292f6fb474d2f985a1626ef6e326"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "61f03fd3ae335a48d741da765ab4261566161068d891d068ca87adbc654955b7"
+    },
+    {
+      "path": "codex-desktop.png",
+      "role": "viewer_capture",
+      "sha256": "c56612506faf72231bf49591947ca224df050d58f1501f96868ab0ea97f67095"
+    },
+    {
+      "path": "codex-mobile.png",
+      "role": "viewer_capture_mobile",
+      "sha256": "7c6312c7b200433e5d7fec9b0cae488fce267fb15584ec7d5dbd57f915ba15ce"
+    },
+    {
+      "path": "codex-original-independent-review.json",
+      "role": "independent_original",
+      "sha256": "364d8ef6bc117956f090a05af0634bde7efed34cc34a9b04541b75bfdc83af8f"
+    },
+    {
+      "path": "codex-replay.json",
+      "role": "independent_replay",
+      "sha256": "7e9b983e044142c222e07d44c639552ab9950fd6416c664ee9c505e51c8863e4"
+    },
+    {
+      "path": "codex-browser.json",
+      "role": "browser_verification",
+      "sha256": "c7b44ab8bde5af4ec5a0eab82f8231af2fe72253d59c648203588b895e80358d"
+    },
+    {
+      "path": "rights_verified_stage4.json",
+      "role": "rights",
+      "sha256": "dd71a85d3b31365c5d87545143b151e91b6e95c631027ef1643b5924f0ef58e2"
+    },
+    {
+      "path": "original-item-metadata.json",
+      "role": "original_item",
+      "sha256": "dc96086cf0414d8df31e0a6478f62c6742a0832c855e4c22bf13e9694057cf5d"
+    },
+    {
+      "path": "native_param_snapshot.json",
+      "role": "source_contract",
+      "sha256": "6e9fcf357a33ef29ce13db59f3caae680c64a38a26606e23e71594be344e31cf"
+    },
+    {
+      "path": "build.json",
+      "role": "original_source_build",
+      "sha256": "68c0b0fd607df97f0d122fddbd057cecd0dab8403b301b480dfa52d91a9923bb"
+    },
+    {
+      "path": "import_check.json",
+      "role": "reimport_check",
+      "sha256": "a9d526ac2cb6f6ba342dedcfa3358b223059624feb6e7a5bc2488492afea1ade"
+    },
+    {
+      "path": "codex-geometry-tech.json",
+      "role": "independent_technical_mesh",
+      "sha256": "0929726e41a15fcb9e87324515766da81f5f14913b1a366860dd29fa23167df4"
+    },
+    {
+      "path": "codex-five-angle.png",
+      "role": "five_view_montage",
+      "sha256": "0e5f5b8f8ddf5dc78fbd6720b1a117ac99c9d2d2e5e9dc8a76b26bdd89760553"
+    }
+  ],
+  "executor": {
+    "agent": "openai/chatgpt-stage5-admission",
+    "host": "mac"
+  },
+  "previous_packet_sha256": "5b0db21005abd2f8ada44adb6bdbc989c9da662c53a38fb88af825e108b7c1a0",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "0d54e5a4af1cb619fd4c040684b8d21cb4d23ec8",
+  "stage": 3,
+  "task_id": "family:office_chair/form:ergonomic"
+}
