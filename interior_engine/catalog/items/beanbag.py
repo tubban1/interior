@@ -9,10 +9,10 @@ def round(p):
  segments=96
  # The upper rings run inward and down to give the same shell a scooped seat.
  profile=((.43,0),(.62,.03),(.83,.12),(.96,.23),(1,.38),(.97,.53),
-          (.91,.67),(.81,.80),(.70,.91),(.59,1),(.48,.93),(.36,.83),
-          (.23,.77),(.12,.75),(.052,.745))
+          (.91,.67),(.81,.80),(.70,.91),(.59,1),(.48,.977),(.36,.952),
+          (.23,.928),(.12,.915),(.045,.912))
  def surface(r,z,a):
-  lobes=1-.022*(1-math.cos(n*a))*(1-.65*z)
+  lobes=1-.034*(1-math.cos(n*a))*(1-.55*z)
   radius=.5*d*r*lobes
   return radius*math.cos(a),radius*math.sin(a),h*z
  verts=[tuple(v/100 for v in surface(r,z,2*math.pi*j/segments))
@@ -32,7 +32,7 @@ def round(p):
  for j in range(n):
   angle=2*math.pi*j/n
   path=[]
-  for r,z in profile[1:13]:
+  for r,z in profile[1:14]:
    x,y,zz=surface(r*.998,z,angle)
    path.append((x,y,zz))
   line(o,"hand_seam_%d"%j,path,1.25,p["piping"])
