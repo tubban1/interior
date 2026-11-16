@@ -7,10 +7,25 @@ from interior_engine.materials.pbr import create
 def round(p):
  o=root("beanbag_round");d=p["diameter"];h=p["height"];cloth=p["cloth"];n=p["seams"]
  segments=96
- # The upper rings run inward and down to give the same shell a scooped seat.
- profile=((.43,0),(.62,.03),(.83,.12),(.96,.23),(1,.38),(.97,.53),
-          (.91,.67),(.81,.80),(.70,.91),(.59,1),(.48,.977),(.36,.952),
-          (.23,.928),(.12,.915),(.045,.912))
+ # Knots of the (radius, height) shell profile. The upper knots run inward and down
+ # into a clearly dished seat (centre ~20% of height below the rim ridge).
+ knots=((.43,0),(.62,.03),(.83,.12),(.96,.23),(1,.38),(.97,.53),
+        (.91,.67),(.81,.80),(.70,.91),(.59,1),(.50,.955),(.40,.905),
+        (.30,.86),(.20,.83),(.10,.815),(.03,.81))
+ # Uniform Catmull-Rom refinement: the previous 15-ring polyline showed straight,
+ # faceted silhouette segments. Heights stay clamped to the declared height.
+ sub=4
+ def catmull(k):
+  pts=[]
+  for i in range(len(k)-1):
+   p0=k[max(i-1,0)];p1=k[i];p2=k[i+1];p3=k[min(i+2,len(k)-1)]
+   for s in range(sub):
+    t=s/sub
+    pts.append(tuple(.5*((2*p1[c])+(-p0[c]+p2[c])*t+(2*p0[c]-5*p1[c]+4*p2[c]-p3[c])*t*t+(-p0[c]+3*p1[c]-3*p2[c]+p3[c])*t**3) for c in (0,1)))
+  pts.append(k[-1])
+  return tuple((max(r,0.0),min(max(z,0.0),1.0)) for r,z in pts)
+ profile=catmull(knots)
+ seam_last=14*sub
  def surface(r,z,a):
   lobes=1-.034*(1-math.cos(n*a))*(1-.55*z)
   radius=.5*d*r*lobes
@@ -32,7 +47,7 @@ def round(p):
  for j in range(n):
   angle=2*math.pi*j/n
   path=[]
-  for r,z in profile[1:14]:
+  for r,z in profile[sub:seam_last+1]:
    x,y,zz=surface(r*.998,z,angle)
    path.append((x,y,zz))
   line(o,"hand_seam_%d"%j,path,1.25,p["piping"])

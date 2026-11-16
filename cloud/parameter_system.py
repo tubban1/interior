@@ -61,6 +61,10 @@ else:
     if len(COMPILED_PARAMETERS["forms"])!=len(SOURCE_INDEX):
         raise RuntimeError("P1 compiled Form set differs from Blender registry")
 
+_MIGRATIONS_FILE=HERE/"parameter_contract_migrations.v1.json"
+CONTRACT_MIGRATIONS=(json.loads(_MIGRATIONS_FILE.read_text(encoding="utf-8")).get("migrations",[])
+                     if _MIGRATIONS_FILE.is_file() else [])
+
 with (HERE/"material_inventory.v1.json").open(encoding="utf-8") as fh:
     MATERIAL_DOCUMENT=json.load(fh)
 if MATERIAL_DOCUMENT.get("schema_version")!=1:
@@ -221,7 +225,16 @@ def parameter_contract(family: str, form: str, current_params: dict | None = Non
         descriptor["runtime_mode"]="published_tier_only"
         descriptor["other_valid_values"]="requires_blender_build_and_qa"
         params[name]=descriptor
+    migrations=[{"id":m["id"],"param":m["param"],
+                 "contract_version_from":m["contract_version_from"],
+                 "contract_version_to":m["contract_version_to"],
+                 "numeric_behavior":m["numeric_behavior"],
+                 "legacy_description":m["legacy_description"]}
+                for m in CONTRACT_MIGRATIONS if (m["family"],m["form"])==(family,form)]
+    extra={"contract_version":max(m["contract_version_to"] for m in migrations),
+           "contract_migrations":migrations} if migrations else {}
     return {
+        **extra,
         "family":family, "form":form,
         "source":"live_Blender_registry_snapshot",
         "source_parameters":params,

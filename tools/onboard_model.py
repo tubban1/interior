@@ -22,6 +22,8 @@ GEN=re.compile(r"^interior_engine\.catalog\.items\.([_a-z][_a-z0-9]*):([a-zA-Z][
 SOURCE=ROOT/"cloud/source_form_parameters.v1.json"
 COMPILED=ROOT/"cloud/compiled_parameter_registry.v1.json"
 INVENTORY=ROOT/"cloud/material_inventory.v1.json"
+MIGRATIONS=ROOT/"cloud/parameter_contract_migrations.v1.json"
+NUMERIC_FIELDS=("type","unit","default","minimum","maximum","enum")
 
 class OnboardError(ValueError):pass
 
@@ -138,6 +140,35 @@ def propose(spec:dict)->dict:
                     "run component factory and independent five-stage QA",
     }
 
+def load_migrations()->list:
+    doc=json.loads(MIGRATIONS.read_text(encoding="utf-8")) if MIGRATIONS.is_file() else {}
+    if doc and doc.get("schema_version")!=1:raise OnboardError("Unknown contract migration schema")
+    return doc.get("migrations",[])
+
+def migration_for_change(old_entry:dict,new_entry:dict,migrations:list|None=None):
+    """Return the migration record that exactly authorises old->new, else None.
+
+    A frozen Form contract may change only by an explicit versioned record: one
+    parameter, description-only, identical type/unit/default/range/enum (numeric
+    behaviour unchanged), with exact before/after descriptor SHA-256 values.
+    """
+    if old_entry["family"]!=new_entry["family"] or old_entry["form"]!=new_entry["form"]:return None
+    if old_entry.get("generator")!=new_entry.get("generator"):return None
+    if old_entry["params"].keys()!=new_entry["params"].keys():return None
+    diff=[k for k in old_entry["params"] if old_entry["params"][k]!=new_entry["params"][k]]
+    if len(diff)!=1:return None
+    param=diff[0];before=old_entry["params"][param];after=new_entry["params"][param]
+    if before.keys()!=after.keys():return None
+    if any(before.get(k)!=after.get(k) for k in NUMERIC_FIELDS):return None
+    if [k for k in before if before[k]!=after[k]]!=["description"]:return None
+    for m in (load_migrations() if migrations is None else migrations):
+        if (m["family"],m["form"],m["param"])!=(old_entry["family"],old_entry["form"],param):continue
+        if m.get("changed_fields")!=["description"] or m.get("numeric_behavior")!="unchanged":continue
+        if m["contract_version_to"]!=m["contract_version_from"]+1:continue
+        if m["from_descriptor_sha256"]==digest(before) and m["to_descriptor_sha256"]==digest(after):
+            return m
+    return None
+
 def sync_source(source:dict,*,apply:bool=False,blender_provenance:bool=False)->dict:
     current=json.loads(SOURCE.read_text(encoding="utf-8"))
     if not isinstance(source,dict) or source.get("schema_version")!=1 or not source.get("blender_version"):
@@ -151,7 +182,12 @@ def sync_source(source:dict,*,apply:bool=False,blender_provenance:bool=False)->d
     if len(latest)!=len(source["forms"]):raise OnboardError("Duplicate Family/Form registration")
     removed=set(old)-set(latest)
     changed={k for k in old.keys()&latest.keys() if old[k]!=latest[k]}
-    if removed or changed:
+    migrated=[]
+    for key in sorted(changed):
+        record=migration_for_change(old[key],latest[key])
+        if record is not None:migrated.append(record["id"])
+    unauthorised={k for k in changed if migration_for_change(old[k],latest[k]) is None}
+    if removed or unauthorised:
         raise OnboardError("Existing source Form deleted/changed; separate migration required")
     families={x["family"] for x in catalog_discovery.inventory()["families"]}
     additions=sorted(set(latest)-set(old))
@@ -178,6 +214,7 @@ def sync_source(source:dict,*,apply:bool=False,blender_provenance:bool=False)->d
         apply_atomic_registry(ROOT,staged)
     return {"status":"source_synced" if apply else "sync_dry_run",
             "new_forms":[{"family":a,"form":b} for a,b in additions],
+            "migrated_contracts":migrated,
             "existing_forms_preserved":len(old),"compiled_forms":len(latest),
             "family_shards":len(shards)-1,
             "schema_sha256":digest(compiled),

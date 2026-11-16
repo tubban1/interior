@@ -1,0 +1,31 @@
+{
+  "migrations": [
+    {
+      "changed_fields": [
+        "description"
+      ],
+      "contract_version_from": 1,
+      "contract_version_to": 2,
+      "description": "Outer width across both ceiling-shoe edges (contract v2: same numeric meaning as v1 width; hanger-tube clear span = width - 17.8 cm, 117.2 cm at the 135 default)",
+      "family": "ladder_rack",
+      "form": "ceiling",
+      "from_descriptor_sha256": "67a0c8e7c6b8c96eb3a1a7f2921b409fe1c096f5bcaeded5c8962ef910a92681",
+      "id": "ladder_rack-ceiling-width-v2",
+      "legacy_clients": "width=135 still means 135 cm outer shoe width everywhere; stored designs and published tiers keep identical geometry. Clear span must not be read from width.",
+      "legacy_description": "Overall two-hanger clear span",
+      "measured_geometry": {
+        "clear_span_offset_cm": 17.8,
+        "derivation": "hanger centre x=+-(width/2-6.5); tube radius 2.4 cm; clear span = (width-13)-4.8",
+        "evidence": "docs/asset-admissions/media_console/low/1.0.0-d013c027-claude-rights-scan.json handoff_blocker; docs/audits/STAGE4_NIGHT70_ROUND2_THREE_REPAIRS_20261116.md",
+        "hanger_clear_span_cm": 117.2,
+        "outer_width_cm": 135.0,
+        "param_value_cm": 135
+      },
+      "numeric_behavior": "unchanged",
+      "param": "width",
+      "to_descriptor_sha256": "53b5b3cb20f35c873f42007c01dc822ea705affb899c9367c3e993a58ca91e22"
+    }
+  ],
+  "policy": "A frozen Form parameter contract may change only through a record here: exact before/after descriptor SHA-256, description-only fields, numeric behaviour unchanged. Anything else is still rejected by tools/onboard_model.py sync_source.",
+  "schema_version": 1
+}
