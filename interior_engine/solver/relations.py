@@ -108,7 +108,8 @@ def resolve(scene,space,models):
             if mount=="wall":
                 z=float(p.get("height_cm",150))-size[2]/2-base["min"][2]
             elif mount=="ceiling":
-                z=float(space["parameters"]["ceiling"]["height_cm"])-size[2]
+                # Anchoring by the *actual local top*, not bbox height, supports nonzero min.z.
+                z=float(space["parameters"]["ceiling"]["height_cm"])-base["max"][2]
         elif relation=="zone":
             zoneid=p["zone"]
             if zoneid not in zones:
@@ -124,7 +125,8 @@ def resolve(scene,space,models):
             reason=f"zone {zoneid} at {at}"
             if mount=="ceiling":
                 from interior_engine.space.layout import roof_height
-                z=roof_height(space["parameters"],x,y)-size[2]-8
+                # Preserve the deliberate 8cm zone clearance while respecting local top.
+                z=roof_height(space["parameters"],x,y)-base["max"][2]-8
             elif mount=="wall":
                 z=float(p.get("height_cm",150))-size[2]/2
         else:
