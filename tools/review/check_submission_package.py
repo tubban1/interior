@@ -25,7 +25,9 @@ def validate() -> None:
     ext = plugin["extensions"]["com.openai"]
     interface = ext["interface"]
     review = ext["review"]
-    assert plugin["name"] == interface["displayName"] == "interior"
+    assert plugin["name"] == "interior", "The canonical package/server identifier must stay interior"
+    # The public human-readable displayName (e.g. World2 Interior) is separate
+    # from the stable internal lowercase package id; its length is checked below.
     assert cases["test_cases"] == review["test_cases"], "Review case mirror drift"
     positive = review["test_cases"]["positive"]
     negative = review["test_cases"]["negative"]
