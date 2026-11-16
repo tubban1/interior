@@ -17,11 +17,12 @@ RIBBONS = ["ribbon_ivory", "ribbon_rust", "ribbon_sage", "ribbon_gold"]
 RT = .12   # ribbon thickness (cm)
 
 
-def _band(V, F, FM, W, D, H, lid_h, inset, rw, lift, axis):
-    """Ribbon band around the box along X (axis 0) or Y (axis 1), stepping out over the lid."""
-    half_b = (W if axis == 0 else D) / 2 - inset + RT / 2 + lift
-    half_l = (W if axis == 0 else D) / 2 + RT / 2 + lift
-    zt = H + RT / 2 + lift; zl = H - lid_h
+def _band(V, F, FM, W, D, H, lid_h, inset, rw, lift, axis, gap=0.0):
+    """Ribbon band around the box along X (axis 0) or Y (axis 1), stepping out over the lid.
+    `gap` lifts the band's inner face off the paper (0 = flush, as built for gift_box/cube)."""
+    half_b = (W if axis == 0 else D) / 2 - inset + RT / 2 + lift + gap
+    half_l = (W if axis == 0 else D) / 2 + RT / 2 + lift + gap
+    zt = H + RT / 2 + lift + gap; zl = H - lid_h
     path = [(-half_b, .25), (-half_b, zl - .3), (-half_l, zl), (-half_l, zt - .4), (-half_l + .4, zt),
             (half_l - .4, zt), (half_l, zt - .4), (half_l, zl), (half_b, zl - .3), (half_b, .25)]
     pts = [Vector((u, 0, z)) if axis == 0 else Vector((0, u, z)) for u, z in path]
@@ -35,7 +36,7 @@ def _band(V, F, FM, W, D, H, lid_h, inset, rw, lift, axis):
     strip(V, F, FM, 0, dense, [side] * len(dense), rw, RT)
 
 
-def _bow(V, F, FM, H, rw, size, r, axis_yaw):
+def _bow(V, F, FM, H, rw, size, r, axis_yaw, tail_scale=1.0):
     zk = H + 2 * RT + .9 * size / 6
     for s in (0, 1):
         yaw = axis_yaw + math.pi * s + r.uniform(-.12, .12)
@@ -61,7 +62,7 @@ def _bow(V, F, FM, H, rw, size, r, axis_yaw):
         # tail: from the knot down onto the lid, lying on it, ending in a soft curl
         ty = yaw + math.radians(r.uniform(28, 40)) * (1 if s else -1)
         tu = Vector((math.cos(ty), math.sin(ty), 0)); ts = Vector((-math.sin(ty), math.cos(ty), 0))
-        Lt = size * r.uniform(.55, .7)
+        Lt = size * r.uniform(.55, .7) * tail_scale
         tp = [Vector((0, 0, zk - .3))]
         for i in range(1, 13):
             t = i / 12
@@ -70,7 +71,7 @@ def _bow(V, F, FM, H, rw, size, r, axis_yaw):
         strip(V, F, FM, 0, tp, [ts] * len(tp), rw, RT)
 
 
-def _box(p, name, r):
+def _box(p, name, r, gap=0.0, tail_scale=1.0):
     o = root(name)
     W, D, H = p["width"], p["depth"], p["height"]
     lid_h = min(4.0, max(1.6, H * .22)); inset = .25
@@ -78,15 +79,15 @@ def _box(p, name, r):
     rounded_box(o, "lid", (W, D, lid_h), (0, 0, H - lid_h / 2), p["paper"], .35, 3)
     rw = p["ribbon_width"]
     V, F, FM = [], [], []
-    _band(V, F, FM, W, D, H, lid_h, inset, rw, 0, 0)
+    _band(V, F, FM, W, D, H, lid_h, inset, rw, 0, 0, gap)
     if p["ribbon"] == "cross":
-        _band(V, F, FM, W, D, H, lid_h, inset, rw, RT, 1)
+        _band(V, F, FM, W, D, H, lid_h, inset, rw, RT + gap, 1, gap)
     mesh_object(o, "ribbon", V, F, [p["ribbon_color"]], FM)
     if p["bow"] == "on":
         V, F, FM = [], [], []
         size = min(W, D) * .55 + 3
-        Hb = H + (RT if p["ribbon"] == "cross" else 0)
-        _bow(V, F, FM, Hb, rw, size, r, math.radians(35))
+        Hb = H + (RT + 2 * gap if p["ribbon"] == "cross" else gap)
+        _bow(V, F, FM, Hb, rw, size, r, math.radians(35), tail_scale)
         mesh_object(o, "bow", V, F, [p["ribbon_color"]], FM)
         zk = Hb + 2 * RT + .9 * size / 6
         rounded_box(o, "bow_knot", (rw * .95, rw * 1.25, max(1.2, size * .16)), (0, 0, zk - .1), p["ribbon_color"], .45, 3)
@@ -99,7 +100,10 @@ def cube(p):
 
 
 def flat(p):
-    return _box(p, "gift_box_flat", rng(p["seed"], 157))
+    # 2026-11-16 batch1 QA: the flush ribbon z-fought the paper on the box sides (whitish smudges)
+    # and a full-length tail hung over the lid edge as a stray sliver. The flat box lifts the
+    # ribbon 0.4 mm off the paper and keeps the tails on the lid. gift_box/cube (published) is unchanged.
+    return _box(p, "gift_box_flat", rng(p["seed"], 157), gap=.04, tail_scale=.62)
 
 
 def install(register):

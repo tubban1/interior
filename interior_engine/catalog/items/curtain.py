@@ -156,6 +156,12 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
     hem = [V[rows * (cols + 1) + i] for i in range(0, cols + 1)]
     # visible rolled hem (0.8 cm roll), tucked up so its underside is level with the cloth edge
     hem = [(x, y, z + .4) for x, y, z in hem]
+    # 2026-11-16 batch1 QA (one folded face on the left hem): at the deepest crests the pleat
+    # radius (~0.4 cm) equals the 0.4 cm roll radius, so the swept tube turned inside out. Two
+    # [1, 2, 1] smoothing passes (ends fixed) open the crest radius of the roll's centre line.
+    for _ in range(2):
+        hem = [hem[0]] + [tuple((hem[i - 1][c] + 2 * hem[i][c] + hem[i + 1][c]) / 4 for c in range(3))
+                          for i in range(1, len(hem) - 1)] + [hem[-1]]
     add_sweep(HV, HF, HM, 0, hem, [.4] * len(hem), sides=10)
     mesh_object(o, part + "_hem", HV, HF, [p["fabric"]], smooth=True)
     # ring x positions: one ring per wavelength at the top edge
