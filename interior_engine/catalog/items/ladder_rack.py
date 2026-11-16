@@ -22,7 +22,14 @@ def ceiling(p):
   y=-d*.3+i*(d*.6)/(p["crossbars"]-1)
   # Ends overlap the U-hanger centreline on both sides, instead of floating.
   cube(o,"cross_support_%d"%i,(w-13,2.8,2.8),(0,y,6.4),m,.4)
- set_dynamic(o,support_surfaces=[{"name":"ladder_support","kind":"overhead_rack","surface_height_cm":6,"size_cm":[w-13,d-8],"center_cm":[0,0,6],"max_load_kg":0}],component_rules={"fixed_parts":["ceiling_shoe_left","ceiling_shoe_right"],"repeat_modules":["cross_support_%d"%i for i in range(p["crossbars"])],"material_slots":{"hangers":"metal","retainers":"metal"},"anchor_rules":{"load_certificate_required":True,"overhead_structure_unverified":True}})
+ # 2026-11-16 compatible contract clarification (ladder_rack v1, no schema change): the registered
+ # parameter text "Overall two-hanger clear span" stays byte-identical and the geometry for every
+ # width value is unchanged, so existing clients see identical results. Machine-readable
+ # semantics state what `width` measures and what the usable span between hanger tubes is.
+ width_semantics={"parameter":"width","measures":"overall outside width across both ceiling shoes",
+                  "hanger_centre_span_cm":round(w-13,2),"usable_clear_span_cm":round(w-13-2*2.4,2),
+                  "contract_version":"ladder_rack/ceiling@1 (unchanged)"}
+ set_dynamic(o,width_semantics=width_semantics,support_surfaces=[{"name":"ladder_support","kind":"overhead_rack","surface_height_cm":6,"size_cm":[w-13,d-8],"center_cm":[0,0,6],"max_load_kg":0}],component_rules={"fixed_parts":["ceiling_shoe_left","ceiling_shoe_right"],"repeat_modules":["cross_support_%d"%i for i in range(p["crossbars"])],"material_slots":{"hangers":"metal","retainers":"metal"},"anchor_rules":{"load_certificate_required":True,"overhead_structure_unverified":True}})
  return o
 def install(register):
  p={"width":number("width",135,105,180,"Overall two-hanger clear span"),"depth":number("depth",47,35,66,"Overhead ladder rack outside depth"),"drop":number("drop",42,30,58,"Ceiling shoe to hanger base drop"),"crossbars":{"type":"integer","default":4,"minimum":3,"maximum":6,"description":"Independent rack transverse supports","unit":"count"},"metal":choice("metal_dark",("metal_dark","stainless"),"Ceiling hanger material")}
