@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:openai/gpt-6",
+  "producer_agent": "openai/codex",
+  "target": "drying_rack/freestanding",
+  "source_commit": "a4585fc1b1def22bf7f9874f910c5b79ea8eab8e",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_existing_model_repairs_20261116\\comparisons\\drying_rack__freestanding-831600fa.png",
+  "proof_image_type": "Blender technical before/after four view montage",
+  "vision_assessment": {
+    "model_id": "vision:openai/gpt-6",
+    "glb_sha256": "831600faeba22fb7b5e4419d8fb7956fd37321ea5f8ddb1bed99097109694d85",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "4d66598d51f872deeee8626559dec4f670bd42142fd3b2f681885035d224b26e"
+  },
+  "review_method": "Actual model vision examination of the file delivered over OWL LAB",
+  "browser_device_qa": "NOT_PERFORMED_IN_THIS_REVIEW",
+  "rights": "NOT_CHECKED_IN_THIS_REVIEW",
+  "stage4_ready": false,
+  "published": false,
+  "reviewed_utc": "2026-11-16T11:50:47.7903031Z",
+  "source_glb_sha256": "831600faeba22fb7b5e4419d8fb7956fd37321ea5f8ddb1bed99097109694d85"
+}

@@ -1,0 +1,100 @@
+{
+  "version": "1.0",
+  "family": "umbrella_cabinet",
+  "form": "open",
+  "generator": "interior_engine.catalog.items.umbrella_cabinet:open",
+  "params": {
+    "width": {
+      "type": "number",
+      "default": 35,
+      "minimum": 28,
+      "maximum": 46,
+      "description": "Open umbrella holder width",
+      "unit": "cm"
+    },
+    "depth": {
+      "type": "number",
+      "default": 27,
+      "minimum": 24,
+      "maximum": 38,
+      "description": "Holder depth",
+      "unit": "cm"
+    },
+    "height": {
+      "type": "number",
+      "default": 73,
+      "minimum": 62,
+      "maximum": 91,
+      "description": "Full rack height",
+      "unit": "cm"
+    },
+    "bars": {
+      "type": "integer",
+      "default": 6,
+      "minimum": 4,
+      "maximum": 9,
+      "description": "Actually modeled inner grille bars",
+      "unit": "count"
+    },
+    "metal": {
+      "type": "string",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "stainless"
+      ],
+      "default": "metal_dark",
+      "description": "Basket outer uprights",
+      "unit": "unitless"
+    },
+    "tray": {
+      "type": "string",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "default": "stainless",
+      "description": "Drainage receiver",
+      "unit": "unitless"
+    }
+  },
+  "metadata": {
+    "bbox_cm": {
+      "min": [
+        -17.5,
+        -13.5,
+        0
+      ],
+      "max": [
+        17.5,
+        13.5,
+        73
+      ],
+      "size": [
+        35,
+        27,
+        73
+      ]
+    },
+    "mount": "floor",
+    "role": "storage",
+    "clearance_cm": {
+      "front": 25,
+      "side": 8
+    },
+    "support_surfaces": [],
+    "description": "Truly open metal umbrella holder with drip receiver and individually spaced lattice supports, not a solid cabinet."
+  },
+  "layout_rules": [
+    {
+      "relation": "floor",
+      "description": "Set against entry wall with contained wet umbrella drip area."
+    }
+  ],
+  "thumbnail": "output/catalog/thumbnails/umbrella_cabinet_open_f043056bf945221e.png",
+  "catalog_label_params": [
+    "height",
+    "bars",
+    "metal"
+  ]
+}

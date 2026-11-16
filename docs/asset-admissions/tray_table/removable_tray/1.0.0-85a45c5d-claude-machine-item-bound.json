@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "sha256": "85a45c5d5d43df53fed8a0f454125fc22f1e246888658e3d54ce5122db8379c5",
+  "blender_reimport": true,
+  "item_metadata_sha256": "c290751aa096daaa3e01acf319f9cd27df9ba7e2af9255eb27712e90049f1282",
+  "facts": {
+    "bbox_cm": [
+      57.0,
+      39.0,
+      61.0
+    ],
+    "blender": "5.2.3 LTS",
+    "degenerate_faces": 0,
+    "mesh_objects": 19,
+    "triangles": 3156,
+    "materials": [
+      "Interior/oak",
+      "Interior/walnut"
+    ],
+    "objects_without_material": 0,
+    "unwelded_gltf_boundary_edges": 5196
+  },
+  "metadata_bbox_cm": [
+    57.0,
+    39.0,
+    61.0
+  ],
+  "producer_machine_qa_sha256": "e7df93b3684ace88b75ceef74e9294d7dfc0844868b661a02e98d98bc377b78d",
+  "producer_reimport_material_errors": [],
+  "parameter_cases": 13,
+  "reviewer": "system:claude/blender-5.2.3-reimport",
+  "checked_utc": "2026-11-16T12:48:49.675911+00:00",
+  "note": "boundary edge count is from un-welded glTF import (seam-split vertices); not a manifold claim"
+}

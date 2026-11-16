@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:step_light/form:recessed",
+  "attempt_id": "work-p0-step-light-recessed-d3071fb",
+  "contract_sha256": "f8e5d739d51b4ca10a82c11e8fcab166f154781dc74c4bbbe65fc4ef143a0308",
+  "source_commit": "d3071fb519fba8b3d7849ea783f458fe82474ed4",
+  "executor": {
+    "agent": "openai/codex-evidence-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:18:27.347207+00:00",
+  "previous_packet_sha256": "cbafddec97b232154ec297927ab29d8cad472b396f0413141d16b78e611a4b0c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "20d62be45942ffb2dd26a1309b4c50a47958ba8cd096fbc3d68143ecfcd64f13"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "9cab0b15f2e95d06f16c42f2fc9dea030e8c186a0c15159bae63c791e90711e3"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "558f492db8a887c6cfcf1661185b7067ba56e19856b21833bcc37e08f303d8dc"
+    }
+  ]
+}

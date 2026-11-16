@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:drying_rack/form:freestanding",
+  "attempt_id": "work-p0-drying-rack-freestanding-a4585fc",
+  "contract_sha256": "3cf0223d2bc104a7edffd9a5016d1a68ff6c74e82b6a43d83ce33f76a97c3c44",
+  "source_commit": "a4585fc1b1def22bf7f9874f910c5b79ea8eab8e",
+  "executor": {
+    "agent": "openai/codex-evidence-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:18:26.266740+00:00",
+  "previous_packet_sha256": "4c13e56ca29f904e9fa7c1033c209d62316d58e3188125ae65531f0d206d8288",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "831600faeba22fb7b5e4419d8fb7956fd37321ea5f8ddb1bed99097109694d85"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "fb28c8ea4a15562acc9f9d61caca1a3d0c330c078ee20450b529ed957889659f"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "6f3dbbbc2a7c0f97c3958fcffe8b121bebe0a7685a036f58b685fcd795db5d05"
+    }
+  ]
+}

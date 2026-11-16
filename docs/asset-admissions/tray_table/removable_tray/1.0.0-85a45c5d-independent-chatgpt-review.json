@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:openai/gpt-6",
+  "producer_agent": "openai/codex",
+  "target": "tray_table/removable_tray",
+  "source_commit": "d3071fb519fba8b3d7849ea783f458fe82474ed4",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_existing_model_repairs_20261116\\comparisons\\tray_table__removable_tray-85a45c5d.png",
+  "proof_image_type": "Blender technical before/after four view montage",
+  "vision_assessment": {
+    "model_id": "vision:openai/gpt-6",
+    "glb_sha256": "85a45c5d5d43df53fed8a0f454125fc22f1e246888658e3d54ce5122db8379c5",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "811159971e899d64b9f05fdb6d71420de09cd8769ccdb00bf277f8b0c36c7db4"
+  },
+  "review_method": "Actual model vision examination of the file delivered over OWL LAB",
+  "browser_device_qa": "NOT_PERFORMED_IN_THIS_REVIEW",
+  "rights": "NOT_CHECKED_IN_THIS_REVIEW",
+  "stage4_ready": false,
+  "published": false,
+  "reviewed_utc": "2026-11-16T11:50:47.8078744Z",
+  "source_glb_sha256": "85a45c5d5d43df53fed8a0f454125fc22f1e246888658e3d54ce5122db8379c5"
+}

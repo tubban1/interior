@@ -1,0 +1,62 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:step_light/form:recessed",
+  "attempt_id": "work-p0-step-light-recessed-d3071fb",
+  "contract_sha256": "f8e5d739d51b4ca10a82c11e8fcab166f154781dc74c4bbbe65fc4ef143a0308",
+  "source_commit": "d3071fb519fba8b3d7849ea783f458fe82474ed4",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:48:50.634355+00:00",
+  "previous_packet_sha256": "d9f244e03842130bde6fe5123e78eb6ccde1610dd28dfe55716fa5a814cbbc08",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "20d62be45942ffb2dd26a1309b4c50a47958ba8cd096fbc3d68143ecfcd64f13"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "f0a769dc7c98445d43b4f6a3ff9d2cfd0fd66d39f60a2a1e5e077be0dd389308"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "d0114776d8abed314e97388ac1ed1b3c2adfa29b9e11cdf930cb3e809c45bd34"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "c85fdd23808d4d8d2094e2d4d64f6621ea78a4d3a474e3dbf7b4a3148c19256b"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified_stage4.json",
+      "sha256": "409bb853a231a16dd062b4d4c1b2d0d406d7732f2f897a62d6707235370c8c06"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "454cf0f4f98abefd87132ba2eb4f9b9aad090432b4c1f8b876bc714d6ad862a3"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "codex_stage3.packet.json",
+      "sha256": "68fbcc27548e692607d868392dc380e2790ccb75b908b8a1617be8e8d1ecf010"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "92279f69f5fb0babd10ec874407e9cafb3bd4ff34ad497a439281fe97adee235"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "eb523e7f74f06e8358b95249b2139e6b1dcdb64df9529920f6eea61dad90e724"
+    }
+  ]
+}

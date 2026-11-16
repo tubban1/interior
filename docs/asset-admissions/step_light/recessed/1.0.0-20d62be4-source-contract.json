@@ -1,0 +1,92 @@
+{
+  "version": "1.0",
+  "family": "step_light",
+  "form": "recessed",
+  "generator": "interior_engine.catalog.items.step_light:recessed",
+  "params": {
+    "width": {
+      "type": "number",
+      "default": 23,
+      "minimum": 18,
+      "maximum": 34,
+      "description": "Recessed guide light width",
+      "unit": "cm"
+    },
+    "height": {
+      "type": "number",
+      "default": 10,
+      "minimum": 8,
+      "maximum": 15,
+      "description": "Exterior step faceplate height",
+      "unit": "cm"
+    },
+    "depth": {
+      "type": "number",
+      "default": 9,
+      "minimum": 7,
+      "maximum": 12,
+      "description": "In-wall electrical can depth",
+      "unit": "cm"
+    },
+    "trim": {
+      "type": "string",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "stainless"
+      ],
+      "default": "metal_dark",
+      "description": "Escutcheon",
+      "unit": "unitless"
+    },
+    "diffuser": {
+      "type": "string",
+      "enum": [
+        "glass_opal",
+        "bulb_opal"
+      ],
+      "default": "glass_opal",
+      "description": "Diffuser finish",
+      "unit": "unitless"
+    }
+  },
+  "metadata": {
+    "bbox_cm": {
+      "min": [
+        -11.5,
+        -4.5,
+        0
+      ],
+      "max": [
+        11.5,
+        4.5,
+        10
+      ],
+      "size": [
+        23,
+        9,
+        10
+      ]
+    },
+    "mount": "wall",
+    "role": "lighting",
+    "clearance_cm": {
+      "front": 10,
+      "behind": 12
+    },
+    "support_surfaces": [],
+    "description": "Low recessed marker fixture with real anti-glare aperture, mounting can and three louvres; electrical installation unverified."
+  },
+  "layout_rules": [
+    {
+      "relation": "wall",
+      "description": "Recess near step riser at approved electrical elevation with wall depth allowance."
+    }
+  ],
+  "thumbnail": "output/catalog/thumbnails/step_light_recessed_2ce09d4d10ec0bac.png",
+  "catalog_label_params": [
+    "width",
+    "height",
+    "trim"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:knife_block/form:magnetic",
+  "attempt_id": "work-p0-knife-block-magnetic-a4585fc",
+  "contract_sha256": "3c6b22d02ddc0c4f0eca9d9d3ac3c20eeb309c74fd14cbe7a1333003130fe7ed",
+  "source_commit": "a4585fc1b1def22bf7f9874f910c5b79ea8eab8e",
+  "executor": {
+    "agent": "openai/codex-evidence-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:18:26.669964+00:00",
+  "previous_packet_sha256": "f3c411a34af7e159a03ec28b4dbc8fa3d1b31430fb6ce658b8f3849593ee7968",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "5aea740cf146293935fc7e7a845582f33e20a3796b88fdee24b6e15ade1df265"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "ffb1ec157f44a0d9587c6107077789b96c14ca3991f3f1613e262d9d88eaea44"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "cbf529abcad872be10dce38d71a861a8595dca0272d70b63ea70f2c4a93cad36"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "fe380f3f6e9896b27f4d9ceb2378fccbb4a1ab46fcc28517e363422d4e0a777b"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified_stage4.json",
+      "sha256": "21226d74ab42e771f4412a7dc936e577cfa5e7767d7f35740f956513aec8e8dd"
+    }
+  ]
+}

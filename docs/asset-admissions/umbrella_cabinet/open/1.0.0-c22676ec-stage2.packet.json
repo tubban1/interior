@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:umbrella_cabinet/form:open",
+  "attempt_id": "work-p0-umbrella-cabinet-open-a4585fc",
+  "contract_sha256": "b62ee77862cb041a5dd1a02bedd9aa3a48c88748a825fd92847d796416987660",
+  "source_commit": "a4585fc1b1def22bf7f9874f910c5b79ea8eab8e",
+  "executor": {
+    "agent": "openai/codex-evidence-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:18:25.608719+00:00",
+  "previous_packet_sha256": "fc19cf6106d4168532fa86bfefb949c837bb6a8e2a61a64e9579158d6520182b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "c22676ec5522bef2aff068a5cb409f307cf50b481a05b6da1eee0f49b700a648"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "c04e04c0897264422b049633dc6d063137ec58314f700077e9f55a45318f8e13"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "235fc3411a79437fe834649e44c428bf4500bf037d91a3c1b746fdd53c10e8f7"
+    }
+  ]
+}

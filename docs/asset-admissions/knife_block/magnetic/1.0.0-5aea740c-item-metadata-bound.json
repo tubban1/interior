@@ -1,0 +1,124 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 13,
+    "height": 30,
+    "trim": "metal_dark",
+    "width": 35
+  },
+  "bbox_cm": {
+    "max": [
+      17.5,
+      6.5,
+      30.0
+    ],
+    "min": [
+      -17.5,
+      -6.5,
+      0.0
+    ],
+    "size": [
+      35.0,
+      13.0,
+      30.0
+    ]
+  },
+  "clamps": [],
+  "family": "knife_block",
+  "form": "magnetic",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/dark_wood",
+        "mean_srgb": [
+          0.2472,
+          0.2598,
+          0.2188
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 20,
+    "texture_px": 1024
+  },
+  "input_params": {
+    "body": "lacquer_sage",
+    "depth": 13,
+    "height": 30,
+    "trim": "metal_dark",
+    "width": 35
+  },
+  "item_id": "knife_block_magnetic_f4ad93d320ceefa9",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        17.5,
+        6.5,
+        30.0
+      ],
+      "min": [
+        -17.5,
+        -6.5,
+        0.0
+      ],
+      "size": [
+        35.0,
+        13.0,
+        30.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "ChatGPT-authored distinct topology for knife_block/magnetic; geometry is a visual reference, not a safety-certified product",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "a912f5382a0a935e373afb2220b32428cafc74dc877492b4f076f3f11356e2fc",
+  "version": "1.0"
+}

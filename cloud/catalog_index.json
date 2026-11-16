@@ -1,5 +1,5 @@
 {
-  "count": 143,
+  "count": 149,
   "families": [
     "air_purifier",
     "armchair",
@@ -19,6 +19,7 @@
     "cake",
     "candle",
     "chair",
+    "chaise_longue",
     "changing_table",
     "chest_of_drawers",
     "child_bed",
@@ -37,6 +38,7 @@
     "desk",
     "detergent_shelf",
     "drawing_table",
+    "drying_rack",
     "dumbbell_rack",
     "fan",
     "flowers",
@@ -50,6 +52,7 @@
     "headboard",
     "home_climbing_wall",
     "kitchen_sink",
+    "knife_block",
     "lamp",
     "laundry_cabinet",
     "media_console",
@@ -73,6 +76,7 @@
     "shoe_rack",
     "side_table",
     "sofa",
+    "step_light",
     "stool",
     "storage_basket",
     "storage_cube",
@@ -87,6 +91,8 @@
     "tool_chest",
     "toy_storage",
     "tray",
+    "tray_table",
+    "umbrella_cabinet",
     "utility_shelf",
     "vacuum",
     "vase",
@@ -6305,6 +6311,222 @@
     {
       "bbox_cm": {
         "max": [
+          36.5,
+          89.5,
+          72.0
+        ],
+        "min": [
+          -36.5,
+          -89.126,
+          0.0
+        ],
+        "size": [
+          73.0,
+          178.626,
+          72.0
+        ]
+      },
+      "default_params": {
+        "back_height": 64,
+        "fabric": "linen_oat",
+        "frame": "walnut",
+        "incline": 22,
+        "length": 179,
+        "seat_height": 43,
+        "width": 73
+      },
+      "dimension_parameters": {
+        "back_height": {
+          "default": 64,
+          "maximum": 78,
+          "minimum": 50,
+          "unit": "cm"
+        },
+        "incline": {
+          "default": 22,
+          "maximum": 38,
+          "minimum": 12,
+          "unit": "degrees"
+        },
+        "length": {
+          "default": 179,
+          "maximum": 203,
+          "minimum": 165,
+          "unit": "cm"
+        },
+        "seat_height": {
+          "default": 43,
+          "maximum": 48,
+          "minimum": 38,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 73,
+          "maximum": 88,
+          "minimum": 64,
+          "unit": "cm"
+        }
+      },
+      "family": "chaise_longue",
+      "form": "single",
+      "layout_rules": [
+        {
+          "description": "Requires full-length lounge footprint and head clearance.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            36.5,
+            89.5,
+            72.0
+          ],
+          "min": [
+            -36.5,
+            -89.126,
+            0.0
+          ],
+          "size": [
+            73.0,
+            178.626,
+            72.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 50,
+          "front": 90,
+          "side": 40
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "lounger_recline_not_animated": true
+          },
+          "fixed_parts": [
+            "long_underframe",
+            "seat_deck",
+            "elongated_seat",
+            "inclined_headrest",
+            "inclined_upholstery_cradle"
+          ],
+          "material_slots": {
+            "frame": "wood",
+            "upholstery": "fabric"
+          },
+          "reposition_supports": [
+            "chassis_leg_0_0",
+            "chassis_leg_0_1",
+            "chassis_leg_1_0",
+            "chassis_leg_1_1"
+          ]
+        },
+        "description": "Long upholstered chaise lounge with separately angled headrest, four real fixed-section legs and side bolsters.",
+        "mount": "floor",
+        "role": "seating",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              17.900000000000002,
+              50
+            ],
+            "kind": "seat",
+            "max_load_kg": 120,
+            "name": "seat",
+            "size_cm": [
+              62,
+              107.39999999999999
+            ],
+            "surface_height_cm": 50
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "back_height": {
+          "default": 64,
+          "description": "Reclining head support rise",
+          "maximum": 78,
+          "minimum": 50,
+          "type": "number",
+          "unit": "cm"
+        },
+        "fabric": {
+          "default": "linen_oat",
+          "description": "Full upholstery",
+          "enum": [
+            "linen_oat",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "frame": {
+          "default": "walnut",
+          "description": "Visible chaise rails and legs",
+          "enum": [
+            "walnut",
+            "oak",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "incline": {
+          "default": 22,
+          "description": "Back incline geometric setting",
+          "maximum": 38,
+          "minimum": 12,
+          "type": "number",
+          "unit": "degrees"
+        },
+        "length": {
+          "default": 179,
+          "description": "Lounger head-to-foot length",
+          "maximum": 203,
+          "minimum": 165,
+          "type": "number",
+          "unit": "cm"
+        },
+        "seat_height": {
+          "default": 43,
+          "description": "Main seating platform",
+          "maximum": 48,
+          "minimum": 38,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 73,
+          "description": "Seat outside width",
+          "maximum": 88,
+          "minimum": 64,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            17.900000000000002,
+            50
+          ],
+          "kind": "seat",
+          "max_load_kg": 120,
+          "name": "seat",
+          "size_cm": [
+            62,
+            107.39999999999999
+          ],
+          "surface_height_cm": 50
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
           55.0,
           29.0,
           98.0
@@ -10403,6 +10625,138 @@
     {
       "bbox_cm": {
         "max": [
+          63.809,
+          30.0,
+          98.897
+        ],
+        "min": [
+          -63.809,
+          -30.0,
+          0.0
+        ],
+        "size": [
+          127.617,
+          60.0,
+          98.897
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 60,
+        "height": 99,
+        "trim": "metal_dark",
+        "width": 128
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 60,
+          "maximum": 72.0,
+          "minimum": 48.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 99,
+          "maximum": 118.8,
+          "minimum": 79.2,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 128,
+          "maximum": 153.6,
+          "minimum": 102.4,
+          "unit": "cm"
+        }
+      },
+      "family": "drying_rack",
+      "form": "freestanding",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            63.809,
+            30.0,
+            98.897
+          ],
+          "min": [
+            -63.809,
+            -30.0,
+            0.0
+          ],
+          "size": [
+            127.617,
+            60.0,
+            98.897
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "X-legged freestanding clothes drying rack with two folding side wings and 18 real bars",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 60,
+          "description": "External depth cm",
+          "maximum": 72.0,
+          "minimum": 48.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 99,
+          "description": "External height cm",
+          "maximum": 118.8,
+          "minimum": 79.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 128,
+          "description": "External width cm",
+          "maximum": 153.6,
+          "minimum": 102.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           60.5,
           27.0,
           105.0
@@ -12605,6 +12959,138 @@
           "description": "Sink outer width",
           "maximum": 85,
           "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          17.5,
+          6.5,
+          30.0
+        ],
+        "min": [
+          -17.5,
+          -6.5,
+          0.0
+        ],
+        "size": [
+          35.0,
+          13.0,
+          30.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 13,
+        "height": 30,
+        "trim": "metal_dark",
+        "width": 35
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 13,
+          "maximum": 15.6,
+          "minimum": 10.4,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 30,
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 35,
+          "maximum": 42.0,
+          "minimum": 28.0,
+          "unit": "cm"
+        }
+      },
+      "family": "knife_block",
+      "form": "magnetic",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.5,
+            6.5,
+            30.0
+          ],
+          "min": [
+            -17.5,
+            -6.5,
+            0.0
+          ],
+          "size": [
+            35.0,
+            13.0,
+            30.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for knife_block/magnetic; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 13,
+          "description": "External depth cm",
+          "maximum": 15.6,
+          "minimum": 10.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 30,
+          "description": "External height cm",
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 35,
+          "description": "External width cm",
+          "maximum": 42.0,
+          "minimum": 28.0,
           "type": "number",
           "unit": "cm"
         }
@@ -18739,6 +19225,159 @@
     {
       "bbox_cm": {
         "max": [
+          11.5,
+          4.5,
+          10.0
+        ],
+        "min": [
+          -11.5,
+          -4.5,
+          0.0
+        ],
+        "size": [
+          23.0,
+          9.0,
+          10.0
+        ]
+      },
+      "default_params": {
+        "depth": 9,
+        "diffuser": "glass_opal",
+        "height": 10,
+        "trim": "metal_dark",
+        "width": 23
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 9,
+          "maximum": 12,
+          "minimum": 7,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 10,
+          "maximum": 15,
+          "minimum": 8,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 23,
+          "maximum": 34,
+          "minimum": 18,
+          "unit": "cm"
+        }
+      },
+      "family": "step_light",
+      "form": "recessed",
+      "layout_rules": [
+        {
+          "description": "Recess near step riser at approved electrical elevation with wall depth allowance.",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            11.5,
+            4.5,
+            10.0
+          ],
+          "min": [
+            -11.5,
+            -4.5,
+            0.0
+          ],
+          "size": [
+            23.0,
+            9.0,
+            10.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 12,
+          "front": 10
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "external_wiring_unverified": true,
+            "wall_recess_depth_cm": 9
+          },
+          "fixed_parts": [
+            "recessed_wall_can",
+            "faceplate_lower",
+            "faceplate_upper",
+            "faceplate_left",
+            "faceplate_right",
+            "opal_linear_aperture"
+          ],
+          "material_slots": {
+            "diffuser": "opal_glass",
+            "escutcheon": "metal"
+          },
+          "repeat_modules": [
+            "directional_louvre_0",
+            "directional_louvre_1",
+            "directional_louvre_2"
+          ]
+        },
+        "description": "Low recessed marker fixture with real anti-glare aperture, mounting can and three louvres; electrical installation unverified.",
+        "mount": "wall",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": {
+          "default": 9,
+          "description": "In-wall electrical can depth",
+          "maximum": 12,
+          "minimum": 7,
+          "type": "number",
+          "unit": "cm"
+        },
+        "diffuser": {
+          "default": "glass_opal",
+          "description": "Diffuser finish",
+          "enum": [
+            "glass_opal",
+            "bulb_opal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 10,
+          "description": "Exterior step faceplate height",
+          "maximum": 15,
+          "minimum": 8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Escutcheon",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 23,
+          "description": "Recessed guide light width",
+          "maximum": 34,
+          "minimum": 18,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           20.5,
           18.0,
           46.0
@@ -22920,6 +23559,364 @@
           "surface_height_cm": 0.8
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          28.5,
+          19.5,
+          61.0
+        ],
+        "min": [
+          -28.5,
+          -19.5,
+          0.0
+        ],
+        "size": [
+          57.0,
+          39.0,
+          61.0
+        ]
+      },
+      "default_params": {
+        "depth": 39,
+        "frame": "walnut",
+        "height": 57,
+        "tray": "oak",
+        "width": 57
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 39,
+          "maximum": 49,
+          "minimum": 32,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 57,
+          "maximum": 68,
+          "minimum": 47,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 57,
+          "maximum": 69,
+          "minimum": 46,
+          "unit": "cm"
+        }
+      },
+      "family": "tray_table",
+      "form": "removable_tray",
+      "layout_rules": [
+        {
+          "description": "Place as a portable drinks table; tray should be removed before carrying.",
+          "relation": "beside"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            28.5,
+            19.5,
+            61.0
+          ],
+          "min": [
+            -28.5,
+            -19.5,
+            0.0
+          ],
+          "size": [
+            57.0,
+            39.0,
+            61.0
+          ]
+        },
+        "clearance_cm": {
+          "perimeter": 20
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "stand_leg_0_0",
+            "stand_leg_0_1",
+            "stand_leg_1_0",
+            "stand_leg_1_1"
+          ],
+          "material_slots": {
+            "removable_tray": "wood",
+            "stand": "wood_or_metal"
+          },
+          "removable_parts": [
+            "lift_out_tray_floor",
+            "tray_wall_front",
+            "tray_wall_rear",
+            "tray_wall_left_front",
+            "tray_wall_left_rear",
+            "tray_wall_right_front",
+            "tray_wall_right_rear",
+            "tray_handle_left",
+            "tray_handle_right"
+          ]
+        },
+        "description": "Lift-out tray with independent raised rails and gripping handles, resting on fixed structural stand. Removal action not claimed as browser feature.",
+        "mount": "floor",
+        "role": "occasional_table",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              57
+            ],
+            "kind": "tray",
+            "max_load_kg": 8,
+            "name": "tray",
+            "size_cm": [
+              50,
+              32
+            ],
+            "surface_height_cm": 57
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 39,
+          "description": "Tray outside depth",
+          "maximum": 49,
+          "minimum": 32,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "walnut",
+          "description": "Support frame finish",
+          "enum": [
+            "walnut",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 57,
+          "description": "Tray floor top height",
+          "maximum": 68,
+          "minimum": 47,
+          "type": "number",
+          "unit": "cm"
+        },
+        "tray": {
+          "default": "oak",
+          "description": "Tray finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 57,
+          "description": "Tray outside width",
+          "maximum": 69,
+          "minimum": 46,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            57
+          ],
+          "kind": "tray",
+          "max_load_kg": 8,
+          "name": "tray",
+          "size_cm": [
+            50,
+            32
+          ],
+          "surface_height_cm": 57
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          17.5,
+          13.5,
+          73.0
+        ],
+        "min": [
+          -17.5,
+          -13.5,
+          0.0
+        ],
+        "size": [
+          35.0,
+          27.0,
+          73.0
+        ]
+      },
+      "default_params": {
+        "bars": 6,
+        "depth": 27,
+        "height": 73,
+        "metal": "metal_dark",
+        "tray": "stainless",
+        "width": 35
+      },
+      "dimension_parameters": {
+        "bars": {
+          "default": 6,
+          "maximum": 9,
+          "minimum": 4,
+          "unit": "count"
+        },
+        "depth": {
+          "default": 27,
+          "maximum": 38,
+          "minimum": 24,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 73,
+          "maximum": 91,
+          "minimum": 62,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 35,
+          "maximum": 46,
+          "minimum": 28,
+          "unit": "cm"
+        }
+      },
+      "family": "umbrella_cabinet",
+      "form": "open",
+      "layout_rules": [
+        {
+          "description": "Set against entry wall with contained wet umbrella drip area.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.5,
+            13.5,
+            73.0
+          ],
+          "min": [
+            -17.5,
+            -13.5,
+            0.0
+          ],
+          "size": [
+            35.0,
+            27.0,
+            73.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 25,
+          "side": 8
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wet_floor_mitigation_unverified": true
+          },
+          "fixed_parts": [
+            "drip_tray_floor",
+            "frame_post_left_front",
+            "frame_post_right_front"
+          ],
+          "material_slots": {
+            "drip_tray": "metal",
+            "uprights": "metal"
+          },
+          "repeat_modules": [
+            "open_grid_upright_00_front",
+            "open_grid_upright_01_front",
+            "open_grid_upright_02_front",
+            "open_grid_upright_03_front",
+            "open_grid_upright_04_front",
+            "open_grid_upright_05_front",
+            "open_grid_upright_00_back",
+            "open_grid_upright_01_back",
+            "open_grid_upright_02_back",
+            "open_grid_upright_03_back",
+            "open_grid_upright_04_back",
+            "open_grid_upright_05_back"
+          ]
+        },
+        "description": "Truly open metal umbrella holder with drip receiver and individually spaced lattice supports, not a solid cabinet.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "bars": {
+          "default": 6,
+          "description": "Actually modeled inner grille bars",
+          "maximum": 9,
+          "minimum": 4,
+          "type": "integer",
+          "unit": "count"
+        },
+        "depth": {
+          "default": 27,
+          "description": "Holder depth",
+          "maximum": 38,
+          "minimum": 24,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 73,
+          "description": "Full rack height",
+          "maximum": 91,
+          "minimum": 62,
+          "type": "number",
+          "unit": "cm"
+        },
+        "metal": {
+          "default": "metal_dark",
+          "description": "Basket outer uprights",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "tray": {
+          "default": "stainless",
+          "description": "Drainage receiver",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 35,
+          "description": "Open umbrella holder width",
+          "maximum": 46,
+          "minimum": 28,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {

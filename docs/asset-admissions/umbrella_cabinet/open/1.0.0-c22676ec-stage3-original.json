@@ -1,0 +1,42 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:umbrella_cabinet/form:open",
+  "attempt_id": "work-p0-umbrella-cabinet-open-a4585fc",
+  "contract_sha256": "b62ee77862cb041a5dd1a02bedd9aa3a48c88748a825fd92847d796416987660",
+  "source_commit": "a4585fc1b1def22bf7f9874f910c5b79ea8eab8e",
+  "executor": {
+    "agent": "openai/codex-evidence-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:18:25.676298+00:00",
+  "previous_packet_sha256": "ca96e37427da9e2cdea9ad75ddaa5e83a9d9e05536090293f3c14ae2c69b24c8",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "c22676ec5522bef2aff068a5cb409f307cf50b481a05b6da1eee0f49b700a648"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "4d209b6fc9cbf2bad47dbf9a502c37d6c4bb3b6bcec0696e3420125821b90275"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "62274d2606324651e647b547d998e5691763e775223add885e8a623733585615"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "58d19f1bfd4a5307394b9ebd474b8eafaffa7d37affbf0ad993b91ceba1f39b6"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified_stage4.json",
+      "sha256": "b64f99ddc6a79e73371382437beffa92abe55a8c0b18defdc151b34fd291af10"
+    }
+  ]
+}

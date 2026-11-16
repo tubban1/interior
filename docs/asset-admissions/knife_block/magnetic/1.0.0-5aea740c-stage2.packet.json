@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:knife_block/form:magnetic",
+  "attempt_id": "work-p0-knife-block-magnetic-a4585fc",
+  "contract_sha256": "3c6b22d02ddc0c4f0eca9d9d3ac3c20eeb309c74fd14cbe7a1333003130fe7ed",
+  "source_commit": "a4585fc1b1def22bf7f9874f910c5b79ea8eab8e",
+  "executor": {
+    "agent": "openai/codex-evidence-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:18:26.620787+00:00",
+  "previous_packet_sha256": "711c46a9d1120dd9f5515749b1b289992e07337f90e2f998d6158a67c5eaefce",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "5aea740cf146293935fc7e7a845582f33e20a3796b88fdee24b6e15ade1df265"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "5d8fb96121621059e04e09bd8d7efc499e90381bcd678e113036213da98a7a22"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "6de2e9bec800038d45d66358e224bb890dc01be101ee5a60c3867cce8dc22e1a"
+    }
+  ]
+}

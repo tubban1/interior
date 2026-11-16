@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:tray_table/form:removable_tray",
+  "attempt_id": "work-p0-tray-table-removable-tray-d3071fb",
+  "contract_sha256": "a7db67ed7934b0d6d3f723a4f666a562ea82e99fbe967771762ee3ba22c92e8a",
+  "source_commit": "d3071fb519fba8b3d7849ea783f458fe82474ed4",
+  "executor": {
+    "agent": "openai/codex-evidence-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:18:26.962299+00:00",
+  "previous_packet_sha256": "2a1f1ae6b0b5a3cb21a46e3e21be718ff09d9f45dbbc0540dc00bfe396768243",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "85a45c5d5d43df53fed8a0f454125fc22f1e246888658e3d54ce5122db8379c5"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "c68ad9de0e2f289edd809be4018ef528255cdd46c32582add063ecb7fe7c802b"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "3dc8d3ea1bcd789de1e38e9b48666c8586de39141eaa292bf10f8b528024baae"
+    }
+  ]
+}

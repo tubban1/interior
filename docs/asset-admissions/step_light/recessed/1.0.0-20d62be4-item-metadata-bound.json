@@ -1,0 +1,119 @@
+{
+  "actual_params": {
+    "depth": 9,
+    "diffuser": "glass_opal",
+    "height": 10,
+    "trim": "metal_dark",
+    "width": 23
+  },
+  "bbox_cm": {
+    "max": [
+      11.5,
+      4.5,
+      10.0
+    ],
+    "min": [
+      -11.5,
+      -4.5,
+      0.0
+    ],
+    "size": [
+      23.0,
+      9.0,
+      10.0
+    ]
+  },
+  "clamps": [],
+  "family": "step_light",
+  "form": "recessed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_opal",
+        "mean_srgb": [
+          0.9569,
+          0.9451,
+          0.9176
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "step_light_recessed_2ce09d4d10ec0bac",
+  "layout_rules": [
+    {
+      "description": "Recess near step riser at approved electrical elevation with wall depth allowance.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        11.5,
+        4.5,
+        10.0
+      ],
+      "min": [
+        -11.5,
+        -4.5,
+        0.0
+      ],
+      "size": [
+        23.0,
+        9.0,
+        10.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 12,
+      "front": 10
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "external_wiring_unverified": true,
+        "wall_recess_depth_cm": 9
+      },
+      "fixed_parts": [
+        "recessed_wall_can",
+        "faceplate_lower",
+        "faceplate_upper",
+        "faceplate_left",
+        "faceplate_right",
+        "opal_linear_aperture"
+      ],
+      "material_slots": {
+        "diffuser": "opal_glass",
+        "escutcheon": "metal"
+      },
+      "repeat_modules": [
+        "directional_louvre_0",
+        "directional_louvre_1",
+        "directional_louvre_2"
+      ]
+    },
+    "description": "Low recessed marker fixture with real anti-glare aperture, mounting can and three louvres; electrical installation unverified.",
+    "mount": "wall",
+    "role": "lighting",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "35807a4ddf453c095cf5a7700cc53f9e6f29067e2f38849a23e8805ce227d888",
+  "version": "1.0"
+}

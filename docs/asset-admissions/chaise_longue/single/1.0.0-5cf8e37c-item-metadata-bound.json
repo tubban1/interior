@@ -1,0 +1,150 @@
+{
+  "actual_params": {
+    "back_height": 64,
+    "fabric": "linen_oat",
+    "frame": "walnut",
+    "incline": 22,
+    "length": 179,
+    "seat_height": 43,
+    "width": 73
+  },
+  "bbox_cm": {
+    "max": [
+      36.5,
+      89.5,
+      72.0
+    ],
+    "min": [
+      -36.5,
+      -89.126,
+      0.0
+    ],
+    "size": [
+      73.0,
+      178.626,
+      72.0
+    ]
+  },
+  "clamps": [],
+  "family": "chaise_longue",
+  "form": "single",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 13,
+    "texture_px": 1024
+  },
+  "input_params": {
+    "back_height": 64,
+    "fabric": "linen_oat",
+    "frame": "walnut",
+    "incline": 22,
+    "length": 179,
+    "seat_height": 43,
+    "width": 73
+  },
+  "item_id": "chaise_longue_single_6c984e923383b477",
+  "layout_rules": [
+    {
+      "description": "Requires full-length lounge footprint and head clearance.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        36.5,
+        89.5,
+        72.0
+      ],
+      "min": [
+        -36.5,
+        -89.126,
+        0.0
+      ],
+      "size": [
+        73.0,
+        178.626,
+        72.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 50,
+      "front": 90,
+      "side": 40
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "lounger_recline_not_animated": true
+      },
+      "fixed_parts": [
+        "long_underframe",
+        "seat_deck",
+        "elongated_seat",
+        "inclined_headrest",
+        "inclined_upholstery_cradle"
+      ],
+      "material_slots": {
+        "frame": "wood",
+        "upholstery": "fabric"
+      },
+      "reposition_supports": [
+        "chassis_leg_0_0",
+        "chassis_leg_0_1",
+        "chassis_leg_1_0",
+        "chassis_leg_1_1"
+      ]
+    },
+    "description": "Long upholstered chaise lounge with separately angled headrest, four real fixed-section legs and side bolsters.",
+    "mount": "floor",
+    "role": "seating",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          17.900000000000002,
+          50
+        ],
+        "kind": "seat",
+        "max_load_kg": 120,
+        "name": "seat",
+        "size_cm": [
+          62,
+          107.39999999999999
+        ],
+        "surface_height_cm": 50
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "cdca991bb836641ada2a4013b557955ccc54d44ccd95b64d755eb545756dd867",
+  "version": "1.0"
+}

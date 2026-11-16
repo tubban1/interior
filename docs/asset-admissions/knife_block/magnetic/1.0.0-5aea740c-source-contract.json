@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "family": "knife_block",
+  "form": "magnetic",
+  "generator": "interior_engine.catalog.items.knife_block:magnetic",
+  "params": {
+    "width": {
+      "type": "number",
+      "default": 35,
+      "minimum": 28.0,
+      "maximum": 42.0,
+      "description": "External width cm",
+      "unit": "cm"
+    },
+    "depth": {
+      "type": "number",
+      "default": 13,
+      "minimum": 10.4,
+      "maximum": 15.6,
+      "description": "External depth cm",
+      "unit": "cm"
+    },
+    "height": {
+      "type": "number",
+      "default": 30,
+      "minimum": 24.0,
+      "maximum": 36.0,
+      "description": "External height cm",
+      "unit": "cm"
+    },
+    "body": {
+      "type": "string",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "unit": "unitless"
+    },
+    "trim": {
+      "type": "string",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "unit": "unitless"
+    }
+  },
+  "metadata": {
+    "bbox_cm": {
+      "min": [
+        -17.5,
+        -6.5,
+        0
+      ],
+      "max": [
+        17.5,
+        6.5,
+        30
+      ],
+      "size": [
+        35,
+        13,
+        30
+      ]
+    },
+    "mount": "floor",
+    "role": "equipment",
+    "clearance_cm": {
+      "front": 55,
+      "behind": 6
+    },
+    "support_surfaces": [],
+    "description": "ChatGPT-authored distinct topology for knife_block/magnetic; geometry is a visual reference, not a safety-certified product"
+  },
+  "layout_rules": [
+    {
+      "relation": "floor",
+      "description": "Ensure safe physical support and usable access clearance"
+    }
+  ],
+  "thumbnail": "output/catalog/thumbnails/knife_block_magnetic_f4ad93d320ceefa9.png",
+  "catalog_label_params": [
+    "width",
+    "depth",
+    "height",
+    "body"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "actual_params": {
+    "bars": 6,
+    "depth": 27,
+    "height": 73,
+    "metal": "metal_dark",
+    "tray": "stainless",
+    "width": 35
+  },
+  "bbox_cm": {
+    "max": [
+      17.5,
+      13.5,
+      73.0
+    ],
+    "min": [
+      -17.5,
+      -13.5,
+      0.0
+    ],
+    "size": [
+      35.0,
+      27.0,
+      73.0
+    ]
+  },
+  "clamps": [],
+  "family": "umbrella_cabinet",
+  "form": "open",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 38,
+    "texture_px": 1024
+  },
+  "input_params": {
+    "bars": 6,
+    "depth": 27,
+    "height": 73,
+    "metal": "metal_dark",
+    "tray": "stainless",
+    "width": 35
+  },
+  "item_id": "umbrella_cabinet_open_f043056bf945221e",
+  "layout_rules": [
+    {
+      "description": "Set against entry wall with contained wet umbrella drip area.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        17.5,
+        13.5,
+        73.0
+      ],
+      "min": [
+        -17.5,
+        -13.5,
+        0.0
+      ],
+      "size": [
+        35.0,
+        27.0,
+        73.0
+      ]
+    },
+    "clearance_cm": {
+      "front": 25,
+      "side": 8
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "wet_floor_mitigation_unverified": true
+      },
+      "fixed_parts": [
+        "drip_tray_floor",
+        "frame_post_left_front",
+        "frame_post_right_front"
+      ],
+      "material_slots": {
+        "drip_tray": "metal",
+        "uprights": "metal"
+      },
+      "repeat_modules": [
+        "open_grid_upright_00_front",
+        "open_grid_upright_01_front",
+        "open_grid_upright_02_front",
+        "open_grid_upright_03_front",
+        "open_grid_upright_04_front",
+        "open_grid_upright_05_front",
+        "open_grid_upright_00_back",
+        "open_grid_upright_01_back",
+        "open_grid_upright_02_back",
+        "open_grid_upright_03_back",
+        "open_grid_upright_04_back",
+        "open_grid_upright_05_back"
+      ]
+    },
+    "description": "Truly open metal umbrella holder with drip receiver and individually spaced lattice supports, not a solid cabinet.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "f0aaef937a6bd036972939f42bdb60b6baeedc939f293964e2b1f68a962e34de",
+  "version": "1.0"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:drying_rack/form:freestanding",
+  "attempt_id": "work-p0-drying-rack-freestanding-a4585fc",
+  "contract_sha256": "3cf0223d2bc104a7edffd9a5016d1a68ff6c74e82b6a43d83ce33f76a97c3c44",
+  "source_commit": "a4585fc1b1def22bf7f9874f910c5b79ea8eab8e",
+  "executor": {
+    "agent": "openai/codex-evidence-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:18:26.302179+00:00",
+  "previous_packet_sha256": "86b2dad0db373f32a7ba2647c4ba7738ce6a80f854f2a40a8dfd5c3e02651f90",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "831600faeba22fb7b5e4419d8fb7956fd37321ea5f8ddb1bed99097109694d85"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "c7c94ca04101c7b7211e2bbd8520baf32fa711f80fd42dc043479b96904b026e"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "2a327135b0ee7df2dd470b2ae3c42774dca2161218434ec9fc30fc09ec445372"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "4d66598d51f872deeee8626559dec4f670bd42142fd3b2f681885035d224b26e"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified_stage4.json",
+      "sha256": "e2e0b1c9a9b2a7a86410e63363d5321ab06d0f727937ad5dee05f6341e18802a"
+    }
+  ]
+}

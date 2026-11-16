@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "family": "drying_rack",
+  "form": "freestanding",
+  "generator": "interior_engine.catalog.items.drying_rack:freestanding",
+  "params": {
+    "width": {
+      "type": "number",
+      "default": 128,
+      "minimum": 102.4,
+      "maximum": 153.6,
+      "description": "External width cm",
+      "unit": "cm"
+    },
+    "depth": {
+      "type": "number",
+      "default": 60,
+      "minimum": 48.0,
+      "maximum": 72.0,
+      "description": "External depth cm",
+      "unit": "cm"
+    },
+    "height": {
+      "type": "number",
+      "default": 99,
+      "minimum": 79.2,
+      "maximum": 118.8,
+      "description": "External height cm",
+      "unit": "cm"
+    },
+    "body": {
+      "type": "string",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "unit": "unitless"
+    },
+    "trim": {
+      "type": "string",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "unit": "unitless"
+    }
+  },
+  "metadata": {
+    "bbox_cm": {
+      "min": [
+        -64.0,
+        -30.0,
+        0
+      ],
+      "max": [
+        64.0,
+        30.0,
+        99
+      ],
+      "size": [
+        128,
+        60,
+        99
+      ]
+    },
+    "mount": "floor",
+    "role": "storage",
+    "clearance_cm": {
+      "front": 55,
+      "behind": 6
+    },
+    "support_surfaces": [],
+    "description": "X-legged freestanding clothes drying rack with two folding side wings and 18 real bars"
+  },
+  "layout_rules": [
+    {
+      "relation": "floor",
+      "description": "Ensure safe physical support and usable access clearance"
+    }
+  ],
+  "thumbnail": "output/catalog/thumbnails/drying_rack_freestanding_5f0077ec0cfb42bb.png",
+  "catalog_label_params": [
+    "width",
+    "depth",
+    "height",
+    "body"
+  ]
+}
