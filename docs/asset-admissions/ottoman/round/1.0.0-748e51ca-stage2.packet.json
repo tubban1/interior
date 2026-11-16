@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:ottoman/form:round",
+  "attempt_id": "claude-c1-ottoman-round-ca4d86b",
+  "contract_sha256": "38f7b75cc917df42af77038f6f5223c20bf5d6dd274af3e5debfce61dbe617ec",
+  "source_commit": "ca4d86b1d33a2dc6df032b60b0b206d221a46c38",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T16:12:54.769127+00:00",
+  "previous_packet_sha256": "9078d6c4e4c1b33def6268fde057d119c4773df68b3699a3d8d068321f5300b6",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "748e51caa8c31418425e1dc71c802a72e62ba4419c7f64700fd4bcc7be4b8202"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "53b7e64bdf7d548dbd0cf4d10052d4cf9e1a7450d5e87d7e3cf3a99c6634cfc3"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "ad429f89214c14c2e16a8d8b2067398015b928f2b37271aa2240ad0328fd30cc"
+    }
+  ]
+}

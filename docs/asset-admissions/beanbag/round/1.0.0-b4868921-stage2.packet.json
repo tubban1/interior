@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:beanbag/form:round",
+  "attempt_id": "claude-beanbag-round-0eac2d7",
+  "contract_sha256": "bdfb660847d3442a54a01a07a71116392ce148148620842d57dd530ac8181a46",
+  "source_commit": "0eac2d7bd4b6a5e2304de3cf1d75b383fba06544",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T15:14:03.884412+00:00",
+  "previous_packet_sha256": "477f8689a6b735f03a10fb3a05aedd1f946b557bcef7c5796c29ec037465fe69",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b48689214921c613e14d08936c3bf05482b07bd70f093feea8da7fffb4152267"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "91bfc9cfaefa985ed744615521ac60ff13c7c1569b45120dd81a8b386564c30e"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "82df3469ecc6fc9bdebf5523aeacd6c391496bfd76a91e64a91f41f306e5bb3b"
+    }
+  ]
+}

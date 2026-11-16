@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-16T18:16:49.456420+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "armchair_lounge_856ce6958e6b0fa7",
+  "family": "armchair",
+  "form": "lounge",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-desktop-browser.json",
+          "sha256": "03e7e1a6fe170c10df236d6712da2316483dec68d6b3497baab2057490845df1"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-desktop-browser.png",
+          "sha256": "2d8b3efd0d703d883662b527e8d96c69ca2919db770824cc4de4f575821e2a91"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-mobile-browser.json",
+          "sha256": "38d2e9a00de3eb93970373a8b848601780729845e61feb4dab7b7e583542e594"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-mobile-browser.png",
+          "sha256": "6821d234e8451401b7d5b6cd8c92d6bc32d696ed104adc8d610c82c056ccb1fd"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "7cb13bf33cbfccfed28bd74992f2fdc850cdca17cbcb73d919e7de262d5dde05",
+      "measured_bbox_cm": [
+        82.0,
+        85.086,
+        80.09
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-machine-item-bound.json",
+          "sha256": "a22691dd31ae81900ec062e177a580089011e14cfb46e0d5f4d2e7681b620bd6"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-item-metadata-bound.json",
+          "sha256": "7cb13bf33cbfccfed28bd74992f2fdc850cdca17cbcb73d919e7de262d5dde05"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-inspection.json",
+          "sha256": "f1b9d7c30e48af9587f27b7e44b1ecd36d6f3ad0cbeec6c1403ab1c8075ca6b2"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-blender-reimport.json",
+          "sha256": "9d9c3f459dc3aabbbeaf770ebe8ff24f351fd67525d3f536d50a932ad14b19d8"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-parameter-sweep.json",
+          "sha256": "49ab72391aeb1a8f755159b21db229f1806533ab1fec64a541ac96c0938ab331"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-source-contract.json",
+          "sha256": "227c06ac37f1666a6c95ec4ef7d3df827cb73266e709264666822b7997468b6f"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-stage2.packet.json",
+          "sha256": "4da83744972bb33691dd8c3c96268feb660547eab8875e7f710558bb2748fb59"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-stage3-ready.json",
+          "sha256": "0c9426814cb781f82050929bd646974ea72d73b43cfbd85135cd4f41021ef9c4"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-amended-stage3.json",
+          "sha256": "1344fc0ce3dc5f6b58e8ecd88dc941c8c38519a5d8b297b314ddad42106da127"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-source-provenance.json",
+          "sha256": "c4662a9f342b3143a41d7450e75643743f123e9f758d3611c85bcff44ffc017e"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-source-build.json",
+          "sha256": "0436d8fef3e47cdedbac057fd7c3677c54a6baa7fe27524996060cf1f88f266f"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-rights-recheck.json",
+          "sha256": "4f57698cf46bbd9809a2c46b6953815bef35b78b16bf681369617aa90a75408d"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as assets 119-126). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-staging-receipt-remote-sha.json",
+          "sha256": "d875668c180a9fdc88ff46336e1485ae6d5ad3e5c08292aa2c64d2948dd3458f"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-claude-windows-remote-get.json",
+          "sha256": "cb23694f56b03035ec9f0828cef6ab43fc6fb36c75ed80e006370231dc2627d8"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-ingress-closed-410.json",
+          "sha256": "f468c023810540c38a22c566669c16e4e1b5c3af18bfbf0ffbb4f0fdb463fbc1"
+        }
+      ],
+      "remote_sha256": "82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de",
+      "reviewer": "system:interior-ingress-remote-sha-claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-remote-desktop-qa.json",
+          "sha256": "03e7e1a6fe170c10df236d6712da2316483dec68d6b3497baab2057490845df1"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-remote-desktop-qa.png",
+          "sha256": "2d8b3efd0d703d883662b527e8d96c69ca2919db770824cc4de4f575821e2a91"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-independent-vision-review.json",
+          "sha256": "17f50591fde0733115f280be4da70569c8d7f2341e99d7fcdc599850b5d7b700"
+        },
+        {
+          "path": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9-independent-reviewed-sheet.png",
+          "sha256": "7de502331032a46380a4084b743291c10a29982c61a1ee9c10851fe5c5dbea12"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/armchair/lounge/1.0.0/82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de.glb",
+  "reviewed_at": "2026-11-16T16:12:34.411071+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "7de502331032a46380a4084b743291c10a29982c61a1ee9c10851fe5c5dbea12"
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "actual_params": {
+    "candle_wax": "wax_blush",
+    "candles": 6,
+    "diameter": 20,
+    "drip": "off",
+    "frosting": "cream",
+    "height": 10,
+    "lit": "on",
+    "seed": 3,
+    "stand": "stand",
+    "topping": "berries"
+  },
+  "bbox_cm": {
+    "max": [
+      13.0,
+      13.0,
+      26.5
+    ],
+    "min": [
+      -13.0,
+      -13.0,
+      0.0
+    ],
+    "size": [
+      26.0,
+      26.0,
+      26.5
+    ]
+  },
+  "clamps": [],
+  "family": "cake",
+  "form": "round_single",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/berry_red",
+        "mean_srgb": [
+          0.5653,
+          0.1552,
+          0.2115
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.4286
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic",
+        "mean_srgb": [
+          0.8678,
+          0.8351,
+          0.7788
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/flame",
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/frosting_cream",
+        "mean_srgb": [
+          0.9381,
+          0.8916,
+          0.8085
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/wax_blush",
+        "mean_srgb": [
+          0.8343,
+          0.6183,
+          0.5533
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/wax_ivory",
+        "mean_srgb": [
+          0.9338,
+          0.9027,
+          0.8423
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/wick_black",
+        "mean_srgb": [
+          0.1662,
+          0.1522,
+          0.136
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      }
+    ],
+    "mesh_objects": 6,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "cake_round_single_052251bcf523bef3",
+  "layout_rules": [
+    {
+      "description": "Centrepiece on a dining / coffee table or sideboard support_surface, stand fully on the surface >= 8 cm from the edge; one cake (with its stand and candles) = one decor group; with candles lit keep >= 30 cm clear above",
+      "relation": "on_top",
+      "room_functions": [
+        "dining",
+        "living",
+        "multi_use"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        13.0,
+        13.0,
+        26.5
+      ],
+      "min": [
+        -13.0,
+        -13.0,
+        0.0
+      ],
+      "size": [
+        26.0,
+        26.0,
+        26.5
+      ]
+    },
+    "clearance_cm": {
+      "top": 30
+    },
+    "decor": {
+      "canopy_cm": [
+        26.0,
+        26.0
+      ],
+      "category": "cake",
+      "footprint_area_cm2": 530.9,
+      "footprint_cm": [
+        26.0,
+        26.0
+      ],
+      "footprint_shape": "round",
+      "groups": 1,
+      "host_surface": "surface"
+    },
+    "description": "Round frosted birthday cake: soft top edge, piped bead borders, optional ganache drip, berries and lit candles, on a pedestal stand or plate.",
+    "light_sources": [
+      {
+        "color_temperature_k": 1900,
+        "glow_objects": [
+          "flame"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 12,
+        "name": "flame_0",
+        "object": "flame",
+        "position_cm": [
+          3.21,
+          0.98,
+          25.4
+        ],
+        "power_w": 0
+      },
+      {
+        "color_temperature_k": 1900,
+        "glow_objects": [
+          "flame"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 12,
+        "name": "flame_1",
+        "object": "flame",
+        "position_cm": [
+          0.79,
+          3.22,
+          25.4
+        ],
+        "power_w": 0
+      },
+      {
+        "color_temperature_k": 1900,
+        "glow_objects": [
+          "flame"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 12,
+        "name": "flame_2",
+        "object": "flame",
+        "position_cm": [
+          -2.36,
+          2.24,
+          25.4
+        ],
+        "power_w": 0
+      },
+      {
+        "color_temperature_k": 1900,
+        "glow_objects": [
+          "flame"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 12,
+        "name": "flame_3",
+        "object": "flame",
+        "position_cm": [
+          -3.09,
+          -0.98,
+          25.4
+        ],
+        "power_w": 0
+      },
+      {
+        "color_temperature_k": 1900,
+        "glow_objects": [
+          "flame"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 12,
+        "name": "flame_4",
+        "object": "flame",
+        "position_cm": [
+          -0.67,
+          -3.22,
+          25.4
+        ],
+        "power_w": 0
+      },
+      {
+        "color_temperature_k": 1900,
+        "glow_objects": [
+          "flame"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 12,
+        "name": "flame_5",
+        "object": "flame",
+        "position_cm": [
+          2.48,
+          -2.24,
+          25.4
+        ],
+        "power_w": 0
+      }
+    ],
+    "mount": "surface",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "88b8a2417f4960db404788c6661fe3d04f1d53cedbb1b4616a9000ef079d5ff2",
+  "version": "1.0"
+}

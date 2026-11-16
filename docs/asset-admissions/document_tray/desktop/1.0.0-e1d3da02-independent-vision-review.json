@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "document_tray/desktop",
+  "source_commit": "ca4d86b1d33a2dc6df032b60b0b206d221a46c38",
+  "source_glb_sha256": "e1d3da02ef76bd0a19af6b20a78a701e1f1d3318516697d03f5985d0a1848fb9",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch1\\renders\\document_tray__desktop\\sheet.png",
+  "observations": "Three-tier sloped wooden letter tray with sage felt liners, brass label frames and steel corner posts; 35x27x24 cm is realistic. All tiers are supported by posts, no floating or interpenetrating parts seen.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "e1d3da02ef76bd0a19af6b20a78a701e1f1d3318516697d03f5985d0a1848fb9",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "aad389f99383f2d14bbbbae91c3c7149394242ae3dc9d31de63500c4ba7dda3b"
+  },
+  "reviewed_utc": "2026-11-16T16:12:30.681412+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,120 @@
+{
+  "version": "1.0",
+  "family": "lamp",
+  "form": "table_ceramic",
+  "generator": "interior_engine.catalog.items.lamp:table_ceramic",
+  "params": {
+    "body_diameter": {
+      "default": 19,
+      "description": "Widest diameter of the ceramic body",
+      "maximum": 26,
+      "minimum": 12,
+      "type": "number",
+      "unit": "cm"
+    },
+    "color_temperature": {
+      "default": 2700,
+      "description": "Bulb correlated colour temperature (written to metadata.light_sources)",
+      "maximum": 4000,
+      "minimum": 2200,
+      "type": "number",
+      "unit": "kelvin"
+    },
+    "glaze": {
+      "default": "ceramic_sage",
+      "description": "Body glaze",
+      "enum": [
+        "ceramic_sage",
+        "ceramic"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 54,
+      "description": "Overall height (base to finial)",
+      "maximum": 70,
+      "minimum": 40,
+      "type": "number",
+      "unit": "cm"
+    },
+    "power": {
+      "default": 5,
+      "description": "LED bulb electrical power; luminous flux ~90 lm/W",
+      "maximum": 20,
+      "minimum": 2,
+      "type": "number",
+      "unit": "watts"
+    },
+    "shade_diameter": {
+      "default": 36,
+      "description": "Tapered shade bottom diameter (height = 0.6 x diameter)",
+      "maximum": 45,
+      "minimum": 24,
+      "type": "number",
+      "unit": "cm"
+    },
+    "shade_fabric": {
+      "default": "linen",
+      "description": "Shade fabric",
+      "enum": [
+        "linen",
+        "linen_oat",
+        "cotton_white"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "body_diameter": {
+        "override": {},
+        "ref": "body_diameter"
+      },
+      "glaze": {
+        "override": {},
+        "ref": "glaze"
+      },
+      "height": {
+        "override": {
+          "default": 54,
+          "description": "Overall height (base to finial)",
+          "maximum": 70,
+          "minimum": 40
+        },
+        "ref": "height"
+      },
+      "power": {
+        "override": {
+          "default": 5
+        }
+      },
+      "shade_diameter": {
+        "override": {
+          "default": 36,
+          "description": "Tapered shade bottom diameter (height = 0.6 x diameter)",
+          "maximum": 45,
+          "minimum": 24
+        },
+        "ref": "shade_diameter"
+      },
+      "shade_fabric": {
+        "override": {},
+        "ref": "shade_fabric"
+      }
+    },
+    "generator": "interior_engine.catalog.items.lamp:table_ceramic",
+    "param_keys": [
+      "body_diameter",
+      "color_temperature",
+      "glaze",
+      "height",
+      "power",
+      "shade_diameter",
+      "shade_fabric"
+    ],
+    "schema_sha256": "e514b9d6c56fcfafa066f9f335c87bc7d923b9da87d70f7f8bbbbb2b08ebe6d5"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/lamp.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}

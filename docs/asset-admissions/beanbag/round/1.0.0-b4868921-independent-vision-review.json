@@ -1,0 +1,63 @@
+{
+ "schema": "interior.visual_independent_observation.v1",
+ "reviewer": "vision:anthropic/claude-sonnet-5-5",
+ "producer_agent": "anthropic/claude-opus-5-5",
+ "target": "beanbag/round",
+ "source_commit": "0eac2d7",
+ "source_glb_sha256": "b48689214921c613e14d08936c3bf05482b07bd70f093feea8da7fffb4152267",
+ "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_beanbag_round_20261116\\renders\\beanbag__round_0eac2d7\\low_front_threequarter.png",
+ "vision_assessment": {
+  "model_id": "vision:anthropic/claude-sonnet-5-5",
+  "glb_sha256": "b48689214921c613e14d08936c3bf05482b07bd70f093feea8da7fffb4152267",
+  "decision": "approve",
+  "confidence": 0.86,
+  "scores": {
+   "proportions": 4,
+   "material_fidelity": 4,
+   "style_fit": 4,
+   "visible_geometry": 4
+  },
+  "issues": [],
+  "visual_evidence_sha256": "9835116261e48bf7511fd776d06eedb0ea4c3f8edefac3c51f2389df6ab6718f"
+ },
+ "observations": "Smooth side silhouettes, round plan, domed crown, no faceted bands; eight seams run base welt to centre button; closed top. Minor non-blocking: faint lobing between seams, thin base welt.",
+ "independence": "Separate model instance (Sonnet) with no access to the producer's conclusions, given only image paths and prior rejection reasons. Same vendor as producer; not a human or OpenAI reviewer.",
+ "prior_round": {
+  "glb_sha256": "d655c583688fd714a78f464b08cefb173a0bfeb9f6e99f36ad289e042df2e927",
+  "decision": "needs_optimization",
+  "confidence": 0.8,
+  "scores": {
+   "proportions": 4,
+   "material_fidelity": 4,
+   "style_fit": 4,
+   "visible_geometry": 3
+  },
+  "issues": [
+   "polygonal plan outline",
+   "faint faceted shading bands",
+   "flat lid-like crown",
+   "seam layout inconsistency on crown",
+   "lighting blotch (minor)"
+  ]
+ },
+ "review_images_sha256": {
+  "back.png": "52a69d7c5c7b968a0437cfbcdb7b8d71d76d59f037c3539b59073ca6645f5554",
+  "back_threequarter.png": "553662646b0552e0e040a5e41d706e0a295924cb11c52a89b1a9faa68547d1bd",
+  "front.png": "390b6a4ae760416fc28b39f680cfbbf9a7b8c5d0f5ccf83c2525c693acc521c0",
+  "front_threequarter.png": "974973c87f0cdf01796609b4b2a8351330b6fb3b19527a8b02f30e1f4f0ce66f",
+  "low_front_threequarter.png": "9835116261e48bf7511fd776d06eedb0ea4c3f8edefac3c51f2389df6ab6718f",
+  "right_threequarter.png": "ee412c7ce38363fe11f557ed8ee087f35fc4794871d0e6570db8fb31414b6548",
+  "side_right.png": "1a2ee2cc3fb421c7459abe6a03da07a0ac62166bde4e1894421e82fbfab41966",
+  "top.png": "0ac9587d114892ff752cc2a3d8e900949e162ca2e152d5f120d721b058a14ea3",
+  "base_welt_front.png": "b416ca87f9ae7a9c43a1cab7eb3b464304f1470937c9b50b08cfd2451572b217",
+  "seam_shoulder.png": "a77b2512de32708264cbbfdde12903784255fb859e64df585e1d7ce092f91199",
+  "top_button_grazing.png": "635a74500f03d992642b87db714b14440e0c4ebd91a2636484a2502001da6537",
+  "top_button_oblique.png": "bb69b5e080ddffac7d54972a69f5769e03377d950f5c0f4f32e55728d0f0f5e8"
+ },
+ "parameter_sweep": "sweep/parameters_0eac2d7/beanbag__round.json (13 cases, 0 errors)",
+ "browser_device_qa": "NOT_PERFORMED",
+ "rights": "NOT_CHECKED_IN_THIS_REVIEW",
+ "stage4_ready": false,
+ "published": false,
+ "reviewed_utc": "2026-11-16T13:25:38.460234+00:00"
+}

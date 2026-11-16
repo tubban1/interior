@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:cooktop/form:electric",
+  "attempt_id": "claude-c1-cooktop-electric-ca4d86b",
+  "contract_sha256": "43a14c567ebc071ef5b8b2cb013958f0821da47f0c3bce88d16d89733cc15ba0",
+  "source_commit": "ca4d86b1d33a2dc6df032b60b0b206d221a46c38",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T16:12:52.064374+00:00",
+  "previous_packet_sha256": "90398cd810624ff90365ee278f829e1b87edd8762753978bd711012d817ee826",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "cdeb3f53b683ee24ac448bdfeb9d5d79d84e62e5a8fe481ef78598fb24391e31"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "be082b308e62fcc9546d8905b89cac1843a82e801f8b72f4e5cb6420ca48e87e"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "4f1395083b758ddda5fa14791eabf7b8ac1858b85141820a3acdcadd7c0c9f30"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "50c79fbc8178045f8e6d86c95b1187a4b1f7653281708c6b344c67026447c81a"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "cef360f7512086ee287a3671aceb79e6d0d1a70449d8e84beed4f105522094e6"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "e148b189fac9c6bda149ea18dbbe9c29bf2c5b61319d864f91ad70f6a7c6371e"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "e54c008e84cc7c1bf9861410e662d0cb12b76230bdbb768275b8f379d4272918"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "family": "cooktop",
+  "form": "electric",
+  "generator": "interior_engine.catalog.items.cooktop:generate",
+  "params": {
+    "depth": {
+      "default": 53,
+      "description": "Outside physical depth (cm)",
+      "maximum": 63.6,
+      "minimum": 42.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "ceramic_charcoal",
+      "description": "Approved visible PBR material slot",
+      "enum": [
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark",
+        "stainless",
+        "oak",
+        "walnut",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 5,
+      "description": "Outside physical height (cm)",
+      "maximum": 5.9,
+      "minimum": 4.1,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 61,
+      "description": "Outside physical width (cm)",
+      "maximum": 73.2,
+      "minimum": 48.8,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.cooktop:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "00c7ffa11258d11f1d8ed1cf94878ab1540da820df96c8f943fcffb3d0978e0d"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/cooktop.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}

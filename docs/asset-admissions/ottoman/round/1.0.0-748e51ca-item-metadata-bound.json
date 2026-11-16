@@ -1,0 +1,169 @@
+{
+  "actual_params": {
+    "diameter": 60,
+    "fabric": "linen_oat",
+    "height": 42,
+    "leg_height": 13,
+    "legs": "walnut"
+  },
+  "bbox_cm": {
+    "max": [
+      30.0,
+      30.0,
+      42.0
+    ],
+    "min": [
+      -30.0,
+      -30.0,
+      0.0
+    ],
+    "size": [
+      60.0,
+      60.0,
+      42.0
+    ]
+  },
+  "clamps": [],
+  "family": "ottoman",
+  "form": "round",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/dark_wood",
+        "mean_srgb": [
+          0.2472,
+          0.2598,
+          0.2188
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 17,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "ottoman_round_221aaddb6cf1ce0b",
+  "layout_rules": [
+    {
+      "description": "Four feet on level floor with front space to use seat.",
+      "relation": "floor"
+    },
+    {
+      "description": "Can be positioned beside sofa or armchair, leave passage clearance.",
+      "relation": "beside"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        30.0,
+        30.0,
+        42.0
+      ],
+      "min": [
+        -30.0,
+        -30.0,
+        0.0
+      ],
+      "size": [
+        60.0,
+        60.0,
+        42.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 25
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "leg_0",
+        "leg_1",
+        "leg_2",
+        "leg_3"
+      ],
+      "material_slots": {
+        "base_plate": "wood",
+        "drum": "fabric",
+        "legs": "wood_or_metal",
+        "upholstery": "fabric"
+      },
+      "regenerated_parts": [
+        "upholstery_cushion",
+        "upper_piping",
+        "lower_piping"
+      ],
+      "reposition_supports": [
+        "leg_0",
+        "leg_1",
+        "leg_2",
+        "leg_3"
+      ]
+    },
+    "description": "Round upholstered ottoman with fixed-scale legs, separate cushion, piping and repositioning support anchors.",
+    "mount": "floor",
+    "role": "seating",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          42.0
+        ],
+        "kind": "seat",
+        "max_load_kg": 100,
+        "name": "seat",
+        "size_cm": [
+          54.0,
+          54.0
+        ],
+        "surface_height_cm": 42.0
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "fc6e6ef7d071b6aa7694e0a5ecebc7647e53f06f34fd3c9b0ea142e6a0f27c51",
+  "version": "1.0"
+}

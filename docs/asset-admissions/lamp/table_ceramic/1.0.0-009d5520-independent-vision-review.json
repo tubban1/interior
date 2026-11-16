@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "lamp/table_ceramic",
+  "source_commit": "ca4d86b1d33a2dc6df032b60b0b206d221a46c38",
+  "source_glb_sha256": "009d5520536d9a108b78810e58bb37033155c2480cb5697cd74b4ba4c89a4cf7",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch1\\renders\\lamp__table_ceramic\\sheet.png",
+  "observations": "Sage glazed ceramic gourd base with brass neck cap, harp, finial, opal bulb and tapered drum shade; 36x48x54 cm is realistic. Cord trails on the surface and the shade is properly supported.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "009d5520536d9a108b78810e58bb37033155c2480cb5697cd74b4ba4c89a4cf7",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "7b180f2a76e383aa20ff89c9cf20bf2e5dd8b43c584f0f8f48c689971ea4d252"
+  },
+  "reviewed_utc": "2026-11-16T16:12:30.796871+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

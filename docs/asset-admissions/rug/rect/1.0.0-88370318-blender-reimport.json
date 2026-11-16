@@ -1,0 +1,63 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    2.4,
+    1.7,
+    0.0181
+  ],
+  "imported_object_count": 5,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 2,
+    "materials": {
+      "Interior/wool_rug": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.8206,
+          0.769,
+          0.677
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0014,
+        "mean_srgb": [
+          0.8192,
+          0.769,
+          0.6783
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/wool_rug_clay": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.6661,
+          0.4471,
+          0.3388
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0079,
+        "mean_srgb": [
+          0.6656,
+          0.4462,
+          0.3467
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 4,
+  "ok": true,
+  "sha256": "8837031854ce63b00990180d8f2e1c64948cff030ba436a64547e97fc4a6fd7b"
+}

@@ -1,0 +1,143 @@
+{
+  "version": "1.0",
+  "family": "cake",
+  "form": "round_single",
+  "generator": "interior_engine.catalog.items.cake:round_single",
+  "params": {
+    "candle_wax": {
+      "default": "wax_blush",
+      "description": "Candle colour (alternates with ivory)",
+      "enum": [
+        "wax_ivory",
+        "wax_blush",
+        "wax_sage",
+        "wax_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "candles": {
+      "default": 6,
+      "description": "Birthday candles on the top (0 = no candles)",
+      "maximum": 12,
+      "minimum": 0,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "diameter": {
+      "default": 20,
+      "description": "Cake diameter",
+      "maximum": 30,
+      "minimum": 14,
+      "type": "number",
+      "unit": "cm"
+    },
+    "drip": {
+      "default": "off",
+      "description": "Ganache drip on the top tier (cocoa, or cream on a cocoa cake)",
+      "enum": [
+        "on",
+        "off"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "frosting": {
+      "default": "cream",
+      "description": "Buttercream colour: cream / blush / cocoa / sage",
+      "enum": [
+        "cream",
+        "blush",
+        "cocoa",
+        "sage"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 10,
+      "description": "Cake height (frosted)",
+      "maximum": 15,
+      "minimum": 6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "lit": {
+      "default": "on",
+      "description": "Candles lit: emissive flame child (1900 K) + light sources",
+      "enum": [
+        "on",
+        "off"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "seed": {
+      "default": 3,
+      "description": "Variation seed (drip lengths, berry jitter)",
+      "maximum": 9999,
+      "minimum": 0,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "stand": {
+      "default": "stand",
+      "description": "Pedestal cake stand, flat ceramic plate, or none",
+      "enum": [
+        "stand",
+        "plate",
+        "none"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "topping": {
+      "default": "berries",
+      "description": "Ring of berries on the top",
+      "enum": [
+        "berries",
+        "none"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "candles": {
+        "override": {
+          "default": 6
+        }
+      },
+      "height": {
+        "override": {
+          "default": 10,
+          "description": "Cake height (frosted)",
+          "maximum": 15,
+          "minimum": 6
+        },
+        "ref": "height"
+      },
+      "stand": {
+        "override": {
+          "default": "stand"
+        }
+      }
+    },
+    "generator": "interior_engine.catalog.items.cake:round_single",
+    "param_keys": [
+      "candle_wax",
+      "candles",
+      "diameter",
+      "drip",
+      "frosting",
+      "height",
+      "lit",
+      "seed",
+      "stand",
+      "topping"
+    ],
+    "schema_sha256": "2d702215ea4f8aac0cdc57b7b6da82d5732fb8b71ced6e1cd710cb4dcf5afc87"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/cake.json + parameter_system.native_descriptors at ca4d86b1d33a2dc6df032b60b0b206d221a46c38"
+}
