@@ -110,14 +110,18 @@ def tealight(p):
         Rv, Hv = p["holder_diameter"] / 2, p["holder_height"]
         outer = _round([(Rv * .94, 0), (Rv, Hv * .12), (Rv, Hv * .8), (Rv * .97, Hv)], .6)
         mat = "glass" if p["holder"] == "glass" else "ceramic_sage"
-        lathe(o, "votive", vessel_profile(outer, .3 if mat == "glass" else .5, .7, .2, .6), mat, 64)
+        # glass wall 0.4 cm (was 0.3) so rim and wall edges read in a real-time viewer
+        lathe(o, "votive", vessel_profile(outer, .4 if mat == "glass" else .5, .7, .2, .6), mat, 64)
         z0 = .7
     cup = [(0, z0), (Rc - .15, z0), (Rc, z0 + .15), (Rc + .03, z0 + Hc), (Rc + .12, z0 + Hc + .02),
            (Rc - .05, z0 + Hc + .03), (Rc - .05, z0 + .2), (0, z0 + .2)]
     lathe(o, "cup", cup, "stainless", 48)
     wax = [(0, z0 + .2), (Rc - .06, z0 + .2), (Rc - .06, z0 + Hc - .25), (Rc - .3, z0 + Hc - .22), (Rc * .5, z0 + Hc - .3), (0, z0 + Hc - .32)]
     lathe(o, "wax", wax, p["wax"], 48)
-    lights = _wick_flame(o, z0 + Hc - .32, .75, 2.0, p["lit"], .06)
+    # 2026-11-16 batch1 QA r2 (flame read as a faint streak beside a hair-thin wick): the tealight
+    # now uses the charred local wick (0.7 mm root) standing ~0.6 cm clear of the wax, with the
+    # flame seated on its tip (small overlap), like the taper. Pillar/taper are unchanged.
+    lights = _wick_flame(o, z0 + Hc - .32, .8, 2.0, p["lit"], .05, wl=.8, overlap=.15, wr=.07)
     set_dynamic(o, light_sources=lights, decor=decor_meta(o, "candle", "round", "surface", 1, base_part="votive" if p["holder"] != "none" else "cup"))
     return o
 
