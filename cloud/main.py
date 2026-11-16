@@ -9,7 +9,7 @@ import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Header
-from fastapi.responses import HTMLResponse, JSONResponse, FileResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, FileResponse, PlainTextResponse, Response
 from starlette.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from mcp.server.fastmcp import FastMCP
@@ -83,6 +83,18 @@ async def bounds_and_rate(request:Request,call_next):
     if public_mcp and "authorization" in request.headers:
         return JSONResponse({"error": "MCP is no-auth; remove stale OAuth credentials"},
                             status_code=401, headers={"Cache-Control":"no-store"})
+    # Interior uses stateless HTTP with no unsolicited server events. An SSE
+    # GET can never deliver a useful message, but FastMCP otherwise keeps the
+    # stream open until the Vercel function times out (observed after 300s).
+    # Streamable HTTP explicitly permits 405 when a server does not offer a
+    # GET event stream; ordinary POST tool calls and discovery are unaffected.
+    # Match Bloomroom's established "no idle GET" transport behavior.
+    if public_mcp and request.method == "GET":
+        return Response(status_code=405, headers={
+            "Allow": "POST, OPTIONS, DELETE",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+        })
     if public_mcp or request.url.path.startswith("/api/view/"):
         try:
             if int(request.headers.get("content-length") or 0)>HTTP_MAX_BODY:
