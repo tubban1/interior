@@ -1,0 +1,107 @@
+{
+  "attempt_id": "media-console-20261116-evidence-3",
+  "contract_sha256": "7eb229132d2df32a9f1b589a056793d2730cae62b84fbfc70b5a3a2d85c08df8",
+  "created_at": "2026-11-16T01:19:11.843885+00:00",
+  "evidence": [
+    {
+      "path": "item.glb",
+      "role": "candidate_glb",
+      "sha256": "d013c027f4e813429288a217fc5d122ed417790e04a6c74d805085d3ba468971"
+    },
+    {
+      "path": "machine_qa.json",
+      "role": "machine_qa",
+      "sha256": "8b50ae3b39895d2153006b3add78bad5529bece2ccb51048aadaed3475a34765"
+    },
+    {
+      "path": "visual_review.json",
+      "role": "visual_review",
+      "sha256": "49a1e52fff4d6332901edf3c0c41f7b99f36c503fa848dc6803149eeadbbc865"
+    },
+    {
+      "path": "viewer_capture.png",
+      "role": "viewer_capture",
+      "sha256": "4e5cb6f1285ef2db9a849e638c41e31ae43df35241fda40b37f0318a0a2a1a64"
+    },
+    {
+      "path": "viewer_capture_mobile.png",
+      "role": "viewer_capture_mobile",
+      "sha256": "d21fd5e7d81c55e0f1c6bf14c94b9c1db5492a53dbd7f4e4d814761bc2087ccb"
+    },
+    {
+      "path": "browser_status.json",
+      "role": "browser_status",
+      "sha256": "cfb344d335c94a7d05a46411850f9e6455684520227be747d9a13492e43e4dd0"
+    },
+    {
+      "path": "rights_verified_stage4.json",
+      "role": "rights",
+      "sha256": "dbae4a2ada14a63f5b96014ef594d8d0ce2e5be4b4f60751e0fa3fd4a691ad5e"
+    },
+    {
+      "path": "real_source_reproduction.json",
+      "role": "reproduction",
+      "sha256": "285c3de4fdd7d631da2aa31085880a652ac9fd0a31de917cf77a1d6e67a08d4b"
+    },
+    {
+      "path": "native_parameter_cases.json",
+      "role": "native_parameters",
+      "sha256": "3be8c422e41a36ac7707c78cabd63ea7fcb5d8d8d96d23043b434034dda74221"
+    },
+    {
+      "path": "claude_reimport_tech.json",
+      "role": "claude_independent_tech",
+      "sha256": "550f5a7bc3abff092bcb7d8fd574b8923209d5ee655691dd46975f982808234b"
+    },
+    {
+      "path": "claude_review_round2.json",
+      "role": "original_claude_stage4_report",
+      "sha256": "3a4e46763f50dd47aaab9fb7b44c117ae7cdb65ddcca1661b0474c0631df180f"
+    },
+    {
+      "path": "item.json",
+      "role": "item_metadata",
+      "sha256": "29efdd2f7d64f6e34ecc5ee17511639726839c50bed145106928e7073378f504"
+    },
+    {
+      "path": "inspection.json",
+      "role": "original_producer_inspection",
+      "sha256": "c2159a2720bc2ccfd3ffa8000f80bb169e56f41b7fa6481716f5d54750cb7a6b"
+    },
+    {
+      "path": "import_check.json",
+      "role": "original_producer_import",
+      "sha256": "653d80501831db05c29ec8430e18f4e63db2e050cde51c2ca8a3cb26352b9844"
+    },
+    {
+      "path": "view_front.png",
+      "role": "angle_front",
+      "sha256": "cb2cb69619271d91c1304be182e32320cc67c9ad7c285439da02212cba242d78"
+    },
+    {
+      "path": "view_side.png",
+      "role": "angle_side",
+      "sha256": "332b22c08f54cd6fa7ae0df2f6ad024c2905a05b830ff594a01178f58870b37a"
+    },
+    {
+      "path": "view_back.png",
+      "role": "angle_back",
+      "sha256": "930138b77a620a5fbfab3d2e73f02712eb0f7fa2c1e3a8462df6f835b80d70c0"
+    },
+    {
+      "path": "view_threequarter.png",
+      "role": "angle_threequarter",
+      "sha256": "ee00cc192af2d2fb0418f8aa2b342e19122742a357c2d75998ba26e10278de0e"
+    }
+  ],
+  "executor": {
+    "agent": "openai/chatgpt-stage4-handoff-assembler",
+    "host": "mac"
+  },
+  "previous_packet_sha256": "af6245be46ef40cc901130f05c1d45ca31c5269a1584b639aa0a3f4b62a39447",
+  "result": "ready",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "259338610aaa1da5ec95d1b446678f3b2b895eae",
+  "stage": 3,
+  "task_id": "family:media_console/form:low"
+}

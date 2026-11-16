@@ -1,5 +1,5 @@
 {
-  "asset_count": 118,
+  "asset_count": 119,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -11399,10 +11399,158 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/media_console/low/1.0.0-d013c027.json",
+      "admission_sha256": "9425de8e6bf4d90980c1b661d07e6956c613eabbbb827096a45cb71fe025c53a",
+      "bbox": {
+        "max": [
+          86.0,
+          21.5,
+          54.0
+        ],
+        "min": [
+          -86.0,
+          -21.5,
+          0.0
+        ],
+        "size": [
+          172.0,
+          43.0,
+          54.0
+        ]
+      },
+      "family": "media_console",
+      "form": "low",
+      "glb_relative_path": "interior/media_console/low/1.0.0/d013c027f4e813429288a217fc5d122ed417790e04a6c74d805085d3ba468971.glb",
+      "glb_sha256": "d013c027f4e813429288a217fc5d122ed417790e04a6c74d805085d3ba468971",
+      "id": "media_console_low_0947afb87d0f163f",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            86.0,
+            21.5,
+            54.0
+          ],
+          "min": [
+            -86.0,
+            -21.5,
+            0.0
+          ],
+          "size": [
+            172.0,
+            43.0,
+            54.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 70
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "outer_side_left",
+            "outer_side_right",
+            "bay_partition_left",
+            "bay_partition_right"
+          ],
+          "material_slots": {
+            "body": "wood_or_lacquer",
+            "front": "wood_or_lacquer",
+            "legs": "wood"
+          },
+          "stretch_zone": [
+            "large_top",
+            "base_floor",
+            "open_av_shelf"
+          ]
+        },
+        "description": "TV cabinet with two distinct swing-door fronts, open central AV bay, raised legs and support top. Hinges/electrics not simulated.",
+        "mount": "floor",
+        "role": "media_storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              54
+            ],
+            "kind": "shelf",
+            "max_load_kg": 25,
+            "name": "media_top",
+            "size_cm": [
+              165,
+              36
+            ],
+            "surface_height_cm": 54
+          },
+          {
+            "center_cm": [
+              0,
+              0,
+              34.730000000000004
+            ],
+            "kind": "shelf",
+            "max_load_kg": 12,
+            "name": "av_bay",
+            "size_cm": [
+              48.160000000000004,
+              36
+            ],
+            "surface_height_cm": 34.730000000000004
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": "oak",
+        "depth": 43,
+        "front": "lacquer_sage",
+        "height": 54,
+        "legs": "walnut",
+        "width": 172
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/media_console/low/1.0.0/d013c027f4e813429288a217fc5d122ed417790e04a6c74d805085d3ba468971.glb",
+      "reviewed": true,
+      "size_bytes": 813140,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            54
+          ],
+          "kind": "shelf",
+          "max_load_kg": 25,
+          "name": "media_top",
+          "size_cm": [
+            165,
+            36
+          ],
+          "surface_height_cm": 54
+        },
+        {
+          "center_cm": [
+            0,
+            0,
+            34.730000000000004
+          ],
+          "kind": "shelf",
+          "max_load_kg": 12,
+          "name": "av_bay",
+          "size_cm": [
+            48.160000000000004,
+            36
+          ],
+          "surface_height_cm": 34.730000000000004
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 94,
-  "catalog_forms": 141,
+  "catalog_families": 95,
+  "catalog_forms": 142,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -11437,6 +11585,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 141303900,
+  "total_glb_bytes": 142117040,
   "version": 1
 }

@@ -1,0 +1,170 @@
+{
+  "actual_params": {
+    "body": "oak",
+    "depth": 43,
+    "front": "lacquer_sage",
+    "height": 54,
+    "legs": "walnut",
+    "width": 172
+  },
+  "bbox_cm": {
+    "max": [
+      86.0,
+      21.5,
+      54.0
+    ],
+    "min": [
+      -86.0,
+      -21.5,
+      0.0
+    ],
+    "size": [
+      172.0,
+      43.0,
+      54.0
+    ]
+  },
+  "clamps": [],
+  "family": "media_console",
+  "form": "low",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 16,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "media_console_low_0947afb87d0f163f",
+  "layout_rules": [
+    {
+      "description": "Keep rear ventilation gap and cabinet-door swing access; wall anti-tip fixings may be necessary.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        86.0,
+        21.5,
+        54.0
+      ],
+      "min": [
+        -86.0,
+        -21.5,
+        0.0
+      ],
+      "size": [
+        172.0,
+        43.0,
+        54.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 70
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "outer_side_left",
+        "outer_side_right",
+        "bay_partition_left",
+        "bay_partition_right"
+      ],
+      "material_slots": {
+        "body": "wood_or_lacquer",
+        "front": "wood_or_lacquer",
+        "legs": "wood"
+      },
+      "stretch_zone": [
+        "large_top",
+        "base_floor",
+        "open_av_shelf"
+      ]
+    },
+    "description": "TV cabinet with two distinct swing-door fronts, open central AV bay, raised legs and support top. Hinges/electrics not simulated.",
+    "mount": "floor",
+    "role": "media_storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          54
+        ],
+        "kind": "shelf",
+        "max_load_kg": 25,
+        "name": "media_top",
+        "size_cm": [
+          165,
+          36
+        ],
+        "surface_height_cm": 54
+      },
+      {
+        "center_cm": [
+          0,
+          0,
+          34.730000000000004
+        ],
+        "kind": "shelf",
+        "max_load_kg": 12,
+        "name": "av_bay",
+        "size_cm": [
+          48.160000000000004,
+          36
+        ],
+        "surface_height_cm": 34.730000000000004
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5b006b5a73da702929bd447bc418636e0e61c621f186d939e9018ef7718260a1",
+  "version": "1.0"
+}
