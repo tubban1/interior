@@ -68,8 +68,8 @@ def round(p):
   angle=2*math.pi*j/n
   path=[fit(surface(r*.998,z,angle)) for r,z in profile[base_ring:] if r>=button_r*.8]
   line(o,"hand_seam_%d"%j,path,1.25,p["piping"])
- tz=fit(top)[2]
- cylinder(o,"top_center_button",.5*d*button_r*1.25,1.1,(0,0,tz-.15),p["piping"],vertices=48,bevel_mm=4)
+ tx,ty,tz=fit(top)
+ cylinder(o,"top_center_button",.5*d*button_r*1.25,1.1,(tx,ty,tz+.05),p["piping"],vertices=48,bevel_mm=4)
  set_dynamic(o,component_rules={"fixed_parts":["sculpted_sewn_sack","base_welt","top_center_button"],"repeat_modules":["hand_seam_%d"%j for j in range(n)],"material_slots":{"cover":"fabric","seam":"fabric"},"anchor_rules":{"soft_furniture_not_structural":True}})
  return o
 def install(register):
