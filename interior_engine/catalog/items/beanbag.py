@@ -32,7 +32,7 @@ def round(p):
   # Low-frequency settling so the sack is not a perfect lathe solid.
   slump=1+.014*math.cos(2*a+.6)*belly
   radius=.5*d*r*gore*slump
-  return radius*math.cos(a),radius*math.sin(a),h*z*(1-.02*math.cos(a+.9)*max(0,z-.8)/.2)
+  return radius*math.cos(a),radius*math.sin(a),h*z*(1-.02*math.cos(a+.9)*max(0,z-.8)/.2*min(1,r/.45))
  rings=[[surface(r,z,2*math.pi*j/segments) for j in range(segments)] for r,z in profile[:-1]]
  top=surface(0,profile[-1][1],0);bottom=(0,0,0)
  allpts=[v for ring in rings for v in ring]+[top,bottom]
