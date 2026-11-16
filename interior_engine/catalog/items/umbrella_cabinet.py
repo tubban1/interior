@@ -28,6 +28,8 @@ def open(p):
   cube(o,"drip_tray_wall_"+face,(tray_w-1.4,.82,2.4),(0,t*(tray_d-.82)/2,2.9),p["tray"],.4)
  for j,y in enumerate((-tray_d/3,0,tray_d/3)):
   cube(o,"drip_tray_support_%d"%j,(w-2.4,2.4,1.65),(0,y,1.05),m,.35)
+  for side in (-1,1):
+   cube(o,"tray_weld_tab_%d_%d"%(side,j),(2.25,2.1,2.2),(side*post_x,y,2.12),m,.25)
  set_dynamic(o,component_rules={"fixed_parts":["drip_tray_floor","frame_post_left_front","frame_post_right_front"],"repeat_modules":["open_grid_upright_%02d_%s"%(i,face) for face in ("front","back") for i in range(p["bars"])],"material_slots":{"uprights":"metal","drip_tray":"metal"},"anchor_rules":{"wet_floor_mitigation_unverified":True}})
  return o
 def install(register):
