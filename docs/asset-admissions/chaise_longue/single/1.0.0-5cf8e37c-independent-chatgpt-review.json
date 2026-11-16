@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:openai/gpt-6",
+  "producer_agent": "openai/codex",
+  "target": "chaise_longue/single",
+  "source_commit": "1008e6c8161d2f3ba4d576d0548cfe4e5d736ffc",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_existing_model_repairs_20261116\\comparisons\\chaise_longue__single-5cf8e37c.png",
+  "proof_image_type": "Blender technical before/after four view montage",
+  "vision_assessment": {
+    "model_id": "vision:openai/gpt-6",
+    "glb_sha256": "5cf8e37c9da7734280dd555dc4c8797297105da4360dc948cffa8d1dddf31655",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "2fad4da0986d43e1060a0b0f20699b716f5d50d5ce1ceafc6b4add3e5c885187"
+  },
+  "review_method": "Actual model vision examination of the file delivered over OWL LAB",
+  "browser_device_qa": "NOT_PERFORMED_IN_THIS_REVIEW",
+  "rights": "NOT_CHECKED_IN_THIS_REVIEW",
+  "stage4_ready": false,
+  "published": false,
+  "reviewed_utc": "2026-11-16T11:50:47.7823237Z",
+  "source_glb_sha256": "5cf8e37c9da7734280dd555dc4c8797297105da4360dc948cffa8d1dddf31655"
+}

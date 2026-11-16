@@ -1,0 +1,134 @@
+{
+  "actual_params": {
+    "depth": 39,
+    "frame": "walnut",
+    "height": 57,
+    "tray": "oak",
+    "width": 57
+  },
+  "bbox_cm": {
+    "max": [
+      28.5,
+      19.5,
+      61.0
+    ],
+    "min": [
+      -28.5,
+      -19.5,
+      0.0
+    ],
+    "size": [
+      57.0,
+      39.0,
+      61.0
+    ]
+  },
+  "clamps": [],
+  "family": "tray_table",
+  "form": "removable_tray",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 19,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "tray_table_removable_tray_240506f327395878",
+  "layout_rules": [
+    {
+      "description": "Place as a portable drinks table; tray should be removed before carrying.",
+      "relation": "beside"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        28.5,
+        19.5,
+        61.0
+      ],
+      "min": [
+        -28.5,
+        -19.5,
+        0.0
+      ],
+      "size": [
+        57.0,
+        39.0,
+        61.0
+      ]
+    },
+    "clearance_cm": {
+      "perimeter": 20
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "stand_leg_0_0",
+        "stand_leg_0_1",
+        "stand_leg_1_0",
+        "stand_leg_1_1"
+      ],
+      "material_slots": {
+        "removable_tray": "wood",
+        "stand": "wood_or_metal"
+      },
+      "removable_parts": [
+        "lift_out_tray_floor",
+        "tray_wall_front",
+        "tray_wall_rear",
+        "tray_wall_left_front",
+        "tray_wall_left_rear",
+        "tray_wall_right_front",
+        "tray_wall_right_rear",
+        "tray_handle_left",
+        "tray_handle_right"
+      ]
+    },
+    "description": "Lift-out tray with independent raised rails and gripping handles, resting on fixed structural stand. Removal action not claimed as browser feature.",
+    "mount": "floor",
+    "role": "occasional_table",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          57
+        ],
+        "kind": "tray",
+        "max_load_kg": 8,
+        "name": "tray",
+        "size_cm": [
+          50,
+          32
+        ],
+        "surface_height_cm": 57
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "7d37a14a1c5220638bd026c8a7d781b06106c3a852ef45d2eda90d240ee72584",
+  "version": "1.0"
+}

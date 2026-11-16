@@ -1,0 +1,62 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:knife_block/form:magnetic",
+  "attempt_id": "work-p0-knife-block-magnetic-a4585fc",
+  "contract_sha256": "3c6b22d02ddc0c4f0eca9d9d3ac3c20eeb309c74fd14cbe7a1333003130fe7ed",
+  "source_commit": "a4585fc1b1def22bf7f9874f910c5b79ea8eab8e",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:48:48.583540+00:00",
+  "previous_packet_sha256": "f3c411a34af7e159a03ec28b4dbc8fa3d1b31430fb6ce658b8f3849593ee7968",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "5aea740cf146293935fc7e7a845582f33e20a3796b88fdee24b6e15ade1df265"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "e49d0709cc27a2ead1c3b1ce659ae467a612d9b95f498552a6ecf9e6ffced730"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "cbf529abcad872be10dce38d71a861a8595dca0272d70b63ea70f2c4a93cad36"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "fe380f3f6e9896b27f4d9ceb2378fccbb4a1ab46fcc28517e363422d4e0a777b"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified_stage4.json",
+      "sha256": "21226d74ab42e771f4412a7dc936e577cfa5e7767d7f35740f956513aec8e8dd"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "a3dedbf0dbce966f45e2801556e343c23a7aa9a04e87366aa8d98263b7ae6002"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "codex_stage3.packet.json",
+      "sha256": "7be79983025afb58b6c8db420cc7613d85d2fb34fddf37d79b020929e2754998"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "24876201bc235a9c41c35ee68d39a1d6f350c75198b3d90aff879077b4ad9cab"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "d807bd62d879fe034557ce324a4d2142b73bd2ed8485ee154df01099f61e352e"
+    }
+  ]
+}

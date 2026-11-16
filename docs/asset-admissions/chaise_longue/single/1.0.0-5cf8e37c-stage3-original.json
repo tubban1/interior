@@ -1,0 +1,42 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:chaise_longue/form:single",
+  "attempt_id": "work-p0-chaise-longue-single-1008e6c",
+  "contract_sha256": "6e1ef78402cfbe7fe8dcbb24bcd27cb4cbbf6467b1d30cacd959cc2c19db79c4",
+  "source_commit": "1008e6c8161d2f3ba4d576d0548cfe4e5d736ffc",
+  "executor": {
+    "agent": "openai/codex-evidence-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:18:26.001631+00:00",
+  "previous_packet_sha256": "9d465ac8217eb3badc69aa6a9a1f24bd548677661792e52f0f214ee9444e2fef",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "5cf8e37c9da7734280dd555dc4c8797297105da4360dc948cffa8d1dddf31655"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "b26ba816d9200c79200585c8e181fa2c84bf9022abd8e02d0caf4d0b5176be3b"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "85e13db585433838a7ad0e37737758df80ac7cc8cbacfe78ec2c1e0425889555"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "2fad4da0986d43e1060a0b0f20699b716f5d50d5ce1ceafc6b4add3e5c885187"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified_stage4.json",
+      "sha256": "7105989df76409ed7bcf04f028b839d70fe37f839f06787d3fd83538f324b488"
+    }
+  ]
+}

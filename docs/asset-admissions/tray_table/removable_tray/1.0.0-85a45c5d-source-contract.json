@@ -1,0 +1,92 @@
+{
+  "version": "1.0",
+  "family": "tray_table",
+  "form": "removable_tray",
+  "generator": "interior_engine.catalog.items.tray_table:removable_tray",
+  "params": {
+    "width": {
+      "type": "number",
+      "default": 57,
+      "minimum": 46,
+      "maximum": 69,
+      "description": "Tray outside width",
+      "unit": "cm"
+    },
+    "depth": {
+      "type": "number",
+      "default": 39,
+      "minimum": 32,
+      "maximum": 49,
+      "description": "Tray outside depth",
+      "unit": "cm"
+    },
+    "height": {
+      "type": "number",
+      "default": 57,
+      "minimum": 47,
+      "maximum": 68,
+      "description": "Tray floor top height",
+      "unit": "cm"
+    },
+    "tray": {
+      "type": "string",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "default": "oak",
+      "description": "Tray finish",
+      "unit": "unitless"
+    },
+    "frame": {
+      "type": "string",
+      "enum": [
+        "walnut",
+        "oak",
+        "metal_dark"
+      ],
+      "default": "walnut",
+      "description": "Support frame finish",
+      "unit": "unitless"
+    }
+  },
+  "metadata": {
+    "bbox_cm": {
+      "min": [
+        -30,
+        -25,
+        0
+      ],
+      "max": [
+        30,
+        25,
+        62
+      ],
+      "size": [
+        60,
+        50,
+        62
+      ]
+    },
+    "mount": "floor",
+    "role": "occasional_table",
+    "clearance_cm": {
+      "perimeter": 20
+    },
+    "support_surfaces": [],
+    "description": "Lift-out tray with independent raised rails and gripping handles, resting on fixed structural stand. Removal action not claimed as browser feature."
+  },
+  "layout_rules": [
+    {
+      "relation": "beside",
+      "description": "Place as a portable drinks table; tray should be removed before carrying."
+    }
+  ],
+  "thumbnail": "output/catalog/thumbnails/tray_table_removable_tray_240506f327395878.png",
+  "catalog_label_params": [
+    "width",
+    "depth",
+    "tray"
+  ]
+}

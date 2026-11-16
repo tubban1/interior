@@ -1,5 +1,5 @@
 {
-  "asset_count": 120,
+  "asset_count": 126,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -11677,10 +11677,575 @@
       ],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/umbrella_cabinet/open/1.0.0-c22676ec.json",
+      "admission_sha256": "21b3f339483edf92c7973415beca1ee30d3f1a7bff603d90a00d817f4356bdb3",
+      "bbox": {
+        "max": [
+          17.5,
+          13.5,
+          73.0
+        ],
+        "min": [
+          -17.5,
+          -13.5,
+          0.0
+        ],
+        "size": [
+          35.0,
+          27.0,
+          73.0
+        ]
+      },
+      "family": "umbrella_cabinet",
+      "form": "open",
+      "glb_relative_path": "interior/umbrella_cabinet/open/1.0.0/c22676ec5522bef2aff068a5cb409f307cf50b481a05b6da1eee0f49b700a648.glb",
+      "glb_sha256": "c22676ec5522bef2aff068a5cb409f307cf50b481a05b6da1eee0f49b700a648",
+      "id": "umbrella_cabinet_open_f043056bf945221e",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.5,
+            13.5,
+            73.0
+          ],
+          "min": [
+            -17.5,
+            -13.5,
+            0.0
+          ],
+          "size": [
+            35.0,
+            27.0,
+            73.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 25,
+          "side": 8
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wet_floor_mitigation_unverified": true
+          },
+          "fixed_parts": [
+            "drip_tray_floor",
+            "frame_post_left_front",
+            "frame_post_right_front"
+          ],
+          "material_slots": {
+            "drip_tray": "metal",
+            "uprights": "metal"
+          },
+          "repeat_modules": [
+            "open_grid_upright_00_front",
+            "open_grid_upright_01_front",
+            "open_grid_upright_02_front",
+            "open_grid_upright_03_front",
+            "open_grid_upright_04_front",
+            "open_grid_upright_05_front",
+            "open_grid_upright_00_back",
+            "open_grid_upright_01_back",
+            "open_grid_upright_02_back",
+            "open_grid_upright_03_back",
+            "open_grid_upright_04_back",
+            "open_grid_upright_05_back"
+          ]
+        },
+        "description": "Truly open metal umbrella holder with drip receiver and individually spaced lattice supports, not a solid cabinet.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "bars": 6,
+        "depth": 27,
+        "height": 73,
+        "metal": "metal_dark",
+        "tray": "stainless",
+        "width": 35
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/umbrella_cabinet/open/1.0.0/c22676ec5522bef2aff068a5cb409f307cf50b481a05b6da1eee0f49b700a648.glb",
+      "reviewed": true,
+      "size_bytes": 735256,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/chaise_longue/single/1.0.0-5cf8e37c.json",
+      "admission_sha256": "9b6f3bd86fa39e00ed9baf7ddf6bea0c13da2a37f308686ca6e074be7a6cca81",
+      "bbox": {
+        "max": [
+          36.5,
+          89.5,
+          72.0
+        ],
+        "min": [
+          -36.5,
+          -89.126,
+          0.0
+        ],
+        "size": [
+          73.0,
+          178.626,
+          72.0
+        ]
+      },
+      "family": "chaise_longue",
+      "form": "single",
+      "glb_relative_path": "interior/chaise_longue/single/1.0.0/5cf8e37c9da7734280dd555dc4c8797297105da4360dc948cffa8d1dddf31655.glb",
+      "glb_sha256": "5cf8e37c9da7734280dd555dc4c8797297105da4360dc948cffa8d1dddf31655",
+      "id": "chaise_longue_single_6c984e923383b477",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            36.5,
+            89.5,
+            72.0
+          ],
+          "min": [
+            -36.5,
+            -89.126,
+            0.0
+          ],
+          "size": [
+            73.0,
+            178.626,
+            72.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 50,
+          "front": 90,
+          "side": 40
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "lounger_recline_not_animated": true
+          },
+          "fixed_parts": [
+            "long_underframe",
+            "seat_deck",
+            "elongated_seat",
+            "inclined_headrest",
+            "inclined_upholstery_cradle"
+          ],
+          "material_slots": {
+            "frame": "wood",
+            "upholstery": "fabric"
+          },
+          "reposition_supports": [
+            "chassis_leg_0_0",
+            "chassis_leg_0_1",
+            "chassis_leg_1_0",
+            "chassis_leg_1_1"
+          ]
+        },
+        "description": "Long upholstered chaise lounge with separately angled headrest, four real fixed-section legs and side bolsters.",
+        "mount": "floor",
+        "role": "seating",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              17.900000000000002,
+              50
+            ],
+            "kind": "seat",
+            "max_load_kg": 120,
+            "name": "seat",
+            "size_cm": [
+              62,
+              107.39999999999999
+            ],
+            "surface_height_cm": 50
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "back_height": 64,
+        "fabric": "linen_oat",
+        "frame": "walnut",
+        "incline": 22,
+        "length": 179,
+        "seat_height": 43,
+        "width": 73
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/chaise_longue/single/1.0.0/5cf8e37c9da7734280dd555dc4c8797297105da4360dc948cffa8d1dddf31655.glb",
+      "reviewed": true,
+      "size_bytes": 751592,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            17.900000000000002,
+            50
+          ],
+          "kind": "seat",
+          "max_load_kg": 120,
+          "name": "seat",
+          "size_cm": [
+            62,
+            107.39999999999999
+          ],
+          "surface_height_cm": 50
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/drying_rack/freestanding/1.0.0-831600fa.json",
+      "admission_sha256": "6a514489fcacad295a4f5007c6e413a281068f3869fad7b13aa0d795e9a47392",
+      "bbox": {
+        "max": [
+          63.809,
+          30.0,
+          98.897
+        ],
+        "min": [
+          -63.809,
+          -30.0,
+          0.0
+        ],
+        "size": [
+          127.617,
+          60.0,
+          98.897
+        ]
+      },
+      "family": "drying_rack",
+      "form": "freestanding",
+      "glb_relative_path": "interior/drying_rack/freestanding/1.0.0/831600faeba22fb7b5e4419d8fb7956fd37321ea5f8ddb1bed99097109694d85.glb",
+      "glb_sha256": "831600faeba22fb7b5e4419d8fb7956fd37321ea5f8ddb1bed99097109694d85",
+      "id": "drying_rack_freestanding_5f0077ec0cfb42bb",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            63.809,
+            30.0,
+            98.897
+          ],
+          "min": [
+            -63.809,
+            -30.0,
+            0.0
+          ],
+          "size": [
+            127.617,
+            60.0,
+            98.897
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "X-legged freestanding clothes drying rack with two folding side wings and 18 real bars",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 60,
+        "height": 99,
+        "trim": "metal_dark",
+        "width": 128
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/drying_rack/freestanding/1.0.0/831600faeba22fb7b5e4419d8fb7956fd37321ea5f8ddb1bed99097109694d85.glb",
+      "reviewed": true,
+      "size_bytes": 284012,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/knife_block/magnetic/1.0.0-5aea740c.json",
+      "admission_sha256": "262354d665dade3d43ee71c464952892207fadee8d466311dbbaa4d9df8d475e",
+      "bbox": {
+        "max": [
+          17.5,
+          6.5,
+          30.0
+        ],
+        "min": [
+          -17.5,
+          -6.5,
+          0.0
+        ],
+        "size": [
+          35.0,
+          13.0,
+          30.0
+        ]
+      },
+      "family": "knife_block",
+      "form": "magnetic",
+      "glb_relative_path": "interior/knife_block/magnetic/1.0.0/5aea740cf146293935fc7e7a845582f33e20a3796b88fdee24b6e15ade1df265.glb",
+      "glb_sha256": "5aea740cf146293935fc7e7a845582f33e20a3796b88fdee24b6e15ade1df265",
+      "id": "knife_block_magnetic_f4ad93d320ceefa9",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.5,
+            6.5,
+            30.0
+          ],
+          "min": [
+            -17.5,
+            -6.5,
+            0.0
+          ],
+          "size": [
+            35.0,
+            13.0,
+            30.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for knife_block/magnetic; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 13,
+        "height": 30,
+        "trim": "metal_dark",
+        "width": 35
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/knife_block/magnetic/1.0.0/5aea740cf146293935fc7e7a845582f33e20a3796b88fdee24b6e15ade1df265.glb",
+      "reviewed": true,
+      "size_bytes": 580328,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/tray_table/removable_tray/1.0.0-85a45c5d.json",
+      "admission_sha256": "4c88823c85faf48efe3e47c34a506ad7f9f71c3df36506c5c85e2be8f3b9dd1e",
+      "bbox": {
+        "max": [
+          28.5,
+          19.5,
+          61.0
+        ],
+        "min": [
+          -28.5,
+          -19.5,
+          0.0
+        ],
+        "size": [
+          57.0,
+          39.0,
+          61.0
+        ]
+      },
+      "family": "tray_table",
+      "form": "removable_tray",
+      "glb_relative_path": "interior/tray_table/removable_tray/1.0.0/85a45c5d5d43df53fed8a0f454125fc22f1e246888658e3d54ce5122db8379c5.glb",
+      "glb_sha256": "85a45c5d5d43df53fed8a0f454125fc22f1e246888658e3d54ce5122db8379c5",
+      "id": "tray_table_removable_tray_240506f327395878",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            28.5,
+            19.5,
+            61.0
+          ],
+          "min": [
+            -28.5,
+            -19.5,
+            0.0
+          ],
+          "size": [
+            57.0,
+            39.0,
+            61.0
+          ]
+        },
+        "clearance_cm": {
+          "perimeter": 20
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "stand_leg_0_0",
+            "stand_leg_0_1",
+            "stand_leg_1_0",
+            "stand_leg_1_1"
+          ],
+          "material_slots": {
+            "removable_tray": "wood",
+            "stand": "wood_or_metal"
+          },
+          "removable_parts": [
+            "lift_out_tray_floor",
+            "tray_wall_front",
+            "tray_wall_rear",
+            "tray_wall_left_front",
+            "tray_wall_left_rear",
+            "tray_wall_right_front",
+            "tray_wall_right_rear",
+            "tray_handle_left",
+            "tray_handle_right"
+          ]
+        },
+        "description": "Lift-out tray with independent raised rails and gripping handles, resting on fixed structural stand. Removal action not claimed as browser feature.",
+        "mount": "floor",
+        "role": "occasional_table",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              57
+            ],
+            "kind": "tray",
+            "max_load_kg": 8,
+            "name": "tray",
+            "size_cm": [
+              50,
+              32
+            ],
+            "surface_height_cm": 57
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 39,
+        "frame": "walnut",
+        "height": 57,
+        "tray": "oak",
+        "width": 57
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/tray_table/removable_tray/1.0.0/85a45c5d5d43df53fed8a0f454125fc22f1e246888658e3d54ce5122db8379c5.glb",
+      "reviewed": true,
+      "size_bytes": 631656,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            57
+          ],
+          "kind": "tray",
+          "max_load_kg": 8,
+          "name": "tray",
+          "size_cm": [
+            50,
+            32
+          ],
+          "surface_height_cm": 57
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/step_light/recessed/1.0.0-20d62be4.json",
+      "admission_sha256": "c11b3076f6758e969198d335ad8bd915c0343667bd6851fafaafdab61c48f37f",
+      "bbox": {
+        "max": [
+          11.5,
+          4.5,
+          10.0
+        ],
+        "min": [
+          -11.5,
+          -4.5,
+          0.0
+        ],
+        "size": [
+          23.0,
+          9.0,
+          10.0
+        ]
+      },
+      "family": "step_light",
+      "form": "recessed",
+      "glb_relative_path": "interior/step_light/recessed/1.0.0/20d62be45942ffb2dd26a1309b4c50a47958ba8cd096fbc3d68143ecfcd64f13.glb",
+      "glb_sha256": "20d62be45942ffb2dd26a1309b4c50a47958ba8cd096fbc3d68143ecfcd64f13",
+      "id": "step_light_recessed_2ce09d4d10ec0bac",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            11.5,
+            4.5,
+            10.0
+          ],
+          "min": [
+            -11.5,
+            -4.5,
+            0.0
+          ],
+          "size": [
+            23.0,
+            9.0,
+            10.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 12,
+          "front": 10
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "external_wiring_unverified": true,
+            "wall_recess_depth_cm": 9
+          },
+          "fixed_parts": [
+            "recessed_wall_can",
+            "faceplate_lower",
+            "faceplate_upper",
+            "faceplate_left",
+            "faceplate_right",
+            "opal_linear_aperture"
+          ],
+          "material_slots": {
+            "diffuser": "opal_glass",
+            "escutcheon": "metal"
+          },
+          "repeat_modules": [
+            "directional_louvre_0",
+            "directional_louvre_1",
+            "directional_louvre_2"
+          ]
+        },
+        "description": "Low recessed marker fixture with real anti-glare aperture, mounting can and three louvres; electrical installation unverified.",
+        "mount": "wall",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": 9,
+        "diffuser": "glass_opal",
+        "height": 10,
+        "trim": "metal_dark",
+        "width": 23
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/step_light/recessed/1.0.0/20d62be45942ffb2dd26a1309b4c50a47958ba8cd096fbc3d68143ecfcd64f13.glb",
+      "reviewed": true,
+      "size_bytes": 280872,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 96,
-  "catalog_forms": 143,
+  "catalog_families": 102,
+  "catalog_forms": 149,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -11715,6 +12280,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 143402524,
+  "total_glb_bytes": 146666240,
   "version": 1
 }

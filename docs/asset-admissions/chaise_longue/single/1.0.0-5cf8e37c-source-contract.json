@@ -1,0 +1,110 @@
+{
+  "version": "1.0",
+  "family": "chaise_longue",
+  "form": "single",
+  "generator": "interior_engine.catalog.items.chaise_longue:single",
+  "params": {
+    "length": {
+      "type": "number",
+      "default": 179,
+      "minimum": 165,
+      "maximum": 203,
+      "description": "Lounger head-to-foot length",
+      "unit": "cm"
+    },
+    "width": {
+      "type": "number",
+      "default": 73,
+      "minimum": 64,
+      "maximum": 88,
+      "description": "Seat outside width",
+      "unit": "cm"
+    },
+    "seat_height": {
+      "type": "number",
+      "default": 43,
+      "minimum": 38,
+      "maximum": 48,
+      "description": "Main seating platform",
+      "unit": "cm"
+    },
+    "back_height": {
+      "type": "number",
+      "default": 64,
+      "minimum": 50,
+      "maximum": 78,
+      "description": "Reclining head support rise",
+      "unit": "cm"
+    },
+    "incline": {
+      "type": "number",
+      "default": 22,
+      "minimum": 12,
+      "maximum": 38,
+      "description": "Back incline geometric setting",
+      "unit": "degrees"
+    },
+    "fabric": {
+      "type": "string",
+      "enum": [
+        "linen_oat",
+        "sofa_fabric",
+        "fabric_clay"
+      ],
+      "default": "linen_oat",
+      "description": "Full upholstery",
+      "unit": "unitless"
+    },
+    "frame": {
+      "type": "string",
+      "enum": [
+        "walnut",
+        "oak",
+        "dark_wood"
+      ],
+      "default": "walnut",
+      "description": "Visible chaise rails and legs",
+      "unit": "unitless"
+    }
+  },
+  "metadata": {
+    "bbox_cm": {
+      "min": [
+        -36.5,
+        -89.5,
+        0
+      ],
+      "max": [
+        36.5,
+        89.5,
+        95
+      ],
+      "size": [
+        73,
+        179,
+        95
+      ]
+    },
+    "mount": "floor",
+    "role": "seating",
+    "clearance_cm": {
+      "front": 90,
+      "behind": 50,
+      "side": 40
+    },
+    "support_surfaces": [],
+    "description": "Long upholstered chaise lounge with separately angled headrest, four real fixed-section legs and side bolsters."
+  },
+  "layout_rules": [
+    {
+      "relation": "floor",
+      "description": "Requires full-length lounge footprint and head clearance."
+    }
+  ],
+  "thumbnail": "output/catalog/thumbnails/chaise_longue_single_6c984e923383b477.png",
+  "catalog_label_params": [
+    "length",
+    "width",
+    "fabric"
+  ]
+}

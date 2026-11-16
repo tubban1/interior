@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "sha256": "20d62be45942ffb2dd26a1309b4c50a47958ba8cd096fbc3d68143ecfcd64f13",
+  "checks": {
+    "image_sha": true,
+    "glb_sha": true,
+    "source_commit": true,
+    "reviewer_distinct": true,
+    "scores": true,
+    "reimport": true,
+    "inspection": true,
+    "parameter_cases": 12,
+    "parameter_no_errors": true
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json",
+    "mesh.json"
+  ]
+}

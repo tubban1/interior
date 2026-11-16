@@ -1,0 +1,62 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:drying_rack/form:freestanding",
+  "attempt_id": "work-p0-drying-rack-freestanding-a4585fc",
+  "contract_sha256": "3cf0223d2bc104a7edffd9a5016d1a68ff6c74e82b6a43d83ce33f76a97c3c44",
+  "source_commit": "a4585fc1b1def22bf7f9874f910c5b79ea8eab8e",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T12:48:47.535265+00:00",
+  "previous_packet_sha256": "86b2dad0db373f32a7ba2647c4ba7738ce6a80f854f2a40a8dfd5c3e02651f90",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "831600faeba22fb7b5e4419d8fb7956fd37321ea5f8ddb1bed99097109694d85"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "8ea632c7b67b739bca97b3dffee9719c9118ae451d0b12c0b84eb4a7710bc6d8"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "2a327135b0ee7df2dd470b2ae3c42774dca2161218434ec9fc30fc09ec445372"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "4d66598d51f872deeee8626559dec4f670bd42142fd3b2f681885035d224b26e"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified_stage4.json",
+      "sha256": "e2e0b1c9a9b2a7a86410e63363d5321ab06d0f727937ad5dee05f6341e18802a"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "08865c261b203c649863bf5830744716ca6c7be96b6ac98a6a4a018e3f61e131"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "codex_stage3.packet.json",
+      "sha256": "5a372228a0bb9288cec1bf608a0310a4cc41791adc384f9ec4dd2495e63bd1b4"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "47a2e76594465ea3337604807ca2bd8a810596aea10bec06e0eca2a4a1d6c7da"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "053138e2e00abebe166bd5ee30259a1d0f510f47ec703739332d3298bbeefed3"
+    }
+  ]
+}
