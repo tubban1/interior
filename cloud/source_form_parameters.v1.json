@@ -1,6 +1,6 @@
 {
   "blender_version": "5.2.3 LTS",
-  "count": 241,
+  "count": 243,
   "forms": [
     {
       "family": "air_fryer",
@@ -5641,6 +5641,60 @@
       }
     },
     {
+      "family": "drying_rack",
+      "form": "freestanding",
+      "generator": "interior_engine.catalog.items.drying_rack:freestanding",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 60,
+          "description": "External depth cm",
+          "maximum": 72.0,
+          "minimum": 48.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 99,
+          "description": "External height cm",
+          "maximum": 118.8,
+          "minimum": 79.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 128,
+          "description": "External width cm",
+          "maximum": 153.6,
+          "minimum": 102.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "dumbbell_rack",
       "form": "horizontal",
       "generator": "interior_engine.catalog.items.dumbbell_rack:generate",
@@ -7670,6 +7724,60 @@
           "description": "Appliance tower width",
           "maximum": 85,
           "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "knife_block",
+      "form": "magnetic",
+      "generator": "interior_engine.catalog.items.knife_block:magnetic",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 13,
+          "description": "External depth cm",
+          "maximum": 15.6,
+          "minimum": 10.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 30,
+          "description": "External height cm",
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 35,
+          "description": "External width cm",
+          "maximum": 42.0,
+          "minimum": 28.0,
           "type": "number",
           "unit": "cm"
         }
@@ -13897,9 +14005,9 @@
       }
     }
   ],
-  "native_param_count": 1314,
+  "native_param_count": 1324,
   "schema_version": 1,
   "source": "live Blender registry.list_items() on project checkout",
-  "source_git_commit": "a932ed5bb974320118c66fc18d9361577da9ef5e",
+  "source_git_commit": "18b28e714444a3c3ddfdc60728caf213c676b13e",
   "source_regime": "authored_native_form_bounds_not_browser_geometry"
 }
