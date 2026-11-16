@@ -1,0 +1,6204 @@
+{
+ "summary": {
+  "schema": "interior.claude_full_native_closure.v1",
+  "as_of": "2026-11-16",
+  "branch": "claude/full-native-closure-20261116",
+  "base_head": "7842952",
+  "live_mcp_probe": {
+   "native_forms": 241,
+   "published_assets": 120,
+   "tool": "get_capabilities read-only"
+  },
+  "list121": {
+   "published": 0,
+   "states": {
+    "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW": 25,
+    "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE": 13,
+    "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4": 75,
+    "CHATGPT_VISUAL_APPROVED_NO_SIGNED_READY_STAGE5_BLOCKED": 4,
+    "CLAUDE_REPAIRED_AWAITING_INDEPENDENT_REREVIEW": 1,
+    "CHATGPT_VISUAL_APPROVED_NO_SIGNED_READY_STAGE5_BLOCKED+NOT_IN_FROZEN_241_CONTRACT": 2,
+    "CONTRACT_MIGRATION_IMPLEMENTED_AWAITING_INDEPENDENT_VERIFY": 1
+   },
+   "mac_geometry_pass": 108,
+   "no_source": 13
+  },
+  "omitted_frozen_unpublished": {
+   "count": 90,
+   "geometry_pass": 90
+  }
+ },
+ "list121": [
+  {
+   "key": "bed_base/adjustable",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    157.0,
+    196.0,
+    33.9
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      117.0,
+      186.0,
+      25.35
+     ],
+     "tris": 348,
+     "nan_verts": 0,
+     "sec": 0.6
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      197.0,
+      216.0,
+      45.3
+     ],
+     "tris": 348,
+     "nan_verts": 0,
+     "sec": 1.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "fbbf220c47b9c9dc4966a58984c5b56356ea9a4862434ed402ae7ef372e318e4",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "bed_rail/decorative",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    197.0,
+    14.5,
+    48.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      177.0,
+      13.0,
+      40.0
+     ],
+     "tris": 156,
+     "nan_verts": 0,
+     "sec": 0.4
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      217.0,
+      17.5,
+      58.0
+     ],
+     "tris": 228,
+     "nan_verts": 0,
+     "sec": 0.9
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "bfb3352222e59223ee27b16d1a49bcf147c8b42dba975e59b51f8681c6abe19e",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "counter_table/straight",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    173.0,
+    63.0,
+    92.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      145.0,
+      55.0,
+      88.0
+     ],
+     "tris": 168,
+     "nan_verts": 0,
+     "sec": 0.8
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      215.0,
+      75.0,
+      100.0
+     ],
+     "tris": 168,
+     "nan_verts": 0,
+     "sec": 0.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "4957489bd4427e10b732495bcc826bad50335a29cba7a657fc3f780f52c69fb9",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "dish_rack/countertop",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    48.0,
+    35.0,
+    28.094
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      30.0,
+      24.0,
+      18.094
+     ],
+     "tris": 48,
+     "nan_verts": 0,
+     "sec": 0.4
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      80.0,
+      55.0,
+      45.094
+     ],
+     "tris": 48,
+     "nan_verts": 0,
+     "sec": 0.6
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "818412e3bd4d283cc3fb91de7892c94347fa2de9ad37541eaa2d54769a985520",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "fitness_bench/adjustable",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass_vertex_bbox_verified",
+   "bbox_cm": [
+    54.0,
+    120.126,
+    76.364
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      50.0,
+      105.323,
+      59.123
+     ],
+     "tris": 304,
+     "nan_verts": 0,
+     "sec": 0.8
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      63.0,
+      140.489,
+      106.107
+     ],
+     "tris": 304,
+     "nan_verts": 0,
+     "sec": 0.4
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "47f7457987d1576d220398bd8f9b5153ae51dff33a2d0ed80aaa8daa16d5df64",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "floor_chair/foldable",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    63.0,
+    86.752,
+    73.03
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      53.0,
+      65.547,
+      65.049
+     ],
+     "tris": 268,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      74.0,
+      117.793,
+      79.319
+     ],
+     "tris": 268,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "adf216cf8c093cbc44757092dad9c8f025ba6e6cab1cfd1cf2faefa6315cbc0f",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "shoe_cabinet/bench",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    108.0,
+    40.9,
+    51.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      87.0,
+      36.9,
+      46.0
+     ],
+     "tris": 168,
+     "nan_verts": 0,
+     "sec": 0.3
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      138.0,
+      50.9,
+      57.0
+     ],
+     "tris": 168,
+     "nan_verts": 0,
+     "sec": 0.4
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "4110ce31711651005cfbd606e45ad0a831e0859b2b528e49c4f8f4a3e1ceaf0f",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "shower_head/handheld",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item shower_head/handheld')"
+   },
+   "error": "KeyError('Unregistered item shower_head/handheld')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "0cb76380a680239bfb3bf08f7ee466f3f030d39752a6cf3210b973d70ce39aee",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "sofa_bed/clickclack",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass_vertex_bbox_verified",
+   "bbox_cm": [
+    185.0,
+    96.845,
+    91.899
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      155.0,
+      82.145,
+      81.025
+     ],
+     "tris": 316,
+     "nan_verts": 0,
+     "sec": 0.5
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      215.0,
+      119.153,
+      107.893
+     ],
+     "tris": 316,
+     "nan_verts": 0,
+     "sec": 0.4
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "cead6b16076487848a82f1a3e4932bba18b28adc3471e6f7b4b33a1b7af9450b",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "storage_bench/entry",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    119.0,
+    48.6,
+    49.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      95.0,
+      42.6,
+      44.0
+     ],
+     "tris": 304,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      155.0,
+      57.6,
+      54.0
+     ],
+     "tris": 304,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "83da6b3f0db579f12d5ad44b38c8a90c237ebdba0740850c74f4f9960bde8e22",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "storage_loft/ceiling",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    190.0,
+    75.0,
+    62.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      150.0,
+      65.0,
+      42.0
+     ],
+     "tris": 264,
+     "nan_verts": 0,
+     "sec": 1.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      240.0,
+      100.0,
+      87.0
+     ],
+     "tris": 348,
+     "nan_verts": 0,
+     "sec": 1.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "e8bc80df4bcba00b0730ea80b98f25e38f13e13f08dd298ea904343127dbf94c",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "toilet/floor_compact",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item toilet/floor_compact')"
+   },
+   "error": "KeyError('Unregistered item toilet/floor_compact')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "faef373943a1c43015d4d797a84fa84e0c858a704285dbe6cab83e2d035da949",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "towel_rail/bar",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item towel_rail/bar')"
+   },
+   "error": "KeyError('Unregistered item towel_rail/bar')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "effbe9c59a371d231b56b02445fc12f5990f4e0511ff3f2085b905cc93e8fc07",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "vanity/single",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item vanity/single')"
+   },
+   "error": "KeyError('Unregistered item vanity/single')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "05ad74438d3f859205288fd87d6f17f4684a521005e9479a31ca8f93c6877701",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "washbasin/pedestal",
+   "priority": "P0",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item washbasin/pedestal')"
+   },
+   "error": "KeyError('Unregistered item washbasin/pedestal')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "ea141a6ab9e87094ac7222713622013325f6108a05e4b7911edaa30b9a71f2ca",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "upholstery_cover/armchair",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    84.084,
+    76.54,
+    91.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      72.072,
+      62.54,
+      76.0
+     ],
+     "tris": 96,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      105.105,
+      90.54,
+      108.0
+     ],
+     "tris": 96,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "07b5f60df7a4027b4de5a5893827233948430deefeab68de6de5e413fb924c29",
+   "windows_candidate_sha256": null,
+   "original_sha256": "07b5f60df7a4027b4de5a5893827233948430deefeab68de6de5e413fb924c29",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "air_compressor/small",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    52.285,
+    26.516,
+    50.774
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      43.197,
+      22.266,
+      40.704
+     ],
+     "tris": 1348,
+     "nan_verts": 0,
+     "sec": 0.4
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      61.373,
+      31.212,
+      60.844
+     ],
+     "tris": 1348,
+     "nan_verts": 0,
+     "sec": 0.4
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "0643c95cbc4b46dc0a585800628bc2145c049d1dbf8dbd954cd6ff002ba4fa59",
+   "windows_candidate_sha256": null,
+   "original_sha256": "0643c95cbc4b46dc0a585800628bc2145c049d1dbf8dbd954cd6ff002ba4fa59",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "folding_ladder/two_step",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    37.461,
+    57.831,
+    74.955
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      30.285,
+      46.566,
+      59.657
+     ],
+     "tris": 132,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      44.637,
+      69.096,
+      90.253
+     ],
+     "tris": 132,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "c417370818a23b9785a046bfa310bd1e732d0e2ecd5abc424d1e38b5fde5ffe0",
+   "windows_candidate_sha256": null,
+   "original_sha256": "c417370818a23b9785a046bfa310bd1e732d0e2ecd5abc424d1e38b5fde5ffe0",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "camera_security/ceiling",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    14.06,
+    17.73,
+    18.765
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      11.248,
+      14.284,
+      15.012
+     ],
+     "tris": 1064,
+     "nan_verts": 0,
+     "sec": 2.6
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      16.872,
+      21.176,
+      22.518
+     ],
+     "tris": 1064,
+     "nan_verts": 0,
+     "sec": 3.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "abbb1207ccfc45182099322d4c13e3e334dcf10c0aca57ee1b3768ba5cfd0d76",
+   "windows_candidate_sha256": null,
+   "original_sha256": "abbb1207ccfc45182099322d4c13e3e334dcf10c0aca57ee1b3768ba5cfd0d76",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "wall_sculpture/metal",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    93.69,
+    9.1,
+    87.239
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      75.15,
+      7.42,
+      69.989
+     ],
+     "tris": 152,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      112.23,
+      10.78,
+      104.489
+     ],
+     "tris": 152,
+     "nan_verts": 0,
+     "sec": 0.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "8f873d55a74b3e442d30d1bcc04d69ddb99dcb64fb1a7d0e3676e5072b09f2a4",
+   "windows_candidate_sha256": null,
+   "original_sha256": "8f873d55a74b3e442d30d1bcc04d69ddb99dcb64fb1a7d0e3676e5072b09f2a4",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "wall_tapestry/macrame",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    72.0,
+    4.0,
+    96.655
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      57.6,
+      4.0,
+      77.387
+     ],
+     "tris": 92,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      86.4,
+      4.0,
+      115.922
+     ],
+     "tris": 92,
+     "nan_verts": 0,
+     "sec": 0.6
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "56545fa66ea685d5254b6e3535735b2e041312ed1cd263a4a646de30e98b5a1f",
+   "windows_candidate_sha256": null,
+   "original_sha256": "56545fa66ea685d5254b6e3535735b2e041312ed1cd263a4a646de30e98b5a1f",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "bicycle_shelter/small",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    247.5,
+    187.757,
+    231.346
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      198.0,
+      150.346,
+      185.286
+     ],
+     "tris": 108,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      297.0,
+      225.168,
+      277.406
+     ],
+     "tris": 108,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "ff28c80bb4654372770c82139a17975fd9fd78e945526801c0642cfc16c05d82",
+   "windows_candidate_sha256": null,
+   "original_sha256": "ff28c80bb4654372770c82139a17975fd9fd78e945526801c0642cfc16c05d82",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "emergency_light/ceiling",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    34.16,
+    12.72,
+    11.32
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      27.328,
+      10.256,
+      9.056
+     ],
+     "tris": 732,
+     "nan_verts": 0,
+     "sec": 0.3
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      40.992,
+      15.184,
+      13.584
+     ],
+     "tris": 732,
+     "nan_verts": 0,
+     "sec": 0.5
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "15a314074857ec115f4cfb884beeafd7132362f99377ab4b70fcf92ae4e5cbe6",
+   "windows_candidate_sha256": null,
+   "original_sha256": "15a314074857ec115f4cfb884beeafd7132362f99377ab4b70fcf92ae4e5cbe6",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "basketball_hoop/freestanding",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    112.8,
+    132.65,
+    288.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      90.24,
+      107.72,
+      230.4
+     ],
+     "tris": 220,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      135.36,
+      157.58,
+      345.6
+     ],
+     "tris": 220,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "cf890ea14bad07f9fe23964eea0eb00157881c770a0f150d32958b0961968203",
+   "windows_candidate_sha256": null,
+   "original_sha256": "cf890ea14bad07f9fe23964eea0eb00157881c770a0f150d32958b0961968203",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "drum_kit/acoustic",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    164.8,
+    105.0,
+    115.01
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      139.84,
+      91.0,
+      92.118
+     ],
+     "tris": 2068,
+     "nan_verts": 0,
+     "sec": 1.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      189.76,
+      119.0,
+      137.902
+     ],
+     "tris": 2068,
+     "nan_verts": 0,
+     "sec": 1.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "75ceace72249624304211a9e0cccec90f5406efc26ca62c33e1f9aeac6155615",
+   "windows_candidate_sha256": null,
+   "original_sha256": "75ceace72249624304211a9e0cccec90f5406efc26ca62c33e1f9aeac6155615",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "figurine/small",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    12.9,
+    12.9,
+    27.26
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      10.32,
+      10.32,
+      21.808
+     ],
+     "tris": 436,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      15.48,
+      15.48,
+      32.712
+     ],
+     "tris": 436,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "a325213f4a4900ae01920d958f684860fdc611a47cab72061195bc2ad84727cc",
+   "windows_candidate_sha256": null,
+   "original_sha256": "a325213f4a4900ae01920d958f684860fdc611a47cab72061195bc2ad84727cc",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "garden_game/cornhole",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    114.4,
+    60.614,
+    25.6
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      92.32,
+      48.592,
+      20.48
+     ],
+     "tris": 248,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      136.8,
+      72.637,
+      30.72
+     ],
+     "tris": 248,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "07193437eee76b7d7d661dd5a8dd72253accc2638f690551300b43dd38c533a7",
+   "windows_candidate_sha256": null,
+   "original_sha256": "07193437eee76b7d7d661dd5a8dd72253accc2638f690551300b43dd38c533a7",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "guitar_stand/single",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    35.966,
+    31.912,
+    70.065
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      29.246,
+      25.984,
+      56.514
+     ],
+     "tris": 92,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      42.686,
+      37.84,
+      83.616
+     ],
+     "tris": 92,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "e471c30e4db822fb5b45cbcf4d93e99580860b88d0a62d28de037b6350f7520b",
+   "windows_candidate_sha256": null,
+   "original_sha256": "e471c30e4db822fb5b45cbcf4d93e99580860b88d0a62d28de037b6350f7520b",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "outdoor_climbing_frame/metal",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    223.18,
+    115.123,
+    192.151
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      179.18,
+      92.723,
+      153.611
+     ],
+     "tris": 0,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      267.18,
+      137.523,
+      230.691
+     ],
+     "tris": 0,
+     "nan_verts": 0,
+     "sec": 0.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "f7e206e7f318f2b2134c2f98f388cc2c1b5dfe588747efd379bdd92b4d88290d",
+   "windows_candidate_sha256": null,
+   "original_sha256": "f7e206e7f318f2b2134c2f98f388cc2c1b5dfe588747efd379bdd92b4d88290d",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "pet_crate/soft",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    77.0,
+    56.766,
+    56.54
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      61.992,
+      45.846,
+      45.008
+     ],
+     "tris": 24,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      92.12,
+      67.74,
+      68.072
+     ],
+     "tris": 24,
+     "nan_verts": 0,
+     "sec": 0.7
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "e0a5d5460d60e192d1084e0e9e490bddcbac76cda3495789e20cb8058d5f2b60",
+   "windows_candidate_sha256": null,
+   "original_sha256": "e0a5d5460d60e192d1084e0e9e490bddcbac76cda3495789e20cb8058d5f2b60",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "pet_feeder/single",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    45.0,
+    29.0,
+    16.18
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      36.0,
+      23.2,
+      13.444
+     ],
+     "tris": 776,
+     "nan_verts": 0,
+     "sec": 0.3
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      54.0,
+      34.8,
+      18.916
+     ],
+     "tris": 776,
+     "nan_verts": 0,
+     "sec": 0.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "d38ccc5814c8e5e0a2e98020e5313612b523d5c3e95981522a0dcdac887e1fab",
+   "windows_candidate_sha256": null,
+   "original_sha256": "d38ccc5814c8e5e0a2e98020e5313612b523d5c3e95981522a0dcdac887e1fab",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "cutlery_set/fork_knife_spoon",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    19.68,
+    22.23,
+    1.15
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      16.704,
+      17.784,
+      1.15
+     ],
+     "tris": 120,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      22.656,
+      26.676,
+      1.15
+     ],
+     "tris": 120,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "f6c8ea2299aabd048edc71a15502e3eecdd485d42e696a94879e1a13e2a11d28",
+   "windows_candidate_sha256": null,
+   "original_sha256": "f6c8ea2299aabd048edc71a15502e3eecdd485d42e696a94879e1a13e2a11d28",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "water_jug/glass",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    23.427,
+    15.4,
+    25.439
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      18.983,
+      12.32,
+      20.429
+     ],
+     "tris": 756,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      27.871,
+      18.48,
+      30.449
+     ],
+     "tris": 756,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "8cecfee3b734731e1346e8905e528b6ef8ac0f7d40be3e96e382e716585233c5",
+   "windows_candidate_sha256": null,
+   "original_sha256": "8cecfee3b734731e1346e8905e528b6ef8ac0f7d40be3e96e382e716585233c5",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "fence_gate_latch/manual",
+   "priority": "P0",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    15.48,
+    3.609,
+    10.8
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      12.384,
+      2.887,
+      8.64
+     ],
+     "tris": 368,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      18.576,
+      4.331,
+      12.96
+     ],
+     "tris": 368,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "e63680ea443388bb9a1c0b49c509b521573ef09af4a7af8f1306ed742b723122",
+   "windows_candidate_sha256": null,
+   "original_sha256": "e63680ea443388bb9a1c0b49c509b521573ef09af4a7af8f1306ed742b723122",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "bucket/rect",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    34.2,
+    26.2,
+    41.18
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      27.8,
+      21.4,
+      33.244
+     ],
+     "tris": 120,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      40.6,
+      31.0,
+      49.116
+     ],
+     "tris": 120,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "1d65e747a37e1e90021433b7fcd3d41b637a47c26c489ce60ac467dc4d139dd0",
+   "windows_candidate_sha256": null,
+   "original_sha256": "1d65e747a37e1e90021433b7fcd3d41b637a47c26c489ce60ac467dc4d139dd0",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "cleaning_closet/broom",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    78.988,
+    58.562,
+    184.5
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      63.231,
+      47.84,
+      146.9
+     ],
+     "tris": 144,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      94.745,
+      69.284,
+      222.1
+     ],
+     "tris": 144,
+     "nan_verts": 0,
+     "sec": 0.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "71a76b3dcf475536c422cf9432e2ef7b505f15ccf941455b4f215d456aa666f2",
+   "windows_candidate_sha256": null,
+   "original_sha256": "71a76b3dcf475536c422cf9432e2ef7b505f15ccf941455b4f215d456aa666f2",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "hose_reel/wall",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    40.4,
+    34.56,
+    34.56
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      32.72,
+      27.648,
+      27.648
+     ],
+     "tris": 600,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      48.08,
+      41.472,
+      41.472
+     ],
+     "tris": 600,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "11de977f480761012a603e73fda05ecbbea59544e0493591bfcff4c341a1b7fb",
+   "windows_candidate_sha256": null,
+   "original_sha256": "11de977f480761012a603e73fda05ecbbea59544e0493591bfcff4c341a1b7fb",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "ironing_board/foldable",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    126.69,
+    33.93,
+    89.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      101.352,
+      27.144,
+      71.2
+     ],
+     "tris": 60,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      152.028,
+      40.716,
+      106.8
+     ],
+     "tris": 60,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "5a15fab93baddacd1d5320106130274431b1643984ce07ea7bc67e8cbe364434",
+   "windows_candidate_sha256": null,
+   "original_sha256": "5a15fab93baddacd1d5320106130274431b1643984ce07ea7bc67e8cbe364434",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "laundry_basket/rect",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    50.716,
+    38.0,
+    60.391
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      40.731,
+      30.8,
+      49.192
+     ],
+     "tris": 492,
+     "nan_verts": 0,
+     "sec": 0.5
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      60.701,
+      45.2,
+      71.589
+     ],
+     "tris": 492,
+     "nan_verts": 0,
+     "sec": 0.7
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "5e4a10a73e71cac0222eabd9f452763abfab9dc9a3f407fcae98037789203032",
+   "windows_candidate_sha256": null,
+   "original_sha256": "5e4a10a73e71cac0222eabd9f452763abfab9dc9a3f407fcae98037789203032",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "canvas_art/rect",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    76.0,
+    2.95,
+    96.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      60.8,
+      2.41,
+      76.8
+     ],
+     "tris": 84,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      91.2,
+      3.49,
+      115.2
+     ],
+     "tris": 84,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "9554ac3842620645dbbded9f090f56adc428cadf1aa8ef0813c9003d0b885e2c",
+   "windows_candidate_sha256": null,
+   "original_sha256": "9554ac3842620645dbbded9f090f56adc428cadf1aa8ef0813c9003d0b885e2c",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "charging_station/desk",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    43.0,
+    27.109,
+    13.967
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      34.4,
+      21.829,
+      11.226
+     ],
+     "tris": 648,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      51.6,
+      32.39,
+      16.708
+     ],
+     "tris": 648,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "90a64cfb10a5ef9834f5c719b35c1bc9b3fa5a616082bcefae956cd05fecac21",
+   "windows_candidate_sha256": null,
+   "original_sha256": "90a64cfb10a5ef9834f5c719b35c1bc9b3fa5a616082bcefae956cd05fecac21",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "decorative_screen/slatted",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    183.6,
+    21.28,
+    169.5
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      146.88,
+      17.024,
+      135.5
+     ],
+     "tris": 696,
+     "nan_verts": 0,
+     "sec": 0.7
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      220.32,
+      25.536,
+      203.5
+     ],
+     "tris": 696,
+     "nan_verts": 0,
+     "sec": 1.7
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "357b760f50638d59adc92fa5fd0b22b9fc405da4060665d4165ecdda91d56555",
+   "windows_candidate_sha256": null,
+   "original_sha256": "357b760f50638d59adc92fa5fd0b22b9fc405da4060665d4165ecdda91d56555",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "home_speaker/floor",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    30.0,
+    38.65,
+    108.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      24.0,
+      31.09,
+      86.4
+     ],
+     "tris": 1300,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      36.0,
+      46.21,
+      129.6
+     ],
+     "tris": 1300,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "0d943dfc55889022fe7224e5abfb73b0c9b75d073da9f647abd89b4c6d89d3a6",
+   "windows_candidate_sha256": null,
+   "original_sha256": "0d943dfc55889022fe7224e5abfb73b0c9b75d073da9f647abd89b4c6d89d3a6",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "intercom/doorbell",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    10.0,
+    4.868,
+    23.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      8.0,
+      4.07,
+      18.4
+     ],
+     "tris": 1152,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      12.0,
+      5.666,
+      27.6
+     ],
+     "tris": 1152,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "064653733d2da0d6fbe7d53f19ec35f827d4d8cdbd2e8b5db873437bf37720c6",
+   "windows_candidate_sha256": null,
+   "original_sha256": "064653733d2da0d6fbe7d53f19ec35f827d4d8cdbd2e8b5db873437bf37720c6",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "projector/ceiling",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    36.38,
+    32.6,
+    29.41
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      29.324,
+      26.18,
+      23.528
+     ],
+     "tris": 1024,
+     "nan_verts": 0,
+     "sec": 0.4
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      43.436,
+      39.02,
+      35.292
+     ],
+     "tris": 1024,
+     "nan_verts": 0,
+     "sec": 0.5
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "e9c02bca168c1dc2eee766a7f608dfd6f1c85c4141ebb60e0b96c31213691a51",
+   "windows_candidate_sha256": null,
+   "original_sha256": "e9c02bca168c1dc2eee766a7f608dfd6f1c85c4141ebb60e0b96c31213691a51",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "projector_screen/fixed",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    180.0,
+    4.585,
+    100.76
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      144.0,
+      3.668,
+      80.608
+     ],
+     "tris": 180,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      216.0,
+      5.502,
+      120.912
+     ],
+     "tris": 180,
+     "nan_verts": 0,
+     "sec": 0.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "36f3dcebda22f8363013b1d7f3f789defcfc6442ae57bda4372143c36d948e6e",
+   "windows_candidate_sha256": null,
+   "original_sha256": "36f3dcebda22f8363013b1d7f3f789defcfc6442ae57bda4372143c36d948e6e",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "router/tabletop",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    28.0,
+    19.69,
+    19.168
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      22.4,
+      15.852,
+      15.34
+     ],
+     "tris": 412,
+     "nan_verts": 0,
+     "sec": 0.3
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      33.6,
+      23.528,
+      22.996
+     ],
+     "tris": 412,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "bea5ca42740d635d1f9510cb2147b8b06aac7b3256e9f1b8c0c7b36861cc88bc",
+   "windows_candidate_sha256": null,
+   "original_sha256": "bea5ca42740d635d1f9510cb2147b8b06aac7b3256e9f1b8c0c7b36861cc88bc",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "smart_hub/tabletop",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    13.158,
+    13.158,
+    14.17
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      10.526,
+      10.526,
+      11.416
+     ],
+     "tris": 1616,
+     "nan_verts": 0,
+     "sec": 0.4
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      15.79,
+      15.79,
+      16.924
+     ],
+     "tris": 1616,
+     "nan_verts": 0,
+     "sec": 0.4
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "3787e6f9099cf29a682ff42d303577f5c09391309854b2a6798c339bcac3db95",
+   "windows_candidate_sha256": null,
+   "original_sha256": "3787e6f9099cf29a682ff42d303577f5c09391309854b2a6798c339bcac3db95",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "wall_clock/round",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    38.0,
+    6.51,
+    38.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      30.4,
+      5.358,
+      30.4
+     ],
+     "tris": 800,
+     "nan_verts": 0,
+     "sec": 0.3
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      45.6,
+      7.662,
+      45.6
+     ],
+     "tris": 800,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "88d7434784dea3216cf1b68cf66f2504a569ccfc9cfa5daabfaf202b3b555467",
+   "windows_candidate_sha256": null,
+   "original_sha256": "88d7434784dea3216cf1b68cf66f2504a569ccfc9cfa5daabfaf202b3b555467",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "whiteboard/rolling",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    120.0,
+    46.75,
+    165.2
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      96.0,
+      38.48,
+      132.44
+     ],
+     "tris": 644,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      144.0,
+      56.1,
+      197.96
+     ],
+     "tris": 644,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "77fe17daa2f1b4af5f6ba947863ff36daed98e2c0c9b9865417203354f135b02",
+   "windows_candidate_sha256": null,
+   "original_sha256": "77fe17daa2f1b4af5f6ba947863ff36daed98e2c0c9b9865417203354f135b02",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "clothesline/rotary",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    230.36,
+    230.36,
+    201.5
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      184.36,
+      184.36,
+      161.6
+     ],
+     "tris": 464,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      276.36,
+      276.36,
+      241.4
+     ],
+     "tris": 464,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "03900522cf014c22b4d1f87d684105e5a47ef49655a1e805110ea69190d090e7",
+   "windows_candidate_sha256": null,
+   "original_sha256": "03900522cf014c22b4d1f87d684105e5a47ef49655a1e805110ea69190d090e7",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "garden_cart/utility",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    102.631,
+    62.84,
+    63.64
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      82.371,
+      51.432,
+      50.912
+     ],
+     "tris": 948,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      122.891,
+      74.248,
+      76.368
+     ],
+     "tris": 948,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "fca52d78271865e8850f33c0206379d96515249407addd7e7a40c3c717d2a0e6",
+   "windows_candidate_sha256": null,
+   "original_sha256": "fca52d78271865e8850f33c0206379d96515249407addd7e7a40c3c717d2a0e6",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "hanging_basket/rect",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    52.6,
+    28.4,
+    45.401
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      42.48,
+      23.12,
+      36.673
+     ],
+     "tris": 300,
+     "nan_verts": 0,
+     "sec": 0.4
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      62.72,
+      33.68,
+      54.128
+     ],
+     "tris": 300,
+     "nan_verts": 0,
+     "sec": 0.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "cbbd0f8fd851ac5a90ecde0fa38db7cf7ea65dce128ab107cd53bf8a5e67dcd9",
+   "windows_candidate_sha256": null,
+   "original_sha256": "cbbd0f8fd851ac5a90ecde0fa38db7cf7ea65dce128ab107cd53bf8a5e67dcd9",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "seedling_tray/cell_grid",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    54.0,
+    32.0,
+    11.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      43.2,
+      25.6,
+      8.8
+     ],
+     "tris": 1212,
+     "nan_verts": 0,
+     "sec": 0.5
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      64.8,
+      38.4,
+      13.2
+     ],
+     "tris": 1212,
+     "nan_verts": 0,
+     "sec": 0.4
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "759ae799b77b9d6d39129949d8e5beadaa7d6296bd4a871a97dfdcab3ef20ca2",
+   "windows_candidate_sha256": null,
+   "original_sha256": "759ae799b77b9d6d39129949d8e5beadaa7d6296bd4a871a97dfdcab3ef20ca2",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "door_lock/electronic",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    13.32,
+    5.72,
+    23.76
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      10.656,
+      4.776,
+      19.008
+     ],
+     "tris": 748,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      15.984,
+      6.664,
+      28.512
+     ],
+     "tris": 748,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "a31da22443696c9b28ba0dd0282635aad4e6622a013ac30f0b930f6e80caf21c",
+   "windows_candidate_sha256": null,
+   "original_sha256": "a31da22443696c9b28ba0dd0282635aad4e6622a013ac30f0b930f6e80caf21c",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "first_aid_cabinet/portable",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    34.285,
+    18.6,
+    37.424
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      27.449,
+      15.18,
+      30.224
+     ],
+     "tris": 120,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      41.121,
+      22.02,
+      44.824
+     ],
+     "tris": 120,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "c592af49afbd7c812d318141a3e6b89b8af3039866a83b6e8c209c6c3a274fc0",
+   "windows_candidate_sha256": null,
+   "original_sha256": "c592af49afbd7c812d318141a3e6b89b8af3039866a83b6e8c209c6c3a274fc0",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "window_guard/fixed",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    120.7,
+    12.0,
+    125.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      98.16,
+      9.6,
+      100.0
+     ],
+     "tris": 576,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      143.24,
+      14.4,
+      150.0
+     ],
+     "tris": 576,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "cecfb23428ac80da9b25603dfaf6a161faad0d67cbeb9275131260a611ca1105",
+   "windows_candidate_sha256": null,
+   "original_sha256": "cecfb23428ac80da9b25603dfaf6a161faad0d67cbeb9275131260a611ca1105",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "baby_gate/doorway",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    95.6,
+    7.65,
+    78.02
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      76.88,
+      7.05,
+      62.416
+     ],
+     "tris": 780,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      114.32,
+      8.64,
+      93.624
+     ],
+     "tris": 780,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "34a9b04f99deb645b5b6991743644cebdcbae414701bd58118c9d031ab703871",
+   "windows_candidate_sha256": null,
+   "original_sha256": "34a9b04f99deb645b5b6991743644cebdcbae414701bd58118c9d031ab703871",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "cat_tree/multi_level",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    77.25,
+    63.75,
+    145.8
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      61.8,
+      51.0,
+      117.64
+     ],
+     "tris": 460,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      92.7,
+      76.5,
+      173.96
+     ],
+     "tris": 460,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "3691033660daaff7e741aaaea4831356b8a1b80206276d963e90ff1d8da00b7f",
+   "windows_candidate_sha256": null,
+   "original_sha256": "3691033660daaff7e741aaaea4831356b8a1b80206276d963e90ff1d8da00b7f",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "coat_hook/single",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    6.0,
+    12.1,
+    14.62
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      4.8,
+      10.3,
+      11.696
+     ],
+     "tris": 224,
+     "nan_verts": 0,
+     "sec": 0.0
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      7.2,
+      13.9,
+      17.544
+     ],
+     "tris": 224,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "6e1acfe8c7911439e53d3c2c42eec2c2191c678c61e5a07e7d5fa7e564d0b6c9",
+   "windows_candidate_sha256": null,
+   "original_sha256": "6e1acfe8c7911439e53d3c2c42eec2c2191c678c61e5a07e7d5fa7e564d0b6c9",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "craft_cart/rolling",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    41.92,
+    30.6,
+    81.623
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      33.836,
+      25.84,
+      65.355
+     ],
+     "tris": 484,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      50.004,
+      35.772,
+      97.891
+     ],
+     "tris": 484,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "a48da56ddb84ebd058c0984b3c6a4fa385511aa14184f5e72f04ce0807899b24",
+   "windows_candidate_sha256": null,
+   "original_sha256": "a48da56ddb84ebd058c0984b3c6a4fa385511aa14184f5e72f04ce0807899b24",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "decorative_box/rect",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    34.5,
+    25.5,
+    16.77
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      27.9,
+      20.7,
+      13.676
+     ],
+     "tris": 200,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      41.1,
+      30.3,
+      19.864
+     ],
+     "tris": 200,
+     "nan_verts": 0,
+     "sec": 0.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "2dac6be58873a4ac3e8ed65290391fc047c5a44249e26cf55a36c90d6d330888",
+   "windows_candidate_sha256": null,
+   "original_sha256": "2dac6be58873a4ac3e8ed65290391fc047c5a44249e26cf55a36c90d6d330888",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "diffuser/electric",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    12.92,
+    13.21,
+    25.7
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      10.4,
+      10.69,
+      20.76
+     ],
+     "tris": 1000,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      15.44,
+      15.73,
+      30.64
+     ],
+     "tris": 1000,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "fdcc1a537a27ec5a135dd5e9e38e1e8d8b534f45af8bf1e3c63f109f91955a16",
+   "windows_candidate_sha256": null,
+   "original_sha256": "fdcc1a537a27ec5a135dd5e9e38e1e8d8b534f45af8bf1e3c63f109f91955a16",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "dog_house/standard",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    107.481,
+    94.5,
+    95.325
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      86.255,
+      75.6,
+      76.54
+     ],
+     "tris": 228,
+     "nan_verts": 0,
+     "sec": 0.3
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      128.707,
+      113.4,
+      114.11
+     ],
+     "tris": 228,
+     "nan_verts": 0,
+     "sec": 0.7
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "a98f8cd8a0c2a3e945aff5d7914245d9373c36114a2f60a766034e3980c5b4a6",
+   "windows_candidate_sha256": null,
+   "original_sha256": "a98f8cd8a0c2a3e945aff5d7914245d9373c36114a2f60a766034e3980c5b4a6",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "easel/studio",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    52.895,
+    50.588,
+    169.418
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      42.831,
+      40.952,
+      135.363
+     ],
+     "tris": 128,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      62.959,
+      60.224,
+      203.474
+     ],
+     "tris": 128,
+     "nan_verts": 0,
+     "sec": 0.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "6c79c6a7b7d263afab5618f82bcab7d0941d230e8236d29e0f2cebb0f9486cec",
+   "windows_candidate_sha256": null,
+   "original_sha256": "6c79c6a7b7d263afab5618f82bcab7d0941d230e8236d29e0f2cebb0f9486cec",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "football_goal/fixed",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    238.2,
+    97.75,
+    153.427
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      191.16,
+      78.64,
+      123.027
+     ],
+     "tris": 0,
+     "nan_verts": 0,
+     "sec": 0.0
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      285.24,
+      116.86,
+      183.827
+     ],
+     "tris": 0,
+     "nan_verts": 0,
+     "sec": 0.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "5a2801882225985e036b7a140f2eb0ebf433e0806881d814c697f96965f74bc2",
+   "windows_candidate_sha256": null,
+   "original_sha256": "5a2801882225985e036b7a140f2eb0ebf433e0806881d814c697f96965f74bc2",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "highchair/baby",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    52.2,
+    59.1,
+    91.754
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      41.76,
+      47.505,
+      73.255
+     ],
+     "tris": 36,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      62.64,
+      70.694,
+      110.253
+     ],
+     "tris": 36,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "7bc9c576ec04991ade54569e1e25e491bac67a29bd6f85089a467c8068d306ac",
+   "windows_candidate_sha256": null,
+   "original_sha256": "7bc9c576ec04991ade54569e1e25e491bac67a29bd6f85089a467c8068d306ac",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "incense_holder/ceramic",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    28.0,
+    12.0,
+    12.124
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      22.4,
+      9.6,
+      9.727
+     ],
+     "tris": 116,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      33.6,
+      14.4,
+      14.522
+     ],
+     "tris": 116,
+     "nan_verts": 0,
+     "sec": 0.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "85aa42af37218309839da962b0b9e3b1d4cd0b92969e35999c84bafd33bbcbe3",
+   "windows_candidate_sha256": null,
+   "original_sha256": "85aa42af37218309839da962b0b9e3b1d4cd0b92969e35999c84bafd33bbcbe3",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "key_holder/tabletop",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    29.0,
+    13.0,
+    24.75
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      23.2,
+      10.56,
+      19.8
+     ],
+     "tris": 48,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      34.8,
+      15.6,
+      29.7
+     ],
+     "tris": 48,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "18520587813c463319552c583e38f7e6f4954a9efdae8f8ed8c137bab28d6f3a",
+   "windows_candidate_sha256": null,
+   "original_sha256": "18520587813c463319552c583e38f7e6f4954a9efdae8f8ed8c137bab28d6f3a",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "keyboard_stand/X_frame",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    82.28,
+    37.6,
+    75.632
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      66.264,
+      30.08,
+      60.324
+     ],
+     "tris": 92,
+     "nan_verts": 0,
+     "sec": 0.0
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      98.296,
+      45.12,
+      90.94
+     ],
+     "tris": 92,
+     "nan_verts": 0,
+     "sec": 0.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "ea927a80ad8b98792c5236e3a1cbbcd2f4df2ceb54dd3e90eb50682d32af95fe",
+   "windows_candidate_sha256": null,
+   "original_sha256": "ea927a80ad8b98792c5236e3a1cbbcd2f4df2ceb54dd3e90eb50682d32af95fe",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "magazine_rack/floor",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    39.511,
+    24.94,
+    45.128
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      31.951,
+      20.352,
+      36.28
+     ],
+     "tris": 216,
+     "nan_verts": 0,
+     "sec": 0.3
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      47.071,
+      29.528,
+      53.976
+     ],
+     "tris": 216,
+     "nan_verts": 0,
+     "sec": 0.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "c95424ac73d86b12d52c44ed834a3c52e8b5619aba38e12f623f4def7666bf15",
+   "windows_candidate_sha256": null,
+   "original_sha256": "c95424ac73d86b12d52c44ed834a3c52e8b5619aba38e12f623f4def7666bf15",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "model_display/cabinet",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    91.36,
+    42.8,
+    174.72
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      73.688,
+      34.64,
+      139.776
+     ],
+     "tris": 240,
+     "nan_verts": 0,
+     "sec": 1.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      109.032,
+      50.96,
+      209.664
+     ],
+     "tris": 240,
+     "nan_verts": 0,
+     "sec": 1.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "1867414ce89ddb67419ba0a136e525287e97b485ffc54b97cf6c4a768b1cbd4b",
+   "windows_candidate_sha256": null,
+   "original_sha256": "1867414ce89ddb67419ba0a136e525287e97b485ffc54b97cf6c4a768b1cbd4b",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "outdoor_pingpong/fixed",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    274.0,
+    152.0,
+    93.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      219.2,
+      121.6,
+      77.6
+     ],
+     "tris": 60,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      328.8,
+      182.4,
+      108.4
+     ],
+     "tris": 60,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "25cbc4ea3784abda4959616a2973ebb15ab0094809d80d0929c4f2aee1bfffb2",
+   "windows_candidate_sha256": null,
+   "original_sha256": "25cbc4ea3784abda4959616a2973ebb15ab0094809d80d0929c4f2aee1bfffb2",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "pet_litter_box/open",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    55.6,
+    42.8,
+    24.871
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      45.04,
+      34.82,
+      20.011
+     ],
+     "tris": 144,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      66.16,
+      50.892,
+      29.731
+     ],
+     "tris": 144,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "d81832a358b6535605b655d50c41f579633347a24574c7ed994b0912a5804d12",
+   "windows_candidate_sha256": null,
+   "original_sha256": "d81832a358b6535605b655d50c41f579633347a24574c7ed994b0912a5804d12",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "pet_ramp/fixed",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    42.08,
+    101.253,
+    40.943
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      33.984,
+      81.052,
+      32.829
+     ],
+     "tris": 120,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      50.176,
+      121.452,
+      49.057
+     ],
+     "tris": 120,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "911f5627e4cf82aaf3f3da962ce9d7dac0cf3525341a05cea721db084961e3a3",
+   "windows_candidate_sha256": null,
+   "original_sha256": "911f5627e4cf82aaf3f3da962ce9d7dac0cf3525341a05cea721db084961e3a3",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "pet_run/open",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    221.9,
+    158.683,
+    150.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      178.66,
+      127.403,
+      120.0
+     ],
+     "tris": 12,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      265.14,
+      189.963,
+      180.0
+     ],
+     "tris": 12,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "f671ca3d92b5e52e8ca38916f7e8e71137d7b7eeb921471780f1575cb8f54889",
+   "windows_candidate_sha256": null,
+   "original_sha256": "f671ca3d92b5e52e8ca38916f7e8e71137d7b7eeb921471780f1575cb8f54889",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "coaster/round",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    10.34,
+    10.34,
+    0.935
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      8.272,
+      8.272,
+      0.769
+     ],
+     "tris": 504,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      12.408,
+      12.408,
+      1.101
+     ],
+     "tris": 504,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "c3f2e4df3e77858b3b847e3c8d884d96bf5bf1d5eeddbb13a3aeed0f4bee1b97",
+   "windows_candidate_sha256": null,
+   "original_sha256": "c3f2e4df3e77858b3b847e3c8d884d96bf5bf1d5eeddbb13a3aeed0f4bee1b97",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "coffee_press/filter_drip",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    16.943,
+    13.68,
+    27.05
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      13.667,
+      10.944,
+      21.704
+     ],
+     "tris": 752,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      20.219,
+      16.416,
+      32.396
+     ],
+     "tris": 752,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "5c00e95e55a6700e1c3763ee7d72e8cfefc3cf7148dbc3e02b26a934b42fd8d2",
+   "windows_candidate_sha256": null,
+   "original_sha256": "5c00e95e55a6700e1c3763ee7d72e8cfefc3cf7148dbc3e02b26a934b42fd8d2",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "pan_set/saucepan",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    45.665,
+    27.72,
+    14.22
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      36.593,
+      22.176,
+      11.376
+     ],
+     "tris": 1132,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      54.737,
+      33.264,
+      17.064
+     ],
+     "tris": 1132,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "70572caa3ded22929cf7204f54d1546de6196249b73519a0f7495f2541322958",
+   "windows_candidate_sha256": null,
+   "original_sha256": "70572caa3ded22929cf7204f54d1546de6196249b73519a0f7495f2541322958",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "placemat/rect",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    44.16,
+    31.96,
+    0.647
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      35.328,
+      25.568,
+      0.533
+     ],
+     "tris": 12,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      52.992,
+      38.352,
+      0.766
+     ],
+     "tris": 12,
+     "nan_verts": 0,
+     "sec": 0.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "b7d91712ca483941a72ea1a5c16ba610817c26aad7dc66b756d10092d8b751b7",
+   "windows_candidate_sha256": null,
+   "original_sha256": "b7d91712ca483941a72ea1a5c16ba610817c26aad7dc66b756d10092d8b751b7",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "serving_board/stone",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    34.56,
+    23.04,
+    2.555
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      27.648,
+      18.432,
+      2.065
+     ],
+     "tris": 316,
+     "nan_verts": 0,
+     "sec": 0.0
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      41.472,
+      27.648,
+      3.045
+     ],
+     "tris": 316,
+     "nan_verts": 0,
+     "sec": 0.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "b5e2407b8a2d3a7f306ca0bc7b9337afffc19254706f93dc91f778918bbb5690",
+   "windows_candidate_sha256": null,
+   "original_sha256": "b5e2407b8a2d3a7f306ca0bc7b9337afffc19254706f93dc91f778918bbb5690",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "teapot/ceramic",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    27.372,
+    15.84,
+    14.805
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      22.236,
+      12.672,
+      11.844
+     ],
+     "tris": 816,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      32.508,
+      19.008,
+      17.766
+     ],
+     "tris": 816,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "2298121f1a2a7d2cf952e5d4846acf91043e474be04ebefa835dba788573ba62",
+   "windows_candidate_sha256": null,
+   "original_sha256": "2298121f1a2a7d2cf952e5d4846acf91043e474be04ebefa835dba788573ba62",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "co_alarm/ceiling",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    11.76,
+    11.76,
+    3.9
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      9.408,
+      9.408,
+      3.12
+     ],
+     "tris": 804,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      14.112,
+      14.112,
+      4.68
+     ],
+     "tris": 804,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "f2e4dfc1514a1e94f817b47f108cbc9c154ee797fb2b62d26a4a8cff0e404167",
+   "windows_candidate_sha256": null,
+   "original_sha256": "f2e4dfc1514a1e94f817b47f108cbc9c154ee797fb2b62d26a4a8cff0e404167",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "fire_blanket/case",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    23.5,
+    7.76,
+    30.08
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      18.8,
+      6.208,
+      24.064
+     ],
+     "tris": 48,
+     "nan_verts": 0,
+     "sec": 0.0
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      28.2,
+      9.312,
+      36.096
+     ],
+     "tris": 48,
+     "nan_verts": 0,
+     "sec": 0.0
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "183fab9615c0d3a3cfcf4ffffd2d2084e1507cb9ace4b47479dff3cf129e0407",
+   "windows_candidate_sha256": null,
+   "original_sha256": "183fab9615c0d3a3cfcf4ffffd2d2084e1507cb9ace4b47479dff3cf129e0407",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "table_centerpiece/candle",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    34.2,
+    18.26,
+    26.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      27.36,
+      14.608,
+      20.8
+     ],
+     "tris": 852,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      41.04,
+      21.912,
+      31.2
+     ],
+     "tris": 852,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "aa5630b5f89936f4e1f72ccac1996b1eb5de894e403c39521ab0539564ead2ea",
+   "windows_candidate_sha256": null,
+   "original_sha256": "aa5630b5f89936f4e1f72ccac1996b1eb5de894e403c39521ab0539564ead2ea",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "cabinet_front/flat",
+   "priority": "P1",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    58.8,
+    4.171,
+    79.2
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      47.04,
+      3.451,
+      63.36
+     ],
+     "tris": 208,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      70.56,
+      4.891,
+      95.04
+     ],
+     "tris": 208,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "4a9ec09ede68e38463cd27bcef9b45fc246b2bf30de9099b5ec756cd5f7af4ac",
+   "windows_candidate_sha256": null,
+   "original_sha256": "4a9ec09ede68e38463cd27bcef9b45fc246b2bf30de9099b5ec756cd5f7af4ac",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "air_conditioner/ceiling_cassette",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item air_conditioner/ceiling_cassette')"
+   },
+   "error": "KeyError('Unregistered item air_conditioner/ceiling_cassette')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "617150a3b56007ee13fd643796f21bd2f685e4680f555c37e3516950e833873e",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "bathtub/freestanding",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item bathtub/freestanding')"
+   },
+   "error": "KeyError('Unregistered item bathtub/freestanding')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "118188c24eee9db7074e55ffa00be47012a09a98d40aa84b64410a338e009730",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "ceiling_panel/acoustic",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item ceiling_panel/acoustic')"
+   },
+   "error": "KeyError('Unregistered item ceiling_panel/acoustic')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "bbaf6516ca01a8946b242fa44017a31d0f90789290bb778200edc50cbaf6ad7b",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "ceiling_spot/single",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    14.5,
+    14.0,
+    11.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      11.5,
+      11.0,
+      8.0
+     ],
+     "tris": 1220,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      21.5,
+      21.0,
+      15.0
+     ],
+     "tris": 1220,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "babb1f611599b96f1d5aad3fb418a4005b03669468a45a1a09f6b0d7488836f9",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "daybed/single",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    93.0,
+    200.0,
+    80.5
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      83.0,
+      184.0,
+      74.5
+     ],
+     "tris": 272,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      110.0,
+      215.0,
+      86.5
+     ],
+     "tris": 272,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "1b554f69fabca785339ed29efaee31686a2dc9ade2506f2ea8505e651c1356f4",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "desk_lamp/gooseneck",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    55.301,
+    20.0,
+    51.872
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      41.154,
+      17.0,
+      41.419
+     ],
+     "tris": 816,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      74.081,
+      27.0,
+      68.027
+     ],
+     "tris": 816,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "65e569de656c27c4b09f3813a3022c70a61ab2046a574dc5a6797cfe4efbe214",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "entry_mat_system/recessed",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    120.0,
+    74.0,
+    2.5
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      90.0,
+      55.0,
+      2.0
+     ],
+     "tris": 204,
+     "nan_verts": 0,
+     "sec": 0.3
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      190.0,
+      95.0,
+      3.8
+     ],
+     "tris": 396,
+     "nan_verts": 0,
+     "sec": 0.7
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "fcdf709bb040a1069a23759866fd3dbf94ca189533fa4b71eb298ef59cea4712",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "floor_finish/carpet",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item floor_finish/carpet')"
+   },
+   "error": "KeyError('Unregistered item floor_finish/carpet')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "abf4b554de3777fc700f45b488d7dca3eb9e5a6edc5f0a719771465067771972",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "kitchen_base/door",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    60.0,
+    63.6,
+    87.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      45.0,
+      53.6,
+      75.0
+     ],
+     "tris": 276,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      90.0,
+      73.6,
+      95.0
+     ],
+     "tris": 276,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "9f41b27ba656d9ec5a44d5d29d9a14952b7ae7e5e0f23ecf73802b1837eea319",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "kitchen_faucet/pullout",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    15.695,
+    30.0,
+    43.892
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      15.619,
+      23.0,
+      31.891
+     ],
+     "tris": 872,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      15.767,
+      39.0,
+      56.892
+     ],
+     "tris": 872,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "c01990eec6e82ececd3e2ebf80868887bf5d080e298cfae7a94aed20e75ad6c2",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "kitchen_island/cooktop",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    180.0,
+    95.0,
+    93.425
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      140.0,
+      75.0,
+      86.425
+     ],
+     "tris": 1136,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      240.0,
+      115.0,
+      101.425
+     ],
+     "tris": 1136,
+     "nan_verts": 0,
+     "sec": 0.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "63b93182ed89814912ec980362f8682a4820c1e63093dc385efdece2abd97809",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "mattress/single",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    90.1,
+    200.0,
+    23.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      80.1,
+      185.0,
+      18.0
+     ],
+     "tris": 72,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      120.1,
+      210.0,
+      30.0
+     ],
+     "tris": 72,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "25e8e7d791965637c5b11fd719554ea383ca6b1ee2718bd32a33d2cdd3a0beba",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "oven/freestanding",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    60.0,
+    64.5,
+    87.65
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      54.0,
+      59.5,
+      81.65
+     ],
+     "tris": 1396,
+     "nan_verts": 0,
+     "sec": 0.6
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      90.0,
+      77.5,
+      93.65
+     ],
+     "tris": 1396,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "276c1b2fed406288b4415abcc239d2f7827298d39edbbed3e351663716f045f9",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "pantry_pullout/narrow",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    35.0,
+    60.5,
+    180.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      25.0,
+      45.5,
+      140.0
+     ],
+     "tris": 108,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      55.0,
+      75.5,
+      230.0
+     ],
+     "tris": 132,
+     "nan_verts": 0,
+     "sec": 0.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "0df1b7f1c36c0190cc114088703e1de40dac2fa135c66c26bbfa8cd0933488f2",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "radiator/panel",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item radiator/panel')"
+   },
+   "error": "KeyError('Unregistered item radiator/panel')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "275252540a51ff78b550b4bdde85a262e0e12092b11d150b166d83273326d2a3",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "range_hood/integrated",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    60.0,
+    47.9,
+    46.05
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      45.0,
+      37.9,
+      29.05
+     ],
+     "tris": 604,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      120.0,
+      67.9,
+      91.05
+     ],
+     "tris": 604,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "907fedee333fede55f231b3913274d531c0e750bf8cc36a23ccc2b00d0a64f9f",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "shower/enclosed",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item shower/enclosed')"
+   },
+   "error": "KeyError('Unregistered item shower/enclosed')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "750f167dbe960a270497213cc9f0b90c436f12a8713bd1c6f79c16afac886f53",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "soap_holder/freestanding",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    14.0,
+    10.0,
+    5.24
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      10.0,
+      8.0,
+      5.1
+     ],
+     "tris": 384,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      25.0,
+      18.0,
+      7.16
+     ],
+     "tris": 384,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "b9eb6464f6742d8487367dac0f895b1121e1c9ade38b71c1d3717ec1dc7e4b39",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "strip_light/cove",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    185.0,
+    8.5,
+    3.5
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      70.0,
+      7.0,
+      3.0
+     ],
+     "tris": 108,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      310.0,
+      12.0,
+      5.0
+     ],
+     "tris": 156,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "a126ebe9bb5d2ca9c271d2d71d3bd80a4f734737eb8d7382e62af90b96d319d7",
+   "state": "IN_BRANCH_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "thermostat/surface",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item thermostat/surface')"
+   },
+   "error": "KeyError('Unregistered item thermostat/surface')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "f69b549d48365d49aaae9f28fb51fc86d666392fd955f691cd6767d4dd646aec",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "toilet_paper_holder/stand",
+   "priority": "P2",
+   "source_group": "Night70",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "no_source_located",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "build_fail",
+   "bbox_cm": null,
+   "sweep": {
+    "error": "KeyError('Unregistered item toilet_paper_holder/stand')"
+   },
+   "error": "KeyError('Unregistered item toilet_paper_holder/stand')",
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": null,
+   "original_sha256": "cdc0d6f4652bfa48e9f26e5aedf36b32251cf6a778d6ebec85f53609e02f843a",
+   "state": "BLOCKED_NO_GENERATOR_SOURCE_IN_ANY_GIT_REF_NEEDS_WINDOWS_NIGHT70_SOURCE"
+  },
+  {
+   "key": "folding_station/counter",
+   "priority": "P2",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    120.0,
+    61.0,
+    93.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      96.0,
+      48.8,
+      74.4
+     ],
+     "tris": 120,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      144.0,
+      73.2,
+      111.6
+     ],
+     "tris": 120,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "53f777b87bb98a2567926e113b836a977febf60b147d2acb43e88f49b8ee7e7f",
+   "windows_candidate_sha256": null,
+   "original_sha256": "53f777b87bb98a2567926e113b836a977febf60b147d2acb43e88f49b8ee7e7f",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "mop_holder/freestanding",
+   "priority": "P2",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    83.0,
+    36.0,
+    155.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      66.4,
+      28.8,
+      124.0
+     ],
+     "tris": 632,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      99.6,
+      43.2,
+      186.0
+     ],
+     "tris": 632,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "4f1de93b032170be0b724a115c1da2a40f37673facba0bc586a188ca42117528",
+   "windows_candidate_sha256": null,
+   "original_sha256": "4f1de93b032170be0b724a115c1da2a40f37673facba0bc586a188ca42117528",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "network_rack/mini",
+   "priority": "P2",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    55.0,
+    42.779,
+    70.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      44.0,
+      34.464,
+      56.0
+     ],
+     "tris": 468,
+     "nan_verts": 0,
+     "sec": 1.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      66.0,
+      51.093,
+      84.0
+     ],
+     "tris": 468,
+     "nan_verts": 0,
+     "sec": 0.5
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "bbb49a343f0832e02f0491cd41eda2301dd8217ec97d5cc889de55e31d46e3e0",
+   "windows_candidate_sha256": null,
+   "original_sha256": "bbb49a343f0832e02f0491cd41eda2301dd8217ec97d5cc889de55e31d46e3e0",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "pinboard/cork",
+   "priority": "P2",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    84.0,
+    4.71,
+    65.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      67.2,
+      3.918,
+      52.0
+     ],
+     "tris": 588,
+     "nan_verts": 0,
+     "sec": 0.3
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      100.8,
+      5.502,
+      78.0
+     ],
+     "tris": 588,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "088887e9d125315e517de0a01974c72831529aa5b95b434c527140d0f5d5c739",
+   "windows_candidate_sha256": null,
+   "original_sha256": "088887e9d125315e517de0a01974c72831529aa5b95b434c527140d0f5d5c739",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "smart_switch/flush",
+   "priority": "P2",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    9.0,
+    4.38,
+    9.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      7.2,
+      3.564,
+      7.448
+     ],
+     "tris": 236,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      10.8,
+      5.196,
+      10.8
+     ],
+     "tris": 236,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "df96d32b7364e89d9377ad854c176b93e47dc60a0cb8eaa9ee171aed71462de0",
+   "windows_candidate_sha256": null,
+   "original_sha256": "df96d32b7364e89d9377ad854c176b93e47dc60a0cb8eaa9ee171aed71462de0",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "napkin_holder/box",
+   "priority": "P2",
+   "source_group": "Mac80",
+   "list_status": "PENDING_SCOPE_TRIAGE",
+   "published": false,
+   "source": "generator_only_in_Mac80_signed_snapshot_not_in_branch",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    22.0,
+    13.44,
+    12.283
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      17.84,
+      11.152,
+      9.883
+     ],
+     "tris": 144,
+     "nan_verts": 0,
+     "sec": 0.1
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      26.4,
+      15.728,
+      14.683
+     ],
+     "tris": 144,
+     "nan_verts": 0,
+     "sec": 0.1
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "ed8defb2c7ba83a53fde773d7120bf307f1629e1d4e74e852ddd5bb884a79171",
+   "windows_candidate_sha256": null,
+   "original_sha256": "ed8defb2c7ba83a53fde773d7120bf307f1629e1d4e74e852ddd5bb884a79171",
+   "state": "MAC_GEOMETRY_PASS_NOT_ONBOARDED_NEEDS_ONBOARD_AND_STAGE4"
+  },
+  {
+   "key": "umbrella_cabinet/open",
+   "priority": "P0",
+   "source_group": "Codex_P0_repairs_20261116",
+   "list_status": "INDEPENDENT_VISUAL_APPROVED_PENDING_REMAINING_STAGE4_5",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    35.0,
+    27.0,
+    73.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      28.0,
+      24.0,
+      62.0
+     ],
+     "tris": 408,
+     "nan_verts": 0,
+     "sec": 0.5
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      46.0,
+      38.0,
+      91.0
+     ],
+     "tris": 528,
+     "nan_verts": 0,
+     "sec": 1.4
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": "c22676ec5522bef2aff068a5cb409f307cf50b481a05b6da1eee0f49b700a648",
+   "original_sha256": null,
+   "state": "CHATGPT_VISUAL_APPROVED_NO_SIGNED_READY_STAGE5_BLOCKED"
+  },
+  {
+   "key": "beanbag/round",
+   "priority": "P0",
+   "source_group": "Codex_P0_repairs_20261116",
+   "list_status": "VISUAL_REWORK_REQUIRED",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    95.048,
+    95.048,
+    59.116
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      75.088,
+      70.967,
+      48.116
+     ],
+     "tris": 11708,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      120.0,
+      115.74,
+      74.116
+     ],
+     "tris": 11708,
+     "nan_verts": 0,
+     "sec": 0.4
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": "9a6ef8418eeaa497d56d1f0edcca5a98fcbdeb573b36c7cb190627ad34a82d5e",
+   "original_sha256": null,
+   "state": "CLAUDE_REPAIRED_AWAITING_INDEPENDENT_REREVIEW"
+  },
+  {
+   "key": "chaise_longue/single",
+   "priority": "P0",
+   "source_group": "Codex_P0_repairs_20261116",
+   "list_status": "INDEPENDENT_VISUAL_APPROVED_PENDING_REMAINING_STAGE4_5",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass_vertex_bbox_verified",
+   "bbox_cm": [
+    73.0,
+    178.626,
+    72.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      64.0,
+      164.987,
+      54.391
+     ],
+     "tris": 260,
+     "nan_verts": 0,
+     "sec": 0.5
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      88.0,
+      202.306,
+      107.045
+     ],
+     "tris": 260,
+     "nan_verts": 0,
+     "sec": 0.7
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": "5cf8e37c9da7734280dd555dc4c8797297105da4360dc948cffa8d1dddf31655",
+   "original_sha256": null,
+   "state": "CHATGPT_VISUAL_APPROVED_NO_SIGNED_READY_STAGE5_BLOCKED"
+  },
+  {
+   "key": "drying_rack/freestanding",
+   "priority": "P0",
+   "source_group": "Codex_P0_repairs_20261116",
+   "list_status": "INDEPENDENT_VISUAL_APPROVED_PENDING_REMAINING_STAGE4_5",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    127.617,
+    60.0,
+    98.897
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      102.017,
+      48.0,
+      79.098
+     ],
+     "tris": 856,
+     "nan_verts": 0,
+     "sec": 0.4
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      153.217,
+      72.0,
+      118.697
+     ],
+     "tris": 856,
+     "nan_verts": 0,
+     "sec": 0.9
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "a2de4f4b3681b59b9aae4e59f0a21597f6e1ed3ca618419d8e642537d03caebf",
+   "windows_candidate_sha256": "831600faeba22fb7b5e4419d8fb7956fd37321ea5f8ddb1bed99097109694d85",
+   "original_sha256": null,
+   "state": "CHATGPT_VISUAL_APPROVED_NO_SIGNED_READY_STAGE5_BLOCKED+NOT_IN_FROZEN_241_CONTRACT"
+  },
+  {
+   "key": "knife_block/magnetic",
+   "priority": "P0",
+   "source_group": "Codex_P0_repairs_20261116",
+   "list_status": "INDEPENDENT_VISUAL_APPROVED_PENDING_REMAINING_STAGE4_5",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    35.0,
+    13.0,
+    30.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      28.0,
+      10.4,
+      24.0
+     ],
+     "tris": 656,
+     "nan_verts": 0,
+     "sec": 0.5
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      42.0,
+      15.6,
+      36.0
+     ],
+     "tris": 656,
+     "nan_verts": 0,
+     "sec": 0.7
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": "c5299b10c525866195f34094a0db524234a908c05686243608dcfd6cc477845f",
+   "windows_candidate_sha256": "5aea740cf146293935fc7e7a845582f33e20a3796b88fdee24b6e15ade1df265",
+   "original_sha256": null,
+   "state": "CHATGPT_VISUAL_APPROVED_NO_SIGNED_READY_STAGE5_BLOCKED+NOT_IN_FROZEN_241_CONTRACT"
+  },
+  {
+   "key": "tray_table/removable_tray",
+   "priority": "P0",
+   "source_group": "Codex_P0_repairs_20261116",
+   "list_status": "INDEPENDENT_VISUAL_APPROVED_PENDING_REMAINING_STAGE4_5",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    57.0,
+    39.0,
+    61.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      46.0,
+      32.0,
+      51.0
+     ],
+     "tris": 332,
+     "nan_verts": 0,
+     "sec": 0.9
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      69.0,
+      49.0,
+      72.0
+     ],
+     "tris": 332,
+     "nan_verts": 0,
+     "sec": 1.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": "85a45c5d5d43df53fed8a0f454125fc22f1e246888658e3d54ce5122db8379c5",
+   "original_sha256": null,
+   "state": "CHATGPT_VISUAL_APPROVED_NO_SIGNED_READY_STAGE5_BLOCKED"
+  },
+  {
+   "key": "step_light/recessed",
+   "priority": "P0",
+   "source_group": "Codex_P0_repairs_20261116",
+   "list_status": "INDEPENDENT_VISUAL_APPROVED_PENDING_REMAINING_STAGE4_5",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    23.0,
+    9.0,
+    10.0
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      18.0,
+      7.0,
+      8.0
+     ],
+     "tris": 168,
+     "nan_verts": 0,
+     "sec": 0.6
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      34.0,
+      12.0,
+      15.0
+     ],
+     "tris": 168,
+     "nan_verts": 0,
+     "sec": 0.3
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": "20d62be45942ffb2dd26a1309b4c50a47958ba8cd096fbc3d68143ecfcd64f13",
+   "original_sha256": null,
+   "state": "CHATGPT_VISUAL_APPROVED_NO_SIGNED_READY_STAGE5_BLOCKED"
+  },
+  {
+   "key": "ladder_rack/ceiling",
+   "priority": "P0",
+   "source_group": "ladder_width_contract",
+   "list_status": "VISUAL_PASS_CONTRACT_BLOCKED",
+   "published": false,
+   "source": "in_branch_native_source",
+   "in_frozen_241_contract": true,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    135.0,
+    47.0,
+    41.614
+   ],
+   "sweep": {
+    "min": {
+     "ok": true,
+     "size_cm": [
+      105.0,
+      35.0,
+      29.614
+     ],
+     "tris": 388,
+     "nan_verts": 0,
+     "sec": 0.2
+    },
+    "max": {
+     "ok": true,
+     "size_cm": [
+      180.0,
+      66.0,
+      57.614
+     ],
+     "tris": 424,
+     "nan_verts": 0,
+     "sec": 0.2
+    }
+   },
+   "error": null,
+   "mac80_snapshot_candidate_sha256": null,
+   "windows_candidate_sha256": "efdf5080ebde8af509bf907006b179bef27539fbe773b8c75170f9f6191ee018",
+   "original_sha256": null,
+   "state": "CONTRACT_MIGRATION_IMPLEMENTED_AWAITING_INDEPENDENT_VERIFY"
+  }
+ ],
+ "frozen_unpublished_not_in_list": [
+  {
+   "key": "air_fryer/basket",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    30.0,
+    35.4,
+    34.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "armchair/lounge",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    82.0,
+    85.086,
+    80.09
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "balcony_table/folding_rail",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    95.0,
+    50.0,
+    74.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "bed_linen/duvet_cover",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    200.74,
+    221.02,
+    5.894
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "bike_rack/floor",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    99.0,
+    63.0,
+    75.407
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "blind/roller",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    110.0,
+    12.0,
+    180.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "board_game_table/rect",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    119.0,
+    93.0,
+    77.05
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "bookend/pair",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    34.32,
+    14.0,
+    18.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "books/row",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    26.651,
+    18.475,
+    23.898
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "boot_tray/metal",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    75.0,
+    42.0,
+    4.35
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "boxing_bag/hanging",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    37.5,
+    37.5,
+    120.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "breakfast_bar/island",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    150.0,
+    75.0,
+    95.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "breakfast_nook/fixed",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    225.0,
+    165.0,
+    87.5
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "cake/round_single",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    26.0,
+    26.0,
+    26.5
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "candle/tealight",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    7.0,
+    7.0,
+    7.15
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "canopy_fabric/shade_sail",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    280.0,
+    260.0,
+    20.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "carafe/ceramic",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    15.0,
+    21.18,
+    25.5
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "charging_wallbox/pedestal",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    41.524,
+    44.95,
+    141.5
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "closet_system/rail_shelf",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    145.0,
+    55.2,
+    219.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "coffee_machine/drip",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    26.0,
+    34.0,
+    37.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "cooktop/electric",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    61.0,
+    53.0,
+    4.99
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "cot/camp",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    67.6,
+    185.0,
+    46.712
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "countertop/straight",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    180.0,
+    62.0,
+    17.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "cpu_tower/full",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    23.0,
+    48.995,
+    52.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "crib/convertible",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    131.5,
+    72.5,
+    106.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "curtain/straight",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    230.0,
+    19.513,
+    243.543
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "cushion/lumbar",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    56.012,
+    16.682,
+    31.12
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "cushion/round",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    41.177,
+    16.305,
+    38.755
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "cushion/square",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    46.179,
+    21.395,
+    43.461
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "desk_hutch/shelf",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    120.0,
+    27.0,
+    82.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "dishwasher/freestanding",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    60.0,
+    63.5,
+    85.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "document_tray/desktop",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    35.06,
+    26.8,
+    24.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "door/flush",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    90.5,
+    15.0,
+    210.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "dryer/front_load",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    60.0,
+    63.0,
+    85.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "entryway_unit/bench_hooks",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    138.0,
+    42.65,
+    196.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "exercise_bike/recumbent",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    145.6,
+    65.0,
+    109.069
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "exercise_mat/fitness",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    180.0,
+    65.0,
+    2.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "floor_mat/door",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    75.0,
+    45.0,
+    1.66
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "flowers/bouquet_in_vase",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    28.84,
+    27.206,
+    45.673
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "food_prep_station/butcher_block",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    100.0,
+    65.0,
+    92.5
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "gaming_chair/office",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    69.0,
+    69.182,
+    130.082
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "garage_cabinet/tall",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    105.0,
+    60.9,
+    187.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "garden_bollard/short",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    18.48,
+    18.48,
+    63.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "garden_fire_bowl/rect",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    87.0,
+    62.0,
+    43.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "garden_planter/rect",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    104.0,
+    46.0,
+    68.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "garden_storage_box/small",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    104.0,
+    54.0,
+    61.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "gift_box/flat",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    30.238,
+    22.479,
+    14.07
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "hallway_console/floating",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    136.0,
+    34.95,
+    25.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "hammock_chair/stand",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    144.1,
+    165.0,
+    190.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "hose_cabinet/ground",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    78.0,
+    48.0,
+    111.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "humidifier/evaporative",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    35.4,
+    28.55,
+    62.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "kettle/electric",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    22.569,
+    20.44,
+    27.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "keyboard_tray/foldaway",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    75.0,
+    35.0,
+    12.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "kitchen_tall/appliance",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    65.0,
+    62.0,
+    215.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "lamp/pendant_globe",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    25.0,
+    25.0,
+    106.855
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "lamp/table_ceramic",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    36.44,
+    47.796,
+    54.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "locker/single",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    48.0,
+    54.7,
+    190.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "mail_sorter/tabletop",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    40.0,
+    24.0,
+    27.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "monitor/curved",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    81.534,
+    15.65,
+    51.7
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "mosquito_net/door",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    100.0,
+    5.0,
+    210.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "mouse_pad/standard",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    29.744,
+    23.744,
+    0.976
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "ottoman/round",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    60.0,
+    60.0,
+    42.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "outdoor_cushion/bench",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    130.0,
+    63.24,
+    7.929
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "parking_stop/concrete",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    172.0,
+    16.903,
+    12.775
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "pet_door/door",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    45.0,
+    18.0,
+    65.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "picnic_table/integrated_bench",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    177.0,
+    144.4,
+    75.935
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "plant/tabletop",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    20.383,
+    14.096,
+    37.076
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "planter/long_box",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    130.0,
+    40.0,
+    39.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "pool_light/recessed",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    22.0,
+    22.0,
+    12.05
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "refrigerator/freestanding",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    65.0,
+    71.1,
+    180.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "rug/rect",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    240.0,
+    170.0,
+    1.81
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "rug/round",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    200.084,
+    200.096,
+    1.746
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "rug/runner",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    250.121,
+    75.0,
+    1.61
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "serving_cart/two_tier",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    78.666,
+    43.0,
+    84.922
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "sewing_cabinet/drop_leaf",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    110.0,
+    57.0,
+    88.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "ski_storage/rack",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    112.0,
+    35.5,
+    185.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "string_lights/wall_drape",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    204.651,
+    4.8,
+    30.285
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "tablecloth/runner",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    171.952,
+    35.003,
+    27.441
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "tableware/glass",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    7.5,
+    7.5,
+    9.625
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "tableware/place_setting",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    50.891,
+    34.475,
+    9.625
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "tap/single_lever",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    14.9,
+    25.9,
+    32.766
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "tv/wall_mount",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    125.0,
+    10.38,
+    75.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "utility_cart/three_tier",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    72.55,
+    45.6,
+    90.874
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "vase/bud",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    9.8,
+    7.274,
+    28.19
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "vase/cylinder",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    30.919,
+    29.808,
+    44.893
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "wall_key_panel/hooks",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    54.0,
+    8.0,
+    24.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "wardrobe/two_door",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    100.0,
+    62.8,
+    210.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "washing_machine/front_load",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    60.0,
+    62.7,
+    86.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "water_dispenser/floor",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    40.0,
+    42.0,
+    125.012
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  },
+  {
+   "key": "window/fixed",
+   "in_frozen_241_contract": true,
+   "published": false,
+   "mac_fast_build": "geometry_build_pass",
+   "bbox_cm": [
+    126.0,
+    17.0,
+    140.0
+   ],
+   "sweep_min_max_ok": true,
+   "state": "FROZEN_UNPUBLISHED_NOT_IN_121_LIST_MAC_GEOMETRY_PASS_NEEDS_STAGE4_REVIEW"
+  }
+ ]
+}
