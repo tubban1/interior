@@ -80,6 +80,18 @@ class ModernMCPTests(unittest.TestCase):
         self.assertEqual(response.status_code,200,response.text)
         value=json.loads(response.json()["result"]["contents"][0]["text"])
         self.assertEqual(value["source_parameters"]["width"]["maximum"],290)
+        self.assertEqual(response.json()["result"]["ttlMs"],0)
+        self.assertEqual(response.json()["result"]["cacheScope"],"private")
+        # OpenAI plugin scanner reads the tool's ui:// card and validates
+        # this exact 2026 ReadResource result shape.
+        ui=self.call("resources/read",{"uri":"ui://interior/scene-card-v1.html"})
+        self.assertEqual(ui.status_code,200,ui.text)
+        ui_result=ui.json()["result"]
+        self.assertEqual(ui_result["resultType"],"complete")
+        self.assertEqual(ui_result["ttlMs"],0)
+        self.assertEqual(ui_result["cacheScope"],"private")
+        self.assertEqual(ui_result["contents"][0]["uri"],"ui://interior/scene-card-v1.html")
+        self.assertIn("text/html",ui_result["contents"][0]["mimeType"])
         name="=?base64?"+base64.b64encode(uri.encode("utf8")).decode("ascii")+"?="
         response=self.call("resources/read",{"uri":uri},headers={"Mcp-Name":name})
         self.assertEqual(response.status_code,200,response.text)

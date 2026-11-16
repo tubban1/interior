@@ -125,6 +125,12 @@ async def handle(request:Request,service)->JSONResponse:
         if cacheable:
             values["ttlMs"]=60000
             values["cacheScope"]="public"
+        elif method=="resources/read":
+            # MCP 2026-07-28 requires both fields on *every* resources/read
+            # result (PerRequestReadResourceResult), not only listing calls.
+            # Conservative policy also covers future private resources.
+            values["ttlMs"]=0
+            values["cacheScope"]="private"
         return JSONResponse({"jsonrpc":"2.0","id":id_,"result":values},
                             headers={"Cache-Control":"public,max-age=60" if cacheable else "no-store"})
     except Exception:
