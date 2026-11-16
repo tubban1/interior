@@ -1,0 +1,32 @@
+{
+  "attempt_id": "office-chair-stage5-20261116-2",
+  "contract_sha256": "6877b9d9bf5cc730a8ba63da95d90e9fcedc5089f9864559454e3c4fce46db0f",
+  "created_at": "2026-11-16T11:15:13.232068+00:00",
+  "evidence": [
+    {
+      "path": "item.glb",
+      "role": "candidate_glb",
+      "sha256": "18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15"
+    },
+    {
+      "path": "build.json",
+      "role": "build_record",
+      "sha256": "68c0b0fd607df97f0d122fddbd057cecd0dab8403b301b480dfa52d91a9923bb"
+    },
+    {
+      "path": "import_check.json",
+      "role": "reimport_record",
+      "sha256": "a9d526ac2cb6f6ba342dedcfa3358b223059624feb6e7a5bc2488492afea1ade"
+    }
+  ],
+  "executor": {
+    "agent": "openai/chatgpt-stage5-admission",
+    "host": "mac"
+  },
+  "previous_packet_sha256": "244846f64fb74a743208b54fe582741a83c2853a3d921d7bf1848ad80c123173",
+  "result": "completed",
+  "schema_version": "interior.five_stage.packet.v1",
+  "source_commit": "0d54e5a4af1cb619fd4c040684b8d21cb4d23ec8",
+  "stage": 2,
+  "task_id": "family:office_chair/form:ergonomic"
+}

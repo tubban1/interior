@@ -1,0 +1,105 @@
+{
+ "schema": "interior.form_qa_tech.v1",
+ "key": "office_chair__ergonomic",
+ "glb": "C:\\Users\\i95i\\mcp-workspace\\interior-chair-contract-fix-20261116\\output\\component_factory\\runs\\stage4-chair-r3-0d54e5a\\items\\office_chair_ergonomic_769c047c244dc558\\item.glb",
+ "glb_sha256": "18ac51981c760aa52c4df3a401b0826c9c2a8642289b7cfc38564089f0623c15",
+ "glb_bytes": 1285484,
+ "blender": "5.2.3 LTS",
+ "meshes": 36,
+ "tris": 9516,
+ "verts": 11669,
+ "faces_with_opposed_normals": 0,
+ "nonmanifold_edges": 0,
+ "degenerate_faces": 0,
+ "loose_verts": 0,
+ "textured_meshes_without_uv": [],
+ "bbox_cm": [
+  74.2,
+  70.52,
+  98.73
+ ],
+ "min_z_cm": -0.0,
+ "expect_bbox_cm": null,
+ "bbox_error_cm": null,
+ "materials": [
+  {
+   "name": "Interior/linen_oat",
+   "textures": [
+    "linen_oat_basecolor 1024x1024",
+    "linen_oat_normal 1024x1024"
+   ],
+   "base_color_linked": true,
+   "base_color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.82,
+   "normal_map": true
+  },
+  {
+   "name": "Interior/metal_dark",
+   "textures": [
+    "metal_dark_normal 1024x1024"
+   ],
+   "base_color_linked": false,
+   "base_color": [
+    0.07,
+    0.068,
+    0.056,
+    1.0
+   ],
+   "metallic": 1.0,
+   "roughness": 0.42,
+   "normal_map": true
+  },
+  {
+   "name": "Interior/sofa_fabric",
+   "textures": [
+    "sofa_fabric_basecolor 1024x1024",
+    "sofa_fabric_normal 1024x1024"
+   ],
+   "base_color_linked": true,
+   "base_color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 0.78,
+   "normal_map": true
+  }
+ ],
+ "white_untextured_materials": [],
+ "views": [
+  {
+   "name": "front",
+   "file": "front.png",
+   "sha256": "c41bc874e376e6acbe5aeb15b88c20b5ce64baf0f10df731c39b9131226a5e95"
+  },
+  {
+   "name": "side",
+   "file": "side.png",
+   "sha256": "8eb0e39cef7c8a79f9ef6b84b9740a7cbd4caacbbb0203020ae3899f6dcc09c5"
+  },
+  {
+   "name": "rear",
+   "file": "rear.png",
+   "sha256": "dcf4702814d61081307fdcf7ff4bf9ddd70399148b9b428497412b16cf6fb110"
+  },
+  {
+   "name": "three_quarter",
+   "file": "three_quarter.png",
+   "sha256": "74294af5fb42654126ca4bcc7be5669b9d41559f9342af067dc8bbfacb413ad7"
+  },
+  {
+   "name": "rear_detail",
+   "file": "rear_detail.png",
+   "sha256": "042bd3332b7e9eb186af1182806a544944c95d4efcbe5ec8b181faf6c8ab5d56"
+  }
+ ],
+ "seconds": 51.1
+}
