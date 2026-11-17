@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "bookend/pair",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "source_glb_sha256": "ada29c23f174ac8ba24932ce8030068cb6f553a947634580ee395e826041c42e",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch2\\renders\\bookend__pair\\sheet.png",
+  "observations": "Two mirrored L-shaped dark-metal bookends, 18 cm tall with 13 cm foot plates and triangular gussets welded to the plate edges; felt pads sit under the feet. Proportions match real steel bookends and the pieces are cleanly joined with no floating parts. The finish is a plain satin dark metal but reads correctly and suits a contemporary catalog.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ada29c23f174ac8ba24932ce8030068cb6f553a947634580ee395e826041c42e",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "cfc93295af910ec86ff053f1e0cf11e813cbe19818922da7c21fffa99474c5fd"
+  },
+  "reviewed_utc": "2026-11-16T19:53:05.894958+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

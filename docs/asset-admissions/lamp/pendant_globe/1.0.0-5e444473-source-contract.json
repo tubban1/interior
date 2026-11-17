@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "family": "lamp",
+  "form": "pendant_globe",
+  "generator": "interior_engine.catalog.items.lamp:pendant_globe",
+  "params": {
+    "color_temperature": {
+      "default": 2700,
+      "description": "Bulb correlated colour temperature (written to metadata.light_sources)",
+      "maximum": 4000,
+      "minimum": 2200,
+      "type": "number",
+      "unit": "kelvin"
+    },
+    "drop": {
+      "default": 80,
+      "description": "Cord length from ceiling canopy to the globe neck",
+      "maximum": 160,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    },
+    "fitting": {
+      "default": "brass",
+      "description": "Canopy, gallery and socket finish",
+      "enum": [
+        "brass",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "glass": {
+      "default": "glass",
+      "description": "Clear or opal (milky) glass",
+      "enum": [
+        "glass",
+        "glass_opal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "globe_diameter": {
+      "default": 25,
+      "description": "Blown glass globe diameter",
+      "maximum": 40,
+      "minimum": 15,
+      "type": "number",
+      "unit": "cm"
+    },
+    "power": {
+      "default": 6,
+      "description": "LED bulb electrical power; luminous flux ~90 lm/W",
+      "maximum": 20,
+      "minimum": 2,
+      "type": "number",
+      "unit": "watts"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "drop": {
+        "override": {
+          "default": 80,
+          "description": "Cord length from ceiling canopy to the globe neck",
+          "maximum": 160,
+          "minimum": 30
+        },
+        "ref": "drop"
+      },
+      "fitting": {
+        "override": {},
+        "ref": "fitting"
+      },
+      "glass": {
+        "override": {},
+        "ref": "glass::family::lamp"
+      },
+      "globe_diameter": {
+        "override": {},
+        "ref": "globe_diameter"
+      },
+      "power": {
+        "override": {
+          "default": 6
+        }
+      }
+    },
+    "generator": "interior_engine.catalog.items.lamp:pendant_globe",
+    "param_keys": [
+      "color_temperature",
+      "drop",
+      "fitting",
+      "glass",
+      "globe_diameter",
+      "power"
+    ],
+    "schema_sha256": "9d3c18b6d12b523315dde9edb05036b33c1236ea1f33b807161fda737b6d3613"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/lamp.json + parameter_system.native_descriptors at 7d69a37683747002b5252df1172c2b783a0ecc65"
+}

@@ -1,0 +1,156 @@
+{
+  "actual_params": {
+    "body": "metal_dark",
+    "foot_depth": 13,
+    "height": 18,
+    "pads": "fabric_ink",
+    "pair_spacing": 34,
+    "plate_thickness": 0.32,
+    "plate_width": 14
+  },
+  "bbox_cm": {
+    "max": [
+      17.16,
+      7.0,
+      18.0
+    ],
+    "min": [
+      -17.16,
+      -7.0,
+      0.0
+    ],
+    "size": [
+      34.32,
+      14.0,
+      18.0
+    ]
+  },
+  "clamps": [],
+  "family": "bookend",
+  "form": "pair",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fabric_ink",
+        "mean_srgb": [
+          0.267,
+          0.3235,
+          0.3834
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 18,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "bookend_pair_f8f316e26640e89b",
+  "layout_rules": [
+    {
+      "description": "Place on stable shelf with adequate depth and load rating.",
+      "relation": "on"
+    },
+    {
+      "description": "Books occupy the adjustable gap between separate left and right supports.",
+      "relation": "between"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        17.16,
+        7.0,
+        18.0
+      ],
+      "min": [
+        -17.16,
+        -7.0,
+        0.0
+      ],
+      "size": [
+        34.32,
+        14.0,
+        18.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 4,
+      "front": 12,
+      "side": 5
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "book_storage_center": [
+          0,
+          0,
+          8.1
+        ],
+        "load_and_slip_rating_unverified": true,
+        "pair_spacing_cm": 34.0,
+        "shelf_contact": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fixed_parts": [
+        "left_upright_plate",
+        "right_upright_plate"
+      ],
+      "material_slots": {
+        "body": "metal",
+        "contact_pads": "fabric_or_rubber_requires_QA"
+      },
+      "repeat_modules": [
+        "left_foot_plate",
+        "right_foot_plate",
+        "left_felt_pad_0",
+        "left_felt_pad_1",
+        "left_felt_pad_2",
+        "left_felt_pad_3",
+        "right_felt_pad_0",
+        "right_felt_pad_1",
+        "right_felt_pad_2",
+        "right_felt_pad_3"
+      ],
+      "reposition_supports": [
+        "left_gusset_a",
+        "left_gusset_b",
+        "right_gusset_a",
+        "right_gusset_b"
+      ],
+      "stretch_zone": [
+        "left_foot_plate",
+        "right_foot_plate",
+        "left_upright_plate",
+        "right_upright_plate"
+      ]
+    },
+    "description": "Pair of L-shaped freestanding bookends with separate steel-like plates, triangular gussets and protective felt pads. Structural load and slip resistance not certified.",
+    "mount": "surface",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "a4e17870755c45dc5929f5b1087d41e688082105bdad51700d2548a2187a99fd",
+  "version": "1.0"
+}

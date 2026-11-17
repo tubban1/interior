@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:lamp/form:pendant_globe",
+  "attempt_id": "claude-c1-lamp-pendant-globe-b294fa5",
+  "contract_sha256": "879049d3ba48f15a30f485730961ca5536a901b5dadd587b4a9ef4405b243e91",
+  "source_commit": "7d69a37683747002b5252df1172c2b783a0ecc65",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T18:59:24.027210+00:00",
+  "previous_packet_sha256": "d7099c4ae9bfea843a7f69a67622f54e6b7ca25ad3032fbbe2e1fbd0ca6e50aa",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "5e444473c5f61ef74df0ed833f4577432a53b72cb5ba185aaa3aba795bb8b175"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "9c8adf6cd48d33ff12fe05a70a16f753bbaac50204f132c6adb40d6b6c134db4"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8d29bb7ea163d6d4e60f62cbbccbab90b5c6a97455b9b0c3294da1cb0267cf89"
+    }
+  ]
+}

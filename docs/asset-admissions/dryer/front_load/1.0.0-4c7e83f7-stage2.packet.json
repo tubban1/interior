@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:dryer/form:front_load",
+  "attempt_id": "claude-c1-dryer-front-load-e2bd696",
+  "contract_sha256": "7901f0c74fda6f61ee6c7cec274ea8ebafa600f02884aaeb0bb5d66fb317345c",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T20:58:37.402806+00:00",
+  "previous_packet_sha256": "b06cbdee461fb37e7868b051243563e204480c971c13051a0bf9aed38f3667f2",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "4c7e83f7eaf8a0db0cfbc61f4a5341ac64bb80f6e65e5f9db558aea04523f99b"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "6257860209c50f7c2103ab8310b0b2f68c22b9275122ebea490f063b663c02aa"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "b042ed5f497f0521c19ae819c02e1a01f0e6be9f1572574226af8bc87de53ee2"
+    }
+  ]
+}

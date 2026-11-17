@@ -1,0 +1,155 @@
+{
+  "actual_params": {
+    "body": "metal_dark",
+    "depth": 42,
+    "edge_thickness": 0.7,
+    "feet": "fabric_ink",
+    "lip_height": 3.8,
+    "rib_spacing": 7,
+    "width": 75
+  },
+  "bbox_cm": {
+    "max": [
+      37.5,
+      21.0,
+      4.35
+    ],
+    "min": [
+      -37.5,
+      -21.0,
+      0.0
+    ],
+    "size": [
+      75.0,
+      42.0,
+      4.35
+    ]
+  },
+  "clamps": [],
+  "family": "boot_tray",
+  "form": "metal",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fabric_ink",
+        "mean_srgb": [
+          0.267,
+          0.3235,
+          0.3834
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 19,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "boot_tray_metal_6f8ac83063c7207d",
+  "layout_rules": [
+    {
+      "description": "Near doorway without blocking swing or accessible route.",
+      "relation": "floor"
+    },
+    {
+      "description": "Use under wet boots; water resistance, capacity and slip risk need separate review.",
+      "relation": "under"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        37.5,
+        21.0,
+        4.35
+      ],
+      "min": [
+        -37.5,
+        -21.0,
+        0.0
+      ],
+      "size": [
+        75.0,
+        42.0,
+        4.35
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 35,
+      "side": 10
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "drainage_outlet": null,
+        "drip_area": [
+          0,
+          0,
+          1.15
+        ],
+        "floor_contact": [
+          0,
+          0,
+          0
+        ],
+        "waterproofing_unverified": true
+      },
+      "fixed_parts": [
+        "tray_bottom_sheet"
+      ],
+      "material_slots": {
+        "feet": "protective_surface",
+        "pressed_tray": "metal"
+      },
+      "repeat_modules": [
+        "drainage_rib_00",
+        "drainage_rib_01",
+        "drainage_rib_02",
+        "drainage_rib_03",
+        "drainage_rib_04",
+        "drainage_rib_05",
+        "drainage_rib_06",
+        "drainage_rib_07",
+        "drainage_rib_08"
+      ],
+      "reposition_supports": [
+        "underside_foot_0_0",
+        "underside_foot_0_1",
+        "underside_foot_1_0",
+        "underside_foot_1_1"
+      ],
+      "stretch_zone": [
+        "tray_bottom_sheet",
+        "upturned_wall_left",
+        "upturned_wall_right",
+        "upturned_wall_front",
+        "upturned_wall_back"
+      ]
+    },
+    "description": "Pressed-metal shallow boot drip tray with four separate raised lips, ridged base and anti-scratch feet; not tested watertight.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "20f225b67de012e0abf9bba4a879bc9b01304eb1881df198bb804b6e1c1ef4a3",
+  "version": "1.0"
+}

@@ -1,5 +1,5 @@
 {
-  "asset_count": 138,
+  "asset_count": 150,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -13435,10 +13435,1203 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/blind/roller/1.0.0-15bec1d4.json",
+      "admission_sha256": "df4f855094d37e2b68ff7417fd388535d552c0dcef7125b09365e360f8554634",
+      "bbox": {
+        "max": [
+          55.0,
+          6.0,
+          180.0
+        ],
+        "min": [
+          -55.0,
+          -6.0,
+          0.0
+        ],
+        "size": [
+          110.0,
+          12.0,
+          180.0
+        ]
+      },
+      "family": "blind",
+      "form": "roller",
+      "glb_relative_path": "interior/blind/roller/1.0.0/15bec1d46855d73d009f8a3d5f5d5927106e80c4719e768bd9ba6818323038d0.glb",
+      "glb_sha256": "15bec1d46855d73d009f8a3d5f5d5927106e80c4719e768bd9ba6818323038d0",
+      "id": "blind_roller_a0790b498d79d164",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            55.0,
+            6.0,
+            180.0
+          ],
+          "min": [
+            -55.0,
+            -6.0,
+            0.0
+          ],
+          "size": [
+            110.0,
+            12.0,
+            180.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "fabric": "linen",
+            "hardware": "metal_dark",
+            "wood": "oak"
+          },
+          "topology": "head board, end brackets, horizontal roller tube with fabric roll, woven drop, wooden bottom rail, ball-chain operator"
+        },
+        "description": "Distinct functional topology for blind/roller; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 12,
+        "finish": "oak",
+        "height": 180,
+        "width": 110
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/blind/roller/1.0.0/15bec1d46855d73d009f8a3d5f5d5927106e80c4719e768bd9ba6818323038d0.glb",
+      "reviewed": true,
+      "size_bytes": 933148,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/bookend/pair/1.0.0-ada29c23.json",
+      "admission_sha256": "5610616ccf2ccc1469a9df8b0b1d87f6b1330d4ab1cb7500f2e1fbacc451b2be",
+      "bbox": {
+        "max": [
+          17.16,
+          7.0,
+          18.0
+        ],
+        "min": [
+          -17.16,
+          -7.0,
+          0.0
+        ],
+        "size": [
+          34.32,
+          14.0,
+          18.0
+        ]
+      },
+      "family": "bookend",
+      "form": "pair",
+      "glb_relative_path": "interior/bookend/pair/1.0.0/ada29c23f174ac8ba24932ce8030068cb6f553a947634580ee395e826041c42e.glb",
+      "glb_sha256": "ada29c23f174ac8ba24932ce8030068cb6f553a947634580ee395e826041c42e",
+      "id": "bookend_pair_f8f316e26640e89b",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.16,
+            7.0,
+            18.0
+          ],
+          "min": [
+            -17.16,
+            -7.0,
+            0.0
+          ],
+          "size": [
+            34.32,
+            14.0,
+            18.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 12,
+          "side": 5
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "book_storage_center": [
+              0,
+              0,
+              8.1
+            ],
+            "load_and_slip_rating_unverified": true,
+            "pair_spacing_cm": 34.0,
+            "shelf_contact": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fixed_parts": [
+            "left_upright_plate",
+            "right_upright_plate"
+          ],
+          "material_slots": {
+            "body": "metal",
+            "contact_pads": "fabric_or_rubber_requires_QA"
+          },
+          "repeat_modules": [
+            "left_foot_plate",
+            "right_foot_plate",
+            "left_felt_pad_0",
+            "left_felt_pad_1",
+            "left_felt_pad_2",
+            "left_felt_pad_3",
+            "right_felt_pad_0",
+            "right_felt_pad_1",
+            "right_felt_pad_2",
+            "right_felt_pad_3"
+          ],
+          "reposition_supports": [
+            "left_gusset_a",
+            "left_gusset_b",
+            "right_gusset_a",
+            "right_gusset_b"
+          ],
+          "stretch_zone": [
+            "left_foot_plate",
+            "right_foot_plate",
+            "left_upright_plate",
+            "right_upright_plate"
+          ]
+        },
+        "description": "Pair of L-shaped freestanding bookends with separate steel-like plates, triangular gussets and protective felt pads. Structural load and slip resistance not certified.",
+        "mount": "surface",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "body": "metal_dark",
+        "foot_depth": 13,
+        "height": 18,
+        "pads": "fabric_ink",
+        "pair_spacing": 34,
+        "plate_thickness": 0.32,
+        "plate_width": 14
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bookend/pair/1.0.0/ada29c23f174ac8ba24932ce8030068cb6f553a947634580ee395e826041c42e.glb",
+      "reviewed": true,
+      "size_bytes": 519624,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87.json",
+      "admission_sha256": "03cd9e8eb5ff7d295d2b68b324de61710f65782475b65038e636040848b19c24",
+      "bbox": {
+        "max": [
+          37.5,
+          21.0,
+          4.35
+        ],
+        "min": [
+          -37.5,
+          -21.0,
+          0.0
+        ],
+        "size": [
+          75.0,
+          42.0,
+          4.35
+        ]
+      },
+      "family": "boot_tray",
+      "form": "metal",
+      "glb_relative_path": "interior/boot_tray/metal/1.0.0/b1c98f874e46d9ed47c3fffa7a256d7c89a296a8a192ce4e7ba2e6026f470732.glb",
+      "glb_sha256": "b1c98f874e46d9ed47c3fffa7a256d7c89a296a8a192ce4e7ba2e6026f470732",
+      "id": "boot_tray_metal_6f8ac83063c7207d",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            37.5,
+            21.0,
+            4.35
+          ],
+          "min": [
+            -37.5,
+            -21.0,
+            0.0
+          ],
+          "size": [
+            75.0,
+            42.0,
+            4.35
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 35,
+          "side": 10
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "drainage_outlet": null,
+            "drip_area": [
+              0,
+              0,
+              1.15
+            ],
+            "floor_contact": [
+              0,
+              0,
+              0
+            ],
+            "waterproofing_unverified": true
+          },
+          "fixed_parts": [
+            "tray_bottom_sheet"
+          ],
+          "material_slots": {
+            "feet": "protective_surface",
+            "pressed_tray": "metal"
+          },
+          "repeat_modules": [
+            "drainage_rib_00",
+            "drainage_rib_01",
+            "drainage_rib_02",
+            "drainage_rib_03",
+            "drainage_rib_04",
+            "drainage_rib_05",
+            "drainage_rib_06",
+            "drainage_rib_07",
+            "drainage_rib_08"
+          ],
+          "reposition_supports": [
+            "underside_foot_0_0",
+            "underside_foot_0_1",
+            "underside_foot_1_0",
+            "underside_foot_1_1"
+          ],
+          "stretch_zone": [
+            "tray_bottom_sheet",
+            "upturned_wall_left",
+            "upturned_wall_right",
+            "upturned_wall_front",
+            "upturned_wall_back"
+          ]
+        },
+        "description": "Pressed-metal shallow boot drip tray with four separate raised lips, ridged base and anti-scratch feet; not tested watertight.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "metal_dark",
+        "depth": 42,
+        "edge_thickness": 0.7,
+        "feet": "fabric_ink",
+        "lip_height": 3.8,
+        "rib_spacing": 7,
+        "width": 75
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/boot_tray/metal/1.0.0/b1c98f874e46d9ed47c3fffa7a256d7c89a296a8a192ce4e7ba2e6026f470732.glb",
+      "reviewed": true,
+      "size_bytes": 486396,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/boxing_bag/hanging/1.0.0-bd1da841.json",
+      "admission_sha256": "8e2deeb291700d2ef81a2d7387a99e831aee8f1221fa7a5489de80523c64e842",
+      "bbox": {
+        "max": [
+          18.75,
+          18.75,
+          120.0
+        ],
+        "min": [
+          -18.75,
+          -18.75,
+          0.0
+        ],
+        "size": [
+          37.5,
+          37.5,
+          120.0
+        ]
+      },
+      "family": "boxing_bag",
+      "form": "hanging",
+      "glb_relative_path": "interior/boxing_bag/hanging/1.0.0/bd1da841d5a39cb45fa73c92cd76a3b1246c26098c277369347d4741c59ba6cb.glb",
+      "glb_sha256": "bd1da841d5a39cb45fa73c92cd76a3b1246c26098c277369347d4741c59ba6cb",
+      "id": "boxing_bag_hanging_76fe0b3c9e47e987",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            18.75,
+            18.75,
+            120.0
+          ],
+          "min": [
+            -18.75,
+            -18.75,
+            0.0
+          ],
+          "size": [
+            37.5,
+            37.5,
+            120.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "body": "leather_brown",
+            "hardware": "stainless",
+            "stitching": "linen_oat",
+            "straps": "leather_black"
+          },
+          "topology": "stitched panel leather bag, 4 riveted straps, D-rings, link chains, O-ring, swivel, eye bolt, ceiling plate, floor anchor strap"
+        },
+        "description": "Distinct functional topology for boxing_bag/hanging; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 38,
+        "finish": "oak",
+        "height": 120,
+        "width": 38
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/boxing_bag/hanging/1.0.0/bd1da841d5a39cb45fa73c92cd76a3b1246c26098c277369347d4741c59ba6cb.glb",
+      "reviewed": true,
+      "size_bytes": 3092396,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/dryer/front_load/1.0.0-4c7e83f7.json",
+      "admission_sha256": "d7c5bc20b4217487334ca76cfbbb7ec831fa0e8c7bfd138dcf640c8970e45f82",
+      "bbox": {
+        "max": [
+          30.0,
+          31.5,
+          85.0
+        ],
+        "min": [
+          -30.0,
+          -31.5,
+          0.0
+        ],
+        "size": [
+          60.0,
+          63.0,
+          85.0
+        ]
+      },
+      "family": "dryer",
+      "form": "front_load",
+      "glb_relative_path": "interior/dryer/front_load/1.0.0/4c7e83f7eaf8a0db0cfbc61f4a5341ac64bb80f6e65e5f9db558aea04523f99b.glb",
+      "glb_sha256": "4c7e83f7eaf8a0db0cfbc61f4a5341ac64bb80f6e65e5f9db558aea04523f99b",
+      "id": "dryer_front_load_6c8d344a48e1fdfc",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.0,
+            31.5,
+            85.0
+          ],
+          "min": [
+            -30.0,
+            -31.5,
+            0.0
+          ],
+          "size": [
+            60.0,
+            63.0,
+            85.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "controls": "tank drawer, display, dial, buttons",
+          "door_hinged": "left",
+          "drum_opening": "front",
+          "exhaust": "rear collar",
+          "material_slots": {
+            "case": "lacquer_cream",
+            "drum": "stainless",
+            "window": "glass_clear"
+          }
+        },
+        "description": "dryer/front_load: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 63,
+        "finish": "lacquer_cream",
+        "height": 85,
+        "width": 60
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/dryer/front_load/1.0.0/4c7e83f7eaf8a0db0cfbc61f4a5341ac64bb80f6e65e5f9db558aea04523f99b.glb",
+      "reviewed": true,
+      "size_bytes": 1033892,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/garden_bollard/short/1.0.0-ee9f8a18.json",
+      "admission_sha256": "691c589fd9b8b636c6c975ef2c9875cff45e388c941b2d9b59b4a338fe081d64",
+      "bbox": {
+        "max": [
+          9.24,
+          9.24,
+          63.0
+        ],
+        "min": [
+          -9.24,
+          -9.24,
+          0.0
+        ],
+        "size": [
+          18.48,
+          18.48,
+          63.0
+        ]
+      },
+      "family": "garden_bollard",
+      "form": "short",
+      "glb_relative_path": "interior/garden_bollard/short/1.0.0/ee9f8a18ab6aebdcbbfa579d42a8ebb222fbe1098e78a505fd033882064e08e5.glb",
+      "glb_sha256": "ee9f8a18ab6aebdcbbfa579d42a8ebb222fbe1098e78a505fd033882064e08e5",
+      "id": "garden_bollard_short_ace725b8f9deb9c6",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            9.24,
+            9.24,
+            63.0
+          ],
+          "min": [
+            -9.24,
+            -9.24,
+            0.0
+          ],
+          "size": [
+            18.48,
+            18.48,
+            63.0
+          ]
+        },
+        "clearance_cm": {
+          "perimeter": 15
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "external_electrical_rating_unverified": true,
+            "floor_contact": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fixed_parts": [
+            "ground_foot",
+            "upright_housing",
+            "diffuser_shell",
+            "cutoff_top_cap"
+          ],
+          "material_slots": {
+            "diffuser": "opal_glass",
+            "housing": "metal",
+            "light_surface": "opal"
+          },
+          "repeat_modules": [
+            "shield_ring_0",
+            "shield_ring_1",
+            "shield_ring_2"
+          ]
+        },
+        "description": "Short outdoor pathway bollard with stable plate, obscured opal diffuser and cutoff top; no IP rating or electrical compliance asserted.",
+        "mount": "floor",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "diameter": 14,
+        "diffuser": "glass_opal",
+        "height": 63,
+        "housing": "metal_dark"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/garden_bollard/short/1.0.0/ee9f8a18ab6aebdcbbfa579d42a8ebb222fbe1098e78a505fd033882064e08e5.glb",
+      "reviewed": true,
+      "size_bytes": 178404,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/garden_storage_box/small/1.0.0-ef943d72.json",
+      "admission_sha256": "8fb07a0c81df582720fbedf6e83c33eefe1325ef19e6fcde4dae387bb99e4123",
+      "bbox": {
+        "max": [
+          52.0,
+          27.0,
+          61.0
+        ],
+        "min": [
+          -52.0,
+          -27.0,
+          0.0
+        ],
+        "size": [
+          104.0,
+          54.0,
+          61.0
+        ]
+      },
+      "family": "garden_storage_box",
+      "form": "small",
+      "glb_relative_path": "interior/garden_storage_box/small/1.0.0/ef943d725dfc219346135f9b8f6a32c7eb09752f9031a486f735675f10d21952.glb",
+      "glb_sha256": "ef943d725dfc219346135f9b8f6a32c7eb09752f9031a486f735675f10d21952",
+      "id": "garden_storage_box_small_a472128023684836",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            52.0,
+            27.0,
+            61.0
+          ],
+          "min": [
+            -52.0,
+            -27.0,
+            0.0
+          ],
+          "size": [
+            104.0,
+            54.0,
+            61.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 40,
+          "side": 15
+        },
+        "component_rules": {
+          "hinges": "two barrel hinges on the back",
+          "interior": "hollow storage with separate floor on skids",
+          "lid": "hinged plank lid with skirt and front pull",
+          "walls": "five boards per face between corner posts"
+        },
+        "description": "garden_storage_box/small, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+        "mount": "floor",
+        "role": "outdoor_garden",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              61
+            ],
+            "kind": "top",
+            "max_load_kg": 45,
+            "name": "main",
+            "size_cm": [
+              104,
+              54
+            ],
+            "surface_height_cm": 61
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 54,
+        "finish": "lacquer_sage",
+        "height": 61,
+        "width": 104
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/garden_storage_box/small/1.0.0/ef943d725dfc219346135f9b8f6a32c7eb09752f9031a486f735675f10d21952.glb",
+      "reviewed": true,
+      "size_bytes": 1053228,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            61
+          ],
+          "kind": "top",
+          "max_load_kg": 45,
+          "name": "main",
+          "size_cm": [
+            104,
+            54
+          ],
+          "surface_height_cm": 61
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/lamp/pendant_globe/1.0.0-5e444473.json",
+      "admission_sha256": "253cfadd7691f2e21ab4c40d09b4c171b3ad7d9ae7e23c0cc1deb26084bd35dd",
+      "bbox": {
+        "max": [
+          12.5,
+          12.5,
+          0.0
+        ],
+        "min": [
+          -12.5,
+          -12.5,
+          -106.855
+        ],
+        "size": [
+          25.0,
+          25.0,
+          106.855
+        ]
+      },
+      "family": "lamp",
+      "form": "pendant_globe",
+      "glb_relative_path": "interior/lamp/pendant_globe/1.0.0/5e444473c5f61ef74df0ed833f4577432a53b72cb5ba185aaa3aba795bb8b175.glb",
+      "glb_sha256": "5e444473c5f61ef74df0ed833f4577432a53b72cb5ba185aaa3aba795bb8b175",
+      "id": "lamp_pendant_globe_bfa8b37e6647c33b",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            12.5,
+            12.5,
+            0.0
+          ],
+          "min": [
+            -12.5,
+            -12.5,
+            -106.855
+          ],
+          "size": [
+            25.0,
+            25.0,
+            106.855
+          ]
+        },
+        "clearance_cm": {
+          "shade_bottom_above_table": 75,
+          "shade_to_wall": 30,
+          "walkway_headroom": 200
+        },
+        "description": "Glass globe pendant: ceiling canopy, cord, metal gallery, 3 mm blown globe with a visible bulb. Origin = ceiling point.",
+        "light_sources": [
+          {
+            "color_temperature_k": 2700,
+            "diffuser": "glass_globe",
+            "glow_objects": [
+              "bulb"
+            ],
+            "kind": "point",
+            "luminous_flux_lm": 540,
+            "name": "main",
+            "object": "bulb",
+            "position_cm": [
+              0,
+              0,
+              -94.36
+            ],
+            "power_w": 6
+          }
+        ],
+        "mount": "ceiling",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "color_temperature": 2700,
+        "drop": 80,
+        "fitting": "brass",
+        "glass": "glass",
+        "globe_diameter": 25,
+        "power": 6
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/lamp/pendant_globe/1.0.0/5e444473c5f61ef74df0ed833f4577432a53b72cb5ba185aaa3aba795bb8b175.glb",
+      "reviewed": true,
+      "size_bytes": 840288,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/serving_cart/two_tier/1.0.0-e7f6db41.json",
+      "admission_sha256": "d36564bcb3a5f19f3dbaf076f81571cd193e16265f37e2c72fc5a69c8bed40b5",
+      "bbox": {
+        "max": [
+          43.903,
+          21.5,
+          84.95
+        ],
+        "min": [
+          -35.0,
+          -21.5,
+          -0.0
+        ],
+        "size": [
+          78.903,
+          43.0,
+          84.95
+        ]
+      },
+      "family": "serving_cart",
+      "form": "two_tier",
+      "glb_relative_path": "interior/serving_cart/two_tier/1.0.0/e7f6db416a6af707c1d8f41d544a16f8c0d694828404b1a4b59f8295e7bd0f41.glb",
+      "glb_sha256": "e7f6db416a6af707c1d8f41d544a16f8c0d694828404b1a4b59f8295e7bd0f41",
+      "id": "serving_cart_two_tier_e2579f13ab667a19",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            43.903,
+            21.5,
+            84.95
+          ],
+          "min": [
+            -35.0,
+            -21.5,
+            -0.0
+          ],
+          "size": [
+            78.903,
+            43.0,
+            84.95
+          ]
+        },
+        "clearance_cm": {
+          "behind": 35,
+          "front": 70,
+          "side": 25
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "upright_0_0",
+            "upright_0_1",
+            "upright_1_0",
+            "upright_1_1"
+          ],
+          "material_slots": {
+            "frame": "metal",
+            "shelves": "wood",
+            "wheels": "dark_metal"
+          },
+          "repeat_modules": [
+            "caster_wheel_0_0",
+            "caster_wheel_0_1",
+            "caster_wheel_1_0",
+            "caster_wheel_1_1"
+          ],
+          "stretch_zone": [
+            "tray_base_upper",
+            "tray_base_lower"
+          ]
+        },
+        "description": "Two real lipped service trays, tubular uprights, a level U push handle and four swivel casters with forks; wheel mechanics illustrative only.",
+        "mount": "floor",
+        "role": "utility",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              76
+            ],
+            "kind": "shelf",
+            "max_load_kg": 9,
+            "name": "upper",
+            "size_cm": [
+              66,
+              39
+            ],
+            "surface_height_cm": 76
+          },
+          {
+            "center_cm": [
+              0,
+              0,
+              24.069999999999997
+            ],
+            "kind": "shelf",
+            "max_load_kg": 10,
+            "name": "lower",
+            "size_cm": [
+              66,
+              39
+            ],
+            "surface_height_cm": 24.069999999999997
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 43,
+        "frame": "brass",
+        "height": 83,
+        "shelf": "oak",
+        "width": 70
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/serving_cart/two_tier/1.0.0/e7f6db416a6af707c1d8f41d544a16f8c0d694828404b1a4b59f8295e7bd0f41.glb",
+      "reviewed": true,
+      "size_bytes": 876516,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            76
+          ],
+          "kind": "shelf",
+          "max_load_kg": 9,
+          "name": "upper",
+          "size_cm": [
+            66,
+            39
+          ],
+          "surface_height_cm": 76
+        },
+        {
+          "center_cm": [
+            0,
+            0,
+            24.069999999999997
+          ],
+          "kind": "shelf",
+          "max_load_kg": 10,
+          "name": "lower",
+          "size_cm": [
+            66,
+            39
+          ],
+          "surface_height_cm": 24.069999999999997
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/tv/wall_mount/1.0.0-deea0b5e.json",
+      "admission_sha256": "aeaa0c0c9d375aba99751b27298cac522b4b91bb07c3882e4e31013713362e06",
+      "bbox": {
+        "max": [
+          62.5,
+          5.0,
+          75.0
+        ],
+        "min": [
+          -62.5,
+          -5.38,
+          0.0
+        ],
+        "size": [
+          125.0,
+          10.38,
+          75.0
+        ]
+      },
+      "family": "tv",
+      "form": "wall_mount",
+      "glb_relative_path": "interior/tv/wall_mount/1.0.0/deea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef.glb",
+      "glb_sha256": "deea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef",
+      "id": "tv_wall_mount_fc92d87285b21770",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            62.5,
+            5.0,
+            75.0
+          ],
+          "min": [
+            -62.5,
+            -5.38,
+            0.0
+          ],
+          "size": [
+            125.0,
+            10.38,
+            75.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 42,
+          "side": 10
+        },
+        "component_rules": {
+          "no_live_media": true,
+          "screen": "recessed active area inside a continuous bezel",
+          "wall_mount": "VESA plate + 2 hanger arms on a wall rail"
+        },
+        "description": "tv/wall_mount: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification.",
+        "mount": "wall",
+        "role": "media_smart_home",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": 10,
+        "finish": "metal_dark",
+        "height": 75,
+        "width": 125
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/tv/wall_mount/1.0.0/deea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef.glb",
+      "reviewed": true,
+      "size_bytes": 468856,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/utility_cart/three_tier/1.0.0-a8ef34a5.json",
+      "admission_sha256": "c8919632dad2e0088fc39fe17774fd2a0b0a6ea70e203804d32aa710a9a267ff",
+      "bbox": {
+        "max": [
+          36.45,
+          22.8,
+          90.874
+        ],
+        "min": [
+          -36.1,
+          -22.8,
+          -0.0
+        ],
+        "size": [
+          72.55,
+          45.6,
+          90.874
+        ]
+      },
+      "family": "utility_cart",
+      "form": "three_tier",
+      "glb_relative_path": "interior/utility_cart/three_tier/1.0.0/a8ef34a564e7c2ce12486f5dfe84d7b29be847882ea67fa223652438857a8d38.glb",
+      "glb_sha256": "a8ef34a564e7c2ce12486f5dfe84d7b29be847882ea67fa223652438857a8d38",
+      "id": "utility_cart_three_tier_ddb568e50af18329",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            36.45,
+            22.8,
+            90.874
+          ],
+          "min": [
+            -36.1,
+            -22.8,
+            -0.0
+          ],
+          "size": [
+            72.55,
+            45.6,
+            90.874
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "floor_contact": [
+              0,
+              0,
+              0
+            ]
+          },
+          "material_slots": {
+            "detail": "metal_or_diffuser",
+            "main": "wood_or_metal"
+          },
+          "stretch_zone": [
+            "width",
+            "depth"
+          ]
+        },
+        "description": "Parametric distinct utility_cart/three_tier topology; illustrative geometry, not structural or electrical certification.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              70.36
+            ],
+            "kind": "shelf",
+            "max_load_kg": 20,
+            "name": "primary",
+            "size_cm": [
+              63,
+              38
+            ],
+            "surface_height_cm": 70.36
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 47,
+        "finish": "metal_dark",
+        "height": 91,
+        "width": 73
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/utility_cart/three_tier/1.0.0/a8ef34a564e7c2ce12486f5dfe84d7b29be847882ea67fa223652438857a8d38.glb",
+      "reviewed": true,
+      "size_bytes": 1057684,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            70.36
+          ],
+          "kind": "shelf",
+          "max_load_kg": 20,
+          "name": "primary",
+          "size_cm": [
+            63,
+            38
+          ],
+          "surface_height_cm": 70.36
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/wardrobe/two_door/1.0.0-d3894fd2.json",
+      "admission_sha256": "8dd1559ac551f1bcd66b0683a627850d0ccdc2d328c3e09a6e50e306e9b2de3c",
+      "bbox": {
+        "max": [
+          50.0,
+          30.0,
+          210.0
+        ],
+        "min": [
+          -50.0,
+          -32.8,
+          0.0
+        ],
+        "size": [
+          100.0,
+          62.8,
+          210.0
+        ]
+      },
+      "family": "wardrobe",
+      "form": "two_door",
+      "glb_relative_path": "interior/wardrobe/two_door/1.0.0/d3894fd2e56bc8911debe599fcd5925f06c21eea8df0fe9094a61c558a5eee39.glb",
+      "glb_sha256": "d3894fd2e56bc8911debe599fcd5925f06c21eea8df0fe9094a61c558a5eee39",
+      "id": "wardrobe_two_door_2bb4de73bdf40220",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            50.0,
+            30.0,
+            210.0
+          ],
+          "min": [
+            -50.0,
+            -32.8,
+            0.0
+          ],
+          "size": [
+            100.0,
+            62.8,
+            210.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 110,
+          "top_to_ceiling_min": 5
+        },
+        "description": "Two-door hinged wardrobe: inset doors with reveals, hat shelf and hanging rail, optional bottom drawer, plinth or legs. Back on +Y.",
+        "hanging_length_cm": 161.8,
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              -0.4,
+              210
+            ],
+            "kind": "top",
+            "max_load_kg": 10,
+            "name": "top",
+            "size_cm": [
+              100,
+              60.8
+            ],
+            "surface_height_cm": 210
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "base": "plinth",
+        "base_height": 8,
+        "depth": 60,
+        "finish": "lacquer_cream",
+        "front_style": "flat",
+        "handle": "bar_brass",
+        "height": 210,
+        "lower": "none",
+        "width": 100
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/wardrobe/two_door/1.0.0/d3894fd2e56bc8911debe599fcd5925f06c21eea8df0fe9094a61c558a5eee39.glb",
+      "reviewed": true,
+      "size_bytes": 818968,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            -0.4,
+            210
+          ],
+          "kind": "top",
+          "max_load_kg": 10,
+          "name": "top",
+          "size_cm": [
+            100,
+            60.8
+          ],
+          "surface_height_cm": 210
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 107,
-  "catalog_forms": 154,
+  "catalog_families": 117,
+  "catalog_forms": 164,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -13473,6 +14666,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 171227156,
+  "total_glb_bytes": 182586556,
   "version": 1
 }

@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "family": "boxing_bag",
+  "form": "hanging",
+  "generator": "interior_engine.catalog.items.boxing_bag:generate",
+  "params": {
+    "depth": {
+      "default": 38,
+      "description": "Assembled depth cm",
+      "maximum": 43.7,
+      "minimum": 32.3,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Existing PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 120,
+      "description": "Assembled height cm",
+      "maximum": 138.0,
+      "minimum": 102.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 38,
+      "description": "Assembled width cm",
+      "maximum": 43.7,
+      "minimum": 32.3,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.boxing_bag:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "d23fc28386aa23829d2c6c56a84394b5cabd92117f95c8453789aab32371d2ed"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/boxing_bag.json + parameter_system.native_descriptors at e2bd696088ab82a86c8f7238add7b1a70a7887b1"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:garden_bollard/form:short",
+  "attempt_id": "claude-c1-garden-bollard-short-e2bd696",
+  "contract_sha256": "d72f0178549c710a557cd6083a22cb3f630e0f5f71b7077037d87a90efbd17bd",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T20:58:38.031399+00:00",
+  "previous_packet_sha256": "57372ebefa83ed0a3917865decac4fabb9304df5c725957ad0b7364dd909413f",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ee9f8a18ab6aebdcbbfa579d42a8ebb222fbe1098e78a505fd033882064e08e5"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "394eb1e15a5097066eac99ed7cdd1cad63fffdd8f42cf181bd4f2df1abf257ea"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "ad4348df1f6adf545dc9b341c51058e2ffe3f8e73108e2757a1d4c44e236641c"
+    }
+  ]
+}
