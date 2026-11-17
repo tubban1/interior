@@ -6,9 +6,9 @@ from interior_engine.catalog.items._casework import set_dynamic
 def double_sided(p):
     ob=root("mobile_whiteboard_stand_double_sided")
     w,d,h=p["width"],p["depth"],p["height"]
-    board_w=w-16
+    board_w=w-8
     board_h=p["board_height"]
-    bottom=h-9-board_h
+    bottom=h-3-board_h
     zc=bottom+board_h/2
     frame=p["frame"]; face=p["face"]
     # Two genuine writing faces separated by a solid rigid core; visible from either side.
@@ -18,15 +18,15 @@ def double_sided(p):
         cube(ob,tag+"_marker_tray",(board_w*.55,7,1.7),(0,side*5.3,bottom+1.5),frame,.5)
         cube(ob,tag+"_tray_lip",(board_w*.55,1.2,2),(0,side*8.1,bottom+2),frame,.3)
     for side,tag in ((-1,"left"),(1,"right")):
-        x=side*(board_w/2+1.5)
+        x=side*(w/2-2)
         cube(ob,tag+"_vertical_frame",(3.2,4,board_h+4),(x,0,zc),frame,.6)
         cube(ob,tag+"_upright",(4,5,bottom-8),(x,0,(bottom-8)/2+8),frame,.5)
         cube(ob,tag+"_base_foot",(7,d-12,5),(x,0,10),frame,.6)
         for yside,name in ((-1,"front"),(1,"back")):
-            y=yside*(d/2-7)
+            y=yside*(d/2-4)
             cylinder(ob,tag+"_"+name+"_caster",4,3.2,(x,y,4),"metal_dark",20,.5)
             cube(ob,tag+"_"+name+"_brake",(4.5,5,1.5),(x,y,8),frame,.4)
-    for tag,z in (("top",bottom+board_h+1.5),("bottom",bottom-1.5)):
+    for tag,z in (("top",h-1.5),("bottom",bottom-1.5)):
         cube(ob,tag+"_rail",(board_w+6,4,3),(0,0,z),frame,.6)
     cube(ob,"center_crossbrace",(board_w+5,3,3),(0,0,28),frame,.5)
     set_dynamic(ob,component_rules={"fixed_parts":["board_core","top_rail","bottom_rail"],"stretch_zone":["board_core","front_writing_surface","rear_writing_surface","center_crossbrace"],"material_slots":{"face":"dry_erase_surface","frame":"metal_frame"},"anchor_rules":{"floor_contact":"four_casters","mobile":True,"double_sided":True,"brakes":"visual_only_not_certified"}},support_surfaces=[])
