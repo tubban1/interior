@@ -1,0 +1,2184 @@
+{
+  "added_semantics": {
+    "aisle_clearance_cm": {
+      "meaning_en": "Required unobstructed aisle width near fixture",
+      "name": "aisle_clearance_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "bagging_area_width_cm": {
+      "meaning_en": "Dedicated bagging platform width",
+      "name": "bagging_area_width_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "customer_reach_cm": {
+      "meaning_en": "Customer-side physical reach envelope",
+      "name": "customer_reach_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "display_shelf_tilt_deg": {
+      "meaning_en": "Angle of merchandising display shelf",
+      "name": "display_shelf_tilt_deg",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "unit": "deg",
+      "value_kind": "number"
+    },
+    "glass_guard_height_cm": {
+      "meaning_en": "Height of fitted transparent food display guard",
+      "name": "glass_guard_height_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "product_facing_count": {
+      "meaning_en": "Independent front-facing merchandise slots",
+      "name": "product_facing_count",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "unit": "count",
+      "value_kind": "integer"
+    },
+    "service_opening_width_cm": {
+      "meaning_en": "Open customer handoff span",
+      "name": "service_opening_width_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "sign_face_width_cm": {
+      "meaning_en": "Width of visible sign panel",
+      "name": "sign_face_width_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "staff_reach_cm": {
+      "meaning_en": "Reach depth for a staff-side task zone",
+      "name": "staff_reach_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "unit": "cm",
+      "value_kind": "number"
+    },
+    "visibility_distance_cm": {
+      "meaning_en": "View distance used to place signs in a scene",
+      "name": "visibility_distance_cm",
+      "numeric_bounds_status": "requires_form_evidence",
+      "runtime_availability": "contract_only",
+      "unit": "cm",
+      "value_kind": "number"
+    }
+  },
+  "categories_unchanged": true,
+  "groups": {
+    "hospitality_service": {
+      "category": "kitchen_systems",
+      "name_zh": "餐饮和商业服务台",
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "semantic_keys": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "counter_height_cm",
+        "service_opening_width_cm",
+        "maintenance_clearance_cm",
+        "glass_guard_height_cm",
+        "cable_route_cm",
+        "access_clearance_cm"
+      ]
+    },
+    "office_collaboration": {
+      "category": "workstations",
+      "name_zh": "办公协作与接待",
+      "scenes": [
+        "office"
+      ],
+      "semantic_keys": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "work_height_cm",
+        "legroom_cm",
+        "cable_route_cm",
+        "access_clearance_cm",
+        "staff_reach_cm"
+      ]
+    },
+    "retail_merchandising": {
+      "category": "storage",
+      "name_zh": "店铺陈列与货架",
+      "scenes": [
+        "retail"
+      ],
+      "semantic_keys": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "shelf_spacing_cm",
+        "load_kg",
+        "fixture_width_cm",
+        "fixture_depth_cm",
+        "aisle_clearance_cm",
+        "product_facing_count",
+        "display_shelf_tilt_deg"
+      ]
+    },
+    "retail_transaction": {
+      "category": "workstations",
+      "name_zh": "收银和门店服务",
+      "scenes": [
+        "retail"
+      ],
+      "semantic_keys": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "counter_height_cm",
+        "work_height_cm",
+        "access_clearance_cm",
+        "aisle_clearance_cm",
+        "customer_reach_cm",
+        "staff_reach_cm",
+        "bagging_area_width_cm"
+      ]
+    },
+    "retail_wayfinding": {
+      "category": "architectural_shell",
+      "name_zh": "门店导视和试衣间",
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "semantic_keys": [
+        "width_cm",
+        "depth_cm",
+        "height_cm",
+        "mounting_height_cm",
+        "display_size_cm",
+        "visibility_distance_cm",
+        "sign_face_width_cm",
+        "access_clearance_cm"
+      ]
+    }
+  },
+  "non_duplicative_identity_rule": "Family physical function; Form topological/mechanism differences only; no material/dimension/color/location new Form",
+  "proposed_families": [
+    {
+      "category": "workstations",
+      "family_id": "reception_desk",
+      "first_form": {
+        "form": "return_counter",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Guest-facing raised fascia, lower staff work surface and side return"
+      },
+      "name_zh": "办公接待前台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "conference_table",
+      "first_form": {
+        "form": "cable_trough",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Long meeting table with modular legs, covered cable rail and shared cutouts"
+      },
+      "name_zh": "会议桌",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "training_fliptop_table",
+      "first_form": {
+        "form": "flip_top",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Flip-top hinge table with braked casters and nesting supports"
+      },
+      "name_zh": "培训桌",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "huddle_seating_pod",
+      "first_form": {
+        "form": "high_back",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "High backed semi-enclosed seat group and shared table"
+      },
+      "name_zh": "开放协作卡座",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "focus_phone_pod",
+      "first_form": {
+        "form": "glazed_box",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Self standing glazed acoustic phone booth with ceiling ventilation"
+      },
+      "name_zh": "独立电话隔音舱",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "meeting_room_credenza",
+      "first_form": {
+        "form": "av_unit",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "AV cabinet with cable ports, real ventilation slots and equipment bays"
+      },
+      "name_zh": "会议室影音边柜",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "mobile_whiteboard_stand",
+      "first_form": {
+        "form": "double_sided",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Two-sided magnetic whiteboard surface with weighted caster frame"
+      },
+      "name_zh": "可移动白板",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "collaboration_screen_cart",
+      "first_form": {
+        "form": "v_frame",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Mobile display stand, V-frame casters and TV mounting rail"
+      },
+      "name_zh": "会议大屏推车",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "room_booking_panel",
+      "first_form": {
+        "form": "wall_touchscreen",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Wall-mounted small booking tablet and robust support bracket"
+      },
+      "name_zh": "会议室预约屏",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "office_video_bar",
+      "first_form": {
+        "form": "camera_array",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Multi-lens meeting camera bar with stand and microphone array"
+      },
+      "name_zh": "会议摄像视频横条",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "office_cable_spine",
+      "first_form": {
+        "form": "jointed",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Jointed cable snake connecting shared desk to floor"
+      },
+      "name_zh": "办公垂直理线槽",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "desk_popup_power_module",
+      "first_form": {
+        "form": "popup",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Inset outlet with real hinged pop-up socket cover"
+      },
+      "name_zh": "桌面弹出供电模块",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "office_supply_island",
+      "first_form": {
+        "form": "multi_cubby",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Shared stationery and print supply cabinet with bins"
+      },
+      "name_zh": "共享办公耗材台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "visitor_checkin_terminal",
+      "first_form": {
+        "form": "standing_terminal",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Freestanding visitor sign-in tablet with badge receiver"
+      },
+      "name_zh": "访客登记机",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "office_mail_wall",
+      "first_form": {
+        "form": "pigeonhole",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Wall-mounted stacked independent letter cubbies"
+      },
+      "name_zh": "办公室邮件分拣墙",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "wall_acoustic_baffle",
+      "first_form": {
+        "form": "ribbed",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Ribbed acoustic wall panel with mounting standoffs"
+      },
+      "name_zh": "壁挂吸音板",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "ceiling_acoustic_cloud",
+      "first_form": {
+        "form": "suspended",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Suspended baffled acoustic panel with support wires"
+      },
+      "name_zh": "吊顶吸音云板",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "freestanding_acoustic_divider",
+      "first_form": {
+        "form": "mobile_soft",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Soft screened divider on lockable low mobile feet"
+      },
+      "name_zh": "移动隔音隔屏",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "workstations",
+      "family_id": "presentation_lectern",
+      "first_form": {
+        "form": "sloping_top",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "work_height_cm",
+          "legroom_cm",
+          "cable_route_cm",
+          "access_clearance_cm",
+          "staff_reach_cm"
+        ],
+        "topology_signature": "Sloped presentation lectern on stout column and cable path"
+      },
+      "name_zh": "演讲台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "office"
+      ],
+      "source_group": "office_collaboration"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_gondola_unit",
+      "first_form": {
+        "form": "double_sided",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Double-sided gondola product shelving with central perforated spine"
+      },
+      "name_zh": "双面商超货架",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_gondola_endcap",
+      "first_form": {
+        "form": "endcap",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Full height curved promotional gondola end piece"
+      },
+      "name_zh": "货架端头促销架",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_slatwall_bay",
+      "first_form": {
+        "form": "t_slot",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Continuous wall merch slat panel with true horizontal inset channels"
+      },
+      "name_zh": "店铺槽板墙",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_display_gridwall",
+      "first_form": {
+        "form": "grid",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Freestanding metal display grid with adjustable hooks"
+      },
+      "name_zh": "网格陈列墙",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_apparel_fourway",
+      "first_form": {
+        "form": "four_arm",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Four-armed clothing stand with independent height holders"
+      },
+      "name_zh": "四向服装陈列架",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_garment_walltrack",
+      "first_form": {
+        "form": "wall_rail",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Wall anchored garment presentation rail and bracket arms"
+      },
+      "name_zh": "服装壁挂展示轨",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_shoe_display",
+      "first_form": {
+        "form": "angled_steps",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Multi-step angled footwear display with toe rails"
+      },
+      "name_zh": "鞋品展示阶梯",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_product_podium",
+      "first_form": {
+        "form": "stacked",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Stacked freestanding product plinths with genuine separate heights"
+      },
+      "name_zh": "店铺促销地台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_jewelry_vitrine",
+      "first_form": {
+        "form": "locked_glass",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Glazed locked vitrine with lit base and storage plinth"
+      },
+      "name_zh": "珠宝玻璃展柜",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_accessory_spinner",
+      "first_form": {
+        "form": "rotary",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Rotating small-product display tower with independent branches"
+      },
+      "name_zh": "旋转饰品展示架",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_sampling_station",
+      "first_form": {
+        "form": "testers",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Product demonstration stand with replaceable testers and cleaning tray"
+      },
+      "name_zh": "化妆品试用展示台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_bulk_goods_bins",
+      "first_form": {
+        "form": "gravity_bins",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Bulk dry-goods gravity bins with chutes and dispensing openings"
+      },
+      "name_zh": "散装商品分配柜",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_stockroom_rack",
+      "first_form": {
+        "form": "stock_bays",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Braced storage racking with multiple removable shelves"
+      },
+      "name_zh": "店铺仓储货架",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_sample_wall",
+      "first_form": {
+        "form": "angled_tiles",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Vertical wall with independently tilted material sample slots"
+      },
+      "name_zh": "材质样板展示墙",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_eyewear_wall",
+      "first_form": {
+        "form": "peg_display",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Optical boutique wall with independent frames-and-arms mounts"
+      },
+      "name_zh": "眼镜展示墙",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_folded_apparel_table",
+      "first_form": {
+        "form": "tiered",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Two-sided folded-clothes table with lower merchandise shelves"
+      },
+      "name_zh": "服装折叠陈列台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_basket_stack",
+      "first_form": {
+        "form": "nesting",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Rack securing nested wire shopping baskets"
+      },
+      "name_zh": "购物篮收纳架",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_mannequin_base",
+      "first_form": {
+        "form": "support_pin",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Weighted mannequin stand with a distinct vertical fixing pin"
+      },
+      "name_zh": "商用人台基座",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_cold_display",
+      "first_form": {
+        "form": "glass_doors",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Retail cooler with glazed doors and inner LED shelf rails"
+      },
+      "name_zh": "饮料冷藏陈列柜",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "storage",
+      "family_id": "retail_bakery_case",
+      "first_form": {
+        "form": "angled_glass",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "shelf_spacing_cm",
+          "load_kg",
+          "fixture_width_cm",
+          "fixture_depth_cm",
+          "aisle_clearance_cm",
+          "product_facing_count",
+          "display_shelf_tilt_deg"
+        ],
+        "topology_signature": "Angled glazed pastry display case with service trays"
+      },
+      "name_zh": "烘焙玻璃陈列柜",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_merchandising"
+    },
+    {
+      "category": "workstations",
+      "family_id": "checkout_counter",
+      "first_form": {
+        "form": "staff_return",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Cashwrap with public counter, staff worktop, lockable cash and cable route"
+      },
+      "name_zh": "收银台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "self_checkout_kiosk",
+      "first_form": {
+        "form": "scan_bag",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Self service barcode kiosk with payment screen and bagging shelf"
+      },
+      "name_zh": "自助收银机",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "pos_terminal_pole",
+      "first_form": {
+        "form": "swivel",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Counter mounted point-of-sale monitor pivot pole"
+      },
+      "name_zh": "POS终端支架",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "cash_drawer_unit",
+      "first_form": {
+        "form": "sliding_till",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Sliding money till with internal sectional dividers"
+      },
+      "name_zh": "收银抽屉",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "barcode_scanner_stand",
+      "first_form": {
+        "form": "cradle",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Tilted handheld scanner cradle with tether slot"
+      },
+      "name_zh": "扫码枪座",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "retail_bagging_station",
+      "first_form": {
+        "form": "bag_counter",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Bagging platform with adjustable hanging handles"
+      },
+      "name_zh": "装袋整理台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "returns_service_desk",
+      "first_form": {
+        "form": "service_shelf",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Customer service counter with divided transaction and staff zones"
+      },
+      "name_zh": "退货服务台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "payment_terminal_stand",
+      "first_form": {
+        "form": "counter_pivot",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Small counter-pivot payment pinpad bracket"
+      },
+      "name_zh": "支付终端立架",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "queue_belt_stanchion",
+      "first_form": {
+        "form": "retractable",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Weighted queue pillar with retractable belt couplers"
+      },
+      "name_zh": "排队伸缩拉带柱",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "queue_lane_gate",
+      "first_form": {
+        "form": "swing_gate",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Queue access swing gate and independent spring closer"
+      },
+      "name_zh": "排队单向摆门",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "retail_security_antenna",
+      "first_form": {
+        "form": "twin_portal",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Matched retail theft-detector security portal uprights"
+      },
+      "name_zh": "门店防盗检测柱",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "workstations",
+      "family_id": "customer_pickup_counter",
+      "first_form": {
+        "form": "double_level",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "work_height_cm",
+          "access_clearance_cm",
+          "aisle_clearance_cm",
+          "customer_reach_cm",
+          "staff_reach_cm",
+          "bagging_area_width_cm"
+        ],
+        "topology_signature": "Split-height pickup handoff shelf and package storage bays"
+      },
+      "name_zh": "门店取货柜台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail"
+      ],
+      "source_group": "retail_transaction"
+    },
+    {
+      "category": "architectural_shell",
+      "family_id": "overhead_aisle_sign",
+      "first_form": {
+        "form": "suspended_double",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "mounting_height_cm",
+          "display_size_cm",
+          "visibility_distance_cm",
+          "sign_face_width_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Double-sided hanging aisle marker with rods"
+      },
+      "name_zh": "货架吊挂分类牌",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "source_group": "retail_wayfinding"
+    },
+    {
+      "category": "architectural_shell",
+      "family_id": "floor_wayfinding_pylon",
+      "first_form": {
+        "form": "standing",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "mounting_height_cm",
+          "display_size_cm",
+          "visibility_distance_cm",
+          "sign_face_width_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Weighted standing directional sign tower"
+      },
+      "name_zh": "立式导视柱",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "source_group": "retail_wayfinding"
+    },
+    {
+      "category": "architectural_shell",
+      "family_id": "retail_shelf_price_rail",
+      "first_form": {
+        "form": "snap_channel",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "mounting_height_cm",
+          "display_size_cm",
+          "visibility_distance_cm",
+          "sign_face_width_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Shelf edge snap-fit price card channel"
+      },
+      "name_zh": "货架标签槽",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "source_group": "retail_wayfinding"
+    },
+    {
+      "category": "architectural_shell",
+      "family_id": "storefront_lightbox_sign",
+      "first_form": {
+        "form": "backlit",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "mounting_height_cm",
+          "display_size_cm",
+          "visibility_distance_cm",
+          "sign_face_width_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Rigid illuminated store sign with front diffuser"
+      },
+      "name_zh": "发光店招灯箱",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "source_group": "retail_wayfinding"
+    },
+    {
+      "category": "architectural_shell",
+      "family_id": "store_window_display_frame",
+      "first_form": {
+        "form": "window_frame",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "mounting_height_cm",
+          "display_size_cm",
+          "visibility_distance_cm",
+          "sign_face_width_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Shop window display frame with recessed platform"
+      },
+      "name_zh": "店铺橱窗展示框",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "source_group": "retail_wayfinding"
+    },
+    {
+      "category": "architectural_shell",
+      "family_id": "fitting_room_cubicle",
+      "first_form": {
+        "form": "curtain_entry",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "mounting_height_cm",
+          "display_size_cm",
+          "visibility_distance_cm",
+          "sign_face_width_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Privacy booth with curtain rail, hooks and separate bench"
+      },
+      "name_zh": "门店试衣间",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "source_group": "retail_wayfinding"
+    },
+    {
+      "category": "architectural_shell",
+      "family_id": "ceiling_promo_banner_rail",
+      "first_form": {
+        "form": "dual_support",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "mounting_height_cm",
+          "display_size_cm",
+          "visibility_distance_cm",
+          "sign_face_width_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Ceiling banner attachment system with dual supports"
+      },
+      "name_zh": "促销横幅吊轨",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "source_group": "retail_wayfinding"
+    },
+    {
+      "category": "architectural_shell",
+      "family_id": "wall_direction_signblade",
+      "first_form": {
+        "form": "cantilever",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "mounting_height_cm",
+          "display_size_cm",
+          "visibility_distance_cm",
+          "sign_face_width_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Cantilever double-sided direction blade and bracket"
+      },
+      "name_zh": "墙面侧伸导向牌",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "source_group": "retail_wayfinding"
+    },
+    {
+      "category": "architectural_shell",
+      "family_id": "queue_number_display",
+      "first_form": {
+        "form": "wall_display",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "mounting_height_cm",
+          "display_size_cm",
+          "visibility_distance_cm",
+          "sign_face_width_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Wall digital queue counter with mount"
+      },
+      "name_zh": "叫号显示屏",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "source_group": "retail_wayfinding"
+    },
+    {
+      "category": "architectural_shell",
+      "family_id": "digital_menu_board",
+      "first_form": {
+        "form": "multi_panel",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "mounting_height_cm",
+          "display_size_cm",
+          "visibility_distance_cm",
+          "sign_face_width_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Multi-panel wall mounted restaurant menu screen"
+      },
+      "name_zh": "数字菜单牌",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "retail",
+        "office"
+      ],
+      "source_group": "retail_wayfinding"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "cafe_coffee_backbar",
+      "first_form": {
+        "form": "barista",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Coffee counter backbar with shelves and equipment splashback"
+      },
+      "name_zh": "咖啡后吧台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "cafe_order_counter",
+      "first_form": {
+        "form": "order_service",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Customer order point with service and staff work surfaces"
+      },
+      "name_zh": "咖啡点单台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "pastry_chilled_vitrine",
+      "first_form": {
+        "form": "curved_glass",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Refrigerated curved glass case and independent trays"
+      },
+      "name_zh": "冷藏甜品展示柜",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "pastry_ambient_case",
+      "first_form": {
+        "form": "three_tier",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Three-tier ambient glass pastry counter"
+      },
+      "name_zh": "常温蛋糕展示柜",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "hot_food_display_unit",
+      "first_form": {
+        "form": "heated_pan",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Hot food case with pan apertures and guards"
+      },
+      "name_zh": "保温餐品展示柜",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "cafeteria_tray_return",
+      "first_form": {
+        "form": "drop_rack",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Tray drop zone with guided return racks"
+      },
+      "name_zh": "餐盘回收台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "buffet_sneeze_guard",
+      "first_form": {
+        "form": "cantilever",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Separate clear overhead food guard with fixed arms"
+      },
+      "name_zh": "自助餐防护玻璃",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "restaurant_host_podium",
+      "first_form": {
+        "form": "host_lectern",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Compact host check-in podium with reservation shelf"
+      },
+      "name_zh": "餐厅迎宾台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "restaurant_service_station",
+      "first_form": {
+        "form": "bussing",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Restaurant side station with bus-pan shelves and condiment trays"
+      },
+      "name_zh": "餐厅服务备餐柜",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "cafe_pickup_shelf",
+      "first_form": {
+        "form": "tiered_pickup",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Numbered drink and order shelf with multi-tier racks"
+      },
+      "name_zh": "咖啡取餐架",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "condiment_refill_bar",
+      "first_form": {
+        "form": "caddy_counter",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Self-serve table with spill trays and ingredient caddies"
+      },
+      "name_zh": "自助调料台",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    },
+    {
+      "category": "kitchen_systems",
+      "family_id": "commercial_beverage_tower",
+      "first_form": {
+        "form": "multi_spout",
+        "numeric_ranges_status": "requires_form_authoring_and_real_Blender_verification",
+        "parameter_semantics": [
+          "width_cm",
+          "depth_cm",
+          "height_cm",
+          "counter_height_cm",
+          "service_opening_width_cm",
+          "maintenance_clearance_cm",
+          "glass_guard_height_cm",
+          "cable_route_cm",
+          "access_clearance_cm"
+        ],
+        "topology_signature": "Freestanding drink dispenser with several pouring spouts"
+      },
+      "name_zh": "商用饮料分配塔",
+      "origin": "curated_scene_contract_not_published_asset",
+      "runtime_source_available": false,
+      "scenes": [
+        "hospitality",
+        "retail"
+      ],
+      "source_group": "hospitality_service"
+    }
+  ],
+  "schema_version": "interior.s0_indoor_extension.v1",
+  "scope": "Additive: indoor residential/office/retail/hospitality priority only; no deletion of outdoor object inventory",
+  "source_inventory": "catalog/home_inventory_open_world.v4.json",
+  "source_semantic_vocabulary": "catalog/home_parameter_domains_open_world.v4.json",
+  "stage": "S0",
+  "status": "design_contract_proposals_not_existing_blender_source"
+}
