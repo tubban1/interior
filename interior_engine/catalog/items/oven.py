@@ -1,4 +1,4 @@
-"""Freestanding gas range: enamel hob with cast-iron grates and brass burner heads, back guard,
+"""Freestanding gas range: enamel hob with cast-iron grates and brass burner heads, flat top,
 control fascia with chrome knobs, framed oven door with glass window onto a real enamel cavity
 with racks, storage drawer and recessed toe kick."""
 from interior_engine.catalog.modeling import root,cube,cylinder,line
@@ -25,24 +25,25 @@ def freestanding(p):
  # - the back guard is a full-width stainless upstand with a vent grille, sitting on the hob;
  # - side panels stand on a recessed dark base with levelling feet and carry a stainless top
  #   trim and rear vent louvres; the back has a service cover, louvres and a rating plate.
+ # 2026-11-17 repair r7 (placeholder cutout and label on the back, pasted-on side louvres, thin
+ # rear upstand strip, hob/grate tone flipping with the view angle):
+ # - plain side panels; the back is one flat panel with a single row of cooling louvres;
+ # - no upstand: a flat-top range whose grates are the highest part (h + 2 cm);
+ # - the default hob is matte black enamel and the grates matte cast iron, so neither mirrors
+ #   the sky and both stay black from every angle.
  st=1.5;yf=-d/2;g=.3;DT=3.9;enamel="ceramic_charcoal"
- hobm="glass_ceramic_black" if hob=="ceramic_charcoal" else hob
+ hobm="vinyl_charcoal" if hob=="ceramic_charcoal" else hob
+ iron="rubber_black"
  trim="stainless"
  for s,nm in ((-1,"left"),(1,"right")):
   cube(o,"side_panel_"+nm,(st,d,h-2.5-3.0),(s*(w/2-st/2),0,(3.0+h-2.5)/2),c,1.5)
   cube(o,"side_top_trim_"+nm,(.5,d-.6,1.2),(s*(w/2-.1),0,h-3.3),trim,.5)
-  boxes(o,"side_vent_louvres_"+nm,[((.3,14.0,.7),(s*(w/2-.02),d/2-12.0,10.0+i*1.8)) for i in range(6)],"metal_dark",.6,2)
   cube(o,"base_rail_"+nm,(1.2,d-8,2.9),(s*(w/2-2.0),0,.25+1.45),"metal_dark",.5)
   for fy,fn in ((yf+7.5,"front"),(d/2-5.0,"rear")):
    cylinder(o,"levelling_foot_%s_%s"%(nm,fn),1.7,3.1,(s*(w/2-2.6),fy,1.55),"metal_dark",24,.5)
  cube(o,"top_hob_surface",(w+.4,d+.6,2.5),(0,-.3,h-1.25),hobm,2.0)
- cube(o,"back_guard",(w+.3,3.0,6.3),(0,d/2-1.52,h-.3+3.15),trim,2.0)
- ng=max(5,int((w-8)/5.2))
- boxes(o,"back_guard_vent_grille",[((3.4,.3,1.0),((i-(ng-1)/2)*5.2,d/2-3.02,h+3.7)) for i in range(ng)],"metal_dark",.6,2)
- # Back: service cover, cooling louvres and rating plate on the rear panel.
- cube(o,"rear_service_cover",(w*.55,.3,24.0),(0,d/2-.16,20.0),trim,.6)
+ # Back: cooling louvres on the plain rear panel.
  boxes(o,"rear_vent_louvres",[((w*.5,.3,.8),(0,d/2-.16,h-16.0-i*2.0)) for i in range(7)],"metal_dark",.6,2)
- cube(o,"rear_rating_plate",(9.0,.3,5.0),(w*.3,d/2-.16,42.0),trim,.4)
  xi=w/2-st;xo=xi-g
  Fz1=h-2.5;Fz0=h-14.0;Dz1=Fz0-g;Dz0=15.3
  cube(o,"control_fascia",(2*xi,3.8,Fz1-Fz0),(0,yf+1.9,(Fz0+Fz1)/2),c,1.2)
@@ -118,10 +119,10 @@ def freestanding(p):
    cap.location=(bx/100,by/100,0)
    rod(o,"burner_igniter_%d"%k,(bx+(R+.9)*.7071,by-(R+.9)*.7071,h+.1),(bx+(R+.9)*.7071,by-(R+.9)*.7071,h+1.25),.24,.2,"lacquer_cream",12,.08)
    k+=1
-  boxes(o,"burner_grate_%d"%(0 if s<0 else 1),bars,"metal_dark",1.5,2)
+  boxes(o,"burner_grate_%d"%(0 if s<0 else 1),bars,iron,1.5,2)
  set_dynamic(o,component_rules={"fixed_parts":["range_carcase","top_hob_surface","oven_door_frame","oven_glass_window"],"repeat_modules":["burner_head_%d"%j for j in range(4)],"material_slots":{"body":"metal","hob":"ceramic","window":"glass"},"anchor_rules":{"gas_and_electrical_certification":False,"heat_clearance_unverified":True}})
  return o
 def install(register):
  p={"width":number("width",60,54,90,"Freestanding oven range width"),"depth":number("depth",60,55,73,"Freestanding cooker depth"),"height":number("height",86,80,92,"Cooktop above floor"),"body":choice("lacquer_cream",("lacquer_cream","stainless","metal_dark"),"Oven exterior"),"cooktop":choice("ceramic_charcoal",("ceramic_charcoal","stainless"),"Range top approximation"),"glass":choice("glass",("glass","ceramic_charcoal"),"Oven door heat-resistant proxy")}
- md={"bbox_cm":{"min":[-30.2,-34.5,0],"max":[30.2,30,92],"size":[60.4,64.5,92]},"mount":"floor","role":"appliances","clearance_cm":{"front":90,"side":45,"behind":20},"support_surfaces":[],"description":"Free-standing cooker with real four raised burner disks, knob row and windowed oven door; not a functioning or certified heat device."}
+ md={"bbox_cm":{"min":[-30.2,-34.5,0],"max":[30.2,30,88],"size":[60.4,64.5,88]},"mount":"floor","role":"appliances","clearance_cm":{"front":90,"side":45,"behind":20},"support_surfaces":[],"description":"Free-standing cooker with real four raised burner disks, knob row and windowed oven door; not a functioning or certified heat device."}
  register("oven","freestanding",freestanding,p,md,[{"relation":"floor","description":"Maintain cooker-specific heat and electrical clearance; installation requires a professional."}],catalog_label_params=["width","height","body"])

@@ -215,48 +215,23 @@ def pantry_pullout(p):
   line(o,"basket_back_wires_%d"%k,pts,2.0,"stainless")
  return o
 
-def _hood_frustum(o,part,rings,mat,bevel_mm=1.5):
- # range_hood/integrated only. Closed solid through stacked rectangles (x0,x1,y0,y1,z), bottom
- # ring first: straight lip + four-sided tapering canopy. Outward normals, real edge radius.
- import bpy
- from interior_engine.catalog.modeling import attach
- from interior_engine.materials.pbr import create
- verts=[]
- for x0,x1,y0,y1,z in rings:
-  verts+=[(x0/100,y0/100,z/100),(x1/100,y0/100,z/100),(x1/100,y1/100,z/100),(x0/100,y1/100,z/100)]
- n=len(rings);faces=[(3,2,1,0),tuple(4*(n-1)+i for i in range(4))]
- for k in range(n-1):
-  a,b=4*k,4*k+4
-  faces+=[(a+i,a+(i+1)%4,b+(i+1)%4,b+i) for i in range(4)]
- me=bpy.data.meshes.new(part);me.from_pydata(verts,[],faces);me.update()
- ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob)
- attach(ob,o,part)
- bv=ob.modifiers.new("real_edge_radius","BEVEL");bv.width=bevel_mm/1000;bv.segments=2
- ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
- me.materials.append(create(mat))
- return ob
-
 def range_hood(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("range_hood_integrated");f=p["finish"]
- # 2026-11-17 repair r5 (crude box chimney with an abrupt stepped sleeve, flat single-slope
- # slab canopy with no trim, stippled flat stainless shoulder): a pyramid chimney hood.
- # - slim 4 cm rim, a straight 2.5 cm lip, then a canopy that tapers on the front AND both
- #   sides into the chimney foot (no flat shoulder left, only a 7 mm ledge round the duct);
- # - the chimney is a duct with a 2.5 mm telescopic lap to the upper sleeve (a fine seam, not a
- #   step) and recirculation vent slots on both sleeve sides;
- # - a front rail on standoffs in front of the lip, touch controls set into the rim front;
- # - baffle filters, centre spine and lights hang low in the rim so they read from low views.
+ # 2026-11-17 repair r7 (squat two-piece chimney with a lap seam and side louvres, canopy read
+ # as sloping on every side and not wall-flush): a box-canopy (T-shape) chimney hood.
+ # - the canopy is a flat rectangular box on the rim frame: no slopes, vertical back on the wall;
+ # - a low stepped collar carries one slim, seamless, unvented chimney that runs to full height
+ #   with its back in the wall plane;
+ # - front rail, touch controls, baffle filters, spine and lights are unchanged.
  # Everything stays inside width x depth x height.
- RH=4.0;LIP=2.5;ZT=min(17.0,h*.5)
- cw_=max(20.0,w*.42);cd=min(d*.5,26.0);yc=d/2-cd
+ RH=4.0;LIP=2.5;CT=RH+3.0
+ cw_=max(18.0,w*.36);cd=min(d*.42,22.0)
  yF=-d/2+2.0;yB=d/2;dd=yB-yF;ym=(yF+yB)/2
  cube(o,"hood_rim_front",(w,3,RH),(0,yF+1.5,RH/2),f,1.2)
  cube(o,"hood_rim_back",(w,3,RH),(0,yB-1.5,RH/2),f,1.2)
  for s in (-1,1):
   cube(o,"hood_rim_side_%d"%s,(3,dd-6,RH),(s*(w/2-1.55),ym,RH/2),f,1.2)
- X0=w/2-.1;X1=cw_/2+.7
- _hood_frustum(o,"hood_canopy",[(-X0,X0,yF+.1,yB-.1,RH-.5),(-X0,X0,yF+.1,yB-.1,RH+LIP),
-                                (-X1,X1,yc-.7,yB-.1,ZT)],f,2.0)
+ cube(o,"hood_canopy",(w-.2,dd-.2,CT-(RH-.5)),(0,ym,(RH-.5+CT)/2),f,2.0)
  # Underside: centre spine with lights, two baffle filters, set low inside the rim.
  cube(o,"filter_centre_spine",(6,dd-5.6,3.2),(0,ym,2.0),f,.6)
  fw=w/2-6.05;fx=3+fw/2
@@ -277,13 +252,9 @@ def range_hood(p):
  rod(o,"front_rail",(-Lr/2,yr,zr),(Lr/2,yr,zr),.62,.62,f,24,.3)
  for i,x in enumerate([-Lr/2+3,Lr/2-3]+([0.0] if w>80 else [])):
   rod(o,"front_rail_standoff_%d"%i,(x,yF+.4,zr),(x,yr,zr),.42,.42,f,16,.08)
- # Telescopic chimney: duct lapped 2.5 mm inside the upper sleeve, vent slots on the sleeve.
- zs=ZT+(h-ZT)*.45
- cube(o,"duct_neck",(cw_-.5,cd-.3,zs+1-(ZT-.5)),(0,yB-.1-(cd-.3)/2,(ZT-.5+zs+1)/2),f,1.5)
- cube(o,"chimney_upper_sleeve",(cw_,cd,h-zs),(0,yB-cd/2,(zs+h)/2),f,1.5)
- nv=max(2,min(5,int((h-zs-5)/1.6)))
- for s in (-1,1):
-  boxes(o,"chimney_vent_slots_%d"%s,[((.3,cd*.5,.55),(s*(cw_/2-.03),yB-cd/2,h-3.0-i*1.6)) for i in range(nv)],"rubber_black",.6,2)
+ # Stepped collar and one-piece chimney, both seated on the canopy with their backs on the wall.
+ cube(o,"chimney_collar",(cw_+4.0,cd+2.0,2.0),(0,yB-.05-(cd+2.0)/2,CT-.3+1.0),f,1.5)
+ cube(o,"chimney",(cw_,cd,h-(CT+1.2)),(0,yB-cd/2,(CT+1.2+h)/2),f,1.5)
  return o
 
 def door(p):

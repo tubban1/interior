@@ -114,8 +114,22 @@ def _body_pillow(W, H, T, dimple, crease, r, m=3.0):
     F = []
     for j in range(nv - 1):
         for i in range(nu - 1):
-            F.append((top[i, j], top[i + 1, j], top[i + 1, j + 1], top[i, j + 1]))
-            F.append((bot[i, j], bot[i, j + 1], bot[i + 1, j + 1], bot[i + 1, j]))
+            qt = (top[i, j], top[i + 1, j], top[i + 1, j + 1], top[i, j + 1])
+            qb = (bot[i, j], bot[i, j + 1], bot[i + 1, j + 1], bot[i + 1, j])
+            if i in (0, nu - 2) and j in (0, nv - 2):
+                # 2026-11-17 r7 (machine gate: 2 / 1 opposed faces, 2 non-manifold edges): in a
+                # corner cell three of the four vertices are seam vertices shared by the front and
+                # the back. Split along the seam-to-seam diagonal (which the exporter did at two
+                # of the four corners), both quads gave the SAME sliver triangle, wound opposite
+                # ways: two coincident faces, one always against the shared normals. Emit the
+                # corner cells as triangles split along the corner -> interior diagonal instead.
+                for q in (qt, qb):
+                    if (i == 0) == (j == 0):      # corner vertex is q[0] or q[2]
+                        F += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]
+                    else:                         # corner vertex is q[1] or q[3]
+                        F += [(q[0], q[1], q[3]), (q[1], q[2], q[3])]
+                continue
+            F.append(qt); F.append(qb)
     loop = [top[i, 0] for i in range(nu - 1)] + [top[nu - 1, j] for j in range(nv - 1)] +            [top[i, nv - 1] for i in range(nu - 1, 0, -1)] + [top[0, j] for j in range(nv - 1, 0, -1)]
     return V, F, loop
 

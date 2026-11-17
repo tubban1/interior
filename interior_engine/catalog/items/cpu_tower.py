@@ -6,7 +6,7 @@ tray section, vented left side panel, top panel with a raised slotted dust filte
 thumbscrews) joined by real shadow seams and with no coplanar overlaps (the old top vent z-fought
 the top plate); a flush front panel in the requested finish (oak by default) with a framed vent of
 vertical slats over a dark mesh and a top I/O strip; a tempered-glass RIGHT (+X) side panel with a
-black frit border and visible internals behind it (motherboard, GPU with two fans, tower CPU
+black frit border and an all-black build behind it (motherboard, GPU with three fans, tower CPU
 cooler, RAM, PSU shroud); a rear face with I/O shield, exhaust fan grille, expansion slot covers
 and PSU fan grille. Front faces -Y. All parts inside the declared bbox. Visual reference only.
 """
@@ -60,23 +60,23 @@ def _bez(p0,p1,p2,p3,n=14):
 
 def _fan(o,n,c,axis,sgn,r,blades=7):
     """Fan face on a surface through c whose outward normal is sgn*axis ("x" or "y"): dark well
-    disc, bright rim, hub and flat white blades, each layer standing on the one below."""
+    disc, thin bright rim, gunmetal hub and flat charcoal blades, each layer standing on the one below."""
     i="xyz".index(axis)
     def at(off):
         q=list(c);q[i]+=sgn*off;return tuple(q)
     disc=_cyl_x if axis=="x" else _cyl_y
     ring=_ring_x if axis=="x" else _ring_y
-    disc(o,n+"_well",r+.2,.3,at(.05),"cable_dark",48)
-    ring(o,n+"_rim",r,.22,at(.3),"metal_light")
-    disc(o,n+"_hub",r*.33,.6,at(.38),"metal_light",24)
+    disc(o,n+"_well",r+.2,.3,at(.05),"display_gloss_black",48)
+    ring(o,n+"_rim",r,.22,at(.3),"stainless")
+    disc(o,n+"_hub",r*.33,.6,at(.38),"metal_dark",24)
     q=at(.32);rr=r*.6
     for k in range(blades):
         a=2*math.pi*k/blades
         if axis=="x":
-            b=cube(o,"%s_blade_%d"%(n,k),(.2,r*.6,r*.36),(q[0],q[1]+rr*math.cos(a),q[2]+rr*math.sin(a)),"ceramic_white",bevel_mm=.5)
+            b=cube(o,"%s_blade_%d"%(n,k),(.2,r*.6,r*.36),(q[0],q[1]+rr*math.cos(a),q[2]+rr*math.sin(a)),CH,bevel_mm=.5)
             b.rotation_euler[0]=a
         else:
-            b=cube(o,"%s_blade_%d"%(n,k),(r*.6,.2,r*.36),(q[0]+rr*math.cos(a),q[1],q[2]+rr*math.sin(a)),"ceramic_white",bevel_mm=.5)
+            b=cube(o,"%s_blade_%d"%(n,k),(r*.6,.2,r*.36),(q[0]+rr*math.cos(a),q[1],q[2]+rr*math.sin(a)),CH,bevel_mm=.5)
             b.rotation_euler[1]=-a
 
 
@@ -136,17 +136,21 @@ def generate(p):
     # Every part is embedded 0.05 cm or more into the part that carries it.
     gi0=z0+psu_h;gi1=h-1.2
     cav_w=xg-xm-.4
-    WH="ceramic_white";PCB="cable_dark"
+    # 2026-11-17 repair r7 (pale internals read as fuzzy grey-white blobs through the glass, flat
+    # grey PSU label): an all-black build. Every large part is matte black, gloss black or
+    # gunmetal; the only bright parts are thin crisp ones (fan rims, copper heatpipes, cooler base,
+    # I/O bracket, shroud accent line). The pale tray liner and the PSU label are gone.
+    BK="rubber_black";GM="metal_dark";PCB="display_gloss_black"
     xl=xm+.15                           # liner face
-    _span(o,"tray_liner",xm-.05,xl,yc0+.3,yr-.95,gi0-.05,gi1+.05,"concrete",.3)
+    _span(o,"tray_liner",xm-.05,xl,yc0+.3,yr-.95,gi0-.05,gi1+.05,CH,.3)
     mb_len=min(24.4,cl*.56);mb_h=min(30.5,(gi1-gi0)*.78);ky=mb_len/24.4;kz=mb_h/30.5
     yb1=yr-1.3;yb0=yb1-mb_len;zt=gi1-1.5;zb_=zt-mb_h
     xb=xl+.3                            # board face
     _span(o,"motherboard",xl-.05,xb,yb0,yb1,zb_,zt,PCB,.3)
-    _span(o,"mb_io_cover",xb-.05,xb+min(3.4,cav_w*.3),yb1-3.6*ky,yb1-.15,zt-14*kz,zt-.8*kz,WH,3)
-    _span(o,"mb_vrm_heatsink",xb-.05,xb+2.2,yb1-15.5*ky,yb1-4.4*ky,zt-3.4*kz,zt-.9*kz,"metal_light",2)
-    _span(o,"m2_heatsink",xb-.05,xb+.7,yb1-17*ky,yb1-9*ky,zb_+11.5*kz,zb_+13.7*kz,"metal_light",1)
-    _span(o,"chipset_heatsink",xb-.05,xb+1.0,yb0+2.5*ky,yb0+9*ky,zb_+3*kz,zb_+9.5*kz,"metal_light",2)
+    _span(o,"mb_io_cover",xb-.05,xb+min(3.4,cav_w*.3),yb1-3.6*ky,yb1-.15,zt-14*kz,zt-.8*kz,GM,3)
+    _span(o,"mb_vrm_heatsink",xb-.05,xb+2.2,yb1-15.5*ky,yb1-4.4*ky,zt-3.4*kz,zt-.9*kz,GM,2)
+    _span(o,"m2_heatsink",xb-.05,xb+.7,yb1-17*ky,yb1-9*ky,zb_+11.5*kz,zb_+13.7*kz,GM,1)
+    _span(o,"chipset_heatsink",xb-.05,xb+1.0,yb0+2.5*ky,yb0+9*ky,zb_+3*kz,zb_+9.5*kz,GM,2)
     # tower CPU cooler
     cool_y=yb1-10.0*ky;cool_z=zt-9.5*kz
     chh=min(8.4,cav_w-1.7)              # cooler height above the board
@@ -155,51 +159,50 @@ def generate(p):
     nfin=max(6,int((chh-1.4)/.62))
     for k in range(nfin):
         x=xb+1.3+(chh-1.9)*k/(nfin-1)
-        _span(o,"cpu_cooler_fin_%02d"%k,x,x+.16,cool_y-fw/2,cool_y+fw/2,cool_z-fh/2,cool_z+fh/2,"metal_light",.3)
+        _span(o,"cpu_cooler_fin_%02d"%k,x,x+.16,cool_y-fw/2,cool_y+fw/2,cool_z-fh/2,cool_z+fh/2,GM,.3)
     for a_ in (-1,1):
         for b_ in (-1,1):
             _cyl_x(o,"cpu_heatpipe_%s%s"%("f" if a_<0 else "r","l" if b_<0 else "h"),.45,chh-1.1,
                    (xb+.8+(chh-1.1)/2,cool_y+a_*1.6*ky,cool_z+b_*2.6*kz),"brass",16)
-    _span(o,"cpu_cooler_cap",xb+chh-.45,xb+chh,cool_y-fw/2-.15,cool_y+fw/2+.15,cool_z-fh/2-.15,cool_z+fh/2+.15,WH,2)
+    _span(o,"cpu_cooler_cap",xb+chh-.45,xb+chh,cool_y-fw/2-.15,cool_y+fw/2+.15,cool_z-fh/2-.15,cool_z+fh/2+.15,BK,2)
     cfy=cool_y-fw/2-2.5                 # cooler fan intake face
-    _span(o,"cpu_cooler_fan",xb+1.2,xb+chh-.5,cfy,cool_y-fw/2+.02,cool_z-fh/2+.15,cool_z+fh/2-.15,WH,3)
+    _span(o,"cpu_cooler_fan",xb+1.2,xb+chh-.5,cfy,cool_y-fw/2+.02,cool_z-fh/2+.15,cool_z+fh/2-.15,BK,3)
     _fan(o,"cpu_cooler_fan_rotor",(xb+1.2+(chh-1.7)/2,cfy,cool_z),"y",-1,min(chh-1.7,fh-.3)/2-.8)
     # memory, 24-pin connector
     for k in range(4):
         y=cfy-(1.6+k*.95)*ky
-        _span(o,"ram_stick_%d"%k,xb-.05,xb+3.0,y-.22,y+.22,cool_z-6.6*kz,cool_z+6.6*kz,"metal_light",.3)
-        _span(o,"ram_light_bar_%d"%k,xb+2.9,xb+3.5,y-.27,y+.27,cool_z-6.6*kz+.2,cool_z+6.6*kz-.2,WH,.5)
-    _span(o,"atx_power_connector",xb-.05,xb+1.3,yb0+.3,yb0+1.4,cool_z-3.0*kz,cool_z+2.6*kz,WH,.5)
+        _span(o,"ram_stick_%d"%k,xb-.05,xb+3.0,y-.22,y+.22,cool_z-6.6*kz,cool_z+6.6*kz,GM,.3)
+        _span(o,"ram_light_bar_%d"%k,xb+2.9,xb+3.5,y-.27,y+.27,cool_z-6.6*kz+.2,cool_z+6.6*kz-.2,BK,.5)
+    _span(o,"atx_power_connector",xb-.05,xb+1.3,yb0+.3,yb0+1.4,cool_z-3.0*kz,cool_z+2.6*kz,BK,.5)
     # vertically mounted graphics card: fans face the glass
     gpu_len=min(30.0,cl*.68);gh=min(12.0,(gi1-gi0)*.31)
     gzc=gi0+(gi1-gi0)*.37;g1=yr-1.0;g0=g1-gpu_len
     gx0=xb+cav_w*.26;gt=min(5.0,cav_w*.48);gx1=gx0+gt
-    _span(o,"gpu_backplate",gx0,gx0+.5,g0,g1-.1,gzc-gh/2,gzc+gh/2,"metal_light",.8)
-    _span(o,"gpu_heatsink",gx0+.4,gx0+gt*.45,g0+.5,g1-.4,gzc-gh/2+.35,gzc+gh/2-.35,"stainless",.3)
-    _span(o,"gpu_shroud",gx0+gt*.42,gx1,g0,g1-.1,gzc-gh/2,gzc+gh/2,WH,4)
+    _span(o,"gpu_backplate",gx0,gx0+.5,g0,g1-.1,gzc-gh/2,gzc+gh/2,GM,.8)
+    _span(o,"gpu_heatsink",gx0+.4,gx0+gt*.45,g0+.5,g1-.4,gzc-gh/2+.35,gzc+gh/2-.35,GM,.3)
+    _span(o,"gpu_shroud",gx0+gt*.42,gx1,g0,g1-.1,gzc-gh/2,gzc+gh/2,BK,4)
     _span(o,"gpu_io_bracket",gx0,gx1,g1-.15,g1+.05,gzc-gh/2-.6,gzc+gh/2+.6,"stainless",.3)
     for k in range(3):
         _fan(o,"gpu_fan_%d"%k,(gx1,g0+gpu_len*(1/6+k/3),gzc),"x",1,min(gpu_len/6-.5,gh/2-1.0))
     for k,yy in enumerate((g0+3.0,g0+gpu_len*.6)):
-        _span(o,"gpu_support_post_%d"%k,gx0+.6,gx1-.8,yy-.8,yy+.8,gi0-.05,gzc-gh/2+.05,"metal_light",1)
-    _span(o,"gpu_riser_cable",xl-.05,gx0+.6,g0+gpu_len*.62+1.2,g0+gpu_len*.62+7.0,gzc-gh/2-.3,gzc-gh/2+.05,PCB,.5)
+        _span(o,"gpu_support_post_%d"%k,gx0+.6,gx1-.8,yy-.8,yy+.8,gi0-.05,gzc-gh/2+.05,BK,1)
+    _span(o,"gpu_riser_cable",xl-.05,gx0+.6,g0+gpu_len*.62+1.2,g0+gpu_len*.62+7.0,gzc-gh/2-.3,gzc-gh/2+.05,"cable_dark",.5)
     ppx=gx0+gt*.5+.6;ppy=g0+4.3;ppz=gzc+gh/2
-    _span(o,"gpu_power_plug",ppx-.6,ppx+.6,ppy-1.3,ppy+1.3,ppz-.1,ppz+.9,PCB,.5)
+    _span(o,"gpu_power_plug",ppx-.6,ppx+.6,ppy-1.3,ppy+1.3,ppz-.1,ppz+.9,"cable_dark",.5)
     gy=yb0-2.4                          # cable grommet in the tray, in front of the board
     _span(o,"cable_grommet",xl-.05,xl+.25,gy-1.1,gy+1.1,cool_z-6.0,cool_z+3.0,"rubber_black",1)
     for k in range(2):
         ze=cool_z-3.4-k*1.1;yo=(k-.5)*.9
-        line(o,"gpu_power_cable_%d"%k,_bez((ppx,ppy+yo,ppz+.8),(ppx,ppy+yo,ze),(xb+3.0,gy+yo*.6,ze),(xl+.05,gy+yo*.6,ze)),3.5,PCB)
-    line(o,"atx_power_cable",_bez((xb+1.2,yb0+.85,cool_z),(xb+3.6,yb0+.85,cool_z),(xb+3.6,gy,cool_z+1.2),(xl+.05,gy,cool_z+1.2)),5.5,PCB)
+        line(o,"gpu_power_cable_%d"%k,_bez((ppx,ppy+yo,ppz+.8),(ppx,ppy+yo,ze),(xb+3.0,gy+yo*.6,ze),(xl+.05,gy+yo*.6,ze)),3.5,"cable_dark")
+    line(o,"atx_power_cable",_bez((xb+1.2,yb0+.85,cool_z),(xb+3.6,yb0+.85,cool_z),(xb+3.6,gy,cool_z+1.2),(xl+.05,gy,cool_z+1.2)),5.5,"cable_dark")
     # front intake fans, standing on the shadow reveal behind the slatted front
     span_z=gi1-gi0;nfan=3 if span_z>=36 else 2
     fz=(span_z-.8)/nfan;fx0,fx1=xm+.6,xg-.7
     for k in range(nfan):
         zc_=gi0+.4+fz*(k+.5)
-        _span(o,"front_fan_frame_%d"%k,fx0,fx1,yc0,yc0+2.6,zc_-fz/2+.15,zc_+fz/2-.15,WH,3)
+        _span(o,"front_fan_frame_%d"%k,fx0,fx1,yc0,yc0+2.6,zc_-fz/2+.15,zc_+fz/2-.15,BK,3)
         _fan(o,"front_fan_%d"%k,((fx0+fx1)/2,yc0+2.6,zc_),"y",1,min(fx1-fx0,fz-.3)/2-.8)
-    # PSU shroud: label window, accent line, top vent slots
-    _span(o,"psu_label",xg-.55,xg-.38,yr-14.0,yr-5.0,z0+psu_h*.28,z0+psu_h*.76,WH,.5)
+    # PSU shroud: accent line, top vent slots
     _span(o,"psu_shroud_accent",xg-.55,xg-.4,yc0+3.0,yr-16.0,z0+psu_h-1.5,z0+psu_h-1.1,"metal_light",.3)
     for k in range(6):
         yy=yc0+7.0+k*1.4
@@ -208,7 +211,7 @@ def generate(p):
     shield_x=xm+shield_w/2+.2
     ex=(xg+xm+shield_w+.2)/2
     er=max(2.0,min(5.0,(cav_w-shield_w)/2-.5,xg-.9-ex))
-    _span(o,"rear_fan_frame",ex-er-.3,ex+er+.3,yr-3.5,yr-.95,cool_z-er-.3,cool_z+er+.3,WH,3)
+    _span(o,"rear_fan_frame",ex-er-.3,ex+er+.3,yr-3.5,yr-.95,cool_z-er-.3,cool_z+er+.3,BK,3)
     _fan(o,"rear_exhaust_fan",(ex,yr-3.5,cool_z),"y",-1,er-.35)
     # flush front panel: frame + vertical slats over dark mesh + top I/O strip
     io_h=min(5.0,H*.10)
