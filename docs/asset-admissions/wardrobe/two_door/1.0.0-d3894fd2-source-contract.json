@@ -1,0 +1,127 @@
+{
+  "version": "1.0",
+  "family": "wardrobe",
+  "form": "two_door",
+  "generator": "interior_engine.catalog.items.wardrobe:two_door",
+  "params": {
+    "base": {
+      "default": "plinth",
+      "description": "Recessed plinth or turned legs",
+      "enum": [
+        "plinth",
+        "legs"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "base_height": {
+      "default": 8,
+      "description": "Plinth / leg height",
+      "maximum": 18,
+      "minimum": 4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "depth": {
+      "default": 60,
+      "description": "Carcass depth (55-60 cm fits coat hangers)",
+      "maximum": 66,
+      "minimum": 52,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "lacquer_cream",
+      "description": "Carcass and door finish (lacquered pieces get oak plinth / legs)",
+      "enum": [
+        "oak",
+        "walnut",
+        "dark_wood",
+        "lacquer_cream",
+        "lacquer_sage"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "front_style": {
+      "default": "flat",
+      "description": "Door style: flat slab or vertical reeds",
+      "enum": [
+        "flat",
+        "reeded"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "handle": {
+      "default": "bar_brass",
+      "description": "Pull hardware",
+      "enum": [
+        "bar_brass",
+        "bar_dark",
+        "knob_brass",
+        "edge_pull"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 210,
+      "description": "Overall height; keep >= 5 cm below the ceiling",
+      "maximum": 240,
+      "minimum": 180,
+      "type": "number",
+      "unit": "cm"
+    },
+    "lower": {
+      "default": "none",
+      "description": "Full-height doors, or doors over one wide bottom drawer",
+      "enum": [
+        "none",
+        "drawer"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 100,
+      "description": "Overall width (two doors)",
+      "maximum": 130,
+      "minimum": 80,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "base": {
+        "override": {},
+        "ref": "base::family::wardrobe"
+      },
+      "front_style": {
+        "override": {
+          "description": "Door style: flat slab or vertical reeds"
+        },
+        "ref": "front_style"
+      },
+      "lower": {
+        "override": {},
+        "ref": "lower::family::wardrobe"
+      }
+    },
+    "generator": "interior_engine.catalog.items.wardrobe:two_door",
+    "param_keys": [
+      "base",
+      "base_height",
+      "depth",
+      "finish",
+      "front_style",
+      "handle",
+      "height",
+      "lower",
+      "width"
+    ],
+    "schema_sha256": "4c74087a8c7bdf2ac82f438d90edde57bb577a9225a01963a3d2f020715cbbd4"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/wardrobe.json + parameter_system.native_descriptors at e2bd696088ab82a86c8f7238add7b1a70a7887b1"
+}

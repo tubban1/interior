@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:utility_cart/form:three_tier",
+  "attempt_id": "claude-c1-utility-cart-three-tier-e2bd696",
+  "contract_sha256": "d874ae9f2442da22e9354a95f4efc79a78fae3ea445858250a0b8b1483f8141b",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T19:53:41.014329+00:00",
+  "previous_packet_sha256": "41db9c81ccc1878d09093e92eb6b99d796d46e5fb82bc3a47d8f81b60b8c27b7",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a8ef34a564e7c2ce12486f5dfe84d7b29be847882ea67fa223652438857a8d38"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "e16c52bd8d11cc8a5b0e3c965ce9f6144c17ec669feee65c84043bf0a410aa88"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "6b41f7dbb4cdcdde04fad1b88c70faf3046d7db23282c501d97d9f44a769a807"
+    }
+  ]
+}

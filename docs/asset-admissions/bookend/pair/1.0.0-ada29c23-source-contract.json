@@ -1,0 +1,85 @@
+{
+  "version": "1.0",
+  "family": "bookend",
+  "form": "pair",
+  "generator": "interior_engine.catalog.items.bookend:pair",
+  "params": {
+    "body": {
+      "default": "metal_dark",
+      "description": "Steel-like plate finish",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "metal_light"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "foot_depth": {
+      "default": 13,
+      "description": "Real bookend foot length in cm",
+      "maximum": 19,
+      "minimum": 9,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 18,
+      "description": "Upright height in cm",
+      "maximum": 27,
+      "minimum": 12,
+      "type": "number",
+      "unit": "cm"
+    },
+    "pads": {
+      "default": "fabric_ink",
+      "description": "Felt-style surface protection",
+      "enum": [
+        "fabric_ink",
+        "linen_oat",
+        "dark_wood"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "pair_spacing": {
+      "default": 34,
+      "description": "Spacing between upright centres in cm",
+      "maximum": 55,
+      "minimum": 24,
+      "type": "number",
+      "unit": "cm"
+    },
+    "plate_thickness": {
+      "default": 0.32,
+      "description": "Physical sheet thickness in cm",
+      "maximum": 0.55,
+      "minimum": 0.25,
+      "type": "number",
+      "unit": "cm"
+    },
+    "plate_width": {
+      "default": 14,
+      "description": "Horizontal plate width in cm",
+      "maximum": 22,
+      "minimum": 10,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.bookend:pair",
+    "param_keys": [
+      "body",
+      "foot_depth",
+      "height",
+      "pads",
+      "pair_spacing",
+      "plate_thickness",
+      "plate_width"
+    ],
+    "schema_sha256": "2b7d53ab1010e7f63076128752ac1c067e85405219ebf94ffebd54eb020d368f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/bookend.json + parameter_system.native_descriptors at e2bd696088ab82a86c8f7238add7b1a70a7887b1"
+}

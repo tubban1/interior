@@ -1,0 +1,165 @@
+{
+  "actual_params": {
+    "base": "plinth",
+    "base_height": 8,
+    "depth": 60,
+    "finish": "lacquer_cream",
+    "front_style": "flat",
+    "handle": "bar_brass",
+    "height": 210,
+    "lower": "none",
+    "width": 100
+  },
+  "bbox_cm": {
+    "max": [
+      50.0,
+      30.0,
+      210.0
+    ],
+    "min": [
+      -50.0,
+      -32.8,
+      0.0
+    ],
+    "size": [
+      100.0,
+      62.8,
+      210.0
+    ]
+  },
+  "clamps": [],
+  "family": "wardrobe",
+  "form": "two_door",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 37,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "wardrobe_two_door_2bb4de73bdf40220",
+  "layout_rules": [
+    {
+      "description": "Back (+Y) against a solid wall, not across a window or radiator; keep door swing (half the width) + 60 cm free in front",
+      "relation": "wall",
+      "room_functions": [
+        "bedroom",
+        "multi_use",
+        "attic_study"
+      ]
+    },
+    {
+      "description": "Bedroom storage zone: beside the door or on the wall opposite / beside the bed, never blocking the bed's side access (>= 60 cm)",
+      "relation": "zone",
+      "room_functions": [
+        "bedroom",
+        "multi_use"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        50.0,
+        30.0,
+        210.0
+      ],
+      "min": [
+        -50.0,
+        -32.8,
+        0.0
+      ],
+      "size": [
+        100.0,
+        62.8,
+        210.0
+      ]
+    },
+    "clearance_cm": {
+      "front": 110,
+      "top_to_ceiling_min": 5
+    },
+    "description": "Two-door hinged wardrobe: inset doors with reveals, hat shelf and hanging rail, optional bottom drawer, plinth or legs. Back on +Y.",
+    "hanging_length_cm": 161.8,
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          -0.4,
+          210
+        ],
+        "kind": "top",
+        "max_load_kg": 10,
+        "name": "top",
+        "size_cm": [
+          100,
+          60.8
+        ],
+        "surface_height_cm": 210
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "0818806b679241f72ee87b8cc3f3e2c2f9e74ee519a9b12486cdf366f52ce653",
+  "version": "1.0"
+}

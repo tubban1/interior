@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "family": "garden_bollard",
+  "form": "short",
+  "generator": "interior_engine.catalog.items.garden_bollard:short",
+  "params": {
+    "diameter": {
+      "default": 14,
+      "description": "Lantern housing outside diameter",
+      "maximum": 19,
+      "minimum": 12,
+      "type": "number",
+      "unit": "cm"
+    },
+    "diffuser": {
+      "default": "glass_opal",
+      "description": "Light-scattering panel",
+      "enum": [
+        "glass_opal",
+        "ceramic"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 63,
+      "description": "Bollard total exposed height",
+      "maximum": 88,
+      "minimum": 45,
+      "type": "number",
+      "unit": "cm"
+    },
+    "housing": {
+      "default": "metal_dark",
+      "description": "Weather finish approximation",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.garden_bollard:short",
+    "param_keys": [
+      "diameter",
+      "diffuser",
+      "height",
+      "housing"
+    ],
+    "schema_sha256": "b21babc7d81f42d9324541ffff5a86a4af04ff8e922296b54395ff2d7bf81bbe"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/garden_bollard.json + parameter_system.native_descriptors at e2bd696088ab82a86c8f7238add7b1a70a7887b1"
+}

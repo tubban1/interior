@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "garden_storage_box/small",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "source_glb_sha256": "ef943d725dfc219346135f9b8f6a32c7eb09752f9031a486f735675f10d21952",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch3\\renders\\garden_storage_box__small\\sheet.png",
+  "observations": "Sage slatted deck box 104x54x61 cm with plank lid, recessed black handle and small feet. Grooves are crisp and geometry is clean from all views. Hinge plates at the back are simple but attached.",
+  "images_examined": [
+    "sheet.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ef943d725dfc219346135f9b8f6a32c7eb09752f9031a486f735675f10d21952",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "ab3017f8187c421c50f8a0d695223fe3ac5244abdb4b364958c98c1b2ae7dc94"
+  },
+  "reviewed_utc": "2026-11-16T20:58:13.515481+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

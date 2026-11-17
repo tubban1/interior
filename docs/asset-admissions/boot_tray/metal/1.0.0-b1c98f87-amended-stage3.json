@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:boot_tray/form:metal",
+  "attempt_id": "claude-c1-boot-tray-metal-e2bd696",
+  "contract_sha256": "01631d29c37045f06d9f818efed1de591503581efc79306a2e7ca0788d2ad4ef",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "executor": {
+    "agent": "openai/codex-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T00:50:28.144390+00:00",
+  "previous_packet_sha256": "42bb352c0601513fd5ef5433a2a517d33161d659c4607c646facfc6b75f92e4e",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b1c98f874e46d9ed47c3fffa7a256d7c89a296a8a192ce4e7ba2e6026f470732"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa_amended.json",
+      "sha256": "a5d25881015b4db59018857e6ef87272fd7f58b572ea108a6a281f4b22f45f07"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "8b9b175313a83a2ebb448b95d1afc3b98be7df864bf986a0652bfae1c8772933"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "e846e5fe5161874015e97409ce46151e6642b0532d8cf881168cc0e73ce4d48a"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "943b0cd156db3fbb5fc3dae95660a3d25973e8ff7f9154d19a891d51688afbfb"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "fdb3a608cac4db89249bd1cecd4fb8364231065d06dae25664dc173d5c297f0d"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "6331b00047421a226ee7ff070eb177c3511733480a2c540a407eb971db8a6744"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "90e6e634593df85c386d325114b3ba3aeb2a329d621515764de9375124568729"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "eb816745937c3b552ed941bdb61384c89c1dc402c96015c0f3886a6f88228dda"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "a6dd20e2c39c2ea2ae448e6fcc2ed64683282aacd1dab7ece84ebe952d9baece"
+    }
+  ]
+}

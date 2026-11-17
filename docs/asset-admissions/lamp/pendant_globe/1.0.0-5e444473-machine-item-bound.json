@@ -1,0 +1,114 @@
+{
+  "ok": true,
+  "sha256": "5e444473c5f61ef74df0ed833f4577432a53b72cb5ba185aaa3aba795bb8b175",
+  "blender_reimport": true,
+  "item_metadata_sha256": "e8b40c6ddbf3041902321460b6e20ad3134cda6e356619909902a2ed32d88473",
+  "facts": {
+    "bbox_cm": [
+      25.0,
+      25.0,
+      106.855
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/brass": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8943,
+              0.7622,
+              0.4427
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0054,
+            "mean_srgb": [
+              0.8997,
+              0.7624,
+              0.4448
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/bulb_opal": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.9843,
+              0.9529,
+              0.8941
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.9843,
+              0.9529,
+              0.8941
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/dark_wood": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2472,
+              0.2598,
+              0.2188
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0054,
+            "mean_srgb": [
+              0.2481,
+              0.2599,
+              0.2242
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/glass": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "normal_map": false,
+            "transmission": 1.0,
+            "uses_image": false
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 13,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-16T18:59:23.986323+00:00",
+  "original_machine_qa_sha256": "0ce603ba830471eb881348d5364a36877c290300941e6967ec9359cfd63b6bf9"
+}

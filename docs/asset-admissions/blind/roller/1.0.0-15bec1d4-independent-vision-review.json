@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "blind/roller",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "source_glb_sha256": "15bec1d46855d73d009f8a3d5f5d5927106e80c4719e768bd9ba6818323038d0",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch2\\renders\\blind__roller\\sheet.png",
+  "observations": "Beige roller blind hangs from an oak headrail with black brackets, a side chain with a weight and an oak bottom bar. Proportions (110x180) are realistic and geometry is clean in all views. Fabric reads as matte plain beige; acceptable for a catalog blind.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "15bec1d46855d73d009f8a3d5f5d5927106e80c4719e768bd9ba6818323038d0",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "3889fc8a84df60cacad28dd31c1e94daaacc2452319d944b2a0fd58cb3af2622"
+  },
+  "reviewed_utc": "2026-11-16T19:53:09.342314+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

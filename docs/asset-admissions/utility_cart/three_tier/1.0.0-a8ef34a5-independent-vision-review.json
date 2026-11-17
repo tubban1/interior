@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "utility_cart/three_tier",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "source_glb_sha256": "a8ef34a564e7c2ce12486f5dfe84d7b29be847882ea67fa223652438857a8d38",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch2\\renders\\utility_cart__three_tier\\sheet.png",
+  "observations": "A 73 x 46 x 91 cm three-tier cart with dark metal trays with rolled rims and ribs, four corner posts with rubber caps, four swivel casters with forks and a stainless push handle with a rubber grip. Parts connect properly, and the wheels reach the floor. The proportions and details match a real service cart, and the mesh checks are clean.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json",
+    "front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "a8ef34a564e7c2ce12486f5dfe84d7b29be847882ea67fa223652438857a8d38",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "f38b3a09bfc3b081de257f5665c7c1d27701bc2774201af011bfd6e5d79dd0c0"
+  },
+  "reviewed_utc": "2026-11-16T19:53:23.140604+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

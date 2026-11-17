@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "boot_tray/metal",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "source_glb_sha256": "b1c98f874e46d9ed47c3fffa7a256d7c89a296a8a192ce4e7ba2e6026f470732",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch2\\renders\\boot_tray__metal\\sheet.png",
+  "observations": "75x42x4.35 cm dark metal tray with upturned walls, a thin rim and nine raised drainage ribs, standing on four small underside feet. Size is realistic for a boot tray and the construction is tidy and solid. Satin metal sheen reads convincingly and the ribs add believable detail.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "b1c98f874e46d9ed47c3fffa7a256d7c89a296a8a192ce4e7ba2e6026f470732",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "e846e5fe5161874015e97409ce46151e6642b0532d8cf881168cc0e73ce4d48a"
+  },
+  "reviewed_utc": "2026-11-16T19:53:05.895955+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

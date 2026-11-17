@@ -1,0 +1,131 @@
+{
+  "actual_params": {
+    "diameter": 14,
+    "diffuser": "glass_opal",
+    "height": 63,
+    "housing": "metal_dark"
+  },
+  "bbox_cm": {
+    "max": [
+      9.24,
+      9.24,
+      63.0
+    ],
+    "min": [
+      -9.24,
+      -9.24,
+      0.0
+    ],
+    "size": [
+      18.48,
+      18.48,
+      63.0
+    ]
+  },
+  "clamps": [],
+  "family": "garden_bollard",
+  "form": "short",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/bulb_opal",
+        "mean_srgb": [
+          0.9843,
+          0.9529,
+          0.8941
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_opal",
+        "mean_srgb": [
+          0.9569,
+          0.9451,
+          0.9176
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 8,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "garden_bollard_short_ace725b8f9deb9c6",
+  "layout_rules": [
+    {
+      "description": "Fix on appropriate exterior footing, separate electrician-rated installation needed.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        9.24,
+        9.24,
+        63.0
+      ],
+      "min": [
+        -9.24,
+        -9.24,
+        0.0
+      ],
+      "size": [
+        18.48,
+        18.48,
+        63.0
+      ]
+    },
+    "clearance_cm": {
+      "perimeter": 15
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "external_electrical_rating_unverified": true,
+        "floor_contact": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fixed_parts": [
+        "ground_foot",
+        "upright_housing",
+        "diffuser_shell",
+        "cutoff_top_cap"
+      ],
+      "material_slots": {
+        "diffuser": "opal_glass",
+        "housing": "metal",
+        "light_surface": "opal"
+      },
+      "repeat_modules": [
+        "shield_ring_0",
+        "shield_ring_1",
+        "shield_ring_2"
+      ]
+    },
+    "description": "Short outdoor pathway bollard with stable plate, obscured opal diffuser and cutoff top; no IP rating or electrical compliance asserted.",
+    "mount": "floor",
+    "role": "lighting",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "4ce3de50674357ace9ec56c4479233b1d0d4dd33c6ab9719adc262e1d30489ef",
+  "version": "1.0"
+}

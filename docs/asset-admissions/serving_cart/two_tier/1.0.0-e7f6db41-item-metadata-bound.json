@@ -1,0 +1,164 @@
+{
+  "actual_params": {
+    "depth": 43,
+    "frame": "brass",
+    "height": 83,
+    "shelf": "oak",
+    "width": 70
+  },
+  "bbox_cm": {
+    "max": [
+      43.903,
+      21.5,
+      84.95
+    ],
+    "min": [
+      -35.0,
+      -21.5,
+      -0.0
+    ],
+    "size": [
+      78.903,
+      43.0,
+      84.95
+    ]
+  },
+  "clamps": [],
+  "family": "serving_cart",
+  "form": "two_tier",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 39,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "serving_cart_two_tier_e2579f13ab667a19",
+  "layout_rules": [
+    {
+      "description": "Use on level floor; leave turning radius for castors and push handle.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        43.903,
+        21.5,
+        84.95
+      ],
+      "min": [
+        -35.0,
+        -21.5,
+        -0.0
+      ],
+      "size": [
+        78.903,
+        43.0,
+        84.95
+      ]
+    },
+    "clearance_cm": {
+      "behind": 35,
+      "front": 70,
+      "side": 25
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "upright_0_0",
+        "upright_0_1",
+        "upright_1_0",
+        "upright_1_1"
+      ],
+      "material_slots": {
+        "frame": "metal",
+        "shelves": "wood",
+        "wheels": "dark_metal"
+      },
+      "repeat_modules": [
+        "caster_wheel_0_0",
+        "caster_wheel_0_1",
+        "caster_wheel_1_0",
+        "caster_wheel_1_1"
+      ],
+      "stretch_zone": [
+        "tray_base_upper",
+        "tray_base_lower"
+      ]
+    },
+    "description": "Two real lipped service trays, tubular uprights, a level U push handle and four swivel casters with forks; wheel mechanics illustrative only.",
+    "mount": "floor",
+    "role": "utility",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          76
+        ],
+        "kind": "shelf",
+        "max_load_kg": 9,
+        "name": "upper",
+        "size_cm": [
+          66,
+          39
+        ],
+        "surface_height_cm": 76
+      },
+      {
+        "center_cm": [
+          0,
+          0,
+          24.069999999999997
+        ],
+        "kind": "shelf",
+        "max_load_kg": 10,
+        "name": "lower",
+        "size_cm": [
+          66,
+          39
+        ],
+        "surface_height_cm": 24.069999999999997
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "2f6d632ec6366bf7c096e2178f9232c3f6b213a26ea51e9302ca085d88d20200",
+  "version": "1.0"
+}

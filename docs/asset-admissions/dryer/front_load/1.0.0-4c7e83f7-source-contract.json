@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "family": "dryer",
+  "form": "front_load",
+  "generator": "interior_engine.catalog.items.dryer:generate",
+  "params": {
+    "depth": {
+      "default": 63,
+      "description": "Outside physical depth (cm)",
+      "maximum": 75.6,
+      "minimum": 50.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "lacquer_cream",
+      "description": "Approved visible PBR material slot",
+      "enum": [
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark",
+        "stainless",
+        "oak",
+        "walnut",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 85,
+      "description": "Outside physical height (cm)",
+      "maximum": 100.3,
+      "minimum": 69.7,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 60,
+      "description": "Outside physical width (cm)",
+      "maximum": 72.0,
+      "minimum": 48.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.dryer:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "92e5c52a28feac9e145e826856388839e5f19a5d4d9f50f86d711d50538e5e5b"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/dryer.json + parameter_system.native_descriptors at e2bd696088ab82a86c8f7238add7b1a70a7887b1"
+}

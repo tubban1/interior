@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:boxing_bag/form:hanging",
+  "attempt_id": "claude-c1-boxing-bag-hanging-e2bd696",
+  "contract_sha256": "43a8bf60ec23b5329a31790fd835c5e956db35dd7768df48ce44a17b08a1a695",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T20:58:36.723407+00:00",
+  "previous_packet_sha256": "0e524b3038c19fd9ed5d976f6ca90ded1876db6ac190a8889af98b3c14b977b2",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "bd1da841d5a39cb45fa73c92cd76a3b1246c26098c277369347d4741c59ba6cb"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "b5d0cf39e7fc49dcd91ec7d7e7afd9ffe521eb0b7d609b926843ca2726d976f6"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "642d42f48757a046c606f6e931c4805bb9f8b2c8026de678a17ed919a46e5bdc"
+    }
+  ]
+}

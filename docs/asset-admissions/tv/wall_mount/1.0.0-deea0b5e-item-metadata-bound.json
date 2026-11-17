@@ -1,0 +1,123 @@
+{
+  "actual_params": {
+    "depth": 10,
+    "finish": "metal_dark",
+    "height": 75,
+    "width": 125
+  },
+  "bbox_cm": {
+    "max": [
+      62.5,
+      5.0,
+      75.0
+    ],
+    "min": [
+      -62.5,
+      -5.38,
+      0.0
+    ],
+    "size": [
+      125.0,
+      10.38,
+      75.0
+    ]
+  },
+  "clamps": [],
+  "family": "tv",
+  "form": "wall_mount",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cable_dark",
+        "mean_srgb": [
+          0.1814,
+          0.1752,
+          0.1607
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 49,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "tv_wall_mount_fc92d87285b21770",
+  "layout_rules": [
+    {
+      "description": "Position and clearances must follow installation constraints; decorative model not a safety-certified device.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        62.5,
+        5.0,
+        75.0
+      ],
+      "min": [
+        -62.5,
+        -5.38,
+        0.0
+      ],
+      "size": [
+        125.0,
+        10.38,
+        75.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 42,
+      "side": 10
+    },
+    "component_rules": {
+      "no_live_media": true,
+      "screen": "recessed active area inside a continuous bezel",
+      "wall_mount": "VESA plate + 2 hanger arms on a wall rail"
+    },
+    "description": "tv/wall_mount: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification.",
+    "mount": "wall",
+    "role": "media_smart_home",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5febb165f94e53659bf13beac1c6c3ce661b24b150773cd8ee7f71bc0b068a3f",
+  "version": "1.0"
+}

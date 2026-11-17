@@ -1,0 +1,153 @@
+{
+  "actual_params": {
+    "color_temperature": 2700,
+    "drop": 80,
+    "fitting": "brass",
+    "glass": "glass",
+    "globe_diameter": 25,
+    "power": 6
+  },
+  "bbox_cm": {
+    "max": [
+      12.5,
+      12.5,
+      0.0
+    ],
+    "min": [
+      -12.5,
+      -12.5,
+      -106.855
+    ],
+    "size": [
+      25.0,
+      25.0,
+      106.855
+    ]
+  },
+  "clamps": [],
+  "family": "lamp",
+  "form": "pendant_globe",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/bulb_opal",
+        "mean_srgb": [
+          0.9843,
+          0.9529,
+          0.8941
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/dark_wood",
+        "mean_srgb": [
+          0.2472,
+          0.2598,
+          0.2188
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass",
+        "mean_srgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      }
+    ],
+    "mesh_objects": 6,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "lamp_pendant_globe_bfa8b37e6647c33b",
+  "layout_rules": [
+    {
+      "description": "Canopy (origin) fixed to the ceiling; choose drop so the shade bottom is 65-85 cm above the table top and at least 200 cm above any walkway",
+      "relation": "ceiling",
+      "room_functions": [
+        "dining",
+        "living",
+        "multi_use"
+      ]
+    },
+    {
+      "description": "Centred directly above the dining table (one lamp per ~80-90 cm of table length; for 2-3 lamps space them evenly along the long axis)",
+      "relation": "center",
+      "room_functions": [
+        "dining"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        12.5,
+        12.5,
+        0.0
+      ],
+      "min": [
+        -12.5,
+        -12.5,
+        -106.855
+      ],
+      "size": [
+        25.0,
+        25.0,
+        106.855
+      ]
+    },
+    "clearance_cm": {
+      "shade_bottom_above_table": 75,
+      "shade_to_wall": 30,
+      "walkway_headroom": 200
+    },
+    "description": "Glass globe pendant: ceiling canopy, cord, metal gallery, 3 mm blown globe with a visible bulb. Origin = ceiling point.",
+    "light_sources": [
+      {
+        "color_temperature_k": 2700,
+        "diffuser": "glass_globe",
+        "glow_objects": [
+          "bulb"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 540,
+        "name": "main",
+        "object": "bulb",
+        "position_cm": [
+          0,
+          0,
+          -94.36
+        ],
+        "power_w": 6
+      }
+    ],
+    "mount": "ceiling",
+    "role": "lighting",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "f4272fdbe13518c70f0b3a6db40bf2f8d83b7101133fc1b76f5a5b0145ac3e46",
+  "version": "1.0"
+}

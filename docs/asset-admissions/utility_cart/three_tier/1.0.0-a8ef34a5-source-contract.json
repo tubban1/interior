@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "family": "utility_cart",
+  "form": "three_tier",
+  "generator": "interior_engine.catalog.items.utility_cart:generate",
+  "params": {
+    "depth": {
+      "default": 47,
+      "description": "Outside front-to-back depth in cm",
+      "maximum": 58.8,
+      "minimum": 36.7,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "metal_dark",
+      "description": "Main PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "metal_dark",
+        "lacquer_cream",
+        "lacquer_sage"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 91,
+      "description": "Overall model height in cm",
+      "maximum": 109.2,
+      "minimum": 72.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 73,
+      "description": "Overall assembled outside width in cm",
+      "maximum": 93.4,
+      "minimum": 56.9,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.utility_cart:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "7c69aa987a0b7b4c60ac7f1c9451ca36541ea78317f427617d7306aee4ef9d40"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/utility_cart.json + parameter_system.native_descriptors at e2bd696088ab82a86c8f7238add7b1a70a7887b1"
+}

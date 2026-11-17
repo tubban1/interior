@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:wardrobe/form:two_door",
+  "attempt_id": "claude-c1-wardrobe-two-door-e2bd696",
+  "contract_sha256": "d65f19bd559286360d7319ddb8084512f24f88552e2e6c9a16eeb8c30b524c25",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T19:53:41.826603+00:00",
+  "previous_packet_sha256": "0019852ef6866affad963dca83ccc8d960b1c4c91ed69a10ffa51eb80751b27c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "d3894fd2e56bc8911debe599fcd5925f06c21eea8df0fe9094a61c558a5eee39"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "698a28fe89a9de21b57390b14b710aacec93fc5519fe9f974f79a2492ea1cc8f"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "2f1dafdc95838f1d27431b0f69d2950eaa207284d02380b718e6aecfce42fc74"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "actual_params": {
+    "depth": 54,
+    "finish": "lacquer_sage",
+    "height": 61,
+    "width": 104
+  },
+  "bbox_cm": {
+    "max": [
+      52.0,
+      27.0,
+      61.0
+    ],
+    "min": [
+      -52.0,
+      -27.0,
+      0.0
+    ],
+    "size": [
+      104.0,
+      54.0,
+      61.0
+    ]
+  },
+  "clamps": [],
+  "family": "garden_storage_box",
+  "form": "small",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 51,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "garden_storage_box_small_a472128023684836",
+  "layout_rules": [
+    {
+      "description": "Verify real support, anchoring and clearance independently; this is visual outdoor reference only.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        52.0,
+        27.0,
+        61.0
+      ],
+      "min": [
+        -52.0,
+        -27.0,
+        0.0
+      ],
+      "size": [
+        104.0,
+        54.0,
+        61.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 8,
+      "front": 40,
+      "side": 15
+    },
+    "component_rules": {
+      "hinges": "two barrel hinges on the back",
+      "interior": "hollow storage with separate floor on skids",
+      "lid": "hinged plank lid with skirt and front pull",
+      "walls": "five boards per face between corner posts"
+    },
+    "description": "garden_storage_box/small, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+    "mount": "floor",
+    "role": "outdoor_garden",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          61
+        ],
+        "kind": "top",
+        "max_load_kg": 45,
+        "name": "main",
+        "size_cm": [
+          104,
+          54
+        ],
+        "surface_height_cm": 61
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "8dc58bd8c6b43d4fd1ff50daed90f8e87a1d88c95bea649d5f49e79dbf9a2b91",
+  "version": "1.0"
+}

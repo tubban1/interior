@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "boxing_bag/hanging",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "source_glb_sha256": "bd1da841d5a39cb45fa73c92cd76a3b1246c26098c277369347d4741c59ba6cb",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch3\\renders\\boxing_bag__hanging\\sheet.png",
+  "observations": "Stitched tan leather cylinder with dark straps, D-rings and a chain harness to a ceiling plate, plus a bungee floor anchor. Textures read as leather with visible stitching and normals, metal reads as steel. No floating or intersecting parts visible across the eight views.",
+  "images_examined": [
+    "sheet.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "bd1da841d5a39cb45fa73c92cd76a3b1246c26098c277369347d4741c59ba6cb",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "3522849c15d0df2dcbf6abefcc0a30708325366955a44febf6f682434280b2e9"
+  },
+  "reviewed_utc": "2026-11-16T20:58:06.916652+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

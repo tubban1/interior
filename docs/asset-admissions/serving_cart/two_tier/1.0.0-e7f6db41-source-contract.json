@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "family": "serving_cart",
+  "form": "two_tier",
+  "generator": "interior_engine.catalog.items.serving_cart:two_tier",
+  "params": {
+    "depth": {
+      "default": 43,
+      "description": "Outside cart depth",
+      "maximum": 54,
+      "minimum": 36,
+      "type": "number",
+      "unit": "cm"
+    },
+    "frame": {
+      "default": "brass",
+      "description": "Rolling frame finish",
+      "enum": [
+        "brass",
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 83,
+      "description": "Upper rail height",
+      "maximum": 95,
+      "minimum": 73,
+      "type": "number",
+      "unit": "cm"
+    },
+    "shelf": {
+      "default": "oak",
+      "description": "Shelf body",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 70,
+      "description": "Outside tray/frame width (push handle extra)",
+      "maximum": 88,
+      "minimum": 60,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.serving_cart:two_tier",
+    "param_keys": [
+      "depth",
+      "frame",
+      "height",
+      "shelf",
+      "width"
+    ],
+    "schema_sha256": "65ead976cc0c4bd5a853351bd52e40ccac0ad577ef352d11cd735be756623128"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/serving_cart.json + parameter_system.native_descriptors at 6a92e0ae77438e51a69d419eacf552aacff4eba0"
+}

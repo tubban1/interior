@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:garden_bollard/form:short",
+  "attempt_id": "claude-c1-garden-bollard-short-e2bd696",
+  "contract_sha256": "d72f0178549c710a557cd6083a22cb3f630e0f5f71b7077037d87a90efbd17bd",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T20:58:38.052496+00:00",
+  "previous_packet_sha256": "3b3ce1bb0605bf61c99d4f2aa5c98162065afd85772f1f58bd52f47893f84c5b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ee9f8a18ab6aebdcbbfa579d42a8ebb222fbe1098e78a505fd033882064e08e5"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "84099628d27fd9bd6db31571e279b706ca192d79e8a8096b2be08ffb2582b5c9"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "a9b5ab728dd20ff3e2bec0f1657a9b98d1747289336e6b3349a170ae5c221a48"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "83ec413ff36abd288d482d994da4e7ee6220abe68c051e646b6e968eea93371d"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "70921b3e2b70f74a885898cda7996848a461dce88b87cc06e4bea8b07bc0bd88"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "1e635ae438ad31d494092e69348b4e61622b4f3ece618ef4a649931922208eca"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "da6de448d1ee7f9c13ed032b566e6f2dbbcf5a693217b1a5ffbdbc53ffe532d2"
+    }
+  ]
+}

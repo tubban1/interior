@@ -1,0 +1,29 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "tv/wall_mount",
+  "expected_sha256": "deea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef",
+  "actual_sha256": "deea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.5557,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Ftv%2Fwall_mount%2F1.0.0%2Fdeea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef.glb&sha=deea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef",
+  "chrome_version": "Chrome/156.0.8078.79",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:deea0b5efb4c... | meshes=49 materials=5 PBR=49 base-color maps=24 normals=48 | bytes=468856",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "1aa24b44f1ce7f2d4859521f54c7f17ddf1a6cf322960e71ad9d1cb7ebad7d11",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1794876566826.877,\"url\":\"http://127.0.0.1:8915/fav"
+    }
+  ],
+  "checked_at": "2026-11-17T00:49:33.065Z"
+}

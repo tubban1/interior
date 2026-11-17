@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "sha256": "ee9f8a18ab6aebdcbbfa579d42a8ebb222fbe1098e78a505fd033882064e08e5",
+  "blender_reimport": true,
+  "item_metadata_sha256": "1e635ae438ad31d494092e69348b4e61622b4f3ece618ef4a649931922208eca",
+  "facts": {
+    "bbox_cm": [
+      18.48,
+      18.48,
+      63.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 3,
+        "materials": {
+          "Interior/bulb_opal": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.9843,
+              0.9529,
+              0.8941
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.9843,
+              0.9529,
+              0.8941
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/glass_opal": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.9569,
+              0.9451,
+              0.9176
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.9569,
+              0.9451,
+              0.9176
+            ],
+            "normal_map": false,
+            "transmission": 0.45,
+            "uses_image": false
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 10,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-16T20:58:37.999356+00:00",
+  "original_machine_qa_sha256": "84099628d27fd9bd6db31571e279b706ca192d79e8a8096b2be08ffb2582b5c9"
+}

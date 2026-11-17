@@ -1,0 +1,85 @@
+{
+  "version": "1.0",
+  "family": "boot_tray",
+  "form": "metal",
+  "generator": "interior_engine.catalog.items.boot_tray:metal",
+  "params": {
+    "body": {
+      "default": "metal_dark",
+      "description": "Pressed tray material",
+      "enum": [
+        "metal_dark",
+        "metal_light",
+        "brass"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 42,
+      "description": "Outside front-back dimension",
+      "maximum": 65,
+      "minimum": 32,
+      "type": "number",
+      "unit": "cm"
+    },
+    "edge_thickness": {
+      "default": 0.7,
+      "description": "Wall gauge as a visual folded edge",
+      "maximum": 1.2,
+      "minimum": 0.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "feet": {
+      "default": "fabric_ink",
+      "description": "Floor protective pads",
+      "enum": [
+        "fabric_ink",
+        "dark_wood",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "lip_height": {
+      "default": 3.8,
+      "description": "Perimeter vertical wall height",
+      "maximum": 6,
+      "minimum": 2.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "rib_spacing": {
+      "default": 7,
+      "description": "Centre distance between raised drainage ribs",
+      "maximum": 12,
+      "minimum": 5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 75,
+      "description": "Outside horizontal dimension",
+      "maximum": 110,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.boot_tray:metal",
+    "param_keys": [
+      "body",
+      "depth",
+      "edge_thickness",
+      "feet",
+      "lip_height",
+      "rib_spacing",
+      "width"
+    ],
+    "schema_sha256": "61aa800cf5b7939c940028ffc7cabbc70efcad2528703cc123b775f27945f7e5"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/boot_tray.json + parameter_system.native_descriptors at e2bd696088ab82a86c8f7238add7b1a70a7887b1"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:tv/form:wall_mount",
+  "attempt_id": "claude-c1-tv-wall-mount-e2bd696",
+  "contract_sha256": "35e43b132da4048108f821cadbeda36276030e9ed905a3a13a776bd690414b45",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T19:53:40.266197+00:00",
+  "previous_packet_sha256": "c83bc92f6357d2199463cd9c3f7ce659b6c6521c9940c75e0e5230ea9a77a662",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "deea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "3cb6b2ddb613ee1ec74b296fce27464c6f6d4d00f49fb1a7240be478bb2afa07"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "c5862021d8797d986139a6e58555bb62618596f22591fb9a098fe51b698bf101"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "5c25f4ca88d243c39901ee5d54e0034987343d26707b4d144ed6bdf0b96e0d0f"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "b96222b67632944bd47f5df4169ad788fb47969845dedd2dc6e4304903905bba"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "171073c87341510140c1f2f78c853ddef86c6588cf7694f16bb12454da03aea3"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "4dbcb5cda8b25d746fdf66fcb14c7fa2e842b509132297be49bedaf1147d152e"
+    }
+  ]
+}

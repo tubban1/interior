@@ -1,0 +1,131 @@
+{
+  "actual_params": {
+    "depth": 12,
+    "finish": "oak",
+    "height": 180,
+    "width": 110
+  },
+  "bbox_cm": {
+    "max": [
+      55.0,
+      6.0,
+      180.0
+    ],
+    "min": [
+      -55.0,
+      -6.0,
+      0.0
+    ],
+    "size": [
+      110.0,
+      12.0,
+      180.0
+    ]
+  },
+  "clamps": [],
+  "family": "blind",
+  "form": "roller",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 18,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "blind_roller_a0790b498d79d164",
+  "layout_rules": [
+    {
+      "description": "Reference clearance and placement only",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        55.0,
+        6.0,
+        180.0
+      ],
+      "min": [
+        -55.0,
+        -6.0,
+        0.0
+      ],
+      "size": [
+        110.0,
+        12.0,
+        180.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "material_slots": {
+        "fabric": "linen",
+        "hardware": "metal_dark",
+        "wood": "oak"
+      },
+      "topology": "head board, end brackets, horizontal roller tube with fabric roll, woven drop, wooden bottom rail, ball-chain operator"
+    },
+    "description": "Distinct functional topology for blind/roller; reference asset only, no safety certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "530281d1ac88b2762b5f68e754586ddcfd3439751cec21bb2b366a54061d29e4",
+  "version": "1.0"
+}

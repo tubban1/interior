@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "serving_cart/two_tier",
+  "source_commit": "6a92e0ae77438e51a69d419eacf552aacff4eba0",
+  "source_glb_sha256": "e7f6db416a6af707c1d8f41d544a16f8c0d694828404b1a4b59f8295e7bd0f41",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\repair9\\r1\\renders\\serving_cart__two_tier\\sheet.png",
+  "observations": "A brushed-brass two-tier cart with oak trays, square uprights, raised brass lips, corner finials, a bent-tube push handle at one end and four swivel casters with dark wheels. Oak grain and brass sheen read correctly, and all parts connect with no floating or intersecting pieces. 79x43x85 cm is a plausible compact bar cart.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "top.png",
+    "tech.json",
+    "front_threequarter.png",
+    "side_right.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "e7f6db416a6af707c1d8f41d544a16f8c0d694828404b1a4b59f8295e7bd0f41",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "d66bc06627c4c04083ac2e6251329264f7b71331a225377b824518bd8b2e55a8"
+  },
+  "reviewed_utc": "2026-11-16T18:50:30.348472+00:00",
+  "reviewed_utc_source": "review file mtime"
+}
