@@ -5,6 +5,9 @@ from interior_engine.catalog.modeling import root,cube,cylinder,line
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
 import math
+import bpy
+from interior_engine.catalog.modeling import attach
+from interior_engine.materials.pbr import create
 
 def kitchen_wall(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("kitchen_wall")
@@ -18,19 +21,54 @@ def kitchen_wall(p):
  for x in (-w*.35,w*.35):cube(o,"mounting_bracket_%s"%x,(5,2,5),(x,d/2+1,h-5),"metal_dark",.3)
  return o
 
+def _r6_y_cyl(parent,part,radius,depth,center,material,vertices=32,bevel_mm=.3,axis=0):
+ # round-6 private helper: cylinder whose axis runs along Y (axis=0) or X (axis=1)
+ ob=cylinder(parent,part,radius,depth,center,material,vertices,bevel_mm)
+ ob.rotation_euler[axis]=math.pi/2;return ob
+
+def _r6_tub_shell(parent,part,w,d,h,material,seg=96):
+ """One closed double-skinned tub shell (cm): soft-oval plan, tapered outer wall standing on
+ the floor, rolled rim, inner basin with a reclined back at the -X end and a flat floor."""
+ a,b=w/2,d/2;zf=h*.125
+ outer=[(12.5,0),(11.6,.5),(11.0,1.5),(9.5,h*.12),(7.8,h*.26),(6.0,h*.40),(4.4,h*.54),(3.0,h*.68),
+        (1.8,h*.79),(1.0,h*.88),(.2,h-3.0),(0,h-1.8),(.3,h-.7),(1.2,h-.1),(2.2,h)]
+ inner=[(3.4,h-.2),(4.3,h-1.0),(4.8,h-2.5),(6.0,h*.80),(7.2,h*.67),(8.5,h*.55),(9.9,h*.43),
+        (11.5,h*.32),(14.5,h*.20),(18,h*.15),(21,zf+.25),(24,zf)]
+ rings=[(e,z,0.0) for e,z in outer]+[(e,z,9.0*(1-(z-zf)/(h-zf))) for e,z in inner]
+ verts=[];faces=[]
+ for e,z,sh in rings:
+  ax=a-e-sh;by=b-e
+  for i in range(seg):
+   t=2*math.pi*i/seg;cs,sn=math.cos(t),math.sin(t)
+   verts.append(((sh+ax*math.copysign(abs(cs)**.8,cs))/100,by*math.copysign(abs(sn)**.8,sn)/100,z/100))
+ n=len(rings)
+ for j in range(n-1):
+  for i in range(seg):
+   k=(i+1)%seg
+   faces.append((j*seg+i,j*seg+k,(j+1)*seg+k,(j+1)*seg+i))
+ c0=len(verts);verts.append((0,0,0))
+ c1=len(verts);verts.append((9.0/100,0,zf/100))
+ L=(n-1)*seg
+ for i in range(seg):
+  k=(i+1)%seg
+  faces.append((c0,k,i))
+  faces.append((c1,L+i,L+k))
+ me=bpy.data.meshes.new(part);me.from_pydata(verts,[],faces);me.update()
+ for poly in me.polygons:poly.use_smooth=True
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob)
+ attach(ob,parent,part);me.materials.append(create(material))
+ return ob
+
 def bathtub(p):
- w,d,h=p["width"],p["depth"],p["height"];o=root("bathtub")
- # Hollow freestanding bath, open rim, tapered look by layered rim and body walls.
- cube(o,"bath_base",(w-13,d-13,4),(0,0,7),p["finish"],2)
- for s in (-1,1):
-  cube(o,"long_tub_wall_%s"%s,(w-7,5,h-10),(0,s*(d-5)/2,(h+4)/2),p["finish"],2)
-  cube(o,"end_tub_wall_%s"%s,(5,d-13,h-10),(s*(w-5)/2,0,(h+4)/2),p["finish"],2)
- for s in (-1,1):
-  cube(o,"rolled_long_rim_%s"%s,(w,5,3),(0,s*(d-3)/2,h-3),p["finish"],2)
-  cube(o,"rolled_end_rim_%s"%s,(5,d-10,3),(s*(w-3)/2,0,h-3),p["finish"],2)
- cylinder(o,"chrome_drain",4.5,.8,(0,0,9),"stainless",32,.3)
- cylinder(o,"overflow_cover",3,.7,(w/2-4,0,h*.62),"stainless",24,.2)
- for s in (-1,1):cube(o,"bath_foot_%s"%s,(10,10,8),(s*(w/2-20),0,4),"stainless",1)
+ # Round-6 repair: the slab-built box is replaced by one seamless double-skinned oval shell
+ # that stands on the floor, with a rolled rim, reclined back, larger waste and overflow.
+ w,d,h=p["width"],p["depth"],p["height"];o=root("bathtub");zf=h*.125
+ _r6_tub_shell(o,"bath_shell",w,d,h,p["finish"])
+ dx=w*.2
+ cylinder(o,"chrome_drain",3.6,.9,(dx,0,zf+.2),"stainless",48,.6)
+ cylinder(o,"drain_plug",2.4,.5,(dx,0,zf+.75),"stainless",48,1)
+ _r6_y_cyl(o,"overflow_cover",3.2,1.3,(w/2-7.1,0,h*.72),"stainless",48,.8,axis=1)
+ _r6_y_cyl(o,"overflow_dial",1.5,.6,(w/2-7.9,0,h*.72),"stainless",32,.6,axis=1)
  return o
 
 def medicine_cabinet(p):
@@ -115,16 +153,25 @@ def paper_holder(p):
  return o
 
 def backsplash(p):
+ # Round-6 repair: back-painted glass (a colour coat sits behind the glass, so it reads the
+ # same in EEVEE and three.js) held in a full stainless perimeter frame that reaches the
+ # wall; standoff barrels run through to the wall and the socket is a flush wall plate.
  w,h=p["width"],p["height"];o=root("backsplash_glass")
- cube(o,"glass_splash_panel",(w,1.1,h),(0,0,h/2),p["glass"],.4)
- for x in (-w/2+3,w/2-3):
-  for z in (3,h-3):
-   cylinder(o,"corner_standoff_%s_%s"%(x,z),1.5,3,(x,-2,z),"stainless",20,.2)
- cube(o,"lower_rail",(w+1,2,1.7),(0,0,.85),"stainless",.3)
- cube(o,"upper_rail",(w+1,2,1.7),(0,0,h-.85),"stainless",.3)
- cube(o,"socket_cutout_frame",(13,1.4,9),(w*.22,-1.2,h*.32),"stainless",.4)
- cube(o,"socket_face",(10,1,6),(w*.22,-2.1,h*.32),"ceramic_white",.3)
- for x in (-2,2):cylinder(o,"socket_port_%s"%x,.7,.5,(w*.22+x,-2.8,h*.32),"metal_dark",12,.1)
+ cube(o,"glass_splash_panel",(w-.6,.8,h-1.2),(0,0,h/2),p["glass"],.4)
+ cube(o,"back_paint_coat",(w-.8,.3,h-1.4),(0,.57,h/2),"lacquer_sage",0)
+ cube(o,"lower_rail",(w+1,2.5,2.2),(0,.35,1.1),"stainless",.5)
+ cube(o,"upper_rail",(w+1,2.5,1.4),(0,.35,h-.7),"stainless",.5)
+ for s in (-1,1):cube(o,"side_trim_%s"%s,(1.2,2.3,h-3.2),(s*(w/2-.2),.35,h/2+.4),"stainless",.5)
+ for x in (-w/2+4.5,w/2-4.5):
+  for z in (6,h-5):
+   _r6_y_cyl(o,"corner_standoff_%s_%s"%(x,z),1.5,.5,(x,-.6,z),"stainless",32,.8)
+   _r6_y_cyl(o,"standoff_barrel_%s_%s"%(x,z),.9,.9,(x,1.14,z),"stainless",20,.2)
+ sx,sz=w*.22,h*.32
+ cube(o,"socket_cutout_frame",(13,.5,9),(sx,-.6,sz),"stainless",.8)
+ cube(o,"socket_face",(10.5,.7,6.5),(sx,-1.15,sz),"ceramic_white",1.5)
+ for x in (-2.6,2.6):
+  _r6_y_cyl(o,"socket_port_%s"%x,1.9,.5,(sx+x,-1.5,sz),"ceramic_charcoal",32,.5)
+  for q in (-.75,.75):_r6_y_cyl(o,"socket_pin_%s_%s"%(x,q),.28,.3,(sx+x+q,-1.72,sz),"rubber_black",12,0)
  return o
 
 def install(register):
@@ -143,4 +190,6 @@ def install(register):
  for family,form,fn,params,mount,desc in specs:
   v={k:x["default"] for k,x in params.items()};w=v.get("width",30);d=v.get("depth",12);h=v.get("height",30)
   md={"bbox_cm":{"min":[-w/2,-d/2,0],"max":[w/2,d/2,h],"size":[w,d,h]},"mount":mount,"role":"bathroom" if family not in ("kitchen_wall","backsplash") else "kitchen","clearance_cm":{"front":50,"behind":5},"support_surfaces":[],"description":desc}
+  # Round-6 repair: default-parameter bbox of the reframed splashback (frame reaches the wall).
+  if (family,form)==("backsplash","glass"):md["bbox_cm"]={"min":[-60.5,-1.87,0],"max":[60.5,1.6,55],"size":[121,3.47,55]}
   register(family,form,fn,params,md,[{"relation":mount,"description":"Illustrative placement; plumbing, safety and mounting require engineering review."}],catalog_label_params=[k for k in ("width","height","finish") if k in params])

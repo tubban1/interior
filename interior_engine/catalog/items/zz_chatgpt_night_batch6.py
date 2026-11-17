@@ -1,6 +1,9 @@
 ﻿"""ChatGPT Windows night batch6: ten semantically distinct parametric interior Forms."""
 from interior_engine.catalog.modeling import root,cube,cylinder,line
 from interior_engine.catalog.registry import number,choice
+import bpy,math
+from interior_engine.catalog.modeling import attach
+from interior_engine.materials.pbr import create
 
 def towel_rail(p):
  w=p["width"];o=root("towel_rail_bar")
@@ -56,22 +59,73 @@ def acoustic_panel(p):
   for z in (12,h-12):cube(o,"concealed_mount_%s_%s"%(x,z),(5,2,6),(x,2,z),"metal_dark",.2)
  return o
 
+def _r6_tilt(ob,axis,deg):
+ # round-6 private helper: object-level tilt (used only by the repaired Forms below)
+ ob.rotation_euler[axis]=math.radians(deg);return ob
+
+def _r6_disc_grid(parent,part,centers,radius,z_low,z_high,material,seg=12):
+ """One welded-per-disc mesh of short closed prisms (cm) -> dark perforation marks."""
+ verts=[];faces=[]
+ for cx,cy in centers:
+  k=len(verts)
+  for z in (z_low,z_high):
+   for i in range(seg):
+    a=2*math.pi*i/seg
+    verts.append(((cx+radius*math.cos(a))/100,(cy+radius*math.sin(a))/100,z/100))
+  for i in range(seg):
+   j=(i+1)%seg
+   faces.append((k+i,k+j,k+seg+j,k+seg+i))
+  faces.append(tuple(k+i for i in reversed(range(seg))))
+  faces.append(tuple(k+seg+i for i in range(seg)))
+ me=bpy.data.meshes.new(part);me.from_pydata(verts,[],faces);me.update()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob)
+ attach(ob,parent,part);me.materials.append(create(material))
+ return ob
+
 def built_in_niche(p):
- w,d,h=p["width"],p["depth"],p["height"];o=root("built_in_niche_rect")
- for x in (-w/2+2,w/2-2):cube(o,"reveal_jamb_%s"%x,(4,d,h),(x,0,h/2),p["finish"],.4)
- for z in (2,h-2):cube(o,"reveal_sill_%s"%z,(w,d,4),(0,0,z),p["finish"],.4)
- cube(o,"recess_back",(w-8,2,h-8),(0,d/2-1,h/2),p["finish"],.4)
- cube(o,"display_shelf",(w-8,d-5,2),(0,0,h*.38),p["finish"],.3)
- for x in (-w*.27,w*.27):cylinder(o,"downlight_%s"%x,2.4,.8,(x,0,h-4.5),"glass_opal",24,.2)
+ # Round-6 repair: a wall-coloured plaster surround (reads as a piece of wall) with a
+ # timber-lined recess set back behind a shadow reveal, two shelves and visible lighting.
+ w,d,h=p["width"],p["depth"],p["height"];o=root("built_in_niche_rect");f=p["finish"]
+ ow,oh=w-10,h-10
+ for s in (-1,1):cube(o,"plaster_jamb_%s"%s,(5,d,h),(s*(w/2-2.5),0,h/2),"wall_paint",.8)
+ cube(o,"plaster_sill",(ow+.4,d-.1,5),(0,0,2.55),"wall_paint",.8)
+ cube(o,"plaster_head",(ow+.4,d-.1,5),(0,0,h-2.55),"wall_paint",.8)
+ cube(o,"plaster_back",(ow+.4,1.9,oh+.4),(0,d/2-1,h/2),"wall_paint",.3)
+ for s in (-1,1):cube(o,"liner_side_%s"%s,(1.2,d-2.6,oh),(s*(ow/2-.55),-.7,h/2),f,.6)
+ cube(o,"liner_floor",(ow-2,d-2.65,1.2),(0,-.675,5.62),f,.6)
+ cube(o,"liner_ceiling",(ow-2,d-2.65,1.2),(0,-.675,h-5.62),f,.6)
+ cube(o,"liner_back",(ow-2,1.2,oh-2),(0,d/2-2.5,h/2),f,.3)
+ ledy=d/2-3.75
+ for i,zs in enumerate((h*.36,h*.66)):
+  cube(o,"display_shelf_%d"%i,(ow-2,d-5.5,2.4),(0,-.25,zs),f,.8)
+  cube(o,"shelf_led_bar_%d"%i,(ow-6,1.4,1.0),(0,ledy,zs-1.65),"glass_opal",.3)
+ cube(o,"head_led_bar",(ow-6,1.4,1.0),(0,ledy,h-6.67),"glass_opal",.3)
+ for s in (-1,1):
+  x=s*ow*.27
+  cylinder(o,"downlight_trim_%s"%s,3.4,.6,(x,-d*.1,h-6.47),"stainless",32,.3)
+  cylinder(o,"downlight_%s"%s,2.6,.6,(x,-d*.1,h-6.7),"glass_opal",32,.2)
  return o
 
 def ceiling_panel(p):
+ # Round-6 repair: hangs below the ceiling plane (z=0). Room-facing underside is a
+ # framed fabric field with a dense visible perforation grid; four wire hangers run from
+ # ceiling anchors to grippers on two carrier rails fixed to the panel back.
  w,d=p["width"],p["depth"];o=root("ceiling_panel_acoustic")
- cube(o,"perforated_panel",(w,d,4),(0,0,2),p["finish"],.6)
- for x in range(-4,5):
-  for y in range(-3,4):cylinder(o,"perforation_%s_%s"%(x,y),.75,.6,(x*w/11,y*d/9,-.2),"metal_dark",12,.1)
- for x in (-w*.36,w*.36):
-  for y in (-d*.34,d*.34):cube(o,"suspension_clip_%s_%s"%(x,y),(5,5,3),(x,y,5),"stainless",.3)
+ cube(o,"perforated_panel",(w-1.6,d-1.6,4),(0,0,-13.9),p["finish"],.6)
+ for s in (-1,1):
+  cube(o,"edge_trim_x_%s"%s,(1,d,4.4),(s*(w/2-.5),0,-13.8),"metal_light",.5)
+  cube(o,"edge_trim_y_%s"%s,(w-1.6,1,4.3),(0,s*(d/2-.55),-13.8),"metal_light",.5)
+ nx=int((w-12)/3.5)+1;ny=int((d-12)/3.5)+1
+ pts=[(-(w/2-6)+i*(w-12)/(nx-1),-(d/2-6)+j*(d-12)/(ny-1)) for i in range(nx) for j in range(ny)]
+ _r6_disc_grid(o,"perforation_field",pts,.7,-15.96,-15.6,"rubber_black")
+ for sy in (-1,1):
+  y=sy*d*.34
+  cube(o,"carrier_rail_%s"%sy,(w*.86,2.4,1.4),(0,y,-11.3),"metal_light",.4)
+  for sx in (-1,1):
+   x=sx*w*.36
+   cylinder(o,"wire_gripper_%s_%s"%(sx,sy),.6,2.4,(x,y,-9.5),"stainless",20,.3)
+   line(o,"hanger_wire_%s_%s"%(sx,sy),[(x,y,-8.6),(x,y,-.6)],.9,"stainless")
+   cylinder(o,"ceiling_anchor_%s_%s"%(sx,sy),1.6,1,(x,y,-.5),"stainless",24,.3)
  return o
 
 def floor_finish(p):
@@ -84,18 +138,39 @@ def floor_finish(p):
  return o
 
 def air_conditioner(p):
- w,d,h=p["width"],p["depth"],p["height"];o=root("air_conditioner_ceiling_cassette")
- cube(o,"recessed_unit",(w,d,h),(0,0,h/2),p["finish"],1)
- cube(o,"faceplate",(w+6,d+6,3),(0,0,-1),"ceramic_white",1)
- for x in (-w*.36,w*.36):
-  cube(o,"louver_x_%s"%x,(8,d*.65,1),(x,0,-3),"metal_dark",.3)
- for y in (-d*.36,d*.36):
-  cube(o,"louver_y_%s"%y,(w*.65,8,1),(0,y,-3),"metal_dark",.3)
- for i in range(7):
-  x=(i-3)*w*.065
-  cube(o,"central_return_slit_%s"%i,(2,d*.38,.8),(x,0,-3),"metal_dark",.2)
- for x in (-w*.35,w*.35):
-  for y in (-d*.35,d*.35):cube(o,"ceiling_bracket_%s_%s"%(x,y),(5,5,4),(x,y,h+1),"stainless",.3)
+ # Round-6 repair: hangs below the ceiling plane (z=0): galvanised casing on four threaded
+ # hanger rods, service connections on the sides, and a decorative fascia whose underside
+ # carries four tilted discharge louvres around a framed slatted return grille.
+ w,d,h=p["width"],p["depth"],p["height"];o=root("air_conditioner_ceiling_cassette");f=p["finish"]
+ zf=-h+1.6;H=h-3.9
+ cube(o,"recessed_unit",(w,d,H),(0,0,-H/2),"metal_light",1)
+ cube(o,"casing_flange",(w+.6,d+.6,.8),(0,0,-H+3),"stainless",.3)
+ cube(o,"faceplate",(w+6,d+6,3),(0,0,zf+1.5),f,6)
+ for s in (-1,1):
+  cube(o,"outlet_throat_x_%s"%s,(6,d*.62,.5),(s*(w/2-2),0,zf-.05),"metal_dark",.3)
+  _r6_tilt(cube(o,"louver_x_%s"%s,(3.6,d*.6,.5),(s*(w/2-2),0,zf-.6),f,.8),1,s*25)
+  cube(o,"outlet_throat_y_%s"%s,(w*.62,6,.5),(0,s*(d/2-2),zf-.05),"metal_dark",.3)
+  _r6_tilt(cube(o,"louver_y_%s"%s,(w*.6,3.6,.5),(0,s*(d/2-2),zf-.6),f,.8),0,-s*25)
+ gw,gd=w*.56,d*.56
+ cube(o,"return_grille_void",(gw,gd,.5),(0,0,zf-.05),"metal_dark",.3)
+ for s in (-1,1):
+  cube(o,"return_frame_x_%s"%s,(1.6,gd+3.2,.9),(s*(gw/2+.6),0,zf-.25),f,.8)
+  cube(o,"return_frame_y_%s"%s,(gw,1.6,.9),(0,s*(gd/2+.6),zf-.2),f,.8)
+ k=max(3,round((gd/2-1.6)/3));pitch=(gd/2-1.6)/k
+ for i in range(-k,k+1):
+  cube(o,"central_return_slit_%s"%(i+k),(gw,1.5,.45),(0,i*pitch,zf-.375),f,.6)
+ cube(o,"ir_receiver_window",(4,1.6,.5),(w*.42,-d*.42,zf-.1),"display_gloss_black",.4)
+ for sx in (-1,1):
+  for sy in (-1,1):
+   x=sx*(w/2+1.6);y=sy*d*.3
+   cube(o,"ceiling_bracket_%s_%s"%(sx,sy),(3,5,.6),(sx*(w/2+1.3),y,-6),"stainless",.3)
+   cylinder(o,"hanger_rod_%s_%s"%(sx,sy),.4,7.5,(x,y,-3.75),"stainless",16,0)
+   cylinder(o,"hanger_nut_top_%s_%s"%(sx,sy),.85,.6,(x,y,-5.4),"stainless",6,.2)
+   cylinder(o,"hanger_nut_low_%s_%s"%(sx,sy),.85,.6,(x,y,-6.6),"stainless",6,.2)
+ line(o,"refrigerant_gas_pipe",[(-w*.25,d/2-1,-5),(-w*.25,d/2+2.6,-5)],9,"brass")
+ line(o,"refrigerant_liquid_pipe",[(-w*.25+4,d/2-1,-5),(-w*.25+4,d/2+2.6,-5)],6,"brass")
+ line(o,"condensate_drain_stub",[(w*.28,d/2-1,-4.5),(w*.28,d/2+2.6,-4.5)],12,"metal_dark")
+ cube(o,"electrical_box",(12,2,7),(w*.2,-d/2-.8,-6.5),"metal_dark",.5)
  return o
 
 def thermostat(p):
@@ -127,5 +202,8 @@ def install(register):
   defaults={k:v["default"] for k,v in params.items()}
   w=defaults.get("width",30);d=defaults.get("depth",12);h=defaults.get("height",defaults.get("width",20))
   md={"bbox_cm":{"min":[-w/2,-d/2,0],"max":[w/2,d/2,h],"size":[w,d,h]},"mount":mount,"role":"interior","description":desc,"clearance_cm":{"front":40,"behind":5},"support_surfaces":[]}
+  # Round-6 repair: these two Forms now hang below the ceiling plane (default-parameter bbox).
+  if (family,form)==("ceiling_panel","acoustic"):md["bbox_cm"]={"min":[-30,-30,-16],"max":[30,30,0],"size":[60,60,16]}
+  if (family,form)==("air_conditioner","ceiling_cassette"):md["bbox_cm"]={"min":[-33,-33,-24.99],"max":[33,33,0],"size":[66,66,24.99]}
   register(family,form,fn,params,md,[{"relation":mount,"description":"Illustrative parametric model; installation requires site-specific engineering verification."}],catalog_label_params=[k for k in ("width","height","finish") if k in params])
 
