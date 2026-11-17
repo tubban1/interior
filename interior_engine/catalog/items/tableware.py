@@ -286,12 +286,31 @@ def _hero_tumbler(o, part, R, H, wall, fill, x, y, z):
     rb, rh = R * taper, .4
     outer = [(rb - rh + rh * math.sin(math.pi / 2 * k / 6), rh - rh * math.cos(math.pi / 2 * k / 6)) for k in range(7)]
     top_z = H - wall / 2
-    for k in range(1, 15):
-        t = k / 14
-        outer.append((rb + (R - rb) * t, rh + (top_z - rh) * t))
+    # r7: the straight wall gets a ring exactly at the top of the solid base (same line, no shape
+    # change), so the base band below it can carry its own, denser glass film.
+    zs = [rh + (top_z - rh) * k / 14 for k in range(1, 15)]
+    if min(abs(zz - floor_t) for zz in zs) > .12:               # never a sliver ring next to a station
+        zs = sorted(zs + [floor_t])
+    for zz in zs:
+        t = (zz - rh) / (top_z - rh)
+        outer.append((rb + (R - rb) * t, zz))
     prof = vessel_profile(outer, wall, floor_t, .1, .45)
-    ob = _offset(lathe(o, part, prof, "glass", 96), x, y, z)
-    use_material(ob, clear_glass("glass_tumbler_clear"))        # r5: was tinted transmission (opaque in QA)
+    seg = 96
+    ob = _offset(lathe(o, part, prof, "glass", seg), x, y, z)
+    # 2026-11-17 repair r7 (review: one uniform 30 % aqua film read milky / frosted, rim and base
+    # had no crisp edge, the water was a flat pale-blue solid). Clear glass is read from its
+    # edges, so the film is now graded: the wall is a barely tinted 11 % film (two layers stay
+    # see-through on a white or grey ground), while the rounded lip and the heavy solid base are
+    # denser, darker films that draw a crisp rim ring and a visible thick base, the way the
+    # edges of real clear glass darken. Tumbler-only material keys; clear_glass()'s defaults and
+    # every other Form that uses them are unchanged.
+    use_material(ob, clear_glass("glass_tumbler_wall", "#7E9C99", .11, .03))
+    n_out = 4 + len(outer)                                       # first lip point index
+    lip0 = n_out - 1                                             # segment outer top -> lip
+    _film_segments(ob, prof, seg, clear_glass("glass_tumbler_rim", "#4C6663", .55, .03),
+                   lambda k, a, b: lip0 <= k <= lip0 + 5)
+    _film_segments(ob, prof, seg, clear_glass("glass_tumbler_base", "#6C8B88", .30, .03),
+                   lambda k, a, b: (k < lip0 and max(a[1], b[1]) <= floor_t + .12) or k >= len(prof) - 3)
     if fill > 0:
         chain = list(reversed(prof[4 + len(outer) + 5:]))      # inner wall, z ascending
         last_r = chain[2][0]
@@ -302,9 +321,31 @@ def _hero_tumbler(o, part, R, H, wall, fill, x, y, z):
         wp += [(r - g, zz) for r, zz in chain[3:] if floor_t + .45 < zz < top - .15]
         # meniscus: the surface climbs ~1 mm up the wall, flat in the middle
         wp += [(rin(top + .1) - g, top + .1), (rin(top) - .16, top + .03), (rin(top) - .45, top + .006), (0, top)]
-        w = _offset(lathe(o, part + "_water", wp, "water_clear", 96), x, y, z)
-        use_material(w, clear_water())
+        w = _offset(lathe(o, part + "_water", wp, "water_clear", seg), x, y, z)
+        # r7: a nearly clear body (the far wall and the base stay visible through it) and a
+        # denser film on the meniscus + surface only, so the fill level reads as a waterline
+        # ellipse instead of a solid blue plug.
+        use_material(w, clear_glass("water_tumbler_body", "#8DBFD0", .15, .02))
+        _film_segments(w, wp, seg, clear_glass("water_tumbler_surface", "#5F9DB4", .36, .02),
+                       lambda k, a, b: k >= len(wp) - 4)
     return H
+
+
+def _film_segments(ob, prof, seg, mat, pred):
+    """Give the lathe faces of the profile segments k (prof[k] -> prof[k+1]) with pred(k, a, b)
+    true their own material slot. lathe() emits `seg` faces per profile segment, in order
+    (no pole-pole segments in these profiles)."""
+    polys = ob.data.polygons
+    pairs = list(zip(prof, prof[1:]))
+    if len(polys) != seg * len(pairs):
+        return ob
+    slot = len(ob.data.materials)
+    ob.data.materials.append(mat)
+    for k, (a, b) in enumerate(pairs):
+        if pred(k, a, b):
+            for f in range(k * seg, (k + 1) * seg):
+                polys[f].material_index = slot
+    return ob
 
 
 def build_glass(o, part, style, scale, wall_mm, fill, x=0.0, y=0.0, z=0.0, hero=False):

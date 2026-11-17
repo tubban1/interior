@@ -238,10 +238,17 @@ def _build(o, outline_fn, w, d, p, round_shape=False):
     # backing stops a further `carve` below the pile tips.
     carve = min(.5, th * .36)
     top = max(.15, th - .45 - carve) if round_shape else th
-    slab(o, "pile", outline_fn(w - 2 * inset, d - 2 * inset), 0, top, base_mat, 4.0)
+    # 2026-11-17 r7 (machine gate: 192 degenerate + 192 opposed faces on the round rug): the r5
+    # backing slab is only 0.45 cm tall, but its top and bottom rims were each bevelled 4 mm. The
+    # bevel clamped both to half the height, so the two bevels met and the 96 side-wall quads
+    # collapsed to zero height (192 zero-area triangles at z = top / 2). The round rug's bevel is
+    # now at most 40 % of the slab height, which leaves a real wall (rect / runner unchanged).
+    slab(o, "pile", outline_fn(w - 2 * inset, d - 2 * inset), 0, top, base_mat,
+         min(4.0, top * 4.0) if round_shape else 4.0)
     if p["pattern"] == "border":
         bw = min(p["border_width"], min(w, d) * .25)
-        slab(o, "field", outline_fn(w - 2 * (inset + bw), d - 2 * (inset + bw)), top * .4, top + .1, field, 3.0)
+        slab(o, "field", outline_fn(w - 2 * (inset + bw), d - 2 * (inset + bw)), top * .4, top + .1, field,
+             min(3.0, (top * .6 + .1) * 4.0) if round_shape else 3.0)
     squash = 1.0 if edge == "whipped" else .78
     zc = max(th * .5, rb * squash)
     sweep_closed(o, "edge_binding", outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, binding_mat, 12, squash)
