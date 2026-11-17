@@ -1,4 +1,5 @@
 """Double-sided mobile whiteboard on braked caster frame, static educational fixture."""
+import math
 from interior_engine.catalog.modeling import root, cube, cylinder
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items._casework import set_dynamic
@@ -21,14 +22,18 @@ def double_sided(p):
         x=side*(w/2-4)
         cube(ob,tag+"_vertical_frame",(3.2,4,board_h+4),(x,0,zc),frame,.6)
         cube(ob,tag+"_upright",(4,5,bottom-8),(x,0,(bottom-8)/2+8),frame,.5)
-        cube(ob,tag+"_base_foot",(7,d-12,5),(x,0,10),frame,.6)
+        cube(ob,tag+"_base_foot",(7,d-4.8,5),(x,0,10),frame,.6)
         for yside,name in ((-1,"front"),(1,"back")):
-            y=yside*(d/2-4)
-            cylinder(ob,tag+"_"+name+"_caster",4,3.2,(x,y,4),"metal_dark",20,.5)
-            cube(ob,tag+"_"+name+"_brake",(4.5,5,1.5),(x,y,8),frame,.4)
-    for tag,z in (("top",h+0.9),("bottom",bottom-1.5)):
+            y=yside*(d/2-2.4)
+            wheel=cylinder(ob,tag+"_"+name+"_caster",4,3.2,(x,y,4),"metal_dark",32,.5)
+            wheel.rotation_euler[0]=math.pi/2
+            for face_side in (-1,1):
+                cube(ob,tag+"_"+name+"_fork_"+str(face_side),(3,.8,4.5),
+                     (x,y+face_side*2,6.25),frame,.4)
+            cube(ob,tag+"_"+name+"_brake",(4.5,4.8,1.5),(x,y,8),frame,.4)
+    for tag,z in (("top",h-1.5),("bottom",bottom-1.5)):
         cube(ob,tag+"_rail",(board_w+6,4,3),(0,0,z),frame,.6)
-    cube(ob,"top_crown",(w-12,3,3),(0,0,h+0.9),frame,.4)
+    cube(ob,"top_crown",(w-12,3,3),(0,0,h-1.5),frame,.4)
     cube(ob,"center_crossbrace",(board_w+5,3,3),(0,0,28),frame,.5)
     set_dynamic(ob,component_rules={"fixed_parts":["board_core","top_rail","bottom_rail"],"stretch_zone":["board_core","front_writing_surface","rear_writing_surface","center_crossbrace"],"material_slots":{"face":"dry_erase_surface","frame":"metal_frame"},"anchor_rules":{"floor_contact":"four_casters","mobile":True,"double_sided":True,"brakes":"visual_only_not_certified"}},support_surfaces=[])
     return ob

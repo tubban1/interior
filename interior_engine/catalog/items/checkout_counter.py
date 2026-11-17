@@ -54,7 +54,9 @@ def staff_return(p):
          (-w*.25,d*.045,staff_h-10), "brass",.5)
     # Checkout terminal is an actual separate monitor with grounded stand.
     screen_w=min(w*.23,36)
-    screen_h=min(guest_h-staff_h-4,15)
+    # Counter heights vary independently. A compact terminal may project above
+    # the visitor ledge; its physical screen must never have negative height.
+    screen_h=max(10,min(guest_h-staff_h-4,15))
     cube(ob,"cashier_pos_screen",
          (screen_w,2.6,screen_h),
          (w*.24,d*.23,staff_h+screen_h/2+1.0),

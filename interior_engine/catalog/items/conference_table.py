@@ -55,10 +55,10 @@ def cable_trough(p):
         x = side * (w / 2 - inset)
         for yside, yname in ((-1, "front"), (1, "rear")):
             y = yside * d * .31
-            leg_h = h - thick - 7.2
+            leg_h = h - thick - 5.4
             cube(ob, name + "_" + yname + "_upright",
                  (6.2, 6.2, leg_h),
-                 (x, y, 4.2 + leg_h / 2), metal, 2)
+                 (x, y, 2.4 + leg_h / 2), metal, 2)
             cube(ob, name + "_" + yname + "_levelling_foot",
                  (8.5, 7.7, 2.4), (x, y, 1.2), "metal_dark", 1)
         cube(ob, name + "_trestle_top_beam",

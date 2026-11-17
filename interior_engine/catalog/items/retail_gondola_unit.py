@@ -36,7 +36,7 @@ def install(register):
       "width":number("width",120,90,180,"Fixture span cm"),
       "depth":number("depth",90,70,110,"Total two-sided footprint depth cm"),
       "height":number("height",180,145,210,"Upright height cm"),
-      "shelf_levels":number("shelf_levels",4,3,6,"Number of shelf levels on each face; integral values"),
+      "shelf_levels":{"type":"integer","default":4,"minimum":3,"maximum":6,"unit":"count","description":"Number of shelf levels on each face"},
       "shelf_thickness":number("shelf_thickness",2.5,2,4,"Shelf thickness cm"),
       "frame":choice("metal_dark",("metal_dark","metal_light"),"Frame finish"),
       "shelf":choice("oak",("oak","walnut","lacquer_cream"),"Display shelf finish"),
