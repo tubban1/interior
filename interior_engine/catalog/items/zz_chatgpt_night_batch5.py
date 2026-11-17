@@ -34,12 +34,12 @@ def breakfast_bar(p):
 def countertop(p):
  w,d,t=p["width"],p["depth"],p["thickness"];o=root("countertop_straight")
  finish="marble_white" if p["finish"]=="marble" else p["finish"]
- cube(o,"solid_counter_slab",(w,d,t),(0,0,t/2),finish,.7)
- cube(o,"rear_upstand",(w,2,10),(0,d/2-1,t+5),finish,.5)
- for x in (-w/2+4,w/2-4):
-  cube(o,"end_cap_"+str(x),(1,d,t),(x,0,t/2),"stainless",.1)
- for x in (-w*.32,0,w*.32):
-  cube(o,"underside_support_"+str(x),(3,d*.65,3),(x,d*.06,-1.5),"metal_dark",.3)
+ # 2026-11-17 repair (floating underside stubs, thin tray look, invisible end caps): a solid
+ # worktop resting flat on z=0 with a rounded bullnose front edge (its own visible profile),
+ # square ends and a slim bevelled rear upstand. Nothing hangs below the base plane.
+ cube(o,"solid_counter_slab",(w,d-3,t),(0,1.5,t/2),finish,2)
+ cube(o,"bullnose_front_edge",(w,3.2,t),(0,-d/2+1.6,t/2),finish,min(12,t*3))
+ cube(o,"rear_upstand",(w,1.6,9),(0,d/2-.8,t+4.5),finish,4)
  return o
 
 def dish_rack(p):
