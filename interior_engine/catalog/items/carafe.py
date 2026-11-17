@@ -55,7 +55,12 @@ def ceramic(p):
       (rn-wall,h*.94),(rn-wall,h*.79),(R*.76-wall,h*.67),
       (R*.94-wall,h*.52),(R-wall,h*.36),(R*.96-wall,h*.16),
       (R*.81-wall,2.0),(0,2.0)]
-    vessel=lathe(r,"hollow_ceramic_vessel",profile,mat,96)
+    # 2026-11-17 repair (belly read as flat polygonal planes): the 8-point outer and inner
+    # walls are resampled as smooth Catmull-Rom curves before revolving.
+    def smooth(seq,per=6):
+        return [(a,b) for a,b,_ in _catmull([(a,b,0.0) for a,b in seq],per)]
+    profile=profile[:2]+smooth(profile[2:10])+smooth(profile[10:18])+profile[18:]
+    vessel=lathe(r,"hollow_ceramic_vessel",profile,mat,128)
     # A flared rolled lip is separately modeled, not a filled top cap.
     rim=ring(r,"rolled_pouring_rim",rn*1.17-wall*.55,h-.3,wall*.48,mat,96)
     _pull_spout(vessel,h);_pull_spout(rim,h)
@@ -63,8 +68,8 @@ def ceramic(p):
     y=R*.73
     pts=[(0,y,h*.66),(0,R+handle_gap*.35,h*.70),
       (0,R+handle_gap,h*.59),(0,R+handle_gap*1.10,h*.45),
-      (0,R+handle_gap*.88,h*.31),(0,R+handle_gap*.34,h*.25),
-      (0,R*.93,h*.28)]
+      (0,R+handle_gap*.86,h*.34),(0,R+handle_gap*.42,h*.30),
+      (0,R*.90,h*.30)]  # 2026-11-17: lower end runs straight into the belly, no curl
     line(r,"ceramic_handle_arc",_catmull(pts),wall*12,mat)
     # Separate accent band hugging the foot just above the floor contact.
     ring(r,"decorative_foot_band",R*.75-.05,.3,.22,accent,72)

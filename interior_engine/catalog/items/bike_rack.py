@@ -13,8 +13,14 @@ def floor(p):
   line(o,"separate_bike_arch_%02d"%i,path,18,m)
   for sy,side in ((-1,"front"),(1,"rear")):
    cylinder(o,"bolt_head_%02d_"%i+side,2.1,1.0,(x,sy*29,4.5),"stainless",20,.4)
- cube(o,"lower_tie",(w-4,3,3),(0,0,4),m,.7)
- set_dynamic(o,component_rules={"fixed_parts":["floor_rail_front","floor_rail_rear","lower_tie"],"repeat_modules":["separate_bike_arch_%02d"%i for i in range(count)],"material_slots":{"arches":"metal","rails":"metal","bolts":"stainless"},"anchor_rules":{"bike_locking_capacity_not_certified":True}})
+ # 2026-11-17 repair (loose centre bar touched nothing): the two floor rails are welded into a
+ # ladder frame by end crossbars, and every arch gets a mid rail as a frame/lock point.
+ for sx,n in ((-1,"left"),(1,"right")):
+  cube(o,"end_crossbar_"+n,(5,d-5,4),(sx*(w/2-2.5),0,2),m,1.3)
+ for i in range(count):
+  x=(i-(count-1)/2)*gap
+  line(o,"arch_mid_rail_%02d"%i,[(x,-27,h*.45),(x,27,h*.45)],14,m)
+ set_dynamic(o,component_rules={"fixed_parts":["floor_rail_front","floor_rail_rear","end_crossbar_left","end_crossbar_right"],"repeat_modules":["separate_bike_arch_%02d"%i for i in range(count)],"material_slots":{"arches":"metal","rails":"metal","bolts":"stainless"},"anchor_rules":{"bike_locking_capacity_not_certified":True}})
  return o
 def install(register):
  p={"slots":{"type":"integer","default":3,"minimum":2,"maximum":5,"description":"Independent inverted-U slots","unit":"count"},"spacing":number("spacing",44,36,55,"Arch spacing on floor rail"),"height":number("height",76,65,92,"Arch loop height"),"metal":choice("metal_dark",("metal_dark","stainless","brass"),"Bike arch and rail finish")}
