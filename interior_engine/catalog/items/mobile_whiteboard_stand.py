@@ -26,9 +26,9 @@ def double_sided(p):
             y=yside*(d/2-4)
             cylinder(ob,tag+"_"+name+"_caster",4,3.2,(x,y,4),"metal_dark",20,.5)
             cube(ob,tag+"_"+name+"_brake",(4.5,5,1.5),(x,y,8),frame,.4)
-    for tag,z in (("top",h-1.5),("bottom",bottom-1.5)):
+    for tag,z in (("top",h+0.9),("bottom",bottom-1.5)):
         cube(ob,tag+"_rail",(board_w+6,4,3),(0,0,z),frame,.6)
-    cube(ob,"top_crown",(w-12,3,3),(0,0,h-1.5),frame,.4)
+    cube(ob,"top_crown",(w-12,3,3),(0,0,h+0.9),frame,.4)
     cube(ob,"center_crossbrace",(board_w+5,3,3),(0,0,28),frame,.5)
     set_dynamic(ob,component_rules={"fixed_parts":["board_core","top_rail","bottom_rail"],"stretch_zone":["board_core","front_writing_surface","rear_writing_surface","center_crossbrace"],"material_slots":{"face":"dry_erase_surface","frame":"metal_frame"},"anchor_rules":{"floor_contact":"four_casters","mobile":True,"double_sided":True,"brakes":"visual_only_not_certified"}},support_surfaces=[])
     return ob
