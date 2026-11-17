@@ -151,34 +151,104 @@ def food_prep_station(p):
 
 def pantry_pullout(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("pantry_pullout_narrow")
- for x in (-w/2+1.5,w/2-1.5):
-  cube(o,"vertical_side_"+str(x),(3,d,h),(x,0,h/2),p["body"],.4)
- cube(o,"back_panel",(w-4,1.5,h),(0,d/2-.75,h/2),p["body"],.3)
- cube(o,"front_pullout_face",(w-3,2,h-4),(0,-d/2-2,h/2),p["front"],.5)
- for z in (12,42,72,102,132,162):
-  if z>h-10:continue
-  cube(o,"basket_floor_"+str(z),(w-7,d-12,2),(0,0,z),p["body"],.3)
-  for y in (-d/2+6,d/2-6):
-   line(o,"basket_side_rail_%s_%s"%(z,y),[(-w*.39,y,z+8),(w*.39,y,z+8)],1.1,"stainless")
-  for x in (-w*.39,w*.39):
-   line(o,"basket_end_rail_%s_%s"%(z,x),[(x,-d*.36,z+8),(x,d*.36,z+8)],1.1,"stainless")
- for z in (14,h-12):
-  line(o,"telescopic_slide_"+str(z),[(-w*.4,0,z),(w*.4,0,z)],1.3,"stainless")
- cube(o,"pull_handle",(2,3,22),(0,-d/2-4,h*.56),"stainless",.6)
+ body,fr=p["body"],p["front"]
+ # 2026-11-17 repair r4 (open-topped box, invisible baskets, proud flat door, bare slab sides):
+ # a closed tall carcass (solid top, framed side panels with a recessed centre field, back,
+ # bottom and recessed toe kick) whose pull-out is shown drawn 16 cm forward on its slides, so
+ # the chrome wire baskets, the rear frame, the top guide and the bottom slide read in the
+ # front, side and three-quarter views. The front is a shaker panel (frame on a recessed field)
+ # sized to the carcass opening with a 3 mm reveal and a brass bar pull on the top rail.
+ PT=1.8;E=0.0;yf,yb=-d/2,d/2;xi=w/2-PT
+ for s in (-1,1):
+  xo=s*(w/2-PT/2);nm="left" if s<0 else "right"
+  cube(o,"side_front_stile_"+nm,(PT,5,h-PT),(xo,yf+2.5,(h-PT)/2),body,1.5)
+  cube(o,"side_back_stile_"+nm,(PT,5,h-PT),(xo,yb-2.5,(h-PT)/2),body,1.5)
+  cube(o,"side_bottom_rail_"+nm,(PT,d-10,12),(xo,0,6),body,1.2)
+  cube(o,"side_top_rail_"+nm,(PT,d-10,8),(xo,0,h-PT-4),body,1.2)
+  cube(o,"side_field_panel_"+nm,(1.1,d-9.4,h-PT-19.4),(s*(w/2-1.15),0,12+(h-PT-20)/2),body,.8)
+ cube(o,"top_panel",(w,d,PT),(0,0,h-PT/2),body,2)
+ cube(o,"back_panel",(2*xi,.7,h-PT-10),(0,yb-.45,10+(h-PT-10)/2),body,.6)
+ cube(o,"bottom_panel",(2*xi,d-.8,PT),(0,-.4,10+PT/2),body,1)
+ cube(o,"recessed_toe_kick",(2*xi,PT,9.6),(0,yf+5+PT/2,.4+4.8),body,1)
+ # Shaker pull-out front, drawn forward by E.
+ fx=xi-.3;fz0,fz1=10.3,h-PT-.3;fw,fh=2*fx,fz1-fz0;yd=yf-E;sw=5.5
+ cube(o,"front_pullout_face",(fw,1.9,fh),(0,yd+.95,(fz0+fz1)/2),fr,1.5)
+ for s in (-1,1):
+  cube(o,"front_stile_%d"%s,(sw,.7,fh),(s*(fx-sw/2),yd-.35,(fz0+fz1)/2),fr,1.2)
+ cube(o,"front_top_rail",(fw-2*sw,.7,9),(0,yd-.35,fz1-4.5),fr,1.2)
+ cube(o,"front_bottom_rail",(fw-2*sw,.7,10),(0,yd-.35,fz0+5),fr,1.2)
+ L=min(16.0,fw-2*sw-2);hz=fz1-4.5;stand=2.4
+ rod(o,"pull_handle",(-L/2,yd-.7-stand,hz),(L/2,yd-.7-stand,hz),.6,.6,"brass",20,.35)
+ for i,x in enumerate((-L/2+1.2,L/2-1.2)):
+  rod(o,"pull_handle_post_%d"%i,(x,yd-.5,hz),(x,yd-.7-stand,hz),.42,.42,"brass",16,.1)
+ # Slides: fixed runners in the carcass, moving channel / top bar on the pull-out frame.
+ bw=2*xi-3.0;ybf=yd+1.8;ybb=yb-.8-1.5-E;bd=ybb-ybf;ym=(ybf+ybb)/2
+ cube(o,"telescopic_slide_fixed",(4,d-1.8,1.0),(0,yf+1+(d-1.8)/2,10+PT+.5),"metal_dark",.3)
+ cube(o,"telescopic_slide_moving",(5,bd,1.2),(0,ym,10+PT+1.0+.6),"stainless",.3)
+ zt=h-PT
+ cube(o,"top_guide_runner",(3,d-1.8,1.0),(0,yf+1+(d-1.8)/2,zt-.5),"metal_dark",.3)
+ cube(o,"pullout_top_bar",(2.2,bd-.8,1.3),(0,ym-.4,zt-1.0-.65),"stainless",.3)
+ cube(o,"pullout_rear_crossbar",(bw,1.6,1.3),(0,ybb-.8,zt-1.1-.65),"stainless",.3)
+ z_lo=10+PT+2.2
+ for s in (-1,1):
+  cube(o,"pullout_rear_upright_%d"%s,(1.4,1.4,zt-1.75-z_lo-.2),(s*(bw/2-.8),ybb-.8,(z_lo+.2+zt-1.75)/2),"stainless",.3)
+ # Chrome wire baskets hung between the front and the rear frame.
+ gh=9.0;z_hi=zt-2.4-gh-3.0;n=max(3,int((z_hi-z_lo)/32)+1)
+ xr=bw/2-.5;y0,y1=ybf+.3,ybb-.3
+ nw=max(6,int((bw-2)/2.4));wires=[((.45,bd,.45),(-xr+.5+i*(2*xr-1)/(nw-1),ym,0)) for i in range(nw)]
+ for k in range(n):
+  zb=z_lo+k*(z_hi-z_lo)/(n-1)
+  boxes(o,"basket_floor_wires_%d"%k,[(s,(c[0],c[1],zb+.225)) for s,c in wires],"stainless",.8,2)
+  for nm,z,r in (("base",zb+.6,2.5),("rim",zb+gh,3.0)):
+   line(o,"basket_%s_loop_%d"%(nm,k),[(-xr,y0,z),(xr,y0,z),(xr,y1,z),(-xr,y1,z),(-xr,y0,z)],r,"stainless")
+  ns=max(4,int((y1-y0)/4.5));
+  for s in (-1,1):
+   pts=[]
+   for j in range(ns+1):
+    y=y0+j*(y1-y0)/ns;a,b=(zb+.6,zb+gh) if j%2==0 else (zb+gh,zb+.6)
+    pts+=[(s*xr,y,a),(s*xr,y,b)]
+   line(o,"basket_side_wires_%d_%d"%(k,s),pts,2.0,"stainless")
+  nb=max(3,int(2*xr/4.5));pts=[]
+  for j in range(nb+1):
+   x=-xr+j*2*xr/nb;a,b=(zb+.6,zb+gh) if j%2==0 else (zb+gh,zb+.6)
+   pts+=[(x,y1,a),(x,y1,b)]
+  line(o,"basket_back_wires_%d"%k,pts,2.0,"stainless")
  return o
 
 def range_hood(p):
- w,d,h=p["width"],p["depth"],p["height"];o=root("range_hood_integrated")
- cube(o,"hood_canopy",(w,d,12),(0,0,6),p["finish"],1)
- cube(o,"lower_grease_filter",(w*.76,d*.73,1),(0,0,-.2),"metal_dark",.4)
- for i in range(9):
-  cube(o,"filter_louver_%02d"%i,(w*.67,1.2,.5),(0,(i-4)*d*.065,-.8),"stainless",.1)
- cube(o,"duct_neck",(w*.42,d*.52,h-12),(0,d*.12,(h+12)/2),p["finish"],.5)
- for x in (-w*.38,w*.38):
-  cylinder(o,"work_light_"+str(x),3.5,.7,(x,-d*.23,-.4),"glass_opal",24,.2)
- cube(o,"control_strip",(w*.42,2,2),(w*.18,-d/2-1,7),"metal_dark",.3)
- for i in range(4):cylinder(o,"button_"+str(i),.9,.8,(-w*.03+i*4,-d/2-2,7),"stainless",16,.2)
- for x in (-w*.37,w*.37):cube(o,"cabinet_mount_"+str(x),(3,3,6),(x,d*.34,12),"stainless",.3)
+ w,d,h=p["width"],p["depth"],p["height"];o=root("range_hood_integrated");f=p["finish"]
+ # 2026-11-17 repair r4 (thick slab canopy + boxy stub chimney, corner mount cubes on top,
+ # pasted-on control bar, featureless underside): a chimney hood with a slim 4 cm perimeter
+ # rim, a sloped canopy rising from a 2.5 cm front lip to a flat shoulder, and a two-part
+ # telescopic chimney (inner duct + wider upper sleeve). Underside: the rim frames two
+ # recessed baffle filters (dark tray + steel baffles) either side of a centre spine carrying
+ # two opal LED lights. Touch controls are a black glass strip set into the rim front.
+ RH=4.0;ZT=15.0;LIP=2.5
+ cw_=max(20.0,w*.42);cd=min(d*.5,26.0);yc=d/2-cd
+ cube(o,"hood_rim_front",(w,3,RH),(0,-d/2+1.5,RH/2),f,1.2)
+ cube(o,"hood_rim_back",(w,3,RH),(0,d/2-1.5,RH/2),f,1.2)
+ for s in (-1,1):
+  cube(o,"hood_rim_side_%d"%s,(3,d-6,RH),(s*(w/2-1.55),0,RH/2),f,1.2)
+ prism(o,"hood_canopy",[(-d/2+.1,RH-.5),(d/2-.1,RH-.5),(d/2-.1,ZT),(yc,ZT),(-d/2+.1,RH+LIP)],-w/2+.1,w/2-.1,f,2.0)
+ # Underside: centre spine with lights, two baffle filters.
+ cube(o,"filter_centre_spine",(6,d-5.6,1.7),(0,0,RH-.5-.75),f,.6)
+ fw=w/2-6.05;fx=3+fw/2
+ for s in (-1,1):
+  cube(o,"lower_grease_filter_%d"%s,(fw+.4,d-5.4,1.2),(s*fx,0,RH-.5-.6),"metal_dark",.4)
+  pitch=2.2;nb=max(3,int((fw-1.5)/pitch))
+  boxes(o,"filter_baffles_%d"%s,[((.9,d-8,.7),(s*fx+(i-(nb-1)/2)*pitch,0,RH-.5-1.2-.25)) for i in range(nb)],"stainless",.8,2)
+ for i,y in enumerate((-d*.24,d*.24)):
+  cylinder(o,"work_light_%d"%i,1.8,.5,(0,y,RH-.5-1.6-.2),"glass_opal",32,.2)
+ # Touch controls set into the rim front.
+ Ls=min(19.2,w*.32);xc=w/2-6-Ls/2
+ cube(o,"control_strip",(Ls,.35,2.2),(xc,-d/2-.075,RH/2),"glass_ceramic_black",.5)
+ for i in range(4):
+  x=xc-Ls*.375+i*Ls*.25
+  rod(o,"button_%d"%i,(x,-d/2-.15,RH/2),(x,-d/2-.4,RH/2),.42,.42,"stainless",16,.08)
+ # Telescopic chimney.
+ zs=ZT+(h-ZT)*.45
+ cube(o,"duct_neck",(cw_-.6,cd-.6,zs+1-(ZT-.5)),(0,d/2-.3-(cd-.6)/2,(ZT-.5+zs+1)/2),f,.8)
+ cube(o,"chimney_upper_sleeve",(cw_,cd,h-zs),(0,d/2-cd/2,(zs+h)/2),f,.8)
  return o
 
 def door(p):
