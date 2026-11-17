@@ -3,6 +3,7 @@ import math
 from interior_engine.catalog.modeling import root,cube,cylinder,line,soft
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
+from interior_engine.catalog.items.carafe import _catmull
 def pedestal(p):
  o=root("charging_wallbox_pedestal");h=p["height"];post=p["post_width"];body=p["housing"]
  cube(o,"ground_plate",(post+18,post+22,3.5),(0,0,1.75),"metal_dark",1.4)
@@ -21,8 +22,8 @@ def pedestal(p):
  # Holster on the right flank: the plug docks into it, the cable leaves the housing underside.
  cube(o,"plug_holster",(5,9,12),(16+2.5,by,h-30),"metal_dark",1.5)
  cube(o,"electric_vehicle_plug",(4.4,6.4,14),(16+2.6,by,h-27),p["hardware"],2)
- path=[(10,by,h-46.5),(12,by-1,h-60),(20,by-2,h-82),(28,by-1,h-74),(26,by,h-50),(19,by,h-36)]
- line(o,"hanging_charge_cable",path,9,"cable_dark")
+ path=[(10,by,h-46.5),(11,by-1,h-62),(16,by-2,h-80),(24,by-2,h-82),(28,by-1,h-68),(25,by,h-48),(19,by,h-37)]
+ line(o,"hanging_charge_cable",_catmull(path,8),9,"cable_dark")  # smooth drooping loop
  for i,x in enumerate((-post/2-7,post/2+7)):
   cylinder(o,"anchor_bolt_%d"%i,1.6,1,(x,0,3.9),"stainless",20,.2)
  set_dynamic(o,component_rules={"fixed_parts":["ground_plate","pedestal_shaft","shaft_collar","wallbox_carcass"],"regenerated_parts":["hanging_charge_cable"],"material_slots":{"housing":"painted_metal","pedestal":"metal","cable":"black_polymer_proxy"},"anchor_rules":{"electric_vehicle_equipment_unverified":True,"plug_not_operable":True}})
