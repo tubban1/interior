@@ -16,7 +16,7 @@ def flip_top(p):
         cube(ob,tag+"_pivot_hinge",(8,10,5),(x,0,h-t-2),frame,1)
         for yside,yn in ((-1,"front"),(1,"rear")):
             y=yside*d*.36
-            cylinder(ob,tag+"_"+yn+"_caster",p["wheel_radius"],4,(x,y,p["wheel_radius"]),"metal_dark",24,.5)
+            cylinder(ob,tag+"_"+yn+"_caster",p["wheel_radius"],4,(x,y,2),"metal_dark",24,.5)
             cube(ob,tag+"_"+yn+"_brake_tab",(5,7,2),(x,y,p["wheel_radius"]*1.6),"metal_light",.4)
     cube(ob,"cross_tie",(w-2*inset,4,4),(0,0,h*.4),frame,1)
     cube(ob,"pivot_lock_handle",(12,3,3),(w/2-inset,0,h-9),"metal_light",1)
