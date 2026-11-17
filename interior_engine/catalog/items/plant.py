@@ -226,6 +226,11 @@ def _snake_banded(r, base, top, spread, V, F, FM, n, rad):
     leaning 9-15 deg. Cross-bands follow whole rows of a blade whose rows are sheared into a
     smooth chevron / wave per leaf (shift), so band borders are clean zig-zag lines; an even
     2 mm yellow margin column and rim. FM indices refer to SNAKE_MATS. Deterministic (seeded r)."""
+    # 2026-11-17 repair r5 (machine gate: 1 face with corner normals opposed to its face normal):
+    # the blade tip closed to a 0.4 mm wide but 1.2 mm thick sliver (min_half .02), so the last
+    # front margin quad of a twisted blade folded past its neighbours. The tip now keeps a
+    # 1.2 mm blunt point (min_half .06): every face keeps >= 0.3 normal agreement over the
+    # parameter range. Mesh density is unchanged.
     NU, NV = 64, 5
     for i in range(n):
         t = i / max(1, n - 1)
@@ -256,7 +261,7 @@ def _snake_banded(r, base, top, spread, V, F, FM, n, rad):
             sc = (q + .5) / NU * L
             return 2 if any(a <= sc < e for a, e in bands) else ground
         thick_blade(V, F, FM, b, yaw, pitch, L, W, _snake_w, droop, .5, NU, NV, (.3, .12), 0.0, tw,
-                    face_mat=face_mat, edge_mat=3, shift=shift, margin_cm=.2, min_half=.02,
+                    face_mat=face_mat, edge_mat=3, shift=shift, margin_cm=.2, min_half=.06,   # r5: see below
                     fold_fn=lambda u: .55 - .4 * u, wave=r.uniform(.02, .04), waves=r.uniform(2, 3), wave_phase=ph)
 
 
@@ -408,7 +413,8 @@ def install(register):
           "seed": seed(5)}
     tmd = meta(22, 38, "surface", "surface", "Small potted plant for a table, sideboard or shelf: default a Sansevieria 'Laurentii' rosette of solid banded, yellow-edged blades in a glazed cylinder pot.", {"top": 3})
     # 2026-11-17 repair r3: measured bounds of the default (rebuilt snake rosette)
-    tmd["bbox_cm"] = {"min": [-8.71, -8.398, 0.0], "max": [8.124, 7.655, 37.196], "size": [16.835, 16.053, 37.196]}
+    # (r5: blunt 1.2 mm blade tips, re-measured)
+    tmd["bbox_cm"] = {"min": [-8.715, -8.398, 0.0], "max": [8.124, 7.656, 37.196], "size": [16.839, 16.054, 37.196]}
     tmd["decor"]["canopy_cm"] = [16.84, 16.05]
     register("plant", "tabletop", tabletop, tp,
              tmd,

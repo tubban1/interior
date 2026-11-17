@@ -13,7 +13,7 @@ from interior_engine.catalog.items.lamp import lathe, _round, _spline
 from interior_engine.catalog.items._casework import set_dynamic
 from interior_engine.catalog.items._decor import rng, mesh_object, add_leaf, add_sweep, curve_pts, vessel_profile, decor_meta, bisque_foot, GLAZED, GOLDEN
 from interior_engine.catalog.items._festive import lathe_into
-from interior_engine.catalog.items.tableware import material_variant, tinted_glass, tinted_water, use_material
+from interior_engine.catalog.items.tableware import material_variant, clear_glass, clear_water, use_material
 
 FINISHES = ["ceramic", "ceramic_sage", "ceramic_charcoal", "terracotta", "glass"]
 
@@ -245,12 +245,14 @@ def bud(p):
         # thin-walled): 4.5 mm tinted glass wall and a solid 9.5 mm base, tinted water to ~45 %.
         wall = .45
         ob = lathe(o, "vase", vessel_profile(outer, wall, floor_t), mat, 64)
-        use_material(ob, tinted_glass("glass_vase", "#D6E5DF", .05, .88, wall))
+        # r5 (still an opaque grey-green body, water and stem hidden): alpha-blended clear glass
+        # and water (see tableware.clear_glass) - the stem and the waterline show through.
+        use_material(ob, clear_glass("glass_vase_clear"))
         lvl = h * .45
         pts = [(r - wall - .05, z) for r, z in outer if floor_t + .4 < z < lvl]
         if pts:
             wprof = [(0.0, floor_t + .03), (max(.1, pts[0][0] - .4), floor_t + .03)] + pts + [(pts[-1][0], lvl), (0.0, lvl)]
-            use_material(lathe(o, "water", wprof, "water_clear", 48), tinted_water())
+            use_material(lathe(o, "water", wprof, "water_clear", 48), clear_water())
     else:
         _body(o, outer, mat, d)
     if p["contents"] == "flower":

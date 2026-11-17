@@ -164,6 +164,30 @@ def _tube(o,part,pts,radius,mat,fillet=4.0):
     return mesh_object(o,part,V,F,[mat],face_mats=FM,smooth=True)
 
 
+def _annulus_y(o,part,cx,cz,r0,r1,y0,y1,mat,seg=64):
+    """Closed flat ring (rectangular section r0..r1, y0..y1) around the Y axis through (cx,cz)."""
+    V=[]
+    for r,y in ((r0,y0),(r1,y0),(r1,y1),(r0,y1)):
+        V+=[(cx+r*math.cos(2*math.pi*k/seg),y,cz+r*math.sin(2*math.pi*k/seg)) for k in range(seg)]
+    F=[]
+    for b in range(4):
+        b2=(b+1)%4
+        for k in range(seg):
+            k2=(k+1)%seg;F.append((b*seg+k,b*seg+k2,b2*seg+k2,b2*seg+k))
+    ob=mesh_object(o,part,V,_orient(V,F),[mat],smooth=False)
+    for poly in ob.data.polygons:poly.use_smooth=abs(poly.normal.y)<.5
+    return ob
+
+
+def _framed(o,part,size,origin,theta,du,dy,dn,mat,bevel=2):
+    """Box in a frame turned by theta about Y around origin: size/offsets are (u, y, n) with
+    u = local X = (cos t, 0, -sin t) and n = local Z = (sin t, 0, cos t)."""
+    c,s_=math.cos(theta),math.sin(theta)
+    ob=cube(o,part,size,(origin[0]+du*c+dn*s_,origin[1]+dy,origin[2]-du*s_+dn*c),mat,bevel_mm=bevel)
+    ob.rotation_euler[1]=theta
+    return ob
+
+
 def generate(p):
     w,d,h,m=p["width"],p["depth"],p["height"],p["finish"]
     o=root("exercise_bike_recumbent")
@@ -198,48 +222,76 @@ def generate(p):
         V,F=_extrude_data(inner,y0,y1)
         mesh_object(o,"housing_side_panel_%d"%sy,V,F,[m],smooth=True,bevel_mm=3)
         _cyl_y(o,"flywheel_hub_cap_%d"%sy,4.5,.8,(xa,sy*(hw_y+1.0),za),"metal_light",48,2)
+    # 2026-11-17 repair r5 (housing read as a plain cream disc): each side panel carries a dark
+    # moulded ring, a bright bearing ring round the hub cap and three cooling slots on the tail.
+    tdx,tdz=beam_end-4-xa,zb+2-za;tl=math.hypot(tdx,tdz);tdx/=tl;tdz/=tl
+    slot_t=math.atan2(-tdx,-tdz)                  # slot long axis (local X) = (-tdz, tdx)
+    for sy in (-1,1):
+        yo=sy*(hw_y+.7)                         # panel outer face
+        _annulus_y(o,"housing_trim_ring_%d"%sy,xa,za,shr*.62,shr*.69,*sorted((yo-sy*.2,yo+sy*.3)),SHELL)
+        _annulus_y(o,"hub_bearing_ring_%d"%sy,xa,za,5.1,6.0,*sorted((yo-sy*.2,yo+sy*.22)),"stainless",48)
+        for k,(L,sl) in enumerate(((shr*.90,7.0),(shr*1.02,6.4),(shr*1.14,5.0))):
+            sc_=cube(o,"housing_vent_slot_%d_%d"%(sy,k),(sl,.4,.9),(xa+tdx*L,yo,za+tdz*L),"rubber_black",bevel_mm=1.5)
+            sc_.rotation_euler[1]=slot_t
     _cyl_y(o,"crank_axle",1.6,2*(hw_y+3),(xa,0,za),"stainless",24,1)
-    crank=17.0;ang=math.radians(35);yc=hw_y+2.1
+    # 2026-11-17 repair r5 (cranks/pedals stubby and unclear): dark forged crank arms with a boss
+    # at the axle and an eye at the pedal end, a visible spindle, and reclined recumbent
+    # footplates (toe up-forward, sole facing the rider) with ribbed tread, heel lip and an
+    # arched foot strap, all built in one tilted frame per pedal.
+    crank=17.5;ang=math.radians(35);yc=hw_y+2.1;pt=math.radians(-60)
     for sy,sg in ((-1,1),(1,-1)):
         px,pz=xa+sg*crank*math.cos(ang),za+sg*crank*math.sin(ang)
         y=sy*yc
-        _cyl_y(o,"crank_boss_%d"%sy,3.2,1.8,(xa,y,za),"stainless",32,3)
-        _beam(o,"crank_arm_%d"%sy,(xa,y,za),(px,y,pz),(1.8,3.6),"stainless",6)
-        _cyl_y(o,"pedal_spindle_%d"%sy,.8,3.4,(px,sy*(yc+1.4),pz),"stainless",16,.5)
-        py=sy*(yc+2.4+5.5)
-        cube(o,"pedal_%d"%sy,(2.0,11,13),(px,py,pz),FR,bevel_mm=4)
-        cube(o,"pedal_tread_%d"%sy,(.6,10,12),(px-1.2,py,pz),"rubber_black",bevel_mm=2)
-        cube(o,"pedal_heel_cup_%d"%sy,(5,11,1.4),(px-2.6,py,pz-6.6),FR,bevel_mm=4)
-        cube(o,"pedal_strap_%d"%sy,(.7,11.4,4.2),(px-6.0,py,pz+2.5),"vinyl_charcoal",bevel_mm=2)
+        _cyl_y(o,"crank_boss_%d"%sy,3.4,2.2,(xa,y,za),FR,32,3)
+        _cyl_y(o,"crank_boss_cap_%d"%sy,1.9,.8,(xa,sy*(yc+1.2),za),"stainless",32,2)
+        _beam(o,"crank_arm_%d"%sy,(xa,y,za),(px,y,pz),(1.8,3.4),FR,6)
+        _cyl_y(o,"crank_eye_%d"%sy,2.5,2.0,(px,y,pz),FR,32,3)
+        _cyl_y(o,"pedal_spindle_%d"%sy,.9,3.6,(px,sy*(yc+1.5),pz),"stainless",16,.5)
+        py=sy*(yc+2.9+5.25);P=(px,py,pz)
+        _framed(o,"pedal_%d"%sy,(14,10.5,2.4),P,pt,0,0,0,SHELL,5)
+        for k in range(5):
+            _framed(o,"pedal_tread_%d_%d"%(sy,k),(1.3,9.4,.5),P,pt,-3.6+k*2.1,0,1.35,"rubber_black",1.5)
+        _framed(o,"pedal_heel_cup_%d"%sy,(1.6,10.0,4.6),P,pt,-6.0,0,2.9,SHELL,4)
+        _framed(o,"pedal_strap_%d"%sy,(3.8,11.0,.6),P,pt,2.6,0,5.2,"rubber_black",2)
         for sx in (-1,1):
-            cube(o,"pedal_strap_side_%d_%d"%(sy,sx),(5.4,.7,4.2),(px-3.3,py+sx*5.35,pz+2.5),"vinyl_charcoal",bevel_mm=2)
+            _framed(o,"pedal_strap_side_%d_%d"%(sy,sx),(4.0,.6,6.0),P,pt,2.6,sx*5.3,2.4,"rubber_black",2)
     _beam(o,"front_leg",(xa+shr*.4,0,za-shr*.6),(xf,0,cap+rs-1),(7,6),FR)
     # ---- one-piece contoured recumbent seat -----------------------------------------
     seat_top=max(48.0,h*.46)
     zp=seat_top-8                               # shell line under the pan (cushion 1+7 above)
     Lp,Ra,turn,Lb=30.0,16.0,-66.0,40.0
-    path=_trace((xs+18,zp),180,[("line",Lp),("arc",Ra,turn),("line",Lb)],1.2)
+    path=_trace((xs+18,zp),180,[("line",Lp),("arc",Ra,turn),("line",Lb)],.6)
     S=Lp+Ra*math.radians(abs(turn))+Lb
     s_pan=Lp/S;s_back=(Lp+Ra*math.radians(abs(turn)))/S
     def blend(s,a,b,v0,v1):
         t=min(1.0,max(0.0,(s-a)/(b-a)));t=t*t*(3-2*t);return v0+(v1-v0)*t
     def half(s):
         return blend(s,s_back,1.0,blend(s,s_pan,s_back,23.0,22.0),19.0)
+    a0=Lp+Ra*math.radians(abs(turn))
+    seams=[8.5,15.0,21.5,28.0]+[a0+4.5+6.3*k for k in range(5)]
     def front(s,u):
         au=abs(u);R=(1-au**8)**.5;E=(1-abs(2*s-1)**14)**.5
         base_t=blend(s,s_pan,s_back,7.0,5.5)
         sb=(s-s_back)/(1-s_back)
         lumbar=2.2*math.exp(-((sb-.22)/.13)**2)*(1-u*u) if s>s_back else 0.0
         bol=blend(au,.55,.9,0,1)*blend(s,s_pan,s_back,2.0,3.2)
-        return 1.0+(base_t+lumbar+bol)*R*E
+        # 2026-11-17 repair r5 (plain bucket with a flat grey inset): the centre field of the pan
+        # and the backrest is channel-stitched leather (real grooves between padded channels)
+        # between the raised side bolsters; no flat contrast panel.
+        g=0.0
+        if au<.7:
+            for q in seams:
+                g=max(g,math.exp(-((s*S-q)/.7)**2))
+            g*=blend(au,.50,.68,1.0,0.0)
+        return 1.0+(base_t+lumbar+bol)*R*E-.75*g*E
     def back(s,u):
         E=(1-abs(2*s-1)**14)**.5
         return 1.5+1.2*(1-u*u)*E
     def fmat(s,u):
-        return 2 if (s>s_back+.03 and abs(u)<.6 and s<.95) else 0
+        return 0
     us=[-math.cos(math.pi*j/26) for j in range(27)]
     V,F,M=_sweep_data(path,us,half,front,back,fmat,1)
-    mesh_object(o,"seat_shell_and_cushion",V,F,[UPH,SHELL,MESH_FAB],face_mats=M,smooth=True)
+    mesh_object(o,"seat_shell_and_cushion",V,F,[UPH,SHELL],face_mats=M,smooth=True)
     cum,N=_frame(path)
     def on_path(s_cm,off):
         k=min(range(len(cum)),key=lambda i:abs(cum[i]-s_cm))
@@ -256,24 +308,36 @@ def generate(p):
         _tube(o,"side_handle_%d"%sy,pts,1.4,FR,fillet=3.5)
         rod(o,"side_grip_%d"%sy,(xs+12,sy*27.5,plate_z-4),(xs+27,sy*27.5,plate_z-4),2.0,2.0,"rubber_black",24,.8)
     # ---- console mast, console, handlebar ------------------------------------------
-    cx,cz=xa-10,h-7.27
+    # 2026-11-17 repair r5 (undersized console on a thin stem, no resistance control): a stouter
+    # mast, a 30 x 19 cm console with a framed display (workout-profile bars), a key row, and a
+    # resistance knob on the rider side of the mast.
+    tilt=math.radians(30);ct,ch_=7.0,19.0
+    cx=xa-10;cz=h-((ch_/2-.8)*math.cos(tilt)+(ct/2-.8)*math.sin(tilt)+.8)
     M0=Vector((xa-2,0,za+shr-3));M1=Vector((cx,0,cz-2))
-    _beam(o,"console_mast",tuple(M0),tuple(M1),(6,7),FR,5)
-    _beam(o,"console_mast_boot",tuple(M0),tuple(M0+(M1-M0)*.16),(9,10),"rubber_black",6)
-    tilt=math.radians(30)
-    con=cube(o,"console_housing",(6,26,14),(cx,0,cz),SHELL,bevel_mm=8)
+    _beam(o,"console_mast",tuple(M0),tuple(M1),(8,9),FR,6)
+    _beam(o,"console_mast_boot",tuple(M0),tuple(M0+(M1-M0)*.16),(11,12),"rubber_black",8)
+    C=(cx,0,cz);ft=tilt-math.pi/2               # face frame: n = face normal (rider side, up), u = up the face
+    con=cube(o,"console_housing",(ct,30,ch_),C,SHELL,bevel_mm=8)
     con.rotation_euler[1]=tilt
-    nx,nz=-math.cos(tilt),math.sin(tilt)        # console face normal (toward the rider, up)
-    scr=cube(o,"console_display",(.4,18,9),(cx+nx*3.1,0,cz+nz*3.1),"display_gloss_black",bevel_mm=1)
-    scr.rotation_euler[1]=tilt
+    _framed(o,"console_display",(11.0,22,.5),C,ft,2.4,0,ct/2+.1,"display_gloss_black",1)
+    for k,bh in enumerate((2.2,3.4,4.6,6.0,7.2,6.0,4.4,5.4,3.2,2.0)):
+        _framed(o,"console_profile_bar_%d"%k,(bh,1.2,.2),C,ft,-1.6+bh/2,-8.1+k*1.8,ct/2+.4,"ceramic_white",.4)
+    for k in range(5):
+        _framed(o,"console_key_%d"%k,(1.8,3.0,.6),C,ft,-6.3,-8.0+k*4.0,ct/2+.2,"stainless" if k==2 else "metal_light",2)
+    mt=(M1-M0).normalized();kn=Vector((-mt.z,0,mt.x))    # mast normal toward the rider
+    K=M0+(M1-M0)*.42;kt=math.atan2(kn.x,kn.z)
+    for part,r_,ln,off,mat_ in (("resistance_knob_stem",1.3,2.6,4.5+1.0,FR),("resistance_knob_collar",3.3,.5,4.5+1.9,"stainless"),
+                               ("resistance_knob",2.9,2.4,4.5+3.3,"rubber_black")):
+        kb=cylinder(o,part,r_,ln,tuple(K+kn*off),mat_,vertices=40,bevel_mm=2 if ln>1 else 1)
+        kb.rotation_euler[1]=kt
     H=M0+(M1-M0)*.72;hx,hz=H.x,H.z
-    cube(o,"handlebar_clamp",(8,9,7),(hx,0,hz),FR,bevel_mm=6)
+    cube(o,"handlebar_clamp",(11.5,10.5,7),(hx,0,hz),FR,bevel_mm=6)
     bar=[(hx-10,-21,hz-13),(hx,-21,hz),(hx,21,hz),(hx-10,21,hz-13)]
     _tube(o,"handlebar",bar,1.5,FR,fillet=5.0)
     for sy in (-1,1):
         rod(o,"handlebar_grip_%d"%sy,(hx-3,sy*21,hz-3.9),(hx-10.4,sy*21,hz-13.5),2.0,2.0,"rubber_black",24,.8)
-    set_dynamic(o,component_rules={"topology":"connected recumbent cycle: stabiliser feet, main beam, seat rail and carriage, one-piece contoured seat on post and strut, teardrop flywheel housing, crank bosses, crank arms and strapped pedals, console mast with U handlebar, side grab handles",
-                                   "material_slots":{"frame":FR,"housing":SHELL,"housing_panels":m,"upholstery":UPH,"back_insert":MESH_FAB,"grips":"rubber_black"}},
+    set_dynamic(o,component_rules={"topology":"connected recumbent cycle: stabiliser feet, main beam, seat rail and carriage, one-piece contoured seat on post and strut, teardrop flywheel housing, crank bosses, crank arms and strapped reclined pedals, console mast with resistance knob and U handlebar, console with display and keys, side grab handles",
+                                   "material_slots":{"frame":FR,"housing":SHELL,"housing_panels":m,"upholstery":UPH,"grips":"rubber_black"}},
                 support_surfaces=[])
     return o
 

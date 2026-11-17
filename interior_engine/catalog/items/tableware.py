@@ -86,6 +86,37 @@ def tinted_water(key="water_tinted", color="#D3E5E1", rough=.02):
     return material_variant("water_clear", key, color=color, rough=rough, transmission=.95, preview_alpha=.35)
 
 
+def clear_glass(key, color="#9CBFB7", alpha=.3, rough=.04):
+    """Alpha-blended clear glass (2026-11-17 repair r5). The r3 tinted TRANSMISSION glass still
+    rendered as an opaque grey-green solid in the QA rig: on the re-imported GLB EEVEE refracts a
+    transmissive mesh as one solid lens of the object's size, so nothing inside the vessel
+    (water, stems, a tealight) is ever seen and the body just shows the tinted world colour.
+    Here the glass has no transmission; it is a thin, faintly aqua, glossy film exported as glTF
+    alphaMode BLEND (constant Alpha < 1) and single-sided, so every renderer simply blends the
+    near outer wall and the far inner wall over whatever is really behind / inside it: contents
+    stay visible, the wall and the heavy base read as glass, in EEVEE and in three.js alike.
+    Opt-in: only the Forms that call it change; pbr 'glass' and tinted_glass() are untouched."""
+    import bpy
+    name = "Interior/" + key
+    done = bpy.data.materials.get(name) is not None
+    m = material_variant("glass", key, color=color, rough=rough, transmission=0.0, preview_alpha=alpha)
+    if done:
+        return m
+    p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    p.inputs["Alpha"].default_value = alpha
+    p.inputs["Specular IOR Level"].default_value = .5
+    m.surface_render_method = "BLENDED"
+    m.use_raytrace_refraction = False
+    m.use_backface_culling = True          # glTF doubleSided = false: two layers, not four
+    return m
+
+
+def clear_water(key="water_blend", color="#86BDD0", alpha=.42, rough=.03):
+    """Still water as an alpha-blended pale blue body (r5, same reasoning as clear_glass): it
+    tints what is seen through it, so the fill level reads as a clear waterline."""
+    return clear_glass(key, color, alpha, rough)
+
+
 def use_material(ob, mat):
     """Replace every material slot of ob with mat (a bpy material)."""
     for i in range(len(ob.data.materials)):
@@ -260,7 +291,7 @@ def _hero_tumbler(o, part, R, H, wall, fill, x, y, z):
         outer.append((rb + (R - rb) * t, rh + (top_z - rh) * t))
     prof = vessel_profile(outer, wall, floor_t, .1, .45)
     ob = _offset(lathe(o, part, prof, "glass", 96), x, y, z)
-    use_material(ob, tinted_glass("glass_tumbler", "#D8E6E1", .045, .9, wall))
+    use_material(ob, clear_glass("glass_tumbler_clear"))        # r5: was tinted transmission (opaque in QA)
     if fill > 0:
         chain = list(reversed(prof[4 + len(outer) + 5:]))      # inner wall, z ascending
         last_r = chain[2][0]
@@ -272,7 +303,7 @@ def _hero_tumbler(o, part, R, H, wall, fill, x, y, z):
         # meniscus: the surface climbs ~1 mm up the wall, flat in the middle
         wp += [(rin(top + .1) - g, top + .1), (rin(top) - .16, top + .03), (rin(top) - .45, top + .006), (0, top)]
         w = _offset(lathe(o, part + "_water", wp, "water_clear", 96), x, y, z)
-        use_material(w, tinted_water())
+        use_material(w, clear_water())
     return H
 
 
@@ -287,14 +318,14 @@ def build_glass(o, part, style, scale, wall_mm, fill, x=0.0, y=0.0, z=0.0, hero=
         prof, bowl, inner_floor = wine_profile(R, H, wall)
         gob = _offset(lathe(o, part, prof, "glass", 64), x, y, z)
         if hero:
-            use_material(gob, tinted_glass("glass_tumbler", "#D8E6E1", .045, .9, wall))
+            use_material(gob, clear_glass("glass_tumbler_clear"))
         if fill > 0:
             top = inner_floor + (H - inner_floor) * fill
             wp = [(0, inner_floor + .02)] + [(max(.1, r - wall - .03), zz) for r, zz in bowl if inner_floor < zz < top] + \
                  [(max(.1, _ring_r(bowl, top) - wall - .03), top), (0, top)]
             wob = _offset(lathe(o, part + "_water", wp, "water_clear", 64), x, y, z)
             if hero:
-                use_material(wob, tinted_water())
+                use_material(wob, clear_water())
         return H
     floor_t = max(.6, .09 * H)
     outer_taper = .88
