@@ -29,7 +29,7 @@ def multi_cubby(p):
     for side in (-1,1):
         for j in range(n):
             x=-w/2+(j+.5)*w/n
-            cube(ob,f"label_{side}_{j}",(w/n*.56,0.7,1.4),(x,side*(d/2+.35),h-5),edge,.2)
+            cube(ob,f"label_{side}_{j}",(w/n*.56,0.7,1.4),(x,side*(d/2-.35),h-5),edge,.2)
     set_dynamic(ob,component_rules={"fixed_parts":["center_spine","plinth"],"stretch_zone":["top_counter","bottom_deck","center_spine"],"material_slots":{"shell":"cabinet_body","edge":"counter_and_labels"},"anchor_rules":{"floor_contact":"plinth","double_access":True,"load_rating":"not_certified"}},support_surfaces=[{"name":"top_counter","kind":"storage","surface_height_cm":h,"size_cm":[w,d],"center_cm":[0,0,h],"max_load_kg":10}])
     return ob
 
