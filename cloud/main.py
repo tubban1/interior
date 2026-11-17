@@ -55,6 +55,10 @@ app=FastAPI(title="Interior Cloud MCP",docs_url=None,redoc_url=None,
             openapi_url=None,lifespan=lifespan)
 app.include_router(account_portal.ROUTER)
 app.include_router(legal_pages.router)
+# Owner-authorized Issue 120 exact-SHA batch; remove after close.
+import release_ingress_20261117
+app.include_router(release_ingress_20261117.router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[BASE_URL] + [
@@ -271,3 +275,4 @@ def viewer_stylesheet():
 # its registered URL has changed. Starlette requires specific mount first.
 app.mount("/anonymous", mcp.streamable_http_app())
 app.mount("/", mcp.streamable_http_app())
+
