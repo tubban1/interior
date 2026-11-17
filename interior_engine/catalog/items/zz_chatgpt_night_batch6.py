@@ -83,27 +83,38 @@ def _r6_disc_grid(parent,part,centers,radius,z_low,z_high,material,seg=12):
  return ob
 
 def built_in_niche(p):
- # Round-6 repair: a wall-coloured plaster surround (reads as a piece of wall) with a
- # timber-lined recess set back behind a shadow reveal, two shelves and visible lighting.
+ # Round-8 repair: built like a real recessed niche insert. A wall-coloured plaster flange is the
+ # only part that sits in the wall face; behind it a smaller galvanised back-box carries the
+ # timber lining, two shelves, aluminium LED channels and two puck downlights in the head.
  w,d,h=p["width"],p["depth"],p["height"];o=root("built_in_niche_rect");f=p["finish"]
  ow,oh=w-10,h-10
- for s in (-1,1):cube(o,"plaster_jamb_%s"%s,(5,d,h),(s*(w/2-2.5),0,h/2),"wall_paint",.8)
- cube(o,"plaster_sill",(ow+.4,d-.1,5),(0,0,2.55),"wall_paint",.8)
- cube(o,"plaster_head",(ow+.4,d-.1,5),(0,0,h-2.55),"wall_paint",.8)
- cube(o,"plaster_back",(ow+.4,1.9,oh+.4),(0,d/2-1,h/2),"wall_paint",.3)
+ for s in (-1,1):cube(o,"plaster_jamb_%s"%s,(5,2,h),(s*(w/2-2.5),-d/2+1,h/2),"wall_paint",.8)
+ cube(o,"plaster_sill",(ow+.4,1.9,5),(0,-d/2+1,2.55),"wall_paint",.8)
+ cube(o,"plaster_head",(ow+.4,1.9,5),(0,-d/2+1,h-2.55),"wall_paint",.8)
+ for s in (-1,1):cube(o,"backbox_side_%s"%s,(1.5,d-1.8,oh+3.2),(s*(ow/2+.75),.9,h/2),"metal_light",.5)
+ cube(o,"backbox_bottom",(ow+2.8,d-2.35,1.5),(0,.675,4.25),"metal_light",.5)
+ cube(o,"backbox_top",(ow+2.8,d-2.35,1.5),(0,.675,h-4.25),"metal_light",.5)
+ cube(o,"backbox_rear",(ow+2.8,1.9,oh+2.9),(0,d/2-1,h/2),"metal_light",.5)
+ cube(o,"led_driver_box",(14,6,2.4),(ow*.2,3,h-2.35),"metal_dark",.8)
  for s in (-1,1):cube(o,"liner_side_%s"%s,(1.2,d-2.6,oh),(s*(ow/2-.55),-.7,h/2),f,.6)
  cube(o,"liner_floor",(ow-2,d-2.65,1.2),(0,-.675,5.62),f,.6)
  cube(o,"liner_ceiling",(ow-2,d-2.65,1.2),(0,-.675,h-5.62),f,.6)
  cube(o,"liner_back",(ow-2,1.2,oh-2),(0,d/2-2.5,h/2),f,.3)
- ledy=d/2-3.75
+ # LED channels: aluminium extrusion fixed under the shelf / head near the front edge, with a
+ # warm opal diffuser standing 2 mm proud of it.
+ ledy=-d/2+4.8
+ def led(tag,zu):
+  cube(o,tag,(ow-6,1.6,.7),(0,ledy,zu-.3),"metal_light",.6)
+  cube(o,tag+"_diffuser",(ow-7,1.0,.3),(0,ledy,zu-.7),"bulb_opal",.6)
  for i,zs in enumerate((h*.36,h*.66)):
   cube(o,"display_shelf_%d"%i,(ow-2,d-5.5,2.4),(0,-.25,zs),f,.8)
-  cube(o,"shelf_led_bar_%d"%i,(ow-6,1.4,1.0),(0,ledy,zs-1.65),"glass_opal",.3)
- cube(o,"head_led_bar",(ow-6,1.4,1.0),(0,ledy,h-6.67),"glass_opal",.3)
+  led("shelf_led_bar_%d"%i,zs-1.15)
+ zh=h-6.17
+ led("head_led_bar",zh)
  for s in (-1,1):
   x=s*ow*.27
-  cylinder(o,"downlight_trim_%s"%s,3.4,.6,(x,-d*.1,h-6.47),"stainless",32,.3)
-  cylinder(o,"downlight_%s"%s,2.6,.6,(x,-d*.1,h-6.7),"glass_opal",32,.2)
+  cylinder(o,"downlight_trim_%s"%s,3.2,2.0,(x,d*.05,zh-1.0),"stainless",48,1.5)
+  cylinder(o,"downlight_%s"%s,2.5,.5,(x,d*.05,zh-1.9),"bulb_opal",48,.8)
  return o
 
 def ceiling_panel(p):
