@@ -5,9 +5,9 @@ front of it (-Y side), hooks at z=0 and the cable sags below them (geometry hang
 Parts: ``hooks`` (black steel cup hooks with wall roses), ``cable`` (6 mm dark flex along true
 catenaries riding over each hook cup, end cap on the left, a J-curved lead with a tapered strain
 relief on the right), ``plug_body`` and ``plug_pins`` (moulded plug, flat brass blades),
-``sockets``, ``bulb_glass`` (hollow clear glass envelopes), ``filaments`` (brass leads inside the
-glass) and ``bulbs`` (the LED filament cores, Interior/bulb_string, 2200 K, emission 0 = off;
-evening / night presets raise its strength). Bulbs are spaced evenly along the
+``sockets``, ``bulb_glass`` (hollow amber-tinted glass envelopes, alpha-blended), ``filaments``
+(brass leads inside the glass) and ``bulbs`` (the LED filament cores, Interior/bulb_string_lit,
+2200 K, lit by default since repair r5). Bulbs are spaced evenly along the
 cable length; every bulb is listed in metadata.light_sources. Deterministic (no random numbers).
 """
 import math
@@ -17,6 +17,7 @@ from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items._casework import set_dynamic
 from interior_engine.catalog.items._decor import mesh_object, add_sweep, decor_meta
 from interior_engine.catalog.items._festive import lathe_into, sphere_profile, rounded_box
+from interior_engine.catalog.items.tableware import clear_glass, use_material
 
 Y_CABLE = -2.8
 BULBS = {  # visible description per style
@@ -119,13 +120,24 @@ def wall_drape(p):
     # 2026-11-17 repair r3 (bare vertical stub plug): the power lead leaves the right hook in a
     # soft J-curve away from the wall line, then hangs to a tapered strain relief and a moulded
     # rectangular plug with two clearly visible flat brass blades.
+    # 2026-11-17 repair r5 (the lead still left the hook abruptly): it now continues the cable's
+    # own direction off the hook (cubic Hermite from the cable tangent to plumb, no kink) through
+    # a wide quarter turn, then hangs with the slight bow of a cord that was coiled, to the same
+    # plug position as before (bbox unchanged).
     lead = []
     if p["lead"] > .5:
         ld = p["lead"]
-        for k in range(1, 15):
-            u = k / 14
-            lead.append(end_r + Vector((2.6 * math.sin(math.pi / 2 * min(1, u * 2.2)) + .6 * u, 0,
-                                        -ld * (.18 * u + .82 * u ** 1.6))))
+        ax, az = 3.2, min(8.0, ld * .5)
+        t0v = Vector((1.0, 0.0, -.8 * s)).normalized()
+        mag = 1.15 * math.hypot(ax, az)
+        for k in range(1, 13):
+            t = k / 12
+            h10, h01, h11 = t ** 3 - 2 * t * t + t, -2 * t ** 3 + 3 * t * t, t ** 3 - t * t
+            lead.append(end_r + Vector((min(ax, h10 * mag * t0v.x + h01 * ax), 0,
+                                        h10 * mag * t0v.z - h01 * az - h11 * mag)))
+        for k in range(1, 11):
+            u = k / 10
+            lead.append(end_r + Vector((ax - .45 * math.sin(math.pi * u), 0, -az - (ld - az) * u)))
     V, F, FM = [], [], []
     add_sweep(V, F, FM, 0, pts + lead, [CR] * (len(pts) + len(lead)), 8)
     # end cap on the left end (moulded strain relief)
@@ -178,8 +190,10 @@ def wall_drape(p):
         c = base + Vector((0, 0, bh * .5))
         if sock_l:
             lathe_into(GV, GF, GM, 0, _shell_profile(outer, bh, SHELL_T), base, 28)
-            z0, z1 = bh * .26, bh * .74
-            lathe_into(V, F, FM, 0, _core_profile(z0, z1), base, 16)
+            # r5 (bulbs read as small, low-contrast grey dots): a larger warm filament cluster
+            # (1.5 cm across, was 0.9 cm) fills more of the envelope.
+            z0, z1 = bh * .2, bh * .78
+            lathe_into(V, F, FM, 0, _core_profile(z0, z1, .75 if style == "globe" else .6), base, 16)
             nk = base + Vector((0, 0, bh + .2))
             for dx in (-.22, .22):
                 add_sweep(WV, WF, WM, 0, [nk + Vector((dx, 0, 0)), base + Vector((dx * .8, 0, z1 - .15))], [.045, .045], 6)
@@ -189,9 +203,16 @@ def wall_drape(p):
                        "position_cm": [round(c.x, 2), round(c.y, 2), round(c.z, 2)],
                        "color_temperature_k": p["color_temperature"], "power_w": .5 if style != "fairy" else .06,
                        "luminous_flux_lm": 40 if style != "fairy" else 5, "glow_objects": ["bulbs"]})
-    mesh_object(o, "bulbs", V, F, ["bulb_string"], FM)
+    # 2026-11-17 repair r5 (bulb glass opaque white / grey, no glow): the white transmissive glass
+    # rendered as an opaque pale solid that hid the core. The envelopes are now alpha-blended
+    # amber-tinted glass (see tableware.clear_glass; vintage festoon bulbs), so the filament core
+    # is seen inside and the bulbs contrast with a light wall; and the core is the lit emitter
+    # (Interior/bulb_string_lit, 2200 K) by default, so the string glows in the catalogue view.
+    # The "bulbs" child / slot 0 is unchanged for the string_lights_lit preset and light_sources.
+    mesh_object(o, "bulbs", V, F, ["bulb_string_lit"], FM)
     if GV:
-        mesh_object(o, "bulb_glass", GV, GF, ["glass"], GM)
+        use_material(mesh_object(o, "bulb_glass", GV, GF, ["glass"], GM),
+                     clear_glass("bulb_glass_amber", "#E2AA5C", .5, .08))
     if SV:
         mesh_object(o, "sockets", SV, SF, ["cable_dark"], SM)
     if WV:
@@ -211,7 +232,7 @@ def install(register):
         "lead": number("lead", 25, 0, 80, "Loose power lead hanging from the right-hand end"),
         "color_temperature": {"type": "number", "default": 2200, "minimum": 1800, "maximum": 3000, "unit": "kelvin",
                               "description": "Bulb colour temperature written to metadata.light_sources"}},
-        {"bbox_cm": {"min": [-102.36, -5.29, -31.34], "max": [104.83, 0, 1.6], "size": [207.19, 5.29, 32.94]}, "mount": "wall",
+        {"bbox_cm": {"min": [-102.171, -5.291, -31.335], "max": [104.83, 0, 1.3], "size": [207.001, 5.291, 32.635]}, "mount": "wall",
          "clearance_cm": {"front": 10, "above_floor_min": 120, "to_lamp": 30}, "support_surfaces": [], "role": "decor",
          "description": "Festoon string lights hung on a wall in catenary swags from black steel cup hooks; clear glass bulbs with warm 2200 K LED filament cores. Origin = hook line centre on the wall face (y=0), hangs to -Z, room on -Y.",
          "light_sources": [{"name": "bulb_00", "object": "bulbs", "kind": "point", "position_cm": [-95.24, -2.8, -10.95],

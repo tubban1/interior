@@ -123,17 +123,25 @@ def _noise(x, y, cell):
     return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy
 
 
-def _pile_round(o, part, R, base, material, gain=1.8, dr=.4, dt=1.4, rib=2.4):
+def _pile_round(o, part, R, base, material, gain=1.8, dr=.4, dt=1.4, rib=2.4, band=6.0, carve=.5):
     """2026-11-17 review r3 (round rug: opposed normals, pile read flat): round-rug pile sheet on
     rings whose point count grows with the radius (near-equilateral triangles everywhere; the old
     constant-count fan made hundreds of 0.07 x 0.9 cm slivers that per-vertex jitter tilted past
     their smooth normals). Relief = concentric loop-pile ribs (2.4 cm pitch, reads as a hand-
     loomed wool pile in grazing light) + smooth tuft noise (0.9 cm) + the gentle undulation; it
-    fades to `base` at the rim, under the whipped edge. Ring k=0 is the centre vertex."""
+    fades to `base` at the rim, under the whipped edge. Ring k=0 is the centre vertex.
+    2026-11-17 review r5 (pile still read as a flat disc from every catalogue view: 1-2 mm relief
+    is below one pixel on a 2 m rug): the pile is now hand-carved high / low. Concentric bands
+    `band` cm wide stand `carve` cm proud of narrow carved channels (1.6 cm wide, cosine walls,
+    4 mesh rings across each), the loop ribs sit on the bands, and the tuft noise is coarser and
+    deeper (1.3 cm clumps). The pile also dips before the rim, so the whipped cord stands clear."""
+    half = .8                                    # half width of a carved channel
     def z_at(x, y, rr, edge):
+        u = abs((rr / band) % 1.0 - .5) * band   # distance to the nearest channel centre line
+        cut = (.5 + .5 * math.cos(math.pi * u / half)) if u < half else 0.0
         ribs = .5 + .5 * math.cos(2 * math.pi * rr / rib)
         und = .10 * math.sin(x * .077 + y * .041) ** 2 + .08 * math.sin(y * .083 - x * .031) ** 2
-        return base + .05 + edge * gain * (.07 * ribs + .10 * _noise(x, y, .9) + .3 * und)
+        return base + .05 + edge * (carve * (1 - cut) + gain * (.05 * ribs * (1 - cut) + .12 * _noise(x, y, 1.3) + .2 * und))
     k = max(1.0, R / 100.0)          # vertex budget (~55 k) on very large rugs
     dr, dt = dr * k, dt * k
     nr = max(4, int(round(R / dr)))
@@ -218,11 +226,18 @@ def _build(o, outline_fn, w, d, p, round_shape=False):
     field, border = COLORWAYS[p["colorway"]]
     rb = _edge_radius(th, edge)
     binding_mat = border if p["pattern"] == "border" or edge == "whipped" else field
+    if round_shape and p["pattern"] != "border":
+        # 2026-11-17 review r5 (thin contrast cord read as a mismatched pinkish line): the plain
+        # round rug has a self-coloured whipped edge, as hand-tufted wool rounds are finished.
+        binding_mat = field
     inset = rb * .85
     base_mat = border if p["pattern"] == "border" else field
     # 2026-11-17 review r3: the round rug's relief pile is deeper, so its backing slab stops
     # 0.45 cm lower and the pile tips end at about `thickness` (rect / runner unchanged).
-    top = max(.15, th - .45) if round_shape else th
+    # r5: carved channels are up to 0.5 cm deep (less on thin flatweaves), so the round rug's
+    # backing stops a further `carve` below the pile tips.
+    carve = min(.5, th * .36)
+    top = max(.15, th - .45 - carve) if round_shape else th
     slab(o, "pile", outline_fn(w - 2 * inset, d - 2 * inset), 0, top, base_mat, 4.0)
     if p["pattern"] == "border":
         bw = min(p["border_width"], min(w, d) * .25)
@@ -233,12 +248,14 @@ def _build(o, outline_fn, w, d, p, round_shape=False):
     if edge == "whipped":
         # 2026-11-16 batch1 QA r2 (round rug edge invisible, pile read as flat felt): the round rug
         # uses a fuller 2 mm whip yarn and 1.8x pile relief; rect/runner keep their published look.
-        _whip_stitch(o, outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, squash, field if binding_mat != field else border,
+        stitch_mat = field if binding_mat != field or round_shape else border
+        _whip_stitch(o, outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, squash, stitch_mat,
                      yarn=.2 if round_shape else .12)
     field_inset = min(p["border_width"], min(w, d) * .25) if p["pattern"] == "border" else 0
     if round_shape:
         R = max(4.0, (w - 2 * inset) / 2 - field_inset - 1.2)
-        _pile_round(o, "surface_relief", R, top + (.1 if p["pattern"] == "border" else 0), field)
+        _pile_round(o, "surface_relief", R, top + (.1 if p["pattern"] == "border" else 0), field,
+                    gain=1.8 * min(1.0, th / 1.4), carve=carve)
         return
     _pile_surface(o, "surface_relief", w - 2 * inset, d - 2 * inset,
                   th + (.1 if p["pattern"] == "border" else 0), field,

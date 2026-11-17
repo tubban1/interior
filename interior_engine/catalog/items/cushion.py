@@ -1,8 +1,8 @@
-"""Cushions: square, lumbar, round. Square / lumbar (2026-11-17 r3) are one closed, smooth stuffed
-body: a rounded-square plan with straight sides and full corners and a superellipse section (crowned
-faces rolling over a full edge), a slight hand-pressed centre dip, slightly thinner corners and
-low-amplitude seeded creases toward the corners; a piped welt cord runs along the seam. The round
-cushion (two panels sewn at a shared seam) is tufted with a covered centre button.
+"""Cushions: square, lumbar, round. Square / lumbar (2026-11-17 r5) are one closed stuffed body on
+a tensor grid: straight sides, softly rounded corners, crowned faces rolling over a full edge
+(smooth product section, no diagonal ridge), a slight hand-pressed centre dip, short seam gathers,
+an irregular slub-weave relief and a welt cord seated in the seam. The round cushion (two panels
+sewn at a shared seam) is tufted with a covered centre button.
 
 Pose "upright" stands the cushion on its lower edge leaning back (as on a sofa seat, face toward -Y);
 pose "flat" lays it on its back panel. Either way it is centred on x=y=0 and rests on z=0; the contact
@@ -21,81 +21,103 @@ CONTRAST = {"linen_oat": "fabric_ink", "cotton_white": "fabric_ink", "fabric_cla
             "fabric_ochre": "cotton_white", "fabric_ink": "linen_oat", "velvet_rust": "linen_oat"}
 
 
-def _ease(s):
-    """Uniform s in [-1, 1] -> denser samples near the seam, where curvature is highest."""
-    return math.sin(s * math.pi / 2)
+def _axis(half, m, cell=.4, u0=.85, ne=12):
+    """Samples of u in [-1, 1] for one axis of a stuffed panel: even ~cell cm spacing over the
+    crown, then ne steps closing on the seam quadratically-ish (1.6 power), where the section
+    turns vertical. The last step stays ~0.06 cm wide (no sliver cells at the corners)."""
+    ni = max(8, min(56, int(round(u0 * half / cell))))        # mesh budget: <= ~75k triangles
+    pos = [u0 * k / ni for k in range(ni + 1)]
+    pos += [1 - (1 - u0) * (1 - k / ne) ** 1.6 for k in range(1, ne + 1)]
+    pos[-1] = 1.0
+    return [-u for u in reversed(pos[1:])] + pos
 
 
-def _plan_outline(W, H, n=7.0, step=1.2):
-    """Rounded-square plan of a stuffed cover (superellipse |x/a|^n + |y/b|^n = 1), CCW from +X,
-    resampled by arc length (even spacing; a parametric superellipse bunches points at the
-    corners). Returns [(x, y, s)] with s = arc fraction 0..1."""
+def _hash(i, salt):
+    v = math.sin(i * 12.9898 + salt * 78.233) * 43758.5453
+    return v - math.floor(v)
+
+
+def _slub(x, y, salt):
+    """Relief of an irregular plain weave in [0, ~1.3]: weft slubs (thicker stretches of yarn) on
+    gently wandering rows 1.5 cm apart, present on about half of the rows with their own strength
+    and fading in and out along the row, plus fewer, weaker warp slubs. Irregular on purpose: a
+    regular thread grid at this scale reads as a printed pattern."""
+    def one(a, b, pitch, s):
+        t = b / pitch + .35 * math.sin(a * .045 + s)
+        row = math.floor(t)
+        h = _hash(row, s)
+        strength = max(0.0, h - .45) / .55
+        if strength <= 0:
+            return 0.0
+        along = max(0.0, math.sin(a * (.16 + .2 * _hash(row, s + 3.1)) + 6.283 * _hash(row, s + 7.7)))
+        return strength * math.sin(math.pi * (t - row)) ** 2 * along
+    return one(x, y, 1.5, salt) + .5 * one(y, x, 1.9, salt + 11.0)
+
+
+def _body_pillow(W, H, T, dimple, crease, r, m=3.0):
+    """2026-11-17 review r5 (square / lumbar: symmetric X-shaped crease 'smudges' across both
+    faces; surface read as leather / plastic): the r3 body scaled one rounded-square outline
+    toward the centre, so every level curve of the cover had the same four corners and the faces
+    carried a diagonal ridge from each corner to the middle (the X), on top of radial corner
+    creases. This body is a tensor grid instead:
+    - plan: x = a u (1 - c |v|^8), y = b v (1 - c |u|^8): straight sides, softly rounded corners
+      pulled in ~9 %, smooth everywhere (no diagonal);
+    - section: z = +-T/2 g(u) g(v), g(u) = (1 - |u|^m)^(1/m): crowned faces rolling over a full
+      edge to a vertical tangent at the seam, thinner soft 'ears' at the corners; a smooth
+      product, so there is no ridge to light up as an X;
+    - cloth cues instead of creases: short seam gathers perpendicular to the welt (strength =
+      `creases`), a little fill slump toward the lower edge, seeded lumpiness of the fill, and an
+      irregular slub-weave relief (0.6 mm) so the cover is not a polished surface.
+    Each half is a height field over the plan: it cannot fold. Local axes: x width, y height,
+    z thickness. Returns verts, faces, seam loop (CCW)."""
+    ph = [r.uniform(0, 6.28) for _ in range(6)]
     a, b = W / 2, H / 2
-    dense = []
-    for i in range(4096):
-        t = 2 * math.pi * i / 4096
-        c, s = math.cos(t), math.sin(t)
-        dense.append((a * math.copysign(abs(c) ** (2 / n), c), b * math.copysign(abs(s) ** (2 / n), s)))
-    seg = [math.dist(dense[i], dense[(i + 1) % 4096]) for i in range(4096)]
-    total = sum(seg)
-    K = max(96, 4 * int(round(total / step / 4)))
-    out, i, acc = [], 0, 0.0
-    for k in range(K):
-        target = total * k / K
-        while acc + seg[i] < target:
-            acc += seg[i]; i += 1
-        t = (target - acc) / seg[i]
-        (x0, y0), (x1, y1) = dense[i], dense[(i + 1) % 4096]
-        out.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, k / K))
-    return out
+    US, VS = _axis(a, m), _axis(b, m)
+    nu, nv = len(US), len(VS)
+    c, q = .09, 8
 
+    def g(u):
+        return max(0.0, 1 - abs(u) ** m) ** (1 / m)
 
-def _body_rect(W, H, T, dimple, crease, r, M=18, m=2.6):
-    """2026-11-17 review r3 (square / lumbar: inflated balloon, pinched concave edges, opposed
-    normals at the knife-edge seam): ONE closed, smooth stuffed body instead of two panels sewn at
-    a zero-thickness knife edge. Plan = rounded square (full corners, straight sides, no scallop);
-    section = superellipse (r^m + z^m = 1, m 2.6: flat-ish crowned faces rolling over a full
-    edge to a vertical tangent at the seam). Each half is a height field over the plan
-    (thickness only scales z), so the cover cannot fold: no opposed normals and no knife edge.
-    Corners are a little thinner (fill settles away from the corners), the centre has the hand-
-    pressed dip and light seeded tension creases run toward the corners.
-    Local axes: x width, y height, z thickness. Returns verts, faces, seam (equator) loop."""
-    ph = [r.uniform(0, 6.28) for _ in range(4)]
-    ol = _plan_outline(W, H)
-    K = len(ol)
-    a, b = W / 2, H / 2
-    c0 = 2 ** (-2 / 7.0)                       # |x/a||y/b| at the superellipse corner
-    V, rings = [], []
-    V.append((0.0, 0.0, T / 2 * (1 - dimple)))
-    top_pole = 0
-    for j in range(1, 2 * M):
-        t = math.pi / 2 - math.pi * j / (2 * M)          # +pi/2 top .. -pi/2 bottom
-        rr = abs(math.cos(t)) ** (2 / m)
-        zf = math.copysign(abs(math.sin(t)) ** (2 / m), t) if j != M else 0.0
-        ring = []
-        for x0, y0, s in ol:
-            cw = min(1.0, (abs(x0) / a * abs(y0) / b / c0) ** 3)
-            f = 1 - dimple * math.exp(-rr * rr / .16)
-            f *= 1 - .16 * cw * rr * rr                        # corners settle a little thinner
-            f *= 1 + .03 * math.sin(2.3 * x0 / a * rr + ph[0]) * math.sin(2.9 * y0 / b * rr + ph[1])
-            f *= 1 - crease * .045 * cw * rr ** 2 * (.5 + .5 * math.sin(2 * math.pi * 28 * s + ph[2 if zf >= 0 else 3]))
-            z = T / 2 * zf * f
-            if z < 0:
-                z *= .96
-            ring.append(len(V)); V.append((x0 * rr, y0 * rr, z))
-        rings.append(ring)
-    bot_pole = len(V); V.append((0.0, 0.0, -T / 2 * (1 - dimple) * .96))
+    def gather(t, s):
+        # uneven puckers ~2 cm apart that come and go along the seam
+        return (.5 + .5 * math.sin(t * 2.9 + 1.3 * math.sin(t * .9 + s) + s)) * (.3 + .7 * (.5 + .5 * math.sin(t * .31 + 2.0 * s)))
+
+    def edge(u):
+        d = (1 - abs(u) - .07) / .06
+        return math.exp(-d * d)
+
+    def height(u, v, x, y, back):
+        gg = g(u) * g(v)
+        if gg <= 0:
+            return 0.0
+        f = 1 - dimple * math.exp(-(u * u + v * v) / .16)
+        f *= 1 - .05 * v                                           # fill settles toward the lower edge
+        f *= 1 + .03 * math.sin(2.3 * u + ph[0]) * math.sin(2.9 * v + ph[1])
+        f *= 1 + .02 * math.sin(4.1 * u - 1.7 * v + ph[2])
+        s = ph[4] if back else ph[3]
+        f *= 1 - crease * .05 * (edge(u) * gather(y, s) + edge(v) * gather(x, s + 2.0))
+        z = T / 2 * gg * f
+        z += .06 * min(1.0, 2.5 * gg) * _slub(x, y, s)
+        return z
+
+    V, top, bot = [], {}, {}
+    for j, v in enumerate(VS):
+        for i, u in enumerate(US):
+            x = a * u * (1 - c * abs(v) ** q); y = b * v * (1 - c * abs(u) ** q)
+            rim = i in (0, nu - 1) or j in (0, nv - 1)
+            top[i, j] = len(V); V.append((x, y, 0.0 if rim else height(u, v, x, y, False)))
+            if rim:
+                bot[i, j] = top[i, j]
+            else:
+                bot[i, j] = len(V); V.append((x, y, -.96 * height(u, v, x, y, True)))
     F = []
-    first, last = rings[0], rings[-1]
-    for k in range(K):
-        k1 = (k + 1) % K
-        F.append((top_pole, first[k], first[k1]))
-        F.append((last[k1], last[k], bot_pole))
-    for A, B in zip(rings, rings[1:]):
-        for k in range(K):
-            k1 = (k + 1) % K
-            F.append((A[k1], A[k], B[k], B[k1]))
-    return V, F, rings[M - 1]
+    for j in range(nv - 1):
+        for i in range(nu - 1):
+            F.append((top[i, j], top[i + 1, j], top[i + 1, j + 1], top[i, j + 1]))
+            F.append((bot[i, j], bot[i, j + 1], bot[i + 1, j + 1], bot[i + 1, j]))
+    loop = [top[i, 0] for i in range(nu - 1)] + [top[nu - 1, j] for j in range(nv - 1)] +            [top[i, nv - 1] for i in range(nu - 1, 0, -1)] + [top[0, j] for j in range(nv - 1, 0, -1)]
+    return V, F, loop
 
 
 def _panel_round(D, T, dimple, crease, r, M=22, K=64):
@@ -153,8 +175,9 @@ def _resample_smooth(pts, step, passes=4):
     return out
 
 
-def _piping(V_src, loop, radius, sides=8, even=False):
-    """Closed welt cord along the seam loop (cm)."""
+def _piping(V_src, loop, radius, sides=8, even=False, out_k=.55):
+    """Closed welt cord along the seam loop (cm). out_k: how far (in radii) the cord centre sits
+    outside the seam; .55 = default, smaller seats the cord deeper into the edge."""
     pts = [Vector(V_src[i]) for i in loop]
     if even:
         pts = _resample_smooth(pts, max(.8, radius * 2.2))
@@ -167,7 +190,7 @@ def _piping(V_src, loop, radius, sides=8, even=False):
         if out.dot(Vector((pts[i].x, pts[i].y, 0))) < 0:
             out = -out
         up = Vector((0, 0, 1))
-        c = pts[i] + out * radius * .55
+        c = pts[i] + out * radius * out_k
         ring = []
         for k in range(sides):
             a = 2 * math.pi * k / sides
@@ -247,13 +270,14 @@ def _split_folded(ob, passes=3):
         me.update()
 
 
-def _build(o, body, loop, p, pipe_r=.55, floor_slope=0.0):
+def _build(o, body, loop, p, pipe_r=.5, floor_slope=0.0):
     V, F = body
     parts = [V]
     pv = pf = None
     if p["piping"] != "none":
-        # thicker, evenly swept welt cord so the piped edge reads (was a 3.8 mm knife edge)
-        pv, pf = _piping(V, loop, pipe_r, sides=10, even=True)
+        # 2026-11-17 r5 (welt floated proud of the side edge): 1 cm cord seated 80 % into the
+        # full edge of the cover (centre 0.2 radius outside the seam), evenly swept
+        pv, pf = _piping(V, loop, pipe_r, sides=10, even=True, out_k=.2)
         parts.append(pv)
     posed = _pose(parts, p["pose"], p["lean"], floor_slope=floor_slope)
     # the rect body is one smooth closed surface (no knife-edge seam to mark sharp)
@@ -269,7 +293,7 @@ def _build(o, body, loop, p, pipe_r=.55, floor_slope=0.0):
 def square(p):
     o = root("cushion_square")
     S = p["size"]
-    body = _body_rect(S, S, p["fill"], p["dimple"], p["creases"], rng(p["seed"], 11))
+    body = _body_pillow(S, S, p["fill"], p["dimple"], p["creases"], rng(p["seed"], 11))
     _build(o, body[:2], body[2], p, floor_slope=.35)
     set_dynamic(o, decor=decor_meta(o, "cushion", "rect", "surface", groups=0))
     return o
@@ -277,7 +301,7 @@ def square(p):
 
 def lumbar(p):
     o = root("cushion_lumbar")
-    body = _body_rect(p["width"], p["height"], p["fill"], p["dimple"], p["creases"], rng(p["seed"], 13))
+    body = _body_pillow(p["width"], p["height"], p["fill"], p["dimple"], p["creases"], rng(p["seed"], 13))
     _build(o, body[:2], body[2], p, floor_slope=.35)
     set_dynamic(o, decor=decor_meta(o, "cushion", "rect", "surface", groups=0))
     return o
@@ -344,15 +368,16 @@ def install(register):
     sp = {"size": number("size", 45, 35, 65, "Cover size (square, seam to seam)")}
     # 2026-11-17 review r3 (inflated balloon, ~21 cm deep): 15 cm loft (13.7 cm real cover
     # thickness) and a 10 deg lean. bbox below = measured default build (piping included).
+    # 2026-11-17 r5: bbox re-measured for the tensor-grid body and the seated welt cord.
     sp.update(common("linen_oat", 15, 9, 24))
     sp["lean"]["default"] = 10
-    register("cushion", "square", square, sp, meta(46.7, 17.48, 44.8, "Square scatter cushion: one smooth stuffed cover with full rounded edges and corners, piped seam, centre dip."),
+    register("cushion", "square", square, sp, meta(46.2, 18.16, 44.3, "Square scatter cushion: one stuffed slub-weave cover with full rounded edges, soft corners, gathered piped seam, centre dip."),
              rules, catalog_label_params=["size", "fill", "fabric"])
 
     lp = {"width": number("width", 55, 40, 80, "Cover width"), "height": number("height", 32, 25, 40, "Cover height")}
     lp.update(common("fabric_ochre", 12, 8, 20))
     lp["lean"]["default"] = 10
-    register("cushion", "lumbar", lumbar, lp, meta(56.7, 13.56, 31.99, "Lumbar (oblong) cushion for the front row or a bed: smooth stuffed cover, full rounded edge, piped seam."),
+    register("cushion", "lumbar", lumbar, lp, meta(56.2, 14.1, 31.5, "Lumbar (oblong) cushion for the front row or a bed: stuffed slub-weave cover, full rounded edge, gathered piped seam."),
              rules, catalog_label_params=["width", "height", "fabric"])
 
     rp = {"diameter": number("diameter", 40, 30, 55, "Cover diameter")}

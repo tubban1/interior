@@ -12,7 +12,7 @@ from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.lamp import lathe, _round, _spline
 from interior_engine.catalog.items._casework import set_dynamic
 from interior_engine.catalog.items._decor import mesh_object, vessel_profile, decor_meta
-from interior_engine.catalog.items.tableware import dish_profile, tinted_glass, use_material
+from interior_engine.catalog.items.tableware import dish_profile, clear_glass, use_material
 from interior_engine.catalog.items._festive import lathe_into, flame_profile, wick, flame_light
 
 WAX = ["wax_ivory", "wax_blush", "wax_sage", "wax_charcoal"]
@@ -119,7 +119,10 @@ def tealight(p):
         outer = _round([(Rv * .95, 0), (Rv, Hv * .1), (Rv, Hv * .85), (Rv * .975, Hv - wall / 2)], .6)
         vot = lathe(o, "votive", vessel_profile(outer, wall, floor_t, .08, .5), mat, 96)
         if mat == "glass":
-            use_material(vot, tinted_glass("glass_votive", "#E1E9E3", .07, .88, wall))
+            # 2026-11-17 repair r5 (glass still grey and murky, tealight hidden from the side): the
+            # transmissive glass rendered as one solid lens; alpha-blended clear glass instead, so
+            # the aluminium cup, wax and flame are seen through the wall from every side.
+            use_material(vot, clear_glass("glass_votive_clear", "#9CBFB7", .32, .05))
         z0 = floor_t + .01      # 0.1 mm above the inner floor: no coplanar faces
     cup = [(0, z0), (Rc - .15, z0), (Rc, z0 + .15), (Rc + .03, z0 + Hc), (Rc + .12, z0 + Hc + .02),
            (Rc - .05, z0 + Hc + .03), (Rc - .05, z0 + .2), (0, z0 + .2)]

@@ -36,19 +36,26 @@ def _front_shell(o, name, w, z0, z1, y0, y1, zc, r, mats, bevel_mm=8):
     (front face) to y1 whose bore of radius r around (0, zc) runs through its full depth.
     Material slot 0 = panel faces, slot 1 = bore wall (the drum)."""
     x0, x1 = -w / 2, w / 2
-    angs = [2 * math.pi * k / 96 for k in range(96)]
-    for cx, cz in ((x1, z1), (x0, z1), (x0, z0), (x1, z0)):
-        a = math.atan2(cz - zc, cx) % (2 * math.pi)
-        if min(abs(a - b) for b in angs) > 1e-4:
-            angs.append(a)
+    def hit(a):
+        c, s = math.cos(a), math.sin(a)
+        t = min((x1 / c) if c > 1e-9 else ((x0 / c) if c < -1e-9 else math.inf),
+                ((z1 - zc) / s) if s > 1e-9 else (((z0 - zc) / s) if s < -1e-9 else math.inf))
+        return t * c, zc + t * s
+    corners = ((x1, z1), (x0, z1), (x0, z0), (x1, z0))
+    # 2026-11-17 repair r5 (machine gate: 6 zero-area faces): a spoke landing closer to a cabinet
+    # corner than the edge bevel (0.74 cm at the default size, bevel 0.8 cm) made the clamped bevel
+    # collapse the sliver between them. Spokes within `keep` of a corner are dropped; the corner
+    # spoke itself takes their place, so every outline segment next to a bevelled corner is long.
+    keep = max(2.0, bevel_mm * .25)
+    angs = [a for a in (2 * math.pi * k / 96 for k in range(96))
+            if all(math.hypot(hit(a)[0] - cx, hit(a)[1] - cz) > keep for cx, cz in corners)]
+    angs += [math.atan2(cz - zc, cx) % (2 * math.pi) for cx, cz in corners]
     angs.sort()
     n = len(angs)
     V = []
     for a in angs:
-        c, s = math.cos(a), math.sin(a)
-        t = min((x1 / c) if c > 1e-9 else ((x0 / c) if c < -1e-9 else math.inf),
-                ((z1 - zc) / s) if s > 1e-9 else (((z0 - zc) / s) if s < -1e-9 else math.inf))
-        V.append((t * c, zc + t * s, r * c, zc + r * s))
+        rx, rz = hit(a)
+        V.append((rx, rz, r * math.cos(a), zc + r * math.sin(a)))
     verts = []
     for y in (y0, y1):
         for rx, rz, cx, cz in V:
@@ -174,8 +181,8 @@ def install(register):
         "height":number("height",h,round(h*.82,1),round(h*1.18,1),"Physical overall height (cm)"),
         "finish":choice("lacquer_cream",base.MATS,"Native PBR finish for exterior body")
     }
-    # default-parameter bbox: the program dial is the frontmost part (front plane + 0.85 cm)
-    metadata={"bbox_cm":{"min":[-w/2,-d/2+.85,0],"max":[w/2,d/2,h],"size":[w,d-.85,h]},
+    # default-parameter bbox: the program dial pointer is the frontmost part (front plane + 0.80 cm)
+    metadata={"bbox_cm":{"min":[-w/2,-d/2+.80,0],"max":[w/2,d/2,h],"size":[w,d-.80,h]},
         "mount":"floor","role":"appliances","clearance_cm":{"front":42,"side":10,"behind":15},
         "support_surfaces":[],"description":"washing_machine/front_load: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification."}
     register("washing_machine","front_load",generate,params,metadata,

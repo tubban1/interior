@@ -6,12 +6,13 @@ centre and the fabric hangs to z = -drop. `mount: wall`; place the origin `drop 
 the floor (hem clears the floor by ~1.5 cm) or 10-15 cm above the window head.
 
 Pleats: each panel is a sheet whose flat width = covered width x fullness, gathered into soft
-ripple folds (one per ~23 cm of cloth, never tighter than 10 cm, depth capped at 4.8 cm so a
-stacked panel does not turn into a sharp zigzag). Folds vary in depth along the height, wander
+ripple folds (one per ~26 cm of cloth, never tighter than 12 cm, depth capped at 6.2 cm so a
+stacked panel does not turn into a sharp zigzag). Each fold is a full round tube toward the room
+with a narrower valley toward the wall; folds vary in depth along the height, lean and wander
 sideways, flare toward the hem; seed gives each fold its own depth and sway. Each fold hangs from
-a clip ring on the rod; the top edge has a folded heading.
-`open` = how far the curtain is pulled open (0 = closed, 90 = fully stacked). Fabric thickness
-3 mm (Solidify), rolled hem. Variation only from random.Random(seed).
+a clip ring on the rod; the top edge has a folded heading; the hem is straight.
+`open` = how far the curtain is pulled open (0 = closed, 90 = fully stacked). Lined cloth, 6 mm
+thick (Solidify), 1 cm rolled hem. Variation only from random.Random(seed).
 """
 import math
 from interior_engine.catalog.modeling import root
@@ -44,10 +45,21 @@ def _ring_loop(V, F, x, yc, zc, R, r, seg=20, sides=8):
 
 
 ROUND_K = .32     # crest rounding: x is re-timed so crests are soft arcs (was .55: steep straight flanks read as a zigzag)
-FOLD_CLOTH = 23.0 # flat cloth per fold (cm): ~11.5 cm ripple pitch when closed at fullness 2
-LAM_MIN = 10.0    # tightest fold pitch at the rod (cm)
-RATIO_MAX = 1.9   # cloth per unit of stack width drawn at most (more reads as a sharp zigzag)
-A_CAP = 4.8       # deepest ripple half-depth (cm); per-fold variation reaches ~1.4x on single folds
+# 2026-11-17 review r5 (uniform rigid accordion that read as paper; thin flat profile): fewer,
+# fuller folds (>= 12 cm pitch, up to 6.2 cm half-depth) with tube-shaped fronts, see _fold_shape.
+FOLD_CLOTH = 26.0 # flat cloth per fold (cm): ~13 cm ripple pitch when closed at fullness 2
+LAM_MIN = 12.0    # tightest fold pitch at the rod (cm)
+RATIO_MAX = 2.05  # cloth per unit of stack width drawn at most (more reads as a sharp zigzag)
+A_CAP = 6.2       # deepest ripple half-depth (cm); per-fold variation reaches ~1.35x on single folds
+CLOTH_T = .6      # lined drapery cloth thickness (cm)
+
+
+def _fold_shape(ph):
+    """One ripple fold (phase ph) in [-1, 1]: a full, round tube toward the room and a narrower
+    valley toward the wall, instead of a symmetric sine zigzag. Smooth (a polynomial of sin), so
+    the flanks carry no crease."""
+    s = math.sin(ph)
+    return s + .3 * (1 - s * s)
 
 
 def _round_f(f):
@@ -146,14 +158,18 @@ def _panel_geom(x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
     # 4.8 cm amplitude (a soft crest radius) instead of conserving every centimetre of cloth.
     N = max(3, min(int(round(flat / FOLD_CLOTH)), int(s_top / LAM_MIN)))
     lam_top = s_top / N
-    cap = max(1.0, min(abs(y_rod) - 3.0, A_CAP))
+    cap = max(1.0, min(abs(y_rod) - 4.0, A_CAP))
     A_top = _solve_depth(lam_top, min(RATIO_MAX, flat / s_top), cap)
     fan = .10 + .12 * (p["open"] / 90.0)
     s_bot = s_top * (1 + fan)
     lam_bot = s_bot / N
     A_bot = _solve_depth(lam_bot, min(RATIO_MAX, flat / s_bot), cap)
-    amp = [.70 + .55 * r.random() for _ in range(N + 1)]
-    amp_hem = [.70 + .55 * r.random() for _ in range(N + 1)]
+    amp = [.62 + .70 * r.random() for _ in range(N + 1)]
+    amp_hem = [.62 + .70 * r.random() for _ in range(N + 1)]
+    # the fold lines also swing sideways on their way down (a slow wave whose phase advances
+    # from fold to fold), so folds lean, open and close against their neighbours instead of
+    # hanging as ruled parallel lines; neighbours differ by < .26 pitch, so a row never doubles back
+    lean_f = r.uniform(.55, 1.0); lean_p = r.uniform(0, 6.28)
     breathe = [r.uniform(0, 6.28) for _ in range(N + 1)]
     wander = r.uniform(0, 6.28)
     sway = [r.uniform(-1, 1) for _ in range(N + 1)]
@@ -186,21 +202,28 @@ def _panel_geom(x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
             def lin(arr):
                 return arr[k] * (1 - f) + arr[k + 1] * f
             a = lin(amp) + (lin(amp_hem) - lin(amp)) * ease
-            a *= 1 + .14 * math.sin(2 * math.pi * 1.4 * t + lin(breathe)) * min(1.0, t * 4)
+            a *= 1 + .24 * math.sin(2 * math.pi * 1.4 * t + lin(breathe)) * min(1.0, t * 4)
             # crest lines wander sideways along the height; smooth in u (|dx/du| << the fold's own
             # advance) so a row never doubles back on itself
             sw = lin(sway) * 1.2 * ease + .12 * lam * math.sin(2 * math.pi * .8 * t + 2.3 * u + wander) * t
+            lean = [math.sin(math.pi * lean_f * t + lean_p + .9 * q) for q in (k, k + 1)]
+            sw += .5 * lam * (lean[0] * (1 - f) + lean[1] * f) * min(1.0, t * 2.5)
             dr = lin(drift) * ease
             # drift moves the fold sideways (x), not its phase: a phase shift slid the crests out of
             # the fast-x (round) part of _round_f and pinched them at the hem
             ph = 2 * math.pi * u
-            y = y_rod - A * a * (math.sin(ph) + .14 * math.sin(2 * ph + .7))
+            y = y_rod - A * a * (_fold_shape(ph) + .10 * math.sin(2 * ph + .7))
             # secondary drape wave (incommensurate with the pleats) growing toward the hem
             y -= A * .16 * ease * math.sin(2 * math.pi * w2_f * u + w2_ph + 2.1 * t)
             y -= bow * math.sin(math.pi * i / cols) * ease
             y -= 1.2 * low * low                    # hem kicks out from the wall
             x = x0 + (knots[k] + _round_f(f) * pitches[k] + dr) * lam + sw * .6
-            zz = z - 1.4 * ease * (.5 + .5 * math.sin(ph + 1.3)) * a
+            if i and x < x_prev + .04:
+                x = x_prev + .04                  # a row always advances: the sheet cannot fold over
+            x_prev = x
+            # r5 (sawtooth hem): the hem is cut and sewn straight; it no longer dips under each
+            # fold. Only a faint, panel-wide settle (<= 3 mm) remains.
+            zz = z - .3 * ease * math.sin(math.pi * i / cols) ** 2
             zz -= .7 * head * math.sin(math.pi * f) ** 2   # swag between clip rings
             V.append((x, y, zz))
     for j in range(rows):
@@ -211,16 +234,16 @@ def _panel_geom(x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
 
 
 def _trims(V, cols, rows):
-    """Rolled hem (0.8 cm roll, tucked up so its underside is level with the cloth edge) and the
+    """Rolled hem (1 cm roll, tucked up so its underside is level with the cloth edge) and the
     folded heading roll the top row runs inside; centre lines smoothed so each roll keeps a larger
     radius than itself at the deepest crests (no tube turned inside out; the roll thins locally
     where a crest is tighter, see _safe_radii)."""
     HV, HF, HM = [], [], []
     hem = [V[rows * (cols + 1) + i] for i in range(0, cols + 1)]
-    hem = _smooth(_densify([(x, y, z + .38) for x, y, z in hem]), 3)
-    add_sweep(HV, HF, HM, 0, hem, _safe_radii(hem, .4), sides=10)
+    hem = _smooth(_densify([(x, y, z + .5) for x, y, z in hem]), 3)
+    add_sweep(HV, HF, HM, 0, hem, _safe_radii(hem, .5), sides=10)
     top = _smooth(_densify([(x, y, z - .15) for x, y, z in V[:cols + 1]]), 3)
-    add_sweep(HV, HF, HM, 0, top, _safe_radii(top, .38), sides=10)
+    add_sweep(HV, HF, HM, 0, top, _safe_radii(top, .5), sides=10)
     return HV, HF
 
 
@@ -244,7 +267,7 @@ def _panel(o, part, x_stack0, x_stack1, cover, p, r, y_rod, hem_side):
             vi = ob.data.loops[li].vertex_index
             j, i = divmod(vi, cols + 1)
             uvl.data[li].uv = (arc[j][i] / 100, V[vi][2] / 100)
-    so = ob.modifiers.new("cloth_thickness", "SOLIDIFY"); so.thickness = .003; so.offset = 0.0
+    so = ob.modifiers.new("cloth_thickness", "SOLIDIFY"); so.thickness = CLOTH_T / 100; so.offset = 0.0
     HV, HF = _trims(V, cols, rows)
     mesh_object(o, part + "_hem", HV, HF, [p["fabric"]], smooth=True)
     return [V[k * PER] for k in range(N + 1)], A_top
@@ -324,7 +347,7 @@ def install(register):
         "seed": {"type": "integer", "default": 5, "minimum": 0, "maximum": 9999, "description": "Pleat irregularity seed", "unit": "unitless"},
     }
     register("curtain", "straight", straight, params,
-             {"bbox_cm": {"min": [-115, -19.78, -241.75], "max": [115, 0, 3.5], "size": [230, 19.78, 245.25]}, "mount": "wall",
+             {"bbox_cm": {"min": [-115, -21.62, -240.3], "max": [115, 0, 3.5], "size": [230, 21.62, 243.8]}, "mount": "wall",
               "clearance_cm": {"front": 10, "stack_side": 0}, "support_surfaces": [], "role": "textile",
               "mount_height_cm": {"origin_above_floor": "drop + 1.5", "above_window_head": [10, 15]},
               "description": "Rod-hung straight curtain: brackets, finials, rings, one or two softly draped ripple-fold panels with clip rings, folded heading and rolled hem; width, drop and open amount adjustable. Origin = rod centre line on the wall face; hangs to -Z on the -Y side."},

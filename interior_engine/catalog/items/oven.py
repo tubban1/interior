@@ -1,7 +1,8 @@
 """Freestanding gas range: enamel hob with cast-iron grates and brass burner heads, back guard,
 control fascia with chrome knobs, framed oven door with glass window onto a real enamel cavity
 with racks, storage drawer and recessed toe kick."""
-from interior_engine.catalog.modeling import root,cube,line
+from interior_engine.catalog.modeling import root,cube,cylinder,line
+import math
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic,boxes
 from interior_engine.catalog.items.lamp import rod,lathe
@@ -16,11 +17,32 @@ def freestanding(p):
  # - control fascia with six chrome knobs on bezels (grip ridge) and a black glass clock;
  # - storage drawer under the door and a 3 cm toe kick recessed 4 cm (no oversized plinth);
  # - all fronts are inset between full-height side panels with 3 mm reveals.
+ # 2026-11-17 repair r5 (washed-out pale hob, tiny burners with no rings/crowns, featureless
+ # sides and back, loose white back-guard strip):
+ # - the default hob is black vitreous enamel/glass (ceramic_charcoal rendered pale grey-blue);
+ # - each burner is a stainless spill ring, a wide brass head with a ring of flame ports, a
+ #   black cap and an igniter, sized to fill its grate bay;
+ # - the back guard is a full-width stainless upstand with a vent grille, sitting on the hob;
+ # - side panels stand on a recessed dark base with levelling feet and carry a stainless top
+ #   trim and rear vent louvres; the back has a service cover, louvres and a rating plate.
  st=1.5;yf=-d/2;g=.3;DT=3.9;enamel="ceramic_charcoal"
+ hobm="glass_ceramic_black" if hob=="ceramic_charcoal" else hob
+ trim="stainless"
  for s,nm in ((-1,"left"),(1,"right")):
-  cube(o,"side_panel_"+nm,(st,d,h-2.5),(s*(w/2-st/2),0,(h-2.5)/2),c,1.5)
- cube(o,"top_hob_surface",(w+.4,d+.6,2.5),(0,-.3,h-1.25),hob,2.0)
- cube(o,"back_guard",(w,2.0,6.4),(0,d/2-1.1,h+2.8),c,2.0)
+  cube(o,"side_panel_"+nm,(st,d,h-2.5-3.0),(s*(w/2-st/2),0,(3.0+h-2.5)/2),c,1.5)
+  cube(o,"side_top_trim_"+nm,(.5,d-.6,1.2),(s*(w/2-.1),0,h-3.3),trim,.5)
+  boxes(o,"side_vent_louvres_"+nm,[((.3,14.0,.7),(s*(w/2-.02),d/2-12.0,10.0+i*1.8)) for i in range(6)],"metal_dark",.6,2)
+  cube(o,"base_rail_"+nm,(1.2,d-8,2.9),(s*(w/2-2.0),0,.25+1.45),"metal_dark",.5)
+  for fy,fn in ((yf+7.5,"front"),(d/2-5.0,"rear")):
+   cylinder(o,"levelling_foot_%s_%s"%(nm,fn),1.7,3.1,(s*(w/2-2.6),fy,1.55),"metal_dark",24,.5)
+ cube(o,"top_hob_surface",(w+.4,d+.6,2.5),(0,-.3,h-1.25),hobm,2.0)
+ cube(o,"back_guard",(w+.3,3.0,6.3),(0,d/2-1.52,h-.3+3.15),trim,2.0)
+ ng=max(5,int((w-8)/5.2))
+ boxes(o,"back_guard_vent_grille",[((3.4,.3,1.0),((i-(ng-1)/2)*5.2,d/2-3.02,h+3.7)) for i in range(ng)],"metal_dark",.6,2)
+ # Back: service cover, cooling louvres and rating plate on the rear panel.
+ cube(o,"rear_service_cover",(w*.55,.3,24.0),(0,d/2-.16,20.0),trim,.6)
+ boxes(o,"rear_vent_louvres",[((w*.5,.3,.8),(0,d/2-.16,h-16.0-i*2.0)) for i in range(7)],"metal_dark",.6,2)
+ cube(o,"rear_rating_plate",(9.0,.3,5.0),(w*.3,d/2-.16,42.0),trim,.4)
  xi=w/2-st;xo=xi-g
  Fz1=h-2.5;Fz0=h-14.0;Dz1=Fz0-g;Dz0=15.3
  cube(o,"control_fascia",(2*xi,3.8,Fz1-Fz0),(0,yf+1.9,(Fz0+Fz1)/2),c,1.2)
@@ -69,7 +91,7 @@ def freestanding(p):
   rod(o,"knob_%d"%i,(x,yf-.3,zk),(x,yf-3.0,zk),1.9,1.7,"stainless",32,.5)
   cube(o,"knob_grip_%d"%i,(.8,2.4,3.0),(x,yf-2.2,zk),"stainless",.3)
  # Gas hob: two cast-iron grates over four brass burners with black caps.
- gy0,gy1=yf+2.5,d/2-2.6;gm=(gy0+gy1)/2;zb0=h+1.0
+ gy0,gy1=yf+2.5,d/2-3.9;gm=(gy0+gy1)/2;zb0=h+1.0
  sizes=(1.0,.85,.85,1.1);k=0
  for s in (-1,1):
   gx0,gx1=(-(w/2-2),-.6) if s<0 else (.6,w/2-2);bx=(gx0+gx1)/2
@@ -80,16 +102,21 @@ def freestanding(p):
    for fy in (gy0+.75,gy1-.75):
     bars.append(((1.2,1.2,1.1),(fx,fy,h+.55)))
   for front in (True,False):
-   by=(gy0+gm)/2 if front else (gm+gy1)/2;sc=sizes[k];R=4.0*sc;e=R+.8
+   by=(gy0+gm)/2 if front else (gm+gy1)/2;sc=sizes[k];R=5.4*sc;e=R+.8
    for a,b in ((gx0+.7,bx-e),(bx+e,gx1-.7)):
     bars.append(((b-a,.8,.9),((a+b)/2,by,zb0+.5)))
    ya,yb_=(gy0+.7,gm-.3) if front else (gm+.3,gy1-.7)
    for a,b in ((ya,by-e),(by+e,yb_)):
     bars.append(((.8,b-a,.9),(bx,(a+b)/2,zb0+.5)))
-   head=lathe(o,"burner_head_%d"%k,[(0,h-.2),(R,h-.2),(R,h+.6),(R-.5,h+.8),(0,h+.8)],"brass",48)
+   bowl=lathe(o,"burner_spill_ring_%d"%k,[(0,h-.1),(R+1.8,h-.1),(R+1.8,h+.12),(R+1.45,h+.26),(0,h+.26)],trim,56)
+   bowl.location=(bx/100,by/100,0)
+   head=lathe(o,"burner_head_%d"%k,[(0,h+.2),(R,h+.2),(R,h+.9),(R-.4,h+1.15),(0,h+1.15)],"brass",56)
    head.location=(bx/100,by/100,0)
-   cap=lathe(o,"burner_cap_%d"%k,[(0,h+.75),(R-.8,h+.75),(R-.7,h+1.15),(R-1.3,h+1.55),(0,h+1.62)],"metal_dark",48)
+   npt=20
+   boxes(o,"burner_flame_ports_%d"%k,[((.5,.5,.42),(bx+(R-.08)*math.cos(2*math.pi*j/npt),by+(R-.08)*math.sin(2*math.pi*j/npt),h+.62)) for j in range(npt)],"metal_dark",.6,2)
+   cap=lathe(o,"burner_cap_%d"%k,[(0,h+1.1),(R-.9,h+1.1),(R-.8,h+1.5),(R-1.5,h+1.85),(0,h+1.9)],"metal_dark",56)
    cap.location=(bx/100,by/100,0)
+   rod(o,"burner_igniter_%d"%k,(bx+(R+.9)*.7071,by-(R+.9)*.7071,h+.1),(bx+(R+.9)*.7071,by-(R+.9)*.7071,h+1.25),.24,.2,"lacquer_cream",12,.08)
    k+=1
   boxes(o,"burner_grate_%d"%(0 if s<0 else 1),bars,"metal_dark",1.5,2)
  set_dynamic(o,component_rules={"fixed_parts":["range_carcase","top_hob_surface","oven_door_frame","oven_glass_window"],"repeat_modules":["burner_head_%d"%j for j in range(4)],"material_slots":{"body":"metal","hob":"ceramic","window":"glass"},"anchor_rules":{"gas_and_electrical_certification":False,"heat_clearance_unverified":True}})
