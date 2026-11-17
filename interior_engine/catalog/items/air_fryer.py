@@ -31,7 +31,8 @@ def generate(p):
     # distinct pull-out basket drawer with a dark parting gap and C-shaped grip, and an inset
     # dark glass display with a turned dial on the upper front.
     ds=d-7.5; A,B=w/2,ds/2; yc=d/2-B; rc=min(w,ds)*.2
-    secs=[(1.0,.94),(h*.06,1.0),(h*.56,1.0),(h*.84,.965),(h*.95,.90),(h*.985,.80)]
+    secs=[(1.0,.94),(h*.06,1.0),(h*.56,1.0),(h*.84,.965),
+          (h*.90,.950),(h*.95,.915),(h*.98,.875),(h,.82)]
     def sc(z):
         for (z0,s0),(z1,s1) in zip(secs,secs[1:]):
             if z<=z1: return s0+(s1-s0)*max(0.0,(z-z0)/max(1e-6,z1-z0))
@@ -47,7 +48,11 @@ def generate(p):
             k=(i+1)%n;F.append((a_[i],a_[k],b_[k],b_[i]))
     for i in range(n):
         k=(i+1)%n;F.append((bot,rings[0][k],rings[0][i]));F.append((rings[-1][i],rings[-1][k],top))
-    mesh_object(o,"outer_chassis",V,F,[shell],smooth=True)
+    chassis=mesh_object(o,"outer_chassis",V,F,[shell],smooth=True)
+    # The top closes in one plane instead of a raised central fan. Flat cap
+    # normals avoid the former diamond-shaped highlight across the lid.
+    for poly in chassis.data.polygons[(len(rings)-1)*n:]:
+        poly.use_smooth=False
     yf=yc-B                                   # shell front plane (flat zone)
     # Upper front control area: dark backing, glass display cover, readout and a turned dial.
     zp=h*.71; yp=yc-B*sc(zp)
