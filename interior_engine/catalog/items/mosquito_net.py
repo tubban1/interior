@@ -13,18 +13,37 @@ from interior_engine.catalog.items._decor import mesh_object
 from interior_engine.catalog.items._casework import set_dynamic
 
 FIN=("oak","walnut","lacquer_cream","lacquer_sage","metal_dark")
-FRAME="metal_dark"; SCREEN="insect_screen"
+FRAME="metal_dark"; SCREEN="rubber_black"
 
 
 def _screen(o, part, x0, x1, z0, z1, y):
-    vertices = [(x0,y,z0),(x1,y,z0),(x1,y,z1),(x0,y,z1)]
-    return mesh_object(o, part, vertices, [(0,1,2,3)], [SCREEN], smooth=False)
+    # Real open cells: an alpha-only plane vanished in exported/rendered views.
+    # Keep strand thickness and pitch fixed in centimetres when the door changes.
+    pitch, strand = .16, .028
+    vertices, faces = [], []
+    def thread(a,b,c,d,e,f):
+        n=len(vertices)
+        vertices.extend([(a,c,e),(b,c,e),(b,d,e),(a,d,e),
+                         (a,c,f),(b,c,f),(b,d,f),(a,d,f)])
+        faces.extend(tuple(n+i for i in face) for face in
+                     [(3,2,1,0),(4,5,6,7),(0,1,5,4),
+                      (1,2,6,5),(2,3,7,6),(3,0,4,7)])
+    for i in range(int((x1-x0)/pitch)+1):
+        x=x0+i*pitch
+        thread(x,min(x+strand,x1),y-strand,y,z0,z1)
+    for i in range(int((z1-z0)/pitch)+1):
+        z=z0+i*pitch
+        thread(x0,x1,y,y+strand,z,min(z+strand,z1))
+    ob=mesh_object(o,part,vertices,faces,[SCREEN],smooth=False)
+    ob['screen_pitch_cm']=pitch
+    ob['screen_strand_cm']=strand
+    return ob
 
 
 def generate(p):
     w,d,h,m=float(p["width"]),float(p["depth"]),float(p["height"]),p["finish"]
     o=root("mosquito_net_door")
-    jw=4.0; jd=5.0; hh=6.0; th=2.0
+    jw=4.0; jd=d; hh=6.0; th=2.0
     # Outer fixed frame: jambs, header and threshold (closed rectangle).
     for s in (-1,1):
         cube(o,"jamb_%s"%("l" if s<0 else "r"),(jw,jd,h),(s*(w/2-jw/2),0,h/2),FRAME,bevel_mm=1.5)
