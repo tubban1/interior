@@ -40,12 +40,25 @@ def scan():
                 images=sorted(qa.glob('*.png')) if qa.is_dir() else []
                 report=qa/'reimport_report.json'
                 qa_data=json.loads(report.read_text()) if report.is_file() else {}
+                totals=qa_data.get('totals',{})
+                machine_qa=bool(
+                    qa_data.get('sha256')==ins['file_sha256']
+                    and isinstance(qa_data.get('max_bbox_error_cm'),(int,float))
+                    and qa_data['max_bbox_error_cm']<=1.0
+                    and qa_data.get('all_meshes_have_uv') is True
+                    and not qa_data.get('white_untextured_materials')
+                    and len(images)>=2
+                    and all(totals.get(metric)==0 for metric in (
+                        'degenerate_triangles','duplicate_triangles',
+                        'opposed_corner_normals','welded_nonmanifold_edges',
+                        'welded_boundary_edges'))
+                )
                 found[key]={'family_id':key[0], 'form':key[1],
                             'stage2_status':'candidate_verified',
                             'glb_sha256':ins['file_sha256'],
                             'source_commit':built.get('source_commit'),
                             'glb_file':str(glb),
-                            'machine_qa_passed':qa_data.get('ok') is True,
+                            'machine_qa_passed':machine_qa,
                             'image_sha256':{p.name:sha(p) for p in images},
                             'stage3_independent_vision':'not_evidenced',
                             'stage4_published':False,
