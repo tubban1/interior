@@ -11,7 +11,9 @@ from interior_engine.catalog.modeling import root
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.lamp import lathe, _round, _spline
 from interior_engine.catalog.items._casework import set_dynamic
-from interior_engine.catalog.items._decor import rng, mesh_object, add_leaf, add_sweep, curve_pts, vessel_profile, decor_meta, bisque_foot, GLAZED
+from interior_engine.catalog.items._decor import rng, mesh_object, add_leaf, add_sweep, curve_pts, vessel_profile, decor_meta, bisque_foot, GLAZED, GOLDEN
+from interior_engine.catalog.items._festive import lathe_into
+from interior_engine.catalog.items.tableware import material_variant, tinted_glass, tinted_water, use_material
 
 FINISHES = ["ceramic", "ceramic_sage", "ceramic_charcoal", "terracotta", "glass"]
 
@@ -83,25 +85,93 @@ def _contents(o, kind, r, mouth_r, mouth_z, inner_floor, height_above, n):
         mesh_object(o, "stems", SV, SF, ["stem_green", "walnut"], SM)
 
 
+def _ease(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def _round_w(u):
+    return math.sin(math.pi * u) ** .6
+
+
+def _point_at(pts, s):
+    """Point and unit tangent at fraction s (0..1) of a polyline."""
+    x = max(0.0, min(1.0, s)) * (len(pts) - 1)
+    i = min(len(pts) - 2, int(x)); t = x - i
+    return pts[i].lerp(pts[i + 1], t), (pts[i + 1] - pts[i]).normalized()
+
+
+def _eucalyptus(o, r, mouth_r, mouth_z, inner_floor, height_above, n):
+    """vase/cylinder eucalyptus (2026-11-17 repair r3: leaves were flat paper discs in rigid pairs,
+    some near-black (fabric_ink), and the stems splayed stiffly to one side). Silver-dollar stems:
+    tapering 5 -> 2.4 mm stems evenly fanned round the mouth (golden-angle yaw, lean 9-22 deg from
+    a low-discrepancy sequence, so the spray is balanced), gently arching; decussate leaf pairs
+    (each pair turned 90 deg) shrinking towards the tip, each leaf a solid cupped coin blade on a
+    short petiole with its own size / angle, an occasional missing leaf. Blue-grey-green
+    textured leaf variants."""
+    from interior_engine.catalog.items.plant import thick_blade
+    V, F, FM, SV, SF, SM = [], [], [], [], [], []
+    for i in range(n):
+        yaw = i * GOLDEN + r.uniform(-.2, .2)
+        lean = math.radians(9 + 13 * ((i * .618034) % 1) + r.uniform(-2, 2))
+        foot = Vector((math.cos(yaw) * mouth_r * .2, math.sin(yaw) * mouth_r * .2, inner_floor + .5))
+        mouth = Vector((math.cos(yaw) * mouth_r * .5, math.sin(yaw) * mouth_r * .5, mouth_z))
+        d = Vector((math.sin(lean) * math.cos(yaw), math.sin(lean) * math.sin(yaw), math.cos(lean)))
+        L = height_above * (.8 + .2 * ((i * .381966) % 1)) * r.uniform(.95, 1.05)
+        pts = [foot] + curve_pts(mouth, d, L, math.radians(r.uniform(14, 26)), 10)
+        nP = len(pts)
+        add_sweep(SV, SF, SM, 0, pts, [.25, .25] + [.25 - .13 * k / (nP - 3) for k in range(nP - 2)], 8)
+        above = pts[1:]
+        npair = 7
+        for j in range(npair):
+            s = .13 + .84 * j / (npair - 1)
+            p, t = _point_at(above, s)
+            p1 = t.cross(Vector((0, 0, 1)))
+            p1 = p1.normalized() if p1.length > 1e-6 else Vector((1, 0, 0))
+            p2 = t.cross(p1).normalized()
+            phi = (j % 2) * math.pi / 2 + yaw + r.uniform(-.3, .3)
+            size = (3.9 - 2.0 * s) * r.uniform(.88, 1.1)
+            for sgn in (1, -1):
+                if r.random() < .08:
+                    continue
+                dv = (p1 * math.cos(phi) + p2 * math.sin(phi)) * sgn
+                dv = (dv + t * .35).normalized()
+                base = p + dv * .32
+                add_sweep(SV, SF, SM, 0, [p + dv * .1, base + dv * .05], [.06, .05], 6)
+                m = r.randrange(2)
+                thick_blade(V, F, FM, base, math.atan2(dv.y, dv.x), math.asin(max(-1, min(1, dv.z))) + math.radians(r.uniform(5, 25)),
+                            size, size * r.uniform(.85, 1.0), _round_w, r.uniform(.2, .5), .22, 9, 3, (.06, .03),
+                            0.0, r.uniform(-.3, .3), mat=m, edge_mat=m, min_half=.03, wave=.05, waves=1.5,
+                            wave_phase=r.uniform(0, 6.28))
+    fo = mesh_object(o, "foliage", V, F, ["leaf_sage", "leaf_sage"], FM)
+    fo.data.materials[0] = material_variant("leaf_sage", "leaf_eucalyptus", ramp=("#7A8F8B", "#A0B4AF"))
+    fo.data.materials[1] = material_variant("leaf_sage", "leaf_eucalyptus_dark", ramp=("#687D79", "#8CA09B"))
+    mesh_object(o, "stems", SV, SF, ["stem_green"], SM)
+
+
 def cylinder(p):
     o = root("vase_cylinder")
     d, h, mat = p["diameter"], p["height"], p["finish"]
     R = d / 2
-    # 2026-11-14 form QA r1b: legible silhouette - a slight waist, the flare opening over the top
-    # third, and a visible rolled (beaded) lip instead of a straight tube.
+    # 2026-11-17 repair r3 (the r1b waist read as an accidental pinch/wobble; glaze looked flat):
+    # a true straight cylinder from a rounded heel, opening only over the top 40 % into the flare
+    # and the rolled lip, with faint throwing rings (+/-0.3 mm, ~1.7 cm pitch) that catch light.
     Rt = R * (1 + p["flare"] / 100)
     bead = max(.8, _wall(mat, d) * 1.8)
-    outer = _round([(R * .97, 0), (R, h * .06), (R * .975, h * .42), (R * .985, h * .62), (Rt, h - bead - .6),
-                    (Rt + .36, h - bead * .55), (Rt + .40, h - bead * .2), (Rt + .22, h)], 1.0)
-    _body(o, outer, mat, d)
-    if p["contents"] != "none":
+    z0, zf0, zf1 = h * .05, h * .6, h - bead - .6
+    body = [(R * .965, 0), (R, z0)]
+    nz = max(8, int((zf1 - z0) / .8))
+    for k in range(1, nz):
+        z = z0 + (zf1 - z0) * k / nz
+        rr = R + (Rt - R) * _ease((z - zf0) / (zf1 - zf0)) if z > zf0 else R
+        env = math.sin(math.pi * (z - z0) / (zf1 - z0))
+        body.append((rr + .03 * env * math.sin(2 * math.pi * z / 1.7), z))
+    body += [(Rt, zf1), (Rt + .36, h - bead * .55), (Rt + .40, h - bead * .2), (Rt + .22, h)]
+    _body(o, _round(body, 1.0), mat, d)
+    if p["contents"] == "eucalyptus":
+        _eucalyptus(o, rng(p["seed"], 71), R - _wall(mat, d), h, .9, h * .9, int(p["stems"]))
+    elif p["contents"] != "none":
         _contents(o, p["contents"], rng(p["seed"], 71), R - _wall(mat, d), h, .9, h * .9, int(p["stems"]))
-        if p["contents"] == "eucalyptus":
-            # silver-dollar eucalyptus reads blue-grey: swap the olive leaf slot for a blue-grey one
-            from interior_engine.materials.pbr import create
-            for ch in o.children:
-                if "__foliage" in ch.name and len(ch.data.materials) > 1:
-                    ch.data.materials[1] = create("fabric_ink")
     set_dynamic(o, decor=decor_meta(o, "vase", "round", "surface", base_part="vase"))
     return o
 
@@ -119,23 +189,72 @@ def bottle(p):
     return o
 
 
+def _tulip_petal_w(u):
+    return math.sqrt(max(0.0, math.sin(math.pi * min(.999, u) ** .8)))
+
+
+def _tulip_leaf_w(u):
+    return math.sin(math.pi * (.15 + .85 * u) ** .9) ** .8
+
+
+def _tulip(o, r, inner_floor, mouth_z, height_above):
+    """vase/bud single tulip (2026-11-17 repair r3: the head was a crumpled low-poly blob of 14
+    random petals; the leaves were flat 0.4 mm flaps). A closed tulip cup of 3 outer + 3 inner
+    solid petals (rounded tips curving in at the top, cupped across, 0.7 mm thick) on a green
+    receptacle; a tapering 4.8 mm stem; two broad, channelled, 0.9 mm thick leaves that clasp the
+    stem just above the neck and arch outward."""
+    from interior_engine.catalog.items.plant import thick_blade
+    V, F, FM, SV, SF, SM = [], [], [], [], [], []
+    foot = Vector((0, 0, inner_floor + .35))
+    pts = [foot] + curve_pts(Vector((0, 0, mouth_z)), Vector((.12, .05, 1)), height_above, math.radians(8), 9)
+    nP = len(pts)
+    add_sweep(SV, SF, SM, 0, pts, [.24, .24] + [.24 - .06 * k / (nP - 3) for k in range(nP - 2)], 10)
+    head = pts[-1]
+    lathe_into(SV, SF, SM, 0, [(0, -.35), (.24, -.25), (.36, 0), (.32, .2), (0, .3)], head, 16)
+    ph = r.uniform(0, 2 * math.pi)
+    for k in range(3):
+        a = ph + k * 2 * math.pi / 3
+        b = head + Vector((math.cos(a) * .15, math.sin(a) * .15, .05))
+        thick_blade(V, F, FM, b, a, math.radians(64 + r.uniform(-3, 3)), 4.4 * r.uniform(.96, 1.04), 3.2, _tulip_petal_w,
+                    -.85, .42, 14, 4, (.07, .035), 0.0, r.uniform(-.08, .08), mat=2, edge_mat=2, min_half=.03)
+        a2 = a + math.pi / 3
+        b2 = head + Vector((math.cos(a2) * .08, math.sin(a2) * .08, .15))
+        thick_blade(V, F, FM, b2, a2, math.radians(72 + r.uniform(-3, 3)), 4.1, 2.9, _tulip_petal_w,
+                    -.7, .4, 14, 4, (.07, .035), 0.0, 0.0, mat=3, edge_mat=3, min_half=.03)
+    y0 = r.uniform(0, 2 * math.pi)
+    for k, (s, L, W) in enumerate(((.03, 9.5, 2.3), (.2, 8.0, 2.0))):
+        p, _t = _point_at(pts[1:], s)
+        yaw = y0 + k * math.pi + r.uniform(-.3, .3)
+        m = k % 2
+        thick_blade(V, F, FM, p, yaw, math.radians(72), L, W, _tulip_leaf_w, 1.25, .5, 18, 3, (.09, .03),
+                    0.0, .3 * (1 if k else -1), mat=m, edge_mat=m, min_half=.03, fold_fn=lambda u: .55 - .3 * u,
+                    wave=.03, waves=2.0, wave_phase=y0)
+    mesh_object(o, "foliage", V, F, ["leaf_green", "leaf_dark", "petal_peony", "petal_blush"], FM)
+    mesh_object(o, "stems", SV, SF, ["stem_green"], SM)
+
+
 def bud(p):
     o = root("vase_bud")
     d, h, mat = p["diameter"], p["height"], p["finish"]
     R = d / 2; nr = max(.9, R * .3)
     ctrl = [(R * .62, 0), (R * .95, h * .2), (R, h * .38), (R * .78, h * .6), (nr, h * .82), (nr * 1.25, h)]
     outer = _spline(ctrl, 24)
-    _body(o, outer, mat, d)
+    floor_t = .95
     if mat == "glass":
-        # 2026-11-14 form QA r1b: water to ~45 % inside the clear glass (stem visible through it)
-        lvl = h * .45; wall = _wall(mat, d); z_floor = .6 + .35
-        pts = [(r - wall - .06, z) for r, z in outer if z_floor < z < lvl]
+        # 2026-11-17 repair r3 (water read as an opaque olive mass, glass nearly invisible, neck
+        # thin-walled): 4.5 mm tinted glass wall and a solid 9.5 mm base, tinted water to ~45 %.
+        wall = .45
+        ob = lathe(o, "vase", vessel_profile(outer, wall, floor_t), mat, 64)
+        use_material(ob, tinted_glass("glass_vase", "#D6E5DF", .05, .88, wall))
+        lvl = h * .45
+        pts = [(r - wall - .05, z) for r, z in outer if floor_t + .4 < z < lvl]
         if pts:
-            # flat water bottom just above the inner floor, kept inside the floor fillet
-            wprof = [(0.0, .62), (max(.1, pts[0][0] - .32), .62)] + pts + [(pts[-1][0], lvl), (0.0, lvl)]
-            lathe(o, "water", wprof, "water", 48)
+            wprof = [(0.0, floor_t + .03), (max(.1, pts[0][0] - .4), floor_t + .03)] + pts + [(pts[-1][0], lvl), (0.0, lvl)]
+            use_material(lathe(o, "water", wprof, "water_clear", 48), tinted_water())
+    else:
+        _body(o, outer, mat, d)
     if p["contents"] == "flower":
-        _contents(o, "flower", rng(p["seed"], 97), max(.35, nr - _wall(mat, d)), h, .9, h * 1.4, 1)
+        _tulip(o, rng(p["seed"], 97), floor_t if mat == "glass" else .9, h, h * 1.1)
     set_dynamic(o, decor=decor_meta(o, "vase", "round", "surface", base_part="vase"))
     return o
 
@@ -160,7 +279,11 @@ def install(register):
           "contents": choice("eucalyptus", ["none", "eucalyptus", "branches"], "Stems in the vase"),
           "stems": dict(stems), "seed": dict(seed)}
     cp["flare"]["unit"] = "unitless"
-    register("vase", "cylinder", cylinder, cp, meta(13, 50, "Straight cylinder vase with a slight flare, rolled lip, optional eucalyptus or branches."),
+    cmd = meta(13, 50, "Straight thrown cylinder vase with a slight flare and rolled lip, optional silver-dollar eucalyptus (decussate coin leaves) or branches.")
+    # 2026-11-17 repair r3: measured bounds of the default (vase + 5 eucalyptus stems)
+    cmd["bbox_cm"] = {"min": [-12.399, -12.222, 0.0], "max": [10.29, 11.103, 48.343], "size": [22.689, 23.324, 48.343]}
+    cmd["decor"]["canopy_cm"] = [22.69, 23.32]
+    register("vase", "cylinder", cylinder, cp, cmd,
              rules, catalog_label_params=["diameter", "height", "finish"])
 
     bp = {"diameter": number("diameter", 16, 10, 26, "Body diameter"),
@@ -177,5 +300,9 @@ def install(register):
           "finish": fin("glass"),
           "contents": choice("flower", ["none", "flower"], "A single flower stem"),
           "seed": dict(seed)}
-    register("vase", "bud", bud, up, meta(7, 26, "Small bud vase (glass or ceramic) with an optional single flower."),
+    umd = meta(7, 26, "Small bud vase (thick tinted glass with water, or ceramic) with an optional single tulip.")
+    # 2026-11-17 repair r3: measured bounds of the default (glass vase + tulip and its two leaves)
+    umd["bbox_cm"] = {"min": [-5.146, -3.548, 0.0], "max": [6.616, 3.548, 27.124], "size": [11.762, 7.096, 27.124]}
+    umd["decor"]["canopy_cm"] = [11.76, 7.1]
+    register("vase", "bud", bud, up, umd,
              rules, catalog_label_params=["diameter", "height", "finish"])

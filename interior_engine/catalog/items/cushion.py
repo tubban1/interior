@@ -1,8 +1,8 @@
-"""Cushions: square, lumbar, round. Soft-body volume built as two parametric fabric panels sewn at a
-shared seam (no box primitives): the panels bulge with a (1-u^2)(1-v^2)^0.4 fill profile, the sides
-scallop inwards and the corners pull out into "ears" like a real zip cushion, the centre has a slight
-hand-pressed dip, and low-amplitude seeded creases radiate from the corners. A piped welt cord runs
-along the seam (edge stitching). The round cushion is tufted with a covered centre button.
+"""Cushions: square, lumbar, round. Square / lumbar (2026-11-17 r3) are one closed, smooth stuffed
+body: a rounded-square plan with straight sides and full corners and a superellipse section (crowned
+faces rolling over a full edge), a slight hand-pressed centre dip, slightly thinner corners and
+low-amplitude seeded creases toward the corners; a piped welt cord runs along the seam. The round
+cushion (two panels sewn at a shared seam) is tufted with a covered centre button.
 
 Pose "upright" stands the cushion on its lower edge leaning back (as on a sofa seat, face toward -Y);
 pose "flat" lays it on its back panel. Either way it is centred on x=y=0 and rests on z=0; the contact
@@ -26,56 +26,76 @@ def _ease(s):
     return math.sin(s * math.pi / 2)
 
 
-def _panel_rect(W, H, T, dimple, pinch, crease, r, N=36):
-    """Closed pillow surface (cm), local axes: x width, y height, z thickness. Returns verts, faces,
-    ordered seam loop indices and seam outward directions."""
-    ph = [r.uniform(0, 6.28) for _ in range(6)]
-    V, F = [], []
-    top = [[0] * (N + 1) for _ in range(N + 1)]
-    bot = [[0] * (N + 1) for _ in range(N + 1)]
-    for pass_ in (0, 1):
-        for i in range(N + 1):
-            for j in range(N + 1):
-                u, v = _ease(-1 + 2 * i / N), _ease(-1 + 2 * j / N)
-                edge = i in (0, N) or j in (0, N)
-                if pass_ == 1 and edge:
-                    bot[i][j] = top[i][j]
-                    continue
-                x = W / 2 * u * (1 - pinch * (1 - v * v))
-                y = H / 2 * v * (1 - pinch * (1 - u * u) * W / max(W, H) * 1.4)
-                # 2026-11-14 form QA r2 (thin wedge profile, ears pinched to points): quartic
-                # fall-off keeps the fill out toward the sides and corners (a stuffed cushion, not
-                # a pillow case) while the cover still closes at the seam.
-                g = max(0.0, (1 - u ** 4) * (1 - v ** 4))
-                h = T / 2 * g ** 0.32 * (1 - dimple * math.exp(-(u * u + v * v) / .16))
-                # soft irregular fill + corner creases (tension lines towards the ears)
-                h *= 1 + .05 * math.sin(2.3 * u + ph[0]) * math.sin(2.9 * v + ph[1])
-                c = (abs(u) * abs(v)) ** 2.5
-                ang = math.atan2(v, u)
-                h -= crease * T * .07 * c * (.5 + .5 * math.sin(14 * ang + ph[2 + pass_]))
-                # Keep a 0.8 mm loft off the seam: creases used to clamp interior points to 0, so front
-                # and back panels coincided there (duplicate faces, flipped normals - QA 2026-11-11).
-                h = max(h, 0.0 if edge else .08)
-                z = h if pass_ == 0 else -h * .96
-                idx = len(V); V.append((x, y, z))
-                (top if pass_ == 0 else bot)[i][j] = idx
-    for grid, flip in ((top, False), (bot, True)):
-        for i in range(N):
-            for j in range(N):
-                q = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
-                own = [k for k, c in enumerate(((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)))
-                       if top[c[0]][c[1]] != bot[c[0]][c[1]]]
-                if len(own) == 1:
-                    # Seam corner (3 shared vertices): split through the own vertex, otherwise both
-                    # panels triangulate to the same triangle (duplicate faces, QA 2026-11-11).
-                    k = own[0]; q = q[k:] + q[:k]
-                    for f in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
-                        F.append(tuple(reversed(f)) if flip else f)
-                    continue
-                F.append(tuple(reversed(q)) if flip else tuple(q))
-    loop = [top[i][0] for i in range(N)] + [top[N][j] for j in range(N)] + \
-           [top[i][N] for i in range(N, 0, -1)] + [top[0][j] for j in range(N, 0, -1)]
-    return V, F, loop
+def _plan_outline(W, H, n=7.0, step=1.2):
+    """Rounded-square plan of a stuffed cover (superellipse |x/a|^n + |y/b|^n = 1), CCW from +X,
+    resampled by arc length (even spacing; a parametric superellipse bunches points at the
+    corners). Returns [(x, y, s)] with s = arc fraction 0..1."""
+    a, b = W / 2, H / 2
+    dense = []
+    for i in range(4096):
+        t = 2 * math.pi * i / 4096
+        c, s = math.cos(t), math.sin(t)
+        dense.append((a * math.copysign(abs(c) ** (2 / n), c), b * math.copysign(abs(s) ** (2 / n), s)))
+    seg = [math.dist(dense[i], dense[(i + 1) % 4096]) for i in range(4096)]
+    total = sum(seg)
+    K = max(96, 4 * int(round(total / step / 4)))
+    out, i, acc = [], 0, 0.0
+    for k in range(K):
+        target = total * k / K
+        while acc + seg[i] < target:
+            acc += seg[i]; i += 1
+        t = (target - acc) / seg[i]
+        (x0, y0), (x1, y1) = dense[i], dense[(i + 1) % 4096]
+        out.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, k / K))
+    return out
+
+
+def _body_rect(W, H, T, dimple, crease, r, M=18, m=2.6):
+    """2026-11-17 review r3 (square / lumbar: inflated balloon, pinched concave edges, opposed
+    normals at the knife-edge seam): ONE closed, smooth stuffed body instead of two panels sewn at
+    a zero-thickness knife edge. Plan = rounded square (full corners, straight sides, no scallop);
+    section = superellipse (r^m + z^m = 1, m 2.6: flat-ish crowned faces rolling over a full
+    edge to a vertical tangent at the seam). Each half is a height field over the plan
+    (thickness only scales z), so the cover cannot fold: no opposed normals and no knife edge.
+    Corners are a little thinner (fill settles away from the corners), the centre has the hand-
+    pressed dip and light seeded tension creases run toward the corners.
+    Local axes: x width, y height, z thickness. Returns verts, faces, seam (equator) loop."""
+    ph = [r.uniform(0, 6.28) for _ in range(4)]
+    ol = _plan_outline(W, H)
+    K = len(ol)
+    a, b = W / 2, H / 2
+    c0 = 2 ** (-2 / 7.0)                       # |x/a||y/b| at the superellipse corner
+    V, rings = [], []
+    V.append((0.0, 0.0, T / 2 * (1 - dimple)))
+    top_pole = 0
+    for j in range(1, 2 * M):
+        t = math.pi / 2 - math.pi * j / (2 * M)          # +pi/2 top .. -pi/2 bottom
+        rr = abs(math.cos(t)) ** (2 / m)
+        zf = math.copysign(abs(math.sin(t)) ** (2 / m), t) if j != M else 0.0
+        ring = []
+        for x0, y0, s in ol:
+            cw = min(1.0, (abs(x0) / a * abs(y0) / b / c0) ** 3)
+            f = 1 - dimple * math.exp(-rr * rr / .16)
+            f *= 1 - .16 * cw * rr * rr                        # corners settle a little thinner
+            f *= 1 + .03 * math.sin(2.3 * x0 / a * rr + ph[0]) * math.sin(2.9 * y0 / b * rr + ph[1])
+            f *= 1 - crease * .045 * cw * rr ** 2 * (.5 + .5 * math.sin(2 * math.pi * 28 * s + ph[2 if zf >= 0 else 3]))
+            z = T / 2 * zf * f
+            if z < 0:
+                z *= .96
+            ring.append(len(V)); V.append((x0 * rr, y0 * rr, z))
+        rings.append(ring)
+    bot_pole = len(V); V.append((0.0, 0.0, -T / 2 * (1 - dimple) * .96))
+    F = []
+    first, last = rings[0], rings[-1]
+    for k in range(K):
+        k1 = (k + 1) % K
+        F.append((top_pole, first[k], first[k1]))
+        F.append((last[k1], last[k], bot_pole))
+    for A, B in zip(rings, rings[1:]):
+        for k in range(K):
+            k1 = (k + 1) % K
+            F.append((A[k1], A[k], B[k], B[k1]))
+    return V, F, rings[M - 1]
 
 
 def _panel_round(D, T, dimple, crease, r, M=22, K=64):
@@ -236,8 +256,8 @@ def _build(o, body, loop, p, pipe_r=.55, floor_slope=0.0):
         pv, pf = _piping(V, loop, pipe_r, sides=10, even=True)
         parts.append(pv)
     posed = _pose(parts, p["pose"], p["lean"], floor_slope=floor_slope)
+    # the rect body is one smooth closed surface (no knife-edge seam to mark sharp)
     cover = mesh_object(o, "cover", posed[0], F, [p["fabric"]])
-    _sharp_seam(cover, loop)
     if floor_slope:
         _split_folded(cover)
     if pv is not None:
@@ -249,7 +269,7 @@ def _build(o, body, loop, p, pipe_r=.55, floor_slope=0.0):
 def square(p):
     o = root("cushion_square")
     S = p["size"]
-    body = _panel_rect(S, S, p["fill"], p["dimple"], .045, p["creases"], rng(p["seed"], 11))
+    body = _body_rect(S, S, p["fill"], p["dimple"], p["creases"], rng(p["seed"], 11))
     _build(o, body[:2], body[2], p, floor_slope=.35)
     set_dynamic(o, decor=decor_meta(o, "cushion", "rect", "surface", groups=0))
     return o
@@ -257,7 +277,7 @@ def square(p):
 
 def lumbar(p):
     o = root("cushion_lumbar")
-    body = _panel_rect(p["width"], p["height"], p["fill"], p["dimple"], .04, p["creases"], rng(p["seed"], 13))
+    body = _body_rect(p["width"], p["height"], p["fill"], p["dimple"], p["creases"], rng(p["seed"], 13))
     _build(o, body[:2], body[2], p, floor_slope=.35)
     set_dynamic(o, decor=decor_meta(o, "cushion", "rect", "surface", groups=0))
     return o
@@ -322,13 +342,17 @@ def install(register):
                           "footprint_shape": "rect", "groups": 0, "host_surface": "surface", "canopy_cm": [w, d]}}
 
     sp = {"size": number("size", 45, 35, 65, "Cover size (square, seam to seam)")}
-    sp.update(common("linen_oat", 16, 9, 24))
-    register("cushion", "square", square, sp, meta(45, 22, 44, "Square scatter cushion: filled two-panel cover, scalloped sides, corner ears, piped seam, centre dip."),
+    # 2026-11-17 review r3 (inflated balloon, ~21 cm deep): 15 cm loft (13.7 cm real cover
+    # thickness) and a 10 deg lean. bbox below = measured default build (piping included).
+    sp.update(common("linen_oat", 15, 9, 24))
+    sp["lean"]["default"] = 10
+    register("cushion", "square", square, sp, meta(46.7, 17.48, 44.8, "Square scatter cushion: one smooth stuffed cover with full rounded edges and corners, piped seam, centre dip."),
              rules, catalog_label_params=["size", "fill", "fabric"])
 
     lp = {"width": number("width", 55, 40, 80, "Cover width"), "height": number("height", 32, 25, 40, "Cover height")}
-    lp.update(common("fabric_ochre", 13, 8, 20))
-    register("cushion", "lumbar", lumbar, lp, meta(55, 18, 31, "Lumbar (oblong) cushion for the front row or a bed."),
+    lp.update(common("fabric_ochre", 12, 8, 20))
+    lp["lean"]["default"] = 10
+    register("cushion", "lumbar", lumbar, lp, meta(56.7, 13.56, 31.99, "Lumbar (oblong) cushion for the front row or a bed: smooth stuffed cover, full rounded edge, piped seam."),
              rules, catalog_label_params=["width", "height", "fabric"])
 
     rp = {"diameter": number("diameter", 40, 30, 55, "Cover diameter")}
