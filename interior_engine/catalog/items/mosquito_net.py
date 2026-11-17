@@ -30,9 +30,11 @@ def _screen(o, part, x0, x1, z0, z1, y):
                       (1,2,6,5),(2,3,7,6),(3,0,4,7)])
     for i in range(int((x1-x0)/pitch)+1):
         x=x0+i*pitch
+        if x1-x < strand*.1:continue
         thread(x,min(x+strand,x1),y-strand,y,z0,z1)
     for i in range(int((z1-z0)/pitch)+1):
         z=z0+i*pitch
+        if z1-z < strand*.1:continue
         thread(x0,x1,y,y+strand,z,min(z+strand,z1))
     ob=mesh_object(o,part,vertices,faces,[SCREEN],smooth=False)
     ob['screen_pitch_cm']=pitch
