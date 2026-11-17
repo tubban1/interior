@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-17T00:50:28.333515+00:00",
+  "admission_assembled_by": "openai/codex",
+  "asset_id": "boot_tray_metal_6f8ac83063c7207d",
+  "family": "boot_tray",
+  "form": "metal",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-desktop-browser.json",
+          "sha256": "c59d1f8025cd7890c087baa30342361c738305e86915eb548b94cc4a5a92df53"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-desktop-browser.png",
+          "sha256": "eb816745937c3b552ed941bdb61384c89c1dc402c96015c0f3886a6f88228dda"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-mobile-browser.json",
+          "sha256": "8e70b64284b187fe18d1b844cc0bfd60d170e739a498947be1cd3db41130bdf5"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-mobile-browser.png",
+          "sha256": "a6dd20e2c39c2ea2ae448e6fcc2ed64683282aacd1dab7ece84ebe952d9baece"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "fdb3a608cac4db89249bd1cecd4fb8364231065d06dae25664dc173d5c297f0d",
+      "measured_bbox_cm": [
+        75.0,
+        42.0,
+        4.35
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-machine-item-bound.json",
+          "sha256": "a5d25881015b4db59018857e6ef87272fd7f58b572ea108a6a281f4b22f45f07"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-item-metadata-bound.json",
+          "sha256": "fdb3a608cac4db89249bd1cecd4fb8364231065d06dae25664dc173d5c297f0d"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-inspection.json",
+          "sha256": "9ec8ee210391ab06c27321e7f3073291697da21cb02b8b067076cfb890a783fc"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-blender-reimport.json",
+          "sha256": "8e7c7e87479f94660054fd3b24504ee9e491486b141daade8db9a29e33cb41df"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-parameter-sweep.json",
+          "sha256": "6331b00047421a226ee7ff070eb177c3511733480a2c540a407eb971db8a6744"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-source-contract.json",
+          "sha256": "01631d29c37045f06d9f818efed1de591503581efc79306a2e7ca0788d2ad4ef"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-stage2.packet.json",
+          "sha256": "42bb352c0601513fd5ef5433a2a517d33161d659c4607c646facfc6b75f92e4e"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-stage3-ready.json",
+          "sha256": "90e6e634593df85c386d325114b3ba3aeb2a329d621515764de9375124568729"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-amended-stage3.json",
+          "sha256": "9ed6509f2b4ea7c9c7d5d6f6498afa6c244cf1559c4f6299c577855d218b158d"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:codex/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-source-provenance.json",
+          "sha256": "943b0cd156db3fbb5fc3dae95660a3d25973e8ff7f9154d19a891d51688afbfb"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-source-build.json",
+          "sha256": "0a172e3a14874b6544f4f5dd0a5d2326a0e43a42f808bbba0c812e0ed7f001b0"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-rights-recheck.json",
+          "sha256": "1f41af17cccb71d317749d7e8082de1546ff70b1a814973fa97e1357dac032c9"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as assets 119-126). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-staging-receipt-remote-sha.json",
+          "sha256": "7cd3dccaa3f9b3d631579287e320c4848e61e1909f2eac02b2b63f63cb3a3124"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-claude-windows-remote-get.json",
+          "sha256": "d79c6516848f5922a69c57a16e095cc210bf099b090073b570e86428c684b65f"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-ingress-closed-410.json",
+          "sha256": "0b0829bbcc6a24c6b590af51ccc4204eea696b2f22a9fa623e94df64853677e2"
+        }
+      ],
+      "remote_sha256": "b1c98f874e46d9ed47c3fffa7a256d7c89a296a8a192ce4e7ba2e6026f470732",
+      "reviewer": "system:interior-ingress-remote-sha-claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-remote-desktop-qa.json",
+          "sha256": "c59d1f8025cd7890c087baa30342361c738305e86915eb548b94cc4a5a92df53"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-remote-desktop-qa.png",
+          "sha256": "eb816745937c3b552ed941bdb61384c89c1dc402c96015c0f3886a6f88228dda"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-independent-vision-review.json",
+          "sha256": "8b9b175313a83a2ebb448b95d1afc3b98be7df864bf986a0652bfae1c8772933"
+        },
+        {
+          "path": "docs/asset-admissions/boot_tray/metal/1.0.0-b1c98f87-independent-reviewed-sheet.png",
+          "sha256": "e846e5fe5161874015e97409ce46151e6642b0532d8cf881168cc0e73ce4d48a"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "b1c98f874e46d9ed47c3fffa7a256d7c89a296a8a192ce4e7ba2e6026f470732",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/boot_tray/metal/1.0.0/b1c98f874e46d9ed47c3fffa7a256d7c89a296a8a192ce4e7ba2e6026f470732.glb",
+  "reviewed_at": "2026-11-16T19:53:05.895955+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "b1c98f874e46d9ed47c3fffa7a256d7c89a296a8a192ce4e7ba2e6026f470732",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "e846e5fe5161874015e97409ce46151e6642b0532d8cf881168cc0e73ce4d48a"
+  }
+}

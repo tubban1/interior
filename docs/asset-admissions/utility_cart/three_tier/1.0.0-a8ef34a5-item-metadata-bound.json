@@ -1,0 +1,140 @@
+{
+  "actual_params": {
+    "depth": 47,
+    "finish": "metal_dark",
+    "height": 91,
+    "width": 73
+  },
+  "bbox_cm": {
+    "max": [
+      36.45,
+      22.8,
+      90.874
+    ],
+    "min": [
+      -36.1,
+      -22.8,
+      -0.0
+    ],
+    "size": [
+      72.55,
+      45.6,
+      90.874
+    ]
+  },
+  "clamps": [],
+  "family": "utility_cart",
+  "form": "three_tier",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 61,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "utility_cart_three_tier_ddb568e50af18329",
+  "layout_rules": [
+    {
+      "description": "Keep access space and verify real installation dimensions.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        36.45,
+        22.8,
+        90.874
+      ],
+      "min": [
+        -36.1,
+        -22.8,
+        -0.0
+      ],
+      "size": [
+        72.55,
+        45.6,
+        90.874
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "floor_contact": [
+          0,
+          0,
+          0
+        ]
+      },
+      "material_slots": {
+        "detail": "metal_or_diffuser",
+        "main": "wood_or_metal"
+      },
+      "stretch_zone": [
+        "width",
+        "depth"
+      ]
+    },
+    "description": "Parametric distinct utility_cart/three_tier topology; illustrative geometry, not structural or electrical certification.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          70.36
+        ],
+        "kind": "shelf",
+        "max_load_kg": 20,
+        "name": "primary",
+        "size_cm": [
+          63,
+          38
+        ],
+        "surface_height_cm": 70.36
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "57ccd26830dc4323e1e8c90483942acb9d9deb00d4ea55b7b79a67ce8a3ae524",
+  "version": "1.0"
+}

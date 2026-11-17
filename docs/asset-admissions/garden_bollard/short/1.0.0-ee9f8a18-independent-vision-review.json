@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "garden_bollard/short",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "source_glb_sha256": "ee9f8a18ab6aebdcbbfa579d42a8ebb222fbe1098e78a505fd033882064e08e5",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch3\\renders\\garden_bollard__short\\sheet.png",
+  "observations": "Short 63 cm bollard with a base flange, dark metal column, three louvre rings around an opal diffuser and a flat cap. Parts are connected and the dark metal and opal read plausibly. Clean and catalog-appropriate.",
+  "images_examined": [
+    "sheet.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ee9f8a18ab6aebdcbbfa579d42a8ebb222fbe1098e78a505fd033882064e08e5",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "83ec413ff36abd288d482d994da4e7ee6220abe68c051e646b6e968eea93371d"
+  },
+  "reviewed_utc": "2026-11-16T20:58:13.513486+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

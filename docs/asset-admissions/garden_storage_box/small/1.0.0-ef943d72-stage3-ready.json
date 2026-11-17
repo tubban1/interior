@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:garden_storage_box/form:small",
+  "attempt_id": "claude-c1-garden-storage-box-small-e2bd696",
+  "contract_sha256": "3f8a14c60f5ad54ee81728c5e4b4fd23ea6c04131c0396ddb873134f473df545",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-16T20:58:38.625412+00:00",
+  "previous_packet_sha256": "e73494beca65e9d5caa324782652821bdf471bb87fd267ad436ada135c2a6403",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ef943d725dfc219346135f9b8f6a32c7eb09752f9031a486f735675f10d21952"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "8636e8e44b1161e4790ba044e573b65ed4268b53fe452493e3a6476f9a130bf7"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "8de9d2096c58a67a1223b15f8b9335328c47224c3ad14ce743e019918f22ec94"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "ab3017f8187c421c50f8a0d695223fe3ac5244abdb4b364958c98c1b2ae7dc94"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "b22582dd87c39b64587a585158085f14d18634c0d38f876930952bf5298ae6eb"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "cf08d9754d675ff2c4f426fa0e464ee1dbe89c27a43654850f38a14853805b66"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "3dc52984997eaf4d758269a0097b896df7bc20f46834160ce06040b8fab2c091"
+    }
+  ]
+}

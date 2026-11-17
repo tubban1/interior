@@ -1,0 +1,93 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    1.25,
+    0.1038,
+    0.75
+  ],
+  "imported_object_count": 50,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 4,
+    "materials": {
+      "Interior/cable_dark": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.1814,
+          0.1752,
+          0.1607
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0023,
+        "mean_srgb": [
+          0.1791,
+          0.1751,
+          0.1595
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/display_gloss_black": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal_map": false,
+        "transmission": 0.0,
+        "uses_image": false
+      },
+      "Interior/metal_dark": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/stainless": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 49,
+  "ok": true,
+  "sha256": "deea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef"
+}

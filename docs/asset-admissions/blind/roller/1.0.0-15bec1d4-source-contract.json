@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "family": "blind",
+  "form": "roller",
+  "generator": "interior_engine.catalog.items.blind:generate",
+  "params": {
+    "depth": {
+      "default": 12,
+      "description": "Assembled depth cm",
+      "maximum": 13.8,
+      "minimum": 10.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Existing PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 180,
+      "description": "Assembled height cm",
+      "maximum": 207.0,
+      "minimum": 153.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 110,
+      "description": "Assembled width cm",
+      "maximum": 126.5,
+      "minimum": 93.5,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.blind:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "09f11d9e50dfee7bfb11620f1d60bcd898fb8c0d70f8261b59f794aefc357d27"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/blind.json + parameter_system.native_descriptors at e2bd696088ab82a86c8f7238add7b1a70a7887b1"
+}

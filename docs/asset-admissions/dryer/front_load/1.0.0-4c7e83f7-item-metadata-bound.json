@@ -1,0 +1,151 @@
+{
+  "actual_params": {
+    "depth": 63,
+    "finish": "lacquer_cream",
+    "height": 85,
+    "width": 60
+  },
+  "bbox_cm": {
+    "max": [
+      30.0,
+      31.5,
+      85.0
+    ],
+    "min": [
+      -30.0,
+      -31.5,
+      0.0
+    ],
+    "size": [
+      60.0,
+      63.0,
+      85.0
+    ]
+  },
+  "clamps": [],
+  "family": "dryer",
+  "form": "front_load",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_clear",
+        "mean_srgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 35,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "dryer_front_load_6c8d344a48e1fdfc",
+  "layout_rules": [
+    {
+      "description": "Functional clearance and mounting conditions to be checked against actual room and manufacturer.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        30.0,
+        31.5,
+        85.0
+      ],
+      "min": [
+        -30.0,
+        -31.5,
+        0.0
+      ],
+      "size": [
+        60.0,
+        63.0,
+        85.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "controls": "tank drawer, display, dial, buttons",
+      "door_hinged": "left",
+      "drum_opening": "front",
+      "exhaust": "rear collar",
+      "material_slots": {
+        "case": "lacquer_cream",
+        "drum": "stainless",
+        "window": "glass_clear"
+      }
+    },
+    "description": "dryer/front_load: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+    "mount": "floor",
+    "role": "appliances",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "97e17efde71de70665577bdedfbf56e09bf5dfd4896ba646ec5c333f072a1504",
+  "version": "1.0"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "tv/wall_mount",
+  "source_commit": "e2bd696088ab82a86c8f7238add7b1a70a7887b1",
+  "source_glb_sha256": "deea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\batch2\\renders\\tv__wall_mount\\sheet.png",
+  "observations": "A 125 x 75 cm (about 55 inch) flat panel with a thin dark bezel, glossy black screen, and a detailed back: stepped rear housing, vents, ports, VESA plate, bolts, hangers and wall rail with backing plate. Everything is connected, with no floating parts, and the mesh checks are clean. It sits about 10 cm deep overall and reads as a plausible wall-mounted TV.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "deea0b5efb4cd7aa8694749380d587fd6f1111e985342a41fd0744da101cfaef",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "5c25f4ca88d243c39901ee5d54e0034987343d26707b4d144ed6bdf0b96e0d0f"
+  },
+  "reviewed_utc": "2026-11-16T19:53:23.089739+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

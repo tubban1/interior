@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "family": "garden_storage_box",
+  "form": "small",
+  "generator": "interior_engine.catalog.items.garden_storage_box:generate",
+  "params": {
+    "depth": {
+      "default": 54,
+      "description": "Physical overall depth (cm)",
+      "maximum": 63.7,
+      "minimum": 44.3,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "lacquer_sage",
+      "description": "Outdoor frame or body native PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "metal_dark",
+        "metal_light",
+        "lacquer_sage",
+        "lacquer_cream",
+        "terracotta"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 61,
+      "description": "Physical overall height (cm)",
+      "maximum": 70.1,
+      "minimum": 51.9,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 104,
+      "description": "Physical overall width (cm)",
+      "maximum": 122.7,
+      "minimum": 85.3,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.garden_storage_box:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "c79703009a2348ab6cc8fe86063d6433f9981acd3c932a666f8ff62c04765785"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/garden_storage_box.json + parameter_system.native_descriptors at e2bd696088ab82a86c8f7238add7b1a70a7887b1"
+}

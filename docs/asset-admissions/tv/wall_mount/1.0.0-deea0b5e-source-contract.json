@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "family": "tv",
+  "form": "wall_mount",
+  "generator": "interior_engine.catalog.items.tv:generate",
+  "params": {
+    "depth": {
+      "default": 10,
+      "description": "Physical front-to-rear depth (cm)",
+      "maximum": 12.0,
+      "minimum": 8.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "metal_dark",
+      "description": "Native PBR finish for exterior body",
+      "enum": [
+        "oak",
+        "walnut",
+        "stainless",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark",
+        "metal_light",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 75,
+      "description": "Physical overall height (cm)",
+      "maximum": 88.5,
+      "minimum": 61.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 125,
+      "description": "Physical overall width (cm)",
+      "maximum": 150.0,
+      "minimum": 100.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.tv:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "c2ed198920c053a1643c368b40c3bf799f89adfe2de3cce21d0eff7106434858"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/tv.json + parameter_system.native_descriptors at e2bd696088ab82a86c8f7238add7b1a70a7887b1"
+}
