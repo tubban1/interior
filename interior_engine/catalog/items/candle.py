@@ -12,7 +12,7 @@ from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.lamp import lathe, _round, _spline
 from interior_engine.catalog.items._casework import set_dynamic
 from interior_engine.catalog.items._decor import mesh_object, vessel_profile, decor_meta
-from interior_engine.catalog.items.tableware import dish_profile
+from interior_engine.catalog.items.tableware import dish_profile, clear_glass, use_material
 from interior_engine.catalog.items._festive import lathe_into, flame_profile, wick, flame_light
 
 WAX = ["wax_ivory", "wax_blush", "wax_sage", "wax_charcoal"]
@@ -108,11 +108,22 @@ def tealight(p):
     z0 = 0.0; Rc, Hc = 1.95, 1.6
     if p["holder"] != "none":
         Rv, Hv = p["holder_diameter"] / 2, p["holder_height"]
-        outer = _round([(Rv * .94, 0), (Rv, Hv * .12), (Rv, Hv * .8), (Rv * .97, Hv)], .6)
         mat = "glass" if p["holder"] == "glass" else "ceramic_sage"
-        # glass wall 0.4 cm (was 0.3) so rim and wall edges read in a real-time viewer
-        lathe(o, "votive", vessel_profile(outer, .4 if mat == "glass" else .5, .7, .2, .6), mat, 64)
-        z0 = .7
+        # 2026-11-17 repair r3 (votive read as a dark opaque tube, no wall / base, white glass):
+        # pressed-glass votive with a 5.5 mm wall and a solid ~1 cm base, the rolled lip ending
+        # exactly at the declared height, in faintly tinted glass (transmission 0.88) so the cup,
+        # wax and flame show through in EEVEE and the browser viewer. The tealight stands on the
+        # thick base, which also lifts the flame towards the middle of the glass.
+        wall = .55 if mat == "glass" else .5
+        floor_t = max(.9, min(1.4, Hv * .15)) if mat == "glass" else .7
+        outer = _round([(Rv * .95, 0), (Rv, Hv * .1), (Rv, Hv * .85), (Rv * .975, Hv - wall / 2)], .6)
+        vot = lathe(o, "votive", vessel_profile(outer, wall, floor_t, .08, .5), mat, 96)
+        if mat == "glass":
+            # 2026-11-17 repair r5 (glass still grey and murky, tealight hidden from the side): the
+            # transmissive glass rendered as one solid lens; alpha-blended clear glass instead, so
+            # the aluminium cup, wax and flame are seen through the wall from every side.
+            use_material(vot, clear_glass("glass_votive_clear", "#9CBFB7", .32, .05))
+        z0 = floor_t + .01      # 0.1 mm above the inner floor: no coplanar faces
     cup = [(0, z0), (Rc - .15, z0), (Rc, z0 + .15), (Rc + .03, z0 + Hc), (Rc + .12, z0 + Hc + .02),
            (Rc - .05, z0 + Hc + .03), (Rc - .05, z0 + .2), (0, z0 + .2)]
     lathe(o, "cup", cup, "stainless", 48)
@@ -121,7 +132,7 @@ def tealight(p):
     # 2026-11-16 batch1 QA r2 (flame read as a faint streak beside a hair-thin wick): the tealight
     # now uses the charred local wick (0.7 mm root) standing ~0.6 cm clear of the wax, with the
     # flame seated on its tip (small overlap), like the taper. Pillar/taper are unchanged.
-    lights = _wick_flame(o, z0 + Hc - .32, .8, 2.0, p["lit"], .05, wl=.8, overlap=.15, wr=.07)
+    lights = _wick_flame(o, z0 + Hc - .32, .9, 2.3, p["lit"], .05, wl=.8, overlap=.15, wr=.07)
     set_dynamic(o, light_sources=lights, decor=decor_meta(o, "candle", "round", "surface", 1, base_part="votive" if p["holder"] != "none" else "cup"))
     return o
 
@@ -161,5 +172,5 @@ def install(register):
         "holder_diameter": number("holder_diameter", 7, 5.5, 10, "Votive outer diameter"),
         "holder_height": number("holder_height", 7, 4, 11, "Votive height"),
         "wax": wax("wax_ivory"), "lit": lit},
-        meta(7, 7, "Tealight in an aluminium cup, optionally in a glass or ceramic votive; small flame.", 3.5),
+        meta(7, 7, "Tealight in an aluminium cup, optionally in a thick-walled tinted glass or ceramic votive with a solid base; small flame.", 3.7),
         rules, catalog_label_params=["holder", "holder_diameter", "holder_height"])

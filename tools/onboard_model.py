@@ -138,7 +138,42 @@ def propose(spec:dict)->dict:
                     "run component factory and independent five-stage QA",
     }
 
-def sync_source(source:dict,*,apply:bool=False,blender_provenance:bool=False)->dict:
+MIGRATIONS=ROOT/"cloud/parameter_migrations"
+MIGRATION_ID=re.compile(r"^[0-9]{8}-[a-z0-9-]{1,48}$")
+
+def check_migration(migration,old,latest,changed):
+    """A reviewed, committed migration may replace the contract of UNPUBLISHED Forms only.
+
+    Every changed Form must be listed with the exact digest of its old and new
+    registry entry; nothing listed may be published, unchanged or unknown.
+    """
+    if not isinstance(migration,dict) or migration.get("schema_version")!=1:
+        raise OnboardError("Invalid parameter migration")
+    if not MIGRATION_ID.fullmatch(migration.get("id") or ""):
+        raise OnboardError("Migration ID must be YYYYMMDD-<slug>")
+    reason=migration.get("reason")
+    if not isinstance(reason,str) or not 20<=len(reason)<=600:
+        raise OnboardError("Migration requires a substantive reason")
+    rows=migration.get("forms")
+    if not isinstance(rows,list) or not rows:raise OnboardError("Migration lists no Forms")
+    listed={}
+    for row in rows:
+        key=(row.get("family"),row.get("form"))
+        if key in listed:raise OnboardError("Duplicate Form in migration")
+        listed[key]=row
+    if set(listed)!=set(changed):
+        raise OnboardError("Migration must list exactly the changed Forms; unlisted=%s stale=%s"%(
+            sorted(set(changed)-set(listed)),sorted(set(listed)-set(changed))))
+    manifest=json.loads((ROOT/"cloud/manifest.json").read_text(encoding="utf-8"))
+    published={(a["family"],a["form"]) for a in manifest["assets"]}
+    for key,row in listed.items():
+        if key in published:
+            raise OnboardError("Published Form contract is immutable: %s/%s"%key)
+        if row.get("old_sha256")!=digest(old[key]) or row.get("new_sha256")!=digest(latest[key]):
+            raise OnboardError("Migration digest mismatch for %s/%s"%key)
+    return sorted(listed)
+
+def sync_source(source:dict,*,apply:bool=False,blender_provenance:bool=False,migration=None)->dict:
     current=json.loads(SOURCE.read_text(encoding="utf-8"))
     if not isinstance(source,dict) or source.get("schema_version")!=1 or not source.get("blender_version"):
         raise OnboardError("Invalid live Blender registry snapshot")
@@ -151,8 +186,20 @@ def sync_source(source:dict,*,apply:bool=False,blender_provenance:bool=False)->d
     if len(latest)!=len(source["forms"]):raise OnboardError("Duplicate Family/Form registration")
     removed=set(old)-set(latest)
     changed={k for k in old.keys()&latest.keys() if old[k]!=latest[k]}
-    if removed or changed:
+    if removed:
         raise OnboardError("Existing source Form deleted/changed; separate migration required")
+    migrated=[]
+    if changed:
+        if migration is None:
+            raise OnboardError("Existing source Form deleted/changed; separate migration required")
+        migrated=check_migration(migration,old,latest,changed)
+        for family,form in migrated:
+            entry=latest[(family,form)]
+            if not generator_source(entry["generator"]):
+                raise OnboardError("Unverifiable migrated Blender generator: "+family+"/"+form)
+            for k,d in entry["params"].items():schema_check(k,d)
+    elif migration is not None:
+        raise OnboardError("Migration supplied but no existing Form changed")
     families={x["family"] for x in catalog_discovery.inventory()["families"]}
     additions=sorted(set(latest)-set(old))
     for family,form in additions:
@@ -178,7 +225,10 @@ def sync_source(source:dict,*,apply:bool=False,blender_provenance:bool=False)->d
         apply_atomic_registry(ROOT,staged)
     return {"status":"source_synced" if apply else "sync_dry_run",
             "new_forms":[{"family":a,"form":b} for a,b in additions],
-            "existing_forms_preserved":len(old),"compiled_forms":len(latest),
+            "existing_forms_preserved":len(old)-len(migrated),
+            "migrated_unpublished_forms":[{"family":a,"form":b} for a,b in migrated],
+            "migration_id":migration["id"] if migration else None,
+            "compiled_forms":len(latest),
             "family_shards":len(shards)-1,
             "schema_sha256":digest(compiled),
             "asset_published":False,"approval_bypassed":False}
@@ -243,6 +293,8 @@ def main():
     a.add_argument("--out",type=Path)
     b=sub.add_parser("sync-source");b.add_argument("--blender",type=Path,required=True)
     b.add_argument("--apply",action="store_true")
+    b.add_argument("--migration",type=Path,help="Committed cloud/parameter_migrations/<id>.json")
+    b.add_argument("--dump-live",type=Path,help="Also write the live Blender snapshot here (for drafting a migration)")
     c=sub.add_parser("audit-asset");c.add_argument("--asset-id",required=True)
     c.add_argument("--glb",type=Path,required=True);c.add_argument("--apply",action="store_true")
     sub.add_parser("recover-source",help="Restore metadata after interrupted apply")
@@ -258,14 +310,27 @@ def main():
                 args.out.write_text(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
         elif args.op=="sync-source":
             if not args.blender.is_file():raise OnboardError("Blender executable required")
+            migration=None
+            if args.migration:
+                path=args.migration.resolve()
+                if path.parent!=MIGRATIONS.resolve() or not path.is_file():
+                    raise OnboardError("Migration must be a file in cloud/parameter_migrations")
+                migration=json.loads(path.read_text(encoding="utf-8"))
+                if migration.get("id")!=path.stem:raise OnboardError("Migration ID must equal its file name")
+            import workflow
             with tempfile.TemporaryDirectory(prefix="interior-parameter-sync-") as dir:
                 dst=Path(dir)/"source.json"
-                proc=subprocess.run([str(args.blender),"-b","-t","1","--python",
-                        str(ROOT/"tools/export_live_blender_registry.py"),"--",
-                        "--out",str(dst)],cwd=ROOT,text=True,capture_output=True,timeout=180)
+                # One Blender process machine-wide: take the shared lock.
+                with workflow.file_lock(".interior_blender.lock"):
+                    proc=subprocess.run([str(args.blender),"-b","-t","1","--python",
+                            str(ROOT/"tools/export_live_blender_registry.py"),"--",
+                            "--out",str(dst)],cwd=ROOT,text=True,capture_output=True,timeout=180)
                 if proc.returncode!=0 or not dst.is_file():
                     raise OnboardError("Real Blender registry export failed: "+proc.stderr[-500:])
-                result=sync_source(json.loads(dst.read_text()),apply=args.apply,blender_provenance=True)
+                live=json.loads(dst.read_text())
+                if args.dump_live:
+                    args.dump_live.write_text(json.dumps(live,sort_keys=True,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+                result=sync_source(live,apply=args.apply,blender_provenance=True,migration=migration)
         else:result=audit_published_asset(args.asset_id,args.glb,apply=args.apply)
         print(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2))
         return 0

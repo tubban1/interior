@@ -111,6 +111,75 @@ def _pile_surface(o, part, w, d, height, material, circular=False, border=0, wea
     return ob
 
 
+def _noise(x, y, cell):
+    """Smooth value noise 0..1 on a `cell` cm lattice (smoothstep-blended _hash): bounded slope,
+    so neighbouring tufts never tilt a triangle against its smooth vertex normals."""
+    gx, gy = x / cell, y / cell
+    i, j = math.floor(gx), math.floor(gy)
+    fx, fy = gx - i, gy - j
+    fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    a, b = _hash(i, j), _hash(i + 1, j)
+    c, d = _hash(i, j + 1), _hash(i + 1, j + 1)
+    return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy
+
+
+def _pile_round(o, part, R, base, material, gain=1.8, dr=.4, dt=1.4, rib=2.4, band=6.0, carve=.5):
+    """2026-11-17 review r3 (round rug: opposed normals, pile read flat): round-rug pile sheet on
+    rings whose point count grows with the radius (near-equilateral triangles everywhere; the old
+    constant-count fan made hundreds of 0.07 x 0.9 cm slivers that per-vertex jitter tilted past
+    their smooth normals). Relief = concentric loop-pile ribs (2.4 cm pitch, reads as a hand-
+    loomed wool pile in grazing light) + smooth tuft noise (0.9 cm) + the gentle undulation; it
+    fades to `base` at the rim, under the whipped edge. Ring k=0 is the centre vertex.
+    2026-11-17 review r5 (pile still read as a flat disc from every catalogue view: 1-2 mm relief
+    is below one pixel on a 2 m rug): the pile is now hand-carved high / low. Concentric bands
+    `band` cm wide stand `carve` cm proud of narrow carved channels (1.6 cm wide, cosine walls,
+    4 mesh rings across each), the loop ribs sit on the bands, and the tuft noise is coarser and
+    deeper (1.3 cm clumps). The pile also dips before the rim, so the whipped cord stands clear."""
+    half = .8                                    # half width of a carved channel
+    def z_at(x, y, rr, edge):
+        u = abs((rr / band) % 1.0 - .5) * band   # distance to the nearest channel centre line
+        cut = (.5 + .5 * math.cos(math.pi * u / half)) if u < half else 0.0
+        ribs = .5 + .5 * math.cos(2 * math.pi * rr / rib)
+        und = .10 * math.sin(x * .077 + y * .041) ** 2 + .08 * math.sin(y * .083 - x * .031) ** 2
+        return base + .05 + edge * (carve * (1 - cut) + gain * (.05 * ribs * (1 - cut) + .12 * _noise(x, y, 1.3) + .2 * und))
+    k = max(1.0, R / 100.0)          # vertex budget (~55 k) on very large rugs
+    dr, dt = dr * k, dt * k
+    nr = max(4, int(round(R / dr)))
+    V = [(0.0, 0.0, z_at(0, 0, 0, 1.0) / 100)]
+    rings = [[0]]
+    for j in range(1, nr + 1):
+        rr = R * j / nr
+        edge = min(1.0, (R - rr) / 3.0 + .15) if j < nr else 0.0
+        ns = max(8, int(round(2 * math.pi * rr / dt)))
+        ring = []
+        for i in range(ns):
+            t = 2 * math.pi * i / ns
+            x, y = rr * math.cos(t), rr * math.sin(t)
+            ring.append(len(V)); V.append((x / 100, y / 100, z_at(x, y, rr, edge) / 100))
+        rings.append(ring)
+    F = []
+    first = rings[1]
+    for i in range(len(first)):
+        F.append((0, first[i], first[(i + 1) % len(first)]))
+    for A, B in zip(rings[1:], rings[2:]):
+        # zipper two rings of different counts by angle; every triangle keeps +Z orientation
+        na, nb = len(A), len(B)
+        ia = ib = 0
+        while ia < na or ib < nb:
+            ta = (ia + 1) / na if ia < na else 9.0
+            tb = (ib + 1) / nb if ib < nb else 9.0
+            if tb <= ta:
+                F.append((A[ia % na], B[ib % nb], B[(ib + 1) % nb])); ib += 1
+            else:
+                F.append((A[ia % na], B[ib % nb], A[(ia + 1) % na])); ia += 1
+    me = bpy.data.meshes.new(part); me.from_pydata(V, [], F); me.update()
+    ob = bpy.data.objects.new(part, me); bpy.context.collection.objects.link(ob); attach(ob, o, part)
+    for f in me.polygons:
+        f.use_smooth = True
+    me.materials.append(create(material))
+    return ob
+
+
 def _resample_closed(outline, pitch):
     """Points every ~`pitch` cm along a closed (x, y) outline, with the outward normal at each
     (outline is counter-clockwise, as outline_rrect / the round-rug circle are)."""
@@ -144,7 +213,9 @@ def _whip_stitch(o, outline, zc, rb, squash, mat, yarn=.12):
         phi = 2 * math.pi * k / per
         rr = rb * .93
         c, s_ = math.cos(phi) * rr, math.sin(phi) * rr * squash
-        run.append((x + ex * c, y + ey * c, max(.12, zc + s_)))
+        # 2026-11-17 r3: keep the whole yarn above the floor (the 2 mm round-rug yarn dipped
+        # 0.8 mm below z=0); identical for the 1.2 mm yarn of rect / runner.
+        run.append((x + ex * c, y + ey * c, max(.12, yarn, zc + s_)))
     run.append(run[0])
     add_sweep(V, F, FM, 0, run, [yarn] * len(run), sides=6 if yarn > .12 else 4)
     mesh_object(o, "whip_stitch", V, F, [mat], FM, smooth=True)
@@ -155,21 +226,44 @@ def _build(o, outline_fn, w, d, p, round_shape=False):
     field, border = COLORWAYS[p["colorway"]]
     rb = _edge_radius(th, edge)
     binding_mat = border if p["pattern"] == "border" or edge == "whipped" else field
+    if round_shape and p["pattern"] != "border":
+        # 2026-11-17 review r5 (thin contrast cord read as a mismatched pinkish line): the plain
+        # round rug has a self-coloured whipped edge, as hand-tufted wool rounds are finished.
+        binding_mat = field
     inset = rb * .85
     base_mat = border if p["pattern"] == "border" else field
-    slab(o, "pile", outline_fn(w - 2 * inset, d - 2 * inset), 0, th, base_mat, 4.0)
+    # 2026-11-17 review r3: the round rug's relief pile is deeper, so its backing slab stops
+    # 0.45 cm lower and the pile tips end at about `thickness` (rect / runner unchanged).
+    # r5: carved channels are up to 0.5 cm deep (less on thin flatweaves), so the round rug's
+    # backing stops a further `carve` below the pile tips.
+    carve = min(.5, th * .36)
+    top = max(.15, th - .45 - carve) if round_shape else th
+    # 2026-11-17 r7 (machine gate: 192 degenerate + 192 opposed faces on the round rug): the r5
+    # backing slab is only 0.45 cm tall, but its top and bottom rims were each bevelled 4 mm. The
+    # bevel clamped both to half the height, so the two bevels met and the 96 side-wall quads
+    # collapsed to zero height (192 zero-area triangles at z = top / 2). The round rug's bevel is
+    # now at most 40 % of the slab height, which leaves a real wall (rect / runner unchanged).
+    slab(o, "pile", outline_fn(w - 2 * inset, d - 2 * inset), 0, top, base_mat,
+         min(4.0, top * 4.0) if round_shape else 4.0)
     if p["pattern"] == "border":
         bw = min(p["border_width"], min(w, d) * .25)
-        slab(o, "field", outline_fn(w - 2 * (inset + bw), d - 2 * (inset + bw)), th * .4, th + .1, field, 3.0)
+        slab(o, "field", outline_fn(w - 2 * (inset + bw), d - 2 * (inset + bw)), top * .4, top + .1, field,
+             min(3.0, (top * .6 + .1) * 4.0) if round_shape else 3.0)
     squash = 1.0 if edge == "whipped" else .78
     zc = max(th * .5, rb * squash)
     sweep_closed(o, "edge_binding", outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, binding_mat, 12, squash)
     if edge == "whipped":
         # 2026-11-16 batch1 QA r2 (round rug edge invisible, pile read as flat felt): the round rug
         # uses a fuller 2 mm whip yarn and 1.8x pile relief; rect/runner keep their published look.
-        _whip_stitch(o, outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, squash, field if binding_mat != field else border,
+        stitch_mat = field if binding_mat != field or round_shape else border
+        _whip_stitch(o, outline_fn(w - 2 * rb, d - 2 * rb), zc, rb, squash, stitch_mat,
                      yarn=.2 if round_shape else .12)
     field_inset = min(p["border_width"], min(w, d) * .25) if p["pattern"] == "border" else 0
+    if round_shape:
+        R = max(4.0, (w - 2 * inset) / 2 - field_inset - 1.2)
+        _pile_round(o, "surface_relief", R, top + (.1 if p["pattern"] == "border" else 0), field,
+                    gain=1.8 * min(1.0, th / 1.4), carve=carve)
+        return
     _pile_surface(o, "surface_relief", w - 2 * inset, d - 2 * inset,
                   th + (.1 if p["pattern"] == "border" else 0), field,
                   circular=round_shape, border=field_inset, weave=(field == "jute_rug"),
@@ -264,7 +358,8 @@ def install(register):
     op = {"diameter": number("diameter", 200, 90, 300, "Stand-alone diameter"),
           **common("sage", "plain", "whipped", ["bound", "whipped"]),
           "extend": number("extend", 60, 0, 100, "Attach: extension past the target table edge on every side")}
-    register("rug", "round", round_rug, op, meta(200, 200, 1.4, "Round wool rug with whipped or bound edge, optional carved border."),
+    # bbox = measured default build (whip-stitch yarn wraps 1.4 mm past the rim, raised whipped edge)
+    register("rug", "round", round_rug, op, meta(200.28, 200.28, 1.83, "Round wool rug: concentric loop-pile relief with tuft texture, raised whipped (or bound) edge, optional carved border."),
              attach_rule("Follows a round table (dining: extend >= 60 cm for chair pull-back) or a round coffee table / reading chair; concentric with the target", ["dining", "living", "multi_use", "bedroom"]),
              catalog_label_params=["diameter", "thickness", "edge"])
 

@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Deterministic compile of 2973 Family candidates; no changes to cloud by default."""
+"""Deterministic compile of the 2973 residential Family candidates plus the commercial extension."""
 from __future__ import annotations
 import argparse,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+EXTENSION=ROOT/"catalog/commercial_inventory_extension.v1.json"
 def build(index_path:Path=ROOT/"catalog/home_inventory_open_world.v4.json")->dict:
     data=json.loads(index_path.read_text(encoding="utf8"))
     categories={c["id"]:c.get("label_zh","") for c in data["categories"]}
     families=[]
     seen=set()
-    for f in data["families"]:
+    extension=json.loads(EXTENSION.read_text(encoding="utf8"))
+    if extension.get("schema_version")!=1:raise ValueError("Invalid commercial extension")
+    for f in data["families"]+extension["families"]:
         fid=f["family_id"]
         if fid in seen:raise ValueError("Duplicate Family: "+fid)
         seen.add(fid)
@@ -20,6 +23,7 @@ def build(index_path:Path=ROOT/"catalog/home_inventory_open_world.v4.json")->dic
                          "name_en":f.get("name_en") or fid.replace("_"," "),
                          "candidate_forms":sorted(set(f.get("forms") or []))})
     return {"schema_version":1,"source":"catalog/home_inventory_open_world.v4.json",
+            "extension_source":"catalog/commercial_inventory_extension.v1.json",
             "category_count":len(categories),
             "families":sorted(families,key=lambda x:x["family"])}
 def main()->int:

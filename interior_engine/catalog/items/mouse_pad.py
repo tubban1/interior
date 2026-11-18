@@ -13,9 +13,13 @@ from interior_engine.catalog.items._casework import set_dynamic
 
 FIN=("oak","walnut","lacquer_cream","lacquer_sage","metal_dark")
 # 2026-11-16 batch1 QA (sage tile with a pixelated checker, 0.98 cm cushion slab, thick dark rim):
-# dark fine-woven cloth top and a slim overlocked binding. The 1 cm default thickness is part of the
-# registered parameter contract (0.85-1.15 cm); thinning it needs a contract migration, not a silent edit.
-TOP="fabric_ink"; BIND="woven_binding_ink"
+# dark fine-woven cloth top and a slim overlocked binding.
+# 2026-11-17 repair r3 (still a 0.98 cm cushion, 2.3 mm thread weave read as a pixelated checker,
+# binding read as a thick rim): this unpublished Form's thickness contract is migrated to a real
+# cloth pad (default 0.4 cm, range 0.3-0.5 cm); the top is a dense micro-weave cloth (sub-mm
+# fibre noise instead of the 2.3 mm thread bands) and the binding is a ~1.5 mm stitched seam
+# whose outer edge is exactly the bbox edge.
+TOP="woven_binding_ink"; BIND="cable_dark"
 
 def _rrect(w,d,rc,seg=6):
     pts=[]
@@ -28,11 +32,12 @@ def _rrect(w,d,rc,seg=6):
 def generate(p):
     w,d,h=float(p["width"]),float(p["depth"]),float(p["height"])
     o=root("mouse_pad_standard")
-    rb=min(.22,h*.5)             # binding tube radius (slim overlock seam)
+    rb=min(.16,h*.4)             # binding seam radius (slim overlock seam)
+    ro=rb*.45                    # horizontal half-width of the flattened seam
     rc=min(2.0,min(w,d)*.08)     # corner radius
-    body_t=h-.04                 # cloth top sits just under the binding crown
+    body_t=h-.03                 # cloth top sits just under the binding crown
     # Body: rounded-rect prism, inset so the binding's outer edge equals the bbox.
-    path=_rrect(w-2*rb,d-2*rb,max(.3,rc-rb))
+    path=_rrect(w-2*ro,d-2*ro,max(.3,rc-ro))
     n=len(path)
     V=[(x,y,0.0) for x,y in path]+[(x,y,body_t) for x,y in path]
     F=[tuple(reversed(range(n))),tuple(range(n,2*n))]
@@ -51,7 +56,7 @@ def generate(p):
         nx,ny=ty/L,-tx/L          # outward for a counter-clockwise path
         for k in range(sides):
             a=2*math.pi*k/sides
-            BV.append((x+nx*rb*math.cos(a)*.45,y+ny*rb*math.cos(a)*.45,zc+rv*math.sin(a)))
+            BV.append((x+nx*ro*math.cos(a),y+ny*ro*math.cos(a),zc+rv*math.sin(a)))
     for i in range(n):
         j=(i+1)%n
         for k in range(sides):
@@ -63,10 +68,10 @@ def generate(p):
     return o
 
 def install(register):
-    w,d,h=30,24,1
+    w,d,h=30,24,.4
     params={"width":number("width",w,round(w*.85,2),round(w*1.15,2),"Assembled width cm"),
             "depth":number("depth",d,round(d*.85,2),round(d*1.15,2),"Assembled depth cm"),
-            "height":number("height",h,round(h*.85,2),round(h*1.15,2),"Assembled height cm"),
+            "height":number("height",h,.3,.5,"Cloth pad thickness cm (real cloth pads are 0.3-0.5 cm)"),
             "finish":choice("oak",FIN,"Existing PBR finish")}
     metadata={"bbox_cm":{"min":[-w/2,-d/2,0],"max":[w/2,d/2,h],"size":[w,d,h]},
               "mount":"floor","role":"accessories",

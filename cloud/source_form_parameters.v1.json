@@ -1,7 +1,135 @@
 {
   "blender_version": "5.2.3 LTS",
-  "count": 243,
+  "count": 347,
   "forms": [
+    {
+      "family": "acoustic_panel",
+      "form": "felt",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:acoustic_panel",
+      "params": {
+        "felt": {
+          "default": "linen",
+          "description": "Felt",
+          "enum": [
+            "linen",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 120,
+          "description": "Height",
+          "maximum": 240,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "description": "Width",
+          "maximum": 120,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "air_compressor",
+      "form": "small",
+      "generator": "interior_engine.catalog.items.air_compressor:small",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 34,
+          "description": "External depth cm",
+          "maximum": 40.8,
+          "minimum": 27.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 53,
+          "description": "External height cm",
+          "maximum": 63.6,
+          "minimum": 42.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 64,
+          "description": "External width cm",
+          "maximum": 76.8,
+          "minimum": 51.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "air_conditioner",
+      "form": "ceiling_cassette",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:air_conditioner",
+      "params": {
+        "depth": {
+          "default": 60,
+          "description": "Depth",
+          "maximum": 100,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "lacquer_cream",
+          "description": "Finish",
+          "enum": [
+            "lacquer_cream",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 25,
+          "description": "Height",
+          "maximum": 40,
+          "minimum": 15,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "description": "Width",
+          "maximum": 100,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
     {
       "family": "air_fryer",
       "form": "basket",
@@ -286,6 +414,93 @@
           "description": "Physical assembled width in cm",
           "maximum": 149.9,
           "minimum": 104.1,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "baby_gate",
+      "form": "doorway",
+      "generator": "interior_engine.catalog.items.baby_gate:doorway",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 12,
+          "description": "External depth cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 83,
+          "description": "External height cm",
+          "maximum": 99.6,
+          "minimum": 66.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 90,
+          "description": "External width cm",
+          "maximum": 108.0,
+          "minimum": 72.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "backsplash",
+      "form": "glass",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:backsplash",
+      "params": {
+        "glass": {
+          "default": "glass",
+          "description": "Glass finish",
+          "enum": [
+            "glass",
+            "glass_opal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 55,
+          "description": "Height",
+          "maximum": 90,
+          "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "description": "Width",
+          "maximum": 260,
+          "minimum": 60,
           "type": "number",
           "unit": "cm"
         }
@@ -812,6 +1027,101 @@
       }
     },
     {
+      "family": "basketball_hoop",
+      "form": "freestanding",
+      "generator": "interior_engine.catalog.items.basketball_hoop:freestanding",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 135,
+          "description": "External depth cm",
+          "maximum": 162.0,
+          "minimum": 108.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 300,
+          "description": "External height cm",
+          "maximum": 360.0,
+          "minimum": 240.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 120,
+          "description": "External width cm",
+          "maximum": 144.0,
+          "minimum": 96.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "bathtub",
+      "form": "freestanding",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:bathtub",
+      "params": {
+        "depth": {
+          "default": 75,
+          "description": "Bath width",
+          "maximum": 100,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "ceramic_white",
+          "description": "Tub finish",
+          "enum": [
+            "ceramic_white",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 58,
+          "description": "Bath rim height",
+          "maximum": 70,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 170,
+          "description": "Bath length",
+          "maximum": 200,
+          "minimum": 130,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "beanbag",
       "form": "round",
       "generator": "interior_engine.catalog.items.beanbag:round",
@@ -1261,7 +1571,7 @@
           "unit": "unitless"
         },
         "height": {
-          "default": 6,
+          "default": 10,
           "description": "Filled envelope thickness cm",
           "maximum": 12,
           "minimum": 4,
@@ -1514,6 +1824,60 @@
           "description": "Overall entry bench length",
           "maximum": 160,
           "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "bicycle_shelter",
+      "form": "small",
+      "generator": "interior_engine.catalog.items.bicycle_shelter:small",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 190,
+          "description": "External depth cm",
+          "maximum": 228.0,
+          "minimum": 152.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 235,
+          "description": "External height cm",
+          "maximum": 282.0,
+          "minimum": 188.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 250,
+          "description": "External width cm",
+          "maximum": 300.0,
+          "minimum": 200.0,
           "type": "number",
           "unit": "cm"
         }
@@ -2139,6 +2503,102 @@
       }
     },
     {
+      "family": "bucket",
+      "form": "rect",
+      "generator": "interior_engine.catalog.items.bucket:rect",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 24,
+          "description": "External depth cm",
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 31,
+          "description": "External height cm",
+          "maximum": 37.2,
+          "minimum": 24.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 32,
+          "description": "External width cm",
+          "maximum": 38.4,
+          "minimum": 25.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "built_in_niche",
+      "form": "rect",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:built_in_niche",
+      "params": {
+        "depth": {
+          "default": 30,
+          "description": "Depth",
+          "maximum": 65,
+          "minimum": 15,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 120,
+          "description": "Height",
+          "maximum": 240,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 80,
+          "description": "Width",
+          "maximum": 180,
+          "minimum": 40,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "cabinet",
       "form": "nightstand",
       "generator": "interior_engine.catalog.items.cabinet:nightstand",
@@ -2429,6 +2889,123 @@
       }
     },
     {
+      "family": "cabinet_front",
+      "form": "flat",
+      "generator": "interior_engine.catalog.items.cabinet_front:flat",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 3,
+          "description": "External depth cm",
+          "maximum": 3.6,
+          "minimum": 2.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 80,
+          "description": "External height cm",
+          "maximum": 96.0,
+          "minimum": 64.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 60,
+          "description": "External width cm",
+          "maximum": 72.0,
+          "minimum": 48.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "cafe_order_counter",
+      "form": "order_service",
+      "generator": "interior_engine.catalog.items.cafe_order_counter:order_service",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Cabinet body",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 75,
+          "description": "Overall depth cm",
+          "maximum": 100,
+          "minimum": 65,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 100,
+          "description": "Service counter height cm",
+          "maximum": 115,
+          "minimum": 85,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "stone_light",
+          "description": "Worktop finish",
+          "enum": [
+            "stone_light",
+            "marble_white",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Metal fittings",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 180,
+          "description": "Overall width cm",
+          "maximum": 260,
+          "minimum": 120,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "cake",
       "form": "round_single",
       "generator": "interior_engine.catalog.items.cake:round_single",
@@ -2649,6 +3226,60 @@
           ],
           "type": "string",
           "unit": "unitless"
+        }
+      }
+    },
+    {
+      "family": "camera_security",
+      "form": "ceiling",
+      "generator": "interior_engine.catalog.items.camera_security:ceiling",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 20,
+          "description": "External depth cm",
+          "maximum": 24.0,
+          "minimum": 16.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 27,
+          "description": "External height cm",
+          "maximum": 32.4,
+          "minimum": 21.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 19,
+          "description": "External width cm",
+          "maximum": 22.8,
+          "minimum": 15.2,
+          "type": "number",
+          "unit": "cm"
         }
       }
     },
@@ -2874,6 +3505,60 @@
       }
     },
     {
+      "family": "canvas_art",
+      "form": "rect",
+      "generator": "interior_engine.catalog.items.canvas_art:rect",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 5,
+          "description": "External depth cm",
+          "maximum": 6.0,
+          "minimum": 4.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 96,
+          "description": "External height cm",
+          "maximum": 115.2,
+          "minimum": 76.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 76,
+          "description": "External width cm",
+          "maximum": 91.2,
+          "minimum": 60.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "carafe",
       "form": "ceramic",
       "generator": "interior_engine.catalog.items.carafe:ceramic",
@@ -2938,6 +3623,93 @@
           "description": "Ceramic shell wall thickness",
           "maximum": 0.8,
           "minimum": 0.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "cat_tree",
+      "form": "multi_level",
+      "generator": "interior_engine.catalog.items.cat_tree:multi_level",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 75,
+          "description": "External depth cm",
+          "maximum": 90.0,
+          "minimum": 60.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 160,
+          "description": "External height cm",
+          "maximum": 192.0,
+          "minimum": 128.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 75,
+          "description": "External width cm",
+          "maximum": 90.0,
+          "minimum": 60.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "ceiling_panel",
+      "form": "acoustic",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:ceiling_panel",
+      "params": {
+        "depth": {
+          "default": 60,
+          "description": "Depth",
+          "maximum": 140,
+          "minimum": 40,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "linen",
+          "description": "Finish",
+          "enum": [
+            "linen",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 60,
+          "description": "Width",
+          "maximum": 140,
+          "minimum": 40,
           "type": "number",
           "unit": "cm"
         }
@@ -3308,6 +4080,60 @@
       }
     },
     {
+      "family": "charging_station",
+      "form": "desk",
+      "generator": "interior_engine.catalog.items.charging_station:desk",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 20,
+          "description": "External depth cm",
+          "maximum": 24.0,
+          "minimum": 16.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 17,
+          "description": "External height cm",
+          "maximum": 20.4,
+          "minimum": 13.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 43,
+          "description": "External width cm",
+          "maximum": 51.6,
+          "minimum": 34.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "charging_wallbox",
       "form": "pedestal",
       "generator": "interior_engine.catalog.items.charging_wallbox:pedestal",
@@ -3356,6 +4182,85 @@
           "description": "Structural post width",
           "maximum": 18,
           "minimum": 10,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "checkout_counter",
+      "form": "staff_return",
+      "generator": "interior_engine.catalog.items.checkout_counter:staff_return",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Front fascia material",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 93,
+          "description": "Full counter front-to-back depth cm",
+          "maximum": 120,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "guest_height": {
+          "default": 110,
+          "description": "Customer-facing counter height cm",
+          "maximum": 115,
+          "minimum": 98,
+          "type": "number",
+          "unit": "cm"
+        },
+        "hardware": {
+          "default": "metal_dark",
+          "description": "Functional metal hardware",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "staff_height": {
+          "default": 88,
+          "description": "Staff transaction work surface height cm",
+          "maximum": 95,
+          "minimum": 77,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "oak",
+          "description": "Transaction worktop finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "top_thickness": {
+          "default": 3.0,
+          "description": "All solid customer worktop thickness cm",
+          "maximum": 4.8,
+          "minimum": 2.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 220,
+          "description": "Full customer counter frontage cm",
+          "maximum": 310,
+          "minimum": 160,
           "type": "number",
           "unit": "cm"
         }
@@ -3521,6 +4426,60 @@
       }
     },
     {
+      "family": "cleaning_closet",
+      "form": "broom",
+      "generator": "interior_engine.catalog.items.cleaning_closet:broom",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 50,
+          "description": "External depth cm",
+          "maximum": 60.0,
+          "minimum": 40.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 188,
+          "description": "External height cm",
+          "maximum": 225.6,
+          "minimum": 150.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 72,
+          "description": "External width cm",
+          "maximum": 86.4,
+          "minimum": 57.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "clock",
       "form": "desk",
       "generator": "interior_engine.catalog.items.clock:desk",
@@ -3665,6 +4624,222 @@
       }
     },
     {
+      "family": "clothesline",
+      "form": "rotary",
+      "generator": "interior_engine.catalog.items.clothesline:rotary",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 250,
+          "description": "External depth cm",
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 210,
+          "description": "External height cm",
+          "maximum": 252.0,
+          "minimum": 168.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 250,
+          "description": "External width cm",
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "co_alarm",
+      "form": "ceiling",
+      "generator": "interior_engine.catalog.items.co_alarm:ceiling",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 12,
+          "description": "External depth cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 4,
+          "description": "External height cm",
+          "maximum": 4.8,
+          "minimum": 3.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 12,
+          "description": "External width cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "coaster",
+      "form": "round",
+      "generator": "interior_engine.catalog.items.coaster:round",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 11,
+          "description": "External depth cm",
+          "maximum": 13.2,
+          "minimum": 8.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 1,
+          "description": "External height cm",
+          "maximum": 1.2,
+          "minimum": 0.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 11,
+          "description": "External width cm",
+          "maximum": 13.2,
+          "minimum": 8.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "coat_hook",
+      "form": "single",
+      "generator": "interior_engine.catalog.items.coat_hook:single",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 12,
+          "description": "External depth cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 17,
+          "description": "External height cm",
+          "maximum": 20.4,
+          "minimum": 13.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 8,
+          "description": "External width cm",
+          "maximum": 9.6,
+          "minimum": 6.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "coat_rack",
       "form": "floor",
       "generator": "interior_engine.catalog.items.coat_rack:floor",
@@ -3769,6 +4944,60 @@
           "description": "Outside physical width (cm)",
           "maximum": 31.2,
           "minimum": 20.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "coffee_press",
+      "form": "filter_drip",
+      "generator": "interior_engine.catalog.items.coffee_press:filter_drip",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 18,
+          "description": "External depth cm",
+          "maximum": 21.6,
+          "minimum": 14.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 33,
+          "description": "External height cm",
+          "maximum": 39.6,
+          "minimum": 26.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 18,
+          "description": "External width cm",
+          "maximum": 21.6,
+          "minimum": 14.4,
           "type": "number",
           "unit": "cm"
         }
@@ -4138,6 +5367,82 @@
       }
     },
     {
+      "family": "conference_table",
+      "form": "cable_trough",
+      "generator": "interior_engine.catalog.items.conference_table:cable_trough",
+      "params": {
+        "channel_width": {
+          "default": 17,
+          "description": "Central power and data raceway width in cm",
+          "maximum": 22,
+          "minimum": 12,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 115,
+          "description": "Overall conference table depth in cm",
+          "maximum": 145,
+          "minimum": 100,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "metal_dark",
+          "description": "Structural frame finish",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 75,
+          "description": "Usable tabletop height in cm",
+          "maximum": 80,
+          "minimum": 72,
+          "type": "number",
+          "unit": "cm"
+        },
+        "leg_inset": {
+          "default": 49,
+          "description": "Support trestle inset from each end in cm",
+          "maximum": 75,
+          "minimum": 36,
+          "type": "number",
+          "unit": "cm"
+        },
+        "tabletop": {
+          "default": "oak",
+          "description": "Working tabletop finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "top_thickness": {
+          "default": 3.6,
+          "description": "Actual top slab thickness in cm",
+          "maximum": 4.8,
+          "minimum": 2.7,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 300,
+          "description": "Overall conference table length in cm",
+          "maximum": 420,
+          "minimum": 240,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "console_table",
       "form": "narrow",
       "generator": "interior_engine.catalog.items.console_table:narrow",
@@ -4439,6 +5744,60 @@
       }
     },
     {
+      "family": "craft_cart",
+      "form": "rolling",
+      "generator": "interior_engine.catalog.items.craft_cart:rolling",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 34,
+          "description": "External depth cm",
+          "maximum": 40.8,
+          "minimum": 27.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 83,
+          "description": "External height cm",
+          "maximum": 99.6,
+          "minimum": 66.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 47,
+          "description": "External width cm",
+          "maximum": 56.4,
+          "minimum": 37.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "crib",
       "form": "convertible",
       "generator": "interior_engine.catalog.items.crib:convertible",
@@ -4629,7 +5988,7 @@
           "unit": "unitless"
         },
         "fill": {
-          "default": 13,
+          "default": 12,
           "description": "Loft: centre thickness of the filled cushion",
           "maximum": 20,
           "minimum": 8,
@@ -4645,7 +6004,7 @@
           "unit": "cm"
         },
         "lean": {
-          "default": 14,
+          "default": 10,
           "description": "Backward lean of the upright pose",
           "maximum": 30,
           "minimum": 0,
@@ -4819,7 +6178,7 @@
           "unit": "unitless"
         },
         "fill": {
-          "default": 16,
+          "default": 15,
           "description": "Loft: centre thickness of the filled cushion",
           "maximum": 24,
           "minimum": 9,
@@ -4827,7 +6186,7 @@
           "unit": "cm"
         },
         "lean": {
-          "default": 14,
+          "default": 10,
           "description": "Backward lean of the upright pose",
           "maximum": 30,
           "minimum": 0,
@@ -4868,6 +6227,60 @@
           "description": "Cover size (square, seam to seam)",
           "maximum": 65,
           "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "cutlery_set",
+      "form": "fork_knife_spoon",
+      "generator": "interior_engine.catalog.items.cutlery_set:fork_knife_spoon",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 26,
+          "description": "External depth cm",
+          "maximum": 31.2,
+          "minimum": 20.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 3,
+          "description": "External height cm",
+          "maximum": 3.6,
+          "minimum": 2.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 24,
+          "description": "External width cm",
+          "maximum": 28.8,
+          "minimum": 19.2,
           "type": "number",
           "unit": "cm"
         }
@@ -4975,6 +6388,114 @@
           "description": "Assembled width cm",
           "maximum": 39.1,
           "minimum": 28.9,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "decorative_box",
+      "form": "rect",
+      "generator": "interior_engine.catalog.items.decorative_box:rect",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 24,
+          "description": "External depth cm",
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 17,
+          "description": "External height cm",
+          "maximum": 20.4,
+          "minimum": 13.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 33,
+          "description": "External width cm",
+          "maximum": 39.6,
+          "minimum": 26.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "decorative_screen",
+      "form": "slatted",
+      "generator": "interior_engine.catalog.items.decorative_screen:slatted",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 28,
+          "description": "External depth cm",
+          "maximum": 33.6,
+          "minimum": 22.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 170,
+          "description": "External height cm",
+          "maximum": 204.0,
+          "minimum": 136.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 180,
+          "description": "External width cm",
+          "maximum": 216.0,
+          "minimum": 144.0,
           "type": "number",
           "unit": "cm"
         }
@@ -5333,6 +6854,60 @@
       }
     },
     {
+      "family": "diffuser",
+      "form": "electric",
+      "generator": "interior_engine.catalog.items.diffuser:electric",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 14,
+          "description": "External depth cm",
+          "maximum": 16.8,
+          "minimum": 11.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 26,
+          "description": "External height cm",
+          "maximum": 31.2,
+          "minimum": 20.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 14,
+          "description": "External width cm",
+          "maximum": 16.8,
+          "minimum": 11.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "dish_rack",
       "form": "countertop",
       "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:dish_rack",
@@ -5481,6 +7056,60 @@
       }
     },
     {
+      "family": "dog_house",
+      "form": "standard",
+      "generator": "interior_engine.catalog.items.dog_house:standard",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 90,
+          "description": "External depth cm",
+          "maximum": 108.0,
+          "minimum": 72.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 96,
+          "description": "External height cm",
+          "maximum": 115.2,
+          "minimum": 76.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 105,
+          "description": "External width cm",
+          "maximum": 126.0,
+          "minimum": 84.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "door",
       "form": "flush",
       "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:door",
@@ -5517,6 +7146,60 @@
           "description": "Width",
           "maximum": 120,
           "minimum": 65,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "door_lock",
+      "form": "electronic",
+      "generator": "interior_engine.catalog.items.door_lock:electronic",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 8,
+          "description": "External depth cm",
+          "maximum": 9.6,
+          "minimum": 6.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 27,
+          "description": "External height cm",
+          "maximum": 32.4,
+          "minimum": 21.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 12,
+          "description": "External width cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
           "type": "number",
           "unit": "cm"
         }
@@ -5589,6 +7272,60 @@
           "description": "Drafting board outside width",
           "maximum": 165,
           "minimum": 100,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "drum_kit",
+      "form": "acoustic",
+      "generator": "interior_engine.catalog.items.drum_kit:acoustic",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 140,
+          "description": "External depth cm",
+          "maximum": 168.0,
+          "minimum": 112.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 118,
+          "description": "External height cm",
+          "maximum": 141.6,
+          "minimum": 94.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 160,
+          "description": "External width cm",
+          "maximum": 192.0,
+          "minimum": 128.0,
           "type": "number",
           "unit": "cm"
         }
@@ -5733,6 +7470,114 @@
           "description": "Assembled width cm",
           "maximum": 138.0,
           "minimum": 102.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "easel",
+      "form": "studio",
+      "generator": "interior_engine.catalog.items.easel:studio",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 66,
+          "description": "External depth cm",
+          "maximum": 79.2,
+          "minimum": 52.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 172,
+          "description": "External height cm",
+          "maximum": 206.4,
+          "minimum": 137.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 68,
+          "description": "External width cm",
+          "maximum": 81.6,
+          "minimum": 54.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "emergency_light",
+      "form": "ceiling",
+      "generator": "interior_engine.catalog.items.emergency_light:ceiling",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 14,
+          "description": "External depth cm",
+          "maximum": 16.8,
+          "minimum": 11.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 13,
+          "description": "External height cm",
+          "maximum": 15.6,
+          "minimum": 10.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 38,
+          "description": "External width cm",
+          "maximum": 45.6,
+          "minimum": 30.4,
           "type": "number",
           "unit": "cm"
         }
@@ -5893,8 +7738,8 @@
           "unit": "cm"
         },
         "finish": {
-          "default": "oak",
-          "description": "Existing PBR finish",
+          "default": "lacquer_cream",
+          "description": "Housing side-panel finish",
           "enum": [
             "oak",
             "walnut",
@@ -5950,10 +7795,10 @@
           "unit": "unitless"
         },
         "height": {
-          "default": 2,
-          "description": "Assembled height cm",
-          "maximum": 2.3,
-          "minimum": 1.7,
+          "default": 1.0,
+          "description": "Foam thickness cm",
+          "maximum": 1.5,
+          "minimum": 0.6,
           "type": "number",
           "unit": "cm"
         },
@@ -6016,6 +7861,222 @@
           "description": "Outside physical width (cm)",
           "maximum": 141.6,
           "minimum": 94.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "fence_gate_latch",
+      "form": "manual",
+      "generator": "interior_engine.catalog.items.fence_gate_latch:manual",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 9,
+          "description": "External depth cm",
+          "maximum": 10.8,
+          "minimum": 7.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 12,
+          "description": "External height cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 18,
+          "description": "External width cm",
+          "maximum": 21.6,
+          "minimum": 14.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "figurine",
+      "form": "small",
+      "generator": "interior_engine.catalog.items.figurine:small",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 12,
+          "description": "External depth cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 29,
+          "description": "External height cm",
+          "maximum": 34.8,
+          "minimum": 23.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 15,
+          "description": "External width cm",
+          "maximum": 18.0,
+          "minimum": 12.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "fire_blanket",
+      "form": "case",
+      "generator": "interior_engine.catalog.items.fire_blanket:case",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 8,
+          "description": "External depth cm",
+          "maximum": 9.6,
+          "minimum": 6.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 32,
+          "description": "External height cm",
+          "maximum": 38.4,
+          "minimum": 25.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 25,
+          "description": "External width cm",
+          "maximum": 30.0,
+          "minimum": 20.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "first_aid_cabinet",
+      "form": "portable",
+      "generator": "interior_engine.catalog.items.first_aid_cabinet:portable",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 15,
+          "description": "External depth cm",
+          "maximum": 18.0,
+          "minimum": 12.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 40,
+          "description": "External height cm",
+          "maximum": 48.0,
+          "minimum": 32.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 34,
+          "description": "External width cm",
+          "maximum": 40.8,
+          "minimum": 27.2,
           "type": "number",
           "unit": "cm"
         }
@@ -6154,12 +8215,45 @@
       }
     },
     {
+      "family": "floor_finish",
+      "form": "carpet",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:floor_finish",
+      "params": {
+        "depth": {
+          "default": 160,
+          "description": "Depth",
+          "maximum": 500,
+          "minimum": 100,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "linen",
+          "description": "Finish",
+          "enum": [
+            "linen",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 200,
+          "description": "Width",
+          "maximum": 500,
+          "minimum": 100,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "floor_mat",
       "form": "door",
       "generator": "interior_engine.catalog.items.floor_mat:door",
       "params": {
         "border_width": {
-          "default": 3.5,
+          "default": 2.5,
           "description": "Fixed edge binding strip width",
           "maximum": 5,
           "minimum": 2.5,
@@ -6186,9 +8280,10 @@
           "unit": "unitless"
         },
         "pile": {
-          "default": "fabric_ink",
-          "description": "Woven/fiber field approximation",
+          "default": "jute_rug",
+          "description": "Coir (jute_rug) or woven fibre pile",
           "enum": [
+            "jute_rug",
             "linen_oat",
             "fabric_clay",
             "fabric_ink",
@@ -6199,7 +8294,7 @@
         },
         "ridge_pitch": {
           "default": 3.4,
-          "description": "Actual scraper ridge repeat pitch",
+          "description": "Actual woven pile row repeat pitch",
           "maximum": 5,
           "minimum": 2.5,
           "type": "number",
@@ -6229,7 +8324,7 @@
           "unit": "cm"
         },
         "height": {
-          "default": 42,
+          "default": 36,
           "description": "Overall height to the top flower",
           "maximum": 70,
           "minimum": 25,
@@ -6265,7 +8360,7 @@
           "unit": "cm"
         },
         "stems": {
-          "default": 11,
+          "default": 15,
           "description": "Number of flower stems",
           "maximum": 21,
           "minimum": 5,
@@ -6297,6 +8392,114 @@
           "description": "Vase height",
           "maximum": 30,
           "minimum": 10,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "folding_ladder",
+      "form": "two_step",
+      "generator": "interior_engine.catalog.items.folding_ladder:two_step",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 64,
+          "description": "External depth cm",
+          "maximum": 76.8,
+          "minimum": 51.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 85,
+          "description": "External height cm",
+          "maximum": 102.0,
+          "minimum": 68.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 46,
+          "description": "External width cm",
+          "maximum": 55.2,
+          "minimum": 36.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "folding_station",
+      "form": "counter",
+      "generator": "interior_engine.catalog.items.folding_station:counter",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 61,
+          "description": "External depth cm",
+          "maximum": 73.2,
+          "minimum": 48.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 93,
+          "description": "External height cm",
+          "maximum": 111.6,
+          "minimum": 74.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 120,
+          "description": "External width cm",
+          "maximum": 144.0,
+          "minimum": 96.0,
           "type": "number",
           "unit": "cm"
         }
@@ -6340,6 +8543,60 @@
           ],
           "type": "string",
           "unit": "unitless"
+        }
+      }
+    },
+    {
+      "family": "football_goal",
+      "form": "fixed",
+      "generator": "interior_engine.catalog.items.football_goal:fixed",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 105,
+          "description": "External depth cm",
+          "maximum": 126.0,
+          "minimum": 84.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 160,
+          "description": "External height cm",
+          "maximum": 192.0,
+          "minimum": 128.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 240,
+          "description": "External width cm",
+          "maximum": 288.0,
+          "minimum": 192.0,
+          "type": "number",
+          "unit": "cm"
         }
       }
     },
@@ -6483,7 +8740,7 @@
       "generator": "interior_engine.catalog.items.garage_cabinet:tall",
       "params": {
         "body": {
-          "default": "metal_dark",
+          "default": "lacquer_cream",
           "description": "Cabinet carcass",
           "enum": [
             "metal_dark",
@@ -6495,7 +8752,7 @@
         },
         "depth": {
           "default": 55,
-          "description": "Cabinet working depth",
+          "description": "Cabinet overall depth including door pulls",
           "maximum": 67,
           "minimum": 48,
           "type": "number",
@@ -6629,6 +8886,60 @@
       }
     },
     {
+      "family": "garden_cart",
+      "form": "utility",
+      "generator": "interior_engine.catalog.items.garden_cart:utility",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 62,
+          "description": "External depth cm",
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 74,
+          "description": "External height cm",
+          "maximum": 88.8,
+          "minimum": 59.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 110,
+          "description": "External width cm",
+          "maximum": 132.0,
+          "minimum": 88.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "garden_chair",
       "form": "dining",
       "generator": "interior_engine.catalog.items.garden_chair:generate",
@@ -6715,6 +9026,60 @@
           "description": "Physical overall width (cm)",
           "maximum": 102.7,
           "minimum": 71.3,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "garden_game",
+      "form": "cornhole",
+      "generator": "interior_engine.catalog.items.garden_game:cornhole",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 65,
+          "description": "External depth cm",
+          "maximum": 78.0,
+          "minimum": 52.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 32,
+          "description": "External height cm",
+          "maximum": 38.4,
+          "minimum": 25.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 120,
+          "description": "External width cm",
+          "maximum": 144.0,
+          "minimum": 96.0,
           "type": "number",
           "unit": "cm"
         }
@@ -7089,6 +9454,60 @@
       }
     },
     {
+      "family": "guitar_stand",
+      "form": "single",
+      "generator": "interior_engine.catalog.items.guitar_stand:single",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 39,
+          "description": "External depth cm",
+          "maximum": 46.8,
+          "minimum": 31.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 77,
+          "description": "External height cm",
+          "maximum": 92.4,
+          "minimum": 61.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 42,
+          "description": "External width cm",
+          "maximum": 50.4,
+          "minimum": 33.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "hallway_console",
       "form": "floating",
       "generator": "interior_engine.catalog.items.hallway_console:floating",
@@ -7216,6 +9635,60 @@
       }
     },
     {
+      "family": "hanging_basket",
+      "form": "rect",
+      "generator": "interior_engine.catalog.items.hanging_basket:rect",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 30,
+          "description": "External depth cm",
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 45,
+          "description": "External height cm",
+          "maximum": 54.0,
+          "minimum": 36.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 55,
+          "description": "External width cm",
+          "maximum": 66.0,
+          "minimum": 44.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "headboard",
       "form": "freestanding",
       "generator": "interior_engine.catalog.items.headboard:freestanding",
@@ -7281,6 +9754,60 @@
       }
     },
     {
+      "family": "highchair",
+      "form": "baby",
+      "generator": "interior_engine.catalog.items.highchair:baby",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 62,
+          "description": "External depth cm",
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 100,
+          "description": "External height cm",
+          "maximum": 120.0,
+          "minimum": 80.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 58,
+          "description": "External width cm",
+          "maximum": 69.6,
+          "minimum": 46.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "home_climbing_wall",
       "form": "panel",
       "generator": "interior_engine.catalog.items.home_climbing_wall:generate",
@@ -7319,6 +9846,60 @@
           "description": "Assembled width cm",
           "maximum": 138.0,
           "minimum": 102.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "home_speaker",
+      "form": "floor",
+      "generator": "interior_engine.catalog.items.home_speaker:floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 35,
+          "description": "External depth cm",
+          "maximum": 42.0,
+          "minimum": 28.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 108,
+          "description": "External height cm",
+          "maximum": 129.6,
+          "minimum": 86.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 30,
+          "description": "External width cm",
+          "maximum": 36.0,
+          "minimum": 24.0,
           "type": "number",
           "unit": "cm"
         }
@@ -7371,6 +9952,60 @@
       }
     },
     {
+      "family": "hose_reel",
+      "form": "wall",
+      "generator": "interior_engine.catalog.items.hose_reel:wall",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 27,
+          "description": "External depth cm",
+          "maximum": 32.4,
+          "minimum": 21.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 48,
+          "description": "External height cm",
+          "maximum": 57.6,
+          "minimum": 38.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 48,
+          "description": "External width cm",
+          "maximum": 57.6,
+          "minimum": 38.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "humidifier",
       "form": "evaporative",
       "generator": "interior_engine.catalog.items.humidifier:generate",
@@ -7411,6 +10046,168 @@
           "description": "Outside physical width (cm)",
           "maximum": 42.0,
           "minimum": 28.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "incense_holder",
+      "form": "ceramic",
+      "generator": "interior_engine.catalog.items.incense_holder:ceramic",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 12,
+          "description": "External depth cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 8,
+          "description": "External height cm",
+          "maximum": 9.6,
+          "minimum": 6.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 28,
+          "description": "External width cm",
+          "maximum": 33.6,
+          "minimum": 22.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "intercom",
+      "form": "doorbell",
+      "generator": "interior_engine.catalog.items.intercom:doorbell",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 3.7,
+          "description": "External depth cm",
+          "maximum": 4.4,
+          "minimum": 3.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 23,
+          "description": "External height cm",
+          "maximum": 27.6,
+          "minimum": 18.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 10,
+          "description": "External width cm",
+          "maximum": 12.0,
+          "minimum": 8.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "ironing_board",
+      "form": "foldable",
+      "generator": "interior_engine.catalog.items.ironing_board:foldable",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 39,
+          "description": "External depth cm",
+          "maximum": 46.8,
+          "minimum": 31.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 89,
+          "description": "External height cm",
+          "maximum": 106.8,
+          "minimum": 71.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 123,
+          "description": "External width cm",
+          "maximum": 147.6,
+          "minimum": 98.4,
           "type": "number",
           "unit": "cm"
         }
@@ -7458,6 +10255,114 @@
           "description": "Physical overall width (cm)",
           "maximum": 27.6,
           "minimum": 18.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "key_holder",
+      "form": "tabletop",
+      "generator": "interior_engine.catalog.items.key_holder:tabletop",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 13,
+          "description": "External depth cm",
+          "maximum": 15.6,
+          "minimum": 10.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 25,
+          "description": "External height cm",
+          "maximum": 30.0,
+          "minimum": 20.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 29,
+          "description": "External width cm",
+          "maximum": 34.8,
+          "minimum": 23.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "keyboard_stand",
+      "form": "X_frame",
+      "generator": "interior_engine.catalog.items.keyboard_stand:X_frame",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 47,
+          "description": "External depth cm",
+          "maximum": 56.4,
+          "minimum": 37.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 89,
+          "description": "External height cm",
+          "maximum": 106.8,
+          "minimum": 71.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 91,
+          "description": "External width cm",
+          "maximum": 109.2,
+          "minimum": 72.8,
           "type": "number",
           "unit": "cm"
         }
@@ -7724,6 +10629,59 @@
           "description": "Appliance tower width",
           "maximum": 85,
           "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "kitchen_wall",
+      "form": "single_door",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:kitchen_wall",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Carcass",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 35,
+          "description": "Cabinet depth",
+          "maximum": 50,
+          "minimum": 25,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door": {
+          "default": "lacquer_cream",
+          "description": "Door",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 75,
+          "description": "Cabinet height",
+          "maximum": 110,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "description": "Cabinet width",
+          "maximum": 100,
+          "minimum": 40,
           "type": "number",
           "unit": "cm"
         }
@@ -8138,6 +11096,60 @@
       }
     },
     {
+      "family": "laundry_basket",
+      "form": "rect",
+      "generator": "interior_engine.catalog.items.laundry_basket:rect",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 36,
+          "description": "External depth cm",
+          "maximum": 43.2,
+          "minimum": 28.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 56,
+          "description": "External height cm",
+          "maximum": 67.2,
+          "minimum": 44.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 48,
+          "description": "External width cm",
+          "maximum": 57.6,
+          "minimum": 38.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "laundry_cabinet",
       "form": "base",
       "generator": "interior_engine.catalog.items.laundry_cabinet:generate",
@@ -8232,6 +11244,60 @@
           "description": "Single locker outside width",
           "maximum": 64,
           "minimum": 42,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "magazine_rack",
+      "form": "floor",
+      "generator": "interior_engine.catalog.items.magazine_rack:floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 31,
+          "description": "External depth cm",
+          "maximum": 37.2,
+          "minimum": 24.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 56,
+          "description": "External height cm",
+          "maximum": 67.2,
+          "minimum": 44.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 42,
+          "description": "External width cm",
+          "maximum": 50.4,
+          "minimum": 33.6,
           "type": "number",
           "unit": "cm"
         }
@@ -8440,6 +11506,57 @@
       }
     },
     {
+      "family": "medicine_cabinet",
+      "form": "plain",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:medicine_cabinet",
+      "params": {
+        "carcass": {
+          "default": "oak",
+          "description": "Body",
+          "enum": [
+            "oak",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 18,
+          "description": "Depth",
+          "maximum": 28,
+          "minimum": 12,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door": {
+          "default": "lacquer_cream",
+          "description": "Door",
+          "enum": [
+            "oak",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 65,
+          "description": "Height",
+          "maximum": 95,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 46,
+          "description": "Width",
+          "maximum": 80,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "microwave",
       "form": "built_in",
       "generator": "interior_engine.catalog.items.microwave:generate",
@@ -8600,6 +11717,160 @@
       }
     },
     {
+      "family": "mirror_cabinet",
+      "form": "single",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:mirror_cabinet",
+      "params": {
+        "body": {
+          "default": "lacquer_cream",
+          "description": "Cabinet body",
+          "enum": [
+            "oak",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 16,
+          "description": "Depth",
+          "maximum": 26,
+          "minimum": 12,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 75,
+          "description": "Height",
+          "maximum": 110,
+          "minimum": 50,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 65,
+          "description": "Width",
+          "maximum": 100,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "mobile_whiteboard_stand",
+      "form": "double_sided",
+      "generator": "interior_engine.catalog.items.mobile_whiteboard_stand:double_sided",
+      "params": {
+        "board_height": {
+          "default": 112,
+          "description": "Writing panel height cm, must leave room for caster base",
+          "maximum": 135,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 58,
+          "description": "Caster footprint depth cm",
+          "maximum": 75,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "face": {
+          "default": "ceramic_white",
+          "description": "Writable face finish (enamel-like dry-erase)",
+          "enum": [
+            "ceramic_white",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "frame": {
+          "default": "metal_light",
+          "description": "Frame finish",
+          "enum": [
+            "metal_light",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 185,
+          "description": "Total stand height cm",
+          "maximum": 210,
+          "minimum": 165,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "description": "Total width cm",
+          "maximum": 180,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "model_display",
+      "form": "cabinet",
+      "generator": "interior_engine.catalog.items.model_display:cabinet",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 40,
+          "description": "External depth cm",
+          "maximum": 48.0,
+          "minimum": 32.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 182,
+          "description": "External height cm",
+          "maximum": 218.4,
+          "minimum": 145.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 94,
+          "description": "External width cm",
+          "maximum": 112.8,
+          "minimum": 75.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "monitor",
       "form": "curved",
       "generator": "interior_engine.catalog.items.monitor:generate",
@@ -8688,6 +11959,60 @@
       }
     },
     {
+      "family": "mop_holder",
+      "form": "freestanding",
+      "generator": "interior_engine.catalog.items.mop_holder:freestanding",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 36,
+          "description": "External depth cm",
+          "maximum": 43.2,
+          "minimum": 28.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 155,
+          "description": "External height cm",
+          "maximum": 186.0,
+          "minimum": 124.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 83,
+          "description": "External width cm",
+          "maximum": 99.6,
+          "minimum": 66.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "mosquito_net",
       "form": "door",
       "generator": "interior_engine.catalog.items.mosquito_net:generate",
@@ -8758,10 +12083,10 @@
           "unit": "unitless"
         },
         "height": {
-          "default": 1,
-          "description": "Assembled height cm",
-          "maximum": 1.15,
-          "minimum": 0.85,
+          "default": 0.4,
+          "description": "Cloth pad thickness cm (real cloth pads are 0.3-0.5 cm)",
+          "maximum": 0.5,
+          "minimum": 0.3,
           "type": "number",
           "unit": "cm"
         },
@@ -8770,6 +12095,114 @@
           "description": "Assembled width cm",
           "maximum": 34.5,
           "minimum": 25.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "napkin_holder",
+      "form": "box",
+      "generator": "interior_engine.catalog.items.napkin_holder:box",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 13,
+          "description": "External depth cm",
+          "maximum": 15.6,
+          "minimum": 10.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 12,
+          "description": "External height cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 22,
+          "description": "External width cm",
+          "maximum": 26.4,
+          "minimum": 17.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "network_rack",
+      "form": "mini",
+      "generator": "interior_engine.catalog.items.network_rack:mini",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 42,
+          "description": "External depth cm",
+          "maximum": 50.4,
+          "minimum": 33.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 70,
+          "description": "External height cm",
+          "maximum": 84.0,
+          "minimum": 56.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 55,
+          "description": "External width cm",
+          "maximum": 66.0,
+          "minimum": 44.0,
           "type": "number",
           "unit": "cm"
         }
@@ -8839,6 +12272,74 @@
       }
     },
     {
+      "family": "office_supply_island",
+      "form": "multi_cubby",
+      "generator": "interior_engine.catalog.items.office_supply_island:multi_cubby",
+      "params": {
+        "columns": {
+          "default": 3,
+          "description": "Cubby columns on each face",
+          "maximum": 5,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "count"
+        },
+        "depth": {
+          "default": 70,
+          "description": "Overall depth cm",
+          "maximum": 95,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "edge": {
+          "default": "metal_dark",
+          "description": "Counter and label trim",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 110,
+          "description": "Overall height cm",
+          "maximum": 145,
+          "minimum": 85,
+          "type": "number",
+          "unit": "cm"
+        },
+        "rows": {
+          "default": 3,
+          "description": "Cubby rows on each face",
+          "maximum": 4,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "count"
+        },
+        "shell": {
+          "default": "oak",
+          "description": "Cabinet finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 140,
+          "description": "Overall width cm",
+          "maximum": 200,
+          "minimum": 100,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "ottoman",
       "form": "round",
       "generator": "interior_engine.catalog.items.ottoman:round_ottoman",
@@ -8896,6 +12397,60 @@
       }
     },
     {
+      "family": "outdoor_climbing_frame",
+      "form": "metal",
+      "generator": "interior_engine.catalog.items.outdoor_climbing_frame:metal",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 140,
+          "description": "External depth cm",
+          "maximum": 168.0,
+          "minimum": 112.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 205,
+          "description": "External height cm",
+          "maximum": 246.0,
+          "minimum": 164.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 250,
+          "description": "External width cm",
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "outdoor_cushion",
       "form": "bench",
       "generator": "interior_engine.catalog.items.outdoor_cushion:generate",
@@ -8932,6 +12487,60 @@
           "description": "Bench pad width cm",
           "maximum": 180,
           "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "outdoor_pingpong",
+      "form": "fixed",
+      "generator": "interior_engine.catalog.items.outdoor_pingpong:fixed",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 152,
+          "description": "External depth cm",
+          "maximum": 182.4,
+          "minimum": 121.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 77,
+          "description": "External height cm",
+          "maximum": 92.4,
+          "minimum": 61.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 274,
+          "description": "External width cm",
+          "maximum": 328.8,
+          "minimum": 219.2,
           "type": "number",
           "unit": "cm"
         }
@@ -9144,6 +12753,60 @@
       }
     },
     {
+      "family": "pan_set",
+      "form": "saucepan",
+      "generator": "interior_engine.catalog.items.pan_set:saucepan",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 28,
+          "description": "External depth cm",
+          "maximum": 33.6,
+          "minimum": 22.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 18,
+          "description": "External height cm",
+          "maximum": 21.6,
+          "minimum": 14.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 42,
+          "description": "External width cm",
+          "maximum": 50.4,
+          "minimum": 33.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "pantry_pullout",
       "form": "narrow",
       "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:pantry_pullout",
@@ -9334,6 +12997,60 @@
       }
     },
     {
+      "family": "pet_crate",
+      "form": "soft",
+      "generator": "interior_engine.catalog.items.pet_crate:soft",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 60,
+          "description": "External depth cm",
+          "maximum": 72.0,
+          "minimum": 48.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 62,
+          "description": "External height cm",
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 84,
+          "description": "External width cm",
+          "maximum": 100.8,
+          "minimum": 67.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "pet_door",
       "form": "door",
       "generator": "interior_engine.catalog.items.pet_door:generate",
@@ -9372,6 +13089,222 @@
           "description": "Assembled width cm",
           "maximum": 51.75,
           "minimum": 38.25,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "pet_feeder",
+      "form": "single",
+      "generator": "interior_engine.catalog.items.pet_feeder:single",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 29,
+          "description": "External depth cm",
+          "maximum": 34.8,
+          "minimum": 23.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 24,
+          "description": "External height cm",
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 45,
+          "description": "External width cm",
+          "maximum": 54.0,
+          "minimum": 36.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "pet_litter_box",
+      "form": "open",
+      "generator": "interior_engine.catalog.items.pet_litter_box:open",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 42,
+          "description": "External depth cm",
+          "maximum": 50.4,
+          "minimum": 33.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 27,
+          "description": "External height cm",
+          "maximum": 32.4,
+          "minimum": 21.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 55,
+          "description": "External width cm",
+          "maximum": 66.0,
+          "minimum": 44.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "pet_ramp",
+      "form": "fixed",
+      "generator": "interior_engine.catalog.items.pet_ramp:fixed",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 102,
+          "description": "External depth cm",
+          "maximum": 122.4,
+          "minimum": 81.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 42,
+          "description": "External height cm",
+          "maximum": 50.4,
+          "minimum": 33.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 44,
+          "description": "External width cm",
+          "maximum": 52.8,
+          "minimum": 35.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "pet_run",
+      "form": "open",
+      "generator": "interior_engine.catalog.items.pet_run:open",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 170,
+          "description": "External depth cm",
+          "maximum": 204.0,
+          "minimum": 136.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 150,
+          "description": "External height cm",
+          "maximum": 180.0,
+          "minimum": 120.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 230,
+          "description": "External width cm",
+          "maximum": 276.0,
+          "minimum": 184.0,
           "type": "number",
           "unit": "cm"
         }
@@ -9490,6 +13423,114 @@
           "description": "Outer horizontal frame dimension",
           "maximum": 75,
           "minimum": 28,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "pinboard",
+      "form": "cork",
+      "generator": "interior_engine.catalog.items.pinboard:cork",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 4.5,
+          "description": "External depth cm",
+          "maximum": 5.4,
+          "minimum": 3.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 65,
+          "description": "External height cm",
+          "maximum": 78.0,
+          "minimum": 52.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 84,
+          "description": "External width cm",
+          "maximum": 100.8,
+          "minimum": 67.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "placemat",
+      "form": "rect",
+      "generator": "interior_engine.catalog.items.placemat:rect",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 34,
+          "description": "External depth cm",
+          "maximum": 40.8,
+          "minimum": 27.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 1,
+          "description": "External height cm",
+          "maximum": 1.2,
+          "minimum": 0.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 46,
+          "description": "External width cm",
+          "maximum": 55.2,
+          "minimum": 36.8,
           "type": "number",
           "unit": "cm"
         }
@@ -10006,6 +14047,155 @@
       }
     },
     {
+      "family": "projector",
+      "form": "ceiling",
+      "generator": "interior_engine.catalog.items.projector:ceiling",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 30,
+          "description": "External depth cm",
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 34,
+          "description": "External height cm",
+          "maximum": 40.8,
+          "minimum": 27.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 36,
+          "description": "External width cm",
+          "maximum": 43.2,
+          "minimum": 28.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "projector_screen",
+      "form": "fixed",
+      "generator": "interior_engine.catalog.items.projector_screen:fixed",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 7,
+          "description": "External depth cm",
+          "maximum": 8.4,
+          "minimum": 5.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 110,
+          "description": "External height cm",
+          "maximum": 132.0,
+          "minimum": 88.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 180,
+          "description": "External width cm",
+          "maximum": 216.0,
+          "minimum": 144.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "radiator",
+      "form": "panel",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:radiator",
+      "params": {
+        "depth": {
+          "default": 10,
+          "description": "Depth",
+          "maximum": 20,
+          "minimum": 7,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "stainless",
+          "description": "Finish",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 60,
+          "description": "Height",
+          "maximum": 110,
+          "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 100,
+          "description": "Width",
+          "maximum": 180,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "range_hood",
       "form": "integrated",
       "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:range_hood",
@@ -10041,6 +14231,93 @@
           "description": "Width",
           "maximum": 120,
           "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "reception_desk",
+      "form": "return_counter",
+      "generator": "interior_engine.catalog.items.reception_desk:return_counter",
+      "params": {
+        "body": {
+          "default": "walnut",
+          "description": "Reception fascia finish",
+          "enum": [
+            "walnut",
+            "oak",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 78,
+          "description": "Main counter depth in cm",
+          "maximum": 95,
+          "minimum": 68,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 108,
+          "description": "Raised visitor counter height in cm",
+          "maximum": 116,
+          "minimum": 100,
+          "type": "number",
+          "unit": "cm"
+        },
+        "metal": {
+          "default": "metal_dark",
+          "description": "Structural metal finish",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "return_length": {
+          "default": 100,
+          "description": "Perpendicular staff return depth in cm",
+          "maximum": 135,
+          "minimum": 80,
+          "type": "number",
+          "unit": "cm"
+        },
+        "signing_height": {
+          "default": 76,
+          "description": "Lower visitor signing ledge height in cm",
+          "maximum": 82,
+          "minimum": 72,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "lacquer_cream",
+          "description": "Reception worktop finish",
+          "enum": [
+            "lacquer_cream",
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "top_thickness": {
+          "default": 3,
+          "description": "Solid worktop thickness in cm",
+          "maximum": 4.5,
+          "minimum": 2.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 210,
+          "description": "Overall public-facing width in cm",
+          "maximum": 280,
+          "minimum": 175,
           "type": "number",
           "unit": "cm"
         }
@@ -10112,6 +14389,218 @@
           "description": "Full refrigerator width",
           "maximum": 80,
           "minimum": 56,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "retail_gondola_unit",
+      "form": "double_sided",
+      "generator": "interior_engine.catalog.items.retail_gondola_unit:double_sided",
+      "params": {
+        "back": {
+          "default": "lacquer_cream",
+          "description": "Center back finish",
+          "enum": [
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 90,
+          "description": "Total two-sided footprint depth cm",
+          "maximum": 110,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "metal_dark",
+          "description": "Frame finish",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 180,
+          "description": "Upright height cm",
+          "maximum": 210,
+          "minimum": 145,
+          "type": "number",
+          "unit": "cm"
+        },
+        "shelf": {
+          "default": "oak",
+          "description": "Display shelf finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "shelf_levels": {
+          "default": 4,
+          "description": "Number of shelf levels on each face",
+          "maximum": 6,
+          "minimum": 3,
+          "type": "integer",
+          "unit": "count"
+        },
+        "shelf_thickness": {
+          "default": 2.5,
+          "description": "Shelf thickness cm",
+          "maximum": 4,
+          "minimum": 2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "description": "Fixture span cm",
+          "maximum": 180,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "retail_slatwall_bay",
+      "form": "t_slot",
+      "generator": "interior_engine.catalog.items.retail_slatwall_bay:t_slot",
+      "params": {
+        "depth": {
+          "default": 42,
+          "description": "Total depth cm",
+          "maximum": 55,
+          "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "metal_light",
+          "description": "Extrusion finish",
+          "enum": [
+            "metal_light",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 200,
+          "description": "Bay height cm",
+          "maximum": 240,
+          "minimum": 160,
+          "type": "number",
+          "unit": "cm"
+        },
+        "hook_count": {
+          "default": 4,
+          "description": "Detachable peg hook count",
+          "maximum": 7,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "count"
+        },
+        "panel": {
+          "default": "oak",
+          "description": "Slatwall panel finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "shelf": {
+          "default": "lacquer_cream",
+          "description": "Display shelf finish",
+          "enum": [
+            "lacquer_cream",
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "slot_rows": {
+          "default": 12,
+          "description": "Horizontal channel count",
+          "maximum": 16,
+          "minimum": 8,
+          "type": "integer",
+          "unit": "count"
+        },
+        "width": {
+          "default": 120,
+          "description": "Bay width cm",
+          "maximum": 180,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "router",
+      "form": "tabletop",
+      "generator": "interior_engine.catalog.items.router:tabletop",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 19,
+          "description": "External depth cm",
+          "maximum": 22.8,
+          "minimum": 15.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 22,
+          "description": "External height cm",
+          "maximum": 26.4,
+          "minimum": 17.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 28,
+          "description": "External width cm",
+          "maximum": 33.6,
+          "minimum": 22.4,
           "type": "number",
           "unit": "cm"
         }
@@ -10466,6 +14955,60 @@
       }
     },
     {
+      "family": "serving_board",
+      "form": "stone",
+      "generator": "interior_engine.catalog.items.serving_board:stone",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 24,
+          "description": "External depth cm",
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 2.5,
+          "description": "External height cm",
+          "maximum": 3.0,
+          "minimum": 2.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 36,
+          "description": "External width cm",
+          "maximum": 43.2,
+          "minimum": 28.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "serving_cart",
       "form": "two_tier",
       "generator": "interior_engine.catalog.items.serving_cart:two_tier",
@@ -10813,6 +15356,85 @@
       }
     },
     {
+      "family": "shower",
+      "form": "enclosed",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:shower",
+      "params": {
+        "depth": {
+          "default": 90,
+          "description": "Shower depth",
+          "maximum": 130,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 210,
+          "description": "Enclosure height",
+          "maximum": 240,
+          "minimum": 190,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 90,
+          "description": "Shower width",
+          "maximum": 130,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "shower_head",
+      "form": "handheld",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:shower_head",
+      "params": {
+        "finish": {
+          "default": "stainless",
+          "description": "Finish",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 28,
+          "description": "Head length",
+          "maximum": 40,
+          "minimum": 22,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "shower_screen",
+      "form": "fixed",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:shower_screen",
+      "params": {
+        "height": {
+          "default": 205,
+          "description": "Panel height",
+          "maximum": 235,
+          "minimum": 180,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 95,
+          "description": "Panel width",
+          "maximum": 140,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "side_table",
       "form": "c_shape",
       "generator": "interior_engine.catalog.items.side_table:c_shape",
@@ -10991,6 +15613,114 @@
           "description": "Wall ski rack width",
           "maximum": 165,
           "minimum": 82,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "smart_hub",
+      "form": "tabletop",
+      "generator": "interior_engine.catalog.items.smart_hub:tabletop",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 15,
+          "description": "External depth cm",
+          "maximum": 18.0,
+          "minimum": 12.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 17,
+          "description": "External height cm",
+          "maximum": 20.4,
+          "minimum": 13.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 15,
+          "description": "External width cm",
+          "maximum": 18.0,
+          "minimum": 12.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "smart_switch",
+      "form": "flush",
+      "generator": "interior_engine.catalog.items.smart_switch:flush",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 4,
+          "description": "External depth cm",
+          "maximum": 4.8,
+          "minimum": 3.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 9,
+          "description": "External height cm",
+          "maximum": 10.8,
+          "minimum": 7.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 9,
+          "description": "External width cm",
+          "maximum": 10.8,
+          "minimum": 7.2,
           "type": "number",
           "unit": "cm"
         }
@@ -11635,7 +16365,7 @@
       "params": {
         "bulb_style": {
           "default": "globe",
-          "description": "G40 globe (4 cm), teardrop (3.2 x 5 cm) or fairy (1 cm, no socket)",
+          "description": "G50 globe (5 cm), teardrop (3.2 x 5 cm) or fairy (1 cm, no socket)",
           "enum": [
             "globe",
             "teardrop",
@@ -12022,6 +16752,60 @@
       }
     },
     {
+      "family": "table_centerpiece",
+      "form": "candle",
+      "generator": "interior_engine.catalog.items.table_centerpiece:candle",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 22,
+          "description": "External depth cm",
+          "maximum": 26.4,
+          "minimum": 17.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 26,
+          "description": "External height cm",
+          "maximum": 31.2,
+          "minimum": 20.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 38,
+          "description": "External width cm",
+          "maximum": 45.6,
+          "minimum": 30.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "tablecloth",
       "form": "fitted_drop",
       "generator": "interior_engine.catalog.items.tablecloth:fitted_drop",
@@ -12371,6 +17155,93 @@
       }
     },
     {
+      "family": "teapot",
+      "form": "ceramic",
+      "generator": "interior_engine.catalog.items.teapot:ceramic",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 18,
+          "description": "External depth cm",
+          "maximum": 21.6,
+          "minimum": 14.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 18,
+          "description": "External height cm",
+          "maximum": 21.6,
+          "minimum": 14.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 24,
+          "description": "External width cm",
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "thermostat",
+      "form": "surface",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:thermostat",
+      "params": {
+        "finish": {
+          "default": "lacquer_cream",
+          "description": "Finish",
+          "enum": [
+            "lacquer_cream",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 12,
+          "description": "Height",
+          "maximum": 20,
+          "minimum": 8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 12,
+          "description": "Width",
+          "maximum": 20,
+          "minimum": 8,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "throw",
       "form": "draped",
       "generator": "interior_engine.catalog.items.throw:draped",
@@ -12654,6 +17525,62 @@
       }
     },
     {
+      "family": "toilet",
+      "form": "floor_compact",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:toilet",
+      "params": {
+        "depth": {
+          "default": 62,
+          "description": "Depth",
+          "maximum": 78,
+          "minimum": 52,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 78,
+          "description": "Height",
+          "maximum": 90,
+          "minimum": 65,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 37,
+          "description": "Width",
+          "maximum": 50,
+          "minimum": 32,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "toilet_paper_holder",
+      "form": "stand",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:paper_holder",
+      "params": {
+        "finish": {
+          "default": "stainless",
+          "description": "Finish",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 67,
+          "description": "Stand height",
+          "maximum": 85,
+          "minimum": 48,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "tool_chest",
       "form": "roller",
       "generator": "interior_engine.catalog.items.tool_chest:generate",
@@ -12698,6 +17625,31 @@
       }
     },
     {
+      "family": "towel_rail",
+      "form": "bar",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:towel_rail",
+      "params": {
+        "finish": {
+          "default": "stainless",
+          "description": "Finish",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 60,
+          "description": "Width",
+          "maximum": 110,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "toy_storage",
       "form": "open_bin",
       "generator": "interior_engine.catalog.items.toy_storage:generate",
@@ -12736,6 +17688,82 @@
           "description": "Assembled width cm",
           "maximum": 120.75,
           "minimum": 89.25,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "training_fliptop_table",
+      "form": "flip_top",
+      "generator": "interior_engine.catalog.items.training_fliptop_table:flip_top",
+      "params": {
+        "depth": {
+          "default": 65,
+          "description": "Worktop depth cm",
+          "maximum": 75,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "metal_dark",
+          "description": "Support finish",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 74,
+          "description": "Worktop height cm",
+          "maximum": 78,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "leg_inset": {
+          "default": 18,
+          "description": "Support offset from ends cm",
+          "maximum": 26,
+          "minimum": 13,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "oak",
+          "description": "Worktop finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "top_thickness": {
+          "default": 2.8,
+          "description": "Panel thickness cm",
+          "maximum": 4,
+          "minimum": 2.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wheel_radius": {
+          "default": 4,
+          "description": "Caster radius cm",
+          "maximum": 5,
+          "minimum": 3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 140,
+          "description": "Table width cm",
+          "maximum": 180,
+          "minimum": 110,
           "type": "number",
           "unit": "cm"
         }
@@ -13004,6 +18032,58 @@
       }
     },
     {
+      "family": "upholstery_cover",
+      "form": "armchair",
+      "generator": "interior_engine.catalog.items.upholstery_cover:armchair",
+      "params": {
+        "depth": {
+          "default": 86,
+          "description": "Overall fitted cover depth in cm",
+          "maximum": 102,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 91,
+          "description": "Overall fitted cover height in cm",
+          "maximum": 108,
+          "minimum": 76,
+          "type": "number",
+          "unit": "cm"
+        },
+        "piping": {
+          "default": "fabric_clay",
+          "description": "Visible sewn-edge piping",
+          "enum": [
+            "fabric_clay",
+            "linen_oat"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "textile": {
+          "default": "linen_oat",
+          "description": "Fitted woven fabric",
+          "enum": [
+            "linen_oat",
+            "fabric_clay",
+            "sofa_fabric"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 84,
+          "description": "Overall fitted armchair width in cm",
+          "maximum": 105,
+          "minimum": 72,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "utility_cart",
       "form": "three_tier",
       "generator": "interior_engine.catalog.items.utility_cart:generate",
@@ -13136,6 +18216,58 @@
           "description": "Physical overall width (cm)",
           "maximum": 60.0,
           "minimum": 40.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "vanity",
+      "form": "single",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:vanity",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Body",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 50,
+          "description": "Depth",
+          "maximum": 65,
+          "minimum": 40,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 85,
+          "description": "Height",
+          "maximum": 105,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "ceramic_white",
+          "description": "Top",
+          "enum": [
+            "ceramic_white",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 80,
+          "description": "Width",
+          "maximum": 140,
+          "minimum": 55,
           "type": "number",
           "unit": "cm"
         }
@@ -13524,6 +18656,114 @@
       }
     },
     {
+      "family": "wall_sculpture",
+      "form": "metal",
+      "generator": "interior_engine.catalog.items.wall_sculpture:metal",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 10,
+          "description": "External depth cm",
+          "maximum": 12.0,
+          "minimum": 8.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 75,
+          "description": "External height cm",
+          "maximum": 90.0,
+          "minimum": 60.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 80,
+          "description": "External width cm",
+          "maximum": 96.0,
+          "minimum": 64.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "wall_tapestry",
+      "form": "macrame",
+      "generator": "interior_engine.catalog.items.wall_tapestry:macrame",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 5,
+          "description": "External depth cm",
+          "maximum": 6.0,
+          "minimum": 4.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 105,
+          "description": "External height cm",
+          "maximum": 126.0,
+          "minimum": 84.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 72,
+          "description": "External width cm",
+          "maximum": 86.4,
+          "minimum": 57.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "wall_washer",
       "form": "linear",
       "generator": "interior_engine.catalog.items.wall_washer:generate",
@@ -13734,6 +18974,37 @@
       }
     },
     {
+      "family": "washbasin",
+      "form": "pedestal",
+      "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:washbasin",
+      "params": {
+        "depth": {
+          "default": 48,
+          "description": "Depth",
+          "maximum": 70,
+          "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 84,
+          "description": "Height",
+          "maximum": 100,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 58,
+          "description": "Width",
+          "maximum": 85,
+          "minimum": 42,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "washing_machine",
       "form": "front_load",
       "generator": "interior_engine.catalog.items.washing_machine:generate",
@@ -13875,6 +19146,114 @@
       }
     },
     {
+      "family": "water_jug",
+      "form": "glass",
+      "generator": "interior_engine.catalog.items.water_jug:glass",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 18,
+          "description": "External depth cm",
+          "maximum": 21.6,
+          "minimum": 14.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 30,
+          "description": "External height cm",
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 22,
+          "description": "External width cm",
+          "maximum": 26.4,
+          "minimum": 17.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "whiteboard",
+      "form": "rolling",
+      "generator": "interior_engine.catalog.items.whiteboard:rolling",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 55,
+          "description": "External depth cm",
+          "maximum": 66.0,
+          "minimum": 44.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 180,
+          "description": "External height cm",
+          "maximum": 216.0,
+          "minimum": 144.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 120,
+          "description": "External width cm",
+          "maximum": 144.0,
+          "minimum": 96.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
       "family": "window",
       "form": "fixed",
       "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:window",
@@ -13911,6 +19290,60 @@
           "description": "Width",
           "maximum": 280,
           "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "window_guard",
+      "form": "fixed",
+      "generator": "interior_engine.catalog.items.window_guard:fixed",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 12,
+          "description": "External depth cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 125,
+          "description": "External height cm",
+          "maximum": 150.0,
+          "minimum": 100.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 115,
+          "description": "External width cm",
+          "maximum": 138.0,
+          "minimum": 92.0,
           "type": "number",
           "unit": "cm"
         }
@@ -14005,9 +19438,9 @@
       }
     }
   ],
-  "native_param_count": 1324,
+  "native_param_count": 1834,
   "schema_version": 1,
   "source": "live Blender registry.list_items() on project checkout",
-  "source_git_commit": "18b28e714444a3c3ddfdc60728caf213c676b13e",
+  "source_git_commit": "f0b6f35a080b41d9e052f905eaa009453970746f",
   "source_regime": "authored_native_form_bounds_not_browser_geometry"
 }

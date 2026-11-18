@@ -1,34 +1,64 @@
 """ChatGPT authored batch5: ten individually structured indoor Forms, Windows Blender."""
 from interior_engine.catalog.modeling import root,cube,cylinder,line
 from interior_engine.catalog.registry import number,choice
-from interior_engine.catalog.items._casework import set_dynamic
+from interior_engine.catalog.items._casework import set_dynamic,front,prism,boxes
+from interior_engine.catalog.items.lamp import rod
 import math
+
+def _rounded_path(pts,r,n=6):
+ # Polyline with every inner corner replaced by a quadratic-Bezier bend of radius ~r (cm).
+ out=[tuple(pts[0])]
+ for k in range(1,len(pts)-1):
+  A,P,B=pts[k-1],pts[k],pts[k+1]
+  ua=[A[i]-P[i] for i in range(3)];la=math.sqrt(sum(c*c for c in ua))
+  ub=[B[i]-P[i] for i in range(3)];lb=math.sqrt(sum(c*c for c in ub))
+  T1=[P[i]+ua[i]/la*r for i in range(3)];T2=[P[i]+ub[i]/lb*r for i in range(3)]
+  for j in range(n+1):
+   t=j/n;out.append(tuple((1-t)**2*T1[i]+2*(1-t)*t*P[i]+t*t*T2[i] for i in range(3)))
+ out.append(tuple(pts[-1]))
+ return out
 
 def breakfast_bar(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("breakfast_bar_island")
- top="marble_white" if p["top"]=="marble" else p["top"]
- cube(o,"countertop",(w,d,4),(0,0,h-2),top,1)
- for x in (-w/2+5,w/2-5):
-  cube(o,"end_gable_"+str(x),(5,d-14,h-6),(x,4,(h-6)/2),p["body"],.7)
- cube(o,"rear_modesty",(w-12,3,h*.68),(0,d/2-8,h*.38),p["body"],.5)
- for z in (h*.26,h*.52):
-  cube(o,"open_shelf_"+str(z),(w*.35,d*.65,2),(-w*.24,0,z),p["body"],.4)
- drawer_depth=d*.55
- drawer_front_y=-d/2+9
- for i,z in enumerate((h*.3,h*.56)):
-  cube(o,"drawer_%d_floor"%i,(w*.36,drawer_depth,1.6),(w*.25,drawer_front_y+drawer_depth/2,z-h*.08),p["body"],.4)
-  cube(o,"drawer_%d_back"%i,(w*.36,1.8,h*.15),(w*.25,drawer_front_y+drawer_depth-.9,z),p["body"],.4)
-  for sign in (-1,1):
-   x=w*(.25+sign*.18)
-   cube(o,"drawer_%d_wall_%d"%(i,sign),(1.8,drawer_depth,h*.15),(x,drawer_front_y+drawer_depth/2,z),p["body"],.4)
-  cube(o,"drawer_bearing_rail_%d"%i,(w-11,7,3),(0,drawer_front_y+drawer_depth*.66,z-h*.08-1.8),p["body"],.4)
-  cube(o,"drawer_front_"+str(z),(w*.38,2,h*.18),(w*.25,drawer_front_y,z),p["body"],.7)
-  cube(o,"drawer_handle_"+str(z),(w*.18,2.5,1),(w*.25,drawer_front_y-1.6,z),"stainless",.3)
- rail_y=-d/2+8
- rail_x=w/2-5
- for x in (-rail_x,rail_x):
-  cube(o,"footrail_mount_"+str(x),(3,8,4),(x,rail_y,15),"stainless",.3)
- line(o,"footrest",[(-rail_x,rail_y,15),(rail_x,rail_y,15)],12,"stainless")
+ top="marble_white" if p["top"]=="marble" else p["top"];body=p["body"]
+ # 2026-11-17 repair r3 (open confusing carcass, loose shelf slabs, gap under the top at the
+ # back, posts-only support, footrail on the drawer side): a closed island cabinet. Work side
+ # (-Y): two full-depth 4 cm end gables, recessed toe kick, inset pair of doors left of a
+ # centre divider and an inset three-drawer stack right of it, all with brass bar pulls.
+ # Seating side (+Y): a full-height back panel that reaches into the worktop, two corbels
+ # under the overhang and a brass U foot rail that returns into the back panel (nothing
+ # sticks out past the body). Worktop overhangs 3 cm at the work side and 2 cm at the ends.
+ cube(o,"countertop",(w,d,4),(0,0,h-2),top,4)
+ overhang=min(25.0,max(15.0,d*.3))
+ y_cf=-d/2+3;cd=d-3-overhang;y_cb=y_cf+cd;ymid=(y_cf+y_cb)/2
+ cw=w-4;gin=cw/2-4
+ for s,nm in ((-1,"left"),(1,"right")):
+  cube(o,"end_gable_"+nm,(4,cd,h-3.5),(s*(cw/2-2),ymid,(h-3.5)/2),body,2)
+ # Seating-side back panel: floor to 5 mm inside the worktop, 5 mm into each gable.
+ cube(o,"rear_modesty",(2*gin+1,2,h-3.8),(0,y_cb-1.3,.3+(h-3.8)/2),body,1.5)
+ cube(o,"carcass_bottom",(2*gin+1,cd-1,2),(0,y_cf+(cd-1)/2,11),body,1)
+ cube(o,"toe_kick",(2*gin+1,1.8,10.5),(0,y_cf+6,5.25),body,1)
+ cube(o,"front_top_rail",(2*gin+1,8,3),(0,y_cf+4,h-5),body,1)
+ cube(o,"centre_divider",(2.5,cd-1,h-17.5),(0,y_cf+(cd-1)/2,11.5+(h-17.5)/2),body,1)
+ cube(o,"door_bay_shelf",(gin-.5,cd-4,1.8),(-gin/2-.4,y_cf+2+(cd-4)/2,12+(h-18.5)*.5),body,1)
+ z0,z1=12.0,h-6.5;xm=(-gin-1.25)/2
+ front(o,"door_left",-gin,xm,z0,z1,y_cf,body,"plain","door","bar_brass",1)
+ front(o,"door_right",xm,-1.25,z0,z1,y_cf,body,"plain","door","bar_brass",-1)
+ H=z1-z0;zs=[z0,z0+.38*H,z0+.72*H,z1]
+ for i in range(3):
+  front(o,"drawer_%d"%i,1.25,gin,zs[i],zs[i+1],y_cf,body,"plain","drawer","bar_brass")
+ # Corbels under the seating overhang, let 5 mm into the back panel and 3 mm into the top.
+ zt=h-3.7;yb=y_cb-.8;L=min(overhang-5,16.0)
+ for s in (-1,1):
+  x=s*(cw/2-12)
+  prism(o,"overhang_corbel_%d"%s,[(yb,zt-18),(yb+L,zt),(yb,zt)],x-1.5,x+1.5,body,1.0)
+ # Brass U foot rail on the seating side, both returns end inside the back panel.
+ rz=20.0;yr=y_cb+min(overhang*.6,overhang-6);xr=cw/2-10;y0=y_cb-.8
+ line(o,"footrest",_rounded_path([(-xr,y0,rz),(-xr,yr,rz),(xr,yr,rz),(xr,y0,rz)],5.0),19,"brass")
+ posts=[-xr,xr]+([0.0] if w>=140 else [])
+ for i,x in enumerate(posts):
+  cube(o,"footrail_flange_%d"%i,(6,.6,6),(x,y_cb-.1,rz),"brass",.2)
+  if x==0.0:rod(o,"footrail_centre_standoff",(0,y0,rz),(0,yr,rz),1.1,1.1,"brass",20,.2)
  return o
 
 def countertop(p):
@@ -58,67 +88,173 @@ def dish_rack(p):
 
 def food_prep_station(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("food_prep_station_butcher_block")
- cube(o,"endgrain_cutting_top",(w,d,7),(0,0,h-3.5),p["wood"],1)
- for x in (-w/2+6,w/2-6):
-  for y in (-d/2+6,d/2-6):
-   cube(o,"heavy_leg_%s_%s"%(x,y),(7,7,h-8.2),(x,y,(h-7+1.2)/2),p["wood"],.7)
+ wood=p["wood"];accent="walnut" if wood=="oak" else "oak"
+ # 2026-11-17 repair r3 (floating knife drawer on bare carriers, protruding slides and side
+ # rails, washed-out face-grain top with stuck-on strips, thin loosely connected shelves):
+ # - a real end-grain top: a grid of separate bevelled blocks in two species (V-groove glue
+ #   lines read at catalog scale) around a hidden core, so it no longer reads as one board;
+ # - a closed apron frame under the top, mortised 5 mm into all four legs: side and back
+ #   aprons plus a front face frame (two stiles, top and bottom rail) that houses an inset,
+ #   closed knife drawer running on hidden wooden runners; no hardware outside the body;
+ # - two slatted shelves on 5 x 3 cm stretchers mortised into the legs, slats resting on the
+ #   side stretchers. Every member ends inside a leg; nothing passes a leg face.
+ T=7.0;g=.12;zt0=h-T
+ nx=max(8,round(w/4.5));ny=max(6,round(d/6))
+ def span(i,n,L):
+  q=L/n;a=-L/2+i*q+(g/2 if i>0 else 0);b=-L/2+(i+1)*q-(g/2 if i<n-1 else 0)
+  return a,b
+ main,acc=[],[]
+ for i in range(nx):
+  x0,x1=span(i,nx,w)
+  for j in range(ny):
+   y0,y1=span(j,ny,d)
+   item=((x1-x0,y1-y0,T),((x0+x1)/2,(y0+y1)/2,h-T/2))
+   (acc if (i*3+j*5+(i*j)%3)%4 in (1,2) else main).append(item)
+ cube(o,"endgrain_core",(w-.6,d-.6,T-1.6),(0,0,h-1-(T-1.6)/2),wood,0)
+ boxes(o,"endgrain_cutting_top",main,wood,1.5,2)
+ boxes(o,"endgrain_cutting_top_accent",acc,accent,1.5,2)
+ lx,ly=w/2-6,d/2-6
+ for x in (-lx,lx):
+  for y in (-ly,ly):
+   cube(o,"heavy_leg_%s_%s"%(x,y),(7,7,zt0+.5-1.2),(x,y,(zt0+.5+1.2)/2),wood,.7)
    cube(o,"non_slip_leg_pad_%s_%s"%(x,y),(6.8,6.8,1.25),(x,y,.625),"metal_dark",.5)
- for z in (h*.22,h*.42):
-  cube(o,"lower_slatted_shelf_frame_"+str(z),(w-16,d-16,2),(0,0,z),p["wood"],.3)
-  for i in range(7):
-   cube(o,"shelf_slat_%s_%s"%(z,i),(w-20,3,1.6),(0,(i-3)*(d-22)/7,z+1),p["wood"],.3)
- for x in (-w*.3,w*.3):
-  cube(o,"top_endgrain_strip_"+str(x),(4,d-5,.5),(x,0,h+.25),"oak",.1)
- drawer_y=-d/2+4
- drawer_z=h*.74
- drawer_w=w*.43
- drawer_d=d*.55
- cube(o,"knife_drawer_front",(drawer_w,2,11),(0,drawer_y,drawer_z),p["wood"],.4)
- cube(o,"knife_drawer_floor",(drawer_w-2,drawer_d,1.6),(0,drawer_y+drawer_d/2,drawer_z-4.8),p["wood"],.3)
- for sign in (-1,1):
-  x=sign*(drawer_w-3)/2
-  cube(o,"knife_drawer_side_"+str(sign),(1.8,drawer_d,8.5),(x,drawer_y+drawer_d/2,drawer_z-.4),p["wood"],.3)
-  cube(o,"drawer_slide_"+str(sign),(1.4,drawer_d,2.8),(x+sign*1.5,drawer_y+drawer_d/2,drawer_z-2.9),"metal_dark",.3)
- cube(o,"knife_drawer_back",(drawer_w-2,1.8,8.5),(0,drawer_y+drawer_d-.9,drawer_z-.4),p["wood"],.3)
- # Full-depth side rails reach both legs. Cross members carry the inset drawer slides.
- rail_len=d-12
- for sign in (-1,1):
-  cube(o,"upper_side_rail_"+str(sign),(3,rail_len,6),(sign*(w/2-6),0,drawer_z-2),p["wood"],.4)
- for j,y in enumerate((drawer_y+6,drawer_y+drawer_d-3)):
-  cube(o,"drawer_carrier_"+str(j),(w-12,4,4),(0,y,drawer_z-8.4),p["wood"],.4)
- cube(o,"drawer_pull",(18,2.4,1.4),(0,drawer_y-1.8,drawer_z),"stainless",.3)
+ # Apron frame: z from za0 to 5 mm inside the top.
+ za0=h-21;za1=zt0+.5;ah=za1-za0;azc=(za0+za1)/2
+ for s in (-1,1):
+  cube(o,"upper_side_rail_"+str(s),(2.4,d-18,ah),(s*(w/2-4.7),0,azc),wood,.4)
+ cube(o,"back_apron",(w-18,2.4,ah),(0,d/2-4.7,azc),wood,.4)
+ yf=-(d/2-3.5);dw=w*.43;dz0,dz1=h-19,h-9.5
+ for s in (-1,1):
+  sx0,sx1=dw/2,w/2-9
+  cube(o,"front_apron_stile_"+str(s),(sx1-sx0,2.4,ah),(s*(sx0+sx1)/2,yf+1.2,azc),wood,.4)
+ cube(o,"front_apron_top_rail",(dw+1,2.4,za1-dz1),(0,yf+1.2,(dz1+za1)/2),wood,.4)
+ cube(o,"front_apron_bottom_rail",(dw+1,2.4,dz0-za0-.2),(0,yf+1.2,(za0+.2+dz0)/2),wood,.4)
+ # Inset closed knife drawer and its hidden box on two wooden runners (front rail -> back apron).
+ front(o,"knife_drawer_front",-dw/2,dw/2,dz0,dz1,yf,wood,"plain","drawer","bar_dark")
+ drawer_d=d*.55;by0=yf+1.8;bz0=dz0+.4;bz1=dz1-1.0;bw=dw-1.2
+ cube(o,"knife_drawer_floor",(bw,drawer_d,1.0),(0,by0+drawer_d/2,bz0+.5),wood,.2)
+ for s in (-1,1):
+  cube(o,"knife_drawer_side_"+str(s),(1.2,drawer_d,bz1-bz0),(s*(bw/2-.6),by0+drawer_d/2,(bz0+bz1)/2),wood,.3)
+ cube(o,"knife_drawer_back",(bw-2.4,1.2,bz1-bz0),(0,by0+drawer_d-.6,(bz0+bz1)/2),wood,.3)
+ ry0=yf+1.0;ry1=d/2-5.4
+ for s in (-1,1):
+  cube(o,"drawer_runner_"+str(s),(2.4,ry1-ry0,2.05),(s*(dw/2-1.5),(ry0+ry1)/2,bz0-1.0+.05),wood,.3)
+ # Two slatted shelves on stretchers mortised 5 mm into the legs.
+ ns=max(4,round((d-20)/7.6));sw=((d-20)-(ns-1)*1.4)/ns
+ for k,zs in enumerate((h*.15,h*.45)):
+  for s in (-1,1):
+   cube(o,"shelf_stretcher_x_%d_%d"%(k,s),(w-18,3,5),(0,s*ly,zs),wood,.4)
+   cube(o,"lower_slatted_shelf_frame_%d_%d"%(k,s),(3,d-18,5),(s*lx,0,zs),wood,.4)
+  slats=[((2*(lx+1.0),sw,2),(0,-(d-20)/2+sw/2+i*(sw+1.4),zs+3.4)) for i in range(ns)]
+  boxes(o,"shelf_slats_%d"%k,slats,wood,1.5,2)
  return o
 
 def pantry_pullout(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("pantry_pullout_narrow")
- for x in (-w/2+1.5,w/2-1.5):
-  cube(o,"vertical_side_"+str(x),(3,d,h),(x,0,h/2),p["body"],.4)
- cube(o,"back_panel",(w-4,1.5,h),(0,d/2-.75,h/2),p["body"],.3)
- cube(o,"front_pullout_face",(w-3,2,h-4),(0,-d/2-2,h/2),p["front"],.5)
- for z in (12,42,72,102,132,162):
-  if z>h-10:continue
-  cube(o,"basket_floor_"+str(z),(w-7,d-12,2),(0,0,z),p["body"],.3)
-  for y in (-d/2+6,d/2-6):
-   line(o,"basket_side_rail_%s_%s"%(z,y),[(-w*.39,y,z+8),(w*.39,y,z+8)],1.1,"stainless")
-  for x in (-w*.39,w*.39):
-   line(o,"basket_end_rail_%s_%s"%(z,x),[(x,-d*.36,z+8),(x,d*.36,z+8)],1.1,"stainless")
- for z in (14,h-12):
-  line(o,"telescopic_slide_"+str(z),[(-w*.4,0,z),(w*.4,0,z)],1.3,"stainless")
- cube(o,"pull_handle",(2,3,22),(0,-d/2-4,h*.56),"stainless",.6)
+ body,fr=p["body"],p["front"]
+ # 2026-11-17 repair r4 (open-topped box, invisible baskets, proud flat door, bare slab sides):
+ # a closed tall carcass (solid top, framed side panels with a recessed centre field, back,
+ # bottom and recessed toe kick) whose pull-out is shown drawn 16 cm forward on its slides, so
+ # the chrome wire baskets, the rear frame, the top guide and the bottom slide read in the
+ # front, side and three-quarter views. The front is a shaker panel (frame on a recessed field)
+ # sized to the carcass opening with a 3 mm reveal and a brass bar pull on the top rail.
+ PT=1.8;E=0.0;yf,yb=-d/2,d/2;xi=w/2-PT
+ for s in (-1,1):
+  xo=s*(w/2-PT/2);nm="left" if s<0 else "right"
+  cube(o,"side_front_stile_"+nm,(PT,5,h-PT),(xo,yf+2.5,(h-PT)/2),body,1.5)
+  cube(o,"side_back_stile_"+nm,(PT,5,h-PT),(xo,yb-2.5,(h-PT)/2),body,1.5)
+  cube(o,"side_bottom_rail_"+nm,(PT,d-10,12),(xo,0,6),body,1.2)
+  cube(o,"side_top_rail_"+nm,(PT,d-10,8),(xo,0,h-PT-4),body,1.2)
+  cube(o,"side_field_panel_"+nm,(1.1,d-9.4,h-PT-19.4),(s*(w/2-1.15),0,12+(h-PT-20)/2),body,.8)
+ cube(o,"top_panel",(w,d,PT),(0,0,h-PT/2),body,2)
+ cube(o,"back_panel",(2*xi,.7,h-PT-10),(0,yb-.45,10+(h-PT-10)/2),body,.6)
+ cube(o,"bottom_panel",(2*xi,d-.8,PT),(0,-.4,10+PT/2),body,1)
+ cube(o,"recessed_toe_kick",(2*xi,PT,9.6),(0,yf+5+PT/2,.4+4.8),body,1)
+ # Shaker pull-out front, drawn forward by E.
+ fx=xi-.3;fz0,fz1=10.3,h-PT-.3;fw,fh=2*fx,fz1-fz0;yd=yf-E;sw=5.5
+ cube(o,"front_pullout_face",(fw,1.9,fh),(0,yd+.95,(fz0+fz1)/2),fr,1.5)
+ for s in (-1,1):
+  cube(o,"front_stile_%d"%s,(sw,.7,fh),(s*(fx-sw/2),yd-.35,(fz0+fz1)/2),fr,1.2)
+ cube(o,"front_top_rail",(fw-2*sw,.7,9),(0,yd-.35,fz1-4.5),fr,1.2)
+ cube(o,"front_bottom_rail",(fw-2*sw,.7,10),(0,yd-.35,fz0+5),fr,1.2)
+ L=min(16.0,fw-2*sw-2);hz=fz1-4.5;stand=2.4
+ rod(o,"pull_handle",(-L/2,yd-.7-stand,hz),(L/2,yd-.7-stand,hz),.6,.6,"brass",20,.35)
+ for i,x in enumerate((-L/2+1.2,L/2-1.2)):
+  rod(o,"pull_handle_post_%d"%i,(x,yd-.5,hz),(x,yd-.7-stand,hz),.42,.42,"brass",16,.1)
+ # Slides: fixed runners in the carcass, moving channel / top bar on the pull-out frame.
+ bw=2*xi-3.0;ybf=yd+1.8;ybb=yb-.8-1.5-E;bd=ybb-ybf;ym=(ybf+ybb)/2
+ cube(o,"telescopic_slide_fixed",(4,d-1.8,1.0),(0,yf+1+(d-1.8)/2,10+PT+.5),"metal_dark",.3)
+ cube(o,"telescopic_slide_moving",(5,bd,1.2),(0,ym,10+PT+1.0+.6),"stainless",.3)
+ zt=h-PT
+ cube(o,"top_guide_runner",(3,d-1.8,1.0),(0,yf+1+(d-1.8)/2,zt-.5),"metal_dark",.3)
+ cube(o,"pullout_top_bar",(2.2,bd-.8,1.3),(0,ym-.4,zt-1.0-.65),"stainless",.3)
+ cube(o,"pullout_rear_crossbar",(bw,1.6,1.3),(0,ybb-.8,zt-1.1-.65),"stainless",.3)
+ z_lo=10+PT+2.2
+ for s in (-1,1):
+  cube(o,"pullout_rear_upright_%d"%s,(1.4,1.4,zt-1.75-z_lo-.2),(s*(bw/2-.8),ybb-.8,(z_lo+.2+zt-1.75)/2),"stainless",.3)
+ # Chrome wire baskets hung between the front and the rear frame.
+ gh=9.0;z_hi=zt-2.4-gh-3.0;n=max(3,int((z_hi-z_lo)/32)+1)
+ xr=bw/2-.5;y0,y1=ybf+.3,ybb-.3
+ nw=max(6,int((bw-2)/2.4));wires=[((.45,bd,.45),(-xr+.5+i*(2*xr-1)/(nw-1),ym,0)) for i in range(nw)]
+ for k in range(n):
+  zb=z_lo+k*(z_hi-z_lo)/(n-1)
+  boxes(o,"basket_floor_wires_%d"%k,[(s,(c[0],c[1],zb+.225)) for s,c in wires],"stainless",.8,2)
+  for nm,z,r in (("base",zb+.6,2.5),("rim",zb+gh,3.0)):
+   line(o,"basket_%s_loop_%d"%(nm,k),[(-xr,y0,z),(xr,y0,z),(xr,y1,z),(-xr,y1,z),(-xr,y0,z)],r,"stainless")
+  ns=max(4,int((y1-y0)/4.5));
+  for s in (-1,1):
+   pts=[]
+   for j in range(ns+1):
+    y=y0+j*(y1-y0)/ns;a,b=(zb+.6,zb+gh) if j%2==0 else (zb+gh,zb+.6)
+    pts+=[(s*xr,y,a),(s*xr,y,b)]
+   line(o,"basket_side_wires_%d_%d"%(k,s),pts,2.0,"stainless")
+  nb=max(3,int(2*xr/4.5));pts=[]
+  for j in range(nb+1):
+   x=-xr+j*2*xr/nb;a,b=(zb+.6,zb+gh) if j%2==0 else (zb+gh,zb+.6)
+   pts+=[(x,y1,a),(x,y1,b)]
+  line(o,"basket_back_wires_%d"%k,pts,2.0,"stainless")
  return o
 
 def range_hood(p):
- w,d,h=p["width"],p["depth"],p["height"];o=root("range_hood_integrated")
- cube(o,"hood_canopy",(w,d,12),(0,0,6),p["finish"],1)
- cube(o,"lower_grease_filter",(w*.76,d*.73,1),(0,0,-.2),"metal_dark",.4)
- for i in range(9):
-  cube(o,"filter_louver_%02d"%i,(w*.67,1.2,.5),(0,(i-4)*d*.065,-.8),"stainless",.1)
- cube(o,"duct_neck",(w*.42,d*.52,h-12),(0,d*.12,(h+12)/2),p["finish"],.5)
- for x in (-w*.38,w*.38):
-  cylinder(o,"work_light_"+str(x),3.5,.7,(x,-d*.23,-.4),"glass_opal",24,.2)
- cube(o,"control_strip",(w*.42,2,2),(w*.18,-d/2-1,7),"metal_dark",.3)
- for i in range(4):cylinder(o,"button_"+str(i),.9,.8,(-w*.03+i*4,-d/2-2,7),"stainless",16,.2)
- for x in (-w*.37,w*.37):cube(o,"cabinet_mount_"+str(x),(3,3,6),(x,d*.34,12),"stainless",.3)
+ w,d,h=p["width"],p["depth"],p["height"];o=root("range_hood_integrated");f=p["finish"]
+ # 2026-11-17 repair r7 (squat two-piece chimney with a lap seam and side louvres, canopy read
+ # as sloping on every side and not wall-flush): a box-canopy (T-shape) chimney hood.
+ # - the canopy is a flat rectangular box on the rim frame: no slopes, vertical back on the wall;
+ # - a low stepped collar carries one slim, seamless, unvented chimney that runs to full height
+ #   with its back in the wall plane;
+ # - front rail, touch controls, baffle filters, spine and lights are unchanged.
+ # Everything stays inside width x depth x height.
+ RH=4.0;LIP=2.5;CT=RH+3.0
+ cw_=max(18.0,w*.36);cd=min(d*.42,22.0)
+ yF=-d/2+2.0;yB=d/2;dd=yB-yF;ym=(yF+yB)/2
+ cube(o,"hood_rim_front",(w,3,RH),(0,yF+1.5,RH/2),f,1.2)
+ cube(o,"hood_rim_back",(w,3,RH),(0,yB-1.5,RH/2),f,1.2)
+ for s in (-1,1):
+  cube(o,"hood_rim_side_%d"%s,(3,dd-6,RH),(s*(w/2-1.55),ym,RH/2),f,1.2)
+ cube(o,"hood_canopy",(w-.2,dd-.2,CT-(RH-.5)),(0,ym,(RH-.5+CT)/2),f,2.0)
+ # Underside: centre spine with lights, two baffle filters, set low inside the rim.
+ cube(o,"filter_centre_spine",(6,dd-5.6,3.2),(0,ym,2.0),f,.6)
+ fw=w/2-6.05;fx=3+fw/2
+ for s in (-1,1):
+  cube(o,"lower_grease_filter_%d"%s,(fw+.4,dd-5.4,2.7),(s*fx,ym,2.25),"metal_dark",.4)
+  pitch=2.2;nb=max(3,int((fw-1.5)/pitch))
+  boxes(o,"filter_baffles_%d"%s,[((.9,dd-8,.8),(s*fx+(i-(nb-1)/2)*pitch,ym,.55)) for i in range(nb)],"stainless",.8,2)
+ for i,y in enumerate((ym-dd*.24,ym+dd*.24)):
+  cylinder(o,"work_light_%d"%i,1.8,.5,(0,y,.35),"glass_opal",32,.2)
+ # Touch controls set into the rim front.
+ Ls=min(19.2,w*.32);xc=w/2-6-Ls/2
+ cube(o,"control_strip",(Ls,.35,2.2),(xc,yF-.075,RH/2),"glass_ceramic_black",.5)
+ for i in range(4):
+  x=xc-Ls*.375+i*Ls*.25
+  rod(o,"button_%d"%i,(x,yF-.15,RH/2),(x,yF-.4,RH/2),.42,.42,"stainless",16,.08)
+ # Front rail on standoffs in front of the lip.
+ Lr=w-10;yr=-d/2+.62;zr=RH+LIP/2+.1
+ rod(o,"front_rail",(-Lr/2,yr,zr),(Lr/2,yr,zr),.62,.62,f,24,.3)
+ for i,x in enumerate([-Lr/2+3,Lr/2-3]+([0.0] if w>80 else [])):
+  rod(o,"front_rail_standoff_%d"%i,(x,yF+.4,zr),(x,yr,zr),.42,.42,f,16,.08)
+ # Stepped collar and one-piece chimney, both seated on the canopy with their backs on the wall.
+ cube(o,"chimney_collar",(cw_+4.0,cd+2.0,2.0),(0,yB-.05-(cd+2.0)/2,CT-.3+1.0),f,1.5)
+ cube(o,"chimney",(cw_,cd,h-(CT+1.2)),(0,yB-cd/2,(CT+1.2+h)/2),f,1.5)
  return o
 
 def door(p):

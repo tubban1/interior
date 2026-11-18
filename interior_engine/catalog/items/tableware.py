@@ -24,6 +24,106 @@ METALS = ["stainless", "brass", "metal_dark"]
 NAPKINS = ["linen_oat", "cotton_white", "fabric_clay", "sofa_fabric", "fabric_ochre"]
 
 
+# ------------------------------------------------------------------ material variants
+def material_variant(base, key, color=None, ramp=None, rough=None, transmission=None, noise_scale=None,
+                     noise_detail=None, bump_strength=None, bump_distance=None, preview_alpha=None):
+    """Named variant "Interior/<key>" of an existing pbr material (same procedural graph, so it
+    keeps its texture / bake path in gltf_materials): optional constant colour, first colour-ramp
+    pair, roughness, transmission, first noise scale / detail and bump. Cached by name, so every
+    item that asks for the same key shares one material. 2026-11-17 repair round 3 (opt-in, used
+    only by the forms that call it; pbr.create() and the published forms are unchanged)."""
+    import bpy
+    from interior_engine.materials.pbr import create, rgba
+    name = "Interior/" + key
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    m = create(base).copy()
+    m.name = name
+    nodes = list(m.node_tree.nodes)
+    p = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+    if color is not None:
+        p.inputs["Base Color"].default_value = rgba(color)
+        m.diffuse_color = rgba(color)[:3] + (m.diffuse_color[3],)
+    if rough is not None:
+        p.inputs["Roughness"].default_value = rough
+        m.roughness = rough
+    if transmission is not None:
+        p.inputs["Transmission Weight"].default_value = transmission
+    if ramp is not None:
+        cr = next((n for n in nodes if n.type == "VALTORGB"), None)
+        if cr is not None:
+            cr.color_ramp.elements[0].color = rgba(ramp[0])
+            cr.color_ramp.elements[-1].color = rgba(ramp[1])
+            m.diffuse_color = tuple((a + b) / 2 for a, b in zip(rgba(ramp[0])[:3], rgba(ramp[1])[:3])) + (m.diffuse_color[3],)
+    tex = next((n for n in nodes if n.type == "TEX_NOISE"), None)
+    if tex is not None and noise_scale is not None:
+        tex.inputs["Scale"].default_value = noise_scale
+    if tex is not None and noise_detail is not None:
+        tex.inputs["Detail"].default_value = noise_detail
+    bump = next((n for n in nodes if n.type == "BUMP"), None)
+    if bump is not None and bump_strength is not None:
+        bump.inputs["Strength"].default_value = bump_strength
+    if bump is not None and bump_distance is not None:
+        bump.inputs["Distance"].default_value = bump_distance
+    if preview_alpha is not None:
+        m.diffuse_color = tuple(m.diffuse_color[:3]) + (preview_alpha,)
+    return m
+
+
+def tinted_glass(key, color, rough=.05, transmission=.9, wall_cm=.5):
+    """Thick, faintly tinted glass (round 3: plain white clear glass rendered as a dark tube in
+    EEVEE and nearly vanished in three.js; the gate also counted it as white-untextured). The tint
+    gives the transmission a colour the viewer can see, a little roughness softens the refraction
+    noise, and the refraction depth matches the real wall."""
+    m = material_variant("glass", key, color=color, rough=rough, transmission=transmission, preview_alpha=.32)
+    m.refraction_depth = wall_cm / 100
+    return m
+
+
+def tinted_water(key="water_tinted", color="#D3E5E1", rough=.02):
+    """Still water with a faint aqua body colour (derived from the refractive water_clear)."""
+    return material_variant("water_clear", key, color=color, rough=rough, transmission=.95, preview_alpha=.35)
+
+
+def clear_glass(key, color="#9CBFB7", alpha=.3, rough=.04):
+    """Alpha-blended clear glass (2026-11-17 repair r5). The r3 tinted TRANSMISSION glass still
+    rendered as an opaque grey-green solid in the QA rig: on the re-imported GLB EEVEE refracts a
+    transmissive mesh as one solid lens of the object's size, so nothing inside the vessel
+    (water, stems, a tealight) is ever seen and the body just shows the tinted world colour.
+    Here the glass has no transmission; it is a thin, faintly aqua, glossy film exported as glTF
+    alphaMode BLEND (constant Alpha < 1) and single-sided, so every renderer simply blends the
+    near outer wall and the far inner wall over whatever is really behind / inside it: contents
+    stay visible, the wall and the heavy base read as glass, in EEVEE and in three.js alike.
+    Opt-in: only the Forms that call it change; pbr 'glass' and tinted_glass() are untouched."""
+    import bpy
+    name = "Interior/" + key
+    done = bpy.data.materials.get(name) is not None
+    m = material_variant("glass", key, color=color, rough=rough, transmission=0.0, preview_alpha=alpha)
+    if done:
+        return m
+    p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    p.inputs["Alpha"].default_value = alpha
+    p.inputs["Specular IOR Level"].default_value = .5
+    m.surface_render_method = "BLENDED"
+    m.use_raytrace_refraction = False
+    m.use_backface_culling = True          # glTF doubleSided = false: two layers, not four
+    return m
+
+
+def clear_water(key="water_blend", color="#86BDD0", alpha=.42, rough=.03):
+    """Still water as an alpha-blended pale blue body (r5, same reasoning as clear_glass): it
+    tints what is seen through it, so the fill level reads as a clear waterline."""
+    return clear_glass(key, color, alpha, rough)
+
+
+def use_material(ob, mat):
+    """Replace every material slot of ob with mat (a bpy material)."""
+    for i in range(len(ob.data.materials)):
+        ob.data.materials[i] = mat
+    return ob
+
+
 # ------------------------------------------------------------------ helpers
 def _offset(ob, dx, dy, dz):
     ob.location = (dx / 100, dy / 100, dz / 100)
@@ -176,18 +276,97 @@ def wine_profile(R, H, wall):
 GLASS_SIZES = {"tumbler": (3.75, 9.5), "highball": (3.4, 14.5), "wine": (4.3, 20.0)}
 
 
-def build_glass(o, part, style, scale, wall_mm, fill, x=0.0, y=0.0, z=0.0):
+def _hero_tumbler(o, part, R, H, wall, fill, x, y, z):
+    """tableware/glass only (round 3 QA: glass vanished in three.js, base showed a faceted kink,
+    water had no cue). Heavy 1.1 cm solid base, a smoothly rounded heel (arc) instead of a
+    0.4 cm corner, lip ending exactly at H, tinted thick glass and tinted water with a meniscus
+    that follows the real inner wall at 0.3 mm clearance."""
+    taper = .88
+    floor_t = max(1.0, .12 * H)
+    rb, rh = R * taper, .4
+    outer = [(rb - rh + rh * math.sin(math.pi / 2 * k / 6), rh - rh * math.cos(math.pi / 2 * k / 6)) for k in range(7)]
+    top_z = H - wall / 2
+    # r7: the straight wall gets a ring exactly at the top of the solid base (same line, no shape
+    # change), so the base band below it can carry its own, denser glass film.
+    zs = [rh + (top_z - rh) * k / 14 for k in range(1, 15)]
+    if min(abs(zz - floor_t) for zz in zs) > .12:               # never a sliver ring next to a station
+        zs = sorted(zs + [floor_t])
+    for zz in zs:
+        t = (zz - rh) / (top_z - rh)
+        outer.append((rb + (R - rb) * t, zz))
+    prof = vessel_profile(outer, wall, floor_t, .1, .45)
+    seg = 96
+    ob = _offset(lathe(o, part, prof, "glass", seg), x, y, z)
+    # 2026-11-17 repair r7 (review: one uniform 30 % aqua film read milky / frosted, rim and base
+    # had no crisp edge, the water was a flat pale-blue solid). Clear glass is read from its
+    # edges, so the film is now graded: the wall is a barely tinted 11 % film (two layers stay
+    # see-through on a white or grey ground), while the rounded lip and the heavy solid base are
+    # denser, darker films that draw a crisp rim ring and a visible thick base, the way the
+    # edges of real clear glass darken. Tumbler-only material keys; clear_glass()'s defaults and
+    # every other Form that uses them are unchanged.
+    use_material(ob, clear_glass("glass_tumbler_wall", "#7E9C99", .11, .03))
+    n_out = 4 + len(outer)                                       # first lip point index
+    lip0 = n_out - 1                                             # segment outer top -> lip
+    _film_segments(ob, prof, seg, clear_glass("glass_tumbler_rim", "#4C6663", .55, .03),
+                   lambda k, a, b: lip0 <= k <= lip0 + 5)
+    _film_segments(ob, prof, seg, clear_glass("glass_tumbler_base", "#6C8B88", .30, .03),
+                   lambda k, a, b: (k < lip0 and max(a[1], b[1]) <= floor_t + .12) or k >= len(prof) - 3)
+    if fill > 0:
+        chain = list(reversed(prof[4 + len(outer) + 5:]))      # inner wall, z ascending
+        last_r = chain[2][0]
+        rin = lambda zz: _ring_r(chain[2:], zz)
+        top = floor_t + (H - floor_t) * fill
+        g = .03
+        wp = [(0, floor_t + g), (last_r - .3 - g, floor_t + g), (last_r - g, floor_t + .3 + g)]
+        wp += [(r - g, zz) for r, zz in chain[3:] if floor_t + .45 < zz < top - .15]
+        # meniscus: the surface climbs ~1 mm up the wall, flat in the middle
+        wp += [(rin(top + .1) - g, top + .1), (rin(top) - .16, top + .03), (rin(top) - .45, top + .006), (0, top)]
+        w = _offset(lathe(o, part + "_water", wp, "water_clear", seg), x, y, z)
+        # r7: a nearly clear body (the far wall and the base stay visible through it) and a
+        # denser film on the meniscus + surface only, so the fill level reads as a waterline
+        # ellipse instead of a solid blue plug.
+        use_material(w, clear_glass("water_tumbler_body", "#8DBFD0", .15, .02))
+        _film_segments(w, wp, seg, clear_glass("water_tumbler_surface", "#5F9DB4", .36, .02),
+                       lambda k, a, b: k >= len(wp) - 4)
+    return H
+
+
+def _film_segments(ob, prof, seg, mat, pred):
+    """Give the lathe faces of the profile segments k (prof[k] -> prof[k+1]) with pred(k, a, b)
+    true their own material slot. lathe() emits `seg` faces per profile segment, in order
+    (no pole-pole segments in these profiles)."""
+    polys = ob.data.polygons
+    pairs = list(zip(prof, prof[1:]))
+    if len(polys) != seg * len(pairs):
+        return ob
+    slot = len(ob.data.materials)
+    ob.data.materials.append(mat)
+    for k, (a, b) in enumerate(pairs):
+        if pred(k, a, b):
+            for f in range(k * seg, (k + 1) * seg):
+                polys[f].material_index = slot
+    return ob
+
+
+def build_glass(o, part, style, scale, wall_mm, fill, x=0.0, y=0.0, z=0.0, hero=False):
+    """hero=True: opt-in round-3 rebuild used only by tableware/glass (place_setting unchanged)."""
     R, H = GLASS_SIZES[style]
     R, H = R * scale, H * scale
     wall = wall_mm / 10
+    if hero and style != "wine":
+        return _hero_tumbler(o, part, R, H, wall, fill, x, y, z)
     if style == "wine":
         prof, bowl, inner_floor = wine_profile(R, H, wall)
-        _offset(lathe(o, part, prof, "glass", 64), x, y, z)
+        gob = _offset(lathe(o, part, prof, "glass", 64), x, y, z)
+        if hero:
+            use_material(gob, clear_glass("glass_tumbler_clear"))
         if fill > 0:
             top = inner_floor + (H - inner_floor) * fill
             wp = [(0, inner_floor + .02)] + [(max(.1, r - wall - .03), zz) for r, zz in bowl if inner_floor < zz < top] + \
                  [(max(.1, _ring_r(bowl, top) - wall - .03), top), (0, top)]
-            _offset(lathe(o, part + "_water", wp, "water_clear", 64), x, y, z)
+            wob = _offset(lathe(o, part + "_water", wp, "water_clear", 64), x, y, z)
+            if hero:
+                use_material(wob, clear_water())
         return H
     floor_t = max(.6, .09 * H)
     outer_taper = .88
@@ -267,7 +446,7 @@ def place_setting(p):
 
 def glass(p):
     o = root("tableware_glass")
-    build_glass(o, "glass", p["style"], p["scale"], p["wall_mm"], p["fill"])
+    build_glass(o, "glass", p["style"], p["scale"], p["wall_mm"], p["fill"], hero=True)
     set_dynamic(o, decor=decor_meta(o, "tableware", "round", "surface", groups=0, base_part="glass"))
     return o
 

@@ -121,51 +121,250 @@ def _snake(r, base, top, spread, V, F, FM, n, rad):
                  waves=r.uniform(2, 3.5), wave_phase=r.uniform(0, 6.28))
 
 
-SNAKE_MATS = ["leaf_dark", "leaf_green", "leaf_sage", "book_cloth_ochre"]
+# ------------------------------------------------------------------ thick blades (round 3)
+def thick_blade(V, F, FM, base, yaw, pitch, length, width, width_fn, droop=0.0, fold=.3, nu=20, nv=4,
+                thick=(.2, .06), roll=0.0, twist=0.0, face_mat=None, edge_mat=0, mat=0, shift=None,
+                margin_cm=0.0, min_half=.02, fold_fn=None, wave=0.0, waves=2.0, wave_phase=0.0):
+    """Closed, solid leaf / petal blade (cm) with real thickness, appended to V/F/FM.
+
+    2026-11-17 repair round 3 (opt-in; _decor.add_leaf and the published plants are unchanged):
+    reviewers saw add_leaf's 0.4 mm double sheet as paper. Same centreline model as add_leaf
+    (pitch at the base, progressive droop, V fold, roll + twist, marginal wave), but the two
+    surfaces are thick[0] apart on the midrib and thick[1] at the margin (tapering to the tip),
+    and a rim strip closes the outline, so the blade is a watertight solid whose margin catches
+    light. Front and back never share a vertex (no averaged / opposed corner normals).
+    width_fn(u) -> 0..1 outline; fold_fn(u) overrides fold along the blade.
+    shift(v) -> cm: per-column offset of every row along the blade (zig-zag rows, used for
+    snake-plant cross-bands whose borders then follow smooth row lines instead of face steps).
+    margin_cm: a dedicated narrow outer column each side (even margin colour band).
+    face_mat(q, k, ncol) -> material index of front / back face (row q, column k); edge_mat for
+    the rim strip. Returns the front-surface midline points (Vector list)."""
+    cy, sy = math.cos(yaw), math.sin(yaw)
+    side = Vector((-sy, cy, 0))
+    NS = max(4 * nu, 120)
+    cl = [Vector((0.0, 0.0))]
+    for i in range(1, NS + 1):
+        ang = pitch - droop * (i / NS) ** 1.4
+        cl.append(cl[-1] + Vector((math.cos(ang), math.sin(ang))) * (length / NS))
+
+    def centre(u):
+        x = max(0.0, min(1.0, u)) * NS
+        i = min(NS - 1, int(x)); t = x - i
+        return cl[i].lerp(cl[i + 1], t)
+
+    def cols(half):
+        if margin_cm > 0:
+            m = min(.35, margin_cm / max(half, 1e-6))
+            inner = [-(1 - m) + 2 * (1 - m) * k / (2 * nv) for k in range(2 * nv + 1)]
+            return [-1.0] + inner + [1.0]
+        return [-1 + k / nv for k in range(2 * nv + 1)]
+
+    front, back, mids = [], [], []
+    for q in range(nu + 1):
+        u0 = q / nu
+        half0 = max(min_half, width_fn(u0) * width / 2)
+        vs = cols(half0)
+        env = min(1.0, 2.2 * math.sin(math.pi * u0))
+        fr, bk = [], []
+        for v in vs:
+            u = u0 + (shift(v) / length * env if shift else 0.0)
+            ang = pitch - droop * max(0.0, u) ** 1.4
+            n2 = Vector((-math.sin(ang), math.cos(ang)))
+            nr = Vector((cy * n2.x, sy * n2.x, n2.y))
+            half = max(min_half, width_fn(max(0.0, min(1.0, u))) * width / 2)
+            rl = roll + twist * u
+            fd = fold_fn(u) if fold_fn else fold
+            c = centre(u)
+            off_side = v * half * math.cos(rl)
+            lift = fd * abs(v) * half + v * half * math.sin(rl)
+            if wave:
+                ph = wave_phase + (1.7 if v > 0 else 0.0)
+                lift += wave * half * abs(v) ** 1.5 * math.sin(2 * math.pi * waves * u + ph) * math.sin(math.pi * u)
+            along, up = c.x + n2.x * lift, c.y + n2.y * lift
+            p = Vector(base) + Vector((cy * along, sy * along, up)) + side * off_side
+            th = max(.012, (thick[0] + (thick[1] - thick[0]) * v * v) * (1 - .6 * u))
+            a_, b_ = p + nr * (th / 2), p - nr * (th / 2)
+            fr.append(len(V)); V.append((a_.x, a_.y, a_.z))
+            bk.append(len(V)); V.append((b_.x, b_.y, b_.z))
+            if abs(v) < 1e-9:
+                mids.append(a_)
+        front.append(fr); back.append(bk)
+    ncol = len(front[0])
+
+    def fm(q, k):
+        return face_mat(q, k, ncol) if face_mat else mat
+    for q in range(nu):
+        a, b = front[q], front[q + 1]
+        A, B = back[q], back[q + 1]
+        for k in range(ncol - 1):
+            F.append((a[k], b[k], b[k + 1], a[k + 1])); FM.append(fm(q, k))
+            F.append((A[k + 1], B[k + 1], B[k], A[k])); FM.append(fm(q, k))
+        F.append((A[0], B[0], b[0], a[0])); FM.append(edge_mat)                     # rim, -side
+        K = ncol - 1
+        F.append((a[K], b[K], B[K], A[K])); FM.append(edge_mat)                     # rim, +side
+    for k in range(ncol - 1):
+        F.append((front[0][k], front[0][k + 1], back[0][k + 1], back[0][k])); FM.append(edge_mat)   # base cap
+        F.append((back[nu][k], back[nu][k + 1], front[nu][k + 1], front[nu][k])); FM.append(edge_mat)  # tip cap
+    return mids
 
 
-def _snake_banded(r, base, top, spread, V, F, FM, n, rad):
-    """tabletop-only Sansevieria (2026-11-14 form QA r1b: blades were plain two-tone strips without
-    the snake-plant cross-banding / yellow margin). Same rng call order and blade parameters as
-    _snake (floor_pot / hanging never use either), but each blade is finer (nu 60, nv 5) and every
-    face gets a material from its position: irregular zig-zag pale cross-bands (leaf_sage) over a
-    dark / mid green ground, and a narrow yellow (book_cloth_ochre) margin on the outer columns.
-    FM indices refer to SNAKE_MATS. Deterministic (bands from the leaf index, no extra rng draws)."""
-    NU, NV = 60, 5
-    w_of = SHAPES["sword"]
-    for i in range(n):
-        yaw = i * GOLDEN + r.uniform(-.4, .4)
-        off = r.uniform(.2, .75) * rad
-        b = base + Vector((math.cos(yaw), math.sin(yaw), -.3)) * 1.0 + Vector((math.cos(yaw) * off, math.sin(yaw) * off, 0))
-        L = (top - base.z) * r.uniform(.6, 1.0)
-        pitch = math.radians(90 - r.uniform(3, 14) * spread)
-        ground = r.randrange(2)
-        f0 = len(F)
-        add_leaf(V, F, FM, ground, b, yaw, pitch, L, L * r.uniform(.14, .19), "sword",
-                 r.uniform(.05, .3), r.uniform(.45, .65), NU, NV, r.uniform(-.6, .6),
-                 twist=r.uniform(.35, .9) * (1 if r.random() < .5 else -1), wave=r.uniform(.03, .07),
-                 waves=r.uniform(2, 3.5), wave_phase=r.uniform(0, 6.28))
-        # Face labels in add_leaf's emission order: (row u, column k) for front then back layer.
-        single = [w_of(q / NU) < .015 for q in range(NU + 1)]
-        labels = []
-        for q in range(NU):
-            if single[q] and single[q + 1]:
-                continue
-            for k in range(2 * NV):
-                labels.append(((q + .5) / NU, k))
-        labels = labels + labels
-        period = 1.5 / max(L, 1.0)          # ~1.5 cm band pitch along the blade
-        for fi, (u, k) in zip(range(f0, len(F)), labels):
-            if k == 0 or k == 2 * NV - 1:
-                if u > .08:
-                    FM[fi] = 3                  # yellow margin
-                continue
-            zig = .35 * abs(((k * .37 + i * .61) % 1.0) - .5) + .12 * math.sin(i * 2.1 + k * 1.3)
-            ph = (u / period + zig + i * .29) % 1.0
-            if ph < .34:
-                FM[fi] = 2                      # pale grey-green cross-band
-            elif ph < .42 and ground == 1:
-                FM[fi] = 0
+def _snake_w(u):
+    """Sansevieria outline: narrow channelled base, widest ~35 % up, long acuminate tip."""
+    return (.3 + .7 * math.sin(math.pi / 2 * min(1.0, u / .4))) * max(0.0, 1 - u) ** .5 / .78
+
+
+def _snake_band_material():
+    """tabletop snake plant only (2026-11-17 repair r7; review: the geometric chevron rows were a
+    uniform cartoon wave). The cross-banding is now a texture: the leaf_dark graph with its noise
+    stretched ~6x across the blade, so it bakes to irregular, slightly wavy, soft-edged pale
+    sage bands on a dark green ground (about one band per 1-2 cm, never repeating row for row).
+    The blades author 'authored_m' UVs (u across, v along the blade, metres) so the bands always
+    run across each leaf. Cached by name; pbr leaf_dark itself is untouched."""
+    import bpy
+    from interior_engine.materials.pbr import create, rgba
+    name = "Interior/leaf_snake_banded"
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    m = create("leaf_dark").copy()
+    m.name = name
+    nt = m.node_tree
+    nodes = list(nt.nodes)
+    tex = next((n for n in nodes if n.type == "TEX_NOISE"), None)
+    if tex is not None and tex.inputs["Vector"].links:
+        src = tex.inputs["Vector"].links[0].from_socket
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (.16, 1.0, 1.0)      # bake plane: x across, y along
+        nt.links.new(src, mp.inputs["Vector"])
+        nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
+        tex.inputs["Scale"].default_value = 95.0
+        tex.inputs["Detail"].default_value = 4.0
+        tex.inputs["Roughness"].default_value = .6
+        tex.inputs["Distortion"].default_value = .7
+    ramp = next((n for n in nodes if n.type == "VALTORGB"), None)
+    if ramp is not None:
+        e = ramp.color_ramp.elements
+        e[0].position = .45; e[0].color = rgba("#2B3B26")
+        e[-1].position = .60; e[-1].color = rgba("#8E9F84")
+    bump = next((n for n in nodes if n.type == "BUMP"), None)
+    if bump is not None:
+        bump.inputs["Strength"].default_value = .1
+    p = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+    p.inputs["Roughness"].default_value = .42
+    m.roughness = .42
+    m.diffuse_color = rgba("#4F6247")
+    return m
+
+
+def _snake_margin_material():
+    """Soft creamy yellow-green 'Laurentii' margin (was a hard ochre book-cloth outline)."""
+    from interior_engine.catalog.items.tableware import material_variant
+    return material_variant("leaf_olive", "leaf_snake_margin", ramp=("#A7A560", "#C6C283"), rough=.45)
+
+
+def _snake_leaf(V, F, FM, UV, base, yaw, lean, L, W, droop, twist, uv0, nu=44, nv=5, margin_cm=.28):
+    """One solid Sansevieria blade (cm, pure maths; appended to V / F / FM, UV in metres).
+
+    Centreline: leaves `base` leaning `lean` (rad) from vertical toward plan direction `yaw`,
+    bending a further `droop` to the tip. Section: a crescent - a lens 0.1 W thick on the midline
+    with blunt 15 % margins, bent into a channel that opens toward the rosette centre (nearly
+    rolled at the base, shallow above mid-height) and rotated by `twist` (rad) base -> tip.
+    Front / back never share a vertex; rim strips and base / tip caps close the solid.
+    FM: 0 = banded face, 1 = margin band and rim."""
+    cy, sy = math.cos(yaw), math.sin(yaw)
+    side = (-sy, cy, 0.0)
+    NS = 160
+    cl = [(0.0, 0.0)]
+    for i in range(1, NS + 1):
+        ang = math.pi / 2 - lean - droop * ((i - .5) / NS) ** 1.6
+        cl.append((cl[-1][0] + math.cos(ang) * L / NS, cl[-1][1] + math.sin(ang) * L / NS))
+    t0 = .1 * W
+    front, back = [], []
+    for q in range(nu + 1):
+        u = 1 - (1 - q / nu) ** 1.5                          # rows gather toward the tip
+        x = u * NS
+        i = min(NS - 1, int(x)); f = x - i
+        ca = cl[i][0] + (cl[i + 1][0] - cl[i][0]) * f
+        cz = cl[i][1] + (cl[i + 1][1] - cl[i][1]) * f
+        ang = math.pi / 2 - lean - droop * u ** 1.6
+        n2 = (-math.sin(ang), math.cos(ang))                 # channel side: toward the rosette centre
+        nr = (cy * n2[0], sy * n2[0], n2[1])
+        rl = twist * u
+        cr, sr = math.cos(rl), math.sin(rl)
+        sd = tuple(side[k] * cr + nr[k] * sr for k in range(3))
+        nn = tuple(-side[k] * sr + nr[k] * cr for k in range(3))
+        half = max(.14, _snake_w(u) * W / 2)
+        th = t0 * (1 - .62 * u) * min(1.0, half / (.3 * W) + .25)
+        cup = .25 + .7 * max(0.0, 1 - u / .45) ** 1.5
+        m = min(.3, margin_cm / half)
+        cols = [-1.0] + [-(1 - m) + 2 * (1 - m) * k / (2 * nv) for k in range(2 * nv + 1)] + [1.0]
+        C = (base[0] + cy * ca, base[1] + sy * ca, base[2] + cz)
+        fr, bk = [], []
+        for v in cols:
+            lift = cup * half * v * v
+            tau = th / 2 * (.15 + .85 * math.sqrt(max(0.0, 1 - v * v)))
+            slope = 2 * cup * v                               # thickness is laid off square to the
+            sl = math.sqrt(1 + slope * slope)                 # curved section, so the rim stays square
+            for sgn, row in ((1, fr), (-1, bk)):
+                ds = v * half - sgn * tau * slope / sl
+                d = lift + sgn * tau / sl
+                row.append(len(V))
+                V.append(tuple(C[k] + sd[k] * ds + nn[k] * d for k in range(3)))
+                UV.append((uv0[0] + v * half / 100, uv0[1] + u * L / 100))
+        front.append(fr); back.append(bk)
+    ncol = len(front[0]); K = ncol - 1
+    f0 = len(F)
+    for q in range(nu):
+        a, b = front[q], front[q + 1]
+        A, B = back[q], back[q + 1]
+        for k in range(K):
+            mt = 1 if k in (0, K - 1) else 0
+            F.append((a[k], b[k], b[k + 1], a[k + 1])); FM.append(mt)
+            F.append((A[k + 1], B[k + 1], B[k], A[k])); FM.append(mt)
+        F.append((A[0], B[0], b[0], a[0])); FM.append(1)
+        F.append((a[K], b[K], B[K], A[K])); FM.append(1)
+    for k in range(K):
+        F.append((front[0][k], front[0][k + 1], back[0][k + 1], back[0][k])); FM.append(1)
+        F.append((back[nu][k], back[nu][k + 1], front[nu][k + 1], front[nu][k])); FM.append(1)
+    # outward winding whatever the handedness of yaw / twist (closed solid: signed volume > 0)
+    vol = 0.0
+    for fc in F[f0:]:
+        p0 = V[fc[0]]
+        for j in range(1, len(fc) - 1):
+            p1, p2 = V[fc[j]], V[fc[j + 1]]
+            vol += (p0[0] * (p1[1] * p2[2] - p1[2] * p2[1]) - p0[1] * (p1[0] * p2[2] - p1[2] * p2[0])
+                    + p0[2] * (p1[0] * p2[1] - p1[1] * p2[0]))
+    if vol < 0:
+        F[f0:] = [tuple(reversed(fc)) for fc in F[f0:]]
+
+
+def _snake_clumps(r, base, top, spread, rad):
+    """tabletop-only Sansevieria trifasciata 'Laurentii' (2026-11-17 repair r7; review: blades
+    were paper-thin and flat, all rose from one tight point as stiff cut-outs, and the banding
+    was a uniform cartoon wave with a hard orange outline). Now ten thick crescent blades
+    (see _snake_leaf) in three clumps the way the rhizome really grows - a main rosette, a
+    smaller offset and a young pup - each spiralling from its own centre: the innermost blade
+    is the tallest and near vertical, outer ones are shorter, lean out up to ~20 deg, bend and
+    twist by different amounts. Bases stand ~1 cm into the soil, well inside the pot.
+    Returns V, F, FM (0 banded / 1 margin), UV (metres). Pure maths, deterministic (seeded r)."""
+    V, F, FM, UV = [], [], [], []
+    bx, by, bz = base
+    clumps = ((-.16, .08, 5, 1.0), (.30, -.20, 3, .76), (-.12, -.34, 2, .50))
+    for ci, (ox, oy, n, hf) in enumerate(clumps):
+        cx, cy_ = bx + ox * rad, by + oy * rad
+        yaw0 = r.uniform(0, 2 * math.pi)
+        for i in range(n):
+            t = i / max(1, n - 1)
+            yaw = yaw0 + i * GOLDEN + r.uniform(-.3, .3)
+            off = .25 + .75 * t
+            b = (cx + math.cos(yaw) * off, cy_ + math.sin(yaw) * off, bz - 1.0)
+            L = (top - b[2]) * hf * (1.0 - .40 * t ** 1.2) * (1.0 if i == 0 and ci == 0 else r.uniform(.92, 1.0))
+            lean = math.radians((2.0 + 17.0 * t * r.uniform(.7, 1.0)) * spread)
+            droop = r.uniform(.02, .07) + .2 * t * r.uniform(.5, 1.0)
+            W = max(2.4, min(5.6, L * r.uniform(.15, .18)))
+            tw = r.uniform(.35, 1.0) * (1 if r.random() < .5 else -1)
+            _snake_leaf(V, F, FM, UV, b, yaw, lean, L, W, droop, tw, (r.uniform(0, .6), r.uniform(0, .6)))
+    return V, F, FM, UV
 
 
 def _rosette(r, base, top, spread, V, F, FM, SV, SF, SM, n, leaf_scale):
@@ -237,8 +436,14 @@ def tabletop(p):
     base = Vector((0, 0, soil_z))
     sp = p["species"]
     if sp == "snake":
-        _snake_banded(r, base, p["height"], p["spread"], V, F, FM, 9, r_in)
-        mesh_object(o, "leaves", V, F, SNAKE_MATS, FM)
+        V, F, FM, UV = _snake_clumps(r, (0.0, 0.0, soil_z), p["height"], p["spread"], r_in)
+        ob = mesh_object(o, "leaves", V, F, ["leaf_dark", "leaf_olive"], FM)
+        ob.data.materials[0] = _snake_band_material()
+        ob.data.materials[1] = _snake_margin_material()
+        uvl = ob.data.uv_layers.new(name="authored_m")       # exporter: bands run across each blade
+        for poly in ob.data.polygons:
+            for li in poly.loop_indices:
+                uvl.data[li].uv = UV[ob.data.loops[li].vertex_index]
         set_dynamic(o, decor=decor_meta(o, "plant", "round", "surface", base_part="pot"))
         return o
     elif sp == "rosette":
@@ -314,8 +519,15 @@ def install(register):
           "spread": unitless(number("spread", 1.0, .7, 1.3, "Spread / leaf width multiplier")),
           "leaf_scale": unitless(number("leaf_scale", 1.0, .75, 1.25, "Leaf length multiplier (rosette / trailing)")),
           "seed": seed(5)}
+    tmd = meta(22, 38, "surface", "surface", "Small potted plant for a table, sideboard or shelf: default a Sansevieria 'Laurentii' rosette of solid banded, yellow-edged blades in a glazed cylinder pot.", {"top": 3})
+    # 2026-11-17 repair r3: measured bounds of the default (rebuilt snake rosette)
+    # (r5: blunt 1.2 mm blade tips, re-measured)
+    # r7: three-clump rosette of thick crescent blades; computed from the default geometry
+    # (pot rim +/-6.5 cm; foliage x -5.245..5.703, y -5.723..7.426, tallest tip 37.978)
+    tmd["bbox_cm"] = {"min": [-6.5, -6.5, 0.0], "max": [6.5, 7.426, 37.978], "size": [13.0, 13.926, 37.978]}
+    tmd["decor"]["canopy_cm"] = [13.0, 13.93]
     register("plant", "tabletop", tabletop, tp,
-             meta(22, 38, "surface", "surface", "Small potted plant for a table, sideboard or shelf.", {"top": 3}),
+             tmd,
              [{"relation": "on_top", "description": "On a side table, sideboard, desk or shelf support_surface; trailing species belongs on a shelf edge or high surface (vines hang over the front)", "room_functions": ["living", "bedroom", "dining", "study", "multi_use"]}],
              catalog_label_params=["height", "pot_diameter", "species"])
 
