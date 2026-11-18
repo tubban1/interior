@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "family": "hallway_console",
+  "form": "floating",
+  "generator": "interior_engine.catalog.items.hallway_console:floating",
+  "params": {
+    "brackets": {
+      "default": "metal_dark",
+      "description": "Hidden supporting steel",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 32,
+      "description": "Slim projecting shelf depth",
+      "maximum": 40,
+      "minimum": 25,
+      "type": "number",
+      "unit": "cm"
+    },
+    "front": {
+      "default": "lacquer_sage",
+      "description": "Drawer faceboards",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "mount_height": {
+      "default": 79,
+      "description": "Top of wall console above floor",
+      "maximum": 92,
+      "minimum": 69,
+      "type": "number",
+      "unit": "cm"
+    },
+    "top": {
+      "default": "oak",
+      "description": "Wall furniture wood",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 136,
+      "description": "Wall console full width",
+      "maximum": 180,
+      "minimum": 105,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.hallway_console:floating",
+    "param_keys": [
+      "brackets",
+      "depth",
+      "front",
+      "mount_height",
+      "top",
+      "width"
+    ],
+    "schema_sha256": "0cc6a78de9f99a86b31995078e944d911fe1ed60e66749b61c9755839d578891"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/hallway_console.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

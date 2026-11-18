@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hallway_console/form:floating",
+  "attempt_id": "claude-c1-hallway-console-floating-aa1dc1e",
+  "contract_sha256": "d39181fdd48bd23f075b2897ec46de08d7d8e0adc025ce859a7ffd44be7f414a",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:24.953495+00:00",
+  "previous_packet_sha256": "662d04cc977f26170ea5521cfbfdf73d1a6c937b75c42d53e80bd663e1b98192",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ac45aeb2b4987e5a709e43733964eed2843cd77e0e3554a389674e8877c3fe12"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "d555de986309359e4086c92db3dd38f7252a57c970b53bf069ef522fb2b8ac96"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "1e173cb8a353c32f74cb462a904c553f7d3ff91829818494aa3367c3f6056b90"
+    }
+  ]
+}

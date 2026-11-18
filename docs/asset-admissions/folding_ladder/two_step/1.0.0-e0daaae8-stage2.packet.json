@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:folding_ladder/form:two_step",
+  "attempt_id": "claude-c1-folding-ladder-two-step-aa1dc1e",
+  "contract_sha256": "998e97cdf2c5f23c94f673735a3e83a56995e27de28c3851daca5288bcb7c28c",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:23.437200+00:00",
+  "previous_packet_sha256": "784aa930a517f09bfbefb2fa10e7a74e0e00736885f221562ce24e951b6ba302",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e0daaae8183d990ae79d167761242c6f23e74e81057a896111e3559aa74e7ecb"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "0d9b3a74357b5dbf4c83398ae365264c08f342255339f5c691b3f1f8898cef3d"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "62975f873a43847005c0aa5bfe1101de1d1c7674b2715f1c395a1caf5a92b959"
+    }
+  ]
+}

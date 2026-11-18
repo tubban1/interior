@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "first_aid_cabinet/portable",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "source_glb_sha256": "6cf534c3a82cdcc39a3cd0f6baa269f13e5243e7347ca898644ca359f3a744f8",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f12\\renders\\first_aid_cabinet__portable\\sheet.png",
+  "observations": "Sage lacquer portable cabinet 34x15x40 cm with a hinged door, black hinge leaves, twist latch, red-cross badge and a mounted carry handle on top. Joins are clean and proportions plausible; side raised panel and rear black hanging bar read as hardware.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "6cf534c3a82cdcc39a3cd0f6baa269f13e5243e7347ca898644ca359f3a744f8",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "e7510daa09bebb119d21941257b9ce4a173cc6bade29115af51587aeac7d889f"
+  },
+  "reviewed_utc": "2026-11-18T20:26:39.381878+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

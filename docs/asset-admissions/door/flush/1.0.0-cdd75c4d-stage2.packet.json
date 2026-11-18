@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:door/form:flush",
+  "attempt_id": "claude-c1-door-flush-aa1dc1e",
+  "contract_sha256": "5e0a801d4d3b12113079b03540b7155e14b085ea1e543efa6de5cd05d39ab0cb",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:19.856272+00:00",
+  "previous_packet_sha256": "541a59cccdba40c2840daf195840a3297b2a6143333ff4e1b1898f3dda17397c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "cdd75c4d3360116820b94f44d738a31cfbf3b4da66051cd27d0c3f9eaf9e0bfc"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "9db3aeb8d5ec823fa34b0f9901d6937c0534abef9ced70f2240b08c8c0847d6c"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8e536448af633ff28853216ab8f796d31d49e4026a49acfcabb6abf88a7cd4f1"
+    }
+  ]
+}

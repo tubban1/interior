@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "air_fryer/basket",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "source_glb_sha256": "15f15b1e66033f4e86c21112515b0814f888cb226b7fda94d15c76724e799206",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f12\\renders\\air_fryer__basket\\sheet.png",
+  "observations": "Rounded black air fryer with graphite satin finish, display reading 180, dial, steel trim bands and rear vent slots. The basket drawer is open and shows a grated insert and a plausible handle; feet are present and nothing floats. 30x42x34 cm is a believable 4-5 L unit.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "15f15b1e66033f4e86c21112515b0814f888cb226b7fda94d15c76724e799206",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "1fdca07cbbcf36e8eca2058ebd3254676d874a13b989ea5fde67b3558bd51890"
+  },
+  "reviewed_utc": "2026-11-18T20:26:33.266795+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

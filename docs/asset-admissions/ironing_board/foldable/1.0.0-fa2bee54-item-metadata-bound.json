@@ -1,0 +1,134 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 39,
+    "height": 89,
+    "trim": "metal_dark",
+    "width": 123
+  },
+  "bbox_cm": {
+    "max": [
+      61.5,
+      19.5,
+      89.0
+    ],
+    "min": [
+      -61.499,
+      -19.5,
+      -0.0
+    ],
+    "size": [
+      122.999,
+      39.0,
+      89.0
+    ]
+  },
+  "clamps": [],
+  "family": "ironing_board",
+  "form": "foldable",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 24,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "ironing_board_foldable_89a3389a5e032b36",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        61.5,
+        19.5,
+        89.0
+      ],
+      "min": [
+        -61.499,
+        -19.5,
+        -0.0
+      ],
+      "size": [
+        122.999,
+        39.0,
+        89.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Padded ironing surface, ventilated iron rest, crossed collapsing support legs and nonslip feet",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "70a5ec15445cb962f084b082623134ad775777fe075b3b9e53330db514ff9f82",
+  "version": "1.0"
+}

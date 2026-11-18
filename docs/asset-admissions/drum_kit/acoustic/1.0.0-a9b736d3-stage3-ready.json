@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:drum_kit/form:acoustic",
+  "attempt_id": "claude-c1-drum-kit-acoustic-aa1dc1e",
+  "contract_sha256": "5d3707b9b768a29e904fda7f803dad2fc50fa566ef0605f0c1af446d007f8684",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:20.617547+00:00",
+  "previous_packet_sha256": "bc47b52dfa2703bf3daecf93a5a123682fbe716d36ad1f7ab35055fef99e008e",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a9b736d359b7a4df1481d07b1019b9628f629279de0997e818afa49ac76aab4d"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "f561c66f25ee9b966bbe9cd9af266d8e2e5a1127a8305763c69bc137e4cba244"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "cdc4a0c8cf77fa6055ae78f61c34a7062b9d138b3edbb8f21ec2a4a7861e7883"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "1943b3edf0a4104aa143ec85a7d51f46b7883db9d9b5b2ae0f7a72bc640047cd"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "55b2275db26bf1c735e80072114e21e2f2d8a13167e353645cab36361361e440"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "fdfb6b4d5708bc0835cba6b292b226369ce4678c4a322890de51bef47fd7ab8b"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "d986770445ada17af1ffae83c31772cf99bf33c4e78d40c1b1e649a5ecf35d87"
+    }
+  ]
+}

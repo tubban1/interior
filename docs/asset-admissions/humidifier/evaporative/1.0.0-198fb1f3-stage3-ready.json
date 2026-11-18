@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:humidifier/form:evaporative",
+  "attempt_id": "claude-c1-humidifier-evaporative-aa1dc1e",
+  "contract_sha256": "ce2ee1ad637cc85b28a1c431c92904b4d89681346fd4bfec3fc3d421791a13a7",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:27.037575+00:00",
+  "previous_packet_sha256": "aff9c489f1ae222021a16d1d76b6783049f7ec5704e843aa19f6cb5f3a80c700",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "198fb1f3d0767520110464fb4e5f3463b226ba6f71961f310fb9e4de8239a3d2"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "cd26d7cfa861e094a84469c2b4827563860f1024f0b1c28e131e5c153f5fcf56"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "2c01fc8c6b831a15dc0023911f857e33137c0406c330f4a619e59f1ea3d7931b"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "5a0b221d80591708e5f4b077f2eeb11ea08e86ab20d2445ece38207007c9c78d"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "08a33c477286d007cede06618ed19b4815ed423baaccef7db5ebcd2805de2f66"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "84b28a3cb488d552a5d6968fc23e55b5b73a7518d41b117139a92b8272adfdfb"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "025dde0440d8ac349b8f169e0d09dda7e42eb12d1c0e48e9d5fc4112884e994b"
+    }
+  ]
+}

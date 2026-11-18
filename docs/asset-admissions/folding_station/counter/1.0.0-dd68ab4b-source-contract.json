@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "folding_station",
+  "form": "counter",
+  "generator": "interior_engine.catalog.items.folding_station:counter",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 61,
+      "description": "External depth cm",
+      "maximum": 73.2,
+      "minimum": 48.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 93,
+      "description": "External height cm",
+      "maximum": 111.6,
+      "minimum": 74.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 120,
+      "description": "External width cm",
+      "maximum": 144.0,
+      "minimum": 96.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.folding_station:counter",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "ec712ea7bf0b536891dbc20c73c4a3d6f6e6168b3c9b19c4576e88dda8590a4f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/folding_station.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

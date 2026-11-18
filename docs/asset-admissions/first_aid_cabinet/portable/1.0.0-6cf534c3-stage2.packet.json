@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:first_aid_cabinet/form:portable",
+  "attempt_id": "claude-c1-first-aid-cabinet-portable-aa1dc1e",
+  "contract_sha256": "50a154bb0e90c33a2f92e6f6b008cecf1fcea962cd7dfcf77a85343b83d878bd",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:22.676409+00:00",
+  "previous_packet_sha256": "739310cea484e7e3c3b7f0e0d1ec9d5418526c1e0b033ebbdbd0063ccf1ce7e2",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "6cf534c3a82cdcc39a3cd0f6baa269f13e5243e7347ca898644ca359f3a744f8"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "2554e68013660f99677b2d739106c48026fbcf8eb10481cc1a82d752cf859545"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "b58290d235d18b3b05ea504ae3cdab078e8e457ef41b96b3757c03dec729792c"
+    }
+  ]
+}

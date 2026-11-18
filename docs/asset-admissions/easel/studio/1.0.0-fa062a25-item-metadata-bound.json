@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 66,
+    "height": 172,
+    "trim": "metal_dark",
+    "width": 68
+  },
+  "bbox_cm": {
+    "max": [
+      27.2,
+      30.819,
+      172.078
+    ],
+    "min": [
+      -27.2,
+      -22.811,
+      0.151
+    ],
+    "size": [
+      54.4,
+      53.63,
+      171.927
+    ]
+  },
+  "clamps": [],
+  "family": "easel",
+  "form": "studio",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 16,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "easel_studio_50723e5bf3b3fc46",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        27.2,
+        30.819,
+        172.078
+      ],
+      "min": [
+        -27.2,
+        -22.811,
+        0.151
+      ],
+      "size": [
+        54.4,
+        53.63,
+        171.927
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Tripod artist easel with angled uprights, adjustable canvas ledge and rear brace",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "ac8f2442d36d8fdd9980c22800e375a37c99fd4b6745df6ba4b46dc05d82ef38",
+  "version": "1.0"
+}

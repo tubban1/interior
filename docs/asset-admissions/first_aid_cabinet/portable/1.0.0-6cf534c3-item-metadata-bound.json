@@ -1,0 +1,129 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 15,
+    "height": 40,
+    "trim": "metal_dark",
+    "width": 34
+  },
+  "bbox_cm": {
+    "max": [
+      17.0,
+      7.5,
+      39.795
+    ],
+    "min": [
+      -17.0,
+      -7.5,
+      0.0
+    ],
+    "size": [
+      34.0,
+      15.0,
+      39.795
+    ]
+  },
+  "clamps": [],
+  "family": "first_aid_cabinet",
+  "form": "portable",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/first_aid_cross_red_r10",
+        "mean_srgb": [
+          0.6901,
+          0.1629,
+          0.1897
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 26,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "first_aid_cabinet_portable_0a6cce1791ca58d1",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        17.0,
+        7.5,
+        39.795
+      ],
+      "min": [
+        -17.0,
+        -7.5,
+        0.0
+      ],
+      "size": [
+        34.0,
+        15.0,
+        39.795
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Portable first-aid cabinet with hinged door, red cross emblem, internal shelves and carry handle",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "b334d6954aa4d62e3acd9ed39fd5ce69507b8fe6a325245b69df12297216677d",
+  "version": "1.0"
+}

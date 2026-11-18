@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "first_aid_cabinet",
+  "form": "portable",
+  "generator": "interior_engine.catalog.items.first_aid_cabinet:portable",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 15,
+      "description": "External depth cm",
+      "maximum": 18.0,
+      "minimum": 12.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 40,
+      "description": "External height cm",
+      "maximum": 48.0,
+      "minimum": 32.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 34,
+      "description": "External width cm",
+      "maximum": 40.8,
+      "minimum": 27.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.first_aid_cabinet:portable",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "53b4385e8c926b290a0427f74e8a175a82ebfdb9bf13b5303f1035790d789c48"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/first_aid_cabinet.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

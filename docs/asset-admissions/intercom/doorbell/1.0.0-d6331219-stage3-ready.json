@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:intercom/form:doorbell",
+  "attempt_id": "claude-c1-intercom-doorbell-aa1dc1e",
+  "contract_sha256": "fb5dcb20fa3c2381272dea2a8c742dc75333579b047f5f495955c2e6699ab13f",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:28.305239+00:00",
+  "previous_packet_sha256": "9ea28624d3799b4b7696b0e6cbc60d54f36f464a21358f0e2a13c1e09d81a664",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "d6331219beb516add0ba2b9db926d0345d7f1916edaaddc012b473e9d4593605"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "93b43bb2ec9ac7168561685de29059c4ec34056e6b16c574c3b83c71cb598613"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "b22cf24c11cf924e1c46df3959ff672a6f15c8e66fe3a24ad144d96d806a4567"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "6e8bd0843bcd70ee69599fab836889f27fc7cb47a41de0610bab2cf1c5317cfd"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "d0534f90d23ad77ba1900c1a5dab922dd17d838658381ff54a42d9ef42a4c664"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "9d35f8ac089a661d87f8580ed2070ed4a0ca404436c904cdf946ce1f2062c02a"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "96bb581063f38ae375e57d58ccb6793eb385fea6cbef09b7c7d0d82740d11302"
+    }
+  ]
+}

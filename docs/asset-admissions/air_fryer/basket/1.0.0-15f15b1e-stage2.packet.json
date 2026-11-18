@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:air_fryer/form:basket",
+  "attempt_id": "claude-c1-air-fryer-basket-aa1dc1e",
+  "contract_sha256": "dc8c62ee80a51816c26007f258a1d4e79294a04bac1e0153ab472fb473c63a5c",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:17.419622+00:00",
+  "previous_packet_sha256": "d3f0e78b3831cfb4f3ed95008080b5a889eb1d826ed8c0088b3dd9f2d1b8cb6b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "15f15b1e66033f4e86c21112515b0814f888cb226b7fda94d15c76724e799206"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "caa961211ee23e4aa51929c95b90a2775bf8ddeaa622ca4ace69448499bfd284"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "bdbce87007e29926c49f2f1ac61c58e3e2072e419fe239f94a6e97061747e1ff"
+    }
+  ]
+}

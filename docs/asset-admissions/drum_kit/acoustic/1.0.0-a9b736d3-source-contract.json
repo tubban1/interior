@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "drum_kit",
+  "form": "acoustic",
+  "generator": "interior_engine.catalog.items.drum_kit:acoustic",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 140,
+      "description": "External depth cm",
+      "maximum": 168.0,
+      "minimum": 112.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 118,
+      "description": "External height cm",
+      "maximum": 141.6,
+      "minimum": 94.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 160,
+      "description": "External width cm",
+      "maximum": 192.0,
+      "minimum": 128.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.drum_kit:acoustic",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "95a219b39464e1214bd00b0ea3feceed6e642a9d36a5cf32e3a3c527dc7c3803"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/drum_kit.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

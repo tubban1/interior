@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "sha256": "198fb1f3d0767520110464fb4e5f3463b226ba6f71961f310fb9e4de8239a3d2",
+  "blender_reimport": true,
+  "item_metadata_sha256": "84b28a3cb488d552a5d6968fc23e55b5b73a7518d41b117139a92b8272adfdfb",
+  "facts": {
+    "bbox_cm": [
+      35.0,
+      28.0,
+      62.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 9,
+        "materials": {
+          "Interior/ceramic_charcoal": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.3298,
+              0.3222,
+              0.3025
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0039,
+            "mean_srgb": [
+              0.3259,
+              0.322,
+              0.3024
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/glass_ceramic_black": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.0784,
+              0.0745,
+              0.0863
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.0784,
+              0.0745,
+              0.0863
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/humidifier_display_r10": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.498,
+              0.8275,
+              0.7765
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.498,
+              0.8275,
+              0.7765
+            ],
+            "normal_map": false,
+            "transmission": 0.45,
+            "uses_image": false
+          },
+          "Interior/humidifier_tank_r10": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.5529,
+              0.7255,
+              0.8
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.5529,
+              0.7255,
+              0.8
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/humidifier_water_r10": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.3686,
+              0.6235,
+              0.749
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.3686,
+              0.6235,
+              0.749
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/lacquer_cream": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9182,
+              0.887,
+              0.8265
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.9178,
+              0.8896,
+              0.8272
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/linen_oat": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7701,
+              0.6951,
+              0.5816
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0028,
+            "mean_srgb": [
+              0.771,
+              0.6965,
+              0.5788
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_light": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.742,
+              0.7381,
+              0.7147
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0038,
+            "mean_srgb": [
+              0.742,
+              0.7381,
+              0.7185
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 15,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T20:29:26.977606+00:00"
+}

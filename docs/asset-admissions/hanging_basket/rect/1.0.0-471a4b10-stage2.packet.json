@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hanging_basket/form:rect",
+  "attempt_id": "claude-c1-hanging-basket-rect-aa1dc1e",
+  "contract_sha256": "b86ebacd3a1bd0a68655b4163960bead7682c1bcb6c73315f0a33eabbabdb6bb",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:25.654842+00:00",
+  "previous_packet_sha256": "f01a2412c7eb0d8d679510173f8236effe8777a8dcf972ce5c4dd361f72fc686",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "471a4b105eaf15956e5081105aa58e337ab8082b14e4a918e431d6a30dd9c2b4"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "919f4d0831b7c5ddaf7e11c6aaf866627cdb41ef20e7bc1ae0b40e4810711bfc"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "e730630d0d2bfd0386707ae31782ee0d7583b357772145fed8b992f8b4e049cf"
+    }
+  ]
+}

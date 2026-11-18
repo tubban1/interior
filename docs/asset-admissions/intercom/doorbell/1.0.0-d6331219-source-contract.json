@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "intercom",
+  "form": "doorbell",
+  "generator": "interior_engine.catalog.items.intercom:doorbell",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 3.7,
+      "description": "External depth cm",
+      "maximum": 4.4,
+      "minimum": 3.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 23,
+      "description": "External height cm",
+      "maximum": 27.6,
+      "minimum": 18.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 10,
+      "description": "External width cm",
+      "maximum": 12.0,
+      "minimum": 8.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.intercom:doorbell",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "c3335464fbb23f472fc2700d2663479abfb718068e61db2e811c30fbbb185661"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/intercom.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

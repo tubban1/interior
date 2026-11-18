@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:emergency_light/form:ceiling",
+  "attempt_id": "claude-c1-emergency-light-ceiling-aa1dc1e",
+  "contract_sha256": "2add55b2a61cfba663dfbeb7afaca5da444279901836b71aeca791bafd87c6c3",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:21.950743+00:00",
+  "previous_packet_sha256": "3bad5cb5d41033097fd74784399edcbea21af61791531f4bf474bf649525b549",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ba2a6979e6e711622ce96be456887a39d5c37a3e28bd9d63a3648f7ac9e58b0b"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "13a263cd1772936e4e3eb4577dd5269d98ea1637d711b0622afe225456a1a7f1"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "f69595dffe2cc632ce6066eb0cfba87d227742a4ea2d80437861dcbbb1243962"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "d2a7fe4a3a036fbd45462425c7c58db11ff4804bc014f2030e0a8dfedfa452a9"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "5758bb8986639dc14c9b8b1e168ef985100926a7e35825c03e1d1419dfde69f7"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "c890148ac5afe883dd7bd28f79dc13c2d056804057ee64ef22f4cf680e9a1d7c"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "f556e5069e7c98093c1d190c8d8dd6cf0bd0609946cabae392c137084b14948a"
+    }
+  ]
+}

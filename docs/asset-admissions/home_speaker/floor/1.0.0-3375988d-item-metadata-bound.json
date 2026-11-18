@@ -1,0 +1,142 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 35,
+    "height": 108,
+    "trim": "metal_dark",
+    "width": 30
+  },
+  "bbox_cm": {
+    "max": [
+      15.0,
+      17.5,
+      108.0
+    ],
+    "min": [
+      -15.0,
+      -17.5,
+      0.0
+    ],
+    "size": [
+      30.0,
+      35.0,
+      108.0
+    ]
+  },
+  "clamps": [],
+  "family": "home_speaker",
+  "form": "floor",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 23,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "home_speaker_floor_1dcd9924a50d7647",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        15.0,
+        17.5,
+        108.0
+      ],
+      "min": [
+        -15.0,
+        -17.5,
+        0.0
+      ],
+      "size": [
+        30.0,
+        35.0,
+        108.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Floorstanding three-driver acoustic loudspeaker with distinct drivers, reflex port and isolation feet",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "8302d686ef8b9cd5a89a20145e3b598a6664cd65cd9b28ebbbb6d6f64ee186b0",
+  "version": "1.0"
+}

@@ -1,9 +1,10 @@
 {
-  "count": 230,
+  "count": 247,
   "families": [
     "acoustic_panel",
     "air_compressor",
     "air_conditioner",
+    "air_fryer",
     "air_purifier",
     "armchair",
     "art_table",
@@ -73,6 +74,7 @@
     "crib",
     "curtain",
     "cushion",
+    "cutlery_set",
     "daybed",
     "decorative_bowl",
     "decorative_box",
@@ -84,15 +86,22 @@
     "detergent_shelf",
     "dishwasher",
     "document_tray",
+    "door",
     "drawing_table",
+    "drum_kit",
     "dryer",
     "drying_rack",
     "dumbbell_rack",
+    "easel",
+    "emergency_light",
     "exercise_bike",
     "exercise_mat",
     "fan",
+    "first_aid_cabinet",
     "floor_mat",
     "flowers",
+    "folding_ladder",
+    "folding_station",
     "food_prep_station",
     "freezer",
     "fruit_bowl",
@@ -104,8 +113,16 @@
     "garden_storage_box",
     "garden_table",
     "gift_box",
+    "hallway_console",
+    "hanging_basket",
     "headboard",
     "home_climbing_wall",
+    "home_speaker",
+    "humidifier",
+    "incense_holder",
+    "intercom",
+    "ironing_board",
+    "kettle",
     "kitchen_base",
     "kitchen_faucet",
     "kitchen_island",
@@ -533,6 +550,150 @@
           "description": "Width",
           "maximum": 100,
           "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          15.0,
+          17.5,
+          34.0
+        ],
+        "min": [
+          -15.0,
+          -24.498,
+          0.0
+        ],
+        "size": [
+          30.0,
+          41.998,
+          34.0
+        ]
+      },
+      "default_params": {
+        "depth": 35,
+        "finish": "metal_dark",
+        "height": 34,
+        "width": 30
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 35,
+          "maximum": 48,
+          "minimum": 28,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 34,
+          "maximum": 45,
+          "minimum": 28,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 30,
+          "maximum": 42,
+          "minimum": 24,
+          "unit": "cm"
+        }
+      },
+      "family": "air_fryer",
+      "form": "basket",
+      "layout_rules": [
+        {
+          "description": "Place on stable countertop with manufacturer-specific ventilation clearance.",
+          "relation": "surface"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            15.0,
+            17.5,
+            34.0
+          ],
+          "min": [
+            -15.0,
+            -24.498,
+            0.0
+          ],
+          "size": [
+            30.0,
+            41.998,
+            34.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 45,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "basket": "metal_dark",
+            "chassis": "metal_dark",
+            "grill": "stainless",
+            "handle": "rubber_black",
+            "panel": "display_gloss_black",
+            "trim": "stainless"
+          },
+          "movable_components": [
+            "drawer_front",
+            "drawer_accent_line",
+            "drawer_handle",
+            "handle_ferrule_left",
+            "handle_ferrule_right",
+            "basket_floor",
+            "basket_wall_left",
+            "basket_wall_right",
+            "basket_back_wall",
+            "basket_rim",
+            "grill_spine"
+          ],
+          "not_operational_appliance": true,
+          "topology": "countertop_appliance_removable_drawer_basket_grill_vent_control"
+        },
+        "description": "Basket-style countertop air fryer with independent drawer, grill, controls and rear vents; illustrative, not electrically functional.",
+        "mount": "surface",
+        "role": "kitchen_appliance",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": {
+          "default": 35,
+          "description": "Appliance depth cm",
+          "maximum": 48,
+          "minimum": 28,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "metal_dark",
+          "description": "Chassis PBR finish",
+          "enum": [
+            "metal_dark",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 34,
+          "description": "Appliance height cm",
+          "maximum": 45,
+          "minimum": 28,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 30,
+          "description": "Appliance width cm",
+          "maximum": 42,
+          "minimum": 24,
           "type": "number",
           "unit": "cm"
         }
@@ -15997,6 +16158,138 @@
     {
       "bbox_cm": {
         "max": [
+          10.805,
+          11.375,
+          1.224
+        ],
+        "min": [
+          -9.89,
+          -11.605,
+          0.0
+        ],
+        "size": [
+          20.695,
+          22.98,
+          1.224
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 26,
+        "height": 3,
+        "trim": "metal_dark",
+        "width": 24
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 26,
+          "maximum": 31.2,
+          "minimum": 20.8,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 3,
+          "maximum": 3.6,
+          "minimum": 2.4,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 24,
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "unit": "cm"
+        }
+      },
+      "family": "cutlery_set",
+      "form": "fork_knife_spoon",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            10.805,
+            11.375,
+            1.224
+          ],
+          "min": [
+            -9.89,
+            -11.605,
+            0.0
+          ],
+          "size": [
+            20.695,
+            22.98,
+            1.224
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for cutlery_set/fork_knife_spoon; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 26,
+          "description": "External depth cm",
+          "maximum": 31.2,
+          "minimum": 20.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 3,
+          "description": "External height cm",
+          "maximum": 3.6,
+          "minimum": 2.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 24,
+          "description": "External width cm",
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           46.5,
           100.0,
           80.5
@@ -17898,6 +18191,125 @@
     {
       "bbox_cm": {
         "max": [
+          46.1,
+          8.85,
+          210.0
+        ],
+        "min": [
+          -45.55,
+          -8.85,
+          0.0
+        ],
+        "size": [
+          91.65,
+          17.7,
+          210.0
+        ]
+      },
+      "default_params": {
+        "finish": "oak",
+        "height": 210,
+        "thickness": 4,
+        "width": 90
+      },
+      "dimension_parameters": {
+        "height": {
+          "default": 210,
+          "maximum": 250,
+          "minimum": 180,
+          "unit": "cm"
+        },
+        "thickness": {
+          "default": 4,
+          "maximum": 8,
+          "minimum": 3,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 90,
+          "maximum": 120,
+          "minimum": 65,
+          "unit": "cm"
+        }
+      },
+      "family": "door",
+      "form": "flush",
+      "layout_rules": [
+        {
+          "description": "Illustrative model; actual installation needs engineering verification.",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            46.1,
+            8.85,
+            210.0
+          ],
+          "min": [
+            -45.55,
+            -8.85,
+            0.0
+          ],
+          "size": [
+            91.65,
+            17.7,
+            210.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 35
+        },
+        "description": "Flush door leaf with lever, lock and hinges",
+        "mount": "wall",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "finish": {
+          "default": "oak",
+          "description": "Finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 210,
+          "description": "Height",
+          "maximum": 250,
+          "minimum": 180,
+          "type": "number",
+          "unit": "cm"
+        },
+        "thickness": {
+          "default": 4,
+          "description": "Thickness",
+          "maximum": 8,
+          "minimum": 3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 90,
+          "description": "Width",
+          "maximum": 120,
+          "minimum": 65,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           64.0,
           37.467,
           98.327
@@ -18104,6 +18516,138 @@
           "surface_height_cm": 85
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          84.085,
+          69.3,
+          107.02
+        ],
+        "min": [
+          -87.4,
+          -57.3,
+          0.0
+        ],
+        "size": [
+          171.485,
+          126.6,
+          107.02
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 140,
+        "height": 118,
+        "trim": "metal_dark",
+        "width": 160
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 140,
+          "maximum": 168.0,
+          "minimum": 112.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 118,
+          "maximum": 141.6,
+          "minimum": 94.4,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 160,
+          "maximum": 192.0,
+          "minimum": 128.0,
+          "unit": "cm"
+        }
+      },
+      "family": "drum_kit",
+      "form": "acoustic",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            84.085,
+            69.3,
+            107.02
+          ],
+          "min": [
+            -87.4,
+            -57.3,
+            0.0
+          ],
+          "size": [
+            171.485,
+            126.6,
+            107.02
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Acoustic drum kit: bass, snare, toms, floor tom, cymbals and metal stands",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 140,
+          "description": "External depth cm",
+          "maximum": 168.0,
+          "minimum": 112.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 118,
+          "description": "External height cm",
+          "maximum": 141.6,
+          "minimum": 94.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 160,
+          "description": "External width cm",
+          "maximum": 192.0,
+          "minimum": 128.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {
@@ -18493,6 +19037,270 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 120,
           "minimum": 120,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          27.2,
+          30.819,
+          172.078
+        ],
+        "min": [
+          -27.2,
+          -22.811,
+          0.151
+        ],
+        "size": [
+          54.4,
+          53.63,
+          171.927
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 66,
+        "height": 172,
+        "trim": "metal_dark",
+        "width": 68
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 66,
+          "maximum": 79.2,
+          "minimum": 52.8,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 172,
+          "maximum": 206.4,
+          "minimum": 137.6,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 68,
+          "maximum": 81.6,
+          "minimum": 54.4,
+          "unit": "cm"
+        }
+      },
+      "family": "easel",
+      "form": "studio",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            27.2,
+            30.819,
+            172.078
+          ],
+          "min": [
+            -27.2,
+            -22.811,
+            0.151
+          ],
+          "size": [
+            54.4,
+            53.63,
+            171.927
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Tripod artist easel with angled uprights, adjustable canvas ledge and rear brace",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 66,
+          "description": "External depth cm",
+          "maximum": 79.2,
+          "minimum": 52.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 172,
+          "description": "External height cm",
+          "maximum": 206.4,
+          "minimum": 137.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 68,
+          "description": "External width cm",
+          "maximum": 81.6,
+          "minimum": 54.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          19.0,
+          7.5,
+          0.0
+        ],
+        "min": [
+          -19.0,
+          -6.9,
+          -13.0
+        ],
+        "size": [
+          38.0,
+          14.4,
+          13.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 14,
+        "height": 13,
+        "trim": "metal_dark",
+        "width": 38
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 14,
+          "maximum": 16.8,
+          "minimum": 11.2,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 13,
+          "maximum": 15.6,
+          "minimum": 10.4,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 38,
+          "maximum": 45.6,
+          "minimum": 30.4,
+          "unit": "cm"
+        }
+      },
+      "family": "emergency_light",
+      "form": "ceiling",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "ceiling"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            19.0,
+            7.5,
+            0.0
+          ],
+          "min": [
+            -19.0,
+            -6.9,
+            -13.0
+          ],
+          "size": [
+            38.0,
+            14.4,
+            13.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Ceiling-mounted dual-head emergency luminaire with two directional flood heads and indicator",
+        "mount": "ceiling",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 14,
+          "description": "External depth cm",
+          "maximum": 16.8,
+          "minimum": 11.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 13,
+          "description": "External height cm",
+          "maximum": 15.6,
+          "minimum": 10.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 38,
+          "description": "External width cm",
+          "maximum": 45.6,
+          "minimum": 30.4,
           "type": "number",
           "unit": "cm"
         }
@@ -18904,6 +19712,138 @@
     {
       "bbox_cm": {
         "max": [
+          17.0,
+          7.5,
+          39.795
+        ],
+        "min": [
+          -17.0,
+          -7.5,
+          0.0
+        ],
+        "size": [
+          34.0,
+          15.0,
+          39.795
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 15,
+        "height": 40,
+        "trim": "metal_dark",
+        "width": 34
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 15,
+          "maximum": 18.0,
+          "minimum": 12.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 40,
+          "maximum": 48.0,
+          "minimum": 32.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 34,
+          "maximum": 40.8,
+          "minimum": 27.2,
+          "unit": "cm"
+        }
+      },
+      "family": "first_aid_cabinet",
+      "form": "portable",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.0,
+            7.5,
+            39.795
+          ],
+          "min": [
+            -17.0,
+            -7.5,
+            0.0
+          ],
+          "size": [
+            34.0,
+            15.0,
+            39.795
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Portable first-aid cabinet with hinged door, red cross emblem, internal shelves and carry handle",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 15,
+          "description": "External depth cm",
+          "maximum": 18.0,
+          "minimum": 12.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 40,
+          "description": "External height cm",
+          "maximum": 48.0,
+          "minimum": 32.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 34,
+          "description": "External width cm",
+          "maximum": 40.8,
+          "minimum": 27.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           37.5,
           22.5,
           1.66
@@ -19295,6 +20235,270 @@
           "description": "Vase height",
           "maximum": 30,
           "minimum": 10,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          21.35,
+          31.75,
+          84.995
+        ],
+        "min": [
+          -21.35,
+          -31.75,
+          0.0
+        ],
+        "size": [
+          42.7,
+          63.5,
+          84.995
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 64,
+        "height": 85,
+        "trim": "metal_dark",
+        "width": 46
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 64,
+          "maximum": 76.8,
+          "minimum": 51.2,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 85,
+          "maximum": 102.0,
+          "minimum": 68.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 46,
+          "maximum": 55.2,
+          "minimum": 36.8,
+          "unit": "cm"
+        }
+      },
+      "family": "folding_ladder",
+      "form": "two_step",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            21.35,
+            31.75,
+            84.995
+          ],
+          "min": [
+            -21.35,
+            -31.75,
+            0.0
+          ],
+          "size": [
+            42.7,
+            63.5,
+            84.995
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Two-step A-frame folding ladder with independent rails, hinged bridge and anti-slip treads",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 64,
+          "description": "External depth cm",
+          "maximum": 76.8,
+          "minimum": 51.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 85,
+          "description": "External height cm",
+          "maximum": 102.0,
+          "minimum": 68.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 46,
+          "description": "External width cm",
+          "maximum": 55.2,
+          "minimum": 36.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          60.0,
+          30.5,
+          93.0
+        ],
+        "min": [
+          -60.0,
+          -30.5,
+          0.0
+        ],
+        "size": [
+          120.0,
+          61.0,
+          93.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 61,
+        "height": 93,
+        "trim": "metal_dark",
+        "width": 120
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 61,
+          "maximum": 73.2,
+          "minimum": 48.8,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 93,
+          "maximum": 111.6,
+          "minimum": 74.4,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "maximum": 144.0,
+          "minimum": 96.0,
+          "unit": "cm"
+        }
+      },
+      "family": "folding_station",
+      "form": "counter",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.0,
+            30.5,
+            93.0
+          ],
+          "min": [
+            -60.0,
+            -30.5,
+            0.0
+          ],
+          "size": [
+            120.0,
+            61.0,
+            93.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Laundry folding counter with broad top, separate linen cubbies, basket fronts and open lower shelf",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 61,
+          "description": "External depth cm",
+          "maximum": 73.2,
+          "minimum": 48.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 93,
+          "description": "External height cm",
+          "maximum": 111.6,
+          "minimum": 74.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 120,
+          "description": "External width cm",
+          "maximum": 144.0,
+          "minimum": 96.0,
           "type": "number",
           "unit": "cm"
         }
@@ -21244,6 +22448,331 @@
     {
       "bbox_cm": {
         "max": [
+          68.0,
+          16.02,
+          79.0
+        ],
+        "min": [
+          -68.0,
+          -17.324,
+          47.6
+        ],
+        "size": [
+          136.0,
+          33.344,
+          31.4
+        ]
+      },
+      "default_params": {
+        "brackets": "metal_dark",
+        "depth": 32,
+        "front": "lacquer_sage",
+        "mount_height": 79,
+        "top": "oak",
+        "width": 136
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 32,
+          "maximum": 40,
+          "minimum": 25,
+          "unit": "cm"
+        },
+        "mount_height": {
+          "default": 79,
+          "maximum": 92,
+          "minimum": 69,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 136,
+          "maximum": 180,
+          "minimum": 105,
+          "unit": "cm"
+        }
+      },
+      "family": "hallway_console",
+      "form": "floating",
+      "layout_rules": [
+        {
+          "description": "Secure using engineering-approved anchors at working height and clear open corridor.",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            68.0,
+            16.02,
+            79.0
+          ],
+          "min": [
+            -68.0,
+            -17.324,
+            47.6
+          ],
+          "size": [
+            136.0,
+            33.344,
+            31.4
+          ]
+        },
+        "clearance_cm": {
+          "below": 65,
+          "front": 70
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wall_anchor_engineering_required": true
+          },
+          "fixed_parts": [
+            "slim_wall_console_top",
+            "drawers_carcass"
+          ],
+          "material_slots": {
+            "console": "wood",
+            "drawers": "wood_or_lacquer",
+            "wall_brackets": "metal"
+          },
+          "reposition_supports": [
+            "triangulated_wall_arm_0",
+            "triangulated_wall_arm_1"
+          ]
+        },
+        "description": "Wall-mounted floating foyer console with two distinct drawer fronts, steel triangular brackets and supported stone/wood top; structural wall anchoring unverified.",
+        "mount": "wall",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              79
+            ],
+            "kind": "shelf",
+            "max_load_kg": 0,
+            "name": "console_top",
+            "size_cm": [
+              130,
+              27
+            ],
+            "surface_height_cm": 79
+          }
+        ]
+      },
+      "mount": "wall",
+      "params": {
+        "brackets": {
+          "default": "metal_dark",
+          "description": "Hidden supporting steel",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 32,
+          "description": "Slim projecting shelf depth",
+          "maximum": 40,
+          "minimum": 25,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front": {
+          "default": "lacquer_sage",
+          "description": "Drawer faceboards",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "mount_height": {
+          "default": 79,
+          "description": "Top of wall console above floor",
+          "maximum": 92,
+          "minimum": 69,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "oak",
+          "description": "Wall furniture wood",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 136,
+          "description": "Wall console full width",
+          "maximum": 180,
+          "minimum": 105,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            79
+          ],
+          "kind": "shelf",
+          "max_load_kg": 0,
+          "name": "console_top",
+          "size_cm": [
+            130,
+            27
+          ],
+          "surface_height_cm": 79
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          27.886,
+          15.468,
+          45.0
+        ],
+        "min": [
+          -27.886,
+          -15.468,
+          0.017
+        ],
+        "size": [
+          55.771,
+          30.936,
+          44.983
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 30,
+        "height": 45,
+        "trim": "metal_dark",
+        "width": 55
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 30,
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 45,
+          "maximum": 54.0,
+          "minimum": 36.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 55,
+          "maximum": 66.0,
+          "minimum": 44.0,
+          "unit": "cm"
+        }
+      },
+      "family": "hanging_basket",
+      "form": "rect",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            27.886,
+            15.468,
+            45.0
+          ],
+          "min": [
+            -27.886,
+            -15.468,
+            0.017
+          ],
+          "size": [
+            55.771,
+            30.936,
+            44.983
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Rectangular hanging planter with real open basket, perforated liner and four suspension chains",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 30,
+          "description": "External depth cm",
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 45,
+          "description": "External height cm",
+          "maximum": 54.0,
+          "minimum": 36.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 55,
+          "description": "External width cm",
+          "maximum": 66.0,
+          "minimum": 44.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           86.0,
           27.0,
           120.0
@@ -21530,6 +23059,800 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 120,
           "minimum": 120,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          15.0,
+          17.5,
+          108.0
+        ],
+        "min": [
+          -15.0,
+          -17.5,
+          0.0
+        ],
+        "size": [
+          30.0,
+          35.0,
+          108.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 35,
+        "height": 108,
+        "trim": "metal_dark",
+        "width": 30
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 35,
+          "maximum": 42.0,
+          "minimum": 28.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 108,
+          "maximum": 129.6,
+          "minimum": 86.4,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 30,
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "unit": "cm"
+        }
+      },
+      "family": "home_speaker",
+      "form": "floor",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            15.0,
+            17.5,
+            108.0
+          ],
+          "min": [
+            -15.0,
+            -17.5,
+            0.0
+          ],
+          "size": [
+            30.0,
+            35.0,
+            108.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Floorstanding three-driver acoustic loudspeaker with distinct drivers, reflex port and isolation feet",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 35,
+          "description": "External depth cm",
+          "maximum": 42.0,
+          "minimum": 28.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 108,
+          "description": "External height cm",
+          "maximum": 129.6,
+          "minimum": 86.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 30,
+          "description": "External width cm",
+          "maximum": 36.0,
+          "minimum": 24.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          17.5,
+          14.0,
+          62.0
+        ],
+        "min": [
+          -17.5,
+          -14.0,
+          0.0
+        ],
+        "size": [
+          35.0,
+          28.0,
+          62.0
+        ]
+      },
+      "default_params": {
+        "depth": 28,
+        "finish": "lacquer_cream",
+        "height": 62,
+        "width": 35
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 28,
+          "maximum": 33.6,
+          "minimum": 22.4,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 62,
+          "maximum": 73.2,
+          "minimum": 50.8,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 35,
+          "maximum": 42.0,
+          "minimum": 28.0,
+          "unit": "cm"
+        }
+      },
+      "family": "humidifier",
+      "form": "evaporative",
+      "layout_rules": [
+        {
+          "description": "Functional clearance and mounting conditions to be checked against actual room and manufacturer.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.5,
+            14.0,
+            62.0
+          ],
+          "min": [
+            -17.5,
+            -14.0,
+            0.0
+          ],
+          "size": [
+            35.0,
+            28.0,
+            62.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "controls": "top-front glass panel with display, rotary dial and 2 buttons",
+          "principle": "fan draws room air over the wet wick standing in the tank and blows it out of the top grille",
+          "water_tank": "translucent lower reservoir with visible water and cylindrical wick, latched to the fan housing"
+        },
+        "description": "humidifier/evaporative: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 28,
+          "description": "Outside physical depth (cm)",
+          "maximum": 33.6,
+          "minimum": 22.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "lacquer_cream",
+          "description": "Approved visible PBR material slot",
+          "enum": [
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark",
+            "stainless",
+            "oak",
+            "walnut",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 62,
+          "description": "Outside physical height (cm)",
+          "maximum": 73.2,
+          "minimum": 50.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 35,
+          "description": "Outside physical width (cm)",
+          "maximum": 42.0,
+          "minimum": 28.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          14.0,
+          6.0,
+          13.3
+        ],
+        "min": [
+          -14.0,
+          -6.0,
+          0.0
+        ],
+        "size": [
+          28.0,
+          12.0,
+          13.3
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 12,
+        "height": 8,
+        "trim": "metal_dark",
+        "width": 28
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 12,
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 8,
+          "maximum": 9.6,
+          "minimum": 6.4,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 28,
+          "maximum": 33.6,
+          "minimum": 22.4,
+          "unit": "cm"
+        }
+      },
+      "family": "incense_holder",
+      "form": "ceramic",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            14.0,
+            6.0,
+            13.3
+          ],
+          "min": [
+            -14.0,
+            -6.0,
+            0.0
+          ],
+          "size": [
+            28.0,
+            12.0,
+            13.3
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for incense_holder ceramic",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 12,
+          "description": "External depth cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 8,
+          "description": "External height cm",
+          "maximum": 9.6,
+          "minimum": 6.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 28,
+          "description": "External width cm",
+          "maximum": 33.6,
+          "minimum": 22.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          5.0,
+          1.85,
+          23.0
+        ],
+        "min": [
+          -5.0,
+          -1.85,
+          0.0
+        ],
+        "size": [
+          10.0,
+          3.7,
+          23.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 3.7,
+        "height": 23,
+        "trim": "metal_dark",
+        "width": 10
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 3.7,
+          "maximum": 4.4,
+          "minimum": 3.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 23,
+          "maximum": 27.6,
+          "minimum": 18.4,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 10,
+          "maximum": 12.0,
+          "minimum": 8.0,
+          "unit": "cm"
+        }
+      },
+      "family": "intercom",
+      "form": "doorbell",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            5.0,
+            1.85,
+            23.0
+          ],
+          "min": [
+            -5.0,
+            -1.85,
+            0.0
+          ],
+          "size": [
+            10.0,
+            3.7,
+            23.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Wall mounted video doorbell with sealed camera optics, call button and drilled speaker grille",
+        "mount": "wall",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 3.7,
+          "description": "External depth cm",
+          "maximum": 4.4,
+          "minimum": 3.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 23,
+          "description": "External height cm",
+          "maximum": 27.6,
+          "minimum": 18.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 10,
+          "description": "External width cm",
+          "maximum": 12.0,
+          "minimum": 8.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          61.5,
+          19.5,
+          89.0
+        ],
+        "min": [
+          -61.499,
+          -19.5,
+          -0.0
+        ],
+        "size": [
+          122.999,
+          39.0,
+          89.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 39,
+        "height": 89,
+        "trim": "metal_dark",
+        "width": 123
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 39,
+          "maximum": 46.8,
+          "minimum": 31.2,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 89,
+          "maximum": 106.8,
+          "minimum": 71.2,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 123,
+          "maximum": 147.6,
+          "minimum": 98.4,
+          "unit": "cm"
+        }
+      },
+      "family": "ironing_board",
+      "form": "foldable",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            61.5,
+            19.5,
+            89.0
+          ],
+          "min": [
+            -61.499,
+            -19.5,
+            -0.0
+          ],
+          "size": [
+            122.999,
+            39.0,
+            89.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Padded ironing surface, ventilated iron rest, crossed collapsing support legs and nonslip feet",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 39,
+          "description": "External depth cm",
+          "maximum": 46.8,
+          "minimum": 31.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 89,
+          "description": "External height cm",
+          "maximum": 106.8,
+          "minimum": 71.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 123,
+          "description": "External width cm",
+          "maximum": 147.6,
+          "minimum": 98.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          10.45,
+          10.765,
+          27.0
+        ],
+        "min": [
+          -11.491,
+          -10.2,
+          0.0
+        ],
+        "size": [
+          21.941,
+          20.965,
+          27.0
+        ]
+      },
+      "default_params": {
+        "depth": 22,
+        "finish": "stainless",
+        "height": 27,
+        "width": 23
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 22,
+          "maximum": 26.4,
+          "minimum": 17.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 27,
+          "maximum": 31.9,
+          "minimum": 22.1,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 23,
+          "maximum": 27.6,
+          "minimum": 18.4,
+          "unit": "cm"
+        }
+      },
+      "family": "kettle",
+      "form": "electric",
+      "layout_rules": [
+        {
+          "description": "Position and clearances must follow installation constraints; decorative model not a safety-certified device.",
+          "relation": "surface"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            10.45,
+            10.765,
+            27.0
+          ],
+          "min": [
+            -11.491,
+            -10.2,
+            0.0
+          ],
+          "size": [
+            21.941,
+            20.965,
+            27.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 42,
+          "side": 10
+        },
+        "component_rules": {
+          "layout": "spout +X, handle -X, level window -Y, cord exit +Y",
+          "not_electrically_operable": true,
+          "separate_parts": [
+            "power_base",
+            "stainless_body_with_spout",
+            "lid",
+            "handle",
+            "water_window",
+            "power_cord"
+          ]
+        },
+        "description": "kettle/electric: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification.",
+        "mount": "surface",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": {
+          "default": 22,
+          "description": "Physical front-to-rear depth (cm)",
+          "maximum": 26.4,
+          "minimum": 17.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "stainless",
+          "description": "Native PBR finish for exterior body",
+          "enum": [
+            "oak",
+            "walnut",
+            "stainless",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark",
+            "metal_light",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 27,
+          "description": "Physical overall height (cm)",
+          "maximum": 31.9,
+          "minimum": 22.1,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 23,
+          "description": "Physical overall width (cm)",
+          "maximum": 27.6,
+          "minimum": 18.4,
           "type": "number",
           "unit": "cm"
         }

@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "cutlery_set/fork_knife_spoon",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "source_glb_sha256": "ade499420fd1a6588202bebc1f53ea51c7e13b93e5524baf33956ea5447a2cb9",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f12\\renders\\cutlery_set__fork_knife_spoon\\sheet.png",
+  "observations": "Fork, knife and spoon with sage lacquer handles, steel bolsters, rivet dots and polished steel heads. Shapes are correct, tines separate cleanly and the bowl reflects well. About 21-23 cm long, correct for table cutlery.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ade499420fd1a6588202bebc1f53ea51c7e13b93e5524baf33956ea5447a2cb9",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "26bcff8d8258b727b53a84acc15fae068010bbe0c3be50540c62f128cc5df8f2"
+  },
+  "reviewed_utc": "2026-11-18T20:26:33.268773+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

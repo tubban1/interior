@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:incense_holder/form:ceramic",
+  "attempt_id": "claude-c1-incense-holder-ceramic-aa1dc1e",
+  "contract_sha256": "6a8a23b7f403f50c120b7b14222db67c2ee86af9612b1c764c3ac70ae432e291",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:27.659776+00:00",
+  "previous_packet_sha256": "2e6c6af4fa5e89ea78c168e512b61a4adda6731e6d459fea10b5dce7849550d2",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "4d3dacc9b2c18769e1e51fd7dc809ec8b5670646f48cfb995acedf46a13a4fda"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "aae405822adc0bf3254ed1fe6f285ee78b46530729c5afe372df57b18cb8762c"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "4b11a10ad28d58408b820a58b350547e8511880c2b1b7d986252934d5a0d7fb6"
+    }
+  ]
+}

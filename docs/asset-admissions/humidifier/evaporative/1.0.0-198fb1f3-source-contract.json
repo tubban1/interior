@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "family": "humidifier",
+  "form": "evaporative",
+  "generator": "interior_engine.catalog.items.humidifier:generate",
+  "params": {
+    "depth": {
+      "default": 28,
+      "description": "Outside physical depth (cm)",
+      "maximum": 33.6,
+      "minimum": 22.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "lacquer_cream",
+      "description": "Approved visible PBR material slot",
+      "enum": [
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark",
+        "stainless",
+        "oak",
+        "walnut",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 62,
+      "description": "Outside physical height (cm)",
+      "maximum": 73.2,
+      "minimum": 50.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 35,
+      "description": "Outside physical width (cm)",
+      "maximum": 42.0,
+      "minimum": 28.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.humidifier:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "02427afec72dba194648afe44f728469b44caba41d54d664b01b68e22ce4afb4"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/humidifier.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "incense_holder",
+  "form": "ceramic",
+  "generator": "interior_engine.catalog.items.incense_holder:ceramic",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 12,
+      "description": "External depth cm",
+      "maximum": 14.4,
+      "minimum": 9.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 8,
+      "description": "External height cm",
+      "maximum": 9.6,
+      "minimum": 6.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 28,
+      "description": "External width cm",
+      "maximum": 33.6,
+      "minimum": 22.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.incense_holder:ceramic",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "1d303d4168f9e39cf5da4bcad7d49d2a46ceb1206acd7bcfdd5e251feb034a5d"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/incense_holder.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

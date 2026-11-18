@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "folding_ladder",
+  "form": "two_step",
+  "generator": "interior_engine.catalog.items.folding_ladder:two_step",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 64,
+      "description": "External depth cm",
+      "maximum": 76.8,
+      "minimum": 51.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 85,
+      "description": "External height cm",
+      "maximum": 102.0,
+      "minimum": 68.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 46,
+      "description": "External width cm",
+      "maximum": 55.2,
+      "minimum": 36.8,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.folding_ladder:two_step",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "03d3cd20074133e0beb3c56d46f27a7f461b5e5d5428fa82d3e000560ad9985d"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/folding_ladder.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

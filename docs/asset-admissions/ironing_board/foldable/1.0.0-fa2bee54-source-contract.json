@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "ironing_board",
+  "form": "foldable",
+  "generator": "interior_engine.catalog.items.ironing_board:foldable",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 39,
+      "description": "External depth cm",
+      "maximum": 46.8,
+      "minimum": 31.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 89,
+      "description": "External height cm",
+      "maximum": 106.8,
+      "minimum": 71.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 123,
+      "description": "External width cm",
+      "maximum": 147.6,
+      "minimum": 98.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.ironing_board:foldable",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "5c96b5ba830fb9cb90def3ef894f80fd76fb4bd289bb6890ac4d225ab7c64ad9"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/ironing_board.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

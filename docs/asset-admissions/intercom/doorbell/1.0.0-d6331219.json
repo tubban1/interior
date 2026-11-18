@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T20:38:27.226202+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "intercom_doorbell_9c27e5ea4b89f8d3",
+  "family": "intercom",
+  "form": "doorbell",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-desktop-browser.json",
+          "sha256": "19e69165d07c2b27b0341571d2a21d22a59faeb5f2754fbda97a56ef338239dd"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-desktop-browser.png",
+          "sha256": "b2feb7fa3b0b09b1e5ab1146c0a80f73db8e3ba4549dfc636ff2ccb75f3f71f9"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-mobile-browser.json",
+          "sha256": "a6564b21e60d5423bc0ee9ae539026127212f8778572fd1471db90785a42fd6c"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-mobile-browser.png",
+          "sha256": "14406a1e24e1c9185eb6a3c60d95d5f5e89efd6b825ecc71ff9554f2c595895a"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "9d35f8ac089a661d87f8580ed2070ed4a0ca404436c904cdf946ce1f2062c02a",
+      "measured_bbox_cm": [
+        10.0,
+        3.7,
+        23.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-machine-item-bound.json",
+          "sha256": "8998daeee410c9e621fc8eed33cee355171d013f77d898f83807d2a9a0448a27"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-item-metadata-bound.json",
+          "sha256": "1ac746be9b8a2c63463bbc2723adf42927feef774e49aa0bc311cdc1eb5e3bbd"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-inspection.json",
+          "sha256": "b8ff9e04c82fcc8873479131f07250309b27257fb7708d32dc908e2dfc1c7f6d"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-blender-reimport.json",
+          "sha256": "3854bca3d377df96627140dba1d567d89083eaa564df2f562dda128e9b251a8e"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-parameter-sweep.json",
+          "sha256": "96bb581063f38ae375e57d58ccb6793eb385fea6cbef09b7c7d0d82740d11302"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-source-contract.json",
+          "sha256": "6eba1f840cfe0fed91ff3c76fe44ee944034c63cfea7c290561f49da80cc1c85"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-stage2.packet.json",
+          "sha256": "2eebf46849362b3b34ca583f698f512ec0578ebf491c97caf5a46adbfdc76983"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-stage3-ready.json",
+          "sha256": "75b4218cb650d8f536002694c8b8607cccd1aba587fe83dce8166eeca6274b68"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-amended-stage3.json",
+          "sha256": "4f567acda523af06a4b73e04a730e70bf87796a35200afd56fb072c8d07052a0"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-source-provenance.json",
+          "sha256": "281b89ef6641e6a6c59cd8ff2826df4a84e8f3fbb30acf8a8b28013ca47be903"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-source-build.json",
+          "sha256": "ad61a8ebaa22b60f979394fa7d00d48a50e0bbc0cc3e5df8ac527cf7afd3bf48"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-rights-recheck.json",
+          "sha256": "f61d9e39c5455f4e7dea11670ff15849da3e9ae7e68f68f7e318b94482417f5d"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-staging-receipt-remote-sha.json",
+          "sha256": "6e35b4c8b1748b4a26bbde2eea128784e6cb978fcc31388a6ca574828d7e6de8"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-claude-windows-remote-get.json",
+          "sha256": "faac7f05e19184f557be5934b553da344d6a8931b060b240e9cd32e574e8a2d4"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-release-workflow-run.json",
+          "sha256": "51755cfeda2bc79ae9d68179fd1249d70c6933004f6253fe8878782e9a0753d4"
+        }
+      ],
+      "remote_sha256": "d6331219beb516add0ba2b9db926d0345d7f1916edaaddc012b473e9d4593605",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-remote-desktop-qa.json",
+          "sha256": "19e69165d07c2b27b0341571d2a21d22a59faeb5f2754fbda97a56ef338239dd"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-remote-desktop-qa.png",
+          "sha256": "b2feb7fa3b0b09b1e5ab1146c0a80f73db8e3ba4549dfc636ff2ccb75f3f71f9"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-independent-vision-review.json",
+          "sha256": "1bef0b8516541ea24871c0183d82cdf209c9a7c0372d991be08a32c06ea70e40"
+        },
+        {
+          "path": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219-independent-reviewed-sheet.png",
+          "sha256": "6e8bd0843bcd70ee69599fab836889f27fc7cb47a41de0610bab2cf1c5317cfd"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "d6331219beb516add0ba2b9db926d0345d7f1916edaaddc012b473e9d4593605",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/intercom/doorbell/1.0.0/d6331219beb516add0ba2b9db926d0345d7f1916edaaddc012b473e9d4593605.glb",
+  "reviewed_at": "2026-11-18T20:26:45.219432+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "d6331219beb516add0ba2b9db926d0345d7f1916edaaddc012b473e9d4593605",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "6e8bd0843bcd70ee69599fab836889f27fc7cb47a41de0610bab2cf1c5317cfd"
+  }
+}

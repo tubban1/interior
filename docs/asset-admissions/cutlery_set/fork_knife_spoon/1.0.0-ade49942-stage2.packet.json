@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:cutlery_set/form:fork_knife_spoon",
+  "attempt_id": "claude-c1-cutlery-set-fork-knife-spoon-aa1dc1e",
+  "contract_sha256": "7c52e9a56c7558dc3097feff77921a55a01207c6c84b2351f13a3883187249df",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:19.153012+00:00",
+  "previous_packet_sha256": "2025cb42fb118ace730510bedf1bcbc63ddbfb6c9c3be3177b7b2cd1c5d9d7cf",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ade499420fd1a6588202bebc1f53ea51c7e13b93e5524baf33956ea5447a2cb9"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "6a7657fc3b23b808b520da5457de2317c801da34ff87560b1df8ed3a129e7063"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "2e7d228098d8c48ea265c3c02822bdf4a74e84a179f741c182f5a8d4fdb90a8b"
+    }
+  ]
+}

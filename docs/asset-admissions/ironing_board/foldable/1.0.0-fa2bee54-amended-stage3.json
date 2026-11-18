@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:ironing_board/form:foldable",
+  "attempt_id": "claude-c1-ironing-board-foldable-aa1dc1e",
+  "contract_sha256": "d6eea862c7424b4aa76c91dc58fa8ece04b9693122557808e1e2f58803fb5548",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:38:39.880456+00:00",
+  "previous_packet_sha256": "2429f97e78a465ee5b62e63a3312adbcda8aa3caf0b43bbef25b177b05ca4fa4",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "fa2bee5402aada8fd6ab48b8b91c4f23f536957862c9ba6f45ead2ddc42e19a7"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "ad2c2aa2095f000dec77220b31febe8f1afdff736dbde8446d92ce73e4f9a034"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "af47ec7885ab3b13eaba495efe153cdea9d846e0a16a9e03f6eeea38761959f7"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "d0b9365ffdd1757ff410a08e21d40803bfd8f1db50fa37cf338aa759f54f2cab"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "26ded1b06f121b4902988c0ebba0edbfe507518d409f3e28f87fbad0d44c96bd"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "f26b5b9039352ad197a896934f91abc173f663efe7e270eb7a65121be6377350"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "b339acadd3eff72f333721d4821c51b986a4d8fe33eb95df9a7db18cfeb62cfa"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "583ba05d2933b55d17fa742f3a1a45964826d922001c91fd5ef6fc5fa8409f6b"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "5bd376b0e96fabc0bfe41fb7b5671a7638c4d6c7d9de97cf764b925930a0f9dd"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "6ff6226087e2169ac5cdc394bb7041fed327fea1f24754ef39fec060797810d5"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:folding_ladder/form:two_step",
+  "attempt_id": "claude-c1-folding-ladder-two-step-aa1dc1e",
+  "contract_sha256": "998e97cdf2c5f23c94f673735a3e83a56995e27de28c3851daca5288bcb7c28c",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:23.471097+00:00",
+  "previous_packet_sha256": "e553c7eae799467fcc2b32e5a9215a6787cda2377a625fc21d304c95250d7b13",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e0daaae8183d990ae79d167761242c6f23e74e81057a896111e3559aa74e7ecb"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "fa0ce34675dec3e7b7c0248e6030bc395e9f6002c8b693248998683fd758d762"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "6091d6c9a636b95c3254ad1c5fa145fcce820322213443ca0345774c90780ed7"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "765badf51800e2ca191e472e8d310969202389deebad4b40d900aa2d0fa545ca"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "ee4254fd789c64d8b7079b5e5be36f1b9c7bcf45831ea9cbcd7f99bb6ca7f1d3"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "71a944e8c6341df0b3fad04fa3fdbd9be1e6065f0236d7bca640f46c0ee6d33e"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "58dbd3195b1ac00309c51bf4c16c69f5711d081037ec08a464caf8cbacdb3849"
+    }
+  ]
+}

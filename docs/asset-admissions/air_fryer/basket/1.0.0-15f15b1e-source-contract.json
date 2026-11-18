@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "family": "air_fryer",
+  "form": "basket",
+  "generator": "interior_engine.catalog.items.air_fryer:generate",
+  "params": {
+    "depth": {
+      "default": 35,
+      "description": "Appliance depth cm",
+      "maximum": 48,
+      "minimum": 28,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "metal_dark",
+      "description": "Chassis PBR finish",
+      "enum": [
+        "metal_dark",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 34,
+      "description": "Appliance height cm",
+      "maximum": 45,
+      "minimum": 28,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 30,
+      "description": "Appliance width cm",
+      "maximum": 42,
+      "minimum": 24,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.air_fryer:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "e6a7a11caf61b6c4896429cc91ae0dac1ad854d177f71ec839be6b22c9322a38"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/air_fryer.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}
