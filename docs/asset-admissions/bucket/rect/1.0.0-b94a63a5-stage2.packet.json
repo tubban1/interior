@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:bucket/form:rect",
+  "attempt_id": "claude-c1-bucket-rect-c94a009",
+  "contract_sha256": "f59bd25c0374b624ae0bfeeae8b17adb88b9f2b94c05aace1071b9f7de8d233a",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:27.716790+00:00",
+  "previous_packet_sha256": "2f875f724443a2046bf1a73275112d049deeb84f517d6eedaae5eaaeee430cf5",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b94a63a57e4db40b1c4eca3a36d771a82d597647cb3e11f8f3997d3cdd20d97e"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "454cbe697cec0dcf45888035245062e69f9c59c4ac4ccb1186cf7b38155639d0"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "87f790b43fb277aaf4dac2b6bbf0e927258c8ce275dd9bf541e57eeb6c95011f"
+    }
+  ]
+}

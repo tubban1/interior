@@ -1,0 +1,95 @@
+{
+  "actual_params": {
+    "depth": 75,
+    "finish": "ceramic_white",
+    "height": 58,
+    "width": 170
+  },
+  "bbox_cm": {
+    "max": [
+      85.0,
+      37.5,
+      58.0
+    ],
+    "min": [
+      -85.0,
+      -37.5,
+      0.0
+    ],
+    "size": [
+      170.0,
+      75.0,
+      58.0
+    ]
+  },
+  "clamps": [],
+  "family": "bathtub",
+  "form": "freestanding",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_white",
+        "mean_srgb": [
+          0.9237,
+          0.918,
+          0.9029
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 5,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "bathtub_freestanding_bcb7e9d0506d3656",
+  "layout_rules": [
+    {
+      "description": "Illustrative placement; plumbing, safety and mounting require engineering review.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        85.0,
+        37.5,
+        58.0
+      ],
+      "min": [
+        -85.0,
+        -37.5,
+        0.0
+      ],
+      "size": [
+        170.0,
+        75.0,
+        58.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 50
+    },
+    "description": "Hollow freestanding tub with rolled rim, overflow and drain",
+    "mount": "floor",
+    "role": "bathroom",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "229c885e3d86c0adbcf769baa500d68c106c701395035b9ff5f75aae84dfcfb3",
+  "version": "1.0"
+}

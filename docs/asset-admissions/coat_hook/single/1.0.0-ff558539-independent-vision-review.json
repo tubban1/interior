@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "coat_hook/single",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "ff55853957ce3e64a4df6579c8e34c52abda203d49c0c834b9d1da6c57d4a36f",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f4\\renders\\coat_hook__single\\sheet.png",
+  "observations": "Wall-mounted sage lacquer backplate with two dark screw heads and a bent dark metal arm ending in a flat-topped cylindrical peg. Arm is attached to the plate and the peg to the arm; wall is not rendered. Minimal contemporary look, proportions plausible for a single hook.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ff55853957ce3e64a4df6579c8e34c52abda203d49c0c834b9d1da6c57d4a36f",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "4b878f5d9b86477ae2e498c6565f730bed72b3e553955a58a35ec984ed386955"
+  },
+  "reviewed_utc": "2026-11-17T15:22:05.319529+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

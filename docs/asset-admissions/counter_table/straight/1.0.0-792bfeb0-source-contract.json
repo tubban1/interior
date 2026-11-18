@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "family": "counter_table",
+  "form": "straight",
+  "generator": "interior_engine.catalog.items.counter_table:straight",
+  "params": {
+    "depth": {
+      "default": 63,
+      "description": "Top depth",
+      "maximum": 75,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    },
+    "frame": {
+      "default": "lacquer_cream",
+      "description": "Structural pedestal finish",
+      "enum": [
+        "lacquer_cream",
+        "lacquer_sage",
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 92,
+      "description": "Counter working height",
+      "maximum": 100,
+      "minimum": 88,
+      "type": "number",
+      "unit": "cm"
+    },
+    "pedestal_width": {
+      "default": 34,
+      "description": "Width of each structural cabinet pedestal",
+      "maximum": 42,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    },
+    "top": {
+      "default": "oak",
+      "description": "Counter surface",
+      "enum": [
+        "oak",
+        "walnut",
+        "travertine",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 173,
+      "description": "Length of freestanding counter",
+      "maximum": 215,
+      "minimum": 145,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.counter_table:straight",
+    "param_keys": [
+      "depth",
+      "frame",
+      "height",
+      "pedestal_width",
+      "top",
+      "width"
+    ],
+    "schema_sha256": "acfbf432eda4b184baa704ab81f82526339d493f043d62cc54b66473028c982c"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/counter_table.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

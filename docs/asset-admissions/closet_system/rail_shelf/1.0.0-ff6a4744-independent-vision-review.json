@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "closet_system/rail_shelf",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "source_glb_sha256": "ff6a47442909ee937d17b6b8a834460493230d383d196ffe89a169db99a83ac0",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f6\\renders\\closet_system__rail_shelf\\sheet.png",
+  "observations": "145x55x219 cm cream wardrobe unit with an oak top, two shelves, brass hanging rail, oak shoe bench with dividers over a drawer with brass pull, and panelled back. Oak grain and brass read well and no floating parts are visible.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ff6a47442909ee937d17b6b8a834460493230d383d196ffe89a169db99a83ac0",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "7b22e8e142edf007221e937695914dcbafda00061ec932ede24467a493fd1cf0"
+  },
+  "reviewed_utc": "2026-11-17T19:02:59.212875+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

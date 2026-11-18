@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:bike_rack/form:floor",
+  "attempt_id": "claude-c1-bike-rack-floor-c902192",
+  "contract_sha256": "85b459fc658b4e401d1c7325a628fd5a9bc3d45e8afca8c2d1ccb8d18632ce8d",
+  "source_commit": "c902192c5c8fa7270d87c3fadb7872c9041fa16f",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T17:28:55.492855+00:00",
+  "previous_packet_sha256": "be0fd6cd311f4c5c8920064f287300bd09f2ff2c0abc27dd76ec1b4a24d8df71",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "3bef28f5d6f96ca2374a2e6254218833840af93351f62ff7dc93972783c57795"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "b25894eae4fd185e2eb806f37baaa813e53d5cc3c93961c529c95b31a4de4080"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "b590a3d4e565e46a10afc50b8a12b344579e61423edc503c3f174e34bdfc885a"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "777624fa69e4e15152a9706082764044aa48d001c573f668aba3bda3f87b5e2c"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "e3a8ead7d1f826295a88e4a8ea3e1291d5fe07c2ec4e3e1d0d604552f3b2ccc8"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "74934ba6846381a6abae73f7c003ca2464aab7f133038b9694b52f5a7f6d36fa"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "e7c1b1c1eace1c1f1981ef4153b1bcea5fec78e12855fa810be79a554fc64a3a"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "4c3be90451a065fe09a5ed7ea103b9fec61997675988d6c90652f86292148c18"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "2e072b2fa060a6a5ac0f61280441b622118e829e72bc840ef4c834afd451f259"
+    }
+  ]
+}

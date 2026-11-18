@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:air_compressor/form:small",
+  "attempt_id": "claude-c1-air-compressor-small-c94a009",
+  "contract_sha256": "ef1f39c6b1d0c97d93429a0de34c74792307005dfaad147dd5efc10ad60e1e8a",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:24.127643+00:00",
+  "previous_packet_sha256": "86ffc64cd272e2c456ca597ded71c60ee367afb74b8a19a293ae708c1046a615",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f34837a419505399a8162f237d4b0897aaa8843bb438aff756634a5083be4747"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "2214fd5256cff138a0c37c42665a92d0b4a115037b8e666e046e70e902193908"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "4f16718331095868b5abafa74fa12618d5642c85963ddc6c5d75b077e09baf4d"
+    }
+  ]
+}

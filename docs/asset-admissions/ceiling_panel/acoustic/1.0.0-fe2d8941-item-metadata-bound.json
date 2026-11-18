@@ -1,0 +1,121 @@
+{
+  "actual_params": {
+    "depth": 60,
+    "finish": "linen",
+    "width": 60
+  },
+  "bbox_cm": {
+    "max": [
+      30.0,
+      30.0,
+      0.0
+    ],
+    "min": [
+      -30.0,
+      -30.0,
+      -16.0
+    ],
+    "size": [
+      60.0,
+      60.0,
+      16.0
+    ]
+  },
+  "clamps": [],
+  "family": "ceiling_panel",
+  "form": "acoustic",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 20,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "ceiling_panel_acoustic_d135dd0d4883ecaa",
+  "layout_rules": [
+    {
+      "description": "Illustrative parametric model; installation requires site-specific engineering verification.",
+      "relation": "ceiling"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        30.0,
+        30.0,
+        0.0
+      ],
+      "min": [
+        -30.0,
+        -30.0,
+        -16.0
+      ],
+      "size": [
+        60.0,
+        60.0,
+        16.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 40
+    },
+    "description": "Perforated suspended acoustic ceiling panel",
+    "mount": "ceiling",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "b4ab4ac72e8c5c9fce1b0a1ad814c06bb5c466a36298c851afc7410b4e361374",
+  "version": "1.0"
+}

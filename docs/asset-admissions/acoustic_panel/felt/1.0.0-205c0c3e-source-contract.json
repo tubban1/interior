@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "family": "acoustic_panel",
+  "form": "felt",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:acoustic_panel",
+  "params": {
+    "felt": {
+      "default": "linen",
+      "description": "Felt",
+      "enum": [
+        "linen",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 120,
+      "description": "Height",
+      "maximum": 240,
+      "minimum": 60,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 60,
+      "description": "Width",
+      "maximum": 120,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:acoustic_panel",
+    "param_keys": [
+      "felt",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "965adb0e314ce263b52739b4d650c773baf4d71efcba6d16f5c0625975172150"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/acoustic_panel.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

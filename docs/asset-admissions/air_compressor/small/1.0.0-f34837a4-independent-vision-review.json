@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "air_compressor/small",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "source_glb_sha256": "f34837a419505399a8162f237d4b0897aaa8843bb438aff756634a5083be4747",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f6\\renders\\air_compressor__small\\sheet.png",
+  "observations": "A 62x34x53 cm portable horizontal-tank compressor: sage lacquer tank with welded end caps, rubber wheels on an axle at one end, steel foot at the other, deck plate carrying a finned motor, pump head with fins, two gauges on a brass manifold, red knob, carry handle and a copper coiled hose. All parts are connected and grounded, with no floating pieces or z-fighting. Proportions and detailing read as a believable small compressor, though the single-sided handle loop is slightly unusual.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "f34837a419505399a8162f237d4b0897aaa8843bb438aff756634a5083be4747",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "41bddaab6a441fce268f2abbde4d9f4d08a2a8e8547ad15e0c56b595d5a48233"
+  },
+  "reviewed_utc": "2026-11-17T19:02:54.656105+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

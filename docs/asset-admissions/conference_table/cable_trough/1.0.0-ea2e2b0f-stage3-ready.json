@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:conference_table/form:cable_trough",
+  "attempt_id": "claude-c1-conference-table-cable-trough-b907058",
+  "contract_sha256": "6a85a2d05e56fcff2caf001e703bbe32cc12d2831e50cf05c70562f06b2e2b35",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:05.115540+00:00",
+  "previous_packet_sha256": "ce3c8e303d901b90136fe14f5c3c2922123cb9012b44283036f1453fbc9a5ac7",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ea2e2b0f100b1efaed888efbd424b8804e80017546c2014422312a0c2c7548ad"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "365fa668e2f3a2417754931498063f5c936856d06d24ff81fe0112cd916efc79"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "d2053160a211d976311b8d1c66f32f5b68c9489a2c69e5e80c58d1d582511a5d"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "19832ae7e9cbfe835f903b25753e710664230aa02683bed8436fe79147c703bd"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "db26e32a144bee0f18938fb3eab4aed324faddd051e5a99ea15514bf0fd25a41"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "8c72fdf4fc37022e870ed2d0d76aa15c35edb4cd86266c913bedbf4563565af0"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "0801508eeeeef0dc9b4d17ab5ffe692a53f924e19afd5e2e04837de1425ac26f"
+    }
+  ]
+}

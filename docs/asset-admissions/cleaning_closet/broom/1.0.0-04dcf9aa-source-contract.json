@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "cleaning_closet",
+  "form": "broom",
+  "generator": "interior_engine.catalog.items.cleaning_closet:broom",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 50,
+      "description": "External depth cm",
+      "maximum": 60.0,
+      "minimum": 40.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 188,
+      "description": "External height cm",
+      "maximum": 225.6,
+      "minimum": 150.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 72,
+      "description": "External width cm",
+      "maximum": 86.4,
+      "minimum": 57.6,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.cleaning_closet:broom",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "c57f0c41824dee7d2eab799436bed50bb442b24a0f046507298b254f8fb23f9c"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/cleaning_closet.json + parameter_system.native_descriptors at registry commit 4fb7ea9b1ff58d6d32378495a10fa124fe559453; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "4fb7ea9b1ff58d6d32378495a10fa124fe559453",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}

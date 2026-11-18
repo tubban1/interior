@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "baby_gate",
+  "form": "doorway",
+  "generator": "interior_engine.catalog.items.baby_gate:doorway",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 12,
+      "description": "External depth cm",
+      "maximum": 14.4,
+      "minimum": 9.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 83,
+      "description": "External height cm",
+      "maximum": 99.6,
+      "minimum": 66.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 90,
+      "description": "External width cm",
+      "maximum": 108.0,
+      "minimum": 72.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.baby_gate:doorway",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "1c321527d6a6649ee90ca0f68d375cb56660de4e1ec4883e141a5157879af7b3"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/baby_gate.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

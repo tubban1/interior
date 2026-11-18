@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:ceiling_panel/form:acoustic",
+  "attempt_id": "claude-c1-ceiling-panel-acoustic-c94a009",
+  "contract_sha256": "985c17648fbcecb6c5ae0ceb96ca275eb0d3a3e6adeedc5b2ad706f7624a9c85",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:21.318435+00:00",
+  "previous_packet_sha256": "dee0c5b3a212cdb572df1d21674b5c055d9b35f9f88799dacc99db9d4951b07d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "fe2d8941d249a0c172e43efd6806f738ecf27d31c803bfca01119022fc99faa3"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "80fc2ac9a44de3beccbdf6cfb0359621c97d0336096851866eb3a24919b0f7fc"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "190511ea84849360f0f27652778c8a96540a33aaa9048832d04236372d296de6"
+    }
+  ]
+}

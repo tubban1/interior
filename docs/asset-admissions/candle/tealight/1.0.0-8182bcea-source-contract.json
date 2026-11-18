@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "family": "candle",
+  "form": "tealight",
+  "generator": "interior_engine.catalog.items.candle:tealight",
+  "params": {
+    "holder": {
+      "default": "glass",
+      "description": "Votive holder around the tealight",
+      "enum": [
+        "glass",
+        "ceramic",
+        "none"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "holder_diameter": {
+      "default": 7,
+      "description": "Votive outer diameter",
+      "maximum": 10,
+      "minimum": 5.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "holder_height": {
+      "default": 7,
+      "description": "Votive height",
+      "maximum": 11,
+      "minimum": 4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "lit": {
+      "default": "on",
+      "description": "Lit: adds the emissive flame child (1900 K) and its light source",
+      "enum": [
+        "on",
+        "off"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "wax": {
+      "default": "wax_ivory",
+      "description": "Wax colour",
+      "enum": [
+        "wax_ivory",
+        "wax_blush",
+        "wax_sage",
+        "wax_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "holder": {
+        "override": {
+          "default": "glass",
+          "description": "Votive holder around the tealight",
+          "enum": [
+            "glass",
+            "ceramic",
+            "none"
+          ]
+        },
+        "ref": "holder"
+      },
+      "holder_diameter": {
+        "override": {},
+        "ref": "holder_diameter"
+      },
+      "holder_height": {
+        "override": {
+          "default": 7,
+          "description": "Votive height",
+          "maximum": 11,
+          "minimum": 4
+        },
+        "ref": "holder_height"
+      }
+    },
+    "generator": "interior_engine.catalog.items.candle:tealight",
+    "param_keys": [
+      "holder",
+      "holder_diameter",
+      "holder_height",
+      "lit",
+      "wax"
+    ],
+    "schema_sha256": "9e85196fa8030670cc64297c23577c8c55aacddf158b5a8dcff3fc0d81a41d5e"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/candle.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

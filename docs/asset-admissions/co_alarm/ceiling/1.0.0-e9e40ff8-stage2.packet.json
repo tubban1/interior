@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:co_alarm/form:ceiling",
+  "attempt_id": "claude-c1-co-alarm-ceiling-c94a009",
+  "contract_sha256": "f80f80f46bef0f0ec82f64730ea564741e696cbefb3f099a10c54ea2d9a04e6f",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:23.405546+00:00",
+  "previous_packet_sha256": "36c75d2cb5838196d327b8803302000e812da8ebf247e189812f7dd0562acff0",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e9e40ff8931304d6f88f84e8f4b1e232fdf2fa9afa97570774d1d4ca73fb4d65"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "98b2bc1896b1a19605ba845409838ed1a50516f0a6245b44c8801a9e45704826"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "3c4807fc2049dcb72d51d023e702b6d9ee7eb67d7c45a4f68b631ddff146659c"
+    }
+  ]
+}

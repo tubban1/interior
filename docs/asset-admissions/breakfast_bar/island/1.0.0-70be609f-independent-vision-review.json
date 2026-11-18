@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "breakfast_bar/island",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "source_glb_sha256": "70be609f2fc46db9bf5e429411958f3b723b3280b34ec67d2f9ac159f2e488a8",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f2\\renders\\breakfast_bar__island\\sheet.png",
+  "observations": "A 150x75x95 cm oak island with a two-door bay, three drawers with brass pulls, a countertop overhang on corbels and a brass footrail at the back. Oak grain reads well and the parts are connected. Proportions suit a breakfast bar.",
+  "images_examined": [
+    "sheet.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "70be609f2fc46db9bf5e429411958f3b723b3280b34ec67d2f9ac159f2e488a8",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "8be23e2d3e2abf7e5255653b6e70583fd32dad3ff1d3337fbe993d86567629d6"
+  },
+  "reviewed_utc": "2026-11-17T13:37:55.748832+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

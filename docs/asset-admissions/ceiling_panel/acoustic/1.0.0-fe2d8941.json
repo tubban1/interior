@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T17:33:11.818508+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "ceiling_panel_acoustic_d135dd0d4883ecaa",
+  "family": "ceiling_panel",
+  "form": "acoustic",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-desktop-browser.json",
+          "sha256": "88d4cb0be395038d241d0544f5d0cfe8ff40c4dd0489c4e256ae755794866710"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-desktop-browser.png",
+          "sha256": "bfe10b2677f4092ca07f292b5802935c7e4712f1f8ebf8e5a9ba330b96a59763"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-mobile-browser.json",
+          "sha256": "362ff2a9b2a1a2f0458c2126c9e39637e10759de51303489705ba6e6c6b8f2a2"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-mobile-browser.png",
+          "sha256": "e1fe657cf7fc53bc2b7f2c92c5fad08a9ccbeb45568e6bf03a27edde2590743b"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "85054155b9dd69ba94927fe0f5148d894182830924d5499b623635707726d038",
+      "measured_bbox_cm": [
+        60.0,
+        60.0,
+        16.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-machine-item-bound.json",
+          "sha256": "c19fe82ea37fd8beeb28512fec76e29c0121b506c70af73d5d6c13ddf09c2f7c"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-item-metadata-bound.json",
+          "sha256": "85054155b9dd69ba94927fe0f5148d894182830924d5499b623635707726d038"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-inspection.json",
+          "sha256": "187b4863b29333d44f9a1ac25b144d10366ee1ee527b9d289f42c52eae138d82"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-blender-reimport.json",
+          "sha256": "190511ea84849360f0f27652778c8a96540a33aaa9048832d04236372d296de6"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-parameter-sweep.json",
+          "sha256": "f0dce9c213780d441649598d23f95c7c6e1efac997562d1889969b107e4344b2"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-source-contract.json",
+          "sha256": "985c17648fbcecb6c5ae0ceb96ca275eb0d3a3e6adeedc5b2ad706f7624a9c85"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-stage2.packet.json",
+          "sha256": "f2e616e14f42891a89f550520c8b94e15560569f7dc6ed2b41ac62eea03b6a57"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-stage3-ready.json",
+          "sha256": "90b1ddd3105d26df14fb7ccc8e818bac2d61eaefb5787e941242e72b35603cb1"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-amended-stage3.json",
+          "sha256": "03e80b53a0dfbe2a1562d0dcbcffefad3e99c07ab463027ce9227e8cff298865"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-source-provenance.json",
+          "sha256": "250146d39f229bb677a1c322e89a5ded621c5f75c0306f0e84e72693333fe4d0"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-source-build.json",
+          "sha256": "80fc2ac9a44de3beccbdf6cfb0359621c97d0336096851866eb3a24919b0f7fc"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-rights-recheck.json",
+          "sha256": "5cb05e1abf7dff4edc542b72a72ad61d6f97fc0f50be144df3f8c05d57e7a34b"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-staging-receipt-remote-sha.json",
+          "sha256": "50b6eec81559209b5a89e57fa867d073aa09b218e5357a3745ca63ca139fb629"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-claude-windows-remote-get.json",
+          "sha256": "4406af6e1194afa33859d7839111eb5c6c6dae2f831b7b6a4172978038dece61"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-release-workflow-run.json",
+          "sha256": "609156d74fbd4bee68e8df4c06d50ce6879be353f626e0dfc0e2dcab30bb165b"
+        }
+      ],
+      "remote_sha256": "fe2d8941d249a0c172e43efd6806f738ecf27d31c803bfca01119022fc99faa3",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-remote-desktop-qa.json",
+          "sha256": "88d4cb0be395038d241d0544f5d0cfe8ff40c4dd0489c4e256ae755794866710"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-remote-desktop-qa.png",
+          "sha256": "bfe10b2677f4092ca07f292b5802935c7e4712f1f8ebf8e5a9ba330b96a59763"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-independent-vision-review.json",
+          "sha256": "55f7b2e0dca2ec05a0f9a603ed976f4226ac614093c3adb29b75d2e0c4fa0e1b"
+        },
+        {
+          "path": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941-independent-reviewed-sheet.png",
+          "sha256": "6a36ea9638510d2b6e07c0ff99b8fb9340e251ea8b0e7984d1925274099478b9"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "fe2d8941d249a0c172e43efd6806f738ecf27d31c803bfca01119022fc99faa3",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/ceiling_panel/acoustic/1.0.0/fe2d8941d249a0c172e43efd6806f738ecf27d31c803bfca01119022fc99faa3.glb",
+  "reviewed_at": "2026-11-17T19:02:59.208886+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "fe2d8941d249a0c172e43efd6806f738ecf27d31c803bfca01119022fc99faa3",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "6a36ea9638510d2b6e07c0ff99b8fb9340e251ea8b0e7984d1925274099478b9"
+  }
+}

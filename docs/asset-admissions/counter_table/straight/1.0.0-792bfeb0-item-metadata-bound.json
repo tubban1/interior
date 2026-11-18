@@ -1,0 +1,132 @@
+{
+  "actual_params": {
+    "depth": 63,
+    "frame": "lacquer_cream",
+    "height": 92,
+    "pedestal_width": 34,
+    "top": "oak",
+    "width": 173
+  },
+  "bbox_cm": {
+    "max": [
+      86.5,
+      31.5,
+      92.0
+    ],
+    "min": [
+      -86.5,
+      -31.5,
+      0.0
+    ],
+    "size": [
+      173.0,
+      63.0,
+      92.0
+    ]
+  },
+  "clamps": [],
+  "family": "counter_table",
+  "form": "straight",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 22,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "counter_table_straight_dab76cd1e955f9cb",
+  "layout_rules": [
+    {
+      "description": "Requires a level surface and at least 80 cm knee access on user side.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        86.5,
+        31.5,
+        92.0
+      ],
+      "min": [
+        -86.5,
+        -31.5,
+        0.0
+      ],
+      "size": [
+        173.0,
+        63.0,
+        92.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 40,
+      "front": 80,
+      "side": 40
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "pedestal_base_left",
+        "pedestal_base_right"
+      ],
+      "material_slots": {
+        "pedestals": "wood_or_lacquer",
+        "top": "wood_or_stone"
+      },
+      "reposition_supports": [
+        "pedestal_base_left",
+        "pedestal_base_right"
+      ],
+      "stretch_zone": [
+        "countertop",
+        "upper_brace"
+      ]
+    },
+    "description": "Counter-height dining/work table with independent box pedestal structures, recessed kicks and open centre knee space.",
+    "mount": "floor",
+    "role": "dining",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          92
+        ],
+        "kind": "table",
+        "max_load_kg": 45,
+        "name": "countertop",
+        "size_cm": [
+          168,
+          58
+        ],
+        "surface_height_cm": 92
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3d87fe41cba939ecbfbe60714093186275af12471b9526dfde0187014885f7fb",
+  "version": "1.0"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "cat_tree/multi_level",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "source_glb_sha256": "be2e14261417090126ab28ec3359fda0cf67d9294994718b406d7f08aefe8de3",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f6\\renders\\cat_tree__multi_level\\sheet.png",
+  "observations": "A 67x64x160 cm cat tree: sage plush base and platforms, sisal-wrapped posts, an enclosed cubby with an arched door and cushion, a top round bed and a dangling toy ball. Posts reach and meet the platforms and the house roof, with no floating parts. Sisal and plush read credibly, and proportions suit a real multi-level tree.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "be2e14261417090126ab28ec3359fda0cf67d9294994718b406d7f08aefe8de3",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "7ea021ecd653e9f9eeaea6cc8c9b0573d40a48d5255b034b69b372a933ac67ea"
+  },
+  "reviewed_utc": "2026-11-17T19:02:55.103245+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T17:36:21.635977+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "coaster_round_a87e86f0bac12304",
+  "family": "coaster",
+  "form": "round",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-desktop-browser.json",
+          "sha256": "1a4b669c205a6e64a2b982b49bcfc5c7a71cf09e3612ec3d16008e08d034e83a"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-desktop-browser.png",
+          "sha256": "be3d32c32f4fa5ea4fb34c7def212f2d81d8799f2b04899b8fb5baa518bbb119"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-mobile-browser.json",
+          "sha256": "4f3cf55c747d37b24514c8aff86d5128c781eda66147b70fad0a5a9949d642d7"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-mobile-browser.png",
+          "sha256": "5ba38d5fd02cf7bafbbe9e65ac0aeb92b16121d7623ab63bdfd2af47fad11f59"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "699c23450102d6e11c04cefc7b158189921e2ad71ee12de40a8d7eae1495c381",
+      "measured_bbox_cm": [
+        10.34,
+        10.34,
+        0.935
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-machine-item-bound.json",
+          "sha256": "1fea95730440450ff7e0d6930baf715b42cbe16915852f7fe46ed21479f93833"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-item-metadata-bound.json",
+          "sha256": "699c23450102d6e11c04cefc7b158189921e2ad71ee12de40a8d7eae1495c381"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-inspection.json",
+          "sha256": "814bb8e3c3d71f3d39c9276790f08e0db934d28a38f73b3ffb529bc8cac0f505"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-blender-reimport.json",
+          "sha256": "f34ee2275d2024607da2e2a7742940e3b7058263e76760f19e34443504b96629"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-parameter-sweep.json",
+          "sha256": "6b35ab922c589091b24f4bf3905dfe63dc55243c67dde7f7fedb2309b87adf90"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-source-contract.json",
+          "sha256": "49f12ef295361384ffb7ce4fa5846a26730969bcef78d1b1a07122b38f1a9f11"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-stage2.packet.json",
+          "sha256": "c28f84915f8d9687f3fd5be055853f2e81d3defd1ab933e45a0685085857dd04"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-stage3-ready.json",
+          "sha256": "8168079b855cadda68377388422b754c8d24639ae4010f8004bb83293f15b77e"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-amended-stage3.json",
+          "sha256": "5eacb6b9884821eb58d64d808fbef3fa67122b2833f2669cfa9fe30a555f0338"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-source-provenance.json",
+          "sha256": "1050b493a097b0be371f2135c2489fd63fb3d594931a19166bb27f82c0a65f51"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-source-build.json",
+          "sha256": "a3ac9fe6f09dccac14d729419f56eaf46f6fbaba871e640239acc675ce4732c5"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-rights-recheck.json",
+          "sha256": "cd20bfcee5e60d703519ce246835197f502baf4eb8c1c5b01c44603676c8fe75"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-staging-receipt-remote-sha.json",
+          "sha256": "d47ddc8ff3e778483776181cbbc4eee949a3e43ed795c4c7a9a24d2b3335f8c6"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-claude-windows-remote-get.json",
+          "sha256": "ab303b828ac6fe831e6ffdb415c2273f4f351c9bbbaa49c9a674d33547251107"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-release-workflow-run.json",
+          "sha256": "609156d74fbd4bee68e8df4c06d50ce6879be353f626e0dfc0e2dcab30bb165b"
+        }
+      ],
+      "remote_sha256": "9f6e48dc1fc72b51b18e23047a357cd7bca5ff03a1c990be21749b6fdc91287b",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-remote-desktop-qa.json",
+          "sha256": "1a4b669c205a6e64a2b982b49bcfc5c7a71cf09e3612ec3d16008e08d034e83a"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-remote-desktop-qa.png",
+          "sha256": "be3d32c32f4fa5ea4fb34c7def212f2d81d8799f2b04899b8fb5baa518bbb119"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-independent-vision-review.json",
+          "sha256": "7e81295a6c4977abaa765d4cb454f887e2bd7d451e2110764f1139211d931725"
+        },
+        {
+          "path": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc-independent-reviewed-sheet.png",
+          "sha256": "973f0cb0edfc5b1f46fb281b2b10a2cebaeeb44d9ad61ebe66eb71757c5de3bd"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "9f6e48dc1fc72b51b18e23047a357cd7bca5ff03a1c990be21749b6fdc91287b",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/coaster/round/1.0.0/9f6e48dc1fc72b51b18e23047a357cd7bca5ff03a1c990be21749b6fdc91287b.glb",
+  "reviewed_at": "2026-11-17T15:22:05.318530+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "9f6e48dc1fc72b51b18e23047a357cd7bca5ff03a1c990be21749b6fdc91287b",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "973f0cb0edfc5b1f46fb281b2b10a2cebaeeb44d9ad61ebe66eb71757c5de3bd"
+  }
+}

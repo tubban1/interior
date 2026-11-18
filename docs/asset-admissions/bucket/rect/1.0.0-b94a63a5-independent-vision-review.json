@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "bucket/rect",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "source_glb_sha256": "b94a63a57e4db40b1c4eca3a36d771a82d597647cb3e11f8f3997d3cdd20d97e",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f6\\renders\\bucket__rect\\sheet.png",
+  "observations": "A 32x24x41 cm rectangular sage plastic bucket with rolled rim, bail ears, dark metal swinging bail and an oak grip. Walls taper convincingly with rounded corners; the bail attaches at both pivots. The interior is clean and there are no geometry flaws. Fits a contemporary cleaning or utility catalog.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "b94a63a57e4db40b1c4eca3a36d771a82d597647cb3e11f8f3997d3cdd20d97e",
+    "decision": "approve",
+    "confidence": 0.9,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "ec40006ff22cd471935debb6677be9fd8409b6c55946666255d0562af611b6e3"
+  },
+  "reviewed_utc": "2026-11-17T19:02:54.870598+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

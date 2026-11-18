@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "family": "crib",
+  "form": "convertible",
+  "generator": "interior_engine.catalog.items.crib:convertible",
+  "params": {
+    "deck_height": {
+      "default": 40,
+      "description": "Adjustable base mattress elevation",
+      "maximum": 47,
+      "minimum": 31,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 106,
+      "description": "Crib outside top height",
+      "maximum": 118,
+      "minimum": 96,
+      "type": "number",
+      "unit": "cm"
+    },
+    "length": {
+      "default": 133,
+      "description": "Crib long axis outside length",
+      "maximum": 147,
+      "minimum": 122,
+      "type": "number",
+      "unit": "cm"
+    },
+    "side_mode": {
+      "default": "closed",
+      "description": "Topological side guard option",
+      "enum": [
+        "closed",
+        "toddler_open"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 74,
+      "description": "Crib side-to-side width",
+      "maximum": 84,
+      "minimum": 68,
+      "type": "number",
+      "unit": "cm"
+    },
+    "wood": {
+      "default": "oak",
+      "description": "Crib frame finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.crib:convertible",
+    "param_keys": [
+      "deck_height",
+      "height",
+      "length",
+      "side_mode",
+      "width",
+      "wood"
+    ],
+    "schema_sha256": "1f7a1181ca44ce356d629ebb1859c641df32302b79b16f60e2171675fedefcd8"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/crib.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad"
+}

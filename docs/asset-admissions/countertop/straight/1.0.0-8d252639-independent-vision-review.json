@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "countertop/straight",
+  "source_commit": "c902192c5c8fa7270d87c3fadb7872c9041fa16f",
+  "source_glb_sha256": "8d2526390244585f7f9f1235836d4d45f897579dbf057cb443bee3f7269b75a6",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\repair_r2\\renders\\countertop__straight\\sheet.png",
+  "observations": "Oak-veneer countertop slab 180x62 cm, 4 cm thick, with bullnose front edge and a 9 cm rear upstand. Wood grain reads clearly and runs along the length, edges are clean with no gaps or artifacts. Plain but realistic and catalog-appropriate.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json",
+    "front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "8d2526390244585f7f9f1235836d4d45f897579dbf057cb443bee3f7269b75a6",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "a0a9ebbda8576fe440dca7339673fce84f9466b33bb6a18b5c82b3ab7ad9c989"
+  },
+  "reviewed_utc": "2026-11-17T01:46:29.062751+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

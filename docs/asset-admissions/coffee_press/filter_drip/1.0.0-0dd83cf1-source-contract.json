@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "coffee_press",
+  "form": "filter_drip",
+  "generator": "interior_engine.catalog.items.coffee_press:filter_drip",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 18,
+      "description": "External depth cm",
+      "maximum": 21.6,
+      "minimum": 14.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 33,
+      "description": "External height cm",
+      "maximum": 39.6,
+      "minimum": 26.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 18,
+      "description": "External width cm",
+      "maximum": 21.6,
+      "minimum": 14.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.coffee_press:filter_drip",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "6e9864f54a355610e7d09f458049abcb3d598cf63524fcb1956c0050347ab9c9"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/coffee_press.json + parameter_system.native_descriptors at registry commit 4fb7ea9b1ff58d6d32378495a10fa124fe559453; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "4fb7ea9b1ff58d6d32378495a10fa124fe559453",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}

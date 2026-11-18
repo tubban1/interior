@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:co_alarm/form:ceiling",
+  "attempt_id": "claude-c1-co-alarm-ceiling-c94a009",
+  "contract_sha256": "f80f80f46bef0f0ec82f64730ea564741e696cbefb3f099a10c54ea2d9a04e6f",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T17:36:09.189508+00:00",
+  "previous_packet_sha256": "590c16c90713e57431624f011309a68d9e0092d29eb13560386a86a20f777ff9",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e9e40ff8931304d6f88f84e8f4b1e232fdf2fa9afa97570774d1d4ca73fb4d65"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "c1eec83147ad3555a5be05977710dc588add226e22a1b32b1f96c17764a8b625"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "8f01a73a70b0ec18846645830bd515d01df5da9634e1dbf6e8e27bc62c4c2262"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "bd9fdb1fca2907baef59b9332063a8b61c7110fd1d557dd8625edfb01686161b"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "141f0d93829a944f5f7e8e42e15e4c41cd609e95a9fd251584f2558ac662d772"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "248a31d65d9633765f34e6d898da296168127befb33834af773ea5f70b6ded4c"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "9ba8926f6dc4eec477d7c1f94b53775140c3283f53bd745da75b40ea05727a1f"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "be565c9c282aeab4bf9309e4fb695c316818b33251e3f9b7e27d1b33c01cfdf6"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "071831e0c24a2e15a3b148ce1a5a3f460925f70accf57b7f63ef8102a50a8c59"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "e9e58462b0328d667b4d6e5b9efe6a78f4cb84001dd9512f3bb358a4afce31ed"
+    }
+  ]
+}
