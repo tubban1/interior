@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "family": "window",
+  "form": "fixed",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:window",
+  "params": {
+    "depth": {
+      "default": 12,
+      "description": "Depth",
+      "maximum": 25,
+      "minimum": 8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "frame": {
+      "default": "oak",
+      "description": "Frame",
+      "enum": [
+        "oak",
+        "metal_dark",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 140,
+      "description": "Height",
+      "maximum": 250,
+      "minimum": 70,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 120,
+      "description": "Width",
+      "maximum": 280,
+      "minimum": 60,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:window",
+    "param_keys": [
+      "depth",
+      "frame",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "166bd10dd0098d8e261c072267e94fc69309b4acfe648adb110faaca157e0465"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/window.json + parameter_system.native_descriptors at registry commit 078cccc55bdab4c534036d68a40d87711207a78d; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "078cccc55bdab4c534036d68a40d87711207a78d",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}

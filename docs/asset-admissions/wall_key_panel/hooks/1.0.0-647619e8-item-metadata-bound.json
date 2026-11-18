@@ -1,0 +1,114 @@
+{
+  "actual_params": {
+    "depth": 8,
+    "finish": "metal_dark",
+    "height": 24,
+    "width": 54
+  },
+  "bbox_cm": {
+    "max": [
+      27.0,
+      4.0,
+      24.0
+    ],
+    "min": [
+      -27.0,
+      -4.0,
+      0.0
+    ],
+    "size": [
+      54.0,
+      8.0,
+      24.0
+    ]
+  },
+  "clamps": [],
+  "family": "wall_key_panel",
+  "form": "hooks",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 27,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "wall_key_panel_hooks_3f2187ebbc4cf42e",
+  "layout_rules": [
+    {
+      "description": "Keep access space and verify real installation dimensions.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        27.0,
+        4.0,
+        24.0
+      ],
+      "min": [
+        -27.0,
+        -4.0,
+        0.0
+      ],
+      "size": [
+        54.0,
+        8.0,
+        24.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "wall_back_y_cm": 4.0
+      },
+      "fixed_parts": [
+        "mounting_back"
+      ],
+      "repeat_modules": [
+        "hook_0",
+        "hook_1",
+        "hook_2",
+        "hook_3",
+        "hook_4",
+        "hook_5"
+      ]
+    },
+    "description": "Parametric distinct wall_key_panel/hooks topology; illustrative geometry, not structural or electrical certification.",
+    "mount": "wall",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "f3d2f8d1ed39e75bf5ff52ab3ea0ae6470a5ef96fcfa9bf904966b6b8209d732",
+  "version": "1.0"
+}

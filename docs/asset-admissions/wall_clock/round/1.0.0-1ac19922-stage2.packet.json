@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:wall_clock/form:round",
+  "attempt_id": "claude-c1-wall-clock-round-e58af96",
+  "contract_sha256": "564d95f0da9bc737b36bac0a4f0b1d20f1945500a530997374befa99b63b728f",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T17:12:26.966191+00:00",
+  "previous_packet_sha256": "c87cd14a1a633f13f8d88d27806a6b0ce04d6833c0e4ac68f85f54790d67ae2e",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "1ac199228eed803069b1d8b399819bb805d0df1f50b9d14a7e26ec7692d8cd65"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "5cdc88384224ec865eaf65255180f8d784b7f42232464d8580f8af7e06b600dd"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "d106c3990d516664eeea479de14b27c44d9f4a9e38eed69660664421aa70969a"
+    }
+  ]
+}

@@ -9283,6 +9283,72 @@
       ]
     },
     {
+      "asset_id": "wall_clock_round_706a4064a0485ba4",
+      "family": "wall_clock",
+      "form": "round",
+      "glb_sha256": "1ac199228eed803069b1d8b399819bb805d0df1f50b9d14a7e26ec7692d8cd65",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/brass",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.24
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_cream",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.48
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 16,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        }
+      ]
+    },
+    {
+      "asset_id": "wall_key_panel_hooks_3f2187ebbc4cf42e",
+      "family": "wall_key_panel",
+      "form": "hooks",
+      "glb_sha256": "647619e848d713f89a1e629e45d775bdd676320e95856ef4b97074be15667457",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/brass",
+          "mesh_primitives": 18,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.24
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 9,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        }
+      ]
+    },
+    {
       "asset_id": "wall_washer_linear_9e893c671e88eac2",
       "family": "wall_washer",
       "form": "linear",
@@ -9599,6 +9665,72 @@
           "metallic": 1.0,
           "opaque": true,
           "roughness": 0.22
+        }
+      ]
+    },
+    {
+      "asset_id": "window_fixed_0366a3fd7669c807",
+      "family": "window",
+      "form": "fixed",
+      "glb_sha256": "f1936809a1f64021e03f5a97c82af959155d07c585813b7d2752d423268d95b1",
+      "materials": [
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/glass",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.012
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 2,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/oak",
+          "mesh_primitives": 9,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.45
+        }
+      ]
+    },
+    {
+      "asset_id": "window_guard_fixed_e70d73ba1cd29156",
+      "family": "window_guard",
+      "form": "fixed",
+      "glb_sha256": "11d3437c934ea325d83bde4f616e82f95a53275759d5c8b263cc35148c9d8297",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_sage",
+          "mesh_primitives": 4,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 12,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
         }
       ]
     },

@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "wall_clock",
+  "form": "round",
+  "generator": "interior_engine.catalog.items.wall_clock:round",
+  "params": {
+    "body": {
+      "default": "metal_dark",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 6,
+      "description": "External depth cm",
+      "maximum": 7.2,
+      "minimum": 4.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 38,
+      "description": "External height cm",
+      "maximum": 45.6,
+      "minimum": 30.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 38,
+      "description": "External width cm",
+      "maximum": 45.6,
+      "minimum": 30.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.wall_clock:round",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "2e6d64b73096ccd7181461eb765fe816c2f7512f29dd79aeb534332a57741f3f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/wall_clock.json + parameter_system.native_descriptors at registry commit 078cccc55bdab4c534036d68a40d87711207a78d; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "078cccc55bdab4c534036d68a40d87711207a78d",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}

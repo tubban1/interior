@@ -1,0 +1,106 @@
+{
+  "actual_params": {
+    "depth": 12,
+    "frame": "oak",
+    "height": 140,
+    "width": 120
+  },
+  "bbox_cm": {
+    "max": [
+      63.0,
+      8.5,
+      140.0
+    ],
+    "min": [
+      -63.0,
+      -8.5,
+      0.0
+    ],
+    "size": [
+      126.0,
+      17.0,
+      140.0
+    ]
+  },
+  "clamps": [],
+  "family": "window",
+  "form": "fixed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/glass",
+        "mean_srgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 12,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "window_fixed_0366a3fd7669c807",
+  "layout_rules": [
+    {
+      "description": "Illustrative model; actual installation needs engineering verification.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        63.0,
+        8.5,
+        140.0
+      ],
+      "min": [
+        -63.0,
+        -8.5,
+        0.0
+      ],
+      "size": [
+        126.0,
+        17.0,
+        140.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 4,
+      "front": 35
+    },
+    "description": "Fixed insulated window with glazing, frame and sill",
+    "mount": "wall",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "a76e5d87b755a2907b167ee6e29da4a2fc2ef91adb1bc8db01e7f3773602223e",
+  "version": "1.0"
+}
