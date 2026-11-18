@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:dishwasher/form:freestanding",
+  "attempt_id": "claude-c1-dishwasher-freestanding-0c58c70",
+  "contract_sha256": "c94f9809b7106a132715348d3c0c43bed59d6f5fe9be3cdbfaed7ac2177f0a90",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:46.674507+00:00",
+  "previous_packet_sha256": "ff7f0131c9bccb1546d4164a2fdf300bfc0326c933b1d7f037af25f1581667cd",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "0a1f376c2534d5f8d9cb2d45f3dd3a9171e73961224d66ecebd98b8f9d6a4b67"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "21651d139fe0eb2ea0393e59099fba9d056079584b94637c3dfddff0b4245816"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "952cb28c6a9664a67d141c659093c6d96affd51f08018d38386d4583730eecbb"
+    }
+  ]
+}

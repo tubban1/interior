@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T19:11:35.506706+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "kitchen_base_door_aa2dc31d20f93d20",
+  "family": "kitchen_base",
+  "form": "door",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-desktop-browser.json",
+          "sha256": "07f18e72da5a974d90cf1a0c60701ecb48acd6a6d2f505bcc3a4fd21fb32f78c"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-desktop-browser.png",
+          "sha256": "8f3ec1252eb51a0f4c15902d2eebfed27946d092894f850492a2710491524a0b"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-mobile-browser.json",
+          "sha256": "e29f92e45cf038d682fcdefd9224d1fce93a3e13c14c3d5ad18098119667e926"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-mobile-browser.png",
+          "sha256": "85c6b027f1c95f902a9f26ad2f219eb42a496c34b2b4b01bc5e290c319bc14cf"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "092fc068fca798da27304d69f8712451565421f1344a30aaa511a723baf55d9f",
+      "measured_bbox_cm": [
+        60.0,
+        60.0,
+        87.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-machine-item-bound.json",
+          "sha256": "9ddc8067906f08930d54f08f89c81be2b5bbe5b5d0e6fc20952143dbbefad64d"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-item-metadata-bound.json",
+          "sha256": "24f78336d61b08dd8fd2f6f68a2fe64a5d5cdc6025b095af1610dd01eab35020"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-inspection.json",
+          "sha256": "45978e7118e9c75c6291a6b67d10cef722b3f156b4e83b5fa41f681e1d5c4074"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-blender-reimport.json",
+          "sha256": "a89e2ff1084c1e3bb1ab2a9b7400c7e1d998720aee9dc24a0f7199e5e21ab9c4"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-parameter-sweep.json",
+          "sha256": "ef1fbe9c82e984e19c9c0f7879e0a6fa3dda923c89994db7225e3ab78af78edd"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-source-contract.json",
+          "sha256": "bc79cd0ecabcdfba5782a3c4f1afbf03564af93a0b3166605b53322c77bbe3c3"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-stage2.packet.json",
+          "sha256": "a411cf44c08462e761f7633f14a76e341fee1d36106db508ea85eeda597b142d"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-stage3-ready.json",
+          "sha256": "aa6a462cc0d94da011c80c73f209e507e122d07078379490508ffbafd715b202"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-amended-stage3.json",
+          "sha256": "f431eb333e0cb30d6c7d43cdcb6edc5e8a9641fe9c809b0b4555ea8b66f2e121"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-source-provenance.json",
+          "sha256": "71046f628ac3e40dbf1e0df7b948497ed3772fcba6312c5914fbe85535493664"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-source-build.json",
+          "sha256": "7be19b5fa54a152a8396bdd46663476cf5fb58cb95ac9ec4e98e9a70c2c376e8"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-rights-recheck.json",
+          "sha256": "7f434ea602bc0707240ca2778c8c47b490037c384f693762364a75b65e15f230"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-staging-receipt-remote-sha.json",
+          "sha256": "80eec88c8e928cc43335acdb8ef6421b3d714adc97edc033541c5d8fa5f362fc"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-claude-windows-remote-get.json",
+          "sha256": "a5e5ad8c5c91ff4eac863d2b16136908d7ae4fd169dbf1f9bb41bae48751929b"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-release-workflow-run.json",
+          "sha256": "e38ff22a03f81c926ba99bdf07ca76c85d38d0cf822a1e3f29b99240f1098ab4"
+        }
+      ],
+      "remote_sha256": "4851e5bbf56dd998a158d0552333b4a7303d3e2f1b7b012a715f3ee32f346247",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-remote-desktop-qa.json",
+          "sha256": "07f18e72da5a974d90cf1a0c60701ecb48acd6a6d2f505bcc3a4fd21fb32f78c"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-remote-desktop-qa.png",
+          "sha256": "8f3ec1252eb51a0f4c15902d2eebfed27946d092894f850492a2710491524a0b"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-independent-vision-review.json",
+          "sha256": "2b14b21d46c2743d97274b049d823438e9141b5c1d24add66170dbed2cdb89a8"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_base/door/1.0.0-4851e5bb-independent-reviewed-sheet.png",
+          "sha256": "35aa7d5b86f6caa8a4194d1eed3133bff435a6c8316a188a6a27565373b46140"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "4851e5bbf56dd998a158d0552333b4a7303d3e2f1b7b012a715f3ee32f346247",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/kitchen_base/door/1.0.0/4851e5bbf56dd998a158d0552333b4a7303d3e2f1b7b012a715f3ee32f346247.glb",
+  "reviewed_at": "2026-11-17T14:19:44.657245+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "4851e5bbf56dd998a158d0552333b4a7303d3e2f1b7b012a715f3ee32f346247",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "35aa7d5b86f6caa8a4194d1eed3133bff435a6c8316a188a6a27565373b46140"
+  }
+}

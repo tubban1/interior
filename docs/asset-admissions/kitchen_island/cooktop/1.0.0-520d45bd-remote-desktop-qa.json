@@ -1,0 +1,29 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "kitchen_island/cooktop",
+  "expected_sha256": "520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d",
+  "actual_sha256": "520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.6064,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Fkitchen_island%2Fcooktop%2F1.0.0%2F520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d.glb&sha=520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d",
+  "chrome_version": "Chrome/157.0.8103.80",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:520d45bd3ce9... | meshes=37 materials=6 PBR=37 base-color maps=27 normals=36 | bytes=1249948",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "2a0380f982d45ada837f35b945089a2fea52d0efaf508294d2009a459b836a05",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1795029107197.046,\"url\":\"http://127.0.0.1:8915/fav"
+    }
+  ],
+  "checked_at": "2026-11-18T19:11:53.795Z"
+}

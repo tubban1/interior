@@ -1,0 +1,139 @@
+{
+  "version": "1.0",
+  "family": "cushion",
+  "form": "lumbar",
+  "generator": "interior_engine.catalog.items.cushion:lumbar",
+  "params": {
+    "creases": {
+      "default": 1.0,
+      "description": "Corner crease strength (0 = taut, 2.5 = slouchy)",
+      "maximum": 2.5,
+      "minimum": 0,
+      "type": "number",
+      "unit": "unitless"
+    },
+    "dimple": {
+      "default": 0.12,
+      "description": "Centre dip as a fraction of the thickness (hand-pressed look)",
+      "maximum": 0.35,
+      "minimum": 0,
+      "type": "number",
+      "unit": "unitless"
+    },
+    "fabric": {
+      "default": "fabric_ochre",
+      "description": "Cover fabric from the shared material library",
+      "enum": [
+        "linen_oat",
+        "cotton_white",
+        "fabric_clay",
+        "sofa_fabric",
+        "fabric_ochre",
+        "fabric_ink",
+        "velvet_rust"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "fill": {
+      "default": 12,
+      "description": "Loft: centre thickness of the filled cushion",
+      "maximum": 20,
+      "minimum": 8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 32,
+      "description": "Cover height",
+      "maximum": 40,
+      "minimum": 25,
+      "type": "number",
+      "unit": "cm"
+    },
+    "lean": {
+      "default": 10,
+      "description": "Backward lean of the upright pose",
+      "maximum": 30,
+      "minimum": 0,
+      "type": "number",
+      "unit": "degrees"
+    },
+    "piping": {
+      "default": "self",
+      "description": "Welt cord on the seam: same fabric, contrast colour, or knife edge",
+      "enum": [
+        "self",
+        "contrast",
+        "none"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "pose": {
+      "default": "upright",
+      "description": "upright: standing on its lower edge leaning back (on a sofa seat); flat: lying on its back panel",
+      "enum": [
+        "upright",
+        "flat"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "seed": {
+      "default": 2,
+      "description": "Variation seed for fill irregularity and crease phase (deterministic)",
+      "maximum": 9999,
+      "minimum": 0,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 55,
+      "description": "Cover width",
+      "maximum": 80,
+      "minimum": 40,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "height": {
+        "override": {
+          "default": 32,
+          "description": "Cover height",
+          "maximum": 40,
+          "minimum": 25
+        },
+        "ref": "height"
+      },
+      "width": {
+        "override": {
+          "default": 55,
+          "description": "Cover width",
+          "maximum": 80,
+          "minimum": 40
+        },
+        "ref": "width"
+      }
+    },
+    "generator": "interior_engine.catalog.items.cushion:lumbar",
+    "param_keys": [
+      "creases",
+      "dimple",
+      "fabric",
+      "fill",
+      "height",
+      "lean",
+      "piping",
+      "pose",
+      "seed",
+      "width"
+    ],
+    "schema_sha256": "98a62361fb30c2699dd2fa5d2f89edcd379f31541b5d557903c6956c15d4f827"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/cushion.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b42f3d524c49791c32ab03b80b17d6d0032595fe",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b42f3d524c49791c32ab03b80b17d6d0032595fe"
+}

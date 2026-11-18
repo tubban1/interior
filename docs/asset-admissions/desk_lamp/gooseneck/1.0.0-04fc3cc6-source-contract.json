@@ -1,0 +1,89 @@
+{
+  "version": "1.0",
+  "family": "desk_lamp",
+  "form": "gooseneck",
+  "generator": "interior_engine.catalog.items.desk_lamp:gooseneck",
+  "params": {
+    "base_diameter": {
+      "default": 20,
+      "description": "Heavy weighted-base footprint",
+      "maximum": 27,
+      "minimum": 17,
+      "type": "number",
+      "unit": "cm"
+    },
+    "diffuser": {
+      "default": "glass_opal",
+      "description": "Bulb/diffuser appearance",
+      "enum": [
+        "glass_opal",
+        "bulb_opal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 53,
+      "description": "Desktop lamp top elevation",
+      "maximum": 70,
+      "minimum": 42,
+      "type": "number",
+      "unit": "cm"
+    },
+    "housing": {
+      "default": "lacquer_sage",
+      "description": "Shade and foot colour",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "neck": {
+      "default": "brass",
+      "description": "Flexible stem colour",
+      "enum": [
+        "brass",
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "reach": {
+      "default": 36,
+      "description": "Gooseneck horizontal head extension",
+      "maximum": 48,
+      "minimum": 25,
+      "type": "number",
+      "unit": "cm"
+    },
+    "shade_diameter": {
+      "default": 17,
+      "description": "Conical shade opening diameter",
+      "maximum": 23,
+      "minimum": 13,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.desk_lamp:gooseneck",
+    "param_keys": [
+      "base_diameter",
+      "diffuser",
+      "height",
+      "housing",
+      "neck",
+      "reach",
+      "shade_diameter"
+    ],
+    "schema_sha256": "040e315f240686527dbd763598d3fb978c328f1f150b3dafd042b433300db59f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/desk_lamp.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

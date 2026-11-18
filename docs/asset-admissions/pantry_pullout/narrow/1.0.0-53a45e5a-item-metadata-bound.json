@@ -1,0 +1,131 @@
+{
+  "actual_params": {
+    "body": "oak",
+    "depth": 55,
+    "front": "lacquer_cream",
+    "height": 180,
+    "width": 35
+  },
+  "bbox_cm": {
+    "max": [
+      17.5,
+      27.5,
+      180.0
+    ],
+    "min": [
+      -17.5,
+      -31.2,
+      0.0
+    ],
+    "size": [
+      35.0,
+      58.7,
+      180.0
+    ]
+  },
+  "clamps": [],
+  "family": "pantry_pullout",
+  "form": "narrow",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 59,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "pantry_pullout_narrow_263d643fc7ddb6cf",
+  "layout_rules": [
+    {
+      "description": "Illustrative model; actual installation needs engineering verification.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        17.5,
+        27.5,
+        180.0
+      ],
+      "min": [
+        -17.5,
+        -31.2,
+        0.0
+      ],
+      "size": [
+        35.0,
+        58.7,
+        180.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 4,
+      "front": 35
+    },
+    "description": "Tall narrow pullout pantry with basket shelves and sliding rails",
+    "mount": "floor",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "380c93ad52190c28679057d8276d1d6cb9cb126ccdc02a1b1837209250d5d0b5",
+  "version": "1.0"
+}

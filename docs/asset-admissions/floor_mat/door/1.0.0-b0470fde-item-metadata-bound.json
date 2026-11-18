@@ -1,0 +1,136 @@
+{
+  "actual_params": {
+    "border_width": 2.5,
+    "depth": 45,
+    "edge": "rubber_black",
+    "pile": "jute_rug",
+    "ridge_pitch": 3.4,
+    "width": 75
+  },
+  "bbox_cm": {
+    "max": [
+      37.5,
+      22.5,
+      1.66
+    ],
+    "min": [
+      -37.5,
+      -22.5,
+      0.0
+    ],
+    "size": [
+      75.0,
+      45.0,
+      1.66
+    ]
+  },
+  "clamps": [],
+  "family": "floor_mat",
+  "form": "door",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/jute_rug",
+        "mean_srgb": [
+          0.5776,
+          0.4734,
+          0.3356
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.32
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 3,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "floor_mat_door_fc229b935bf7c562",
+  "layout_rules": [
+    {
+      "description": "Keep door sweep clearance and avoid tripping hazards; anti-slip requires verified product.",
+      "relation": "floor"
+    },
+    {
+      "description": "Place near entry threshold but do not overlap door arc.",
+      "relation": "near"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        37.5,
+        22.5,
+        1.66
+      ],
+      "min": [
+        -37.5,
+        -22.5,
+        0.0
+      ],
+      "size": [
+        75.0,
+        45.0,
+        1.66
+      ]
+    },
+    "clearance_cm": {
+      "behind": 0,
+      "front": 0,
+      "side": 0
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "ground_contact": [
+          0,
+          0,
+          0
+        ],
+        "slip_rating_requires_product_test": true,
+        "walkway_clearance_cm": 60
+      },
+      "fixed_parts": [
+        "non_slip_backing",
+        "bound_edge"
+      ],
+      "material_slots": {
+        "backing": "rubber_black_visual_only_not_certified",
+        "binding": "rubber_vinyl_or_woven",
+        "pile": "coir_or_fabric"
+      },
+      "repeat_modules": [
+        "fiber_field"
+      ],
+      "stretch_zone": [
+        "fiber_field",
+        "non_slip_backing",
+        "bound_edge"
+      ],
+      "woven_rows": {
+        "count": 12,
+        "edge_to_edge": true,
+        "pitch_cm": 3.375,
+        "relief": "soft wandering rows under fibre-clump noise"
+      }
+    },
+    "description": "Thin coir entrance mat: brushed fibre pile with soft rows, one-piece low rounded rubber binding and hidden backing. Slip resistance not certified.",
+    "mount": "floor",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "1f9355eaf45d3058d86b48da1a98592ea4f8864415207275a81437b1b05226f0",
+  "version": "1.0"
+}

@@ -1,0 +1,166 @@
+{
+  "actual_params": {
+    "body": "oak",
+    "depth": 62,
+    "height": 215,
+    "width": 65
+  },
+  "bbox_cm": {
+    "max": [
+      32.5,
+      31.0,
+      215.0
+    ],
+    "min": [
+      -32.5,
+      -31.0,
+      0.0
+    ],
+    "size": [
+      65.0,
+      62.0,
+      215.0
+    ]
+  },
+  "clamps": [],
+  "family": "kitchen_tall",
+  "form": "appliance",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass",
+        "mean_srgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_ceramic_black",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 92,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "kitchen_tall_appliance_ef460bfa9f766bc5",
+  "layout_rules": [
+    {
+      "description": "Illustrative non-engineered kitchen component; verify clearance and installation.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        32.5,
+        31.0,
+        215.0
+      ],
+      "min": [
+        -32.5,
+        -31.0,
+        0.0
+      ],
+      "size": [
+        65.0,
+        62.0,
+        215.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 60
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "anti_tip_required": true,
+        "electrical_installation": "illustrative_only"
+      },
+      "fixed_parts": [
+        "tower_side_-1",
+        "tower_side_1",
+        "lower_oven_face",
+        "upper_microwave_face"
+      ],
+      "material_slots": {
+        "appliances": "metal",
+        "carcass": "wood"
+      }
+    },
+    "description": "Full-height kitchen oven and microwave tower with distinct controls and glazing",
+    "mount": "floor",
+    "role": "kitchen",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3bd286cf543174dd4a54130cde7d0f4fc4f3395b124f87edfdd2c065c0788fa6",
+  "version": "1.0"
+}

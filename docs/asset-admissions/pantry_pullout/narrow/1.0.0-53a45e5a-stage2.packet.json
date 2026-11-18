@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:pantry_pullout/form:narrow",
+  "attempt_id": "claude-c1-pantry-pullout-narrow-0c58c70",
+  "contract_sha256": "70ed1dd3c573ee638c1ea4a74e4d470ef93981a7920dcf54906df930db0d9da9",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:45.905630+00:00",
+  "previous_packet_sha256": "0fa653d2f6876ef132c959f181d6d45011b4bf3927244c36d41b22d227236493",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "53a45e5a3f724792dbc944c18bd0ebd4b380f563171c1693ba7a1802f8ac49f5"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "7ccbd07a567b884c38938664e754b4a7aea3da308ae30a82de503509c1a741f5"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8b44dba16eac66f2dff77ac016950e9a768557bbad4dfd43beac9b824bdd2aaa"
+    }
+  ]
+}

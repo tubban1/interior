@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:exercise_bike/form:recumbent",
+  "attempt_id": "claude-c1-exercise-bike-recumbent-b42f3d5",
+  "contract_sha256": "57dc6f6fe49a43d0dab26f62486def164df1571bd50838efe54c94ae5236ef25",
+  "source_commit": "b42f3d524c49791c32ab03b80b17d6d0032595fe",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:38:50.525130+00:00",
+  "previous_packet_sha256": "87d7e65ed64a9167773441c27d15b03299961ee45a120b2f603fad9c4ebef8ab",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2c62b5214e7f171ff8a96ac95deb6ec1b67f3994e0141e329d956bfd210acd37"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "cab6701441d398e710f681b823f8f7b981335c46f97a38d4893e195c07f6e249"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "b709b98ae2da5ba3b9d6553c06e9b057a3a4124bf0af9db327fcaf601117b8ca"
+    }
+  ]
+}

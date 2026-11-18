@@ -1,0 +1,132 @@
+{
+  "actual_params": {
+    "carcass": "oak",
+    "depth": 60,
+    "door": "lacquer_cream",
+    "height": 87,
+    "width": 60
+  },
+  "bbox_cm": {
+    "max": [
+      30.0,
+      30.0,
+      87.0
+    ],
+    "min": [
+      -30.0,
+      -30.0,
+      0.0
+    ],
+    "size": [
+      60.0,
+      60.0,
+      87.0
+    ]
+  },
+  "clamps": [],
+  "family": "kitchen_base",
+  "form": "door",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 25,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "kitchen_base_door_aa2dc31d20f93d20",
+  "layout_rules": [
+    {
+      "description": "Illustrative non-engineered kitchen component; verify clearance and installation.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        30.0,
+        30.0,
+        87.0
+      ],
+      "min": [
+        -30.0,
+        -30.0,
+        0.0
+      ],
+      "size": [
+        60.0,
+        60.0,
+        87.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 60
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "wall_fixing_recommended": true
+      },
+      "fixed_parts": [
+        "cabinet_side_-1",
+        "cabinet_side_1",
+        "door_face"
+      ],
+      "material_slots": {
+        "body": "carcass",
+        "door": "door"
+      }
+    },
+    "description": "Base kitchen cabinet with door, hinges, toe kick and internal shelf",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "026d10522e7464ee7409ec24055a86e3060d181088fce7bd43c77c3306a0fb58",
+  "version": "1.0"
+}

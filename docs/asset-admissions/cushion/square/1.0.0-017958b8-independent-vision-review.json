@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "cushion/square",
+  "source_commit": "b42f3d524c49791c32ab03b80b17d6d0032595fe",
+  "source_glb_sha256": "017958b82b4033d3fc7ad3d287331adeb01280e2566021a36474b8b411854441",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f7\\renders\\cushion__square\\sheet.png",
+  "observations": "An oat linen square cushion 45 cm with 18 cm bulged depth, a seam with piping and soft creases. The back face is shaded darker by lighting only. Weave texture is subtle but present. The form is clean with no artefacts.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "017958b82b4033d3fc7ad3d287331adeb01280e2566021a36474b8b411854441",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "c3bd5516e33e8403ede1d7fb276856a38d58f1a41581b225f700b76b64092a42"
+  },
+  "reviewed_utc": "2026-11-17T19:38:35.226390+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

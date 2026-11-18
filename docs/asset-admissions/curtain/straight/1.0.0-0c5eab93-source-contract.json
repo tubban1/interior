@@ -1,0 +1,114 @@
+{
+  "version": "1.0",
+  "family": "curtain",
+  "form": "straight",
+  "generator": "interior_engine.catalog.items.curtain:straight",
+  "params": {
+    "drop": {
+      "default": 240,
+      "description": "Rod centre to hem",
+      "maximum": 300,
+      "minimum": 120,
+      "type": "number",
+      "unit": "cm"
+    },
+    "fabric": {
+      "default": "linen_oat",
+      "description": "Curtain fabric",
+      "enum": [
+        "linen",
+        "linen_oat",
+        "linen_sheer",
+        "cotton_white",
+        "sofa_fabric",
+        "fabric_clay",
+        "fabric_ochre",
+        "velvet_rust"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "fullness": {
+      "default": 2.0,
+      "description": "Flat fabric width / covered width (ripple fullness)",
+      "maximum": 2.6,
+      "minimum": 1.4,
+      "type": "number",
+      "unit": "unitless"
+    },
+    "open": {
+      "default": 40,
+      "description": "How far the curtain is pulled open, % of travel (0 closed, 90 fully stacked)",
+      "maximum": 90,
+      "minimum": 0,
+      "type": "number",
+      "unit": "unitless"
+    },
+    "panels": {
+      "default": "pair",
+      "description": "Two panels meeting in the middle, or one panel stacking to the left / right",
+      "enum": [
+        "pair",
+        "single_left",
+        "single_right"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "projection": {
+      "default": 12,
+      "description": "Rod centre distance from the wall",
+      "maximum": 20,
+      "minimum": 8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "rod": {
+      "default": "brass",
+      "description": "Rod, brackets, finials and rings",
+      "enum": [
+        "brass",
+        "metal_dark",
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "seed": {
+      "default": 5,
+      "description": "Pleat irregularity seed",
+      "maximum": 9999,
+      "minimum": 0,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 200,
+      "description": "Covered width (window width + 15-25 cm each side); the rod runs 8 cm further plus finials",
+      "maximum": 400,
+      "minimum": 80,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.curtain:straight",
+    "param_keys": [
+      "drop",
+      "fabric",
+      "fullness",
+      "open",
+      "panels",
+      "projection",
+      "rod",
+      "seed",
+      "width"
+    ],
+    "schema_sha256": "45c8014c9a4ed6d3926fa42c8fddfb50d2b5e800a79673850cbc88810c1d947f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/curtain.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

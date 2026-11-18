@@ -1,0 +1,147 @@
+{
+  "actual_params": {
+    "depth": 65,
+    "frame": "metal_dark",
+    "height": 74,
+    "leg_inset": 18,
+    "top": "oak",
+    "top_thickness": 2.8,
+    "wheel_radius": 4,
+    "width": 140
+  },
+  "bbox_cm": {
+    "max": [
+      70.0,
+      32.5,
+      74.0
+    ],
+    "min": [
+      -70.0,
+      -32.5,
+      -0.0
+    ],
+    "size": [
+      140.0,
+      65.0,
+      74.0
+    ]
+  },
+  "clamps": [],
+  "family": "training_fliptop_table",
+  "form": "flip_top",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 25,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "training_fliptop_table_flip_top_960e2afd0b2e708a",
+  "layout_rules": [
+    {
+      "description": "Maintain aisle clearance and lock casters in use.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        70.0,
+        32.5,
+        74.0
+      ],
+      "min": [
+        -70.0,
+        -32.5,
+        -0.0
+      ],
+      "size": [
+        140.0,
+        65.0,
+        74.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 85,
+      "front": 85,
+      "left": 60,
+      "right": 60
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "floor_contact": "four_casters",
+        "folding_motion": "concept_only_static_pose",
+        "mobile": true
+      },
+      "fixed_parts": [
+        "hinged_worktop",
+        "cross_tie"
+      ],
+      "material_slots": {
+        "frame": "metal_structure",
+        "top": "work_surface"
+      },
+      "stretch_zone": [
+        "hinged_worktop",
+        "cross_tie"
+      ]
+    },
+    "description": "Commercial training fliptop table with four braked caster wheels, transverse trestle, pivot axle and latch. Static horizontal locked pose; folding motion not simulated.",
+    "mount": "floor",
+    "role": "work",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          74
+        ],
+        "kind": "work_surface",
+        "max_load_kg": 35,
+        "name": "training_top",
+        "size_cm": [
+          140,
+          65
+        ],
+        "surface_height_cm": 74
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "9cd030195e654609352051164a9ae5a9354421e3ee071d3b6a6180092aa43223",
+  "version": "1.0"
+}

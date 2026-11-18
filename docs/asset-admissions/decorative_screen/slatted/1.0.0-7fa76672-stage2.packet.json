@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:decorative_screen/form:slatted",
+  "attempt_id": "claude-c1-decorative-screen-slatted-c94a009",
+  "contract_sha256": "6331c186197f8360051e7d944bbbb446a307b97b4c2ad7a907d78f49d05a9cf7",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:29.958720+00:00",
+  "previous_packet_sha256": "7c5309a31b9626936f950d5f809a6764a971ddcc094c6dfb63cf02dba9fa355b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "7fa7667245c3f985b1e362dfe4d6a583837c56c8783fc113f12e214ecfd80b6f"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "422102b6f5763f5b3407b19664d2a3b04bc6368c52bc38554f59abb785633aec"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "754dfc21ec97dc09c5c025592e65448b3d66ce9b303a49ca0b1b7b3ebcfdd6bf"
+    }
+  ]
+}

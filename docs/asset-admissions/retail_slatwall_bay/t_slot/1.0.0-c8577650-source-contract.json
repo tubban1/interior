@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "family": "retail_slatwall_bay",
+  "form": "t_slot",
+  "generator": "interior_engine.catalog.items.retail_slatwall_bay:t_slot",
+  "params": {
+    "depth": {
+      "default": 42,
+      "description": "Total depth cm",
+      "maximum": 55,
+      "minimum": 35,
+      "type": "number",
+      "unit": "cm"
+    },
+    "frame": {
+      "default": "metal_light",
+      "description": "Extrusion finish",
+      "enum": [
+        "metal_light",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 200,
+      "description": "Bay height cm",
+      "maximum": 240,
+      "minimum": 160,
+      "type": "number",
+      "unit": "cm"
+    },
+    "hook_count": {
+      "default": 4,
+      "description": "Detachable peg hook count",
+      "maximum": 7,
+      "minimum": 2,
+      "type": "integer",
+      "unit": "count"
+    },
+    "panel": {
+      "default": "oak",
+      "description": "Slatwall panel finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "shelf": {
+      "default": "lacquer_cream",
+      "description": "Display shelf finish",
+      "enum": [
+        "lacquer_cream",
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "slot_rows": {
+      "default": 12,
+      "description": "Horizontal channel count",
+      "maximum": 16,
+      "minimum": 8,
+      "type": "integer",
+      "unit": "count"
+    },
+    "width": {
+      "default": 120,
+      "description": "Bay width cm",
+      "maximum": 180,
+      "minimum": 90,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.retail_slatwall_bay:t_slot",
+    "param_keys": [
+      "depth",
+      "frame",
+      "height",
+      "hook_count",
+      "panel",
+      "shelf",
+      "slot_rows",
+      "width"
+    ],
+    "schema_sha256": "012622528ca53d80c5d368af21157adc9212125db43242213b7c2a54c386d53b"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/retail_slatwall_bay.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687"
+}

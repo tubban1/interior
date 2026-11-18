@@ -1,0 +1,144 @@
+{
+  "actual_params": {
+    "body": "stainless",
+    "depth": 66,
+    "door": "lacquer_cream",
+    "freezer_fraction": 0.28,
+    "height": 180,
+    "trim": "stainless",
+    "width": 65
+  },
+  "bbox_cm": {
+    "max": [
+      32.5,
+      33.0,
+      180.0
+    ],
+    "min": [
+      -32.5,
+      -38.1,
+      0.0
+    ],
+    "size": [
+      65.0,
+      71.1,
+      180.0
+    ]
+  },
+  "clamps": [],
+  "family": "refrigerator",
+  "form": "freestanding",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 28,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "refrigerator_freestanding_c2f47fb7049a03d6",
+  "layout_rules": [
+    {
+      "description": "Maintain rear ventilation and front door access; no actual refrigerant or power specification.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        32.5,
+        33.0,
+        180.0
+      ],
+      "min": [
+        -32.5,
+        -38.1,
+        0.0
+      ],
+      "size": [
+        65.0,
+        71.1,
+        180.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 95,
+      "side": 8
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "coolant_electrical_rating_unverified": true
+      },
+      "fixed_parts": [
+        "insulated_carcass",
+        "freezer_door",
+        "fridge_door"
+      ],
+      "material_slots": {
+        "carcass": "metal",
+        "doors": "metal_or_lacquer",
+        "handles": "metal"
+      },
+      "repeat_modules": [
+        "vent_louvre_0",
+        "vent_louvre_1",
+        "vent_louvre_2",
+        "vent_louvre_3",
+        "vent_louvre_4",
+        "vent_louvre_5"
+      ]
+    },
+    "description": "Standalone double-zone refrigerator with distinct upper and freezer doors, seals, handles and toe ventilation. Cooling functions not simulated.",
+    "mount": "floor",
+    "role": "appliances",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "68aa12a8f5c037e36ce39e229c8deaf96d44314ef61c13f80011eff2321601b6",
+  "version": "1.0"
+}

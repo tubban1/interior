@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "family": "food_prep_station",
+  "form": "butcher_block",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:food_prep_station",
+  "params": {
+    "depth": {
+      "default": 65,
+      "description": "Depth",
+      "maximum": 95,
+      "minimum": 45,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 92,
+      "description": "Height",
+      "maximum": 110,
+      "minimum": 75,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 100,
+      "description": "Width",
+      "maximum": 180,
+      "minimum": 65,
+      "type": "number",
+      "unit": "cm"
+    },
+    "wood": {
+      "default": "oak",
+      "description": "Wood",
+      "enum": [
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:food_prep_station",
+    "param_keys": [
+      "depth",
+      "height",
+      "width",
+      "wood"
+    ],
+    "schema_sha256": "411217dae3e9b9db6129fafea0cacb81b4c01cebd63234a3da38cf1b7afee21c"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/food_prep_station.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820"
+}

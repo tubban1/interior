@@ -1,0 +1,117 @@
+{
+  "actual_params": {
+    "depth": 65,
+    "finish": "oak",
+    "height": 1.0,
+    "width": 180
+  },
+  "bbox_cm": {
+    "max": [
+      90.0,
+      32.5,
+      8.681
+    ],
+    "min": [
+      -90.0,
+      -32.5,
+      0.0
+    ],
+    "size": [
+      180.0,
+      65.0,
+      8.681
+    ]
+  },
+  "clamps": [],
+  "family": "exercise_mat",
+  "form": "fitness",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/felt_sage",
+        "mean_srgb": [
+          0.4102,
+          0.4567,
+          0.3695
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1158,
+          0.1261,
+          0.0914
+        ],
+        "tile_m": 0.2679
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 1,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "exercise_mat_fitness_74852dc62f2610c2",
+  "layout_rules": [
+    {
+      "description": "Reference clearance and placement only",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        90.0,
+        32.5,
+        8.681
+      ],
+      "min": [
+        -90.0,
+        -32.5,
+        0.0
+      ],
+      "size": [
+        180.0,
+        65.0,
+        8.681
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "emboss": {
+        "depth_cm": 0.22,
+        "rib_pitch_cm": 1.998,
+        "smooth_margin_cm": 1.6
+      },
+      "material_slots": {
+        "base_layer": "vinyl_charcoal",
+        "main": "felt_sage"
+      },
+      "roll": {
+        "flat_length_cm": 175.66,
+        "turns": 2.25
+      },
+      "topology": "single closed two-layer TPE foam mat, far end partly rolled, rounded corners and top edges, integral transverse grip ribs"
+    },
+    "description": "Two-layer TPE fitness / yoga mat, sage grip face with transverse ribs over a charcoal base, shown with the far end partly rolled; reference asset only, no safety certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "dc4454bd7a9e4c931d183b6e62f832c6c06a6a8a1a6b5d6b8cb2052187c06411",
+  "version": "1.0"
+}

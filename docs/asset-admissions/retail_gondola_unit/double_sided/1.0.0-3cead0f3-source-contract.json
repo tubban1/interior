@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "family": "retail_gondola_unit",
+  "form": "double_sided",
+  "generator": "interior_engine.catalog.items.retail_gondola_unit:double_sided",
+  "params": {
+    "back": {
+      "default": "lacquer_cream",
+      "description": "Center back finish",
+      "enum": [
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 90,
+      "description": "Total two-sided footprint depth cm",
+      "maximum": 110,
+      "minimum": 70,
+      "type": "number",
+      "unit": "cm"
+    },
+    "frame": {
+      "default": "metal_dark",
+      "description": "Frame finish",
+      "enum": [
+        "metal_dark",
+        "metal_light"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 180,
+      "description": "Upright height cm",
+      "maximum": 210,
+      "minimum": 145,
+      "type": "number",
+      "unit": "cm"
+    },
+    "shelf": {
+      "default": "oak",
+      "description": "Display shelf finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "shelf_levels": {
+      "default": 4,
+      "description": "Number of shelf levels on each face",
+      "maximum": 6,
+      "minimum": 3,
+      "type": "integer",
+      "unit": "count"
+    },
+    "shelf_thickness": {
+      "default": 2.5,
+      "description": "Shelf thickness cm",
+      "maximum": 4,
+      "minimum": 2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 120,
+      "description": "Fixture span cm",
+      "maximum": 180,
+      "minimum": 90,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.retail_gondola_unit:double_sided",
+    "param_keys": [
+      "back",
+      "depth",
+      "frame",
+      "height",
+      "shelf",
+      "shelf_levels",
+      "shelf_thickness",
+      "width"
+    ],
+    "schema_sha256": "a9fc0cdbd9e8512e4ef277326d7a70e613fd5a5b977017f19899664c448cc828"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/retail_gondola_unit.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687"
+}

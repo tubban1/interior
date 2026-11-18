@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:exercise_bike/form:recumbent",
+  "attempt_id": "claude-c1-exercise-bike-recumbent-b42f3d5",
+  "contract_sha256": "57dc6f6fe49a43d0dab26f62486def164df1571bd50838efe54c94ae5236ef25",
+  "source_commit": "b42f3d524c49791c32ab03b80b17d6d0032595fe",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:38:50.576492+00:00",
+  "previous_packet_sha256": "5cab8c8705ea00be907b29da030e789b91e3d22c9d189d5537eea867ff588a05",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2c62b5214e7f171ff8a96ac95deb6ec1b67f3994e0141e329d956bfd210acd37"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "d981bc6288692be35c7f50923486d1d1f9a31b16e294de226ee629ee9f88f508"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "1cded0182768ba4d11bc0cd4442607bd86c4b241114ddaa5b4db7b426dc11d6b"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "9f19ad0dbc84b8f5addb89cef4ef8788359dd76008256f6e3f0a5b5b84ac0b20"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "b1314d87f7c5482a7887b12c481d66b04029a3a06855ed009aa0d6be7f038dae"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "0eeb4f5e8c2b7db25ffe514dc8b6399d7d7ed145d1a71cca16454b04f2bde3c7"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "1785a717fb27f20b8002561de29cdca7bc92134cc6bdaf76e5312d12e0bd9a8e"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "version": "1.0",
+  "family": "reception_desk",
+  "form": "return_counter",
+  "generator": "interior_engine.catalog.items.reception_desk:return_counter",
+  "params": {
+    "body": {
+      "default": "walnut",
+      "description": "Reception fascia finish",
+      "enum": [
+        "walnut",
+        "oak",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 78,
+      "description": "Main counter depth in cm",
+      "maximum": 95,
+      "minimum": 68,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 108,
+      "description": "Raised visitor counter height in cm",
+      "maximum": 116,
+      "minimum": 100,
+      "type": "number",
+      "unit": "cm"
+    },
+    "metal": {
+      "default": "metal_dark",
+      "description": "Structural metal finish",
+      "enum": [
+        "metal_dark",
+        "metal_light"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "return_length": {
+      "default": 100,
+      "description": "Perpendicular staff return depth in cm",
+      "maximum": 135,
+      "minimum": 80,
+      "type": "number",
+      "unit": "cm"
+    },
+    "signing_height": {
+      "default": 76,
+      "description": "Lower visitor signing ledge height in cm",
+      "maximum": 82,
+      "minimum": 72,
+      "type": "number",
+      "unit": "cm"
+    },
+    "top": {
+      "default": "lacquer_cream",
+      "description": "Reception worktop finish",
+      "enum": [
+        "lacquer_cream",
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "top_thickness": {
+      "default": 3,
+      "description": "Solid worktop thickness in cm",
+      "maximum": 4.5,
+      "minimum": 2.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 210,
+      "description": "Overall public-facing width in cm",
+      "maximum": 280,
+      "minimum": 175,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.reception_desk:return_counter",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "metal",
+      "return_length",
+      "signing_height",
+      "top",
+      "top_thickness",
+      "width"
+    ],
+    "schema_sha256": "b98a482b534d9cd5c649c91ef22206c2bba0ccab62cbf0aa37cea8fb23357d85"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/reception_desk.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

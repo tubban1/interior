@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:mouse_pad/form:standard",
+  "attempt_id": "claude-c1-mouse-pad-standard-1f5428d",
+  "contract_sha256": "aee32f74cc2ccb867078e5f319cf72c6cb31575fd68ba6ace65dbba0b67e6f88",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:39.987946+00:00",
+  "previous_packet_sha256": "184cf3578569aa9f96b3444ec6ea5ed0ad4d7dcd4a7180f01f035468d5a0d1ca",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "676b285232b3dac781b434532f9c8d14759c8a0d5461aa932e23b05672f8fcf5"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "032a170fe45a023587f5103fb0444404502273dd24a93076bfe55cc8602c3f2f"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "15e343c98f068da87c700d1097aefa612aab828d82562f36a6c83895b81acf52"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "331f342111558b3817bd2bc86911330ba64b0792b0cace945c72b6cda6531808"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "309f137f702b939316bf699dde3da420875686f28b8a0c85f275402cee639cef"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "a8258fe47ab9e7b70c975c52d40df389f5ea43752706590f9be844be674c5b68"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "29693a4d7d2f6625fded7cbc16a73b42f196255443b1c4dabf470512cf9cde5a"
+    }
+  ]
+}

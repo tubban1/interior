@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:decorative_box/form:rect",
+  "attempt_id": "claude-c1-decorative-box-rect-c94a009",
+  "contract_sha256": "1b4f55c7223a3cc0b8bbc3d82b12968683c1d16f574603bf62ff40da28d3f072",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:27.049977+00:00",
+  "previous_packet_sha256": "cf785fc5dd4377c9ef6e43df5fdc6de66ff0a59971e09686f0b30b404307a3c2",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f1aa00b26b114f0fbe60eaae67f9a198941d5f30272b778fd1b6d357beb165bb"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "08a2a288ccdc4f60dae393ba7db24e0ce7949656c6b0263a9acae19dc4029835"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "174b7fb2167b1c79f4a4916097fdcd1b6317a8c396aaea203071bcc7f9d793ed"
+    }
+  ]
+}

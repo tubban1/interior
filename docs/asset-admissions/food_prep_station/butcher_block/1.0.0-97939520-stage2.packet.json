@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:food_prep_station/form:butcher_block",
+  "attempt_id": "claude-c1-food-prep-station-butcher-block-1f5428d",
+  "contract_sha256": "4f74c4965be64c42b08b57962e53b122ff5e933cc7b5f2df13bc428cc5a2e857",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:37.466083+00:00",
+  "previous_packet_sha256": "9a49d65e14e7b17228e00ee9b9e1f6cd0deb88d8d09e0ed59498632d54011e9d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "97939520f0e86d3eb003e2bbf8cd515118b9969deac85b456bc88c449f60d6b4"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "84a4f81b7ed3bc70a98f808fdd5cc32fcb28e8b5602ab6c26ddab02178211c49"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "0e3d8d0f0fefa6da984318136e5ea13f0352958f01a29c1c3e5f17cdf828884b"
+    }
+  ]
+}

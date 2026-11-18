@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:desk_lamp/form:gooseneck",
+  "attempt_id": "claude-c1-desk-lamp-gooseneck-0c58c70",
+  "contract_sha256": "aaf08443907952939ba5c7670f9936bc9b1c76f88d9d286e02ca8266258b8597",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:49.662913+00:00",
+  "previous_packet_sha256": "2c6f323414870ce6217415d94b79e4637dd5dc287c05055745340fd062d05445",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "04fc3cc68bcc5faf0e7f54f3a292f91c43f21e10789dcce102ae84576f1f15fc"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "bdc6611a62842b49090d7cb041b3ff9eecd7b4d5a717e73fb0184158741f5dec"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "f47726063c326f13a500a1f972368a90c4df9d55c5490708cd82923a88d6ff31"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "ebe81bdd907a3f934f48640bf09da303e4c3bae014740bf53235afca6ffdc4cd"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "423ee708ebde31ce5cc98d13845d5796a8f38dc517f12b2d69ff8cc96b09fffe"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "5a62dea5ed41f1fc1d00c1bcf8feeec98f82edea63b40466c4f04545aedf3978"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "54c5ba2d1ca676dec1d66c63083e7396c854fe171b5aed18ecf89a4d1692cfb3"
+    }
+  ]
+}

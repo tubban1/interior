@@ -1,0 +1,97 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.6,
+    0.6,
+    0.87
+  ],
+  "imported_object_count": 26,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 4,
+    "materials": {
+      "Interior/lacquer_cream": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0026,
+        "mean_srgb": [
+          0.9178,
+          0.8896,
+          0.8272
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/metal_dark": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/oak": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0021,
+        "mean_srgb": [
+          0.7156,
+          0.564,
+          0.3902
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/stainless": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 25,
+  "ok": true,
+  "sha256": "4851e5bbf56dd998a158d0552333b4a7303d3e2f1b7b012a715f3ee32f346247"
+}

@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T19:10:52.973266+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "food_prep_station_butcher_block_dc7089639903a9cb",
+  "family": "food_prep_station",
+  "form": "butcher_block",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-desktop-browser.json",
+          "sha256": "4561b2d78238da7be5610e55a729903242e44c185939fa816c2dee7ec6dfbb87"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-desktop-browser.png",
+          "sha256": "adeee9763730f5463727505ac54786d7698e9c5029098ab30b7d9a05392233cd"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-mobile-browser.json",
+          "sha256": "04bae0d12c59dccb740c325b321524d1b61c0aae657eb2361fdec8ba870f5e83"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-mobile-browser.png",
+          "sha256": "2af109d50ee2ae1c14937ef963667e4cea947632abbdb7dd4ca1166581ead662"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "1571b917b0b89ae9ed525324d3e26e5e973a08bc7912f8b7c62cf0aca43045b4",
+      "measured_bbox_cm": [
+        100.0,
+        65.0,
+        92.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-machine-item-bound.json",
+          "sha256": "22c30ecf9f47c32e7e7be65415bc80c2d44cbb340373271ffd8052a1abba9c0d"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-item-metadata-bound.json",
+          "sha256": "375d6332ddf893511f7a484bd8dcad47ae67b9f0b3bebe15cf1a5a3d305d767e"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-inspection.json",
+          "sha256": "1f89f693a569ae4b5f9c6b08bba4e110ddc3d54196bf1b840e3cbdf2c5f65183"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-blender-reimport.json",
+          "sha256": "97f657b4b529061a5bc442f8180ea1d08f5d7daa64de95ca0b58da24e367f762"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-parameter-sweep.json",
+          "sha256": "2b76eb117b073f1187a51ae5c6bf0b2e550a70dd43a1fc2327dc399e2b75a845"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-source-contract.json",
+          "sha256": "b2d0571451d5b53f53358dfe92cd159b745bb817366ce2deb32436049d94121c"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-stage2.packet.json",
+          "sha256": "5791e46636ea94fac7c7b0afb3b4c9b21abe75323b0233a834f8fffb8406ca58"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-stage3-ready.json",
+          "sha256": "528fb3946ae1987837cde33a81a2dd8a156178c31b26838f732f71a755f7320a"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-amended-stage3.json",
+          "sha256": "ca3e1f1058447a98794ea3f1a20828ba82e4f28d18527b3cddc6ab78d283caf8"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-source-provenance.json",
+          "sha256": "7b18c6dab75f86825d6d29eedade7f22a2d9a22155293e0616097c07b0635038"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-source-build.json",
+          "sha256": "84a4f81b7ed3bc70a98f808fdd5cc32fcb28e8b5602ab6c26ddab02178211c49"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-rights-recheck.json",
+          "sha256": "39b7fd3c68a95760c3ae57258b372ce51f9a77375a173c0c37dfa1a2ddcd0b30"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-staging-receipt-remote-sha.json",
+          "sha256": "520e8e8e1bd1229524ab246b000fc165174f21e4dcc8a05ab120b9414db0db98"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-claude-windows-remote-get.json",
+          "sha256": "5b06801e060e6920b7c9ee539a38453378efe2a4c22aac0b0208e52726fca444"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-release-workflow-run.json",
+          "sha256": "e38ff22a03f81c926ba99bdf07ca76c85d38d0cf822a1e3f29b99240f1098ab4"
+        }
+      ],
+      "remote_sha256": "97939520f0e86d3eb003e2bbf8cd515118b9969deac85b456bc88c449f60d6b4",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-remote-desktop-qa.json",
+          "sha256": "4561b2d78238da7be5610e55a729903242e44c185939fa816c2dee7ec6dfbb87"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-remote-desktop-qa.png",
+          "sha256": "adeee9763730f5463727505ac54786d7698e9c5029098ab30b7d9a05392233cd"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-independent-vision-review.json",
+          "sha256": "0a7f33fc326b0897d3c10911ddbb153b6516e58cdd2ebbe21e0e17c8a440fda8"
+        },
+        {
+          "path": "docs/asset-admissions/food_prep_station/butcher_block/1.0.0-97939520-independent-reviewed-sheet.png",
+          "sha256": "a085beea80967ea4b36a678634f962a4d2cb2806e666a4b62d3249e1b8805d41"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "97939520f0e86d3eb003e2bbf8cd515118b9969deac85b456bc88c449f60d6b4",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/food_prep_station/butcher_block/1.0.0/97939520f0e86d3eb003e2bbf8cd515118b9969deac85b456bc88c449f60d6b4.glb",
+  "reviewed_at": "2026-11-17T13:37:31.738774+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "97939520f0e86d3eb003e2bbf8cd515118b9969deac85b456bc88c449f60d6b4",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "a085beea80967ea4b36a678634f962a4d2cb2806e666a4b62d3249e1b8805d41"
+  }
+}

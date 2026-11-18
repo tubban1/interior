@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "family": "garage_cabinet",
+  "form": "tall",
+  "generator": "interior_engine.catalog.items.garage_cabinet:tall",
+  "params": {
+    "body": {
+      "default": "lacquer_cream",
+      "description": "Cabinet carcass",
+      "enum": [
+        "metal_dark",
+        "lacquer_sage",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 55,
+      "description": "Cabinet overall depth including door pulls",
+      "maximum": 67,
+      "minimum": 48,
+      "type": "number",
+      "unit": "cm"
+    },
+    "door": {
+      "default": "lacquer_sage",
+      "description": "Front door panels",
+      "enum": [
+        "lacquer_sage",
+        "metal_dark",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 187,
+      "description": "Outside height",
+      "maximum": 210,
+      "minimum": 170,
+      "type": "number",
+      "unit": "cm"
+    },
+    "shelves": {
+      "default": 4,
+      "description": "True internal reinforced shelves",
+      "maximum": 6,
+      "minimum": 3,
+      "type": "integer",
+      "unit": "count"
+    },
+    "width": {
+      "default": 105,
+      "description": "Garage cabinet outside width",
+      "maximum": 130,
+      "minimum": 82,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.garage_cabinet:tall",
+    "param_keys": [
+      "body",
+      "depth",
+      "door",
+      "height",
+      "shelves",
+      "width"
+    ],
+    "schema_sha256": "a59b3662737c3810a531e349c50ec50a2617756a8a9d0e30d94456eb0ac81f7f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/garage_cabinet.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820"
+}

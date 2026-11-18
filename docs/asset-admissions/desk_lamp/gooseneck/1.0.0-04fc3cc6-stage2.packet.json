@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:desk_lamp/form:gooseneck",
+  "attempt_id": "claude-c1-desk-lamp-gooseneck-0c58c70",
+  "contract_sha256": "aaf08443907952939ba5c7670f9936bc9b1c76f88d9d286e02ca8266258b8597",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:49.627778+00:00",
+  "previous_packet_sha256": "d18c5011815a65b979b2fa0c5ea3e9322cc23f02c01640b0840956018f365ca1",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "04fc3cc68bcc5faf0e7f54f3a292f91c43f21e10789dcce102ae84576f1f15fc"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "ef344fee9901546bd5ae09b6d2f7d04fde0b5adbb0da6161a84db5b4edaab40d"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "d85666008341be02cf53218ecad8c4335f1bee18974cb132353c2a0813e6a27b"
+    }
+  ]
+}

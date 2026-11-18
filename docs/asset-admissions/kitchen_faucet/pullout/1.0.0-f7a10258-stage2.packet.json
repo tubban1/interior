@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:kitchen_faucet/form:pullout",
+  "attempt_id": "claude-c1-kitchen-faucet-pullout-0c58c70",
+  "contract_sha256": "1898244b2713e79d2d1ab6b1fe412287221bb3e5a922579d2c9ab36da413fe61",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:44.389134+00:00",
+  "previous_packet_sha256": "e971ce2daa8854d968843ae1c50bf46064f65957d9c45d947a1da86adbe0c93a",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f7a10258786401b454b958546f38b762d0e1b38ff89585e9857c349764818e01"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "75d07a81c95e93a650f3caf97e1c0396f4dd0bbb5c132b184d06bd02fe69ad38"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "defccf9b88cdfe5c0002623ddef5915ac68716edf8709e2e6dfc0095ea0f96e8"
+    }
+  ]
+}

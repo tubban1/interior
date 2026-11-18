@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:washing_machine/form:front_load",
+  "attempt_id": "claude-c1-washing-machine-front-load-b907058",
+  "contract_sha256": "337c4df83a89762ca6afadef375aa066b74430ff5898a65e0f6535e919911dd2",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:01.891781+00:00",
+  "previous_packet_sha256": "42ddfc3b4e310bdde81bf453b63efe5de59a3d5769e9b82aa02a15a17a3bacc6",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "14a872b25ba54ef9d125aeaff309d53ee70a6e6ee64005dc80022410d817e6ca"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "8b466d8f8dadfd26cc95e62088081c07b30a814b19e847b0f73a505013660187"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "67a8c528f7056c8d616b708be633d87f80c4dbb3c0d4f6de0da49f00076da680"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "07622d4554a378157d2f2970681a217e8e14b5bbcce56acfcba94579f519f52f"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "0e2eb482911fedab339bc9fe3b0c0d7aebe59dd725b40b09179c176fa8bf99a4"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "7710fdb9aafc4b63f4a20eb0c300c3b5e47f9973b868bc75359f343523087b2c"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "b91426bfe0effafde1caa83837cc9f2825d3a4a68a675abf8209276b9c78969c"
+    }
+  ]
+}

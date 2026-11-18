@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "floor_mat/door",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "source_glb_sha256": "b0470fdef78de8e5cf7c6220e5d98ae599c0bf5421c20cdbdac84f368da06271",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f5\\renders\\floor_mat__door\\sheet.png",
+  "observations": "75x45 cm door mat with a woven tan coir-style centre inside a dark rubber moulded border with rounded corners. Thin 1.66 cm profile, weave visible from above, no gaps or z-fighting.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "b0470fdef78de8e5cf7c6220e5d98ae599c0bf5421c20cdbdac84f368da06271",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "414b31c24d2a1312a0d9ecc5839ecbf43ec7f41f0b2e793188ac84d7605485bb"
+  },
+  "reviewed_utc": "2026-11-17T17:53:53.393724+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

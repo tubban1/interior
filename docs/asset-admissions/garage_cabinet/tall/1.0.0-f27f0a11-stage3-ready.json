@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:garage_cabinet/form:tall",
+  "attempt_id": "claude-c1-garage-cabinet-tall-1f5428d",
+  "contract_sha256": "cb110876c538ed058dfff5842d17f903c0dd11ca76d8f5510bd51c2dbc5a69a8",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:38.385275+00:00",
+  "previous_packet_sha256": "289282d9caf8c34ff7def4b3104dc8de2af66c83f9b83911ec1c320e7661cfe4",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f27f0a110b8d6dc255e36d585e7572fbc1fd645e01c08da51e2940d8ef397910"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "1fbef0ff10313de24cbd033848df7baed0fd98ad4f60dd14d84dc0b4416c2806"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "836c2f050aeab99a5a5fcec599038624d715d23d4904f2ba94bdee3db668c484"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "59e1381602a5940e70cf47c61fc22690be2496777b93e4520629cd2bc9d5ab22"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "873c9dd5fc80c384569e725b20f9eba901f462a0769ef7fb1f6af6d3a42def17"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "0a59fb7c6db2b875dbe17ca4cb5c6bd0ad9b60c9688b7622929f72d664a7e316"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "3124a5b0cb956ffbe708ee6676af6f60ea46f7feb6cc30ac930930e03bd62145"
+    }
+  ]
+}

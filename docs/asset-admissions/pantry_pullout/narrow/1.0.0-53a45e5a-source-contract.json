@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "family": "pantry_pullout",
+  "form": "narrow",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:pantry_pullout",
+  "params": {
+    "body": {
+      "default": "oak",
+      "description": "Body",
+      "enum": [
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 55,
+      "description": "Depth",
+      "maximum": 70,
+      "minimum": 40,
+      "type": "number",
+      "unit": "cm"
+    },
+    "front": {
+      "default": "lacquer_cream",
+      "description": "Front",
+      "enum": [
+        "lacquer_cream",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 180,
+      "description": "Height",
+      "maximum": 230,
+      "minimum": 140,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 35,
+      "description": "Width",
+      "maximum": 55,
+      "minimum": 25,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:pantry_pullout",
+    "param_keys": [
+      "body",
+      "depth",
+      "front",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "05cedd7d175ee40a0d803e31f60894b6c18f3696d3d1c6230a0126d48f6333e6"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/pantry_pullout.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

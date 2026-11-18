@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 28,
+    "height": 170,
+    "trim": "metal_dark",
+    "width": 180
+  },
+  "bbox_cm": {
+    "max": [
+      89.936,
+      13.936,
+      170.0
+    ],
+    "min": [
+      -89.936,
+      -13.936,
+      0.0
+    ],
+    "size": [
+      179.872,
+      27.872,
+      170.0
+    ]
+  },
+  "clamps": [],
+  "family": "decorative_screen",
+  "form": "slatted",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 30,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "decorative_screen_slatted_c1ce02db23154732",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        89.936,
+        13.936,
+        170.0
+      ],
+      "min": [
+        -89.936,
+        -13.936,
+        0.0
+      ],
+      "size": [
+        179.872,
+        27.872,
+        170.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Three framed room divider panels with individual vertical timber slats, hinges and stabilizing feet",
+    "mount": "floor",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "f8417b934c1a92435b25f5c2da0f120bcc7063b338e645f84840f096f7bf387c",
+  "version": "1.0"
+}

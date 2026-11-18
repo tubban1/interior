@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:reception_desk/form:return_counter",
+  "attempt_id": "claude-c1-reception-desk-return-counter-0c58c70",
+  "contract_sha256": "26286fafc1639db0f4d66b9066fed53a1a24b03052dbd254e9067850cb25a01b",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:42.937528+00:00",
+  "previous_packet_sha256": "f1956f0e9ffb367dd2d33a3277bd2d19be233446e5aa55b270f4c8f43d7f5fa6",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "1b55e4b39b41c44574d95e559747b4dfa99066e177125c00dd6e6478c21b9b14"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "ffbeb0db6998915fd1e4c48259d99265e161b2b13380be0536b3762fa74cbbe9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "53cf50e67b2b0b05ed6ab8dc5b1f552eb436c8048b0d493b3c4c15dc310596f7"
+    }
+  ]
+}

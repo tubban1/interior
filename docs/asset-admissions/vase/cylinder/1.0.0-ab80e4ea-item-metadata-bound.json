@@ -1,0 +1,152 @@
+{
+  "actual_params": {
+    "contents": "eucalyptus",
+    "diameter": 13,
+    "finish": "ceramic",
+    "flare": 4,
+    "height": 26,
+    "seed": 4,
+    "stems": 5
+  },
+  "bbox_cm": {
+    "max": [
+      10.29,
+      11.103,
+      48.343
+    ],
+    "min": [
+      -12.399,
+      -12.222,
+      0.0
+    ],
+    "size": [
+      22.689,
+      23.324,
+      48.343
+    ]
+  },
+  "clamps": [],
+  "family": "vase",
+  "form": "cylinder",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic",
+        "mean_srgb": [
+          0.8678,
+          0.8351,
+          0.7788
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_bisque",
+        "mean_srgb": [
+          0.7889,
+          0.7211,
+          0.6241
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2308
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leaf_eucalyptus",
+        "mean_srgb": [
+          0.5586,
+          0.638,
+          0.6202
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leaf_eucalyptus_dark",
+        "mean_srgb": [
+          0.4842,
+          0.5636,
+          0.5457
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/stem_green",
+        "mean_srgb": [
+          0.4229,
+          0.4719,
+          0.2868
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      }
+    ],
+    "mesh_objects": 3,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "vase_cylinder_edc7b7864332d980",
+  "layout_rules": [
+    {
+      "description": "Core vessel of a tabletop group: on a dining / coffee / side table, sideboard or shelf support_surface, >= 4 cm from the edge; one vase (with its stems) = one decor group; avoid identical vases side by side",
+      "relation": "on_top",
+      "room_functions": [
+        "living",
+        "dining",
+        "bedroom",
+        "multi_use",
+        "study"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        10.29,
+        11.103,
+        48.343
+      ],
+      "min": [
+        -12.399,
+        -12.222,
+        0.0
+      ],
+      "size": [
+        22.689,
+        23.324,
+        48.343
+      ]
+    },
+    "clearance_cm": {
+      "top": 5
+    },
+    "decor": {
+      "canopy_cm": [
+        22.69,
+        23.32
+      ],
+      "category": "vase",
+      "footprint_area_cm2": 160.4,
+      "footprint_cm": [
+        14.29,
+        14.29
+      ],
+      "footprint_shape": "round",
+      "groups": 1,
+      "host_surface": "surface"
+    },
+    "description": "Straight thrown cylinder vase with a slight flare and rolled lip, optional silver-dollar eucalyptus (decussate coin leaves) or branches.",
+    "mount": "surface",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c93032424101178a0fa6227666bca87bc8c8e5f33d2e79e910f034e5fc53d5df",
+  "version": "1.0"
+}

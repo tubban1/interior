@@ -1,0 +1,124 @@
+{
+  "actual_params": {
+    "bow": "on",
+    "depth": 22,
+    "height": 7,
+    "paper": "gift_kraft",
+    "ribbon": "cross",
+    "ribbon_color": "ribbon_rust",
+    "ribbon_width": 2.0,
+    "seed": 2,
+    "width": 30
+  },
+  "bbox_cm": {
+    "max": [
+      15.16,
+      11.16,
+      13.144
+    ],
+    "min": [
+      -15.16,
+      -11.16,
+      0.0
+    ],
+    "size": [
+      30.32,
+      22.32,
+      13.144
+    ]
+  },
+  "clamps": [],
+  "family": "gift_box",
+  "form": "flat",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/gift_kraft_grain",
+        "mean_srgb": [
+          0.7174,
+          0.5591,
+          0.3852
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ribbon_rust",
+        "mean_srgb": [
+          0.6054,
+          0.2946,
+          0.1862
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.125
+      }
+    ],
+    "mesh_objects": 5,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "gift_box_flat_e35f9080e20c0d68",
+  "layout_rules": [
+    {
+      "description": "On a dining / coffee / side table, sideboard or bed beside the cake or at a place setting; 1-3 boxes of different sizes stacked or grouped count as ONE decor group",
+      "relation": "on_top",
+      "room_functions": [
+        "dining",
+        "living",
+        "bedroom",
+        "multi_use"
+      ]
+    },
+    {
+      "description": "Large boxes may also stand on the floor beside a sofa / tree, not in a walkway",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        15.16,
+        11.16,
+        13.144
+      ],
+      "min": [
+        -15.16,
+        -11.16,
+        0.0
+      ],
+      "size": [
+        30.32,
+        22.32,
+        13.144
+      ]
+    },
+    "clearance_cm": {
+      "top": 2
+    },
+    "decor": {
+      "canopy_cm": [
+        30.32,
+        22.32
+      ],
+      "category": "gift",
+      "footprint_area_cm2": 660.0,
+      "footprint_cm": [
+        30.0,
+        22.0
+      ],
+      "footprint_shape": "rect",
+      "groups": 1,
+      "host_surface": "surface"
+    },
+    "description": "Flat gift box (clothes / book size): grained kraft-wrapped body and lid, satin ribbon turning over the lid edge, low bow with two loops and draped tails.",
+    "mount": "surface",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "1fe0fd47fd2b0f747614709be181bcc9a6e9e53fedb20b82db8904c9030424fa",
+  "version": "1.0"
+}

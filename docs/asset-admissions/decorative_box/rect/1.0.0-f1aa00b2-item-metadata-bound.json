@@ -1,0 +1,96 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 24,
+    "height": 17,
+    "trim": "metal_dark",
+    "width": 33
+  },
+  "bbox_cm": {
+    "max": [
+      16.5,
+      12.0,
+      17.0
+    ],
+    "min": [
+      -16.5,
+      -12.0,
+      0.0
+    ],
+    "size": [
+      33.0,
+      24.0,
+      17.0
+    ]
+  },
+  "clamps": [],
+  "family": "decorative_box",
+  "form": "rect",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 10,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "decorative_box_rect_c35110510e1cb37b",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        16.5,
+        12.0,
+        17.0
+      ],
+      "min": [
+        -16.5,
+        -12.0,
+        0.0
+      ],
+      "size": [
+        33.0,
+        24.0,
+        17.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Lidded decorative keepsake box with base, visible inset lip and raised pull",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5b4ec9a46d410a66909f2be40b09c071a0a09aa21dbbffb109c4b94bba59b595",
+  "version": "1.0"
+}

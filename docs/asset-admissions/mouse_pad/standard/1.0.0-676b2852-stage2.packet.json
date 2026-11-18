@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:mouse_pad/form:standard",
+  "attempt_id": "claude-c1-mouse-pad-standard-1f5428d",
+  "contract_sha256": "aee32f74cc2ccb867078e5f319cf72c6cb31575fd68ba6ace65dbba0b67e6f88",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:39.959319+00:00",
+  "previous_packet_sha256": "aca3bdb502236d9b0cd3e2de99883c3521a187631a83cffda44e9344a7cad1fa",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "676b285232b3dac781b434532f9c8d14759c8a0d5461aa932e23b05672f8fcf5"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "af313e466203e00a140d35906c5614ed9806a69c0e5b35456dcfee071f41fd07"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "e136f2ebd1b11e6975f60e578872d8ee647e3ec08e4a1d0e0f6d6315afcbb545"
+    }
+  ]
+}

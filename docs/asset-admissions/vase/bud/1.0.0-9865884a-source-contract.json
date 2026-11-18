@@ -1,0 +1,94 @@
+{
+  "version": "1.0",
+  "family": "vase",
+  "form": "bud",
+  "generator": "interior_engine.catalog.items.vase:bud",
+  "params": {
+    "contents": {
+      "default": "flower",
+      "description": "A single flower stem",
+      "enum": [
+        "none",
+        "flower"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "diameter": {
+      "default": 7,
+      "description": "Body diameter",
+      "maximum": 11,
+      "minimum": 5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "glass",
+      "description": "Glazed ceramic (cream / sage / charcoal), raw terracotta, or clear glass (3 mm wall)",
+      "enum": [
+        "ceramic",
+        "ceramic_sage",
+        "ceramic_charcoal",
+        "terracotta",
+        "glass"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 11,
+      "description": "Vessel height",
+      "maximum": 18,
+      "minimum": 7,
+      "type": "number",
+      "unit": "cm"
+    },
+    "seed": {
+      "default": 4,
+      "description": "Variation seed for stems / leaves (deterministic)",
+      "maximum": 9999,
+      "minimum": 0,
+      "type": "integer",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "contents": {
+        "override": {
+          "default": "flower",
+          "description": "A single flower stem",
+          "enum": [
+            "none",
+            "flower"
+          ]
+        }
+      },
+      "diameter": {
+        "override": {
+          "default": 7,
+          "description": "Body diameter",
+          "maximum": 11,
+          "minimum": 5
+        }
+      },
+      "finish": {
+        "override": {
+          "default": "glass"
+        }
+      }
+    },
+    "generator": "interior_engine.catalog.items.vase:bud",
+    "param_keys": [
+      "contents",
+      "diameter",
+      "finish",
+      "height",
+      "seed"
+    ],
+    "schema_sha256": "4e67b9b191a6d4bbee8f638bdb82d3eb65d9abfd3edb7c7725bafd34d0d1b170"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/vase.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

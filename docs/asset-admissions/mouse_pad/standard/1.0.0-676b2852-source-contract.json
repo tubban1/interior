@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "family": "mouse_pad",
+  "form": "standard",
+  "generator": "interior_engine.catalog.items.mouse_pad:generate",
+  "params": {
+    "depth": {
+      "default": 24,
+      "description": "Assembled depth cm",
+      "maximum": 27.6,
+      "minimum": 20.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Existing PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 0.4,
+      "description": "Cloth pad thickness cm (real cloth pads are 0.3-0.5 cm)",
+      "maximum": 0.5,
+      "minimum": 0.3,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 30,
+      "description": "Assembled width cm",
+      "maximum": 34.5,
+      "minimum": 25.5,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.mouse_pad:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "3e98c2e131c1af9e63f9da94969a753669a5fe7c8b010d93e8138e0357d34b02"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/mouse_pad.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820"
+}

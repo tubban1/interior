@@ -1,0 +1,113 @@
+{
+  "actual_params": {
+    "creases": 1.0,
+    "dimple": 0.12,
+    "fabric": "linen_oat",
+    "fill": 15,
+    "lean": 10,
+    "piping": "self",
+    "pose": "upright",
+    "seed": 2,
+    "size": 45
+  },
+  "bbox_cm": {
+    "max": [
+      23.1,
+      9.081,
+      44.298
+    ],
+    "min": [
+      -23.1,
+      -9.081,
+      0.0
+    ],
+    "size": [
+      46.2,
+      18.161,
+      44.298
+    ]
+  },
+  "clamps": [],
+  "family": "cushion",
+  "form": "square",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      }
+    ],
+    "mesh_objects": 2,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "cushion_square_6bfce7464f3ae45f",
+  "layout_rules": [
+    {
+      "description": "On a sofa / armchair seat against the back (pose upright) or on a bed against the headboard; 2-5 per sofa, mixed sizes, larger behind smaller; the whole cushion set on one host counts as ONE decor group (metadata.decor.groups = 0 per cushion, count the set once)",
+      "relation": "on_top",
+      "room_functions": [
+        "living",
+        "bedroom",
+        "multi_use"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        23.1,
+        9.081,
+        44.298
+      ],
+      "min": [
+        -23.1,
+        -9.081,
+        0.0
+      ],
+      "size": [
+        46.2,
+        18.161,
+        44.298
+      ]
+    },
+    "clearance_cm": {
+      "front": 5
+    },
+    "decor": {
+      "canopy_cm": [
+        46.2,
+        18.16
+      ],
+      "category": "cushion",
+      "footprint_area_cm2": 839.0,
+      "footprint_cm": [
+        46.2,
+        18.16
+      ],
+      "footprint_shape": "rect",
+      "groups": 0,
+      "host_surface": "surface"
+    },
+    "description": "Square scatter cushion: one stuffed slub-weave cover with full rounded edges, soft corners, gathered piped seam, centre dip.",
+    "mount": "surface",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c5f1fc275b120ece3f18cb2bb59c48d94532233645bb0136a5dde839934db73c",
+  "version": "1.0"
+}

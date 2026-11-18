@@ -1,0 +1,103 @@
+{
+  "actual_params": {
+    "depth": 24,
+    "finish": "oak",
+    "height": 0.4,
+    "width": 30
+  },
+  "bbox_cm": {
+    "max": [
+      15.0,
+      12.0,
+      0.39
+    ],
+    "min": [
+      -15.0,
+      -12.0,
+      0.0
+    ],
+    "size": [
+      30.0,
+      24.0,
+      0.39
+    ]
+  },
+  "clamps": [],
+  "family": "mouse_pad",
+  "form": "standard",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cable_dark",
+        "mean_srgb": [
+          0.1814,
+          0.1752,
+          0.1607
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/woven_binding_ink",
+        "mean_srgb": [
+          0.2132,
+          0.2601,
+          0.3065
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      }
+    ],
+    "mesh_objects": 2,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "mouse_pad_standard_c1271ee793e2596c",
+  "layout_rules": [
+    {
+      "description": "Reference clearance and placement only",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        15.0,
+        12.0,
+        0.39
+      ],
+      "min": [
+        -15.0,
+        -12.0,
+        0.0
+      ],
+      "size": [
+        30.0,
+        24.0,
+        0.39
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "material_slots": {
+        "binding": "cable_dark",
+        "cloth": "woven_binding_ink"
+      },
+      "topology": "single woven cloth body with a continuous welded stitched binding"
+    },
+    "description": "Distinct functional topology for mouse_pad/standard; reference asset only, no safety certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "ee71682cd5f288c8dd0165ed85a55116777d39bc88ec4af54740fd11403bcaa7",
+  "version": "1.0"
+}

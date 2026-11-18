@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T19:12:00.560745+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "kitchen_island_cooktop_6f860b54787677b7",
+  "family": "kitchen_island",
+  "form": "cooktop",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-desktop-browser.json",
+          "sha256": "d7f1f3af6f14041b5828e3e87c4a5b76dd3fdaae3e73acfd7799b96eeb4f7036"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-desktop-browser.png",
+          "sha256": "2a0380f982d45ada837f35b945089a2fea52d0efaf508294d2009a459b836a05"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-mobile-browser.json",
+          "sha256": "bcaffd604db591c0865d66005cab4764947d10f915a070661af63bc140d2b0e3"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-mobile-browser.png",
+          "sha256": "77e2240d74458fd14b798ab902a85ea11a87927e9520659dce2869ab542dd28b"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "3d8784cf32c677a87f1d483336cdd19b26cbd936c5681ca2fc5c200abcf421f3",
+      "measured_bbox_cm": [
+        180.0,
+        95.0,
+        92.72
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-machine-item-bound.json",
+          "sha256": "19aa1e0467e4c6b3f56b33ee094c48f17550619d6a5ac62be9c658b18aa893e0"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-item-metadata-bound.json",
+          "sha256": "aa51f4182948c0b7c714df006b36d1fba1eeadeac7e411dabae6231b7174e507"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-inspection.json",
+          "sha256": "2b453020d691d5da84cb878b991b73f4afeb355d98e1bdb2b06ab6332c93d219"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-blender-reimport.json",
+          "sha256": "3dc2e1459e783fb63890cb35812e0ac922c116abfb5ce8b51c6a7bc9628bb9d1"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-parameter-sweep.json",
+          "sha256": "36581467e0b45476942115ae955dd51baa5a44c41740b06b01962f77bcf3b050"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-source-contract.json",
+          "sha256": "2ff09710d28f34948019682c783fc1ef1267473d9c38b7a02fc286ab4d90f45d"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-stage2.packet.json",
+          "sha256": "53d1347c3dc768b25e38fe18462c24f0ac6c367852bc8334a3b3628b32e3e5d9"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-stage3-ready.json",
+          "sha256": "7df084be7a7b6199077c0b4a61fca88517155dfaa8fdd7badb2263bdfc16ea49"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-amended-stage3.json",
+          "sha256": "9f8a55f213cc57f7a55b627e64b98d8d0aebac4a312f3b614f0a3a25d3cef707"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-source-provenance.json",
+          "sha256": "3791273c5aadce97fb6965fce5469c111b261c13165f9cddf8703a1a488daea2"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-source-build.json",
+          "sha256": "c8e6ea7acc0c28817376b1b26f64904dd312b662d8e8515e510f7a1785d311a9"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-rights-recheck.json",
+          "sha256": "fa39ca6f7eb644e99a885722e40182b9c80c3ad4d870a575442e680fd386630b"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-staging-receipt-remote-sha.json",
+          "sha256": "edbaaddf55662d8eab7bca8ac9c673f555c3108444fb045d91440fc07ecbb4bf"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-claude-windows-remote-get.json",
+          "sha256": "762bab54c7cf0144d71de744d38db047965550b543a8b4616fab4cbce910dcdd"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-release-workflow-run.json",
+          "sha256": "e38ff22a03f81c926ba99bdf07ca76c85d38d0cf822a1e3f29b99240f1098ab4"
+        }
+      ],
+      "remote_sha256": "520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-remote-desktop-qa.json",
+          "sha256": "d7f1f3af6f14041b5828e3e87c4a5b76dd3fdaae3e73acfd7799b96eeb4f7036"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-remote-desktop-qa.png",
+          "sha256": "2a0380f982d45ada837f35b945089a2fea52d0efaf508294d2009a459b836a05"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-independent-vision-review.json",
+          "sha256": "f335de908746df983fdc15fd1b1fa7433c0c400ae59bd3a200e31f6c1bc7553a"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_island/cooktop/1.0.0-520d45bd-independent-reviewed-sheet.png",
+          "sha256": "17a601af2e42b1e086ff8d910f67968f80537c80ccf770ed1bd4f04e62802f1c"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/kitchen_island/cooktop/1.0.0/520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d.glb",
+  "reviewed_at": "2026-11-18T00:07:20.730234+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "17a601af2e42b1e086ff8d910f67968f80537c80ccf770ed1bd4f04e62802f1c"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:retail_slatwall_bay/form:t_slot",
+  "attempt_id": "claude-c1-retail-slatwall-bay-t-slot-a3a9a40",
+  "contract_sha256": "563d0f6c751fbfd7a14be1e28da4c2f94d84a822904fac95c7856d0b38b896fa",
+  "source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:33.676708+00:00",
+  "previous_packet_sha256": "4a8402657f087166a2224faffa41802650c618149edc9d9a02c54ea9f32cc86c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "c8577650ec21d91b89640f0778106e063a406ee09eee4df400e6f1df98c2bb9d"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "a1cfa17e42f85625cd271a7d67e530b916dc45132fde17f3668f8bd3a48dd2d9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8bf85553f74745645f099ca7908ba59e35ef459efdd9d76101e704466a32facd"
+    }
+  ]
+}

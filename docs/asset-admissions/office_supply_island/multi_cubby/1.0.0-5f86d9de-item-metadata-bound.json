@@ -1,0 +1,136 @@
+{
+  "actual_params": {
+    "columns": 3,
+    "depth": 70,
+    "edge": "metal_dark",
+    "height": 110,
+    "rows": 3,
+    "shell": "oak",
+    "width": 140
+  },
+  "bbox_cm": {
+    "max": [
+      70.0,
+      35.0,
+      110.0
+    ],
+    "min": [
+      -70.0,
+      -35.0,
+      0.0
+    ],
+    "size": [
+      140.0,
+      70.0,
+      110.0
+    ]
+  },
+  "clamps": [],
+  "family": "office_supply_island",
+  "form": "multi_cubby",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 20,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "office_supply_island_multi_cubby_7a66a32213a4f5c2",
+  "layout_rules": [
+    {
+      "description": "Leave access aisles on both open faces.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        70.0,
+        35.0,
+        110.0
+      ],
+      "min": [
+        -70.0,
+        -35.0,
+        0.0
+      ],
+      "size": [
+        140.0,
+        70.0,
+        110.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 90,
+      "front": 90,
+      "left": 50,
+      "right": 50
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "double_access": true,
+        "floor_contact": "plinth",
+        "load_rating": "not_certified"
+      },
+      "fixed_parts": [
+        "center_spine",
+        "plinth"
+      ],
+      "material_slots": {
+        "edge": "counter_and_labels",
+        "shell": "cabinet_body"
+      },
+      "stretch_zone": [
+        "top_counter",
+        "bottom_deck",
+        "center_spine"
+      ]
+    },
+    "description": "Freestanding double-sided open stationery storage island, with cubby dividers, shelves, counter and label strips; static furniture, not load-certified.",
+    "mount": "floor",
+    "role": "office",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          110
+        ],
+        "kind": "storage",
+        "max_load_kg": 10,
+        "name": "top_counter",
+        "size_cm": [
+          140,
+          70
+        ],
+        "surface_height_cm": 110
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "b0730d27a3336a0e7612d3379e9332479648e3ddc9dfae845dbf0722487c8184",
+  "version": "1.0"
+}

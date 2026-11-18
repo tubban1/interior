@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:kitchen_island/form:cooktop",
+  "attempt_id": "claude-c1-kitchen-island-cooktop-e58af96",
+  "contract_sha256": "05054bff6ce9245be85533661b39b36ccce78cf61e7009b3d36fecd3e949787d",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T19:12:00.320890+00:00",
+  "previous_packet_sha256": "68dd07c54e2d2a05f60b11a0aa200e5a441b3e68ab8f75ccdefb3339f6b3f6cd",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "7b3116c152a2ad074b8e20dfe01904cbc0189230cf598ead000f31d2edb942b8"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "1592cb0d147041ab09af721f7f386d73a060ae5c6967d83eaa92aea84c844ee1"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "17a601af2e42b1e086ff8d910f67968f80537c80ccf770ed1bd4f04e62802f1c"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "b1b40879d816b0df634eb6807ae5698f9252d7e43e35020cfa603958d71b5a35"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "3d8784cf32c677a87f1d483336cdd19b26cbd936c5681ca2fc5c200abcf421f3"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "36581467e0b45476942115ae955dd51baa5a44c41740b06b01962f77bcf3b050"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "3f931129f7e52a31245f41124add5176553e0a62eeb4c4bb0ff3db3e7924e649"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "2a0380f982d45ada837f35b945089a2fea52d0efaf508294d2009a459b836a05"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "77e2240d74458fd14b798ab902a85ea11a87927e9520659dce2869ab542dd28b"
+    }
+  ]
+}

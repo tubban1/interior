@@ -1,0 +1,159 @@
+{
+  "actual_params": {
+    "cabinet": "oak",
+    "depth": 95,
+    "height": 92,
+    "top": "marble_white",
+    "width": 180
+  },
+  "bbox_cm": {
+    "max": [
+      90.0,
+      47.5,
+      92.72
+    ],
+    "min": [
+      -90.0,
+      -47.5,
+      0.0
+    ],
+    "size": [
+      180.0,
+      95.0,
+      92.72
+    ]
+  },
+  "clamps": [],
+  "family": "kitchen_island",
+  "form": "cooktop",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_ceramic_black",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/marble_white",
+        "mean_srgb": [
+          0.8502,
+          0.8337,
+          0.8036
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/stone_light",
+        "mean_srgb": [
+          0.8339,
+          0.7933,
+          0.7279
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 37,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "kitchen_island_cooktop_6f860b54787677b7",
+  "layout_rules": [
+    {
+      "description": "Illustrative non-engineered kitchen component; verify clearance and installation.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        90.0,
+        47.5,
+        92.72
+      ],
+      "min": [
+        -90.0,
+        -47.5,
+        0.0
+      ],
+      "size": [
+        180.0,
+        95.0,
+        92.72
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 60
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "electric_installation": "illustrative_only"
+      },
+      "fixed_parts": [
+        "worktop_slab",
+        "ceramic_hob",
+        "island_base"
+      ],
+      "material_slots": {
+        "carcass": "wood",
+        "top": "marble"
+      }
+    },
+    "description": "Kitchen island with induction rings, drawers, shelves and worktop",
+    "mount": "floor",
+    "role": "kitchen",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          92
+        ],
+        "kind": "countertop",
+        "max_load_kg": 40,
+        "name": "island_top",
+        "size_cm": [
+          180,
+          95
+        ],
+        "surface_height_cm": 92
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3a4d28091358cb75016fd3273fef3d798a7efe8eed90cbdbb5dedf4f25d75cb4",
+  "version": "1.0"
+}

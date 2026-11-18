@@ -1,0 +1,401 @@
+{
+  "actual_params": {
+    "bulb_style": "globe",
+    "bulbs": 15,
+    "color_temperature": 2200,
+    "lead": 25,
+    "length": 200,
+    "sag": 22,
+    "swags": 3
+  },
+  "bbox_cm": {
+    "max": [
+      104.83,
+      0.0,
+      1.3
+    ],
+    "min": [
+      -102.171,
+      -5.291,
+      -31.335
+    ],
+    "size": [
+      207.001,
+      5.291,
+      32.635
+    ]
+  },
+  "clamps": [],
+  "family": "string_lights",
+  "form": "wall_drape",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/bulb_glass_amber",
+        "mean_srgb": [
+          0.8863,
+          0.6667,
+          0.3608
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/bulb_string_lit",
+        "mean_srgb": [
+          1.0,
+          0.9451,
+          0.8392
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cable_dark",
+        "mean_srgb": [
+          0.1814,
+          0.1752,
+          0.1607
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 8,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "string_lights_wall_drape_93f66a1ca05d7094",
+  "layout_rules": [
+    {
+      "description": "Hooks on a free wall above the sofa, bed headboard, sideboard or dining bench: hook line 150-220 cm above the floor, lowest bulb >= 25 cm above the furniture top / head height of seated people and >= 30 cm from lamps, curtains and shelves; centred on the furniture below it",
+      "relation": "wall",
+      "room_functions": [
+        "living",
+        "bedroom",
+        "dining",
+        "multi_use"
+      ]
+    },
+    {
+      "description": "Counts as one wall decor group; do not combine with large art on the same wall section",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        104.83,
+        0.0,
+        1.3
+      ],
+      "min": [
+        -102.171,
+        -5.291,
+        -31.335
+      ],
+      "size": [
+        207.001,
+        5.291,
+        32.635
+      ]
+    },
+    "clearance_cm": {
+      "above_floor_min": 120,
+      "front": 10,
+      "to_lamp": 30
+    },
+    "decor": {
+      "canopy_cm": [
+        207.0,
+        5.29
+      ],
+      "category": "wall_lights",
+      "footprint_area_cm2": 1095.2,
+      "footprint_cm": [
+        207.0,
+        5.29
+      ],
+      "footprint_shape": "rect",
+      "groups": 1,
+      "host_surface": "wall"
+    },
+    "description": "Festoon string lights hung on a wall in catenary swags from black steel cup hooks; clear glass bulbs with warm 2200 K LED filament cores. Origin = hook line centre on the wall face (y=0), hangs to -Z, room on -Y.",
+    "light_sources": [
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_00",
+        "object": "bulbs",
+        "position_cm": [
+          -95.24,
+          -2.8,
+          -10.95
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_01",
+        "object": "bulbs",
+        "position_cm": [
+          -82.82,
+          -2.8,
+          -21.85
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_02",
+        "object": "bulbs",
+        "position_cm": [
+          -67.05,
+          -2.8,
+          -26.44
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_03",
+        "object": "bulbs",
+        "position_cm": [
+          -51.18,
+          -2.8,
+          -22.23
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_04",
+        "object": "bulbs",
+        "position_cm": [
+          -38.58,
+          -2.8,
+          -11.54
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_05",
+        "object": "bulbs",
+        "position_cm": [
+          -28.33,
+          -2.8,
+          -11.24
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_06",
+        "object": "bulbs",
+        "position_cm": [
+          -15.82,
+          -2.8,
+          -22.04
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_07",
+        "object": "bulbs",
+        "position_cm": [
+          0.0,
+          -2.8,
+          -26.47
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_08",
+        "object": "bulbs",
+        "position_cm": [
+          15.82,
+          -2.8,
+          -22.04
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_09",
+        "object": "bulbs",
+        "position_cm": [
+          28.33,
+          -2.8,
+          -11.24
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_10",
+        "object": "bulbs",
+        "position_cm": [
+          38.58,
+          -2.8,
+          -11.54
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_11",
+        "object": "bulbs",
+        "position_cm": [
+          51.18,
+          -2.8,
+          -22.23
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_12",
+        "object": "bulbs",
+        "position_cm": [
+          67.05,
+          -2.8,
+          -26.44
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_13",
+        "object": "bulbs",
+        "position_cm": [
+          82.82,
+          -2.8,
+          -21.85
+        ],
+        "power_w": 0.5
+      },
+      {
+        "color_temperature_k": 2200,
+        "glow_objects": [
+          "bulbs"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 40,
+        "name": "bulb_14",
+        "object": "bulbs",
+        "position_cm": [
+          95.24,
+          -2.8,
+          -10.95
+        ],
+        "power_w": 0.5
+      }
+    ],
+    "mount": "wall",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "91402e91bbc2b49b9d8690ec71c0e053a36fe69a0c8a633acf48026d2219f410",
+  "version": "1.0"
+}

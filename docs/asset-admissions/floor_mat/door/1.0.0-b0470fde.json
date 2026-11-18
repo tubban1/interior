@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T19:10:14.821402+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "floor_mat_door_fc229b935bf7c562",
+  "family": "floor_mat",
+  "form": "door",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-desktop-browser.json",
+          "sha256": "63fab61599dd32b3702a09981a9f3f1ad6777ae964d808aebef1abd7b64c8113"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-desktop-browser.png",
+          "sha256": "9139ce83d248d7b54a495150f5ea7f8cc952e069089ac2051a32666834b426b8"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-mobile-browser.json",
+          "sha256": "9ec5abb2670437a8627a2f819f7ca4392ffcf4077c25941137551af407afed1e"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-mobile-browser.png",
+          "sha256": "7279633199173927eccc9170cad0dd0bf0cd83fc17d3eb7eb15dacccd2036e60"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "b0bce60d69b1e2b16eb2cac54dfb061d811bb55e828db841b68a0f000556a06b",
+      "measured_bbox_cm": [
+        75.0,
+        45.0,
+        1.66
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-machine-item-bound.json",
+          "sha256": "399523c1a1189f492a30899a71c3d6afe9eecc1148143b97024e88fa9bd49835"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-item-metadata-bound.json",
+          "sha256": "30add390bcef0b4f9ee2679f9e2d074b5971fc235c3652a60087b178310a9b16"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-inspection.json",
+          "sha256": "f99aebc0246e7d9d7d1e92b8ecf529db874ce2f5f5b65d74bcd9c16986444a6b"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-blender-reimport.json",
+          "sha256": "ac9f5b872caa6b1a0140dd26330acb8192ef2196563199f3f40cb88a9dbdd040"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-parameter-sweep.json",
+          "sha256": "272c7d37045bc6722e300c3b88bf2e5454303709df5e584b6751fd4b37598b66"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-source-contract.json",
+          "sha256": "d16aefe340a1fab906709eaf647b41e27e86d4ecc42e5379aab3d47c1608bb03"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-stage2.packet.json",
+          "sha256": "93becec84b8b72888f9482efb7f0da465227f2ea4f4b4f2da28d2a681b50cba9"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-stage3-ready.json",
+          "sha256": "b166769858f03b8f2f911010d95842112807299db30e68963e34d3bd749c53e4"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-amended-stage3.json",
+          "sha256": "5bb7381fc1064f7d3ead1c9f4d5c3f58f44b45da802ace2ad0687fa24ac122fb"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-source-provenance.json",
+          "sha256": "db11f6dfd2873f507621450b117e3f5ca3044a7d4869490d1824820c847e2468"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-source-build.json",
+          "sha256": "5e5207de5c17cc7fea777b46a6a5dc4d2affb146e66925bf980de41c08e42415"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-rights-recheck.json",
+          "sha256": "b04c01368e1e2a8276cb0783f08e9242e59591c2a4e12ad3dfa83328723ba5cd"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-staging-receipt-remote-sha.json",
+          "sha256": "87eb736fbcd973927932f87f36e276cffc802ece2c93bcb62282fce451c87e57"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-claude-windows-remote-get.json",
+          "sha256": "87c81f5e44a29f75f51f47bd16794c4e6ada49874415b0d61c828662a425cf70"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-release-workflow-run.json",
+          "sha256": "e38ff22a03f81c926ba99bdf07ca76c85d38d0cf822a1e3f29b99240f1098ab4"
+        }
+      ],
+      "remote_sha256": "b0470fdef78de8e5cf7c6220e5d98ae599c0bf5421c20cdbdac84f368da06271",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-remote-desktop-qa.json",
+          "sha256": "63fab61599dd32b3702a09981a9f3f1ad6777ae964d808aebef1abd7b64c8113"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-remote-desktop-qa.png",
+          "sha256": "9139ce83d248d7b54a495150f5ea7f8cc952e069089ac2051a32666834b426b8"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-independent-vision-review.json",
+          "sha256": "8caf2eefd33037a914be5205e6540b4fdaf8de5be15630e8271d5cf5c23a93f3"
+        },
+        {
+          "path": "docs/asset-admissions/floor_mat/door/1.0.0-b0470fde-independent-reviewed-sheet.png",
+          "sha256": "414b31c24d2a1312a0d9ecc5839ecbf43ec7f41f0b2e793188ac84d7605485bb"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "b0470fdef78de8e5cf7c6220e5d98ae599c0bf5421c20cdbdac84f368da06271",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/floor_mat/door/1.0.0/b0470fdef78de8e5cf7c6220e5d98ae599c0bf5421c20cdbdac84f368da06271.glb",
+  "reviewed_at": "2026-11-17T17:53:53.393724+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "b0470fdef78de8e5cf7c6220e5d98ae599c0bf5421c20cdbdac84f368da06271",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "414b31c24d2a1312a0d9ecc5839ecbf43ec7f41f0b2e793188ac84d7605485bb"
+  }
+}

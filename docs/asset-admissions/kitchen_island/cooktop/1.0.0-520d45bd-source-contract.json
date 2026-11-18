@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "family": "kitchen_island",
+  "form": "cooktop",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_island_cooktop",
+  "params": {
+    "cabinet": {
+      "default": "oak",
+      "description": "Island base",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 95,
+      "description": "Island depth",
+      "maximum": 115,
+      "minimum": 75,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 92,
+      "description": "Worktop height",
+      "maximum": 100,
+      "minimum": 85,
+      "type": "number",
+      "unit": "cm"
+    },
+    "top": {
+      "default": "marble_white",
+      "description": "Worktop",
+      "enum": [
+        "marble_white",
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 180,
+      "description": "Island width",
+      "maximum": 240,
+      "minimum": 140,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_island_cooktop",
+    "param_keys": [
+      "cabinet",
+      "depth",
+      "height",
+      "top",
+      "width"
+    ],
+    "schema_sha256": "c23725a35e3bb535253f37bfda0fb43435d73d2cb818c20ba2b65f203f47d95e"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/kitchen_island.json + parameter_system.native_descriptors at registry commit 4fb7ea9b1ff58d6d32378495a10fa124fe559453; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "4fb7ea9b1ff58d6d32378495a10fa124fe559453",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}

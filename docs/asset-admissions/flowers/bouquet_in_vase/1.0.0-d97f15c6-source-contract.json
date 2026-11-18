@@ -1,0 +1,107 @@
+{
+  "version": "1.0",
+  "family": "flowers",
+  "form": "bouquet_in_vase",
+  "generator": "interior_engine.catalog.items.flowers:bouquet_in_vase",
+  "params": {
+    "head_size": {
+      "default": 6.5,
+      "description": "Flower head diameter",
+      "maximum": 10,
+      "minimum": 4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 36,
+      "description": "Overall height to the top flower",
+      "maximum": 70,
+      "minimum": 25,
+      "type": "number",
+      "unit": "cm"
+    },
+    "palette": {
+      "default": "blush",
+      "description": "Flower colour palette",
+      "enum": [
+        "blush",
+        "white",
+        "coral",
+        "mixed"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "seed": {
+      "default": 5,
+      "description": "Variation seed",
+      "maximum": 9999,
+      "minimum": 0,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "spread": {
+      "default": 30,
+      "description": "How far the stems fan out (outer stem lean, degrees)",
+      "maximum": 50,
+      "minimum": 10,
+      "type": "number",
+      "unit": "cm"
+    },
+    "stems": {
+      "default": 15,
+      "description": "Number of flower stems",
+      "maximum": 21,
+      "minimum": 5,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "vase": {
+      "default": "glass",
+      "description": "Vase: clear glass (with water) or glazed / raw ceramic",
+      "enum": [
+        "glass",
+        "ceramic",
+        "ceramic_sage",
+        "terracotta"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "vase_diameter": {
+      "default": 12,
+      "description": "Widest vase diameter",
+      "maximum": 20,
+      "minimum": 8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "vase_height": {
+      "default": 18,
+      "description": "Vase height",
+      "maximum": 30,
+      "minimum": 10,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.flowers:bouquet_in_vase",
+    "param_keys": [
+      "head_size",
+      "height",
+      "palette",
+      "seed",
+      "spread",
+      "stems",
+      "vase",
+      "vase_diameter",
+      "vase_height"
+    ],
+    "schema_sha256": "1aac815b7cf63a87aabf8807558855089bbf39e89792c869b4e1cd1813434052"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/flowers.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

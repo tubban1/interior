@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:refrigerator/form:freestanding",
+  "attempt_id": "claude-c1-refrigerator-freestanding-0c58c70",
+  "contract_sha256": "025093a53bc9b350d6d5c842886128dc1f50850048982c5112e25cec3a9a455b",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:47.403949+00:00",
+  "previous_packet_sha256": "ab44fc722bbbc6ed33db99ffaac67b8567f36b2b6c00612266582db7ad817442",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "37988814b5c456a6a8ec925a91238323c49e8fce64d163c5e5877393be393914"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "a201557c84b66fd7be6ec70d9c4777215081d1c7f2e55cd8e0bc76ae32781254"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "81d44f01cf5d0d30e105cc8664b9d7502e4f3ed30fb39d09ae653a30c6637c20"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "family": "exercise_bike",
+  "form": "recumbent",
+  "generator": "interior_engine.catalog.items.exercise_bike:generate",
+  "params": {
+    "depth": {
+      "default": 65,
+      "description": "Assembled depth cm",
+      "maximum": 74.75,
+      "minimum": 55.25,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "lacquer_cream",
+      "description": "Housing side-panel finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 110,
+      "description": "Assembled height cm",
+      "maximum": 126.5,
+      "minimum": 93.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 145,
+      "description": "Assembled width cm",
+      "maximum": 166.75,
+      "minimum": 123.25,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.exercise_bike:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "a98ce1014f92689336ecc7407d9f58e6cae466da127f6755c377367e66cf6e87"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/exercise_bike.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b42f3d524c49791c32ab03b80b17d6d0032595fe",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b42f3d524c49791c32ab03b80b17d6d0032595fe"
+}

@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "family": "daybed",
+  "form": "single",
+  "generator": "interior_engine.catalog.items.daybed:single",
+  "params": {
+    "bolster": {
+      "default": "sofa_fabric",
+      "description": "Removable roll pillows",
+      "enum": [
+        "sofa_fabric",
+        "linen_oat"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "fabric": {
+      "default": "linen_oat",
+      "description": "Daybed sleep cushion/back",
+      "enum": [
+        "linen_oat",
+        "sofa_fabric",
+        "fabric_clay"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "frame": {
+      "default": "oak",
+      "description": "Visible timber",
+      "enum": [
+        "oak",
+        "walnut",
+        "dark_wood"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 44,
+      "description": "Sleeping surface rise",
+      "maximum": 50,
+      "minimum": 38,
+      "type": "number",
+      "unit": "cm"
+    },
+    "length": {
+      "default": 200,
+      "description": "Daybed longitudinal length",
+      "maximum": 215,
+      "minimum": 184,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 93,
+      "description": "Daybed seated depth",
+      "maximum": 110,
+      "minimum": 83,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.daybed:single",
+    "param_keys": [
+      "bolster",
+      "fabric",
+      "frame",
+      "height",
+      "length",
+      "width"
+    ],
+    "schema_sha256": "ca5d46ff654d76b582ac3dc72c0bb46a5e4842df69cf041f79dc98563f2262fa"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/daybed.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

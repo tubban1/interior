@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "mobile_whiteboard_stand/double_sided",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "source_glb_sha256": "2bb7112a08e4955646ef1f15a953e3b25425095df1135e026f45a64bf4ddf32f",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f5\\renders\\mobile_whiteboard_stand__double_sided\\sheet.png",
+  "observations": "Double-sided mobile whiteboard on a T-base with four casters, 120x58x185 cm, matching real stands. Brushed aluminium uprights, charcoal corner joints, a tray with markers and eraser on each side, and a stretcher bar. All parts connect, with no floating or intersecting geometry. The writing surface is a rather flat pale grey-white, but it is acceptable.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "2bb7112a08e4955646ef1f15a953e3b25425095df1135e026f45a64bf4ddf32f",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "e3a06dca06b31ba644945c2cc9088f40989a3187cc892f205a6472a0eea53adb"
+  },
+  "reviewed_utc": "2026-11-17T17:53:53.437606+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

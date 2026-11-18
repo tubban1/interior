@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "family": "string_lights",
+  "form": "wall_drape",
+  "generator": "interior_engine.catalog.items.string_lights:wall_drape",
+  "params": {
+    "bulb_style": {
+      "default": "globe",
+      "description": "G50 globe (5 cm), teardrop (3.2 x 5 cm) or fairy (1 cm, no socket)",
+      "enum": [
+        "globe",
+        "teardrop",
+        "fairy"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "bulbs": {
+      "default": 15,
+      "description": "Number of bulbs, evenly spaced along the cable",
+      "maximum": 40,
+      "minimum": 4,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "color_temperature": {
+      "default": 2200,
+      "description": "Bulb colour temperature written to metadata.light_sources",
+      "maximum": 3000,
+      "minimum": 1800,
+      "type": "number",
+      "unit": "kelvin"
+    },
+    "lead": {
+      "default": 25,
+      "description": "Loose power lead hanging from the right-hand end",
+      "maximum": 80,
+      "minimum": 0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "length": {
+      "default": 200,
+      "description": "Span between the outer hooks along the wall",
+      "maximum": 400,
+      "minimum": 80,
+      "type": "number",
+      "unit": "cm"
+    },
+    "sag": {
+      "default": 22,
+      "description": "Sag of each swag below its hooks",
+      "maximum": 60,
+      "minimum": 4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "swags": {
+      "default": 3,
+      "description": "Number of swags (hooks = swags + 1)",
+      "maximum": 6,
+      "minimum": 1,
+      "type": "integer",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.string_lights:wall_drape",
+    "param_keys": [
+      "bulb_style",
+      "bulbs",
+      "color_temperature",
+      "lead",
+      "length",
+      "sag",
+      "swags"
+    ],
+    "schema_sha256": "0a7f99bfd36ad62e9d4c179347157acbd1198d7b60751ba64c47d07d73c02726"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/string_lights.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

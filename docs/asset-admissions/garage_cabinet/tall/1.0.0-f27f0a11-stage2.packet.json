@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:garage_cabinet/form:tall",
+  "attempt_id": "claude-c1-garage-cabinet-tall-1f5428d",
+  "contract_sha256": "cb110876c538ed058dfff5842d17f903c0dd11ca76d8f5510bd51c2dbc5a69a8",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:38.341266+00:00",
+  "previous_packet_sha256": "93e4c43ab3e8a2f1fb861e3f145e805333f8ff224c552af36e08a09e1e2eeb92",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f27f0a110b8d6dc255e36d585e7572fbc1fd645e01c08da51e2940d8ef397910"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "c2fbca3be4d0cf7c5d342e92e835bc7dde437a4ac769594b4fbf701a9fe3d145"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "ddaceaaef150f674b84920b7f42019c7ecc96018dc637d86abef15cbfb2c4488"
+    }
+  ]
+}

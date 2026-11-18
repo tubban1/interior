@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "retail_slatwall_bay/t_slot",
+  "source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "source_glb_sha256": "c8577650ec21d91b89640f0778106e063a406ee09eee4df400e6f1df98c2bb9d",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f1\\renders\\retail_slatwall_bay__t_slot\\sheet.png",
+  "observations": "A 120x42x200 freestanding slatwall bay with oak panel, dark T-slot grooves, hook arms, a cream shelf and a steel base and posts. The back is plain oak. Parts are connected and look like real retail fixtures.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "c8577650ec21d91b89640f0778106e063a406ee09eee4df400e6f1df98c2bb9d",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "a654e62db4758fa23a13c8fd8924d52dc1dce09d1e4922b53cd68f6b5e3eeea8"
+  },
+  "reviewed_utc": "2026-11-17T11:59:20.663424+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

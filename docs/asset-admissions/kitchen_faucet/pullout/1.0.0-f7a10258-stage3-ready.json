@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:kitchen_faucet/form:pullout",
+  "attempt_id": "claude-c1-kitchen-faucet-pullout-0c58c70",
+  "contract_sha256": "1898244b2713e79d2d1ab6b1fe412287221bb3e5a922579d2c9ab36da413fe61",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:44.419736+00:00",
+  "previous_packet_sha256": "3a664374a6b9695891af16667e78b4f648043476603ddd0f54ec0debf7f68beb",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f7a10258786401b454b958546f38b762d0e1b38ff89585e9857c349764818e01"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "cdc50796e34905f6f5d4dbbb8e4cb45829037b3007d1fe99d5d1103c36f52324"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "dff7f6fd9a6107c3975932b0acadfd54124ab0f8dcc11435299e540a54732f0f"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "f09d04865766ea9f995f35a0aabcab395c621a81894d371c44c5ce1352e6ae5c"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "c0aab01c1433e236fe9a7006e312c4329fc14813ea26b324608e8ead68586680"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "51c87ba34062cf8e027ba17df804a894b8cc84e3b7c889045d64ba20a445c8c0"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "259541061a627267105f586cfedb62b7cecb9546d87d59e0c5ed588f7604adde"
+    }
+  ]
+}
