@@ -6,9 +6,11 @@ tunnel: a thin bevelled surround flange on each wall face, a liner tunnel throug
 (depth = param depth), and a top-hung flap that fills the tunnel opening with only a 3 mm
 clearance, plus a brush/magnet strip at the sill. Same params/defaults/ranges/metadata.
 """
-from interior_engine.catalog.modeling import root,cube,cylinder,line
+import math
+from interior_engine.catalog.modeling import root,cube
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
+from interior_engine.catalog.items.tableware import clear_glass,use_material
 
 FIN=("oak","walnut","lacquer_cream","lacquer_sage","metal_dark")  # == _win_batch_101_110.FIN
 
@@ -33,20 +35,32 @@ def generate(p):
     cube(o,"tunnel_liner_sill",(ow+2*lt,tl,lt),(0,0,oz0-lt/2),m,bevel_mm=1)
     for sx,n in ((-1,"left"),(1,"right")):
         cube(o,"tunnel_liner_"+n,(lt,tl,oh+2*lt),(sx*(ow/2+lt/2),0,oz0+oh/2),m,bevel_mm=1)
-    # Hinge rod spans the tunnel and is housed in the liner walls; flap hangs from it.
-    hz=oz0+oh-1.1
-    rod=cylinder(o,"hinge_pin",.45,ow+2*lt*.6,(0,0,hz),"stainless",vertices=24,bevel_mm=0)
-    rod.rotation_euler[1]=1.5707963
-    cube(o,"hinge_cover_strip",(ow,1.8,1.2),(0,0,oz0+oh-.6),"metal_dark",bevel_mm=.8)
-    gap=.3
-    flap_h=hz-.2-(oz0+gap)   # flap top tucked into the hinge knuckles
-    cube(o,"swinging_flap",(ow-2*gap,.6,flap_h),(0,0,oz0+gap+flap_h/2),"lacquer_sage",bevel_mm=1.5)
-    for sx in (-1,1):
-        line(o,"hinge_knuckle_%s"%("left" if sx<0 else "right"),
-             [(sx*(ow/2-6),0,hz),(sx*(ow/2-2.5),0,hz)],8,"metal_dark")
-    # Magnetic weighted bottom bar on the flap and brush seal on the sill (closes the gap).
-    cube(o,"magnetic_bottom_latch",(ow-2*gap-1,.9,1.4),(0,0,oz0+gap+.7),"metal_dark",bevel_mm=.6)
-    cube(o,"sill_brush_seal",(ow-.2,1.6,.35),(0,0,oz0+.17),"rubber_black",bevel_mm=.3)
+    # 2026-11-18 repair r11 (review: the sage flap read as a solid backing, hinge/latch/brush
+    # barely visible, no flap edge): the flap now hangs just behind the FRONT surround from a
+    # dark hinge housing that is socketed into both liner walls. It is a smoked translucent
+    # panel (the tunnel shows through it) with a black rubber border and a weighted magnetic
+    # bottom bar, left swung 7 deg inward so it reads as a swinging flap. Brush seals line the
+    # liner jambs and sill at the closed-flap plane.
+    yh=-d/2+ft+1.4           # hinge axis, just behind the front surround
+    hz=oz0+oh-1.4
+    cube(o,"hinge_housing",(ow+2*lt*.6,2.6,2.6),(0,yh,hz),"metal_dark",bevel_mm=1)
+    th=math.radians(7);c,s=math.cos(th),math.sin(th)
+    fw2=ow-1.0
+    L=hz-1.0-(oz0+.5)
+    def flap_part(part,size,lx,ly,lz,mat,bev):
+        ob=cube(o,part,size,(lx,yh+ly*c-lz*s,hz+ly*s+lz*c),mat,bevel_mm=bev)
+        ob.rotation_euler[0]=th
+        return ob
+    smoke=clear_glass("pet_door_smoked_flap_r11",color="#5E6663",alpha=.55,rough=.2)
+    use_material(flap_part("swinging_flap",(fw2,.5,L),0,0,-1.0-L/2,"glass",1.0),smoke)
+    flap_part("flap_border_top",(fw2,.9,1.6),0,0,-1.0-.8,"rubber_black",.4)
+    for sx,n in ((-1,"left"),(1,"right")):
+        flap_part("flap_border_"+n,(1.6,.9,L),sx*(fw2/2-.8),0,-1.0-L/2,"rubber_black",.4)
+    flap_part("magnetic_bottom_bar",(fw2,1.1,2.0),0,0,-1.0-L+1.0,"metal_dark",.6)
+    # Brush seals on the jambs and the sill at the closed-flap plane.
+    for sx,n in ((-1,"left"),(1,"right")):
+        cube(o,"jamb_brush_seal_"+n,(.5,1.2,oh-3.0),(sx*(ow/2-.2),yh,oz0+.3+(oh-3.0)/2),"rubber_black",bevel_mm=.3)
+    cube(o,"sill_brush_seal",(ow-.2,1.6,.35),(0,yh,oz0+.17),"rubber_black",bevel_mm=.3)
     set_dynamic(o,component_rules={"topology":"slim surround flanges, through-wall tunnel liner, top pivot flap and magnetic bottom closure",
                                    "opening_cm":[round(ow,2),round(oh,2)]},support_surfaces=[])
     return o

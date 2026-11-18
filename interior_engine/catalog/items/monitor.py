@@ -56,8 +56,12 @@ def generate(p):
     _arc_slab(o,"display_surface",cy,R-.06,R+.05,hd,pz0+chin,pz1-bz,"vinyl_charcoal",bevel=0)
     # Curved rear housing: deeper in the middle third (electronics), stepped by a soft taper.
     hh=half*.62
-    _arc_slab(o,"rear_housing",cy,R+t-.05,R+t+2.2,hh,pz0+2.5,pz1-4.0,"metal_dark",bevel=4.0)
-    _arc_slab(o,"rear_housing_cover",cy,R+t+2.1,R+t+3.0,half*.20,pz0+8.0,pz1-12.0,"metal_dark",bevel=3.0)
+    # 2026-11-18 r11 machine gate: an angle-limited bevel wider than half an arc segment collapses
+    # the end-cap corners into zero-area faces (8 degenerate + 3 opposed on the VESA cover, whose
+    # 64 segments were 2.7 mm wide under a 3 mm bevel). Segment counts are now chosen so every
+    # segment is >= 3x the bevel width (housing 32 x 16 mm vs 4 mm, cover 10 x 17 mm vs 2.5 mm).
+    _arc_slab(o,"rear_housing",cy,R+t-.05,R+t+2.2,hh,pz0+2.5,pz1-4.0,"metal_dark",n=32,bevel=4.0)
+    _arc_slab(o,"rear_housing_cover",cy,R+t+2.1,R+t+3.0,half*.20,pz0+8.0,pz1-12.0,"metal_dark",n=10,bevel=2.5)
     yback=yfront+t+3.0          # back of the VESA cover at the centre line
     # Tilt hinge + neck.
     hz=pz0+(pz1-pz0)*.42
