@@ -8,17 +8,119 @@ import math
 import bpy
 from interior_engine.catalog.modeling import attach
 from interior_engine.materials.pbr import create
+from interior_engine.catalog.items.lamp import rod,lathe
+from interior_engine.catalog.items.tableware import material_variant,clear_glass
+
+# ---------------------------------------------------------------- round-11 private helpers
+# Used only by kitchen_wall, medicine_cabinet, mirror_cabinet, shower, shower_head,
+# shower_screen, toilet and paper_holder; bathtub and backsplash do not call them.
+def _r11_set(ob,mat):
+ for i in range(len(ob.data.materials)):ob.data.materials[i]=mat
+ return ob
+
+def _r11_chrome():
+ return material_variant("stainless","r11_bath_chrome",rough=.1)
+
+def _r11_door_finish(base):
+ # Form-local satin lacquer / oiled wood: lower roughness so the door face carries a sheen.
+ return material_variant(base,"r11_cab_door_"+base,rough=(.2 if base.startswith("lacquer") else .34))
+
+def _r11_mesh(parent,part,verts,faces,material,smooth=True,flat=()):
+ me=bpy.data.meshes.new(part);me.from_pydata([tuple(c/100 for c in v) for v in verts],[],faces);me.update()
+ for i,poly in enumerate(me.polygons):poly.use_smooth=smooth and i not in flat
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob)
+ attach(ob,parent,part);me.materials.append(create(material) if isinstance(material,str) else material)
+ return ob
+
+def _r11_ring_lathe(parent,part,prof,material,center,axis_y=False,seg=48):
+ """Closed (r,z) loop (counter-clockwise, no repeated point) revolved about the local Z axis: a
+ hollow tube / collar with real wall thickness. axis_y turns the axis to world Y."""
+ verts=[];n=len(prof)
+ for r,z in prof:
+  for k in range(seg):
+   a=2*math.pi*k/seg;verts.append((r*math.cos(a),r*math.sin(a),z))
+ faces=[]
+ for j in range(n):
+  a0,b0=j*seg,((j+1)%n)*seg
+  for k in range(seg):
+   q=(k+1)%seg;faces.append((a0+k,a0+q,b0+q,b0+k))
+ ob=_r11_mesh(parent,part,verts,faces,material)
+ ob.location=tuple(c/100 for c in center)
+ if axis_y:ob.rotation_euler[0]=math.pi/2
+ return ob
+
+def _r11_loft(parent,part,rings,material,seg=72):
+ """Closed solid lofted through plan rings (z, half_width, y_mid, y_front, y_back, e_front,
+ e_back): superellipse-like outlines whose front (-Y) and back (+Y) halves differ (round
+ front, squarer back). Flat bottom and top caps."""
+ verts=[];faces=[]
+ for z,a,c,yf,yb,ef,eb in rings:
+  for i in range(seg):
+   t=2*math.pi*i/seg;cs,sn=math.cos(t),math.sin(t);e=eb if sn>0 else ef
+   x=a*math.copysign(abs(cs)**e,cs)
+   y=c+((yb-c) if sn>0 else (c-yf))*math.copysign(abs(sn)**e,sn)
+   verts.append((x,y,z))
+ n=len(rings)
+ for j in range(n-1):
+  for i in range(seg):
+   k=(i+1)%seg;faces.append((j*seg+i,j*seg+k,(j+1)*seg+k,(j+1)*seg+i))
+ c0=len(verts);verts.append((0,rings[0][2],rings[0][0]))
+ c1=len(verts);verts.append((0,rings[-1][2],rings[-1][0]))
+ L=(n-1)*seg;flat=set()
+ for i in range(seg):
+  k=(i+1)%seg
+  flat.add(len(faces));faces.append((c0,k,i))
+  flat.add(len(faces));faces.append((c1,L+i,L+k))
+ return _r11_mesh(parent,part,verts,faces,material,True,flat)
+
+def _r11_back_hardware(o,w,d,h,keyholes):
+ # Steel wall hanging rail across the back with the two hanger housings it carries.
+ cube(o,"wall_hanging_rail",(w-8,1.0,4.5),(0,d/2+.45,h-5),"metal_dark",.3)
+ for s in (-1,1):cube(o,"rail_hanger_%s"%("l" if s<0 else "r"),(3.2,1.3,6),(s*(w/2-6),d/2+.5,h-5.5),"stainless",.3)
+ if keyholes:
+  for s in (-1,1):
+   x=s*(w/2-6);z=h*.22;k="l" if s<0 else "r"
+   cube(o,"keyhole_plate_%s"%k,(3.2,.3,5),(x,d/2+.12,z),"stainless",.3)
+   cube(o,"keyhole_slot_%s"%k,(.8,.2,2.2),(x,d/2+.3,z+.6),"metal_dark",0)
+   _r6_y_cyl(o,"keyhole_eye_%s"%k,.75,.2,(x,d/2+.3,z-.9),"metal_dark",20,0)
+
+def _r11_carcass(o,w,d,h,body,shelves,ts=1.8,tb=1.5):
+ iw=w-2*ts+.1
+ for s in (-1,1):cube(o,"carcass_side_%s"%("l" if s<0 else "r"),(ts,d,h),(s*(w-ts)/2,0,h/2),body,1.0)
+ for nm,z in (("bottom",ts/2),("top",h-ts/2)):cube(o,"carcass_%s_deck"%nm,(iw,d-tb,ts),(0,-tb/2,z),body,1.0)
+ cube(o,"carcass_back",(iw,tb,h),(0,d/2-tb/2,h/2),body,.5)
+ for i,z in enumerate(shelves):cube(o,"interior_shelf_%d"%i,(iw,d-tb-2,1.8),(0,(2-tb)/2,z),body,.8)
+
+def _r11_cabinet(o,w,d,h,body,door,shelves,open_deg,handle_z,handle_len,hinge_z,keyholes):
+ """Flush wall carcass with a full-overlay door (even 2 mm reveal top / bottom / right) hung on
+ knuckle hinges at its back-left corner and shown ajar so the shelves read, a brass bar pull on
+ two standoffs, a wall hanging rail and optional keyhole hangers on the back."""
+ _r11_carcass(o,w,d,h,body,shelves)
+ W,H,t=w-.75,h-.4,1.8;th=math.radians(open_deg);P=(-w/2+.55,-d/2-.1)
+ eu=(math.cos(th),-math.sin(th));en=(-math.sin(th),-math.cos(th))
+ def pt(u,n,z):return (P[0]+u*eu[0]+n*en[0],P[1]+u*eu[1]+n*en[1],z)
+ dr=cube(o,"door",(W,t,H),pt(W/2,t/2,h/2),door,1.2);dr.rotation_euler[2]=-th
+ _r11_set(dr,_r11_door_finish(door))
+ for i,z in enumerate(hinge_z):cylinder(o,"hinge_knuckle_%d"%i,.5,6,(P[0],P[1],z),"stainless",20,.2)
+ hu=W-4
+ cylinder(o,"pull_bar",.6,handle_len,pt(hu,t+2.2,handle_z),"brass",24,.3)
+ for i,dz in enumerate((-(handle_len/2-1.6),handle_len/2-1.6)):
+  rod(o,"pull_standoff_%d"%i,pt(hu,t-.3,handle_z+dz),pt(hu,t+2.2,handle_z+dz),.42,.42,"brass",16,.1)
+ _r11_back_hardware(o,w,d,h,keyholes)
+
+def _r11_catmull(ctrl,n):
+ pts=[ctrl[0]]+list(ctrl)+[ctrl[-1]];segs=len(ctrl)-1;out=[]
+ for i in range(n+1):
+  u=i/n*segs;k=min(int(u),segs-1);t=u-k;p0,p1,p2,p3=pts[k],pts[k+1],pts[k+2],pts[k+3]
+  out.append(tuple(.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-e)*t*t+(-a+3*b-3*c+e)*t**3) for a,b,c,e in zip(p0,p1,p2,p3)))
+ return out
 
 def kitchen_wall(p):
+ # Round-11 repair: flush carcass with an even-reveal full-overlay door (no lid-like top slab),
+ # satin door finish, brass bar pull on standoffs, door ajar to show the shelf, and a slim steel
+ # hanging rail instead of the chunky black blocks.
  w,d,h=p["width"],p["depth"],p["height"];o=root("kitchen_wall")
- for s in (-1,1):cube(o,"wall_side_%s"%s,(2,d,h),(s*(w-2)/2,0,h/2),p["body"],.4)
- for z in (1,h-1):cube(o,"wall_deck_%s"%z,(w-4,d,2),(0,0,z),p["body"],.4)
- cube(o,"wall_back",(w-4,1.5,h-4),(0,d/2-.75,h/2),p["body"],.3)
- cube(o,"interior_shelf",(w-5,d-4,1.5),(0,0,h*.47),p["body"],.4)
- cube(o,"single_hinged_door",(w-3,2,h-3),(0,-d/2-1,h/2),p["door"],.8)
- for z in (h*.19,h*.81):cylinder(o,"hinge_%d"%z,1.1,2.7,(-w/2+2,-d/2-1,z),"stainless",16,.2)
- cube(o,"pull_handle",(2,2,13),(w*.35,-d/2-3,h*.5),"stainless",.5)
- for x in (-w*.35,w*.35):cube(o,"mounting_bracket_%s"%x,(5,2,5),(x,d/2+1,h-5),"metal_dark",.3)
+ _r11_cabinet(o,w,d,h,p["body"],p["door"],[h*.5],0,h*.2,14,(h*.13,h*.87),False)  # closed by default: open doors collide in room layouts
  return o
 
 def _r6_y_cyl(parent,part,radius,depth,center,material,vertices=32,bevel_mm=.3,axis=0):
@@ -72,84 +174,180 @@ def bathtub(p):
  return o
 
 def medicine_cabinet(p):
+ # Round-11 repair: flush carcass (no lid-like top), even-reveal overlay door in satin finish
+ # on tucked-in knuckle hinges, shown ajar so the two shelves read, brass pull on standoffs,
+ # hanging rail and keyhole hangers on the back.
  w,d,h=p["width"],p["depth"],p["height"];o=root("medicine_cabinet")
- for s in (-1,1):cube(o,"side_%s"%s,(1.5,d,h),(s*(w-1.5)/2,0,h/2),p["carcass"],.4)
- for z in (1,h-1,h*.34,h*.68):cube(o,"shelf_%d"%z,(w-3,d-2,1.5),(0,0,z),p["carcass"],.4)
- cube(o,"rear",(w-2,1,h),(0,d/2-.5,h/2),p["carcass"],.2)
- cube(o,"medicine_door",(w-2,2,h-2),(0,-d/2-1,h/2),p["door"],.7)
- for z in (h*.2,h*.8):cylinder(o,"hinge_%s"%z,1.1,2.8,(-w/2+2,-d/2-2,z),"stainless",16,.2)
- cube(o,"door_pull",(2,2,10),(w*.35,-d/2-3,h*.5),"stainless",.5)
+ _r11_cabinet(o,w,d,h,p["carcass"],p["door"],[h*.34,h*.67],0,h*.5,10,(h*.15,h*.85),True)  # closed by default
  return o
 
 def mirror_cabinet(p):
+ # Round-11 repair: flush carcass with a full-overlay mirror door (aluminium core, mirror glass
+ # with a satin-etched border so it reads as a mirror, not a grey panel), tucked knuckle hinges,
+ # chrome bar pull on standoffs, hanging rail and keyhole hangers on the back.
  w,d,h=p["width"],p["depth"],p["height"];o=root("mirror_cabinet")
- for s in (-1,1):cube(o,"cabinet_side_%s"%s,(1.5,d,h),(s*(w-1.5)/2,0,h/2),p["body"],.3)
- for z in (1,h-1,h*.5):cube(o,"cabinet_shelf_%s"%z,(w-3,d-3,1.5),(0,0,z),p["body"],.3)
- cube(o,"back_panel",(w-2,1,h-2),(0,d/2-.5,h/2),p["body"],.2)
- cube(o,"hinged_mirror_door",(w-2,2,h-2),(0,-d/2-1,h/2),"stainless",.4)
- cube(o,"reflective_mirror_sheet",(w-5,.4,h-5),(0,-d/2-2.2,h/2),"mirror",.2)
- for z in (h*.18,h*.82):cylinder(o,"hinge_%s"%z,1,2.8,(-w/2+2,-d/2-1,z),"stainless",16,.2)
- cube(o,"mirror_handle",(1.6,2,8),(w*.39,-d/2-3,h*.5),"stainless",.4)
+ _r11_carcass(o,w,d,h,p["body"],[h/3,h*2/3],1.6,1.2)
+ chrome=_r11_chrome()
+ cube(o,"door_core",(w-.4,1.0,h-.4),(0,-d/2-.6,h/2),"metal_light",.6)
+ b=3.5;Wm,Hm=w-.4,h-.4;ym=-d/2-1.33
+ cube(o,"mirror_glass",(Wm-2*b,.5,Hm-2*b),(0,ym,h/2),"mirror",.3)
+ band=material_variant("metal_light","r11_mirror_etched_band",ramp=("#CED3D2","#E2E6E5"),rough=.5)
+ for s,nm in ((-1,"bottom"),(1,"top")):
+  _r11_set(cube(o,"etched_border_%s"%nm,(Wm,.5,b),(0,ym,h/2+s*(Hm-b)/2),"metal_light",.3),band)
+ for s,nm in ((-1,"left"),(1,"right")):
+  _r11_set(cube(o,"etched_border_%s"%nm,(b,.5,Hm-2*b),(s*(Wm-b)/2,ym,h/2),"metal_light",.3),band)
+ for i,z in enumerate((h*.15,h*.85)):cylinder(o,"hinge_knuckle_%d"%i,.5,6,(-w/2+.5,-d/2-.1,z),"stainless",20,.2)
+ hx=w/2-.2-b/2;yb=-d/2-1.58-1.6;L=18
+ _r11_set(cylinder(o,"mirror_pull_bar",.55,L,(hx,yb,h/2),"stainless",24,.3),chrome)
+ for i,dz in enumerate((-(L/2-1.6),L/2-1.6)):
+  _r11_set(rod(o,"pull_standoff_%d"%i,(hx,-d/2-1.5,h/2+dz),(hx,yb,h/2+dz),.4,.4,"stainless",16,.1),chrome)
+ _r11_back_hardware(o,w,d,h,True)
  return o
 
 def shower(p):
- w,d,h=p["width"],p["depth"],p["height"];o=root("shower_enclosed")
- cube(o,"shower_tray",(w,d,8),(0,0,4),"ceramic_white",2)
- cube(o,"shower_tray_lip",(w-5,d-5,1),(0,0,8),"ceramic_white",1)
- for x in (-w/2+3,w/2-3):cube(o,"upright_%s"%x,(2.4,2.4,h-8),(x,-d/2+2,(h+8)/2),"stainless",.4)
- cube(o,"fixed_glass_panel",(w*.47,1.1,h-12),(-w*.265,-d/2+2,(h+8)/2),"glass",.3)
- cube(o,"swinging_glass_door",(w*.45,1.1,h-12),(w*.26,-d/2+2,(h+8)/2),"glass",.3)
- cube(o,"shower_door_handle",(2,5,18),(w*.42,-d/2-3,h*.5),"stainless",.5)
- cube(o,"rear_glass_wall",(w,1.1,h-8),(0,d/2-1,(h+8)/2),"glass",.3)
- cylinder(o,"drain",5,.8,(0,0,8.6),"stainless",32,.2)
- line(o,"shower_riser",[(w*.30,d/2-5,65),(w*.30,d/2-5,h-18)],2,"stainless")
- cylinder(o,"shower_head",9,1.6,(w*.30,d/2-5,h-18),"stainless",32,.4)
+ # Round-11 repair: stone-resin tray with a slotted grate, marble wall panel at the back that
+ # carries the fittings, framed glass (corner posts, wall profiles, floor channels, top rails)
+ # in alpha-blended clear glass, a frameless door on two clamp hinges with a through-glass
+ # bar handle, and a riser rail with mixer, wall bracket, overhead arm and rain head.
+ w,d,h=p["width"],p["depth"],p["height"];o=root("shower_enclosed");T=5.0
+ glass=clear_glass("r11_shower_glass","#9FC2BC",.24,.03)
+ seal=clear_glass("r11_shower_seal","#6E8C87",.55,.2)
+ chrome=_r11_chrome()
+ tray=cube(o,"shower_tray",(w,d,T),(0,0,T/2),"stone_light",6)
+ _r11_set(tray,material_variant("stone_light","r11_shower_tray_stone",ramp=("#DCD8D0","#EEEBE5"),rough=.5))
+ cube(o,"drain_grate",(12,12,.4),(0,0,T+.15),"stainless",.5)
+ for i in range(5):cube(o,"drain_slot_%d"%i,(9,.7,.1),(0,-4+2*i,T+.38),"metal_dark",0)
+ cube(o,"back_wall_panel",(w,2,h-T),(0,d/2-1,(h+T)/2),"marble_white",2)
+ xs=w/2-1.4;yf=-d/2+1.4;gz0,gz1=T+1,h-2
+ for s in (-1,1):
+  k="l" if s<0 else "r"
+  cube(o,"corner_post_%s"%k,(2.4,2.4,h-T),(s*xs,yf,(h+T)/2),"stainless",.4)
+  cube(o,"wall_profile_%s"%k,(2.4,2.4,h-T),(s*xs,d/2-3.2,(h+T)/2),"stainless",.4)
+  y0,y1=-d/2+2.3,d/2-4.1;yc=(y0+y1)/2
+  _r11_set(cube(o,"side_glass_%s"%k,(.8,y1-y0,gz1-gz0),(s*xs,yc,(gz0+gz1)/2),"glass",.4),glass)
+  cube(o,"side_floor_channel_%s"%k,(2.4,y1-y0,1.8),(s*xs,yc,T+.85),"stainless",.3)
+  cube(o,"side_top_rail_%s"%k,(2.4,y1-y0+.6,3),(s*xs,yc,h-1.5),"stainless",.4)
+ x0=-w/2+2.3;x1=x0+.42*(w-4.6);dx0,dx1=x1+.8,w/2-3.4;zd0,zd1=T+1.3,h-3.4
+ _r11_set(cube(o,"fixed_glass_panel",(x1-x0,.8,gz1-gz0),((x0+x1)/2,yf,(gz0+gz1)/2),"glass",.4),glass)
+ cube(o,"front_floor_channel",(x1-x0+.3,2.4,1.8),((x0+x1)/2-.15,yf,T+.85),"stainless",.3)
+ cube(o,"front_top_rail",(w-4.6,2.4,3),(0,yf,h-1.5),"stainless",.4)
+ _r11_set(cube(o,"hinged_glass_door",(dx1-dx0,.8,zd1-zd0),((dx0+dx1)/2,yf,(zd0+zd1)/2),"glass",.4),glass)
+ _r11_set(cube(o,"door_sweep_seal",(dx1-dx0,1.3,1.3),((dx0+dx1)/2,yf,zd0-.5),"glass",.2),seal)
+ for i,z in enumerate((T+28,h-32)):
+  _r11_set(cube(o,"door_clamp_hinge_%d"%i,(4.1,2.6,7),(w/2-4.55,yf,z),"stainless",.6),chrome)
+ hx=dx0+5
+ for k,yo in (("outer",yf-3.0),("inner",yf+3.0)):
+  _r11_set(rod(o,"door_handle_%s"%k,(hx,yo,90),(hx,yo,120),.9,.9,"stainless",24,.5),chrome)
+ for i,z in enumerate((93,117)):
+  _r11_set(rod(o,"handle_through_post_%d"%i,(hx,yf-3.0,z),(hx,yf+3.0,z),.55,.55,"stainless",16,.1),chrome)
+ pf=d/2-2;yr=pf-5.4;yh=yr-22
+ for part in (_r6_y_cyl(o,"thermostatic_mixer",3.2,6,(0,pf-2.9,100),"stainless",48,.8),
+              rod(o,"mixer_lever",(0,pf-5.6,98.5),(0,pf-10,97),.6,.5,"stainless",16,.3),
+              rod(o,"riser_rail",(0,yr,102),(0,yr,196.5),1.1,1.1,"stainless",32,.4),
+              _r6_y_cyl(o,"riser_wall_flange",2.4,.8,(0,pf-.3,186),"stainless",40,.5),
+              rod(o,"riser_bracket",(0,pf-.5,186),(0,yr,186),.8,.8,"stainless",20,.2),
+              rod(o,"riser_elbow",(0,yr,195.5),(0,yr,199.6),1.1,1.0,"stainless",32,.4),
+              rod(o,"shower_arm",(0,yr+.4,199),(0,yh-.6,199),1.0,1.0,"stainless",32,.4),
+              rod(o,"head_neck",(0,yh,199),(0,yh,196.6),.9,.9,"stainless",24,.2)):
+  _r11_set(part,chrome)
+ head=lathe(o,"rain_head",[(0,195.2),(9.6,195.2),(10,195.6),(9.8,196.3),(7,196.9),(0,197.1)],"stainless",64)
+ head.location=(0,yh/100,0);_r11_set(head,chrome)
+ cylinder(o,"rain_face_plate",9,.2,(0,yh,195.15),"metal_dark",64,0)
  return o
 
 def shower_head(p):
- h=p["height"];o=root("shower_head_handheld")
- cylinder(o,"grip_handle",2.1,16,(0,0,9),p["finish"],32,.7)
- cylinder(o,"connector",1.5,4,(0,0,1),p["finish"],24,.2)
- line(o,"angled_neck",[(0,0,16),(0,0,21),(0,-4,25)],3.3,p["finish"])
- cylinder(o,"spray_head_body",5.8,3.2,(0,-4,25),p["finish"],48,.6)
- cylinder(o,"spray_face",5.2,.7,(0,-4,27),"metal_dark",48,.2)
- for i in range(12):
-  a=i*math.tau/12
-  cylinder(o,"nozzle_%02d"%i,.35,.5,(math.cos(a)*3,-4+math.sin(a)*3,27.6),"stainless",12,.1)
- line(o,"flexible_hose",[(0,0,0),(3,0,-8),(7,0,-13),(12,0,-9),(14,0,-3)],1.3,"metal_dark")
+ # Round-11 repair: one-piece handset (ergonomic turned grip flowing into a domed spray head),
+ # satin spray face with dark rubber nozzles in rings, a wall holder whose conical cup cradles
+ # the grip, and a smooth 1.5 cm hose looping down to a wall outlet elbow.
+ L=p["height"];o=root("shower_head_handheld");fin=p["finish"]
+ mat=_r11_chrome() if fin=="stainless" else create(fin)
+ R=.2*L;Lh=L-2*R+1.2;s=Lh/18.0
+ prof=[(0,0),(1.15,0),(1.3,.35),(1.3,1.6),(1.18,1.8),(1.35,2.6),(1.5,5*s),(1.75,9.5*s),(1.65,12.5*s),
+       (1.35,15*s),(1.2,Lh-.3),(1.1,Lh),(0,Lh)]
+ _r11_set(lathe(o,"grip_handle",prof,fin,48),mat)
+ zc=Lh-1.2+R
+ hd=lathe(o,"spray_head_body",[(0,0),(R*.7,0),(R-.4,.5),(R,1.4),(R-.1,2.3),(R-.45,2.6),(0,2.6)],fin,64)
+ hd.rotation_euler[0]=math.pi/2;hd.location=(0,.013,zc/100);_r11_set(hd,mat)
+ _r6_y_cyl(o,"spray_face",R-.9,.3,(0,-1.4,zc),"metal_light",64,.1)
+ n=0
+ for rr,cnt in ((1.3,6),(2.6,12),(3.7,16)):
+  if rr>R-1.3:continue
+  for i in range(cnt):
+   a=i*math.tau/cnt+(.5*math.tau/cnt if cnt==12 else 0)
+   _r6_y_cyl(o,"nozzle_%02d"%n,.2,.3,(rr*math.cos(a),-1.6,zc+rr*math.sin(a)),"rubber_black",12,0);n+=1
+ z0=Lh*.55;z1=z0+3.5;zh=(z0+z1)/2
+ _r11_set(_r11_ring_lathe(o,"holder_cradle_cup",[(1.7,z0),(2.35,z0),(2.6,z1),(1.85,z1)],fin,(0,0,0),False,48),mat)
+ _r11_set(rod(o,"holder_arm",(0,2.2,zh),(0,6.3,zh),1.0,1.15,fin,24,.3),mat)
+ _r11_set(_r6_y_cyl(o,"holder_wall_flange",3.2,1.0,(0,6.5,zh),fin,48,.6),mat)
+ hose=line(o,"flexible_hose",_r11_catmull([(0,0,.3),(0,.2,-4),(.6,.8,-12),(3.5,2,-19),(8,3,-21.5),
+                                          (11.8,4,-18.5),(13,4.4,-12.5),(13,4.6,-8.4)],48),7.5,fin)
+ _r11_set(hose,mat)
+ _r11_set(cylinder(o,"hose_outlet_nut",1.2,2.6,(13,4.6,-7.7),fin,24,.3),mat)
+ _r11_set(_r6_y_cyl(o,"wall_outlet_elbow",1.0,2.6,(13,5.6,-6.9),fin,24,.2),mat)
+ _r11_set(_r6_y_cyl(o,"wall_outlet_flange",2.6,1.0,(13,6.5,-6.9),fin,40,.5),mat)
  return o
 
 def shower_screen(p):
+ # Round-11 repair: walk-in profile - one alpha-blended clear glass panel held in a wall
+ # U-profile, standing on a clear floor seal (no picture-frame top / bottom trim), braced by a
+ # 19 mm chrome stabiliser bar from a through-glass clamp to a wall flange.
  w,h=p["width"],p["height"];o=root("shower_screen_fixed")
- cube(o,"glass_screen",(w,1.1,h),(0,0,h/2),"glass",.4)
- cube(o,"floor_u_channel",(w+2,3,3),(0,0,1.5),"stainless",.3)
- cube(o,"wall_u_channel",(3,3,h),(-w/2,0,h/2),"stainless",.3)
- cube(o,"upper_trim",(w+2,2,2),(0,0,h-1),"stainless",.3)
- line(o,"stabilizer_bar",[(w/2-4,0,h-8),(w/2-4,45,h-8)],2,"stainless")
- for z in (h*.25,h*.75):cylinder(o,"wall_anchor_%s"%z,1.4,3,(-w/2-2,0,z),"stainless",16,.2)
+ chrome=_r11_chrome()
+ _r11_set(cube(o,"glass_screen",(w-1.2,.8,h-1.15),(.6,0,(h+1.15)/2),"glass",.6),
+          clear_glass("r11_shower_glass","#9FC2BC",.24,.03))
+ cube(o,"wall_profile",(2.6,3.4,h-1),(-w/2+1.3,0,h/2),"stainless",.4)
+ _r11_set(cube(o,"floor_seal",(w-2.4,1.0,1.2),(1.3,0,.6),"glass",.2),clear_glass("r11_shower_seal","#6E8C87",.55,.2))
+ xc=w*.2;zb=h-6;ye=1.2+xc+w/2-1.0
+ _r11_set(_r6_y_cyl(o,"bar_glass_clamp",2.0,3.6,(xc,0,zb),"stainless",40,.6),chrome)
+ _r11_set(rod(o,"stabilizer_bar",(xc,1.2,zb),(-w/2+1.0,ye,zb),.95,.95,"stainless",24,.2),chrome)
+ _r11_set(_r6_y_cyl(o,"bar_wall_flange",2.4,1.2,(-w/2+.6,ye,zb),"stainless",40,.5,axis=1),chrome)
  return o
 
 def toilet(p):
+ # Round-11 repair: one lofted glazed pan (narrow foot flaring into a round-fronted bowl with a
+ # square back-to-wall shroud and a flat cistern deck), closed seat and lid lying on the rim,
+ # hinge posts and bar on the deck, a soft-cornered cistern standing on the deck with its lid
+ # and a flush dual push plate set into the lid.
  w,d,h=p["width"],p["depth"],p["height"];o=root("toilet_floor_compact")
- cube(o,"ceramic_pedestal",(w*.72,d*.54,h*.42),(0,-d*.10,h*.21),"ceramic_white",5)
- cylinder(o,"bowl_outer",w*.44,h*.23,(0,-d*.18,h*.51),"ceramic_white",48,3)
- cylinder(o,"inner_bowl_dark",w*.32,.5,(0,-d*.18,h*.745),"metal_dark",48,.2)
- cylinder(o,"seat_ring",w*.44,3,(0,-d*.18,h*.78),"ceramic_white",48,1)
- cube(o,"tank",(w*.9,d*.28,h*.44),(0,d*.35,h*.74),"ceramic_white",4)
- cube(o,"tank_lid",(w*.95,d*.32,3),(0,d*.35,h*.96),"ceramic_white",1)
- cylinder(o,"flush_button",3,1.5,(0,d*.35,h*.99),"stainless",32,.3)
- for x in (-w*.25,w*.25):cylinder(o,"seat_hinge_%s"%x,1.4,3,(x,d*.05,h*.81),"stainless",16,.3)
+ sx,sy,sz=w/37,d/62,h/78
+ glaze=material_variant("ceramic_white","r11_toilet_glaze",rough=.12)
+ seatm=material_variant("ceramic_white","r11_toilet_seat",rough=.24)
+ R=lambda rings,c,ef,eb:[(z*sz,a*sx,c*sy,yf*sy,yb*sy,ef,eb) for z,a,yf,yb in rings]
+ pan=[(0,10.2,-14.2,30.0),(1.2,10.6,-14.6,30.4),(3.0,10.0,-14.3,30.4),(14,10.2,-16.5,30.4),(22,12.0,-20.5,30.4),
+      (29,15.0,-25.5,30.4),(34.5,17.4,-29.2,30.4),(38.8,18.3,-30.8,30.6),(40.3,18.0,-30.5,30.4)]
+ _r11_set(_r11_loft(o,"ceramic_pan",R(pan,0,.85,.45),"ceramic_white",96),glaze)
+ seat=[(40.25,16.6,-29.2,1.8),(40.8,17.3,-29.9,2.3),(41.6,17.3,-29.9,2.3),(42.0,16.7,-29.3,1.9)]
+ _r11_set(_r11_loft(o,"seat_ring",R(seat,-13.5,.85,.85),"ceramic_white",96),seatm)
+ lid=[(41.95,16.9,-29.5,2.4),(42.6,17.5,-30.1,3.0),(43.6,17.4,-30.0,2.9),(44.1,16.4,-29.0,2.0)]
+ _r11_set(_r11_loft(o,"seat_lid",R(lid,-13.5,.85,.85),"ceramic_white",96),seatm)
+ chrome=_r11_chrome()
+ for s in (-1,1):
+  _r11_set(cube(o,"seat_hinge_post_%s"%("l" if s<0 else "r"),(3,3.6,2.6),(s*9*sx,3.6*sy,41.55*sz),"stainless",.6),chrome)
+ _r11_set(_r6_y_cyl(o,"seat_hinge_bar",.9,20*sx,(0,3.4*sy,42.6*sz),"stainless",24,.2,axis=1),chrome)
+ _r11_set(cube(o,"cistern",(34*sx,15*sy,36.2*sz),(0,23.5*sy,58.3*sz),"ceramic_white",15),glaze)
+ _r11_set(cube(o,"cistern_lid",(35*sx,16*sy,1.8*sz),(0,23.5*sy,77.1*sz),"ceramic_white",6),glaze)
+ _r11_set(cylinder(o,"dual_flush_button",3.0,.6,(0,23.5*sy,h-.25),"stainless",48,.3),chrome)
+ cube(o,"flush_button_split",(.3,6.0,.1),(0,23.5*sy,h+.08),"metal_dark",0)
  return o
 
 def paper_holder(p):
- h=p["height"];o=root("toilet_paper_holder_stand")
- cylinder(o,"floor_plate",12,2,(0,0,1),p["finish"],48,1)
- cylinder(o,"vertical_stand",2,h-4,(0,0,h/2),p["finish"],24,.4)
- line(o,"paper_arm",[(0,0,h-6),(0,-16,h-6)],2,p["finish"])
- cylinder(o,"roll_core",3,13,(0,-10,h-6),"oak",24,.4)
- cylinder(o,"paper_roll",6.5,12,(0,-10,h-6),"ceramic_white",40,1)
- cylinder(o,"arm_endcap",3,2,(0,-17,h-6),p["finish"],24,.3)
- line(o,"spare_roll_support",[(0,0,h*.4),(0,-9,h*.4)],1.6,p["finish"])
+ # Round-11 repair: weighted floor plate, pole with welded collars, two real 1.3 cm arms with
+ # up-turned end stops; each carries a hollow paper roll (visible kraft core) hanging on the arm,
+ # the upper one with a loose tail sheet.
+ h=p["height"];o=root("toilet_paper_holder_stand");fin=p["finish"]
+ mat=_r11_chrome() if fin=="stainless" else create(fin)
+ paper=material_variant("cotton_white","r11_tissue_paper",ramp=("#E4DFD4","#F7F4ED"),rough=.9)
+ _r11_set(cylinder(o,"floor_plate",11.5,1.6,(0,-4,.8),fin,64,4),mat)
+ _r11_set(rod(o,"vertical_stand",(0,0,1.0),(0,0,h),1.25,1.25,fin,32,.6),mat)
+ yc=-7.65
+ for tag,za in (("main",h-4.3),("spare",h*.45)):
+  _r11_set(cylinder(o,"%s_arm_collar"%tag,1.7,2.6,(0,0,za),fin,32,.4),mat)
+  _r11_set(rod(o,"%s_paper_arm"%tag,(0,0,za),(0,-15.2,za),.65,.65,fin,20,.3),mat)
+  _r11_set(rod(o,"%s_arm_end_stop"%tag,(0,-15.2,za),(0,-15.2,za+2.4),.65,.6,fin,20,.3),mat)
+  zc=za-1.35
+  _r11_ring_lathe(o,"%s_paper_roll"%tag,[(2.2,-5.25),(5.2,-5.25),(5.5,-4.95),(5.5,4.95),(5.2,5.25),(2.2,5.25)],paper,(0,yc,zc),True,64)
+  _r11_ring_lathe(o,"%s_cardboard_core"%tag,[(2.0,-5.3),(2.25,-5.3),(2.25,5.3),(2.0,5.3)],"gift_kraft",(0,yc,zc),True,40)
+  if tag=="main":_r11_set(cube(o,"paper_tail",(.2,10.0,9),(5.45,yc,zc-4.5),"cotton_white",0),paper)
  return o
 
 def backsplash(p):
@@ -174,6 +372,15 @@ def backsplash(p):
   for q in (-.75,.75):_r6_y_cyl(o,"socket_pin_%s_%s"%(x,q),.28,.3,(sx+x+q,-1.72,sz),"rubber_black",12,0)
  return o
 
+_R11_BBOX={
+ ("mirror_cabinet","single"):([-32.5,-11.73,0],[32.5,9.15,75]),
+ ("shower","enclosed"):([-45,-47.5,0],[45,45,210]),
+ ("shower_head","handheld"):([-5.6,-1.75,-22.3],[15.6,7,28]),
+ ("shower_screen","fixed"):([-47.5,-1.8,0],[47.5,69.1,205]),
+ ("toilet","floor_compact"):([-18.3,-30.8,0],[18.3,31.5,78.13]),
+ ("toilet_paper_holder","stand"):([-11.5,-15.85,0],[11.5,7.5,67]),
+}
+
 def install(register):
  specs=[
  ("kitchen_wall","single_door",kitchen_wall,{"width":number("width",60,40,100,"Cabinet width"),"depth":number("depth",35,25,50,"Cabinet depth"),"height":number("height",75,55,110,"Cabinet height"),"body":choice("oak",("oak","walnut","lacquer_cream"),"Carcass"),"door":choice("lacquer_cream",("oak","walnut","lacquer_cream"),"Door")},"wall","Wall cabinet with a hinged door, inner shelf and mounting brackets"),
@@ -191,5 +398,8 @@ def install(register):
   v={k:x["default"] for k,x in params.items()};w=v.get("width",30);d=v.get("depth",12);h=v.get("height",30)
   md={"bbox_cm":{"min":[-w/2,-d/2,0],"max":[w/2,d/2,h],"size":[w,d,h]},"mount":mount,"role":"bathroom" if family not in ("kitchen_wall","backsplash") else "kitchen","clearance_cm":{"front":50,"behind":5},"support_surfaces":[],"description":desc}
   # Round-6 repair: default-parameter bbox of the reframed splashback (frame reaches the wall).
+  # Round-11 repair: default-parameter bboxes of the rebuilt forms (door ajar, rails, hose, bar).
+  if (family,form) in _R11_BBOX:
+   lo,hi=_R11_BBOX[(family,form)];md["bbox_cm"]={"min":lo,"max":hi,"size":[round(b-a,2) for a,b in zip(lo,hi)]}
   if (family,form)==("backsplash","glass"):md["bbox_cm"]={"min":[-60.5,-1.87,0],"max":[60.5,1.6,55],"size":[121,3.47,55]}
   register(family,form,fn,params,md,[{"relation":mount,"description":"Illustrative placement; plumbing, safety and mounting require engineering review."}],catalog_label_params=[k for k in ("width","height","finish") if k in params])

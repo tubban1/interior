@@ -329,24 +329,37 @@ def window(p):
  return o
 
 def soap_holder(p):
+ # Round-11 repair: a footed soap dish. One welded oval dish (rolled rim, sloped inner wall,
+ # recessed well) on a slim waisted foot with a thin rubber non-slip pad; the well carries
+ # rounded raised drain ribs with small drain holes between them. Ceramic is glossy glaze.
+ from interior_engine.catalog.items.zz_chatgpt_night_batch6 import _r11_ring as Rg,_r11_shell,_r11_glaze,_r11_use
  w,d,h=p["width"],p["depth"],p["height"];o=root("soap_holder_freestanding")
- cube(o,"draining_tray",(w,d,2),(0,0,3),p["finish"],1.1)
- for x in (-w/2+2,w/2-2):
-  cube(o,"tray_long_rim_"+str(x),(2,d,h*.32),(x,0,3+h*.16),p["finish"],.6)
- for y in (-d/2+2,d/2-2):
-  cube(o,"tray_short_rim_"+str(y),(w-4,2,h*.32),(0,y,3+h*.16),p["finish"],.6)
- for i in range(7):
-  cube(o,"drain_ridge_%02d"%i,(1.1,d-9,1),( (i-3)*(w-12)/7,0,4.6),"stainless",.3)
- for x in (-w*.34,w*.34):
-  for y in (-d*.3,d*.3):cylinder(o,"non_slip_foot_%s_%s"%(x,y),1.3,2,(x,y,1),"metal_dark",16,.3)
+ m=_r11_glaze(p["finish"]);a,b=w/2,d/2;e=.8
+ _r11_shell(o,"rubber_pad",[Rg(0,0,0,0),Rg(a*.56,b*.54,b*.54,0),Rg(a*.56,b*.54,b*.54,.4),Rg(0,0,0,.4)],"rubber_black",48)
+ _r11_shell(o,"waisted_foot",[Rg(0,0,0,.3),Rg(a*.58,b*.56,b*.56,.3),Rg(a*.6,b*.58,b*.58,.55),Rg(a*.45,b*.42,b*.42,h*.2),
+            Rg(a*.42,b*.40,b*.40,h*.33),Rg(a*.55,b*.52,b*.52,h*.45),Rg(a*.62,b*.6,b*.6,h*.52),Rg(0,0,0,h*.52)],m,48)
+ def D(da,db,z):return Rg(a-da,b-db,b-db,z,0,e)
+ dish=[Rg(0,0,0,h*.47),Rg(a*.5,b*.5,b*.5,h*.47,0,e),Rg(a*.8,b*.8,b*.8,h*.53,0,e),Rg(a*.96,b*.96,b*.96,h*.66,0,e),
+       D(0,0,h*.8),D(.15,.15,h-.25),D(.45,.45,h),D(.75,.75,h),D(.85,.85,h-.15),D(1.1,1.1,h*.85),
+       D(1.8,1.6,h*.73),D(3.0,2.4,h*.69),Rg(0,0,0,h*.68)]
+ _r11_shell(o,"dish",dish,m,64)
+ fz=h*.68;n=5;pitch=min(1.2,(a-3.2)/2);fa,fb=a-2.6,b-2.4
+ for i in range(n):
+  x=(i-(n-1)/2)*pitch;hl=fb*math.sqrt(max(0.0,1-(x/fa)**2))
+  _r11_use(rod(o,"drain_rib_%d"%i,(x,-hl,fz+.04),(x,hl,fz+.04),.28,.28,p["finish"],16,.25),m)
+ for i in range(n-1):
+  x=(i-(n-2)/2)*pitch
+  for y in (-fb*.4,fb*.4):cylinder(o,"drain_hole_%d_%s"%(i,"f" if y<0 else "b"),.22,.12,(x,y,fz+.05),"ceramic_charcoal",16,0)
  return o
 
 def tap(p):
- h,reach=p["height"],p["reach"];o=root("tap_single_lever")
- cylinder(o,"deck_escutcheon",4.5,1.6,(0,0,.8),p["finish"],48,.4)
- cylinder(o,"mixer_body",3.2,h*.56,(0,0,h*.28),p["finish"],40,.7)
- cylinder(o,"valve_cap",3.8,2.4,(0,0,h*.56),p["finish"],40,.3)
- # Points are in centimeters; line() expects the tube radius in millimeters.
+ # Round-11 repair: one turned mixer body (flared escutcheon flowing into a gently tapered
+ # column and a domed head), a collar where the gooseneck leaves the head, a solid tapered side
+ # lever on a cartridge hub, and a slim aerator inside the spout tip. The spout path is unchanged.
+ from interior_engine.catalog.items.lamp import lathe
+ h,reach=p["height"],p["reach"];f=p["finish"];o=root("tap_single_lever")
+ lathe(o,"mixer_body",[(0,0),(3.3,0),(3.4,.3),(3.3,.7),(2.7,.95),(2.45,1.3),(2.3,h*.2),(2.15,h*.42),(2.2,h*.5),
+       (2.05,h*.545),(1.5,h*.565),(0,h*.57)],f,64)
  neck_height=h*.71
  outlet_height=h*.74
  spout=[(0,0,h*.55),(0,0,neck_height)]
@@ -356,12 +369,11 @@ def tap(p):
   y=-reach*(3*u*t*t+t*t*t)
   z=u**3*neck_height+3*u*u*t*(h*1.08)+3*u*t*t*(h*1.08)+t**3*outlet_height
   spout.append((0,y,z))
- line(o,"spout_curve",spout,11,p["finish"])
- cylinder(o,"aerator",1.4,1.5,(0,-reach,outlet_height-.6),"metal_dark",36,.3)
- handle_z=h*.56+.8
- line(o,"mixing_handle",[(2.2,0,handle_z),(4.7,0,handle_z+.35),(8.5,0,handle_z+1.3)],5.5,"stainless")
- cube(o,"lever_grip",(3.4,1.8,.9),(8.7,0,handle_z+1.3),p["finish"],.8)
- cylinder(o,"hot_cold_marker",.42,.3,(8.7,0,handle_z+1.8),"glass_opal",16,.1)
+ line(o,"spout_curve",spout,11,f)
+ cylinder(o,"spout_collar",1.5,1.4,(0,0,h*.565+.4),f,48,.4)
+ cylinder(o,"aerator",.85,.9,(0,-reach,outlet_height-.35),"metal_light",36,.2)
+ hub=cylinder(o,"cartridge_hub",1.2,1.5,(2.4,0,h*.40),f,40,.5);hub.rotation_euler[1]=math.pi/2
+ rod(o,"lever_handle",(2.9,0,h*.40),(9.0,0,h*.40+2.5),.62,.48,f,24,.35)
  return o
 
 def install(register):
@@ -382,4 +394,6 @@ def install(register):
   defaults={k:v["default"] for k,v in params.items()}
   w=defaults.get("width",20);d=defaults.get("depth",defaults.get("reach",12));h=defaults.get("height",defaults.get("thickness",10))
   md={"bbox_cm":{"min":[-w/2,-d/2,0],"max":[w/2,d/2,h],"size":[w,d,h]},"mount":mount,"role":"interior","description":desc,"clearance_cm":{"front":35,"behind":4},"support_surfaces":[]}
+  # Round-11 repair: real default-parameter bounds of the rebuilt tap (flange, side lever, spout tip).
+  if (family,form)==("tap","single_lever"):md["bbox_cm"]={"min":[-3.4,-21.4,0],"max":[9.08,3.4,32.77],"size":[12.48,24.8,32.77]}
   register(family,form,fn,params,md,[{"relation":mount,"description":"Illustrative model; actual installation needs engineering verification."}],catalog_label_params=[k for k in ("width","height","finish") if k in params])

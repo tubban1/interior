@@ -1,90 +1,158 @@
 """S1 slot 82: water_dispenser/floor, true distinct topology and authorized PBR slots.
 
-2026-11-14 form QA r1b: self-contained generator (no longer forwards to the shared batch 74-83).
-Bottled-water cooler: a cabinet with rounded (15 mm) edges built as a lower body, a recessed
-dispensing alcove (dark back panel, side cheeks) and an upper head; two push-lever taps with
-colour-coded caps hang from the alcove ceiling; the drip tray with a grille sits ON the alcove
-floor (supported, inside the footprint). The inverted bottle is a thin-walled turned shell
-(neck, shoulder, two grip ribs, domed base) partly filled with water, seated in a collar.
-Front = -Y, centred on x=y=0, floor at z=0. Inputs in cm.
+Bottled-water cooler. Front = -Y, centred on x=y=0, floor at z=0. Inputs in cm.
+
+2026-11-18 repair r11 (review: body was three stacked rounded boxes with seams and an offset
+alcove block; the bottle a squat grey barrel with a white blob at the neck; taps tiny and deep in
+a dark alcove; blank lower body and back):
+- the cabinet is ONE welded shell mesh: a box with the dispensing pocket cut into its front
+  (shared rim edges, no stacked blocks, no seams), rounded by one 15 mm bevel; glossy
+  Form-local variant of the finish;
+- a lower cabinet door with a grip line, a charcoal control strip with three indicator lights,
+  side louvres and a rear condenser coil on rails and standoffs give real product detail;
+- two readable taps project from the pocket back wall: stainless body, nozzle and a large
+  red (hot) / blue (cold) paddle; the drip tray with a stainless grille sits on the pocket floor;
+- the inverted 19 l bottle is a 5-gallon PET shape (long neck and shoulder, two grip ribs, dome)
+  in alpha-blended clear blue-tinted plastic with tinted water, its capped neck sunk into a
+  turned funnel collar on the cabinet top.
 """
 import math
-from interior_engine.catalog.registry import number,choice
-from interior_engine.catalog.modeling import root, cube, cylinder
+from interior_engine.catalog.registry import number, choice
+from interior_engine.catalog.modeling import root, cube, cylinder, line
 from interior_engine.catalog.items.lamp import lathe, _spline
+from interior_engine.catalog.items._decor import mesh_object
+from interior_engine.catalog.items.tableware import material_variant, use_material, clear_glass, clear_water
 from interior_engine.catalog.items import _win_batch_74_83 as base
+
+
+def pocket_box(x0, x1, y0, y1, z0, z1, px, pz0, pz1, pd):
+    """Closed box [x0,x1]x[y0,y1]x[z0,z1] with a rectangular pocket |x|<=px, pz0<=z<=pz1 cut
+    pd deep into its front face (y = y0). One manifold mesh, outward normals. Pure python."""
+    yb = y0 + pd
+    V = [(x0, y0, z0), (x1, y0, z0), (x1, y0, pz0), (px, y0, pz0), (-px, y0, pz0), (x0, y0, pz0),   # 0-5
+         (x0, y0, pz1), (-px, y0, pz1), (px, y0, pz1), (x1, y0, pz1), (x1, y0, z1), (x0, y0, z1),     # 6-11
+         (x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1),                                      # 12-15
+         (-px, yb, pz0), (px, yb, pz0), (px, yb, pz1), (-px, yb, pz1)]                                # 16-19
+    A, B, C, D, E, Fv, G, H, I, J, K, L = range(12)
+    A2, B2, K2, L2 = 12, 13, 14, 15
+    e, dd, i, hh = 16, 17, 18, 19
+    # faces whose outline has collinear vertices (front strips, sides) are split into explicit
+    # triangles, so no triangulation can ever produce a zero-area sliver
+    F = [(A, B, D), (B, C, D), (A, D, E), (A, E, Fv),          # front, below the pocket
+         (H, I, K), (I, J, K), (H, K, L), (G, H, L),          # front, above the pocket
+         (Fv, E, H, G), (D, C, J, I),    # front cheeks
+         (A2, L2, K2, B2),               # back
+         (A, A2, B2, B),                 # bottom
+         (L, K, K2, L2),                 # top
+         (A, Fv, A2), (Fv, G, A2), (G, L, L2), (G, L2, A2),    # left side
+         (B2, K2, J), (K2, K, J), (B2, J, C), (B, B2, C),      # right side
+         (E, D, dd, e),                  # pocket floor
+         (H, hh, i, I),                  # pocket ceiling
+         (E, e, hh, H), (D, I, i, dd),   # pocket side walls
+         (e, dd, i, hh)]                 # pocket back
+    return V, F
 
 
 def generate(p):
     o = root("water_dispenser_floor")
     w, d, h, m = p["width"], p["depth"], p["height"], p["finish"]
+    shell = material_variant(m, "dispenser_shell_" + m, rough=.28)
     base_h = h * .66
     foot = 1.2
-    rb = 15                                         # body edge radius, mm
-    zl = base_h * .44                               # alcove floor
-    zu = base_h * .80                               # alcove ceiling
-    ad = 9.0                                        # alcove depth
-    cube(o, "lower_body", (w, d, zl - foot), (0, 0, foot + (zl - foot) / 2), m, rb, 3)
-    cube(o, "alcove_back_body", (w, d - ad, zu - zl + 1.0), (0, ad / 2, (zl + zu) / 2), m, rb, 3)
-    for k, sx in enumerate((-1, 1)):
-        cube(o, "alcove_cheek_%d" % k, (3.0, ad + 1.0, zu - zl + 1.0), (sx * (w / 2 - 1.5), -d / 2 + (ad + 1.0) / 2, (zl + zu) / 2), m, rb * .5, 3)
-    cube(o, "upper_head", (w, d, base_h - zu), (0, 0, zu + (base_h - zu) / 2), m, rb, 3)
+    zl, zu = base_h * .44, base_h * .80            # pocket floor / ceiling
+    pd = 10.0                                       # pocket depth
+    xs = w / 2 - .15                                # shell half width (louvres stand .1 proud)
+    y0, y1 = -d / 2 + .3, d / 2 - 1.8               # shell front / back (door, coil in front / behind)
+    px = w / 2 - 3.5
+    yb = y0 + pd
+    V, F = pocket_box(-xs, xs, y0, y1, foot, base_h, px, zl, zu, pd)
+    body = mesh_object(o, "cabinet_shell", V, F, [m], bevel_mm=15)
+    use_material(body, shell)
     for i, x in enumerate((-w / 2 + 4, w / 2 - 4)):
-        for j, y in enumerate((-d / 2 + 4, d / 2 - 4)):
+        for j, y in enumerate((-d / 2 + 4, d / 2 - 5)):
             cylinder(o, "foot_%d_%d" % (i, j), 1.8, foot + .3, (x, y, (foot + .3) / 2), "rubber_black", 24, 1.5)
-    yab = -d / 2 + ad                                # alcove back plane
-    cube(o, "alcove_back_panel", (w - 6.0, .8, zu - zl - .4), (0, yab - .4, (zl + zu) / 2), "ceramic_charcoal", 2, 2)
-    # drip tray resting on the alcove floor, with grille ribs
-    tw = w - 7.0
-    cube(o, "drip_tray", (tw, ad - .8, 1.8), (0, -d / 2 + (ad - .8) / 2 + .4, zl + .9), "ceramic_charcoal", 4, 3)
-    for j in range(6):
-        cube(o, "drip_grille_rib_%d" % j, (tw - 2.0, .5, .4), (0, -d / 2 + 1.5 + j * (ad - 3.0) / 5, zl + 1.9), "stainless", .5, 2)
-    # two push-lever taps hanging from the alcove ceiling
-    for i, (x, cap) in enumerate(((-w * .20, "berry_red"), (w * .20, "fabric_ink"))):
-        ty = yab - 2.6
-        cube(o, "tap_body_%d" % i, (3.4, 4.2, 4.6), (x, ty + .5, zu - 2.3), "stainless", 8, 3)
-        cylinder(o, "tap_nozzle_%d" % i, .8, 2.2, (x, ty - .6, zu - 5.6), "stainless", 24, 1.5)
-        lever = cube(o, "tap_push_lever_%d" % i, (2.6, .7, 5.0), (x, ty - 1.9, zu - 4.2), "stainless", 3, 2)
-        lever.rotation_euler[0] = -.25
-        cylinder(o, "tap_colour_cap_%d" % i, 1.2, .6, (x, ty + .5, zu - 4.9), cap, 24, 1.5)
-    # indicator lights on the head front
-    for i, (x, mat) in enumerate(((-w * .10, "berry_red"), (w * .10, "bulb_opal"))):
-        led = cylinder(o, "indicator_light_%d" % i, .6, .5, (x, -d / 2 + .25, zu + (base_h - zu) * .55), mat, 20, 1)
+    # lower cabinet door with a dark grip line
+    dz0, dz1 = foot + 4.0, zl - 5.0
+    use_material(cube(o, "cabinet_door", (w - 7, .2, dz1 - dz0), (0, -d / 2 + .2, (dz0 + dz1) / 2), m, 1.0, 2), shell)
+    cube(o, "door_grip_line", (12, .1, 1.2), (0, -d / 2 + .05, dz1 - 3.0), "ceramic_charcoal", .3, 1)
+    # pocket: dark back panel, drip tray with grille, two taps
+    cube(o, "alcove_back_panel", (2 * px - 1.0, .4, zu - zl - 1.0), (0, yb - .2, (zl + zu) / 2), "ceramic_charcoal", 1.5, 2)
+    tw = 2 * px - 1.6
+    cube(o, "drip_tray", (tw, pd - 1.6, 1.8), (0, y0 + .8 + (pd - 1.6) / 2, zl + .9), "ceramic_charcoal", 4, 3)
+    for j in range(9):
+        cube(o, "drip_grille_rib_%d" % j, (.5, pd - 2.6, .35), (-tw / 2 + 1.2 + j * (tw - 2.4) / 8, y0 + .8 + (pd - 1.6) / 2, zl + 1.95), "stainless", .5, 2)
+    for i, (x, cap) in enumerate(((-w * .2, "berry_red"), (w * .2, "fabric_ink"))):
+        tz = zu - 6.5
+        t = cylinder(o, "tap_body_%d" % i, 1.5, 5.0, (x, yb - .4 - 2.5, tz), "stainless", 32, 2)
+        t.rotation_euler[0] = math.pi / 2
+        cylinder(o, "tap_nozzle_%d" % i, .6, 2.6, (x, yb - 4.2, tz - 1.9), "stainless", 24, 1)
+        # colour cap closes the tap front; the push paddle hangs from it, in front of the nozzle
+        cylinder(o, "tap_colour_cap_%d" % i, 1.55, .6, (x, yb - 5.7, tz), cap, 32, 1.5).rotation_euler[0] = math.pi / 2
+        cube(o, "tap_push_lever_%d" % i, (2.4, .8, 5.5), (x, yb - 6.4, tz - 1.55), cap, 3, 2)
+    # control strip with indicator lights on the head front
+    cz = zu + (base_h - zu) * .5
+    cube(o, "control_strip", (w * .55, .2, 4.5), (0, -d / 2 + .2, cz), "glass_ceramic_black", 1.0, 2)
+    for i, (x, mat) in enumerate(((-w * .14, "berry_red"), (0.0, "leaf_green"), (w * .14, "fabric_ink"))):
+        led = cylinder(o, "indicator_light_%d" % i, .75, .1, (x, -d / 2 + .05, cz), mat, 24, .2)
         led.rotation_euler[0] = math.pi / 2
-    # bottle collar and inverted bottle (thin turned shell) with water inside
-    cr = w * .30
-    cylinder(o, "bottle_collar", cr, 3.0, (0, 0, base_h + 1.5), "stainless", 64, 3)
-    z0 = base_h + 1.0                               # neck mouth (inside the collar)
-    bh = h - z0                                     # bottle height to the top of its dome
+    # side louvres
+    for s in (-1, 1):
+        for j in range(6):
+            cube(o, "side_louvre_%d_%d" % (s, j), (.2, d * .4, .7), (s * (w / 2 - .15), d * .12, foot + 6 + j * 2.0), "ceramic_charcoal", .3, 1)
+    # rear condenser coil on two rails, stood off the back panel
+    yc = d / 2 - .7
+    cx0, cx1 = -w * .34, w * .34
+    cz0, cz1 = foot + 10.0, base_h - 14.0
+    n = 12
+    pts = []
+    for k in range(n):
+        z = cz0 + (cz1 - cz0) * k / (n - 1)
+        a, b = (cx0, cx1) if k % 2 == 0 else (cx1, cx0)
+        pts += [(a, yc, z), (b, yc, z)]
+    line(o, "rear_condenser_coil", pts, 3.5, "metal_dark")
+    for s in (-1, 1):
+        x = s * w * .26
+        cube(o, "coil_rail_%d" % s, (.6, .5, cz1 - cz0 + 2.0), (x, yc - .5, (cz0 + cz1) / 2), "metal_dark", .5, 1)
+        for zz in (cz0, cz1):
+            cube(o, "coil_standoff_%d_%d" % (s, int(zz)), (.8, (yc - .5) - (y1 - .2), .8), (x, ((yc - .5) + (y1 - .2)) / 2, zz), "metal_dark", .5, 1)
+    # funnel collar on the cabinet top
+    col = [(3.4, base_h - .1), (8.5, base_h - .1), (8.5, base_h + 2.2), (8.2, base_h + 2.6), (7.6, base_h + 2.6),
+           (3.4, base_h + 1.1), (3.4, base_h - .1)]
+    lathe(o, "bottle_collar", col, "stainless", 64)
+    # inverted 5-gallon PET bottle (neck down), capped neck sunk into the collar
+    z0 = base_h + .3
+    bh = h - z0
     R = min(w * .34, d * .34)
-    nr = R * .22
-    outer = _spline([(nr, 0), (nr, bh * .08), (nr * 1.6, bh * .14), (R * .92, bh * .24), (R, bh * .32), (R, bh * .48),
-                     (R * .955, bh * .52), (R, bh * .56), (R, bh * .76), (R * .955, bh * .80), (R, bh * .84),
-                     (R * .97, bh * .95), (R * .55, bh * .995), (0.0, bh)], 64)
+    nr = 2.9
+    outer = _spline([(nr, 0), (nr, bh * .10), (nr * 1.25, bh * .13), (R * .72, bh * .22), (R * .97, bh * .32), (R, bh * .38),
+                     (R, bh * .50), (R * .965, bh * .53), (R, bh * .56), (R, bh * .74), (R * .965, bh * .77), (R, bh * .80),
+                     (R, bh * .88), (R * .92, bh * .96), (R * .55, bh * .995), (0.0, bh)], 72)
     prof = [(r, z0 + z) for r, z in outer]
-    lathe(o, "water_bottle", prof, "glass", 64, .3)
-    # water fills the inverted bottle from the neck up to ~70 % (air gap under the dome)
+    bottle = lathe(o, "water_bottle", prof, "glass", 64, .3)
+    use_material(bottle, clear_glass("dispenser_bottle_pet", "#8DB7C9", .26, .05))
+    cap = [(0, z0 - .2), (nr + .3, z0 - .2), (nr + .3, z0 + 2.4), (0, z0 + 2.4)]
+    lathe(o, "bottle_neck_cap", cap, "fabric_ink", 32)
     lvl = bh * .70
-    wprof = [(0.0, z0 + .4)] + [(max(.05, r - .4), z0 + z) for r, z in outer if .4 < z < lvl] + [(0.0, z0 + lvl)]
+    wprof = [(0.0, z0 + 2.5)] + [(max(.05, r - .4), z0 + z) for r, z in outer if 2.6 < z < lvl] + [(0.0, z0 + lvl)]
     if len(wprof) > 3:
-        last_r = wprof[-2][0]
-        wprof.insert(-1, (last_r, z0 + lvl))
-        lathe(o, "bottle_water", wprof, "water", 64)
-    return base.metadata(o, w, d, h, None, parts={"water_bottle": "inverted thin-walled shell with water", "hot_cold_taps": 2,
-                                                  "drip_tray": "on the alcove floor", "fluid": "illustrative only"})
+        wprof.insert(-1, (wprof[-2][0], z0 + lvl))
+        wat = lathe(o, "bottle_water", wprof, "water", 64)
+        use_material(wat, clear_water("dispenser_water", "#78AFCB", .36))
+    return base.metadata(o, w, d, h, None, parts={"water_bottle": "inverted PET shell with water", "hot_cold_taps": 2,
+                                                  "drip_tray": "on the pocket floor", "fluid": "illustrative only"})
 
 
 def install(register):
-    w,d,h=40,42,125
-    params={
-        "width":number("width",w,round(w*.80,1),round(w*1.20,1),"Physical overall width (cm)"),
-        "depth":number("depth",d,round(d*.80,1),round(d*1.20,1),"Physical front-to-rear depth (cm)"),
-        "height":number("height",h,round(h*.82,1),round(h*1.18,1),"Physical overall height (cm)"),
-        "finish":choice("lacquer_cream",base.MATS,"Native PBR finish for exterior body")
+    w, d, h = 40, 42, 125
+    params = {
+        "width": number("width", w, round(w * .80, 1), round(w * 1.20, 1), "Physical overall width (cm)"),
+        "depth": number("depth", d, round(d * .80, 1), round(d * 1.20, 1), "Physical front-to-rear depth (cm)"),
+        "height": number("height", h, round(h * .82, 1), round(h * 1.18, 1), "Physical overall height (cm)"),
+        "finish": choice("lacquer_cream", base.MATS, "Native PBR finish for exterior body")
     }
-    metadata={"bbox_cm":{"min":[-w/2,-d/2,0],"max":[w/2,d/2,h],"size":[w,d,h]},
-        "mount":"floor","role":"appliances","clearance_cm":{"front":42,"side":10,"behind":15},
-        "support_surfaces":[],"description":"water_dispenser/floor: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification."}
-    register("water_dispenser","floor",generate,params,metadata,
-        [{"relation":"floor","description":"Position and clearances must follow installation constraints; decorative model not a safety-certified device."}],
-        catalog_label_params=["width","depth","height","finish"])
+    metadata = {"bbox_cm": {"min": [-w / 2, -d / 2, 0], "max": [w / 2, d / 2, h], "size": [w, d, h]},
+                "mount": "floor", "role": "appliances", "clearance_cm": {"front": 42, "side": 10, "behind": 15},
+                "support_surfaces": [], "description": "water_dispenser/floor: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification."}
+    register("water_dispenser", "floor", generate, params, metadata,
+             [{"relation": "floor", "description": "Position and clearances must follow installation constraints; decorative model not a safety-certified device."}],
+             catalog_label_params=["width", "depth", "height", "finish"])

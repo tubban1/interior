@@ -247,8 +247,13 @@ def napkin(o, part, W, D, mat, x, y, z=0.0, layers=2, th=.18):
         P += _line((cy, z0 + gap), (-cy * .88, z0 + gap), 1.0)[1:]
 
     def deform(xx, yy, zz, i, nrm):
+        # 2026-11-18 r11 (gate: 1 face with opposed normals on the fold): the cloth ripple used to
+        # switch on as a step at zz > th, so at the fold the inner skin dropped 1.2 mm below its
+        # neighbours and the end-cap quad folded over. The ripple now ramps in linearly with
+        # height over one layer spacing (slope 0.42 < 1, so no station can overtake another).
         xn = 2 * xx / W
-        return (xx, yy + .15 * math.sin(2.7 * xn + 1.1), max(0.0, zz + .12 * math.sin(3.3 * xn + yy * .2) * (zz > th)))
+        wz = min(1.0, max(0.0, (zz - th / 2) / gap))
+        return (xx, yy + .15 * math.sin(2.7 * xn + 1.1), zz + .12 * math.sin(3.3 * xn + yy * .2) * wz)
     Vn, Fn = _sheet(P, W, 30, lambda xx, i: th, deform)
     return _offset(mesh_object(o, part, Vn, Fn, [mat]), x, y, z)
 

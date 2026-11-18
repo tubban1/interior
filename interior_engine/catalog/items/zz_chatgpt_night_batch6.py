@@ -5,48 +5,217 @@ import bpy,math
 from interior_engine.catalog.modeling import attach
 from interior_engine.materials.pbr import create
 
+# ---------------------------------------------------------------- round-11 private helpers
+# Used only by towel_rail, vanity, washbasin, radiator and thermostat (round-11 repair); every
+# other Form in this file is unchanged.
+def _r11_mat(base,key,**kw):
+ from interior_engine.catalog.items.tableware import material_variant
+ return material_variant(base,key,**kw)
+
+def _r11_use(ob,mat):
+ if isinstance(mat,str):return ob
+ for i in range(len(ob.data.materials)):ob.data.materials[i]=mat
+ return ob
+
+def _r11_glaze(name):
+ # Glossy vitreous-china glaze (same procedural ceramic graph, lower roughness) for sanitaryware.
+ return _r11_mat("ceramic_white","sanitary_glaze_r11",rough=.12) if name=="ceramic_white" else name
+
+def _r11_cyl(parent,part,r,depth,center,mat,vertices,bevel_mm,axis):
+ ob=cylinder(parent,part,r,depth,center,mat if isinstance(mat,str) else "stainless",vertices,bevel_mm)
+ if axis is not None:ob.rotation_euler[axis]=math.pi/2
+ return _r11_use(ob,mat)
+
+def _r11_ycyl(parent,part,r,depth,center,mat,vertices=48,bevel_mm=.5):
+ return _r11_cyl(parent,part,r,depth,center,mat,vertices,bevel_mm,0)
+
+def _r11_xcyl(parent,part,r,depth,center,mat,vertices=48,bevel_mm=.5):
+ return _r11_cyl(parent,part,r,depth,center,mat,vertices,bevel_mm,1)
+
+def _r11_zcyl(parent,part,r,depth,center,mat,vertices=48,bevel_mm=.5):
+ return _r11_cyl(parent,part,r,depth,center,mat,vertices,bevel_mm,None)
+
+def _r11_finish_mesh(ob,me,mat,sharp_deg=45):
+ import bmesh
+ bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
+ for poly in me.polygons:poly.use_smooth=True
+ try:me.set_sharp_from_angle(angle=math.radians(sharp_deg))
+ except Exception:pass
+ me.update()
+ me.materials.append(create(mat) if isinstance(mat,str) else mat)
+ return ob
+
+def _r11_ring(ax,ayf,ayb,z,cy=0.0,ef=1.0,eb=None):
+ """Superellipse section (cm): half-width ax, front (-Y) / back (+Y) half-depths, centre y cy,
+ exponent ef on the front half and eb on the back half (small = squarer). ax<=0 -> pole."""
+ return (ax,ayf,ayb,z,cy,ef,ef if eb is None else eb)
+
+def _r11_shell(parent,part,rings,mat,seg=64,sharp_deg=50):
+ """One closed, welded shell skinned through superellipse rings (first and last are poles)."""
+ verts=[];idx=[]
+ for ax,ayf,ayb,z,cy,ef,eb in rings:
+  if ax<=0:
+   idx.append([len(verts)]);verts.append((0.0,cy/100,z/100));continue
+  r=[]
+  for i in range(seg):
+   t=2*math.pi*i/seg;c,s=math.cos(t),math.sin(t);e=eb if s>0 else ef
+   x=ax*math.copysign(abs(c)**e,c);y=cy+(ayb if s>0 else ayf)*math.copysign(abs(s)**e,s)
+   r.append(len(verts));verts.append((x/100,y/100,z/100))
+  idx.append(r)
+ faces=[]
+ for a,b in zip(idx,idx[1:]):
+  if len(a)==1:faces+=[(a[0],b[(k+1)%seg],b[k]) for k in range(seg)]
+  elif len(b)==1:faces+=[(a[k],a[(k+1)%seg],b[0]) for k in range(seg)]
+  else:faces+=[(a[k],a[(k+1)%seg],b[(k+1)%seg],b[k]) for k in range(seg)]
+ me=bpy.data.meshes.new(part);me.from_pydata(verts,[],faces);me.update()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob)
+ attach(ob,parent,part)
+ return _r11_finish_mesh(ob,me,mat,sharp_deg)
+
+def _r11_basin_rings(bx,ayf,ayb,cy,depth,ef=.9,eb=.7):
+ """Inner bowl skin from the rim (z=0) down to the floor pole (z=-depth), relative heights."""
+ prof=[(1.0,0),(.985,.5),(.96,1.5),(.92,4),(.84,depth*.52),(.68,depth*.74),(.45,depth*.89),(.2,depth*.975)]
+ return [(bx*k,ayf*k,ayb*k,-dz,cy,ef,eb) for k,dz in prof]+[(0,0,0,-depth,cy,ef,eb)]
+
+def _r11_lift(rings,z0):
+ return [(a,b,c,z+z0,cy,ef,eb) for a,b,c,z,cy,ef,eb in rings]
+
+def _r11_mixer(o,part,x,y,z0,reach,mat="stainless"):
+ """Single-lever basin mixer standing on a deck at height z0: flange, softly tapered turned body,
+ cartridge hub, a solid rear-rising lever, a tapered spout pointing -Y and a small aerator.
+ Top of the lever is ~z0+13.85, lever tail ~y+6.04, spout tip y-reach (cm)."""
+ from interior_engine.catalog.items.lamp import lathe,rod
+ _r11_zcyl(o,part+"_flange",2.5,.7,(x,y,z0+.25),mat,48,2)
+ b=lathe(o,part+"_body",[(0,z0+.4),(2.0,z0+.4),(1.95,z0+6),(1.85,z0+10.2),(1.6,z0+10.9),(0,z0+11.1)],"stainless",48)
+ b.location=(x/100,y/100,0);_r11_use(b,mat)
+ _r11_use(rod(o,part+"_spout",(x,y-1.0,z0+8.6),(x,y-reach,z0+8.0),1.05,.85,"stainless",32,.4),mat)
+ _r11_zcyl(o,part+"_aerator",.6,.6,(x,y-reach+.9,z0+7.25),"metal_light",24,.2)
+ _r11_zcyl(o,part+"_cartridge_hub",1.5,1.3,(x,y,z0+11.4),mat,48,2.5)
+ lv=cube(o,part+"_lever",(1.1,6.4,.6),(x,y+2.9,z0+12.6),"stainless",2.5,3)
+ lv.rotation_euler[0]=math.radians(18);_r11_use(lv,mat)
+
 def towel_rail(p):
- w=p["width"];o=root("towel_rail_bar")
- for x in (-w/2+3,w/2-3):
-  cylinder(o,"wall_rosette_%s"%x,4,1.5,(x,0,7),"stainless",32,.4)
-  line(o,"wall_standoff_%s"%x,[(x,0,7),(x,-7,7)],1.4,"stainless")
- line(o,"towel_bar",[(-w/2+3,-7,7),(w/2-3,-7,7)],1.5,p["finish"])
- for x in (-w/2+3,w/2-3):cylinder(o,"bar_end_%s"%x,2,2,(x,-7,7),p["finish"],24,.2)
+ # Round-11 repair: a real 1.9 cm tube bar held at both ends by two wall posts. Each post rises
+ # from a 5.2 cm wall rosette (axis along Y, flat against the wall at +Y) and ends in a rounded
+ # bar bracket that the tube runs into, so every part is visibly carrying the bar.
+ w=p["width"];f=p["finish"];o=root("towel_rail_bar")
+ R=2.6;xp=w/2-R;zc=R;yb=4.2;yr=-2.8
+ for s in (-1,1):
+  x=s*xp
+  _r11_ycyl(o,"wall_rosette_%s"%s,R,1.0,(x,yb-.5,zc),f,48,1.5)
+  _r11_ycyl(o,"wall_post_%s"%s,.9,6.2,(x,yr+3.1,zc),f,32,.5)
+  _r11_xcyl(o,"bar_bracket_%s"%s,1.4,2.8,(x,yr,zc),f,40,4)
+ _r11_xcyl(o,"towel_bar",.95,2*xp,(0,yr,zc),f,48,.5)
  return o
 
 def vanity(p):
- w,d,h=p["width"],p["depth"],p["height"];o=root("vanity_single")
- for x in (-w/2+2,w/2-2):cube(o,"side_%s"%x,(4,d,h-10),(x,0,(h-10)/2+10),p["body"],.5)
- for z in (10,h-3):cube(o,"deck_%s"%z,(w-4,d-2,3),(0,0,z),p["body"],.5)
- cube(o,"rear",(w-4,2,h-12),(0,d/2-1,(h-12)/2+10),p["body"],.3)
- cube(o,"sink_counter",(w+2,d+2,4),(0,0,h-2),p["top"],1)
- cylinder(o,"recessed_basin",min(w,d)*.28,2,(0,-d*.08,h+.5),"ceramic_white",48,1)
- cylinder(o,"drain",2.2,.4,(0,-d*.08,h+1.8),"stainless",24,.1)
- for x in (-w*.23,w*.23):
-  cube(o,"door_%s"%x,(w*.46,2,h-19),(x,-d/2-1,(h-19)/2+10),p["body"],.6)
-  cube(o,"handle_%s"%x,(12,2,1.5),(x,-d/2-3,h*.55),"stainless",.4)
+ # Round-11 repair: floor-standing vanity built like the real product. Carcass sides run to the
+ # floor with a 5 cm recessed toe-kick; two overlay doors with a 4 mm centre reveal and vertical
+ # bar pulls close the whole front up to the top; an integrated basin top (one welded shell:
+ # 3 cm slab with a recessed rounded bowl, floor, drain, overflow) carries a single-lever mixer
+ # on the rear tap deck.
+ from interior_engine.catalog.items._casework import panel,handle
+ w,d,h=p["width"],p["depth"],p["height"];body=p["body"];o=root("vanity_single")
+ T=3.0;zc=h-T;cw=w/2-1.0;yb=d/2-.4;yf=-d/2+2.6;kick=8.4;inner=2*cw-3.4
+ for s in (-1,1):panel(o,"carcass_side_%s"%s,(1.8,yb-yf,zc+.2),(s*(cw-.9),(yb+yf)/2,(zc+.2)/2),body,2.0)
+ panel(o,"bottom_board",(inner,yb-.7-yf,1.8),(0,(yb-.7+yf)/2,kick+.9),body,1.2)
+ panel(o,"back_panel",(inner,.8,zc+.2-kick-1.8),(0,yb-.4,(kick+1.8+zc+.2)/2),body,.8)
+ panel(o,"recessed_toe_kick",(inner,1.8,kick+.2),(0,yf+5.0,(kick+.2)/2),body,1.0)
+ dz0,dz1=kick+.3,zc-.3;yd=yf-.05
+ for s in (-1,1):
+  panel(o,"door_%s"%s,(cw-.2,1.9,dz1-dz0),(s*(cw+.2)/2,yd-.95,(dz0+dz1)/2),body,2.0)
+  handle(o,"door_%s_pull"%s,s*4.0,dz1-11,yd-1.9,"bar_dark",False,16,body)
+ # integrated basin top
+ top=_r11_glaze(p["top"]);cyb=-d*.04;bx=min(w*.27,24);ayf,ayb=d*.30,d*.26;Dp=14.0
+ outer=[(.25,15.2),(.5,14.6),(.72,12.6),(.88,9.5),(.97,6.0),(1.02,T)]
+ rings=[_r11_ring(0,0,0,h-Dp-1.3,cyb)]
+ rings+=[_r11_ring(bx*k+1.3,ayf*k+1.3,ayb*k+1.3,h-dz,cyb,.9,.7) for k,dz in outer]
+ E=.1
+ rings+=[_r11_ring(w/2-.3,d/2-.3,d/2-.3,h-T,0,E),_r11_ring(w/2,d/2,d/2,h-T+.3,0,E),
+         _r11_ring(w/2,d/2,d/2,h-.4,0,E),_r11_ring(w/2-.4,d/2-.4,d/2-.4,h,0,E)]
+ rings+=_r11_lift(_r11_basin_rings(bx,ayf,ayb,cyb,Dp),h)
+ _r11_shell(o,"integrated_basin_top",rings,top,64)
+ _r11_zcyl(o,"pop_up_waste",1.9,.4,(0,cyb,h-Dp+.1),"stainless",40,1)
+ ov=_r11_ycyl(o,"overflow_slot",.7,.8,(0,cyb-ayf*.9424,h-2.6),"ceramic_charcoal",24,.2);ov.scale[0]=1.6
+ ty=(cyb+ayb+d/2)/2
+ _r11_mixer(o,"basin_mixer",0,ty,h,min(12.0,ty-cyb-ayb*.1))
  return o
 
 def washbasin(p):
+ # Round-11 repair: a real pedestal washbasin. The basin is one welded glazed shell: flat back
+ # against the wall, rounded front apron, a 15 cm deep recessed bowl with drain and overflow and
+ # a rear tap deck carrying a single-lever mixer. A flared pedestal (wider foot, slim waist,
+ # trumpet top) runs up into the basin underside.
+ from interior_engine.catalog.items.lamp import lathe
  w,d,h=p["width"],p["depth"],p["height"];o=root("washbasin_pedestal")
- cylinder(o,"pedestal_base",w*.18,6,(0,0,3),"ceramic_white",40,1)
- cylinder(o,"tapered_pedestal",w*.12,h-15,(0,0,(h-15)/2+6),"ceramic_white",40,2)
- cylinder(o,"bowl_body",w*.47,11,(0,0,h-8),"ceramic_white",64,2)
- cylinder(o,"bowl_recess",w*.34,.8,(0,-d*.06,h-2.1),"glass_opal",64,.1)
- cylinder(o,"waste",2.5,.6,(0,-d*.06,h-1.4),"stainless",24,.2)
- cylinder(o,"mixer_base",3,3,(0,d*.3,h),"stainless",32,.2)
- line(o,"mixer_spout",[(0,d*.3,h+1),(0,d*.3,h+10),(0,d*.1,h+10)],1.7,"stainless")
+ glaze=_r11_glaze("ceramic_white");ax,ay=w/2,d/2;zt=h-19
+ def R(k,dz,off=0):return _r11_ring(ax*k-off,ay*k-off,ay*k-off,h-dz,0,.85,.12)
+ rings=[_r11_ring(0,0,0,zt)]+[R(.38,19),R(.78,18.2),R(.93,16.2),R(.99,12.5),R(1.0,8),R(1.0,1.0),R(1.0,.15,.35),R(1.0,0,.9)]
+ cyb=-d*.05;bx,byf,byb=w*.36,d*.34,d*.25;Dp=15.0
+ rings+=_r11_lift(_r11_basin_rings(bx,byf,byb,cyb,Dp),h)
+ _r11_shell(o,"basin_shell",rings,glaze,72)
+ _r11_zcyl(o,"pop_up_waste",2.0,.5,(0,cyb,h-Dp+.15),"stainless",40,1)
+ ov=_r11_ycyl(o,"overflow_slot",.7,.8,(0,cyb-byf*.9424,h-2.6),"ceramic_charcoal",24,.2);ov.scale[0]=1.8
+ s=min(w,d*1.2);py=d*.06
+ prof=[(0,0),(s*.2,0),(s*.2+.1,.6),(s*.2-.5,1.6),(s*.165,4),(s*.145,zt*.18),(s*.14,zt*.46),(s*.143,zt*.71),
+       (s*.16,zt*.86),(s*.2,zt*.95),(s*.24,zt+1.0),(0,zt+1.2)]
+ pd=lathe(o,"flared_pedestal",prof,"ceramic_white",64);pd.location=(0,py/100,0);_r11_use(pd,glaze)
+ ty=(cyb+byb+ay)/2
+ _r11_mixer(o,"basin_mixer",0,ty,h,min(12.0,ty-cyb-byb*.2))
  return o
 
+def _r11_fluted_panel(o,part,w,z0,z1,y_flat,y_crest,amp,pitch,mat):
+ """Pressed-steel water panel: flat inner face at y_flat, outer face at y_crest with rounded
+ vertical flutes (seams pressed in by amp), welded ends; one closed mesh."""
+ n=max(4,round(w/pitch));p=w/n;N=n*12;sg=1 if y_flat>y_crest else -1
+ V=[];F=[]
+ for i in range(N+1):
+  x=-w/2+w*i/N;t=(1+math.cos(2*math.pi*(x+w/2)/p-math.pi))/2;yf=y_crest+sg*amp*t**4
+  for y,z in ((yf,z0),(yf,z1),(y_flat,z0),(y_flat,z1)):V.append((x/100,y/100,z/100))
+ for i in range(N):
+  a,b=4*i,4*i+4
+  F+=[(a,b,b+1,a+1),(a+2,a+3,b+3,b+2),(a+1,b+1,b+3,a+3),(a,a+2,b+2,b)]
+ F+=[(0,1,3,2),(4*N,4*N+2,4*N+3,4*N+1)]
+ me=bpy.data.meshes.new(part);me.from_pydata(V,[],F);me.update()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob)
+ attach(ob,o,part)
+ bv=ob.modifiers.new("real_edge_radius","BEVEL");bv.width=.002;bv.segments=2
+ bv.limit_method="ANGLE";bv.angle_limit=math.radians(60)
+ return _r11_finish_mesh(ob,me,mat,50)
+
 def radiator(p):
+ # Round-11 repair: a double panel convector radiator (type 21). Two closed pressed-steel water
+ # panels with rounded vertical flutes, convector fins between them, a slotted top grille and
+ # side covers in satin powder-coat steel; two wall brackets hook the rear panel. Valves are
+ # plumbed: a tail from each bottom corner into a valve body, a pipe from each body back into
+ # the wall (with rosette), a white thermostatic head on the right and a lockshield cap left.
+ from interior_engine.catalog.items._casework import boxes
  w,h,d=p["width"],p["height"],p["depth"];o=root("radiator_panel")
- cube(o,"rear_heat_panel",(w,d*.6,h),(0,0,h/2),p["finish"],1)
- for i in range(12):
-  x=(i-5.5)*(w-10)/12
-  cube(o,"vertical_convector_%02d"%i,(2,d*.85,h-10),(x,-d*.12,h/2),p["finish"],.7)
- for z in (5,h-5):cube(o,"manifold_%s"%z,(w-5,d*.9,2),(0,0,z),"stainless",.5)
- for x in (-w*.36,w*.36):cube(o,"wall_bracket_%s"%x,(5,6,7),(x,d*.45,h*.55),"metal_dark",.5)
- cylinder(o,"thermostatic_valve",3,9,(w/2+4,0,12),"stainless",24,.3)
+ mat=_r11_mat(p["finish"],"radiator_satin_%s_r11"%p["finish"],rough=.5)
+ g=min(4.0,max(1.0,d*.26));t=1.8 if d>=9 else 1.5
+ ya=-d/2+t;yr=d/2-g-t;ym=(ya+yr)/2
+ _r11_fluted_panel(o,"front_water_panel",w,0,h,ya,-d/2,.55,3.3,mat)
+ _r11_fluted_panel(o,"rear_water_panel",w,0,h,yr,d/2-g,.55,3.3,mat)
+ fins=[];x=-(w/2-1.0)
+ while x<=w/2-1.0+1e-6:fins.append(((.12,yr-ya+.2,h-3.4),(x,ym,2.0+(h-3.4)/2)));x+=1.0
+ boxes(o,"convector_fins",fins,"metal_dark",0)
+ n=int((w-1.6-.55)/1.3)+1;x0=-(n-1)*1.3/2
+ _r11_use(boxes(o,"top_grille_slats",[((.55,yr-ya+.2,.7),(x0+i*1.3,ym,h-.65)) for i in range(n)],"stainless",.6),mat)
+ for s in (-1,1):_r11_use(cube(o,"side_cover_%s"%s,(.4,yr-ya+.3,h-.4),(s*(w/2-.25),ym,.3+(h-.4)/2),"stainless",.5),mat)
+ for s in (-1,1):
+  x=s*w*.3
+  _r11_use(cube(o,"wall_bracket_plate_%s"%s,(3.2,.5,9),(x,d/2-.25,h-7.5),"stainless",.8),mat)
+  _r11_use(cube(o,"wall_bracket_arm_%s"%s,(1.6,g-.2,1.4),(x,d/2-g/2-.3,h-4.5),"stainless",.5),mat)
+ for s,tag in ((1,"thermostatic"),(-1,"lockshield")):
+  xs=s*(w/2+3.6)
+  _r11_xcyl(o,"%s_valve_tail"%tag,.9,4.4,(s*(w/2+1.6),ym,4.0),"stainless",32,.4)
+  _r11_zcyl(o,"%s_valve_body"%tag,1.4,4.8,(xs,ym,4.0),"stainless",32,.8)
+  _r11_ycyl(o,"%s_supply_pipe"%tag,.8,d/2-.3-ym,(xs,(ym+d/2-.3)/2,2.4),"stainless",32,.3)
+  _r11_ycyl(o,"%s_pipe_rosette"%tag,1.8,.5,(xs,d/2-.25,2.4),"stainless",40,.8)
+ xs=w/2+3.6
+ _r11_zcyl(o,"thermostatic_collar",1.6,.8,(xs,ym,6.6),"stainless",40,.6)
+ _r11_zcyl(o,"thermostatic_head",2.2,6.0,(xs,ym,9.8),"lacquer_cream",48,3)
+ _r11_zcyl(o,"lockshield_cap",1.1,1.6,(-xs,ym,7.0),"stainless",32,.6)
  return o
 
 def acoustic_panel(p):
@@ -210,14 +379,38 @@ def air_conditioner(p):
  cube(o,"electrical_box",(12,2,7),(w*.2,-d/2-.8,-6.5),"metal_dark",.5)
  return o
 
+def _r11_seven_segment(cx,cz,W,H,t,digit,y,dy):
+ """Boxes (size, centre) of one 7-segment digit on the plane y (cm); small gaps between bars."""
+ on={"0":"abcdef","1":"bc","2":"abged","3":"abgcd","4":"fgbc","5":"afgcd","6":"afgedc","7":"abc","8":"abcdefg","9":"abcdfg"}[digit]
+ gp=.05;hl=W-2*t-2*gp;vl=(H-3*t)/2-2*gp;vz=t/2+(H-3*t)/4
+ seg={"a":((hl,dy,t),(cx,y,cz+H/2-t/2)),"g":((hl,dy,t),(cx,y,cz)),"d":((hl,dy,t),(cx,y,cz-H/2+t/2)),
+      "f":((t,dy,vl),(cx-W/2+t/2,y,cz+vz)),"b":((t,dy,vl),(cx+W/2-t/2,y,cz+vz)),
+      "e":((t,dy,vl),(cx-W/2+t/2,y,cz-vz)),"c":((t,dy,vl),(cx+W/2-t/2,y,cz-vz))}
+ return [seg[k] for k in on]
+
 def thermostat(p):
- w,h=p["width"],p["height"];o=root("thermostat_surface")
- cube(o,"wall_mount_back",(w,2,h),(0,0,h/2),"metal_dark",1)
- cube(o,"rounded_front",(w-1.5,2.2,h-1.5),(0,-1.4,h/2),p["finish"],1.5)
- cube(o,"display",(w*.68,.5,h*.35),(0,-2.8,h*.61),"glass_opal",.4)
- for i in range(3):cube(o,"lcd_segment_%s"%i,(w*.12,.3,h*.09),((i-1)*w*.16,-3.15,h*.62),"metal_dark",.1)
- for x in (-w*.27,w*.27):cylinder(o,"control_button_%s"%x,1.5,.6,(x,-3,h*.25),"stainless",20,.2)
- for i in range(5):cube(o,"sensor_vent_%s"%i,(w*.05,.4,.5),((i-2)*w*.11,-2.8,h*.13),"metal_dark",.1)
+ # Round-11 repair: one-piece rounded wall thermostat body (no separate dark backplate), a
+ # glossy black LCD lens with a lit cyan 7-segment read-out "21.5 deg", and two round +/- push
+ # buttons with dark printed symbols, all mounted on the body face.
+ from interior_engine.catalog.items._casework import boxes
+ w,h=p["width"],p["height"];f=p["finish"];o=root("thermostat_surface")
+ yc=.2;yfr=yc-1.2
+ cube(o,"thermostat_body",(w,2.4,h),(0,yc,h/2),f,7,4)
+ sw,sh,sz=w*.66,h*.34,h*.63
+ cube(o,"lcd_lens",(sw,.3,sh),(0,yfr-.05,sz),"display_gloss_black",.8)
+ H=sh*.55;W=H*.55;tt=H*.13;yd=yfr-.24
+ segs=[]
+ for cx,dg in ((-(W+.5)-.2,"2"),(-.2,"1"),(W+.5-.2+.25,"5")):segs+=_r11_seven_segment(cx,sz,W,H,tt,dg,yd,.1)
+ segs.append(((tt,.1,tt),(W/2+.13,yd,sz-H/2+tt/2)))
+ segs.append(((tt*1.2,.1,tt*1.2),(W+.5-.2+.25+W/2+.45,yd,sz+H/2-tt*.6)))
+ _r11_use(boxes(o,"lcd_readout",segs,"glass_opal",0),_r11_mat("glass_opal","thermostat_lcd_cyan_r11",color="#8FD8E8",rough=.2))
+ bz=h*.25;bx=w*.17;ys=yfr-.27
+ marks=[]
+ for s in (-1,1):
+  _r11_ycyl(o,"push_button_%s"%("minus" if s<0 else "plus"),.8,.5,(s*bx,yfr,bz),f,40,.8)
+  marks.append(((.8,.06,.14),(s*bx,ys,bz)))
+ marks+=[((.14,.06,.33),(bx,ys,bz+.235)),((.14,.06,.33),(bx,ys,bz-.235))]
+ boxes(o,"button_symbols",marks,"display_gloss_black",0)
  return o
 
 def install(register):
@@ -244,5 +437,14 @@ def install(register):
   if (family,form)==("air_conditioner","ceiling_cassette"):md["bbox_cm"]={"min":[-33,-33,-24.99],"max":[33,33,0],"size":[66,66,24.99]}
   # Round-10 repair: the carpet is 1.45 cm thick (border band / binding top), not width-tall.
   if (family,form)==("floor_finish","carpet"):md["bbox_cm"]={"min":[-100,-80,0],"max":[100,80,1.45],"size":[200,160,1.45]}
+  # Round-11 repair: real default-parameter bounds of the rebuilt towel rail, vanity (door pulls,
+  # mixer), washbasin (mixer), radiator (plumbed valves) and thermostat.
+  _R11_BBOX={("towel_rail","bar"):([-30,-4.2,0],[30,4.2,5.2]),
+             ("vanity","single"):([-40,-27.15,0],[40,25,98.81]),
+             ("washbasin","pedestal"):([-29,-24,0],[29,24,97.81]),
+             ("radiator","panel"):([-55.4,-5,0],[55.8,5,60]),
+             ("thermostat","surface"):([-6,-1.3,0],[6,1.4,12])}
+  if (family,form) in _R11_BBOX:
+   lo,hi=_R11_BBOX[(family,form)];md["bbox_cm"]={"min":lo,"max":hi,"size":[round(b-a,3) for a,b in zip(lo,hi)]}
   register(family,form,fn,params,md,[{"relation":mount,"description":"Illustrative parametric model; installation requires site-specific engineering verification."}],catalog_label_params=[k for k in ("width","height","finish") if k in params])
 
