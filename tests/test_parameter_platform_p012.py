@@ -18,7 +18,7 @@ class P0CompactDiscoveryTests(unittest.TestCase):
         payload=agent_service.compact_capabilities()
         encoded=json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode()
         self.assertLess(len(encoded),1400)
-        self.assertEqual(payload["catalog"]["family_candidates"],2973)
+        self.assertEqual(payload["catalog"]["family_candidates"],2982)  # 2973 residential + 9 commercial extension
         self.assertNotIn("catalog_forms",encoded.decode())
         self.assertNotIn("published_forms",encoded.decode())
         self.assertIn("search",payload["discovery"])
@@ -158,7 +158,7 @@ class P1CompilerTests(unittest.TestCase):
         self.assertEqual(compiled["metrics"]["forms"],len(source["forms"]))
         self.assertGreaterEqual(compiled["metrics"]["forms"],224)
         self.assertEqual(compiled["metrics"]["full_source_parameter_occurrences"],sum(len(f["params"]) for f in source["forms"]))
-        self.assertEqual(compiled["metrics"]["form_override_fields"],283)
+        self.assertEqual(compiled["metrics"]["form_override_fields"],285)  # 347-Form registry (20261117)
         self.assertGreaterEqual(compiled["metrics"]["trait_count"],8)
         self.assertLess(compiled["metrics"]["form_override_fields"],compiled["metrics"]["full_source_parameter_occurrences"])
         for f in source["forms"]:
