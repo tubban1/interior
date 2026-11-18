@@ -1,5 +1,5 @@
 {
-  "asset_count": 221,
+  "asset_count": 225,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -21389,10 +21389,293 @@
       ],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/wall_clock/round/1.0.0-1ac19922.json",
+      "admission_sha256": "a01a1d295b8792241f35ef54c12dace29049da21d5e947a88888f820c8d9e04b",
+      "bbox": {
+        "max": [
+          19.0,
+          2.52,
+          38.0
+        ],
+        "min": [
+          -19.0,
+          -3.99,
+          -0.0
+        ],
+        "size": [
+          38.0,
+          6.51,
+          38.0
+        ]
+      },
+      "family": "wall_clock",
+      "form": "round",
+      "glb_relative_path": "interior/wall_clock/round/1.0.0/1ac199228eed803069b1d8b399819bb805d0df1f50b9d14a7e26ec7692d8cd65.glb",
+      "glb_sha256": "1ac199228eed803069b1d8b399819bb805d0df1f50b9d14a7e26ec7692d8cd65",
+      "id": "wall_clock_round_706a4064a0485ba4",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            19.0,
+            2.52,
+            38.0
+          ],
+          "min": [
+            -19.0,
+            -3.99,
+            -0.0
+          ],
+          "size": [
+            38.0,
+            6.51,
+            38.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Functional visual wall clock with round dial, twelve hour indices, two clock hands and wall bracket",
+        "mount": "wall",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "metal_dark",
+        "depth": 6,
+        "height": 38,
+        "trim": "metal_dark",
+        "width": 38
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/wall_clock/round/1.0.0/1ac199228eed803069b1d8b399819bb805d0df1f50b9d14a7e26ec7692d8cd65.glb",
+      "reviewed": true,
+      "size_bytes": 490196,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/wall_key_panel/hooks/1.0.0-647619e8.json",
+      "admission_sha256": "b007ee71e64a4cc798bbffb705a7bca838c82fd75044321f04191ec19962e3fe",
+      "bbox": {
+        "max": [
+          27.0,
+          4.0,
+          24.0
+        ],
+        "min": [
+          -27.0,
+          -4.0,
+          0.0
+        ],
+        "size": [
+          54.0,
+          8.0,
+          24.0
+        ]
+      },
+      "family": "wall_key_panel",
+      "form": "hooks",
+      "glb_relative_path": "interior/wall_key_panel/hooks/1.0.0/647619e848d713f89a1e629e45d775bdd676320e95856ef4b97074be15667457.glb",
+      "glb_sha256": "647619e848d713f89a1e629e45d775bdd676320e95856ef4b97074be15667457",
+      "id": "wall_key_panel_hooks_3f2187ebbc4cf42e",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            27.0,
+            4.0,
+            24.0
+          ],
+          "min": [
+            -27.0,
+            -4.0,
+            0.0
+          ],
+          "size": [
+            54.0,
+            8.0,
+            24.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wall_back_y_cm": 4.0
+          },
+          "fixed_parts": [
+            "mounting_back"
+          ],
+          "repeat_modules": [
+            "hook_0",
+            "hook_1",
+            "hook_2",
+            "hook_3",
+            "hook_4",
+            "hook_5"
+          ]
+        },
+        "description": "Parametric distinct wall_key_panel/hooks topology; illustrative geometry, not structural or electrical certification.",
+        "mount": "wall",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": 8,
+        "finish": "metal_dark",
+        "height": 24,
+        "width": 54
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/wall_key_panel/hooks/1.0.0/647619e848d713f89a1e629e45d775bdd676320e95856ef4b97074be15667457.glb",
+      "reviewed": true,
+      "size_bytes": 379808,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/window/fixed/1.0.0-f1936809.json",
+      "admission_sha256": "eadff83dd7551dfcdfd5a3a62ca39bb91aa55548bc559f7a39ff354b302d91a0",
+      "bbox": {
+        "max": [
+          63.0,
+          8.5,
+          140.0
+        ],
+        "min": [
+          -63.0,
+          -8.5,
+          0.0
+        ],
+        "size": [
+          126.0,
+          17.0,
+          140.0
+        ]
+      },
+      "family": "window",
+      "form": "fixed",
+      "glb_relative_path": "interior/window/fixed/1.0.0/f1936809a1f64021e03f5a97c82af959155d07c585813b7d2752d423268d95b1.glb",
+      "glb_sha256": "f1936809a1f64021e03f5a97c82af959155d07c585813b7d2752d423268d95b1",
+      "id": "window_fixed_0366a3fd7669c807",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            63.0,
+            8.5,
+            140.0
+          ],
+          "min": [
+            -63.0,
+            -8.5,
+            0.0
+          ],
+          "size": [
+            126.0,
+            17.0,
+            140.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 35
+        },
+        "description": "Fixed insulated window with glazing, frame and sill",
+        "mount": "wall",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": 12,
+        "frame": "oak",
+        "height": 140,
+        "width": 120
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/window/fixed/1.0.0/f1936809a1f64021e03f5a97c82af959155d07c585813b7d2752d423268d95b1.glb",
+      "reviewed": true,
+      "size_bytes": 439992,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/window_guard/fixed/1.0.0-11d3437c.json",
+      "admission_sha256": "a1a59fa1d1a69a157e5eaabfd58913c19865720de8e6a48e950d82d8b33eb26e",
+      "bbox": {
+        "max": [
+          60.35,
+          8.64,
+          125.0
+        ],
+        "min": [
+          -60.35,
+          -3.36,
+          0.0
+        ],
+        "size": [
+          120.7,
+          12.0,
+          125.0
+        ]
+      },
+      "family": "window_guard",
+      "form": "fixed",
+      "glb_relative_path": "interior/window_guard/fixed/1.0.0/11d3437c934ea325d83bde4f616e82f95a53275759d5c8b263cc35148c9d8297.glb",
+      "glb_sha256": "11d3437c934ea325d83bde4f616e82f95a53275759d5c8b263cc35148c9d8297",
+      "id": "window_guard_fixed_e70d73ba1cd29156",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.35,
+            8.64,
+            125.0
+          ],
+          "min": [
+            -60.35,
+            -3.36,
+            0.0
+          ],
+          "size": [
+            120.7,
+            12.0,
+            125.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Fixed metal window security grille with perimeter frame, six vertical rods and four anchor plates",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 12,
+        "height": 125,
+        "trim": "metal_dark",
+        "width": 115
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/window_guard/fixed/1.0.0/11d3437c934ea325d83bde4f616e82f95a53275759d5c8b263cc35148c9d8297.glb",
+      "reviewed": true,
+      "size_bytes": 339484,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 179,
-  "catalog_forms": 226,
+  "catalog_families": 183,
+  "catalog_forms": 230,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -21427,6 +21710,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 271209108,
+  "total_glb_bytes": 272858588,
   "version": 1
 }

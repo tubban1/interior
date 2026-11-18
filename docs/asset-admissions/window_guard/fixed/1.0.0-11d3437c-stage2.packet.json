@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:window_guard/form:fixed",
+  "attempt_id": "claude-c1-window-guard-fixed-e58af96",
+  "contract_sha256": "5dbb0002139bb15b20d1df270b25dc0c4d9f06e6ef36192153f4c0cbeb55ceb9",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T17:12:28.986756+00:00",
+  "previous_packet_sha256": "0ba618dad282c8ca0944051d86d8cf233f8d53d0f33f3fa364eb92f1ef8e552b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "11d3437c934ea325d83bde4f616e82f95a53275759d5c8b263cc35148c9d8297"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "0a1c3d5e31a02135573ee39c1db50f742bf99ca56ff1934ecf5cff423a34fb10"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8ee45aa6e86d07429f5fab8f65e068956e08f4a7bb0238759f403e835c0b2412"
+    }
+  ]
+}

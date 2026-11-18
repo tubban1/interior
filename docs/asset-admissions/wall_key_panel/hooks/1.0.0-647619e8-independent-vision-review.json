@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "wall_key_panel/hooks",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "source_glb_sha256": "647619e848d713f89a1e629e45d775bdd676320e95856ef4b97074be15667457",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f11b\\renders\\wall_key_panel__hooks\\sheet.png",
+  "observations": "A 54x24 cm dark painted key panel with a raised bead-framed field, a small top ledge on two brackets and six evenly spaced brass hooks with rosettes and ball tips. Parts connect cleanly (hooks to rosettes, brackets to panel and shelf) and the back is a plain flat plate suited to wall mounting. The matte black surface is plain but reads as lacquered wood or metal.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "647619e848d713f89a1e629e45d775bdd676320e95856ef4b97074be15667457",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "712abad5b17de89bd8eeaad303f95bf8b94f0fb579baf42a330add237428d2e3"
+  },
+  "reviewed_utc": "2026-11-18T17:10:45.693033+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

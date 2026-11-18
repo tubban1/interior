@@ -1,0 +1,109 @@
+{
+  "actual_params": {
+    "body": "metal_dark",
+    "depth": 6,
+    "height": 38,
+    "trim": "metal_dark",
+    "width": 38
+  },
+  "bbox_cm": {
+    "max": [
+      19.0,
+      2.52,
+      38.0
+    ],
+    "min": [
+      -19.0,
+      -3.99,
+      -0.0
+    ],
+    "size": [
+      38.0,
+      6.51,
+      38.0
+    ]
+  },
+  "clamps": [],
+  "family": "wall_clock",
+  "form": "round",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 18,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "wall_clock_round_706a4064a0485ba4",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        19.0,
+        2.52,
+        38.0
+      ],
+      "min": [
+        -19.0,
+        -3.99,
+        -0.0
+      ],
+      "size": [
+        38.0,
+        6.51,
+        38.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Functional visual wall clock with round dial, twelve hour indices, two clock hands and wall bracket",
+    "mount": "wall",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "287ed5337cc0573c7c4248b4353bd0bb4dac38dab7f9b2b6036554aa35301406",
+  "version": "1.0"
+}

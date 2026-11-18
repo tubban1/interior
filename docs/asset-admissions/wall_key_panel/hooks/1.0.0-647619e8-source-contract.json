@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "family": "wall_key_panel",
+  "form": "hooks",
+  "generator": "interior_engine.catalog.items.wall_key_panel:generate",
+  "params": {
+    "depth": {
+      "default": 8,
+      "description": "Outside front-to-back depth in cm",
+      "maximum": 10.0,
+      "minimum": 6.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "metal_dark",
+      "description": "Main PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "metal_dark",
+        "lacquer_cream",
+        "lacquer_sage"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 24,
+      "description": "Overall model height in cm",
+      "maximum": 28.8,
+      "minimum": 19.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 54,
+      "description": "Overall assembled outside width in cm",
+      "maximum": 69.1,
+      "minimum": 42.1,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.wall_key_panel:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "1467edcf4a28e84bd414386b7314974636d3812f33a5813e3e557d42d7c0c53f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/wall_key_panel.json + parameter_system.native_descriptors at registry commit 078cccc55bdab4c534036d68a40d87711207a78d; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "078cccc55bdab4c534036d68a40d87711207a78d",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}

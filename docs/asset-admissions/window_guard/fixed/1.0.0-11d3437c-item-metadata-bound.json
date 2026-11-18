@@ -1,0 +1,96 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 12,
+    "height": 125,
+    "trim": "metal_dark",
+    "width": 115
+  },
+  "bbox_cm": {
+    "max": [
+      60.35,
+      8.64,
+      125.0
+    ],
+    "min": [
+      -60.35,
+      -3.36,
+      0.0
+    ],
+    "size": [
+      120.7,
+      12.0,
+      125.0
+    ]
+  },
+  "clamps": [],
+  "family": "window_guard",
+  "form": "fixed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 16,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "window_guard_fixed_e70d73ba1cd29156",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        60.35,
+        8.64,
+        125.0
+      ],
+      "min": [
+        -60.35,
+        -3.36,
+        0.0
+      ],
+      "size": [
+        120.7,
+        12.0,
+        125.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Fixed metal window security grille with perimeter frame, six vertical rods and four anchor plates",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "58c3da564e2b6f02f0b98247f65d3b6e4c8449f9d862f87d87e9b13db5ab1be8",
+  "version": "1.0"
+}
