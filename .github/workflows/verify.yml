@@ -56,6 +56,8 @@ jobs:
         run: python -m unittest tests.test_anonymous_mcp_protocol tests.test_agent_first tests.test_upholstery_appearance -q
       - name: Verify canonical 2973-Family to 500-task execution list
         run: python tools/production/build_execution_worklist.py --verify
+      - name: Owner-approved Blob release queue and workflow contract
+        run: python -m unittest tests.test_release_queue -q
       - name: Validate JSON Schema definitions
         run: python tools/verify_schema.py
       - name: Verify production handoff schema contracts
