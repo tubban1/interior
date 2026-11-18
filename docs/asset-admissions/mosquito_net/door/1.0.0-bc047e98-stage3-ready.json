@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:mosquito_net/form:door",
+  "attempt_id": "claude-c1-mosquito-net-door-b907058",
+  "contract_sha256": "0a47df83ba1b013157a65484d807f66d9e02823c329f67019074c7f3369fbfde",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:57.617420+00:00",
+  "previous_packet_sha256": "d633226201dff45e2ef710a29886bf350adccac16f00a7b05aa33df6cbb62edb",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "bc047e98b4d5f830cb3173d2f171233081a0da1068e95988a4f5a7559a64185f"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "3e4a37bec7b0cefa6e61d86b228184129f91bce00ea0c21afd6426992fe80a73"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "97452e5000678afdc58e1131da8bd90d03c61255ae828641e36378b99a034cb9"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "8f1021aa7db14da06e8bcb6f81e800d54c962a732e3d7ea83c5c2265e188eda1"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "07487d1abd9fd37dc84bb698a7a9d1e62d24e64b0076b730c1953989b7e22c70"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "8f4c6b51fced918449becbb2b548655ed677734c8e68c8d5e0e796155d926d2e"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "9452fe7e0a328ce1274999c8e6cf66638df96912f84ffdbef630b73da352f4b2"
+    }
+  ]
+}

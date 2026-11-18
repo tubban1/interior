@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:cpu_tower/form:full",
+  "attempt_id": "claude-c1-cpu-tower-full-aa1dc1e",
+  "contract_sha256": "ce19cfaa4831029f34ae0153b169d6be265a374ee2ca1f6117bfcd3b6def4a31",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:18.376718+00:00",
+  "previous_packet_sha256": "2bd8ef88ef4aa803fdd8ba34e5f63f87480074eebd01fa6ec4a24dbe54547f86",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f1fa4d1ef276e4dc3635930b9410b60aa24149c0f6f51d67fa39b0ff515da639"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "25fcf4506a2bff5c1f92d9934d47a01db3f6c1ed719fa3f5deb6a9edfacbf6b0"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "6bd13c7ffb753f957e883ef4c022e897b09e46f459dbbbf3a5f70367d86e4a33"
+    }
+  ]
+}

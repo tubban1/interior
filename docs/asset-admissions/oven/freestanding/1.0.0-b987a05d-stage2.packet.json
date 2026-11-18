@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:oven/form:freestanding",
+  "attempt_id": "claude-c1-oven-freestanding-aa1dc1e",
+  "contract_sha256": "b5ef1cf16cca9e8749cee626a03ece125883288684349be277ccae477212fead",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:30.352871+00:00",
+  "previous_packet_sha256": "a803734f273f60e8ef8bd241a1ec69ff604ad66e8d58a7c781ab3b56a8ab13cc",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b987a05d340c463131c15dbd752031b4de9bc685397eeef96fb513b33f0b6c33"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "4ba1437ad951c91ddfb30f9d9eb31136d9873bf2a863976266b8308980ca6c1d"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "cae04d5f3d616e392510c9c0b09600b05975c362cdab161f9102cb7fe5207d06"
+    }
+  ]
+}

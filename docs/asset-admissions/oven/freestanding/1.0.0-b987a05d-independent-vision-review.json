@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "oven/freestanding",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "source_glb_sha256": "b987a05d340c463131c15dbd752031b4de9bc685397eeef96fb513b33f0b6c33",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f12\\renders\\oven__freestanding\\sheet.png",
+  "observations": "60x64.5x88.6 cm gas range with cream panels, black hob with cast grates, brass burners, knobs, clock, glass oven door with two racks, storage drawer and rear louvres. Detail and proportions are strong from all angles.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "b987a05d340c463131c15dbd752031b4de9bc685397eeef96fb513b33f0b6c33",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 5,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "5dc82eeeec72f23e2db814714e76779f115a5ca9b7f5c39b0c99ac3a070825d0"
+  },
+  "reviewed_utc": "2026-11-18T20:26:45.222422+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "family": "coffee_machine",
+  "form": "drip",
+  "generator": "interior_engine.catalog.items.coffee_machine:generate",
+  "params": {
+    "depth": {
+      "default": 34,
+      "description": "Outside physical depth (cm)",
+      "maximum": 40.8,
+      "minimum": 27.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "lacquer_cream",
+      "description": "Approved visible PBR material slot",
+      "enum": [
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark",
+        "stainless",
+        "oak",
+        "walnut",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 37,
+      "description": "Outside physical height (cm)",
+      "maximum": 43.7,
+      "minimum": 30.3,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 26,
+      "description": "Outside physical width (cm)",
+      "maximum": 31.2,
+      "minimum": 20.8,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.coffee_machine:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "fc8ae6dfefcfae85966d297e706bbff039149cfd106595c86faba723b9fd4229"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/coffee_machine.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820"
+}

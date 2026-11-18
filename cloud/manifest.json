@@ -1,5 +1,5 @@
 {
-  "asset_count": 242,
+  "asset_count": 246,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -22903,10 +22903,333 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/cpu_tower/full/1.0.0-f1fa4d1e.json",
+      "admission_sha256": "bb9a9368db350fffede157a1612fa751125e730d365530531349b6eecc102729",
+      "bbox": {
+        "max": [
+          11.5,
+          24.495,
+          52.0
+        ],
+        "min": [
+          -11.5,
+          -24.5,
+          0.0
+        ],
+        "size": [
+          23.0,
+          48.995,
+          52.0
+        ]
+      },
+      "family": "cpu_tower",
+      "form": "full",
+      "glb_relative_path": "interior/cpu_tower/full/1.0.0/f1fa4d1ef276e4dc3635930b9410b60aa24149c0f6f51d67fa39b0ff515da639.glb",
+      "glb_sha256": "f1fa4d1ef276e4dc3635930b9410b60aa24149c0f6f51d67fa39b0ff515da639",
+      "id": "cpu_tower_full_7d4ca42fdc29e24a",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            11.5,
+            24.495,
+            52.0
+          ],
+          "min": [
+            -11.5,
+            -24.5,
+            0.0
+          ],
+          "size": [
+            23.0,
+            48.995,
+            52.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "chassis": "vinyl_charcoal",
+            "front_panel": "oak",
+            "window": "glass"
+          },
+          "topology": "full tower: powder-coated panel chassis on feet, 3 cm slatted front fascia with shadow reveal and top I/O, tempered glass right side with frit border over a full build (board, tower cooler, RAM, vertical graphics card with three fans, intake and exhaust fans, cables, PSU shroud), vented left panel, slotted top filter, rear I/O, grilles and thumbscrews"
+        },
+        "description": "Distinct functional topology for cpu_tower/full; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 49,
+        "finish": "oak",
+        "height": 52,
+        "width": 23
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cpu_tower/full/1.0.0/f1fa4d1ef276e4dc3635930b9410b60aa24149c0f6f51d67fa39b0ff515da639.glb",
+      "reviewed": true,
+      "size_bytes": 7253288,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/oven/freestanding/1.0.0-b987a05d.json",
+      "admission_sha256": "b059246e4db8b84745c00460fab70cca3aa06de2dfaa11e724605bcf50bd6731",
+      "bbox": {
+        "max": [
+          30.2,
+          30.0,
+          88.6
+        ],
+        "min": [
+          -30.2,
+          -34.5,
+          0.0
+        ],
+        "size": [
+          60.4,
+          64.5,
+          88.6
+        ]
+      },
+      "family": "oven",
+      "form": "freestanding",
+      "glb_relative_path": "interior/oven/freestanding/1.0.0/b987a05d340c463131c15dbd752031b4de9bc685397eeef96fb513b33f0b6c33.glb",
+      "glb_sha256": "b987a05d340c463131c15dbd752031b4de9bc685397eeef96fb513b33f0b6c33",
+      "id": "oven_freestanding_d7e9313823868a91",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.2,
+            30.0,
+            88.6
+          ],
+          "min": [
+            -30.2,
+            -34.5,
+            0.0
+          ],
+          "size": [
+            60.4,
+            64.5,
+            88.6
+          ]
+        },
+        "clearance_cm": {
+          "behind": 20,
+          "front": 90,
+          "side": 45
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "gas_and_electrical_certification": false,
+            "heat_clearance_unverified": true
+          },
+          "fixed_parts": [
+            "range_carcase",
+            "top_hob_surface",
+            "oven_door_frame",
+            "oven_glass_window"
+          ],
+          "material_slots": {
+            "body": "metal",
+            "hob": "ceramic",
+            "window": "glass"
+          },
+          "repeat_modules": [
+            "burner_head_0",
+            "burner_head_1",
+            "burner_head_2",
+            "burner_head_3"
+          ]
+        },
+        "description": "Free-standing cooker with real four raised burner disks, knob row and windowed oven door; not a functioning or certified heat device.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_cream",
+        "cooktop": "ceramic_charcoal",
+        "depth": 60,
+        "glass": "glass",
+        "height": 86,
+        "width": 60
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/oven/freestanding/1.0.0/b987a05d340c463131c15dbd752031b4de9bc685397eeef96fb513b33f0b6c33.glb",
+      "reviewed": true,
+      "size_bytes": 3131812,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/coffee_machine/drip/1.0.0-0a8ae994.json",
+      "admission_sha256": "f40407e5567dc8180571e00ea9d4fd825113540447ee13cbe0b950d5eadda05b",
+      "bbox": {
+        "max": [
+          13.0,
+          17.0,
+          37.0
+        ],
+        "min": [
+          -13.0,
+          -17.0,
+          0.0
+        ],
+        "size": [
+          26.0,
+          34.0,
+          37.0
+        ]
+      },
+      "family": "coffee_machine",
+      "form": "drip",
+      "glb_relative_path": "interior/coffee_machine/drip/1.0.0/0a8ae9943741bdf02ae353701412934003cfbd7a4a3ebe5c35c42fb67b102214.glb",
+      "glb_sha256": "0a8ae9943741bdf02ae353701412934003cfbd7a4a3ebe5c35c42fb67b102214",
+      "id": "coffee_machine_drip_0daf8dfb40c2ab78",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            13.0,
+            17.0,
+            37.0
+          ],
+          "min": [
+            -13.0,
+            -17.0,
+            0.0
+          ],
+          "size": [
+            26.0,
+            34.0,
+            37.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "carafe_removable": true,
+          "material_slots": {
+            "body": "lacquer_cream",
+            "carafe": "glass",
+            "coffee": "glass_ceramic_black",
+            "trim": "cable_dark"
+          },
+          "swing_filter": true,
+          "topology": "drip coffee maker: rear reservoir tower with water gauges, overhanging brew head with swing filter and drip-stop valve, hollow glass carafe (lid inlet under the valve) on warming plate",
+          "water_reservoir_refill": true
+        },
+        "description": "coffee_machine/drip: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "surface",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": 34,
+        "finish": "lacquer_cream",
+        "height": 37,
+        "width": 26
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/coffee_machine/drip/1.0.0/0a8ae9943741bdf02ae353701412934003cfbd7a4a3ebe5c35c42fb67b102214.glb",
+      "reviewed": true,
+      "size_bytes": 1097692,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/mosquito_net/door/1.0.0-bc047e98.json",
+      "admission_sha256": "004b0f29ddbe183578af05141e65870cfde5ca70815bd9d5d5ce4609c859e8fd",
+      "bbox": {
+        "max": [
+          50.0,
+          6.0,
+          210.0
+        ],
+        "min": [
+          -50.0,
+          -6.0,
+          0.0
+        ],
+        "size": [
+          100.0,
+          12.0,
+          210.0
+        ]
+      },
+      "family": "mosquito_net",
+      "form": "door",
+      "glb_relative_path": "interior/mosquito_net/door/1.0.0/bc047e98b4d5f830cb3173d2f171233081a0da1068e95988a4f5a7559a64185f.glb",
+      "glb_sha256": "bc047e98b4d5f830cb3173d2f171233081a0da1068e95988a4f5a7559a64185f",
+      "id": "mosquito_net_door_1bc2f32226531d2f",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            50.0,
+            6.0,
+            210.0
+          ],
+          "min": [
+            -50.0,
+            -6.0,
+            0.0
+          ],
+          "size": [
+            100.0,
+            12.0,
+            210.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "hardware": "brass",
+            "leaf_frame": "oak",
+            "outer_frame": "oak",
+            "screen": "rubber_black",
+            "sill": "metal_dark"
+          },
+          "topology": "slim door lining with sill and stop bead, two framed leaves with full fine fly screens in front of mid rail and guard bars, magnetic centre seam"
+        },
+        "description": "Double-leaf insect-screen door: slim timber lining, two framed leaves with see-through fly screen, brass pulls and hinges; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 12,
+        "finish": "oak",
+        "height": 210,
+        "width": 100
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/mosquito_net/door/1.0.0/bc047e98b4d5f830cb3173d2f171233081a0da1068e95988a4f5a7559a64185f.glb",
+      "reviewed": true,
+      "size_bytes": 3635420,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 200,
-  "catalog_forms": 247,
+  "catalog_families": 204,
+  "catalog_forms": 251,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -22941,6 +23264,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 291002268,
+  "total_glb_bytes": 306120480,
   "version": 1
 }

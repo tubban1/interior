@@ -1,0 +1,130 @@
+{
+  "actual_params": {
+    "depth": 12,
+    "finish": "oak",
+    "height": 210,
+    "width": 100
+  },
+  "bbox_cm": {
+    "max": [
+      50.0,
+      6.0,
+      210.0
+    ],
+    "min": [
+      -50.0,
+      -6.0,
+      0.0
+    ],
+    "size": [
+      100.0,
+      12.0,
+      210.0
+    ]
+  },
+  "clamps": [],
+  "family": "mosquito_net",
+  "form": "door",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 42,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "mosquito_net_door_1bc2f32226531d2f",
+  "layout_rules": [
+    {
+      "description": "Reference clearance and placement only",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        50.0,
+        6.0,
+        210.0
+      ],
+      "min": [
+        -50.0,
+        -6.0,
+        0.0
+      ],
+      "size": [
+        100.0,
+        12.0,
+        210.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "material_slots": {
+        "hardware": "brass",
+        "leaf_frame": "oak",
+        "outer_frame": "oak",
+        "screen": "rubber_black",
+        "sill": "metal_dark"
+      },
+      "topology": "slim door lining with sill and stop bead, two framed leaves with full fine fly screens in front of mid rail and guard bars, magnetic centre seam"
+    },
+    "description": "Double-leaf insect-screen door: slim timber lining, two framed leaves with see-through fly screen, brass pulls and hinges; reference asset only, no safety certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "810cd7cd26f3e671a7737dd3081a089295362c04ab55f9b0c8df96ceaaeb0cb2",
+  "version": "1.0"
+}

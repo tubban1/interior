@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "cpu_tower/full",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "source_glb_sha256": "f1fa4d1ef276e4dc3635930b9410b60aa24149c0f6f51d67fa39b0ff515da639",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f12\\renders\\cpu_tower__full\\sheet.png",
+  "observations": "Mid tower with wood-slat front, tinted glass side showing a GPU with three fans, cooler, RAM and PSU shroud, mesh top and rear ports. Detailed and coherent; 23x49x52 cm is a realistic size. Feet touch the floor and there are no visible overlaps.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "f1fa4d1ef276e4dc3635930b9410b60aa24149c0f6f51d67fa39b0ff515da639",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "c9378f48238bfbeffb6839dd57de782c7d781522b5e0e9014ba72e806b627378"
+  },
+  "reviewed_utc": "2026-11-18T20:26:33.268773+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

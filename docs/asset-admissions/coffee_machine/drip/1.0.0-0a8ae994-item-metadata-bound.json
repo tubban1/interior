@@ -1,0 +1,168 @@
+{
+  "actual_params": {
+    "depth": 34,
+    "finish": "lacquer_cream",
+    "height": 37,
+    "width": 26
+  },
+  "bbox_cm": {
+    "max": [
+      13.0,
+      17.0,
+      37.0
+    ],
+    "min": [
+      -13.0,
+      -17.0,
+      0.0
+    ],
+    "size": [
+      26.0,
+      34.0,
+      37.0
+    ]
+  },
+  "clamps": [],
+  "family": "coffee_machine",
+  "form": "drip",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cable_dark",
+        "mean_srgb": [
+          0.1814,
+          0.1752,
+          0.1607
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fabric_clay",
+        "mean_srgb": [
+          0.6447,
+          0.4094,
+          0.3235
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass",
+        "mean_srgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_ceramic_black",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 42,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "coffee_machine_drip_0daf8dfb40c2ab78",
+  "layout_rules": [
+    {
+      "description": "Functional clearance and mounting conditions to be checked against actual room and manufacturer.",
+      "relation": "surface"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        13.0,
+        17.0,
+        37.0
+      ],
+      "min": [
+        -13.0,
+        -17.0,
+        0.0
+      ],
+      "size": [
+        26.0,
+        34.0,
+        37.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "carafe_removable": true,
+      "material_slots": {
+        "body": "lacquer_cream",
+        "carafe": "glass",
+        "coffee": "glass_ceramic_black",
+        "trim": "cable_dark"
+      },
+      "swing_filter": true,
+      "topology": "drip coffee maker: rear reservoir tower with water gauges, overhanging brew head with swing filter and drip-stop valve, hollow glass carafe (lid inlet under the valve) on warming plate",
+      "water_reservoir_refill": true
+    },
+    "description": "coffee_machine/drip: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+    "mount": "surface",
+    "role": "appliances",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "f314f4ac19c9617a8cd49fd76be8ee28e11de601ea2e79999897c19f2b381cdc",
+  "version": "1.0"
+}
