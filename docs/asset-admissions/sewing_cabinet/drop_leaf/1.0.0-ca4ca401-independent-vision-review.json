@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "sewing_cabinet/drop_leaf",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "source_glb_sha256": "ca4ca401e02835f1dc732d5fbb007038dbdf5f510fbe0780e45624da2e76ebb3",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f10\\renders\\sewing_cabinet__drop_leaf\\sheet.png",
+  "observations": "A three-drawer oak cabinet with cream fronts, brass bar pulls and a drop-leaf top shown with both leaves extended. Grain, joins and plinth look clean, and the leaf supports are tucked neatly under the top.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ca4ca401e02835f1dc732d5fbb007038dbdf5f510fbe0780e45624da2e76ebb3",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "fe8d37de834b9ccf784beb667b81b7addcb4b4e54ef86e4789ce8b2eceed1d22"
+  },
+  "reviewed_utc": "2026-11-18T14:38:20.999057+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

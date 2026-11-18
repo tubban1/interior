@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "projector_screen",
+  "form": "fixed",
+  "generator": "interior_engine.catalog.items.projector_screen:fixed",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 7,
+      "description": "External depth cm",
+      "maximum": 8.4,
+      "minimum": 5.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 110,
+      "description": "External height cm",
+      "maximum": 132.0,
+      "minimum": 88.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 180,
+      "description": "External width cm",
+      "maximum": 216.0,
+      "minimum": 144.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.projector_screen:fixed",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "b31936ea618f6d8cc80785cf6de1e3edcc4b6f60b781ac41a1572f1ad690d4c4"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/projector_screen.json + parameter_system.native_descriptors at registry commit 078cccc55bdab4c534036d68a40d87711207a78d; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "078cccc55bdab4c534036d68a40d87711207a78d",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}

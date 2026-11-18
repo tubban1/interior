@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:sewing_cabinet/form:drop_leaf",
+  "attempt_id": "claude-c1-sewing-cabinet-drop-leaf-e58af96",
+  "contract_sha256": "b4e8e7fa61d25d530e1c85cf35381e40a1bd5165e149816f36eee5cf116ebdfb",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:07:26.030290+00:00",
+  "previous_packet_sha256": "fd3602ca7474d61fe194ef3335f068f290d613b5d78a2b0081a1b6d4bcf0704d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ca4ca401e02835f1dc732d5fbb007038dbdf5f510fbe0780e45624da2e76ebb3"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "03a23ee80cc8af6b1d299a2b0de07335be2d6e96d9d5815612156bae5ff21107"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "efaf155ad62d6bdd7e826a1dd9700bbb762e620216d367b2955b02fc6087e620"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "fe8d37de834b9ccf784beb667b81b7addcb4b4e54ef86e4789ce8b2eceed1d22"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "5486f249286ce4cdd9c8f33eed51eccf6ba96814e8ece11caee655b6a241361a"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "116c7f1aadf78b8c8c29efb6815bed69896d3887d4757869deb41545dc813d3e"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "cb760e26a0f147eb08482206b35bbdeaab88ec7d609029c28b067bbe10106a0b"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "85359350a4b3c772a0a51fff8800dd0a4b8e9373d326f945c06d4fc98143afd4"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "c6107eefc5a2428fecec48fe29e3afdfa372f5d5ab0caa334a7413cb4d8983f6"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "6494aaca89e3479afa650feb147ad680b68e030170a18539a28d5a0893006e9f"
+    }
+  ]
+}

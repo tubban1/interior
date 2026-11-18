@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:sewing_cabinet/form:drop_leaf",
+  "attempt_id": "claude-c1-sewing-cabinet-drop-leaf-e58af96",
+  "contract_sha256": "b4e8e7fa61d25d530e1c85cf35381e40a1bd5165e149816f36eee5cf116ebdfb",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T14:47:33.633142+00:00",
+  "previous_packet_sha256": "3e581adf6a037d9e48a59f1980329b68dc5db496863edfd51b0918cfc96447a9",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ca4ca401e02835f1dc732d5fbb007038dbdf5f510fbe0780e45624da2e76ebb3"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "028a228d3316170c5ebb97879190882f9617dea6ebbc9abae6d0518b898666cd"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "3e72b089cb5c98092a969f5b398baee03059db985435aec3f3795233b9c1042a"
+    }
+  ]
+}

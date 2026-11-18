@@ -1,5 +1,5 @@
 {
-  "asset_count": 217,
+  "asset_count": 221,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -21014,10 +21014,385 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/projector_screen/fixed/1.0.0-7b4f2dd5.json",
+      "admission_sha256": "17c1e8c181bd087e315df6fc1d62b395c062977d0f7fb9eec3d6ee7cf0d4531b",
+      "bbox": {
+        "max": [
+          90.0,
+          3.325,
+          108.68
+        ],
+        "min": [
+          -90.0,
+          -1.26,
+          7.92
+        ],
+        "size": [
+          180.0,
+          4.585,
+          100.76
+        ]
+      },
+      "family": "projector_screen",
+      "form": "fixed",
+      "glb_relative_path": "interior/projector_screen/fixed/1.0.0/7b4f2dd5cff9cccf925a09b02bbae0459cd8fdd3423dbc173b8d7376e5e31006.glb",
+      "glb_sha256": "7b4f2dd5cff9cccf925a09b02bbae0459cd8fdd3423dbc173b8d7376e5e31006",
+      "id": "projector_screen_fixed_709f73fb6c75f1db",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            90.0,
+            3.325,
+            108.68
+          ],
+          "min": [
+            -90.0,
+            -1.26,
+            7.92
+          ],
+          "size": [
+            180.0,
+            4.585,
+            100.76
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Fixed wall projection fabric, genuine black mask frame and tension tabs",
+        "mount": "wall",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 7,
+        "height": 110,
+        "trim": "metal_dark",
+        "width": 180
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/projector_screen/fixed/1.0.0/7b4f2dd5cff9cccf925a09b02bbae0459cd8fdd3423dbc173b8d7376e5e31006.glb",
+      "reviewed": true,
+      "size_bytes": 371956,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/sewing_cabinet/drop_leaf/1.0.0-ca4ca401.json",
+      "admission_sha256": "72bb7505d4386c336f1bd7ac54c7b26a770050af9be8db5608cf8554e19a2ef7",
+      "bbox": {
+        "max": [
+          55.0,
+          28.5,
+          88.0
+        ],
+        "min": [
+          -55.0,
+          -28.5,
+          0.0
+        ],
+        "size": [
+          110.0,
+          57.0,
+          88.0
+        ]
+      },
+      "family": "sewing_cabinet",
+      "form": "drop_leaf",
+      "glb_relative_path": "interior/sewing_cabinet/drop_leaf/1.0.0/ca4ca401e02835f1dc732d5fbb007038dbdf5f510fbe0780e45624da2e76ebb3.glb",
+      "glb_sha256": "ca4ca401e02835f1dc732d5fbb007038dbdf5f510fbe0780e45624da2e76ebb3",
+      "id": "sewing_cabinet_drop_leaf_2b996252c0344458",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            55.0,
+            28.5,
+            88.0
+          ],
+          "min": [
+            -55.0,
+            -28.5,
+            0.0
+          ],
+          "size": [
+            110.0,
+            57.0,
+            88.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "topology": "centre top on carcass, two flush hinged drop leaves on swing-out fly brackets, recessed plinth and three thread drawers"
+        },
+        "description": "Distinct functional topology for sewing_cabinet/drop_leaf; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 57,
+        "finish": "oak",
+        "height": 88,
+        "width": 110
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/sewing_cabinet/drop_leaf/1.0.0/ca4ca401e02835f1dc732d5fbb007038dbdf5f510fbe0780e45624da2e76ebb3.glb",
+      "reviewed": true,
+      "size_bytes": 715248,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/shoe_cabinet/bench/1.0.0-bb67bafe.json",
+      "admission_sha256": "9e8c986b11760ed9f115f7a007c7162ff54beb265a1805348302acaf3ed8d3eb",
+      "bbox": {
+        "max": [
+          54.0,
+          19.0,
+          51.0
+        ],
+        "min": [
+          -54.0,
+          -21.9,
+          0.0
+        ],
+        "size": [
+          108.0,
+          40.9,
+          51.0
+        ]
+      },
+      "family": "shoe_cabinet",
+      "form": "bench",
+      "glb_relative_path": "interior/shoe_cabinet/bench/1.0.0/bb67bafe6e58e7946f263605030ef15bcf51e7436ee75a105851a3d70eb5a293.glb",
+      "glb_sha256": "bb67bafe6e58e7946f263605030ef15bcf51e7436ee75a105851a3d70eb5a293",
+      "id": "shoe_cabinet_bench_e5e5e170e49a9a3f",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            54.0,
+            19.0,
+            51.0
+          ],
+          "min": [
+            -54.0,
+            -21.9,
+            0.0
+          ],
+          "size": [
+            108.0,
+            40.9,
+            51.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 70
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "shoe_bin_hinges_not_animated": true
+          },
+          "fixed_parts": [
+            "box_side_left",
+            "box_side_right",
+            "removable_seat_cushion"
+          ],
+          "material_slots": {
+            "carcass": "wood",
+            "fronts": "wood_or_lacquer",
+            "upholstery": "fabric"
+          },
+          "repeat_modules": [
+            "angled_shoe_front_0",
+            "angled_shoe_front_1"
+          ]
+        },
+        "description": "Closed two-bin shoe storage with hinged-front proxy trays and thick upholstered top; distinct from open shoe-rack bench.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              51
+            ],
+            "kind": "seat",
+            "max_load_kg": 130,
+            "name": "seat",
+            "size_cm": [
+              100,
+              31
+            ],
+            "surface_height_cm": 51
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": "oak",
+        "depth": 38,
+        "front": "lacquer_sage",
+        "height": 51,
+        "upholstery": "linen_oat",
+        "width": 108
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/shoe_cabinet/bench/1.0.0/bb67bafe6e58e7946f263605030ef15bcf51e7436ee75a105851a3d70eb5a293.glb",
+      "reviewed": true,
+      "size_bytes": 968392,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            51
+          ],
+          "kind": "seat",
+          "max_load_kg": 130,
+          "name": "seat",
+          "size_cm": [
+            100,
+            31
+          ],
+          "surface_height_cm": 51
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/storage_bench/entry/1.0.0-383d4fe7.json",
+      "admission_sha256": "c334bcea0099dec50251e6e45df83eb099ce4509ca59c20bf0f4f09f82f0c6b4",
+      "bbox": {
+        "max": [
+          59.5,
+          23.8,
+          49.0
+        ],
+        "min": [
+          -59.5,
+          -24.8,
+          0.0
+        ],
+        "size": [
+          119.0,
+          48.6,
+          49.0
+        ]
+      },
+      "family": "storage_bench",
+      "form": "entry",
+      "glb_relative_path": "interior/storage_bench/entry/1.0.0/383d4fe7bb480e33e0c91b699d20cd9c54e75a6a1f4b037b31d97db36ce8398d.glb",
+      "glb_sha256": "383d4fe7bb480e33e0c91b699d20cd9c54e75a6a1f4b037b31d97db36ce8398d",
+      "id": "storage_bench_entry_35c59ec248bc86ac",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            59.5,
+            23.8,
+            49.0
+          ],
+          "min": [
+            -59.5,
+            -24.8,
+            0.0
+          ],
+          "size": [
+            119.0,
+            48.6,
+            49.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 12,
+          "front": 65
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "hinge_mechanism_not_simulated": true
+          },
+          "fixed_parts": [
+            "chest_end_left",
+            "chest_end_right",
+            "closed_bottom",
+            "lift_top_wood"
+          ],
+          "material_slots": {
+            "chest": "wood",
+            "cushion": "fabric",
+            "hardware": "metal"
+          },
+          "removable_parts": [
+            "seat_top_cushion"
+          ]
+        },
+        "description": "True openable-looking storage chest geometry under lift lid, distinct from tilted shoe bin cabinet; seating loads not independently certified.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              49
+            ],
+            "kind": "seat",
+            "max_load_kg": 140,
+            "name": "lid_seat",
+            "size_cm": [
+              112,
+              39
+            ],
+            "surface_height_cm": 49
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": "oak",
+        "cushion": "linen_oat",
+        "depth": 46,
+        "hardware": "brass",
+        "height": 49,
+        "width": 119
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/storage_bench/entry/1.0.0/383d4fe7bb480e33e0c91b699d20cd9c54e75a6a1f4b037b31d97db36ce8398d.glb",
+      "reviewed": true,
+      "size_bytes": 819356,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            49
+          ],
+          "kind": "seat",
+          "max_load_kg": 140,
+          "name": "lid_seat",
+          "size_cm": [
+            112,
+            39
+          ],
+          "surface_height_cm": 49
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 175,
-  "catalog_forms": 222,
+  "catalog_families": 179,
+  "catalog_forms": 226,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -21052,6 +21427,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 268334156,
+  "total_glb_bytes": 271209108,
   "version": 1
 }

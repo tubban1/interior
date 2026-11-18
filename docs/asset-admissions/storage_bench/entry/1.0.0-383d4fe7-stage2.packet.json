@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:storage_bench/form:entry",
+  "attempt_id": "claude-c1-storage-bench-entry-e58af96",
+  "contract_sha256": "5413238c32280c0746e5556da356ba5d2da1e4200dc81213c34c0d33b56153fa",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T14:47:37.191028+00:00",
+  "previous_packet_sha256": "d549d4196b90d29f5ab13b9d79ba46f5ba76d376545cb5f5ebf1074e211f17df",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "383d4fe7bb480e33e0c91b699d20cd9c54e75a6a1f4b037b31d97db36ce8398d"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "749ea60198dfa2073a610df463a041fe882ea3e584236310b9bf51b2ec03d782"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "51187e2789795ddb1eaa5754f0193cbd798b8af7e4673cbee94f4788e3c7c21d"
+    }
+  ]
+}

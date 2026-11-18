@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "family": "shoe_cabinet",
+  "form": "bench",
+  "generator": "interior_engine.catalog.items.shoe_cabinet:bench",
+  "params": {
+    "body": {
+      "default": "oak",
+      "description": "Support carcass",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 38,
+      "description": "Shoe bench depth",
+      "maximum": 48,
+      "minimum": 34,
+      "type": "number",
+      "unit": "cm"
+    },
+    "front": {
+      "default": "lacquer_sage",
+      "description": "Tilt-front shoe covers",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 51,
+      "description": "Top cushion seat height",
+      "maximum": 57,
+      "minimum": 46,
+      "type": "number",
+      "unit": "cm"
+    },
+    "upholstery": {
+      "default": "linen_oat",
+      "description": "Top upholstery",
+      "enum": [
+        "linen_oat",
+        "fabric_clay",
+        "sofa_fabric"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 108,
+      "description": "Shoe bench full width",
+      "maximum": 138,
+      "minimum": 87,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.shoe_cabinet:bench",
+    "param_keys": [
+      "body",
+      "depth",
+      "front",
+      "height",
+      "upholstery",
+      "width"
+    ],
+    "schema_sha256": "31e36ff68ee8ba80d1717bbadf1ebba6cb4099847cd7b2ce85e23102915fcc4a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/shoe_cabinet.json + parameter_system.native_descriptors at registry commit 078cccc55bdab4c534036d68a40d87711207a78d; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "078cccc55bdab4c534036d68a40d87711207a78d",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}
