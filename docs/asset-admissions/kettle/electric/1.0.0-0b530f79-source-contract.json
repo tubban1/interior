@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "family": "kettle",
+  "form": "electric",
+  "generator": "interior_engine.catalog.items.kettle:generate",
+  "params": {
+    "depth": {
+      "default": 22,
+      "description": "Physical front-to-rear depth (cm)",
+      "maximum": 26.4,
+      "minimum": 17.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "stainless",
+      "description": "Native PBR finish for exterior body",
+      "enum": [
+        "oak",
+        "walnut",
+        "stainless",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark",
+        "metal_light",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 27,
+      "description": "Physical overall height (cm)",
+      "maximum": 31.9,
+      "minimum": 22.1,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 23,
+      "description": "Physical overall width (cm)",
+      "maximum": 27.6,
+      "minimum": 18.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.kettle:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "7e6a7ecc795c01b471151306c678f13969a51adacaf50ff554a413355dae9650"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/kettle.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

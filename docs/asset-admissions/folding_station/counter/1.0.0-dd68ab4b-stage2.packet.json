@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:folding_station/form:counter",
+  "attempt_id": "claude-c1-folding-station-counter-aa1dc1e",
+  "contract_sha256": "d7d826d56acc4286303c8ab6acec1b5a57a49e95ca278d6746e0bb9bae801b70",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:24.206967+00:00",
+  "previous_packet_sha256": "b283fb0a269a3d6083fc9cfde34a5518e5f881fd697c5a6392986398599722bb",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "dd68ab4be55ee6a3368feb60d865c68708cc1f7ee1880780892d37217c7e5d4e"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "ecece99e98849c43827af5efe35e96122b14b747def257c50545c2cb74a9c0c1"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "c69ad13ca752b1e4a5beedeb35a3f5fa6c71f897e4f0ce2a68ac804753d452cb"
+    }
+  ]
+}

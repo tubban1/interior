@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "easel",
+  "form": "studio",
+  "generator": "interior_engine.catalog.items.easel:studio",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 66,
+      "description": "External depth cm",
+      "maximum": 79.2,
+      "minimum": 52.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 172,
+      "description": "External height cm",
+      "maximum": 206.4,
+      "minimum": 137.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 68,
+      "description": "External width cm",
+      "maximum": 81.6,
+      "minimum": 54.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.easel:studio",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "9f8fc26ee721314609f898a6465f2cbb06c3cd73ef49f12faec7597d57294f26"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/easel.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

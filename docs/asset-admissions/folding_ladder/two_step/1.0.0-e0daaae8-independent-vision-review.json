@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "folding_ladder/two_step",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "source_glb_sha256": "e0daaae8183d990ae79d167761242c6f23e74e81057a896111e3559aa74e7ecb",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f12\\renders\\folding_ladder__two_step\\sheet.png",
+  "observations": "Two-step stool/ladder 43x64x85 cm with black steel legs and rubber feet, sage-rimmed grey tread plates and rear spreader braces. Structure is coherent, steps attach to the side rails, and the top platform is large enough; legs and treads are readable.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "e0daaae8183d990ae79d167761242c6f23e74e81057a896111e3559aa74e7ecb",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "765badf51800e2ca191e472e8d310969202389deebad4b40d900aa2d0fa545ca"
+  },
+  "reviewed_utc": "2026-11-18T20:26:39.383877+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

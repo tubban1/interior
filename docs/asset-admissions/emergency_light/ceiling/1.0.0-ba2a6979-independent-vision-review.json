@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "emergency_light/ceiling",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "source_glb_sha256": "ba2a6979e6e711622ce96be456887a39d5c37a3e28bd9d63a3648f7ac9e58b0b",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f12\\renders\\emergency_light__ceiling\\sheet.png",
+  "observations": "Ceiling-mounted twin-head emergency unit seen from below against a ceiling plane: sage housing, frosted lamp heads on swivel stems, indicator LED, test button and label. Mounts flush at the ceiling. Colour is atypical but consistent with the set.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ba2a6979e6e711622ce96be456887a39d5c37a3e28bd9d63a3648f7ac9e58b0b",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "d2a7fe4a3a036fbd45462425c7c58db11ff4804bc014f2030e0a8dfedfa452a9"
+  },
+  "reviewed_utc": "2026-11-18T20:26:33.270825+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,152 @@
+{
+  "actual_params": {
+    "depth": 22,
+    "finish": "stainless",
+    "height": 27,
+    "width": 23
+  },
+  "bbox_cm": {
+    "max": [
+      10.45,
+      10.765,
+      27.0
+    ],
+    "min": [
+      -11.491,
+      -10.2,
+      0.0
+    ],
+    "size": [
+      21.941,
+      20.965,
+      27.0
+    ]
+  },
+  "clamps": [],
+  "family": "kettle",
+  "form": "electric",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/kettle_window_r10",
+        "mean_srgb": [
+          0.4314,
+          0.6235,
+          0.7216
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 18,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "kettle_electric_84899378917e7573",
+  "layout_rules": [
+    {
+      "description": "Position and clearances must follow installation constraints; decorative model not a safety-certified device.",
+      "relation": "surface"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        10.45,
+        10.765,
+        27.0
+      ],
+      "min": [
+        -11.491,
+        -10.2,
+        0.0
+      ],
+      "size": [
+        21.941,
+        20.965,
+        27.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 42,
+      "side": 10
+    },
+    "component_rules": {
+      "layout": "spout +X, handle -X, level window -Y, cord exit +Y",
+      "not_electrically_operable": true,
+      "separate_parts": [
+        "power_base",
+        "stainless_body_with_spout",
+        "lid",
+        "handle",
+        "water_window",
+        "power_cord"
+      ]
+    },
+    "description": "kettle/electric: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification.",
+    "mount": "surface",
+    "role": "appliances",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "cce15d184ab88975cd4cbbd2034f13e4ab795b77236220f34884aeddaa72efec",
+  "version": "1.0"
+}

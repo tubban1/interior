@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "sha256": "fa062a253802999b3442025c054d3d4cf72d4719aeb4acf333b32676e44e0f7f",
+  "blender_reimport": true,
+  "item_metadata_sha256": "94827dfa340e832e31266b6426d290385c917b6ff1f492f4240ae55eea0bff10",
+  "facts": {
+    "bbox_cm": [
+      54.4,
+      53.63,
+      171.927
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 3,
+        "materials": {
+          "Interior/lacquer_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5544,
+              0.5992,
+              0.5154
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.552,
+              0.5991,
+              0.5128
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/oak": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7145,
+              0.5639,
+              0.3881
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0021,
+            "mean_srgb": [
+              0.7156,
+              0.564,
+              0.3902
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T20:29:21.242232+00:00"
+}

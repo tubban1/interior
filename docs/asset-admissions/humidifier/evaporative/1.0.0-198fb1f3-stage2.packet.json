@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:humidifier/form:evaporative",
+  "attempt_id": "claude-c1-humidifier-evaporative-aa1dc1e",
+  "contract_sha256": "ce2ee1ad637cc85b28a1c431c92904b4d89681346fd4bfec3fc3d421791a13a7",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:27.008337+00:00",
+  "previous_packet_sha256": "54329338d07d7e7a6c456e198c14574e6561df91c1afc8d3cb6a7d48b352c7dd",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "198fb1f3d0767520110464fb4e5f3463b226ba6f71961f310fb9e4de8239a3d2"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "cba552cc7c3afd4aa69ffe84046075bfd8933cdaecd0737e11d957310d53af09"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "5a3030bff0dd4b6c15c11d419f57eaba09d77bd171b6199fba2fd28de6c6183a"
+    }
+  ]
+}

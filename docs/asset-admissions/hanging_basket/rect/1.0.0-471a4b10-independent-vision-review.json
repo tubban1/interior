@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "hanging_basket/rect",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "source_glb_sha256": "471a4b105eaf15956e5081105aa58e337ab8082b14e4a918e431d6a30dd9c2b4",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f12\\renders\\hanging_basket__rect\\sheet.png",
+  "observations": "Rectangular woven basket in a thin sage metal frame, hung by four dark chains to a ceiling hook plate. Weave texture, chain links and frame look convincing and the chains meet frame corners with rings.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "471a4b105eaf15956e5081105aa58e337ab8082b14e4a918e431d6a30dd9c2b4",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "3060bd62a365cba004c4bff116fe5bb4bc51507a1e95d074d01e56aa822ec5b9"
+  },
+  "reviewed_utc": "2026-11-18T20:26:39.385868+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

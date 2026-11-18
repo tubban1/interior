@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 26,
+    "height": 3,
+    "trim": "metal_dark",
+    "width": 24
+  },
+  "bbox_cm": {
+    "max": [
+      10.805,
+      11.375,
+      1.224
+    ],
+    "min": [
+      -9.89,
+      -11.605,
+      0.0
+    ],
+    "size": [
+      20.695,
+      22.98,
+      1.224
+    ]
+  },
+  "clamps": [],
+  "family": "cutlery_set",
+  "form": "fork_knife_spoon",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 15,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "cutlery_set_fork_knife_spoon_d9f1aaff5be7f19f",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        10.805,
+        11.375,
+        1.224
+      ],
+      "min": [
+        -9.89,
+        -11.605,
+        0.0
+      ],
+      "size": [
+        20.695,
+        22.98,
+        1.224
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "ChatGPT-authored distinct topology for cutlery_set/fork_knife_spoon; geometry is a visual reference, not a safety-certified product",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "912a112c9845b898447f14ed01be0df720f05035bb0e2380c547d201d5f821c1",
+  "version": "1.0"
+}

@@ -1,0 +1,197 @@
+{
+  "ok": true,
+  "sha256": "a9b736d359b7a4df1481d07b1019b9628f629279de0997e818afa49ac76aab4d",
+  "blender_reimport": true,
+  "item_metadata_sha256": "fdfb6b4d5708bc0835cba6b292b226369ce4678c4a322890de51bef47fd7ab8b",
+  "facts": {
+    "bbox_cm": [
+      171.485,
+      126.6,
+      107.02
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 8,
+        "materials": {
+          "Interior/brass": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8943,
+              0.7622,
+              0.4427
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0054,
+            "mean_srgb": [
+              0.8997,
+              0.7624,
+              0.4448
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/cotton_white": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9321,
+              0.9109,
+              0.8743
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0046,
+            "mean_srgb": [
+              0.9285,
+              0.9128,
+              0.8697
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/felt_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.4102,
+              0.4567,
+              0.3695
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0008,
+            "mean_srgb": [
+              0.4095,
+              0.4565,
+              0.3703
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/lacquer_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5544,
+              0.5992,
+              0.5154
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.552,
+              0.5991,
+              0.5128
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/leather_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.1538,
+              0.1713,
+              0.1901
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0038,
+            "mean_srgb": [
+              0.1557,
+              0.1675,
+              0.1871
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/rubber_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.147,
+              0.1586,
+              0.1703
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.143,
+              0.1587,
+              0.1705
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T20:29:20.530597+00:00"
+}

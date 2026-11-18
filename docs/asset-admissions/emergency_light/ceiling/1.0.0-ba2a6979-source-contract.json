@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "emergency_light",
+  "form": "ceiling",
+  "generator": "interior_engine.catalog.items.emergency_light:ceiling",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 14,
+      "description": "External depth cm",
+      "maximum": 16.8,
+      "minimum": 11.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 13,
+      "description": "External height cm",
+      "maximum": 15.6,
+      "minimum": 10.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 38,
+      "description": "External width cm",
+      "maximum": 45.6,
+      "minimum": 30.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.emergency_light:ceiling",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "60f923faaf6ea340c9d94490b206eb46298380da24ae2bb5798a7ab4728df27f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/emergency_light.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

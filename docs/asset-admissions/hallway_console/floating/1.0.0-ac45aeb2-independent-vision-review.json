@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "hallway_console/floating",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "source_glb_sha256": "ac45aeb2b4987e5a709e43733964eed2843cd77e0e3554a389674e8877c3fe12",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f12\\renders\\hallway_console__floating\\sheet.png",
+  "observations": "Wall-hung oak console 136x33x31 cm with two sage drawer fronts, brass bar pulls and a small black bracket at the rear. Oak veneer grain reads well, the top overhang is clean and proportions suit a hallway console.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ac45aeb2b4987e5a709e43733964eed2843cd77e0e3554a389674e8877c3fe12",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "a24d942c291eedaa6f4536d11d397ddfe08c4ee7ff5dd3279ab1107ab03bf563"
+  },
+  "reviewed_utc": "2026-11-18T20:26:39.384871+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

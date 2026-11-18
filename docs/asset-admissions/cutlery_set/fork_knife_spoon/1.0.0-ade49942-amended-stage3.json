@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:cutlery_set/form:fork_knife_spoon",
+  "attempt_id": "claude-c1-cutlery-set-fork-knife-spoon-aa1dc1e",
+  "contract_sha256": "7c52e9a56c7558dc3097feff77921a55a01207c6c84b2351f13a3883187249df",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:34:50.446471+00:00",
+  "previous_packet_sha256": "c815703fbb95ed46afd21d73579d9513a127b9ad9d434d98d50f50360114bbd5",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ade499420fd1a6588202bebc1f53ea51c7e13b93e5524baf33956ea5447a2cb9"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "581021f6a21da546c8ebdcf6ccb54b5f14cdabc1629225e4d122d6316fe8b881"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "6e49b5a4f2e0f9b750e69e1c2e8c03339734306b8d0d39b04931397fb4809e32"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "26bcff8d8258b727b53a84acc15fae068010bbe0c3be50540c62f128cc5df8f2"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "863011b4e1ed989e9623c3b3e9c9c10ffa7091ecebed92310669026267054b9e"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "1e7ed6635f6c2c14fd871bfcf8e99944d031dbb9f5b6822bae451e118040dd37"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "cffe49e6c1fa769315103731aed4460db78851269b486ac8422103930a38fe91"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "2c21b0b46bdabab5a969a9682293c1a3d05c3439d5ae442af8e9b25a76a8d317"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "4781feaade4854de8d72d342dd21009eeee2ffd48b21a184c0f15cf3649f1aa3"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "8258e63d0a5d0348459eb2d493ea06b0dd494fc58cd4a054008f7be44adad153"
+    }
+  ]
+}

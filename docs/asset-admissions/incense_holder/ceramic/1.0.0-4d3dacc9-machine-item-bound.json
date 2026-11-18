@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "sha256": "4d3dacc9b2c18769e1e51fd7dc809ec8b5670646f48cfb995acedf46a13a4fda",
+  "blender_reimport": true,
+  "item_metadata_sha256": "68de10e4e197b9cb7d49d9e73562681c672a7db0cf52c7a48b474773d4f12ae4",
+  "facts": {
+    "bbox_cm": [
+      28.0,
+      12.0,
+      13.3
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/ceramic_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.561,
+              0.6048,
+              0.5145
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0037,
+            "mean_srgb": [
+              0.5578,
+              0.6049,
+              0.5108
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/incense_bamboo_r10": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7255,
+              0.5842,
+              0.4085
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0056,
+            "mean_srgb": [
+              0.7199,
+              0.5865,
+              0.4098
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/incense_coating_r10": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.3303,
+              0.2261,
+              0.165
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0032,
+            "mean_srgb": [
+              0.3327,
+              0.2229,
+              0.1679
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T20:29:27.631166+00:00"
+}

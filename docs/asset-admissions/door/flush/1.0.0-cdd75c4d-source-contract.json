@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "family": "door",
+  "form": "flush",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:door",
+  "params": {
+    "finish": {
+      "default": "oak",
+      "description": "Finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 210,
+      "description": "Height",
+      "maximum": 250,
+      "minimum": 180,
+      "type": "number",
+      "unit": "cm"
+    },
+    "thickness": {
+      "default": 4,
+      "description": "Thickness",
+      "maximum": 8,
+      "minimum": 3,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 90,
+      "description": "Width",
+      "maximum": 120,
+      "minimum": 65,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:door",
+    "param_keys": [
+      "finish",
+      "height",
+      "thickness",
+      "width"
+    ],
+    "schema_sha256": "37aee858d728ea63a3f62471bff5aa96dd630c92c7825819dd98bbc2e19cfea1"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/door.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

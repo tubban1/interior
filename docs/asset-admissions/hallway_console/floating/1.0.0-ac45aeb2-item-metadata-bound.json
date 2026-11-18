@@ -1,0 +1,155 @@
+{
+  "actual_params": {
+    "brackets": "metal_dark",
+    "depth": 32,
+    "front": "lacquer_sage",
+    "mount_height": 79,
+    "top": "oak",
+    "width": 136
+  },
+  "bbox_cm": {
+    "max": [
+      68.0,
+      16.02,
+      79.0
+    ],
+    "min": [
+      -68.0,
+      -17.324,
+      47.6
+    ],
+    "size": [
+      136.0,
+      33.344,
+      31.4
+    ]
+  },
+  "clamps": [],
+  "family": "hallway_console",
+  "form": "floating",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 18,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hallway_console_floating_5432eac2e01fff0e",
+  "layout_rules": [
+    {
+      "description": "Secure using engineering-approved anchors at working height and clear open corridor.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        68.0,
+        16.02,
+        79.0
+      ],
+      "min": [
+        -68.0,
+        -17.324,
+        47.6
+      ],
+      "size": [
+        136.0,
+        33.344,
+        31.4
+      ]
+    },
+    "clearance_cm": {
+      "below": 65,
+      "front": 70
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "wall_anchor_engineering_required": true
+      },
+      "fixed_parts": [
+        "slim_wall_console_top",
+        "drawers_carcass"
+      ],
+      "material_slots": {
+        "console": "wood",
+        "drawers": "wood_or_lacquer",
+        "wall_brackets": "metal"
+      },
+      "reposition_supports": [
+        "triangulated_wall_arm_0",
+        "triangulated_wall_arm_1"
+      ]
+    },
+    "description": "Wall-mounted floating foyer console with two distinct drawer fronts, steel triangular brackets and supported stone/wood top; structural wall anchoring unverified.",
+    "mount": "wall",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          79
+        ],
+        "kind": "shelf",
+        "max_load_kg": 0,
+        "name": "console_top",
+        "size_cm": [
+          130,
+          27
+        ],
+        "surface_height_cm": 79
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "ac3d0e4985302437b445646f87b0eb732984b4b23056466109332a5e62a9fd2a",
+  "version": "1.0"
+}

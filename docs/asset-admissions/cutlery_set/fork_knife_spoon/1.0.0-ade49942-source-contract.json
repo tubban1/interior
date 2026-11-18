@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "cutlery_set",
+  "form": "fork_knife_spoon",
+  "generator": "interior_engine.catalog.items.cutlery_set:fork_knife_spoon",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 26,
+      "description": "External depth cm",
+      "maximum": 31.2,
+      "minimum": 20.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 3,
+      "description": "External height cm",
+      "maximum": 3.6,
+      "minimum": 2.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 24,
+      "description": "External width cm",
+      "maximum": 28.8,
+      "minimum": 19.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.cutlery_set:fork_knife_spoon",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "9cec8c1f8b7956086d0284236d50d90b8cfe4d857bcba849c9bc5a2be2546be5"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/cutlery_set.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:folding_station/form:counter",
+  "attempt_id": "claude-c1-folding-station-counter-aa1dc1e",
+  "contract_sha256": "d7d826d56acc4286303c8ab6acec1b5a57a49e95ca278d6746e0bb9bae801b70",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:24.235744+00:00",
+  "previous_packet_sha256": "e42a32e61c47074d21789efd19e5eccf198148e47c71f4a5d2e606865e6675be",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "dd68ab4be55ee6a3368feb60d865c68708cc1f7ee1880780892d37217c7e5d4e"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "dcaa5c738a66f8a8ece3fd81d0590fd29b06d3339f367f48c065e7c0d188da50"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "d1225c9b8e8d74b1824dc02cba31343b3b5ea6e8d282928454f6ee8ed99d46eb"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "62440df297bc1cb678220f13e121accb376d044f493dfbca1d137ba2346f64a8"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "f176b1f22cedf839456f058d7cb4eee304620e1a155ee8c9a2984983dd0e016f"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "5fd3e8bdfd942252a513c47115096c7ae2f558a6ad9e1bf41f129a4193e9b151"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "938546a20d44fc31e713740c1fd5c20e5d5eae0ff62cdf4f06af42b3382e75c2"
+    }
+  ]
+}

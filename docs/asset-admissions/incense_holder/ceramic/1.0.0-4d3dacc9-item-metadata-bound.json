@@ -1,0 +1,118 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 12,
+    "height": 8,
+    "trim": "metal_dark",
+    "width": 28
+  },
+  "bbox_cm": {
+    "max": [
+      14.0,
+      6.0,
+      13.3
+    ],
+    "min": [
+      -14.0,
+      -6.0,
+      0.0
+    ],
+    "size": [
+      28.0,
+      12.0,
+      13.3
+    ]
+  },
+  "clamps": [],
+  "family": "incense_holder",
+  "form": "ceramic",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_sage",
+        "mean_srgb": [
+          0.561,
+          0.6048,
+          0.5145
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/incense_bamboo_r10",
+        "mean_srgb": [
+          0.7255,
+          0.5842,
+          0.4085
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/incense_coating_r10",
+        "mean_srgb": [
+          0.3303,
+          0.2261,
+          0.165
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.4839
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 4,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "incense_holder_ceramic_29eb32badc725572",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        14.0,
+        6.0,
+        13.3
+      ],
+      "min": [
+        -14.0,
+        -6.0,
+        0.0
+      ],
+      "size": [
+        28.0,
+        12.0,
+        13.3
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Distinct original geometry for incense_holder ceramic",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "9b94468bcc54dd6e10ad1eeac0e442020b9c8e7dd9795f1f2e93fcccc37b1389",
+  "version": "1.0"
+}

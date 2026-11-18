@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "home_speaker",
+  "form": "floor",
+  "generator": "interior_engine.catalog.items.home_speaker:floor",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 35,
+      "description": "External depth cm",
+      "maximum": 42.0,
+      "minimum": 28.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 108,
+      "description": "External height cm",
+      "maximum": 129.6,
+      "minimum": 86.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 30,
+      "description": "External width cm",
+      "maximum": 36.0,
+      "minimum": 24.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.home_speaker:floor",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "c92d48a89bf4cdab4b60dd52af51c8bab9bcd57af177958e10192fb2ec810298"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/home_speaker.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}

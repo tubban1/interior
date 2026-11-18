@@ -1,0 +1,183 @@
+{
+  "actual_params": {
+    "depth": 28,
+    "finish": "lacquer_cream",
+    "height": 62,
+    "width": 35
+  },
+  "bbox_cm": {
+    "max": [
+      17.5,
+      14.0,
+      62.0
+    ],
+    "min": [
+      -17.5,
+      -14.0,
+      0.0
+    ],
+    "size": [
+      35.0,
+      28.0,
+      62.0
+    ]
+  },
+  "clamps": [],
+  "family": "humidifier",
+  "form": "evaporative",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_ceramic_black",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/humidifier_display_r10",
+        "mean_srgb": [
+          0.498,
+          0.8275,
+          0.7765
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/humidifier_tank_r10",
+        "mean_srgb": [
+          0.5529,
+          0.7255,
+          0.8
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/humidifier_water_r10",
+        "mean_srgb": [
+          0.3686,
+          0.6235,
+          0.749
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 25,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "humidifier_evaporative_5257329d0d8d74f7",
+  "layout_rules": [
+    {
+      "description": "Functional clearance and mounting conditions to be checked against actual room and manufacturer.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        17.5,
+        14.0,
+        62.0
+      ],
+      "min": [
+        -17.5,
+        -14.0,
+        0.0
+      ],
+      "size": [
+        35.0,
+        28.0,
+        62.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "controls": "top-front glass panel with display, rotary dial and 2 buttons",
+      "principle": "fan draws room air over the wet wick standing in the tank and blows it out of the top grille",
+      "water_tank": "translucent lower reservoir with visible water and cylindrical wick, latched to the fan housing"
+    },
+    "description": "humidifier/evaporative: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+    "mount": "floor",
+    "role": "appliances",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "9bd73c06e5e0748449e489eb74e8e71ec93ed24d54b9e205cdc90c0920f25900",
+  "version": "1.0"
+}

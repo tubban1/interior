@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:ironing_board/form:foldable",
+  "attempt_id": "claude-c1-ironing-board-foldable-aa1dc1e",
+  "contract_sha256": "d6eea862c7424b4aa76c91dc58fa8ece04b9693122557808e1e2f58803fb5548",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:28.935494+00:00",
+  "previous_packet_sha256": "46c11d4ecd9392968ae8e40d6a9a078a614e1217c884cdb67bb8ffd4291f4e7d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "fa2bee5402aada8fd6ab48b8b91c4f23f536957862c9ba6f45ead2ddc42e19a7"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "ed28aefd9a2703f04bce27e2dd284df4a144a394a15e304b0da2e484a521a807"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "9654ab21617c56a85b07e3201c488cbcbf5bec2c6c7a4bb25a78768d599a1b65"
+    }
+  ]
+}

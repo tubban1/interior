@@ -1,0 +1,176 @@
+{
+  "actual_params": {
+    "depth": 35,
+    "finish": "metal_dark",
+    "height": 34,
+    "width": 30
+  },
+  "bbox_cm": {
+    "max": [
+      15.0,
+      17.5,
+      34.0
+    ],
+    "min": [
+      -15.0,
+      -24.498,
+      0.0
+    ],
+    "size": [
+      30.0,
+      41.998,
+      34.0
+    ]
+  },
+  "clamps": [],
+  "family": "air_fryer",
+  "form": "basket",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/air_fryer_graphite_r9",
+        "mean_srgb": [
+          0.2275,
+          0.2314,
+          0.2431
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/air_fryer_nonstick_r9",
+        "mean_srgb": [
+          0.1686,
+          0.1725,
+          0.1804
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_white",
+        "mean_srgb": [
+          0.9237,
+          0.918,
+          0.9029
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 54,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "air_fryer_basket_ac1d00e9493b53c3",
+  "layout_rules": [
+    {
+      "description": "Place on stable countertop with manufacturer-specific ventilation clearance.",
+      "relation": "surface"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        15.0,
+        17.5,
+        34.0
+      ],
+      "min": [
+        -15.0,
+        -24.498,
+        0.0
+      ],
+      "size": [
+        30.0,
+        41.998,
+        34.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 45,
+      "side": 10
+    },
+    "component_rules": {
+      "material_slots": {
+        "basket": "metal_dark",
+        "chassis": "metal_dark",
+        "grill": "stainless",
+        "handle": "rubber_black",
+        "panel": "display_gloss_black",
+        "trim": "stainless"
+      },
+      "movable_components": [
+        "drawer_front",
+        "drawer_accent_line",
+        "drawer_handle",
+        "handle_ferrule_left",
+        "handle_ferrule_right",
+        "basket_floor",
+        "basket_wall_left",
+        "basket_wall_right",
+        "basket_back_wall",
+        "basket_rim",
+        "grill_spine"
+      ],
+      "not_operational_appliance": true,
+      "topology": "countertop_appliance_removable_drawer_basket_grill_vent_control"
+    },
+    "description": "Basket-style countertop air fryer with independent drawer, grill, controls and rear vents; illustrative, not electrically functional.",
+    "mount": "surface",
+    "role": "kitchen_appliance",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "6ffc92ea7dd9d792b48f6b31e90c3977d2559f92b7e16e2fc954d4ebaebd12a9",
+  "version": "1.0"
+}

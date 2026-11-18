@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:air_fryer/form:basket",
+  "attempt_id": "claude-c1-air-fryer-basket-aa1dc1e",
+  "contract_sha256": "dc8c62ee80a51816c26007f258a1d4e79294a04bac1e0153ab472fb473c63a5c",
+  "source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T20:29:17.461408+00:00",
+  "previous_packet_sha256": "32431466dcc130f3c1ce46726779cdfe3955f76ad328af481421f19a5409a32e",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "15f15b1e66033f4e86c21112515b0814f888cb226b7fda94d15c76724e799206"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "2fa05b7f59860f923d69b1daf09e3608fbaf02740da49ccb7ce96795b2ad46c6"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "36b9d01349805875687e9f39179df9e6e0888d4849a6bd89cb934b1bc1992f4a"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "1fdca07cbbcf36e8eca2058ebd3254676d874a13b989ea5fde67b3558bd51890"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "a4ac1ee95e4ce3426dd0eec374563ad189634ce8c1127b0c1a9f9ac57f94a902"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "fb0a9f4a29ad9878353732a67e0b5058804157c042649db9cc9c9b79260d6d6e"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "d15fa5c1f3b90ca0c832cfd957033ad58f529361847f18fa07358e58581a7392"
+    }
+  ]
+}

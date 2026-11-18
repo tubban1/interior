@@ -1,5 +1,5 @@
 {
-  "asset_count": 225,
+  "asset_count": 242,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -21672,10 +21672,1241 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/air_fryer/basket/1.0.0-15f15b1e.json",
+      "admission_sha256": "89a8c816119a81f1c55b6dc2ceadfb472be713d259fd7e64469d0bb0b36122e1",
+      "bbox": {
+        "max": [
+          15.0,
+          17.5,
+          34.0
+        ],
+        "min": [
+          -15.0,
+          -24.498,
+          0.0
+        ],
+        "size": [
+          30.0,
+          41.998,
+          34.0
+        ]
+      },
+      "family": "air_fryer",
+      "form": "basket",
+      "glb_relative_path": "interior/air_fryer/basket/1.0.0/15f15b1e66033f4e86c21112515b0814f888cb226b7fda94d15c76724e799206.glb",
+      "glb_sha256": "15f15b1e66033f4e86c21112515b0814f888cb226b7fda94d15c76724e799206",
+      "id": "air_fryer_basket_ac1d00e9493b53c3",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            15.0,
+            17.5,
+            34.0
+          ],
+          "min": [
+            -15.0,
+            -24.498,
+            0.0
+          ],
+          "size": [
+            30.0,
+            41.998,
+            34.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 45,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "basket": "metal_dark",
+            "chassis": "metal_dark",
+            "grill": "stainless",
+            "handle": "rubber_black",
+            "panel": "display_gloss_black",
+            "trim": "stainless"
+          },
+          "movable_components": [
+            "drawer_front",
+            "drawer_accent_line",
+            "drawer_handle",
+            "handle_ferrule_left",
+            "handle_ferrule_right",
+            "basket_floor",
+            "basket_wall_left",
+            "basket_wall_right",
+            "basket_back_wall",
+            "basket_rim",
+            "grill_spine"
+          ],
+          "not_operational_appliance": true,
+          "topology": "countertop_appliance_removable_drawer_basket_grill_vent_control"
+        },
+        "description": "Basket-style countertop air fryer with independent drawer, grill, controls and rear vents; illustrative, not electrically functional.",
+        "mount": "surface",
+        "role": "kitchen_appliance",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": 35,
+        "finish": "metal_dark",
+        "height": 34,
+        "width": 30
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/air_fryer/basket/1.0.0/15f15b1e66033f4e86c21112515b0814f888cb226b7fda94d15c76724e799206.glb",
+      "reviewed": true,
+      "size_bytes": 1049200,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/cutlery_set/fork_knife_spoon/1.0.0-ade49942.json",
+      "admission_sha256": "81a0f3ee7e6a5e1121f6604a79828b947a8cf0e91b0035bf07635300f0741141",
+      "bbox": {
+        "max": [
+          10.805,
+          11.375,
+          1.224
+        ],
+        "min": [
+          -9.89,
+          -11.605,
+          0.0
+        ],
+        "size": [
+          20.695,
+          22.98,
+          1.224
+        ]
+      },
+      "family": "cutlery_set",
+      "form": "fork_knife_spoon",
+      "glb_relative_path": "interior/cutlery_set/fork_knife_spoon/1.0.0/ade499420fd1a6588202bebc1f53ea51c7e13b93e5524baf33956ea5447a2cb9.glb",
+      "glb_sha256": "ade499420fd1a6588202bebc1f53ea51c7e13b93e5524baf33956ea5447a2cb9",
+      "id": "cutlery_set_fork_knife_spoon_d9f1aaff5be7f19f",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            10.805,
+            11.375,
+            1.224
+          ],
+          "min": [
+            -9.89,
+            -11.605,
+            0.0
+          ],
+          "size": [
+            20.695,
+            22.98,
+            1.224
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for cutlery_set/fork_knife_spoon; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 26,
+        "height": 3,
+        "trim": "metal_dark",
+        "width": 24
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cutlery_set/fork_knife_spoon/1.0.0/ade499420fd1a6588202bebc1f53ea51c7e13b93e5524baf33956ea5447a2cb9.glb",
+      "reviewed": true,
+      "size_bytes": 744780,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/door/flush/1.0.0-cdd75c4d.json",
+      "admission_sha256": "06231f8b177d017a75ef86fed37228be59d6ec58232bff00712328ffdadeb6f7",
+      "bbox": {
+        "max": [
+          46.1,
+          8.85,
+          210.0
+        ],
+        "min": [
+          -45.55,
+          -8.85,
+          0.0
+        ],
+        "size": [
+          91.65,
+          17.7,
+          210.0
+        ]
+      },
+      "family": "door",
+      "form": "flush",
+      "glb_relative_path": "interior/door/flush/1.0.0/cdd75c4d3360116820b94f44d738a31cfbf3b4da66051cd27d0c3f9eaf9e0bfc.glb",
+      "glb_sha256": "cdd75c4d3360116820b94f44d738a31cfbf3b4da66051cd27d0c3f9eaf9e0bfc",
+      "id": "door_flush_a945499bc003f741",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            46.1,
+            8.85,
+            210.0
+          ],
+          "min": [
+            -45.55,
+            -8.85,
+            0.0
+          ],
+          "size": [
+            91.65,
+            17.7,
+            210.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 35
+        },
+        "description": "Flush door leaf with lever, lock and hinges",
+        "mount": "wall",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "finish": "oak",
+        "height": 210,
+        "thickness": 4,
+        "width": 90
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/door/flush/1.0.0/cdd75c4d3360116820b94f44d738a31cfbf3b4da66051cd27d0c3f9eaf9e0bfc.glb",
+      "reviewed": true,
+      "size_bytes": 841760,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/drum_kit/acoustic/1.0.0-a9b736d3.json",
+      "admission_sha256": "6311aaa8ccde41e439928cb040bd78b3735264d6b14a21b36350e3d47c9386c7",
+      "bbox": {
+        "max": [
+          84.085,
+          69.3,
+          107.02
+        ],
+        "min": [
+          -87.4,
+          -57.3,
+          0.0
+        ],
+        "size": [
+          171.485,
+          126.6,
+          107.02
+        ]
+      },
+      "family": "drum_kit",
+      "form": "acoustic",
+      "glb_relative_path": "interior/drum_kit/acoustic/1.0.0/a9b736d359b7a4df1481d07b1019b9628f629279de0997e818afa49ac76aab4d.glb",
+      "glb_sha256": "a9b736d359b7a4df1481d07b1019b9628f629279de0997e818afa49ac76aab4d",
+      "id": "drum_kit_acoustic_ce6bbc346a78f815",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            84.085,
+            69.3,
+            107.02
+          ],
+          "min": [
+            -87.4,
+            -57.3,
+            0.0
+          ],
+          "size": [
+            171.485,
+            126.6,
+            107.02
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Acoustic drum kit: bass, snare, toms, floor tom, cymbals and metal stands",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 140,
+        "height": 118,
+        "trim": "metal_dark",
+        "width": 160
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/drum_kit/acoustic/1.0.0/a9b736d359b7a4df1481d07b1019b9628f629279de0997e818afa49ac76aab4d.glb",
+      "reviewed": true,
+      "size_bytes": 3113248,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/easel/studio/1.0.0-fa062a25.json",
+      "admission_sha256": "0fd3f932a92784c70d95de1bdc94613000036a4b03cc25126d03c16aa2896a9d",
+      "bbox": {
+        "max": [
+          27.2,
+          30.819,
+          172.078
+        ],
+        "min": [
+          -27.2,
+          -22.811,
+          0.151
+        ],
+        "size": [
+          54.4,
+          53.63,
+          171.927
+        ]
+      },
+      "family": "easel",
+      "form": "studio",
+      "glb_relative_path": "interior/easel/studio/1.0.0/fa062a253802999b3442025c054d3d4cf72d4719aeb4acf333b32676e44e0f7f.glb",
+      "glb_sha256": "fa062a253802999b3442025c054d3d4cf72d4719aeb4acf333b32676e44e0f7f",
+      "id": "easel_studio_50723e5bf3b3fc46",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            27.2,
+            30.819,
+            172.078
+          ],
+          "min": [
+            -27.2,
+            -22.811,
+            0.151
+          ],
+          "size": [
+            54.4,
+            53.63,
+            171.927
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Tripod artist easel with angled uprights, adjustable canvas ledge and rear brace",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 66,
+        "height": 172,
+        "trim": "metal_dark",
+        "width": 68
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/easel/studio/1.0.0/fa062a253802999b3442025c054d3d4cf72d4719aeb4acf333b32676e44e0f7f.glb",
+      "reviewed": true,
+      "size_bytes": 571060,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/emergency_light/ceiling/1.0.0-ba2a6979.json",
+      "admission_sha256": "cad1c0634728c37320b59449e29d2183aba0e86634ff8cdc1415406997d22c62",
+      "bbox": {
+        "max": [
+          19.0,
+          7.5,
+          0.0
+        ],
+        "min": [
+          -19.0,
+          -6.9,
+          -13.0
+        ],
+        "size": [
+          38.0,
+          14.4,
+          13.0
+        ]
+      },
+      "family": "emergency_light",
+      "form": "ceiling",
+      "glb_relative_path": "interior/emergency_light/ceiling/1.0.0/ba2a6979e6e711622ce96be456887a39d5c37a3e28bd9d63a3648f7ac9e58b0b.glb",
+      "glb_sha256": "ba2a6979e6e711622ce96be456887a39d5c37a3e28bd9d63a3648f7ac9e58b0b",
+      "id": "emergency_light_ceiling_6988290e3d8ef5f6",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            19.0,
+            7.5,
+            0.0
+          ],
+          "min": [
+            -19.0,
+            -6.9,
+            -13.0
+          ],
+          "size": [
+            38.0,
+            14.4,
+            13.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Ceiling-mounted dual-head emergency luminaire with two directional flood heads and indicator",
+        "mount": "ceiling",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 14,
+        "height": 13,
+        "trim": "metal_dark",
+        "width": 38
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/emergency_light/ceiling/1.0.0/ba2a6979e6e711622ce96be456887a39d5c37a3e28bd9d63a3648f7ac9e58b0b.glb",
+      "reviewed": true,
+      "size_bytes": 859476,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/first_aid_cabinet/portable/1.0.0-6cf534c3.json",
+      "admission_sha256": "aa5314376bd6a00c1fc6b55193d919d572c04041e911ea02e20eb683d068c58f",
+      "bbox": {
+        "max": [
+          17.0,
+          7.5,
+          39.795
+        ],
+        "min": [
+          -17.0,
+          -7.5,
+          0.0
+        ],
+        "size": [
+          34.0,
+          15.0,
+          39.795
+        ]
+      },
+      "family": "first_aid_cabinet",
+      "form": "portable",
+      "glb_relative_path": "interior/first_aid_cabinet/portable/1.0.0/6cf534c3a82cdcc39a3cd0f6baa269f13e5243e7347ca898644ca359f3a744f8.glb",
+      "glb_sha256": "6cf534c3a82cdcc39a3cd0f6baa269f13e5243e7347ca898644ca359f3a744f8",
+      "id": "first_aid_cabinet_portable_0a6cce1791ca58d1",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.0,
+            7.5,
+            39.795
+          ],
+          "min": [
+            -17.0,
+            -7.5,
+            0.0
+          ],
+          "size": [
+            34.0,
+            15.0,
+            39.795
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Portable first-aid cabinet with hinged door, red cross emblem, internal shelves and carry handle",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 15,
+        "height": 40,
+        "trim": "metal_dark",
+        "width": 34
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/first_aid_cabinet/portable/1.0.0/6cf534c3a82cdcc39a3cd0f6baa269f13e5243e7347ca898644ca359f3a744f8.glb",
+      "reviewed": true,
+      "size_bytes": 702636,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/folding_ladder/two_step/1.0.0-e0daaae8.json",
+      "admission_sha256": "c5e0c6a986ad6187e1c05d3290539e6ae7bb06385736a445f757412eb721eaeb",
+      "bbox": {
+        "max": [
+          21.35,
+          31.75,
+          84.995
+        ],
+        "min": [
+          -21.35,
+          -31.75,
+          0.0
+        ],
+        "size": [
+          42.7,
+          63.5,
+          84.995
+        ]
+      },
+      "family": "folding_ladder",
+      "form": "two_step",
+      "glb_relative_path": "interior/folding_ladder/two_step/1.0.0/e0daaae8183d990ae79d167761242c6f23e74e81057a896111e3559aa74e7ecb.glb",
+      "glb_sha256": "e0daaae8183d990ae79d167761242c6f23e74e81057a896111e3559aa74e7ecb",
+      "id": "folding_ladder_two_step_383ede9f5b6d5e1d",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            21.35,
+            31.75,
+            84.995
+          ],
+          "min": [
+            -21.35,
+            -31.75,
+            0.0
+          ],
+          "size": [
+            42.7,
+            63.5,
+            84.995
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Two-step A-frame folding ladder with independent rails, hinged bridge and anti-slip treads",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 64,
+        "height": 85,
+        "trim": "metal_dark",
+        "width": 46
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/folding_ladder/two_step/1.0.0/e0daaae8183d990ae79d167761242c6f23e74e81057a896111e3559aa74e7ecb.glb",
+      "reviewed": true,
+      "size_bytes": 1099688,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/folding_station/counter/1.0.0-dd68ab4b.json",
+      "admission_sha256": "2e61573240fed8a457cd8197db569da0c6dd1d0584bcb05d2e28a35a5844d37d",
+      "bbox": {
+        "max": [
+          60.0,
+          30.5,
+          93.0
+        ],
+        "min": [
+          -60.0,
+          -30.5,
+          0.0
+        ],
+        "size": [
+          120.0,
+          61.0,
+          93.0
+        ]
+      },
+      "family": "folding_station",
+      "form": "counter",
+      "glb_relative_path": "interior/folding_station/counter/1.0.0/dd68ab4be55ee6a3368feb60d865c68708cc1f7ee1880780892d37217c7e5d4e.glb",
+      "glb_sha256": "dd68ab4be55ee6a3368feb60d865c68708cc1f7ee1880780892d37217c7e5d4e",
+      "id": "folding_station_counter_5626baeecf809e9c",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.0,
+            30.5,
+            93.0
+          ],
+          "min": [
+            -60.0,
+            -30.5,
+            0.0
+          ],
+          "size": [
+            120.0,
+            61.0,
+            93.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Laundry folding counter with broad top, separate linen cubbies, basket fronts and open lower shelf",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 61,
+        "height": 93,
+        "trim": "metal_dark",
+        "width": 120
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/folding_station/counter/1.0.0/dd68ab4be55ee6a3368feb60d865c68708cc1f7ee1880780892d37217c7e5d4e.glb",
+      "reviewed": true,
+      "size_bytes": 1169564,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/hallway_console/floating/1.0.0-ac45aeb2.json",
+      "admission_sha256": "d7f91fc22dbdd259a6c5a2efe30a0275f286a6dd1221290228d0ad8f81027e61",
+      "bbox": {
+        "max": [
+          68.0,
+          16.02,
+          79.0
+        ],
+        "min": [
+          -68.0,
+          -17.324,
+          47.6
+        ],
+        "size": [
+          136.0,
+          33.344,
+          31.4
+        ]
+      },
+      "family": "hallway_console",
+      "form": "floating",
+      "glb_relative_path": "interior/hallway_console/floating/1.0.0/ac45aeb2b4987e5a709e43733964eed2843cd77e0e3554a389674e8877c3fe12.glb",
+      "glb_sha256": "ac45aeb2b4987e5a709e43733964eed2843cd77e0e3554a389674e8877c3fe12",
+      "id": "hallway_console_floating_5432eac2e01fff0e",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            68.0,
+            16.02,
+            79.0
+          ],
+          "min": [
+            -68.0,
+            -17.324,
+            47.6
+          ],
+          "size": [
+            136.0,
+            33.344,
+            31.4
+          ]
+        },
+        "clearance_cm": {
+          "below": 65,
+          "front": 70
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wall_anchor_engineering_required": true
+          },
+          "fixed_parts": [
+            "slim_wall_console_top",
+            "drawers_carcass"
+          ],
+          "material_slots": {
+            "console": "wood",
+            "drawers": "wood_or_lacquer",
+            "wall_brackets": "metal"
+          },
+          "reposition_supports": [
+            "triangulated_wall_arm_0",
+            "triangulated_wall_arm_1"
+          ]
+        },
+        "description": "Wall-mounted floating foyer console with two distinct drawer fronts, steel triangular brackets and supported stone/wood top; structural wall anchoring unverified.",
+        "mount": "wall",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              79
+            ],
+            "kind": "shelf",
+            "max_load_kg": 0,
+            "name": "console_top",
+            "size_cm": [
+              130,
+              27
+            ],
+            "surface_height_cm": 79
+          }
+        ]
+      },
+      "mount": "wall",
+      "params": {
+        "brackets": "metal_dark",
+        "depth": 32,
+        "front": "lacquer_sage",
+        "mount_height": 79,
+        "top": "oak",
+        "width": 136
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hallway_console/floating/1.0.0/ac45aeb2b4987e5a709e43733964eed2843cd77e0e3554a389674e8877c3fe12.glb",
+      "reviewed": true,
+      "size_bytes": 643012,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            79
+          ],
+          "kind": "shelf",
+          "max_load_kg": 0,
+          "name": "console_top",
+          "size_cm": [
+            130,
+            27
+          ],
+          "surface_height_cm": 79
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/hanging_basket/rect/1.0.0-471a4b10.json",
+      "admission_sha256": "a475c942fb821414226da85b1dc610ab9667fe250367d658ee820d5b003b10e0",
+      "bbox": {
+        "max": [
+          27.886,
+          15.468,
+          45.0
+        ],
+        "min": [
+          -27.886,
+          -15.468,
+          0.017
+        ],
+        "size": [
+          55.771,
+          30.936,
+          44.983
+        ]
+      },
+      "family": "hanging_basket",
+      "form": "rect",
+      "glb_relative_path": "interior/hanging_basket/rect/1.0.0/471a4b105eaf15956e5081105aa58e337ab8082b14e4a918e431d6a30dd9c2b4.glb",
+      "glb_sha256": "471a4b105eaf15956e5081105aa58e337ab8082b14e4a918e431d6a30dd9c2b4",
+      "id": "hanging_basket_rect_9292ff636c0ea26c",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            27.886,
+            15.468,
+            45.0
+          ],
+          "min": [
+            -27.886,
+            -15.468,
+            0.017
+          ],
+          "size": [
+            55.771,
+            30.936,
+            44.983
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Rectangular hanging planter with real open basket, perforated liner and four suspension chains",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 30,
+        "height": 45,
+        "trim": "metal_dark",
+        "width": 55
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hanging_basket/rect/1.0.0/471a4b105eaf15956e5081105aa58e337ab8082b14e4a918e431d6a30dd9c2b4.glb",
+      "reviewed": true,
+      "size_bytes": 1783924,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/home_speaker/floor/1.0.0-3375988d.json",
+      "admission_sha256": "882c4d060c49a13d4b3b93ab66d45b6dc31013b3727015074d629ed6ba012cda",
+      "bbox": {
+        "max": [
+          15.0,
+          17.5,
+          108.0
+        ],
+        "min": [
+          -15.0,
+          -17.5,
+          0.0
+        ],
+        "size": [
+          30.0,
+          35.0,
+          108.0
+        ]
+      },
+      "family": "home_speaker",
+      "form": "floor",
+      "glb_relative_path": "interior/home_speaker/floor/1.0.0/3375988d795be65929c5d8878ab0ee2a9e122232e061191f3ed03faeaa0faf63.glb",
+      "glb_sha256": "3375988d795be65929c5d8878ab0ee2a9e122232e061191f3ed03faeaa0faf63",
+      "id": "home_speaker_floor_1dcd9924a50d7647",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            15.0,
+            17.5,
+            108.0
+          ],
+          "min": [
+            -15.0,
+            -17.5,
+            0.0
+          ],
+          "size": [
+            30.0,
+            35.0,
+            108.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Floorstanding three-driver acoustic loudspeaker with distinct drivers, reflex port and isolation feet",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 35,
+        "height": 108,
+        "trim": "metal_dark",
+        "width": 30
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/home_speaker/floor/1.0.0/3375988d795be65929c5d8878ab0ee2a9e122232e061191f3ed03faeaa0faf63.glb",
+      "reviewed": true,
+      "size_bytes": 895528,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/humidifier/evaporative/1.0.0-198fb1f3.json",
+      "admission_sha256": "a02fb6826cc466dd396a772f3dc39339bf2c28902d9b927fae9261280f687b43",
+      "bbox": {
+        "max": [
+          17.5,
+          14.0,
+          62.0
+        ],
+        "min": [
+          -17.5,
+          -14.0,
+          0.0
+        ],
+        "size": [
+          35.0,
+          28.0,
+          62.0
+        ]
+      },
+      "family": "humidifier",
+      "form": "evaporative",
+      "glb_relative_path": "interior/humidifier/evaporative/1.0.0/198fb1f3d0767520110464fb4e5f3463b226ba6f71961f310fb9e4de8239a3d2.glb",
+      "glb_sha256": "198fb1f3d0767520110464fb4e5f3463b226ba6f71961f310fb9e4de8239a3d2",
+      "id": "humidifier_evaporative_5257329d0d8d74f7",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.5,
+            14.0,
+            62.0
+          ],
+          "min": [
+            -17.5,
+            -14.0,
+            0.0
+          ],
+          "size": [
+            35.0,
+            28.0,
+            62.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "controls": "top-front glass panel with display, rotary dial and 2 buttons",
+          "principle": "fan draws room air over the wet wick standing in the tank and blows it out of the top grille",
+          "water_tank": "translucent lower reservoir with visible water and cylindrical wick, latched to the fan housing"
+        },
+        "description": "humidifier/evaporative: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 28,
+        "finish": "lacquer_cream",
+        "height": 62,
+        "width": 35
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/humidifier/evaporative/1.0.0/198fb1f3d0767520110464fb4e5f3463b226ba6f71961f310fb9e4de8239a3d2.glb",
+      "reviewed": true,
+      "size_bytes": 1098504,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/incense_holder/ceramic/1.0.0-4d3dacc9.json",
+      "admission_sha256": "ce8bd63562f47ea262102c7dfcc692f873234b6b1f213a0563d6edd4156d68c0",
+      "bbox": {
+        "max": [
+          14.0,
+          6.0,
+          13.3
+        ],
+        "min": [
+          -14.0,
+          -6.0,
+          0.0
+        ],
+        "size": [
+          28.0,
+          12.0,
+          13.3
+        ]
+      },
+      "family": "incense_holder",
+      "form": "ceramic",
+      "glb_relative_path": "interior/incense_holder/ceramic/1.0.0/4d3dacc9b2c18769e1e51fd7dc809ec8b5670646f48cfb995acedf46a13a4fda.glb",
+      "glb_sha256": "4d3dacc9b2c18769e1e51fd7dc809ec8b5670646f48cfb995acedf46a13a4fda",
+      "id": "incense_holder_ceramic_29eb32badc725572",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            14.0,
+            6.0,
+            13.3
+          ],
+          "min": [
+            -14.0,
+            -6.0,
+            0.0
+          ],
+          "size": [
+            28.0,
+            12.0,
+            13.3
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for incense_holder ceramic",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 12,
+        "height": 8,
+        "trim": "metal_dark",
+        "width": 28
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/incense_holder/ceramic/1.0.0/4d3dacc9b2c18769e1e51fd7dc809ec8b5670646f48cfb995acedf46a13a4fda.glb",
+      "reviewed": true,
+      "size_bytes": 429412,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/intercom/doorbell/1.0.0-d6331219.json",
+      "admission_sha256": "65661423a856bdb87b24b28bb5b82c9092918663c5b2bde43f3d77efde65b0fb",
+      "bbox": {
+        "max": [
+          5.0,
+          1.85,
+          23.0
+        ],
+        "min": [
+          -5.0,
+          -1.85,
+          0.0
+        ],
+        "size": [
+          10.0,
+          3.7,
+          23.0
+        ]
+      },
+      "family": "intercom",
+      "form": "doorbell",
+      "glb_relative_path": "interior/intercom/doorbell/1.0.0/d6331219beb516add0ba2b9db926d0345d7f1916edaaddc012b473e9d4593605.glb",
+      "glb_sha256": "d6331219beb516add0ba2b9db926d0345d7f1916edaaddc012b473e9d4593605",
+      "id": "intercom_doorbell_9c27e5ea4b89f8d3",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            5.0,
+            1.85,
+            23.0
+          ],
+          "min": [
+            -5.0,
+            -1.85,
+            0.0
+          ],
+          "size": [
+            10.0,
+            3.7,
+            23.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Wall mounted video doorbell with sealed camera optics, call button and drilled speaker grille",
+        "mount": "wall",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 3.7,
+        "height": 23,
+        "trim": "metal_dark",
+        "width": 10
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/intercom/doorbell/1.0.0/d6331219beb516add0ba2b9db926d0345d7f1916edaaddc012b473e9d4593605.glb",
+      "reviewed": true,
+      "size_bytes": 577656,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/ironing_board/foldable/1.0.0-fa2bee54.json",
+      "admission_sha256": "3f4c495b54ba40e0d63f8f8acc39256b076a357ec8ed3bb402285384634e3a08",
+      "bbox": {
+        "max": [
+          61.5,
+          19.5,
+          89.0
+        ],
+        "min": [
+          -61.499,
+          -19.5,
+          -0.0
+        ],
+        "size": [
+          122.999,
+          39.0,
+          89.0
+        ]
+      },
+      "family": "ironing_board",
+      "form": "foldable",
+      "glb_relative_path": "interior/ironing_board/foldable/1.0.0/fa2bee5402aada8fd6ab48b8b91c4f23f536957862c9ba6f45ead2ddc42e19a7.glb",
+      "glb_sha256": "fa2bee5402aada8fd6ab48b8b91c4f23f536957862c9ba6f45ead2ddc42e19a7",
+      "id": "ironing_board_foldable_89a3389a5e032b36",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            61.5,
+            19.5,
+            89.0
+          ],
+          "min": [
+            -61.499,
+            -19.5,
+            -0.0
+          ],
+          "size": [
+            122.999,
+            39.0,
+            89.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Padded ironing surface, ventilated iron rest, crossed collapsing support legs and nonslip feet",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 39,
+        "height": 89,
+        "trim": "metal_dark",
+        "width": 123
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/ironing_board/foldable/1.0.0/fa2bee5402aada8fd6ab48b8b91c4f23f536957862c9ba6f45ead2ddc42e19a7.glb",
+      "reviewed": true,
+      "size_bytes": 1590932,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/kettle/electric/1.0.0-0b530f79.json",
+      "admission_sha256": "c1387ffa9cbe0f3e877a79d92bdf16ecd546463ed41047bee7bc07da202f1a8f",
+      "bbox": {
+        "max": [
+          10.45,
+          10.765,
+          27.0
+        ],
+        "min": [
+          -11.491,
+          -10.2,
+          0.0
+        ],
+        "size": [
+          21.941,
+          20.965,
+          27.0
+        ]
+      },
+      "family": "kettle",
+      "form": "electric",
+      "glb_relative_path": "interior/kettle/electric/1.0.0/0b530f792744c72eab79a452987ca98e8be0a267eb338b1279e360e99b8ccdb9.glb",
+      "glb_sha256": "0b530f792744c72eab79a452987ca98e8be0a267eb338b1279e360e99b8ccdb9",
+      "id": "kettle_electric_84899378917e7573",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            10.45,
+            10.765,
+            27.0
+          ],
+          "min": [
+            -11.491,
+            -10.2,
+            0.0
+          ],
+          "size": [
+            21.941,
+            20.965,
+            27.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 42,
+          "side": 10
+        },
+        "component_rules": {
+          "layout": "spout +X, handle -X, level window -Y, cord exit +Y",
+          "not_electrically_operable": true,
+          "separate_parts": [
+            "power_base",
+            "stainless_body_with_spout",
+            "lid",
+            "handle",
+            "water_window",
+            "power_cord"
+          ]
+        },
+        "description": "kettle/electric: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification.",
+        "mount": "surface",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": 22,
+        "finish": "stainless",
+        "height": 27,
+        "width": 23
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/kettle/electric/1.0.0/0b530f792744c72eab79a452987ca98e8be0a267eb338b1279e360e99b8ccdb9.glb",
+      "reviewed": true,
+      "size_bytes": 973300,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 183,
-  "catalog_forms": 230,
+  "catalog_families": 200,
+  "catalog_forms": 247,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -21710,6 +22941,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 272858588,
+  "total_glb_bytes": 291002268,
   "version": 1
 }
