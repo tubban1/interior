@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "family": "breakfast_bar",
+  "form": "island",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:breakfast_bar",
+  "params": {
+    "body": {
+      "default": "oak",
+      "description": "Body",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 75,
+      "description": "Depth",
+      "maximum": 110,
+      "minimum": 50,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 95,
+      "description": "Height",
+      "maximum": 115,
+      "minimum": 80,
+      "type": "number",
+      "unit": "cm"
+    },
+    "top": {
+      "default": "oak",
+      "description": "Top",
+      "enum": [
+        "oak",
+        "walnut",
+        "marble"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 150,
+      "description": "Width",
+      "maximum": 260,
+      "minimum": 100,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:breakfast_bar",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "top",
+      "width"
+    ],
+    "schema_sha256": "7656c531ccd199e6fdd259548951f37199189845e82002ae656286239efb582d"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/breakfast_bar.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820"
+}

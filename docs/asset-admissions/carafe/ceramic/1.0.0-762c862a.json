@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T18:36:54.000072+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "carafe_ceramic_6abb45eb817594e4",
+  "family": "carafe",
+  "form": "ceramic",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-desktop-browser.json",
+          "sha256": "2abe50433a5372d574fe1dd1efe97bdd065b52ce3627f5948f494e6441ff48d9"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-desktop-browser.png",
+          "sha256": "20a3895e5283219254fe2fb75bb9cbc05b44c66bff9d01b74743c0c0a19cce05"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-mobile-browser.json",
+          "sha256": "144f07fa22881ed5339d81c07fe810daeef1fc3c1a9b02eafe64e00f6fb9f006"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-mobile-browser.png",
+          "sha256": "559444fb072af5bcb4f2d6f79a2dfa854d2885d150d0f5b87ae89745354cf649"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "22740535a25e05c895caca2499384e35abf6fdaabfe89da245a5c52e2333fedc",
+      "measured_bbox_cm": [
+        15.006,
+        21.189,
+        25.5
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-machine-item-bound.json",
+          "sha256": "2d581ee3053f5081f0c1759b2907b5079f39299817f3cbcfddbf25eaba80416a"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-item-metadata-bound.json",
+          "sha256": "ee5ef1c7cab2d8b60428b2ab6824ad1fc29cd6c4f0db6bf195481907616a8057"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-inspection.json",
+          "sha256": "a1d1d09b33918c0b18c54476dc2546a95fb10858db5e7cf10eec211cc7ff8929"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-blender-reimport.json",
+          "sha256": "6bca08cd5186a4a8d962387e2ef7d4938ce2659c848ce3f9002cd7fb1fefc187"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-parameter-sweep.json",
+          "sha256": "1bc2391f44327614f29a2861fe53988016e3eba73d407d9970a090606a0567cf"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-source-contract.json",
+          "sha256": "703641905a519eec04f97bbf9c70b92b1c27fd45f170a0a189d42abe7f03dd3f"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-stage2.packet.json",
+          "sha256": "98e7cbd049f6806be7349d12aa791479485b4710895005d6b41e8a0b1bf0705a"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-stage3-ready.json",
+          "sha256": "82ba6ab2eb8f83f69474ccfdcf53a360846a2a1aa1d166cb4b793ccbd1fffe2d"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-amended-stage3.json",
+          "sha256": "0e2dd6e2cae763d4f8001213ff80495faf1f2a6141b338851a83439e8c16b7ac"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-source-provenance.json",
+          "sha256": "671528ac91c457f74b4147679cec858cfed8fa7d14ee6b15f574ee3511ea2802"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-source-build.json",
+          "sha256": "69d1f7b0c573bf187aa3eda670cf22edc47d876dc6b7dcc8063f4f6e8edec9c7"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-rights-recheck.json",
+          "sha256": "947bf5f90d1334f445f8a30f8db0e186ef6154372c2f1726fa0e98378da99833"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-staging-receipt-remote-sha.json",
+          "sha256": "513a466ab5a0472b0fd017bacedb2a8a9f7eee218f9331f5be082dcec52c7ac6"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-claude-windows-remote-get.json",
+          "sha256": "9257b4bd9b5ce516ff44d26485a481af020c098c13e9c70fddcd888554314d8b"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-release-workflow-run.json",
+          "sha256": "ece6917739b1e511a6c8b251e03cc26e2714067e2b1e41eec19feccfb140c242"
+        }
+      ],
+      "remote_sha256": "762c862aa92f19101060f1762bf54d9ec439546075fcd3812747eede3064279d",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-remote-desktop-qa.json",
+          "sha256": "2abe50433a5372d574fe1dd1efe97bdd065b52ce3627f5948f494e6441ff48d9"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-remote-desktop-qa.png",
+          "sha256": "20a3895e5283219254fe2fb75bb9cbc05b44c66bff9d01b74743c0c0a19cce05"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-independent-vision-review.json",
+          "sha256": "8d1d3b82f452e2dc32525f8d7cc2d9ab82626442472acb560efb88bb999ab29b"
+        },
+        {
+          "path": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a-independent-reviewed-sheet.png",
+          "sha256": "5829b7e94e5ad14f025e92e389c9b62e250d20ffe01d82fb9a95b7dc4083d2da"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "762c862aa92f19101060f1762bf54d9ec439546075fcd3812747eede3064279d",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/carafe/ceramic/1.0.0/762c862aa92f19101060f1762bf54d9ec439546075fcd3812747eede3064279d.glb",
+  "reviewed_at": "2026-11-17T01:46:29.061755+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "762c862aa92f19101060f1762bf54d9ec439546075fcd3812747eede3064279d",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "5829b7e94e5ad14f025e92e389c9b62e250d20ffe01d82fb9a95b7dc4083d2da"
+  }
+}

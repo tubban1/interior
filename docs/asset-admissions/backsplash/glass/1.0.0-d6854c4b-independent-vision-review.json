@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "backsplash/glass",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "source_glb_sha256": "d6854c4be6cd848aabce8c682b7d782c8fbd81577e2095ab328a307068eab711",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f6\\renders\\backsplash__glass\\sheet.png",
+  "observations": "A 121x3.5x55 cm sage-tinted frosted glass panel with a thin polished metal edge, four standoff caps near the corners and a double socket plate low on the front. The glass reads as satin back-painted glass with no holes or z-fighting. The back face is clean and fixtures sit flush. Realistic size and a clean contemporary look.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "d6854c4be6cd848aabce8c682b7d782c8fbd81577e2095ab328a307068eab711",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "3918967d55483876cb15733b6384cb955608c1c8bd5c2a5e07d0c25e5d94bff6"
+  },
+  "reviewed_utc": "2026-11-17T19:02:54.746865+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

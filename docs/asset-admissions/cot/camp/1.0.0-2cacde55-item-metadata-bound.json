@@ -1,0 +1,147 @@
+{
+  "actual_params": {
+    "fabric": "sofa_fabric",
+    "height": 45,
+    "length": 193,
+    "metal": "metal_dark",
+    "width": 70
+  },
+  "bbox_cm": {
+    "max": [
+      33.8,
+      92.5,
+      46.712
+    ],
+    "min": [
+      -33.8,
+      -92.5,
+      0.0
+    ],
+    "size": [
+      67.6,
+      185.0,
+      46.712
+    ]
+  },
+  "clamps": [],
+  "family": "cot",
+  "form": "camp",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/sofa_fabric",
+        "mean_srgb": [
+          0.4997,
+          0.5613,
+          0.4587
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0763,
+          0.0913,
+          0.0637
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 23,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "cot_camp_8b43e4151d6124e1",
+  "layout_rules": [
+    {
+      "description": "Use on firm ground and preserve full-height unfolding clearance.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        33.8,
+        92.5,
+        46.712
+      ],
+      "min": [
+        -33.8,
+        -92.5,
+        0.0
+      ],
+      "size": [
+        67.6,
+        185.0,
+        46.712
+      ]
+    },
+    "clearance_cm": {
+      "perimeter": 45
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "folding_and_load_rating_unverified": true
+      },
+      "fixed_parts": [
+        "raised_fabric_sling"
+      ],
+      "material_slots": {
+        "frame": "metal",
+        "sling": "fabric"
+      },
+      "repeat_modules": [
+        "x_support_0_left",
+        "x_support_1_left",
+        "x_support_2_left",
+        "x_support_0_right",
+        "x_support_1_right",
+        "x_support_2_right"
+      ]
+    },
+    "description": "Raised camp cot with real continuous fabric surface, longitudinal poles and three X-frame folding supports. Structural safety unverified.",
+    "mount": "floor",
+    "role": "sleeping",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          45
+        ],
+        "kind": "bed",
+        "max_load_kg": 100,
+        "name": "sleeping_sling",
+        "size_cm": [
+          60,
+          181
+        ],
+        "surface_height_cm": 45
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "4ae68921e218cd1125e080b786658617fcea43de8acfa4ff2bf1a3ec51c1f89f",
+  "version": "1.0"
+}

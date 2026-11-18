@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "family": "bike_rack",
+  "form": "floor",
+  "generator": "interior_engine.catalog.items.bike_rack:floor",
+  "params": {
+    "height": {
+      "default": 76,
+      "description": "Arch loop height",
+      "maximum": 92,
+      "minimum": 65,
+      "type": "number",
+      "unit": "cm"
+    },
+    "metal": {
+      "default": "metal_dark",
+      "description": "Bike arch and rail finish",
+      "enum": [
+        "metal_dark",
+        "stainless",
+        "brass"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "slots": {
+      "default": 3,
+      "description": "Independent inverted-U slots",
+      "maximum": 5,
+      "minimum": 2,
+      "type": "integer",
+      "unit": "count"
+    },
+    "spacing": {
+      "default": 44,
+      "description": "Arch spacing on floor rail",
+      "maximum": 55,
+      "minimum": 36,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.bike_rack:floor",
+    "param_keys": [
+      "height",
+      "metal",
+      "slots",
+      "spacing"
+    ],
+    "schema_sha256": "b5403304ad15e53950a1691c826f58b74a013e53e4df17fa40a962585b11935e"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/bike_rack.json + parameter_system.native_descriptors at c902192c5c8fa7270d87c3fadb7872c9041fa16f"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:crib/form:convertible",
+  "attempt_id": "claude-c1-crib-convertible-c94a009",
+  "contract_sha256": "353274d6361df842ac6d70ee68b22ea71317e7f5009f6427305f796e55dd2324",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:29.230811+00:00",
+  "previous_packet_sha256": "116f6316d3ddf68d77aec20749e37a1233c41515665e601770a1676ad2487315",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "7b71a86cf4b5ac02a18aeb9bf7b9918c42e9adcfe894e1cbe7109bf7a5a1c765"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "476949f2b74b8d28c93bf5af80cc9a72f7a30c80263427e4040a74448d15fdfe"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "6a1d815b21fe59655989d59d98ae38ac10124e9ec241594e18495301be82466f"
+    }
+  ]
+}

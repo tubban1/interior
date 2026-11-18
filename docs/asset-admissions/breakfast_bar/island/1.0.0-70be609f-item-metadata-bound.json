@@ -1,0 +1,98 @@
+{
+  "actual_params": {
+    "body": "oak",
+    "depth": 75,
+    "height": 95,
+    "top": "oak",
+    "width": 150
+  },
+  "bbox_cm": {
+    "max": [
+      75.0,
+      37.5,
+      95.0
+    ],
+    "min": [
+      -75.0,
+      -37.5,
+      0.0
+    ],
+    "size": [
+      150.0,
+      75.0,
+      95.0
+    ]
+  },
+  "clamps": [],
+  "family": "breakfast_bar",
+  "form": "island",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 46,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "breakfast_bar_island_2bac6da1e318d7c8",
+  "layout_rules": [
+    {
+      "description": "Illustrative model; actual installation needs engineering verification.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        75.0,
+        37.5,
+        95.0
+      ],
+      "min": [
+        -75.0,
+        -37.5,
+        0.0
+      ],
+      "size": [
+        150.0,
+        75.0,
+        95.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 4,
+      "front": 35
+    },
+    "description": "Island breakfast bar with foot rail and drawers",
+    "mount": "floor",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "ae5a499fbe458a79f6d92aafd62e570d06f9103c273f3321632f514f5fa4258c",
+  "version": "1.0"
+}

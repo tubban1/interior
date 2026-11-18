@@ -1,0 +1,138 @@
+{
+  "actual_params": {
+    "glass": "glass",
+    "height": 55,
+    "width": 120
+  },
+  "bbox_cm": {
+    "max": [
+      60.5,
+      1.6,
+      55.0
+    ],
+    "min": [
+      -60.5,
+      -1.87,
+      0.0
+    ],
+    "size": [
+      121.0,
+      3.47,
+      55.0
+    ]
+  },
+  "clamps": [],
+  "family": "backsplash",
+  "form": "glass",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_white",
+        "mean_srgb": [
+          0.9237,
+          0.918,
+          0.9029
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass",
+        "mean_srgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 22,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "backsplash_glass_6c07131945a7a735",
+  "layout_rules": [
+    {
+      "description": "Illustrative placement; plumbing, safety and mounting require engineering review.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        60.5,
+        1.6,
+        55.0
+      ],
+      "min": [
+        -60.5,
+        -1.87,
+        0.0
+      ],
+      "size": [
+        121.0,
+        3.47,
+        55.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 50
+    },
+    "description": "Glass kitchen splashback with mounting hardware and socket surround",
+    "mount": "wall",
+    "role": "kitchen",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5063efc4b850b25dda272ad1b7fa8355925c1b2289b91b817dbf55ffc99c544e",
+  "version": "1.0"
+}

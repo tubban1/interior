@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "cot/camp",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "2cacde55d9c80bfa41e564aa4ef2bd23b1bf869ad92b95c5e765dd75d41d0f6a",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f4\\renders\\cot__camp\\sheet.png",
+  "observations": "Long folding camp cot, 185 x 68 x 47 cm, with a taut sage fabric sling rolled over dark side poles, cross-braced dark legs with pivot pins, and ground-guard rails. Frame is connected and proportions are realistic; fabric is flat but acceptable at catalog scale.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "2cacde55d9c80bfa41e564aa4ef2bd23b1bf869ad92b95c5e765dd75d41d0f6a",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "20aead72b7a4300477a568bfd7ab37505751bbe0da215b03a2df1e0aca479d28"
+  },
+  "reviewed_utc": "2026-11-17T15:22:05.320526+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

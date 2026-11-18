@@ -1,0 +1,140 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 18,
+    "height": 33,
+    "trim": "metal_dark",
+    "width": 18
+  },
+  "bbox_cm": {
+    "max": [
+      6.48,
+      10.154,
+      33.0
+    ],
+    "min": [
+      -6.48,
+      -6.48,
+      0.0
+    ],
+    "size": [
+      12.96,
+      16.634,
+      33.0
+    ]
+  },
+  "clamps": [],
+  "family": "coffee_press",
+  "form": "filter_drip",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/book_paper",
+        "mean_srgb": [
+          0.9241,
+          0.889,
+          0.8171
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.1667
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/coffee_brew_r8",
+        "mean_srgb": [
+          0.2314,
+          0.1176,
+          0.0549
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_coffee_server_r8",
+        "mean_srgb": [
+          0.7059,
+          0.7216,
+          0.6824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/soil",
+        "mean_srgb": [
+          0.2977,
+          0.2397,
+          0.1832
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 8,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "coffee_press_filter_drip_ec30c590a21cc298",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        6.48,
+        10.154,
+        33.0
+      ],
+      "min": [
+        -6.48,
+        -6.48,
+        0.0
+      ],
+      "size": [
+        12.96,
+        16.634,
+        33.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "ChatGPT-authored distinct topology for coffee_press/filter_drip; geometry is a visual reference, not a safety-certified product",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5a487c4bdf33490b1778c6ffb284512c3e9f4dd8e85103ed8b7b5126b7480304",
+  "version": "1.0"
+}

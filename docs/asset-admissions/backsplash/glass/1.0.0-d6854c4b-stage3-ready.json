@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:backsplash/form:glass",
+  "attempt_id": "claude-c1-backsplash-glass-c94a009",
+  "contract_sha256": "1be71bf03112c572b5656b53a22417548f5efecc8704ad10fa445d1d8bdc4e7b",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:22.041696+00:00",
+  "previous_packet_sha256": "2a0f90003db2b8741b1e5dd41a0a9d1264dec391e3a843e9b70fe64ba0bae0bd",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "d6854c4be6cd848aabce8c682b7d782c8fbd81577e2095ab328a307068eab711"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "52e4c3b090815cf5e0ceee4cbe69a0a3b4e47a92b4fea8de9b6e1ebb9f772e80"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "e24ed2e70ab755bf14eb3be2aee0232349ce8085f80c6560b1e4548859d9c604"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "3918967d55483876cb15733b6384cb955608c1c8bd5c2a5e07d0c25e5d94bff6"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "1cbe7648a400f9bb58801334f934da212b2892ccd27d44f353298fa716c6ce03"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "ca2a62a5b997a26ec066c4d4e6bdadf5ea263eabd01cb914c2d51dd0c11fcc09"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "73104bd8245b38cd58474350d5e716f75b9973d832072713b663f229184f957f"
+    }
+  ]
+}

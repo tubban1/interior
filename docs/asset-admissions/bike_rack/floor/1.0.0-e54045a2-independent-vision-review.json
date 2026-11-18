@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "bike_rack/floor",
+  "source_commit": "c902192c5c8fa7270d87c3fadb7872c9041fa16f",
+  "source_glb_sha256": "e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\repair_r2\\renders\\bike_rack__floor\\sheet.png",
+  "observations": "Dark steel floor bike rack, 99x63x75 cm, with three tubular arches with chamfered tops and one mid rail each, welded on a rectangular floor frame with stainless bolt heads. Parts connect, proportions are plausible, finish reads as powder-coated metal. Simple but clean.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json",
+    "front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "b590a3d4e565e46a10afc50b8a12b344579e61423edc503c3f174e34bdfc885a"
+  },
+  "reviewed_utc": "2026-11-17T01:46:29.060758+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

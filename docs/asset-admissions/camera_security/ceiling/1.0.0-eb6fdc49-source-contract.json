@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "camera_security",
+  "form": "ceiling",
+  "generator": "interior_engine.catalog.items.camera_security:ceiling",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 20,
+      "description": "External depth cm",
+      "maximum": 24.0,
+      "minimum": 16.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 27,
+      "description": "External height cm",
+      "maximum": 32.4,
+      "minimum": 21.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 19,
+      "description": "External width cm",
+      "maximum": 22.8,
+      "minimum": 15.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.camera_security:ceiling",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "a0406a9fc47583b624020e43e441914c3697f31dfea899f426d44a4d7bfe001d"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/camera_security.json + parameter_system.native_descriptors at registry commit 4fb7ea9b1ff58d6d32378495a10fa124fe559453; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "4fb7ea9b1ff58d6d32378495a10fa124fe559453",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}

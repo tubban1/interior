@@ -1,0 +1,165 @@
+{
+  "actual_params": {
+    "deck_height": 40,
+    "height": 106,
+    "length": 133,
+    "side_mode": "closed",
+    "width": 74,
+    "wood": "oak"
+  },
+  "bbox_cm": {
+    "max": [
+      66.5,
+      37.0,
+      106.0
+    ],
+    "min": [
+      -66.5,
+      -37.0,
+      0.0
+    ],
+    "size": [
+      133.0,
+      74.0,
+      106.0
+    ]
+  },
+  "clamps": [],
+  "family": "crib",
+  "form": "convertible",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cotton_white",
+        "mean_srgb": [
+          0.9321,
+          0.9109,
+          0.8743
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.1875
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 60,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "crib_convertible_22b1eb5632d1b9ff",
+  "layout_rules": [
+    {
+      "description": "Not a product-safe infant bed until all child-safety standards and fasteners independently approved.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        66.5,
+        37.0,
+        106.0
+      ],
+      "min": [
+        -66.5,
+        -37.0,
+        0.0
+      ],
+      "size": [
+        133.0,
+        74.0,
+        106.0
+      ]
+    },
+    "clearance_cm": {
+      "front": 75,
+      "side": 30
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "child_safe_bar_gap_certification": false,
+        "convertibility_review_required": true
+      },
+      "conditional_structure": "front rail present only when side_mode=closed",
+      "fixed_parts": [
+        "mattress_base",
+        "mattress",
+        "corner_upright_0_0",
+        "corner_upright_0_1",
+        "corner_upright_1_0",
+        "corner_upright_1_1"
+      ],
+      "material_slots": {
+        "deck": "wood",
+        "mattress": "fabric",
+        "rails": "wood"
+      },
+      "repeat_modules": [
+        "safety_bar_rear_00",
+        "safety_bar_rear_01",
+        "safety_bar_rear_02",
+        "safety_bar_rear_03",
+        "safety_bar_rear_04",
+        "safety_bar_rear_05",
+        "safety_bar_rear_06",
+        "safety_bar_rear_07",
+        "safety_bar_rear_08",
+        "safety_bar_rear_09",
+        "safety_bar_rear_10",
+        "safety_bar_rear_11",
+        "safety_bar_rear_12",
+        "safety_bar_rear_13",
+        "safety_bar_rear_14",
+        "safety_bar_front_00",
+        "safety_bar_front_01",
+        "safety_bar_front_02",
+        "safety_bar_front_03",
+        "safety_bar_front_04",
+        "safety_bar_front_05",
+        "safety_bar_front_06",
+        "safety_bar_front_07",
+        "safety_bar_front_08",
+        "safety_bar_front_09",
+        "safety_bar_front_10",
+        "safety_bar_front_11",
+        "safety_bar_front_12",
+        "safety_bar_front_13",
+        "safety_bar_front_14"
+      ]
+    },
+    "description": "Real crib frame with 15 separated bars on each closed long side running from low stretcher rails to the top rails, barred end panels, base panel on support cleats and a fitted mattress. No claim that clearances or toddler configuration meet child safety standards.",
+    "mount": "floor",
+    "role": "sleeping",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          51.3
+        ],
+        "kind": "bed_base",
+        "max_load_kg": 50,
+        "name": "sleep_deck",
+        "size_cm": [
+          119,
+          60
+        ],
+        "surface_height_cm": 51.3
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c9445a87fe0dcdf2f8b59a6ff7a001ec3fcb32f7ad04d077fe0313f5bd4da9c3",
+  "version": "1.0"
+}

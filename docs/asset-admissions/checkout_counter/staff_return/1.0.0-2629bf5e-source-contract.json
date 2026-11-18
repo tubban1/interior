@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "family": "checkout_counter",
+  "form": "staff_return",
+  "generator": "interior_engine.catalog.items.checkout_counter:staff_return",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Front fascia material",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 93,
+      "description": "Full counter front-to-back depth cm",
+      "maximum": 120,
+      "minimum": 75,
+      "type": "number",
+      "unit": "cm"
+    },
+    "guest_height": {
+      "default": 110,
+      "description": "Customer-facing counter height cm",
+      "maximum": 115,
+      "minimum": 98,
+      "type": "number",
+      "unit": "cm"
+    },
+    "hardware": {
+      "default": "metal_dark",
+      "description": "Functional metal hardware",
+      "enum": [
+        "metal_dark",
+        "metal_light"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "staff_height": {
+      "default": 88,
+      "description": "Staff transaction work surface height cm",
+      "maximum": 95,
+      "minimum": 77,
+      "type": "number",
+      "unit": "cm"
+    },
+    "top": {
+      "default": "oak",
+      "description": "Transaction worktop finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "top_thickness": {
+      "default": 3.0,
+      "description": "All solid customer worktop thickness cm",
+      "maximum": 4.8,
+      "minimum": 2.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 220,
+      "description": "Full customer counter frontage cm",
+      "maximum": 310,
+      "minimum": 160,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.checkout_counter:staff_return",
+    "param_keys": [
+      "body",
+      "depth",
+      "guest_height",
+      "hardware",
+      "staff_height",
+      "top",
+      "top_thickness",
+      "width"
+    ],
+    "schema_sha256": "de9fbf0700602c6244be76d813d7706dbe1122fba17d2d116e3cdd86943730c8"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/checkout_counter.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

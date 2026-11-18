@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:bucket/form:rect",
+  "attempt_id": "claude-c1-bucket-rect-c94a009",
+  "contract_sha256": "f59bd25c0374b624ae0bfeeae8b17adb88b9f2b94c05aace1071b9f7de8d233a",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:27.758026+00:00",
+  "previous_packet_sha256": "742d10d9f33f7b6d58eb5ab50f8fff548df27ba8ae3e1fb74f1df31092c8e50b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b94a63a57e4db40b1c4eca3a36d771a82d597647cb3e11f8f3997d3cdd20d97e"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "bb97d6da0c34e5744bb8d15d198fc161770c2409335407ee3b290a4da5ee57bd"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "4e1b37e22699b364ad870d44e975726667d505f334f4da47db4abe58f0861abf"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "ec40006ff22cd471935debb6677be9fd8409b6c55946666255d0562af611b6e3"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "f76d7a15afb141ef2d464ca391b598664d0e3daaedb9cd5c4849a9a22101dba8"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "23c580f24524d26ac2ddf575378dac34be9eed037204256d8247fbe4adf761f7"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "1ba08ca765a414c9244c2910d550d5bfc1b4ab5a8211d2598c1ac7d2f1a64687"
+    }
+  ]
+}

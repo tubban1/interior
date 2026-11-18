@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:breakfast_nook/form:fixed",
+  "attempt_id": "claude-c1-breakfast-nook-fixed-b907058",
+  "contract_sha256": "33b1ffde33e2854da357457082939e8d25eb33062e4c85ba4e40406090d1ba8c",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:02.755641+00:00",
+  "previous_packet_sha256": "a46fd21f27bb41450a18500a28630afdf4fd1af531bbc192cbb7902639c5fc49",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "1703138c4209145f8a6a02f36729d3bf3e74f0ee4ee24db8da80abe2cf7830b6"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "e642c9b51a28d842286ff8db47cdeac770e18572e546b33a1d2808fb57f4716b"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "0b0b90b853a51dad5a6b1f7d1c377aae0aac307fec1aa34e27639a7614b0dddb"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "f1ff8eacf9b787475ad50f1a1b696874f5c4b3e1acf8b39e86c6cb73a1be710c"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "e5b2da5f8401fa744f4bf691d865634b23605785ee13db3b3e0ed99e5db823a8"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "d7b2094e73fb4c348c3a1653c6d9b53223ea79ca74b6e1863c9d4d5a7d3ca2e8"
+    }
+  ]
+}

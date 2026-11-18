@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "carafe/ceramic",
+  "source_commit": "c902192c5c8fa7270d87c3fadb7872c9041fa16f",
+  "source_glb_sha256": "762c862aa92f19101060f1762bf54d9ec439546075fcd3812747eede3064279d",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\claude_campaign_20261116\\repair_r2\\renders\\carafe__ceramic\\sheet.png",
+  "observations": "Sage matte-glaze ceramic pitcher, 25.5 cm tall, with rolled pouring lip and a looped handle opposite the spout, attached at top and bottom. Surface shows subtle speckle, smooth silhouette, thin raw-clay/brass foot ring. No visible defects.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json",
+    "front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "762c862aa92f19101060f1762bf54d9ec439546075fcd3812747eede3064279d",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "5829b7e94e5ad14f025e92e389c9b62e250d20ffe01d82fb9a95b7dc4083d2da"
+  },
+  "reviewed_utc": "2026-11-17T01:46:29.061755+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

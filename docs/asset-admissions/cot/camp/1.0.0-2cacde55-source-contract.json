@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "family": "cot",
+  "form": "camp",
+  "generator": "interior_engine.catalog.items.cot:camp",
+  "params": {
+    "fabric": {
+      "default": "sofa_fabric",
+      "description": "Tensioned fabric",
+      "enum": [
+        "sofa_fabric",
+        "linen_oat",
+        "fabric_ink"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 45,
+      "description": "Elevated sleeping height",
+      "maximum": 54,
+      "minimum": 37,
+      "type": "number",
+      "unit": "cm"
+    },
+    "length": {
+      "default": 193,
+      "description": "Camp sleeping surface length",
+      "maximum": 205,
+      "minimum": 180,
+      "type": "number",
+      "unit": "cm"
+    },
+    "metal": {
+      "default": "metal_dark",
+      "description": "Folding aluminium frame proxy",
+      "enum": [
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 70,
+      "description": "Sling width",
+      "maximum": 86,
+      "minimum": 64,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.cot:camp",
+    "param_keys": [
+      "fabric",
+      "height",
+      "length",
+      "metal",
+      "width"
+    ],
+    "schema_sha256": "52e6320ba458cb25df1cc16a35ae31f4d77a43a36b4e3b156c7b09149c5efa8a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/cot.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

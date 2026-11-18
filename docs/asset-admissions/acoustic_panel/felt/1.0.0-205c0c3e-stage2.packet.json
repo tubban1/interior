@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:acoustic_panel/form:felt",
+  "attempt_id": "claude-c1-acoustic-panel-felt-0c58c70",
+  "contract_sha256": "ee0f73b5203a24fc9ddaf2b54546d83386f7288f02bf4942b9376e3865f035d3",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:50.526726+00:00",
+  "previous_packet_sha256": "16f036d0569d954b89275cc91482e44d650210cb6b04ea358065792c27d0dbdb",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "205c0c3eb7e177f4cf9a05cb20edf4e10cbf5ca0e7839e00e46052439d7a3aad"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "bec44450d4dd6fdd733440376cae11eb0e03fc8e7d9b016defd58a17d87a3b33"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "e9b5d4750139348d19a8538e30a3bc6aabbb40d0a5ff524988024700aff46523"
+    }
+  ]
+}
