@@ -27,6 +27,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
+import time
 import zipfile
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -274,6 +275,19 @@ def remote_sha(url, timeout=70):
         raise
 
 
+def remote_sha_after_write(url, *, fetch=remote_sha, attempts=12, wait=lambda n: time.sleep(min(2 * n, 15))):
+    """Vercel Blob can 404 for a few seconds after a successful put (read-after-write
+    propagation). Retry the HTTPS GET with backoff (about 2 minutes in total); every
+    attempt uses a fresh cache-busting query so a cached 404 is never re-read."""
+    for n in range(1, attempts + 1):
+        digest = fetch(f"{url}?rw={os.getenv('GITHUB_RUN_ID', 'local')}-{n}")
+        if digest is not None:
+            return digest
+        if n < attempts:
+            wait(n)
+    raise QueueRejected(f"Remote object still missing after {attempts} reads: {url}")
+
+
 def upload(queue_path, work, receipts, *, stage_fn=None, fetch=remote_sha):
     q, _ = load_bound_queue(queue_path)
     if stage_fn is None:
@@ -293,7 +307,8 @@ def upload(queue_path, work, receipts, *, stage_fn=None, fetch=remote_sha):
         demand(existing in (None, it["glb_sha256"]), f"{it['folder']}: remote object exists with different bytes")
         kwargs = dict(family=it["family"], form=it["form"], version=it["version"],
                       rights_path=d / "rights_verified.json",
-                      out=receipts / f"{it['folder']}.staged.json", dry_run=False)
+                      out=receipts / f"{it['folder']}.staged.json", dry_run=False,
+                      download=lambda u: remote_sha_after_write(u, fetch=fetch))
         if existing:
             res = stage_fn(d / "stage3.packet.json", glb, upload=lambda _p, _k: url, **kwargs)
             mode = "reconciled_existing"
