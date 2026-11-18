@@ -258,24 +258,23 @@ def range_hood(p):
  # Black glass fascia across the canopy front with five centred touch keys.
  cube(o,"control_strip",(w-3.0,.45,CT-CZ0-1.6),(0,-d/2+.275,(CZ0+CT)/2),"glass_ceramic_black",.5)
  boxes(o,"touch_keys",[((1.2,.2,.3),((i-2)*2.6,-d/2+.1,(CZ0+CT)/2)) for i in range(5)],"glass_opal",.2,2)
- # Tapered plinth: sloped front and sides, vertical back in the wall plane.
+ # 2026-11-18 repair r12 (review: open tray chimney top with an exposed duct collar, a bevelled
+ # notch where a small plinth met the rear rim, a short two-stage telescopic stack of boxes):
+ # a conventional pyramid chimney hood. One sloped frustum rises from almost the whole canopy
+ # top (front and side slopes, vertical back flush with the canopy back, so no step or notch)
+ # into ONE closed chimney box against the wall that runs to the full height with a plain closed
+ # top (the duct is hidden inside it). Canopy, filters, lights and fascia are unchanged.
  cw_=min(max(22.0,w*.42),34.0);cd=min(d*.5,26.0)
- zA=CT+.05;zT=CT+3.05;yb=yB-.02
- V=[(-cw_/2-4.5,yb-cd-4.5,zA),(cw_/2+4.5,yb-cd-4.5,zA),(-cw_/2-4.5,yb,zA),(cw_/2+4.5,yb,zA),
-    (-cw_/2-.5,yb-cd-.5,zT),(cw_/2+.5,yb-cd-.5,zT),(-cw_/2-.5,yb,zT),(cw_/2+.5,yb,zT)]
+ zA=CT+.05;zT=min(CT+12.05,CT+.05+(h-CT)*.42);yb=yB-.02
+ bx0=w/2-3.0;by0=yF+3.0                       # frustum base: 3 cm inside the canopy front / sides
+ tx=cw_/2+.25;ty=yb-cd-.25                    # frustum top: just wider than the chimney
+ V=[(-bx0,by0,zA),(bx0,by0,zA),(-bx0,yb,zA),(bx0,yb,zA),
+    (-tx,ty,zT),(tx,ty,zT),(-tx,yb,zT),(tx,yb,zT)]
  F=[(0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5)]
  mesh_object(o,"chimney_transition",V,F,[f],smooth=False,bevel_mm=1.2)
- # Telescopic chimney: outer sleeve, then the slimmer open inner sleeve up to full height.
- zL=zT-.15;z1=zL+(h-zL)*.56
- cube(o,"chimney",(cw_,cd,z1-zL),(0,yB-cd/2,(zL+z1)/2),f,1.5)
- V=[];F=[];_rh_ring(V,F,-cw_/2+.5,cw_/2-.5,yB-cd+.5,yB-.15,.5,z1-1.5,h)
- up=mesh_object(o,"chimney_upper_sleeve",V,F,[f],smooth=False,bevel_mm=.8)
- if f=="stainless":
-  up.data.materials[0]=material_variant("stainless","hood_satin_sleeve_r9",color="#B3B3AF",rough=.38)
- cube(o,"duct_cover_plate",(cw_-1.9,cd-1.55,.4),(0,(yB-cd+1.0+yB-.65)/2,h-2.2),"metal_dark",.3)
- dr=min(cw_,cd)*.3
- cylinder(o,"duct_collar",dr,2.0,(0,yB-cd/2-.1,h-1.3),"metal_light",48,1)
- cylinder(o,"duct_bore",dr-.4,.2,(0,yB-cd/2-.1,h-.32),"rubber_black",48,.5)
+ # One closed chimney box, seated .15 cm into the frustum top, up to exactly h.
+ zL=zT-.15
+ cube(o,"chimney",(cw_,cd,h-zL),(0,yB-cd/2,(zL+h)/2),f,1.5)
  return o
 
 def door(p):

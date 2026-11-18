@@ -45,6 +45,14 @@ with a hard front edge):
 2026-11-17 repair round 9 (machine gate: 2 faces with opposed corner normals on contoured_back):
 - the swept cushions (back, seat, pillows, arm pads) no longer have sliver edge columns, and the
   corner quads of each sheet are split through the corner vertex; shapes and bbox unchanged.
+2026-11-18 repair round 12 (review: lumpy, dented seat / back; blue inserts bleeding past the
+bolsters; arms on a thin floating tube; plastic-looking leather; blob pillows) - simpler:
+- no quilting grooves in the geometry: the seat and back are smooth upholstered sweeps;
+- charcoal woven centre panels that stop well inside the bolsters (no blue);
+- loose neck / lumbar pillows removed;
+- armrests on a conventional bracket: flat steel bar bolted under the seat plate, rectangular
+  upright, black height-adjust cover with button, pad carrier, pad (both sides identical);
+- satin PU leather with a gentle tonal mottle and a deeper fine grain. bbox unchanged.
 """
 import math
 from interior_engine.catalog.modeling import root,cube,cylinder,line,tapered_leg
@@ -76,25 +84,36 @@ def _leather_grain():
     if not fresh:return m
     nodes=list(m.node_tree.nodes)
     p=next(n for n in nodes if n.type=="BSDF_PRINCIPLED")
-    p.inputs["Roughness"].default_value=.46;m.roughness=.46
+    # r12 (review: leather read as plain dark plastic): a soft satin PU leather - slightly
+    # rougher, a gentle tonal mottle (no speckle) and a deeper fine grain in the normal map.
+    p.inputs["Roughness"].default_value=.52;m.roughness=.52
+    p.inputs["Sheen Weight"].default_value=.15
     tex=next((n for n in nodes if n.type=="TEX_NOISE"),None)
     if tex is not None:
-        tex.inputs["Scale"].default_value=330;tex.inputs["Detail"].default_value=4
+        tex.inputs["Scale"].default_value=300;tex.inputs["Detail"].default_value=4
     ramp=next((n for n in nodes if n.type=="VALTORGB"),None)
     if ramp is not None:
-        ramp.color_ramp.elements[0].color=rgba("#1A1D21")
-        ramp.color_ramp.elements[-1].color=rgba("#23272B")
+        ramp.color_ramp.elements[0].color=rgba("#17191C")
+        ramp.color_ramp.elements[-1].color=rgba("#2D3136")
     bump=next((n for n in nodes if n.type=="BUMP"),None)
     if bump is not None:
-        bump.inputs["Strength"].default_value=.4;bump.inputs["Distance"].default_value=.0003
+        bump.inputs["Strength"].default_value=.55;bump.inputs["Distance"].default_value=.0005
     return m
 
 
+def _insert():
+    """r12: charcoal woven centre panels (the stock fabric_ink read blue and bled past the
+    bolsters); same woven graph, two close dark greys."""
+    from interior_engine.catalog.items.tableware import material_variant
+    return material_variant(INS,"gaming_chair_insert_charcoal",ramp=("#24272B","#3A3E44"))
+
+
 def _skin(ob):
-    """Swap the stock leather slot of a mesh for the form-local fine-grain variant."""
+    """Swap the stock leather / insert slots of a mesh for the form-local variants."""
     for i,slot in enumerate(ob.material_slots):
         nm=slot.material.name if slot.material else ""
         if nm=="Interior/"+MAIN:ob.data.materials[i]=_leather_grain()
+        elif nm=="Interior/"+INS:ob.data.materials[i]=_insert()
     return ob
 
 
@@ -270,15 +289,15 @@ def generate(p):
         sb=1-s;au=abs(u)
         lumbar=1.5*math.exp(-((sb-.2)/.1)**2)*(1-u*u)
         wing=_knots(sb,WG)*_ramp(au,.45,.9)
-        mq=(1-_ramp(au,.38,.46))*_ramp(sb,.09,.13)*(1-_ramp(sb,.62,.66))   # quilted centre panel
-        return bedge(sb)+(5.5+lumbar+wing)*_Rs(u)*_Es(s)-.5*mq*_quilt(u*bhalf(s),sb*Lb)
+        # r12: no quilting grooves in the geometry (they read as lumps and dents)
+        return bedge(sb)+(5.5+lumbar+wing)*_Rs(u)*_Es(s)
     def bback(s,u):
         return bedge(1-s)+(3.0+2.0*(1-u*u))*_Rs(u)*_Es(s)             # plain convex leather shell
     def bow(sb):                                                       # side-view contour (cm, forward)
         return 2.0*math.exp(-((sb-.2)/.16)**2)+3.0*_ramp(sb,.78,1.0)
     def bfmat(s,u):
         sb=1-s
-        return 1 if (abs(u)<.42 and .07<sb<.68) else 0
+        return 1 if (abs(u)<.34 and .1<sb<.66) else 0     # r12: insert stays inside the bolsters
     bus=_us(96)
     V,F,M=_sweep_data(bpath,bus,bhalf,bfront,bback,bfmat,lambda s,u:0,0)
     bcum,bN=_frame(bpath);bS=bcum[-1]
@@ -301,10 +320,8 @@ def generate(p):
         c=bfront_sb(.715,sx*.3)-.25
         sl=cube(o,"harness_slot_%d"%sx,(2.8,.8,7),(x,y-math.cos(TH)*c,z+math.sin(TH)*c),"rubber_black",bevel_mm=2)
         sl.rotation_euler[0]=-TH
-    for name,sb,ln,hw,tk in (("neck_pillow",.84,12,11,4.0),("lumbar_pillow",.21,15,14,5.0)):
-        off=bfront_sb(sb,0)-1.4
-        _,y,z=bpt(sb,0,off)
-        _pillow(o,name,(y,z),ydir,ln,hw,tk,MAIN)
+    # r12: the loose neck / lumbar pillows are gone (they read as blobs); the back's own lumbar
+    # contour and integrated headrest carry the shape.
     # ---- contoured bucket seat ------------------------------------------------------
     hw_s=min(27.0,w/2-8.5)
     zs=mech_z+2+1.5                               # seat shell line (underside 1.5 below)
@@ -316,10 +333,9 @@ def generate(p):
         au=abs(u)
         bol=5.0*_ramp(au,.6,.93)*(1-.55*_ramp(s,.55,.95))                  # crowned, fading forward
         pad=7.0*(1-.5*_ramp(s,.78,1.0))                                     # padding thins over the roll
-        mq=(1-_ramp(au,.42,.50))*_ramp(s,.10,.16)*(1-_ramp(s,.66,.74))      # quilted centre insert
-        return .8+(pad+bol)*_Rs(u)*_Es(s)-.5*mq*_quilt(u*hw_s,s*Ls)
+        return .8+(pad+bol)*_Rs(u)*_Es(s)
     V,F,M=_sweep_data(spath,_us(96),shalf,sfront,lambda s,u:1.5,
-                      lambda s,u:1 if (abs(u)<.46 and .06<s<.78) else 0,lambda s,u:2,2)
+                      lambda s,u:1 if (abs(u)<.4 and .1<s<.7) else 0,lambda s,u:2,2)
     _skin(mesh_object(o,"bucket_seat",V,F,[MAIN,INS,SHELL],face_mats=M,smooth=True))
     seat_top=zs+8.0
     ymid=yr-Ls/2
@@ -342,17 +358,18 @@ def generate(p):
     under=plate_z-.7
     tz=under-1.5;rb=4.0                           # support tube centre height, bend radius
     for sx in (-1,1):
-        # one bent round tube: out of the tilt mechanism, under the seat plate, up to the pad
-        pts=[(sx*9.0,ya,tz),(sx*(ax-rb),ya,tz)]
-        for k in range(1,7):
-            f=math.radians(-90+15*k)
-            pts.append((sx*(ax-rb+rb*math.cos(f)),ya,tz+rb+rb*math.sin(f)))
-        pts.append((sx*ax,ya,pad_base-.6))
-        line(o,"arm_support_%d"%sx,pts,17,FR)
-        cube(o,"arm_mount_plate_%d"%sx,(13,9,1.2),(sx*17.5,ya,under-.4),FR,bevel_mm=3)
-        cylinder(o,"arm_adjust_sleeve_%d"%sx,2.7,12,(sx*ax,ya,pad_base-7.5),"rubber_black",vertices=32,bevel_mm=4)
-        cylinder(o,"arm_sleeve_collar_%d"%sx,3.1,1.6,(sx*ax,ya,pad_base-13.6),FR,vertices=32,bevel_mm=3)
-        cube(o,"arm_adjust_button_%d"%sx,(1.4,2.4,1.4),(sx*(ax+2.8),ya,pad_base-6),"rubber_black",bevel_mm=3)
+        # r12 (review: thin tube bracket floating under the seat): a conventional armrest
+        # bracket - a broad flat steel bar (6 x 1.6 cm) bolted flat under the seat plate and the
+        # tilt mechanism, a rectangular steel upright rising from its outer end, a black height-
+        # adjust cover over the upper half with a button, and the pad carrier on top.
+        x0,x1=sx*9.0,sx*(ax+1.6)
+        bar_t=1.6;bar_c=under-bar_t/2+.2              # top .2 cm into the seat plate
+        cube(o,"arm_bracket_bar_%d"%sx,(abs(x1-x0),6.0,bar_t),((x0+x1)/2,ya,bar_c),FR,bevel_mm=3)
+        zb=bar_c-bar_t/2;zt=pad_base-2.1+.2           # upright: bar bottom .. into the carrier
+        zm=seat_top-1.0                               # cover starts a little below the seat top
+        cube(o,"arm_upright_%d"%sx,(3.2,5.0,zm+.5-zb),(sx*ax,ya,(zb+zm+.5)/2),FR,bevel_mm=3)
+        cube(o,"arm_adjust_cover_%d"%sx,(4.4,6.4,zt-zm),(sx*ax,ya,(zm+zt)/2),"rubber_black",bevel_mm=6)
+        cube(o,"arm_adjust_button_%d"%sx,(1.0,2.4,1.4),(sx*(ax+2.6),ya+1.0,zt-4.5),"rubber_black",bevel_mm=3)
         cube(o,"arm_pad_carrier_%d"%sx,(7.5,17,1.6),(sx*ax,ya,pad_base-1.3),FR,bevel_mm=5)
         apath=_trace((ya+13.5,pad_base),180,[("line",27)],1.0)
         V,F,M=_sweep_data(apath,_us(16),lambda s:5.0,lambda s,u:1.0+2.6*_R(u)*_E(s),
