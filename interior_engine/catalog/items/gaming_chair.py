@@ -42,6 +42,9 @@ with a hard front edge):
 - seat: narrower, crowned side bolsters that fade toward the front, and a long 75 deg waterfall
   whose padding thins out, so the front is a soft roll rather than a hard edge;
 - neck / lumbar pillows are soft ovals (rounded outline, domed) instead of blocks.
+2026-11-17 repair round 9 (machine gate: 2 faces with opposed corner normals on contoured_back):
+- the swept cushions (back, seat, pillows, arm pads) no longer have sliver edge columns, and the
+  corner quads of each sheet are split through the corner vertex; shapes and bbox unchanged.
 """
 import math
 from interior_engine.catalog.modeling import root,cube,cylinder,line,tapered_leg
@@ -161,8 +164,19 @@ def _sweep_data(pts,us,half,front,back,front_mat,back_mat,wall_mat,shift=(0,0,0)
         sm=(cum[k]+cum[k+1])/2/S
         for j in range(n-1):
             um=(us[j]+us[j+1])/2
-            F.append((Fi(k,j),Fi(k,j+1),Fi(k+1,j+1),Fi(k+1,j)));M.append(front_mat(sm,um))
-            F.append((Bi(k,j),Bi(k+1,j),Bi(k+1,j+1),Bi(k,j+1)));M.append(back_mat(sm,um))
+            fq=(Fi(k,j),Fi(k,j+1),Fi(k+1,j+1),Fi(k+1,j));bq=(Bi(k,j),Bi(k+1,j),Bi(k+1,j+1),Bi(k,j+1))
+            if k in (0,m-2) and j in (0,n-2):
+                # r9: the four corner quads of each sheet have three rim vertices in one plane and
+                # one padded vertex. Left as quads, the exporter may cut off the flat rim triangle,
+                # which faces straight out while its smooth normals follow the steep rim (dot ~0 ->
+                # opposed corner normals after glTF re-import). Split them through the corner vertex.
+                r=0 if (k==0)==(j==0) else 1
+                for q,mt in ((fq,front_mat(sm,um)),(bq,back_mat(sm,um))):
+                    q=q[r:]+q[:r]
+                    F.append((q[0],q[1],q[2]));M.append(mt);F.append((q[0],q[2],q[3]));M.append(mt)
+            else:
+                F.append(fq);M.append(front_mat(sm,um))
+                F.append(bq);M.append(back_mat(sm,um))
         F.append((Fi(k,0),Fi(k+1,0),Bi(k+1,0),Bi(k,0)));M.append(wall_mat)
         F.append((Fi(k,n-1),Bi(k,n-1),Bi(k+1,n-1),Fi(k+1,n-1)));M.append(wall_mat)
     for j in range(n-1):
@@ -187,7 +201,10 @@ def _R(u):return max(0.0,1-abs(u)**10)**.5
 def _E(s):return max(0.0,1-abs(2*s-1)**14)**.5
 def _Rs(u):return max(0.0,1-abs(u)**4)**.5            # soft upholstered cross-section
 def _Es(s):return max(0.0,1-abs(2*s-1)**8)**.5        # soft run-out at both ends
-def _us(n):return [-math.cos(math.pi*j/n) for j in range(n+1)]
+def _us(n):
+    # r9: 75 % cosine + 25 % uniform spacing. Pure cosine spacing made the outermost columns
+    # 0.005 cm slivers (hw*(1-cos(pi/n))) whose normals are numerically unstable.
+    return [-(.75*math.cos(math.pi*j/n)+.25*(1-2*j/n)) for j in range(n+1)]
 
 
 def _pillow(o,part,center,y_dir,length,half_w,thick,mat):

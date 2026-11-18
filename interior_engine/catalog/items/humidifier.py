@@ -1,79 +1,121 @@
 """S0/S1 slot 73 humidifier/evaporative; authored parametric Form with actual functional topology.
 
-2026-11-14 form QA round 2 (standalone generator, no longer forwards to _win_batch_64_73): the
-unit was two stacked boxes with a wider top-heavy upper box, no intake, outlet or tank window and
-a metal bar sticking out like a drawer pull. It is now one rounded tower of constant footprint:
-a recessed charcoal plinth, a removable lower water tank (same footprint, separated by a shadow
-seam) with a recessed finger pull and a tall water-level window, an upper fan/wick housing with
-framed louvred air-intake grilles on both sides and the back, a top outlet grille, and a slim
-top-front control strip with a display and three buttons. Front faces -Y; all parts in bbox.
+2026-11-14 form QA round 2 (standalone generator, no longer forwards to _win_batch_64_73): one
+rounded tower of constant footprint with tank, louvred intakes, outlet grille and control strip.
+
+2026-11-18 repair r10 (review: read as a dehumidifier of two stacked boxes; no visible water
+tank or wick; painted-on louvre and grille stripes; flat control panel; a sharp seam with no
+handle or latch; a thin dark plinth plate): rebuilt so the function is visible.
+- A rounded base basin in the body finish carries a translucent blue-tinted water tank (the
+  reservoir) through which the water level and a cylindrical evaporative wick standing in the
+  water are seen.
+- The upper fan housing is one hollow lofted shell: its top is a real opening with a recessed
+  dark fan deck and fan hub, crossed by raised outlet slats, so the grille reads as cut through.
+- Two side latches bridge the tank seam, a dark finger grip sits under the housing front edge,
+  and the top-front control panel is gloss black glass with a teal display, a brushed rotary
+  dial and two buttons. Front faces -Y; all parts stay in the declared bbox.
 """
-from interior_engine.catalog.modeling import root,cube,cylinder
+import math
+import bpy
+from interior_engine.catalog.modeling import root,cube,cylinder,attach
+from interior_engine.materials.pbr import create
 from interior_engine.catalog.items import _win_batch_64_73 as base
+from interior_engine.catalog.items.tableware import material_variant,clear_glass
 from interior_engine.catalog.registry import number,choice
 
 
-def _b(o,n,s,c,m,bev=1.0,seg=3):
+def _rr(hx,hy,rc,z,cx=0.0,cy=0.0,m=6):
+    """Counter-clockwise rounded rectangle loop (cm)."""
+    rc=max(.05,min(rc,hx-.02,hy-.02));pts=[]
+    for q,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+        ox,oy=cx+sx*(hx-rc),cy+sy*(hy-rc)
+        for i in range(m+1):
+            a=math.pi/2*(q+i/m)
+            pts.append((ox+rc*math.cos(a),oy+rc*math.sin(a),z))
+    return pts
+
+
+def _loft(parent,part,loops,material):
+    """Skin consecutive loops (same point count) like lamp.lathe; a 3-tuple is a pole. Loops run
+    bottom -> outward -> up -> inward (-> down into an opening) for outward normals. Faces in one
+    plane z=const are flat shaded, the others smooth. material: name or bpy material."""
+    V=[];R=[]
+    for L in loops:
+        if isinstance(L,tuple):
+            R.append([len(V)]);V.append(tuple(c/100 for c in L))
+        else:
+            R.append(list(range(len(V),len(V)+len(L))));V+=[tuple(c/100 for c in p) for p in L]
+    F=[]
+    for a,b in zip(R,R[1:]):
+        n=max(len(a),len(b))
+        if len(a)==1:F+=[(a[0],b[(k+1)%n],b[k]) for k in range(n)]
+        elif len(b)==1:F+=[(a[k],a[(k+1)%n],b[0]) for k in range(n)]
+        else:F+=[(a[k],a[(k+1)%n],b[(k+1)%n],b[k]) for k in range(n)]
+    me=bpy.data.meshes.new(part);me.from_pydata(V,[],F);me.update()
+    ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob);attach(ob,parent,part)
+    for poly in me.polygons:
+        zs=[me.vertices[i].co.z for i in poly.vertices]
+        poly.use_smooth=(max(zs)-min(zs))>1e-7
+    me.materials.append(material if isinstance(material,bpy.types.Material) else create(material))
+    return ob
+
+
+def _box(o,n,s,c,m,bev=1.0,seg=3):
     return cube(o,n,s,c,m,bevel_mm=bev,segments=seg)
 
 
 def generate(params):
     p=params
     o=root("humidifier_evaporative");w,d,h,m=p["width"],p["depth"],p["height"],p["finish"]
-    pl=1.5                          # recessed plinth
-    seam=.6
-    zt=h-.5                         # top of the shell; outlet grille rises to h
-    tz1=pl+(h-pl)*.40               # top of the water tank
-    rad=12.0                        # shell edge radius in mm
-    _b(o,"plinth",(w-3,d-3,pl),(0,0,pl/2),"ceramic_charcoal",3)
-    # removable water tank, same footprint as the housing
-    _b(o,"water_tank",(w,d,tz1-pl),(0,0,(pl+tz1)/2),m,rad,5)
-    _b(o,"tank_seam",(w-1.2,d-1.2,seam+.4),(0,0,tz1+seam/2),"ceramic_charcoal",3)
-    yf=-d/2
-    _b(o,"tank_finger_pull",(w*.36,.6,1.8),(0,yf+.2,tz1-2.6),"ceramic_charcoal",4)
-    wz0,wz1=pl+4.0,tz1-6.0
-    _b(o,"tank_window_frame",(4.2,.5,wz1-wz0+1.2),(w*.24,yf+.1,(wz0+wz1)/2),"ceramic_charcoal",1)
-    _b(o,"tank_window",(3.0,.5,wz1-wz0),(w*.24,yf-.05,(wz0+wz1)/2),"glass_opal",1)
-    _b(o,"tank_water_level",(2.6,.5,(wz1-wz0)*.6),(w*.24,yf-.1,wz0+(wz1-wz0)*.3),"water",.8)
-    # upper fan / wick housing, identical footprint (no overhang)
-    hz0=tz1+seam
-    _b(o,"upper_housing",(w,d,zt-hz0),(0,0,(hz0+zt)/2),m,rad,5)
-    # framed louvred intake grilles on both sides and on the back
-    gz0,gz1=hz0+3.0,zt-6.0
-    gh=gz1-gz0
-    nl=max(4,int((gh-2.0)/2.2))
-    def grille(tag,axis,sgn,span):
-        # dark backing just proud of the shell face, louvres 0.1 cm proud of the backing
-        zc=(gz0+gz1)/2
-        if axis=="x":
-            _b(o,"intake_%s_backing"%tag,(.4,span,gh),(sgn*(w/2-.1),0,zc),"ceramic_charcoal",1)
-        else:
-            _b(o,"intake_%s_backing"%tag,(span,.4,gh),(0,sgn*(d/2-.1),zc),"ceramic_charcoal",1)
-        for i in range(nl):
-            z=gz0+1.2+i*(gh-2.4)/(nl-1)
-            if axis=="x":
-                _b(o,"intake_%s_louvre_%02d"%(tag,i),(.4,span-2.4,1.0),(sgn*w/2,0,z),m,.4)
-            else:
-                _b(o,"intake_%s_louvre_%02d"%(tag,i),(span-2.4,.4,1.0),(0,sgn*d/2,z),m,.4)
-    grille("left","x",-1,d*.62)
-    grille("right","x",1,d*.62)
-    grille("back","y",1,w*.66)
-    # top outlet grille: recessed dark field with raised slats, behind the control strip
-    oy0,oy1=-d*.12,d/2-3.5
-    _b(o,"outlet_field",(w-6,oy1-oy0,.4),(0,(oy0+oy1)/2,zt+.1),"ceramic_charcoal",1)
-    ns=7
+    hx,hy=w/2,d/2;rc=min(4.5,hy*.35)
+    tank_glass=clear_glass("humidifier_tank_r10",color="#8DB9CC",alpha=.34,rough=.06)
+    water=clear_glass("humidifier_water_r10",color="#5E9FBF",alpha=.5,rough=.03)
+    material_variant("glass_opal","humidifier_display_r10",color="#7FD3C6",rough=.15)
+    # --- base basin in the body finish (rounded foot, shallow recess for the tank)
+    zb=6.5
+    _loft(o,"base_basin",[(0.0,0.0,0.0),_rr(hx-1.6,hy-1.6,rc-1.6,0.0),_rr(hx-.6,hy-.6,rc-.6,.35),
+          _rr(hx,hy,rc,1.4),_rr(hx,hy,rc,zb-.4),_rr(hx-.25,hy-.25,rc-.25,zb),(0.0,0.0,zb)],m)
+    # --- translucent water tank, slightly inset between basin and housing
+    tz0,tz1=zb-.1,h*.5
+    ti=.5
+    _loft(o,"water_tank",[(0.0,0.0,tz0),_rr(hx-ti-.4,hy-ti-.4,rc-ti-.4,tz0),_rr(hx-ti,hy-ti,rc-ti,tz0+.4),
+          _rr(hx-ti,hy-ti,rc-ti,tz1-.2),_rr(hx-ti-.3,hy-ti-.3,rc-ti-.3,tz1),(0.0,0.0,tz1)],tank_glass)
+    wz1=tz0+(tz1-tz0)*.5
+    _loft(o,"water",[(0.0,0.0,tz0+.45),_rr(hx-ti-.5,hy-ti-.5,rc-ti-.5,tz0+.45),
+          _rr(hx-ti-.5,hy-ti-.5,rc-ti-.5,wz1),(0.0,0.0,wz1)],water)
+    # cylindrical evaporative wick standing in the water, dark end caps
+    rw=min(hx,hy)*.55
+    cylinder(o,"wick_bottom_cap",rw+.4,.8,(0,0,tz0+.5),"ceramic_charcoal",72,2)
+    cylinder(o,"evaporative_wick",rw,tz1-tz0-1.8,(0,0,(tz0+tz1)/2-.1),"linen_oat",72,1)
+    cylinder(o,"wick_top_cap",rw+.4,.8,(0,0,tz1-.75),"ceramic_charcoal",72,2)
+    # --- upper fan housing: hollow shell with a real top opening
+    hz0=tz1-.2;zt=h-.8
+    ohx,ohy0,ohy1=hx-3.0,-hy+8.5,hy-3.0
+    ohy=(ohy1-ohy0)/2;ocy=(ohy0+ohy1)/2;orc=2.0;od=3.2
+    _loft(o,"fan_housing",[(0.0,0.0,hz0),_rr(hx-1.0,hy-1.0,rc-1.0,hz0),_rr(hx-.3,hy-.3,rc-.3,hz0+.25),
+          _rr(hx,hy,rc,hz0+1.2),_rr(hx,hy,rc,zt-1.3),_rr(hx-.3,hy-.3,rc-.3,zt-.3),
+          _rr(hx-1.1,hy-1.1,rc-1.1,zt),_rr(ohx+.3,ohy+.3,orc+.3,zt,0.0,ocy),
+          _rr(ohx,ohy,orc,zt-.3,0.0,ocy),_rr(ohx,ohy,orc,zt-od,0.0,ocy),(0.0,ocy,zt-od)],m)
+    _box(o,"fan_deck",(2*ohx-.4,2*ohy-.4,.4),(0,ocy,zt-od+.25),"ceramic_charcoal",1)
+    cylinder(o,"fan_hub",3.0,.6,(0,ocy,zt-od+.7),"metal_dark",48,1.5)
+    ns=int((2*ohy-1.4)/2.0)+1
     for i in range(ns):
-        y=oy0+1.2+i*(oy1-oy0-2.4)/(ns-1)
-        _b(o,"outlet_slat_%d"%i,(w-8,.8,.4),(0,y,zt+.3),m,.3)
-    # top-front control strip with display and three buttons
-    cs0,cs1=-d/2+3.0,-d*.12-.5
-    cy=(cs0+cs1)/2
-    _b(o,"control_strip",(w*.62,cs1-cs0,.3),(0,cy,zt+.15),"ceramic_charcoal",.8)
-    _b(o,"display_window",(w*.16,1.4,.2),(-w*.18,cy,zt+.35),"glass_opal",.3)
-    for i in range(3):
-        cylinder(o,"control_button_%d"%i,.9,.35,(w*.02+i*w*.11,cy,zt+.32),"lacquer_cream",vertices=24,bevel_mm=.8)
-    return base.metadata(o,w,d,h,None,components={"principle":"fan draws air through side/back intakes across a wick, out of the top grille",
-        "water_tank":"removable lower tank with level window and finger pull","controls":"top-front strip with display and 3 buttons"})
+        y=ocy-ohy+.9+i*(2*ohy-1.8)/(ns-1)
+        _box(o,"outlet_slat_%02d"%i,(2*ohx+.6,.8,1.6),(0,y,zt-.95),m,.8)
+    # --- latches bridging the tank seam, finger grip under the housing front
+    for s in (-1,1):
+        _box(o,"tank_latch_"+("l" if s<0 else "r"),(.8,6.0,4.0),(s*(hx-.45),0,hz0+.6),"ceramic_charcoal",2.5)
+    _box(o,"housing_finger_grip",(w*.32,.8,1.2),(0,-hy+.45,hz0+.7),"ceramic_charcoal",3)
+    # --- top-front control panel: black glass, display, rotary dial, two buttons
+    cy=(-hy+1.1+ohy0-.3)/2
+    _box(o,"control_panel_glass",(w*.56,ohy0-.3-(-hy+1.1)-.3,.45),(0,cy,zt+.12),"glass_ceramic_black",1.5)
+    _box(o,"display_window",(w*.13,1.9,.2),(-w*.17,cy,zt+.42),"humidifier_display_r10",.6)
+    cylinder(o,"rotary_dial",1.4,.75,(w*.03,cy,h-.375),"metal_light",48,1.2)
+    for i in range(2):
+        cylinder(o,"control_button_%d"%i,.55,.32,(w*.14+i*w*.07,cy,zt+.4),"metal_light",24,.8)
+    return base.metadata(o,w,d,h,None,components={"principle":"fan draws room air over the wet wick standing in the tank and blows it out of the top grille",
+        "water_tank":"translucent lower reservoir with visible water and cylindrical wick, latched to the fan housing",
+        "controls":"top-front glass panel with display, rotary dial and 2 buttons"})
 
 
 def install(register):

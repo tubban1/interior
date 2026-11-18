@@ -276,19 +276,53 @@ def wine_profile(R, H, wall):
 GLASS_SIZES = {"tumbler": (3.75, 9.5), "highball": (3.4, 14.5), "wine": (4.3, 20.0)}
 
 
+def _lathe_cut(o, part, prof, seg, cut):
+    """lathe() twin for the hero tumbler: same vertex / face order (so _film_segments applies),
+    but every ring point may be drawn in by cut(k, r, z, angle) cm (cut flutes). r == 0 -> pole."""
+    V, rings = [], []
+    for k, (r, z) in enumerate(prof):
+        if r < 1e-4:
+            rings.append([len(V)]); V.append((0.0, 0.0, z))
+        else:
+            ring = []
+            for i in range(seg):
+                a = 2 * math.pi * i / seg
+                rr = r - cut(k, r, z, a)
+                ring.append(len(V)); V.append((rr * math.cos(a), rr * math.sin(a), z))
+            rings.append(ring)
+    F = []
+    for a, b in zip(rings, rings[1:]):
+        if len(a) == 1 and len(b) == 1:
+            continue
+        if len(a) == 1:
+            F += [(a[0], b[(k + 1) % seg], b[k]) for k in range(seg)]
+        elif len(b) == 1:
+            F += [(a[k], a[(k + 1) % seg], b[0]) for k in range(seg)]
+        else:
+            F += [(a[k], a[(k + 1) % seg], b[(k + 1) % seg], b[k]) for k in range(seg)]
+    return mesh_object(o, part, V, F, ["glass"], smooth=True)
+
+
 def _hero_tumbler(o, part, R, H, wall, fill, x, y, z):
     """tableware/glass only (round 3 QA: glass vanished in three.js, base showed a faceted kink,
-    water had no cue). Heavy 1.1 cm solid base, a smoothly rounded heel (arc) instead of a
-    0.4 cm corner, lip ending exactly at H, tinted thick glass and tinted water with a meniscus
-    that follows the real inner wall at 0.3 mm clearance."""
-    taper = .88
-    floor_t = max(1.0, .12 * H)
-    rb, rh = R * taper, .4
+    water had no cue). Heavy solid base, a smoothly rounded heel (arc) instead of a 0.4 cm
+    corner, lip ending exactly at H, tinted glass films and tinted water with a meniscus that
+    follows the real inner wall at 0.3 mm clearance.
+    2026-11-17 repair r9 (review: a ghost-faint plain cylinder with no highlights, no edge
+    definition and an imperceptible base). It is now a cut-glass tumbler:
+    - tapered body (base 82 % of the rim) on a heavier solid base (>= 1.4 cm);
+    - sixteen cut flutes round the lower half of the outside (up to 1 mm deep, fading out
+      upward): their ridges catch highlights and draw the form even where the film is clear;
+    - denser films, on the pattern of the approved vase/bud glass (30 % wall): wall 32 %, rim
+      62 %, solid base and inner floor 55 %, water body 36 % with a 60 % waterline."""
+    taper = .82
+    floor_t = max(1.4, .15 * H)
+    rb, rh = R * taper, .45
     outer = [(rb - rh + rh * math.sin(math.pi / 2 * k / 6), rh - rh * math.cos(math.pi / 2 * k / 6)) for k in range(7)]
     top_z = H - wall / 2
-    # r7: the straight wall gets a ring exactly at the top of the solid base (same line, no shape
+    # the straight wall gets a ring exactly at the top of the solid base (same line, no shape
     # change), so the base band below it can carry its own, denser glass film.
-    zs = [rh + (top_z - rh) * k / 14 for k in range(1, 15)]
+    zs = [rh + (top_z - rh) * k / 18 for k in range(1, 19)]
     if min(abs(zz - floor_t) for zz in zs) > .12:               # never a sliver ring next to a station
         zs = sorted(zs + [floor_t])
     for zz in zs:
@@ -296,20 +330,24 @@ def _hero_tumbler(o, part, R, H, wall, fill, x, y, z):
         outer.append((rb + (R - rb) * t, zz))
     prof = vessel_profile(outer, wall, floor_t, .1, .45)
     seg = 96
-    ob = _offset(lathe(o, part, prof, "glass", seg), x, y, z)
-    # 2026-11-17 repair r7 (review: one uniform 30 % aqua film read milky / frosted, rim and base
-    # had no crisp edge, the water was a flat pale-blue solid). Clear glass is read from its
-    # edges, so the film is now graded: the wall is a barely tinted 11 % film (two layers stay
-    # see-through on a white or grey ground), while the rounded lip and the heavy solid base are
-    # denser, darker films that draw a crisp rim ring and a visible thick base, the way the
-    # edges of real clear glass darken. Tumbler-only material keys; clear_glass()'s defaults and
-    # every other Form that uses them are unchanged.
-    use_material(ob, clear_glass("glass_tumbler_wall", "#7E9C99", .11, .03))
+    nfl = 16                                                     # 6 mesh columns per flute
+    depth = min(.1, .4 * wall)
+    o0, o1 = 4, 4 + len(outer) - 1                               # outer-wall points of prof
+    z_lo, z_hi = rh + .15, .52 * H
+
+    def cut(k, r, zz, a):
+        if k < o0 or k > o1 or zz <= z_lo:
+            return 0.0
+        e = min(1.0, (zz - z_lo) / .5) * max(0.0, min(1.0, (z_hi - zz) / (.14 * H)))
+        e = e * e * (3 - 2 * e)
+        return depth * e * (.5 - .5 * math.cos(nfl * a)) ** .8
+    ob = _offset(_lathe_cut(o, part, prof, seg, cut), x, y, z)
+    use_material(ob, clear_glass("glass_tumbler_wall", "#86A8A2", .32, .03))
     n_out = 4 + len(outer)                                       # first lip point index
     lip0 = n_out - 1                                             # segment outer top -> lip
-    _film_segments(ob, prof, seg, clear_glass("glass_tumbler_rim", "#4C6663", .55, .03),
+    _film_segments(ob, prof, seg, clear_glass("glass_tumbler_rim", "#45605C", .62, .03),
                    lambda k, a, b: lip0 <= k <= lip0 + 5)
-    _film_segments(ob, prof, seg, clear_glass("glass_tumbler_base", "#6C8B88", .30, .03),
+    _film_segments(ob, prof, seg, clear_glass("glass_tumbler_base", "#5F807C", .55, .03),
                    lambda k, a, b: (k < lip0 and max(a[1], b[1]) <= floor_t + .12) or k >= len(prof) - 3)
     if fill > 0:
         chain = list(reversed(prof[4 + len(outer) + 5:]))      # inner wall, z ascending
@@ -322,11 +360,10 @@ def _hero_tumbler(o, part, R, H, wall, fill, x, y, z):
         # meniscus: the surface climbs ~1 mm up the wall, flat in the middle
         wp += [(rin(top + .1) - g, top + .1), (rin(top) - .16, top + .03), (rin(top) - .45, top + .006), (0, top)]
         w = _offset(lathe(o, part + "_water", wp, "water_clear", seg), x, y, z)
-        # r7: a nearly clear body (the far wall and the base stay visible through it) and a
-        # denser film on the meniscus + surface only, so the fill level reads as a waterline
-        # ellipse instead of a solid blue plug.
-        use_material(w, clear_glass("water_tumbler_body", "#8DBFD0", .15, .02))
-        _film_segments(w, wp, seg, clear_glass("water_tumbler_surface", "#5F9DB4", .36, .02),
+        # a tinted body (the far wall stays visible through it) and a denser film on the
+        # meniscus + surface, so the fill level reads as a clear waterline ellipse.
+        use_material(w, clear_glass("water_tumbler_body", "#7DB4CB", .36, .02))
+        _film_segments(w, wp, seg, clear_glass("water_tumbler_surface", "#4F93AE", .60, .02),
                        lambda k, a, b: k >= len(wp) - 4)
     return H
 
