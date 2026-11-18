@@ -19,8 +19,13 @@ def _sling(o,w,yb,zb,zs,fabric):
  leaning back, seat trough, rolled front lip. Across x the fabric cradles: edges curl toward
  the sitter (u^2), so it reads as a hanging sling from every view. Real 1.4 cm thickness,
  closed manifold (top, bottom, four walls)."""
- ctrl=[(yb+8,zb-6),(yb+15,zs+32),(yb+10,zs+5),(yb-10,zs),(yb-28,zs+6),(yb-32,zs+15)]
- C=_catmull(ctrl,6);M=len(C);NU=17;curl=9.0;t=1.4
+ # 2026-11-17 repair r10 (machine gate: 92 opposed-normal faces on curved_seat_sling): the old
+ # back hem hooked over a tight bend (sitter-side radius < 9 cm) while the edges curled 9 cm
+ # toward the sitter, so the offset surface folded through itself. Smoother profile (min
+ # sitter-side bend radius 11.3 cm at every height) with a 6 cm curl: no fold (pure-Python
+ # normal check at heights 170/192/215). Deeper pod: the back now rises to just under the spreader.
+ ctrl=[(yb+4,zb-4),(yb+8,zs+26),(yb+6,zs+8),(yb-6,zs),(yb-22,zs+2),(yb-30,zs+10)]
+ C=_catmull(ctrl,6);M=len(C);NU=17;curl=6.0;t=1.4
  N=[]
  for j in range(M):
   a=C[max(j-1,0)];b=C[min(j+1,M-1)];ty=b[0]-a[0];tz=b[1]-a[1];L=math.hypot(ty,tz) or 1
@@ -80,5 +85,5 @@ def stand(p):
  return o
 def install(register):
  p={"width":number("width",95,80,118,"Hammock seat occupied width"),"height":number("height",192,170,215,"Tripod overall height"),"span":number("span",165,145,195,"Tripod outer ground footprint across (widest, incl. floor grips)"),"frame":choice("metal_dark",("metal_dark","stainless","brass"),"Standalone mast material"),"fabric":choice("sofa_fabric",("sofa_fabric","linen_oat","fabric_clay"),"Suspended sling"),"rope":choice("linen_oat",("linen_oat","fabric_ink"),"Rope approximation")}
- md={"bbox_cm":{"min":[-49.53,-82.5,0],"max":[94.57,82.5,192],"size":[144.1,165,192]},"mount":"floor","role":"seating","clearance_cm":{"perimeter":85},"support_surfaces":[],"description":"Independent three-leg hanging chair with ropes, spreader and curved upholstered sling. Structural safety load must be tested by real manufacturer."}
+ md={"bbox_cm":{"min":[-49.53,-82.5,0],"max":[94.57,82.5,190],"size":[144.1,165,190]},"mount":"floor","role":"seating","clearance_cm":{"perimeter":85},"support_surfaces":[],"description":"Independent three-leg hanging chair with ropes, spreader and curved upholstered sling. Structural safety load must be tested by real manufacturer."}
  register("hammock_chair","stand",stand,p,md,[{"relation":"floor","description":"Dedicated level space and large swing clearance; this 3D design is non-load-rated."}],catalog_label_params=["height","width","fabric"])

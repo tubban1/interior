@@ -91,11 +91,12 @@ def built_in_niche(p):
  for s in (-1,1):cube(o,"plaster_jamb_%s"%s,(5,2,h),(s*(w/2-2.5),-d/2+1,h/2),"wall_paint",.8)
  cube(o,"plaster_sill",(ow+.4,1.9,5),(0,-d/2+1,2.55),"wall_paint",.8)
  cube(o,"plaster_head",(ow+.4,1.9,5),(0,-d/2+1,h-2.55),"wall_paint",.8)
- for s in (-1,1):cube(o,"backbox_side_%s"%s,(1.5,d-1.8,oh+3.2),(s*(ow/2+.75),.9,h/2),"metal_light",.5)
- cube(o,"backbox_bottom",(ow+2.8,d-2.35,1.5),(0,.675,4.25),"metal_light",.5)
- cube(o,"backbox_top",(ow+2.8,d-2.35,1.5),(0,.675,h-4.25),"metal_light",.5)
- cube(o,"backbox_rear",(ow+2.8,1.9,oh+2.9),(0,d/2-1,h/2),"metal_light",.5)
- cube(o,"led_driver_box",(14,6,2.4),(ow*.2,3,h-2.35),"metal_dark",.8)
+ # Round-10: the back-box is the plastered wall build-out the niche is set into (wall-paint
+ # finish, same as the flange), not a bare steel cabinet; the stray driver box is gone.
+ for s in (-1,1):cube(o,"backbox_side_%s"%s,(1.5,d-1.8,oh+3.2),(s*(ow/2+.75),.9,h/2),"wall_paint",.5)
+ cube(o,"backbox_bottom",(ow+2.8,d-2.35,1.5),(0,.675,4.25),"wall_paint",.5)
+ cube(o,"backbox_top",(ow+2.8,d-2.35,1.5),(0,.675,h-4.25),"wall_paint",.5)
+ cube(o,"backbox_rear",(ow+2.8,1.9,oh+2.9),(0,d/2-1,h/2),"wall_paint",.5)
  for s in (-1,1):cube(o,"liner_side_%s"%s,(1.2,d-2.6,oh),(s*(ow/2-.55),-.7,h/2),f,.6)
  cube(o,"liner_floor",(ow-2,d-2.65,1.2),(0,-.675,5.62),f,.6)
  cube(o,"liner_ceiling",(ow-2,d-2.65,1.2),(0,-.675,h-5.62),f,.6)
@@ -109,6 +110,13 @@ def built_in_niche(p):
  for i,zs in enumerate((h*.36,h*.66)):
   cube(o,"display_shelf_%d"%i,(ow-2,d-5.5,2.4),(0,-.25,zs),f,.8)
   led("shelf_led_bar_%d"%i,zs-1.15)
+  # Round-10: visible solid-timber support cleats screwed to both liner sides under each shelf.
+  for s in (-1,1):cube(o,"shelf_cleat_%d_%s"%(i,s),(1.6,d-8,1.8),(s*(ow/2-1.15-.75),.5,zs-2.05),f,.4)
+ # Round-10: warm vertical LED strips in aluminium channels down both inner front jambs.
+ for s in (-1,1):
+  xs=s*(ow/2-1.15-.25)
+  cube(o,"jamb_led_channel_%s"%s,(.6,1.4,oh-14),(xs,-d/2+1.6,h/2),"metal_light",.2)
+  cube(o,"jamb_led_diffuser_%s"%s,(.3,.9,oh-15),(xs-s*.35,-d/2+1.6,h/2),"bulb_opal",.1)
  zh=h-6.17
  led("head_led_bar",zh)
  for s in (-1,1):
@@ -139,13 +147,31 @@ def ceiling_panel(p):
    cylinder(o,"ceiling_anchor_%s_%s"%(sx,sy),1.6,1,(x,y,-.5),"stainless",24,.3)
  return o
 
+_R10_CARPET={"linen":("wool_rug","wool_rug_clay"),"metal_dark":("wool_rug_charcoal","wool_rug")}
+
+def _r10_rrect_loop(hx,hy,r,z,steps=4):
+ # round-10 private helper (floor_finish only): closed rounded-rectangle path at height z
+ pts=[]
+ for sx,sy,a0 in ((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)):
+  for k in range(steps+1):
+   a=math.radians(a0+90*k/steps)
+   pts.append((sx*(hx-r)+r*math.cos(a),sy*(hy-r)+r*math.sin(a),z))
+ return pts+[pts[0]]
+
 def floor_finish(p):
+ # Round-10 repair: a 1.45 cm bordered wool carpet. Tufted wool pile (procedural heathered tufts),
+ # a contrasting carved border band raised 1 mm above the field, a rolled whipped binding cord all
+ # round the edge, and a thin rubber-felt underlay held 2 cm inside the edge (no dark plate line).
  w,d=p["width"],p["depth"];o=root("floor_finish_carpet")
- cube(o,"carpet_underlay",(w,d,1.1),(0,0,.55),"metal_dark",.2)
- cube(o,"pile_field",(w,d,1.2),(0,0,1.7),p["finish"],.2)
- for x in (-w/2+1,w/2-1):cube(o,"edge_binding_x_%s"%x,(2,d,1.4),(x,0,1.8),p["finish"],.2)
- for y in (-d/2+1,d/2-1):cube(o,"edge_binding_y_%s"%y,(w,2,1.4),(0,y,1.8),p["finish"],.2)
- for i in range(9):line(o,"tuft_seam_%s"%i,[(-w*.45,-d*.42+i*d*.105,2.4),(w*.45,-d*.42+i*d*.105,2.4)],.15,p["finish"])
+ field,accent=_R10_CARPET.get(p["finish"],_R10_CARPET["linen"])
+ cube(o,"carpet_underlay",(w-4,d-4,.4),(0,0,.2),"rubber_black",.1)
+ cube(o,"pile_field",(w-2.2,d-2.2,1.0),(0,0,.85),field,1.5)
+ bw=min(6.0,w*.03);ins=min(10.0,w*.05)+bw/2
+ yb=d/2-ins;xb=w/2-ins
+ for s in (-1,1):
+  cube(o,"border_band_x_%s"%s,(2*xb+bw,bw,.45),(0,s*yb,1.225),accent,.5)
+  cube(o,"border_band_y_%s"%s,(bw,2*yb-bw,.45),(s*xb,0,1.225),accent,.5)
+ line(o,"edge_binding",_r10_rrect_loop(w/2-.65,d/2-.65,2.0,.8),6.5,accent)
  return o
 
 def air_conditioner(p):
@@ -216,5 +242,7 @@ def install(register):
   # Round-6 repair: these two Forms now hang below the ceiling plane (default-parameter bbox).
   if (family,form)==("ceiling_panel","acoustic"):md["bbox_cm"]={"min":[-30,-30,-16],"max":[30,30,0],"size":[60,60,16]}
   if (family,form)==("air_conditioner","ceiling_cassette"):md["bbox_cm"]={"min":[-33,-33,-24.99],"max":[33,33,0],"size":[66,66,24.99]}
+  # Round-10 repair: the carpet is 1.45 cm thick (border band / binding top), not width-tall.
+  if (family,form)==("floor_finish","carpet"):md["bbox_cm"]={"min":[-100,-80,0],"max":[100,80,1.45],"size":[200,160,1.45]}
   register(family,form,fn,params,md,[{"relation":mount,"description":"Illustrative parametric model; installation requires site-specific engineering verification."}],catalog_label_params=[k for k in ("width","height","finish") if k in params])
 

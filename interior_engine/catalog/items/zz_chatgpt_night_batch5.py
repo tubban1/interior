@@ -215,59 +215,104 @@ def pantry_pullout(p):
   line(o,"basket_back_wires_%d"%k,pts,2.0,"stainless")
  return o
 
+def _rh_ring(V,F,x0,x1,y0,y1,t,z0,z1):
+ # range_hood only: rectangular frame (wall width t) as one closed solid.
+ b=len(V)
+ for z in (z0,z1):
+  V.extend([(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z),(x0+t,y0+t,z),(x1-t,y0+t,z),(x1-t,y1-t,z),(x0+t,y1-t,z)])
+ for k in range(4):
+  k1=(k+1)%4
+  F.extend([(b+8+k,b+8+k1,b+12+k1,b+12+k),(b+k,b+4+k,b+4+k1,b+k1),(b+k,b+k1,b+8+k1,b+8+k),(b+4+k,b+12+k,b+12+k1,b+4+k1)])
+
 def range_hood(p):
+ from interior_engine.catalog.items._decor import mesh_object
+ from interior_engine.catalog.items.tableware import material_variant
  w,d,h=p["width"],p["depth"],p["height"];o=root("range_hood_integrated");f=p["finish"]
- # 2026-11-17 repair r7 (squat two-piece chimney with a lap seam and side louvres, canopy read
- # as sloping on every side and not wall-flush): a box-canopy (T-shape) chimney hood.
- # - the canopy is a flat rectangular box on the rim frame: no slopes, vertical back on the wall;
- # - a low stepped collar carries one slim, seamless, unvented chimney that runs to full height
- #   with its back in the wall plane;
- # - front rail, touch controls, baffle filters, spine and lights are unchanged.
+ # 2026-11-17 repair r9 (stepped notches between rim and canopy, plain capped box chimney on a
+ # thin collar, thick-plate canopy under a short chimney, crowded controls and a purposeless
+ # rail, one uniform finish): a slim box-canopy wall hood with a telescopic chimney.
+ # - the canopy is ONE 4.8 cm box (no separate rim bars, so no seams to misalign) with an inset
+ #   top service panel and a one-piece shadow-gap lip underneath around the filters;
+ # - a full-width black glass fascia carries five centred touch keys; the rail is gone;
+ # - a tapered plinth (sloped front and sides, vertical back on the wall) leads into a taller
+ #   two-stage telescopic chimney: outer sleeve, then a slightly slimmer satin inner sleeve that
+ #   is an open tube showing the duct collar instead of a flat cap;
+ # - canopy 5.6 cm of the height, chimney the rest.
  # Everything stays inside width x depth x height.
- RH=4.0;LIP=2.5;CT=RH+3.0
- cw_=max(18.0,w*.36);cd=min(d*.42,22.0)
- yF=-d/2+2.0;yB=d/2;dd=yB-yF;ym=(yF+yB)/2
- cube(o,"hood_rim_front",(w,3,RH),(0,yF+1.5,RH/2),f,1.2)
- cube(o,"hood_rim_back",(w,3,RH),(0,yB-1.5,RH/2),f,1.2)
+ yF=-d/2+.3;yB=d/2;CZ0=.8;CT=5.6
+ cube(o,"hood_canopy",(w,yB-yF,CT-CZ0),(0,(yF+yB)/2,(CZ0+CT)/2),f,2.0)
+ cube(o,"canopy_top_panel",(w-3.0,yB-.05-(yF+1.5),.25),(0,(yF+1.5+yB-.05)/2,CT+.025),f,.8)
+ V=[];F=[];_rh_ring(V,F,-w/2+.3,w/2-.3,yF+.3,yB-.3,2.3,0.0,CZ0+.2)
+ mesh_object(o,"hood_underside_lip",V,F,[f],smooth=False,bevel_mm=1.0)
+ # Underside inside the lip: centre spine with lights, two baffle filters with pull latches.
+ ix=w/2-2.6;iy0=yF+2.6;iy1=yB-2.6;ym=(iy0+iy1)/2;L=iy1-iy0
+ cube(o,"filter_centre_spine",(5.0,L+.2,.9),(0,ym,.6),f,.6)
+ fw=ix+.1-2.4;fx=2.4+fw/2
  for s in (-1,1):
-  cube(o,"hood_rim_side_%d"%s,(3,dd-6,RH),(s*(w/2-1.55),ym,RH/2),f,1.2)
- cube(o,"hood_canopy",(w-.2,dd-.2,CT-(RH-.5)),(0,ym,(RH-.5+CT)/2),f,2.0)
- # Underside: centre spine with lights, two baffle filters, set low inside the rim.
- cube(o,"filter_centre_spine",(6,dd-5.6,3.2),(0,ym,2.0),f,.6)
- fw=w/2-6.05;fx=3+fw/2
- for s in (-1,1):
-  cube(o,"lower_grease_filter_%d"%s,(fw+.4,dd-5.4,2.7),(s*fx,ym,2.25),"metal_dark",.4)
-  pitch=2.2;nb=max(3,int((fw-1.5)/pitch))
-  boxes(o,"filter_baffles_%d"%s,[((.9,dd-8,.8),(s*fx+(i-(nb-1)/2)*pitch,ym,.55)) for i in range(nb)],"stainless",.8,2)
- for i,y in enumerate((ym-dd*.24,ym+dd*.24)):
-  cylinder(o,"work_light_%d"%i,1.8,.5,(0,y,.35),"glass_opal",32,.2)
- # Touch controls set into the rim front.
- Ls=min(19.2,w*.32);xc=w/2-6-Ls/2
- cube(o,"control_strip",(Ls,.35,2.2),(xc,yF-.075,RH/2),"glass_ceramic_black",.5)
- for i in range(4):
-  x=xc-Ls*.375+i*Ls*.25
-  rod(o,"button_%d"%i,(x,yF-.15,RH/2),(x,yF-.4,RH/2),.42,.42,"stainless",16,.08)
- # Front rail on standoffs in front of the lip.
- Lr=w-10;yr=-d/2+.62;zr=RH+LIP/2+.1
- rod(o,"front_rail",(-Lr/2,yr,zr),(Lr/2,yr,zr),.62,.62,f,24,.3)
- for i,x in enumerate([-Lr/2+3,Lr/2-3]+([0.0] if w>80 else [])):
-  rod(o,"front_rail_standoff_%d"%i,(x,yF+.4,zr),(x,yr,zr),.42,.42,f,16,.08)
- # Stepped collar and one-piece chimney, both seated on the canopy with their backs on the wall.
- cube(o,"chimney_collar",(cw_+4.0,cd+2.0,2.0),(0,yB-.05-(cd+2.0)/2,CT-.3+1.0),f,1.5)
- cube(o,"chimney",(cw_,cd,h-(CT+1.2)),(0,yB-cd/2,(CT+1.2+h)/2),f,1.5)
+  cube(o,"lower_grease_filter_%d"%s,(fw,L+.16,.65),(s*fx,ym,.675),"metal_dark",.4)
+  pitch=2.0;nb=max(3,int((fw-1.6)/pitch))
+  boxes(o,"filter_baffles_%d"%s,[((1.0,L-2.4,.5),(s*fx+(i-(nb-1)/2)*pitch,ym,.42)) for i in range(nb)],"stainless",.8,2)
+  cube(o,"filter_latch_%d"%s,(4.5,1.4,.4),(s*fx,iy0+2.6,.3),"rubber_black",.5)
+ for i,y in enumerate((ym-L*.27,ym+L*.27)):
+  cylinder(o,"work_light_%d"%i,1.7,.3,(0,y,.2),"glass_opal",32,.2)
+ # Black glass fascia across the canopy front with five centred touch keys.
+ cube(o,"control_strip",(w-3.0,.45,CT-CZ0-1.6),(0,-d/2+.275,(CZ0+CT)/2),"glass_ceramic_black",.5)
+ boxes(o,"touch_keys",[((1.2,.2,.3),((i-2)*2.6,-d/2+.1,(CZ0+CT)/2)) for i in range(5)],"glass_opal",.2,2)
+ # Tapered plinth: sloped front and sides, vertical back in the wall plane.
+ cw_=min(max(22.0,w*.42),34.0);cd=min(d*.5,26.0)
+ zA=CT+.05;zT=CT+3.05;yb=yB-.02
+ V=[(-cw_/2-4.5,yb-cd-4.5,zA),(cw_/2+4.5,yb-cd-4.5,zA),(-cw_/2-4.5,yb,zA),(cw_/2+4.5,yb,zA),
+    (-cw_/2-.5,yb-cd-.5,zT),(cw_/2+.5,yb-cd-.5,zT),(-cw_/2-.5,yb,zT),(cw_/2+.5,yb,zT)]
+ F=[(0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5)]
+ mesh_object(o,"chimney_transition",V,F,[f],smooth=False,bevel_mm=1.2)
+ # Telescopic chimney: outer sleeve, then the slimmer open inner sleeve up to full height.
+ zL=zT-.15;z1=zL+(h-zL)*.56
+ cube(o,"chimney",(cw_,cd,z1-zL),(0,yB-cd/2,(zL+z1)/2),f,1.5)
+ V=[];F=[];_rh_ring(V,F,-cw_/2+.5,cw_/2-.5,yB-cd+.5,yB-.15,.5,z1-1.5,h)
+ up=mesh_object(o,"chimney_upper_sleeve",V,F,[f],smooth=False,bevel_mm=.8)
+ if f=="stainless":
+  up.data.materials[0]=material_variant("stainless","hood_satin_sleeve_r9",color="#B3B3AF",rough=.38)
+ cube(o,"duct_cover_plate",(cw_-1.9,cd-1.55,.4),(0,(yB-cd+1.0+yB-.65)/2,h-2.2),"metal_dark",.3)
+ dr=min(cw_,cd)*.3
+ cylinder(o,"duct_collar",dr,2.0,(0,yB-cd/2-.1,h-1.3),"metal_light",48,1)
+ cylinder(o,"duct_bore",dr-.4,.2,(0,yB-cd/2-.1,h-.32),"rubber_black",48,.5)
  return o
 
 def door(p):
- w,h,t=p["width"],p["height"],p["thickness"];o=root("door_flush")
- cube(o,"solid_flush_leaf",(w,t,h),(0,0,h/2),p["finish"],.3)
- for z in (h*.16,h*.5,h*.84):
-  cube(o,"edge_hinge_"+str(z),(3,1.6,11),(-w/2+1,-t/2-.8,z),"stainless",.3)
- cube(o,"mortise_lock_face",(1.5,2,22),(w/2-.75,0,h*.47),"stainless",.2)
- for y in (-t/2-2,t/2+2):
-  cylinder(o,"handle_rosette_"+str(y),3.5,.8,(w*.31,y,h*.46),"stainless",32,.3)
-  line(o,"lever_"+str(y),[(w*.31,y,h*.46),(w*.31-12,y,h*.46)],1.5,"stainless")
- cube(o,"bottom_drop_seal",(w-3,t+.2,1.2),(0,0,.6),"metal_dark",.2)
- cube(o,"top_edge",(w,t,.5),(0,0,h-.25),p["finish"],.1)
+ # Round-10 repair: a real flush door leaf. Veneered core held 1.5 mm behind solid-wood edge
+ # lippings (reads as an edge band with a fine reveal line all round), three butt hinges with
+ # knuckles on the hinge edge, a mortise-lock forend with latch tongue on the lock edge, and on
+ # both faces a round rose, a solid round-bar lever (1.8 cm grip) and a key escutcheon.
+ from interior_engine.catalog.items.tableware import material_variant,use_material
+ w,h,t=p["width"],p["height"],p["thickness"];o=root("door_flush");f=p["finish"]
+ LIP={"oak":("#94693F","#BE945F"),"walnut":("#43301F","#6E4E37")}
+ lip=material_variant(f,"door_lipping_"+f,ramp=LIP[f]) if f in LIP else None
+ def lipped(ob):
+  if lip is not None:use_material(ob,lip)
+  return ob
+ cube(o,"veneered_core",(w-2.0,t-.3,h-1.6),(0,0,.6+(h-1.6)/2),f,.3)
+ for s in (-1,1):lipped(cube(o,"edge_lipping_%s"%s,(1.2,t-.04,h-1.1),(s*(w/2-.6),0,(h-1.1)/2),f,.3))
+ lipped(cube(o,"top_lipping",(w-.04,t,1.2),(0,0,h-.6),f,.3))
+ cube(o,"bottom_drop_seal",(w-3,t-1.0,.8),(0,0,.4),"metal_dark",.2)
+ for z in (h*.12,h*.5,h*.86):
+  zt="%d"%round(z)
+  cube(o,"hinge_leaf_"+zt,(.25,2.6,10),(-w/2-.05,-t/2+1.3,z),"stainless",.3)
+  cylinder(o,"hinge_knuckle_"+zt,.65,10.6,(-w/2+.1,-t/2-.3,z),"stainless",24,.4)
+  cylinder(o,"hinge_pin_cap_"+zt,.5,.4,(-w/2+.1,-t/2-.3,z+5.4),"stainless",24,.15)
+ zh=h*.5;xl=w/2-6.5
+ cube(o,"mortise_lock_forend",(.3,2.2,23),(w/2+.05,0,zh-3),"stainless",.3)
+ cube(o,"latch_tongue",(1.0,1.1,1.8),(w/2+.6,0,zh),"stainless",.3)
+ for s in (-1,1):
+  yf=s*(t/2-.15)
+  cylinder(o,"handle_rose_%s"%s,2.6,1.3,(xl,yf+s*.6,zh),"stainless",48,2).rotation_euler[0]=math.pi/2
+  pts=[(xl,yf+s*.9,zh),(xl,yf+s*4.4,zh),(xl-.25,yf+s*5.3,zh),(xl-.9,yf+s*5.9,zh),
+       (xl-1.9,yf+s*6.1,zh),(xl-8,yf+s*6.1,zh),(xl-12.5,yf+s*6.0,zh-.2)]
+  line(o,"lever_handle_%s"%s,pts,9,"stainless")
+  cylinder(o,"lever_end_cap_%s"%s,.9,.6,(xl-12.7,yf+s*6.0,zh-.2),"stainless",24,2.0).rotation_euler[1]=math.pi/2
+  ze=zh-8.5
+  cylinder(o,"key_escutcheon_%s"%s,1.8,1.0,(xl,yf+s*.45,ze),"stainless",48,2).rotation_euler[0]=math.pi/2
+  cube(o,"keyway_%s"%s,(.5,.3,1.7),(xl,yf+s*1.0,ze-.2),"metal_dark",.1)
+  cylinder(o,"keyway_bore_%s"%s,.45,.3,(xl,yf+s*1.0,ze+.5),"metal_dark",16,.1).rotation_euler[0]=math.pi/2
  return o
 
 def window(p):

@@ -293,6 +293,190 @@ def _build(o, outline_fn, w, d, p, round_shape=False):
         mesh_object(o, "fringe", V, F, ["cotton_white"], FM, smooth=True)
 
 
+# ------------------------------------------------------------------ round rug (repair r9)
+# rug/round only. field ramp (None = the palette colours as they are), edge ramp (dark, light).
+ROUND_TONES = {
+    "oat": (None, ("#7C5E44", "#A08062")),
+    "clay": (("#8E5238", "#BD8262"), ("#5A3324", "#7C4E3A")),
+    "sage": (("#56634A", "#8E9C7A"), ("#2F3A2B", "#4C5942")),
+    "charcoal": (("#3B3A37", "#6A6862"), ("#CDBFA6", "#EBE1CF")),
+    "jute": (None, ("#43392E", "#66584A")),
+}
+
+
+def _round_wool(base, key, ramp, tuft_scale=70.0, bump_m=.004, sheen=.08):
+    """Form-local named variant "Interior/<key>" of a wool_rug* / jute_rug material (same graph, so
+    it bakes on the same path; pbr.py and the rect / runner rugs are untouched). 2026-11-17 r9
+    (review: waxy, washed-out disc with no pile): deeper heathered colour pair, chunky ~1.4 cm
+    boucle tufts instead of 3 mm cells (those vanish at catalogue distance), a stronger pile bump
+    and almost no white sheen (the sheen bleached the colour at grazing angles)."""
+    name = "Interior/" + key
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    from interior_engine.materials.pbr import rgba
+    m = create(base).copy(); m.name = name
+    nodes = list(m.node_tree.nodes)
+    cr = next((n for n in nodes if n.type == "VALTORGB"), None)
+    if cr is not None:
+        e = cr.color_ramp.elements
+        e[0].position = .30; e[-1].position = .70
+        if ramp:
+            e[0].color = rgba(ramp[0]); e[-1].color = rgba(ramp[1])
+            m.diffuse_color = tuple((a + b) / 2 for a, b in zip(rgba(ramp[0])[:3], rgba(ramp[1])[:3])) + (1.0,)
+    vor = next((n for n in nodes if n.type == "TEX_VORONOI"), None)
+    bump = next((n for n in nodes if n.type == "BUMP"), None)
+    if vor is not None:                                # wool graph (jute keeps its braid rows)
+        vor.inputs["Scale"].default_value = tuft_scale
+        pb = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+        pb.inputs["Sheen Weight"].default_value = sheen
+        pb.inputs["Roughness"].default_value = .96
+        if bump is not None:
+            bump.inputs["Distance"].default_value = bump_m
+    if bump is not None:
+        bump.inputs["Strength"].default_value = .9
+    return m
+
+
+def _ss(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def _tuft_disc(o, part, Rs, zfun, matfun, mats, dr=.6, dt=.9):
+    """Open pile sheet of radius Rs (cm): rings whose point count grows with the radius, zippered
+    by angle (every triangle +Z). zfun(x, y, rr) -> z; matfun(rr) -> material slot at radius rr."""
+    k = max(1.0, Rs / 100.0)          # vertex budget (~55 k) on very large rugs
+    dr, dt = dr * k, dt * k
+    nr = max(4, int(round(Rs / dr)))
+    V = [(0.0, 0.0, zfun(0.0, 0.0, 0.0))]
+    rings = [[0]]; radii = [0.0]
+    for j in range(1, nr + 1):
+        rr = Rs * j / nr
+        ns = max(8, int(round(2 * math.pi * rr / dt)))
+        ring = []
+        for i in range(ns):
+            t = 2 * math.pi * i / ns
+            x, y = rr * math.cos(t), rr * math.sin(t)
+            ring.append(len(V)); V.append((x, y, zfun(x, y, rr)))
+        rings.append(ring); radii.append(rr)
+    F = []; FM = []
+    first = rings[1]
+    for i in range(len(first)):
+        F.append((0, first[i], first[(i + 1) % len(first)])); FM.append(matfun(0.0))
+    for A, B, ra, rb_ in zip(rings[1:], rings[2:], radii[1:], radii[2:]):
+        na, nb = len(A), len(B)
+        ia = ib = 0
+        mi = matfun((ra + rb_) / 2)
+        while ia < na or ib < nb:
+            ta = (ia + 1) / na if ia < na else 9.0
+            tb = (ib + 1) / nb if ib < nb else 9.0
+            if tb <= ta:
+                F.append((A[ia % na], B[ib % nb], B[(ib + 1) % nb])); ib += 1
+            else:
+                F.append((A[ia % na], B[ib % nb], A[(ia + 1) % na])); ia += 1
+            FM.append(mi)
+    return mesh_object(o, part, V, F, mats, FM, smooth=True)
+
+
+def _edge_ring(o, part, section, mat, seg, wraps=0, amp=0.0):
+    """Closed ring solid: `section` = closed (r, z) loop, counter-clockwise in the (r, z) plane
+    (bottom -> outside -> top -> inside), revolved around Z. wraps > 0 models the yarn wraps of a
+    whipped edge: between wraps the upper part of the section is drawn in by up to `amp` cm
+    (nothing moves at the floor, and nothing grows past the section)."""
+    m = len(section)
+    zmax = max(z for _, z in section)
+    V = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        c, s = math.cos(a), math.sin(a)
+        sw = amp * (.5 + .5 * math.cos(2 * math.pi * wraps * i / seg)) if wraps else 0.0
+        for r, z in section:
+            g = sw * (z / zmax) ** 2
+            V.append(((r - g) * c, (r - g) * s, z - .6 * g))
+    F = []
+    for i in range(seg):
+        j = (i + 1) % seg
+        for q in range(m):
+            q2 = (q + 1) % m
+            F.append((i * m + q, j * m + q, j * m + q2, i * m + q2))
+    return mesh_object(o, part, V, F, [mat], smooth=True)
+
+
+def _build_round(o, D, p):
+    """rug/round (2026-11-17 repair r9). The review saw a waxy, pale disc with CNC-like concentric
+    grooves, a bullseye and an invisible self-coloured rim. Now a plain hand-tufted wool round:
+    - no rings at all: the pile is an irregular field of soft tuft clumps (2.6 cm and 1.1 cm
+      smooth noise over a slow 9 cm undulation), deep enough to shade in every catalogue view;
+    - a deeper heathered field colour with chunky boucle tufts in the material (ROUND_TONES);
+    - a wide, clearly darker edge: whipped = a 3.4 cm rolled cord with yarn wraps every 1.5 cm,
+      bound = a flat 4 cm tape with a stitch groove; the pile dips and tucks under its inner lip;
+    - pattern=border keeps a contrasting pile band (lower, border colour) inside the edge.
+    Outer diameter is exactly D and the tallest tuft is exactly `thickness`."""
+    th, edge = p["thickness"], p["edge"]
+    field, border = COLORWAYS[p["colorway"]]
+    framp, eramp = ROUND_TONES[p["colorway"]]
+    key = "wool_rug_round_" + p["colorway"]
+    fmat = _round_wool(field, key, framp)
+    bmat = _round_wool(border, key + "_band", None)
+    emat = _round_wool("wool_rug" if p["colorway"] == "charcoal" else "wool_rug_charcoal", key + "_edge", eramp,
+                       tuft_scale=160.0, bump_m=.002)
+    R0 = D / 2
+    whipped = edge == "whipped"
+    bw = min(3.4 if whipped else 4.0, R0 * .12)        # edge width
+    bh = th * (.82 if whipped else .62)                # edge height
+    ri = R0 - bw
+    amp = min(.6, th * .42)                            # pile relief
+    zr = min(.3 * th, .4 * bh)                         # pile height where it tucks under the edge
+    band = min(p["border_width"], D * .25) if p["pattern"] == "border" else 0.0
+    rf = ri - band                                     # field radius
+    # hidden backing: closes the underside, stays below the pile sheet everywhere
+    top = max(.08, zr - .12)
+    n = 96
+    back = slab(o, "pile", [((ri - .05) * math.cos(2 * math.pi * k / n), (ri - .05) * math.sin(2 * math.pi * k / n)) for k in range(n)],
+                0, top, border if band else field, min(4.0, top * 4.0))
+    back.data.materials[0] = bmat if band else fmat
+
+    def raw(x, y, rr):
+        s = _ss((ri - rr) / 2.6)                       # the pile dips to zr at the edge lip
+        v = .55 * _noise(x + 211.3, y + 87.9, 2.6) + .27 * _noise(x - 64.2, y + 153.7, 1.1) + .18 * _noise(x + 39.5, y - 301.1, 9.0)
+        low = .22 * _ss((rr - rf + .5) / 1.0) if band else 0.0     # the border band sits lower
+        return s, v, low
+
+    # peak of the relief over the field -> the tallest tuft is exactly th
+    peak = 1e-6
+    step = max(.9, R0 / 110.0)
+    kk = int(rf / step)
+    for a_ in range(-kk, kk + 1):
+        for b_ in range(-kk, kk + 1):
+            x, y = a_ * step, b_ * step
+            rr = math.hypot(x, y)
+            if rr < rf - 3.0:
+                peak = max(peak, raw(x, y, rr)[1])
+
+    def zfun(x, y, rr):
+        s, v, low = raw(x, y, rr)
+        return zr + s * ((th - amp - zr) + amp * min(1.0, v / peak) - low * th)
+
+    sheet = _tuft_disc(o, "surface_relief", ri + .4, zfun, (lambda rr: 1 if band and rr > rf else 0), [field, border])
+    sheet.data.materials[0] = fmat
+    sheet.data.materials[1] = bmat if band else fmat
+    # edge: one closed ring solid; its inner wall is hidden in the pile
+    if whipped:
+        sec = [(ri, 0.0), (R0 - .5, 0.0), (R0 - .12, .18 * bh), (R0, .45 * bh), (R0 - .14, .72 * bh), (R0 - .5, .9 * bh),
+               (R0 - 1.05, .985 * bh), (R0 - bw / 2, bh), (ri + 1.05, .985 * bh), (ri + .5, .9 * bh), (ri + .14, .72 * bh),
+               (ri, .45 * bh)]
+        wraps = max(24, int(round(2 * math.pi * R0 / 1.5)))
+        ring = _edge_ring(o, "edge_binding", sec, border, wraps * 4, wraps, .07)
+    else:
+        g = R0 - bw * .68                              # stitch groove
+        sec = [(ri, 0.0), (R0 - .3, 0.0), (R0 - .06, .2 * bh), (R0, .5 * bh), (R0 - .1, .8 * bh), (R0 - .4, .97 * bh),
+               (R0 - .8, bh), (g + .22, bh), (g + .1, bh - .09), (g - .1, bh - .09), (g - .22, bh),
+               (ri + .7, bh), (ri + .3, .94 * bh), (ri + .08, .78 * bh), (ri, .45 * bh)]
+        ring = _edge_ring(o, "edge_binding", sec, border, 256)
+    ring.data.materials[0] = emat
+
+
 def _attach(targets, ext, under, rule):
     return {"targets": targets, "extend_cm": {k: round(v, 2) for k, v in ext.items()}, "under_cm": round(under, 2), "size_rule": rule}
 
@@ -312,8 +496,7 @@ def rect_rug(p):
 def round_rug(p):
     o = root("rug_round")
     D = p["diameter"]
-    circle = lambda w, d: [(w / 2 * math.cos(2 * math.pi * k / 96), w / 2 * math.sin(2 * math.pi * k / 96)) for k in range(96)]
-    _build(o, circle, D, D, p, True)
+    _build_round(o, D, p)
     e = p["extend"]
     set_dynamic(o, attach=_attach(["table", "coffee_table"], {"left": e, "right": e, "front": e, "back": e}, 0,
                                   "rug diameter = target table diameter (or diagonal) + 2 * extend; dining: extend >= 60 so pulled-out chairs stay on the rug"))
@@ -358,8 +541,8 @@ def install(register):
     op = {"diameter": number("diameter", 200, 90, 300, "Stand-alone diameter"),
           **common("sage", "plain", "whipped", ["bound", "whipped"]),
           "extend": number("extend", 60, 0, 100, "Attach: extension past the target table edge on every side")}
-    # bbox = measured default build (whip-stitch yarn wraps 1.4 mm past the rim, raised whipped edge)
-    register("rug", "round", round_rug, op, meta(200.28, 200.28, 1.83, "Round wool rug: concentric loop-pile relief with tuft texture, raised whipped (or bound) edge, optional carved border."),
+    # r9: the outer diameter is exactly `diameter`, the tallest tuft exactly `thickness`
+    register("rug", "round", round_rug, op, meta(200, 200, 1.4, "Round hand-tufted wool rug: plain field of soft irregular tuft clumps, wide darker whipped (or bound) edge, optional contrasting border band."),
              attach_rule("Follows a round table (dining: extend >= 60 cm for chair pull-back) or a round coffee table / reading chair; concentric with the target", ["dining", "living", "multi_use", "bedroom"]),
              catalog_label_params=["diameter", "thickness", "edge"])
 
