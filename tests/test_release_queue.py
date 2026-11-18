@@ -25,7 +25,7 @@ def fake_pack(base: Path, family="vase", form="bud", body=b"glTF" + b"\0" * 60):
     return d
 
 
-def fake_stage(packet, glb, *, family, form, version, rights_path, out, dry_run=True, upload=None):
+def fake_stage(packet, glb, *, family, form, version, rights_path, out, dry_run=True, upload=None, download=None):
     digest = rq.sha_file(glb)
     key = f"interior/{family}/{form}/{version}/{digest}.glb"
     res = {"glb_sha256": digest, "key": key}
@@ -168,6 +168,18 @@ class ReleaseQueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Stage-3 Ready"):
             rq.make(self.packs, tag="release-queue-20261117-t2", out_bundle=self.base / "b3.zip",
                     out_queue=self.base / "20261117-t2.json", stage_fn=refuse)
+    def test_read_after_write_retries_until_visible(self):
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            return None if len(calls) < 3 else "c" * 64
+
+        self.assertEqual(rq.remote_sha_after_write("https://h/x.glb", fetch=fetch, wait=lambda n: None), "c" * 64)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(set(calls)), 3)  # fresh cache-busting query each time
+        with self.assertRaisesRegex(rq.QueueRejected, "still missing"):
+            rq.remote_sha_after_write("https://h/y.glb", fetch=lambda u: None, attempts=2, wait=lambda n: None)
 
 class WorkflowContractTests(unittest.TestCase):
     def setUp(self):
