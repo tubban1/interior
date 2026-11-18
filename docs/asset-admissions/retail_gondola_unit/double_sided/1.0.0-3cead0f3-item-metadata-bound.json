@@ -1,0 +1,148 @@
+{
+  "actual_params": {
+    "back": "lacquer_cream",
+    "depth": 90,
+    "frame": "metal_dark",
+    "height": 180,
+    "shelf": "oak",
+    "shelf_levels": 4,
+    "shelf_thickness": 2.5,
+    "width": 120
+  },
+  "bbox_cm": {
+    "max": [
+      60.0,
+      45.0,
+      180.0
+    ],
+    "min": [
+      -60.0,
+      -45.0,
+      0.0
+    ],
+    "size": [
+      120.0,
+      90.0,
+      180.0
+    ]
+  },
+  "clamps": [],
+  "family": "retail_gondola_unit",
+  "form": "double_sided",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 38,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "retail_gondola_unit_double_sided_c307b39313ca4ac6",
+  "layout_rules": [
+    {
+      "description": "Preserve both customer-facing aisles and access to shelf banks.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        60.0,
+        45.0,
+        180.0
+      ],
+      "min": [
+        -60.0,
+        -45.0,
+        0.0
+      ],
+      "size": [
+        120.0,
+        90.0,
+        180.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 110,
+      "front": 110,
+      "left": 65,
+      "right": 65
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "floor_mounted": true,
+        "free_standing": true
+      },
+      "fixed_parts": [
+        "central_double_faced_back",
+        "left_perforated_upright",
+        "right_perforated_upright"
+      ],
+      "material_slots": {
+        "back": "back_panel",
+        "frame": "structural_metal",
+        "shelf": "merchandise_surface"
+      },
+      "stretch_zone": [
+        "central_double_faced_back",
+        "base_plinth"
+      ]
+    },
+    "description": "Free-standing double-sided gondola with physically distinct front/rear merchandise shelves, brackets, uprights, base and price rails. No aisle-code compliance claim.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          -22.95,
+          22
+        ],
+        "kind": "display",
+        "max_load_kg": 15,
+        "name": "double_facing_shelves",
+        "size_cm": [
+          111,
+          38.7
+        ],
+        "surface_height_cm": 22
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3e98a3d7ae3d1530d63928a40b7a060f9ecf66c825ab89203486214a4ee8b0d4",
+  "version": "1.0"
+}

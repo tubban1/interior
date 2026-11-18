@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "office_supply_island/multi_cubby",
+  "source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "source_glb_sha256": "5f86d9de62c1a97cc4474fdf477bb725541c24e0c368ad70486176d3a3b49d0f",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f1\\renders\\office_supply_island__multi_cubby\\sheet.png",
+  "observations": "A 3x3 open cubby island in oak with a dark plinth and a slab top, open on both sides via a centre spine. Oak grain is convincing and the proportions (140x70x110) are sensible. Small dark bars at the top of each upper cubby read as label strips or handles and are slightly ambiguous but not a defect.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "5f86d9de62c1a97cc4474fdf477bb725541c24e0c368ad70486176d3a3b49d0f",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "a5e0cf252cf691c06242bbc365e79fca3f10894c2b1d7cdf5f90c45046d42dfb"
+  },
+  "reviewed_utc": "2026-11-17T11:59:20.602585+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

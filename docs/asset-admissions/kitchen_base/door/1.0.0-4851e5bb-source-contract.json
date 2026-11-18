@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "family": "kitchen_base",
+  "form": "door",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_base_door",
+  "params": {
+    "carcass": {
+      "default": "oak",
+      "description": "Carcass material",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 60,
+      "description": "Base cabinet depth",
+      "maximum": 70,
+      "minimum": 50,
+      "type": "number",
+      "unit": "cm"
+    },
+    "door": {
+      "default": "lacquer_cream",
+      "description": "Door material",
+      "enum": [
+        "lacquer_cream",
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 87,
+      "description": "Base cabinet height",
+      "maximum": 95,
+      "minimum": 75,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 60,
+      "description": "Base cabinet width",
+      "maximum": 90,
+      "minimum": 45,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_base_door",
+    "param_keys": [
+      "carcass",
+      "depth",
+      "door",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "f056b000666f31688a8a3a4203b988e2e5822c76326a7dc5b33124e89400c84b"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/kitchen_base.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

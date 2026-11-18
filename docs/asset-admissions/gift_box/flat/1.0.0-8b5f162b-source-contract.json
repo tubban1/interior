@@ -1,0 +1,139 @@
+{
+  "version": "1.0",
+  "family": "gift_box",
+  "form": "flat",
+  "generator": "interior_engine.catalog.items.gift_box:flat",
+  "params": {
+    "bow": {
+      "default": "on",
+      "description": "Bow on top",
+      "enum": [
+        "on",
+        "off"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 22,
+      "description": "Box depth (Y)",
+      "maximum": 50,
+      "minimum": 12,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 7,
+      "description": "Box height including the lid",
+      "maximum": 14,
+      "minimum": 3,
+      "type": "number",
+      "unit": "cm"
+    },
+    "paper": {
+      "default": "gift_kraft",
+      "description": "Wrapping paper / box board colour",
+      "enum": [
+        "gift_kraft",
+        "gift_cream",
+        "gift_sage",
+        "gift_ink",
+        "gift_clay"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "ribbon": {
+      "default": "cross",
+      "description": "Ribbon both ways or one band along X",
+      "enum": [
+        "cross",
+        "single"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "ribbon_color": {
+      "default": "ribbon_rust",
+      "description": "Satin ribbon colour",
+      "enum": [
+        "ribbon_ivory",
+        "ribbon_rust",
+        "ribbon_sage",
+        "ribbon_gold"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "ribbon_width": {
+      "default": 2.0,
+      "description": "Ribbon width",
+      "maximum": 4.0,
+      "minimum": 1.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "seed": {
+      "default": 2,
+      "description": "Variation seed (bow loop / tail angles)",
+      "maximum": 9999,
+      "minimum": 0,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 30,
+      "description": "Box width (X)",
+      "maximum": 50,
+      "minimum": 12,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "depth": {
+        "override": {
+          "default": 22,
+          "maximum": 50,
+          "minimum": 12
+        }
+      },
+      "height": {
+        "override": {
+          "default": 7,
+          "maximum": 14,
+          "minimum": 3
+        }
+      },
+      "ribbon_color": {
+        "override": {
+          "default": "ribbon_rust"
+        }
+      },
+      "width": {
+        "override": {
+          "default": 30,
+          "maximum": 50,
+          "minimum": 12
+        }
+      }
+    },
+    "generator": "interior_engine.catalog.items.gift_box:flat",
+    "param_keys": [
+      "bow",
+      "depth",
+      "height",
+      "paper",
+      "ribbon",
+      "ribbon_color",
+      "ribbon_width",
+      "seed",
+      "width"
+    ],
+    "schema_sha256": "858f8ba231a449de60a0342e116cdcecd69bb9eeca1ebbfcde4b88b4d772f95c"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/gift_box.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820"
+}

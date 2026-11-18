@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "family": "training_fliptop_table",
+  "form": "flip_top",
+  "generator": "interior_engine.catalog.items.training_fliptop_table:flip_top",
+  "params": {
+    "depth": {
+      "default": 65,
+      "description": "Worktop depth cm",
+      "maximum": 75,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    },
+    "frame": {
+      "default": "metal_dark",
+      "description": "Support finish",
+      "enum": [
+        "metal_dark",
+        "metal_light"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 74,
+      "description": "Worktop height cm",
+      "maximum": 78,
+      "minimum": 70,
+      "type": "number",
+      "unit": "cm"
+    },
+    "leg_inset": {
+      "default": 18,
+      "description": "Support offset from ends cm",
+      "maximum": 26,
+      "minimum": 13,
+      "type": "number",
+      "unit": "cm"
+    },
+    "top": {
+      "default": "oak",
+      "description": "Worktop finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "top_thickness": {
+      "default": 2.8,
+      "description": "Panel thickness cm",
+      "maximum": 4,
+      "minimum": 2.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "wheel_radius": {
+      "default": 4,
+      "description": "Caster radius cm",
+      "maximum": 5,
+      "minimum": 3,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 140,
+      "description": "Table width cm",
+      "maximum": 180,
+      "minimum": 110,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.training_fliptop_table:flip_top",
+    "param_keys": [
+      "depth",
+      "frame",
+      "height",
+      "leg_inset",
+      "top",
+      "top_thickness",
+      "wheel_radius",
+      "width"
+    ],
+    "schema_sha256": "2a8dbb682cbf44a4d956598a4c0b06ef0f0352f9b3e96b57b68cbf30921cff61"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/training_fliptop_table.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:training_fliptop_table/form:flip_top",
+  "attempt_id": "claude-c1-training-fliptop-table-flip-top-a3a9a40",
+  "contract_sha256": "2f90a66f409114429db4eb3e97885b923dbd4e57158195979926c75bf613be9d",
+  "source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:34.381455+00:00",
+  "previous_packet_sha256": "6de3f023376193e5992c15efc17cb81af2e5832f55aed56c61e66318950e80f6",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "bf218317086817bffc4f1c4798522082dad1cfe2a7b242666ee5b5fd4b841379"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "428fd1c9825f2ea6094370323837c8aefe0009d63befdcece1f80abdc2172750"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "67e3ebb7d25f3e5f1d6498882240f1d0de3058b6ce116bb3ac3e06132d2655f7"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "264b529f374e49e0aa5e7778666477c29200690157ecf50cbc850d34fcaf9006"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "0a6eca5b284f6288fc87e40dac14b0de476c1a46683e935366d0a11ea59396fc"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "fb714fe93da0740a761ea094fe919e278a52d076825b607bfcaed65ba5b8faf6"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "d1f3a23db5253c2e53b61ec6fb68996a7de9ce784e4da423f9486d0dc613ebdc"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "family": "dishwasher",
+  "form": "freestanding",
+  "generator": "interior_engine.catalog.items.dishwasher:freestanding",
+  "params": {
+    "body": {
+      "default": "stainless",
+      "description": "Carcass",
+      "enum": [
+        "stainless",
+        "metal_dark",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "control": {
+      "default": "metal_dark",
+      "description": "Control panel strip",
+      "enum": [
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 60,
+      "description": "Freestanding washer depth",
+      "maximum": 69,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    },
+    "front": {
+      "default": "stainless",
+      "description": "Door front",
+      "enum": [
+        "stainless",
+        "lacquer_cream",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 85,
+      "description": "Standard workingtop height",
+      "maximum": 91,
+      "minimum": 80,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 60,
+      "description": "Appliance outside width",
+      "maximum": 65,
+      "minimum": 45,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.dishwasher:freestanding",
+    "param_keys": [
+      "body",
+      "control",
+      "depth",
+      "front",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "4b6f2d11d31fe651398b55f8ed689ff497576b7f7ec568e9fa0c6da08875a4ed"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/dishwasher.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

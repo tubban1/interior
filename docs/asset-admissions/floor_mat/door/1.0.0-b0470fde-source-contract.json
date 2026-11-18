@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "family": "floor_mat",
+  "form": "door",
+  "generator": "interior_engine.catalog.items.floor_mat:door",
+  "params": {
+    "border_width": {
+      "default": 2.5,
+      "description": "Fixed edge binding strip width",
+      "maximum": 5,
+      "minimum": 2.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "depth": {
+      "default": 45,
+      "description": "Doorway mat front-to-back depth",
+      "maximum": 65,
+      "minimum": 35,
+      "type": "number",
+      "unit": "cm"
+    },
+    "edge": {
+      "default": "rubber_black",
+      "description": "Flexible border binding material; backing remains rubber_black",
+      "enum": [
+        "rubber_black",
+        "vinyl_charcoal",
+        "woven_binding_ink"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "pile": {
+      "default": "jute_rug",
+      "description": "Coir (jute_rug) or woven fibre pile",
+      "enum": [
+        "jute_rug",
+        "linen_oat",
+        "fabric_clay",
+        "fabric_ink",
+        "sofa_fabric"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "ridge_pitch": {
+      "default": 3.4,
+      "description": "Actual woven pile row repeat pitch",
+      "maximum": 5,
+      "minimum": 2.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 75,
+      "description": "Doorway mat length",
+      "maximum": 100,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.floor_mat:door",
+    "param_keys": [
+      "border_width",
+      "depth",
+      "edge",
+      "pile",
+      "ridge_pitch",
+      "width"
+    ],
+    "schema_sha256": "13276c579003fccbe7e8e72052c7890fb16ce327a3501aea9d5d9c9e98804579"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/floor_mat.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

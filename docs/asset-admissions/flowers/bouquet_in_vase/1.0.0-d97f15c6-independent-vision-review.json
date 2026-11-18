@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "flowers/bouquet_in_vase",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "source_glb_sha256": "d97f15c65ad21ab75aece2f4fd8b6d6e65f2d4aef9e450c7c1cab490f7304f77",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f5\\renders\\flowers__bouquet_in_vase\\sheet.png",
+  "observations": "Bouquet of pink ranunculus and white daisies with eucalyptus in a clear waisted glass vase with water. Petals, daisy centres and stems are convincing, stems visibly pass through the water and vase; arrangement is balanced from all angles.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "d97f15c65ad21ab75aece2f4fd8b6d6e65f2d4aef9e450c7c1cab490f7304f77",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "810267f0c4a53eecd87fb7253dd1adae3475d03043a49be75019f21e901899a6"
+  },
+  "reviewed_utc": "2026-11-17T17:53:53.410678+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

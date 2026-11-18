@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:mobile_whiteboard_stand/form:double_sided",
+  "attempt_id": "claude-c1-mobile-whiteboard-stand-double-sided-b907058",
+  "contract_sha256": "487744b655ae1f94f541cce1904fa70e85558ed770b4f066ce6a4ff177f3eecf",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:03.520631+00:00",
+  "previous_packet_sha256": "3ee516ce75e0c6f864be6a108f4f8ddba45fb291947f1145eccba1f842b37cca",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2bb7112a08e4955646ef1f15a953e3b25425095df1135e026f45a64bf4ddf32f"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "dfc139cca0048456ddb67736ca9f91bf8fc720a2476574246bd208fd7d277914"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "ffd2cb740dbf1878561f53fa1cbc07ab437322dfd3c77fe129b65628c170bb9e"
+    }
+  ]
+}

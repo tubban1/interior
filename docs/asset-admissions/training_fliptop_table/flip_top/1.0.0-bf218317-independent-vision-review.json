@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "training_fliptop_table/flip_top",
+  "source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "source_glb_sha256": "bf218317086817bffc4f1c4798522082dad1cfe2a7b242666ee5b5fd4b841379",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f1\\renders\\training_fliptop_table__flip_top\\sheet.png",
+  "observations": "A 140x65x74 mobile training table with an oak top, dark H-frame, hinge blocks and casters with brake tabs. The oak grain and edge band read well and the structure is coherent from all views. Clean and catalog-worthy.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "bf218317086817bffc4f1c4798522082dad1cfe2a7b242666ee5b5fd4b841379",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "264b529f374e49e0aa5e7778666477c29200690157ecf50cbc850d34fcaf9006"
+  },
+  "reviewed_utc": "2026-11-17T11:59:20.671401+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "curtain/straight",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "source_glb_sha256": "0c5eab93fca9348173a5c3727be278ddb37855930236872e4e529cb024fd570a",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f5b\\renders\\curtain__straight\\sheet.png",
+  "observations": "A pair of oat linen panels on a brass rod with rings, finials and wall brackets, 230 cm wide and about 243 cm tall overall. The panels hang from the rings with regular vertical folds and a hemmed bottom, and the rod, rings and brackets connect cleanly. The drape is somewhat uniform and wavy but reads as a believable, contemporary floor-length curtain from front, back and three-quarter views.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "0c5eab93fca9348173a5c3727be278ddb37855930236872e4e529cb024fd570a",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "36395c6a372f6a55bfe40df8028793591ce6e7cdd0f1eb1666235fa50774fd67"
+  },
+  "reviewed_utc": "2026-11-17T18:05:47.061332+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

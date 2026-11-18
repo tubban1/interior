@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "vase/cylinder",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "source_glb_sha256": "ab80e4ea716898746b07ad1c8de4b0199d703e4513aaddd07db62b4f7362b60f",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f2\\renders\\vase__cylinder\\sheet.png",
+  "observations": "Cream ceramic cylinder vase with subtle throwing rings and a rim, holding eucalyptus stems with two leaf tones. Stems sit inside the mouth, scale plausible.",
+  "images_examined": [
+    "sheet.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ab80e4ea716898746b07ad1c8de4b0199d703e4513aaddd07db62b4f7362b60f",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "8b818def29b97938a7de89f7b56c208d0bd7d70b990cd1780e98b9f0152b793b"
+  },
+  "reviewed_utc": "2026-11-17T13:37:31.746751+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

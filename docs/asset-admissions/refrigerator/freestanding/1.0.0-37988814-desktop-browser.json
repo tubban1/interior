@@ -1,0 +1,29 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "refrigerator/freestanding",
+  "expected_sha256": "37988814b5c456a6a8ec925a91238323c49e8fce64d163c5e5877393be393914",
+  "actual_sha256": "37988814b5c456a6a8ec925a91238323c49e8fce64d163c5e5877393be393914",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.6671,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Frefrigerator%2Ffreestanding%2F1.0.0%2F37988814b5c456a6a8ec925a91238323c49e8fce64d163c5e5877393be393914.glb&sha=37988814b5c456a6a8ec925a91238323c49e8fce64d163c5e5877393be393914",
+  "chrome_version": "Chrome/157.0.8103.80",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:37988814b5c4... | meshes=28 materials=5 PBR=28 base-color maps=7 normals=28 | bytes=620396",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "6d5c841f1c40201884d3d1b8c2807bfc0855948b5fcb968207cf55abc09ca05b",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1795029230404.685,\"url\":\"http://127.0.0.1:8915/fav"
+    }
+  ],
+  "checked_at": "2026-11-18T19:13:56.266Z"
+}

@@ -1,0 +1,180 @@
+{
+  "actual_params": {
+    "body": "walnut",
+    "depth": 78,
+    "height": 108,
+    "metal": "metal_dark",
+    "return_length": 100,
+    "signing_height": 76,
+    "top": "lacquer_cream",
+    "top_thickness": 3,
+    "width": 210
+  },
+  "bbox_cm": {
+    "max": [
+      105.0,
+      123.0,
+      108.0
+    ],
+    "min": [
+      -105.0,
+      -39.0,
+      0.0
+    ],
+    "size": [
+      210.0,
+      162.0,
+      108.0
+    ]
+  },
+  "clamps": [],
+  "family": "reception_desk",
+  "form": "return_counter",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 20,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "reception_desk_return_counter_88867d68fa5bd0c1",
+  "layout_rules": [
+    {
+      "description": "Visitor approach at front; keep rear staff access and return clear.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        105.0,
+        123.0,
+        108.0
+      ],
+      "min": [
+        -105.0,
+        -39.0,
+        0.0
+      ],
+      "size": [
+        210.0,
+        162.0,
+        108.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 110,
+      "front": 120,
+      "left": 90,
+      "right": 90
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "accessible_compliance_certified": false,
+        "floor_mounted": true
+      },
+      "fixed_parts": [
+        "public_privacy_fascia",
+        "staff_keyboard_worktop",
+        "perpendicular_staff_return",
+        "accessible_signing_ledge"
+      ],
+      "material_slots": {
+        "body": "casework",
+        "metal": "hardware",
+        "top": "work_surface"
+      },
+      "stretch_zone": [
+        "visitor_high_ledge",
+        "staff_keyboard_worktop"
+      ]
+    },
+    "description": "Office reception desk with raised visitor ledge over a privacy fascia, lowered accessible signing section, staff worktop continuing into a perpendicular return with an end storage pedestal; accessibility requires local validation.",
+    "mount": "floor",
+    "role": "work",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          27.6,
+          -30.42,
+          108
+        ],
+        "kind": "work_surface",
+        "max_load_kg": 15,
+        "name": "visitor_ledge",
+        "size_cm": [
+          154.8,
+          17.16
+        ],
+        "surface_height_cm": 108
+      },
+      {
+        "center_cm": [
+          -76.65,
+          0,
+          76
+        ],
+        "kind": "work_surface",
+        "max_load_kg": 15,
+        "name": "accessible_signing_ledge",
+        "size_cm": [
+          56.7,
+          78
+        ],
+        "surface_height_cm": 76
+      },
+      {
+        "center_cm": [
+          78.0,
+          81.0,
+          86
+        ],
+        "kind": "work_surface",
+        "max_load_kg": 35,
+        "name": "staff_return",
+        "size_cm": [
+          54,
+          84.0
+        ],
+        "surface_height_cm": 86
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "edcd265c2563a1cd145817ea1328bff34c337b17184f97a59781f0c12628cea1",
+  "version": "1.0"
+}

@@ -1,5 +1,5 @@
 {
-  "count": 197,
+  "count": 222,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -73,19 +73,30 @@
     "crib",
     "curtain",
     "cushion",
+    "daybed",
     "decorative_bowl",
+    "decorative_box",
+    "decorative_screen",
     "dehumidifier",
     "desk",
+    "desk_hutch",
+    "desk_lamp",
     "detergent_shelf",
+    "dishwasher",
     "document_tray",
     "drawing_table",
     "dryer",
     "drying_rack",
     "dumbbell_rack",
+    "exercise_bike",
+    "exercise_mat",
     "fan",
+    "floor_mat",
     "flowers",
+    "food_prep_station",
     "freezer",
     "fruit_bowl",
+    "garage_cabinet",
     "garden_bench",
     "garden_bollard",
     "garden_chair",
@@ -95,19 +106,27 @@
     "gift_box",
     "headboard",
     "home_climbing_wall",
+    "kitchen_base",
+    "kitchen_faucet",
+    "kitchen_island",
     "kitchen_sink",
+    "kitchen_tall",
     "knife_block",
     "lamp",
     "laundry_cabinet",
     "media_console",
     "microwave",
     "mirror",
+    "mobile_whiteboard_stand",
     "monitor_arm",
+    "mouse_pad",
     "office_chair",
+    "office_supply_island",
     "ottoman",
     "outdoor_rug",
     "outdoor_shower",
     "outdoor_storage",
+    "pantry_pullout",
     "pegboard",
     "pet_bed",
     "picture_frame",
@@ -115,6 +134,10 @@
     "plant_pot",
     "plant_stand",
     "plant_table",
+    "reception_desk",
+    "refrigerator",
+    "retail_gondola_unit",
+    "retail_slatwall_bay",
     "rug",
     "screen_fabric",
     "serving_cart",
@@ -136,6 +159,7 @@
     "toaster",
     "tool_chest",
     "toy_storage",
+    "training_fliptop_table",
     "tray",
     "tray_table",
     "tv",
@@ -148,6 +172,7 @@
     "vehicle_shelter",
     "wall_washer",
     "wardrobe",
+    "washing_machine",
     "washing_utility_sink",
     "workbench",
     "workbench_desk"
@@ -15964,6 +15989,197 @@
     {
       "bbox_cm": {
         "max": [
+          46.5,
+          100.0,
+          80.5
+        ],
+        "min": [
+          -46.5,
+          -100.0,
+          0.0
+        ],
+        "size": [
+          93.0,
+          200.0,
+          80.5
+        ]
+      },
+      "default_params": {
+        "bolster": "sofa_fabric",
+        "fabric": "linen_oat",
+        "frame": "oak",
+        "height": 44,
+        "length": 200,
+        "width": 93
+      },
+      "dimension_parameters": {
+        "height": {
+          "default": 44,
+          "maximum": 50,
+          "minimum": 38,
+          "unit": "cm"
+        },
+        "length": {
+          "default": 200,
+          "maximum": 215,
+          "minimum": 184,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 93,
+          "maximum": 110,
+          "minimum": 83,
+          "unit": "cm"
+        }
+      },
+      "family": "daybed",
+      "form": "single",
+      "layout_rules": [
+        {
+          "description": "Long back should align with a wall while allowing full mattress access.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            46.5,
+            100.0,
+            80.5
+          ],
+          "min": [
+            -46.5,
+            -100.0,
+            0.0
+          ],
+          "size": [
+            93.0,
+            200.0,
+            80.5
+          ]
+        },
+        "clearance_cm": {
+          "front": 65,
+          "side": 30
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "raised_base",
+            "long_sleep_surface",
+            "long_back_structure"
+          ],
+          "material_slots": {
+            "bolsters": "fabric",
+            "fabric": "fabric",
+            "structure": "wood"
+          },
+          "repeat_modules": [
+            "upholstered_back_pad_0",
+            "upholstered_back_pad_1",
+            "upholstered_back_pad_2"
+          ]
+        },
+        "description": "Single daybed with distinct low upholstered back, three padded segments, mattress surface and end bolsters. Converts living room into resting space.",
+        "mount": "floor",
+        "role": "sleeping",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              47
+            ],
+            "kind": "bed",
+            "max_load_kg": 145,
+            "name": "cushioned_daybed",
+            "size_cm": [
+              83,
+              188
+            ],
+            "surface_height_cm": 47
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "bolster": {
+          "default": "sofa_fabric",
+          "description": "Removable roll pillows",
+          "enum": [
+            "sofa_fabric",
+            "linen_oat"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "fabric": {
+          "default": "linen_oat",
+          "description": "Daybed sleep cushion/back",
+          "enum": [
+            "linen_oat",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "frame": {
+          "default": "oak",
+          "description": "Visible timber",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 44,
+          "description": "Sleeping surface rise",
+          "maximum": 50,
+          "minimum": 38,
+          "type": "number",
+          "unit": "cm"
+        },
+        "length": {
+          "default": 200,
+          "description": "Daybed longitudinal length",
+          "maximum": 215,
+          "minimum": 184,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 93,
+          "description": "Daybed seated depth",
+          "maximum": 110,
+          "minimum": 83,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            47
+          ],
+          "kind": "bed",
+          "max_load_kg": 145,
+          "name": "cushioned_daybed",
+          "size_cm": [
+            83,
+            188
+          ],
+          "surface_height_cm": 47
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
           17.0,
           17.0,
           16.955
@@ -16081,6 +16297,270 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 34,
           "minimum": 34,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          16.5,
+          12.0,
+          17.0
+        ],
+        "min": [
+          -16.5,
+          -12.0,
+          0.0
+        ],
+        "size": [
+          33.0,
+          24.0,
+          17.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 24,
+        "height": 17,
+        "trim": "metal_dark",
+        "width": 33
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 24,
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 17,
+          "maximum": 20.4,
+          "minimum": 13.6,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 33,
+          "maximum": 39.6,
+          "minimum": 26.4,
+          "unit": "cm"
+        }
+      },
+      "family": "decorative_box",
+      "form": "rect",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            16.5,
+            12.0,
+            17.0
+          ],
+          "min": [
+            -16.5,
+            -12.0,
+            0.0
+          ],
+          "size": [
+            33.0,
+            24.0,
+            17.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Lidded decorative keepsake box with base, visible inset lip and raised pull",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 24,
+          "description": "External depth cm",
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 17,
+          "description": "External height cm",
+          "maximum": 20.4,
+          "minimum": 13.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 33,
+          "description": "External width cm",
+          "maximum": 39.6,
+          "minimum": 26.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          89.936,
+          13.936,
+          170.0
+        ],
+        "min": [
+          -89.936,
+          -13.936,
+          0.0
+        ],
+        "size": [
+          179.872,
+          27.872,
+          170.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 28,
+        "height": 170,
+        "trim": "metal_dark",
+        "width": 180
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 28,
+          "maximum": 33.6,
+          "minimum": 22.4,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 170,
+          "maximum": 204.0,
+          "minimum": 136.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 180,
+          "maximum": 216.0,
+          "minimum": 144.0,
+          "unit": "cm"
+        }
+      },
+      "family": "decorative_screen",
+      "form": "slatted",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            89.936,
+            13.936,
+            170.0
+          ],
+          "min": [
+            -89.936,
+            -13.936,
+            0.0
+          ],
+          "size": [
+            179.872,
+            27.872,
+            170.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Three framed room divider panels with individual vertical timber slats, hinges and stabilizing feet",
+        "mount": "floor",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 28,
+          "description": "External depth cm",
+          "maximum": 33.6,
+          "minimum": 22.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 170,
+          "description": "External height cm",
+          "maximum": 204.0,
+          "minimum": 136.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 180,
+          "description": "External width cm",
+          "maximum": 216.0,
+          "minimum": 144.0,
           "type": "number",
           "unit": "cm"
         }
@@ -16586,6 +17066,380 @@
     {
       "bbox_cm": {
         "max": [
+          60.0,
+          13.5,
+          82.0
+        ],
+        "min": [
+          -60.0,
+          -13.5,
+          0.0
+        ],
+        "size": [
+          120.0,
+          27.0,
+          82.0
+        ]
+      },
+      "default_params": {
+        "accent": "lacquer_sage",
+        "body": "oak",
+        "depth": 27,
+        "height": 82,
+        "tiers": 3,
+        "width": 120
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 27,
+          "maximum": 36,
+          "minimum": 22,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 82,
+          "maximum": 105,
+          "minimum": 69,
+          "unit": "cm"
+        },
+        "tiers": {
+          "default": 3,
+          "maximum": 4,
+          "minimum": 2,
+          "unit": "count"
+        },
+        "width": {
+          "default": 120,
+          "maximum": 155,
+          "minimum": 95,
+          "unit": "cm"
+        }
+      },
+      "family": "desk_hutch",
+      "form": "shelf",
+      "layout_rules": [
+        {
+          "description": "Attach to stable desk with central screen clearance and no monitor obstruction.",
+          "relation": "on"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.0,
+            13.5,
+            82.0
+          ],
+          "min": [
+            -60.0,
+            -13.5,
+            0.0
+          ],
+          "size": [
+            120.0,
+            27.0,
+            82.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 20
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "fix_to_desk_required": true,
+            "monitor_space_min_cm": 55
+          },
+          "fixed_parts": [
+            "long_bridge_top",
+            "outer_tower_end_left",
+            "outer_tower_end_right"
+          ],
+          "material_slots": {
+            "accent_shelves": "wood_or_lacquer",
+            "carcass": "wood"
+          },
+          "repeat_modules": [
+            "hutch_shelf_left_0",
+            "hutch_shelf_left_1",
+            "hutch_shelf_left_2",
+            "hutch_shelf_right_0",
+            "hutch_shelf_right_1",
+            "hutch_shelf_right_2"
+          ]
+        },
+        "description": "Bridge-shaped desk hutch with two open side towers, overhead cubbies and real central monitor opening; mounting to desk not certified.",
+        "mount": "surface",
+        "role": "workstations",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              55
+            ],
+            "kind": "shelf",
+            "max_load_kg": 8,
+            "name": "upper_cubby",
+            "size_cm": [
+              66,
+              21
+            ],
+            "surface_height_cm": 55
+          }
+        ]
+      },
+      "mount": "surface",
+      "params": {
+        "accent": {
+          "default": "lacquer_sage",
+          "description": "Contrasting shelf faces",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "body": {
+          "default": "oak",
+          "description": "Carcass panels",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 27,
+          "description": "Hutch shelf depth",
+          "maximum": 36,
+          "minimum": 22,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 82,
+          "description": "Height above desktop",
+          "maximum": 105,
+          "minimum": 69,
+          "type": "number",
+          "unit": "cm"
+        },
+        "tiers": {
+          "default": 3,
+          "description": "Per-side open cubby shelves",
+          "maximum": 4,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "count"
+        },
+        "width": {
+          "default": 120,
+          "description": "Desk hutch bridge total width",
+          "maximum": 155,
+          "minimum": 95,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            55
+          ],
+          "kind": "shelf",
+          "max_load_kg": 8,
+          "name": "upper_cubby",
+          "size_cm": [
+            66,
+            21
+          ],
+          "surface_height_cm": 55
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          40.941,
+          10.0,
+          52.96
+        ],
+        "min": [
+          -27.3,
+          -10.0,
+          0.0
+        ],
+        "size": [
+          68.241,
+          20.0,
+          52.96
+        ]
+      },
+      "default_params": {
+        "base_diameter": 20,
+        "diffuser": "glass_opal",
+        "height": 53,
+        "housing": "lacquer_sage",
+        "neck": "brass",
+        "reach": 36,
+        "shade_diameter": 17
+      },
+      "dimension_parameters": {
+        "base_diameter": {
+          "default": 20,
+          "maximum": 27,
+          "minimum": 17,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 53,
+          "maximum": 70,
+          "minimum": 42,
+          "unit": "cm"
+        },
+        "reach": {
+          "default": 36,
+          "maximum": 48,
+          "minimum": 25,
+          "unit": "cm"
+        },
+        "shade_diameter": {
+          "default": 17,
+          "maximum": 23,
+          "minimum": 13,
+          "unit": "cm"
+        }
+      },
+      "family": "desk_lamp",
+      "form": "gooseneck",
+      "layout_rules": [
+        {
+          "description": "Set on stable desk near work surface; head overhang needs clearance.",
+          "relation": "on"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            40.941,
+            10.0,
+            52.96
+          ],
+          "min": [
+            -27.3,
+            -10.0,
+            0.0
+          ],
+          "size": [
+            68.241,
+            20.0,
+            52.96
+          ]
+        },
+        "clearance_cm": {
+          "front": 20,
+          "side": 10
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "lumens_and_electrical_rating_unverified": true
+          },
+          "fixed_parts": [
+            "weighted_desk_foot",
+            "true_bent_gooseneck",
+            "tapered_lamp_shade",
+            "internal_opal_light"
+          ],
+          "material_slots": {
+            "diffuser": "opal_glass",
+            "shade": "metal",
+            "stem": "metal"
+          }
+        },
+        "description": "Gooseneck desk reading lamp with smooth curved stem in brass ferrules, socketed hollow tilted shade with lamp holder and opal bulb, weighted base with push switch and a desk-lying cord with plug; not an electrical product.",
+        "mount": "surface",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "base_diameter": {
+          "default": 20,
+          "description": "Heavy weighted-base footprint",
+          "maximum": 27,
+          "minimum": 17,
+          "type": "number",
+          "unit": "cm"
+        },
+        "diffuser": {
+          "default": "glass_opal",
+          "description": "Bulb/diffuser appearance",
+          "enum": [
+            "glass_opal",
+            "bulb_opal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 53,
+          "description": "Desktop lamp top elevation",
+          "maximum": 70,
+          "minimum": 42,
+          "type": "number",
+          "unit": "cm"
+        },
+        "housing": {
+          "default": "lacquer_sage",
+          "description": "Shade and foot colour",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "neck": {
+          "default": "brass",
+          "description": "Flexible stem colour",
+          "enum": [
+            "brass",
+            "metal_dark",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "reach": {
+          "default": 36,
+          "description": "Gooseneck horizontal head extension",
+          "maximum": 48,
+          "minimum": 25,
+          "type": "number",
+          "unit": "cm"
+        },
+        "shade_diameter": {
+          "default": 17,
+          "description": "Conical shade opening diameter",
+          "maximum": 23,
+          "minimum": 13,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           37.5,
           21.5,
           59.0
@@ -16737,6 +17591,170 @@
           "surface_height_cm": 59
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          30.2,
+          30.0,
+          85.0
+        ],
+        "min": [
+          -30.2,
+          -33.9,
+          0.0
+        ],
+        "size": [
+          60.4,
+          63.9,
+          85.0
+        ]
+      },
+      "default_params": {
+        "body": "stainless",
+        "control": "metal_dark",
+        "depth": 60,
+        "front": "stainless",
+        "height": 85,
+        "width": 60
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 60,
+          "maximum": 69,
+          "minimum": 55,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 85,
+          "maximum": 91,
+          "minimum": 80,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "maximum": 65,
+          "minimum": 45,
+          "unit": "cm"
+        }
+      },
+      "family": "dishwasher",
+      "form": "freestanding",
+      "layout_rules": [
+        {
+          "description": "Keep front door swing and hose/access gap; no real plumbing connections.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.2,
+            30.0,
+            85.0
+          ],
+          "min": [
+            -30.2,
+            -33.9,
+            0.0
+          ],
+          "size": [
+            60.4,
+            63.9,
+            85.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 85
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "electrical_plumbing_certification": false
+          },
+          "fixed_parts": [
+            "sealed_carcass",
+            "front_hinged_door",
+            "control_banner"
+          ],
+          "material_slots": {
+            "carcass": "metal",
+            "controls": "metal",
+            "door": "metal_or_lacquer"
+          },
+          "repeat_modules": [
+            "program_indicator_0",
+            "program_indicator_1",
+            "program_indicator_2",
+            "program_indicator_3",
+            "program_indicator_4"
+          ]
+        },
+        "description": "Freestanding dishwasher with actual door panel, control strip and vented kick plate. Plumbing and electrical systems illustrative only.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "stainless",
+          "description": "Carcass",
+          "enum": [
+            "stainless",
+            "metal_dark",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "control": {
+          "default": "metal_dark",
+          "description": "Control panel strip",
+          "enum": [
+            "metal_dark",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 60,
+          "description": "Freestanding washer depth",
+          "maximum": 69,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front": {
+          "default": "stainless",
+          "description": "Door front",
+          "enum": [
+            "stainless",
+            "lacquer_cream",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 85,
+          "description": "Standard workingtop height",
+          "maximum": 91,
+          "minimum": 80,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "description": "Appliance outside width",
+          "maximum": 65,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {
@@ -17476,6 +18494,276 @@
     {
       "bbox_cm": {
         "max": [
+          72.5,
+          32.5,
+          110.0
+        ],
+        "min": [
+          -72.5,
+          -32.5,
+          -0.0
+        ],
+        "size": [
+          145.0,
+          65.0,
+          110.0
+        ]
+      },
+      "default_params": {
+        "depth": 65,
+        "finish": "lacquer_cream",
+        "height": 110,
+        "width": 145
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 65,
+          "maximum": 74.75,
+          "minimum": 55.25,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 110,
+          "maximum": 126.5,
+          "minimum": 93.5,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 145,
+          "maximum": 166.75,
+          "minimum": 123.25,
+          "unit": "cm"
+        }
+      },
+      "family": "exercise_bike",
+      "form": "recumbent",
+      "layout_rules": [
+        {
+          "description": "Reference clearance and placement only",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            72.5,
+            32.5,
+            110.0
+          ],
+          "min": [
+            -72.5,
+            -32.5,
+            -0.0
+          ],
+          "size": [
+            145.0,
+            65.0,
+            110.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "frame": "metal_dark",
+            "grips": "rubber_black",
+            "housing": "vinyl_charcoal",
+            "housing_panels": "lacquer_cream",
+            "upholstery": "leather_black"
+          },
+          "topology": "connected recumbent cycle: stabiliser feet, main beam, seat rail and carriage, welded seat frame (base plate, column, rear brace, back upright with mounting plate) carrying a separate padded seat cushion and a tall reclined backrest pad, hip-height side handles, compact teardrop drive housing, crank bosses, crank arms and strapped platform pedals, console mast with resistance knob and clamped bull-horn handlebar, console with display and keys"
+        },
+        "description": "Distinct functional topology for exercise_bike/recumbent; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 65,
+          "description": "Assembled depth cm",
+          "maximum": 74.75,
+          "minimum": 55.25,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "lacquer_cream",
+          "description": "Housing side-panel finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 110,
+          "description": "Assembled height cm",
+          "maximum": 126.5,
+          "minimum": 93.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 145,
+          "description": "Assembled width cm",
+          "maximum": 166.75,
+          "minimum": 123.25,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          90.0,
+          32.5,
+          8.681
+        ],
+        "min": [
+          -90.0,
+          -32.5,
+          0.0
+        ],
+        "size": [
+          180.0,
+          65.0,
+          8.681
+        ]
+      },
+      "default_params": {
+        "depth": 65,
+        "finish": "oak",
+        "height": 1.0,
+        "width": 180
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 65,
+          "maximum": 74.75,
+          "minimum": 55.25,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 1.0,
+          "maximum": 1.5,
+          "minimum": 0.6,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 180,
+          "maximum": 207.0,
+          "minimum": 153.0,
+          "unit": "cm"
+        }
+      },
+      "family": "exercise_mat",
+      "form": "fitness",
+      "layout_rules": [
+        {
+          "description": "Reference clearance and placement only",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            90.0,
+            32.5,
+            8.681
+          ],
+          "min": [
+            -90.0,
+            -32.5,
+            0.0
+          ],
+          "size": [
+            180.0,
+            65.0,
+            8.681
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "emboss": {
+            "depth_cm": 0.22,
+            "rib_pitch_cm": 1.998,
+            "smooth_margin_cm": 1.6
+          },
+          "material_slots": {
+            "base_layer": "vinyl_charcoal",
+            "main": "felt_sage"
+          },
+          "roll": {
+            "flat_length_cm": 175.66,
+            "turns": 2.25
+          },
+          "topology": "single closed two-layer TPE foam mat, far end partly rolled, rounded corners and top edges, integral transverse grip ribs"
+        },
+        "description": "Two-layer TPE fitness / yoga mat, sage grip face with transverse ribs over a charcoal base, shown with the far end partly rolled; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 65,
+          "description": "Assembled depth cm",
+          "maximum": 74.75,
+          "minimum": 55.25,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Existing PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 1.0,
+          "description": "Foam thickness cm",
+          "maximum": 1.5,
+          "minimum": 0.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 180,
+          "description": "Assembled width cm",
+          "maximum": 207.0,
+          "minimum": 153.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           56.05,
           55.105,
           35.0
@@ -17599,6 +18887,193 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 118,
           "minimum": 118,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          37.5,
+          22.5,
+          1.66
+        ],
+        "min": [
+          -37.5,
+          -22.5,
+          0.0
+        ],
+        "size": [
+          75.0,
+          45.0,
+          1.66
+        ]
+      },
+      "default_params": {
+        "border_width": 2.5,
+        "depth": 45,
+        "edge": "rubber_black",
+        "pile": "jute_rug",
+        "ridge_pitch": 3.4,
+        "width": 75
+      },
+      "dimension_parameters": {
+        "border_width": {
+          "default": 2.5,
+          "maximum": 5,
+          "minimum": 2.5,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 45,
+          "maximum": 65,
+          "minimum": 35,
+          "unit": "cm"
+        },
+        "ridge_pitch": {
+          "default": 3.4,
+          "maximum": 5,
+          "minimum": 2.5,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 75,
+          "maximum": 100,
+          "minimum": 55,
+          "unit": "cm"
+        }
+      },
+      "family": "floor_mat",
+      "form": "door",
+      "layout_rules": [
+        {
+          "description": "Keep door sweep clearance and avoid tripping hazards; anti-slip requires verified product.",
+          "relation": "floor"
+        },
+        {
+          "description": "Place near entry threshold but do not overlap door arc.",
+          "relation": "near"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            37.5,
+            22.5,
+            1.66
+          ],
+          "min": [
+            -37.5,
+            -22.5,
+            0.0
+          ],
+          "size": [
+            75.0,
+            45.0,
+            1.66
+          ]
+        },
+        "clearance_cm": {
+          "behind": 0,
+          "front": 0,
+          "side": 0
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "ground_contact": [
+              0,
+              0,
+              0
+            ],
+            "slip_rating_requires_product_test": true,
+            "walkway_clearance_cm": 60
+          },
+          "fixed_parts": [
+            "non_slip_backing",
+            "bound_edge"
+          ],
+          "material_slots": {
+            "backing": "rubber_black_visual_only_not_certified",
+            "binding": "rubber_vinyl_or_woven",
+            "pile": "coir_or_fabric"
+          },
+          "repeat_modules": [
+            "fiber_field"
+          ],
+          "stretch_zone": [
+            "fiber_field",
+            "non_slip_backing",
+            "bound_edge"
+          ],
+          "woven_rows": {
+            "count": 12,
+            "edge_to_edge": true,
+            "pitch_cm": 3.375,
+            "relief": "soft wandering rows under fibre-clump noise"
+          }
+        },
+        "description": "Thin coir entrance mat: brushed fibre pile with soft rows, one-piece low rounded rubber binding and hidden backing. Slip resistance not certified.",
+        "mount": "floor",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "border_width": {
+          "default": 2.5,
+          "description": "Fixed edge binding strip width",
+          "maximum": 5,
+          "minimum": 2.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 45,
+          "description": "Doorway mat front-to-back depth",
+          "maximum": 65,
+          "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        },
+        "edge": {
+          "default": "rubber_black",
+          "description": "Flexible border binding material; backing remains rubber_black",
+          "enum": [
+            "rubber_black",
+            "vinyl_charcoal",
+            "woven_binding_ink"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "pile": {
+          "default": "jute_rug",
+          "description": "Coir (jute_rug) or woven fibre pile",
+          "enum": [
+            "jute_rug",
+            "linen_oat",
+            "fabric_clay",
+            "fabric_ink",
+            "sofa_fabric"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "ridge_pitch": {
+          "default": 3.4,
+          "description": "Actual woven pile row repeat pitch",
+          "maximum": 5,
+          "minimum": 2.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 75,
+          "description": "Doorway mat length",
+          "maximum": 100,
+          "minimum": 55,
           "type": "number",
           "unit": "cm"
         }
@@ -17814,6 +19289,124 @@
           "minimum": 10,
           "type": "number",
           "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          50.0,
+          32.5,
+          92.0
+        ],
+        "min": [
+          -50.0,
+          -32.5,
+          0.0
+        ],
+        "size": [
+          100.0,
+          65.0,
+          92.0
+        ]
+      },
+      "default_params": {
+        "depth": 65,
+        "height": 92,
+        "width": 100,
+        "wood": "oak"
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 65,
+          "maximum": 95,
+          "minimum": 45,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 92,
+          "maximum": 110,
+          "minimum": 75,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 100,
+          "maximum": 180,
+          "minimum": 65,
+          "unit": "cm"
+        }
+      },
+      "family": "food_prep_station",
+      "form": "butcher_block",
+      "layout_rules": [
+        {
+          "description": "Illustrative model; actual installation needs engineering verification.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            50.0,
+            32.5,
+            92.0
+          ],
+          "min": [
+            -50.0,
+            -32.5,
+            0.0
+          ],
+          "size": [
+            100.0,
+            65.0,
+            92.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 35
+        },
+        "description": "Butcher block with end grain top, drawer, shelves and legs",
+        "mount": "floor",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 65,
+          "description": "Depth",
+          "maximum": 95,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 92,
+          "description": "Height",
+          "maximum": 110,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 100,
+          "description": "Width",
+          "maximum": 180,
+          "minimum": 65,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wood": {
+          "default": "oak",
+          "description": "Wood",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
         }
       },
       "support_surfaces": []
@@ -18103,6 +19696,212 @@
         }
       },
       "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          52.5,
+          27.5,
+          187.0
+        ],
+        "min": [
+          -52.5,
+          -27.5,
+          0.0
+        ],
+        "size": [
+          105.0,
+          55.0,
+          187.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_cream",
+        "depth": 55,
+        "door": "lacquer_sage",
+        "height": 187,
+        "shelves": 4,
+        "width": 105
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 55,
+          "maximum": 67,
+          "minimum": 48,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 187,
+          "maximum": 210,
+          "minimum": 170,
+          "unit": "cm"
+        },
+        "shelves": {
+          "default": 4,
+          "maximum": 6,
+          "minimum": 3,
+          "unit": "count"
+        },
+        "width": {
+          "default": 105,
+          "maximum": 130,
+          "minimum": 82,
+          "unit": "cm"
+        }
+      },
+      "family": "garage_cabinet",
+      "form": "tall",
+      "layout_rules": [
+        {
+          "description": "Install on level floor and use wall anti-tip anchoring.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            52.5,
+            27.5,
+            187.0
+          ],
+          "min": [
+            -52.5,
+            -27.5,
+            0.0
+          ],
+          "size": [
+            105.0,
+            55.0,
+            187.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 100
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "tipover_anchors_required": true
+          },
+          "door_details": [
+            "door_panel",
+            "door_vent_upper",
+            "door_vent_lower",
+            "door_handle",
+            "cabinet_lock_cylinder"
+          ],
+          "fixed_parts": [
+            "full_back_panel",
+            "front_door_left",
+            "front_door_right"
+          ],
+          "material_slots": {
+            "body": "powder_coat_lacquer_or_metal",
+            "doors": "metal_or_lacquer",
+            "handles": "stainless"
+          },
+          "repeat_modules": [
+            "reinforced_shelf_00",
+            "reinforced_shelf_01",
+            "reinforced_shelf_02",
+            "reinforced_shelf_03"
+          ]
+        },
+        "description": "Workshop utility cabinet: cream powder-coat carcass, two sage full-overlay doors with stamped panels, louvred vents, bar pulls and flush lock, internal reinforced shelves and levelling feet; real load certification excluded.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              3.0500000000000007,
+              47.04
+            ],
+            "kind": "storage",
+            "max_load_kg": 25,
+            "name": "shelves",
+            "size_cm": [
+              101.0,
+              47.5
+            ],
+            "surface_height_cm": 47.04
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_cream",
+          "description": "Cabinet carcass",
+          "enum": [
+            "metal_dark",
+            "lacquer_sage",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 55,
+          "description": "Cabinet overall depth including door pulls",
+          "maximum": 67,
+          "minimum": 48,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door": {
+          "default": "lacquer_sage",
+          "description": "Front door panels",
+          "enum": [
+            "lacquer_sage",
+            "metal_dark",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 187,
+          "description": "Outside height",
+          "maximum": 210,
+          "minimum": 170,
+          "type": "number",
+          "unit": "cm"
+        },
+        "shelves": {
+          "default": 4,
+          "description": "True internal reinforced shelves",
+          "maximum": 6,
+          "minimum": 3,
+          "type": "integer",
+          "unit": "count"
+        },
+        "width": {
+          "default": 105,
+          "description": "Garage cabinet outside width",
+          "maximum": 130,
+          "minimum": 82,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            3.0500000000000007,
+            47.04
+          ],
+          "kind": "storage",
+          "max_load_kg": 25,
+          "name": "shelves",
+          "size_cm": [
+            101.0,
+            47.5
+          ],
+          "surface_height_cm": 47.04
+        }
+      ]
     },
     {
       "bbox_cm": {
@@ -19732,6 +21531,444 @@
     {
       "bbox_cm": {
         "max": [
+          30.0,
+          30.0,
+          87.0
+        ],
+        "min": [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        "size": [
+          60.0,
+          60.0,
+          87.0
+        ]
+      },
+      "default_params": {
+        "carcass": "oak",
+        "depth": 60,
+        "door": "lacquer_cream",
+        "height": 87,
+        "width": 60
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 60,
+          "maximum": 70,
+          "minimum": 50,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 87,
+          "maximum": 95,
+          "minimum": 75,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "maximum": 90,
+          "minimum": 45,
+          "unit": "cm"
+        }
+      },
+      "family": "kitchen_base",
+      "form": "door",
+      "layout_rules": [
+        {
+          "description": "Illustrative non-engineered kitchen component; verify clearance and installation.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.0,
+            30.0,
+            87.0
+          ],
+          "min": [
+            -30.0,
+            -30.0,
+            0.0
+          ],
+          "size": [
+            60.0,
+            60.0,
+            87.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 60
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wall_fixing_recommended": true
+          },
+          "fixed_parts": [
+            "cabinet_side_-1",
+            "cabinet_side_1",
+            "door_face"
+          ],
+          "material_slots": {
+            "body": "carcass",
+            "door": "door"
+          }
+        },
+        "description": "Base kitchen cabinet with door, hinges, toe kick and internal shelf",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "carcass": {
+          "default": "oak",
+          "description": "Carcass material",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 60,
+          "description": "Base cabinet depth",
+          "maximum": 70,
+          "minimum": 50,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door": {
+          "default": "lacquer_cream",
+          "description": "Door material",
+          "enum": [
+            "lacquer_cream",
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 87,
+          "description": "Base cabinet height",
+          "maximum": 95,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "description": "Base cabinet width",
+          "maximum": 90,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          11.747,
+          3.4,
+          41.931
+        ],
+        "min": [
+          -3.4,
+          -25.15,
+          0.0
+        ],
+        "size": [
+          15.147,
+          28.55,
+          41.931
+        ]
+      },
+      "default_params": {
+        "finish": "stainless",
+        "height": 42,
+        "reach": 23
+      },
+      "dimension_parameters": {
+        "height": {
+          "default": 42,
+          "maximum": 55,
+          "minimum": 30,
+          "unit": "cm"
+        },
+        "reach": {
+          "default": 23,
+          "maximum": 32,
+          "minimum": 16,
+          "unit": "cm"
+        }
+      },
+      "family": "kitchen_faucet",
+      "form": "pullout",
+      "layout_rules": [
+        {
+          "description": "Illustrative non-engineered kitchen component; verify clearance and installation.",
+          "relation": "countertop"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            11.747,
+            3.4,
+            41.931
+          ],
+          "min": [
+            -3.4,
+            -25.15,
+            0.0
+          ],
+          "size": [
+            15.147,
+            28.55,
+            41.931
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 60
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "plumbing_connection": "illustrative_only"
+          },
+          "fixed_parts": [
+            "deck_mount_flange",
+            "vertical_mixer_stem",
+            "curved_swan_neck"
+          ],
+          "material_slots": {
+            "body": "metal"
+          }
+        },
+        "description": "Deck-mounted pullout kitchen faucet with gooseneck and separate spray head",
+        "mount": "countertop",
+        "role": "plumbing",
+        "support_surfaces": []
+      },
+      "mount": "countertop",
+      "params": {
+        "finish": {
+          "default": "stainless",
+          "description": "Faucet finish",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 42,
+          "description": "Faucet top height",
+          "maximum": 55,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        },
+        "reach": {
+          "default": 23,
+          "description": "Pullout spout reach",
+          "maximum": 32,
+          "minimum": 16,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          90.0,
+          47.5,
+          92.72
+        ],
+        "min": [
+          -90.0,
+          -47.5,
+          0.0
+        ],
+        "size": [
+          180.0,
+          95.0,
+          92.72
+        ]
+      },
+      "default_params": {
+        "cabinet": "oak",
+        "depth": 95,
+        "height": 92,
+        "top": "marble_white",
+        "width": 180
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 95,
+          "maximum": 115,
+          "minimum": 75,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 92,
+          "maximum": 100,
+          "minimum": 85,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 180,
+          "maximum": 240,
+          "minimum": 140,
+          "unit": "cm"
+        }
+      },
+      "family": "kitchen_island",
+      "form": "cooktop",
+      "layout_rules": [
+        {
+          "description": "Illustrative non-engineered kitchen component; verify clearance and installation.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            90.0,
+            47.5,
+            92.72
+          ],
+          "min": [
+            -90.0,
+            -47.5,
+            0.0
+          ],
+          "size": [
+            180.0,
+            95.0,
+            92.72
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 60
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "electric_installation": "illustrative_only"
+          },
+          "fixed_parts": [
+            "worktop_slab",
+            "ceramic_hob",
+            "island_base"
+          ],
+          "material_slots": {
+            "carcass": "wood",
+            "top": "marble"
+          }
+        },
+        "description": "Kitchen island with induction rings, drawers, shelves and worktop",
+        "mount": "floor",
+        "role": "kitchen",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              92
+            ],
+            "kind": "countertop",
+            "max_load_kg": 40,
+            "name": "island_top",
+            "size_cm": [
+              180,
+              95
+            ],
+            "surface_height_cm": 92
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "cabinet": {
+          "default": "oak",
+          "description": "Island base",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 95,
+          "description": "Island depth",
+          "maximum": 115,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 92,
+          "description": "Worktop height",
+          "maximum": 100,
+          "minimum": 85,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "marble_white",
+          "description": "Worktop",
+          "enum": [
+            "marble_white",
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 180,
+          "description": "Island width",
+          "maximum": 240,
+          "minimum": 140,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            92
+          ],
+          "kind": "countertop",
+          "max_load_kg": 40,
+          "name": "island_top",
+          "size_cm": [
+            180,
+            95
+          ],
+          "surface_height_cm": 92
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
           29.0,
           24.0,
           0.0
@@ -19853,6 +22090,141 @@
           "description": "Sink outer width",
           "maximum": 85,
           "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          32.5,
+          31.0,
+          215.0
+        ],
+        "min": [
+          -32.5,
+          -31.0,
+          0.0
+        ],
+        "size": [
+          65.0,
+          62.0,
+          215.0
+        ]
+      },
+      "default_params": {
+        "body": "oak",
+        "depth": 62,
+        "height": 215,
+        "width": 65
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 62,
+          "maximum": 75,
+          "minimum": 55,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 215,
+          "maximum": 240,
+          "minimum": 190,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 65,
+          "maximum": 85,
+          "minimum": 55,
+          "unit": "cm"
+        }
+      },
+      "family": "kitchen_tall",
+      "form": "appliance",
+      "layout_rules": [
+        {
+          "description": "Illustrative non-engineered kitchen component; verify clearance and installation.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            32.5,
+            31.0,
+            215.0
+          ],
+          "min": [
+            -32.5,
+            -31.0,
+            0.0
+          ],
+          "size": [
+            65.0,
+            62.0,
+            215.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 60
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "anti_tip_required": true,
+            "electrical_installation": "illustrative_only"
+          },
+          "fixed_parts": [
+            "tower_side_-1",
+            "tower_side_1",
+            "lower_oven_face",
+            "upper_microwave_face"
+          ],
+          "material_slots": {
+            "appliances": "metal",
+            "carcass": "wood"
+          }
+        },
+        "description": "Full-height kitchen oven and microwave tower with distinct controls and glazing",
+        "mount": "floor",
+        "role": "kitchen",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Cabinet finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 62,
+          "description": "Appliance tower depth",
+          "maximum": 75,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 215,
+          "description": "Tower height",
+          "maximum": 240,
+          "minimum": 190,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 65,
+          "description": "Appliance tower width",
+          "maximum": 85,
+          "minimum": 55,
           "type": "number",
           "unit": "cm"
         }
@@ -21719,6 +24091,175 @@
     {
       "bbox_cm": {
         "max": [
+          60.0,
+          29.0,
+          185.0
+        ],
+        "min": [
+          -60.0,
+          -29.0,
+          -0.0
+        ],
+        "size": [
+          120.0,
+          58.0,
+          185.0
+        ]
+      },
+      "default_params": {
+        "board_height": 112,
+        "depth": 58,
+        "face": "ceramic_white",
+        "frame": "metal_light",
+        "height": 185,
+        "width": 120
+      },
+      "dimension_parameters": {
+        "board_height": {
+          "default": 112,
+          "maximum": 135,
+          "minimum": 90,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 58,
+          "maximum": 75,
+          "minimum": 45,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 185,
+          "maximum": 210,
+          "minimum": 165,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "maximum": 180,
+          "minimum": 90,
+          "unit": "cm"
+        }
+      },
+      "family": "mobile_whiteboard_stand",
+      "form": "double_sided",
+      "layout_rules": [
+        {
+          "description": "Keep writing access on both faces and avoid blocking circulation.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.0,
+            29.0,
+            185.0
+          ],
+          "min": [
+            -60.0,
+            -29.0,
+            -0.0
+          ],
+          "size": [
+            120.0,
+            58.0,
+            185.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 85,
+          "front": 85,
+          "left": 45,
+          "right": 45
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "brakes": "visual_only_not_certified",
+            "double_sided": true,
+            "floor_contact": "four_casters",
+            "mobile": true
+          },
+          "fixed_parts": [
+            "board_core",
+            "top_rail",
+            "bottom_rail"
+          ],
+          "material_slots": {
+            "face": "dry_erase_surface",
+            "frame": "metal_frame"
+          },
+          "stretch_zone": [
+            "board_core",
+            "front_writing_surface",
+            "rear_writing_surface",
+            "center_crossbrace"
+          ]
+        },
+        "description": "Mobile double-sided whiteboard with independently visible writing faces, dual trays, four braked casters and static metal frame; no rolling simulation or certified braking.",
+        "mount": "floor",
+        "role": "office",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "board_height": {
+          "default": 112,
+          "description": "Writing panel height cm, must leave room for caster base",
+          "maximum": 135,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 58,
+          "description": "Caster footprint depth cm",
+          "maximum": 75,
+          "minimum": 45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "face": {
+          "default": "ceramic_white",
+          "description": "Writable face finish (enamel-like dry-erase)",
+          "enum": [
+            "ceramic_white",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "frame": {
+          "default": "metal_light",
+          "description": "Frame finish",
+          "enum": [
+            "metal_light",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 185,
+          "description": "Total stand height cm",
+          "maximum": 210,
+          "minimum": 165,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "description": "Total width cm",
+          "maximum": 180,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           30.25,
           6.0,
           47.0
@@ -21836,6 +24377,135 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 65,
           "minimum": 65,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          15.0,
+          12.0,
+          0.39
+        ],
+        "min": [
+          -15.0,
+          -12.0,
+          0.0
+        ],
+        "size": [
+          30.0,
+          24.0,
+          0.39
+        ]
+      },
+      "default_params": {
+        "depth": 24,
+        "finish": "oak",
+        "height": 0.4,
+        "width": 30
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 24,
+          "maximum": 27.6,
+          "minimum": 20.4,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 0.4,
+          "maximum": 0.5,
+          "minimum": 0.3,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 30,
+          "maximum": 34.5,
+          "minimum": 25.5,
+          "unit": "cm"
+        }
+      },
+      "family": "mouse_pad",
+      "form": "standard",
+      "layout_rules": [
+        {
+          "description": "Reference clearance and placement only",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            15.0,
+            12.0,
+            0.39
+          ],
+          "min": [
+            -15.0,
+            -12.0,
+            0.0
+          ],
+          "size": [
+            30.0,
+            24.0,
+            0.39
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "binding": "cable_dark",
+            "cloth": "woven_binding_ink"
+          },
+          "topology": "single woven cloth body with a continuous welded stitched binding"
+        },
+        "description": "Distinct functional topology for mouse_pad/standard; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 24,
+          "description": "Assembled depth cm",
+          "maximum": 27.6,
+          "minimum": 20.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Existing PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 0.4,
+          "description": "Cloth pad thickness cm (real cloth pads are 0.3-0.5 cm)",
+          "maximum": 0.5,
+          "minimum": 0.3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 30,
+          "description": "Assembled width cm",
+          "maximum": 34.5,
+          "minimum": 25.5,
           "type": "number",
           "unit": "cm"
         }
@@ -22043,6 +24713,220 @@
             47
           ],
           "surface_height_cm": 55
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          70.0,
+          35.0,
+          110.0
+        ],
+        "min": [
+          -70.0,
+          -35.0,
+          0.0
+        ],
+        "size": [
+          140.0,
+          70.0,
+          110.0
+        ]
+      },
+      "default_params": {
+        "columns": 3,
+        "depth": 70,
+        "edge": "metal_dark",
+        "height": 110,
+        "rows": 3,
+        "shell": "oak",
+        "width": 140
+      },
+      "dimension_parameters": {
+        "columns": {
+          "default": 3,
+          "maximum": 5,
+          "minimum": 2,
+          "unit": "count"
+        },
+        "depth": {
+          "default": 70,
+          "maximum": 95,
+          "minimum": 55,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 110,
+          "maximum": 145,
+          "minimum": 85,
+          "unit": "cm"
+        },
+        "rows": {
+          "default": 3,
+          "maximum": 4,
+          "minimum": 2,
+          "unit": "count"
+        },
+        "width": {
+          "default": 140,
+          "maximum": 200,
+          "minimum": 100,
+          "unit": "cm"
+        }
+      },
+      "family": "office_supply_island",
+      "form": "multi_cubby",
+      "layout_rules": [
+        {
+          "description": "Leave access aisles on both open faces.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            70.0,
+            35.0,
+            110.0
+          ],
+          "min": [
+            -70.0,
+            -35.0,
+            0.0
+          ],
+          "size": [
+            140.0,
+            70.0,
+            110.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 90,
+          "front": 90,
+          "left": 50,
+          "right": 50
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "double_access": true,
+            "floor_contact": "plinth",
+            "load_rating": "not_certified"
+          },
+          "fixed_parts": [
+            "center_spine",
+            "plinth"
+          ],
+          "material_slots": {
+            "edge": "counter_and_labels",
+            "shell": "cabinet_body"
+          },
+          "stretch_zone": [
+            "top_counter",
+            "bottom_deck",
+            "center_spine"
+          ]
+        },
+        "description": "Freestanding double-sided open stationery storage island, with cubby dividers, shelves, counter and label strips; static furniture, not load-certified.",
+        "mount": "floor",
+        "role": "office",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              110
+            ],
+            "kind": "storage",
+            "max_load_kg": 10,
+            "name": "top_counter",
+            "size_cm": [
+              140,
+              70
+            ],
+            "surface_height_cm": 110
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "columns": {
+          "default": 3,
+          "description": "Cubby columns on each face",
+          "maximum": 5,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "count"
+        },
+        "depth": {
+          "default": 70,
+          "description": "Overall depth cm",
+          "maximum": 95,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "edge": {
+          "default": "metal_dark",
+          "description": "Counter and label trim",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 110,
+          "description": "Overall height cm",
+          "maximum": 145,
+          "minimum": 85,
+          "type": "number",
+          "unit": "cm"
+        },
+        "rows": {
+          "default": 3,
+          "description": "Cubby rows on each face",
+          "maximum": 4,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "count"
+        },
+        "shell": {
+          "default": "oak",
+          "description": "Cabinet finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 140,
+          "description": "Overall width cm",
+          "maximum": 200,
+          "minimum": 100,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            110
+          ],
+          "kind": "storage",
+          "max_load_kg": 10,
+          "name": "top_counter",
+          "size_cm": [
+            140,
+            70
+          ],
+          "surface_height_cm": 110
         }
       ]
     },
@@ -22620,6 +25504,135 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 138,
           "minimum": 138,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          17.5,
+          27.5,
+          180.0
+        ],
+        "min": [
+          -17.5,
+          -31.2,
+          0.0
+        ],
+        "size": [
+          35.0,
+          58.7,
+          180.0
+        ]
+      },
+      "default_params": {
+        "body": "oak",
+        "depth": 55,
+        "front": "lacquer_cream",
+        "height": 180,
+        "width": 35
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 55,
+          "maximum": 70,
+          "minimum": 40,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 180,
+          "maximum": 230,
+          "minimum": 140,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 35,
+          "maximum": 55,
+          "minimum": 25,
+          "unit": "cm"
+        }
+      },
+      "family": "pantry_pullout",
+      "form": "narrow",
+      "layout_rules": [
+        {
+          "description": "Illustrative model; actual installation needs engineering verification.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.5,
+            27.5,
+            180.0
+          ],
+          "min": [
+            -17.5,
+            -31.2,
+            0.0
+          ],
+          "size": [
+            35.0,
+            58.7,
+            180.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 35
+        },
+        "description": "Tall narrow pullout pantry with basket shelves and sliding rails",
+        "mount": "floor",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Body",
+          "enum": [
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 55,
+          "description": "Depth",
+          "maximum": 70,
+          "minimum": 40,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front": {
+          "default": "lacquer_cream",
+          "description": "Front",
+          "enum": [
+            "lacquer_cream",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 180,
+          "description": "Height",
+          "maximum": 230,
+          "minimum": 140,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 35,
+          "description": "Width",
+          "maximum": 55,
+          "minimum": 25,
           "type": "number",
           "unit": "cm"
         }
@@ -24181,6 +27194,942 @@
             39.0
           ],
           "surface_height_cm": 23.93
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          105.0,
+          123.0,
+          108.0
+        ],
+        "min": [
+          -105.0,
+          -39.0,
+          0.0
+        ],
+        "size": [
+          210.0,
+          162.0,
+          108.0
+        ]
+      },
+      "default_params": {
+        "body": "walnut",
+        "depth": 78,
+        "height": 108,
+        "metal": "metal_dark",
+        "return_length": 100,
+        "signing_height": 76,
+        "top": "lacquer_cream",
+        "top_thickness": 3,
+        "width": 210
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 78,
+          "maximum": 95,
+          "minimum": 68,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 108,
+          "maximum": 116,
+          "minimum": 100,
+          "unit": "cm"
+        },
+        "return_length": {
+          "default": 100,
+          "maximum": 135,
+          "minimum": 80,
+          "unit": "cm"
+        },
+        "signing_height": {
+          "default": 76,
+          "maximum": 82,
+          "minimum": 72,
+          "unit": "cm"
+        },
+        "top_thickness": {
+          "default": 3,
+          "maximum": 4.5,
+          "minimum": 2.5,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 210,
+          "maximum": 280,
+          "minimum": 175,
+          "unit": "cm"
+        }
+      },
+      "family": "reception_desk",
+      "form": "return_counter",
+      "layout_rules": [
+        {
+          "description": "Visitor approach at front; keep rear staff access and return clear.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            105.0,
+            123.0,
+            108.0
+          ],
+          "min": [
+            -105.0,
+            -39.0,
+            0.0
+          ],
+          "size": [
+            210.0,
+            162.0,
+            108.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 110,
+          "front": 120,
+          "left": 90,
+          "right": 90
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "accessible_compliance_certified": false,
+            "floor_mounted": true
+          },
+          "fixed_parts": [
+            "public_privacy_fascia",
+            "staff_keyboard_worktop",
+            "perpendicular_staff_return",
+            "accessible_signing_ledge"
+          ],
+          "material_slots": {
+            "body": "casework",
+            "metal": "hardware",
+            "top": "work_surface"
+          },
+          "stretch_zone": [
+            "visitor_high_ledge",
+            "staff_keyboard_worktop"
+          ]
+        },
+        "description": "Office reception desk with raised visitor ledge over a privacy fascia, lowered accessible signing section, staff worktop continuing into a perpendicular return with an end storage pedestal; accessibility requires local validation.",
+        "mount": "floor",
+        "role": "work",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              27.6,
+              -30.42,
+              108
+            ],
+            "kind": "work_surface",
+            "max_load_kg": 15,
+            "name": "visitor_ledge",
+            "size_cm": [
+              154.8,
+              17.16
+            ],
+            "surface_height_cm": 108
+          },
+          {
+            "center_cm": [
+              -76.65,
+              0,
+              76
+            ],
+            "kind": "work_surface",
+            "max_load_kg": 15,
+            "name": "accessible_signing_ledge",
+            "size_cm": [
+              56.7,
+              78
+            ],
+            "surface_height_cm": 76
+          },
+          {
+            "center_cm": [
+              78.0,
+              81.0,
+              86
+            ],
+            "kind": "work_surface",
+            "max_load_kg": 35,
+            "name": "staff_return",
+            "size_cm": [
+              54,
+              84.0
+            ],
+            "surface_height_cm": 86
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "walnut",
+          "description": "Reception fascia finish",
+          "enum": [
+            "walnut",
+            "oak",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 78,
+          "description": "Main counter depth in cm",
+          "maximum": 95,
+          "minimum": 68,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 108,
+          "description": "Raised visitor counter height in cm",
+          "maximum": 116,
+          "minimum": 100,
+          "type": "number",
+          "unit": "cm"
+        },
+        "metal": {
+          "default": "metal_dark",
+          "description": "Structural metal finish",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "return_length": {
+          "default": 100,
+          "description": "Perpendicular staff return depth in cm",
+          "maximum": 135,
+          "minimum": 80,
+          "type": "number",
+          "unit": "cm"
+        },
+        "signing_height": {
+          "default": 76,
+          "description": "Lower visitor signing ledge height in cm",
+          "maximum": 82,
+          "minimum": 72,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "lacquer_cream",
+          "description": "Reception worktop finish",
+          "enum": [
+            "lacquer_cream",
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "top_thickness": {
+          "default": 3,
+          "description": "Solid worktop thickness in cm",
+          "maximum": 4.5,
+          "minimum": 2.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 210,
+          "description": "Overall public-facing width in cm",
+          "maximum": 280,
+          "minimum": 175,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            27.6,
+            -30.42,
+            108
+          ],
+          "kind": "work_surface",
+          "max_load_kg": 15,
+          "name": "visitor_ledge",
+          "size_cm": [
+            154.8,
+            17.16
+          ],
+          "surface_height_cm": 108
+        },
+        {
+          "center_cm": [
+            -76.65,
+            0,
+            76
+          ],
+          "kind": "work_surface",
+          "max_load_kg": 15,
+          "name": "accessible_signing_ledge",
+          "size_cm": [
+            56.7,
+            78
+          ],
+          "surface_height_cm": 76
+        },
+        {
+          "center_cm": [
+            78.0,
+            81.0,
+            86
+          ],
+          "kind": "work_surface",
+          "max_load_kg": 35,
+          "name": "staff_return",
+          "size_cm": [
+            54,
+            84.0
+          ],
+          "surface_height_cm": 86
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          32.5,
+          33.0,
+          180.0
+        ],
+        "min": [
+          -32.5,
+          -38.1,
+          0.0
+        ],
+        "size": [
+          65.0,
+          71.1,
+          180.0
+        ]
+      },
+      "default_params": {
+        "body": "stainless",
+        "depth": 66,
+        "door": "lacquer_cream",
+        "freezer_fraction": 0.28,
+        "height": 180,
+        "trim": "stainless",
+        "width": 65
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 66,
+          "maximum": 76,
+          "minimum": 59,
+          "unit": "cm"
+        },
+        "freezer_fraction": {
+          "default": 0.28,
+          "maximum": 0.4,
+          "minimum": 0.22,
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 180,
+          "maximum": 205,
+          "minimum": 160,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 65,
+          "maximum": 80,
+          "minimum": 56,
+          "unit": "cm"
+        }
+      },
+      "family": "refrigerator",
+      "form": "freestanding",
+      "layout_rules": [
+        {
+          "description": "Maintain rear ventilation and front door access; no actual refrigerant or power specification.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            32.5,
+            33.0,
+            180.0
+          ],
+          "min": [
+            -32.5,
+            -38.1,
+            0.0
+          ],
+          "size": [
+            65.0,
+            71.1,
+            180.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 95,
+          "side": 8
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "coolant_electrical_rating_unverified": true
+          },
+          "fixed_parts": [
+            "insulated_carcass",
+            "freezer_door",
+            "fridge_door"
+          ],
+          "material_slots": {
+            "carcass": "metal",
+            "doors": "metal_or_lacquer",
+            "handles": "metal"
+          },
+          "repeat_modules": [
+            "vent_louvre_0",
+            "vent_louvre_1",
+            "vent_louvre_2",
+            "vent_louvre_3",
+            "vent_louvre_4",
+            "vent_louvre_5"
+          ]
+        },
+        "description": "Standalone double-zone refrigerator with distinct upper and freezer doors, seals, handles and toe ventilation. Cooling functions not simulated.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "stainless",
+          "description": "Insulated housing proxy",
+          "enum": [
+            "stainless",
+            "lacquer_cream",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 66,
+          "description": "Appliance body depth",
+          "maximum": 76,
+          "minimum": 59,
+          "type": "number",
+          "unit": "cm"
+        },
+        "door": {
+          "default": "lacquer_cream",
+          "description": "Door front material",
+          "enum": [
+            "lacquer_cream",
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "freezer_fraction": {
+          "default": 0.28,
+          "description": "Freezer compartment share of visible body height",
+          "maximum": 0.4,
+          "minimum": 0.22,
+          "type": "number",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 180,
+          "description": "Standing height",
+          "maximum": 205,
+          "minimum": 160,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "stainless",
+          "description": "Handles and ventilation",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 65,
+          "description": "Full refrigerator width",
+          "maximum": 80,
+          "minimum": 56,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          60.0,
+          45.0,
+          180.0
+        ],
+        "min": [
+          -60.0,
+          -45.0,
+          0.0
+        ],
+        "size": [
+          120.0,
+          90.0,
+          180.0
+        ]
+      },
+      "default_params": {
+        "back": "lacquer_cream",
+        "depth": 90,
+        "frame": "metal_dark",
+        "height": 180,
+        "shelf": "oak",
+        "shelf_levels": 4,
+        "shelf_thickness": 2.5,
+        "width": 120
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 90,
+          "maximum": 110,
+          "minimum": 70,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 180,
+          "maximum": 210,
+          "minimum": 145,
+          "unit": "cm"
+        },
+        "shelf_levels": {
+          "default": 4,
+          "maximum": 6,
+          "minimum": 3,
+          "unit": "count"
+        },
+        "shelf_thickness": {
+          "default": 2.5,
+          "maximum": 4,
+          "minimum": 2,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "maximum": 180,
+          "minimum": 90,
+          "unit": "cm"
+        }
+      },
+      "family": "retail_gondola_unit",
+      "form": "double_sided",
+      "layout_rules": [
+        {
+          "description": "Preserve both customer-facing aisles and access to shelf banks.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.0,
+            45.0,
+            180.0
+          ],
+          "min": [
+            -60.0,
+            -45.0,
+            0.0
+          ],
+          "size": [
+            120.0,
+            90.0,
+            180.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 110,
+          "front": 110,
+          "left": 65,
+          "right": 65
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "floor_mounted": true,
+            "free_standing": true
+          },
+          "fixed_parts": [
+            "central_double_faced_back",
+            "left_perforated_upright",
+            "right_perforated_upright"
+          ],
+          "material_slots": {
+            "back": "back_panel",
+            "frame": "structural_metal",
+            "shelf": "merchandise_surface"
+          },
+          "stretch_zone": [
+            "central_double_faced_back",
+            "base_plinth"
+          ]
+        },
+        "description": "Free-standing double-sided gondola with physically distinct front/rear merchandise shelves, brackets, uprights, base and price rails. No aisle-code compliance claim.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              -22.95,
+              22
+            ],
+            "kind": "display",
+            "max_load_kg": 15,
+            "name": "double_facing_shelves",
+            "size_cm": [
+              111,
+              38.7
+            ],
+            "surface_height_cm": 22
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "back": {
+          "default": "lacquer_cream",
+          "description": "Center back finish",
+          "enum": [
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 90,
+          "description": "Total two-sided footprint depth cm",
+          "maximum": 110,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "metal_dark",
+          "description": "Frame finish",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 180,
+          "description": "Upright height cm",
+          "maximum": 210,
+          "minimum": 145,
+          "type": "number",
+          "unit": "cm"
+        },
+        "shelf": {
+          "default": "oak",
+          "description": "Display shelf finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "shelf_levels": {
+          "default": 4,
+          "description": "Number of shelf levels on each face",
+          "maximum": 6,
+          "minimum": 3,
+          "type": "integer",
+          "unit": "count"
+        },
+        "shelf_thickness": {
+          "default": 2.5,
+          "description": "Shelf thickness cm",
+          "maximum": 4,
+          "minimum": 2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "description": "Fixture span cm",
+          "maximum": 180,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            -22.95,
+            22
+          ],
+          "kind": "display",
+          "max_load_kg": 15,
+          "name": "double_facing_shelves",
+          "size_cm": [
+            111,
+            38.7
+          ],
+          "surface_height_cm": 22
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          60.0,
+          21.0,
+          200.0
+        ],
+        "min": [
+          -60.0,
+          -21.0,
+          0.0
+        ],
+        "size": [
+          120.0,
+          42.0,
+          200.0
+        ]
+      },
+      "default_params": {
+        "depth": 42,
+        "frame": "metal_light",
+        "height": 200,
+        "hook_count": 4,
+        "panel": "oak",
+        "shelf": "lacquer_cream",
+        "slot_rows": 12,
+        "width": 120
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 42,
+          "maximum": 55,
+          "minimum": 35,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 200,
+          "maximum": 240,
+          "minimum": 160,
+          "unit": "cm"
+        },
+        "hook_count": {
+          "default": 4,
+          "maximum": 7,
+          "minimum": 2,
+          "unit": "count"
+        },
+        "slot_rows": {
+          "default": 12,
+          "maximum": 16,
+          "minimum": 8,
+          "unit": "count"
+        },
+        "width": {
+          "default": 120,
+          "maximum": 180,
+          "minimum": 90,
+          "unit": "cm"
+        }
+      },
+      "family": "retail_slatwall_bay",
+      "form": "t_slot",
+      "layout_rules": [
+        {
+          "description": "Align rear panel to wall and preserve shopper aisle clearance.",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.0,
+            21.0,
+            200.0
+          ],
+          "min": [
+            -60.0,
+            -21.0,
+            0.0
+          ],
+          "size": [
+            120.0,
+            42.0,
+            200.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 0,
+          "front": 110,
+          "left": 45,
+          "right": 45
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "floor_contact": "toe_kick",
+            "hook_load_rating": "not_certified",
+            "wall_back": true
+          },
+          "fixed_parts": [
+            "rear_panel",
+            "left_post",
+            "right_post"
+          ],
+          "material_slots": {
+            "frame": "metal_extrusion",
+            "panel": "routed_display_panel",
+            "shelf": "merchandise_surface"
+          },
+          "stretch_zone": [
+            "rear_panel",
+            "display_shelf"
+          ]
+        },
+        "description": "Wall-backed T-slot merchandising bay with repeated routed slot channels, hook arms and shelf brackets. Static display; load rating unverified.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              -3,
+              85.25
+            ],
+            "kind": "display",
+            "max_load_kg": 10,
+            "name": "display_shelf",
+            "size_cm": [
+              105,
+              32
+            ],
+            "surface_height_cm": 85.25
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 42,
+          "description": "Total depth cm",
+          "maximum": 55,
+          "minimum": 35,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "metal_light",
+          "description": "Extrusion finish",
+          "enum": [
+            "metal_light",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 200,
+          "description": "Bay height cm",
+          "maximum": 240,
+          "minimum": 160,
+          "type": "number",
+          "unit": "cm"
+        },
+        "hook_count": {
+          "default": 4,
+          "description": "Detachable peg hook count",
+          "maximum": 7,
+          "minimum": 2,
+          "type": "integer",
+          "unit": "count"
+        },
+        "panel": {
+          "default": "oak",
+          "description": "Slatwall panel finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "shelf": {
+          "default": "lacquer_cream",
+          "description": "Display shelf finish",
+          "enum": [
+            "lacquer_cream",
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "slot_rows": {
+          "default": 12,
+          "description": "Horizontal channel count",
+          "maximum": 16,
+          "minimum": 8,
+          "type": "integer",
+          "unit": "count"
+        },
+        "width": {
+          "default": 120,
+          "description": "Bay width cm",
+          "maximum": 180,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            -3,
+            85.25
+          ],
+          "kind": "display",
+          "max_load_kg": 10,
+          "name": "display_shelf",
+          "size_cm": [
+            105,
+            32
+          ],
+          "surface_height_cm": 85.25
         }
       ]
     },
@@ -30515,6 +34464,234 @@
     {
       "bbox_cm": {
         "max": [
+          70.0,
+          32.5,
+          74.0
+        ],
+        "min": [
+          -70.0,
+          -32.5,
+          -0.0
+        ],
+        "size": [
+          140.0,
+          65.0,
+          74.0
+        ]
+      },
+      "default_params": {
+        "depth": 65,
+        "frame": "metal_dark",
+        "height": 74,
+        "leg_inset": 18,
+        "top": "oak",
+        "top_thickness": 2.8,
+        "wheel_radius": 4,
+        "width": 140
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 65,
+          "maximum": 75,
+          "minimum": 55,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 74,
+          "maximum": 78,
+          "minimum": 70,
+          "unit": "cm"
+        },
+        "leg_inset": {
+          "default": 18,
+          "maximum": 26,
+          "minimum": 13,
+          "unit": "cm"
+        },
+        "top_thickness": {
+          "default": 2.8,
+          "maximum": 4,
+          "minimum": 2.2,
+          "unit": "cm"
+        },
+        "wheel_radius": {
+          "default": 4,
+          "maximum": 5,
+          "minimum": 3,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 140,
+          "maximum": 180,
+          "minimum": 110,
+          "unit": "cm"
+        }
+      },
+      "family": "training_fliptop_table",
+      "form": "flip_top",
+      "layout_rules": [
+        {
+          "description": "Maintain aisle clearance and lock casters in use.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            70.0,
+            32.5,
+            74.0
+          ],
+          "min": [
+            -70.0,
+            -32.5,
+            -0.0
+          ],
+          "size": [
+            140.0,
+            65.0,
+            74.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 85,
+          "front": 85,
+          "left": 60,
+          "right": 60
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "floor_contact": "four_casters",
+            "folding_motion": "concept_only_static_pose",
+            "mobile": true
+          },
+          "fixed_parts": [
+            "hinged_worktop",
+            "cross_tie"
+          ],
+          "material_slots": {
+            "frame": "metal_structure",
+            "top": "work_surface"
+          },
+          "stretch_zone": [
+            "hinged_worktop",
+            "cross_tie"
+          ]
+        },
+        "description": "Commercial training fliptop table with four braked caster wheels, transverse trestle, pivot axle and latch. Static horizontal locked pose; folding motion not simulated.",
+        "mount": "floor",
+        "role": "work",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              74
+            ],
+            "kind": "work_surface",
+            "max_load_kg": 35,
+            "name": "training_top",
+            "size_cm": [
+              140,
+              65
+            ],
+            "surface_height_cm": 74
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 65,
+          "description": "Worktop depth cm",
+          "maximum": 75,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "metal_dark",
+          "description": "Support finish",
+          "enum": [
+            "metal_dark",
+            "metal_light"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 74,
+          "description": "Worktop height cm",
+          "maximum": 78,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "leg_inset": {
+          "default": 18,
+          "description": "Support offset from ends cm",
+          "maximum": 26,
+          "minimum": 13,
+          "type": "number",
+          "unit": "cm"
+        },
+        "top": {
+          "default": "oak",
+          "description": "Worktop finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "top_thickness": {
+          "default": 2.8,
+          "description": "Panel thickness cm",
+          "maximum": 4,
+          "minimum": 2.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wheel_radius": {
+          "default": 4,
+          "description": "Caster radius cm",
+          "maximum": 5,
+          "minimum": 3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 140,
+          "description": "Table width cm",
+          "maximum": 180,
+          "minimum": 110,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            74
+          ],
+          "kind": "work_surface",
+          "max_load_kg": 35,
+          "name": "training_top",
+          "size_cm": [
+            140,
+            65
+          ],
+          "surface_height_cm": 74
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
           26.193,
           16.0,
           4.299
@@ -33119,6 +37296,139 @@
           "surface_height_cm": 210
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          30.0,
+          31.5,
+          86.0
+        ],
+        "min": [
+          -30.0,
+          -30.7,
+          0.0
+        ],
+        "size": [
+          60.0,
+          62.2,
+          86.0
+        ]
+      },
+      "default_params": {
+        "depth": 63,
+        "finish": "lacquer_cream",
+        "height": 86,
+        "width": 60
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 63,
+          "maximum": 75.6,
+          "minimum": 50.4,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 86,
+          "maximum": 101.5,
+          "minimum": 70.5,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "maximum": 72.0,
+          "minimum": 48.0,
+          "unit": "cm"
+        }
+      },
+      "family": "washing_machine",
+      "form": "front_load",
+      "layout_rules": [
+        {
+          "description": "Position and clearances must follow installation constraints; decorative model not a safety-certified device.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.0,
+            31.5,
+            86.0
+          ],
+          "min": [
+            -30.0,
+            -30.7,
+            0.0
+          ],
+          "size": [
+            60.0,
+            62.2,
+            86.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 42,
+          "side": 10
+        },
+        "component_rules": {
+          "controls": "dial + display + 4 option buttons + start",
+          "detergent_drawer": true,
+          "drum": "stainless bore 26 cm deep with lifters and perforations behind a domed glass bowl",
+          "hinged_door": true,
+          "loading": "front",
+          "wet_drum": "reference only, not operational"
+        },
+        "description": "washing_machine/front_load: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 63,
+          "description": "Physical front-to-rear depth (cm)",
+          "maximum": 75.6,
+          "minimum": 50.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "lacquer_cream",
+          "description": "Native PBR finish for exterior body",
+          "enum": [
+            "oak",
+            "walnut",
+            "stainless",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark",
+            "metal_light",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 86,
+          "description": "Physical overall height (cm)",
+          "maximum": 101.5,
+          "minimum": 70.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "description": "Physical overall width (cm)",
+          "maximum": 72.0,
+          "minimum": 48.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {

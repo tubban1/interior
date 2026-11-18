@@ -1,0 +1,231 @@
+{
+  "actual_params": {
+    "board_height": 112,
+    "depth": 58,
+    "face": "ceramic_white",
+    "frame": "metal_light",
+    "height": 185,
+    "width": 120
+  },
+  "bbox_cm": {
+    "max": [
+      60.0,
+      29.0,
+      185.0
+    ],
+    "min": [
+      -60.0,
+      -29.0,
+      -0.0
+    ],
+    "size": [
+      120.0,
+      58.0,
+      185.0
+    ]
+  },
+  "clamps": [],
+  "family": "mobile_whiteboard_stand",
+  "form": "double_sided",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/berry_red",
+        "mean_srgb": [
+          0.5653,
+          0.1552,
+          0.2115
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.4286
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_white_dry_erase_gloss",
+        "mean_srgb": [
+          0.9616,
+          0.9616,
+          0.9579
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fabric_ink",
+        "mean_srgb": [
+          0.267,
+          0.3235,
+          0.3834
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/felt_sage",
+        "mean_srgb": [
+          0.4102,
+          0.4567,
+          0.3695
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1158,
+          0.1261,
+          0.0914
+        ],
+        "tile_m": 0.2679
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light_brushed_profile",
+        "mean_srgb": [
+          0.7309,
+          0.7271,
+          0.7042
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 64,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "mobile_whiteboard_stand_double_sided_7890866562e3d1ac",
+  "layout_rules": [
+    {
+      "description": "Keep writing access on both faces and avoid blocking circulation.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        60.0,
+        29.0,
+        185.0
+      ],
+      "min": [
+        -60.0,
+        -29.0,
+        -0.0
+      ],
+      "size": [
+        120.0,
+        58.0,
+        185.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 85,
+      "front": 85,
+      "left": 45,
+      "right": 45
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "brakes": "visual_only_not_certified",
+        "double_sided": true,
+        "floor_contact": "four_casters",
+        "mobile": true
+      },
+      "fixed_parts": [
+        "board_core",
+        "top_rail",
+        "bottom_rail"
+      ],
+      "material_slots": {
+        "face": "dry_erase_surface",
+        "frame": "metal_frame"
+      },
+      "stretch_zone": [
+        "board_core",
+        "front_writing_surface",
+        "rear_writing_surface",
+        "center_crossbrace"
+      ]
+    },
+    "description": "Mobile double-sided whiteboard with independently visible writing faces, dual trays, four braked casters and static metal frame; no rolling simulation or certified braking.",
+    "mount": "floor",
+    "role": "office",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "9e7ff60fa4a292493b5a37dc7949fc803c68a475a4138ebf6969696ff62d5241",
+  "version": "1.0"
+}

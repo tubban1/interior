@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "reception_desk/return_counter",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "1b55e4b39b41c44574d95e559747b4dfa99066e177125c00dd6e6478c21b9b14",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f3\\renders\\reception_desk__return_counter\\sheet.png",
+  "observations": "L-shaped 210x162x108 cm reception desk with walnut fascia, white worktops, a raised visitor ledge, a lower signing ledge and a staff return with a pedestal. Wood grain and white tops read as a contemporary office catalog piece. Panels meet cleanly, with a dark kick plate and a metal reveal line.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "1b55e4b39b41c44574d95e559747b4dfa99066e177125c00dd6e6478c21b9b14",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "22e83937f37c63763a0b9fade2ad3b5313fad950ab90b18b81ab97e3afb94840"
+  },
+  "reviewed_utc": "2026-11-17T14:19:20.464238+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

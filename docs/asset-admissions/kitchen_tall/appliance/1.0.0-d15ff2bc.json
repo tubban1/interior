@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T19:12:28.624663+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "kitchen_tall_appliance_ef460bfa9f766bc5",
+  "family": "kitchen_tall",
+  "form": "appliance",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-desktop-browser.json",
+          "sha256": "ec08f51e10b10bbebbd4d7b2ad3f906543d42e84122cea185884021741163024"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-desktop-browser.png",
+          "sha256": "d37e66e6f0b8f008f4193635f2674fa10401f9316d3972ea98f6a26e8d8458a4"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-mobile-browser.json",
+          "sha256": "c18f91a68e9c424d804bd9a37ca519015473ecb34eadfa86779a817888b2bebc"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-mobile-browser.png",
+          "sha256": "62bcb4051a5ffac95a8ba1904690eeb9330afaaa2038b86e930b27b51977aa9a"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "b8e1bc71bf3ccf20c7cca3ad906bdad6d247953a4d036a7c2635451c6a23320b",
+      "measured_bbox_cm": [
+        65.0,
+        62.0,
+        215.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-machine-item-bound.json",
+          "sha256": "a902386b7391d0063b4dedb9f0b0538fab37af90978e4ee5fd85d900896d98ef"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-item-metadata-bound.json",
+          "sha256": "0f7101ba8ddcf82636a994e3621513b84769efc016c18f260d865eb53a012016"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-inspection.json",
+          "sha256": "81520c19bbde418ce05c3b3f009b455a14a2300e0f64e6cba81ef6ea1d484584"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-blender-reimport.json",
+          "sha256": "7d05ad353a928574e1557ceab657ff0299c8676ca751a97c6f20452aa3e55d97"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-parameter-sweep.json",
+          "sha256": "0e079a1e862e97cb4fea0ba9814c296da14c1b77325e253b1b41879f8829d0a4"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-source-contract.json",
+          "sha256": "cf489518c5bbad62319f362f088fa851b20793b8e3256ac48e9d4fcb761d77fe"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-stage2.packet.json",
+          "sha256": "1721a1c8225048e2841d5132bc2f208fd5e08559ac1a469008d6e9ed11f492ad"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-stage3-ready.json",
+          "sha256": "8024f3d17c5343c32d2e169822427acd8ea311fa1768fd2eadb292b4767ebfae"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-amended-stage3.json",
+          "sha256": "3b205b887ecfdd52c95073cf0786582d72a19bd4f7bef087567adfac46408c6b"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-source-provenance.json",
+          "sha256": "d7a812ca197e87b019e1dd3cb4159f81118128f752d6daa616431194310ffc04"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-source-build.json",
+          "sha256": "b28f34cb155e7aff8c7b093c29f4b3817084cec5502b49d0b7f31bedb1d471b2"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-rights-recheck.json",
+          "sha256": "e5e68605dd989dfb0bcec1e9ab17af2a57c3affd974ae27589bf9c09024dbc89"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-staging-receipt-remote-sha.json",
+          "sha256": "0751c7444e77f8f5b27fc28ad5f04694163889c2b6e02a0b163467e90439c25e"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-claude-windows-remote-get.json",
+          "sha256": "c65ea7fa05fa6edc011ac04e6f64a90112225fbe3b3963bbe909659f563e67a5"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-release-workflow-run.json",
+          "sha256": "e38ff22a03f81c926ba99bdf07ca76c85d38d0cf822a1e3f29b99240f1098ab4"
+        }
+      ],
+      "remote_sha256": "d15ff2bc374273363916270d218af1a2917f3c45db51d5ddfecc0f5ff12e8999",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-remote-desktop-qa.json",
+          "sha256": "ec08f51e10b10bbebbd4d7b2ad3f906543d42e84122cea185884021741163024"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-remote-desktop-qa.png",
+          "sha256": "d37e66e6f0b8f008f4193635f2674fa10401f9316d3972ea98f6a26e8d8458a4"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-independent-vision-review.json",
+          "sha256": "a0e685af811bd1438829f000b086a3d50ced39b9b6188aba43ad16901c65962c"
+        },
+        {
+          "path": "docs/asset-admissions/kitchen_tall/appliance/1.0.0-d15ff2bc-independent-reviewed-sheet.png",
+          "sha256": "5f2421979a67eb92a637727b14419642fdf1d5a8aa20904b5a93115c099811da"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "d15ff2bc374273363916270d218af1a2917f3c45db51d5ddfecc0f5ff12e8999",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/kitchen_tall/appliance/1.0.0/d15ff2bc374273363916270d218af1a2917f3c45db51d5ddfecc0f5ff12e8999.glb",
+  "reviewed_at": "2026-11-17T14:19:20.461250+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "d15ff2bc374273363916270d218af1a2917f3c45db51d5ddfecc0f5ff12e8999",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "5f2421979a67eb92a637727b14419642fdf1d5a8aa20904b5a93115c099811da"
+  }
+}

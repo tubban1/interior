@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "daybed/single",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "1b554f69fabca785339ed29efaee31686a2dc9ade2506f2ea8505e651c1356f4",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f4\\renders\\daybed__single\\sheet.png",
+  "observations": "Single daybed 93 x 200 x 80 cm with oak platform, tapered legs, oak back panel with three upholstered pads, an oat mattress and two sage bolsters. The oak grain reads clearly, parts are connected and proportions are credible for a Scandinavian daybed.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "1b554f69fabca785339ed29efaee31686a2dc9ade2506f2ea8505e651c1356f4",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "769f1a83d8fd7b5e02232a2d45ce7420efda93626cc217b78c7fb200c391e77a"
+  },
+  "reviewed_utc": "2026-11-17T15:22:05.322520+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

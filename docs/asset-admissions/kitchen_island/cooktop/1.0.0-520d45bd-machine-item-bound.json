@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "sha256": "520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d",
+  "blender_reimport": true,
+  "item_metadata_sha256": "3d8784cf32c677a87f1d483336cdd19b26cbd936c5681ca2fc5c200abcf421f3",
+  "facts": {
+    "bbox_cm": [
+      180.0,
+      95.0,
+      92.72
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 5,
+        "materials": {
+          "Interior/glass_ceramic_black": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.0784,
+              0.0745,
+              0.0863
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.0784,
+              0.0745,
+              0.0863
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/marble_white": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8502,
+              0.8337,
+              0.8036
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0022,
+            "mean_srgb": [
+              0.8498,
+              0.8317,
+              0.8058
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/oak": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7145,
+              0.5639,
+              0.3881
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0021,
+            "mean_srgb": [
+              0.7156,
+              0.564,
+              0.3902
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stone_light": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8339,
+              0.7933,
+              0.7279
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0025,
+            "mean_srgb": [
+              0.8342,
+              0.7908,
+              0.7268
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 13,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T00:12:22.658564+00:00"
+}

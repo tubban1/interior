@@ -1,0 +1,183 @@
+{
+  "actual_params": {
+    "depth": 65,
+    "finish": "lacquer_cream",
+    "height": 110,
+    "width": 145
+  },
+  "bbox_cm": {
+    "max": [
+      72.5,
+      32.5,
+      110.0
+    ],
+    "min": [
+      -72.5,
+      -32.5,
+      -0.0
+    ],
+    "size": [
+      145.0,
+      65.0,
+      110.0
+    ]
+  },
+  "clamps": [],
+  "family": "exercise_bike",
+  "form": "recumbent",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_white",
+        "mean_srgb": [
+          0.9237,
+          0.918,
+          0.9029
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leather_black",
+        "mean_srgb": [
+          0.1538,
+          0.1713,
+          0.1901
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 92,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "exercise_bike_recumbent_3bfea251c3e3c630",
+  "layout_rules": [
+    {
+      "description": "Reference clearance and placement only",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        72.5,
+        32.5,
+        110.0
+      ],
+      "min": [
+        -72.5,
+        -32.5,
+        -0.0
+      ],
+      "size": [
+        145.0,
+        65.0,
+        110.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "material_slots": {
+        "frame": "metal_dark",
+        "grips": "rubber_black",
+        "housing": "vinyl_charcoal",
+        "housing_panels": "lacquer_cream",
+        "upholstery": "leather_black"
+      },
+      "topology": "connected recumbent cycle: stabiliser feet, main beam, seat rail and carriage, welded seat frame (base plate, column, rear brace, back upright with mounting plate) carrying a separate padded seat cushion and a tall reclined backrest pad, hip-height side handles, compact teardrop drive housing, crank bosses, crank arms and strapped platform pedals, console mast with resistance knob and clamped bull-horn handlebar, console with display and keys"
+    },
+    "description": "Distinct functional topology for exercise_bike/recumbent; reference asset only, no safety certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "e46c921ed82c14e83c003305185ee2d1a7c156bd7a96cda037de0885de537b43",
+  "version": "1.0"
+}

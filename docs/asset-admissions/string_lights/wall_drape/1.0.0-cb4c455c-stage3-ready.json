@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:string_lights/form:wall_drape",
+  "attempt_id": "claude-c1-string-lights-wall-drape-b907058",
+  "contract_sha256": "5dedf49c7fe39a16c49777501a3b8efe1040c777d34e771b88237fec7a66b992",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:00.703324+00:00",
+  "previous_packet_sha256": "7da636774a9e00e983dfb8c4e6994207fe65322616f6ad65ec520047c06859c2",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "cb4c455c46d439c6c0c06c0971ad544e5b21983738ef4ec2c6bd6b25d25394b8"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "99310417b99304437c608315e25326baeefae19d6c43e16f50828d1dcca7c1b9"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "1ff5a62c7f195de850a2a382d826557e810542f851189048cecfb7b49f498d31"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "13b4c41d2c81406a97652e2be155038512057451a28540590b821a0a22efdd76"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "ad79909f025738b7d4efc6ba4004e780b05ac3aa40d4cf2d155a576503a05e87"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "572d82bd4270967b6761011569048cc14542ea69e8baed39eecb174141f5c950"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "dc61905d650af75d22be03eee87e8d154d0e5867d795b0ca36c889ea1dc5031e"
+    }
+  ]
+}

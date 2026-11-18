@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "family": "exercise_mat",
+  "form": "fitness",
+  "generator": "interior_engine.catalog.items.exercise_mat:generate",
+  "params": {
+    "depth": {
+      "default": 65,
+      "description": "Assembled depth cm",
+      "maximum": 74.75,
+      "minimum": 55.25,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Existing PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 1.0,
+      "description": "Foam thickness cm",
+      "maximum": 1.5,
+      "minimum": 0.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 180,
+      "description": "Assembled width cm",
+      "maximum": 207.0,
+      "minimum": 153.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.exercise_mat:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "d24b319fc94f3e0743802ad87c50d42415d6b5af5d6647218d49238842289d49"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/exercise_mat.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

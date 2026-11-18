@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:office_supply_island/form:multi_cubby",
+  "attempt_id": "claude-c1-office-supply-island-multi-cubby-a3a9a40",
+  "contract_sha256": "786438e369e2bd5e3a0e5e8dc5baec2c6dfc163774a100ce407a2c374ca51d24",
+  "source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T19:13:20.185500+00:00",
+  "previous_packet_sha256": "b12829ac19c0497fe7449c1010de101812b49c2d94d9eaef52140c9c18387606",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "5f86d9de62c1a97cc4474fdf477bb725541c24e0c368ad70486176d3a3b49d0f"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "88bf9a32322e1302b43ad51efc7d3a7688710874bff5e98d3fa6813bb49f7fa1"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "b6c0b7cd6c474a0ec22e4722cc934db17d76122e93de6c39dfeda78d718ea6f8"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "a5e0cf252cf691c06242bbc365e79fca3f10894c2b1d7cdf5f90c45046d42dfb"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "3452cf88afd4bebe98f447d46529f85d06ab01d3fdb76c53b541cf6db5207a82"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "5a2d6147eab8c5a43cffe555d6ee4f4e21cb948fa3159e48f7b0b464474fbdf3"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "95ba138af20f0da081b4b6a25ba345dc0befda09aa1f642bcc7560c92779b7d0"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "0b22736c1e0b99def2a4d41e6f181545fa5bf3a2861ae882fdd317a0014a8aee"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "47aa3dbba3fa6da55b1031a03cdce719bb5fc2199f5739ab624f526f29c018c4"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "c6a637c1a9a3ed5ea56b15b796652abf97dab74c09489ff635bbc3ba03b76f3f"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "family": "kitchen_faucet",
+  "form": "pullout",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_faucet_pullout",
+  "params": {
+    "finish": {
+      "default": "stainless",
+      "description": "Faucet finish",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 42,
+      "description": "Faucet top height",
+      "maximum": 55,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    },
+    "reach": {
+      "default": 23,
+      "description": "Pullout spout reach",
+      "maximum": 32,
+      "minimum": 16,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_faucet_pullout",
+    "param_keys": [
+      "finish",
+      "height",
+      "reach"
+    ],
+    "schema_sha256": "f830b703276a4b72a73b4f2ae062693816b1a47d240142b7bcd36510ceb5980e"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/kitchen_faucet.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

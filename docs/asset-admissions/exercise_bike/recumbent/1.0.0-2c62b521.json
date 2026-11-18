@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T19:09:40.240094+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "exercise_bike_recumbent_3bfea251c3e3c630",
+  "family": "exercise_bike",
+  "form": "recumbent",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-desktop-browser.json",
+          "sha256": "15414588368a333f3e5326b2584342f0beaa29f451d8d356d33c65923a9cada7"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-desktop-browser.png",
+          "sha256": "23e412189fd8c483c17a7d8703b1a504888fb046fd8e9b6403b80dd4f2bba051"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-mobile-browser.json",
+          "sha256": "d6654af534f93a23524560e2fd6e31c9fedea8ac0582908455333fec113a049e"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-mobile-browser.png",
+          "sha256": "3d11355ba3838682df2b6ba715a7a5d3ae88083a009c45c76db3573c080090df"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "0eeb4f5e8c2b7db25ffe514dc8b6399d7d7ed145d1a71cca16454b04f2bde3c7",
+      "measured_bbox_cm": [
+        145.0,
+        65.0,
+        110.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-machine-item-bound.json",
+          "sha256": "e660dfa366764b53a2cefa0840828d26381832a73dfdc7dd5aecb139c40887f9"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-item-metadata-bound.json",
+          "sha256": "21e102272e1dbc20fbcbe7462225f15d386589cd12392e03293c93cb7fa8660b"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-inspection.json",
+          "sha256": "25fca4af358e34b64b6d383d3ea41f58bc3a8d8cf0ad27af01cec4a7c97627e8"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-blender-reimport.json",
+          "sha256": "6614b36f86f508460bd6b5b68e1a7b44b512d3b319dd584a30a608acd0fa123f"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-parameter-sweep.json",
+          "sha256": "1785a717fb27f20b8002561de29cdca7bc92134cc6bdaf76e5312d12e0bd9a8e"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-source-contract.json",
+          "sha256": "1e9120ca113aa33c97a2798136e2cf4b53272671e7022b183b765d784a661b05"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-stage2.packet.json",
+          "sha256": "2908d128e1d1ca7ae462e426d981a786a53765b69439e99e8692c86fe0d4f11d"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-stage3-ready.json",
+          "sha256": "1173af274da541b7dd173505504b73824ff5635f42579edb52ff89190341ab22"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-amended-stage3.json",
+          "sha256": "c945cf23ad59a86887d3d3034938d7beb46b04d533081adff315f1a0290a5e32"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-source-provenance.json",
+          "sha256": "625c9c1c45e8d8a037d49103ceac1f6e58915e546bef1fb052999425b273b382"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-source-build.json",
+          "sha256": "cab6701441d398e710f681b823f8f7b981335c46f97a38d4893e195c07f6e249"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-rights-recheck.json",
+          "sha256": "96358975ea28e3a90c9e8989fb8f6379c933bbf5ca852c01a5ed3d3941a9badd"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-staging-receipt-remote-sha.json",
+          "sha256": "3845d2b2b30325ccd383e8e1797ab42d8d4da17d76c4fc91cc901e664fd6d880"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-claude-windows-remote-get.json",
+          "sha256": "38a87c2a28e65655bbb6faab9082ddd5157c5175b45214edd7ae3b105d69029d"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-release-workflow-run.json",
+          "sha256": "e38ff22a03f81c926ba99bdf07ca76c85d38d0cf822a1e3f29b99240f1098ab4"
+        }
+      ],
+      "remote_sha256": "2c62b5214e7f171ff8a96ac95deb6ec1b67f3994e0141e329d956bfd210acd37",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-remote-desktop-qa.json",
+          "sha256": "15414588368a333f3e5326b2584342f0beaa29f451d8d356d33c65923a9cada7"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-remote-desktop-qa.png",
+          "sha256": "23e412189fd8c483c17a7d8703b1a504888fb046fd8e9b6403b80dd4f2bba051"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-independent-vision-review.json",
+          "sha256": "83431eb98ae73b842afda83969afa25d0cc0c8f4181d70ecb320c2b7873e7a15"
+        },
+        {
+          "path": "docs/asset-admissions/exercise_bike/recumbent/1.0.0-2c62b521-independent-reviewed-sheet.png",
+          "sha256": "9f19ad0dbc84b8f5addb89cef4ef8788359dd76008256f6e3f0a5b5b84ac0b20"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "2c62b5214e7f171ff8a96ac95deb6ec1b67f3994e0141e329d956bfd210acd37",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/exercise_bike/recumbent/1.0.0/2c62b5214e7f171ff8a96ac95deb6ec1b67f3994e0141e329d956bfd210acd37.glb",
+  "reviewed_at": "2026-11-17T19:38:35.226390+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "2c62b5214e7f171ff8a96ac95deb6ec1b67f3994e0141e329d956bfd210acd37",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "9f19ad0dbc84b8f5addb89cef4ef8788359dd76008256f6e3f0a5b5b84ac0b20"
+  }
+}

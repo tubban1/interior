@@ -1,0 +1,115 @@
+{
+  "version": "1.0",
+  "family": "vase",
+  "form": "cylinder",
+  "generator": "interior_engine.catalog.items.vase:cylinder",
+  "params": {
+    "contents": {
+      "default": "eucalyptus",
+      "description": "Stems in the vase",
+      "enum": [
+        "none",
+        "eucalyptus",
+        "branches"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "diameter": {
+      "default": 13,
+      "description": "Base diameter",
+      "maximum": 22,
+      "minimum": 8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "ceramic",
+      "description": "Glazed ceramic (cream / sage / charcoal), raw terracotta, or clear glass (3 mm wall)",
+      "enum": [
+        "ceramic",
+        "ceramic_sage",
+        "ceramic_charcoal",
+        "terracotta",
+        "glass"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "flare": {
+      "default": 4,
+      "description": "Mouth flare: top radius +% over the base",
+      "maximum": 20,
+      "minimum": 0,
+      "type": "number",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 26,
+      "description": "Vessel height",
+      "maximum": 45,
+      "minimum": 14,
+      "type": "number",
+      "unit": "cm"
+    },
+    "seed": {
+      "default": 4,
+      "description": "Variation seed for stems / leaves (deterministic)",
+      "maximum": 9999,
+      "minimum": 0,
+      "type": "integer",
+      "unit": "unitless"
+    },
+    "stems": {
+      "default": 5,
+      "description": "Number of stems or branches",
+      "maximum": 9,
+      "minimum": 1,
+      "type": "integer",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "contents": {
+        "override": {
+          "default": "eucalyptus"
+        }
+      },
+      "flare": {
+        "override": {},
+        "ref": "flare"
+      },
+      "height": {
+        "override": {
+          "default": 26,
+          "maximum": 45,
+          "minimum": 14
+        }
+      },
+      "stems": {
+        "override": {
+          "default": 5,
+          "description": "Number of stems or branches",
+          "maximum": 9,
+          "minimum": 1
+        },
+        "ref": "stems"
+      }
+    },
+    "generator": "interior_engine.catalog.items.vase:cylinder",
+    "param_keys": [
+      "contents",
+      "diameter",
+      "finish",
+      "flare",
+      "height",
+      "seed",
+      "stems"
+    ],
+    "schema_sha256": "731de9be614f8cd55522278c838608a927d4060f68bf058d2571fefde4176c79"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/vase.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820"
+}

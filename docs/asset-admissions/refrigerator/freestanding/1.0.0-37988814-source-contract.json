@@ -1,0 +1,89 @@
+{
+  "version": "1.0",
+  "family": "refrigerator",
+  "form": "freestanding",
+  "generator": "interior_engine.catalog.items.refrigerator:freestanding",
+  "params": {
+    "body": {
+      "default": "stainless",
+      "description": "Insulated housing proxy",
+      "enum": [
+        "stainless",
+        "lacquer_cream",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 66,
+      "description": "Appliance body depth",
+      "maximum": 76,
+      "minimum": 59,
+      "type": "number",
+      "unit": "cm"
+    },
+    "door": {
+      "default": "lacquer_cream",
+      "description": "Door front material",
+      "enum": [
+        "lacquer_cream",
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "freezer_fraction": {
+      "default": 0.28,
+      "description": "Freezer compartment share of visible body height",
+      "maximum": 0.4,
+      "minimum": 0.22,
+      "type": "number",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 180,
+      "description": "Standing height",
+      "maximum": 205,
+      "minimum": 160,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "stainless",
+      "description": "Handles and ventilation",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 65,
+      "description": "Full refrigerator width",
+      "maximum": 80,
+      "minimum": 56,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.refrigerator:freestanding",
+    "param_keys": [
+      "body",
+      "depth",
+      "door",
+      "freezer_fraction",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "77f630827ee0186ebc193c6e906d58a16fc728dd57f37495df2e811bb23d3dd3"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/refrigerator.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

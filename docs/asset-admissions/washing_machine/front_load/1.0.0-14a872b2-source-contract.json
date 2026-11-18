@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "family": "washing_machine",
+  "form": "front_load",
+  "generator": "interior_engine.catalog.items.washing_machine:generate",
+  "params": {
+    "depth": {
+      "default": 63,
+      "description": "Physical front-to-rear depth (cm)",
+      "maximum": 75.6,
+      "minimum": 50.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "lacquer_cream",
+      "description": "Native PBR finish for exterior body",
+      "enum": [
+        "oak",
+        "walnut",
+        "stainless",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark",
+        "metal_light",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 86,
+      "description": "Physical overall height (cm)",
+      "maximum": 101.5,
+      "minimum": 70.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 60,
+      "description": "Physical overall width (cm)",
+      "maximum": 72.0,
+      "minimum": 48.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.washing_machine:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "0b8f5e9fca48b4084dd16f417e5c56872dae0256166cd4e7043e88d20f75fd91"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/washing_machine.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

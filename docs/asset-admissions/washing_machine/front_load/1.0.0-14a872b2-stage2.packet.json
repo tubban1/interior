@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:washing_machine/form:front_load",
+  "attempt_id": "claude-c1-washing-machine-front-load-b907058",
+  "contract_sha256": "337c4df83a89762ca6afadef375aa066b74430ff5898a65e0f6535e919911dd2",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:01.800218+00:00",
+  "previous_packet_sha256": "a593b7ce144b77ffd25bf9b328ab417315b77181c91a2e2da99a1af5adaa64cc",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "14a872b25ba54ef9d125aeaff309d53ee70a6e6ee64005dc80022410d817e6ca"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "5b1806858388d0674a5d708b90562a3dacb7155adfb41e6edf27c90cc829e426"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "410e3aee4e2ba2bc73f7d97e99628a1f9ac93cd67eaa2eed84a1bdbe9100da7f"
+    }
+  ]
+}

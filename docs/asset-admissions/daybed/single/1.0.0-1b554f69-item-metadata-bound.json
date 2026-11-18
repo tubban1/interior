@@ -1,0 +1,151 @@
+{
+  "actual_params": {
+    "bolster": "sofa_fabric",
+    "fabric": "linen_oat",
+    "frame": "oak",
+    "height": 44,
+    "length": 200,
+    "width": 93
+  },
+  "bbox_cm": {
+    "max": [
+      46.5,
+      100.0,
+      80.5
+    ],
+    "min": [
+      -46.5,
+      -100.0,
+      0.0
+    ],
+    "size": [
+      93.0,
+      200.0,
+      80.5
+    ]
+  },
+  "clamps": [],
+  "family": "daybed",
+  "form": "single",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/sofa_fabric",
+        "mean_srgb": [
+          0.4997,
+          0.5613,
+          0.4587
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0763,
+          0.0913,
+          0.0637
+        ],
+        "tile_m": 0.2
+      }
+    ],
+    "mesh_objects": 12,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "daybed_single_4ece8a3e1fc2c0dd",
+  "layout_rules": [
+    {
+      "description": "Long back should align with a wall while allowing full mattress access.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        46.5,
+        100.0,
+        80.5
+      ],
+      "min": [
+        -46.5,
+        -100.0,
+        0.0
+      ],
+      "size": [
+        93.0,
+        200.0,
+        80.5
+      ]
+    },
+    "clearance_cm": {
+      "front": 65,
+      "side": 30
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "raised_base",
+        "long_sleep_surface",
+        "long_back_structure"
+      ],
+      "material_slots": {
+        "bolsters": "fabric",
+        "fabric": "fabric",
+        "structure": "wood"
+      },
+      "repeat_modules": [
+        "upholstered_back_pad_0",
+        "upholstered_back_pad_1",
+        "upholstered_back_pad_2"
+      ]
+    },
+    "description": "Single daybed with distinct low upholstered back, three padded segments, mattress surface and end bolsters. Converts living room into resting space.",
+    "mount": "floor",
+    "role": "sleeping",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          47
+        ],
+        "kind": "bed",
+        "max_load_kg": 145,
+        "name": "cushioned_daybed",
+        "size_cm": [
+          83,
+          188
+        ],
+        "surface_height_cm": 47
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "f6948d56183b6f006ab03ef1c61f07c77fc51f8dbcc11745a87a70e2ba50dac1",
+  "version": "1.0"
+}

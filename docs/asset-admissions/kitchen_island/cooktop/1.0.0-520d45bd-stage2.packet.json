@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:kitchen_island/form:cooktop",
+  "attempt_id": "claude-c1-kitchen-island-cooktop-e58af96",
+  "contract_sha256": "05054bff6ce9245be85533661b39b36ccce78cf61e7009b3d36fecd3e949787d",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T00:12:22.761527+00:00",
+  "previous_packet_sha256": "8ac906d0b26762cc6a3d11c03b95757aa38c0932e68f991a3a42770aa773e0eb",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "c8e6ea7acc0c28817376b1b26f64904dd312b662d8e8515e510f7a1785d311a9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "abc39c96d8b377598e6e9e594fb7693711ad639310a471557dba4a0e182e8e18"
+    }
+  ]
+}

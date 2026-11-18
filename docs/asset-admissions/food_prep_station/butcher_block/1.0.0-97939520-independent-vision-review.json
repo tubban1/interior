@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "food_prep_station/butcher_block",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "source_glb_sha256": "97939520f0e86d3eb003e2bbf8cd515118b9969deac85b456bc88c449f60d6b4",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f2\\renders\\food_prep_station__butcher_block\\sheet.png",
+  "observations": "Oak butcher-block island 100x65x92 with end-grain checker top, drawer with black bar pull, two slatted shelves and dark feet. Joinery reads solid and proportions are realistic.",
+  "images_examined": [
+    "sheet.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "97939520f0e86d3eb003e2bbf8cd515118b9969deac85b456bc88c449f60d6b4",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "a085beea80967ea4b36a678634f962a4d2cb2806e666a4b62d3249e1b8805d41"
+  },
+  "reviewed_utc": "2026-11-17T13:37:31.738774+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

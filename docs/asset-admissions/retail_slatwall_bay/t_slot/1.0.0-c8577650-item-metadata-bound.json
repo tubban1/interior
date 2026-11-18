@@ -1,0 +1,160 @@
+{
+  "actual_params": {
+    "depth": 42,
+    "frame": "metal_light",
+    "height": 200,
+    "hook_count": 4,
+    "panel": "oak",
+    "shelf": "lacquer_cream",
+    "slot_rows": 12,
+    "width": 120
+  },
+  "bbox_cm": {
+    "max": [
+      60.0,
+      21.0,
+      200.0
+    ],
+    "min": [
+      -60.0,
+      -21.0,
+      0.0
+    ],
+    "size": [
+      120.0,
+      42.0,
+      200.0
+    ]
+  },
+  "clamps": [],
+  "family": "retail_slatwall_bay",
+  "form": "t_slot",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 39,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "retail_slatwall_bay_t_slot_2e10bee967e3a582",
+  "layout_rules": [
+    {
+      "description": "Align rear panel to wall and preserve shopper aisle clearance.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        60.0,
+        21.0,
+        200.0
+      ],
+      "min": [
+        -60.0,
+        -21.0,
+        0.0
+      ],
+      "size": [
+        120.0,
+        42.0,
+        200.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 0,
+      "front": 110,
+      "left": 45,
+      "right": 45
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "floor_contact": "toe_kick",
+        "hook_load_rating": "not_certified",
+        "wall_back": true
+      },
+      "fixed_parts": [
+        "rear_panel",
+        "left_post",
+        "right_post"
+      ],
+      "material_slots": {
+        "frame": "metal_extrusion",
+        "panel": "routed_display_panel",
+        "shelf": "merchandise_surface"
+      },
+      "stretch_zone": [
+        "rear_panel",
+        "display_shelf"
+      ]
+    },
+    "description": "Wall-backed T-slot merchandising bay with repeated routed slot channels, hook arms and shelf brackets. Static display; load rating unverified.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          -3,
+          85.25
+        ],
+        "kind": "display",
+        "max_load_kg": 10,
+        "name": "display_shelf",
+        "size_cm": [
+          105,
+          32
+        ],
+        "surface_height_cm": 85.25
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "53a2bcea232cab016c7057802b0d554877a89b0ffa8cbf1cf2f47a38a47a142d",
+  "version": "1.0"
+}

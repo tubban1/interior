@@ -1,0 +1,114 @@
+{
+  "actual_params": {
+    "creases": 1.0,
+    "dimple": 0.12,
+    "fabric": "fabric_ochre",
+    "fill": 12,
+    "height": 32,
+    "lean": 10,
+    "piping": "self",
+    "pose": "upright",
+    "seed": 2,
+    "width": 55
+  },
+  "bbox_cm": {
+    "max": [
+      28.1,
+      7.05,
+      31.496
+    ],
+    "min": [
+      -28.1,
+      -7.05,
+      0.0
+    ],
+    "size": [
+      56.2,
+      14.101,
+      31.496
+    ]
+  },
+  "clamps": [],
+  "family": "cushion",
+  "form": "lumbar",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fabric_ochre",
+        "mean_srgb": [
+          0.6671,
+          0.4929,
+          0.242
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1208,
+          0.0656,
+          0.0182
+        ],
+        "tile_m": 0.2
+      }
+    ],
+    "mesh_objects": 2,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "cushion_lumbar_e92d52c47fe5884a",
+  "layout_rules": [
+    {
+      "description": "On a sofa / armchair seat against the back (pose upright) or on a bed against the headboard; 2-5 per sofa, mixed sizes, larger behind smaller; the whole cushion set on one host counts as ONE decor group (metadata.decor.groups = 0 per cushion, count the set once)",
+      "relation": "on_top",
+      "room_functions": [
+        "living",
+        "bedroom",
+        "multi_use"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        28.1,
+        7.05,
+        31.496
+      ],
+      "min": [
+        -28.1,
+        -7.05,
+        0.0
+      ],
+      "size": [
+        56.2,
+        14.101,
+        31.496
+      ]
+    },
+    "clearance_cm": {
+      "front": 5
+    },
+    "decor": {
+      "canopy_cm": [
+        56.2,
+        14.1
+      ],
+      "category": "cushion",
+      "footprint_area_cm2": 792.5,
+      "footprint_cm": [
+        56.2,
+        14.1
+      ],
+      "footprint_shape": "rect",
+      "groups": 0,
+      "host_surface": "surface"
+    },
+    "description": "Lumbar (oblong) cushion for the front row or a bed: stuffed slub-weave cover, full rounded edge, gathered piped seam.",
+    "mount": "surface",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "33fe3f98acc12b8f39e592d70f21c33aca1293c007a5dabd7a3bbfd6fa3eec1b",
+  "version": "1.0"
+}

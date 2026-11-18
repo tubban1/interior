@@ -1,0 +1,136 @@
+{
+  "actual_params": {
+    "accent": "lacquer_sage",
+    "body": "oak",
+    "depth": 27,
+    "height": 82,
+    "tiers": 3,
+    "width": 120
+  },
+  "bbox_cm": {
+    "max": [
+      60.0,
+      13.5,
+      82.0
+    ],
+    "min": [
+      -60.0,
+      -13.5,
+      0.0
+    ],
+    "size": [
+      120.0,
+      27.0,
+      82.0
+    ]
+  },
+  "clamps": [],
+  "family": "desk_hutch",
+  "form": "shelf",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 18,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "desk_hutch_shelf_3e5750e99e1ce902",
+  "layout_rules": [
+    {
+      "description": "Attach to stable desk with central screen clearance and no monitor obstruction.",
+      "relation": "on"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        60.0,
+        13.5,
+        82.0
+      ],
+      "min": [
+        -60.0,
+        -13.5,
+        0.0
+      ],
+      "size": [
+        120.0,
+        27.0,
+        82.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 8,
+      "front": 20
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "fix_to_desk_required": true,
+        "monitor_space_min_cm": 55
+      },
+      "fixed_parts": [
+        "long_bridge_top",
+        "outer_tower_end_left",
+        "outer_tower_end_right"
+      ],
+      "material_slots": {
+        "accent_shelves": "wood_or_lacquer",
+        "carcass": "wood"
+      },
+      "repeat_modules": [
+        "hutch_shelf_left_0",
+        "hutch_shelf_left_1",
+        "hutch_shelf_left_2",
+        "hutch_shelf_right_0",
+        "hutch_shelf_right_1",
+        "hutch_shelf_right_2"
+      ]
+    },
+    "description": "Bridge-shaped desk hutch with two open side towers, overhead cubbies and real central monitor opening; mounting to desk not certified.",
+    "mount": "surface",
+    "role": "workstations",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          55
+        ],
+        "kind": "shelf",
+        "max_load_kg": 8,
+        "name": "upper_cubby",
+        "size_cm": [
+          66,
+          21
+        ],
+        "surface_height_cm": 55
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "f2c79af43e918cabc1166aec8be46606986b8264df9c76af70fe8b9cca2b0a3c",
+  "version": "1.0"
+}

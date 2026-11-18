@@ -1,0 +1,172 @@
+{
+  "actual_params": {
+    "contents": "flower",
+    "diameter": 7,
+    "finish": "glass",
+    "height": 11,
+    "seed": 4
+  },
+  "bbox_cm": {
+    "max": [
+      6.616,
+      3.548,
+      27.124
+    ],
+    "min": [
+      -5.146,
+      -3.548,
+      0.0
+    ],
+    "size": [
+      11.762,
+      7.096,
+      27.124
+    ]
+  },
+  "clamps": [],
+  "family": "vase",
+  "form": "bud",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_vase_clear",
+        "mean_srgb": [
+          0.6118,
+          0.749,
+          0.7176
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leaf_dark",
+        "mean_srgb": [
+          0.248,
+          0.3123,
+          0.2024
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leaf_green",
+        "mean_srgb": [
+          0.344,
+          0.4164,
+          0.2513
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/petal_blush",
+        "mean_srgb": [
+          0.8851,
+          0.7512,
+          0.6912
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2727
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/petal_peony",
+        "mean_srgb": [
+          0.8505,
+          0.611,
+          0.6553
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2727
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/stem_green",
+        "mean_srgb": [
+          0.4229,
+          0.4719,
+          0.2868
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/water_blend",
+        "mean_srgb": [
+          0.5255,
+          0.7412,
+          0.8157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      }
+    ],
+    "mesh_objects": 4,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "vase_bud_de00bdc1c9d5efa1",
+  "layout_rules": [
+    {
+      "description": "Core vessel of a tabletop group: on a dining / coffee / side table, sideboard or shelf support_surface, >= 4 cm from the edge; one vase (with its stems) = one decor group; avoid identical vases side by side",
+      "relation": "on_top",
+      "room_functions": [
+        "living",
+        "dining",
+        "bedroom",
+        "multi_use",
+        "study"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        6.616,
+        3.548,
+        27.124
+      ],
+      "min": [
+        -5.146,
+        -3.548,
+        0.0
+      ],
+      "size": [
+        11.762,
+        7.096,
+        27.124
+      ]
+    },
+    "clearance_cm": {
+      "top": 5
+    },
+    "decor": {
+      "canopy_cm": [
+        11.76,
+        7.1
+      ],
+      "category": "vase",
+      "footprint_area_cm2": 39.5,
+      "footprint_cm": [
+        7.1,
+        7.1
+      ],
+      "footprint_shape": "round",
+      "groups": 1,
+      "host_surface": "surface"
+    },
+    "description": "Small bud vase (thick tinted glass with water, or ceramic) with an optional single tulip.",
+    "mount": "surface",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "36df1c9f770255949069982fb6d846b0e614f6154f4cfeb7b41d443205fa64fe",
+  "version": "1.0"
+}

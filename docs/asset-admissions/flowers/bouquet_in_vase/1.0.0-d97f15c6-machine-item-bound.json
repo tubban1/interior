@@ -1,0 +1,239 @@
+{
+  "ok": true,
+  "sha256": "d97f15c65ad21ab75aece2f4fd8b6d6e65f2d4aef9e450c7c1cab490f7304f77",
+  "blender_reimport": true,
+  "item_metadata_sha256": "05c2031d28cb7713716e75a835cf2db1bc34903d7c9d75f823fef8c96f2407d1",
+  "facts": {
+    "bbox_cm": [
+      28.813,
+      30.969,
+      35.316
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 10,
+        "materials": {
+          "Interior/fabric_ochre": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.6671,
+              0.4929,
+              0.242
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0006,
+            "mean_srgb": [
+              0.6676,
+              0.4935,
+              0.2423
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/glass_vase_clear": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.6118,
+              0.749,
+              0.7176
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.6118,
+              0.749,
+              0.7176
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/leaf_dark": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.248,
+              0.3123,
+              0.2024
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.2496,
+              0.3123,
+              0.2064
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/leaf_eucalyptus": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5586,
+              0.638,
+              0.6202
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0018,
+            "mean_srgb": [
+              0.5574,
+              0.6398,
+              0.6202
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/leaf_green": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.344,
+              0.4164,
+              0.2513
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0011,
+            "mean_srgb": [
+              0.3447,
+              0.4153,
+              0.2506
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/petal_blush_rich": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8665,
+              0.6158,
+              0.6575
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0055,
+            "mean_srgb": [
+              0.872,
+              0.6131,
+              0.6524
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/petal_cream_warm": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9146,
+              0.8487,
+              0.7255
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0016,
+            "mean_srgb": [
+              0.913,
+              0.8474,
+              0.7266
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/petal_rose_deep": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.742,
+              0.3969,
+              0.4787
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0035,
+            "mean_srgb": [
+              0.7442,
+              0.3959,
+              0.4822
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stem_green": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.4229,
+              0.4719,
+              0.2868
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0045,
+            "mean_srgb": [
+              0.4246,
+              0.4717,
+              0.2913
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/water_blend": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.5255,
+              0.7412,
+              0.8157
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.5255,
+              0.7412,
+              0.8157
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 23,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-17T19:04:59.031890+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:cushion/form:square",
+  "attempt_id": "claude-c1-cushion-square-b42f3d5",
+  "contract_sha256": "f026f1d64ff86945ad9ace00c668dac0170c56c9bbf39118bbe25c1c25af5bd2",
+  "source_commit": "b42f3d524c49791c32ab03b80b17d6d0032595fe",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:38:51.448287+00:00",
+  "previous_packet_sha256": "b16cc05e6837853517fe34092307f766d7ef092ac04a37040ae53a632e5c8221",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "017958b82b4033d3fc7ad3d287331adeb01280e2566021a36474b8b411854441"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "b47a74b0a6c6129a11e4309b9e38546a69d341fd0b53942918d88300d9bc350a"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "254524a89a36e291ab796305874c0eb90bd219e0e0912650de487b1dcae2ecc8"
+    }
+  ]
+}

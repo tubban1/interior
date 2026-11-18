@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "refrigerator/freestanding",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "37988814b5c456a6a8ec925a91238323c49e8fce64d163c5e5877393be393914",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f3\\renders\\refrigerator__freestanding\\sheet.png",
+  "observations": "Bottom-freezer fridge, 65x71x180 cm, with cream panel doors, a vertical stainless handle, a horizontal freezer handle, a louvred vent plinth and hinge covers. Door seams and the top overhang are tidy. The back and the exposed carcass are a flat grey panel, which is acceptable for a rear view.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "37988814b5c456a6a8ec925a91238323c49e8fce64d163c5e5877393be393914",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "e16b1cddd27bbc1abddb5539a45fb1bc4276b19bce5b13174d130c471ca27d73"
+  },
+  "reviewed_utc": "2026-11-17T14:19:20.465236+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

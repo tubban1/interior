@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "finish": "stainless",
+    "height": 42,
+    "reach": 23
+  },
+  "bbox_cm": {
+    "max": [
+      11.747,
+      3.4,
+      41.931
+    ],
+    "min": [
+      -3.4,
+      -25.15,
+      0.0
+    ],
+    "size": [
+      15.147,
+      28.55,
+      41.931
+    ]
+  },
+  "clamps": [],
+  "family": "kitchen_faucet",
+  "form": "pullout",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 12,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "kitchen_faucet_pullout_11e6c533e94c5fc2",
+  "layout_rules": [
+    {
+      "description": "Illustrative non-engineered kitchen component; verify clearance and installation.",
+      "relation": "countertop"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        11.747,
+        3.4,
+        41.931
+      ],
+      "min": [
+        -3.4,
+        -25.15,
+        0.0
+      ],
+      "size": [
+        15.147,
+        28.55,
+        41.931
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 60
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "plumbing_connection": "illustrative_only"
+      },
+      "fixed_parts": [
+        "deck_mount_flange",
+        "vertical_mixer_stem",
+        "curved_swan_neck"
+      ],
+      "material_slots": {
+        "body": "metal"
+      }
+    },
+    "description": "Deck-mounted pullout kitchen faucet with gooseneck and separate spray head",
+    "mount": "countertop",
+    "role": "plumbing",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "7411295cf9808fb68c247c69e2554b486ff9d1c4db2ed0d49c6efec6e65c6375",
+  "version": "1.0"
+}

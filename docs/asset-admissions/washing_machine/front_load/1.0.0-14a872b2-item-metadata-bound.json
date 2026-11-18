@@ -1,0 +1,159 @@
+{
+  "actual_params": {
+    "depth": 63,
+    "finish": "lacquer_cream",
+    "height": 86,
+    "width": 60
+  },
+  "bbox_cm": {
+    "max": [
+      30.0,
+      31.5,
+      86.0
+    ],
+    "min": [
+      -30.0,
+      -30.7,
+      0.0
+    ],
+    "size": [
+      60.0,
+      62.2,
+      86.0
+    ]
+  },
+  "clamps": [],
+  "family": "washing_machine",
+  "form": "front_load",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass",
+        "mean_srgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 157,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "washing_machine_front_load_ce0d66bce0a1b9a6",
+  "layout_rules": [
+    {
+      "description": "Position and clearances must follow installation constraints; decorative model not a safety-certified device.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        30.0,
+        31.5,
+        86.0
+      ],
+      "min": [
+        -30.0,
+        -30.7,
+        0.0
+      ],
+      "size": [
+        60.0,
+        62.2,
+        86.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 42,
+      "side": 10
+    },
+    "component_rules": {
+      "controls": "dial + display + 4 option buttons + start",
+      "detergent_drawer": true,
+      "drum": "stainless bore 26 cm deep with lifters and perforations behind a domed glass bowl",
+      "hinged_door": true,
+      "loading": "front",
+      "wet_drum": "reference only, not operational"
+    },
+    "description": "washing_machine/front_load: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification.",
+    "mount": "floor",
+    "role": "appliances",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "bde3bd14aa19f0b49e7d70f34165098bc298af118efb346ec0e1f63c7d8a005e",
+  "version": "1.0"
+}

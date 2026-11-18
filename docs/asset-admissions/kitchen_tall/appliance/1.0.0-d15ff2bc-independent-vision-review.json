@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "kitchen_tall/appliance",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "d15ff2bc374273363916270d218af1a2917f3c45db51d5ddfecc0f5ff12e8999",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f3\\renders\\kitchen_tall__appliance\\sheet.png",
+  "observations": "Oak-veneer 65x62x215 cm tower with a microwave over a built-in oven, a lower drawer and an upper door, all with stainless pulls. Wood grain reads well, appliance faces, knobs and displays are detailed, and the oven racks show through the glass. Sides and back are clean with adjustable feet.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "d15ff2bc374273363916270d218af1a2917f3c45db51d5ddfecc0f5ff12e8999",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "5f2421979a67eb92a637727b14419642fdf1d5a8aa20904b5a93115c099811da"
+  },
+  "reviewed_utc": "2026-11-17T14:19:20.461250+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

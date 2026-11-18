@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:exercise_mat/form:fitness",
+  "attempt_id": "claude-c1-exercise-mat-fitness-b907058",
+  "contract_sha256": "5afe4f653a4206c82b01c9b08b4f86a32f94c6e1913ab98a5d30baa4a9ff491c",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:06.929597+00:00",
+  "previous_packet_sha256": "fcadce8d425ac7d38cfe2008fc442558546ad30d8d2ec091edb328b61534ba8d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e53bccd49a839eb970cc17836a2994cce0ead9d35f537b87f793fd3b464a5fa5"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "e0afe66de53a2d3a75da96db69cc1abcdcaeb09a0d974cc54c2ba75b38c775a4"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "c3c2555184f1b653a05359dbe0f65c8948f4274257856e9cf48527f18f371a57"
+    }
+  ]
+}

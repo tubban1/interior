@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "family": "mobile_whiteboard_stand",
+  "form": "double_sided",
+  "generator": "interior_engine.catalog.items.mobile_whiteboard_stand:double_sided",
+  "params": {
+    "board_height": {
+      "default": 112,
+      "description": "Writing panel height cm, must leave room for caster base",
+      "maximum": 135,
+      "minimum": 90,
+      "type": "number",
+      "unit": "cm"
+    },
+    "depth": {
+      "default": 58,
+      "description": "Caster footprint depth cm",
+      "maximum": 75,
+      "minimum": 45,
+      "type": "number",
+      "unit": "cm"
+    },
+    "face": {
+      "default": "ceramic_white",
+      "description": "Writable face finish (enamel-like dry-erase)",
+      "enum": [
+        "ceramic_white",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "frame": {
+      "default": "metal_light",
+      "description": "Frame finish",
+      "enum": [
+        "metal_light",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 185,
+      "description": "Total stand height cm",
+      "maximum": 210,
+      "minimum": 165,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 120,
+      "description": "Total width cm",
+      "maximum": 180,
+      "minimum": 90,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.mobile_whiteboard_stand:double_sided",
+    "param_keys": [
+      "board_height",
+      "depth",
+      "face",
+      "frame",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "b664f622206e273c46d934ca7860032596c5e9e73a6fbfcd698eb2be9b0ba02b"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/mobile_whiteboard_stand.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

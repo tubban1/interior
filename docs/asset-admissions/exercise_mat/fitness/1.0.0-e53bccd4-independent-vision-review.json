@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "exercise_mat/fitness",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "source_glb_sha256": "e53bccd49a839eb970cc17836a2994cce0ead9d35f537b87f793fd3b464a5fa5",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f5b\\renders\\exercise_mat__fitness\\sheet.png",
+  "observations": "A 180x65 cm sage mat with rounded corners and a charcoal underside, partly rolled at one end into a tidy spiral roughly 8.7 cm across. The proportions match a standard yoga or fitness mat. The surface shows a subtle fine texture, the roll shows the sage/charcoal layers, and I see no gaps, intersections or inverted faces in any view.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "e53bccd49a839eb970cc17836a2994cce0ead9d35f537b87f793fd3b464a5fa5",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "1cd28d2738bab2037e28e6b85cab44c14d5f7b5ecb0ccc45fe7bd0e03c758379"
+  },
+  "reviewed_utc": "2026-11-17T18:05:47.119759+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

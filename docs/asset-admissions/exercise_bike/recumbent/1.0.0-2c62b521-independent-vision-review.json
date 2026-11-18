@@ -1,0 +1,34 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "exercise_bike/recumbent",
+  "source_commit": "b42f3d524c49791c32ab03b80b17d6d0032595fe",
+  "source_glb_sha256": "2c62b5214e7f171ff8a96ac95deb6ec1b67f3994e0141e329d956bfd210acd37",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f7\\renders\\exercise_bike__recumbent\\sheet.png",
+  "observations": "A recumbent bike 145x65x110 cm with an H-frame, seat with backrest, side handles, console mast with handlebar, teardrop flywheel housing, cranks and pedals with straps. All parts connect structurally and proportions are realistic. Materials are dark and somewhat monotone, but leather, rubber and metal differ visibly.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "side_right.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "2c62b5214e7f171ff8a96ac95deb6ec1b67f3994e0141e329d956bfd210acd37",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "9f19ad0dbc84b8f5addb89cef4ef8788359dd76008256f6e3f0a5b5b84ac0b20"
+  },
+  "reviewed_utc": "2026-11-17T19:38:35.226390+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

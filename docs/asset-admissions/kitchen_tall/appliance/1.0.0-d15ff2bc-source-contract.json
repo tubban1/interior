@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "family": "kitchen_tall",
+  "form": "appliance",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_tall_appliance",
+  "params": {
+    "body": {
+      "default": "oak",
+      "description": "Cabinet finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 62,
+      "description": "Appliance tower depth",
+      "maximum": 75,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 215,
+      "description": "Tower height",
+      "maximum": 240,
+      "minimum": 190,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 65,
+      "description": "Appliance tower width",
+      "maximum": 85,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_kitchen5:kitchen_tall_appliance",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "6662367ff16042234029a297c878b61068a27d8c6bc0402a497dcddecf39a6b2"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/kitchen_tall.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

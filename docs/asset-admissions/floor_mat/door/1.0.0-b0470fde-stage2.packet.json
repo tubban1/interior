@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:floor_mat/form:door",
+  "attempt_id": "claude-c1-floor-mat-door-b907058",
+  "contract_sha256": "8aa8ab10872a03008b167ed2f46abb50ed1665b4ddcfe6bb5e69a7846f84de6c",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:56.774825+00:00",
+  "previous_packet_sha256": "2554286cf0f324b1723087b6273c9f9f24ec3cd4b654be64cb9446e5dff9f078",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b0470fdef78de8e5cf7c6220e5d98ae599c0bf5421c20cdbdac84f368da06271"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "5e5207de5c17cc7fea777b46a6a5dc4d2affb146e66925bf980de41c08e42415"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "c7c277004b62c2af09b879115c3cb70cc85f0d9b9bc4143e178b2eac8decefa6"
+    }
+  ]
+}

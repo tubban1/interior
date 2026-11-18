@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "decorative_box/rect",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "source_glb_sha256": "f1aa00b26b114f0fbe60eaae67f9a198941d5f30272b778fd1b6d357beb165bb",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f6\\renders\\decorative_box__rect\\sheet.png",
+  "observations": "33x24x17 cm rounded rectangular sage box with a stepped lid, dark knob and two inlaid dark strips, on a dark base ring. Clean forms and consistent materials; a simple but acceptable catalog accessory.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "f1aa00b26b114f0fbe60eaae67f9a198941d5f30272b778fd1b6d357beb165bb",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "cc7e3ce39eb7013571bdc3f15e1c650d70068eea48300d7a4174c1e6149f0c6a"
+  },
+  "reviewed_utc": "2026-11-17T19:02:59.216865+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

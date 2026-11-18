@@ -1,0 +1,138 @@
+{
+  "actual_params": {
+    "drop": 240,
+    "fabric": "linen_oat",
+    "fullness": 2.0,
+    "open": 40,
+    "panels": "pair",
+    "projection": 12,
+    "rod": "brass",
+    "seed": 5,
+    "width": 200
+  },
+  "bbox_cm": {
+    "max": [
+      115.0,
+      0.0,
+      2.6
+    ],
+    "min": [
+      -115.0,
+      -21.623,
+      -240.311
+    ],
+    "size": [
+      230.0,
+      21.623,
+      242.911
+    ]
+  },
+  "clamps": [],
+  "family": "curtain",
+  "form": "straight",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "curtain_straight_36569b221e27756e",
+  "layout_rules": [
+    {
+      "description": "Centred on a window: width = window width + 30-50 cm, origin 10-15 cm above the window head (or just below the ceiling), hem 1-2 cm above the floor (drop = origin height - 1.5)",
+      "relation": "window",
+      "room_functions": [
+        "living",
+        "bedroom",
+        "dining",
+        "multi_use",
+        "attic_study"
+      ]
+    },
+    {
+      "description": "Keep furniture >= projection + pleat depth (metadata pleat_depth_cm) from the wall under the curtain; open panels stack beside the window, not across it",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        115.0,
+        0.0,
+        2.6
+      ],
+      "min": [
+        -115.0,
+        -21.623,
+        -240.311
+      ],
+      "size": [
+        230.0,
+        21.623,
+        242.911
+      ]
+    },
+    "clearance_cm": {
+      "front": 10,
+      "stack_side": 0
+    },
+    "description": "Rod-hung straight curtain: brackets, finials, rings, one or two softly draped ripple-fold panels with clip rings, folded heading and rolled hem; width, drop and open amount adjustable. Origin = rod centre line on the wall face; hangs to -Z on the -Y side.",
+    "hem_above_floor_hint_cm": 1.5,
+    "mount": "wall",
+    "mount_height_cm": {
+      "above_window_head": [
+        10,
+        15
+      ],
+      "origin_above_floor": "drop + 1.5"
+    },
+    "pleat_depth_cm": 5.12,
+    "rod_length_cm": 230.0,
+    "role": "textile",
+    "support_surfaces": [],
+    "window_coverage_x_cm": [
+      [
+        -100.0,
+        -38.2
+      ],
+      [
+        38.2,
+        100.0
+      ]
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "6ace1a6f98a31b4fc36bf7a11184c729c8d117ddb7ad5722c517ac9c486e65c3",
+  "version": "1.0"
+}

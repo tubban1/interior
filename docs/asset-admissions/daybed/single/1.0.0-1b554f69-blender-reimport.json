@@ -1,0 +1,84 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.93,
+    2.0,
+    0.805
+  ],
+  "imported_object_count": 13,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/linen_oat": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0028,
+        "mean_srgb": [
+          0.771,
+          0.6965,
+          0.5788
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/oak": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0021,
+        "mean_srgb": [
+          0.7156,
+          0.564,
+          0.3902
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/sofa_fabric": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.4997,
+          0.5613,
+          0.4587
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0019,
+        "mean_srgb": [
+          0.4998,
+          0.5626,
+          0.4606
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 12,
+  "ok": true,
+  "sha256": "1b554f69fabca785339ed29efaee31686a2dc9ade2506f2ea8505e651c1356f4"
+}

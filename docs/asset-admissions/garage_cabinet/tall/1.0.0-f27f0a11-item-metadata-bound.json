@@ -1,0 +1,174 @@
+{
+  "actual_params": {
+    "body": "lacquer_cream",
+    "depth": 55,
+    "door": "lacquer_sage",
+    "height": 187,
+    "shelves": 4,
+    "width": 105
+  },
+  "bbox_cm": {
+    "max": [
+      52.5,
+      27.5,
+      187.0
+    ],
+    "min": [
+      -52.5,
+      -27.5,
+      0.0
+    ],
+    "size": [
+      105.0,
+      55.0,
+      187.0
+    ]
+  },
+  "clamps": [],
+  "family": "garage_cabinet",
+  "form": "tall",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 62,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "garage_cabinet_tall_aee25b53c04ed2a7",
+  "layout_rules": [
+    {
+      "description": "Install on level floor and use wall anti-tip anchoring.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        52.5,
+        27.5,
+        187.0
+      ],
+      "min": [
+        -52.5,
+        -27.5,
+        0.0
+      ],
+      "size": [
+        105.0,
+        55.0,
+        187.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 100
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "tipover_anchors_required": true
+      },
+      "door_details": [
+        "door_panel",
+        "door_vent_upper",
+        "door_vent_lower",
+        "door_handle",
+        "cabinet_lock_cylinder"
+      ],
+      "fixed_parts": [
+        "full_back_panel",
+        "front_door_left",
+        "front_door_right"
+      ],
+      "material_slots": {
+        "body": "powder_coat_lacquer_or_metal",
+        "doors": "metal_or_lacquer",
+        "handles": "stainless"
+      },
+      "repeat_modules": [
+        "reinforced_shelf_00",
+        "reinforced_shelf_01",
+        "reinforced_shelf_02",
+        "reinforced_shelf_03"
+      ]
+    },
+    "description": "Workshop utility cabinet: cream powder-coat carcass, two sage full-overlay doors with stamped panels, louvred vents, bar pulls and flush lock, internal reinforced shelves and levelling feet; real load certification excluded.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          3.0500000000000007,
+          47.04
+        ],
+        "kind": "storage",
+        "max_load_kg": 25,
+        "name": "shelves",
+        "size_cm": [
+          101.0,
+          47.5
+        ],
+        "surface_height_cm": 47.04
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "8a0894f7107c2aa9bcd7f77b059f480997d20e4bc1f00911ecb253f275a4455d",
+  "version": "1.0"
+}

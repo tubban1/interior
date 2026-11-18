@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:vase/form:bud",
+  "attempt_id": "claude-c1-vase-bud-b907058",
+  "contract_sha256": "0f737a48553f3a7f122309f38c6eff9c130be635d1e9abd4bed9b2cbcecb8b5d",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:59.908983+00:00",
+  "previous_packet_sha256": "a2964982fb2ba68bcb9d557ea5906b5ba77a0d344be6654e656122e3e621416e",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "9865884a92738904b93558c42ae5ac6b6daf2e36fe83adf654fcfc133bd2802f"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "3682f117cdb13f3321e1a05e7c6474998e3e893fd2f4748ca3be7baddc026a04"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "e24a1b2b4d087f83ccf638d936a800b106810178ed6fdcd8ff29c53c766340ab"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "f0fcd3d22a20de7d1e03af97913a2c4a346e1c312daa0731bad70e977e50b895"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "fdd04ea837a7ac1046381e9e0261b63e83303dd6e14251ec06db489c632f51cb"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "40d4f4db4266400eff03b7809e628a2461100c56b4744050a629721e9f3c5f69"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "84a80cf21a368a315cda7754ab0f6869fdc9287487865b59a1543eb2f1c56d05"
+    }
+  ]
+}

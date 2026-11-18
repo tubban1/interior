@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "desk_lamp/gooseneck",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "04fc3cc68bcc5faf0e7f54f3a292f91c43f21e10789dcce102ae84576f1f15fc",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f3\\renders\\desk_lamp__gooseneck\\sheet.png",
+  "observations": "Sage lacquer weighted base with a brushed brass gooseneck arc and tapered cone shade; cord with plug lies on the surface. Brass and lacquer read convincingly and all parts connect. Elegant mid-century catalog look.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "04fc3cc68bcc5faf0e7f54f3a292f91c43f21e10789dcce102ae84576f1f15fc",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 5,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "ebe81bdd907a3f934f48640bf09da303e4c3bae014740bf53235afca6ffdc4cd"
+  },
+  "reviewed_utc": "2026-11-17T14:19:44.656248+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

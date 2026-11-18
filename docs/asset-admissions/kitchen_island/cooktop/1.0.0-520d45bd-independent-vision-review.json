@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "kitchen_island/cooktop",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "source_glb_sha256": "520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f8\\renders\\kitchen_island__cooktop\\sheet.png",
+  "observations": "180x95x93 cm oak island with open shelves on one end, three drawers with bar pulls, marble top with a black glass four-zone hob. Oak grain and marble veining read well; construction is clean with no gaps or intersections.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "520d45bd3ce9b8b8549af932fec0062535fb7a394bc8c12886a82990acca368d",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "17a601af2e42b1e086ff8d910f67968f80537c80ccf770ed1bd4f04e62802f1c"
+  },
+  "reviewed_utc": "2026-11-18T00:07:20.730234+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

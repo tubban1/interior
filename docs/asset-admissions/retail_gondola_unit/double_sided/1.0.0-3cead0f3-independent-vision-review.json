@@ -1,0 +1,31 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "retail_gondola_unit/double_sided",
+  "source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "source_glb_sha256": "3cead0f3497d677f78741c9ef8c446d5826c00ceea3152b7cfabbd3936e52ddc",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f1\\renders\\retail_gondola_unit__double_sided\\sheet.png",
+  "observations": "A double-sided gondola with a dark base plinth, central cream back panel and four lipped oak shelves per side on dark uprights. Proportions (120x90x180) match real gondolas. Shelves, brackets and posts are cleanly connected.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "3cead0f3497d677f78741c9ef8c446d5826c00ceea3152b7cfabbd3936e52ddc",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "81634683a2b52102b7d99bb9090f1145a88e6aa92a77bd942115096845d761fa"
+  },
+  "reviewed_utc": "2026-11-17T11:59:20.654446+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

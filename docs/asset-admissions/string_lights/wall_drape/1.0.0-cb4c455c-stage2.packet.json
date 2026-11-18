@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:string_lights/form:wall_drape",
+  "attempt_id": "claude-c1-string-lights-wall-drape-b907058",
+  "contract_sha256": "5dedf49c7fe39a16c49777501a3b8efe1040c777d34e771b88237fec7a66b992",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:00.632994+00:00",
+  "previous_packet_sha256": "0fd8a371b7e6ac8a711b9a94e486607be39dcbaad78ad959fd476aff87fcb380",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "cb4c455c46d439c6c0c06c0971ad544e5b21983738ef4ec2c6bd6b25d25394b8"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "dbb21d8d77326b48b031501ab9734bf3a528b96a5147268a6f7a0fb4b93fc98e"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "c32d5df3402f85a10dd0ec07f300c4ecdb6b176979777873afc6fa76490ccbde"
+    }
+  ]
+}

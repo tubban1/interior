@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "family": "office_supply_island",
+  "form": "multi_cubby",
+  "generator": "interior_engine.catalog.items.office_supply_island:multi_cubby",
+  "params": {
+    "columns": {
+      "default": 3,
+      "description": "Cubby columns on each face",
+      "maximum": 5,
+      "minimum": 2,
+      "type": "integer",
+      "unit": "count"
+    },
+    "depth": {
+      "default": 70,
+      "description": "Overall depth cm",
+      "maximum": 95,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    },
+    "edge": {
+      "default": "metal_dark",
+      "description": "Counter and label trim",
+      "enum": [
+        "metal_dark",
+        "metal_light"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 110,
+      "description": "Overall height cm",
+      "maximum": 145,
+      "minimum": 85,
+      "type": "number",
+      "unit": "cm"
+    },
+    "rows": {
+      "default": 3,
+      "description": "Cubby rows on each face",
+      "maximum": 4,
+      "minimum": 2,
+      "type": "integer",
+      "unit": "count"
+    },
+    "shell": {
+      "default": "oak",
+      "description": "Cabinet finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 140,
+      "description": "Overall width cm",
+      "maximum": 200,
+      "minimum": 100,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.office_supply_island:multi_cubby",
+    "param_keys": [
+      "columns",
+      "depth",
+      "edge",
+      "height",
+      "rows",
+      "shell",
+      "width"
+    ],
+    "schema_sha256": "7db6ff88670766fd2a2660f124357a15fa2e4d6d6ccd9e779e2a1968f22caa12"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/office_supply_island.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at a3a9a4087bbccc843043b2147e67d5746f1e4687",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "a3a9a4087bbccc843043b2147e67d5746f1e4687"
+}

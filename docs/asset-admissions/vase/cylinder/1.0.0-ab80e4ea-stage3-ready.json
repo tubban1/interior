@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:vase/form:cylinder",
+  "attempt_id": "claude-c1-vase-cylinder-1f5428d",
+  "contract_sha256": "f2c41cb17a528e24f0ebc091b495082d6632e6eb520ed7190602d0bd9ae7d83c",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:41.091163+00:00",
+  "previous_packet_sha256": "5ca8ad7b64f50cf0d6c7c8145af03deb3b29ab5dcf09e41c6cc4d7c17fc56cf2",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ab80e4ea716898746b07ad1c8de4b0199d703e4513aaddd07db62b4f7362b60f"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "e73f4cb0d535f01527ecfcc9e69d0f0f840b59e218f7d0eb5cba98f0ac7b7548"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "adaafd74c2c2417d7d3fd860457724843fa1431eff8997daa79fcbd609e8e7a8"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "8b818def29b97938a7de89f7b56c208d0bd7d70b990cd1780e98b9f0152b793b"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "3782d6256cffc0fba8dec70da39c111d464638ab1293f1a5ff925fcef4057658"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "d7d77f403e0e49ca473570e0d97b5317e882b136590f3f89c015bb1616e977e1"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "8b5c1b582cebf7b7705ad61c07c8369f54d4d871fb0e4f2fe89a4872ed55f3e0"
+    }
+  ]
+}

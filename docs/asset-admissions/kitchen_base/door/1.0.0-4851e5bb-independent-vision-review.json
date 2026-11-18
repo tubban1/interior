@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "kitchen_base/door",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "4851e5bbf56dd998a158d0552333b4a7303d3e2f1b7b012a715f3ee32f346247",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f3\\renders\\kitchen_base__door\\sheet.png",
+  "observations": "60x60x87 base cabinet with cream lacquer door, stainless bar handle, oak carcass and adjustable black feet. Oak grain reads well and the proportions match a standard base unit. The pale oak top deck contrasts slightly with the sides but is acceptable.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "4851e5bbf56dd998a158d0552333b4a7303d3e2f1b7b012a715f3ee32f346247",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "35aa7d5b86f6caa8a4194d1eed3133bff435a6c8316a188a6a27565373b46140"
+  },
+  "reviewed_utc": "2026-11-17T14:19:44.657245+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

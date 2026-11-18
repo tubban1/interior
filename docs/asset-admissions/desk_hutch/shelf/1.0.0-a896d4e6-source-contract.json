@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "family": "desk_hutch",
+  "form": "shelf",
+  "generator": "interior_engine.catalog.items.desk_hutch:shelf",
+  "params": {
+    "accent": {
+      "default": "lacquer_sage",
+      "description": "Contrasting shelf faces",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "body": {
+      "default": "oak",
+      "description": "Carcass panels",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 27,
+      "description": "Hutch shelf depth",
+      "maximum": 36,
+      "minimum": 22,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 82,
+      "description": "Height above desktop",
+      "maximum": 105,
+      "minimum": 69,
+      "type": "number",
+      "unit": "cm"
+    },
+    "tiers": {
+      "default": 3,
+      "description": "Per-side open cubby shelves",
+      "maximum": 4,
+      "minimum": 2,
+      "type": "integer",
+      "unit": "count"
+    },
+    "width": {
+      "default": 120,
+      "description": "Desk hutch bridge total width",
+      "maximum": 155,
+      "minimum": 95,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.desk_hutch:shelf",
+    "param_keys": [
+      "accent",
+      "body",
+      "depth",
+      "height",
+      "tiers",
+      "width"
+    ],
+    "schema_sha256": "ddf6e0bc7324b37632723ec773f93ab9939b9e611d0710597ec4f47b9ac3ff84"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/desk_hutch.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

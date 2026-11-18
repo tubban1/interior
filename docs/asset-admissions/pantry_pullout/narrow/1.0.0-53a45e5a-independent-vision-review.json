@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "pantry_pullout/narrow",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "53a45e5a3f724792dbc944c18bd0ebd4b380f563171c1693ba7a1802f8ac49f5",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f3\\renders\\pantry_pullout__narrow\\sheet.png",
+  "observations": "Narrow 35x58.7x180 cm pantry pull-out with a cream shaker-style front, a brass bar pull and a recessed oak plinth. Oak side frames with field panels read well and the plinth connects cleanly. The wire baskets are hidden inside the closed unit.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "53a45e5a3f724792dbc944c18bd0ebd4b380f563171c1693ba7a1802f8ac49f5",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "aa0b4203db34f148e1c397a740bc8c4b868f29951026ac71cd6ae6535c581bad"
+  },
+  "reviewed_utc": "2026-11-17T14:19:20.463241+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

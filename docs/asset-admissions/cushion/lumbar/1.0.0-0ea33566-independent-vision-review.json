@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "cushion/lumbar",
+  "source_commit": "b42f3d524c49791c32ab03b80b17d6d0032595fe",
+  "source_glb_sha256": "0ea33566583395c314f55f80c7bcc6af13b52852a48cf36b358a3451a5445b00",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f7\\renders\\cushion__lumbar\\sheet.png",
+  "observations": "An ochre lumbar cushion 56x14x31 cm with a visible fine woven texture, soft bulged faces, gentle wrinkles and a piping seam around the edge. Proportions are realistic and the form is believable. No holes or intersections seen.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "0ea33566583395c314f55f80c7bcc6af13b52852a48cf36b358a3451a5445b00",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "2f7cd6287594396e8242071c3caee2bcf8fe4f8d98329528c6ad96f9173641e4"
+  },
+  "reviewed_utc": "2026-11-17T19:38:35.225393+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

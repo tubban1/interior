@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "garage_cabinet/tall",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "source_glb_sha256": "f27f0a110b8d6dc255e36d585e7572fbc1fd645e01c08da51e2940d8ef397910",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f2\\renders\\garage_cabinet__tall\\sheet.png",
+  "observations": "Tall two-door steel cabinet 105x55x187 with sage doors, louvre vents, long handles, lock, cream carcass and adjustable feet. Clean and plausible, if plain.",
+  "images_examined": [
+    "sheet.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "f27f0a110b8d6dc255e36d585e7572fbc1fd645e01c08da51e2940d8ef397910",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "59e1381602a5940e70cf47c61fc22690be2496777b93e4520629cd2bc9d5ab22"
+  },
+  "reviewed_utc": "2026-11-17T13:37:31.739770+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

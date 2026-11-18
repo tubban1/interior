@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:kitchen_tall/form:appliance",
+  "attempt_id": "claude-c1-kitchen-tall-appliance-0c58c70",
+  "contract_sha256": "021e0219a5da99b16debc916992c60148eb5880e4233b5ed3f5284017d708048",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:45.105412+00:00",
+  "previous_packet_sha256": "e15ec91625485c5e8f384ed30ee728df58f36abc2405b574f02913e9135b662f",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "d15ff2bc374273363916270d218af1a2917f3c45db51d5ddfecc0f5ff12e8999"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "b28f34cb155e7aff8c7b093c29f4b3817084cec5502b49d0b7f31bedb1d471b2"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "0425ce7cb137a0dff2c84bd52b5113b925c6b2b7045084f647b629a0675a035b"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:desk_hutch/form:shelf",
+  "attempt_id": "claude-c1-desk-hutch-shelf-0c58c70",
+  "contract_sha256": "6efddabc30b7cb16068791298f4e36259b1e8ea22fc651258c347b0cd2562ba9",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:48.893354+00:00",
+  "previous_packet_sha256": "7fe129cb43769ef9e269f5936a3695474f2326a15b68bd85e2e69c7d4944608b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a896d4e6c55005c5e98c32533dedad41a299614ac006a629773877592469f2f8"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "b55dd480a267b1a5c288ffccb36be8cb5bee316a13265d22fb4e271ee5cdeed5"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "033f388cf548b4f70b991976af83313e505b31da826e308ac85324c3a3a11d85"
+    }
+  ]
+}
