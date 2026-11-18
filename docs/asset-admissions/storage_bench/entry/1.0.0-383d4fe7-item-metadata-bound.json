@@ -1,0 +1,150 @@
+{
+  "actual_params": {
+    "body": "oak",
+    "cushion": "linen_oat",
+    "depth": 46,
+    "hardware": "brass",
+    "height": 49,
+    "width": 119
+  },
+  "bbox_cm": {
+    "max": [
+      59.5,
+      23.8,
+      49.0
+    ],
+    "min": [
+      -59.5,
+      -24.8,
+      0.0
+    ],
+    "size": [
+      119.0,
+      48.6,
+      49.0
+    ]
+  },
+  "clamps": [],
+  "family": "storage_bench",
+  "form": "entry",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 12,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "storage_bench_entry_35c59ec248bc86ac",
+  "layout_rules": [
+    {
+      "description": "Allow clear lift-lid access, do not trap under shelves.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        59.5,
+        23.8,
+        49.0
+      ],
+      "min": [
+        -59.5,
+        -24.8,
+        0.0
+      ],
+      "size": [
+        119.0,
+        48.6,
+        49.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 12,
+      "front": 65
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "hinge_mechanism_not_simulated": true
+      },
+      "fixed_parts": [
+        "chest_end_left",
+        "chest_end_right",
+        "closed_bottom",
+        "lift_top_wood"
+      ],
+      "material_slots": {
+        "chest": "wood",
+        "cushion": "fabric",
+        "hardware": "metal"
+      },
+      "removable_parts": [
+        "seat_top_cushion"
+      ]
+    },
+    "description": "True openable-looking storage chest geometry under lift lid, distinct from tilted shoe bin cabinet; seating loads not independently certified.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          49
+        ],
+        "kind": "seat",
+        "max_load_kg": 140,
+        "name": "lid_seat",
+        "size_cm": [
+          112,
+          39
+        ],
+        "surface_height_cm": 49
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "46794229bdf6a83eae7c51bd99b6fab56d7273e3ab4b98eb4400a4a0283c41d1",
+  "version": "1.0"
+}

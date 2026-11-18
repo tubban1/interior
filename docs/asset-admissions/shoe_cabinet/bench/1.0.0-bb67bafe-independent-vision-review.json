@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "shoe_cabinet/bench",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "source_glb_sha256": "bb67bafe6e58e7946f263605030ef15bcf51e7436ee75a105851a3d70eb5a293",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f10\\renders\\shoe_cabinet__bench\\sheet.png",
+  "observations": "An oak shoe bench with a rounded beige cushion and two sage tilt-out fronts with brass pulls. Proportions are good and joins are clean. The open gap above the fronts and slight tilt are plausible for this type.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "bb67bafe6e58e7946f263605030ef15bcf51e7436ee75a105851a3d70eb5a293",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "a96d6de31ac593dc041f6cfc13675d3a81e9e3da350c748c0845a8409cd87fd5"
+  },
+  "reviewed_utc": "2026-11-18T14:38:21.000054+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

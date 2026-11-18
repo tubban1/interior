@@ -1,0 +1,172 @@
+{
+  "actual_params": {
+    "body": "oak",
+    "depth": 38,
+    "front": "lacquer_sage",
+    "height": 51,
+    "upholstery": "linen_oat",
+    "width": 108
+  },
+  "bbox_cm": {
+    "max": [
+      54.0,
+      19.0,
+      51.0
+    ],
+    "min": [
+      -54.0,
+      -21.9,
+      0.0
+    ],
+    "size": [
+      108.0,
+      40.9,
+      51.0
+    ]
+  },
+  "clamps": [],
+  "family": "shoe_cabinet",
+  "form": "bench",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "shoe_cabinet_bench_e5e5e170e49a9a3f",
+  "layout_rules": [
+    {
+      "description": "Leave front opening access and support against hallway wall if necessary.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        54.0,
+        19.0,
+        51.0
+      ],
+      "min": [
+        -54.0,
+        -21.9,
+        0.0
+      ],
+      "size": [
+        108.0,
+        40.9,
+        51.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 70
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "shoe_bin_hinges_not_animated": true
+      },
+      "fixed_parts": [
+        "box_side_left",
+        "box_side_right",
+        "removable_seat_cushion"
+      ],
+      "material_slots": {
+        "carcass": "wood",
+        "fronts": "wood_or_lacquer",
+        "upholstery": "fabric"
+      },
+      "repeat_modules": [
+        "angled_shoe_front_0",
+        "angled_shoe_front_1"
+      ]
+    },
+    "description": "Closed two-bin shoe storage with hinged-front proxy trays and thick upholstered top; distinct from open shoe-rack bench.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          51
+        ],
+        "kind": "seat",
+        "max_load_kg": 130,
+        "name": "seat",
+        "size_cm": [
+          100,
+          31
+        ],
+        "surface_height_cm": 51
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "cc6414aabd6253814d3e3a7a44719501eef8c1a3fc13565bda76ba9438fa8363",
+  "version": "1.0"
+}

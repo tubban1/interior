@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:shoe_cabinet/form:bench",
+  "attempt_id": "claude-c1-shoe-cabinet-bench-e58af96",
+  "contract_sha256": "91cf1e8d5a19bf27d36532a2872d5b06877be1a1c0693a37881d8cf5b7facfda",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T14:47:34.647658+00:00",
+  "previous_packet_sha256": "debed076626919777620a67749c187023718d039509cdb9c78adaabc4790deef",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "bb67bafe6e58e7946f263605030ef15bcf51e7436ee75a105851a3d70eb5a293"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "2dcd0ee5b12284a797e8a31ab5ecf79bf89e3ff49bff08a30356eb5cf6922c0f"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "b182ef515b33030df7aa2eb8b7aef5402cdffcce730cdda155d15cd93c6ce665"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "count": 222,
+  "count": 226,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -134,6 +134,7 @@
     "plant_pot",
     "plant_stand",
     "plant_table",
+    "projector_screen",
     "reception_desk",
     "refrigerator",
     "retail_gondola_unit",
@@ -141,13 +142,16 @@
     "rug",
     "screen_fabric",
     "serving_cart",
+    "sewing_cabinet",
     "shelf",
+    "shoe_cabinet",
     "shoe_rack",
     "side_table",
     "sofa",
     "step_light",
     "stool",
     "storage_basket",
+    "storage_bench",
     "storage_cube",
     "storage_organizer",
     "string_lights",
@@ -27200,6 +27204,138 @@
     {
       "bbox_cm": {
         "max": [
+          90.0,
+          3.325,
+          108.68
+        ],
+        "min": [
+          -90.0,
+          -1.26,
+          7.92
+        ],
+        "size": [
+          180.0,
+          4.585,
+          100.76
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 7,
+        "height": 110,
+        "trim": "metal_dark",
+        "width": 180
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 7,
+          "maximum": 8.4,
+          "minimum": 5.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 110,
+          "maximum": 132.0,
+          "minimum": 88.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 180,
+          "maximum": 216.0,
+          "minimum": 144.0,
+          "unit": "cm"
+        }
+      },
+      "family": "projector_screen",
+      "form": "fixed",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            90.0,
+            3.325,
+            108.68
+          ],
+          "min": [
+            -90.0,
+            -1.26,
+            7.92
+          ],
+          "size": [
+            180.0,
+            4.585,
+            100.76
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Fixed wall projection fabric, genuine black mask frame and tension tabs",
+        "mount": "wall",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 7,
+          "description": "External depth cm",
+          "maximum": 8.4,
+          "minimum": 5.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 110,
+          "description": "External height cm",
+          "maximum": 132.0,
+          "minimum": 88.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 180,
+          "description": "External width cm",
+          "maximum": 216.0,
+          "minimum": 144.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           105.0,
           123.0,
           108.0
@@ -29083,6 +29219,131 @@
     {
       "bbox_cm": {
         "max": [
+          55.0,
+          28.5,
+          88.0
+        ],
+        "min": [
+          -55.0,
+          -28.5,
+          0.0
+        ],
+        "size": [
+          110.0,
+          57.0,
+          88.0
+        ]
+      },
+      "default_params": {
+        "depth": 57,
+        "finish": "oak",
+        "height": 88,
+        "width": 110
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 57,
+          "maximum": 65.55,
+          "minimum": 48.45,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 88,
+          "maximum": 101.2,
+          "minimum": 74.8,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 110,
+          "maximum": 126.5,
+          "minimum": 93.5,
+          "unit": "cm"
+        }
+      },
+      "family": "sewing_cabinet",
+      "form": "drop_leaf",
+      "layout_rules": [
+        {
+          "description": "Reference clearance and placement only",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            55.0,
+            28.5,
+            88.0
+          ],
+          "min": [
+            -55.0,
+            -28.5,
+            0.0
+          ],
+          "size": [
+            110.0,
+            57.0,
+            88.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "topology": "centre top on carcass, two flush hinged drop leaves on swing-out fly brackets, recessed plinth and three thread drawers"
+        },
+        "description": "Distinct functional topology for sewing_cabinet/drop_leaf; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 57,
+          "description": "Assembled depth cm",
+          "maximum": 65.55,
+          "minimum": 48.45,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Existing PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 88,
+          "description": "Assembled height cm",
+          "maximum": 101.2,
+          "minimum": 74.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 110,
+          "description": "Assembled width cm",
+          "maximum": 126.5,
+          "minimum": 93.5,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           40.0,
           16.0,
           190.0
@@ -29619,6 +29880,200 @@
             22
           ],
           "surface_height_cm": 0
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          54.0,
+          19.0,
+          51.0
+        ],
+        "min": [
+          -54.0,
+          -21.9,
+          0.0
+        ],
+        "size": [
+          108.0,
+          40.9,
+          51.0
+        ]
+      },
+      "default_params": {
+        "body": "oak",
+        "depth": 38,
+        "front": "lacquer_sage",
+        "height": 51,
+        "upholstery": "linen_oat",
+        "width": 108
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 38,
+          "maximum": 48,
+          "minimum": 34,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 51,
+          "maximum": 57,
+          "minimum": 46,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 108,
+          "maximum": 138,
+          "minimum": 87,
+          "unit": "cm"
+        }
+      },
+      "family": "shoe_cabinet",
+      "form": "bench",
+      "layout_rules": [
+        {
+          "description": "Leave front opening access and support against hallway wall if necessary.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            54.0,
+            19.0,
+            51.0
+          ],
+          "min": [
+            -54.0,
+            -21.9,
+            0.0
+          ],
+          "size": [
+            108.0,
+            40.9,
+            51.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 70
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "shoe_bin_hinges_not_animated": true
+          },
+          "fixed_parts": [
+            "box_side_left",
+            "box_side_right",
+            "removable_seat_cushion"
+          ],
+          "material_slots": {
+            "carcass": "wood",
+            "fronts": "wood_or_lacquer",
+            "upholstery": "fabric"
+          },
+          "repeat_modules": [
+            "angled_shoe_front_0",
+            "angled_shoe_front_1"
+          ]
+        },
+        "description": "Closed two-bin shoe storage with hinged-front proxy trays and thick upholstered top; distinct from open shoe-rack bench.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              51
+            ],
+            "kind": "seat",
+            "max_load_kg": 130,
+            "name": "seat",
+            "size_cm": [
+              100,
+              31
+            ],
+            "surface_height_cm": 51
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Support carcass",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 38,
+          "description": "Shoe bench depth",
+          "maximum": 48,
+          "minimum": 34,
+          "type": "number",
+          "unit": "cm"
+        },
+        "front": {
+          "default": "lacquer_sage",
+          "description": "Tilt-front shoe covers",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 51,
+          "description": "Top cushion seat height",
+          "maximum": 57,
+          "minimum": 46,
+          "type": "number",
+          "unit": "cm"
+        },
+        "upholstery": {
+          "default": "linen_oat",
+          "description": "Top upholstery",
+          "enum": [
+            "linen_oat",
+            "fabric_clay",
+            "sofa_fabric"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 108,
+          "description": "Shoe bench full width",
+          "maximum": 138,
+          "minimum": 87,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            51
+          ],
+          "kind": "seat",
+          "max_load_kg": 130,
+          "name": "seat",
+          "size_cm": [
+            100,
+            31
+          ],
+          "surface_height_cm": 51
         }
       ]
     },
@@ -31040,6 +31495,199 @@
             32.0
           ],
           "surface_height_cm": 2.1
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          59.5,
+          23.8,
+          49.0
+        ],
+        "min": [
+          -59.5,
+          -24.8,
+          0.0
+        ],
+        "size": [
+          119.0,
+          48.6,
+          49.0
+        ]
+      },
+      "default_params": {
+        "body": "oak",
+        "cushion": "linen_oat",
+        "depth": 46,
+        "hardware": "brass",
+        "height": 49,
+        "width": 119
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 46,
+          "maximum": 55,
+          "minimum": 40,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 49,
+          "maximum": 54,
+          "minimum": 44,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 119,
+          "maximum": 155,
+          "minimum": 95,
+          "unit": "cm"
+        }
+      },
+      "family": "storage_bench",
+      "form": "entry",
+      "layout_rules": [
+        {
+          "description": "Allow clear lift-lid access, do not trap under shelves.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            59.5,
+            23.8,
+            49.0
+          ],
+          "min": [
+            -59.5,
+            -24.8,
+            0.0
+          ],
+          "size": [
+            119.0,
+            48.6,
+            49.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 12,
+          "front": 65
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "hinge_mechanism_not_simulated": true
+          },
+          "fixed_parts": [
+            "chest_end_left",
+            "chest_end_right",
+            "closed_bottom",
+            "lift_top_wood"
+          ],
+          "material_slots": {
+            "chest": "wood",
+            "cushion": "fabric",
+            "hardware": "metal"
+          },
+          "removable_parts": [
+            "seat_top_cushion"
+          ]
+        },
+        "description": "True openable-looking storage chest geometry under lift lid, distinct from tilted shoe bin cabinet; seating loads not independently certified.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              49
+            ],
+            "kind": "seat",
+            "max_load_kg": 140,
+            "name": "lid_seat",
+            "size_cm": [
+              112,
+              39
+            ],
+            "surface_height_cm": 49
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "oak",
+          "description": "Wood box",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "cushion": {
+          "default": "linen_oat",
+          "description": "Top soft pad",
+          "enum": [
+            "linen_oat",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 46,
+          "description": "Storage chest depth",
+          "maximum": 55,
+          "minimum": 40,
+          "type": "number",
+          "unit": "cm"
+        },
+        "hardware": {
+          "default": "brass",
+          "description": "Hinge/front pull metal",
+          "enum": [
+            "brass",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 49,
+          "description": "Seat finished height",
+          "maximum": 54,
+          "minimum": 44,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 119,
+          "description": "Full lift-lid chest width",
+          "maximum": 155,
+          "minimum": 95,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            49
+          ],
+          "kind": "seat",
+          "max_load_kg": 140,
+          "name": "lid_seat",
+          "size_cm": [
+            112,
+            39
+          ],
+          "surface_height_cm": 49
         }
       ]
     },

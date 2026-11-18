@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "family": "storage_bench",
+  "form": "entry",
+  "generator": "interior_engine.catalog.items.storage_bench:entry",
+  "params": {
+    "body": {
+      "default": "oak",
+      "description": "Wood box",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "cushion": {
+      "default": "linen_oat",
+      "description": "Top soft pad",
+      "enum": [
+        "linen_oat",
+        "sofa_fabric",
+        "fabric_clay"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 46,
+      "description": "Storage chest depth",
+      "maximum": 55,
+      "minimum": 40,
+      "type": "number",
+      "unit": "cm"
+    },
+    "hardware": {
+      "default": "brass",
+      "description": "Hinge/front pull metal",
+      "enum": [
+        "brass",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 49,
+      "description": "Seat finished height",
+      "maximum": 54,
+      "minimum": 44,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 119,
+      "description": "Full lift-lid chest width",
+      "maximum": 155,
+      "minimum": 95,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.storage_bench:entry",
+    "param_keys": [
+      "body",
+      "cushion",
+      "depth",
+      "hardware",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "f7b9a730217e4e91c05230e728d3f0ffa2fabeab0637555f59e7faf3abff0245"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/storage_bench.json + parameter_system.native_descriptors at registry commit 078cccc55bdab4c534036d68a40d87711207a78d; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "078cccc55bdab4c534036d68a40d87711207a78d",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}
