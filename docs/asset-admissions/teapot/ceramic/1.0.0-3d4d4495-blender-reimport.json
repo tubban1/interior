@@ -1,0 +1,63 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.22689,
+    0.13933,
+    0.14757
+  ],
+  "imported_object_count": 4,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 2,
+    "materials": {
+      "Interior/ceramic_bisque": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7889,
+          0.7211,
+          0.6241
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0018,
+        "mean_srgb": [
+          0.7888,
+          0.7193,
+          0.6231
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/teapot_gloss_ceramic_sage": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.561,
+          0.6048,
+          0.5145
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0037,
+        "mean_srgb": [
+          0.5578,
+          0.6049,
+          0.5108
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 3,
+  "ok": true,
+  "sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883"
+}

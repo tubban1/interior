@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "network_rack/mini",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "52aa7a76270807e5b36c5d603e3e1ee5e13bc2a8791abf0e27999f3ac46fd302",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\network_rack__mini\\sheet.png",
+  "observations": "55x42x70 cm wall-style network cabinet with a smoked glass door, patch panel with blue patch leads, shelf with a small switch, and vented sheet-metal body. Glass reads convincingly translucent, hardware is attached, and cable-entry grommets on top and back are neat.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "52aa7a76270807e5b36c5d603e3e1ee5e13bc2a8791abf0e27999f3ac46fd302",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "07c0e36b015dd46f71a155251c9a15915f7b710cea110661d26bcf0ba7fd1f74"
+  },
+  "reviewed_utc": "2026-11-18T22:39:58.189759+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

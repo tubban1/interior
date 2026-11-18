@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:washbasin/form:pedestal",
+  "attempt_id": "claude-c1-washbasin-pedestal-36ba2f6",
+  "contract_sha256": "fe211d1dff445909d81bcc414efaaa9421ef295eae37fdb951c67022dbb706db",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:15.095351+00:00",
+  "previous_packet_sha256": "73b477c5013f0ac1ae54f298e6e04748698be6e4906fd1f3dd8a8ac6eadd815d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f7052e8bdba09f1ebc782b248063a3b4e711806b88214d2432426b47d8dc46af"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "9350661e1e171532177f2fe49896c2e77f4d12634f37fa4b748507cc005cc59f"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "c34cbc992e4a725711aba3aadd65efd583ca85dfe4d3eb9646e1e07be985ea1d"
+    }
+  ]
+}

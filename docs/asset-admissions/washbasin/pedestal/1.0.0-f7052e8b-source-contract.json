@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "family": "washbasin",
+  "form": "pedestal",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:washbasin",
+  "params": {
+    "depth": {
+      "default": 48,
+      "description": "Depth",
+      "maximum": 70,
+      "minimum": 35,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 84,
+      "description": "Height",
+      "maximum": 100,
+      "minimum": 70,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 58,
+      "description": "Width",
+      "maximum": 85,
+      "minimum": 42,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:washbasin",
+    "param_keys": [
+      "depth",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "ba74059ed85c8c531f17635b7c583efa326cfe7b5e310a6d4094bf4c588dfc72"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/washbasin.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

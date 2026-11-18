@@ -1,0 +1,118 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 40,
+    "height": 182,
+    "trim": "metal_dark",
+    "width": 94
+  },
+  "bbox_cm": {
+    "max": [
+      47.0,
+      20.0,
+      182.0
+    ],
+    "min": [
+      -47.0,
+      -22.8,
+      0.0
+    ],
+    "size": [
+      94.0,
+      42.8,
+      182.0
+    ]
+  },
+  "clamps": [],
+  "family": "model_display",
+  "form": "cabinet",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/model_display_glass_r11",
+        "mean_srgb": [
+          0.6588,
+          0.7647,
+          0.7412
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/model_display_satin_r11_lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 32,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "model_display_cabinet_e45141587284adec",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        47.0,
+        20.0,
+        182.0
+      ],
+      "min": [
+        -47.0,
+        -22.8,
+        0.0
+      ],
+      "size": [
+        94.0,
+        42.8,
+        182.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Glass-door model display cabinet on tapered legs with three interior shelves",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5fd5fb3b4ce581d4912cb8474ac8ba8322db766cdf065af30eb5611c18f60ff7",
+  "version": "1.0"
+}

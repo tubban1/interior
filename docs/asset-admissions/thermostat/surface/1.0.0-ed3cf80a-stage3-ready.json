@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:thermostat/form:surface",
+  "attempt_id": "claude-c1-thermostat-surface-36ba2f6",
+  "contract_sha256": "3a29204650186a9b2337d55cdcc13b8016fb440b2806b449422022c883e42e89",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:11.622768+00:00",
+  "previous_packet_sha256": "1a2d87b22cbfa9ff600822dd537d78c649213b3734292467b434234466d263cc",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "332f31d38c9c50aa959db34f36523ff01c2a7611918ee6b11af0942659d31cc7"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "3f15a9f6b44c52d5f650819fe46eda4b62e6296e76aad326dbc52805c44d2d23"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "37779217afe1f4a20989dcc6e0e83930b941ce90e774b12b5060a0ef6e95aff1"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "b527ab94d228f2d278126224cbd3f23b3c127334c30296ebcef0f97de702e551"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "bb3f7ad46647aa8a9498496198763ab8e2e02c55090baadb9d4657e70a0c3a30"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "0eaec0846d675e7a92fe38962c859e9f4e77129c5f90d5107687c249974ce3a0"
+    }
+  ]
+}

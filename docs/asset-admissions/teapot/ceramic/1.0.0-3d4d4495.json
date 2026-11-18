@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T22:53:53.906906+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "teapot_ceramic_a4b558306a5ae4b6",
+  "family": "teapot",
+  "form": "ceramic",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-desktop-browser.json",
+          "sha256": "868478d54f6460c093e7883c1d310d324fbf3b4a90b7e2a6df0860ba7d59d74b"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-desktop-browser.png",
+          "sha256": "c188c5948f345d122b72dc993e81e97614092d22819db921766e30cd886da56b"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-mobile-browser.json",
+          "sha256": "44c7335ae8b7e81c4e623b1ee6c9b4327e88740f21a60102f8ba0684d4645fa7"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-mobile-browser.png",
+          "sha256": "413394f181a3a2a31e9b4d2edea854505a348eca95fffdf20e417766ae1d2470"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "bfe7708952f13675fb42add1e3f0e67e553383cdb6f5fcbd7562d9db59bd0130",
+      "measured_bbox_cm": [
+        22.689,
+        13.933,
+        14.757
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-machine-item-bound.json",
+          "sha256": "fa06cd372d26911af2f8e46ee6345c088dbade8ed86af961ca2e29f99d034dd5"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-item-metadata-bound.json",
+          "sha256": "14c7278763bb46ce101c999810cce326203cc673aefa27502b7235efc7184c4c"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-inspection.json",
+          "sha256": "75f15a5e92d2179d74a8eb89db60707b62c37a67ea7e73f87fb66a5868660dea"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-blender-reimport.json",
+          "sha256": "6de91480f3de5dced47851c8af0af6f1af049c29b25e9cffc669381f47215ed8"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-parameter-sweep.json",
+          "sha256": "01ff44f36db92a551e6a747431e12788e3e3356d1e0db7d83e4d007e8fb786be"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-source-contract.json",
+          "sha256": "f34cfc545013c9845ae5bbdd87e09cd63dd28692261b810aaf326413a8788eac"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-stage2.packet.json",
+          "sha256": "3c554fd62113a916da8d45fd408285f5f5efe7f76674639b05c4c86cb796bdd4"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-stage3-ready.json",
+          "sha256": "cc1280fca2808e52b8903b027e2c478ade9862e455ae23afb77e477435298d9c"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-amended-stage3.json",
+          "sha256": "9070b2b13e9fce5cce77277810543bef06dc6dba2215b74695e6265ab6d9ae22"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-source-provenance.json",
+          "sha256": "97aead668e33ba4b46f01fe3d58292ab549cbce3305fe86d9ffc73cdc9373334"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-source-build.json",
+          "sha256": "d0b78a4aac7980b5a793f435923b93a37e0ba0e1633c57fca30a47dffd7494a5"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-rights-recheck.json",
+          "sha256": "7b337286dd28cc8513bc7f0f52b1b617e64977de0685befd4c79e5a443a12ca4"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-staging-receipt-remote-sha.json",
+          "sha256": "43af632a26d9b279dfeb35d7d679c59a53507c28e59b514916e4fd1f4fac8cb0"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-claude-windows-remote-get.json",
+          "sha256": "bef14d4e39550b84e5eeadd3f117930e707aea7a9084932a0a75fb818b935b30"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-release-workflow-run.json",
+          "sha256": "16eeb04beb46fce8f5cb44f1cf53a008b894d2bc873fcd839f44005d0e15c80c"
+        }
+      ],
+      "remote_sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-remote-desktop-qa.json",
+          "sha256": "868478d54f6460c093e7883c1d310d324fbf3b4a90b7e2a6df0860ba7d59d74b"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-remote-desktop-qa.png",
+          "sha256": "c188c5948f345d122b72dc993e81e97614092d22819db921766e30cd886da56b"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-independent-vision-review.json",
+          "sha256": "19ef559b7be2e578a38e8677c58898b63eb6b12eeab3861ecac27b3561297755"
+        },
+        {
+          "path": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495-independent-reviewed-sheet.png",
+          "sha256": "d13221d021ac0f67316b462ed411b1481b3aec95a64bc155b3365230e01f216a"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/teapot/ceramic/1.0.0/3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883.glb",
+  "reviewed_at": "2026-11-18T22:40:00.096739+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "d13221d021ac0f67316b462ed411b1481b3aec95a64bc155b3365230e01f216a"
+  }
+}

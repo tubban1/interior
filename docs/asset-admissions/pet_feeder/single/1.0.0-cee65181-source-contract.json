@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "pet_feeder",
+  "form": "single",
+  "generator": "interior_engine.catalog.items.pet_feeder:single",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 29,
+      "description": "External depth cm",
+      "maximum": 34.8,
+      "minimum": 23.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 24,
+      "description": "External height cm",
+      "maximum": 28.8,
+      "minimum": 19.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 45,
+      "description": "External width cm",
+      "maximum": 54.0,
+      "minimum": 36.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.pet_feeder:single",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "e87bd16ca39f887bc9313497f2fa70dc3f2dd0b05e7553a2c0021550e0c85e0f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/pet_feeder.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

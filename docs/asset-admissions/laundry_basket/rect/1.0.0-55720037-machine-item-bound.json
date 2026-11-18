@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "sha256": "55720037940cf059f9bcee32dbf902cfe701cf9e90c46b270ca8b1ea5e5a5753",
+  "blender_reimport": true,
+  "item_metadata_sha256": "f41cb8a96b3988eb3f60657090e7c941cea0a2c89ef63c505ac158f439f12c69",
+  "facts": {
+    "bbox_cm": [
+      47.1,
+      35.6,
+      55.361
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 3,
+        "materials": {
+          "Interior/laundry_basket_satin_r11_lacquer_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5544,
+              0.5992,
+              0.5154
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.552,
+              0.5991,
+              0.5128
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/linen_oat": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7701,
+              0.6951,
+              0.5816
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0028,
+            "mean_srgb": [
+              0.771,
+              0.6965,
+              0.5788
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T22:42:55.608718+00:00"
+}

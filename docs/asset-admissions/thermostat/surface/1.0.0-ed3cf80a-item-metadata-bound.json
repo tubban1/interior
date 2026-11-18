@@ -1,0 +1,105 @@
+{
+  "actual_params": {
+    "finish": "lacquer_cream",
+    "height": 12,
+    "width": 12
+  },
+  "bbox_cm": {
+    "max": [
+      6.0,
+      1.4,
+      12.0
+    ],
+    "min": [
+      -6.0,
+      -1.3,
+      0.0
+    ],
+    "size": [
+      12.0,
+      2.7,
+      12.0
+    ]
+  },
+  "clamps": [],
+  "family": "thermostat",
+  "form": "surface",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/thermostat_lcd_cyan_r11",
+        "mean_srgb": [
+          0.5608,
+          0.8471,
+          0.9098
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      }
+    ],
+    "mesh_objects": 6,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "thermostat_surface_6699462c58b8c939",
+  "layout_rules": [
+    {
+      "description": "Illustrative parametric model; installation requires site-specific engineering verification.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        6.0,
+        1.4,
+        12.0
+      ],
+      "min": [
+        -6.0,
+        -1.3,
+        0.0
+      ],
+      "size": [
+        12.0,
+        2.7,
+        12.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 40
+    },
+    "description": "Wall thermostat with display, controls and ventilation",
+    "mount": "wall",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5603c892c0c3143fa93e014eb2574217cc31dc0665a63d9018f58b4d832f588f",
+  "version": "1.0"
+}

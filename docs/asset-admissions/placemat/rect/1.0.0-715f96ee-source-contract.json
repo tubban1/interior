@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "placemat",
+  "form": "rect",
+  "generator": "interior_engine.catalog.items.placemat:rect",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 34,
+      "description": "External depth cm",
+      "maximum": 40.8,
+      "minimum": 27.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 1,
+      "description": "External height cm",
+      "maximum": 1.2,
+      "minimum": 0.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 46,
+      "description": "External width cm",
+      "maximum": 55.2,
+      "minimum": 36.8,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.placemat:rect",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "77a7cf030e40da5d552b325a63d320c67ec0c497901c0edc6aab8339987ebe71"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/placemat.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

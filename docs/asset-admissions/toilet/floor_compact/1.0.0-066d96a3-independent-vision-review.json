@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "toilet/floor_compact",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "066d96a38cca5bc58930fcb1039258e07e54279492c7e1c33039c2a4432b78da",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\toilet__floor_compact\\sheet.png",
+  "observations": "Close-coupled compact toilet with a square cistern, closed slim seat and lid, chrome hinge bar and a central round flush button. Glaze is a clean white with soft highlights. The 36.6x62.3x78 cm size is plausible. The hinge bar reads slightly large, but there are no gaps or intersecting parts.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "066d96a38cca5bc58930fcb1039258e07e54279492c7e1c33039c2a4432b78da",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "b8d024d42763dbf69a534f5467ee7878cccbc739707c9330109529621ad3c5e7"
+  },
+  "reviewed_utc": "2026-11-18T22:40:00.097736+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

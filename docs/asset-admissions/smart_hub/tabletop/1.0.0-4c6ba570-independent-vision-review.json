@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "smart_hub/tabletop",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "4c6ba570ffa48da2e9f6c037d35f7a39eabe984aae317a72ec2202da710be076",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\smart_hub__tabletop\\sheet.png",
+  "observations": "A sage fabric-wrapped cylindrical speaker with a black recessed foot, cream top rim, pale blue light ring and a dark glass top with minus, plus and mic icons. Proportions (12.9 x 16.9 cm) match real smart speakers. Fabric weave is visible; only mild dot aliasing on the weave.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "4c6ba570ffa48da2e9f6c037d35f7a39eabe984aae317a72ec2202da710be076",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "626390b9ff1bd5a045fd2d280ddc78bbde43fa212208f85ff0ff0b45e6a0f994"
+  },
+  "reviewed_utc": "2026-11-18T22:40:31.432333+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

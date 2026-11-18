@@ -1,0 +1,140 @@
+{
+  "actual_params": {
+    "body": "oak",
+    "depth": 50,
+    "height": 85,
+    "top": "ceramic_white",
+    "width": 80
+  },
+  "bbox_cm": {
+    "max": [
+      40.0,
+      25.0,
+      98.807
+    ],
+    "min": [
+      -40.0,
+      -27.15,
+      0.0
+    ],
+    "size": [
+      80.0,
+      52.15,
+      98.807
+    ]
+  },
+  "clamps": [],
+  "family": "vanity",
+  "form": "single",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/sanitary_glaze_r11",
+        "mean_srgb": [
+          0.9237,
+          0.918,
+          0.9029
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 26,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "vanity_single_07b8dbfe88b142fb",
+  "layout_rules": [
+    {
+      "description": "Illustrative parametric model; installation requires site-specific engineering verification.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        40.0,
+        25.0,
+        98.807
+      ],
+      "min": [
+        -40.0,
+        -27.15,
+        0.0
+      ],
+      "size": [
+        80.0,
+        52.15,
+        98.807
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 40
+    },
+    "description": "Bathroom vanity with two doors and integrated washbasin",
+    "mount": "floor",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "ebbd1ab3eff9b05604573666df8c92052274d2ae9302961517a40401625a04c1",
+  "version": "1.0"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "pinboard/cork",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "61242dcb8cb5de7a7d0b9cfdb76ac362ea99292e151afc97b4fbb1926d54554c",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\pinboard__cork\\sheet.png",
+  "observations": "84x65 cm cork board in a black frame with mitred corner caps, six pastel notes and push pins, with a kraft backer visible from behind. Cork has believable mottled texture, notes sit on the cork, and the frame depth is plausible.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "61242dcb8cb5de7a7d0b9cfdb76ac362ea99292e151afc97b4fbb1926d54554c",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "dd03145d4cbd9a90bef77925357076427b88d0c4cb59766754cf66207e2e5fae"
+  },
+  "reviewed_utc": "2026-11-18T22:39:58.193749+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

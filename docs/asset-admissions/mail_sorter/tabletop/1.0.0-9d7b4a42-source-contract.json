@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "family": "mail_sorter",
+  "form": "tabletop",
+  "generator": "interior_engine.catalog.items.mail_sorter:tabletop",
+  "params": {
+    "depth": {
+      "default": 24,
+      "description": "Tray outside depth",
+      "maximum": 35,
+      "minimum": 20,
+      "type": "number",
+      "unit": "cm"
+    },
+    "dividers": {
+      "default": "lacquer_sage",
+      "description": "Inner separator finish",
+      "enum": [
+        "lacquer_sage",
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 27,
+      "description": "Rear vertical organizer height",
+      "maximum": 37,
+      "minimum": 22,
+      "type": "number",
+      "unit": "cm"
+    },
+    "labels": {
+      "default": "brass",
+      "description": "Blank label plates",
+      "enum": [
+        "brass",
+        "metal_dark",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "slots": {
+      "default": 5,
+      "description": "Actual file-pocket count",
+      "maximum": 7,
+      "minimum": 3,
+      "type": "integer",
+      "unit": "count"
+    },
+    "width": {
+      "default": 40,
+      "description": "Desktop organizer span",
+      "maximum": 60,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    },
+    "wood": {
+      "default": "oak",
+      "description": "Frame wood",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.mail_sorter:tabletop",
+    "param_keys": [
+      "depth",
+      "dividers",
+      "height",
+      "labels",
+      "slots",
+      "width",
+      "wood"
+    ],
+    "schema_sha256": "d499a7f57952b5d7751de8ec01035c349095fee505d498f1684b74bb049f80d4"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/mail_sorter.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

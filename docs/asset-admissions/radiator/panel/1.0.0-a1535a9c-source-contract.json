@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "family": "radiator",
+  "form": "panel",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:radiator",
+  "params": {
+    "depth": {
+      "default": 10,
+      "description": "Depth",
+      "maximum": 20,
+      "minimum": 7,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "stainless",
+      "description": "Finish",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 60,
+      "description": "Height",
+      "maximum": 110,
+      "minimum": 35,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 100,
+      "description": "Width",
+      "maximum": 180,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:radiator",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "67320798706499a1c1d81978be6e445dfc439337891116a3c62e9c4ade396b79"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/radiator.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

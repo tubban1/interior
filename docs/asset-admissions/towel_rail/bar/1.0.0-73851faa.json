@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T22:54:40.983193+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "towel_rail_bar_f5dc8f337972db37",
+  "family": "towel_rail",
+  "form": "bar",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-desktop-browser.json",
+          "sha256": "e78a4659e99222cae2339e7d915ce13d6c79e6d23f160e90a229647eec3e310c"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-desktop-browser.png",
+          "sha256": "d09c89b406dc7bf8f647ff5505a7e2a66feb6fb5fc5bec4b8b17c477b75a763d"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-mobile-browser.json",
+          "sha256": "ce7ed1aad34bd39950ca76ddeb06577edfdad30c6d4353c11c79f1de892c02cf"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-mobile-browser.png",
+          "sha256": "4f31cf0582a3ac906e17f5e0904178cf2fe61c1fa54a56064f9f750f79ad4fb8"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "a45eaab4e4247830293494282358a4bd9300dee155750743cf502f69b4a7d5de",
+      "measured_bbox_cm": [
+        60.0,
+        8.4,
+        5.2
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-machine-item-bound.json",
+          "sha256": "6e36dc3043bdc3409005c81f90ec600f7ed3bfdad29f18619385b07ff4f85404"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-item-metadata-bound.json",
+          "sha256": "8e0eeecc0dc97c690b3897fd6ee2be68baa885dc75dc621820ed6127f5f9ec29"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-inspection.json",
+          "sha256": "0c60ef8d8e05467bd19d8c35c1b80517ee35e879957461846bf6afb830f15213"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-blender-reimport.json",
+          "sha256": "4c2f729273ea575165d9de5c36aa8c284f7b760adda05c2f82d441185638cf80"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-parameter-sweep.json",
+          "sha256": "5d6d9ca57f5e3586af857c1aa799f4837ba810433aa30b4cf724f21f0e82d885"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-source-contract.json",
+          "sha256": "f042063ba397e18e73070a3ec197c9eb7ca984f2266940e3bbd0f932769adb68"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-stage2.packet.json",
+          "sha256": "c6c56101e315569aec8e93a33f049f32cde9dd8d204e8b803e6b988969716a71"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-stage3-ready.json",
+          "sha256": "b060717f77906b465e2fc485b5a66d3ef15cd8b4fb98f99c2d7d1b8b6f357bd2"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-amended-stage3.json",
+          "sha256": "47fc2705fe3f0744179b38e6c3acb9406843f6ff0e031f8983f5945661a1dc3b"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-source-provenance.json",
+          "sha256": "18baf28b120a606dca5753ad55c545b5a384974e5ca7c258b51fac8ffecde87f"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-source-build.json",
+          "sha256": "b6d6ddae8314c4e19ab783ef8f54c6fc5578379e91e7aec5ba484b2d565440de"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-rights-recheck.json",
+          "sha256": "f97fb108b5c58f0c1a8c1c4bb2e64170db8e21ef702fcd2a293d456236016ccf"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-staging-receipt-remote-sha.json",
+          "sha256": "36aa819a0298eb3335e918747db2ee8a4e0239d213f3a405d8fb5fe4c790c132"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-claude-windows-remote-get.json",
+          "sha256": "c5912e89c879c394065c8be509a78d0472556673bbfbb74eb97ea0ba6b3b3909"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-release-workflow-run.json",
+          "sha256": "16eeb04beb46fce8f5cb44f1cf53a008b894d2bc873fcd839f44005d0e15c80c"
+        }
+      ],
+      "remote_sha256": "73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-remote-desktop-qa.json",
+          "sha256": "e78a4659e99222cae2339e7d915ce13d6c79e6d23f160e90a229647eec3e310c"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-remote-desktop-qa.png",
+          "sha256": "d09c89b406dc7bf8f647ff5505a7e2a66feb6fb5fc5bec4b8b17c477b75a763d"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-independent-vision-review.json",
+          "sha256": "97a718a418ee0bde28605249519a67bc52faa1bfef34354c79e142b223ef8a5a"
+        },
+        {
+          "path": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa-independent-reviewed-sheet.png",
+          "sha256": "c018170e6a5e4929c6e2b0991ed9a44adb81d7487da997d1936fc4562b99bbf3"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/towel_rail/bar/1.0.0/73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921.glb",
+  "reviewed_at": "2026-11-18T22:40:00.099731+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.9,
+    "decision": "approve",
+    "glb_sha256": "73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 5,
+      "proportions": 5,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "c018170e6a5e4929c6e2b0991ed9a44adb81d7487da997d1936fc4562b99bbf3"
+  }
+}

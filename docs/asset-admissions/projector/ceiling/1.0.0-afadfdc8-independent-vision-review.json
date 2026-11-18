@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "projector/ceiling",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "afadfdc8edad0a4a48417c4bca7d707a5b228ccd4d97376e7eae8c3c0b183543",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\projector__ceiling\\sheet.png",
+  "observations": "Ceiling-mounted projector viewed from below: round ceiling plate, drop pole and clamp, then a rounded two-tone sage body with a blue-coated lens, vent grilles, a rear port panel, and a seam band. Parts connect properly and the lens and ports are credible.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "afadfdc8edad0a4a48417c4bca7d707a5b228ccd4d97376e7eae8c3c0b183543",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "90e77d84f61fe027e4a184dd717f3b68888571ab3d94336ffb44f1e3bfad4978"
+  },
+  "reviewed_utc": "2026-11-18T22:39:58.194746+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

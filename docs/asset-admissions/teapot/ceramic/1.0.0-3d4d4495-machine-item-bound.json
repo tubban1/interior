@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883",
+  "blender_reimport": true,
+  "item_metadata_sha256": "bfe7708952f13675fb42add1e3f0e67e553383cdb6f5fcbd7562d9db59bd0130",
+  "facts": {
+    "bbox_cm": [
+      22.689,
+      13.933,
+      14.757
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 2,
+        "materials": {
+          "Interior/ceramic_bisque": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7889,
+              0.7211,
+              0.6241
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0018,
+            "mean_srgb": [
+              0.7888,
+              0.7193,
+              0.6231
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/teapot_gloss_ceramic_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.561,
+              0.6048,
+              0.5145
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0037,
+            "mean_srgb": [
+              0.5578,
+              0.6049,
+              0.5108
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T22:43:10.770298+00:00"
+}

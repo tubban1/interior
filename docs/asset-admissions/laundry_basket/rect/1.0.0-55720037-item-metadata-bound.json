@@ -1,0 +1,112 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 36,
+    "height": 56,
+    "trim": "metal_dark",
+    "width": 48
+  },
+  "bbox_cm": {
+    "max": [
+      23.55,
+      17.8,
+      55.361
+    ],
+    "min": [
+      -23.55,
+      -17.8,
+      0.0
+    ],
+    "size": [
+      47.1,
+      35.6,
+      55.361
+    ]
+  },
+  "clamps": [],
+  "family": "laundry_basket",
+  "form": "rect",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/laundry_basket_satin_r11_lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 57,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "laundry_basket_rect_2532674638f0c5ed",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        23.55,
+        17.8,
+        55.361
+      ],
+      "min": [
+        -23.55,
+        -17.8,
+        0.0
+      ],
+      "size": [
+        47.1,
+        35.6,
+        55.361
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Rectangular slatted laundry hamper with linen liner, flush-jointed slats, solid rim and bar handles",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c30cb1f5d03b39472789e4503b805bebef15cc76e6386af04c024a6e927edbcf",
+  "version": "1.0"
+}

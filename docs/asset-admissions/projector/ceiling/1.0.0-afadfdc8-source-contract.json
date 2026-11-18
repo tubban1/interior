@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "projector",
+  "form": "ceiling",
+  "generator": "interior_engine.catalog.items.projector:ceiling",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 30,
+      "description": "External depth cm",
+      "maximum": 36.0,
+      "minimum": 24.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 34,
+      "description": "External height cm",
+      "maximum": 40.8,
+      "minimum": 27.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 36,
+      "description": "External width cm",
+      "maximum": 43.2,
+      "minimum": 28.8,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.projector:ceiling",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "24e8434376ec817fafd509d2bc4c5d31c8fd3d90fbf2fff6a13b443d35a4469a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/projector.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

@@ -1,0 +1,150 @@
+{
+  "actual_params": {
+    "crossbars": 4,
+    "depth": 47,
+    "drop": 42,
+    "metal": "metal_dark",
+    "width": 135
+  },
+  "bbox_cm": {
+    "max": [
+      67.5,
+      23.5,
+      45.0
+    ],
+    "min": [
+      -67.5,
+      -23.5,
+      3.386
+    ],
+    "size": [
+      135.0,
+      47.0,
+      41.614
+    ]
+  },
+  "clamps": [],
+  "family": "ladder_rack",
+  "form": "ceiling",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 34,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "ladder_rack_ceiling_0c6e42d8cdc3c90d",
+  "layout_rules": [
+    {
+      "description": "Requires certified attachment to known ceiling structure, never infer permitted load from model.",
+      "relation": "ceiling"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        67.5,
+        23.5,
+        45.0
+      ],
+      "min": [
+        -67.5,
+        -23.5,
+        3.386
+      ],
+      "size": [
+        135.0,
+        47.0,
+        41.614
+      ]
+    },
+    "clearance_cm": {
+      "below": 65
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "load_certificate_required": true,
+        "overhead_structure_unverified": true
+      },
+      "fixed_parts": [
+        "ceiling_shoe_left",
+        "ceiling_shoe_right",
+        "ceiling_shoe_mid"
+      ],
+      "material_slots": {
+        "hangers": "metal",
+        "rung_caps": "rubber_black"
+      },
+      "repeat_modules": [
+        "cross_support_0",
+        "cross_support_1",
+        "cross_support_2",
+        "cross_support_3"
+      ]
+    },
+    "description": "True hanging overhead ladder rack: three braced U hangers on bolted ceiling shoes, two side rails and four rubber-capped transverse rungs forming the ladder deck, with load-warning metadata.",
+    "mount": "ceiling",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          6
+        ],
+        "kind": "overhead_rack",
+        "max_load_kg": 0,
+        "name": "ladder_support",
+        "size_cm": [
+          122,
+          39
+        ],
+        "surface_height_cm": 6
+      }
+    ],
+    "width_semantics": {
+      "contract_version": "ladder_rack/ceiling@1 (unchanged)",
+      "hanger_centre_span_cm": 122,
+      "measures": "overall outside width across both ceiling shoes",
+      "parameter": "width",
+      "usable_clear_span_cm": 117.2
+    }
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "077d5c7f2bd5151d170ce9e425668af1238a5ac2d6f4d42ffba316c2094bc568",
+  "version": "1.0"
+}

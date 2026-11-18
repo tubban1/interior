@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "thermostat/surface",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\thermostat__surface\\sheet.png",
+  "observations": "Rounded-square cream wall thermostat, 12x12x2.7 cm, with a black LCD showing a cyan pixel readout and two round plus/minus buttons. The back is flat and clean for wall mounting. Buttons and lens sit flush with no floating parts.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "37779217afe1f4a20989dcc6e0e83930b941ce90e774b12b5060a0ef6e95aff1"
+  },
+  "reviewed_utc": "2026-11-18T22:40:00.097736+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

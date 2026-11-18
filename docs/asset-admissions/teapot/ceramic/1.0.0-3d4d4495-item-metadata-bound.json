@@ -1,0 +1,96 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 18,
+    "height": 18,
+    "trim": "metal_dark",
+    "width": 24
+  },
+  "bbox_cm": {
+    "max": [
+      11.047,
+      6.966,
+      14.757
+    ],
+    "min": [
+      -11.642,
+      -6.966,
+      0.0
+    ],
+    "size": [
+      22.689,
+      13.933,
+      14.757
+    ]
+  },
+  "clamps": [],
+  "family": "teapot",
+  "form": "ceramic",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_bisque",
+        "mean_srgb": [
+          0.7889,
+          0.7211,
+          0.6241
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2308
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/teapot_gloss_ceramic_sage",
+        "mean_srgb": [
+          0.561,
+          0.6048,
+          0.5145
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      }
+    ],
+    "mesh_objects": 3,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "teapot_ceramic_a4b558306a5ae4b6",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        11.047,
+        6.966,
+        14.757
+      ],
+      "min": [
+        -11.642,
+        -6.966,
+        0.0
+      ],
+      "size": [
+        22.689,
+        13.933,
+        14.757
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Round ceramic teapot with spout, loop handle and lid",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "1a636a0309899cc32dd770d2c0ca3c12d0fd1269911d2d695edf4513829bbcaa",
+  "version": "1.0"
+}

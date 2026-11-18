@@ -1,0 +1,80 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.22,
+    0.13,
+    0.12
+  ],
+  "imported_object_count": 20,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/cotton_white": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.9321,
+          0.9109,
+          0.8743
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0046,
+        "mean_srgb": [
+          0.9285,
+          0.9128,
+          0.8697
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/metal_dark": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/napkin_holder_painted_lacquer_sage_r11": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.6168,
+          0.649,
+          0.5519
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0024,
+        "mean_srgb": [
+          0.6179,
+          0.6479,
+          0.5543
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 19,
+  "ok": true,
+  "sha256": "595f302c0ffd652315ebc4e9a172a426791266173d51d8562d0ef0d4355d0ac0"
+}

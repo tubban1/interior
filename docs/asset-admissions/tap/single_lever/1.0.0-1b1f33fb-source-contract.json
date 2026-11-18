@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "family": "tap",
+  "form": "single_lever",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:tap",
+  "params": {
+    "finish": {
+      "default": "stainless",
+      "description": "Finish",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 32,
+      "description": "Height",
+      "maximum": 48,
+      "minimum": 22,
+      "type": "number",
+      "unit": "cm"
+    },
+    "reach": {
+      "default": 20,
+      "description": "Reach",
+      "maximum": 32,
+      "minimum": 12,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:tap",
+    "param_keys": [
+      "finish",
+      "height",
+      "reach"
+    ],
+    "schema_sha256": "ee6e652fae5947c16996ae5bf4de6fe89ce69a964d83eaa5cf1050a6fad987a3"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/tap.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

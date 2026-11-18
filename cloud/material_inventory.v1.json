@@ -7131,6 +7131,64 @@
       ]
     },
     {
+      "asset_id": "kitchen_wall_single_door_afdbe43353fe6bf7",
+      "family": "kitchen_wall",
+      "form": "single_door",
+      "glb_sha256": "3305c0961e8a2230bc841eee157cc5abc3da8444726dcb836d9e25a53a4a2237",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/brass",
+          "mesh_primitives": 3,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.24
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/oak",
+          "mesh_primitives": 6,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.45
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/r11_cab_door_lacquer_cream",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.2
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 4,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
+        }
+      ]
+    },
+    {
       "asset_id": "knife_block_magnetic_f4ad93d320ceefa9",
       "family": "knife_block",
       "form": "magnetic",
@@ -7172,6 +7230,44 @@
           "has_roughness_texture": false,
           "material": "Interior/stainless",
           "mesh_primitives": 4,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
+        }
+      ]
+    },
+    {
+      "asset_id": "ladder_rack_ceiling_0c6e42d8cdc3c90d",
+      "family": "ladder_rack",
+      "form": "ceiling",
+      "glb_sha256": "d24c47e294735dbe3412b6ca0dc894f2adf991866ffdeeb47b05b089a2c6a9d3",
+      "materials": [
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 18,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/rubber_black",
+          "mesh_primitives": 4,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.91
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 12,
           "metallic": 1.0,
           "opaque": true,
           "roughness": 0.22
@@ -7439,6 +7535,44 @@
       ]
     },
     {
+      "asset_id": "laundry_basket_rect_2532674638f0c5ed",
+      "family": "laundry_basket",
+      "form": "rect",
+      "glb_sha256": "55720037940cf059f9bcee32dbf902cfe701cf9e90c46b270ca8b1ea5e5a5753",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/laundry_basket_satin_r11_lacquer_sage",
+          "mesh_primitives": 45,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/linen_oat",
+          "mesh_primitives": 6,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.82
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 6,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        }
+      ]
+    },
+    {
       "asset_id": "laundry_cabinet_base_82f0446cb992288b",
       "family": "laundry_cabinet",
       "form": "base",
@@ -7480,6 +7614,72 @@
           "has_roughness_texture": false,
           "material": "Interior/oak",
           "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.45
+        }
+      ]
+    },
+    {
+      "asset_id": "magazine_rack_floor_471ab4bb80db9260",
+      "family": "magazine_rack",
+      "form": "floor",
+      "glb_sha256": "cec741416daea693d9ecd98b165f4f6b1736438e5f158c24c34d60bd17774792",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/magazine_rack_satin_r11_lacquer_sage",
+          "mesh_primitives": 20,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 3,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        }
+      ]
+    },
+    {
+      "asset_id": "mail_sorter_tabletop_f4070756d22c21bd",
+      "family": "mail_sorter",
+      "form": "tabletop",
+      "glb_sha256": "9d7b4a42d372ba7c654624548d98128d2446880bdbe258546565ae6ddae12518",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/brass",
+          "mesh_primitives": 5,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.24
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_sage",
+          "mesh_primitives": 4,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/oak",
+          "mesh_primitives": 5,
           "metallic": 0.0,
           "opaque": true,
           "roughness": 0.45
@@ -7531,6 +7731,64 @@
           "metallic": 1,
           "opaque": true,
           "roughness": 0.24
+        }
+      ]
+    },
+    {
+      "asset_id": "medicine_cabinet_plain_44f6a6597bbb09ce",
+      "family": "medicine_cabinet",
+      "form": "plain",
+      "glb_sha256": "41fbc3a737f2a781cd7544ae34a71651072b70f55f8b3e4da4af6ebc033b14e6",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/brass",
+          "mesh_primitives": 3,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.24
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 5,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/oak",
+          "mesh_primitives": 7,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.45
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/r11_cab_door_lacquer_cream",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.2
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 6,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
         }
       ]
     },
@@ -7807,6 +8065,54 @@
       ]
     },
     {
+      "asset_id": "model_display_cabinet_e45141587284adec",
+      "family": "model_display",
+      "form": "cabinet",
+      "glb_sha256": "ab167454d0ad3ec0e843c67f8b7bca2e096d597ac9c81da533c46b6ca075354f",
+      "materials": [
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 18,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/model_display_glass_r11",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.04
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/model_display_satin_r11_lacquer_sage",
+          "mesh_primitives": 8,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/oak",
+          "mesh_primitives": 4,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.45
+        }
+      ]
+    },
+    {
       "asset_id": "monitor_arm_single_97d4691d090722cd",
       "family": "monitor_arm",
       "form": "single",
@@ -7937,6 +8243,142 @@
           "metallic": 0.0,
           "opaque": true,
           "roughness": 0.89
+        }
+      ]
+    },
+    {
+      "asset_id": "napkin_holder_box_8a9a6ad2a8f8f2e0",
+      "family": "napkin_holder",
+      "form": "box",
+      "glb_sha256": "595f302c0ffd652315ebc4e9a172a426791266173d51d8562d0ef0d4355d0ac0",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/cotton_white",
+          "mesh_primitives": 13,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.84
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/napkin_holder_painted_lacquer_sage_r11",
+          "mesh_primitives": 5,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        }
+      ]
+    },
+    {
+      "asset_id": "network_rack_mini_4aeeef6a5f5ad4f3",
+      "family": "network_rack",
+      "form": "mini",
+      "glb_sha256": "52aa7a76270807e5b36c5d603e3e1ee5e13bc2a8791abf0e27999f3ac46fd302",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_cream",
+          "mesh_primitives": 19,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.48
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 25,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_light",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/network_rack_link_led_r11",
+          "mesh_primitives": 10,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.2
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/network_rack_patch_blue_r11",
+          "mesh_primitives": 8,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.45
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/network_rack_powdercoat_lacquer_sage_r11",
+          "mesh_primitives": 5,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.6
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/network_rack_smoked_glass_r11",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.06
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/rubber_black",
+          "mesh_primitives": 32,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.91
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 4,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
         }
       ]
     },
@@ -8297,6 +8739,54 @@
       ]
     },
     {
+      "asset_id": "pan_set_saucepan_5bfb610c80644749",
+      "family": "pan_set",
+      "form": "saucepan",
+      "glb_sha256": "9ade6690e9e6ebe2e584801e444356ebe78b48bc0586e598f4331b58d487eea8",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_sage",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/saucepan_lid_glass_r11",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.05
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 7,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
+        }
+      ]
+    },
+    {
       "asset_id": "pantry_pullout_narrow_263d643fc7ddb6cf",
       "family": "pantry_pullout",
       "form": "narrow",
@@ -8471,6 +8961,82 @@
       ]
     },
     {
+      "asset_id": "pet_feeder_single_7ab39e82aaa3d3d9",
+      "family": "pet_feeder",
+      "form": "single",
+      "glb_sha256": "cee65181db50f2a74ab592cb995ece65ba4c775f3f229b7bc7c7968eece3bd14",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/pet_feeder_painted_lacquer_sage_r11",
+          "mesh_primitives": 7,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/rubber_black",
+          "mesh_primitives": 4,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.91
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
+        }
+      ]
+    },
+    {
+      "asset_id": "pet_ramp_fixed_1ed832ffccf116ff",
+      "family": "pet_ramp",
+      "form": "fixed",
+      "glb_sha256": "69c4f2e8c7bd59fe43213fcdd188d58861180f1aae291b75e518a36e32dcdc3c",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/jute_rug",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.9
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/oak",
+          "mesh_primitives": 6,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.45
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/pet_ramp_painted_lacquer_sage_r11",
+          "mesh_primitives": 5,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        }
+      ]
+    },
+    {
       "asset_id": "picture_frame_rect_f029f741d418a920",
       "family": "picture_frame",
       "form": "rect",
@@ -8565,6 +9131,172 @@
           "metallic": 0.0,
           "opaque": true,
           "roughness": 0.42
+        }
+      ]
+    },
+    {
+      "asset_id": "pinboard_cork_a0ba4a2bf946589f",
+      "family": "pinboard",
+      "form": "cork",
+      "glb_sha256": "61242dcb8cb5de7a7d0b9cfdb76ac362ea99292e151afc97b4fbb1926d54554c",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/balloon_cream",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/balloon_sage",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.32
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/berry_red",
+          "mesh_primitives": 6,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/book_paper",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.86
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/gift_ink",
+          "mesh_primitives": 4,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.7
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/gift_kraft",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.8
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_sage",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/pinboard_cork_r11",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.92
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/pinboard_frame_black_r11",
+          "mesh_primitives": 4,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.55
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/pinboard_note_blue_r11",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.86
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/pinboard_note_pink_r11",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.86
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/pinboard_note_yellow_r11",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.86
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/ribbon_gold",
+          "mesh_primitives": 4,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.3
+        }
+      ]
+    },
+    {
+      "asset_id": "placemat_rect_931f3d4875f2c01f",
+      "family": "placemat",
+      "form": "rect",
+      "glb_sha256": "715f96eeedc72eb919e6be2896d0761681d7888f31cec884ffd41a90f61cbe07",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/placemat_weave_lacquer_sage_r11",
+          "mesh_primitives": 41,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.9
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/woven_binding_ink",
+          "mesh_primitives": 4,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.89
         }
       ]
     },
@@ -8809,6 +9541,104 @@
       ]
     },
     {
+      "asset_id": "projector_ceiling_520d93a2da287e6c",
+      "family": "projector",
+      "form": "ceiling",
+      "glb_sha256": "afadfdc8edad0a4a48417c4bca7d707a5b228ccd4d97376e7eae8c3c0b183543",
+      "materials": [
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/glass_ceramic_black",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.16
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_sage",
+          "mesh_primitives": 26,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 7,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_light",
+          "mesh_primitives": 8,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/projector_lens_coating_r11",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.05
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/projector_status_led_r11",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.2
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/rubber_black",
+          "mesh_primitives": 5,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.91
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 5,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/vinyl_charcoal",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.69
+        }
+      ]
+    },
+    {
       "asset_id": "projector_screen_fixed_709f73fb6c75f1db",
       "family": "projector_screen",
       "form": "fixed",
@@ -8833,6 +9663,54 @@
           "metallic": 1.0,
           "opaque": true,
           "roughness": 0.42
+        }
+      ]
+    },
+    {
+      "asset_id": "radiator_panel_c86f3b2a65c097cd",
+      "family": "radiator",
+      "form": "panel",
+      "glb_sha256": "a1535a9c586c5691af1676f34214cc4603db123a4da59ec175cc94ac48875f88",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_cream",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.48
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/radiator_satin_stainless_r11",
+          "mesh_primitives": 9,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 10,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
         }
       ]
     },
@@ -9005,6 +9883,84 @@
           "metallic": 0.0,
           "opaque": true,
           "roughness": 0.45
+        }
+      ]
+    },
+    {
+      "asset_id": "router_tabletop_a41f8f950eda7d91",
+      "family": "router",
+      "form": "tabletop",
+      "glb_sha256": "23cf61e32abdcdf8a87cf7b8f993c36812d6cdc8aad05a47249505088d7be970",
+      "materials": [
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/display_gloss_black",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.12
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_sage",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 8,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_light",
+          "mesh_primitives": 6,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/router_status_led_r11",
+          "mesh_primitives": 5,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.2
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/rubber_black",
+          "mesh_primitives": 23,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.91
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/vinyl_charcoal",
+          "mesh_primitives": 5,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.69
         }
       ]
     },
@@ -9403,6 +10359,142 @@
           "metallic": 0.0,
           "opaque": true,
           "roughness": 0.42
+        }
+      ]
+    },
+    {
+      "asset_id": "smart_hub_tabletop_2ba2ec9f1731ba71",
+      "family": "smart_hub",
+      "form": "tabletop",
+      "glb_sha256": "4c6ba570ffa48da2e9f6c037d35f7a39eabe984aae317a72ec2202da710be076",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/berry_red",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/glass_ceramic_black",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.16
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_sage",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_light",
+          "mesh_primitives": 4,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/rubber_black",
+          "mesh_primitives": 5,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.91
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/smart_hub_light_ring_r11",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.2
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/sofa_fabric",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.78
+        }
+      ]
+    },
+    {
+      "asset_id": "smart_switch_flush_4d8eaa568b46b2b4",
+      "family": "smart_switch",
+      "form": "flush",
+      "glb_sha256": "cb9c68f74b2e8a2689c3ebaea9eec0e2041646a16d25c65dc899e835809f6a3f",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_cream",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.48
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_sage",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/rubber_black",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.91
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/smart_switch_led_r11",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.2
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/vinyl_charcoal",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.69
         }
       ]
     },
@@ -9971,6 +11063,100 @@
       ]
     },
     {
+      "asset_id": "tap_single_lever_54131e99574588be",
+      "family": "tap",
+      "form": "single_lever",
+      "glb_sha256": "1b1f33fbb78dc3c260645727de3d383c8b099c8c589f47482e3fd46779b46c7e",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_light",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 5,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
+        }
+      ]
+    },
+    {
+      "asset_id": "teapot_ceramic_a4b558306a5ae4b6",
+      "family": "teapot",
+      "form": "ceramic",
+      "glb_sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/ceramic_bisque",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.88
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/teapot_gloss_ceramic_sage",
+          "mesh_primitives": 3,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.16
+        }
+      ]
+    },
+    {
+      "asset_id": "thermostat_surface_6699462c58b8c939",
+      "family": "thermostat",
+      "form": "surface",
+      "glb_sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8",
+      "materials": [
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/display_gloss_black",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.12
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_cream",
+          "mesh_primitives": 3,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.48
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/thermostat_lcd_cyan_r11",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.2
+        }
+      ]
+    },
+    {
       "asset_id": "throw_draped_086cb970411bc0b3",
       "family": "throw",
       "form": "draped",
@@ -10083,6 +11269,54 @@
       ]
     },
     {
+      "asset_id": "toilet_floor_compact_87379a5eec8b1efc",
+      "family": "toilet",
+      "form": "floor_compact",
+      "glb_sha256": "066d96a38cca5bc58930fcb1039258e07e54279492c7e1c33039c2a4432b78da",
+      "materials": [
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/r11_bath_chrome",
+          "mesh_primitives": 4,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.1
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/r11_toilet_glaze",
+          "mesh_primitives": 3,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.12
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/r11_toilet_seat",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.24
+        }
+      ]
+    },
+    {
       "asset_id": "tool_chest_roller_97cd7e96536f8291",
       "family": "tool_chest",
       "form": "roller",
@@ -10114,6 +11348,24 @@
           "has_roughness_texture": false,
           "material": "Interior/stainless",
           "mesh_primitives": 52,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
+        }
+      ]
+    },
+    {
+      "asset_id": "towel_rail_bar_f5dc8f337972db37",
+      "family": "towel_rail",
+      "form": "bar",
+      "glb_sha256": "73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921",
+      "materials": [
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 7,
           "metallic": 1.0,
           "opaque": true,
           "roughness": 0.22
@@ -10464,6 +11716,74 @@
           "has_roughness_texture": false,
           "material": "Interior/stainless",
           "mesh_primitives": 5,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
+        }
+      ]
+    },
+    {
+      "asset_id": "vanity_single_07b8dbfe88b142fb",
+      "family": "vanity",
+      "form": "single",
+      "glb_sha256": "aa53f2edfbcb7b4ebd1f87e9442afd4ada892e77dae0afa7f875b4d8afd8e45c",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/ceramic_charcoal",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.4
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 10,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_light",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/oak",
+          "mesh_primitives": 7,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.45
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/sanitary_glaze_r11",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.12
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 6,
           "metallic": 1.0,
           "opaque": true,
           "roughness": 0.22
@@ -10924,6 +12244,54 @@
           "has_roughness_texture": false,
           "material": "Interior/stainless",
           "mesh_primitives": 12,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
+        }
+      ]
+    },
+    {
+      "asset_id": "washbasin_pedestal_977b8392c3ca327e",
+      "family": "washbasin",
+      "form": "pedestal",
+      "glb_sha256": "f7052e8bdba09f1ebc782b248063a3b4e711806b88214d2432426b47d8dc46af",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/ceramic_charcoal",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.4
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_light",
+          "mesh_primitives": 1,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.3
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/sanitary_glaze_r11",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.12
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 6,
           "metallic": 1.0,
           "opaque": true,
           "roughness": 0.22

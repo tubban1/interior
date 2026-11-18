@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "sha256": "066d96a38cca5bc58930fcb1039258e07e54279492c7e1c33039c2a4432b78da",
+  "blender_reimport": true,
+  "item_metadata_sha256": "ca25505d0452601aa23c348d703afe6d982b3a26f8227e68a9e1c5c931323b83",
+  "facts": {
+    "bbox_cm": [
+      36.6,
+      62.3,
+      78.13
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/r11_bath_chrome": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/r11_toilet_glaze": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9237,
+              0.918,
+              0.9029
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0018,
+            "mean_srgb": [
+              0.9219,
+              0.918,
+              0.9023
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/r11_toilet_seat": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9237,
+              0.918,
+              0.9029
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0018,
+            "mean_srgb": [
+              0.9219,
+              0.918,
+              0.9023
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 9,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T22:43:12.475395+00:00"
+}

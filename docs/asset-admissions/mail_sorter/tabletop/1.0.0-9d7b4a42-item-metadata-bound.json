@@ -1,0 +1,131 @@
+{
+  "actual_params": {
+    "depth": 24,
+    "dividers": "lacquer_sage",
+    "height": 27,
+    "labels": "brass",
+    "slots": 5,
+    "width": 40,
+    "wood": "oak"
+  },
+  "bbox_cm": {
+    "max": [
+      20.0,
+      12.0,
+      27.0
+    ],
+    "min": [
+      -20.0,
+      -12.0,
+      0.0
+    ],
+    "size": [
+      40.0,
+      24.0,
+      27.0
+    ]
+  },
+  "clamps": [],
+  "family": "mail_sorter",
+  "form": "tabletop",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "mail_sorter_tabletop_f4070756d22c21bd",
+  "layout_rules": [
+    {
+      "description": "Place on flat desk or shelf; keep paper slots accessible.",
+      "relation": "on"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        20.0,
+        12.0,
+        27.0
+      ],
+      "min": [
+        -20.0,
+        -12.0,
+        0.0
+      ],
+      "size": [
+        40.0,
+        24.0,
+        27.0
+      ]
+    },
+    "clearance_cm": {
+      "front": 25,
+      "side": 5
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "base_plank",
+        "back_board",
+        "front_wall",
+        "side_end_left",
+        "side_end_right"
+      ],
+      "material_slots": {
+        "dividers": "wood_or_lacquer",
+        "label": "colour_proxy",
+        "wood": "wood"
+      },
+      "repeat_modules": [
+        "letter_divider_01",
+        "letter_divider_02",
+        "letter_divider_03",
+        "letter_divider_04"
+      ]
+    },
+    "description": "Desktop letter sorter with sloped side ends, five open pockets between sloped dividers, a low front wall with blank label plates and a full back board.",
+    "mount": "surface",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3ab93bffdc375315cabf0aa2571f60e207d62233812e2c45539756318ed8fd5b",
+  "version": "1.0"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "medicine_cabinet/plain",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "41fbc3a737f2a781cd7544ae34a71651072b70f55f8b3e4da4af6ebc033b14e6",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\medicine_cabinet__plain\\sheet.png",
+  "observations": "A 46x24x65 wall cabinet with an oak carcass, cream door and brass pull, plus hanging rail and keyhole slots on the back. The geometry is clean and connected. It is a plain but convincing wall-hung cabinet.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "41fbc3a737f2a781cd7544ae34a71651072b70f55f8b3e4da4af6ebc033b14e6",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "2211bda23ab756c4c3fef4ef23f1ead0301eac8e26b0955f1111e4f0a11ad6f3"
+  },
+  "reviewed_utc": "2026-11-18T22:40:24.965075+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

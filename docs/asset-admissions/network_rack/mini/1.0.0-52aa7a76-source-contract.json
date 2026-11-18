@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "network_rack",
+  "form": "mini",
+  "generator": "interior_engine.catalog.items.network_rack:mini",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 42,
+      "description": "External depth cm",
+      "maximum": 50.4,
+      "minimum": 33.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 70,
+      "description": "External height cm",
+      "maximum": 84.0,
+      "minimum": 56.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 55,
+      "description": "External width cm",
+      "maximum": 66.0,
+      "minimum": 44.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.network_rack:mini",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "b4c348f7852179ca0b433ca64c966cc76f11d8f67f8ad96399d7ed4a22905484"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/network_rack.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

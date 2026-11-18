@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:towel_rail/form:bar",
+  "attempt_id": "claude-c1-towel-rail-bar-36ba2f6",
+  "contract_sha256": "7e7cfbcbb2437100d4572080cfdde5337f54f20b1a2ff488aec031293b5253af",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:13.385306+00:00",
+  "previous_packet_sha256": "25f5cc6ca656857648aa52028b582085a426eb27dee2cacef17a6e935a80f4fc",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "b183c38cc9aaaa98c39ad9b3757d8f3576f8e190a509ea5e9334b30ab3a3f47f"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "0e2b4ce0e265746a5558927a4a5532101a04faf4342d797c08e4ccbe195205c8"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "c018170e6a5e4929c6e2b0991ed9a44adb81d7487da997d1936fc4562b99bbf3"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "085f279f056dd2f12d4b1b8afd0b3b0fb47aff52ffe6d3ec32799f8344fc550a"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "a45eaab4e4247830293494282358a4bd9300dee155750743cf502f69b4a7d5de"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "5d6d9ca57f5e3586af857c1aa799f4837ba810433aa30b4cf724f21f0e82d885"
+    }
+  ]
+}

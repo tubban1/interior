@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:teapot/form:ceramic",
+  "attempt_id": "claude-c1-teapot-ceramic-36ba2f6",
+  "contract_sha256": "7d16c7bab145432675bf7c97a94343cd2c18ae67b110c27992b6d889212194ff",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:10.831674+00:00",
+  "previous_packet_sha256": "82ef4876db76257b728c9f5c2e0412b61d25407468a0ce1dfce446442638820a",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "def1d8f4ed446e838edb1f3ce9f3914364133ef54b7b85e5bc766e9708d3ab8e"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "3263c8bcd838713b92fa2c2121040e6c1f64501235e7a85e9dbf22bf0bea4e11"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "d13221d021ac0f67316b462ed411b1481b3aec95a64bc155b3365230e01f216a"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "60a95e1c6f668b523a600c06bf669fc1b7e8c9de1dd4a16faba8f658cd47d070"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "bfe7708952f13675fb42add1e3f0e67e553383cdb6f5fcbd7562d9db59bd0130"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "01ff44f36db92a551e6a747431e12788e3e3356d1e0db7d83e4d007e8fb786be"
+    }
+  ]
+}

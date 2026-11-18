@@ -1,0 +1,156 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 15,
+    "height": 17,
+    "trim": "metal_dark",
+    "width": 15
+  },
+  "bbox_cm": {
+    "max": [
+      6.45,
+      6.45,
+      16.9
+    ],
+    "min": [
+      -6.45,
+      -6.45,
+      0.0
+    ],
+    "size": [
+      12.9,
+      12.9,
+      16.9
+    ]
+  },
+  "clamps": [],
+  "family": "smart_hub",
+  "form": "tabletop",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/berry_red",
+        "mean_srgb": [
+          0.5653,
+          0.1552,
+          0.2115
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.4286
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_ceramic_black",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/smart_hub_light_ring_r11",
+        "mean_srgb": [
+          0.498,
+          0.7843,
+          0.9333
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/sofa_fabric",
+        "mean_srgb": [
+          0.4997,
+          0.5613,
+          0.4587
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0763,
+          0.0913,
+          0.0637
+        ],
+        "tile_m": 0.2
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "smart_hub_tabletop_2ba2ec9f1731ba71",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        6.45,
+        6.45,
+        16.9
+      ],
+      "min": [
+        -6.45,
+        -6.45,
+        0.0
+      ],
+      "size": [
+        12.9,
+        12.9,
+        16.9
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Compact smart-home hub with cylindrical body, acoustic perforation, touch top and indicator ring",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "9c509538325ce41e8fbd099208237f77946cd02b3a00d4412fad5e04111b442d",
+  "version": "1.0"
+}

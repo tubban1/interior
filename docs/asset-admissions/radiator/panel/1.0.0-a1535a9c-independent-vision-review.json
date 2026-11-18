@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "radiator/panel",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "a1535a9c586c5691af1676f34214cc4603db123a4da59ec175cc94ac48875f88",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\radiator__panel\\sheet.png",
+  "observations": "111x60x10 cm horizontal panel radiator with a ribbed brushed-steel front, white top grille, wall brackets on the back, and a thermostatic valve plus lockshield valve at the lower ends. Metal sheen reads convincingly and valves are attached to pipe stubs.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "a1535a9c586c5691af1676f34214cc4603db123a4da59ec175cc94ac48875f88",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "9df72c4ea23bcf6338e5c6ac451c813577dd219dd7dfebd60734c433bdefc67d"
+  },
+  "reviewed_utc": "2026-11-18T22:39:58.195744+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

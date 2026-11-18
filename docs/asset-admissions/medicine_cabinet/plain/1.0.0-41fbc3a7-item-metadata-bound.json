@@ -1,0 +1,131 @@
+{
+  "actual_params": {
+    "carcass": "oak",
+    "depth": 18,
+    "door": "lacquer_cream",
+    "height": 65,
+    "width": 46
+  },
+  "bbox_cm": {
+    "max": [
+      23.0,
+      10.15,
+      65.0
+    ],
+    "min": [
+      -23.0,
+      -13.7,
+      0.0
+    ],
+    "size": [
+      46.0,
+      23.85,
+      65.0
+    ]
+  },
+  "clamps": [],
+  "family": "medicine_cabinet",
+  "form": "plain",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/r11_cab_door_lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 22,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "medicine_cabinet_plain_44f6a6597bbb09ce",
+  "layout_rules": [
+    {
+      "description": "Illustrative placement; plumbing, safety and mounting require engineering review.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        23.0,
+        10.15,
+        65.0
+      ],
+      "min": [
+        -23.0,
+        -13.7,
+        0.0
+      ],
+      "size": [
+        46.0,
+        23.85,
+        65.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 50
+    },
+    "description": "Medicine storage with internal shelves, door and hinges",
+    "mount": "wall",
+    "role": "bathroom",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "8a2ac5587a7eceec91eeff0006087e6a51047c6c2fa659f06670b73fcc832d06",
+  "version": "1.0"
+}

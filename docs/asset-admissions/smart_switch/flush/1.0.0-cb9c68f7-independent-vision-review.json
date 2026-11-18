@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "smart_switch/flush",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "cb9c68f74b2e8a2689c3ebaea9eec0e2041646a16d25c65dc899e835809f6a3f",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\smart_switch__flush\\sheet.png",
+  "observations": "A sage double-rocker wall plate with cream rockers, charcoal inset field, tiny LED dots and rocker marks. Plate and rockers are cleanly connected and the plate has a soft lacquer finish. The 9x9 cm plate is slightly large but credible for a smart switch.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "cb9c68f74b2e8a2689c3ebaea9eec0e2041646a16d25c65dc899e835809f6a3f",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "ade4c57403b1e1b50dcd4ab962738330913a862cf0b7db11f0493ad6a66a8b9c"
+  },
+  "reviewed_utc": "2026-11-18T22:40:31.432333+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

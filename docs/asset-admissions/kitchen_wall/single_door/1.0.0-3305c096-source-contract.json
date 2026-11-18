@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "family": "kitchen_wall",
+  "form": "single_door",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:kitchen_wall",
+  "params": {
+    "body": {
+      "default": "oak",
+      "description": "Carcass",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 35,
+      "description": "Cabinet depth",
+      "maximum": 50,
+      "minimum": 25,
+      "type": "number",
+      "unit": "cm"
+    },
+    "door": {
+      "default": "lacquer_cream",
+      "description": "Door",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 75,
+      "description": "Cabinet height",
+      "maximum": 110,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 60,
+      "description": "Cabinet width",
+      "maximum": 100,
+      "minimum": 40,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:kitchen_wall",
+    "param_keys": [
+      "body",
+      "depth",
+      "door",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "b6ff9eb016f77593393dd713440000b5d6870d262b5c720401bc9fb1c6e96160"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/kitchen_wall.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "towel_rail/bar",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\towel_rail__bar\\sheet.png",
+  "observations": "60 cm brushed-steel towel bar with two end brackets, round wall rosettes and short posts. The satin metal looks right and the proportions are standard. All parts connect. The front view is cropped by the camera framing, which is not a model fault.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921",
+    "decision": "approve",
+    "confidence": 0.9,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 5,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "c018170e6a5e4929c6e2b0991ed9a44adb81d7487da997d1936fc4562b99bbf3"
+  },
+  "reviewed_utc": "2026-11-18T22:40:00.099731+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

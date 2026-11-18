@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "ladder_rack/ceiling",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "d24c47e294735dbe3412b6ca0dc894f2adf991866ffdeeb47b05b089a2c6a9d3",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\ladder_rack__ceiling\\sheet.png",
+  "observations": "Three tubular steel hanging frames with top mounting plates are tied together by a lower rectangular rail frame with cross bearers. Structure is connected and plausible for an overhead ladder/bike rack. Dark steel is plain with little sheen, but acceptable for a utility product.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "d24c47e294735dbe3412b6ca0dc894f2adf991866ffdeeb47b05b089a2c6a9d3",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "746f437cec52f1fb892c09f0de8f939126be629bc17ccd53c40c626a25e22658"
+  },
+  "reviewed_utc": "2026-11-18T22:40:24.961085+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

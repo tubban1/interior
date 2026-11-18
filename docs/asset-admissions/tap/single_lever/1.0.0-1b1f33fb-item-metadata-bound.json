@@ -1,0 +1,94 @@
+{
+  "actual_params": {
+    "finish": "stainless",
+    "height": 32,
+    "reach": 20
+  },
+  "bbox_cm": {
+    "max": [
+      9.123,
+      3.4,
+      32.766
+    ],
+    "min": [
+      -3.4,
+      -21.045,
+      0.0
+    ],
+    "size": [
+      12.523,
+      24.445,
+      32.766
+    ]
+  },
+  "clamps": [],
+  "family": "tap",
+  "form": "single_lever",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 6,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "tap_single_lever_54131e99574588be",
+  "layout_rules": [
+    {
+      "description": "Illustrative model; actual installation needs engineering verification.",
+      "relation": "surface"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        9.123,
+        3.4,
+        32.766
+      ],
+      "min": [
+        -3.4,
+        -21.045,
+        0.0
+      ],
+      "size": [
+        12.523,
+        24.445,
+        32.766
+      ]
+    },
+    "clearance_cm": {
+      "behind": 4,
+      "front": 35
+    },
+    "description": "Single lever faucet with aerator, spout and valve handle",
+    "mount": "surface",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "1d64eac4bc8a30a8783f020f3611e77365a52eefe38f762a9985fd72021a2aea",
+  "version": "1.0"
+}

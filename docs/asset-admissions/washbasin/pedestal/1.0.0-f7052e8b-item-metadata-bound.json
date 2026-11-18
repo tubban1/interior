@@ -1,0 +1,116 @@
+{
+  "actual_params": {
+    "depth": 48,
+    "height": 84,
+    "width": 58
+  },
+  "bbox_cm": {
+    "max": [
+      29.0,
+      24.0,
+      97.807
+    ],
+    "min": [
+      -29.0,
+      -24.0,
+      0.0
+    ],
+    "size": [
+      58.0,
+      48.0,
+      97.807
+    ]
+  },
+  "clamps": [],
+  "family": "washbasin",
+  "form": "pedestal",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/sanitary_glaze_r11",
+        "mean_srgb": [
+          0.9237,
+          0.918,
+          0.9029
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 10,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "washbasin_pedestal_977b8392c3ca327e",
+  "layout_rules": [
+    {
+      "description": "Illustrative parametric model; installation requires site-specific engineering verification.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        29.0,
+        24.0,
+        97.807
+      ],
+      "min": [
+        -29.0,
+        -24.0,
+        0.0
+      ],
+      "size": [
+        58.0,
+        48.0,
+        97.807
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 40
+    },
+    "description": "Pedestal basin with bowl, waste and tap",
+    "mount": "floor",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "e7a2cc5e26aaf42c6da2e839f584da07f868f8262943995b63fe7d88be506779",
+  "version": "1.0"
+}
