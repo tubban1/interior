@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "family": "carafe",
+  "form": "ceramic",
+  "generator": "interior_engine.catalog.items.carafe:ceramic",
+  "params": {
+    "accent": {
+      "default": "brass",
+      "description": "Decorative separate foot band",
+      "enum": [
+        "brass",
+        "oak",
+        "dark_wood"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "body": {
+      "default": "ceramic_sage",
+      "description": "Hand-thrown glazed body material",
+      "enum": [
+        "ceramic_sage",
+        "terracotta",
+        "marble_white",
+        "stone_light"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "diameter": {
+      "default": 15,
+      "description": "Widest vessel body diameter",
+      "maximum": 20,
+      "minimum": 12,
+      "type": "number",
+      "unit": "cm"
+    },
+    "handle_projection": {
+      "default": 5,
+      "description": "Handle extends beyond body radius",
+      "maximum": 7,
+      "minimum": 3.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 25,
+      "description": "Total carafe height",
+      "maximum": 34,
+      "minimum": 18,
+      "type": "number",
+      "unit": "cm"
+    },
+    "neck_diameter": {
+      "default": 7.5,
+      "description": "Opening neck diameter",
+      "maximum": 9.5,
+      "minimum": 5.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "wall_thickness": {
+      "default": 0.55,
+      "description": "Ceramic shell wall thickness",
+      "maximum": 0.8,
+      "minimum": 0.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.carafe:ceramic",
+    "param_keys": [
+      "accent",
+      "body",
+      "diameter",
+      "handle_projection",
+      "height",
+      "neck_diameter",
+      "wall_thickness"
+    ],
+    "schema_sha256": "1e19209fce8ed0c01f17179f187c33694ae4fb2e51423c27a26df4af8a4667ff"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/carafe.json + parameter_system.native_descriptors at c902192c5c8fa7270d87c3fadb7872c9041fa16f"
+}

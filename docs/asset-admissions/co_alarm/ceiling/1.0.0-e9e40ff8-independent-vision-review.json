@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "co_alarm/ceiling",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "source_glb_sha256": "e9e40ff8931304d6f88f84e8f4b1e232fdf2fa9afa97570774d1d4ca73fb4d65",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f6\\renders\\co_alarm__ceiling\\sheet.png",
+  "observations": "12 cm diameter, 4 cm tall domed alarm in sage with ring of vent slots, centre button, red LED and label strip, on a dark mounting base. Size and form match real ceiling alarms; no geometry defects.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "e9e40ff8931304d6f88f84e8f4b1e232fdf2fa9afa97570774d1d4ca73fb4d65",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "bd9fdb1fca2907baef59b9332063a8b61c7110fd1d557dd8625edfb01686161b"
+  },
+  "reviewed_utc": "2026-11-17T19:02:59.214870+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

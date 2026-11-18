@@ -1,0 +1,96 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 12,
+    "height": 17,
+    "trim": "metal_dark",
+    "width": 8
+  },
+  "bbox_cm": {
+    "max": [
+      3.0,
+      5.34,
+      16.15
+    ],
+    "min": [
+      -3.0,
+      -6.76,
+      1.53
+    ],
+    "size": [
+      6.0,
+      12.1,
+      14.62
+    ]
+  },
+  "clamps": [],
+  "family": "coat_hook",
+  "form": "single",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 5,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "coat_hook_single_746dc65d96d17fb0",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        3.0,
+        5.34,
+        16.15
+      ],
+      "min": [
+        -3.0,
+        -6.76,
+        1.53
+      ],
+      "size": [
+        6.0,
+        12.1,
+        14.62
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Single wall-mounted metal coat hook with backplate and upturned hanging tip",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "6398eb39b21ae4cdb8369634b2985ce1a35343f480ea20a912d509d92b21a137",
+  "version": "1.0"
+}

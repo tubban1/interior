@@ -1,0 +1,134 @@
+{
+  "actual_params": {
+    "depth": 11,
+    "diameter": 14,
+    "housing": "lacquer_cream",
+    "lens": "glass_opal"
+  },
+  "bbox_cm": {
+    "max": [
+      7.0,
+      7.0,
+      0.0
+    ],
+    "min": [
+      -7.0,
+      -7.0,
+      -1.47
+    ],
+    "size": [
+      14.0,
+      14.0,
+      1.47
+    ]
+  },
+  "clamps": [],
+  "family": "ceiling_spot",
+  "form": "single",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/bulb_opal",
+        "mean_srgb": [
+          0.9843,
+          0.9529,
+          0.8941
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_opal",
+        "mean_srgb": [
+          0.9569,
+          0.9451,
+          0.9176
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 5,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "ceiling_spot_single_7a6d4be42a0803aa",
+  "layout_rules": [
+    {
+      "description": "Ceiling cutout and external power require qualified installer; no live electrical connection.",
+      "relation": "ceiling"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        7.0,
+        7.0,
+        0.0
+      ],
+      "min": [
+        -7.0,
+        -7.0,
+        -1.47
+      ],
+      "size": [
+        14.0,
+        14.0,
+        1.47
+      ]
+    },
+    "clearance_cm": {
+      "above": 14,
+      "below": 10
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "electrical_certification": false,
+        "recess_depth_cm": 11
+      },
+      "fixed_parts": [
+        "recess_can",
+        "mounting_bezel",
+        "recessed_opal_lens",
+        "inner_dark_baffle"
+      ],
+      "material_slots": {
+        "baffle": "dark_metal",
+        "housing": "metal",
+        "lens": "opal"
+      }
+    },
+    "description": "Recessed round ceiling spot with trim, light baffle, lens and clip proxies; installation/electrical ratings not verified.",
+    "mount": "ceiling",
+    "role": "lighting",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "825dabca455e32c8104eaf8e509645105bc9ef962fe7f72a972276b0069665e4",
+  "version": "1.0"
+}

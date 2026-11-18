@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "family": "closet_system",
+  "form": "rail_shelf",
+  "generator": "interior_engine.catalog.items.closet_system:rail_shelf",
+  "params": {
+    "body": {
+      "default": "lacquer_cream",
+      "description": "Open wardrobe framework",
+      "enum": [
+        "lacquer_cream",
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 55,
+      "description": "Wardrobe system depth",
+      "maximum": 70,
+      "minimum": 48,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 219,
+      "description": "Open closet panel height",
+      "maximum": 248,
+      "minimum": 190,
+      "type": "number",
+      "unit": "cm"
+    },
+    "rail": {
+      "default": "brass",
+      "description": "Continuous clothing hanger rod",
+      "enum": [
+        "brass",
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "shelf": {
+      "default": "oak",
+      "description": "Independent storage boards",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_sage"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "shelves": {
+      "default": 3,
+      "description": "True upper shelves in clothing bay",
+      "maximum": 4,
+      "minimum": 2,
+      "type": "integer",
+      "unit": "count"
+    },
+    "width": {
+      "default": 145,
+      "description": "Clothes rail bay full width",
+      "maximum": 200,
+      "minimum": 115,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.closet_system:rail_shelf",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "rail",
+      "shelf",
+      "shelves",
+      "width"
+    ],
+    "schema_sha256": "644d6b23f526076e27f181e65e46cd6d86eea997853b286e621a7a2fb0517546"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/closet_system.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad"
+}

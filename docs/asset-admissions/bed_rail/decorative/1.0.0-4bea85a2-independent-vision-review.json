@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "bed_rail/decorative",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "4bea85a27a2c241c3303fe43407e95175a0c656ac6b443bb247bd8caa346fbcf",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f4\\renders\\bed_rail__decorative\\sheet.png",
+  "observations": "A 197 cm oak rail with nine slats between two end posts and rails, and dark concealed mount blocks at the bottom corners. Grain is plausible and the joints look solid. The mount blocks are a bit chunky but attached.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "4bea85a27a2c241c3303fe43407e95175a0c656ac6b443bb247bd8caa346fbcf",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "4e37ea3dc07710749f392baf6b1773b5d74a2df4c344098e74f7ec1ef03b5503"
+  },
+  "reviewed_utc": "2026-11-17T15:21:56.380869+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

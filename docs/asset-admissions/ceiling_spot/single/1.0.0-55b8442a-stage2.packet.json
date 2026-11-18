@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:ceiling_spot/form:single",
+  "attempt_id": "claude-c1-ceiling-spot-single-e58af96",
+  "contract_sha256": "e31964b9ed9539a4a66e5d6d4dc07e6fd4c9aad6ff132318ba1530ee6d79b6f3",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T00:12:17.393800+00:00",
+  "previous_packet_sha256": "c4e08c4967fe97b80605ca01988db7a17504fd62a7c674afb8d188064b2553c5",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "55b8442af22f177dcba038f7f0e9134d61aa90dd62e6bc470aedc744ecc55e7d"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "f1d6ed078003edf6c29a69453a9acd3dfb28457fb2fb2efbbc75076debab6cf6"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "5448633dfec9b5180e6c5e02b9eacd358775a050e2d8917c3722c39d71f8cc84"
+    }
+  ]
+}

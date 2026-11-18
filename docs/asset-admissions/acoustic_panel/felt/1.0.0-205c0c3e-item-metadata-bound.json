@@ -1,0 +1,99 @@
+{
+  "actual_params": {
+    "felt": "linen",
+    "height": 120,
+    "width": 60
+  },
+  "bbox_cm": {
+    "max": [
+      30.0,
+      3.0,
+      120.0
+    ],
+    "min": [
+      -30.0,
+      -4.5,
+      0.0
+    ],
+    "size": [
+      60.0,
+      7.5,
+      120.0
+    ]
+  },
+  "clamps": [],
+  "family": "acoustic_panel",
+  "form": "felt",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "acoustic_panel_felt_58fb6db19991bd38",
+  "layout_rules": [
+    {
+      "description": "Illustrative parametric model; installation requires site-specific engineering verification.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        30.0,
+        3.0,
+        120.0
+      ],
+      "min": [
+        -30.0,
+        -4.5,
+        0.0
+      ],
+      "size": [
+        60.0,
+        7.5,
+        120.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 40
+    },
+    "description": "Wall acoustic felt with vertical fins",
+    "mount": "wall",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "ca9f7ac87e3cc988da426979d1dd9540a0152515142626059d38d65899971faf",
+  "version": "1.0"
+}

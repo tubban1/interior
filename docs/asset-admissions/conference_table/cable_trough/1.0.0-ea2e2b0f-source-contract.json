@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "family": "conference_table",
+  "form": "cable_trough",
+  "generator": "interior_engine.catalog.items.conference_table:cable_trough",
+  "params": {
+    "channel_width": {
+      "default": 17,
+      "description": "Central power and data raceway width in cm",
+      "maximum": 22,
+      "minimum": 12,
+      "type": "number",
+      "unit": "cm"
+    },
+    "depth": {
+      "default": 115,
+      "description": "Overall conference table depth in cm",
+      "maximum": 145,
+      "minimum": 100,
+      "type": "number",
+      "unit": "cm"
+    },
+    "frame": {
+      "default": "metal_dark",
+      "description": "Structural frame finish",
+      "enum": [
+        "metal_dark",
+        "metal_light"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 75,
+      "description": "Usable tabletop height in cm",
+      "maximum": 80,
+      "minimum": 72,
+      "type": "number",
+      "unit": "cm"
+    },
+    "leg_inset": {
+      "default": 49,
+      "description": "Support trestle inset from each end in cm",
+      "maximum": 75,
+      "minimum": 36,
+      "type": "number",
+      "unit": "cm"
+    },
+    "tabletop": {
+      "default": "oak",
+      "description": "Working tabletop finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "top_thickness": {
+      "default": 3.6,
+      "description": "Actual top slab thickness in cm",
+      "maximum": 4.8,
+      "minimum": 2.7,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 300,
+      "description": "Overall conference table length in cm",
+      "maximum": 420,
+      "minimum": 240,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.conference_table:cable_trough",
+    "param_keys": [
+      "channel_width",
+      "depth",
+      "frame",
+      "height",
+      "leg_inset",
+      "tabletop",
+      "top_thickness",
+      "width"
+    ],
+    "schema_sha256": "6e254079fe1607f390a0bbc308f8e716a633bde503e9cc70e3479ed1369a1649"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/conference_table.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

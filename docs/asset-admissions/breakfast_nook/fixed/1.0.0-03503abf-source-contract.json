@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "family": "breakfast_nook",
+  "form": "fixed",
+  "generator": "interior_engine.catalog.items.breakfast_nook:fixed",
+  "params": {
+    "depth": {
+      "default": 165,
+      "description": "Setting overall footprint depth",
+      "maximum": 205,
+      "minimum": 145,
+      "type": "number",
+      "unit": "cm"
+    },
+    "fabric": {
+      "default": "linen_oat",
+      "description": "Booth upholstery",
+      "enum": [
+        "linen_oat",
+        "sofa_fabric",
+        "fabric_clay"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "seat_height": {
+      "default": 45,
+      "description": "Built-in booth seat surface",
+      "maximum": 48,
+      "minimum": 42,
+      "type": "number",
+      "unit": "cm"
+    },
+    "table_height": {
+      "default": 74,
+      "description": "Freestanding integrated table height",
+      "maximum": 78,
+      "minimum": 70,
+      "type": "number",
+      "unit": "cm"
+    },
+    "top": {
+      "default": "oak",
+      "description": "Dining tabletop",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 225,
+      "description": "Fixed corner breakfast setting footprint width",
+      "maximum": 275,
+      "minimum": 190,
+      "type": "number",
+      "unit": "cm"
+    },
+    "wood": {
+      "default": "oak",
+      "description": "Banquette structure",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.breakfast_nook:fixed",
+    "param_keys": [
+      "depth",
+      "fabric",
+      "seat_height",
+      "table_height",
+      "top",
+      "width",
+      "wood"
+    ],
+    "schema_sha256": "2da0953c1e01bfbb57a28565584d9d741413a33e1c5dcc9d55826b6e3fc01c86"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/breakfast_nook.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb"
+}

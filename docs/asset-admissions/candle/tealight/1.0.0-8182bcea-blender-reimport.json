@@ -1,0 +1,108 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.07,
+    0.07,
+    0.07
+  ],
+  "imported_object_count": 6,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 4,
+    "materials": {
+      "Interior/flame": {
+        "base_color": "factor",
+        "mean_srgb": [
+          1.0,
+          0.5137,
+          0.0
+        ],
+        "normal_map": false,
+        "transmission": 0.3,
+        "uses_image": false
+      },
+      "Interior/glass_votive_clear": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.6118,
+          0.749,
+          0.7176
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.6118,
+          0.749,
+          0.7176
+        ],
+        "normal_map": false,
+        "transmission": 0.0,
+        "uses_image": false
+      },
+      "Interior/stainless": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/wax_ivory": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.9338,
+          0.9027,
+          0.8423
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0025,
+        "mean_srgb": [
+          0.9335,
+          0.9052,
+          0.8429
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/wick_black": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.1662,
+          0.1522,
+          0.136
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0021,
+        "mean_srgb": [
+          0.1661,
+          0.1543,
+          0.1347
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 5,
+  "ok": true,
+  "sha256": "8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a"
+}

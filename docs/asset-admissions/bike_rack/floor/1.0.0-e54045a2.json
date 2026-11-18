@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T18:36:51.231791+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "bike_rack_floor_0b9e6354653b6420",
+  "family": "bike_rack",
+  "form": "floor",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-desktop-browser.json",
+          "sha256": "a0e3cadff732016f90effaedd59c89b21a5534d8367683409c2d96b826aefdba"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-desktop-browser.png",
+          "sha256": "4c3be90451a065fe09a5ed7ea103b9fec61997675988d6c90652f86292148c18"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-mobile-browser.json",
+          "sha256": "c5384b8d47164ead60416d3269e7449825a4d8ac8c05f911677e463eaf61ccd5"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-mobile-browser.png",
+          "sha256": "2e072b2fa060a6a5ac0f61280441b622118e829e72bc840ef4c834afd451f259"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "e3a8ead7d1f826295a88e4a8ea3e1291d5fe07c2ec4e3e1d0d604552f3b2ccc8",
+      "measured_bbox_cm": [
+        99.0,
+        63.0,
+        75.407
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-machine-item-bound.json",
+          "sha256": "1fba514bc0bd36bcb32e3fc40af0044e83f0ceb2c154ab44813fc17116356a50"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-item-metadata-bound.json",
+          "sha256": "5aa249b4bab3c36ac6c5b0385a2257a2c0caaf507ba1e2518530926022479b44"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-inspection.json",
+          "sha256": "219343c11610071a9206233a04f51b10a9ddb762d4fb22d3cc61ef93b22e2a2b"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-blender-reimport.json",
+          "sha256": "f5136f0e29f1032bea6ee96f1bd4ae7678b0e813952ef73857a117805bc79a0c"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-parameter-sweep.json",
+          "sha256": "74934ba6846381a6abae73f7c003ca2464aab7f133038b9694b52f5a7f6d36fa"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-source-contract.json",
+          "sha256": "449e8283693b53ece78bdb51a07eb2955f7556ed5091037d384bd6cbb77ab860"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-stage2.packet.json",
+          "sha256": "a1ddc10ba649224712482e5585cefd2dfebe3fcb7ea599d980655efe8e82035b"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-stage3-ready.json",
+          "sha256": "41fb89d3913982c1c7184f1a564756bd59730ddf6bec53e99dea881191edd30e"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-amended-stage3.json",
+          "sha256": "8d59572467722fbff2a73d46ffda45f620a329749a53c4812a0bf446482a9fc6"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-source-provenance.json",
+          "sha256": "8095f5fcec6f62b1e96720995c3fbe84375fa2d76fa9002826888cc2c4685ee8"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-source-build.json",
+          "sha256": "62a855ff337981feb655efb6d3483f11e860605268d78d80023f925e17c4fe19"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-rights-recheck.json",
+          "sha256": "4159cfbe3295bf950dc1c525b9026a7669dfe532541c7614af59a2f98fb4b9d6"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-staging-receipt-remote-sha.json",
+          "sha256": "61a7346e4ed0419852fb2a14b5128fb0baa2af47f51482933e921311f1b7ea43"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-claude-windows-remote-get.json",
+          "sha256": "4c851f0343ec237477cd7b2d48ccc48435f5b454ea431017de775940ac606510"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-release-workflow-run.json",
+          "sha256": "ece6917739b1e511a6c8b251e03cc26e2714067e2b1e41eec19feccfb140c242"
+        }
+      ],
+      "remote_sha256": "e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-remote-desktop-qa.json",
+          "sha256": "a0e3cadff732016f90effaedd59c89b21a5534d8367683409c2d96b826aefdba"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-remote-desktop-qa.png",
+          "sha256": "4c3be90451a065fe09a5ed7ea103b9fec61997675988d6c90652f86292148c18"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-independent-vision-review.json",
+          "sha256": "fa578a132552b20fc5551addcf8776a310aa5dc50b3c41c9914af11c27218867"
+        },
+        {
+          "path": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2-independent-reviewed-sheet.png",
+          "sha256": "b590a3d4e565e46a10afc50b8a12b344579e61423edc503c3f174e34bdfc885a"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bike_rack/floor/1.0.0/e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34.glb",
+  "reviewed_at": "2026-11-17T01:46:29.060758+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "b590a3d4e565e46a10afc50b8a12b344579e61423edc503c3f174e34bdfc885a"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 34,
+    "height": 53,
+    "trim": "metal_dark",
+    "width": 64
+  },
+  "bbox_cm": {
+    "max": [
+      34.308,
+      17.1,
+      53.0
+    ],
+    "min": [
+      -28.16,
+      -17.1,
+      -0.0
+    ],
+    "size": [
+      62.468,
+      34.2,
+      53.0
+    ]
+  },
+  "clamps": [],
+  "family": "air_compressor",
+  "form": "small",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/berry_red",
+        "mean_srgb": [
+          0.5653,
+          0.1552,
+          0.2115
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.4286
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/book_paper",
+        "mean_srgb": [
+          0.9241,
+          0.889,
+          0.8171
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.1667
+      },
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/terracotta",
+        "mean_srgb": [
+          0.7072,
+          0.4509,
+          0.3166
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.4839
+      }
+    ],
+    "mesh_objects": 56,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "air_compressor_small_efa618eff351de55",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        34.308,
+        17.1,
+        53.0
+      ],
+      "min": [
+        -28.16,
+        -17.1,
+        -0.0
+      ],
+      "size": [
+        62.468,
+        34.2,
+        53.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Portable wheeled compressor with horizontal vessel, finned motor, two gauges, hose and carry handle",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "2a58d8405ce955ec0a9100031a388d928866bf3f5f57ce72c84ed81b27449fd4",
+  "version": "1.0"
+}

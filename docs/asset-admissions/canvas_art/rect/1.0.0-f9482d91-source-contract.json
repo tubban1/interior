@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "canvas_art",
+  "form": "rect",
+  "generator": "interior_engine.catalog.items.canvas_art:rect",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 5,
+      "description": "External depth cm",
+      "maximum": 6.0,
+      "minimum": 4.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 96,
+      "description": "External height cm",
+      "maximum": 115.2,
+      "minimum": 76.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 76,
+      "description": "External width cm",
+      "maximum": 91.2,
+      "minimum": 60.8,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.canvas_art:rect",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "1746bcdb2aec4400657dbb54bdf30030a9a52a233a90f79966acab18277af305"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/canvas_art.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad"
+}

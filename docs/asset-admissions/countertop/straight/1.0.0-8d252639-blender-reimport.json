@@ -1,0 +1,42 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    1.8,
+    0.62,
+    0.13
+  ],
+  "imported_object_count": 4,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 1,
+    "materials": {
+      "Interior/oak": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0021,
+        "mean_srgb": [
+          0.7156,
+          0.564,
+          0.3902
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 3,
+  "ok": true,
+  "sha256": "8d2526390244585f7f9f1235836d4d45f897579dbf057cb443bee3f7269b75a6"
+}

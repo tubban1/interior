@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:air_compressor/form:small",
+  "attempt_id": "claude-c1-air-compressor-small-c94a009",
+  "contract_sha256": "ef1f39c6b1d0c97d93429a0de34c74792307005dfaad147dd5efc10ad60e1e8a",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T18:01:51.363448+00:00",
+  "previous_packet_sha256": "01a3f16a4d9cb34c047391e0ece5f28ed645a3cb93f061aeb8f4660932c9974c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f34837a419505399a8162f237d4b0897aaa8843bb438aff756634a5083be4747"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "ff38e8594d1cbd9945e1b19c476f2533a6cad2519661ff9f76378026f77c67ea"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "c6bf8402832f03ef03703630e673db32cc268839a3b7bfd162b90714fb1519aa"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "41bddaab6a441fce268f2abbde4d9f4d08a2a8e8547ad15e0c56b595d5a48233"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "c0c7d19ca2afbf65dc90921ab025683d7eb2f1b76213ce5d6a84f9140b314bf7"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "d6f0e92f012b9f30cdbe38cbb7f1290b7a66b0dcde185ea9103c893274d558db"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "4098f7f8bdf96b3606e4c7ac41808f255b5fac94460e0f537a4d9fdd0dfa87f7"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "2e073d2a2419b9cac0494e1a9e21482e0fdf70d75a9b49cadc37b9b3f7fd3bbf"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "0f244ea8357df2da9c3e149f15f4245fec7b1790e8dc56e8e5895e9bedaec066"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "574c3058c41127e4a9b34e37165125991731de997ae10cf78d96034cd3d99879"
+    }
+  ]
+}

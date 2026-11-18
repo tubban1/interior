@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "candle/tealight",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "source_glb_sha256": "8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f5\\renders\\candle__tealight\\sheet.png",
+  "observations": "Small thin-walled glass votive holding a metal-cup tealight with a soft peach flame and wick. Glass is faint in EEVEE but clearly a clear tumbler with thick base; no geometry faults and size (7 cm) is right.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "8bfc521f7de456c327be3b3b76e6c0325ea63f1717f7a152203b7ed0ebca00f2"
+  },
+  "reviewed_utc": "2026-11-17T17:53:53.323337+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

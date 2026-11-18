@@ -1,0 +1,77 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "breakfast_nook/fixed",
+  "expected_sha256": "03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af",
+  "actual_sha256": "03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.5749,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Fbreakfast_nook%2Ffixed%2F1.0.0%2F03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af.glb&sha=03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af",
+  "chrome_version": "Chrome/157.0.8103.80",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:03503abff498... | meshes=102 materials=3 PBR=102 base-color maps=102 normals=102 | bytes=3932744",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "b36e60099091a62d789cf7a1b754e0eee2584651a9d45d1226675d8d0364c1cf",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1795022997455.104,\"url\":\"http://127.0.0.1:8915/fav"
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023003272.355,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":"
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023003632.475,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":"
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023003995.109,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":"
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023004360.157,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":"
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023004723.87,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":["
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023005087.71,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":["
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023005447.806,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":"
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023005813.583,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":"
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023006179.282,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":"
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023006542.413,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":"
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023006933.636,\"lineNumber\":0,\"stackTrace\":{\"callFrames\":"
+    },
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"rendering\",\"level\":\"warning\",\"text\":\"WARNING: Too many active WebGL contexts. Oldest context will be lost.\",\"timestamp\":1795023006970.427,\"url\":\"https://cdn.jsdelivr.net/npm/three@"
+    }
+  ],
+  "checked_at": "2026-11-18T17:30:15.823Z"
+}

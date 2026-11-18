@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:bike_rack/form:floor",
+  "attempt_id": "claude-c1-bike-rack-floor-c902192",
+  "contract_sha256": "85b459fc658b4e401d1c7325a628fd5a9bc3d45e8afca8c2d1ccb8d18632ce8d",
+  "source_commit": "c902192c5c8fa7270d87c3fadb7872c9041fa16f",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T01:46:41.117980+00:00",
+  "previous_packet_sha256": "844e4a5bead25bf88965542edd0c6a3dd7b9e7e31a44a353a7685471f09e6f26",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "62a855ff337981feb655efb6d3483f11e860605268d78d80023f925e17c4fe19"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "d311886f8aadd702466a0c9babb218a7351fd78637ffaa12ee275c955b17f00e"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:cot/form:camp",
+  "attempt_id": "claude-c1-cot-camp-0c58c70",
+  "contract_sha256": "10cb84f8768eda90f75693a156e715844cd08acc0a5e4a88c7dbc9b0ae2a81ac",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:54.908814+00:00",
+  "previous_packet_sha256": "30d0f8663327b09a19350becdca4423499f886d6db66ce7843a50cc452e84e68",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2cacde55d9c80bfa41e564aa4ef2bd23b1bf869ad92b95c5e765dd75d41d0f6a"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "ce77f7c711788c418ef0fb934d6877852eefea19c8f7e691cd8d5159f086cbf9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "56b359e2f58d52e26ccfc2a5a8b65d22b20733c5eeae0276d98e396d0e79e277"
+    }
+  ]
+}

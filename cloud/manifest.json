@@ -1,5 +1,5 @@
 {
-  "asset_count": 150,
+  "asset_count": 184,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -14628,10 +14628,3030 @@
       ],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/acoustic_panel/felt/1.0.0-205c0c3e.json",
+      "admission_sha256": "e5e104a1269fe563e0b7b89269dbdf3861fcb23457beee8f2ab8577c2fa29053",
+      "bbox": {
+        "max": [
+          30.0,
+          3.0,
+          120.0
+        ],
+        "min": [
+          -30.0,
+          -4.5,
+          0.0
+        ],
+        "size": [
+          60.0,
+          7.5,
+          120.0
+        ]
+      },
+      "family": "acoustic_panel",
+      "form": "felt",
+      "glb_relative_path": "interior/acoustic_panel/felt/1.0.0/205c0c3eb7e177f4cf9a05cb20edf4e10cbf5ca0e7839e00e46052439d7a3aad.glb",
+      "glb_sha256": "205c0c3eb7e177f4cf9a05cb20edf4e10cbf5ca0e7839e00e46052439d7a3aad",
+      "id": "acoustic_panel_felt_58fb6db19991bd38",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.0,
+            3.0,
+            120.0
+          ],
+          "min": [
+            -30.0,
+            -4.5,
+            0.0
+          ],
+          "size": [
+            60.0,
+            7.5,
+            120.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Wall acoustic felt with vertical fins",
+        "mount": "wall",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "felt": "linen",
+        "height": 120,
+        "width": 60
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/acoustic_panel/felt/1.0.0/205c0c3eb7e177f4cf9a05cb20edf4e10cbf5ca0e7839e00e46052439d7a3aad.glb",
+      "reviewed": true,
+      "size_bytes": 607276,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/air_compressor/small/1.0.0-f34837a4.json",
+      "admission_sha256": "e0197d6a2e327511a77553919ada51f242838308290a17708eec6befdb54b4f4",
+      "bbox": {
+        "max": [
+          34.308,
+          17.1,
+          53.0
+        ],
+        "min": [
+          -28.16,
+          -17.1,
+          -0.0
+        ],
+        "size": [
+          62.468,
+          34.2,
+          53.0
+        ]
+      },
+      "family": "air_compressor",
+      "form": "small",
+      "glb_relative_path": "interior/air_compressor/small/1.0.0/f34837a419505399a8162f237d4b0897aaa8843bb438aff756634a5083be4747.glb",
+      "glb_sha256": "f34837a419505399a8162f237d4b0897aaa8843bb438aff756634a5083be4747",
+      "id": "air_compressor_small_efa618eff351de55",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            34.308,
+            17.1,
+            53.0
+          ],
+          "min": [
+            -28.16,
+            -17.1,
+            -0.0
+          ],
+          "size": [
+            62.468,
+            34.2,
+            53.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Portable wheeled compressor with horizontal vessel, finned motor, two gauges, hose and carry handle",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 34,
+        "height": 53,
+        "trim": "metal_dark",
+        "width": 64
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/air_compressor/small/1.0.0/f34837a419505399a8162f237d4b0897aaa8843bb438aff756634a5083be4747.glb",
+      "reviewed": true,
+      "size_bytes": 1634768,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/air_conditioner/ceiling_cassette/1.0.0-06bceed8.json",
+      "admission_sha256": "befa6e2044f24a5906623afaf46200ce919e687d11b0bf8ad5b864c6858d9d9c",
+      "bbox": {
+        "max": [
+          33.0,
+          33.0,
+          0.0
+        ],
+        "min": [
+          -33.0,
+          -33.0,
+          -24.961
+        ],
+        "size": [
+          66.0,
+          66.0,
+          24.961
+        ]
+      },
+      "family": "air_conditioner",
+      "form": "ceiling_cassette",
+      "glb_relative_path": "interior/air_conditioner/ceiling_cassette/1.0.0/06bceed824d9d07fd88a3b75ff57146fd7beeaa8e33575c05b476774c2ab95cd.glb",
+      "glb_sha256": "06bceed824d9d07fd88a3b75ff57146fd7beeaa8e33575c05b476774c2ab95cd",
+      "id": "air_conditioner_ceiling_cassette_18114c47f3d277cd",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            33.0,
+            33.0,
+            0.0
+          ],
+          "min": [
+            -33.0,
+            -33.0,
+            -24.961
+          ],
+          "size": [
+            66.0,
+            66.0,
+            24.961
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Four-way ceiling cassette with return vents and faceplate",
+        "mount": "ceiling",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "depth": 60,
+        "finish": "lacquer_cream",
+        "height": 25,
+        "width": 60
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/air_conditioner/ceiling_cassette/1.0.0/06bceed824d9d07fd88a3b75ff57146fd7beeaa8e33575c05b476774c2ab95cd.glb",
+      "reviewed": true,
+      "size_bytes": 1002996,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/baby_gate/doorway/1.0.0-aaff1246.json",
+      "admission_sha256": "e317a45407c4088ca36d196a8621c4e9988ee5c3fcc74b33d233b9a1a3e5d1a4",
+      "bbox": {
+        "max": [
+          47.8,
+          3.6,
+          78.02
+        ],
+        "min": [
+          -47.8,
+          -4.05,
+          0.0
+        ],
+        "size": [
+          95.6,
+          7.65,
+          78.02
+        ]
+      },
+      "family": "baby_gate",
+      "form": "doorway",
+      "glb_relative_path": "interior/baby_gate/doorway/1.0.0/aaff1246ea630db384f36710cfa1eaccf4928f06495124ce5c0ebb949b18dc70.glb",
+      "glb_sha256": "aaff1246ea630db384f36710cfa1eaccf4928f06495124ce5c0ebb949b18dc70",
+      "id": "baby_gate_doorway_5731aca27e8da64a",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.8,
+            3.6,
+            78.02
+          ],
+          "min": [
+            -47.8,
+            -4.05,
+            0.0
+          ],
+          "size": [
+            95.6,
+            7.65,
+            78.02
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Doorway pressure-mounted baby safety gate with vertical spindles, latch and adjustable wall pads",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 12,
+        "height": 83,
+        "trim": "metal_dark",
+        "width": 90
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/baby_gate/doorway/1.0.0/aaff1246ea630db384f36710cfa1eaccf4928f06495124ce5c0ebb949b18dc70.glb",
+      "reviewed": true,
+      "size_bytes": 451324,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/backsplash/glass/1.0.0-d6854c4b.json",
+      "admission_sha256": "0add24a5ac29dcb96eb311e90cf90b114a584402db5fdc24ea28dfd5561e7676",
+      "bbox": {
+        "max": [
+          60.5,
+          1.6,
+          55.0
+        ],
+        "min": [
+          -60.5,
+          -1.87,
+          0.0
+        ],
+        "size": [
+          121.0,
+          3.47,
+          55.0
+        ]
+      },
+      "family": "backsplash",
+      "form": "glass",
+      "glb_relative_path": "interior/backsplash/glass/1.0.0/d6854c4be6cd848aabce8c682b7d782c8fbd81577e2095ab328a307068eab711.glb",
+      "glb_sha256": "d6854c4be6cd848aabce8c682b7d782c8fbd81577e2095ab328a307068eab711",
+      "id": "backsplash_glass_6c07131945a7a735",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.5,
+            1.6,
+            55.0
+          ],
+          "min": [
+            -60.5,
+            -1.87,
+            0.0
+          ],
+          "size": [
+            121.0,
+            3.47,
+            55.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 50
+        },
+        "description": "Glass kitchen splashback with mounting hardware and socket surround",
+        "mount": "wall",
+        "role": "kitchen",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "glass": "glass",
+        "height": 55,
+        "width": 120
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/backsplash/glass/1.0.0/d6854c4be6cd848aabce8c682b7d782c8fbd81577e2095ab328a307068eab711.glb",
+      "reviewed": true,
+      "size_bytes": 587112,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/bathtub/freestanding/1.0.0-614582d8.json",
+      "admission_sha256": "d2673e2b600062fe9f646c53f4a7521cebad87192ed9fea2eea002a756c7ebcf",
+      "bbox": {
+        "max": [
+          85.0,
+          37.5,
+          58.0
+        ],
+        "min": [
+          -85.0,
+          -37.5,
+          0.0
+        ],
+        "size": [
+          170.0,
+          75.0,
+          58.0
+        ]
+      },
+      "family": "bathtub",
+      "form": "freestanding",
+      "glb_relative_path": "interior/bathtub/freestanding/1.0.0/614582d8a2f5c3b6a09c299cd76596d97a24c1676848dcf336f00fb7d0281deb.glb",
+      "glb_sha256": "614582d8a2f5c3b6a09c299cd76596d97a24c1676848dcf336f00fb7d0281deb",
+      "id": "bathtub_freestanding_bcb7e9d0506d3656",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            85.0,
+            37.5,
+            58.0
+          ],
+          "min": [
+            -85.0,
+            -37.5,
+            0.0
+          ],
+          "size": [
+            170.0,
+            75.0,
+            58.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 50
+        },
+        "description": "Hollow freestanding tub with rolled rim, overflow and drain",
+        "mount": "floor",
+        "role": "bathroom",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 75,
+        "finish": "ceramic_white",
+        "height": 58,
+        "width": 170
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bathtub/freestanding/1.0.0/614582d8a2f5c3b6a09c299cd76596d97a24c1676848dcf336f00fb7d0281deb.glb",
+      "reviewed": true,
+      "size_bytes": 361168,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/bed_base/adjustable/1.0.0-b5abf8d9.json",
+      "admission_sha256": "6be34abe5e10971bc3b291ed04234a8a2437f3c90b995f73dc617908bfc2560a",
+      "bbox": {
+        "max": [
+          80.0,
+          100.0,
+          35.0
+        ],
+        "min": [
+          -80.0,
+          -100.0,
+          0.0
+        ],
+        "size": [
+          160.0,
+          200.0,
+          35.0
+        ]
+      },
+      "family": "bed_base",
+      "form": "adjustable",
+      "glb_relative_path": "interior/bed_base/adjustable/1.0.0/b5abf8d93ba1a4a9aea16176ff3f548c70c00853d015daec7886a35cd412f54e.glb",
+      "glb_sha256": "b5abf8d93ba1a4a9aea16176ff3f548c70c00853d015daec7886a35cd412f54e",
+      "id": "bed_base_adjustable_516f6b5ff91276c7",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            80.0,
+            100.0,
+            35.0
+          ],
+          "min": [
+            -80.0,
+            -100.0,
+            0.0
+          ],
+          "size": [
+            160.0,
+            200.0,
+            35.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 45
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "central_load_rail",
+            "lift_motor_housing"
+          ],
+          "hinged_sections": {
+            "head_tilt_deg": 0.0,
+            "hinge_y_cm": [
+              -28.12,
+              28.12
+            ]
+          },
+          "material_slots": {
+            "frame": "wood",
+            "height_risers": "metal",
+            "slats": "wood"
+          },
+          "repeat_modules": [
+            "support_slat_00",
+            "support_slat_01",
+            "support_slat_02",
+            "support_slat_03",
+            "support_slat_04",
+            "support_slat_05",
+            "support_slat_06",
+            "support_slat_07",
+            "support_slat_08",
+            "support_slat_09",
+            "support_slat_10",
+            "support_slat_11",
+            "support_slat_12",
+            "support_slat_13"
+          ],
+          "reposition_supports": [
+            "telescoping_outer_0_0",
+            "telescoping_outer_0_1",
+            "telescoping_outer_1_0",
+            "telescoping_outer_1_1",
+            "telescoping_outer_mid_0",
+            "telescoping_outer_mid_1"
+          ]
+        },
+        "description": "Slatted adjustable bed base: six telescoping height-adjustable legs with lock collars, solid surround with central bearer, fourteen slats on three hinged deck sections and a motor-driven actuator for the head section (shown flat, ready for a mattress); load capacity illustrative only.",
+        "mount": "floor",
+        "role": "sleeping",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              35
+            ],
+            "kind": "bed_base",
+            "max_load_kg": 200,
+            "name": "slats",
+            "size_cm": [
+              151,
+              191
+            ],
+            "surface_height_cm": 35
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "frame": "walnut",
+        "height": 35,
+        "length": 200,
+        "risers": "metal_dark",
+        "slats": "oak",
+        "width": 160
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bed_base/adjustable/1.0.0/b5abf8d93ba1a4a9aea16176ff3f548c70c00853d015daec7886a35cd412f54e.glb",
+      "reviewed": true,
+      "size_bytes": 1790588,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            35
+          ],
+          "kind": "bed_base",
+          "max_load_kg": 200,
+          "name": "slats",
+          "size_cm": [
+            151,
+            191
+          ],
+          "surface_height_cm": 35
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/bed_rail/decorative/1.0.0-4bea85a2.json",
+      "admission_sha256": "06330e13cd0d23e545654f7bf5f5216c6566df7e27d7618d961d472a841a4c23",
+      "bbox": {
+        "max": [
+          98.5,
+          10.5,
+          48.0
+        ],
+        "min": [
+          -98.5,
+          -4.0,
+          0.0
+        ],
+        "size": [
+          197.0,
+          14.5,
+          48.0
+        ]
+      },
+      "family": "bed_rail",
+      "form": "decorative",
+      "glb_relative_path": "interior/bed_rail/decorative/1.0.0/4bea85a27a2c241c3303fe43407e95175a0c656ac6b443bb247bd8caa346fbcf.glb",
+      "glb_sha256": "4bea85a27a2c241c3303fe43407e95175a0c656ac6b443bb247bd8caa346fbcf",
+      "id": "bed_rail_decorative_5be8163e4b446cf3",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            98.5,
+            10.5,
+            48.0
+          ],
+          "min": [
+            -98.5,
+            -4.0,
+            0.0
+          ],
+          "size": [
+            197.0,
+            14.5,
+            48.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 10
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "attached_bed_rail_only": true,
+            "falls_protection_unverified": true
+          },
+          "fixed_parts": [
+            "full_length_upper_rail",
+            "full_length_lower_rail",
+            "main_end_post_head",
+            "main_end_post_foot"
+          ],
+          "material_slots": {
+            "brackets": "metal",
+            "wood": "wood"
+          },
+          "repeat_modules": [
+            "decorative_infill_slat_00",
+            "decorative_infill_slat_01",
+            "decorative_infill_slat_02",
+            "decorative_infill_slat_03",
+            "decorative_infill_slat_04",
+            "decorative_infill_slat_05",
+            "decorative_infill_slat_06",
+            "decorative_infill_slat_07",
+            "decorative_infill_slat_08"
+          ],
+          "reposition_supports": [
+            "concealed_mount_head",
+            "concealed_mount_foot"
+          ]
+        },
+        "description": "Decorative structural bed side rail with distributed infill slats and end bolts; not a certified child safety barrier.",
+        "mount": "floor",
+        "role": "sleeping",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "hardware": "metal_dark",
+        "height": 48,
+        "length": 195,
+        "slats": 9,
+        "thickness": 7,
+        "wood": "oak"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bed_rail/decorative/1.0.0/4bea85a27a2c241c3303fe43407e95175a0c656ac6b443bb247bd8caa346fbcf.glb",
+      "reviewed": true,
+      "size_bytes": 475152,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/bike_rack/floor/1.0.0-e54045a2.json",
+      "admission_sha256": "49bc61ae6f32f67a06431d01f72d9edca749c206a628e0d784eba942968444b4",
+      "bbox": {
+        "max": [
+          49.5,
+          31.5,
+          75.407
+        ],
+        "min": [
+          -49.5,
+          -31.5,
+          0.0
+        ],
+        "size": [
+          99.0,
+          63.0,
+          75.407
+        ]
+      },
+      "family": "bike_rack",
+      "form": "floor",
+      "glb_relative_path": "interior/bike_rack/floor/1.0.0/e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34.glb",
+      "glb_sha256": "e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34",
+      "id": "bike_rack_floor_0b9e6354653b6420",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            49.5,
+            31.5,
+            75.407
+          ],
+          "min": [
+            -49.5,
+            -31.5,
+            0.0
+          ],
+          "size": [
+            99.0,
+            63.0,
+            75.407
+          ]
+        },
+        "clearance_cm": {
+          "behind": 110,
+          "front": 110,
+          "side": 30
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "bike_locking_capacity_not_certified": true
+          },
+          "fixed_parts": [
+            "floor_rail_front",
+            "floor_rail_rear",
+            "end_crossbar_left",
+            "end_crossbar_right"
+          ],
+          "material_slots": {
+            "arches": "metal",
+            "bolts": "stainless",
+            "rails": "metal"
+          },
+          "repeat_modules": [
+            "separate_bike_arch_00",
+            "separate_bike_arch_01",
+            "separate_bike_arch_02"
+          ]
+        },
+        "description": "Repeated real U-shaped bicycle wheel locking arches with longitudinal ground rails and bolt heads; not a certified security fixture.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "height": 76,
+        "metal": "metal_dark",
+        "slots": 3,
+        "spacing": 44
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bike_rack/floor/1.0.0/e54045a20fb6943ca312bec1fce63b0536148ab0255821f7860339481ce1bb34.glb",
+      "reviewed": true,
+      "size_bytes": 192560,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/breakfast_bar/island/1.0.0-70be609f.json",
+      "admission_sha256": "8bf49faa656a00dce8ef424271ea5e9e06eadfcc354bc73c4cdc890c443441ec",
+      "bbox": {
+        "max": [
+          75.0,
+          37.5,
+          95.0
+        ],
+        "min": [
+          -75.0,
+          -37.5,
+          0.0
+        ],
+        "size": [
+          150.0,
+          75.0,
+          95.0
+        ]
+      },
+      "family": "breakfast_bar",
+      "form": "island",
+      "glb_relative_path": "interior/breakfast_bar/island/1.0.0/70be609f2fc46db9bf5e429411958f3b723b3280b34ec67d2f9ac159f2e488a8.glb",
+      "glb_sha256": "70be609f2fc46db9bf5e429411958f3b723b3280b34ec67d2f9ac159f2e488a8",
+      "id": "breakfast_bar_island_2bac6da1e318d7c8",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            75.0,
+            37.5,
+            95.0
+          ],
+          "min": [
+            -75.0,
+            -37.5,
+            0.0
+          ],
+          "size": [
+            150.0,
+            75.0,
+            95.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 35
+        },
+        "description": "Island breakfast bar with foot rail and drawers",
+        "mount": "floor",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "oak",
+        "depth": 75,
+        "height": 95,
+        "top": "oak",
+        "width": 150
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/breakfast_bar/island/1.0.0/70be609f2fc46db9bf5e429411958f3b723b3280b34ec67d2f9ac159f2e488a8.glb",
+      "reviewed": true,
+      "size_bytes": 891392,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/breakfast_nook/fixed/1.0.0-03503abf.json",
+      "admission_sha256": "7a131ac2f1cb8a7ae02429c041c3c36846cc7b7a85193e635d89a5322c93b1f0",
+      "bbox": {
+        "max": [
+          112.5,
+          82.5,
+          87.5
+        ],
+        "min": [
+          -112.5,
+          -82.5,
+          0.0
+        ],
+        "size": [
+          225.0,
+          165.0,
+          87.5
+        ]
+      },
+      "family": "breakfast_nook",
+      "form": "fixed",
+      "glb_relative_path": "interior/breakfast_nook/fixed/1.0.0/03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af.glb",
+      "glb_sha256": "03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af",
+      "id": "breakfast_nook_fixed_f54101d2af03ecc8",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            112.5,
+            82.5,
+            87.5
+          ],
+          "min": [
+            -112.5,
+            -82.5,
+            0.0
+          ],
+          "size": [
+            225.0,
+            165.0,
+            87.5
+          ]
+        },
+        "clearance_cm": {
+          "front": 95,
+          "side": 50
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "long_banquette_storage",
+            "corner_return_storage",
+            "long_banquette_plinth",
+            "corner_return_plinth",
+            "dining_table_surface"
+          ],
+          "material_slots": {
+            "tabletop": "wood_or_lacquer",
+            "upholstery": "fabric",
+            "wood": "wood"
+          },
+          "stretch_zone": [
+            "long_banquette_seat",
+            "corner_return_seat"
+          ]
+        },
+        "description": "Integrated L corner dining banquette with distinct return cushions, backrests and separate pedestal breakfast table; not simply scaled bench geometry.",
+        "mount": "floor",
+        "role": "dining",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              -4.099999999999994,
+              9.439999999999998,
+              74
+            ],
+            "kind": "table",
+            "max_load_kg": 20,
+            "name": "table",
+            "size_cm": [
+              142.8,
+              72.12
+            ],
+            "surface_height_cm": 74
+          },
+          {
+            "center_cm": [
+              0,
+              63.0,
+              45
+            ],
+            "kind": "seat",
+            "max_load_kg": 170,
+            "name": "booth_long",
+            "size_cm": [
+              219,
+              32
+            ],
+            "surface_height_cm": 45
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 165,
+        "fabric": "linen_oat",
+        "seat_height": 45,
+        "table_height": 74,
+        "top": "oak",
+        "width": 225,
+        "wood": "oak"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/breakfast_nook/fixed/1.0.0/03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af.glb",
+      "reviewed": true,
+      "size_bytes": 3932744,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            -4.099999999999994,
+            9.439999999999998,
+            74
+          ],
+          "kind": "table",
+          "max_load_kg": 20,
+          "name": "table",
+          "size_cm": [
+            142.8,
+            72.12
+          ],
+          "surface_height_cm": 74
+        },
+        {
+          "center_cm": [
+            0,
+            63.0,
+            45
+          ],
+          "kind": "seat",
+          "max_load_kg": 170,
+          "name": "booth_long",
+          "size_cm": [
+            219,
+            32
+          ],
+          "surface_height_cm": 45
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/bucket/rect/1.0.0-b94a63a5.json",
+      "admission_sha256": "e3089ca3bf3952d29b3e151e8eac7a04a1a66477b7bd2e9558a9e31edfdc19ee",
+      "bbox": {
+        "max": [
+          15.933,
+          12.0,
+          40.78
+        ],
+        "min": [
+          -15.933,
+          -12.0,
+          0.0
+        ],
+        "size": [
+          31.865,
+          24.0,
+          40.78
+        ]
+      },
+      "family": "bucket",
+      "form": "rect",
+      "glb_relative_path": "interior/bucket/rect/1.0.0/b94a63a57e4db40b1c4eca3a36d771a82d597647cb3e11f8f3997d3cdd20d97e.glb",
+      "glb_sha256": "b94a63a57e4db40b1c4eca3a36d771a82d597647cb3e11f8f3997d3cdd20d97e",
+      "id": "bucket_rect_0421ec0837e485c3",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            15.933,
+            12.0,
+            40.78
+          ],
+          "min": [
+            -15.933,
+            -12.0,
+            0.0
+          ],
+          "size": [
+            31.865,
+            24.0,
+            40.78
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Genuinely open rectangular plastic utility bucket with rolled rim and pivoting metal bail",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 24,
+        "height": 31,
+        "trim": "metal_dark",
+        "width": 32
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bucket/rect/1.0.0/b94a63a57e4db40b1c4eca3a36d771a82d597647cb3e11f8f3997d3cdd20d97e.glb",
+      "reviewed": true,
+      "size_bytes": 480868,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/cabinet_front/flat/1.0.0-0ce6d194.json",
+      "admission_sha256": "30f3fe412856db7eb4a3a8f276d744e40118af98e2143167eb4cab655d9de502",
+      "bbox": {
+        "max": [
+          30.0,
+          1.365,
+          80.0
+        ],
+        "min": [
+          -30.0,
+          -4.3,
+          0.0
+        ],
+        "size": [
+          60.0,
+          5.665,
+          80.0
+        ]
+      },
+      "family": "cabinet_front",
+      "form": "flat",
+      "glb_relative_path": "interior/cabinet_front/flat/1.0.0/0ce6d1941921ad49a8663246d660d9ae78d5289e7080d8036bee8060732b6c40.glb",
+      "glb_sha256": "0ce6d1941921ad49a8663246d660d9ae78d5289e7080d8036bee8060732b6c40",
+      "id": "cabinet_front_flat_1292a9729dc9afae",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.0,
+            1.365,
+            80.0
+          ],
+          "min": [
+            -30.0,
+            -4.3,
+            0.0
+          ],
+          "size": [
+            60.0,
+            5.665,
+            80.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Single flat cabinet door front with hinge cups and pull",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 3,
+        "height": 80,
+        "trim": "metal_dark",
+        "width": 60
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cabinet_front/flat/1.0.0/0ce6d1941921ad49a8663246d660d9ae78d5289e7080d8036bee8060732b6c40.glb",
+      "reviewed": true,
+      "size_bytes": 305256,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/cafe_order_counter/order_service/1.0.0-9d57483a.json",
+      "admission_sha256": "5270fe618fdf9ca728bda79a5dd628109b5ae57f8ff7b5e570bcfb8a1593e80d",
+      "bbox": {
+        "max": [
+          90.0,
+          37.5,
+          130.0
+        ],
+        "min": [
+          -90.0,
+          -37.5,
+          0.0
+        ],
+        "size": [
+          180.0,
+          75.0,
+          130.0
+        ]
+      },
+      "family": "cafe_order_counter",
+      "form": "order_service",
+      "glb_relative_path": "interior/cafe_order_counter/order_service/1.0.0/9d57483ad4c22108c9f3f0a6249f99d69d4f1eb80c94e3a56ad610213358c6c7.glb",
+      "glb_sha256": "9d57483ad4c22108c9f3f0a6249f99d69d4f1eb80c94e3a56ad610213358c6c7",
+      "id": "cafe_order_counter_order_service_0bb2306bcb1ba88b",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            90.0,
+            37.5,
+            130.0
+          ],
+          "min": [
+            -90.0,
+            -37.5,
+            0.0
+          ],
+          "size": [
+            180.0,
+            75.0,
+            130.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 100,
+          "front": 100,
+          "left": 40,
+          "right": 40
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "customer_face": "negative_y",
+            "floor_contact": "base",
+            "food_contact_certified": false,
+            "staff_face": "positive_y"
+          },
+          "fixed_parts": [
+            "front_cladding",
+            "side_panel_-1",
+            "side_panel_1"
+          ],
+          "material_slots": {
+            "body": "cabinet_body",
+            "top": "food_service_counter",
+            "trim": "kick_plate"
+          },
+          "stretch_zone": [
+            "service_counter",
+            "staff_worktop"
+          ]
+        },
+        "description": "Indoor café order-service counter with a panelled customer fascia, recessed kick, staff-side drawer stack, open bay with staff worktop and shelf, door cabinet and a POS terminal. Static model, not food-contact certified.",
+        "mount": "floor",
+        "role": "hospitality",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              100
+            ],
+            "kind": "counter",
+            "max_load_kg": 10,
+            "name": "service_counter",
+            "size_cm": [
+              180,
+              75
+            ],
+            "surface_height_cm": 100
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": "oak",
+        "depth": 75,
+        "height": 100,
+        "top": "stone_light",
+        "trim": "metal_dark",
+        "width": 180
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cafe_order_counter/order_service/1.0.0/9d57483ad4c22108c9f3f0a6249f99d69d4f1eb80c94e3a56ad610213358c6c7.glb",
+      "reviewed": true,
+      "size_bytes": 834324,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            100
+          ],
+          "kind": "counter",
+          "max_load_kg": 10,
+          "name": "service_counter",
+          "size_cm": [
+            180,
+            75
+          ],
+          "surface_height_cm": 100
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/camera_security/ceiling/1.0.0-eb6fdc49.json",
+      "admission_sha256": "23039883a82fb846e7b2239c9da224944a030cd2b95c0e4a3ff1f35523ee99b2",
+      "bbox": {
+        "max": [
+          8.645,
+          8.645,
+          0.0
+        ],
+        "min": [
+          -8.645,
+          -8.645,
+          -27.0
+        ],
+        "size": [
+          17.29,
+          17.29,
+          27.0
+        ]
+      },
+      "family": "camera_security",
+      "form": "ceiling",
+      "glb_relative_path": "interior/camera_security/ceiling/1.0.0/eb6fdc49519de5e5cfe152bdbc82f171c4c54c6a30e000a5bb0b195a8f186283.glb",
+      "glb_sha256": "eb6fdc49519de5e5cfe152bdbc82f171c4c54c6a30e000a5bb0b195a8f186283",
+      "id": "camera_security_ceiling_09a3492283e3141e",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            8.645,
+            8.645,
+            0.0
+          ],
+          "min": [
+            -8.645,
+            -8.645,
+            -27.0
+          ],
+          "size": [
+            17.29,
+            17.29,
+            27.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Ceiling mounted articulated surveillance camera with optical barrel, IR emitters and swivel mount",
+        "mount": "ceiling",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 20,
+        "height": 27,
+        "trim": "metal_dark",
+        "width": 19
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/camera_security/ceiling/1.0.0/eb6fdc49519de5e5cfe152bdbc82f171c4c54c6a30e000a5bb0b195a8f186283.glb",
+      "reviewed": true,
+      "size_bytes": 529212,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/candle/tealight/1.0.0-8182bcea.json",
+      "admission_sha256": "565d48ed199ab0b4daa11c1364626ffa3f253e8b19f43378af8b51a166e9085e",
+      "bbox": {
+        "max": [
+          3.5,
+          3.5,
+          7.0
+        ],
+        "min": [
+          -3.5,
+          -3.5,
+          0.0
+        ],
+        "size": [
+          7.0,
+          7.0,
+          7.0
+        ]
+      },
+      "family": "candle",
+      "form": "tealight",
+      "glb_relative_path": "interior/candle/tealight/1.0.0/8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a.glb",
+      "glb_sha256": "8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a",
+      "id": "candle_tealight_8ffd1e65d5310079",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            3.5,
+            3.5,
+            7.0
+          ],
+          "min": [
+            -3.5,
+            -3.5,
+            0.0
+          ],
+          "size": [
+            7.0,
+            7.0,
+            7.0
+          ]
+        },
+        "clearance_cm": {
+          "flame_to_textile": 30,
+          "top": 30
+        },
+        "decor": {
+          "canopy_cm": [
+            7.0,
+            7.0
+          ],
+          "category": "candle",
+          "footprint_area_cm2": 38.5,
+          "footprint_cm": [
+            7.0,
+            7.0
+          ],
+          "footprint_shape": "round",
+          "groups": 1,
+          "host_surface": "surface"
+        },
+        "description": "Tealight in an aluminium cup, optionally in a thick-walled tinted glass or ceramic votive with a solid base; small flame.",
+        "light_sources": [
+          {
+            "color_temperature_k": 1900,
+            "glow_objects": [
+              "flame"
+            ],
+            "kind": "point",
+            "luminous_flux_lm": 12,
+            "name": "flame",
+            "object": "flame",
+            "position_cm": [
+              0.02,
+              0.0,
+              3.69
+            ],
+            "power_w": 0
+          }
+        ],
+        "mount": "surface",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "holder": "glass",
+        "holder_diameter": 7,
+        "holder_height": 7,
+        "lit": "on",
+        "wax": "wax_ivory"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/candle/tealight/1.0.0/8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a.glb",
+      "reviewed": true,
+      "size_bytes": 410300,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91.json",
+      "admission_sha256": "87e0ac53c42398ab5d4d7e0af81eb90bf8c6304a71bbb1961056ac3595052b26",
+      "bbox": {
+        "max": [
+          38.0,
+          2.5,
+          96.0
+        ],
+        "min": [
+          -38.0,
+          -2.5,
+          0.0
+        ],
+        "size": [
+          76.0,
+          5.0,
+          96.0
+        ]
+      },
+      "family": "canvas_art",
+      "form": "rect",
+      "glb_relative_path": "interior/canvas_art/rect/1.0.0/f9482d91f113733b459b18cd0793ce1350a0324ace851e4fdc2180f090bfff5e.glb",
+      "glb_sha256": "f9482d91f113733b459b18cd0793ce1350a0324ace851e4fdc2180f090bfff5e",
+      "id": "canvas_art_rect_4d634aece58e1e04",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            38.0,
+            2.5,
+            96.0
+          ],
+          "min": [
+            -38.0,
+            -2.5,
+            0.0
+          ],
+          "size": [
+            76.0,
+            5.0,
+            96.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Original geometric abstract canvas with floating frame, wooden stretcher and raised paint strokes",
+        "mount": "wall",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 5,
+        "height": 96,
+        "trim": "metal_dark",
+        "width": 76
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/canvas_art/rect/1.0.0/f9482d91f113733b459b18cd0793ce1350a0324ace851e4fdc2180f090bfff5e.glb",
+      "reviewed": true,
+      "size_bytes": 2187880,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/carafe/ceramic/1.0.0-762c862a.json",
+      "admission_sha256": "4951422323ac2164b48b580eece1a7f5973ab6e62fa49eb9cea77bd8bb3128b7",
+      "bbox": {
+        "max": [
+          7.503,
+          13.687,
+          25.5
+        ],
+        "min": [
+          -7.503,
+          -7.503,
+          0.0
+        ],
+        "size": [
+          15.006,
+          21.189,
+          25.5
+        ]
+      },
+      "family": "carafe",
+      "form": "ceramic",
+      "glb_relative_path": "interior/carafe/ceramic/1.0.0/762c862aa92f19101060f1762bf54d9ec439546075fcd3812747eede3064279d.glb",
+      "glb_sha256": "762c862aa92f19101060f1762bf54d9ec439546075fcd3812747eede3064279d",
+      "id": "carafe_ceramic_6abb45eb817594e4",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            7.503,
+            13.687,
+            25.5
+          ],
+          "min": [
+            -7.503,
+            -7.503,
+            0.0
+          ],
+          "size": [
+            15.006,
+            21.189,
+            25.5
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 8,
+          "side": 8
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "food_contact_certified": false,
+            "handle_grip": [
+              0,
+              12.5,
+              11.25
+            ],
+            "pour_direction": [
+              0,
+              -1,
+              0
+            ],
+            "surface_contact": [
+              0,
+              0,
+              0
+            ],
+            "vessel_axis": [
+              0,
+              0,
+              12.5
+            ],
+            "watertightness_verified": false
+          },
+          "fixed_parts": [
+            "decorative_foot_band"
+          ],
+          "material_slots": {
+            "ceramic_body": "ceramic",
+            "foot_band": "accent"
+          },
+          "regenerated_parts": [
+            "hollow_ceramic_vessel",
+            "rolled_pouring_rim",
+            "ceramic_handle_arc"
+          ]
+        },
+        "description": "Hollow ceramic carafe with flared mouth, pulled pinched pouring lip, smooth curved handle and raised foot ring; decorative only, food safety and watertightness not certified.",
+        "mount": "surface",
+        "role": "tableware",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "accent": "brass",
+        "body": "ceramic_sage",
+        "diameter": 15,
+        "handle_projection": 5,
+        "height": 25,
+        "neck_diameter": 7.5,
+        "wall_thickness": 0.55
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/carafe/ceramic/1.0.0/762c862aa92f19101060f1762bf54d9ec439546075fcd3812747eede3064279d.glb",
+      "reviewed": true,
+      "size_bytes": 1125016,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/cat_tree/multi_level/1.0.0-be2e1426.json",
+      "admission_sha256": "464664ed31474c2800ee0a56812bcaa0a4cdf5fb466dc9d5fb248c58524d7d3f",
+      "bbox": {
+        "max": [
+          33.75,
+          32.25,
+          159.88
+        ],
+        "min": [
+          -33.75,
+          -32.25,
+          0.0
+        ],
+        "size": [
+          67.5,
+          64.5,
+          159.88
+        ]
+      },
+      "family": "cat_tree",
+      "form": "multi_level",
+      "glb_relative_path": "interior/cat_tree/multi_level/1.0.0/be2e14261417090126ab28ec3359fda0cf67d9294994718b406d7f08aefe8de3.glb",
+      "glb_sha256": "be2e14261417090126ab28ec3359fda0cf67d9294994718b406d7f08aefe8de3",
+      "id": "cat_tree_multi_level_146040abe62fb552",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            33.75,
+            32.25,
+            159.88
+          ],
+          "min": [
+            -33.75,
+            -32.25,
+            0.0
+          ],
+          "size": [
+            67.5,
+            64.5,
+            159.88
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Free-standing multi-tier cat climbing tower with scratching columns and perches",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 75,
+        "height": 160,
+        "trim": "metal_dark",
+        "width": 75
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cat_tree/multi_level/1.0.0/be2e14261417090126ab28ec3359fda0cf67d9294994718b406d7f08aefe8de3.glb",
+      "reviewed": true,
+      "size_bytes": 3278268,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/ceiling_panel/acoustic/1.0.0-fe2d8941.json",
+      "admission_sha256": "2e7a5562a44d8479ab97ba3778dfb264f77d0849c23ae947283c4a055b7d4408",
+      "bbox": {
+        "max": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "min": [
+          -30.0,
+          -30.0,
+          -16.0
+        ],
+        "size": [
+          60.0,
+          60.0,
+          16.0
+        ]
+      },
+      "family": "ceiling_panel",
+      "form": "acoustic",
+      "glb_relative_path": "interior/ceiling_panel/acoustic/1.0.0/fe2d8941d249a0c172e43efd6806f738ecf27d31c803bfca01119022fc99faa3.glb",
+      "glb_sha256": "fe2d8941d249a0c172e43efd6806f738ecf27d31c803bfca01119022fc99faa3",
+      "id": "ceiling_panel_acoustic_d135dd0d4883ecaa",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.0,
+            30.0,
+            0.0
+          ],
+          "min": [
+            -30.0,
+            -30.0,
+            -16.0
+          ],
+          "size": [
+            60.0,
+            60.0,
+            16.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Perforated suspended acoustic ceiling panel",
+        "mount": "ceiling",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "depth": 60,
+        "finish": "linen",
+        "width": 60
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/ceiling_panel/acoustic/1.0.0/fe2d8941d249a0c172e43efd6806f738ecf27d31c803bfca01119022fc99faa3.glb",
+      "reviewed": true,
+      "size_bytes": 1239920,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/ceiling_spot/single/1.0.0-55b8442a.json",
+      "admission_sha256": "cde2e27b0ddeb208c14478eef008fe396bb45b9b15a0283499b49c2547ee7652",
+      "bbox": {
+        "max": [
+          7.0,
+          7.0,
+          0.0
+        ],
+        "min": [
+          -7.0,
+          -7.0,
+          -1.47
+        ],
+        "size": [
+          14.0,
+          14.0,
+          1.47
+        ]
+      },
+      "family": "ceiling_spot",
+      "form": "single",
+      "glb_relative_path": "interior/ceiling_spot/single/1.0.0/55b8442af22f177dcba038f7f0e9134d61aa90dd62e6bc470aedc744ecc55e7d.glb",
+      "glb_sha256": "55b8442af22f177dcba038f7f0e9134d61aa90dd62e6bc470aedc744ecc55e7d",
+      "id": "ceiling_spot_single_7a6d4be42a0803aa",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            7.0,
+            7.0,
+            0.0
+          ],
+          "min": [
+            -7.0,
+            -7.0,
+            -1.47
+          ],
+          "size": [
+            14.0,
+            14.0,
+            1.47
+          ]
+        },
+        "clearance_cm": {
+          "above": 14,
+          "below": 10
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "electrical_certification": false,
+            "recess_depth_cm": 11
+          },
+          "fixed_parts": [
+            "recess_can",
+            "mounting_bezel",
+            "recessed_opal_lens",
+            "inner_dark_baffle"
+          ],
+          "material_slots": {
+            "baffle": "dark_metal",
+            "housing": "metal",
+            "lens": "opal"
+          }
+        },
+        "description": "Recessed round ceiling spot with trim, light baffle, lens and clip proxies; installation/electrical ratings not verified.",
+        "mount": "ceiling",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "depth": 11,
+        "diameter": 14,
+        "housing": "lacquer_cream",
+        "lens": "glass_opal"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/ceiling_spot/single/1.0.0/55b8442af22f177dcba038f7f0e9134d61aa90dd62e6bc470aedc744ecc55e7d.glb",
+      "reviewed": true,
+      "size_bytes": 287348,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/checkout_counter/staff_return/1.0.0-2629bf5e.json",
+      "admission_sha256": "37a77f561ff15e797b19d1aab6a356abcc610f8e9feea71b45230f409ac0934a",
+      "bbox": {
+        "max": [
+          110.0,
+          46.5,
+          110.0
+        ],
+        "min": [
+          -110.0,
+          -46.5,
+          0.0
+        ],
+        "size": [
+          220.0,
+          93.0,
+          110.0
+        ]
+      },
+      "family": "checkout_counter",
+      "form": "staff_return",
+      "glb_relative_path": "interior/checkout_counter/staff_return/1.0.0/2629bf5eefcf3e7a275873f22b58823bfc6c78defcd7d7ac6de70b3103b06e49.glb",
+      "glb_sha256": "2629bf5eefcf3e7a275873f22b58823bfc6c78defcd7d7ac6de70b3103b06e49",
+      "id": "checkout_counter_staff_return_43f1eea1088b8f92",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            110.0,
+            46.5,
+            110.0
+          ],
+          "min": [
+            -110.0,
+            -46.5,
+            0.0
+          ],
+          "size": [
+            220.0,
+            93.0,
+            110.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 110,
+          "front": 120,
+          "left": 65,
+          "right": 65
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "customer_queue_circulation_required": true,
+            "electrical_certification": false
+          },
+          "fixed_parts": [
+            "front_guest_countertop",
+            "public_fascia",
+            "rear_staff_worktop"
+          ],
+          "material_slots": {
+            "front": "wood_or_lacquer",
+            "hardware": "metal",
+            "top": "wood_or_stone"
+          },
+          "repeat_modules": [
+            "bag_handle_hook_0",
+            "bag_handle_hook_1",
+            "bag_handle_hook_2"
+          ]
+        },
+        "description": "Retail checkout carcass with a one-piece L-shaped guest top on a rear riser, reeded public fascia, framed gables, continuous lower staff worktop, enclosed return cabinet, cash drawer and doored storage bays, POS screen, bagging niche with a bag hook rail and recessed plinth.",
+        "mount": "floor",
+        "role": "work",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              -29.76,
+              110
+            ],
+            "kind": "work_surface",
+            "max_load_kg": 40,
+            "name": "guest_transaction_surface",
+            "size_cm": [
+              220,
+              33.48
+            ],
+            "surface_height_cm": 110
+          },
+          {
+            "center_cm": [
+              -15.15,
+              16.24,
+              88
+            ],
+            "kind": "work_surface",
+            "max_load_kg": 40,
+            "name": "staff_pos_worktop",
+            "size_cm": [
+              184.5,
+              60.52
+            ],
+            "surface_height_cm": 88
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 93,
+        "guest_height": 110,
+        "hardware": "metal_dark",
+        "staff_height": 88,
+        "top": "oak",
+        "top_thickness": 3.0,
+        "width": 220
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/checkout_counter/staff_return/1.0.0/2629bf5eefcf3e7a275873f22b58823bfc6c78defcd7d7ac6de70b3103b06e49.glb",
+      "reviewed": true,
+      "size_bytes": 2811184,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            -29.76,
+            110
+          ],
+          "kind": "work_surface",
+          "max_load_kg": 40,
+          "name": "guest_transaction_surface",
+          "size_cm": [
+            220,
+            33.48
+          ],
+          "surface_height_cm": 110
+        },
+        {
+          "center_cm": [
+            -15.15,
+            16.24,
+            88
+          ],
+          "kind": "work_surface",
+          "max_load_kg": 40,
+          "name": "staff_pos_worktop",
+          "size_cm": [
+            184.5,
+            60.52
+          ],
+          "surface_height_cm": 88
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/cleaning_closet/broom/1.0.0-04dcf9aa.json",
+      "admission_sha256": "92f1149066e5b9b5128ffed9c51a97b8c5e43188706306840da694ef18b95122",
+      "bbox": {
+        "max": [
+          36.0,
+          25.0,
+          188.0
+        ],
+        "min": [
+          -36.0,
+          -57.563,
+          0.0
+        ],
+        "size": [
+          72.0,
+          82.563,
+          188.0
+        ]
+      },
+      "family": "cleaning_closet",
+      "form": "broom",
+      "glb_relative_path": "interior/cleaning_closet/broom/1.0.0/04dcf9aa6b2f889ff37dd9353a812efb2c40a219165d95fca5db2d5bf362ac9c.glb",
+      "glb_sha256": "04dcf9aa6b2f889ff37dd9353a812efb2c40a219165d95fca5db2d5bf362ac9c",
+      "id": "cleaning_closet_broom_b115bf8cd44855aa",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            36.0,
+            25.0,
+            188.0
+          ],
+          "min": [
+            -36.0,
+            -57.563,
+            0.0
+          ],
+          "size": [
+            72.0,
+            82.563,
+            188.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Tall cleaning cupboard with visible broom bay, internal shelves and two hinged door leaves",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 50,
+        "height": 188,
+        "trim": "metal_dark",
+        "width": 72
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cleaning_closet/broom/1.0.0/04dcf9aa6b2f889ff37dd9353a812efb2c40a219165d95fca5db2d5bf362ac9c.glb",
+      "reviewed": true,
+      "size_bytes": 2442844,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/closet_system/rail_shelf/1.0.0-ff6a4744.json",
+      "admission_sha256": "b03bc3573dad67286fe98949110bbdf674550920df62f436933c8e3fa03cbbfb",
+      "bbox": {
+        "max": [
+          72.5,
+          27.5,
+          219.0
+        ],
+        "min": [
+          -72.5,
+          -27.5,
+          0.0
+        ],
+        "size": [
+          145.0,
+          55.0,
+          219.0
+        ]
+      },
+      "family": "closet_system",
+      "form": "rail_shelf",
+      "glb_relative_path": "interior/closet_system/rail_shelf/1.0.0/ff6a47442909ee937d17b6b8a834460493230d383d196ffe89a169db99a83ac0.glb",
+      "glb_sha256": "ff6a47442909ee937d17b6b8a834460493230d383d196ffe89a169db99a83ac0",
+      "id": "closet_system_rail_shelf_ca25cb4f2091d571",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            72.5,
+            27.5,
+            219.0
+          ],
+          "min": [
+            -72.5,
+            -27.5,
+            0.0
+          ],
+          "size": [
+            145.0,
+            55.0,
+            219.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 95
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "anti_tip_wall_anchors_required": true
+          },
+          "fixed_parts": [
+            "upright_end_left",
+            "upright_end_right",
+            "clothing_hanging_bar"
+          ],
+          "material_slots": {
+            "case": "wood_or_lacquer",
+            "hanging_rail": "metal",
+            "shelves": "wood"
+          },
+          "repeat_modules": [
+            "open_folded_shelf_0",
+            "open_folded_shelf_1",
+            "open_folded_shelf_2"
+          ]
+        },
+        "description": "Exposed clothing wardrobe bay with real clothes rail, folded shelves, ventilated open front and separate shoe-drawer storage. Wall bracing required.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0.45,
+              189.0
+            ],
+            "kind": "shelf",
+            "max_load_kg": 18,
+            "name": "folded_shelves",
+            "size_cm": [
+              137,
+              49.8
+            ],
+            "surface_height_cm": 189.0
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_cream",
+        "depth": 55,
+        "height": 219,
+        "rail": "brass",
+        "shelf": "oak",
+        "shelves": 3,
+        "width": 145
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/closet_system/rail_shelf/1.0.0/ff6a47442909ee937d17b6b8a834460493230d383d196ffe89a169db99a83ac0.glb",
+      "reviewed": true,
+      "size_bytes": 815188,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0.45,
+            189.0
+          ],
+          "kind": "shelf",
+          "max_load_kg": 18,
+          "name": "folded_shelves",
+          "size_cm": [
+            137,
+            49.8
+          ],
+          "surface_height_cm": 189.0
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/co_alarm/ceiling/1.0.0-e9e40ff8.json",
+      "admission_sha256": "afe91e25a84c49d4e06f0973f5cbf4f00e9504c5f0230516e95286c56b1d5f39",
+      "bbox": {
+        "max": [
+          6.0,
+          6.0,
+          0.0
+        ],
+        "min": [
+          -6.0,
+          -6.0,
+          -4.0
+        ],
+        "size": [
+          12.0,
+          12.0,
+          4.0
+        ]
+      },
+      "family": "co_alarm",
+      "form": "ceiling",
+      "glb_relative_path": "interior/co_alarm/ceiling/1.0.0/e9e40ff8931304d6f88f84e8f4b1e232fdf2fa9afa97570774d1d4ca73fb4d65.glb",
+      "glb_sha256": "e9e40ff8931304d6f88f84e8f4b1e232fdf2fa9afa97570774d1d4ca73fb4d65",
+      "id": "co_alarm_ceiling_78c885a9fcff2e90",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            6.0,
+            6.0,
+            0.0
+          ],
+          "min": [
+            -6.0,
+            -6.0,
+            -4.0
+          ],
+          "size": [
+            12.0,
+            12.0,
+            4.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Ceiling mounted carbon monoxide alarm visual prop, not functional",
+        "mount": "ceiling",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 12,
+        "height": 4,
+        "trim": "metal_dark",
+        "width": 12
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/co_alarm/ceiling/1.0.0/e9e40ff8931304d6f88f84e8f4b1e232fdf2fa9afa97570774d1d4ca73fb4d65.glb",
+      "reviewed": true,
+      "size_bytes": 1132172,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/coaster/round/1.0.0-9f6e48dc.json",
+      "admission_sha256": "9e43f598df3da944ef8dad6e6c7ebe14ca2e9669733236bab0f6fc654a27a614",
+      "bbox": {
+        "max": [
+          5.17,
+          5.17,
+          0.935
+        ],
+        "min": [
+          -5.17,
+          -5.17,
+          0.0
+        ],
+        "size": [
+          10.34,
+          10.34,
+          0.935
+        ]
+      },
+      "family": "coaster",
+      "form": "round",
+      "glb_relative_path": "interior/coaster/round/1.0.0/9f6e48dc1fc72b51b18e23047a357cd7bca5ff03a1c990be21749b6fdc91287b.glb",
+      "glb_sha256": "9f6e48dc1fc72b51b18e23047a357cd7bca5ff03a1c990be21749b6fdc91287b",
+      "id": "coaster_round_a87e86f0bac12304",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            5.17,
+            5.17,
+            0.935
+          ],
+          "min": [
+            -5.17,
+            -5.17,
+            0.0
+          ],
+          "size": [
+            10.34,
+            10.34,
+            0.935
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for coaster/round; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 11,
+        "height": 1,
+        "trim": "metal_dark",
+        "width": 11
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/coaster/round/1.0.0/9f6e48dc1fc72b51b18e23047a357cd7bca5ff03a1c990be21749b6fdc91287b.glb",
+      "reviewed": true,
+      "size_bytes": 272140,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/coat_hook/single/1.0.0-ff558539.json",
+      "admission_sha256": "7df6af1c14eabeae4c9d1c62da26bb7408d661dd94b8ff02a4c7063198625add",
+      "bbox": {
+        "max": [
+          3.0,
+          5.34,
+          16.15
+        ],
+        "min": [
+          -3.0,
+          -6.76,
+          1.53
+        ],
+        "size": [
+          6.0,
+          12.1,
+          14.62
+        ]
+      },
+      "family": "coat_hook",
+      "form": "single",
+      "glb_relative_path": "interior/coat_hook/single/1.0.0/ff55853957ce3e64a4df6579c8e34c52abda203d49c0c834b9d1da6c57d4a36f.glb",
+      "glb_sha256": "ff55853957ce3e64a4df6579c8e34c52abda203d49c0c834b9d1da6c57d4a36f",
+      "id": "coat_hook_single_746dc65d96d17fb0",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            3.0,
+            5.34,
+            16.15
+          ],
+          "min": [
+            -3.0,
+            -6.76,
+            1.53
+          ],
+          "size": [
+            6.0,
+            12.1,
+            14.62
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Single wall-mounted metal coat hook with backplate and upturned hanging tip",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 12,
+        "height": 17,
+        "trim": "metal_dark",
+        "width": 8
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/coat_hook/single/1.0.0/ff55853957ce3e64a4df6579c8e34c52abda203d49c0c834b9d1da6c57d4a36f.glb",
+      "reviewed": true,
+      "size_bytes": 145564,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/coffee_press/filter_drip/1.0.0-0dd83cf1.json",
+      "admission_sha256": "4657501bddede084a7342b2cd1723a6403e2e8f3bf2cb30376fbde419abf38da",
+      "bbox": {
+        "max": [
+          6.48,
+          10.154,
+          33.0
+        ],
+        "min": [
+          -6.48,
+          -6.48,
+          0.0
+        ],
+        "size": [
+          12.96,
+          16.634,
+          33.0
+        ]
+      },
+      "family": "coffee_press",
+      "form": "filter_drip",
+      "glb_relative_path": "interior/coffee_press/filter_drip/1.0.0/0dd83cf1e62e85ed390c5b51d026d98bd53fd32dede493370c4994a25364d84c.glb",
+      "glb_sha256": "0dd83cf1e62e85ed390c5b51d026d98bd53fd32dede493370c4994a25364d84c",
+      "id": "coffee_press_filter_drip_ec30c590a21cc298",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            6.48,
+            10.154,
+            33.0
+          ],
+          "min": [
+            -6.48,
+            -6.48,
+            0.0
+          ],
+          "size": [
+            12.96,
+            16.634,
+            33.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for coffee_press/filter_drip; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 18,
+        "height": 33,
+        "trim": "metal_dark",
+        "width": 18
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/coffee_press/filter_drip/1.0.0/0dd83cf1e62e85ed390c5b51d026d98bd53fd32dede493370c4994a25364d84c.glb",
+      "reviewed": true,
+      "size_bytes": 1194132,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/conference_table/cable_trough/1.0.0-ea2e2b0f.json",
+      "admission_sha256": "a940a06826a8ceaa31c74d04d8e3d1e51bf3a0a267aec07f42e04f795641944c",
+      "bbox": {
+        "max": [
+          150.0,
+          57.5,
+          75.0
+        ],
+        "min": [
+          -150.0,
+          -57.5,
+          0.0
+        ],
+        "size": [
+          300.0,
+          115.0,
+          75.0
+        ]
+      },
+      "family": "conference_table",
+      "form": "cable_trough",
+      "glb_relative_path": "interior/conference_table/cable_trough/1.0.0/ea2e2b0f100b1efaed888efbd424b8804e80017546c2014422312a0c2c7548ad.glb",
+      "glb_sha256": "ea2e2b0f100b1efaed888efbd424b8804e80017546c2014422312a0c2c7548ad",
+      "id": "conference_table_cable_trough_6ac67759a6901f23",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            150.0,
+            57.5,
+            75.0
+          ],
+          "min": [
+            -150.0,
+            -57.5,
+            0.0
+          ],
+          "size": [
+            300.0,
+            115.0,
+            75.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 92,
+          "front": 92,
+          "left": 90,
+          "right": 90
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "cable_trough_removable": true,
+            "electrical_certification": false,
+            "floor_levelled": true
+          },
+          "fixed_parts": [
+            "presenter_tabletop_slab",
+            "participant_tabletop_slab",
+            "near_trestle_top_beam",
+            "far_trestle_top_beam"
+          ],
+          "material_slots": {
+            "base": "powdercoated_metal",
+            "power_inserts": "plastic",
+            "top": "wood_or_lacquer"
+          },
+          "repeat_modules": [
+            "west_recessed_socket_bank",
+            "east_recessed_socket_bank"
+          ],
+          "stretch_zone": [
+            "presenter_tabletop_slab",
+            "participant_tabletop_slab"
+          ]
+        },
+        "description": "Long commercial meeting table with two distinct working slab fields, flush removable wood channel lids, recessed socket plates, a real metal raceway, closed trestle frames with cross rails, centre cable-drop posts and levelling glides. Power outlets are illustrative only and are not safety certified.",
+        "mount": "floor",
+        "role": "work",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              75
+            ],
+            "kind": "work_surface",
+            "max_load_kg": 75,
+            "name": "collaboration_worktop",
+            "size_cm": [
+              292,
+              90
+            ],
+            "surface_height_cm": 75
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "channel_width": 17,
+        "depth": 115,
+        "frame": "metal_dark",
+        "height": 75,
+        "leg_inset": 49,
+        "tabletop": "oak",
+        "top_thickness": 3.6,
+        "width": 300
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/conference_table/cable_trough/1.0.0/ea2e2b0f100b1efaed888efbd424b8804e80017546c2014422312a0c2c7548ad.glb",
+      "reviewed": true,
+      "size_bytes": 1618160,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            75
+          ],
+          "kind": "work_surface",
+          "max_load_kg": 75,
+          "name": "collaboration_worktop",
+          "size_cm": [
+            292,
+            90
+          ],
+          "surface_height_cm": 75
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/cot/camp/1.0.0-2cacde55.json",
+      "admission_sha256": "dcb6d6b113f704883ef42d0a1583d680b90db6272c1be412d1ef8a04ec3aeedd",
+      "bbox": {
+        "max": [
+          33.8,
+          92.5,
+          46.712
+        ],
+        "min": [
+          -33.8,
+          -92.5,
+          0.0
+        ],
+        "size": [
+          67.6,
+          185.0,
+          46.712
+        ]
+      },
+      "family": "cot",
+      "form": "camp",
+      "glb_relative_path": "interior/cot/camp/1.0.0/2cacde55d9c80bfa41e564aa4ef2bd23b1bf869ad92b95c5e765dd75d41d0f6a.glb",
+      "glb_sha256": "2cacde55d9c80bfa41e564aa4ef2bd23b1bf869ad92b95c5e765dd75d41d0f6a",
+      "id": "cot_camp_8b43e4151d6124e1",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            33.8,
+            92.5,
+            46.712
+          ],
+          "min": [
+            -33.8,
+            -92.5,
+            0.0
+          ],
+          "size": [
+            67.6,
+            185.0,
+            46.712
+          ]
+        },
+        "clearance_cm": {
+          "perimeter": 45
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "folding_and_load_rating_unverified": true
+          },
+          "fixed_parts": [
+            "raised_fabric_sling"
+          ],
+          "material_slots": {
+            "frame": "metal",
+            "sling": "fabric"
+          },
+          "repeat_modules": [
+            "x_support_0_left",
+            "x_support_1_left",
+            "x_support_2_left",
+            "x_support_0_right",
+            "x_support_1_right",
+            "x_support_2_right"
+          ]
+        },
+        "description": "Raised camp cot with real continuous fabric surface, longitudinal poles and three X-frame folding supports. Structural safety unverified.",
+        "mount": "floor",
+        "role": "sleeping",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              45
+            ],
+            "kind": "bed",
+            "max_load_kg": 100,
+            "name": "sleeping_sling",
+            "size_cm": [
+              60,
+              181
+            ],
+            "surface_height_cm": 45
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "fabric": "sofa_fabric",
+        "height": 45,
+        "length": 193,
+        "metal": "metal_dark",
+        "width": 70
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cot/camp/1.0.0/2cacde55d9c80bfa41e564aa4ef2bd23b1bf869ad92b95c5e765dd75d41d0f6a.glb",
+      "reviewed": true,
+      "size_bytes": 542560,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            45
+          ],
+          "kind": "bed",
+          "max_load_kg": 100,
+          "name": "sleeping_sling",
+          "size_cm": [
+            60,
+            181
+          ],
+          "surface_height_cm": 45
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/counter_table/straight/1.0.0-792bfeb0.json",
+      "admission_sha256": "5a45ad1034fa852d2962ac6b74e24957218eac09a45173805a037c901d5e23f2",
+      "bbox": {
+        "max": [
+          86.5,
+          31.5,
+          92.0
+        ],
+        "min": [
+          -86.5,
+          -31.5,
+          0.0
+        ],
+        "size": [
+          173.0,
+          63.0,
+          92.0
+        ]
+      },
+      "family": "counter_table",
+      "form": "straight",
+      "glb_relative_path": "interior/counter_table/straight/1.0.0/792bfeb0e54a877691bef04ebb84284b2d66ac08cd5ad2fd152db57bb696f04c.glb",
+      "glb_sha256": "792bfeb0e54a877691bef04ebb84284b2d66ac08cd5ad2fd152db57bb696f04c",
+      "id": "counter_table_straight_dab76cd1e955f9cb",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            86.5,
+            31.5,
+            92.0
+          ],
+          "min": [
+            -86.5,
+            -31.5,
+            0.0
+          ],
+          "size": [
+            173.0,
+            63.0,
+            92.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 40,
+          "front": 80,
+          "side": 40
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "pedestal_base_left",
+            "pedestal_base_right"
+          ],
+          "material_slots": {
+            "pedestals": "wood_or_lacquer",
+            "top": "wood_or_stone"
+          },
+          "reposition_supports": [
+            "pedestal_base_left",
+            "pedestal_base_right"
+          ],
+          "stretch_zone": [
+            "countertop",
+            "upper_brace"
+          ]
+        },
+        "description": "Counter-height dining/work table with independent box pedestal structures, recessed kicks and open centre knee space.",
+        "mount": "floor",
+        "role": "dining",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              92
+            ],
+            "kind": "table",
+            "max_load_kg": 45,
+            "name": "countertop",
+            "size_cm": [
+              168,
+              58
+            ],
+            "surface_height_cm": 92
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 63,
+        "frame": "lacquer_cream",
+        "height": 92,
+        "pedestal_width": 34,
+        "top": "oak",
+        "width": 173
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/counter_table/straight/1.0.0/792bfeb0e54a877691bef04ebb84284b2d66ac08cd5ad2fd152db57bb696f04c.glb",
+      "reviewed": true,
+      "size_bytes": 674016,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            92
+          ],
+          "kind": "table",
+          "max_load_kg": 45,
+          "name": "countertop",
+          "size_cm": [
+            168,
+            58
+          ],
+          "surface_height_cm": 92
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/countertop/straight/1.0.0-8d252639.json",
+      "admission_sha256": "d7ba392e1575d33b777c0af2ca836af4990a667cdf37e411759becb67daf6c2b",
+      "bbox": {
+        "max": [
+          90.0,
+          31.0,
+          13.0
+        ],
+        "min": [
+          -90.0,
+          -31.0,
+          0.0
+        ],
+        "size": [
+          180.0,
+          62.0,
+          13.0
+        ]
+      },
+      "family": "countertop",
+      "form": "straight",
+      "glb_relative_path": "interior/countertop/straight/1.0.0/8d2526390244585f7f9f1235836d4d45f897579dbf057cb443bee3f7269b75a6.glb",
+      "glb_sha256": "8d2526390244585f7f9f1235836d4d45f897579dbf057cb443bee3f7269b75a6",
+      "id": "countertop_straight_9a312be96c78966f",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            90.0,
+            31.0,
+            13.0
+          ],
+          "min": [
+            -90.0,
+            -31.0,
+            0.0
+          ],
+          "size": [
+            180.0,
+            62.0,
+            13.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 35
+        },
+        "description": "Straight kitchen countertop with rear upstand and underside support",
+        "mount": "wall",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": 62,
+        "finish": "oak",
+        "thickness": 4,
+        "width": 180
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/countertop/straight/1.0.0/8d2526390244585f7f9f1235836d4d45f897579dbf057cb443bee3f7269b75a6.glb",
+      "reviewed": true,
+      "size_bytes": 250596,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/craft_cart/rolling/1.0.0-f03497d2.json",
+      "admission_sha256": "fbe936c22d4df0f7f8030352015954cde4ff71c5a14da0a27aeed3f436afbd70",
+      "bbox": {
+        "max": [
+          23.5,
+          17.0,
+          82.945
+        ],
+        "min": [
+          -23.5,
+          -17.0,
+          -0.0
+        ],
+        "size": [
+          47.0,
+          34.0,
+          82.945
+        ]
+      },
+      "family": "craft_cart",
+      "form": "rolling",
+      "glb_relative_path": "interior/craft_cart/rolling/1.0.0/f03497d2407dd78acae8c883b996bf192ff3100f19b7fdbf7635bd7b83f34184.glb",
+      "glb_sha256": "f03497d2407dd78acae8c883b996bf192ff3100f19b7fdbf7635bd7b83f34184",
+      "id": "craft_cart_rolling_13ccddebebfd1159",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            23.5,
+            17.0,
+            82.945
+          ],
+          "min": [
+            -23.5,
+            -17.0,
+            -0.0
+          ],
+          "size": [
+            47.0,
+            34.0,
+            82.945
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Rolling craft supply trolley with three open trays and four castors",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 34,
+        "height": 83,
+        "trim": "metal_dark",
+        "width": 47
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/craft_cart/rolling/1.0.0/f03497d2407dd78acae8c883b996bf192ff3100f19b7fdbf7635bd7b83f34184.glb",
+      "reviewed": true,
+      "size_bytes": 776512,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/crib/convertible/1.0.0-7b71a86c.json",
+      "admission_sha256": "2cff03586aab13688bd0adccacb509b9fa99f06e942615b763617734ec71cccd",
+      "bbox": {
+        "max": [
+          66.5,
+          37.0,
+          106.0
+        ],
+        "min": [
+          -66.5,
+          -37.0,
+          0.0
+        ],
+        "size": [
+          133.0,
+          74.0,
+          106.0
+        ]
+      },
+      "family": "crib",
+      "form": "convertible",
+      "glb_relative_path": "interior/crib/convertible/1.0.0/7b71a86cf4b5ac02a18aeb9bf7b9918c42e9adcfe894e1cbe7109bf7a5a1c765.glb",
+      "glb_sha256": "7b71a86cf4b5ac02a18aeb9bf7b9918c42e9adcfe894e1cbe7109bf7a5a1c765",
+      "id": "crib_convertible_22b1eb5632d1b9ff",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            66.5,
+            37.0,
+            106.0
+          ],
+          "min": [
+            -66.5,
+            -37.0,
+            0.0
+          ],
+          "size": [
+            133.0,
+            74.0,
+            106.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 75,
+          "side": 30
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "child_safe_bar_gap_certification": false,
+            "convertibility_review_required": true
+          },
+          "conditional_structure": "front rail present only when side_mode=closed",
+          "fixed_parts": [
+            "mattress_base",
+            "mattress",
+            "corner_upright_0_0",
+            "corner_upright_0_1",
+            "corner_upright_1_0",
+            "corner_upright_1_1"
+          ],
+          "material_slots": {
+            "deck": "wood",
+            "mattress": "fabric",
+            "rails": "wood"
+          },
+          "repeat_modules": [
+            "safety_bar_rear_00",
+            "safety_bar_rear_01",
+            "safety_bar_rear_02",
+            "safety_bar_rear_03",
+            "safety_bar_rear_04",
+            "safety_bar_rear_05",
+            "safety_bar_rear_06",
+            "safety_bar_rear_07",
+            "safety_bar_rear_08",
+            "safety_bar_rear_09",
+            "safety_bar_rear_10",
+            "safety_bar_rear_11",
+            "safety_bar_rear_12",
+            "safety_bar_rear_13",
+            "safety_bar_rear_14",
+            "safety_bar_front_00",
+            "safety_bar_front_01",
+            "safety_bar_front_02",
+            "safety_bar_front_03",
+            "safety_bar_front_04",
+            "safety_bar_front_05",
+            "safety_bar_front_06",
+            "safety_bar_front_07",
+            "safety_bar_front_08",
+            "safety_bar_front_09",
+            "safety_bar_front_10",
+            "safety_bar_front_11",
+            "safety_bar_front_12",
+            "safety_bar_front_13",
+            "safety_bar_front_14"
+          ]
+        },
+        "description": "Real crib frame with 15 separated bars on each closed long side running from low stretcher rails to the top rails, barred end panels, base panel on support cleats and a fitted mattress. No claim that clearances or toddler configuration meet child safety standards.",
+        "mount": "floor",
+        "role": "sleeping",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              51.3
+            ],
+            "kind": "bed_base",
+            "max_load_kg": 50,
+            "name": "sleep_deck",
+            "size_cm": [
+              119,
+              60
+            ],
+            "surface_height_cm": 51.3
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "deck_height": 40,
+        "height": 106,
+        "length": 133,
+        "side_mode": "closed",
+        "width": 74,
+        "wood": "oak"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/crib/convertible/1.0.0/7b71a86cf4b5ac02a18aeb9bf7b9918c42e9adcfe894e1cbe7109bf7a5a1c765.glb",
+      "reviewed": true,
+      "size_bytes": 1411364,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            51.3
+          ],
+          "kind": "bed_base",
+          "max_load_kg": 50,
+          "name": "sleep_deck",
+          "size_cm": [
+            119,
+            60
+          ],
+          "surface_height_cm": 51.3
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 117,
-  "catalog_forms": 164,
+  "catalog_families": 150,
+  "catalog_forms": 197,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -14666,6 +17686,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 182586556,
+  "total_glb_bytes": 219278460,
   "version": 1
 }

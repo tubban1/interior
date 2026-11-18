@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "sha256": "8d2526390244585f7f9f1235836d4d45f897579dbf057cb443bee3f7269b75a6",
+  "blender_reimport": true,
+  "item_metadata_sha256": "5b9abd1e26ae9cdc95606ce01cec32b75e74b7430e766da5c89ad98ddf31b560",
+  "facts": {
+    "bbox_cm": [
+      180.0,
+      62.0,
+      13.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 1,
+        "materials": {
+          "Interior/oak": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7145,
+              0.5639,
+              0.3881
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0021,
+            "mean_srgb": [
+              0.7156,
+              0.564,
+              0.3902
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 11,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-17T01:46:43.325378+00:00"
+}

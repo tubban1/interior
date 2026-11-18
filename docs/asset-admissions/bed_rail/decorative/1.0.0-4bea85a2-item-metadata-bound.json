@@ -1,0 +1,128 @@
+{
+  "actual_params": {
+    "hardware": "metal_dark",
+    "height": 48,
+    "length": 195,
+    "slats": 9,
+    "thickness": 7,
+    "wood": "oak"
+  },
+  "bbox_cm": {
+    "max": [
+      98.5,
+      10.5,
+      48.0
+    ],
+    "min": [
+      -98.5,
+      -4.0,
+      0.0
+    ],
+    "size": [
+      197.0,
+      14.5,
+      48.0
+    ]
+  },
+  "clamps": [],
+  "family": "bed_rail",
+  "form": "decorative",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 15,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "bed_rail_decorative_5be8163e4b446cf3",
+  "layout_rules": [
+    {
+      "description": "Attach along compatible bed side by independently verified mounting hardware.",
+      "relation": "along"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        98.5,
+        10.5,
+        48.0
+      ],
+      "min": [
+        -98.5,
+        -4.0,
+        0.0
+      ],
+      "size": [
+        197.0,
+        14.5,
+        48.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 8,
+      "front": 10
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "attached_bed_rail_only": true,
+        "falls_protection_unverified": true
+      },
+      "fixed_parts": [
+        "full_length_upper_rail",
+        "full_length_lower_rail",
+        "main_end_post_head",
+        "main_end_post_foot"
+      ],
+      "material_slots": {
+        "brackets": "metal",
+        "wood": "wood"
+      },
+      "repeat_modules": [
+        "decorative_infill_slat_00",
+        "decorative_infill_slat_01",
+        "decorative_infill_slat_02",
+        "decorative_infill_slat_03",
+        "decorative_infill_slat_04",
+        "decorative_infill_slat_05",
+        "decorative_infill_slat_06",
+        "decorative_infill_slat_07",
+        "decorative_infill_slat_08"
+      ],
+      "reposition_supports": [
+        "concealed_mount_head",
+        "concealed_mount_foot"
+      ]
+    },
+    "description": "Decorative structural bed side rail with distributed infill slats and end bolts; not a certified child safety barrier.",
+    "mount": "floor",
+    "role": "sleeping",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "0076c20c79ba9afba700609aba10110ab23703a2313ff593327d011439018cbb",
+  "version": "1.0"
+}

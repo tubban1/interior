@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:coaster/form:round",
+  "attempt_id": "claude-c1-coaster-round-0c58c70",
+  "contract_sha256": "49f12ef295361384ffb7ce4fa5846a26730969bcef78d1b1a07122b38f1a9f11",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:53.473428+00:00",
+  "previous_packet_sha256": "fa179af8bb3a4cf25c74367b6ebbbc369d4fff088619c9409625f7e8b117a498",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "9f6e48dc1fc72b51b18e23047a357cd7bca5ff03a1c990be21749b6fdc91287b"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "a3ac9fe6f09dccac14d729419f56eaf46f6fbaba871e640239acc675ce4732c5"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "f34ee2275d2024607da2e2a7742940e3b7058263e76760f19e34443504b96629"
+    }
+  ]
+}

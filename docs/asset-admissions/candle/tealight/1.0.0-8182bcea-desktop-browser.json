@@ -1,0 +1,29 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "candle/tealight",
+  "expected_sha256": "8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a",
+  "actual_sha256": "8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.6738,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Fcandle%2Ftealight%2F1.0.0%2F8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a.glb&sha=8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a",
+  "chrome_version": "Chrome/157.0.8103.80",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:8182bcea1037... | meshes=5 materials=5 PBR=5 base-color maps=2 normals=3 | bytes=410300",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "61a031fdc63d58eec59e0aef430b5a6340fa8093013bede45b18746fbf78d9e9",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1795023098636.613,\"url\":\"http://127.0.0.1:8915/fav"
+    }
+  ],
+  "checked_at": "2026-11-18T17:31:47.917Z"
+}

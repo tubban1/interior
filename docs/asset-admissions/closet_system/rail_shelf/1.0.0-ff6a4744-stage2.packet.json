@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:closet_system/form:rail_shelf",
+  "attempt_id": "claude-c1-closet-system-rail-shelf-c94a009",
+  "contract_sha256": "9afc1546a46dae44e33e6d220bf70fe6a9d7b766a5ffdf045537aa81fb4d42ef",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:25.632679+00:00",
+  "previous_packet_sha256": "9403b38aa81c46f637d2af6d5969e68b116f0541eafddf6fbc404351c81da08a",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ff6a47442909ee937d17b6b8a834460493230d383d196ffe89a169db99a83ac0"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "3fbdd78d53b3cb9430e8f0686b281a69be89eb707d1f3fc533c72090915669f5"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "6ee977ce4d0f2941d7d380a5c949d934dc64f6a37063e4be9fa59202dabe72c5"
+    }
+  ]
+}

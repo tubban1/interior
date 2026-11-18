@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "acoustic_panel/felt",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "205c0c3eb7e177f4cf9a05cb20edf4e10cbf5ca0e7839e00e46052439d7a3aad",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f4\\renders\\acoustic_panel__felt\\sheet.png",
+  "observations": "Slim 60x120x7.5 cm wall panel with nine vertical fins on a flat linen-coloured backing; four dark cleats on the back. Fins and backing are cleanly joined with no gaps or artefacts. Fabric reads as a soft matte beige; plausible and catalog-clean.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "205c0c3eb7e177f4cf9a05cb20edf4e10cbf5ca0e7839e00e46052439d7a3aad",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "86636da5170644b4b37d4b015eda85cddd1ac4921dfc7497162c7bdc0a5c7acf"
+  },
+  "reviewed_utc": "2026-11-17T15:21:56.377874+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

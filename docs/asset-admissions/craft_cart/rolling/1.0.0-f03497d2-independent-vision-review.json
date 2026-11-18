@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "craft_cart/rolling",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "source_glb_sha256": "f03497d2407dd78acae8c883b996bf192ff3100f19b7fdbf7635bd7b83f34184",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f6\\renders\\craft_cart__rolling\\sheet.png",
+  "observations": "47x34x83 cm three-tier cart with sage lacquer trays, black tube posts, two rounded handle loops and four casters. Proportions match a real rolling cart and the trays are cleanly attached to the posts.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "f03497d2407dd78acae8c883b996bf192ff3100f19b7fdbf7635bd7b83f34184",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "55a1d909f33f7160f2654b796301ca89862adf2ed3d4fe69421f717f7d80ffe6"
+  },
+  "reviewed_utc": "2026-11-17T19:02:59.215867+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

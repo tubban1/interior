@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "family": "ceiling_panel",
+  "form": "acoustic",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:ceiling_panel",
+  "params": {
+    "depth": {
+      "default": 60,
+      "description": "Depth",
+      "maximum": 140,
+      "minimum": 40,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "linen",
+      "description": "Finish",
+      "enum": [
+        "linen",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 60,
+      "description": "Width",
+      "maximum": 140,
+      "minimum": 40,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:ceiling_panel",
+    "param_keys": [
+      "depth",
+      "finish",
+      "width"
+    ],
+    "schema_sha256": "709daecf521a107025eeb6f51fd079d5d0c1dee1499983c410962f8398cbdbdc"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/ceiling_panel.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:conference_table/form:cable_trough",
+  "attempt_id": "claude-c1-conference-table-cable-trough-b907058",
+  "contract_sha256": "6a85a2d05e56fcff2caf001e703bbe32cc12d2831e50cf05c70562f06b2e2b35",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:05.064618+00:00",
+  "previous_packet_sha256": "6c1886ed83ca1b0771c053ef3e4013958f3686138a4ca81300b1b329b586a59e",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ea2e2b0f100b1efaed888efbd424b8804e80017546c2014422312a0c2c7548ad"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "a022ab23cdf18cd2e26687033c2051f37de0ae4032ff5588468e76b16e470895"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "a9421c958eca837f605019f8cd56424873b4be808273e7edcfd5ed9ce971ce8a"
+    }
+  ]
+}
