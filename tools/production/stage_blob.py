@@ -78,8 +78,11 @@ def stage(packet_path,glb_path,*,family,form,version,rights_path,out,
         deps=uploader.parent/"node_modules/@vercel/blob/package.json"
         if not (uploader.is_file() and deps.is_file()):
             raise RuntimeError("Pinned official Blob SDK missing; run npm ci in tools/production/blob-upload")
+        # Minimal child environment: only the Blob token and PATH reach Node.
+        child_env={"BLOB_READ_WRITE_TOKEN":os.environ["BLOB_READ_WRITE_TOKEN"],"PATH":os.environ.get("PATH","")}
+        if os.name=="nt":child_env["SYSTEMROOT"]=os.environ.get("SYSTEMROOT","")
         proc=subprocess.run(["node",str(uploader),str(Path(glb_path).resolve()),key],
-                            cwd=uploader.parent,capture_output=True,text=True,timeout=180)
+                            cwd=uploader.parent,capture_output=True,text=True,timeout=180,env=child_env)
         if proc.returncode!=0:
             raise RuntimeError("Vercel Blob stage failed (SDK or connection unavailable); no release")
         url=json.loads(proc.stdout)["url"]
