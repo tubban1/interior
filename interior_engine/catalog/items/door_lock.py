@@ -2,8 +2,9 @@
 
 Round-10 repair: a slim (1.6 cm) radiused exterior escutcheon on a stainless mounting plate;
 a black glass touch keypad in a stainless bezel with backlit numerals 1-9, *, 0, # and a status
-LED; a round rose with a round-bar ergonomic lever; a key-override cylinder; and on the back the
-spindle, two mounting posts and the tubular latch with forend and latch tongue."""
+LED; a round rose with a round-bar ergonomic lever; a key-override cylinder.
+Round-12 repair: a matching interior unit (housing, battery cover, thumbturn, lever) across a 4 cm
+door gap, joined by the spindle and two through-bolts; no free-standing latch."""
 import math
 import bpy
 from interior_engine.catalog.modeling import root,cube,cylinder,line,attach
@@ -71,14 +72,41 @@ def electronic(p):
  cylinder(o,"key_cylinder_ring",.95,.6,(0,yf-.15,zc),"stainless",32,1.5).rotation_euler[0]=math.pi/2
  cylinder(o,"key_cylinder_plug",.6,.1,(0,yf-.47,zc),"stainless",32,.2).rotation_euler[0]=math.pi/2
  cube(o,"key_cylinder_keyway",(.16,.1,.75),(0,yf-.54,zc),"metal_dark",.1)
- # Back: spindle and mounting posts through the door, tubular latch with forend and tongue.
- cube(o,"square_spindle",(.8,3.8,.8),(0,.9,zl),"stainless",.5)
- for s in (-1,1):line(o,"mounting_post_%s"%s,[(s*2.6,-1.0,zl+1.5),(s*2.6,2.6,zl+1.5)],3.5,"stainless")
- cube(o,"latch_hub",(2.0,2.2,2.6),(0,1.0,zl),"stainless",1)
- tube=cylinder(o,"latch_tube",.95,4.8,(3.3,1.0,zl),"stainless",32,1);tube.rotation_euler[1]=math.pi/2
- cube(o,"latch_forend",(.3,2.5,5.6),(5.85,1.0,zl),"stainless",.8)
- cube(o,"latch_tongue",(.9,1.2,1.6),(6.4,1.0,zl),"stainless",.8)
+ # Round-12 repair (review: bare steel plate on the inside with no handle or thumbturn, a latch
+ # faceplate floating at right angles with no door edge, and the lever reading as passing through
+ # the rear plate). The set is now shown as fitted to a 4 cm door leaf (door itself not modelled):
+ # the exterior unit's back is at y=-.65, the interior unit's mounting plate starts at y=3.35, and
+ # only the square spindle and two through-bolts cross the door gap. The interior unit is a
+ # matching radiused housing with a battery cover, a thumbturn on a round rose and its own lever
+ # on a rose. The free-standing tubular latch and its forend are no longer modelled.
+ yd0,yd1=-.65,3.35                    # door faces (4 cm leaf)
+ yi=yd1+2.2                           # interior housing back face (room side)
+ cube(o,"interior_mounting_plate",(bw+.5,.5,bh+.6),(0,yd1+.25,h*.5),"stainless",1.5)
+ cube(o,"interior_housing",(bw,1.8,bh),(0,yi-.9,h*.5),b,6)
+ cube(o,"battery_cover",(bw-1.6,.2,bh*.26),(0,yi+.05,h*.8),b,.6)
+ # thumbturn: round rose and a rounded turn piece
+ zt=h*.58
+ tr=cylinder(o,"thumbturn_rose",1.5,.6,(0,yi+.25,zt),t,48,1.5);tr.rotation_euler[0]=math.pi/2
+ cube(o,"thumbturn",(1.0,1.2,3.2),(0,yi+.5+.55,zt),t,3)
+ # interior lever on a rose, pointing the same way as the exterior lever
+ ir=cylinder(o,"interior_lever_rose",1.7,.7,(0,yi+.3,zl),t,48,1.5);ir.rotation_euler[0]=math.pi/2
+ line(o,"interior_lever_handle",[(0,yi+.4,zl),(0,yi+1.8,zl),(.25,yi+2.55,zl),(.9,yi+3.0,zl),(1.8,yi+3.15,zl),
+      (6.0,yi+3.15,zl-.1),(9.0,yi+3.05,zl-.4),(10.2,yi+2.95,zl-.65)],6.5,t)
+ icap=cylinder(o,"interior_lever_end_cap",.65,.5,(10.35,yi+2.95,zl-.68),t,24,1.5);icap.rotation_euler[1]=math.pi/2+.2
+ # through the door: square spindle and two through-bolts, 0.05 cm into both mounting plates
+ ln=yd1-yd0+.1;yc=(yd0+yd1)/2
+ cube(o,"square_spindle",(.8,ln,.8),(0,yc,zl),"stainless",.5)
+ for s_,zb in ((-1,zl-4.0),(1,zt+3.0)):
+  cylinder(o,"through_bolt_%s"%s_,.35,ln,(0,yc,zb),"stainless",16,.3).rotation_euler[0]=math.pi/2
  return o
 
+def _measured(register):
+ """Default-parameter bbox of the exterior + interior units (levers reach x=10.69, the interior
+ lever y=9.35); install_form only knows the nominal 12x8x27 box."""
+ def reg(family,form,fn,params,md,*a,**k):
+  md=dict(md,bbox_cm={"min":[-3.85,-6.4,.78],"max":[10.69,9.35,26.22],"size":[14.54,15.75,25.44]})
+  return register(family,form,fn,params,md,*a,**k)
+ return reg
+
 def install(register):
- install_form(register,"door_lock","electronic",electronic,[12,8,27],"Electronic door lock with keypad, separate deadbolt escutcheon, thumb turn and lever handle",role="hardware")
+ install_form(_measured(register),"door_lock","electronic",electronic,[12,8,27],"Electronic door lock with keypad, separate deadbolt escutcheon, thumb turn and lever handle",role="hardware")

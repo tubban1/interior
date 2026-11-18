@@ -1,38 +1,68 @@
 """ChatGPT-authored original topology for fire_blanket/case; non-certified visual model.
 
-2026-11-17 repair r10: rebuilt like a real rigid fire-blanket container. A moulded case with a
-proud hinged front lid (piano hinge along its top edge), an instruction label with flame pictogram
-and text lines on the lower front, the folded woven blanket bulging out of the open bottom, and
-two dark woven pull tapes that come out of that fold and end in stiffened pull tabs."""
-import math
-from interior_engine.catalog.modeling import root,cube,cylinder,soft
+2026-11-18 repair r12: simplified to the conventional rigid fire-blanket container. One moulded
+case standing on its own bottom (nothing below it), a slightly raised front cover panel, a black
+dispensing-slot gasket on the top, and two woven pull tapes rising out of that slot into black
+pull tabs (the usual "pull down sharply" product). The front carries one safety sign: a red
+rounded plate with a welded white flame silhouette and a white "pull" arrow pointing at the tabs.
+No lid, hinge, finger-pull or text bars."""
+import bpy, bmesh
+from interior_engine.catalog.modeling import root,cube,attach
 from interior_engine.catalog.items._night14_contract import install_form
+
+# White flame silhouette (x, z), unit height, base centre at (0, 0); counter-clockwise in XZ.
+_FLAME=[(0,0),(.22,.04),(.34,.16),(.37,.32),(.30,.50),(.24,.62),(.27,.78),(.20,.70),(.10,.66),
+        (.04,.80),(-.02,1.0),(-.14,.84),(-.26,.66),(-.33,.48),(-.36,.30),(-.32,.14),(-.20,.04)]
+# Upward arrow (x, z), unit height.
+_ARROW=[(-.14,0),(.14,0),(.14,.55),(.34,.55),(0,1.0),(-.34,.55),(-.14,.55)]
+
+
+def _plate(o,part,ring,cx,cz,scale,y0,y1,mat):
+ """One welded flat emblem: a closed (x,z) outline extruded between y0 and y1 (cm)."""
+ n=len(ring);verts=[]
+ for y in (y0,y1):
+  for x,z in ring:verts.append(((cx+x*scale)/100,y/100,(cz+z*scale)/100))
+ faces=[tuple(reversed(range(n))),tuple(range(n,2*n))]
+ for i in range(n):
+  j=(i+1)%n;faces.append((i,j,n+j,n+i))
+ me=bpy.data.meshes.new(part);me.from_pydata(verts,[],faces);me.update()
+ bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob)
+ attach(ob,o,part);me.materials.append(mat)
+ return ob
+
 
 def case(p):
  o=root("fire_blanket_case")
  w,d,h=p["width"],p["depth"],p["height"]
- b,t=p["body"],p["trim"]
- cw,cd=w*.92,d*.80;z0,z1=h*.10,h*.96;yf=-cd/2
- cube(o,"wall_mount_case",(cw,cd,z1-z0),(0,0,(z0+z1)/2),b,6)
- # Hinged lid on the upper front, standing .55 cm proud: its edge is the visible seam.
- lz0,lz1=h*.66,z1-.4
- cube(o,"front_lid",(cw-1.2,.7,lz1-lz0),(0,yf-.2,(lz0+lz1)/2),b,2.5)
- cylinder(o,"lid_piano_hinge",.4,cw-3.0,(0,yf-.35,lz1+.15),t,24,.2).rotation_euler[1]=math.pi/2
- # Lid finger pull at the lid's lower edge.
- cube(o,"lid_finger_pull",(cw*.30,1.0,.9),(0,yf-.85,lz0+.6),t,.3)
- # Instruction label on the lower front: flame pictogram and four text lines.
- lw,lh=cw*.70,(lz0-z0)*.62;lzc=z0+(lz0-z0)*.52
- cube(o,"instruction_label",(lw,.2,lh),(0,yf-.05,lzc),"book_paper",.3)
- cube(o,"flame_pictogram",(lh*.5,.1,lh*.5),(-lw/2+lh*.35,yf-.18,lzc),"berry_red",.3)
- for i in range(4):
-  cube(o,"label_text_line_%d"%i,(lw*.42,.06,.32),(lw*.2,yf-.16,lzc+lh*(.27-.18*i)),"wick_black",0)
- # Folded blanket bulging from the open bottom of the case.
- soft(o,"folded_blanket",(cw-2.4,cd-1.6,2.0),(0,0,z0+.15),"linen_oat",.8)
- # Pull tapes from the fold, ending in stiffened tabs.
+ b=p["body"]
+ from interior_engine.catalog.items.tableware import material_variant,use_material
+ red=material_variant("lacquer_cream","fire_blanket_sign_red_r12",ramp=("#A3222A","#BC3036"),rough=.42)
+ from interior_engine.materials.pbr import create
+ white=create("lacquer_cream")   # sign white (textured cream lacquer, not plain white)
+ cw,cd=w*.96,d*.86
+ zt=h-3.4                      # top of the moulded case; tapes and tabs rise above it to h
+ yf=-cd/2
+ cube(o,"moulded_case",(cw,cd,zt),(0,0,zt/2),b,9)
+ # Raised front cover panel: 0.2 cm proud of the case front, its edge reads as the cover seam.
+ pw,ph=cw-2.4,zt-2.4
+ cube(o,"front_cover_panel",(pw,.6,ph),(0,yf+.1,zt/2),b,2.5)
+ yp=yf-.2                      # front face of the cover panel
+ # Safety sign: red rounded plate, white flame and white pull arrow, each welded and proud.
+ sw,sh=pw*.80,ph*.52;sz=ph*.40+1.2
+ use_material(cube(o,"safety_sign_plate",(sw,.24,sh),(0,yp-.08,sz),"lacquer_cream",.8),red)
+ ys=yp-.2                      # sign front face
+ fh=sh*.70
+ _plate(o,"sign_flame",_FLAME,-sw*.18,sz-fh/2,fh,ys-.16,ys+.02,white)
+ _plate(o,"sign_pull_arrow",_ARROW,sw*.24,sz-fh*.42,fh*.84,ys-.16,ys+.02,white)
+ # Dispensing slot on the top: a black gasket frame proud of the case top.
+ gl=cw*.70
+ cube(o,"slot_gasket",(gl,cd*.42,.5),(0,0,zt-.1),"rubber_black",1.2)
+ # Two woven pull tapes rising out of the slot into stiffened black pull tabs.
  for s,nm in ((-1,"left"),(1,"right")):
-  x=s*w*.24
-  cube(o,"pull_tape_"+nm,(2.2,.3,z0-.4),(x,-cd*.22,z0/2+.2+.3),"woven_binding_ink",.3)
-  cube(o,"pull_tab_"+nm,(2.8,.7,1.6),(x,-cd*.22,1.2),"rubber_black",.8)
+  x=s*gl*.30
+  cube(o,"pull_tape_"+nm,(2.4,.3,3.2),(x,0,zt+1.0),"woven_binding_ink",.4)
+  cube(o,"pull_tab_"+nm,(3.4,1.0,2.2),(x,0,h-1.1),"rubber_black",3)
  return o
 
 def install(register):

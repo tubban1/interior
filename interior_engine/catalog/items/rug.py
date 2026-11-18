@@ -304,6 +304,16 @@ ROUND_TONES = {
 }
 
 
+# rug/round only (r12): self-coloured edge = the field's own stock wool, one shade deeper.
+ROUND_EDGE_SELF = {
+    "oat": ("#B5A68B", "#DDD2BF"),
+    "clay": ("#8E573E", "#B78166"),
+    "sage": ("#78816A", "#A4AC95"),
+    "charcoal": ("#3D3B38", "#63615C"),
+    "jute": ("#806748", "#BCA27D"),
+}
+
+
 def _round_wool(base, key, ramp, tuft_scale=70.0, bump_m=.004, sheen=.08):
     """Form-local named variant "Interior/<key>" of a wool_rug* / jute_rug material (same graph, so
     it bakes on the same path; pbr.py and the rect / runner rugs are untouched). 2026-11-17 r9
@@ -416,17 +426,22 @@ def _build_round(o, D, p):
     th, edge = p["thickness"], p["edge"]
     field, border = COLORWAYS[p["colorway"]]
     framp, eramp = ROUND_TONES[p["colorway"]]
-    key = "wool_rug_round_" + p["colorway"]
-    fmat = _round_wool(field, key, framp)
-    bmat = _round_wool(border, key + "_band", None)
-    emat = _round_wool("wool_rug" if p["colorway"] == "charcoal" else "wool_rug_charcoal", key + "_edge", eramp,
-                       tuft_scale=160.0, bump_m=.002)
+    # 2026-11-18 repair r12 (review: the boucle field variant baked to a flat mottled green
+    # noise; the distinctly darker edge band read as a drawn outline / a mat): the field and the
+    # border band now use the stock wool materials exactly as the approved, published rug/rect
+    # does, and the whipped / bound edge is self-coloured (the field yarn, one shade deeper), a
+    # soft rolled binding with visible yarn wraps instead of a contrasting ring. The pile relief
+    # is a little lower (soft clumps, no lumpy noise).
+    from interior_engine.catalog.items.tableware import material_variant
+    fmat = create(field)
+    bmat = create(border)
+    emat = material_variant(field, "rug_round_edge_" + p["colorway"], ramp=ROUND_EDGE_SELF[p["colorway"]])
     R0 = D / 2
     whipped = edge == "whipped"
-    bw = min(3.4 if whipped else 4.0, R0 * .12)        # edge width
-    bh = th * (.82 if whipped else .62)                # edge height
+    bw = min(3.0 if whipped else 3.6, R0 * .12)        # edge width
+    bh = th * (.86 if whipped else .62)                # edge height
     ri = R0 - bw
-    amp = min(.6, th * .42)                            # pile relief
+    amp = min(.45, th * .32)                           # pile relief
     zr = min(.3 * th, .4 * bh)                         # pile height where it tucks under the edge
     band = min(p["border_width"], D * .25) if p["pattern"] == "border" else 0.0
     rf = ri - band                                     # field radius
@@ -467,13 +482,13 @@ def _build_round(o, D, p):
                (R0 - 1.05, .985 * bh), (R0 - bw / 2, bh), (ri + 1.05, .985 * bh), (ri + .5, .9 * bh), (ri + .14, .72 * bh),
                (ri, .45 * bh)]
         wraps = max(24, int(round(2 * math.pi * R0 / 1.5)))
-        ring = _edge_ring(o, "edge_binding", sec, border, wraps * 4, wraps, .07)
+        ring = _edge_ring(o, "edge_binding", sec, field, wraps * 4, wraps, .12)
     else:
         g = R0 - bw * .68                              # stitch groove
         sec = [(ri, 0.0), (R0 - .3, 0.0), (R0 - .06, .2 * bh), (R0, .5 * bh), (R0 - .1, .8 * bh), (R0 - .4, .97 * bh),
                (R0 - .8, bh), (g + .22, bh), (g + .1, bh - .09), (g - .1, bh - .09), (g - .22, bh),
                (ri + .7, bh), (ri + .3, .94 * bh), (ri + .08, .78 * bh), (ri, .45 * bh)]
-        ring = _edge_ring(o, "edge_binding", sec, border, 256)
+        ring = _edge_ring(o, "edge_binding", sec, field, 256)
     ring.data.materials[0] = emat
 
 

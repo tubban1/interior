@@ -252,46 +252,45 @@ def _r6_disc_grid(parent,part,centers,radius,z_low,z_high,material,seg=12):
  return ob
 
 def built_in_niche(p):
- # Round-8 repair: built like a real recessed niche insert. A wall-coloured plaster flange is the
- # only part that sits in the wall face; behind it a smaller galvanised back-box carries the
- # timber lining, two shelves, aluminium LED channels and two puck downlights in the head.
+ # Round-12 repair (review: a vertical LED strip read as a door handle with no door, LED rails
+ # crossed the shelves, and a big white box with an oversized flange read as a cabinet).
+ # Now a plain prefabricated timber niche insert: one solid-timber box (sides, head, floor and
+ # back, all in the finish) recessed in the wall, a slim 4.3 cm timber trim frame on the wall
+ # face whose inner edge laps 3 mm over the box, two shelves housed into the sides and back, two
+ # flush puck downlights in the head, and steel fixing angles on both sides that screw the box to
+ # the wall studs. No LED strips or rails cross the opening. Outside size is unchanged (w x d x h).
  w,d,h=p["width"],p["depth"],p["height"];o=root("built_in_niche_rect");f=p["finish"]
- ow,oh=w-10,h-10
- for s in (-1,1):cube(o,"plaster_jamb_%s"%s,(5,2,h),(s*(w/2-2.5),-d/2+1,h/2),"wall_paint",.8)
- cube(o,"plaster_sill",(ow+.4,1.9,5),(0,-d/2+1,2.55),"wall_paint",.8)
- cube(o,"plaster_head",(ow+.4,1.9,5),(0,-d/2+1,h-2.55),"wall_paint",.8)
- # Round-10: the back-box is the plastered wall build-out the niche is set into (wall-paint
- # finish, same as the flange), not a bare steel cabinet; the stray driver box is gone.
- for s in (-1,1):cube(o,"backbox_side_%s"%s,(1.5,d-1.8,oh+3.2),(s*(ow/2+.75),.9,h/2),"wall_paint",.5)
- cube(o,"backbox_bottom",(ow+2.8,d-2.35,1.5),(0,.675,4.25),"wall_paint",.5)
- cube(o,"backbox_top",(ow+2.8,d-2.35,1.5),(0,.675,h-4.25),"wall_paint",.5)
- cube(o,"backbox_rear",(ow+2.8,1.9,oh+2.9),(0,d/2-1,h/2),"wall_paint",.5)
- for s in (-1,1):cube(o,"liner_side_%s"%s,(1.2,d-2.6,oh),(s*(ow/2-.55),-.7,h/2),f,.6)
- cube(o,"liner_floor",(ow-2,d-2.65,1.2),(0,-.675,5.62),f,.6)
- cube(o,"liner_ceiling",(ow-2,d-2.65,1.2),(0,-.675,h-5.62),f,.6)
- cube(o,"liner_back",(ow-2,1.2,oh-2),(0,d/2-2.5,h/2),f,.3)
- # LED channels: aluminium extrusion fixed under the shelf / head near the front edge, with a
- # warm opal diffuser standing 2 mm proud of it.
- ledy=-d/2+4.8
- def led(tag,zu):
-  cube(o,tag,(ow-6,1.6,.7),(0,ledy,zu-.3),"metal_light",.6)
-  cube(o,tag+"_diffuser",(ow-7,1.0,.3),(0,ledy,zu-.7),"bulb_opal",.6)
+ fw,ft=4.3,1.5                     # trim width / thickness (front face at y=-d/2)
+ ox,oz0,oz1=w/2-4.0,4.0,h-4.0      # inner (box) opening: x +-ox, z oz0..oz1
+ bt=1.8                            # box board thickness
+ y0=-d/2+1.0                       # box front edge (0.5 cm inside the trim)
+ # trim frame: full-height jambs, head and sill between them (0.2 cm into each jamb)
+ for s in (-1,1):cube(o,"trim_jamb_%s"%s,(fw,ft,h),(s*(w/2-fw/2),-d/2+ft/2,h/2),f,1.5)
+ for nm,zc in (("trim_sill",fw/2),("trim_head",h-fw/2)):
+  cube(o,nm,(w-2*fw+.4,ft,fw),(0,-d/2+ft/2,zc),f,1.5)
+ # timber box: sides run the full depth; head, floor and the back panel are housed between them
+ # (0.1-0.2 cm into the neighbouring boards, so no two boards share a face)
+ yb=d/2-.1-bt                      # back panel front face (its rear face 1 mm inside the sides)
+ for s in (-1,1):cube(o,"box_side_%s"%s,(bt,d/2-y0,oz1-oz0+2*bt+.4),(s*(ox+bt/2),(y0+d/2)/2,h/2),f,1.2)
+ for nm,zc in (("box_floor",oz0-bt/2),("box_head",oz1+bt/2)):
+  cube(o,nm,(2*ox+.2,yb+.2-y0,bt),(0,(y0+yb+.2)/2,zc),f,1.2)
+ cube(o,"box_back",(2*ox+.4,bt,oz1-oz0+.4),(0,yb+bt/2,h/2),f,1.0)
+ # shelves housed 0.2 cm into the sides and the back, set 1 cm back from the box front
+ sy0=y0+1.0;sy1=yb+.2
  for i,zs in enumerate((h*.36,h*.66)):
-  cube(o,"display_shelf_%d"%i,(ow-2,d-5.5,2.4),(0,-.25,zs),f,.8)
-  led("shelf_led_bar_%d"%i,zs-1.15)
-  # Round-10: visible solid-timber support cleats screwed to both liner sides under each shelf.
-  for s in (-1,1):cube(o,"shelf_cleat_%d_%s"%(i,s),(1.6,d-8,1.8),(s*(ow/2-1.15-.75),.5,zs-2.05),f,.4)
- # Round-10: warm vertical LED strips in aluminium channels down both inner front jambs.
+  cube(o,"display_shelf_%d"%i,(2*ox+.4,sy1-sy0,2.4),(0,(sy0+sy1)/2,zs),f,1.5)
+ # two flush puck downlights in the head (trim ring 0.4 cm proud, opal lens)
+ zh=oz1
  for s in (-1,1):
-  xs=s*(ow/2-1.15-.25)
-  cube(o,"jamb_led_channel_%s"%s,(.6,1.4,oh-14),(xs,-d/2+1.6,h/2),"metal_light",.2)
-  cube(o,"jamb_led_diffuser_%s"%s,(.3,.9,oh-15),(xs-s*.35,-d/2+1.6,h/2),"bulb_opal",.1)
- zh=h-6.17
- led("head_led_bar",zh)
+  x=s*ox*.5
+  cylinder(o,"downlight_trim_%s"%s,3.0,.6,(x,0,zh+.1),"stainless",48,1.0)
+  cylinder(o,"downlight_%s"%s,2.3,.3,(x,0,zh-.3),"bulb_opal",48,.6)
+ # steel fixing angles: a leg screwed to each box side and a leg against the stud behind the trim
  for s in (-1,1):
-  x=s*ow*.27
-  cylinder(o,"downlight_trim_%s"%s,3.2,2.0,(x,d*.05,zh-1.0),"stainless",48,1.5)
-  cylinder(o,"downlight_%s"%s,2.5,.5,(x,d*.05,zh-1.9),"bulb_opal",48,.8)
+  xo=ox+bt
+  for j,zc in enumerate((h*.25,h*.75)):
+   cube(o,"fixing_angle_side_%s_%d"%(s,j),(.4,6.0,8.0),(s*(xo+.15),-d/2+ft+4.5,zc),"metal_dark",.5)
+   cube(o,"fixing_angle_stud_%s_%d"%(s,j),(min(2.0,w/2-xo-.2),.4,8.0),(s*(xo+min(2.0,w/2-xo-.2)/2),-d/2+ft+7.3,zc),"metal_dark",.5)
  return o
 
 def ceiling_panel(p):
@@ -317,6 +316,24 @@ def ceiling_panel(p):
  return o
 
 _R10_CARPET={"linen":("wool_rug","wool_rug_clay"),"metal_dark":("wool_rug_charcoal","wool_rug")}
+# Round-12 (floor_finish only): field ramp (None = stock wool colours) and a one-shade-deeper
+# self-coloured ramp for the serged edge, as Form-local variants of the stock wool-rug graph.
+_R12_CARPET_TONES={"linen":(("#B8A88C","#E9DFCB"),("#A8977A","#D3C6AE")),
+                   "metal_dark":((None),("#3D3B38","#5E5C57"))}
+
+def _r12_hash(i,j):
+ v=math.sin(i*127.1+j*311.7)*43758.5453
+ return v-math.floor(v)
+
+def _r12_noise(x,y,cell):
+ # smooth value noise 0..1 on a `cell` cm lattice (floor_finish only)
+ gx,gy=x/cell,y/cell;i,j=math.floor(gx),math.floor(gy);fx,fy=gx-i,gy-j
+ fx,fy=fx*fx*(3-2*fx),fy*fy*(3-2*fy)
+ a,b=_r12_hash(i,j),_r12_hash(i+1,j);c,e=_r12_hash(i,j+1),_r12_hash(i+1,j+1)
+ return (a+(b-a)*fx)*(1-fy)+(c+(e-c)*fx)*fy
+
+def _r12_ss(t):
+ t=max(0.0,min(1.0,t));return t*t*(3-2*t)
 
 def _r10_rrect_loop(hx,hy,r,z,steps=4):
  # round-10 private helper (floor_finish only): closed rounded-rectangle path at height z
@@ -328,19 +345,48 @@ def _r10_rrect_loop(hx,hy,r,z,steps=4):
  return pts+[pts[0]]
 
 def floor_finish(p):
- # Round-10 repair: a 1.45 cm bordered wool carpet. Tufted wool pile (procedural heathered tufts),
- # a contrasting carved border band raised 1 mm above the field, a rolled whipped binding cord all
- # round the edge, and a thin rubber-felt underlay held 2 cm inside the edge (no dark plate line).
+ # Round-12 repair (review: flat cream colour with no pile, a printed-looking pink border stripe,
+ # and a hard 1.45 cm slab with a dark rim that read as a mat). Now a plain wool carpet:
+ # - no contrasting border: one heathered field colour;
+ # - real pile relief: an open tufted sheet of soft tuft clumps (2.4 cm and 0.9 cm smooth noise
+ #   over a slow 11 cm undulation, 1.2-4.9 mm high) over a 1.0 cm carpet body, in the stock
+ #   tufted wool material (linen: a slightly deeper heathered oat ramp);
+ # - a soft rounded body edge wrapped by a 1.2 cm self-coloured serged (overlocked) edge cord in a
+ #   slightly darker tone of the same wool, no underlay line and no hard rim.
+ # The tallest tuft is exactly 1.45 cm; the serged edge reaches the outer w x d.
+ from interior_engine.catalog.items._decor import mesh_object
  w,d=p["width"],p["depth"];o=root("floor_finish_carpet")
- field,accent=_R10_CARPET.get(p["finish"],_R10_CARPET["linen"])
- cube(o,"carpet_underlay",(w-4,d-4,.4),(0,0,.2),"rubber_black",.1)
- cube(o,"pile_field",(w-2.2,d-2.2,1.0),(0,0,.85),field,1.5)
- bw=min(6.0,w*.03);ins=min(10.0,w*.05)+bw/2
- yb=d/2-ins;xb=w/2-ins
- for s in (-1,1):
-  cube(o,"border_band_x_%s"%s,(2*xb+bw,bw,.45),(0,s*yb,1.225),accent,.5)
-  cube(o,"border_band_y_%s"%s,(bw,2*yb-bw,.45),(s*xb,0,1.225),accent,.5)
- line(o,"edge_binding",_r10_rrect_loop(w/2-.65,d/2-.65,2.0,.8),6.5,accent)
+ fin=p["finish"] if p["finish"] in _R12_CARPET_TONES else "linen"
+ base=_R10_CARPET[fin][0]
+ framp,eramp=_R12_CARPET_TONES[fin]
+ fmat=_r11_mat(base,"carpet_field_r12_"+fin,ramp=framp) if framp else create(base)
+ emat=_r11_mat(base,"carpet_edge_r12_"+fin,ramp=eramp)
+ body=cube(o,"carpet_body",(w-1.6,d-1.6,1.0),(0,0,.5),base,0)
+ bv=body.modifiers.new("soft_pile_edge","BEVEL");bv.width=.0035;bv.segments=4
+ body.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
+ _r11_use(body,fmat)
+ # tufted pile sheet (open sheet; its rim tucks 0.4 mm into the body top under the serged edge)
+ a,b=w/2-1.4,d/2-1.4
+ step=max(.9,math.sqrt(4*a*b/52000.0))
+ nx,ny=max(4,int(2*a/step)),max(4,int(2*b/step))
+ raw=[]
+ for j in range(ny+1):
+  y=-b+2*b*j/ny
+  for i in range(nx+1):
+   x=-a+2*a*i/nx
+   s=_r12_ss(min(a-abs(x),b-abs(y))/2.2)
+   v=.5*_r12_noise(x+211.3,y+87.9,2.4)+.3*_r12_noise(x-64.2,y+153.7,.9)+.2*_r12_noise(x+39.5,y-301.1,11.0)
+   raw.append((x,y,s,v))
+ peak=max(v for x,y,s,v in raw if s>=.999) if any(s>=.999 for x,y,s,v in raw) else max(v for _,_,_,v in raw)
+ V=[(x,y,.96+s*(.12+.37*min(1.0,v/peak))) for x,y,s,v in raw]
+ F=[]
+ for j in range(ny):
+  for i in range(nx):
+   k=j*(nx+1)+i;F.append((k,k+1,k+nx+2,k+nx+1))
+ sheet=mesh_object(o,"pile_tufts",V,F,[base],smooth=True)
+ _r11_use(sheet,fmat)
+ # serged edge cord round the whole perimeter (outer edge exactly at w/2, d/2; sits on the floor)
+ _r11_use(line(o,"edge_binding",_r10_rrect_loop(w/2-.6,d/2-.6,1.0,.6),6.0,base),emat)
  return o
 
 def air_conditioner(p):

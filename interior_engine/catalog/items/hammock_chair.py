@@ -1,6 +1,6 @@
 """Freestanding suspended hammock chair with tripod support, hanging ropes and cloth sling."""
 import math
-from interior_engine.catalog.modeling import root,cylinder,line
+from interior_engine.catalog.modeling import root,cylinder,line,soft
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
 from interior_engine.catalog.items._decor import mesh_object
@@ -53,7 +53,12 @@ def _sling(o,w,yb,zb,zs,fabric):
  back=[V[top[0][i]] for i in range(NU)];front=[V[top[M-1][i]] for i in range(NU)]
  line(o,"hammock_back_sling",[(x,y-N[0][0]*t/2,z-N[0][1]*t/2) for x,y,z in back],13,fabric)
  line(o,"front_lip_hem",[(x,y-N[-1][0]*t/2,z-N[-1][1]*t/2) for x,y,z in front],13,fabric)
- return back[0],back[-1],front[0],front[-1]
+ # 2026-11-18 r12: rolled side hems along both free edges, so the whole rim is a bound edge
+ sides=[]
+ for nm,i in (("left",0),("right",NU-1)):
+  edge=[(V[top[j][i]][0],V[top[j][i]][1]-N[j][0]*t/2,V[top[j][i]][2]-N[j][1]*t/2) for j in range(M)]
+  line(o,"side_hem_"+nm,edge,11,fabric);sides.append(edge)
+ return back[0],back[-1],front[0],front[-1],sides
 def stand(p):
  o=root("hammock_chair_stand");w=p["width"];h=p["height"];m=p["frame"];fabric=p["fabric"]
  # 2026-11-13 Claude P1 (Mac QA: span=165 measured 149.9 cm; legs 1.02 cm below floor):
@@ -61,29 +66,49 @@ def stand(p):
  # dimension across is one side (R*sqrt(3)) plus both floor-grip radii, not 2R. Legs now
  # start on top of the 2 cm floor grips so the tilted tube end cap never dips below z=0.
  # 2026-11-14 form QA r2 (stand_proportions): 4.2 cm radius tubes (8.4 cm dia) on 4.5 cm grips.
+ # 2026-11-18 r12: tripod turned so one leg stands straight behind the sitter (+y) and the two
+ # front legs are mirror images at +-x; each leg is one smooth bent arc (quadratic Bezier, no
+ # kink) ending inside a closed cast apex hub in the frame finish (no white cap). A swivel and a
+ # forged eye ring hang under the hub; the ropes gather in that ring.
  grip_r=4.5;grip_h=2.0
  leg=(p["span"]-2*grip_r)/math.sqrt(3)
- for i in range(3):
-  a=math.tau*i/3
+ for i,a in enumerate((math.pi/2,math.pi/2+math.tau/3,math.pi/2+2*math.tau/3)):
   x=leg*math.cos(a);y=leg*math.sin(a)
-  line(o,"angled_tripod_leg_%d"%i,[(x,y,grip_h),(x*.30,y*.30,h-18),(0,0,h-6)],42,m)
-  cylinder(o,"floor_grip_%d"%i,grip_r,grip_h,(x,y,grip_h/2),"metal_dark",24,.5)
- cylinder(o,"top_suspension_eye",4.5,4,(0,0,h-4),"stainless",24,.5)
+  P0=(x,y,grip_h);Cc=(x*.22,y*.22,h-30);P2=(0,0,h-6)
+  arc=[tuple((1-u)**2*P0[k]+2*u*(1-u)*Cc[k]+u*u*P2[k] for k in range(3)) for u in [n/12 for n in range(13)]]
+  line(o,"angled_tripod_leg_%d"%i,arc,42,m)
+  cylinder(o,"floor_grip_%d"%i,grip_r,grip_h,(x,y,grip_h/2),"rubber_black",24,.5)
+ cylinder(o,"top_suspension_eye",6.0,8.0,(0,0,h-6),m,32,1.5)
+ cylinder(o,"apex_swivel",1.3,4.0,(0,0,h-11.5),"stainless",24,.3)
+ eye=[(1.9*math.sin(math.tau*k/16),0,h-15.2+1.9*math.cos(math.tau*k/16)) for k in range(16)]
+ line(o,"apex_eye_ring",eye+[eye[0]],6,"stainless")
+ cylinder(o,"rope_gather_lashing",1.5,2.6,(0,0,h-18.6),p["rope"],24,.4)
  # Spreader hangs plumb under the eye; two ropes eye -> spreader ends, then the sling's back hem
  # and front lip are tied to the same spreader ends, so every rope ends on a real part.
  yb=0.0;zb=h*.55;zs=h*.32;xb=w*.40
  for i,x in enumerate((-xb,xb)):
-  line(o,"suspension_rope_%d"%i,[(0,0,h-6),(x,yb,zb+1.5)],9,p["rope"])
+  line(o,"suspension_rope_%d"%i,[(0,0,h-17.6),(x,yb,zb+1.5)],9,p["rope"])
  line(o,"wooden_spreader",[(-w*.45,yb,zb),(w*.45,yb,zb)],23,"walnut")
  for side,x in (("left",-w*.45),("right",w*.45)):
   cylinder(o,"spreader_end_cap_"+side,2.6,1.2,(x,yb,zb),"walnut",20,.3).rotation_euler=(0,math.pi/2,0)
- bl,br,fl,fr=_sling(o,w,yb,zb,zs,fabric)
- for side,x,b,f in (("left",-xb,bl,fl),("right",xb,br,fr)):
+ bl,br,fl,fr,sides=_sling(o,w,yb,zb,zs,fabric)
+ for side,x,b,f,edge in (("left",-xb,bl,fl,sides[0]),("right",xb,br,fr,sides[1])):
+  # rope lashing wrapped round the spreader where every rope of this side is tied on
+  cylinder(o,"spreader_rope_lashing_"+side,3.1,3.2,(x,yb,zb),p["rope"],24,.5).rotation_euler=(0,math.pi/2,0)
   line(o,"back_hang_rope_"+side,[(x,yb,zb-1.5),b],9,p["rope"])
   line(o,"side_fabric_tension_"+side,[(x,yb,zb-1.5),f],9,p["rope"])
- set_dynamic(o,component_rules={"fixed_parts":["top_suspension_eye","wooden_spreader"],"repeat_modules":["angled_tripod_leg_%d"%i for i in range(3)],"material_slots":{"stand":"metal_or_wood","sling":"fabric","ropes":"rope"},"anchor_rules":{"occupant_load_test_required":True,"swivel_not_animated":True}})
+  ends=[b,f]
+  for k,j in enumerate((len(edge)//3,2*len(edge)//3)):
+   line(o,"side_hem_rope_%s_%d"%(side,k),[(x,yb,zb-1.5),edge[j]],8,p["rope"]);ends.append(edge[j])
+  for k,e in enumerate(ends):
+   cylinder(o,"hem_knot_%s_%d"%(side,k),1.4,2.4,e,p["rope"],16,.5)
+ # loose seat and back cushions resting in the sling (contrasting woven fabric)
+ cf="linen_oat" if fabric!="linen_oat" else "sofa_fabric"
+ soft(o,"seat_cushion",(w*.56,18,8.8),(0,yb-12,zs+4.6),cf,3.2)
+ soft(o,"back_cushion",(w*.52,9,28),(0,yb+2.5,zs+18),cf,3.2)
+ set_dynamic(o,component_rules={"fixed_parts":["top_suspension_eye","wooden_spreader","seat_cushion","back_cushion"],"repeat_modules":["angled_tripod_leg_%d"%i for i in range(3)],"material_slots":{"stand":"metal_or_wood","sling":"fabric","ropes":"rope"},"anchor_rules":{"occupant_load_test_required":True,"swivel_not_animated":True}})
  return o
 def install(register):
  p={"width":number("width",95,80,118,"Hammock seat occupied width"),"height":number("height",192,170,215,"Tripod overall height"),"span":number("span",165,145,195,"Tripod outer ground footprint across (widest, incl. floor grips)"),"frame":choice("metal_dark",("metal_dark","stainless","brass"),"Standalone mast material"),"fabric":choice("sofa_fabric",("sofa_fabric","linen_oat","fabric_clay"),"Suspended sling"),"rope":choice("linen_oat",("linen_oat","fabric_ink"),"Rope approximation")}
- md={"bbox_cm":{"min":[-49.53,-82.5,0],"max":[94.57,82.5,190],"size":[144.1,165,190]},"mount":"floor","role":"seating","clearance_cm":{"perimeter":85},"support_surfaces":[],"description":"Independent three-leg hanging chair with ropes, spreader and curved upholstered sling. Structural safety load must be tested by real manufacturer."}
+ md={"bbox_cm":{"min":[-82.5,-49.53,0],"max":[82.5,94.57,190],"size":[165,144.1,190]},"mount":"floor","role":"seating","clearance_cm":{"perimeter":85},"support_surfaces":[],"description":"Independent three-leg hanging chair with ropes, spreader and curved upholstered sling. Structural safety load must be tested by real manufacturer."}
  register("hammock_chair","stand",stand,p,md,[{"relation":"floor","description":"Dedicated level space and large swing clearance; this 3D design is non-load-rated."}],catalog_label_params=["height","width","fabric"])

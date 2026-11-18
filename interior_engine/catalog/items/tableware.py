@@ -335,27 +335,17 @@ def _hero_tumbler(o, part, R, H, wall, fill, x, y, z):
         outer.append((rb + (R - rb) * t, zz))
     prof = vessel_profile(outer, wall, floor_t, .1, .45)
     seg = 96
-    nfl = 16                                                     # 6 mesh columns per flute
-    depth = min(.1, .4 * wall)
-    o0, o1 = 4, 4 + len(outer) - 1                               # outer-wall points of prof
-    z_lo, z_hi = rh + .15, .52 * H
-
-    def cut(k, r, zz, a):
-        if k < o0 or k > o1 or zz <= z_lo:
-            return 0.0
-        e = min(1.0, (zz - z_lo) / .5) * max(0.0, min(1.0, (z_hi - zz) / (.14 * H)))
-        e = e * e * (3 - 2 * e)
-        return depth * e * (.5 - .5 * math.cos(nfl * a)) ** .8
-    ob = _offset(_lathe_cut(o, part, prof, seg, cut), x, y, z)
-    use_material(ob, clear_glass("glass_tumbler_wall", "#86A8A2", .32, .03))
-    n_out = 4 + len(outer)                                       # first lip point index
-    lip0 = n_out - 1                                             # segment outer top -> lip
-    _film_segments(ob, prof, seg, clear_glass("glass_tumbler_rim", "#45605C", .62, .03),
-                   lambda k, a, b: lip0 <= k <= lip0 + 5)
-    _film_segments(ob, prof, seg, clear_glass("glass_tumbler_base", "#5F807C", .55, .03),
-                   lambda k, a, b: (k < lip0 and max(a[1], b[1]) <= floor_t + .12) or k >= len(prof) - 3)
+    # 2026-11-18 repair r12 (review: water body milky / nearly opaque, speckled noise in the
+    # base): back to the pattern of the approved, published vase/bud glass. No cut flutes and no
+    # stacked denser films (rim / base / water-surface layers sorted over each other into a
+    # speckled, milky mass); the whole tumbler is ONE alpha-blended clear glass (the vase's
+    # values) and the water is ONE pale-blue clear body (clear_water, the vase's water). The
+    # smooth taper, rounded heel, heavy solid base and meniscus geometry are kept.
+    ob = _offset(_lathe_cut(o, part, prof, seg, lambda k, r, zz, a: 0.0), x, y, z)
+    use_material(ob, clear_glass("glass_tumbler_plain"))
     if fill > 0:
-        chain = list(reversed(prof[4 + len(outer) + 5:]))      # inner wall, z ascending
+        n_lip = 4 + len(outer) + 5
+        chain = list(reversed(prof[n_lip:]))                   # inner wall, z ascending
         last_r = chain[2][0]
         rin = lambda zz: _ring_r(chain[2:], zz)
         top = floor_t + (H - floor_t) * fill
@@ -365,11 +355,7 @@ def _hero_tumbler(o, part, R, H, wall, fill, x, y, z):
         # meniscus: the surface climbs ~1 mm up the wall, flat in the middle
         wp += [(rin(top + .1) - g, top + .1), (rin(top) - .16, top + .03), (rin(top) - .45, top + .006), (0, top)]
         w = _offset(lathe(o, part + "_water", wp, "water_clear", seg), x, y, z)
-        # a tinted body (the far wall stays visible through it) and a denser film on the
-        # meniscus + surface, so the fill level reads as a clear waterline ellipse.
-        use_material(w, clear_glass("water_tumbler_body", "#7DB4CB", .36, .02))
-        _film_segments(w, wp, seg, clear_glass("water_tumbler_surface", "#4F93AE", .60, .02),
-                       lambda k, a, b: k >= len(wp) - 4)
+        use_material(w, clear_water())
     return H
 
 

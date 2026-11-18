@@ -466,13 +466,14 @@ def tabletop(p):
     sp = p["species"]
     if sp == "snake":
         V, F, FM, UV = _snake_clumps(r, (0.0, 0.0, soil_z), p["height"], p["spread"], r_in)
-        ob = mesh_object(o, "leaves", V, F, ["leaf_dark", "leaf_olive", "leaf_green", "leaf_sage"], FM)
-        # r9: the cross-banding is carried by the faces (three plain leaf tones), not by a
-        # stretched noise texture, so it is horizontal on every blade in every renderer.
-        ob.data.materials[0] = _snake_tone("leaf_snake_dark", ("#25351F", "#35472D"))
+        # 2026-11-18 repair r12 (review: the per-face cross-banding read as a coarse pixelated
+        # chevron / checker, repeating identically leaf to leaf): no banding at all. Each blade
+        # is one smooth deep-green leaf (fine stock leaf grain only) with the creamy
+        # 'Laurentii' margin - a plain, clean catalogue snake plant. Geometry is unchanged.
+        FM = [1 if m == 1 else 0 for m in FM]
+        ob = mesh_object(o, "leaves", V, F, ["leaf_dark", "leaf_olive"], FM)
+        ob.data.materials[0] = _snake_tone("leaf_snake_plain", ("#2C4426", "#3E5834"))
         ob.data.materials[1] = _snake_margin_material()
-        ob.data.materials[2] = _snake_tone("leaf_snake_mid", ("#4D6245", "#5E7355"))
-        ob.data.materials[3] = _snake_tone("leaf_snake_pale", ("#8FA186", "#A5B59B"))
         set_dynamic(o, decor=decor_meta(o, "plant", "round", "surface", base_part="pot"))
         return o
     elif sp == "rosette":
@@ -548,7 +549,7 @@ def install(register):
           "spread": unitless(number("spread", 1.0, .7, 1.3, "Spread / leaf width multiplier")),
           "leaf_scale": unitless(number("leaf_scale", 1.0, .75, 1.25, "Leaf length multiplier (rosette / trailing)")),
           "seed": seed(5)}
-    tmd = meta(22, 38, "surface", "surface", "Small potted plant for a table, sideboard or shelf: default a Sansevieria 'Laurentii' rosette of solid banded, yellow-edged blades in a glazed cylinder pot.", {"top": 3})
+    tmd = meta(22, 38, "surface", "surface", "Small potted plant for a table, sideboard or shelf: default a Sansevieria 'Laurentii' rosette of solid deep-green, yellow-edged blades in a glazed cylinder pot.", {"top": 3})
     # r9: one centred rosette of thirteen thick banded blades; computed from the default geometry
     # (pot rim +/-6.5 cm; foliage x -6.978..7.937, y -8.043..7.054, tallest tip 37.978)
     tmd["bbox_cm"] = {"min": [-6.978, -8.043, 0.0], "max": [7.937, 7.054, 37.978], "size": [14.915, 15.097, 37.978]}

@@ -1,5 +1,5 @@
-"""S1 slot 61: filled duvet cover: pillowy, billowed envelope with a thin sewn edge, contrast welt
-cord on the edge shoulder and a straight buttoned envelope flap (brass buttons) across the foot end."""
+"""S1 slot 61: filled duvet cover, shown turned down: a plump, softly billowed filled envelope with
+rounded sewn edges whose head end is folded back over itself in one soft roll (repair r12)."""
 import math
 from interior_engine.catalog.modeling import root,line,cylinder
 from interior_engine.catalog.items._decor import mesh_object
@@ -135,135 +135,115 @@ def _duvet_fabric(fabric):
     return m
 
 
+def _edge_axis(lo, hi, step, ramp, ne=10):
+    """Samples from lo to hi: about `step` apart in the middle, refined over the last `ramp` cm
+    at both ends (ne steps, finest at the seam where the filled section turns vertical)."""
+    L = hi - lo
+    ramp = min(ramp, L / 3)
+    mid = [lo + ramp + (L - 2 * ramp) * k / max(1, int(round((L - 2 * ramp) / step))) for k in range(max(1, int(round((L - 2 * ramp) / step))) + 1)]
+    head = [lo + ramp * (k / ne) ** 1.6 for k in range(ne)]
+    tail = [hi - ramp * (k / ne) ** 1.6 for k in range(ne - 1, -1, -1)]
+    return head + mid + tail
+
+
+def _loft(e, E):
+    """Thickness factor of a filled cover at e cm in from its sewn seam (0 at the seam)."""
+    t = max(0.0, min(1.0, e / E))
+    return (1 - (1 - t) ** 3) ** (1 / 3)
+
+
 def generate(p):
-    w,d,h=p["width"],p["depth"],p["height"]
-    o=root("bed_linen_duvet_cover")
-    fabric=p["fabric"]
-    # One closed, smooth-shaded filled envelope: flat resting underside, thin sewn edge, pillowy body.
-    # 2026-11-17 repair r9 (review: still a flat rigid slab / mat with no soft volume, no visible
-    # weave, a flap + buttons like a printed sticker, piping that barely reads):
-    # - real duvet volume: the filling sits in 4 x 4 soft box-stitched pockets (~48 cm). Each
-    #   pocket is a crowned puff and the gently wandering stitch channels between them are ~3 cm
-    #   deep, so the top shades as a lofty quilt in every view and the side silhouette is a row
-    #   of pillows, consistent with the top; broad billows and soft creases ride on the puffs;
-    # - the tallest puff is exactly `height`; the sewn edge stays thin (.26 h);
-    # - a real envelope flap: a 21 cm band 1.6 cm proud of the foot end, nearly full width, with
-    #   a welt cord along its open edge and domed 5 cm buttons seated on it;
-    # - a fat 1.8 cm contrast welt cord on the edge shoulder;
-    # - linen = duvet-only coarse slub weave variant (_duvet_fabric).
-    r=min(h*.22,2.4)                      # horizontal radius of the sewn edge
-    a,b=w/2-r,d/2-r
-    zc=h*.14                              # seam (equator) height of the edge
-    rz_dn=zc; rz_up=h*.12                 # bottom rests on z=0; edge top at .26h
-    E=zc+rz_up
-    rise=min(30.0,.32*min(a,b))           # the top reaches body height this far in from the edge
-    rc=min(10.0,a*.2,b*.2)
-    base=_outline(a,b,rc,step=2.5)
-    n=len(base)
-    ol=[]
-    for i,(x,y,nx,ny) in enumerate(base):
-        t=2*math.pi*i/n
-        wob=-.4*(1+.6*math.sin(5*t+.8)+.4*math.sin(11*t+2.3))   # 0 .. -.8 cm, inward only
-        ol.append((x+nx*wob,y+ny*wob,nx,ny))
-    FLAP=25.0                             # plain foot band that carries the envelope flap (cm)
-    ncx=max(2,int(round(2*a/49.0))); cw=2*a/ncx
-    ncy=max(2,int(round((2*b-FLAP)/48.0))); ch=(2*b-FLAP)/ncy
+    """2026-11-18 repair r12. Seven rounds of a flat lofted slab with quilting, a buttoned flap
+    and contrast piping were rejected (a 10 cm board with faint puffs, no weave, pasted-on
+    buttons, a hard outline). This is the conventional catalogue view of a filled duvet cover
+    instead: the cover lies on its bed with the head end TURNED DOWN - folded back over itself
+    in one soft roll - so the photograph shows the duvet's real loft and the fabric bending.
+    - one closed, smooth-shaded filled envelope swept along a side-view path (flat layer ->
+      half-round fold of radius h/2 + .3 -> the turned-back layer lying on top, 40 cm long);
+    - the filling is plump in the middle and runs out to a soft knife-edge seam over the last
+      12 cm on every side (no piping, no flap, no buttons - the closure sits underneath);
+    - broad, low billows of the filling (thickness 90-100 %), never quilted pockets;
+    - the two layers never touch (>= 0.6 cm gap), the bottom rests on z = 0;
+    - linen = the duvet-only coarse slub weave variant (_duvet_fabric).
+    width / depth = the cover itself (the unfolded length is exactly `depth`); height = the
+    filled thickness of one layer."""
+    w, d, h = p["width"], p["depth"], p["height"]
+    o = root("bed_linen_duvet_cover")
+    fabric = p["fabric"]
+    a = w / 2
+    g = .6                                           # gap under the turned-back layer
+    rc = (h + g) / 2                                 # fold radius of the mid-surface
+    Lf = min(40.0, d * .22)                          # turned-back length
+    L1 = d - math.pi * rc - Lf                       # flat lower layer
+    E = min(12.0, a * .3, L1 * .3)                   # seam run-out
+    S = d
+    ss = _edge_axis(0.0, S, 1.6, E)
+    a0, a1 = L1, L1 + math.pi * rc
+    nfold = max(16, int(round(math.pi * rc / .6)))
+    ss = sorted(set([round(x, 6) for x in ss if not (a0 - .4 < x < a1 + .4)] + [a0 + (a1 - a0) * k / nfold for k in range(nfold + 1)]))
+    y0 = -L1 / 2 - rc / 2                            # roughly centres the folded footprint
 
-    def shoulder(t):
-        return math.sin(math.pi/2*max(0.0,min(1.0,t/rise)))**1.25
+    # Per column x the lower layer lies on z = 0 (its top bulges by the local thickness t), the
+    # turned-back layer lies on z = h + g, and the mid-surface turns through a half-round of
+    # radius rc between them; the fold thickness is h * loft(x). Toward the sewn seam both faces
+    # roll in (the underside lifts by up to .3 h), so the seam is a soft rounded edge with no
+    # flat face running into it.
+    def station(sv, x, tf, t, base):
+        if sv <= a0:
+            return y0 + sv, base + t / 2, 0.0, 1.0
+        if sv >= a1:
+            return y0 + L1 - (sv - a1), h + g + base + t / 2, 0.0, -1.0
+        ang = (sv - a0) / rc
+        return y0 + L1 + rc * math.sin(ang), base + tf / 2 + rc - rc * math.cos(ang), -math.sin(ang), math.cos(ang)
 
-    def body(px,py):
-        """Rise above the sewn edge, in units of the loft (about 0 .. 1)."""
-        S=shoulder(a-abs(px))*shoulder(b-abs(py))
-        m=_smooth((py+b-FLAP)/8.0)                          # 0 on the foot band (flap zone)
-        if m<=0:
-            return .72*S
-        xw=px+2.2*math.sin(py*.045+1.1); yw=py+2.2*math.sin(px*.05+2.0)
-        fx=abs(((xw+a)/cw)%1.0-.5)*2                        # 0 pocket centre .. 1 stitch channel
-        fy=abs((max(0.0,yw+b-FLAP)/ch)%1.0-.5)*2
-        dx=(1-fx)*cw/2; dy=(1-fy)*ch/2
-        seam=max(math.exp(-(dx/5.5)**2),math.exp(-(dy/5.5)**2))
-        dome=math.sqrt(max(0.0,math.cos(math.pi/2*fx)*math.cos(math.pi/2*fy)))
-        bl,cr=_relief(px,py)
-        puff=(1-.42*seam)*(.78+.22*dome)+(.06*bl+.05*cr)*(1-.6*seam)
-        return S*(.72*(1-m)+m*puff)
-
-    peak=1e-6
-    gx=int(a/2.5); gy=int(b/2.5)
-    for i in range(-gx,gx+1):
-        for j in range(-gy,gy+1):
-            peak=max(peak,body(i*2.5,j*2.5))
-    loft=(h-E)/peak                                         # tallest puff == h
-
-    def top_z(px,py):
-        return min(h,E+loft*body(px,py))
-
-    def edge_pt(x,y,nx,ny,ph):
-        px,py=x+nx*r*math.cos(ph),y+ny*r*math.cos(ph)
-        if ph<0:
-            z=zc+rz_dn*math.sin(ph)
-        else:
-            z=zc+(top_z(x,y)-zc)*math.sin(ph)               # the relief runs out over the edge
-        return (px,py,max(0.0,z))
-
-    K=int(round(min(a,b)/2.5)); V=[]; rings=[]
-    def ring(pts):
-        rings.append(list(range(len(V),len(V)+len(pts)))); V.extend(pts)
-    # bottom interior (flat, resting), outward
-    for sc in (.34,.67):
-        ring([(x*sc,y*sc,0.0) for x,y,_,_ in ol])
-    # sewn perimeter edge, bottom -> top
-    for j in range(0,13):
-        ph=-math.pi/2+math.pi*j/12
-        ring([edge_pt(x,y,nx,ny,ph) for x,y,nx,ny in ol])
-    # top interior, inward, lofted and quilted
-    for k in range(K-1,0,-1):
-        sc=k/K
-        ring([(x*sc,y*sc,top_z(x*sc,y*sc)) for x,y,_,_ in ol])
-    bot=len(V); V.append((0.0,0.0,0.0))
-    top=len(V); V.append((0.0,0.0,top_z(0.0,0.0)))
-    F=[]
-    for A,B in zip(rings,rings[1:]):
-        for i in range(n):
-            k=(i+1)%n; F.append((A[i],A[k],B[k],B[i]))
-    for i in range(n):
-        k=(i+1)%n
-        F.append((bot,rings[0][k],rings[0][i])); F.append((rings[-1][i],rings[-1][k],top))
-    cloth=_duvet_fabric(fabric)
-    mesh_object(o,"filled_envelope",V,F,[fabric],smooth=True).data.materials[0]=cloth
-    # Contrast welt cord sewn on the upper shoulder of the edge (partly embedded).
-    pipe=PIPING[fabric]
-    ph_s=math.radians(22); cord=min(.9,h*.09)
-    seam=[]
-    for x,y,nx,ny in ol:
-        px,py,pz=edge_pt(x,y,nx,ny,ph_s)
-        seam.append((px+nx*cord*.2*math.cos(ph_s),py+ny*cord*.2*math.cos(ph_s),max(cord+.02,pz+cord*.2*math.sin(ph_s))))
-    PV,PF=[],[]
-    _tube_loop(PV,PF,seam,cord,10)
-    mesh_object(o,"perimeter_piping",PV,PF,[pipe],smooth=True)
-    # Envelope flap across the foot end (-Y) on the plain foot band: a band standing proud of it.
-    pw=max(30.0,2*a-14.0)
-    y0,y1=-b+2.5,-b+FLAP-1.5
-    FT=min(1.6,h*.16)                     # flap top above the envelope surface
-    BV,BF=[],[]
-    _band(BV,BF,-pw/2,pw/2,y0,y1,max(8,int(pw/2.5)),8,lambda x,y:top_z(x,y)+FT,lambda x,y:top_z(x,y)-.4)
-    mesh_object(o,"foot_flap",BV,BF,[fabric],smooth=True,bevel_mm=4.0).data.materials[0]=cloth
-    # welt cord along the open (head-side) edge of the flap, following the surface
-    ys=y1-1.2
-    npt=max(8,int(pw/6.0))
-    xs=[-pw/2+1.2+(pw-2.4)*i/npt for i in range(npt+1)]
-    line(o,"flap_topstitch",[(x,ys,top_z(x,ys)+FT+.1) for x in xs],5.5,pipe)
-    nb=max(3,int(pw/36))
-    yb=(y0+y1)/2-1.0
-    tilt=math.atan(top_z(0.0,yb+.5)-top_z(0.0,yb-.5))
-    for i in range(nb):
-        x=-pw/2+pw*(i+.5)/nb
-        # domed 5 cm button, 1.4 cm tall, square on the flap and sunk 0.3 cm into it
-        bt=cylinder(o,"closure_button_%02d"%i,2.5,1.4,(x,yb,top_z(x,yb)+FT+.4),"brass",40,5.0)
-        bt.rotation_euler=(tilt,0.0,0.0)
-    set_dynamic(o,component_rules={"topology":"filled_sewn_envelope_box_quilted_piping_top_foot_flap_buttons",
-        "material_slots":{"shell":fabric,"piping":pipe,"closure":"brass"},
-        "stretch_zone":["width","depth"],"not_physical_simulation":True})
+    xs = _edge_axis(-a, a, 1.6, E)
+    nu, nv = len(xs), len(ss)
+    top, bot, V = {}, {}, []
+    for j, sv in enumerate(ss):
+        fs = _loft(min(sv, S - sv), E)
+        upper = sv > a0
+        near = _smooth(min(abs(sv - a0), abs(sv - a1)) / 10.0) if not (a0 < sv < a1) else 0.0
+        for i, x in enumerate(xs):
+            fx = _loft(a - abs(x), E)
+            tf = h * fx
+            base = .3 * h * (1 - fx * fs)
+            rim = i in (0, nu - 1) or j in (0, nv - 1)
+            if rim:
+                py, pz, ny, nz = station(sv, x, 0.0, 0.0, .3 * h)
+                top[i, j] = bot[i, j] = len(V); V.append((x, py, pz)); continue
+            if a0 < sv < a1:
+                t = tf
+            else:
+                bl, cr = _relief(x + (37.0 if upper else 0.0), y0 + (sv if not upper else L1 - (sv - a1)))
+                t = h * fx * fs * (1 - near * (.05 - .05 * bl + .03 * max(0.0, cr)))
+            t = min(h, max(.05, t))
+            py, pz, ny, nz = station(sv, x, tf, t, base)
+            top[i, j] = len(V); V.append((x, py + ny * t / 2, pz + nz * t / 2))
+            bot[i, j] = len(V); V.append((x, py - ny * t / 2, pz - nz * t / 2))
+    # rest on z = 0 and centre the folded footprint on y = 0
+    ymin = min(v[1] for v in V); ymax = max(v[1] for v in V)
+    cyy = (ymin + ymax) / 2
+    V = [(x, y - cyy, z) for x, y, z in V]
+    F = []
+    for j in range(nv - 1):
+        for i in range(nu - 1):
+            qt = (top[i, j], top[i + 1, j], top[i + 1, j + 1], top[i, j + 1])
+            qb = (bot[i, j], bot[i, j + 1], bot[i + 1, j + 1], bot[i + 1, j])
+            if i in (0, nu - 2) and j in (0, nv - 2):
+                # corner cells: three seam vertices shared by both faces -> split through the
+                # interior vertex (as cushion._body_pillow), never along the seam-to-seam diagonal
+                for q in (qt, qb):
+                    if (i == 0) == (j == 0):
+                        F += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]
+                    else:
+                        F += [(q[0], q[1], q[3]), (q[1], q[2], q[3])]
+                continue
+            F.append(qt); F.append(qb)
+    cloth = _duvet_fabric(fabric)
+    mesh_object(o, "filled_envelope", V, F, [fabric], smooth=True).data.materials[0] = cloth
+    set_dynamic(o, component_rules={"topology": "filled_sewn_envelope_turned_down_fold",
+        "material_slots": {"shell": fabric},
+        "stretch_zone": ["width", "depth"], "not_physical_simulation": True})
     return o
 
 def install(register):
@@ -273,10 +253,12 @@ def install(register):
         "depth":number("depth",d,180,260,"Duvet cover length cm"),
         "height":number("height",h,4,12,"Filled envelope thickness cm"),
         "fabric":choice("linen",["linen","cotton","velvet"],"Shell fabric PBR material")}
-    # bbox = computed default build (r9): fat welt cord on the edge shoulder, tallest puff == height
-    md={"bbox_cm":{"min":[-100.8,-110.87,0],"max":[100.91,110.88,10.0],"size":[201.71,221.75,10.0]},
+    # bbox = computed default build (r12): the cover (220 cm long unfolded) lies with its head end
+    # turned back 40 cm over itself, so the folded footprint is 173.65 cm and the two layers
+    # stand 2 h + 0.6 cm tall.
+    md={"bbox_cm":{"min":[-100.0,-86.83,0],"max":[100.0,86.83,20.6],"size":[200.0,173.65,20.6]},
         "mount":"surface","role":"bedding","clearance_cm":{"front":0,"side":0,"behind":0},
-        "support_surfaces":[],"description":"Filled duvet cover: lofty box-quilted envelope of soft puffs with stitch channels and soft creases, thin sewn edge, contrast welt cord and a raised buttoned envelope flap with brass buttons across the foot end."}
+        "support_surfaces":[],"description":"Filled duvet cover lying on the bed with the head end turned down: a plump, softly billowed envelope with rounded sewn edges, folded back over itself in one soft roll."}
     register("bed_linen","duvet_cover",generate,ps,md,
         [{"relation":"surface","description":"Place on mattress, not a load-bearing support."}],
         catalog_label_params=["width","depth","height","fabric"])
