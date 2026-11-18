@@ -47,6 +47,36 @@ def _spoon(V,F,FM,L=20.0):
    F.append((a[j],b[j],b[k],a[k]));FM.append(0)
   F.append((tops[-1][k],bots[-1][k],bots[-1][j],tops[-1][j]));FM.append(0)
 
+def _orient(V,F):
+ """Return F with every closed shell wound outward. The shared swept strip closes its start end
+ with an inward-wound fan; that is fixed here, locally, so the shared tableware forgings stay
+ untouched. Winding is made consistent across shared edges, then each shell is flipped if its
+ signed volume is negative."""
+ F=[tuple(f) for f in F];edge={}
+ for i,f in enumerate(F):
+  for a,b in zip(f,f[1:]+f[:1]):edge.setdefault((min(a,b),max(a,b)),[]).append(i)
+ seen=[False]*len(F)
+ for s in range(len(F)):
+  if seen[s]:continue
+  seen[s]=True;comp=[s];todo=[s]
+  while todo:
+   i=todo.pop();f=F[i]
+   for a,b in zip(f,f[1:]+f[:1]):
+    for g in edge[(min(a,b),max(a,b))]:
+     if seen[g]:continue
+     h=F[g]
+     if (a,b) in zip(h,h[1:]+h[:1]):F[g]=h[::-1]   # same direction on a shared edge: neighbour is flipped
+     seen[g]=True;comp.append(g);todo.append(g)
+  vol=0.0
+  for i in comp:
+   f=F[i];p0=V[f[0]]
+   for q in range(1,len(f)-1):
+    p1,p2=V[f[q]],V[f[q+1]]
+    vol+=p0[0]*(p1[1]*p2[2]-p1[2]*p2[1])+p0[1]*(p1[2]*p2[0]-p1[0]*p2[2])+p0[2]*(p1[0]*p2[1]-p1[1]*p2[0])
+  if vol<0:
+   for i in comp:F[i]=F[i][::-1]
+ return F
+
 def fork_knife_spoon(p):
  o=root("cutlery_set_fork_knife_spoon")
  w,d,h=p["width"],p["depth"],p["height"]
@@ -56,10 +86,10 @@ def fork_knife_spoon(p):
  for j,(name,gen,L,ht,x) in enumerate((("fork",fork,Lf,.22,-w*.36),("knife",knife,Lk,.32,0.0),("spoon",_spoon,Lf,.22,w*.36))):
   V,F,FM=[],[],[];gen(V,F,FM,L)
   dz=HT-ht   # the forging runs through the middle of its handle scale
-  mesh_object(o,name,[(vx+x,vy+y0,vz+dz) for vx,vy,vz in V],F,["stainless"],FM)
+  mesh_object(o,name,[(vx+x,vy+y0,vz+dz) for vx,vy,vz in V],_orient(V,F),["stainless"],FM)
   Ls=L*.42
   V,F,FM=[],[],[];_scale(V,F,FM,Ls)
-  mesh_object(o,"handle_%d"%j,[(vx+x,vy+y0,vz) for vx,vy,vz in V],F,[b],FM)
+  mesh_object(o,"handle_%d"%j,[(vx+x,vy+y0,vz) for vx,vy,vz in V],_orient(V,F),[b],FM)
   for k,f in enumerate((.22,.62)):
    cylinder(o,"handle_rivet_%d_%d"%(j,k),.2,.16,(x,y0+f*Ls,2*HT-.05),t,16,.3)
  return o

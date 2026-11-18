@@ -197,9 +197,13 @@ def box_uv(ob, tiles: dict[int, float]) -> None:
     bm.from_mesh(me)
     bm.verts.ensure_lookup_table()
     bm.verts.index_update()
-    for layer in list(bm.loops.layers.uv):
-        if layer.name != AUTHORED_UV:
-            bm.loops.layers.uv.remove(layer)
+    # Removing a UV layer invalidates the other layer handles, so re-fetch after every removal.
+    # (A mesh with two or more stray UV layers used to raise "layer has become invalid".)
+    while True:
+        stray = next((layer for layer in bm.loops.layers.uv if layer.name != AUTHORED_UV), None)
+        if stray is None:
+            break
+        bm.loops.layers.uv.remove(stray)
     uv = bm.loops.layers.uv.new("UVMap")
     authored = bm.loops.layers.uv.get(AUTHORED_UV)  # re-fetch: layer handles shift on removal
     mw = ob.matrix_world
