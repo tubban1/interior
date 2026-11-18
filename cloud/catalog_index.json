@@ -15363,9 +15363,9 @@
         "creases": 1.0,
         "dimple": 0.12,
         "fabric": "fabric_ochre",
-        "fill": 13,
+        "fill": 12,
         "height": 32,
-        "lean": 14,
+        "lean": 10,
         "piping": "self",
         "pose": "upright",
         "seed": 2,
@@ -15503,7 +15503,7 @@
           "unit": "unitless"
         },
         "fill": {
-          "default": 13,
+          "default": 12,
           "description": "Loft: centre thickness of the filled cushion",
           "maximum": 20,
           "minimum": 8,
@@ -15519,7 +15519,7 @@
           "unit": "cm"
         },
         "lean": {
-          "default": 14,
+          "default": 10,
           "description": "Backward lean of the upright pose",
           "maximum": 30,
           "minimum": 0,
@@ -15798,8 +15798,8 @@
         "creases": 1.0,
         "dimple": 0.12,
         "fabric": "linen_oat",
-        "fill": 16,
-        "lean": 14,
+        "fill": 15,
+        "lean": 10,
         "piping": "self",
         "pose": "upright",
         "seed": 2,
@@ -15931,7 +15931,7 @@
           "unit": "unitless"
         },
         "fill": {
-          "default": 16,
+          "default": 15,
           "description": "Loft: centre thickness of the filled cushion",
           "maximum": 24,
           "minimum": 9,
@@ -15939,7 +15939,7 @@
           "unit": "cm"
         },
         "lean": {
-          "default": 14,
+          "default": 10,
           "description": "Backward lean of the upright pose",
           "maximum": 30,
           "minimum": 0,
@@ -19100,11 +19100,11 @@
       },
       "default_params": {
         "head_size": 6.5,
-        "height": 42,
+        "height": 36,
         "palette": "blush",
         "seed": 5,
         "spread": 30,
-        "stems": 11,
+        "stems": 15,
         "vase": "glass",
         "vase_diameter": 12,
         "vase_height": 18
@@ -19219,7 +19219,7 @@
           "unit": "cm"
         },
         "height": {
-          "default": 42,
+          "default": 36,
           "description": "Overall height to the top flower",
           "maximum": 70,
           "minimum": 25,
@@ -19255,7 +19255,7 @@
           "unit": "cm"
         },
         "stems": {
-          "default": 11,
+          "default": 15,
           "description": "Number of flower stems",
           "maximum": 21,
           "minimum": 5,
@@ -31721,7 +31721,7 @@
       "params": {
         "bulb_style": {
           "default": "globe",
-          "description": "G40 globe (4 cm), teardrop (3.2 x 5 cm) or fairy (1 cm, no socket)",
+          "description": "G50 globe (5 cm), teardrop (3.2 x 5 cm) or fairy (1 cm, no socket)",
           "enum": [
             "globe",
             "teardrop",
