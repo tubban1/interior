@@ -1,0 +1,84 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.44,
+    1.02,
+    0.42
+  ],
+  "imported_object_count": 13,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/jute_rug": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.5776,
+          0.4734,
+          0.3356
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0016,
+        "mean_srgb": [
+          0.576,
+          0.474,
+          0.3368
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/oak": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0021,
+        "mean_srgb": [
+          0.7156,
+          0.564,
+          0.3902
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/pet_ramp_painted_lacquer_sage_r11": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.6168,
+          0.649,
+          0.5519
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0024,
+        "mean_srgb": [
+          0.6179,
+          0.6479,
+          0.5543
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 12,
+  "ok": true,
+  "sha256": "69c4f2e8c7bd59fe43213fcdd188d58861180f1aae291b75e518a36e32dcdc3c"
+}

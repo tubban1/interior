@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "sha256": "ab167454d0ad3ec0e843c67f8b7bca2e096d597ac9c81da533c46b6ca075354f",
+  "blender_reimport": true,
+  "item_metadata_sha256": "b5c003f85e358dcc98c23ca42a7a3ba8466826e9b995be58d08ba214bca3d9fa",
+  "facts": {
+    "bbox_cm": [
+      94.0,
+      42.8,
+      182.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/model_display_glass_r11": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.6588,
+              0.7647,
+              0.7412
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.6588,
+              0.7647,
+              0.7412
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/model_display_satin_r11_lacquer_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5544,
+              0.5992,
+              0.5154
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.552,
+              0.5991,
+              0.5128
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/oak": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7145,
+              0.5639,
+              0.3881
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0021,
+            "mean_srgb": [
+              0.7156,
+              0.564,
+              0.3902
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T22:42:58.773953+00:00"
+}

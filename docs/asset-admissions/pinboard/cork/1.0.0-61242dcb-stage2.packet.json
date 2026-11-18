@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:pinboard/form:cork",
+  "attempt_id": "claude-c1-pinboard-cork-36ba2f6",
+  "contract_sha256": "c3b00713403dc007ed6645fb2279abf55257c788f607ba025d516f01c03480e3",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:04.464743+00:00",
+  "previous_packet_sha256": "afcb4e6406ba6307cfd392d464bb8b02a6724926d9c775cf13dac340003394a7",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "61242dcb8cb5de7a7d0b9cfdb76ac362ea99292e151afc97b4fbb1926d54554c"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "e83fe1c0629e0a38e53308c4ed5b10de68fc29439217102dfa34889a0a999e14"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "af8d465171029e6d2f8307ea907ed27b9676496c753f5e12418ce2ca015e0ab7"
+    }
+  ]
+}

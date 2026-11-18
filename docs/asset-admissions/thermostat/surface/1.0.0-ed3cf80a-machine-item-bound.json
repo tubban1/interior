@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8",
+  "blender_reimport": true,
+  "item_metadata_sha256": "bb3f7ad46647aa8a9498496198763ab8e2e02c55090baadb9d4657e70a0c3a30",
+  "facts": {
+    "bbox_cm": [
+      12.0,
+      2.7,
+      12.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 3,
+        "materials": {
+          "Interior/display_gloss_black": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.0471,
+              0.0627,
+              0.0824
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.0471,
+              0.0627,
+              0.0824
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/lacquer_cream": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9182,
+              0.887,
+              0.8265
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.9178,
+              0.8896,
+              0.8272
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/thermostat_lcd_cyan_r11": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.5608,
+              0.8471,
+              0.9098
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.5608,
+              0.8471,
+              0.9098
+            ],
+            "normal_map": false,
+            "transmission": 0.45,
+            "uses_image": false
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 8,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T22:43:11.552232+00:00"
+}

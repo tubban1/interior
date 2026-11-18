@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "kitchen_wall/single_door",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "3305c0961e8a2230bc841eee157cc5abc3da8444726dcb836d9e25a53a4a2237",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\kitchen_wall__single_door\\sheet.png",
+  "observations": "A 60x41x75 wall cabinet with an oak carcass, cream flat door and brass bar pull at the lower edge, as expected for a wall unit. Back shows a black hanging rail with steel brackets. Surfaces are clean, with no floating parts or artefacts; the style is plain but catalog-acceptable.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "3305c0961e8a2230bc841eee157cc5abc3da8444726dcb836d9e25a53a4a2237",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "d1225c6c69673643bc193181d1e488f9f4f3234c1ae40dffefc6e3ee47eeade4"
+  },
+  "reviewed_utc": "2026-11-18T22:40:24.961085+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

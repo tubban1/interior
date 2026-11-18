@@ -1,0 +1,29 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "router/tabletop",
+  "expected_sha256": "23cf61e32abdcdf8a87cf7b8f993c36812d6cdc8aad05a47249505088d7be970",
+  "actual_sha256": "23cf61e32abdcdf8a87cf7b8f993c36812d6cdc8aad05a47249505088d7be970",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.6584,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Frouter%2Ftabletop%2F1.0.0%2F23cf61e32abdcdf8a87cf7b8f993c36812d6cdc8aad05a47249505088d7be970.glb&sha=23cf61e32abdcdf8a87cf7b8f993c36812d6cdc8aad05a47249505088d7be970",
+  "chrome_version": "Chrome/157.0.8103.80",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:23cf61e32abd... | meshes=49 materials=10 PBR=49 base-color maps=35 normals=43 | bytes=1182356",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "b7282b92ce53c65eff88888b1635041a36f0e01289e9be760baee8883d2dd5b5",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1795042325842.348,\"url\":\"http://127.0.0.1:8915/fav"
+    }
+  ],
+  "checked_at": "2026-11-18T22:52:19.931Z"
+}

@@ -1,0 +1,173 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 30,
+    "height": 34,
+    "trim": "metal_dark",
+    "width": 36
+  },
+  "bbox_cm": {
+    "max": [
+      18.55,
+      13.9,
+      0.0
+    ],
+    "min": [
+      -18.55,
+      -15.0,
+      -34.0
+    ],
+    "size": [
+      37.1,
+      28.9,
+      34.0
+    ]
+  },
+  "clamps": [],
+  "family": "projector",
+  "form": "ceiling",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_ceramic_black",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/projector_lens_coating_r11",
+        "mean_srgb": [
+          0.1216,
+          0.2275,
+          0.3216
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/projector_status_led_r11",
+        "mean_srgb": [
+          0.4941,
+          0.8431,
+          0.6039
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 56,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "projector_ceiling_520d93a2da287e6c",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "ceiling"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        18.55,
+        13.9,
+        0.0
+      ],
+      "min": [
+        -18.55,
+        -15.0,
+        -34.0
+      ],
+      "size": [
+        37.1,
+        28.9,
+        34.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Ceiling mounted optical projector with distinct front lens, bracket, cooling slots and top controls",
+    "mount": "ceiling",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "d695431e58d63f4d5c630da14daf8843d18db7b722c1bcc14b33cb690149a755",
+  "version": "1.0"
+}

@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "sha256": "f7052e8bdba09f1ebc782b248063a3b4e711806b88214d2432426b47d8dc46af",
+  "blender_reimport": true,
+  "item_metadata_sha256": "e4e288e12212ec179f536de8592b4284af9f7abff9c420c7fcad6abb4e25b8af",
+  "facts": {
+    "bbox_cm": [
+      58.0,
+      48.0,
+      97.807
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/ceramic_charcoal": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.3298,
+              0.3222,
+              0.3025
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0039,
+            "mean_srgb": [
+              0.3259,
+              0.322,
+              0.3024
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_light": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.742,
+              0.7381,
+              0.7147
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0038,
+            "mean_srgb": [
+              0.742,
+              0.7381,
+              0.7185
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/sanitary_glaze_r11": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9237,
+              0.918,
+              0.9029
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0018,
+            "mean_srgb": [
+              0.9219,
+              0.918,
+              0.9023
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 9,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T22:43:15.054907+00:00"
+}

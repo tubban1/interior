@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "mail_sorter/tabletop",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "9d7b4a42d372ba7c654624548d98128d2446880bdbe258546565ae6ddae12518",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\mail_sorter__tabletop\\sheet.png",
+  "observations": "An oak desktop sorter with sloped side profile, four sage dividers and five brass label plates on the front lip. Grain is visible and varied, parts are connected, and 40x24x27 is realistic. Plank grain on the back runs horizontally, which is acceptable.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "9d7b4a42d372ba7c654624548d98128d2446880bdbe258546565ae6ddae12518",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "15a3218d3bd9dd2d711e97deb8213640654d55d9179eaa11977d29a3c9483724"
+  },
+  "reviewed_utc": "2026-11-18T22:40:24.964119+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

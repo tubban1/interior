@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "model_display",
+  "form": "cabinet",
+  "generator": "interior_engine.catalog.items.model_display:cabinet",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 40,
+      "description": "External depth cm",
+      "maximum": 48.0,
+      "minimum": 32.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 182,
+      "description": "External height cm",
+      "maximum": 218.4,
+      "minimum": 145.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 94,
+      "description": "External width cm",
+      "maximum": 112.8,
+      "minimum": 75.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.model_display:cabinet",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "e5dcd8194cc39300817fbd2149a36c64c95a5249f7af9ca1a9a8f6327ed7b144"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/model_display.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

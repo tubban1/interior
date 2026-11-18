@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "family": "medicine_cabinet",
+  "form": "plain",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:medicine_cabinet",
+  "params": {
+    "carcass": {
+      "default": "oak",
+      "description": "Body",
+      "enum": [
+        "oak",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 18,
+      "description": "Depth",
+      "maximum": 28,
+      "minimum": 12,
+      "type": "number",
+      "unit": "cm"
+    },
+    "door": {
+      "default": "lacquer_cream",
+      "description": "Door",
+      "enum": [
+        "oak",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 65,
+      "description": "Height",
+      "maximum": 95,
+      "minimum": 45,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 46,
+      "description": "Width",
+      "maximum": 80,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:medicine_cabinet",
+    "param_keys": [
+      "carcass",
+      "depth",
+      "door",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "ff0dc9b3900ed1b17c7f3fc2a6109de0d3b019994789fd5b5046a7007a022fd6"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/medicine_cabinet.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "sha256": "715f96eeedc72eb919e6be2896d0761681d7888f31cec884ffd41a90f61cbe07",
+  "blender_reimport": true,
+  "item_metadata_sha256": "3153777508ea80cd7323032c2d61b041015010f33f7e8257135f3eaba22ba78d",
+  "facts": {
+    "bbox_cm": [
+      46.0,
+      34.0,
+      0.8
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 2,
+        "materials": {
+          "Interior/placemat_weave_lacquer_sage_r11": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5372,
+              0.5813,
+              0.4725
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0032,
+            "mean_srgb": [
+              0.5404,
+              0.5797,
+              0.4753
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/woven_binding_ink": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2132,
+              0.2601,
+              0.3065
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0004,
+            "mean_srgb": [
+              0.2128,
+              0.2599,
+              0.3069
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T22:43:05.193772+00:00"
+}

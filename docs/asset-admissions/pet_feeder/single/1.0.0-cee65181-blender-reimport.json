@@ -1,0 +1,80 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.45,
+    0.29,
+    0.24
+  ],
+  "imported_object_count": 13,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/pet_feeder_painted_lacquer_sage_r11": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.6168,
+          0.649,
+          0.5519
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0024,
+        "mean_srgb": [
+          0.6179,
+          0.6479,
+          0.5543
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/rubber_black": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.004,
+        "mean_srgb": [
+          0.143,
+          0.1587,
+          0.1705
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/stainless": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 12,
+  "ok": true,
+  "sha256": "cee65181db50f2a74ab592cb995ece65ba4c775f3f229b7bc7c7968eece3bd14"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:radiator/form:panel",
+  "attempt_id": "claude-c1-radiator-panel-36ba2f6",
+  "contract_sha256": "e8f1d793e9b8c4577ef7fddfaecdcd83c2754b27cc815d820e4cf06ba82160a3",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:06.838087+00:00",
+  "previous_packet_sha256": "ee12e8ab613c2b0601d5e4fb4151f5a8d9f3bbe702aa2438f0bfa6c7035aec6b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a1535a9c586c5691af1676f34214cc4603db123a4da59ec175cc94ac48875f88"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "50963a5fc25f66217874f0ad0ab7b443cb6237dc656b4599c2cc67982b14c21f"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "94e753ce630bb8e0e5ce05aaf3d7f4289fe8287f897724ecce51bf7f2f6d4ead"
+    }
+  ]
+}

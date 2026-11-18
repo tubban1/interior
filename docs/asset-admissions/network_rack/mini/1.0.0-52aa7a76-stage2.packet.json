@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:network_rack/form:mini",
+  "attempt_id": "claude-c1-network-rack-mini-36ba2f6",
+  "contract_sha256": "b071daaed3e8ecd4453480f25a1db26c18b8092f64f30111e8586fbb04336aac",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:00.644163+00:00",
+  "previous_packet_sha256": "8edf2d5d156adbdc483d3419149501e0bda3d04a47c426b0c13941a867640f52",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "52aa7a76270807e5b36c5d603e3e1ee5e13bc2a8791abf0e27999f3ac46fd302"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "65b0c113b6ffbefad0892b2439a6ff9dc1293cb309d1b5989a841b334df6a243"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "7b235aa821c5a80e1277d48c1e8a6283b1eb1feb2c4f7b3456babe7f85366340"
+    }
+  ]
+}

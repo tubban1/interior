@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "napkin_holder",
+  "form": "box",
+  "generator": "interior_engine.catalog.items.napkin_holder:box",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 13,
+      "description": "External depth cm",
+      "maximum": 15.6,
+      "minimum": 10.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 12,
+      "description": "External height cm",
+      "maximum": 14.4,
+      "minimum": 9.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 22,
+      "description": "External width cm",
+      "maximum": 26.4,
+      "minimum": 17.6,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.napkin_holder:box",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "0c048255ef9e2d2d3aab3b15fcaf49aea4e826101731bdbd3d72aabe21694ba8"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/napkin_holder.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

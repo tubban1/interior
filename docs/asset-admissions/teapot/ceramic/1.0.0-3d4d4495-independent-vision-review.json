@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "teapot/ceramic",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\teapot__ceramic\\sheet.png",
+  "observations": "Sage-green glazed ceramic teapot with a domed lid and ball knob, a looped handle and a tapering spout, all attached to the body. The glaze has a soft sheen and fine speckle. At 22.7x13.9x14.8 cm it is a believable single-serve size. No gaps or intersections are visible in any view.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "d13221d021ac0f67316b462ed411b1481b3aec95a64bc155b3365230e01f216a"
+  },
+  "reviewed_utc": "2026-11-18T22:40:00.096739+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

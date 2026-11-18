@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:router/form:tabletop",
+  "attempt_id": "claude-c1-router-tabletop-36ba2f6",
+  "contract_sha256": "9f46b18022472005638dae5ee60ddd335ed8622c6e5d7f366c619af2340685c7",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:07.704398+00:00",
+  "previous_packet_sha256": "ea6d3c1d6e454e5890df36778699987ef3a14e09a49f84caaeaece0d5365f6aa",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "23cf61e32abdcdf8a87cf7b8f993c36812d6cdc8aad05a47249505088d7be970"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "3dad203b3633af0b3a2d740c961266b434e07d9d7f0872472217a0688ce4d750"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "dc387fb6b32e3ba03fcbab50ca092c3e290d82f7d6e7c630b440ea15531a5926"
+    }
+  ]
+}

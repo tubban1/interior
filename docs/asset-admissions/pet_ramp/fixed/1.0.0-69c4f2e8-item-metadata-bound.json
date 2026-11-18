@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 102,
+    "height": 42,
+    "trim": "metal_dark",
+    "width": 44
+  },
+  "bbox_cm": {
+    "max": [
+      22.0,
+      51.0,
+      42.0
+    ],
+    "min": [
+      -22.0,
+      -51.0,
+      0.0
+    ],
+    "size": [
+      44.0,
+      102.0,
+      42.0
+    ]
+  },
+  "clamps": [],
+  "family": "pet_ramp",
+  "form": "fixed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/jute_rug",
+        "mean_srgb": [
+          0.5776,
+          0.4734,
+          0.3356
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.32
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/pet_ramp_painted_lacquer_sage_r11",
+        "mean_srgb": [
+          0.6168,
+          0.649,
+          0.5519
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 12,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "pet_ramp_fixed_1ed832ffccf116ff",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        22.0,
+        51.0,
+        42.0
+      ],
+      "min": [
+        -22.0,
+        -51.0,
+        0.0
+      ],
+      "size": [
+        44.0,
+        102.0,
+        42.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "ChatGPT-authored distinct topology for pet_ramp/fixed; geometry is a visual reference, not a safety-certified product",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "53c41a3a77319344740ecb7532dd95c5320d1857ac312d419822bdda765b3ddb",
+  "version": "1.0"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:smart_hub/form:tabletop",
+  "attempt_id": "claude-c1-smart-hub-tabletop-36ba2f6",
+  "contract_sha256": "c77ece352978045e5f2235366f90a3c9730722d062ff025c1b5d5eac7e1e41b5",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:08.530383+00:00",
+  "previous_packet_sha256": "753d723d74f73cc4fad44131a46f14ad1204ed25b34f7e1477c32f4e38e711e8",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "4c6ba570ffa48da2e9f6c037d35f7a39eabe984aae317a72ec2202da710be076"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "b4b9fcddaf00b4efe9cf769e4b7d88fea9d4f30b70bd37b89dbc4ef2446ba154"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8ba9f777bd00b555fca9b5b9d6b024e6ab18b7946c6b456b617fb1f0cbaf5471"
+    }
+  ]
+}

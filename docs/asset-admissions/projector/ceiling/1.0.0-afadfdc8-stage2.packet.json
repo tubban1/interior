@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:projector/form:ceiling",
+  "attempt_id": "claude-c1-projector-ceiling-36ba2f6",
+  "contract_sha256": "8fd49ff758ce7eb62a84e9a5148756026f90aecbbacb3b85759d54cb161cb959",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:05.995664+00:00",
+  "previous_packet_sha256": "398e23f2b07e4a6d57349203df67b5e8726ae46b847955d8092b89cfb47c8473",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "afadfdc8edad0a4a48417c4bca7d707a5b228ccd4d97376e7eae8c3c0b183543"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "00f07fc1a54a3663dd30c4093dd396654dabf04324788a324a32a3011b4606e9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "5d2c3894a6e01cb145055e3c8e8c624b8e93811ba1ad450ba4b94ef66d8c75a3"
+    }
+  ]
+}

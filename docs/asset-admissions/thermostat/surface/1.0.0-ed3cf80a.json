@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T22:54:19.165467+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "thermostat_surface_6699462c58b8c939",
+  "family": "thermostat",
+  "form": "surface",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-desktop-browser.json",
+          "sha256": "bad63a77afae235fd1e0c700aeb1e7da7276476e2057928633797f94e3c6a134"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-desktop-browser.png",
+          "sha256": "e43c0bd87f12b7ab96ad4fea9f45a971ee218ac6eceabae10e729a77fc5c1975"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-mobile-browser.json",
+          "sha256": "c7df5f81855968bafc82eddc8a7baca61843e274635fbfa7bc1b258454037252"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-mobile-browser.png",
+          "sha256": "b52199a6f4d431cae7c05a23d848f02f49092496f18cee8567c02fdb6b4bbfc2"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "bb3f7ad46647aa8a9498496198763ab8e2e02c55090baadb9d4657e70a0c3a30",
+      "measured_bbox_cm": [
+        12.0,
+        2.7,
+        12.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-machine-item-bound.json",
+          "sha256": "22c5194b1cdf473f039013281ccbfa423735d2c50798a50b20a2d953a9377270"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-item-metadata-bound.json",
+          "sha256": "fbf11544f7fb03cd6d21ec7cdf81272d0ee6f87b92946d6f3a685689554b6ff0"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-inspection.json",
+          "sha256": "73cb305c58eb0d90b6e436841b0117053a9e7a44c61577086ed63d9de38b9be9"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-blender-reimport.json",
+          "sha256": "5eea9f4403c52d55285d413a48e67990e6467f7fd78c637ea4736b2ba9691413"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-parameter-sweep.json",
+          "sha256": "0eaec0846d675e7a92fe38962c859e9f4e77129c5f90d5107687c249974ce3a0"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-source-contract.json",
+          "sha256": "4735b340965b1a0b5e84c4e1ec74ecc09ff9a1a3e66ca8478820ff263b5f51e6"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-stage2.packet.json",
+          "sha256": "95818651e67956372ac0e92371b1a05649617f00100f7bf1acaa2a6ec0f07816"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-stage3-ready.json",
+          "sha256": "caf8e55c878659b595123b66bdd84b08f89279f636be27ce720f987fbeb82501"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-amended-stage3.json",
+          "sha256": "2f32c55223c9ad7edb03b48ff3fd8ef5197a407e63dac6dcab7114459486a7f4"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-source-provenance.json",
+          "sha256": "a45beafd8ed06bfd7979bfc057109b0515565c52a1fec152961dcb5a9fc06ef8"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-source-build.json",
+          "sha256": "afc2dadfbf94b49505f9b75d92da9e62c4e257e86448b0fad3c6d917e9ee006f"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-rights-recheck.json",
+          "sha256": "8cfffbb91d88a905c5ded38539c47df9163a6f39673cd1d032be35569ce42d62"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-staging-receipt-remote-sha.json",
+          "sha256": "f9d2903a5692e9ac590bc919454363ed371eb7b188c8100cf6e3ba1ef3000761"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-claude-windows-remote-get.json",
+          "sha256": "42fd23989b4e61aabd003ffbd89cc3f5f6013d1a0f0c3ff11a3bacc8918df73a"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-release-workflow-run.json",
+          "sha256": "16eeb04beb46fce8f5cb44f1cf53a008b894d2bc873fcd839f44005d0e15c80c"
+        }
+      ],
+      "remote_sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-remote-desktop-qa.json",
+          "sha256": "bad63a77afae235fd1e0c700aeb1e7da7276476e2057928633797f94e3c6a134"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-remote-desktop-qa.png",
+          "sha256": "e43c0bd87f12b7ab96ad4fea9f45a971ee218ac6eceabae10e729a77fc5c1975"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-independent-vision-review.json",
+          "sha256": "802a6bb40f3fc2a420dd3eb405330872a5df395f17deb9a916a16bd8ea4b53f0"
+        },
+        {
+          "path": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a-independent-reviewed-sheet.png",
+          "sha256": "37779217afe1f4a20989dcc6e0e83930b941ce90e774b12b5060a0ef6e95aff1"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/thermostat/surface/1.0.0/ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8.glb",
+  "reviewed_at": "2026-11-18T22:40:00.097736+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "37779217afe1f4a20989dcc6e0e83930b941ce90e774b12b5060a0ef6e95aff1"
+  }
+}

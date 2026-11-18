@@ -1,5 +1,5 @@
 {
-  "asset_count": 246,
+  "asset_count": 272,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -23226,10 +23226,1821 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/kitchen_wall/single_door/1.0.0-3305c096.json",
+      "admission_sha256": "fdf43c34be8c10d4d45783caaf6c514cce191e2430dedfcaa4d6b722201ad89d",
+      "bbox": {
+        "max": [
+          30.0,
+          18.65,
+          75.0
+        ],
+        "min": [
+          -30.0,
+          -22.2,
+          0.0
+        ],
+        "size": [
+          60.0,
+          40.85,
+          75.0
+        ]
+      },
+      "family": "kitchen_wall",
+      "form": "single_door",
+      "glb_relative_path": "interior/kitchen_wall/single_door/1.0.0/3305c0961e8a2230bc841eee157cc5abc3da8444726dcb836d9e25a53a4a2237.glb",
+      "glb_sha256": "3305c0961e8a2230bc841eee157cc5abc3da8444726dcb836d9e25a53a4a2237",
+      "id": "kitchen_wall_single_door_afdbe43353fe6bf7",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.0,
+            18.65,
+            75.0
+          ],
+          "min": [
+            -30.0,
+            -22.2,
+            0.0
+          ],
+          "size": [
+            60.0,
+            40.85,
+            75.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 50
+        },
+        "description": "Wall cabinet with a hinged door, inner shelf and mounting brackets",
+        "mount": "wall",
+        "role": "kitchen",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "oak",
+        "depth": 35,
+        "door": "lacquer_cream",
+        "height": 75,
+        "width": 60
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/kitchen_wall/single_door/1.0.0/3305c0961e8a2230bc841eee157cc5abc3da8444726dcb836d9e25a53a4a2237.glb",
+      "reviewed": true,
+      "size_bytes": 613076,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/ladder_rack/ceiling/1.0.0-d24c47e2.json",
+      "admission_sha256": "bdf7ee65669f35e3277ecc400c6c5026b132b3df7431ec2d267a9cc58c2c2c21",
+      "bbox": {
+        "max": [
+          67.5,
+          23.5,
+          45.0
+        ],
+        "min": [
+          -67.5,
+          -23.5,
+          3.386
+        ],
+        "size": [
+          135.0,
+          47.0,
+          41.614
+        ]
+      },
+      "family": "ladder_rack",
+      "form": "ceiling",
+      "glb_relative_path": "interior/ladder_rack/ceiling/1.0.0/d24c47e294735dbe3412b6ca0dc894f2adf991866ffdeeb47b05b089a2c6a9d3.glb",
+      "glb_sha256": "d24c47e294735dbe3412b6ca0dc894f2adf991866ffdeeb47b05b089a2c6a9d3",
+      "id": "ladder_rack_ceiling_0c6e42d8cdc3c90d",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            67.5,
+            23.5,
+            45.0
+          ],
+          "min": [
+            -67.5,
+            -23.5,
+            3.386
+          ],
+          "size": [
+            135.0,
+            47.0,
+            41.614
+          ]
+        },
+        "clearance_cm": {
+          "below": 65
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "load_certificate_required": true,
+            "overhead_structure_unverified": true
+          },
+          "fixed_parts": [
+            "ceiling_shoe_left",
+            "ceiling_shoe_right",
+            "ceiling_shoe_mid"
+          ],
+          "material_slots": {
+            "hangers": "metal",
+            "rung_caps": "rubber_black"
+          },
+          "repeat_modules": [
+            "cross_support_0",
+            "cross_support_1",
+            "cross_support_2",
+            "cross_support_3"
+          ]
+        },
+        "description": "True hanging overhead ladder rack: three braced U hangers on bolted ceiling shoes, two side rails and four rubber-capped transverse rungs forming the ladder deck, with load-warning metadata.",
+        "mount": "ceiling",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              6
+            ],
+            "kind": "overhead_rack",
+            "max_load_kg": 0,
+            "name": "ladder_support",
+            "size_cm": [
+              122,
+              39
+            ],
+            "surface_height_cm": 6
+          }
+        ],
+        "width_semantics": {
+          "contract_version": "ladder_rack/ceiling@1 (unchanged)",
+          "hanger_centre_span_cm": 122,
+          "measures": "overall outside width across both ceiling shoes",
+          "parameter": "width",
+          "usable_clear_span_cm": 117.2
+        }
+      },
+      "mount": "ceiling",
+      "params": {
+        "crossbars": 4,
+        "depth": 47,
+        "drop": 42,
+        "metal": "metal_dark",
+        "width": 135
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/ladder_rack/ceiling/1.0.0/d24c47e294735dbe3412b6ca0dc894f2adf991866ffdeeb47b05b089a2c6a9d3.glb",
+      "reviewed": true,
+      "size_bytes": 508896,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            6
+          ],
+          "kind": "overhead_rack",
+          "max_load_kg": 0,
+          "name": "ladder_support",
+          "size_cm": [
+            122,
+            39
+          ],
+          "surface_height_cm": 6
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/laundry_basket/rect/1.0.0-55720037.json",
+      "admission_sha256": "227bf9c2e36dd725c3b590dc0dd0653b5a04825338486291fc21ca53d057b90b",
+      "bbox": {
+        "max": [
+          23.55,
+          17.8,
+          55.361
+        ],
+        "min": [
+          -23.55,
+          -17.8,
+          0.0
+        ],
+        "size": [
+          47.1,
+          35.6,
+          55.361
+        ]
+      },
+      "family": "laundry_basket",
+      "form": "rect",
+      "glb_relative_path": "interior/laundry_basket/rect/1.0.0/55720037940cf059f9bcee32dbf902cfe701cf9e90c46b270ca8b1ea5e5a5753.glb",
+      "glb_sha256": "55720037940cf059f9bcee32dbf902cfe701cf9e90c46b270ca8b1ea5e5a5753",
+      "id": "laundry_basket_rect_2532674638f0c5ed",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            23.55,
+            17.8,
+            55.361
+          ],
+          "min": [
+            -23.55,
+            -17.8,
+            0.0
+          ],
+          "size": [
+            47.1,
+            35.6,
+            55.361
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Rectangular slatted laundry hamper with linen liner, flush-jointed slats, solid rim and bar handles",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 36,
+        "height": 56,
+        "trim": "metal_dark",
+        "width": 48
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/laundry_basket/rect/1.0.0/55720037940cf059f9bcee32dbf902cfe701cf9e90c46b270ca8b1ea5e5a5753.glb",
+      "reviewed": true,
+      "size_bytes": 1408284,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/magazine_rack/floor/1.0.0-cec74141.json",
+      "admission_sha256": "7791b706b460837ca36ace8c28630dc33cf3601533e0c11a1601fec11acb36d9",
+      "bbox": {
+        "max": [
+          21.0,
+          15.5,
+          56.0
+        ],
+        "min": [
+          -21.0,
+          -15.5,
+          0.0
+        ],
+        "size": [
+          42.0,
+          31.0,
+          56.0
+        ]
+      },
+      "family": "magazine_rack",
+      "form": "floor",
+      "glb_relative_path": "interior/magazine_rack/floor/1.0.0/cec741416daea693d9ecd98b165f4f6b1736438e5f158c24c34d60bd17774792.glb",
+      "glb_sha256": "cec741416daea693d9ecd98b165f4f6b1736438e5f158c24c34d60bd17774792",
+      "id": "magazine_rack_floor_471ab4bb80db9260",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            21.0,
+            15.5,
+            56.0
+          ],
+          "min": [
+            -21.0,
+            -15.5,
+            0.0
+          ],
+          "size": [
+            42.0,
+            31.0,
+            56.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Floor magazine rack with shaped end panels, slatted sides, centre divider and carry bar",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 31,
+        "height": 56,
+        "trim": "metal_dark",
+        "width": 42
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/magazine_rack/floor/1.0.0/cec741416daea693d9ecd98b165f4f6b1736438e5f158c24c34d60bd17774792.glb",
+      "reviewed": true,
+      "size_bytes": 497736,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/mail_sorter/tabletop/1.0.0-9d7b4a42.json",
+      "admission_sha256": "87e08589294ce225841a54dcfad9e9c5093859b0972c5bf291fc27dee441ab1a",
+      "bbox": {
+        "max": [
+          20.0,
+          12.0,
+          27.0
+        ],
+        "min": [
+          -20.0,
+          -12.0,
+          0.0
+        ],
+        "size": [
+          40.0,
+          24.0,
+          27.0
+        ]
+      },
+      "family": "mail_sorter",
+      "form": "tabletop",
+      "glb_relative_path": "interior/mail_sorter/tabletop/1.0.0/9d7b4a42d372ba7c654624548d98128d2446880bdbe258546565ae6ddae12518.glb",
+      "glb_sha256": "9d7b4a42d372ba7c654624548d98128d2446880bdbe258546565ae6ddae12518",
+      "id": "mail_sorter_tabletop_f4070756d22c21bd",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            20.0,
+            12.0,
+            27.0
+          ],
+          "min": [
+            -20.0,
+            -12.0,
+            0.0
+          ],
+          "size": [
+            40.0,
+            24.0,
+            27.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 25,
+          "side": 5
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "base_plank",
+            "back_board",
+            "front_wall",
+            "side_end_left",
+            "side_end_right"
+          ],
+          "material_slots": {
+            "dividers": "wood_or_lacquer",
+            "label": "colour_proxy",
+            "wood": "wood"
+          },
+          "repeat_modules": [
+            "letter_divider_01",
+            "letter_divider_02",
+            "letter_divider_03",
+            "letter_divider_04"
+          ]
+        },
+        "description": "Desktop letter sorter with sloped side ends, five open pockets between sloped dividers, a low front wall with blank label plates and a full back board.",
+        "mount": "surface",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": 24,
+        "dividers": "lacquer_sage",
+        "height": 27,
+        "labels": "brass",
+        "slots": 5,
+        "width": 40,
+        "wood": "oak"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/mail_sorter/tabletop/1.0.0/9d7b4a42d372ba7c654624548d98128d2446880bdbe258546565ae6ddae12518.glb",
+      "reviewed": true,
+      "size_bytes": 545036,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/medicine_cabinet/plain/1.0.0-41fbc3a7.json",
+      "admission_sha256": "cedb3946a84f53571fa5f64539c7eacc11056e763e3c7356b936672e43ec07a8",
+      "bbox": {
+        "max": [
+          23.0,
+          10.15,
+          65.0
+        ],
+        "min": [
+          -23.0,
+          -13.7,
+          0.0
+        ],
+        "size": [
+          46.0,
+          23.85,
+          65.0
+        ]
+      },
+      "family": "medicine_cabinet",
+      "form": "plain",
+      "glb_relative_path": "interior/medicine_cabinet/plain/1.0.0/41fbc3a737f2a781cd7544ae34a71651072b70f55f8b3e4da4af6ebc033b14e6.glb",
+      "glb_sha256": "41fbc3a737f2a781cd7544ae34a71651072b70f55f8b3e4da4af6ebc033b14e6",
+      "id": "medicine_cabinet_plain_44f6a6597bbb09ce",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            23.0,
+            10.15,
+            65.0
+          ],
+          "min": [
+            -23.0,
+            -13.7,
+            0.0
+          ],
+          "size": [
+            46.0,
+            23.85,
+            65.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 50
+        },
+        "description": "Medicine storage with internal shelves, door and hinges",
+        "mount": "wall",
+        "role": "bathroom",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "carcass": "oak",
+        "depth": 18,
+        "door": "lacquer_cream",
+        "height": 65,
+        "width": 46
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/medicine_cabinet/plain/1.0.0/41fbc3a737f2a781cd7544ae34a71651072b70f55f8b3e4da4af6ebc033b14e6.glb",
+      "reviewed": true,
+      "size_bytes": 677184,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/model_display/cabinet/1.0.0-ab167454.json",
+      "admission_sha256": "0532a8095ce62e81e7788c7dcc77dde724c801c160851d39859a8ca1a566acff",
+      "bbox": {
+        "max": [
+          47.0,
+          20.0,
+          182.0
+        ],
+        "min": [
+          -47.0,
+          -22.8,
+          0.0
+        ],
+        "size": [
+          94.0,
+          42.8,
+          182.0
+        ]
+      },
+      "family": "model_display",
+      "form": "cabinet",
+      "glb_relative_path": "interior/model_display/cabinet/1.0.0/ab167454d0ad3ec0e843c67f8b7bca2e096d597ac9c81da533c46b6ca075354f.glb",
+      "glb_sha256": "ab167454d0ad3ec0e843c67f8b7bca2e096d597ac9c81da533c46b6ca075354f",
+      "id": "model_display_cabinet_e45141587284adec",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.0,
+            20.0,
+            182.0
+          ],
+          "min": [
+            -47.0,
+            -22.8,
+            0.0
+          ],
+          "size": [
+            94.0,
+            42.8,
+            182.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Glass-door model display cabinet on tapered legs with three interior shelves",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 40,
+        "height": 182,
+        "trim": "metal_dark",
+        "width": 94
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/model_display/cabinet/1.0.0/ab167454d0ad3ec0e843c67f8b7bca2e096d597ac9c81da533c46b6ca075354f.glb",
+      "reviewed": true,
+      "size_bytes": 713036,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/napkin_holder/box/1.0.0-595f302c.json",
+      "admission_sha256": "f3987dde4a0affd49ea2a015110a86521d0c3b57be68be9b147b11e8369a21c6",
+      "bbox": {
+        "max": [
+          11.0,
+          6.5,
+          12.0
+        ],
+        "min": [
+          -11.0,
+          -6.5,
+          0.0
+        ],
+        "size": [
+          22.0,
+          13.0,
+          12.0
+        ]
+      },
+      "family": "napkin_holder",
+      "form": "box",
+      "glb_relative_path": "interior/napkin_holder/box/1.0.0/595f302c0ffd652315ebc4e9a172a426791266173d51d8562d0ef0d4355d0ac0.glb",
+      "glb_sha256": "595f302c0ffd652315ebc4e9a172a426791266173d51d8562d0ef0d4355d0ac0",
+      "id": "napkin_holder_box_8a9a6ad2a8f8f2e0",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            11.0,
+            6.5,
+            12.0
+          ],
+          "min": [
+            -11.0,
+            -6.5,
+            0.0
+          ],
+          "size": [
+            22.0,
+            13.0,
+            12.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for napkin_holder/box; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 13,
+        "height": 12,
+        "trim": "metal_dark",
+        "width": 22
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/napkin_holder/box/1.0.0/595f302c0ffd652315ebc4e9a172a426791266173d51d8562d0ef0d4355d0ac0.glb",
+      "reviewed": true,
+      "size_bytes": 656416,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/network_rack/mini/1.0.0-52aa7a76.json",
+      "admission_sha256": "7da6923e97c08ae2a3ac7f0a3d0847392c9062004c90f7a87b540e2f07d6bb75",
+      "bbox": {
+        "max": [
+          27.5,
+          21.0,
+          70.0
+        ],
+        "min": [
+          -27.5,
+          -21.0,
+          0.0
+        ],
+        "size": [
+          55.0,
+          42.0,
+          70.0
+        ]
+      },
+      "family": "network_rack",
+      "form": "mini",
+      "glb_relative_path": "interior/network_rack/mini/1.0.0/52aa7a76270807e5b36c5d603e3e1ee5e13bc2a8791abf0e27999f3ac46fd302.glb",
+      "glb_sha256": "52aa7a76270807e5b36c5d603e3e1ee5e13bc2a8791abf0e27999f3ac46fd302",
+      "id": "network_rack_mini_4aeeef6a5f5ad4f3",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            27.5,
+            21.0,
+            70.0
+          ],
+          "min": [
+            -27.5,
+            -21.0,
+            0.0
+          ],
+          "size": [
+            55.0,
+            42.0,
+            70.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Open-front mini network rack with U-space mounting rails, three RJ45 switch/patch panels and cable runs",
+        "mount": "wall",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 42,
+        "height": 70,
+        "trim": "metal_dark",
+        "width": 55
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/network_rack/mini/1.0.0/52aa7a76270807e5b36c5d603e3e1ee5e13bc2a8791abf0e27999f3ac46fd302.glb",
+      "reviewed": true,
+      "size_bytes": 2181888,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/pan_set/saucepan/1.0.0-9ade6690.json",
+      "admission_sha256": "be1b3bacf7c47546fa46d7c404b67f768d9ebf51df9197afd0ce3205c28c464e",
+      "bbox": {
+        "max": [
+          21.0,
+          14.0,
+          18.0
+        ],
+        "min": [
+          -21.0,
+          -14.0,
+          0.0
+        ],
+        "size": [
+          42.0,
+          28.0,
+          18.0
+        ]
+      },
+      "family": "pan_set",
+      "form": "saucepan",
+      "glb_relative_path": "interior/pan_set/saucepan/1.0.0/9ade6690e9e6ebe2e584801e444356ebe78b48bc0586e598f4331b58d487eea8.glb",
+      "glb_sha256": "9ade6690e9e6ebe2e584801e444356ebe78b48bc0586e598f4331b58d487eea8",
+      "id": "pan_set_saucepan_5bfb610c80644749",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            21.0,
+            14.0,
+            18.0
+          ],
+          "min": [
+            -21.0,
+            -14.0,
+            0.0
+          ],
+          "size": [
+            42.0,
+            28.0,
+            18.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Cookware nested saucepan and detachable lid",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 28,
+        "height": 18,
+        "trim": "metal_dark",
+        "width": 42
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/pan_set/saucepan/1.0.0/9ade6690e9e6ebe2e584801e444356ebe78b48bc0586e598f4331b58d487eea8.glb",
+      "reviewed": true,
+      "size_bytes": 416088,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/pet_feeder/single/1.0.0-cee65181.json",
+      "admission_sha256": "3650246e99d77ea77e9d428d3699823f795c9c11376474ecdc5b2819d18ddc6a",
+      "bbox": {
+        "max": [
+          22.5,
+          14.5,
+          24.0
+        ],
+        "min": [
+          -22.5,
+          -14.5,
+          0.0
+        ],
+        "size": [
+          45.0,
+          29.0,
+          24.0
+        ]
+      },
+      "family": "pet_feeder",
+      "form": "single",
+      "glb_relative_path": "interior/pet_feeder/single/1.0.0/cee65181db50f2a74ab592cb995ece65ba4c775f3f229b7bc7c7968eece3bd14.glb",
+      "glb_sha256": "cee65181db50f2a74ab592cb995ece65ba4c775f3f229b7bc7c7968eece3bd14",
+      "id": "pet_feeder_single_7ab39e82aaa3d3d9",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            22.5,
+            14.5,
+            24.0
+          ],
+          "min": [
+            -22.5,
+            -14.5,
+            0.0
+          ],
+          "size": [
+            45.0,
+            29.0,
+            24.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for pet_feeder/single; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 29,
+        "height": 24,
+        "trim": "metal_dark",
+        "width": 45
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/pet_feeder/single/1.0.0/cee65181db50f2a74ab592cb995ece65ba4c775f3f229b7bc7c7968eece3bd14.glb",
+      "reviewed": true,
+      "size_bytes": 619152,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/pet_ramp/fixed/1.0.0-69c4f2e8.json",
+      "admission_sha256": "17935d39e2e087ea1fc7fe48a9d1a1cc5434fcb361a27826a1d527d0f341e5e3",
+      "bbox": {
+        "max": [
+          22.0,
+          51.0,
+          42.0
+        ],
+        "min": [
+          -22.0,
+          -51.0,
+          0.0
+        ],
+        "size": [
+          44.0,
+          102.0,
+          42.0
+        ]
+      },
+      "family": "pet_ramp",
+      "form": "fixed",
+      "glb_relative_path": "interior/pet_ramp/fixed/1.0.0/69c4f2e8c7bd59fe43213fcdd188d58861180f1aae291b75e518a36e32dcdc3c.glb",
+      "glb_sha256": "69c4f2e8c7bd59fe43213fcdd188d58861180f1aae291b75e518a36e32dcdc3c",
+      "id": "pet_ramp_fixed_1ed832ffccf116ff",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            22.0,
+            51.0,
+            42.0
+          ],
+          "min": [
+            -22.0,
+            -51.0,
+            0.0
+          ],
+          "size": [
+            44.0,
+            102.0,
+            42.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for pet_ramp/fixed; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 102,
+        "height": 42,
+        "trim": "metal_dark",
+        "width": 44
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/pet_ramp/fixed/1.0.0/69c4f2e8c7bd59fe43213fcdd188d58861180f1aae291b75e518a36e32dcdc3c.glb",
+      "reviewed": true,
+      "size_bytes": 799036,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/pinboard/cork/1.0.0-61242dcb.json",
+      "admission_sha256": "2fdbfaca7861818a9599b79625fbf10dbf263275c8765ab72f716eb66fded267",
+      "bbox": {
+        "max": [
+          42.0,
+          2.25,
+          65.0
+        ],
+        "min": [
+          -42.0,
+          -2.61,
+          0.0
+        ],
+        "size": [
+          84.0,
+          4.86,
+          65.0
+        ]
+      },
+      "family": "pinboard",
+      "form": "cork",
+      "glb_relative_path": "interior/pinboard/cork/1.0.0/61242dcb8cb5de7a7d0b9cfdb76ac362ea99292e151afc97b4fbb1926d54554c.glb",
+      "glb_sha256": "61242dcb8cb5de7a7d0b9cfdb76ac362ea99292e151afc97b4fbb1926d54554c",
+      "id": "pinboard_cork_a0ba4a2bf946589f",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            42.0,
+            2.25,
+            65.0
+          ],
+          "min": [
+            -42.0,
+            -2.61,
+            0.0
+          ],
+          "size": [
+            84.0,
+            4.86,
+            65.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Cork pinboard with genuine inset cork, timber border, six paper notes and individual pushpins",
+        "mount": "wall",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 4.5,
+        "height": 65,
+        "trim": "metal_dark",
+        "width": 84
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/pinboard/cork/1.0.0/61242dcb8cb5de7a7d0b9cfdb76ac362ea99292e151afc97b4fbb1926d54554c.glb",
+      "reviewed": true,
+      "size_bytes": 1696696,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/placemat/rect/1.0.0-715f96ee.json",
+      "admission_sha256": "8df460c0191208661b2df73edbfbc481d7390676cff5f90b67c779d12498ff1e",
+      "bbox": {
+        "max": [
+          23.0,
+          17.0,
+          0.8
+        ],
+        "min": [
+          -23.0,
+          -17.0,
+          0.0
+        ],
+        "size": [
+          46.0,
+          34.0,
+          0.8
+        ]
+      },
+      "family": "placemat",
+      "form": "rect",
+      "glb_relative_path": "interior/placemat/rect/1.0.0/715f96eeedc72eb919e6be2896d0761681d7888f31cec884ffd41a90f61cbe07.glb",
+      "glb_sha256": "715f96eeedc72eb919e6be2896d0761681d7888f31cec884ffd41a90f61cbe07",
+      "id": "placemat_rect_931f3d4875f2c01f",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            23.0,
+            17.0,
+            0.8
+          ],
+          "min": [
+            -23.0,
+            -17.0,
+            0.0
+          ],
+          "size": [
+            46.0,
+            34.0,
+            0.8
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Woven rectangular dining placemat with sewn edging",
+        "mount": "floor",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 34,
+        "height": 1,
+        "trim": "metal_dark",
+        "width": 46
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/placemat/rect/1.0.0/715f96eeedc72eb919e6be2896d0761681d7888f31cec884ffd41a90f61cbe07.glb",
+      "reviewed": true,
+      "size_bytes": 926568,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/projector/ceiling/1.0.0-afadfdc8.json",
+      "admission_sha256": "566485a7e754d2e63c749930fa262fefbcea8ecb14015a373232d184059f319b",
+      "bbox": {
+        "max": [
+          18.55,
+          13.9,
+          0.0
+        ],
+        "min": [
+          -18.55,
+          -15.0,
+          -34.0
+        ],
+        "size": [
+          37.1,
+          28.9,
+          34.0
+        ]
+      },
+      "family": "projector",
+      "form": "ceiling",
+      "glb_relative_path": "interior/projector/ceiling/1.0.0/afadfdc8edad0a4a48417c4bca7d707a5b228ccd4d97376e7eae8c3c0b183543.glb",
+      "glb_sha256": "afadfdc8edad0a4a48417c4bca7d707a5b228ccd4d97376e7eae8c3c0b183543",
+      "id": "projector_ceiling_520d93a2da287e6c",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            18.55,
+            13.9,
+            0.0
+          ],
+          "min": [
+            -18.55,
+            -15.0,
+            -34.0
+          ],
+          "size": [
+            37.1,
+            28.9,
+            34.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Ceiling mounted optical projector with distinct front lens, bracket, cooling slots and top controls",
+        "mount": "ceiling",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 30,
+        "height": 34,
+        "trim": "metal_dark",
+        "width": 36
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/projector/ceiling/1.0.0/afadfdc8edad0a4a48417c4bca7d707a5b228ccd4d97376e7eae8c3c0b183543.glb",
+      "reviewed": true,
+      "size_bytes": 1407696,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/radiator/panel/1.0.0-a1535a9c.json",
+      "admission_sha256": "8e6650e877396ec8f6041329905e19dd8cf682f904b5e4ad9f112bb3596f494c",
+      "bbox": {
+        "max": [
+          55.8,
+          5.0,
+          60.0
+        ],
+        "min": [
+          -55.4,
+          -5.0,
+          0.0
+        ],
+        "size": [
+          111.2,
+          10.0,
+          60.0
+        ]
+      },
+      "family": "radiator",
+      "form": "panel",
+      "glb_relative_path": "interior/radiator/panel/1.0.0/a1535a9c586c5691af1676f34214cc4603db123a4da59ec175cc94ac48875f88.glb",
+      "glb_sha256": "a1535a9c586c5691af1676f34214cc4603db123a4da59ec175cc94ac48875f88",
+      "id": "radiator_panel_c86f3b2a65c097cd",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            55.8,
+            5.0,
+            60.0
+          ],
+          "min": [
+            -55.4,
+            -5.0,
+            0.0
+          ],
+          "size": [
+            111.2,
+            10.0,
+            60.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Panel radiator with convector fins and thermostatic valve",
+        "mount": "wall",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": 10,
+        "finish": "stainless",
+        "height": 60,
+        "width": 100
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/radiator/panel/1.0.0/a1535a9c586c5691af1676f34214cc4603db123a4da59ec175cc94ac48875f88.glb",
+      "reviewed": true,
+      "size_bytes": 2276396,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/router/tabletop/1.0.0-23cf61e3.json",
+      "admission_sha256": "b6fa26feefa837a53204d25363ace83349691b26dd2fd487b1c3efe0271e17b7",
+      "bbox": {
+        "max": [
+          14.0,
+          10.4,
+          21.8
+        ],
+        "min": [
+          -14.0,
+          -9.77,
+          0.0
+        ],
+        "size": [
+          28.0,
+          20.17,
+          21.8
+        ]
+      },
+      "family": "router",
+      "form": "tabletop",
+      "glb_relative_path": "interior/router/tabletop/1.0.0/23cf61e32abdcdf8a87cf7b8f993c36812d6cdc8aad05a47249505088d7be970.glb",
+      "glb_sha256": "23cf61e32abdcdf8a87cf7b8f993c36812d6cdc8aad05a47249505088d7be970",
+      "id": "router_tabletop_a41f8f950eda7d91",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            14.0,
+            10.4,
+            21.8
+          ],
+          "min": [
+            -14.0,
+            -9.77,
+            0.0
+          ],
+          "size": [
+            28.0,
+            20.17,
+            21.8
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Tabletop wireless router with four angled antennas, Ethernet ports, vent channels and status LEDs",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 19,
+        "height": 22,
+        "trim": "metal_dark",
+        "width": 28
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/router/tabletop/1.0.0/23cf61e32abdcdf8a87cf7b8f993c36812d6cdc8aad05a47249505088d7be970.glb",
+      "reviewed": true,
+      "size_bytes": 1182356,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/smart_hub/tabletop/1.0.0-4c6ba570.json",
+      "admission_sha256": "fb0d83f4069b6cc60164d224a9840445fe93b9a5a8392097cc48842b8d6b35f2",
+      "bbox": {
+        "max": [
+          6.45,
+          6.45,
+          16.9
+        ],
+        "min": [
+          -6.45,
+          -6.45,
+          0.0
+        ],
+        "size": [
+          12.9,
+          12.9,
+          16.9
+        ]
+      },
+      "family": "smart_hub",
+      "form": "tabletop",
+      "glb_relative_path": "interior/smart_hub/tabletop/1.0.0/4c6ba570ffa48da2e9f6c037d35f7a39eabe984aae317a72ec2202da710be076.glb",
+      "glb_sha256": "4c6ba570ffa48da2e9f6c037d35f7a39eabe984aae317a72ec2202da710be076",
+      "id": "smart_hub_tabletop_2ba2ec9f1731ba71",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            6.45,
+            6.45,
+            16.9
+          ],
+          "min": [
+            -6.45,
+            -6.45,
+            0.0
+          ],
+          "size": [
+            12.9,
+            12.9,
+            16.9
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Compact smart-home hub with cylindrical body, acoustic perforation, touch top and indicator ring",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 15,
+        "height": 17,
+        "trim": "metal_dark",
+        "width": 15
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/smart_hub/tabletop/1.0.0/4c6ba570ffa48da2e9f6c037d35f7a39eabe984aae317a72ec2202da710be076.glb",
+      "reviewed": true,
+      "size_bytes": 884716,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7.json",
+      "admission_sha256": "19a9d246a82364b788f38f94d8d2eb9a9d7710c5ab0835a36ac84e79e91a32f4",
+      "bbox": {
+        "max": [
+          4.5,
+          2.0,
+          9.0
+        ],
+        "min": [
+          -4.5,
+          0.355,
+          0.0
+        ],
+        "size": [
+          9.0,
+          1.645,
+          9.0
+        ]
+      },
+      "family": "smart_switch",
+      "form": "flush",
+      "glb_relative_path": "interior/smart_switch/flush/1.0.0/cb9c68f74b2e8a2689c3ebaea9eec0e2041646a16d25c65dc899e835809f6a3f.glb",
+      "glb_sha256": "cb9c68f74b2e8a2689c3ebaea9eec0e2041646a16d25c65dc899e835809f6a3f",
+      "id": "smart_switch_flush_4d8eaa568b46b2b4",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            4.5,
+            2.0,
+            9.0
+          ],
+          "min": [
+            -4.5,
+            0.355,
+            0.0
+          ],
+          "size": [
+            9.0,
+            1.645,
+            9.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Flush dual rocker wall switch with recessed backplate, two separate controls and status LEDs",
+        "mount": "wall",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 4,
+        "height": 9,
+        "trim": "metal_dark",
+        "width": 9
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/smart_switch/flush/1.0.0/cb9c68f74b2e8a2689c3ebaea9eec0e2041646a16d25c65dc899e835809f6a3f.glb",
+      "reviewed": true,
+      "size_bytes": 378864,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/tap/single_lever/1.0.0-1b1f33fb.json",
+      "admission_sha256": "4d03adb165e10029790b4d89bda333a46eeed8f2d8ff697b90500254533bb15b",
+      "bbox": {
+        "max": [
+          9.123,
+          3.4,
+          32.766
+        ],
+        "min": [
+          -3.4,
+          -21.045,
+          0.0
+        ],
+        "size": [
+          12.523,
+          24.445,
+          32.766
+        ]
+      },
+      "family": "tap",
+      "form": "single_lever",
+      "glb_relative_path": "interior/tap/single_lever/1.0.0/1b1f33fbb78dc3c260645727de3d383c8b099c8c589f47482e3fd46779b46c7e.glb",
+      "glb_sha256": "1b1f33fbb78dc3c260645727de3d383c8b099c8c589f47482e3fd46779b46c7e",
+      "id": "tap_single_lever_54131e99574588be",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            9.123,
+            3.4,
+            32.766
+          ],
+          "min": [
+            -3.4,
+            -21.045,
+            0.0
+          ],
+          "size": [
+            12.523,
+            24.445,
+            32.766
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 35
+        },
+        "description": "Single lever faucet with aerator, spout and valve handle",
+        "mount": "surface",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "finish": "stainless",
+        "height": 32,
+        "reach": 20
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/tap/single_lever/1.0.0/1b1f33fbb78dc3c260645727de3d383c8b099c8c589f47482e3fd46779b46c7e.glb",
+      "reviewed": true,
+      "size_bytes": 304116,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/teapot/ceramic/1.0.0-3d4d4495.json",
+      "admission_sha256": "4bd032212addaa92ae2e5daf8c9f098c2bc73d2b41272c882d4a305edae5e582",
+      "bbox": {
+        "max": [
+          11.047,
+          6.966,
+          14.757
+        ],
+        "min": [
+          -11.642,
+          -6.966,
+          0.0
+        ],
+        "size": [
+          22.689,
+          13.933,
+          14.757
+        ]
+      },
+      "family": "teapot",
+      "form": "ceramic",
+      "glb_relative_path": "interior/teapot/ceramic/1.0.0/3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883.glb",
+      "glb_sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883",
+      "id": "teapot_ceramic_a4b558306a5ae4b6",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            11.047,
+            6.966,
+            14.757
+          ],
+          "min": [
+            -11.642,
+            -6.966,
+            0.0
+          ],
+          "size": [
+            22.689,
+            13.933,
+            14.757
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Round ceramic teapot with spout, loop handle and lid",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 18,
+        "height": 18,
+        "trim": "metal_dark",
+        "width": 24
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/teapot/ceramic/1.0.0/3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883.glb",
+      "reviewed": true,
+      "size_bytes": 828132,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/thermostat/surface/1.0.0-ed3cf80a.json",
+      "admission_sha256": "b89a6abd12ad72f8153107cb495928dff6726ef80738d30dbb6142de57f66fae",
+      "bbox": {
+        "max": [
+          6.0,
+          1.4,
+          12.0
+        ],
+        "min": [
+          -6.0,
+          -1.3,
+          0.0
+        ],
+        "size": [
+          12.0,
+          2.7,
+          12.0
+        ]
+      },
+      "family": "thermostat",
+      "form": "surface",
+      "glb_relative_path": "interior/thermostat/surface/1.0.0/ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8.glb",
+      "glb_sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8",
+      "id": "thermostat_surface_6699462c58b8c939",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            6.0,
+            1.4,
+            12.0
+          ],
+          "min": [
+            -6.0,
+            -1.3,
+            0.0
+          ],
+          "size": [
+            12.0,
+            2.7,
+            12.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Wall thermostat with display, controls and ventilation",
+        "mount": "wall",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "finish": "lacquer_cream",
+        "height": 12,
+        "width": 12
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/thermostat/surface/1.0.0/ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8.glb",
+      "reviewed": true,
+      "size_bytes": 176344,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/toilet/floor_compact/1.0.0-066d96a3.json",
+      "admission_sha256": "f71ab31e7a6469453e2731dda88314e81391e0f1633f806d755164952f433421",
+      "bbox": {
+        "max": [
+          18.3,
+          31.5,
+          78.13
+        ],
+        "min": [
+          -18.3,
+          -30.8,
+          0.0
+        ],
+        "size": [
+          36.6,
+          62.3,
+          78.13
+        ]
+      },
+      "family": "toilet",
+      "form": "floor_compact",
+      "glb_relative_path": "interior/toilet/floor_compact/1.0.0/066d96a38cca5bc58930fcb1039258e07e54279492c7e1c33039c2a4432b78da.glb",
+      "glb_sha256": "066d96a38cca5bc58930fcb1039258e07e54279492c7e1c33039c2a4432b78da",
+      "id": "toilet_floor_compact_87379a5eec8b1efc",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            18.3,
+            31.5,
+            78.13
+          ],
+          "min": [
+            -18.3,
+            -30.8,
+            0.0
+          ],
+          "size": [
+            36.6,
+            62.3,
+            78.13
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 50
+        },
+        "description": "Compact toilet with pedestal, bowl, seat and cistern",
+        "mount": "floor",
+        "role": "bathroom",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 62,
+        "height": 78,
+        "width": 37
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/toilet/floor_compact/1.0.0/066d96a38cca5bc58930fcb1039258e07e54279492c7e1c33039c2a4432b78da.glb",
+      "reviewed": true,
+      "size_bytes": 467604,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/towel_rail/bar/1.0.0-73851faa.json",
+      "admission_sha256": "c16dad75c33264d6c47e4530d5aa4bcc37037e79e87ece1eccda3cf1ca2ffc3d",
+      "bbox": {
+        "max": [
+          30.0,
+          4.2,
+          5.2
+        ],
+        "min": [
+          -30.0,
+          -4.2,
+          -0.0
+        ],
+        "size": [
+          60.0,
+          8.4,
+          5.2
+        ]
+      },
+      "family": "towel_rail",
+      "form": "bar",
+      "glb_relative_path": "interior/towel_rail/bar/1.0.0/73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921.glb",
+      "glb_sha256": "73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921",
+      "id": "towel_rail_bar_f5dc8f337972db37",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.0,
+            4.2,
+            5.2
+          ],
+          "min": [
+            -30.0,
+            -4.2,
+            -0.0
+          ],
+          "size": [
+            60.0,
+            8.4,
+            5.2
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Wall towel bar with standoffs and endcaps",
+        "mount": "wall",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "finish": "stainless",
+        "width": 60
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/towel_rail/bar/1.0.0/73851faac04d06aa5a58008f17dcb5a9a09c7fed3ba2c8c717fe39653a78f921.glb",
+      "reviewed": true,
+      "size_bytes": 142660,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/vanity/single/1.0.0-aa53f2ed.json",
+      "admission_sha256": "6d2ee05b389d75487161ea3b2e44b6b862dc01856362a4f313707274da83a4cb",
+      "bbox": {
+        "max": [
+          40.0,
+          25.0,
+          98.807
+        ],
+        "min": [
+          -40.0,
+          -27.15,
+          0.0
+        ],
+        "size": [
+          80.0,
+          52.15,
+          98.807
+        ]
+      },
+      "family": "vanity",
+      "form": "single",
+      "glb_relative_path": "interior/vanity/single/1.0.0/aa53f2edfbcb7b4ebd1f87e9442afd4ada892e77dae0afa7f875b4d8afd8e45c.glb",
+      "glb_sha256": "aa53f2edfbcb7b4ebd1f87e9442afd4ada892e77dae0afa7f875b4d8afd8e45c",
+      "id": "vanity_single_07b8dbfe88b142fb",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            40.0,
+            25.0,
+            98.807
+          ],
+          "min": [
+            -40.0,
+            -27.15,
+            0.0
+          ],
+          "size": [
+            80.0,
+            52.15,
+            98.807
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Bathroom vanity with two doors and integrated washbasin",
+        "mount": "floor",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "oak",
+        "depth": 50,
+        "height": 85,
+        "top": "ceramic_white",
+        "width": 80
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/vanity/single/1.0.0/aa53f2edfbcb7b4ebd1f87e9442afd4ada892e77dae0afa7f875b4d8afd8e45c.glb",
+      "reviewed": true,
+      "size_bytes": 950000,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/washbasin/pedestal/1.0.0-f7052e8b.json",
+      "admission_sha256": "bf752e4cca166f342e09eb7d0c417a872d078ebe4fce17a08f01501aba52a92d",
+      "bbox": {
+        "max": [
+          29.0,
+          24.0,
+          97.807
+        ],
+        "min": [
+          -29.0,
+          -24.0,
+          0.0
+        ],
+        "size": [
+          58.0,
+          48.0,
+          97.807
+        ]
+      },
+      "family": "washbasin",
+      "form": "pedestal",
+      "glb_relative_path": "interior/washbasin/pedestal/1.0.0/f7052e8bdba09f1ebc782b248063a3b4e711806b88214d2432426b47d8dc46af.glb",
+      "glb_sha256": "f7052e8bdba09f1ebc782b248063a3b4e711806b88214d2432426b47d8dc46af",
+      "id": "washbasin_pedestal_977b8392c3ca327e",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            29.0,
+            24.0,
+            97.807
+          ],
+          "min": [
+            -29.0,
+            -24.0,
+            0.0
+          ],
+          "size": [
+            58.0,
+            48.0,
+            97.807
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Pedestal basin with bowl, waste and tap",
+        "mount": "floor",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 48,
+        "height": 84,
+        "width": 58
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/washbasin/pedestal/1.0.0/f7052e8bdba09f1ebc782b248063a3b4e711806b88214d2432426b47d8dc46af.glb",
+      "reviewed": true,
+      "size_bytes": 581620,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 204,
-  "catalog_forms": 251,
+  "catalog_families": 230,
+  "catalog_forms": 277,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -23264,6 +25075,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 306120480,
+  "total_glb_bytes": 327960076,
   "version": 1
 }

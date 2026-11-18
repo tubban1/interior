@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "pet_ramp/fixed",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "69c4f2e8c7bd59fe43213fcdd188d58861180f1aae291b75e518a36e32dcdc3c",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\pet_ramp__fixed\\sheet.png",
+  "observations": "44x102x42 cm solid wedge with sage side panels, a sisal-style tread surface with wooden cleats, and a small landing at the top. Slope is about 22 degrees, reasonable for a pet ramp; geometry is closed and clean from every angle.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "69c4f2e8c7bd59fe43213fcdd188d58861180f1aae291b75e518a36e32dcdc3c",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "fe32582620131db6d0b7c3bd04422506223d8682418855a11bff47a61b5c2668"
+  },
+  "reviewed_utc": "2026-11-18T22:39:58.193749+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

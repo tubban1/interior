@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 13,
+    "height": 12,
+    "trim": "metal_dark",
+    "width": 22
+  },
+  "bbox_cm": {
+    "max": [
+      11.0,
+      6.5,
+      12.0
+    ],
+    "min": [
+      -11.0,
+      -6.5,
+      0.0
+    ],
+    "size": [
+      22.0,
+      13.0,
+      12.0
+    ]
+  },
+  "clamps": [],
+  "family": "napkin_holder",
+  "form": "box",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cotton_white",
+        "mean_srgb": [
+          0.9321,
+          0.9109,
+          0.8743
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.1875
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/napkin_holder_painted_lacquer_sage_r11",
+        "mean_srgb": [
+          0.6168,
+          0.649,
+          0.5519
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 19,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "napkin_holder_box_8a9a6ad2a8f8f2e0",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        11.0,
+        6.5,
+        12.0
+      ],
+      "min": [
+        -11.0,
+        -6.5,
+        0.0
+      ],
+      "size": [
+        22.0,
+        13.0,
+        12.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "ChatGPT-authored distinct topology for napkin_holder/box; geometry is a visual reference, not a safety-certified product",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "57492aaa2967a1ab539f2f82a4d9607290044be0417ad214f056a6ea75207124",
+  "version": "1.0"
+}

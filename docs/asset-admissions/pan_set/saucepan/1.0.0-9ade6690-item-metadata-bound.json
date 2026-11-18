@@ -1,0 +1,118 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 28,
+    "height": 18,
+    "trim": "metal_dark",
+    "width": 42
+  },
+  "bbox_cm": {
+    "max": [
+      21.0,
+      14.0,
+      18.0
+    ],
+    "min": [
+      -21.0,
+      -14.0,
+      0.0
+    ],
+    "size": [
+      42.0,
+      28.0,
+      18.0
+    ]
+  },
+  "clamps": [],
+  "family": "pan_set",
+  "form": "saucepan",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/saucepan_lid_glass_r11",
+        "mean_srgb": [
+          0.6157,
+          0.6863,
+          0.6667
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 11,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "pan_set_saucepan_5bfb610c80644749",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        21.0,
+        14.0,
+        18.0
+      ],
+      "min": [
+        -21.0,
+        -14.0,
+        0.0
+      ],
+      "size": [
+        42.0,
+        28.0,
+        18.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Cookware nested saucepan and detachable lid",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3772998315ba29ee4a251bc9c17315fe3c6f0e5a99dfd334c85fa3c663902a2b",
+  "version": "1.0"
+}

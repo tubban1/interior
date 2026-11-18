@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:kitchen_wall/form:single_door",
+  "attempt_id": "claude-c1-kitchen-wall-single-door-36ba2f6",
+  "contract_sha256": "ff97e8b40444c6e328a29ea891fbc34e512ad1b29500e92bad7a5d1e959fe673",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:42:54.124224+00:00",
+  "previous_packet_sha256": "22e8dcdfa5ac9ff07648935ac6fff85c9f1d748e24d37523cb2da36383dd43a7",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "3305c0961e8a2230bc841eee157cc5abc3da8444726dcb836d9e25a53a4a2237"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "f8a7301f6084f222f96a5fce59d105a2d112a9d7d4d933b4c9dcb5d943c8f76a"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "feb5df37613325bcec758df88f48c1a7c95c240ece0aa9c34665f97ab91843a6"
+    }
+  ]
+}

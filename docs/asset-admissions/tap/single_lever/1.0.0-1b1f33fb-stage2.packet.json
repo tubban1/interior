@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:tap/form:single_lever",
+  "attempt_id": "claude-c1-tap-single-lever-36ba2f6",
+  "contract_sha256": "40fcb4b156388473f229f45c9c39aec2707aa1399d463e53772b08b500e853f7",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:10.060447+00:00",
+  "previous_packet_sha256": "465f267d6da0195fa3413e351558801ab0c5b7542e00ea12261e07cef945550b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "1b1f33fbb78dc3c260645727de3d383c8b099c8c589f47482e3fd46779b46c7e"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "bcd1ea5762e64648d3468d86e08dedb0eadbfc54211ee763041f7b1189436313"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "b67857fc302982013c81919d638baeebd7439734bbb134063c210c5f78ebf66a"
+    }
+  ]
+}

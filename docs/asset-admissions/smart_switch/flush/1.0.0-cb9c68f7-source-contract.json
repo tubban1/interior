@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "smart_switch",
+  "form": "flush",
+  "generator": "interior_engine.catalog.items.smart_switch:flush",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 4,
+      "description": "External depth cm",
+      "maximum": 4.8,
+      "minimum": 3.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 9,
+      "description": "External height cm",
+      "maximum": 10.8,
+      "minimum": 7.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 9,
+      "description": "External width cm",
+      "maximum": 10.8,
+      "minimum": 7.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.smart_switch:flush",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "5cd7c74ba1e6985b17a6eded07411555400f76db8e48d4b025fc967782eb56ca"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/smart_switch.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "pet_ramp",
+  "form": "fixed",
+  "generator": "interior_engine.catalog.items.pet_ramp:fixed",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 102,
+      "description": "External depth cm",
+      "maximum": 122.4,
+      "minimum": 81.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 42,
+      "description": "External height cm",
+      "maximum": 50.4,
+      "minimum": 33.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 44,
+      "description": "External width cm",
+      "maximum": 52.8,
+      "minimum": 35.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.pet_ramp:fixed",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "46ffbba3c6895489ceeef4236da2c5e9c1633133104e42a29e481d2e37ef7910"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/pet_ramp.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

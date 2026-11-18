@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:toilet/form:floor_compact",
+  "attempt_id": "claude-c1-toilet-floor-compact-36ba2f6",
+  "contract_sha256": "efd0603324263102e7a21ad558b92889629aed85b2a2e97d9c9f633354c68b95",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:12.526141+00:00",
+  "previous_packet_sha256": "124bfe5a398645b3704f4201a318aee0ee37673e5fda68e1db308f4b2cf1fbbe",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "066d96a38cca5bc58930fcb1039258e07e54279492c7e1c33039c2a4432b78da"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "16743ddbae74726b077924fb653efa539981dd0e47a9a64a2cb45f3bf4e3bd76"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "a6e92766093878dc5cede58870de11fc48b0678eda1348a1c1bf07d58ee71243"
+    }
+  ]
+}

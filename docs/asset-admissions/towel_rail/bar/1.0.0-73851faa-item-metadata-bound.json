@@ -1,0 +1,82 @@
+{
+  "actual_params": {
+    "finish": "stainless",
+    "width": 60
+  },
+  "bbox_cm": {
+    "max": [
+      30.0,
+      4.2,
+      5.2
+    ],
+    "min": [
+      -30.0,
+      -4.2,
+      -0.0
+    ],
+    "size": [
+      60.0,
+      8.4,
+      5.2
+    ]
+  },
+  "clamps": [],
+  "family": "towel_rail",
+  "form": "bar",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 7,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "towel_rail_bar_f5dc8f337972db37",
+  "layout_rules": [
+    {
+      "description": "Illustrative parametric model; installation requires site-specific engineering verification.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        30.0,
+        4.2,
+        5.2
+      ],
+      "min": [
+        -30.0,
+        -4.2,
+        -0.0
+      ],
+      "size": [
+        60.0,
+        8.4,
+        5.2
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 40
+    },
+    "description": "Wall towel bar with standoffs and endcaps",
+    "mount": "wall",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3805b083ee36e6d94232f12c4a5ec1b0a453b499874d04fad76b2f1aac213f55",
+  "version": "1.0"
+}

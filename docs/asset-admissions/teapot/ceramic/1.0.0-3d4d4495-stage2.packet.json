@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:teapot/form:ceramic",
+  "attempt_id": "claude-c1-teapot-ceramic-36ba2f6",
+  "contract_sha256": "7d16c7bab145432675bf7c97a94343cd2c18ae67b110c27992b6d889212194ff",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:10.803303+00:00",
+  "previous_packet_sha256": "d79af634281728b6147e86b96fc0fb9e468cf223cdf88e991f96dbdc2a5aad91",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "3d4d449596035ac01ac1d552416e1c4e88056d9386163d3fcc97da1d54499883"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "d0b78a4aac7980b5a793f435923b93a37e0ba0e1633c57fca30a47dffd7494a5"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "d679294d79af3019e86a84208108b23092c7ee55250b66f42307c9abbf60da76"
+    }
+  ]
+}

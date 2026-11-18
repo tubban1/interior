@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "laundry_basket",
+  "form": "rect",
+  "generator": "interior_engine.catalog.items.laundry_basket:rect",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 36,
+      "description": "External depth cm",
+      "maximum": 43.2,
+      "minimum": 28.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 56,
+      "description": "External height cm",
+      "maximum": 67.2,
+      "minimum": 44.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 48,
+      "description": "External width cm",
+      "maximum": 57.6,
+      "minimum": 38.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.laundry_basket:rect",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "0b532c041ef9af16233679393103662bbe7f3e1696e88c64c35ca1cf37f3ad25"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/laundry_basket.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

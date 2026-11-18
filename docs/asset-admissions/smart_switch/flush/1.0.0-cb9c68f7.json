@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T22:53:31.950144+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "smart_switch_flush_4d8eaa568b46b2b4",
+  "family": "smart_switch",
+  "form": "flush",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-desktop-browser.json",
+          "sha256": "f6a18f93bb183a7fa4904104a3c62c1d6ea00967606b5c85dc14e3f2374c45f3"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-desktop-browser.png",
+          "sha256": "f650beba93838cdc17dfbb38eff90ebe12cdc0eaa0abf7ef5d13838e1a87ab32"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-mobile-browser.json",
+          "sha256": "4e2c68f8a1f7ce9922a7a4447f859ec850cb6da7a7fd67d0e804e55432771515"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-mobile-browser.png",
+          "sha256": "38cd2b1f8c403a20267d7ce9f012645c76cc10b003172b8effa76262b743eb87"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "22c04e0ae53e857d6a5ccc52fcd2517eccb68d22d5f0c98c7cc4b93e6ee1421c",
+      "measured_bbox_cm": [
+        9.0,
+        1.645,
+        9.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-machine-item-bound.json",
+          "sha256": "f35a501cf78fafde1d3934f409746c27e48144d9d47ccb1b3fda797f1181ef43"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-item-metadata-bound.json",
+          "sha256": "d21e88c421e598735dd7f3afec62373cc328035e279f8e8efa4932bd652e898d"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-inspection.json",
+          "sha256": "5aebb94e61befdbec7186332ba9dfd3adfa53d1d2d20b34714b53625594e28e6"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-blender-reimport.json",
+          "sha256": "82be70262925fb3db1db51841688ab51547e65bca73906e98207f460c6ac4c93"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-parameter-sweep.json",
+          "sha256": "0e46ec8c684e314316c83aecfc433771d6ba18c72e972050c97a716b95631aae"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-source-contract.json",
+          "sha256": "5498a15c86b1764ac831f53785248d6594a28518a0c530c2e3d18cfca108e11d"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-stage2.packet.json",
+          "sha256": "f3b156b71f5d46afb8c5d8d2befe06b809a38d18a773552b9abc7ff697de214a"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-stage3-ready.json",
+          "sha256": "a9c9101041d29b7a12d7e817faf657d9ecc84ac8ba100d1efa142f756a5005ac"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-amended-stage3.json",
+          "sha256": "57c3bf69ea7c56365ce218cff7337ba5d5b7d2f7a7f5b878ec455f19ba9ad08b"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-source-provenance.json",
+          "sha256": "4f64784df96e249edda2a1de5f621dcaf4a14de3a4c1ffbbc481e4c80368d531"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-source-build.json",
+          "sha256": "33f9f09db4415e0fb9456d4d8d5a9481442e4cafe0d2e531342c5e99e871cd21"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-rights-recheck.json",
+          "sha256": "7bbc0f4785bb180d99f2e9f2631f385a41cf3168ce5930cdfe13b780e34e971c"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-staging-receipt-remote-sha.json",
+          "sha256": "4c96e6746154555dc3e58ed806b4b029caaa6f0596a94fc116be92443862f131"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-claude-windows-remote-get.json",
+          "sha256": "730c32b21f36c09267a131cc9544c1980ced5914c02ba2ef76255c5f4b755935"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-release-workflow-run.json",
+          "sha256": "16eeb04beb46fce8f5cb44f1cf53a008b894d2bc873fcd839f44005d0e15c80c"
+        }
+      ],
+      "remote_sha256": "cb9c68f74b2e8a2689c3ebaea9eec0e2041646a16d25c65dc899e835809f6a3f",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-remote-desktop-qa.json",
+          "sha256": "f6a18f93bb183a7fa4904104a3c62c1d6ea00967606b5c85dc14e3f2374c45f3"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-remote-desktop-qa.png",
+          "sha256": "f650beba93838cdc17dfbb38eff90ebe12cdc0eaa0abf7ef5d13838e1a87ab32"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-independent-vision-review.json",
+          "sha256": "0808408abeb6f83aec796d01837be681b57b6ba846c9ac06d3503809c8adb462"
+        },
+        {
+          "path": "docs/asset-admissions/smart_switch/flush/1.0.0-cb9c68f7-independent-reviewed-sheet.png",
+          "sha256": "ade4c57403b1e1b50dcd4ab962738330913a862cf0b7db11f0493ad6a66a8b9c"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "cb9c68f74b2e8a2689c3ebaea9eec0e2041646a16d25c65dc899e835809f6a3f",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/smart_switch/flush/1.0.0/cb9c68f74b2e8a2689c3ebaea9eec0e2041646a16d25c65dc899e835809f6a3f.glb",
+  "reviewed_at": "2026-11-18T22:40:31.432333+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.88,
+    "decision": "approve",
+    "glb_sha256": "cb9c68f74b2e8a2689c3ebaea9eec0e2041646a16d25c65dc899e835809f6a3f",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "ade4c57403b1e1b50dcd4ab962738330913a862cf0b7db11f0493ad6a66a8b9c"
+  }
+}

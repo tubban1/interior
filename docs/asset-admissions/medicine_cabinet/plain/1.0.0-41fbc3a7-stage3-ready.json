@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:medicine_cabinet/form:plain",
+  "attempt_id": "claude-c1-medicine-cabinet-plain-36ba2f6",
+  "contract_sha256": "1637709978a3a951fce5d95c4ea241f6eebf4fb1e4cd2faa024ebb58f5a8da8e",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:42:58.056639+00:00",
+  "previous_packet_sha256": "e8faddfe39461315f0ef23d5b6f5a36835e602ca42a145f4c9aa684821e2be31",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "41fbc3a737f2a781cd7544ae34a71651072b70f55f8b3e4da4af6ebc033b14e6"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "95ba430c423685cffac5e53060627d1f0b846422197aaccc7f6fa178724ad5a6"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "b9ea1f0d86bfc3e7faad2259f1de4c2c82a7db4392d18e6cb1ac9e3f75379ad6"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "2211bda23ab756c4c3fef4ef23f1ead0301eac8e26b0955f1111e4f0a11ad6f3"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "9eee80e276c47b02d7ae5464082fcca76a7c5661b44b678e39adf9e60769dab6"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "daa1c45b3b3eeb87521fa39f0fbfe24b1c945a3fa58998888082dfab72c9c06e"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "c189d85c51210f92851a70a3b8ea11e206c9999e1784052d7928eb66ebd6cbc8"
+    }
+  ]
+}

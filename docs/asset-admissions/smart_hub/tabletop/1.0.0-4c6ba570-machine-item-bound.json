@@ -1,0 +1,176 @@
+{
+  "ok": true,
+  "sha256": "4c6ba570ffa48da2e9f6c037d35f7a39eabe984aae317a72ec2202da710be076",
+  "blender_reimport": true,
+  "item_metadata_sha256": "10eae378309aa7bf2d73f109b44a146b2f6bee8abfc212f665df20d78eaf7c11",
+  "facts": {
+    "bbox_cm": [
+      12.9,
+      12.9,
+      16.9
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 7,
+        "materials": {
+          "Interior/berry_red": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5653,
+              0.1552,
+              0.2115
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0021,
+            "mean_srgb": [
+              0.5669,
+              0.1544,
+              0.2136
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/glass_ceramic_black": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.0784,
+              0.0745,
+              0.0863
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.0784,
+              0.0745,
+              0.0863
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/lacquer_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5544,
+              0.5992,
+              0.5154
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.552,
+              0.5991,
+              0.5128
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_light": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.742,
+              0.7381,
+              0.7147
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0038,
+            "mean_srgb": [
+              0.742,
+              0.7381,
+              0.7185
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/rubber_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.147,
+              0.1586,
+              0.1703
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.143,
+              0.1587,
+              0.1705
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/smart_hub_light_ring_r11": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.498,
+              0.7843,
+              0.9333
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.498,
+              0.7843,
+              0.9333
+            ],
+            "normal_map": false,
+            "transmission": 0.45,
+            "uses_image": false
+          },
+          "Interior/sofa_fabric": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.4997,
+              0.5613,
+              0.4587
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0019,
+            "mean_srgb": [
+              0.4998,
+              0.5626,
+              0.4606
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T22:43:08.493961+00:00"
+}

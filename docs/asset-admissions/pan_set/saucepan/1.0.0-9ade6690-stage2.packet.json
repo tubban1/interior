@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:pan_set/form:saucepan",
+  "attempt_id": "claude-c1-pan-set-saucepan-36ba2f6",
+  "contract_sha256": "854ac7ef68459dc241ca2005a5f804f78f1d73d7cb43b2d9b1cc545a7984fa21",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:01.673985+00:00",
+  "previous_packet_sha256": "607474161c6703fae467dd1a211ad8b7aaea5628107aaa7e98c91a64004a1359",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "9ade6690e9e6ebe2e584801e444356ebe78b48bc0586e598f4331b58d487eea8"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "942fb6e8beee2465781ba430eb0e5c778bfe6e54f8ccaba7484d9babf9db2b77"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "0c408d268a171cc9cc417d050dcd2af41525869b53f1ffb3b848cf52b7f30188"
+    }
+  ]
+}

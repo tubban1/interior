@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "pan_set/saucepan",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "source_glb_sha256": "9ade6690e9e6ebe2e584801e444356ebe78b48bc0586e598f4331b58d487eea8",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f13\\renders\\pan_set__saucepan\\sheet.png",
+  "observations": "Stainless saucepan with glass dome lid, sage knob and sage-wrapped handle on a bracket. Metal sheen and glass read well; handle is attached at the rim bracket and the proportions are believable for a 26 cm saucepan.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "9ade6690e9e6ebe2e584801e444356ebe78b48bc0586e598f4331b58d487eea8",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "e2c11bb03cfaa838ea0786cd140c93601c4fe56ffa3745b00405a080be7c63d9"
+  },
+  "reviewed_utc": "2026-11-18T22:39:58.189759+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

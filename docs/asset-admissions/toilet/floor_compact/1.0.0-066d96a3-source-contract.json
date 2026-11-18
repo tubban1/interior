@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "family": "toilet",
+  "form": "floor_compact",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:toilet",
+  "params": {
+    "depth": {
+      "default": 62,
+      "description": "Depth",
+      "maximum": 78,
+      "minimum": 52,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 78,
+      "description": "Height",
+      "maximum": 90,
+      "minimum": 65,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 37,
+      "description": "Width",
+      "maximum": 50,
+      "minimum": 32,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:toilet",
+    "param_keys": [
+      "depth",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "75d3aa80d7c5ce3f20462b1365d9963cd10d824a2bc2cfe17e93c39e7eabfacf"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/toilet.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

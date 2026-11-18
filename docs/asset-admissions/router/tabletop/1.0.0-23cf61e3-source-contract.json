@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "router",
+  "form": "tabletop",
+  "generator": "interior_engine.catalog.items.router:tabletop",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 19,
+      "description": "External depth cm",
+      "maximum": 22.8,
+      "minimum": 15.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 22,
+      "description": "External height cm",
+      "maximum": 26.4,
+      "minimum": 17.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 28,
+      "description": "External width cm",
+      "maximum": 33.6,
+      "minimum": 22.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.router:tabletop",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "b6c02416cc5c35043c794d8231b2a794a1032527112ce5b52d91c4608cc24acd"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/router.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

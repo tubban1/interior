@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:kitchen_wall/form:single_door",
+  "attempt_id": "claude-c1-kitchen-wall-single-door-36ba2f6",
+  "contract_sha256": "ff97e8b40444c6e328a29ea891fbc34e512ad1b29500e92bad7a5d1e959fe673",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:42:54.152145+00:00",
+  "previous_packet_sha256": "df9ae538e7acc521b0e7a00ba20353b568c0b81d8d5b6745786fd2f0b80fd78b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "3305c0961e8a2230bc841eee157cc5abc3da8444726dcb836d9e25a53a4a2237"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "3e0984af48230074bce51af21003b5631af592911ab3510ee7d287407a1e5c79"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "fe2480427361ae1872a80d48797187c3f13ecea2e7681854d48cd00e895233cf"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "d1225c6c69673643bc193181d1e488f9f4f3234c1ae40dffefc6e3ee47eeade4"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "9d74ced1defeeac2410499d9d8ff3022cedaf6d382928b15449cd6d0adb1899f"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "5fe818d3905b41a78113a12cadbfc06dd232e657f00690375765c71e44771239"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "dcf2bbd101d1b4d5953d0b7290b4c92627a7560540b421da70fad4aecdbafbbc"
+    }
+  ]
+}

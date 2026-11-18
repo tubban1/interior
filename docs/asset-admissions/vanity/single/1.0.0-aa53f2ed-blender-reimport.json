@@ -1,0 +1,139 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.8,
+    0.5215,
+    0.98874
+  ],
+  "imported_object_count": 27,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 6,
+    "materials": {
+      "Interior/ceramic_charcoal": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0039,
+        "mean_srgb": [
+          0.3259,
+          0.322,
+          0.3024
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/metal_dark": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/metal_light": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0038,
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7185
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/oak": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0021,
+        "mean_srgb": [
+          0.7156,
+          0.564,
+          0.3902
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/sanitary_glaze_r11": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.9237,
+          0.918,
+          0.9029
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0018,
+        "mean_srgb": [
+          0.9219,
+          0.918,
+          0.9023
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/stainless": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 26,
+  "ok": true,
+  "sha256": "aa53f2edfbcb7b4ebd1f87e9442afd4ada892e77dae0afa7f875b4d8afd8e45c"
+}

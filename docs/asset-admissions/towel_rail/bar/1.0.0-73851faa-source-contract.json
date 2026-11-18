@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "family": "towel_rail",
+  "form": "bar",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:towel_rail",
+  "params": {
+    "finish": {
+      "default": "stainless",
+      "description": "Finish",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 60,
+      "description": "Width",
+      "maximum": 110,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:towel_rail",
+    "param_keys": [
+      "finish",
+      "width"
+    ],
+    "schema_sha256": "004a6d3e04f29083837e6c6fcfcde8144bd5e463c2245ce38b54b92672bb710d"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/towel_rail.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

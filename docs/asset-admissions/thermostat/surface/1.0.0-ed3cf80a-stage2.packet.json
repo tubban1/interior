@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:thermostat/form:surface",
+  "attempt_id": "claude-c1-thermostat-surface-36ba2f6",
+  "contract_sha256": "3a29204650186a9b2337d55cdcc13b8016fb440b2806b449422022c883e42e89",
+  "source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T22:43:11.590507+00:00",
+  "previous_packet_sha256": "aca8c12ca61856c4ac49f2983ee4b01e027a7a1bed1955c4ecea16b3bd804f15",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "afc2dadfbf94b49505f9b75d92da9e62c4e257e86448b0fad3c6d917e9ee006f"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "466135fbc25a4deff509611f8df48a28b3efba2ac0ddc7e21c4de78bae6eed5c"
+    }
+  ]
+}

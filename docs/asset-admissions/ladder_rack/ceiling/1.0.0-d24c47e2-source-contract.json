@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "family": "ladder_rack",
+  "form": "ceiling",
+  "generator": "interior_engine.catalog.items.ladder_rack:ceiling",
+  "params": {
+    "crossbars": {
+      "default": 4,
+      "description": "Independent rack transverse supports",
+      "maximum": 6,
+      "minimum": 3,
+      "type": "integer",
+      "unit": "count"
+    },
+    "depth": {
+      "default": 47,
+      "description": "Overhead ladder rack outside depth",
+      "maximum": 66,
+      "minimum": 35,
+      "type": "number",
+      "unit": "cm"
+    },
+    "drop": {
+      "default": 42,
+      "description": "Ceiling shoe to hanger base drop",
+      "maximum": 58,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    },
+    "metal": {
+      "default": "metal_dark",
+      "description": "Ceiling hanger material",
+      "enum": [
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 135,
+      "description": "Overall two-hanger clear span",
+      "maximum": 180,
+      "minimum": 105,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.ladder_rack:ceiling",
+    "param_keys": [
+      "crossbars",
+      "depth",
+      "drop",
+      "metal",
+      "width"
+    ],
+    "schema_sha256": "2ab74975a30fb69a2c8a79410312f61af3c721ccb03474e690c9dff3ecae9f7a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/ladder_rack.json + parameter_system.native_descriptors at registry commit 8a0aa6253a10dc8fc8eae77b4f26453317683a63; GLB built from generator source at 36ba2f61a5f515ef400c1ebf327efcfa69462ed8",
+  "registry_commit": "8a0aa6253a10dc8fc8eae77b4f26453317683a63",
+  "generator_source_commit": "36ba2f61a5f515ef400c1ebf327efcfa69462ed8"
+}

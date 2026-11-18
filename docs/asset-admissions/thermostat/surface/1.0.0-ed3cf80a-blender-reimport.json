@@ -1,0 +1,76 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.12,
+    0.027,
+    0.12
+  ],
+  "imported_object_count": 7,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/display_gloss_black": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal_map": false,
+        "transmission": 0.0,
+        "uses_image": false
+      },
+      "Interior/lacquer_cream": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0026,
+        "mean_srgb": [
+          0.9178,
+          0.8896,
+          0.8272
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/thermostat_lcd_cyan_r11": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.5608,
+          0.8471,
+          0.9098
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.5608,
+          0.8471,
+          0.9098
+        ],
+        "normal_map": false,
+        "transmission": 0.45,
+        "uses_image": false
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 6,
+  "ok": true,
+  "sha256": "ed3cf80a8c753b3ff64f599967a0aa18e70eef9f92addd5fca4d3522fba307d8"
+}
