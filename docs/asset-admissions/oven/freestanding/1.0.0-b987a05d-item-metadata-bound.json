@@ -1,0 +1,211 @@
+{
+  "actual_params": {
+    "body": "lacquer_cream",
+    "cooktop": "ceramic_charcoal",
+    "depth": 60,
+    "glass": "glass",
+    "height": 86,
+    "width": 60
+  },
+  "bbox_cm": {
+    "max": [
+      30.2,
+      30.0,
+      88.6
+    ],
+    "min": [
+      -30.2,
+      -34.5,
+      0.0
+    ],
+    "size": [
+      60.4,
+      64.5,
+      88.6
+    ]
+  },
+  "clamps": [],
+  "family": "oven",
+  "form": "freestanding",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_ceramic_black",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_opal",
+        "mean_srgb": [
+          0.9569,
+          0.9451,
+          0.9176
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oven_cast_iron_r9",
+        "mean_srgb": [
+          0.0548,
+          0.0587,
+          0.0626
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/oven_door_glass_r9",
+        "mean_srgb": [
+          0.1804,
+          0.2039,
+          0.2196
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oven_hob_enamel_r9",
+        "mean_srgb": [
+          0.0888,
+          0.0927,
+          0.1025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 85,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "oven_freestanding_d7e9313823868a91",
+  "layout_rules": [
+    {
+      "description": "Maintain cooker-specific heat and electrical clearance; installation requires a professional.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        30.2,
+        30.0,
+        88.6
+      ],
+      "min": [
+        -30.2,
+        -34.5,
+        0.0
+      ],
+      "size": [
+        60.4,
+        64.5,
+        88.6
+      ]
+    },
+    "clearance_cm": {
+      "behind": 20,
+      "front": 90,
+      "side": 45
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "gas_and_electrical_certification": false,
+        "heat_clearance_unverified": true
+      },
+      "fixed_parts": [
+        "range_carcase",
+        "top_hob_surface",
+        "oven_door_frame",
+        "oven_glass_window"
+      ],
+      "material_slots": {
+        "body": "metal",
+        "hob": "ceramic",
+        "window": "glass"
+      },
+      "repeat_modules": [
+        "burner_head_0",
+        "burner_head_1",
+        "burner_head_2",
+        "burner_head_3"
+      ]
+    },
+    "description": "Free-standing cooker with real four raised burner disks, knob row and windowed oven door; not a functioning or certified heat device.",
+    "mount": "floor",
+    "role": "appliances",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "8a22308fdb9b88fb980fb54d1226a76706f740656169c50e6182805fe73be859",
+  "version": "1.0"
+}

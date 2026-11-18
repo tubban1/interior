@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "mosquito_net/door",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "source_glb_sha256": "bc047e98b4d5f830cb3173d2f171233081a0da1068e95988a4f5a7559a64185f",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f5\\renders\\mosquito_net__door\\sheet.png",
+  "observations": "Double oak screen door, 100x12x210 cm, with a four-lite upper grid, a taller lower panel, brass pull handles, hinge leaves and a dark threshold. The oak grain reads well and the frame is joined cleanly. The mesh reads as a dark fine screen, and the lower panel looks lighter only because of what shows through it.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "bc047e98b4d5f830cb3173d2f171233081a0da1068e95988a4f5a7559a64185f",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "8f1021aa7db14da06e8bcb6f81e800d54c962a732e3d7ea83c5c2265e188eda1"
+  },
+  "reviewed_utc": "2026-11-17T17:53:53.440598+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

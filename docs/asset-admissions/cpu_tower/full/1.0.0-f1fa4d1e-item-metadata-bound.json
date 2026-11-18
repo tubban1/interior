@@ -1,0 +1,216 @@
+{
+  "actual_params": {
+    "depth": 49,
+    "finish": "oak",
+    "height": 52,
+    "width": 23
+  },
+  "bbox_cm": {
+    "max": [
+      11.5,
+      24.495,
+      52.0
+    ],
+    "min": [
+      -11.5,
+      -24.5,
+      0.0
+    ],
+    "size": [
+      23.0,
+      48.995,
+      52.0
+    ]
+  },
+  "clamps": [],
+  "family": "cpu_tower",
+  "form": "full",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cable_dark",
+        "mean_srgb": [
+          0.1814,
+          0.1752,
+          0.1607
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cpu_tower_pcb_r9",
+        "mean_srgb": [
+          0.1508,
+          0.1764,
+          0.1942
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/cpu_tower_smoke_glass_r9",
+        "mean_srgb": [
+          0.2275,
+          0.2627,
+          0.2941
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_opal",
+        "mean_srgb": [
+          0.9569,
+          0.9451,
+          0.9176
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 291,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "cpu_tower_full_7d4ca42fdc29e24a",
+  "layout_rules": [
+    {
+      "description": "Reference clearance and placement only",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        11.5,
+        24.495,
+        52.0
+      ],
+      "min": [
+        -11.5,
+        -24.5,
+        0.0
+      ],
+      "size": [
+        23.0,
+        48.995,
+        52.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "material_slots": {
+        "chassis": "vinyl_charcoal",
+        "front_panel": "oak",
+        "window": "glass"
+      },
+      "topology": "full tower: powder-coated panel chassis on feet, 3 cm slatted front fascia with shadow reveal and top I/O, tempered glass right side with frit border over a full build (board, tower cooler, RAM, vertical graphics card with three fans, intake and exhaust fans, cables, PSU shroud), vented left panel, slotted top filter, rear I/O, grilles and thumbscrews"
+    },
+    "description": "Distinct functional topology for cpu_tower/full; reference asset only, no safety certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "64465e06a27c554d73cbcf4faf53fa22d7283dd6bc462775f841f7f942925485",
+  "version": "1.0"
+}

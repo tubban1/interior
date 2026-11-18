@@ -353,7 +353,7 @@ class AnonymousMCPProtocolTests(unittest.TestCase):
         handle,key=created["design_id"],created["design_key"]
         request=self.invoke("add_furniture",{
             "design_id":handle,"design_key":key,"expected_revision":1,
-            "item":{"id":"appliance","family":"coffee_machine","form":"drip",
+            "item":{"id":"appliance","family":"gaming_chair","form":"office",
                     "params":{},"place":{"zone":"zone_01","at":"center"}}})
         self.assertEqual(request["status"],"needs_generation")
         self.assertFalse(request["saved"])

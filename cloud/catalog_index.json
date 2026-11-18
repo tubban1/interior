@@ -1,5 +1,5 @@
 {
-  "count": 247,
+  "count": 251,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -59,6 +59,7 @@
     "coaster",
     "coat_hook",
     "coat_rack",
+    "coffee_machine",
     "coffee_press",
     "coffee_table",
     "compost_bin",
@@ -70,6 +71,7 @@
     "cot",
     "counter_table",
     "countertop",
+    "cpu_tower",
     "craft_cart",
     "crib",
     "curtain",
@@ -136,6 +138,7 @@
     "mirror",
     "mobile_whiteboard_stand",
     "monitor_arm",
+    "mosquito_net",
     "mouse_pad",
     "office_chair",
     "office_supply_island",
@@ -143,6 +146,7 @@
     "outdoor_rug",
     "outdoor_shower",
     "outdoor_storage",
+    "oven",
     "pantry_pullout",
     "pegboard",
     "pet_bed",
@@ -12699,6 +12703,142 @@
     {
       "bbox_cm": {
         "max": [
+          13.0,
+          17.0,
+          37.0
+        ],
+        "min": [
+          -13.0,
+          -17.0,
+          0.0
+        ],
+        "size": [
+          26.0,
+          34.0,
+          37.0
+        ]
+      },
+      "default_params": {
+        "depth": 34,
+        "finish": "lacquer_cream",
+        "height": 37,
+        "width": 26
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 34,
+          "maximum": 40.8,
+          "minimum": 27.2,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 37,
+          "maximum": 43.7,
+          "minimum": 30.3,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 26,
+          "maximum": 31.2,
+          "minimum": 20.8,
+          "unit": "cm"
+        }
+      },
+      "family": "coffee_machine",
+      "form": "drip",
+      "layout_rules": [
+        {
+          "description": "Functional clearance and mounting conditions to be checked against actual room and manufacturer.",
+          "relation": "surface"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            13.0,
+            17.0,
+            37.0
+          ],
+          "min": [
+            -13.0,
+            -17.0,
+            0.0
+          ],
+          "size": [
+            26.0,
+            34.0,
+            37.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "carafe_removable": true,
+          "material_slots": {
+            "body": "lacquer_cream",
+            "carafe": "glass",
+            "coffee": "glass_ceramic_black",
+            "trim": "cable_dark"
+          },
+          "swing_filter": true,
+          "topology": "drip coffee maker: rear reservoir tower with water gauges, overhanging brew head with swing filter and drip-stop valve, hollow glass carafe (lid inlet under the valve) on warming plate",
+          "water_reservoir_refill": true
+        },
+        "description": "coffee_machine/drip: distinct physically assembled geometry with individual components and material slots; visual reference only, not functional hardware.",
+        "mount": "surface",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": {
+          "default": 34,
+          "description": "Outside physical depth (cm)",
+          "maximum": 40.8,
+          "minimum": 27.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "lacquer_cream",
+          "description": "Approved visible PBR material slot",
+          "enum": [
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark",
+            "stainless",
+            "oak",
+            "walnut",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 37,
+          "description": "Outside physical height (cm)",
+          "maximum": 43.7,
+          "minimum": 30.3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 26,
+          "description": "Outside physical width (cm)",
+          "maximum": 31.2,
+          "minimum": 20.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           6.48,
           10.154,
           33.0
@@ -14918,6 +15058,136 @@
           "description": "Width",
           "maximum": 350,
           "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          11.5,
+          24.495,
+          52.0
+        ],
+        "min": [
+          -11.5,
+          -24.5,
+          0.0
+        ],
+        "size": [
+          23.0,
+          48.995,
+          52.0
+        ]
+      },
+      "default_params": {
+        "depth": 49,
+        "finish": "oak",
+        "height": 52,
+        "width": 23
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 49,
+          "maximum": 56.35,
+          "minimum": 41.65,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 52,
+          "maximum": 59.8,
+          "minimum": 44.2,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 23,
+          "maximum": 26.45,
+          "minimum": 19.55,
+          "unit": "cm"
+        }
+      },
+      "family": "cpu_tower",
+      "form": "full",
+      "layout_rules": [
+        {
+          "description": "Reference clearance and placement only",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            11.5,
+            24.495,
+            52.0
+          ],
+          "min": [
+            -11.5,
+            -24.5,
+            0.0
+          ],
+          "size": [
+            23.0,
+            48.995,
+            52.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "chassis": "vinyl_charcoal",
+            "front_panel": "oak",
+            "window": "glass"
+          },
+          "topology": "full tower: powder-coated panel chassis on feet, 3 cm slatted front fascia with shadow reveal and top I/O, tempered glass right side with frit border over a full build (board, tower cooler, RAM, vertical graphics card with three fans, intake and exhaust fans, cables, PSU shroud), vented left panel, slotted top filter, rear I/O, grilles and thumbscrews"
+        },
+        "description": "Distinct functional topology for cpu_tower/full; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 49,
+          "description": "Assembled depth cm",
+          "maximum": 56.35,
+          "minimum": 41.65,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Existing PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 52,
+          "description": "Assembled height cm",
+          "maximum": 59.8,
+          "minimum": 44.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 23,
+          "description": "Assembled width cm",
+          "maximum": 26.45,
+          "minimum": 19.55,
           "type": "number",
           "unit": "cm"
         }
@@ -26717,6 +26987,138 @@
     {
       "bbox_cm": {
         "max": [
+          50.0,
+          6.0,
+          210.0
+        ],
+        "min": [
+          -50.0,
+          -6.0,
+          0.0
+        ],
+        "size": [
+          100.0,
+          12.0,
+          210.0
+        ]
+      },
+      "default_params": {
+        "depth": 12,
+        "finish": "oak",
+        "height": 210,
+        "width": 100
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 12,
+          "maximum": 13.8,
+          "minimum": 10.2,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 210,
+          "maximum": 241.5,
+          "minimum": 178.5,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 100,
+          "maximum": 115.0,
+          "minimum": 85.0,
+          "unit": "cm"
+        }
+      },
+      "family": "mosquito_net",
+      "form": "door",
+      "layout_rules": [
+        {
+          "description": "Reference clearance and placement only",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            50.0,
+            6.0,
+            210.0
+          ],
+          "min": [
+            -50.0,
+            -6.0,
+            0.0
+          ],
+          "size": [
+            100.0,
+            12.0,
+            210.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "hardware": "brass",
+            "leaf_frame": "oak",
+            "outer_frame": "oak",
+            "screen": "rubber_black",
+            "sill": "metal_dark"
+          },
+          "topology": "slim door lining with sill and stop bead, two framed leaves with full fine fly screens in front of mid rail and guard bars, magnetic centre seam"
+        },
+        "description": "Double-leaf insect-screen door: slim timber lining, two framed leaves with see-through fly screen, brass pulls and hinges; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 12,
+          "description": "Assembled depth cm",
+          "maximum": 13.8,
+          "minimum": 10.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Existing PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 210,
+          "description": "Assembled height cm",
+          "maximum": 241.5,
+          "minimum": 178.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 100,
+          "description": "Assembled width cm",
+          "maximum": 115.0,
+          "minimum": 85.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           15.0,
           12.0,
           0.39
@@ -27835,6 +28237,171 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 138,
           "minimum": 138,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          30.2,
+          30.0,
+          88.6
+        ],
+        "min": [
+          -30.2,
+          -34.5,
+          0.0
+        ],
+        "size": [
+          60.4,
+          64.5,
+          88.6
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_cream",
+        "cooktop": "ceramic_charcoal",
+        "depth": 60,
+        "glass": "glass",
+        "height": 86,
+        "width": 60
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 60,
+          "maximum": 73,
+          "minimum": 55,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 86,
+          "maximum": 92,
+          "minimum": 80,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "maximum": 90,
+          "minimum": 54,
+          "unit": "cm"
+        }
+      },
+      "family": "oven",
+      "form": "freestanding",
+      "layout_rules": [
+        {
+          "description": "Maintain cooker-specific heat and electrical clearance; installation requires a professional.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            30.2,
+            30.0,
+            88.6
+          ],
+          "min": [
+            -30.2,
+            -34.5,
+            0.0
+          ],
+          "size": [
+            60.4,
+            64.5,
+            88.6
+          ]
+        },
+        "clearance_cm": {
+          "behind": 20,
+          "front": 90,
+          "side": 45
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "gas_and_electrical_certification": false,
+            "heat_clearance_unverified": true
+          },
+          "fixed_parts": [
+            "range_carcase",
+            "top_hob_surface",
+            "oven_door_frame",
+            "oven_glass_window"
+          ],
+          "material_slots": {
+            "body": "metal",
+            "hob": "ceramic",
+            "window": "glass"
+          },
+          "repeat_modules": [
+            "burner_head_0",
+            "burner_head_1",
+            "burner_head_2",
+            "burner_head_3"
+          ]
+        },
+        "description": "Free-standing cooker with real four raised burner disks, knob row and windowed oven door; not a functioning or certified heat device.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_cream",
+          "description": "Oven exterior",
+          "enum": [
+            "lacquer_cream",
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "cooktop": {
+          "default": "ceramic_charcoal",
+          "description": "Range top approximation",
+          "enum": [
+            "ceramic_charcoal",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 60,
+          "description": "Freestanding cooker depth",
+          "maximum": 73,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "glass": {
+          "default": "glass",
+          "description": "Oven door heat-resistant proxy",
+          "enum": [
+            "glass",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 86,
+          "description": "Cooktop above floor",
+          "maximum": 92,
+          "minimum": 80,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 60,
+          "description": "Freestanding oven range width",
+          "maximum": 90,
+          "minimum": 54,
           "type": "number",
           "unit": "cm"
         }

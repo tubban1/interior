@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:coffee_machine/form:drip",
+  "attempt_id": "claude-c1-coffee-machine-drip-1f5428d",
+  "contract_sha256": "5a15db67a32a1c5cd01d7139e1fa3f2cd533d97394ce7304accf2038bd1cce65",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:36.320601+00:00",
+  "previous_packet_sha256": "25627adb37b0f86c8f6c2084204940e3c8ef0297c89ef764c5c485be70b2d0ac",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "0a8ae9943741bdf02ae353701412934003cfbd7a4a3ebe5c35c42fb67b102214"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "d3feb4c4ec9334214a822050566265b713c3f113f995f6874d5bc948e8e894e7"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "78ee5a7a7d1bc76296e74c1e38b6a81f2efb168b431057c344f9259aa8f9263a"
+    }
+  ]
+}

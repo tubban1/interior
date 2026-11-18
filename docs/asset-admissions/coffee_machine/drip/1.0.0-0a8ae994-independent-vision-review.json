@@ -1,0 +1,30 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "coffee_machine/drip",
+  "source_commit": "1f5428d584c96c368059c2259b5dcd8aaffc0820",
+  "source_glb_sha256": "0a8ae9943741bdf02ae353701412934003cfbd7a4a3ebe5c35c42fb67b102214",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f2\\renders\\coffee_machine__drip\\sheet.png",
+  "observations": "A cream-lacquer drip coffee maker with overhanging head, filter funnel, glass carafe with black handle and lid, side water-level window and base plate. Proportions of 26x34x37 cm are realistic and the parts are connected.",
+  "images_examined": [
+    "sheet.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "0a8ae9943741bdf02ae353701412934003cfbd7a4a3ebe5c35c42fb67b102214",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "8495bd04caa0a0af4db277d86fff969d706e04a7749591a48a6fe389852180f8"
+  },
+  "reviewed_utc": "2026-11-17T13:37:55.750826+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

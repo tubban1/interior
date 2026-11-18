@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "family": "oven",
+  "form": "freestanding",
+  "generator": "interior_engine.catalog.items.oven:freestanding",
+  "params": {
+    "body": {
+      "default": "lacquer_cream",
+      "description": "Oven exterior",
+      "enum": [
+        "lacquer_cream",
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "cooktop": {
+      "default": "ceramic_charcoal",
+      "description": "Range top approximation",
+      "enum": [
+        "ceramic_charcoal",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 60,
+      "description": "Freestanding cooker depth",
+      "maximum": 73,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    },
+    "glass": {
+      "default": "glass",
+      "description": "Oven door heat-resistant proxy",
+      "enum": [
+        "glass",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 86,
+      "description": "Cooktop above floor",
+      "maximum": 92,
+      "minimum": 80,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 60,
+      "description": "Freestanding oven range width",
+      "maximum": 90,
+      "minimum": 54,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.oven:freestanding",
+    "param_keys": [
+      "body",
+      "cooktop",
+      "depth",
+      "glass",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "447592cb61ea5d5c62b0d2f61230558daf570f844ccccd86074e1b76d1b7ab74"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/oven.json + parameter_system.native_descriptors at registry commit 0b5bc5b720394f218692d11eec3bc8e11c47d1bc; GLB built from generator source at aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c",
+  "registry_commit": "0b5bc5b720394f218692d11eec3bc8e11c47d1bc",
+  "generator_source_commit": "aa1dc1e7bd1adb1e7294080b1da2f91e2f60dc4c"
+}
