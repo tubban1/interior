@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:candle/form:tealight",
+  "attempt_id": "claude-c1-candle-tealight-b907058",
+  "contract_sha256": "4a0404e2e724a2eda2ade1587c8ca45bc129be6aa93d6eb638166d31cb8155c6",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:58.317867+00:00",
+  "previous_packet_sha256": "f4a99cdfa58ee01f723e7a9130956cd79484fc7305b2fbb743c734d5598a004b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8182bcea103755461029069c3dbeb462ef31d1c6bdd45084d1cf22010307867a"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "71134ad8cc952b5805cdf34ead3d70d57adb95cb2a54cd5823f600a7c73036aa"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "a31e39c3b48265d1e64b4e7db13b5c0e88190c75291bcc77b6f1334af8156c7b"
+    }
+  ]
+}

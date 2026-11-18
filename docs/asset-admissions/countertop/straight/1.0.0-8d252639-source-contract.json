@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "family": "countertop",
+  "form": "straight",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:countertop",
+  "params": {
+    "depth": {
+      "default": 62,
+      "description": "Depth",
+      "maximum": 90,
+      "minimum": 45,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "marble"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "thickness": {
+      "default": 4,
+      "description": "Thickness",
+      "maximum": 8,
+      "minimum": 2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 180,
+      "description": "Width",
+      "maximum": 350,
+      "minimum": 60,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:countertop",
+    "param_keys": [
+      "depth",
+      "finish",
+      "thickness",
+      "width"
+    ],
+    "schema_sha256": "009333a922ddc3d3d47a3cb2f6b69209dab48cd77596704a054d0dc1ff29c5e3"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/countertop.json + parameter_system.native_descriptors at c902192c5c8fa7270d87c3fadb7872c9041fa16f"
+}

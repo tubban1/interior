@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T17:32:12.125392+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "canvas_art_rect_4d634aece58e1e04",
+  "family": "canvas_art",
+  "form": "rect",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-desktop-browser.json",
+          "sha256": "5b2f4448a65fbce80c8f8881bfe66472b90227ca88fa7a607a931a7eb9699d0b"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-desktop-browser.png",
+          "sha256": "18d625e18721976a796e7ea3613b54bbc5115ddee54b8d2b16e9f6de60e4e907"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-mobile-browser.json",
+          "sha256": "6904fe2e71af054cff37c32286b8f20898d1859d324bc0a7ed585b06be36f33a"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-mobile-browser.png",
+          "sha256": "5637817360616abe11320ef64e7f91317d97e5f8f7788827930bdc6d5c87a93a"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "bafd5e11fa71ccf27a16a58a08ae357f81ed78228d1355da5620cbc0935f1315",
+      "measured_bbox_cm": [
+        76.0,
+        5.0,
+        96.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-machine-item-bound.json",
+          "sha256": "e6ce12b1ad25dad3bb37dd414cb788cb4eda8b113cb9bf9edae794d091eba8f3"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-item-metadata-bound.json",
+          "sha256": "bafd5e11fa71ccf27a16a58a08ae357f81ed78228d1355da5620cbc0935f1315"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-inspection.json",
+          "sha256": "0057a91998a9291aebce490043f1f9355df391d0fe53dd511577e06f9eecd912"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-blender-reimport.json",
+          "sha256": "1306778448382351a0a4aa6fcca169efa17e577f8f21cf61b52bab503e1fc9c6"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-parameter-sweep.json",
+          "sha256": "486191d263819ddf42a36953cbedfb3539a43d55c5d931c2baa4800bc0317e46"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-source-contract.json",
+          "sha256": "93777c1a591085cab4886cb831fc277100ae19223f5f57dd50b6b8937b2d78db"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-stage2.packet.json",
+          "sha256": "23d9c0ad34e132d138fe795910b01d7294430c81fee713256fa3aece7eba1fd7"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-stage3-ready.json",
+          "sha256": "0cc894ba1d3fe256b0de3ae4cfb01234110ad41b45d4ee8f0dab96a86a1bda39"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-amended-stage3.json",
+          "sha256": "0c7359b94913c6cff42c078ad0f7b4d0b8f775f9f158783114b59eb14cf2d219"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-source-provenance.json",
+          "sha256": "0c20ff18ec9a55bdbba7f74dc1d030942bba3dccad55edc8752882ec5b5b6f7a"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-source-build.json",
+          "sha256": "e2f454d82d4d16ab17d96848799f3dc63263368ccd29c59a241ca6f6873effa2"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-rights-recheck.json",
+          "sha256": "3861852febfbffdeead018548c115c4217b33677aa3e599faed21f331ec4fe71"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-staging-receipt-remote-sha.json",
+          "sha256": "1ffcdd2df3d12f77f54b4ed5d0b9bb3c6f2189c4c5145491540dd4db60d47ba0"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-claude-windows-remote-get.json",
+          "sha256": "fa21400f033680d0758131c134d11a49e30232d5f90cd31afba965b96571f418"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-release-workflow-run.json",
+          "sha256": "609156d74fbd4bee68e8df4c06d50ce6879be353f626e0dfc0e2dcab30bb165b"
+        }
+      ],
+      "remote_sha256": "f9482d91f113733b459b18cd0793ce1350a0324ace851e4fdc2180f090bfff5e",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-remote-desktop-qa.json",
+          "sha256": "5b2f4448a65fbce80c8f8881bfe66472b90227ca88fa7a607a931a7eb9699d0b"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-remote-desktop-qa.png",
+          "sha256": "18d625e18721976a796e7ea3613b54bbc5115ddee54b8d2b16e9f6de60e4e907"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-independent-vision-review.json",
+          "sha256": "896ee9144ce06e416c6903e1d05aaf0c1c4464412a9583c5ac0e1648953dae01"
+        },
+        {
+          "path": "docs/asset-admissions/canvas_art/rect/1.0.0-f9482d91-independent-reviewed-sheet.png",
+          "sha256": "6d4d11d302d7c656cd5633bbdea888386acf7c27fff9ac1a79702ad0b087b2d1"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "f9482d91f113733b459b18cd0793ce1350a0324ace851e4fdc2180f090bfff5e",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/canvas_art/rect/1.0.0/f9482d91f113733b459b18cd0793ce1350a0324ace851e4fdc2180f090bfff5e.glb",
+  "reviewed_at": "2026-11-17T19:02:55.057367+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "f9482d91f113733b459b18cd0793ce1350a0324ace851e4fdc2180f090bfff5e",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "6d4d11d302d7c656cd5633bbdea888386acf7c27fff9ac1a79702ad0b087b2d1"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:canvas_art/form:rect",
+  "attempt_id": "claude-c1-canvas-art-rect-c94a009",
+  "contract_sha256": "93777c1a591085cab4886cb831fc277100ae19223f5f57dd50b6b8937b2d78db",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:30.674996+00:00",
+  "previous_packet_sha256": "12d93d6bab8f5df5bbca3eab9bd17b84de07dd7afb594ffade57644ede3bf1bb",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f9482d91f113733b459b18cd0793ce1350a0324ace851e4fdc2180f090bfff5e"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "e2f454d82d4d16ab17d96848799f3dc63263368ccd29c59a241ca6f6873effa2"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "1306778448382351a0a4aa6fcca169efa17e577f8f21cf61b52bab503e1fc9c6"
+    }
+  ]
+}

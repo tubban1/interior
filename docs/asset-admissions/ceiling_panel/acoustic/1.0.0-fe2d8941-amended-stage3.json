@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:ceiling_panel/form:acoustic",
+  "attempt_id": "claude-c1-ceiling-panel-acoustic-c94a009",
+  "contract_sha256": "985c17648fbcecb6c5ae0ceb96ca275eb0d3a3e6adeedc5b2ad706f7624a9c85",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T17:33:11.651716+00:00",
+  "previous_packet_sha256": "f2e616e14f42891a89f550520c8b94e15560569f7dc6ed2b41ac62eea03b6a57",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "fe2d8941d249a0c172e43efd6806f738ecf27d31c803bfca01119022fc99faa3"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "c19fe82ea37fd8beeb28512fec76e29c0121b506c70af73d5d6c13ddf09c2f7c"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "55f7b2e0dca2ec05a0f9a603ed976f4226ac614093c3adb29b75d2e0c4fa0e1b"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "6a36ea9638510d2b6e07c0ff99b8fb9340e251ea8b0e7984d1925274099478b9"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "250146d39f229bb677a1c322e89a5ded621c5f75c0306f0e84e72693333fe4d0"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "85054155b9dd69ba94927fe0f5148d894182830924d5499b623635707726d038"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "f0dce9c213780d441649598d23f95c7c6e1efac997562d1889969b107e4344b2"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "90b1ddd3105d26df14fb7ccc8e818bac2d61eaefb5787e941242e72b35603cb1"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "bfe10b2677f4092ca07f292b5802935c7e4712f1f8ebf8e5a9ba330b96a59763"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "e1fe657cf7fc53bc2b7f2c92c5fad08a9ccbeb45568e6bf03a27edde2590743b"
+    }
+  ]
+}

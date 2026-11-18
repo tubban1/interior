@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:breakfast_nook/form:fixed",
+  "attempt_id": "claude-c1-breakfast-nook-fixed-b907058",
+  "contract_sha256": "33b1ffde33e2854da357457082939e8d25eb33062e4c85ba4e40406090d1ba8c",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:02.691493+00:00",
+  "previous_packet_sha256": "a9a5feeca3af1025523baf85525ef3345437299a5066bda0f7f042ad0553a035",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "136ce4581ee5ac9e36857d6e59151e3f53c1a7237aabea741fdbb0f281264b19"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8afc47a38a67ad08c992f95171ae170a725599643340c43b059c139869d71e49"
+    }
+  ]
+}

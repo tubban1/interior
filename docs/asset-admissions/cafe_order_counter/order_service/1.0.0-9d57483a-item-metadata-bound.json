@@ -1,0 +1,159 @@
+{
+  "actual_params": {
+    "body": "oak",
+    "depth": 75,
+    "height": 100,
+    "top": "stone_light",
+    "trim": "metal_dark",
+    "width": 180
+  },
+  "bbox_cm": {
+    "max": [
+      90.0,
+      37.5,
+      130.0
+    ],
+    "min": [
+      -90.0,
+      -37.5,
+      0.0
+    ],
+    "size": [
+      180.0,
+      75.0,
+      130.0
+    ]
+  },
+  "clamps": [],
+  "family": "cafe_order_counter",
+  "form": "order_service",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/stone_light",
+        "mean_srgb": [
+          0.8339,
+          0.7933,
+          0.7279
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 40,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "cafe_order_counter_order_service_0bb2306bcb1ba88b",
+  "layout_rules": [
+    {
+      "description": "Maintain customer queuing space and staff service aisle.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        90.0,
+        37.5,
+        130.0
+      ],
+      "min": [
+        -90.0,
+        -37.5,
+        0.0
+      ],
+      "size": [
+        180.0,
+        75.0,
+        130.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 100,
+      "front": 100,
+      "left": 40,
+      "right": 40
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "customer_face": "negative_y",
+        "floor_contact": "base",
+        "food_contact_certified": false,
+        "staff_face": "positive_y"
+      },
+      "fixed_parts": [
+        "front_cladding",
+        "side_panel_-1",
+        "side_panel_1"
+      ],
+      "material_slots": {
+        "body": "cabinet_body",
+        "top": "food_service_counter",
+        "trim": "kick_plate"
+      },
+      "stretch_zone": [
+        "service_counter",
+        "staff_worktop"
+      ]
+    },
+    "description": "Indoor café order-service counter with a panelled customer fascia, recessed kick, staff-side drawer stack, open bay with staff worktop and shelf, door cabinet and a POS terminal. Static model, not food-contact certified.",
+    "mount": "floor",
+    "role": "hospitality",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          100
+        ],
+        "kind": "counter",
+        "max_load_kg": 10,
+        "name": "service_counter",
+        "size_cm": [
+          180,
+          75
+        ],
+        "surface_height_cm": 100
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3d7fc9984f3bca39023186848121eb79b462176b0422a2e65968700dddf86ced",
+  "version": "1.0"
+}

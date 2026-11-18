@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "family": "bed_base",
+  "form": "adjustable",
+  "generator": "interior_engine.catalog.items.bed_base:adjustable",
+  "params": {
+    "frame": {
+      "default": "walnut",
+      "description": "Surround rails",
+      "enum": [
+        "walnut",
+        "oak",
+        "dark_wood"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 35,
+      "description": "Slat deck adjustable elevation",
+      "maximum": 47,
+      "minimum": 26,
+      "type": "number",
+      "unit": "cm"
+    },
+    "length": {
+      "default": 200,
+      "description": "Bed outside length",
+      "maximum": 220,
+      "minimum": 190,
+      "type": "number",
+      "unit": "cm"
+    },
+    "risers": {
+      "default": "metal_dark",
+      "description": "Telescoping leg pieces",
+      "enum": [
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "slats": {
+      "default": "oak",
+      "description": "Independent fixed-thickness slats",
+      "enum": [
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 160,
+      "description": "Slatted mattress-support width",
+      "maximum": 200,
+      "minimum": 120,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.bed_base:adjustable",
+    "param_keys": [
+      "frame",
+      "height",
+      "length",
+      "risers",
+      "slats",
+      "width"
+    ],
+    "schema_sha256": "1286ed535bae867354b8c0f39efa7ef34080d133d632db27dcbbd9c16839ebbc"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/bed_base.json + parameter_system.native_descriptors at registry commit 4fb7ea9b1ff58d6d32378495a10fa124fe559453; GLB built from generator source at e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "registry_commit": "4fb7ea9b1ff58d6d32378495a10fa124fe559453",
+  "generator_source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77"
+}

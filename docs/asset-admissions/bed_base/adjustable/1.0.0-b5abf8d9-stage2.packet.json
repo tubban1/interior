@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:bed_base/form:adjustable",
+  "attempt_id": "claude-c1-bed-base-adjustable-e58af96",
+  "contract_sha256": "01857d868c4289df948ac9fcf592a6f2bf4966799ddd2d600960277066cbc048",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T00:12:13.761734+00:00",
+  "previous_packet_sha256": "378507fe300669834bbcd2823b7b531419af659daaaa761ec629872f953775b3",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b5abf8d93ba1a4a9aea16176ff3f548c70c00853d015daec7886a35cd412f54e"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "3cb07f5422de2b048f922950eae78937948f76ddd74a7a73e8621c3b51c11e65"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "1e7fbebc9c2b370983f63b0749cc540135d2820e742c2b7c9080c90d2e712ebb"
+    }
+  ]
+}

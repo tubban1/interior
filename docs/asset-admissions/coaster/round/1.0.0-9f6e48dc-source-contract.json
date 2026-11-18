@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "coaster",
+  "form": "round",
+  "generator": "interior_engine.catalog.items.coaster:round",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 11,
+      "description": "External depth cm",
+      "maximum": 13.2,
+      "minimum": 8.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 1,
+      "description": "External height cm",
+      "maximum": 1.2,
+      "minimum": 0.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 11,
+      "description": "External width cm",
+      "maximum": 13.2,
+      "minimum": 8.8,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.coaster:round",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "d3bd8de5b86860dc282cff46fd8e4a32737f57b86140a4bb83360c5d45ed2f75"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/coaster.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at 0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:cafe_order_counter/form:order_service",
+  "attempt_id": "claude-c1-cafe-order-counter-order-service-0c58c70",
+  "contract_sha256": "cc918151ffcf5a0b32fd8aaa55be6c4853051f0935f3b5641978ea33ff51b4da",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:04:42.116701+00:00",
+  "previous_packet_sha256": "04b92adb9562a8c39578cac8d08acce30ebfc268c64820d524b8fc2b0e9b2755",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "9d57483ad4c22108c9f3f0a6249f99d69d4f1eb80c94e3a56ad610213358c6c7"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "d7d54da233b84a12358f7c3920537625ec2ea3a1d5ed4c5bab432b78444c1e72"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "9ff05dce2ea053724343a42c9717f6abf7483873e348c19e0b27e4d480dacb70"
+    }
+  ]
+}

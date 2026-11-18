@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "air_compressor",
+  "form": "small",
+  "generator": "interior_engine.catalog.items.air_compressor:small",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 34,
+      "description": "External depth cm",
+      "maximum": 40.8,
+      "minimum": 27.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 53,
+      "description": "External height cm",
+      "maximum": 63.6,
+      "minimum": 42.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 64,
+      "description": "External width cm",
+      "maximum": 76.8,
+      "minimum": 51.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.air_compressor:small",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "2d6bd25e772358f3ba6da14ae333b00f07c0f8437b8dcafde1fe843f6604c41a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/air_compressor.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad"
+}

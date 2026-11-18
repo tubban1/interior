@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "coffee_press/filter_drip",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "source_glb_sha256": "0dd83cf1e62e85ed390c5b51d026d98bd53fd32dede493370c4994a25364d84c",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f8\\renders\\coffee_press__filter_drip\\sheet.png",
+  "observations": "Pour-over set: sage ceramic dripper with pleated paper filter and grounds sitting on a glass carafe with dark collar and handle, with coffee in the carafe. Parts stack and attach plausibly; glass reads as glass with only mild EEVEE greying.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "0dd83cf1e62e85ed390c5b51d026d98bd53fd32dede493370c4994a25364d84c",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "4945dc0ec930e195d33c8197f7deefa4e842f84453094138fd03613a1d2a92c0"
+  },
+  "reviewed_utc": "2026-11-18T00:07:20.728242+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

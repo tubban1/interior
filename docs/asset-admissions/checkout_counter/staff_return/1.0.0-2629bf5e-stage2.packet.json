@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:checkout_counter/form:staff_return",
+  "attempt_id": "claude-c1-checkout-counter-staff-return-b907058",
+  "contract_sha256": "172bfc3051efef516223f79aedd8c3a471053deb693b299e5fa38c8bc3ed84e1",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-17T19:05:04.289969+00:00",
+  "previous_packet_sha256": "55bc0de15c0c8ee9f146248f8e8192d562c3c6fc24999b80bfafabca842f1bec",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2629bf5eefcf3e7a275873f22b58823bfc6c78defcd7d7ac6de70b3103b06e49"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "e9eb52f042c275a654a5f492b44d983bc4faf16a584ee07496bab616d41b7bb9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "0ca291650fcde88cd41e07b3e5961502dc5df30d652b4d956880bef971f09316"
+    }
+  ]
+}

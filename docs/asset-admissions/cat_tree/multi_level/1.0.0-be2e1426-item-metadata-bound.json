@@ -1,0 +1,144 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 75,
+    "height": 160,
+    "trim": "metal_dark",
+    "width": 75
+  },
+  "bbox_cm": {
+    "max": [
+      33.75,
+      32.25,
+      159.88
+    ],
+    "min": [
+      -33.75,
+      -32.25,
+      0.0
+    ],
+    "size": [
+      67.5,
+      64.5,
+      159.88
+    ]
+  },
+  "clamps": [],
+  "family": "cat_tree",
+  "form": "multi_level",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fabric_clay",
+        "mean_srgb": [
+          0.6447,
+          0.4094,
+          0.3235
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/jute_rug",
+        "mean_srgb": [
+          0.5776,
+          0.4734,
+          0.3356
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.32
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/wool_rug_sage",
+        "mean_srgb": [
+          0.5747,
+          0.6081,
+          0.5118
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1275,
+          0.1407,
+          0.1048
+        ],
+        "tile_m": 0.4
+      }
+    ],
+    "mesh_objects": 19,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "cat_tree_multi_level_146040abe62fb552",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        33.75,
+        32.25,
+        159.88
+      ],
+      "min": [
+        -33.75,
+        -32.25,
+        0.0
+      ],
+      "size": [
+        67.5,
+        64.5,
+        159.88
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Free-standing multi-tier cat climbing tower with scratching columns and perches",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "cdce41876433e6cf86269874da01d3edbc93dce84879bcf72dbb59022fc93ae1",
+  "version": "1.0"
+}

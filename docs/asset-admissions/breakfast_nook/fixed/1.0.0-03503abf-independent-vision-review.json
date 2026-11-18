@@ -1,0 +1,34 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "breakfast_nook/fixed",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "source_glb_sha256": "03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f5\\renders\\breakfast_nook__fixed\\sheet.png",
+  "observations": "L-shaped tufted cream banquette with panelled oak base and a trestle table. Wood grain, button tufting and storage-front panels read well; no floating or intersecting parts, and the unpaneled-looking back is cleanly panelled. Table sits plausibly over the seats.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "tech.json",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "03503abff49877e19e0548240e1180701ce5bf1bb85c831923592a56d47c86af",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "0b0b90b853a51dad5a6b1f7d1c377aae0aac307fec1aa34e27639a7614b0dddb"
+  },
+  "reviewed_utc": "2026-11-17T17:53:53.309375+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

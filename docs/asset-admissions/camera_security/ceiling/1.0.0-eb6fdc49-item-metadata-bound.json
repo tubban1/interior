@@ -1,0 +1,140 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 20,
+    "height": 27,
+    "trim": "metal_dark",
+    "width": 19
+  },
+  "bbox_cm": {
+    "max": [
+      8.645,
+      8.645,
+      0.0
+    ],
+    "min": [
+      -8.645,
+      -8.645,
+      -27.0
+    ],
+    "size": [
+      17.29,
+      17.29,
+      27.0
+    ]
+  },
+  "clamps": [],
+  "family": "camera_security",
+  "form": "ceiling",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_ceramic_black",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_opal",
+        "mean_srgb": [
+          0.9569,
+          0.9451,
+          0.9176
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 17,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "camera_security_ceiling_09a3492283e3141e",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "ceiling"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        8.645,
+        8.645,
+        0.0
+      ],
+      "min": [
+        -8.645,
+        -8.645,
+        -27.0
+      ],
+      "size": [
+        17.29,
+        17.29,
+        27.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Ceiling mounted articulated surveillance camera with optical barrel, IR emitters and swivel mount",
+    "mount": "ceiling",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "2e0f5e336b98192733775c7576b7886c0c0ff4ca4d7c8c89088b49004ae064c3",
+  "version": "1.0"
+}

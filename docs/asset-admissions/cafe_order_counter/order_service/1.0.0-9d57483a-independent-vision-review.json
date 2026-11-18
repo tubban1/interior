@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "cafe_order_counter/order_service",
+  "source_commit": "0c58c705f19eb85f2dcb2cd1991159e6c5acc84d",
+  "source_glb_sha256": "9d57483ad4c22108c9f3f0a6249f99d69d4f1eb80c94e3a56ad610213358c6c7",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f3\\renders\\cafe_order_counter__order_service\\sheet.png",
+  "observations": "Oak-veneer service counter 180x75x130 with pale stone top, black reveal band and kick plate. Customer side is three clean doors; staff side has door, open shelf bay with stone worktop and three drawers with bar pulls. POS display on a stand sits cleanly on the top, no floating or intersecting parts seen.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "9d57483ad4c22108c9f3f0a6249f99d69d4f1eb80c94e3a56ad610213358c6c7",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "999aead6bcb0de331d567a74f498b9faf6bf4f3ac192d272eae41a27160f508d"
+  },
+  "reviewed_utc": "2026-11-17T14:19:44.652258+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

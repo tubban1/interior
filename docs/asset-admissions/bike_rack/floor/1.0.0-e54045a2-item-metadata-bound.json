@@ -1,0 +1,117 @@
+{
+  "actual_params": {
+    "height": 76,
+    "metal": "metal_dark",
+    "slots": 3,
+    "spacing": 44
+  },
+  "bbox_cm": {
+    "max": [
+      49.5,
+      31.5,
+      75.407
+    ],
+    "min": [
+      -49.5,
+      -31.5,
+      0.0
+    ],
+    "size": [
+      99.0,
+      63.0,
+      75.407
+    ]
+  },
+  "clamps": [],
+  "family": "bike_rack",
+  "form": "floor",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 16,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "bike_rack_floor_0b9e6354653b6420",
+  "layout_rules": [
+    {
+      "description": "Anchor to stable ground and leave access clearance on both faces.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        49.5,
+        31.5,
+        75.407
+      ],
+      "min": [
+        -49.5,
+        -31.5,
+        0.0
+      ],
+      "size": [
+        99.0,
+        63.0,
+        75.407
+      ]
+    },
+    "clearance_cm": {
+      "behind": 110,
+      "front": 110,
+      "side": 30
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "bike_locking_capacity_not_certified": true
+      },
+      "fixed_parts": [
+        "floor_rail_front",
+        "floor_rail_rear",
+        "end_crossbar_left",
+        "end_crossbar_right"
+      ],
+      "material_slots": {
+        "arches": "metal",
+        "bolts": "stainless",
+        "rails": "metal"
+      },
+      "repeat_modules": [
+        "separate_bike_arch_00",
+        "separate_bike_arch_01",
+        "separate_bike_arch_02"
+      ]
+    },
+    "description": "Repeated real U-shaped bicycle wheel locking arches with longitudinal ground rails and bolt heads; not a certified security fixture.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5f8a5d688b30e89ca030e3e3c89eaba122a993011cd724926c828da8a9fa457a",
+  "version": "1.0"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "bathtub/freestanding",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "source_glb_sha256": "614582d8a2f5c3b6a09c299cd76596d97a24c1676848dcf336f00fb7d0281deb",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f6\\renders\\bathtub__freestanding\\sheet.png",
+  "observations": "A 170x75x58 cm oval freestanding tub with a tapered shell, soft rolled rim, smooth interior and a small chrome drain and overflow fitting. The form is smooth and watertight in appearance with no artifacts. Size is typical for a freestanding tub. The surface is a bit matte for glossy acrylic but reads as solid-surface stone resin.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "614582d8a2f5c3b6a09c299cd76596d97a24c1676848dcf336f00fb7d0281deb",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "12534ee724d845aaed8a0de22094c970573eaaaa67ba768fbf33cadb8cd379ad"
+  },
+  "reviewed_utc": "2026-11-17T19:02:54.777782+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

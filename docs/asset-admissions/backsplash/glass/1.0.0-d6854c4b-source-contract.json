@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "family": "backsplash",
+  "form": "glass",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:backsplash",
+  "params": {
+    "glass": {
+      "default": "glass",
+      "description": "Glass finish",
+      "enum": [
+        "glass",
+        "glass_opal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 55,
+      "description": "Height",
+      "maximum": 90,
+      "minimum": 35,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 120,
+      "description": "Width",
+      "maximum": 260,
+      "minimum": 60,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:backsplash",
+    "param_keys": [
+      "glass",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "79d52e7eeaee15fd0699dd804d77be0f6262aef37f60b4a6841073edf4ded37a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/backsplash.json + parameter_system.native_descriptors at registry commit 16fb94bf353c6ad13acf570be88b0f01cd2bc43f; GLB built from generator source at c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "registry_commit": "16fb94bf353c6ad13acf570be88b0f01cd2bc43f",
+  "generator_source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad"
+}

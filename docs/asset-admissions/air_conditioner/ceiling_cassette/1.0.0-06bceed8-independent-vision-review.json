@@ -1,0 +1,32 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "air_conditioner/ceiling_cassette",
+  "source_commit": "c94a009adc75a6a87b38a833275ea7a069fdf7ad",
+  "source_glb_sha256": "06bceed824d9d07fd88a3b75ff57146fd7beeaa8e33575c05b476774c2ab95cd",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f6\\renders\\air_conditioner__ceiling_cassette\\sheet.png",
+  "observations": "Viewed from below, a 66x66x25 cm four-way cassette: white square fascia with four slotted outlet vents and a central louvred intake grille, a brushed-metal casing above, hanger rods, a control box, brass pipe stubs and a drain stub. Panels, vents and casing are cleanly joined with no holes or intersections. Size matches a 600-type cassette and the look is credible for a catalog.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "06bceed824d9d07fd88a3b75ff57146fd7beeaa8e33575c05b476774c2ab95cd",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "3bf2437b1363084a69d44eba87b2f85045802c843246c870dcc3151559420c6f"
+  },
+  "reviewed_utc": "2026-11-17T19:02:54.698991+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

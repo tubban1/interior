@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:cleaning_closet/form:broom",
+  "attempt_id": "claude-c1-cleaning-closet-broom-e58af96",
+  "contract_sha256": "5e1ef3532ef9addc095bafb0d7ca8e69644f811eeb2f982463fe48601d169c1e",
+  "source_commit": "e58af9690c4724b678cb3d0a4356c5c13e81fe77",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T00:12:19.140009+00:00",
+  "previous_packet_sha256": "786e7bd8d5dd05e64ffeb9501fe1be015916106bc1187594eb581f534f161f6c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "04dcf9aa6b2f889ff37dd9353a812efb2c40a219165d95fca5db2d5bf362ac9c"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "8272c93a9ff7e3756c5f746a85f8cba3bffdcb5bf0577a3ae3ad6c922b429be5"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "629b3f37a5c286d3243441dff38e19cf37715b546c44856133931725c55f56bc"
+    }
+  ]
+}

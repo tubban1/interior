@@ -1,0 +1,188 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 93,
+    "guest_height": 110,
+    "hardware": "metal_dark",
+    "staff_height": 88,
+    "top": "oak",
+    "top_thickness": 3.0,
+    "width": 220
+  },
+  "bbox_cm": {
+    "max": [
+      110.0,
+      46.5,
+      110.0
+    ],
+    "min": [
+      -110.0,
+      -46.5,
+      0.0
+    ],
+    "size": [
+      220.0,
+      93.0,
+      110.0
+    ]
+  },
+  "clamps": [],
+  "family": "checkout_counter",
+  "form": "staff_return",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 68,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "checkout_counter_staff_return_43f1eea1088b8f92",
+  "layout_rules": [
+    {
+      "description": "Staff remains at rear, public queue in front. Electrical and accessible service heights require local compliance verification.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        110.0,
+        46.5,
+        110.0
+      ],
+      "min": [
+        -110.0,
+        -46.5,
+        0.0
+      ],
+      "size": [
+        220.0,
+        93.0,
+        110.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 110,
+      "front": 120,
+      "left": 65,
+      "right": 65
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "customer_queue_circulation_required": true,
+        "electrical_certification": false
+      },
+      "fixed_parts": [
+        "front_guest_countertop",
+        "public_fascia",
+        "rear_staff_worktop"
+      ],
+      "material_slots": {
+        "front": "wood_or_lacquer",
+        "hardware": "metal",
+        "top": "wood_or_stone"
+      },
+      "repeat_modules": [
+        "bag_handle_hook_0",
+        "bag_handle_hook_1",
+        "bag_handle_hook_2"
+      ]
+    },
+    "description": "Retail checkout carcass with a one-piece L-shaped guest top on a rear riser, reeded public fascia, framed gables, continuous lower staff worktop, enclosed return cabinet, cash drawer and doored storage bays, POS screen, bagging niche with a bag hook rail and recessed plinth.",
+    "mount": "floor",
+    "role": "work",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          -29.76,
+          110
+        ],
+        "kind": "work_surface",
+        "max_load_kg": 40,
+        "name": "guest_transaction_surface",
+        "size_cm": [
+          220,
+          33.48
+        ],
+        "surface_height_cm": 110
+      },
+      {
+        "center_cm": [
+          -15.15,
+          16.24,
+          88
+        ],
+        "kind": "work_surface",
+        "max_load_kg": 40,
+        "name": "staff_pos_worktop",
+        "size_cm": [
+          184.5,
+          60.52
+        ],
+        "surface_height_cm": 88
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "8b3c87a61114d6f9cab27b03626c701ba4f65a3c9e350af6f8e1f993653e112b",
+  "version": "1.0"
+}

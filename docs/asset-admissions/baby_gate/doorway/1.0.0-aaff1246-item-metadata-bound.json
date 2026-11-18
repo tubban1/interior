@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 12,
+    "height": 83,
+    "trim": "metal_dark",
+    "width": 90
+  },
+  "bbox_cm": {
+    "max": [
+      47.8,
+      3.6,
+      78.02
+    ],
+    "min": [
+      -47.8,
+      -4.05,
+      0.0
+    ],
+    "size": [
+      95.6,
+      7.65,
+      78.02
+    ]
+  },
+  "clamps": [],
+  "family": "baby_gate",
+  "form": "doorway",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 25,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "baby_gate_doorway_5731aca27e8da64a",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        47.8,
+        3.6,
+        78.02
+      ],
+      "min": [
+        -47.8,
+        -4.05,
+        0.0
+      ],
+      "size": [
+        95.6,
+        7.65,
+        78.02
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Doorway pressure-mounted baby safety gate with vertical spindles, latch and adjustable wall pads",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "192cbdd63eb6f0afe22103b441bea34ff983a427726bda7df46aebcf89ca9c5d",
+  "version": "1.0"
+}

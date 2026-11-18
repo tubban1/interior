@@ -1,0 +1,200 @@
+{
+  "actual_params": {
+    "frame": "walnut",
+    "height": 35,
+    "length": 200,
+    "risers": "metal_dark",
+    "slats": "oak",
+    "width": 160
+  },
+  "bbox_cm": {
+    "max": [
+      80.0,
+      100.0,
+      35.0
+    ],
+    "min": [
+      -80.0,
+      -100.0,
+      0.0
+    ],
+    "size": [
+      160.0,
+      200.0,
+      35.0
+    ]
+  },
+  "clamps": [],
+  "family": "bed_base",
+  "form": "adjustable",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/bed_slat_oak",
+        "mean_srgb": [
+          0.6855,
+          0.531,
+          0.3643
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 76,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "bed_base_adjustable_516f6b5ff91276c7",
+  "layout_rules": [
+    {
+      "description": "Support on level floor with mattress above and ventilation underneath.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        80.0,
+        100.0,
+        35.0
+      ],
+      "min": [
+        -80.0,
+        -100.0,
+        0.0
+      ],
+      "size": [
+        160.0,
+        200.0,
+        35.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 40,
+      "side": 45
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "central_load_rail",
+        "lift_motor_housing"
+      ],
+      "hinged_sections": {
+        "head_tilt_deg": 0.0,
+        "hinge_y_cm": [
+          -28.12,
+          28.12
+        ]
+      },
+      "material_slots": {
+        "frame": "wood",
+        "height_risers": "metal",
+        "slats": "wood"
+      },
+      "repeat_modules": [
+        "support_slat_00",
+        "support_slat_01",
+        "support_slat_02",
+        "support_slat_03",
+        "support_slat_04",
+        "support_slat_05",
+        "support_slat_06",
+        "support_slat_07",
+        "support_slat_08",
+        "support_slat_09",
+        "support_slat_10",
+        "support_slat_11",
+        "support_slat_12",
+        "support_slat_13"
+      ],
+      "reposition_supports": [
+        "telescoping_outer_0_0",
+        "telescoping_outer_0_1",
+        "telescoping_outer_1_0",
+        "telescoping_outer_1_1",
+        "telescoping_outer_mid_0",
+        "telescoping_outer_mid_1"
+      ]
+    },
+    "description": "Slatted adjustable bed base: six telescoping height-adjustable legs with lock collars, solid surround with central bearer, fourteen slats on three hinged deck sections and a motor-driven actuator for the head section (shown flat, ready for a mattress); load capacity illustrative only.",
+    "mount": "floor",
+    "role": "sleeping",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          35
+        ],
+        "kind": "bed_base",
+        "max_load_kg": 200,
+        "name": "slats",
+        "size_cm": [
+          151,
+          191
+        ],
+        "surface_height_cm": 35
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "0a81f396d40daca6bfb0f7b4240ed48191caba2db5cee9f19cfb279599e1f7a8",
+  "version": "1.0"
+}

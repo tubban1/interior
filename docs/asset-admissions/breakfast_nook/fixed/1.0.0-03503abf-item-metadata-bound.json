@@ -1,0 +1,163 @@
+{
+  "actual_params": {
+    "depth": 165,
+    "fabric": "linen_oat",
+    "seat_height": 45,
+    "table_height": 74,
+    "top": "oak",
+    "width": 225,
+    "wood": "oak"
+  },
+  "bbox_cm": {
+    "max": [
+      112.5,
+      82.5,
+      87.5
+    ],
+    "min": [
+      -112.5,
+      -82.5,
+      0.0
+    ],
+    "size": [
+      225.0,
+      165.0,
+      87.5
+    ]
+  },
+  "clamps": [],
+  "family": "breakfast_nook",
+  "form": "fixed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leather_brown",
+        "mean_srgb": [
+          0.5473,
+          0.3999,
+          0.2911
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat_basket_weave",
+        "mean_srgb": [
+          0.7656,
+          0.6903,
+          0.5768
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 102,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "breakfast_nook_fixed_f54101d2af03ecc8",
+  "layout_rules": [
+    {
+      "description": "Align booth along two orthogonal walls with clear walk-in access to table.",
+      "relation": "against_wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        112.5,
+        82.5,
+        87.5
+      ],
+      "min": [
+        -112.5,
+        -82.5,
+        0.0
+      ],
+      "size": [
+        225.0,
+        165.0,
+        87.5
+      ]
+    },
+    "clearance_cm": {
+      "front": 95,
+      "side": 50
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "long_banquette_storage",
+        "corner_return_storage",
+        "long_banquette_plinth",
+        "corner_return_plinth",
+        "dining_table_surface"
+      ],
+      "material_slots": {
+        "tabletop": "wood_or_lacquer",
+        "upholstery": "fabric",
+        "wood": "wood"
+      },
+      "stretch_zone": [
+        "long_banquette_seat",
+        "corner_return_seat"
+      ]
+    },
+    "description": "Integrated L corner dining banquette with distinct return cushions, backrests and separate pedestal breakfast table; not simply scaled bench geometry.",
+    "mount": "floor",
+    "role": "dining",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          -4.099999999999994,
+          9.439999999999998,
+          74
+        ],
+        "kind": "table",
+        "max_load_kg": 20,
+        "name": "table",
+        "size_cm": [
+          142.8,
+          72.12
+        ],
+        "surface_height_cm": 74
+      },
+      {
+        "center_cm": [
+          0,
+          63.0,
+          45
+        ],
+        "kind": "seat",
+        "max_load_kg": 170,
+        "name": "booth_long",
+        "size_cm": [
+          219,
+          32
+        ],
+        "surface_height_cm": 45
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "607ec9fe71b008585692fb22c92ae90171b16e97b9e7a97211ef752f181cb7b4",
+  "version": "1.0"
+}

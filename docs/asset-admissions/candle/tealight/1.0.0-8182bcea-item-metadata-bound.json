@@ -1,0 +1,163 @@
+{
+  "actual_params": {
+    "holder": "glass",
+    "holder_diameter": 7,
+    "holder_height": 7,
+    "lit": "on",
+    "wax": "wax_ivory"
+  },
+  "bbox_cm": {
+    "max": [
+      3.5,
+      3.5,
+      7.0
+    ],
+    "min": [
+      -3.5,
+      -3.5,
+      0.0
+    ],
+    "size": [
+      7.0,
+      7.0,
+      7.0
+    ]
+  },
+  "clamps": [],
+  "family": "candle",
+  "form": "tealight",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/flame",
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_votive_clear",
+        "mean_srgb": [
+          0.6118,
+          0.749,
+          0.7176
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/wax_ivory",
+        "mean_srgb": [
+          0.9338,
+          0.9027,
+          0.8423
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/wick_black",
+        "mean_srgb": [
+          0.1662,
+          0.1522,
+          0.136
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      }
+    ],
+    "mesh_objects": 5,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "candle_tealight_8ffd1e65d5310079",
+  "layout_rules": [
+    {
+      "description": "On a dining / coffee / side table, sideboard or tray support_surface, >= 8 cm from the edge and >= 30 cm below any shelf, shade or textile above the flame; on a dining table between the two place settings, not in front of a diner; candles of one cluster (odd numbers, varied heights) count as ONE decor group",
+      "relation": "on_top",
+      "room_functions": [
+        "dining",
+        "living",
+        "bedroom",
+        "multi_use"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        3.5,
+        3.5,
+        7.0
+      ],
+      "min": [
+        -3.5,
+        -3.5,
+        0.0
+      ],
+      "size": [
+        7.0,
+        7.0,
+        7.0
+      ]
+    },
+    "clearance_cm": {
+      "flame_to_textile": 30,
+      "top": 30
+    },
+    "decor": {
+      "canopy_cm": [
+        7.0,
+        7.0
+      ],
+      "category": "candle",
+      "footprint_area_cm2": 38.5,
+      "footprint_cm": [
+        7.0,
+        7.0
+      ],
+      "footprint_shape": "round",
+      "groups": 1,
+      "host_surface": "surface"
+    },
+    "description": "Tealight in an aluminium cup, optionally in a thick-walled tinted glass or ceramic votive with a solid base; small flame.",
+    "light_sources": [
+      {
+        "color_temperature_k": 1900,
+        "glow_objects": [
+          "flame"
+        ],
+        "kind": "point",
+        "luminous_flux_lm": 12,
+        "name": "flame",
+        "object": "flame",
+        "position_cm": [
+          0.02,
+          0.0,
+          3.69
+        ],
+        "power_w": 0
+      }
+    ],
+    "mount": "surface",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "d56a13fb12a0fdbd583aad5b93a4a905e6af36bac90bec4f015c76427f608d98",
+  "version": "1.0"
+}

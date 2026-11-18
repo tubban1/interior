@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "conference_table/cable_trough",
+  "source_commit": "b907058fa1e2b1b3886252163995c56c5a020bfb",
+  "source_glb_sha256": "ea2e2b0f100b1efaed888efbd424b8804e80017546c2014422312a0c2c7548ad",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f5\\renders\\conference_table__cable_trough\\sheet.png",
+  "observations": "Long oak-veneer conference table, 300x115x75 cm, with a centre seam, two flush cable-port plates and dark steel H-frame trestle ends. Grain and metal read correctly and the legs are connected; clean and catalog-appropriate.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ea2e2b0f100b1efaed888efbd424b8804e80017546c2014422312a0c2c7548ad",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "19832ae7e9cbfe835f903b25753e710664230aa02683bed8436fe79147c703bd"
+  },
+  "reviewed_utc": "2026-11-17T17:53:53.352262+00:00",
+  "reviewed_utc_source": "review file mtime"
+}
