@@ -1,6 +1,6 @@
 {
  "failed_gates": [],
- "fingerprint": "2515c4c34f7030e6f0d0fd87447999b1c8680c0988deb4f45155d4b77482e353",
+ "fingerprint": "1f15534ff69df5227e0a017f8cb7af53fca65b066e24e665964eb0934ad35f25",
  "gates": [
   {
    "detail": {
@@ -1087,12 +1087,40 @@
     "failed": [],
     "rooms": [
      {
+      "asset_gaps": [],
+      "assets": [
+       "mirror_cabinet_single_603d6aa62d93a8d9",
+       "shower_head_handheld_ed2f9e1701c379c0",
+       "shower_screen_fixed_7b16fb2fcd80dfc7",
+       "toilet_floor_compact_87379a5eec8b1efc",
+       "vanity_single_07b8dbfe88b142fb"
+      ],
+      "item_count": 5,
+      "outside_room_floor_frame": [],
+      "recipe": "v2_bathroom",
       "room": "bathroom_1",
-      "status": "not_requested"
+      "status": "ok",
+      "unpublished": [],
+      "v1_errors": [],
+      "v1_validation_ok": true
      },
      {
+      "asset_gaps": [],
+      "assets": [
+       "mirror_cabinet_single_603d6aa62d93a8d9",
+       "shower_head_handheld_ed2f9e1701c379c0",
+       "shower_screen_fixed_7b16fb2fcd80dfc7",
+       "toilet_floor_compact_87379a5eec8b1efc",
+       "vanity_single_07b8dbfe88b142fb"
+      ],
+      "item_count": 5,
+      "outside_room_floor_frame": [],
+      "recipe": "v2_bathroom",
       "room": "bathroom_2",
-      "status": "not_requested"
+      "status": "ok",
+      "unpublished": [],
+      "v1_errors": [],
+      "v1_validation_ok": true
      },
      {
       "assets": [
@@ -1166,12 +1194,53 @@
       "v1_validation_ok": true
      },
      {
+      "asset_gaps": [],
+      "assets": [
+       "shoe_cabinet_bench_e5e5e170e49a9a3f"
+      ],
+      "item_count": 1,
+      "outside_room_floor_frame": [],
+      "recipe": "v2_entry",
       "room": "entry",
-      "status": "not_requested"
+      "status": "ok",
+      "unpublished": [],
+      "v1_errors": [],
+      "v1_validation_ok": true
      },
      {
+      "asset_gaps": [
+       {
+        "code": "NO_PUBLISHED_HOST_SURFACE",
+        "reason": "kitchen_base and countertop declare no support_surfaces; kitchen_sink needs one",
+        "station": "sink",
+        "wanted_asset": [
+         "kitchen_sink",
+         "single_bowl"
+        ]
+       },
+       {
+        "code": "NO_PUBLISHED_HOST_SURFACE",
+        "reason": "kitchen_base and countertop declare no support_surfaces; cooktop needs one",
+        "station": "cooking",
+        "wanted_asset": [
+         "cooktop",
+         "electric"
+        ]
+       }
+      ],
+      "assets": [
+       "dishwasher_freestanding_46ab9cea7580e2c4",
+       "kitchen_base_door_aa2dc31d20f93d20",
+       "refrigerator_freestanding_c2f47fb7049a03d6"
+      ],
+      "item_count": 5,
+      "outside_room_floor_frame": [],
+      "recipe": "v2_kitchen_run",
       "room": "kitchen",
-      "status": "not_requested"
+      "status": "ok",
+      "unpublished": [],
+      "v1_errors": [],
+      "v1_validation_ok": true
      },
      {
       "assets": [
@@ -1207,11 +1276,237 @@
       "v1_validation_ok": true
      }
     ],
-    "total_items": 25
+    "total_items": 41
    },
    "id": "G7_furniture",
    "pass": true,
    "title": "每个适用房间使用真实发布资产并通过 compile_scene"
+  },
+  {
+   "detail": {
+    "blocking_items": 41,
+    "cell_cm": 5.0,
+    "clear_width_cm": 70.0,
+    "door_sides": [
+     {
+      "door": "door_entrance",
+      "reached": true,
+      "room": "entry"
+     },
+     {
+      "door": "door_dining",
+      "reached": true,
+      "room": "dining"
+     },
+     {
+      "door": "door_dining",
+      "reached": true,
+      "room": "entry"
+     },
+     {
+      "door": "door_corridor_2",
+      "reached": true,
+      "room": "corridor_2"
+     },
+     {
+      "door": "door_corridor_2",
+      "reached": true,
+      "room": "entry"
+     },
+     {
+      "door": "door_kitchen",
+      "reached": true,
+      "room": "dining"
+     },
+     {
+      "door": "door_kitchen",
+      "reached": true,
+      "room": "kitchen"
+     },
+     {
+      "door": "door_master_bedroom",
+      "reached": true,
+      "room": "corridor_2"
+     },
+     {
+      "door": "door_master_bedroom",
+      "reached": true,
+      "room": "master_bedroom"
+     },
+     {
+      "door": "door_bedroom_3",
+      "reached": true,
+      "room": "bedroom_3"
+     },
+     {
+      "door": "door_bedroom_3",
+      "reached": true,
+      "room": "corridor_2"
+     },
+     {
+      "door": "door_bathroom_2",
+      "reached": true,
+      "room": "bathroom_2"
+     },
+     {
+      "door": "door_bathroom_2",
+      "reached": true,
+      "room": "corridor_2"
+     },
+     {
+      "door": "door_living",
+      "reached": true,
+      "room": "corridor_2"
+     },
+     {
+      "door": "door_living",
+      "reached": true,
+      "room": "living"
+     },
+     {
+      "door": "door_corridor",
+      "reached": true,
+      "room": "corridor"
+     },
+     {
+      "door": "door_corridor",
+      "reached": true,
+      "room": "living"
+     },
+     {
+      "door": "door_bedroom_1",
+      "reached": true,
+      "room": "bedroom_1"
+     },
+     {
+      "door": "door_bedroom_1",
+      "reached": true,
+      "room": "corridor"
+     },
+     {
+      "door": "door_bedroom_2",
+      "reached": true,
+      "room": "bedroom_2"
+     },
+     {
+      "door": "door_bedroom_2",
+      "reached": true,
+      "room": "corridor"
+     },
+     {
+      "door": "door_bathroom_1",
+      "reached": true,
+      "room": "bathroom_1"
+     },
+     {
+      "door": "door_bathroom_1",
+      "reached": true,
+      "room": "corridor"
+     }
+    ],
+    "entrance": "door_entrance",
+    "grid": [
+     350,
+     238
+    ],
+    "head_cm": 200.0,
+    "problems": [],
+    "room_coverage": {
+     "bathroom_1": {
+      "free_floor_m2": 4.17,
+      "reached_clear_centres_m2": 0.84
+     },
+     "bathroom_2": {
+      "free_floor_m2": 4.9475,
+      "reached_clear_centres_m2": 0.99
+     },
+     "bedroom_1": {
+      "free_floor_m2": 6.72,
+      "reached_clear_centres_m2": 1.725
+     },
+     "bedroom_2": {
+      "free_floor_m2": 6.86,
+      "reached_clear_centres_m2": 1.83
+     },
+     "bedroom_3": {
+      "free_floor_m2": 6.4775,
+      "reached_clear_centres_m2": 1.1025
+     },
+     "corridor": {
+      "free_floor_m2": 13.5,
+      "reached_clear_centres_m2": 5.8
+     },
+     "corridor_2": {
+      "free_floor_m2": 13.5,
+      "reached_clear_centres_m2": 5.87
+     },
+     "dining": {
+      "free_floor_m2": 18.8075,
+      "reached_clear_centres_m2": 11.5
+     },
+     "entry": {
+      "free_floor_m2": 8.105,
+      "reached_clear_centres_m2": 4.08
+     },
+     "kitchen": {
+      "free_floor_m2": 11.5875,
+      "reached_clear_centres_m2": 6.4925
+     },
+     "living": {
+      "free_floor_m2": 41.5425,
+      "reached_clear_centres_m2": 30.3525
+     },
+     "master_bedroom": {
+      "free_floor_m2": 10.995,
+      "reached_clear_centres_m2": 4.545
+     }
+    },
+    "use_zones": [
+     {
+      "reached": true,
+      "room": "bathroom_1",
+      "zone": "shower_entry"
+     },
+     {
+      "reached": true,
+      "room": "bathroom_1",
+      "zone": "toilet_use"
+     },
+     {
+      "reached": true,
+      "room": "bathroom_1",
+      "zone": "vanity_use"
+     },
+     {
+      "reached": true,
+      "room": "bathroom_2",
+      "zone": "shower_entry"
+     },
+     {
+      "reached": true,
+      "room": "bathroom_2",
+      "zone": "toilet_use"
+     },
+     {
+      "reached": true,
+      "room": "bathroom_2",
+      "zone": "vanity_use"
+     },
+     {
+      "reached": true,
+      "room": "entry",
+      "zone": "shoe_storage_use"
+     },
+     {
+      "reached": true,
+      "room": "kitchen",
+      "zone": "kitchen_aisle_1"
+     }
+    ]
+   },
+   "id": "G8_circulation",
+   "pass": true,
+   "title": "家具布置后从入口可走到每扇门与每个功能区（净宽 70cm）"
   }
  ],
  "graph": {
@@ -2174,7 +2469,9 @@
      ]
     ],
     "function": "bathroom",
-    "furnish": null,
+    "furnish": {
+     "v2_recipe": "v2_bathroom"
+    },
     "id": "bathroom_1",
     "max_net_area_m2": null,
     "min_net_area_m2": 3.2,
@@ -2233,7 +2530,9 @@
      ]
     ],
     "function": "bathroom",
-    "furnish": null,
+    "furnish": {
+     "v2_recipe": "v2_bathroom"
+    },
     "id": "bathroom_2",
     "max_net_area_m2": null,
     "min_net_area_m2": 3.2,
@@ -2662,7 +2961,9 @@
      ]
     ],
     "function": "entry",
-    "furnish": null,
+    "furnish": {
+     "v2_recipe": "v2_entry"
+    },
     "id": "entry",
     "max_net_area_m2": null,
     "min_net_area_m2": 3.0,
@@ -2721,7 +3022,9 @@
      ]
     ],
     "function": "kitchen",
-    "furnish": null,
+    "furnish": {
+     "v2_recipe": "v2_kitchen_run"
+    },
     "id": "kitchen",
     "max_net_area_m2": null,
     "min_net_area_m2": 5.0,
@@ -4030,8 +4333,239 @@
  "rooms": [
   {
    "furnishing": {
-    "items": [],
-    "status": "not_requested"
+    "asset_gaps": [],
+    "candidates_checked": 1,
+    "items": [
+     {
+      "asset_id": "mirror_cabinet_single_603d6aa62d93a8d9",
+      "extent_xy_cm": [
+       65.0,
+       20.88
+      ],
+      "family": "mirror_cabinet",
+      "footprint_floor_cm": [
+       136.5,
+       1066.12,
+       201.5,
+       1087.0
+      ],
+      "form": "single",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/mirror_cabinet/single/1.0.0/f21f05436c96e29657a78239fc2aae23f8416e43f7748fafdea7908106dd86d6.glb",
+      "id": "mirror_cabinet",
+      "mount": "wall",
+      "position_floor_cm": [
+       169.0,
+       1076.56,
+       122.5
+      ],
+      "position_local_cm": [
+       18.5,
+       74.56,
+       122.5
+      ],
+      "relation": "wall",
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       122.5,
+       197.5
+      ]
+     },
+     {
+      "asset_id": "shower_head_handheld_ed2f9e1701c379c0",
+      "extent_xy_cm": [
+       21.2,
+       10.0
+      ],
+      "family": "shower_head",
+      "footprint_floor_cm": [
+       51.4,
+       1078.0,
+       72.6,
+       1088.0
+      ],
+      "form": "handheld",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/shower_head/handheld/1.0.0/e207433764b235e6a06151809cec352b5023686a42a760989141e21e234608af.glb",
+      "id": "shower_head",
+      "mount": "wall",
+      "position_floor_cm": [
+       62.0,
+       1083.0,
+       114.5125
+      ],
+      "position_local_cm": [
+       -88.5,
+       81.0,
+       114.5125
+      ],
+      "relation": "wall",
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       97.4875,
+       142.5125
+      ]
+     },
+     {
+      "asset_id": "shower_screen_fixed_7b16fb2fcd80dfc7",
+      "extent_xy_cm": [
+       6.2,
+       95.0
+      ],
+      "family": "shower_screen",
+      "footprint_floor_cm": [
+       112.0,
+       993.0,
+       118.2,
+       1088.0
+      ],
+      "form": "fixed",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/shower_screen/fixed/1.0.0/9bfec888dda5aa7f86b3fc0d345d5af7ba2f5841ea79e07bd57c152bbba8c6fc.glb",
+      "id": "shower_screen",
+      "mount": "floor",
+      "position_floor_cm": [
+       115.1,
+       1040.5,
+       0.0
+      ],
+      "position_local_cm": [
+       -35.4,
+       38.5,
+       0.0
+      ],
+      "relation": "zone",
+      "rotation_deg": 90.0,
+      "z_range_cm": [
+       0.0,
+       205.0
+      ]
+     },
+     {
+      "asset_id": "toilet_floor_compact_87379a5eec8b1efc",
+      "extent_xy_cm": [
+       36.6,
+       62.3
+      ],
+      "family": "toilet",
+      "footprint_floor_cm": [
+       230.7,
+       1024.7,
+       267.3,
+       1087.0
+      ],
+      "form": "floor_compact",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/toilet/floor_compact/1.0.0/066d96a38cca5bc58930fcb1039258e07e54279492c7e1c33039c2a4432b78da.glb",
+      "id": "toilet",
+      "mount": "floor",
+      "position_floor_cm": [
+       249.0,
+       1055.85,
+       0.0
+      ],
+      "position_local_cm": [
+       98.5,
+       53.85,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       78.13
+      ]
+     },
+     {
+      "asset_id": "vanity_single_07b8dbfe88b142fb",
+      "extent_xy_cm": [
+       80.0,
+       52.15
+      ],
+      "family": "vanity",
+      "footprint_floor_cm": [
+       129.0,
+       1034.85,
+       209.0,
+       1087.0
+      ],
+      "form": "single",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/vanity/single/1.0.0/aa53f2edfbcb7b4ebd1f87e9442afd4ada892e77dae0afa7f875b4d8afd8e45c.glb",
+      "id": "vanity",
+      "mount": "floor",
+      "position_floor_cm": [
+       169.0,
+       1060.925,
+       0.0
+      ],
+      "position_local_cm": [
+       18.5,
+       58.925,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       98.807
+      ]
+     }
+    ],
+    "local_checks": 9,
+    "recipe": "v2_bathroom",
+    "reserved_zones": [
+     {
+      "floor_cm": [
+       12.0,
+       988.0,
+       112.0,
+       1088.0
+      ],
+      "name": "shower_tray"
+     },
+     {
+      "floor_cm": [
+       209.0,
+       1024.7,
+       289.0,
+       1088.0
+      ],
+      "name": "toilet_side"
+     }
+    ],
+    "stations": [],
+    "status": "ok",
+    "strategy": "v2_fixture_enumeration",
+    "use_zones": [
+     {
+      "floor_cm": [
+       12.0,
+       928.0,
+       112.0,
+       988.0
+      ],
+      "name": "shower_entry"
+     },
+     {
+      "floor_cm": [
+       209.0,
+       964.7,
+       289.0,
+       1024.7
+      ],
+      "name": "toilet_use"
+     },
+     {
+      "floor_cm": [
+       129.0,
+       964.85,
+       209.0,
+       1034.85
+      ],
+      "name": "vanity_use"
+     }
+    ],
+    "validation": {
+     "errors": [],
+     "ok": true,
+     "warnings": []
+    }
    },
    "id": "bathroom_1",
    "local_origin_cm": [
@@ -4039,7 +4573,92 @@
     1002.0
    ],
    "v1_floor_area_m2": 4.7644,
-   "v1_scene_items": [],
+   "v1_scene_items": [
+    {
+     "family": "shower_screen",
+     "form": "fixed",
+     "id": "shower_screen",
+     "params": {
+      "height": 205,
+      "width": 95
+     },
+     "place": {
+      "at": "editor",
+      "offset_cm": [
+       -35.4,
+       38.5
+      ],
+      "zone": "zone_01"
+     },
+     "rotation": {
+      "yaw_quadrant": 1
+     }
+    },
+    {
+     "family": "shower_head",
+     "form": "handheld",
+     "id": "shower_head",
+     "params": {
+      "finish": "stainless",
+      "height": 28
+     },
+     "place": {
+      "along": 227.0,
+      "gap_cm": 0.0,
+      "height_cm": 120.0,
+      "wall": "wall_C"
+     }
+    },
+    {
+     "family": "toilet",
+     "form": "floor_compact",
+     "id": "toilet",
+     "params": {
+      "depth": 62,
+      "height": 78,
+      "width": 37
+     },
+     "place": {
+      "along": 40.0,
+      "gap_cm": 1.0,
+      "wall": "wall_C"
+     }
+    },
+    {
+     "family": "vanity",
+     "form": "single",
+     "id": "vanity",
+     "params": {
+      "body": "oak",
+      "depth": 50,
+      "height": 85,
+      "top": "ceramic_white",
+      "width": 80
+     },
+     "place": {
+      "along": 120.0,
+      "gap_cm": 1.0,
+      "wall": "wall_C"
+     }
+    },
+    {
+     "family": "mirror_cabinet",
+     "form": "single",
+     "id": "mirror_cabinet",
+     "params": {
+      "body": "lacquer_cream",
+      "depth": 16,
+      "height": 75,
+      "width": 65
+     },
+     "place": {
+      "along": 120.0,
+      "gap_cm": 1.0,
+      "height_cm": 160.0,
+      "wall": "wall_C"
+     }
+    }
+   ],
    "v1_space": {
     "ceiling": {
      "height_cm": 280.0,
@@ -4123,8 +4742,239 @@
   },
   {
    "furnishing": {
-    "items": [],
-    "status": "not_requested"
+    "asset_gaps": [],
+    "candidates_checked": 1,
+    "items": [
+     {
+      "asset_id": "mirror_cabinet_single_603d6aa62d93a8d9",
+      "extent_xy_cm": [
+       65.0,
+       20.88
+      ],
+      "family": "mirror_cabinet",
+      "footprint_floor_cm": [
+       1495.5,
+       682.12,
+       1560.5,
+       703.0
+      ],
+      "form": "single",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/mirror_cabinet/single/1.0.0/f21f05436c96e29657a78239fc2aae23f8416e43f7748fafdea7908106dd86d6.glb",
+      "id": "mirror_cabinet",
+      "mount": "wall",
+      "position_floor_cm": [
+       1528.0,
+       692.56,
+       122.5
+      ],
+      "position_local_cm": [
+       -59.0,
+       75.06,
+       122.5
+      ],
+      "relation": "wall",
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       122.5,
+       197.5
+      ]
+     },
+     {
+      "asset_id": "shower_head_handheld_ed2f9e1701c379c0",
+      "extent_xy_cm": [
+       21.2,
+       10.0
+      ],
+      "family": "shower_head",
+      "footprint_floor_cm": [
+       1687.4,
+       531.0,
+       1708.6,
+       541.0
+      ],
+      "form": "handheld",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/shower_head/handheld/1.0.0/e207433764b235e6a06151809cec352b5023686a42a760989141e21e234608af.glb",
+      "id": "shower_head",
+      "mount": "wall",
+      "position_floor_cm": [
+       1698.0,
+       536.0,
+       114.5125
+      ],
+      "position_local_cm": [
+       111.0,
+       -81.5,
+       114.5125
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       97.4875,
+       142.5125
+      ]
+     },
+     {
+      "asset_id": "shower_screen_fixed_7b16fb2fcd80dfc7",
+      "extent_xy_cm": [
+       95.0,
+       6.2
+      ],
+      "family": "shower_screen",
+      "footprint_floor_cm": [
+       1653.0,
+       631.0,
+       1748.0,
+       637.2
+      ],
+      "form": "fixed",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/shower_screen/fixed/1.0.0/9bfec888dda5aa7f86b3fc0d345d5af7ba2f5841ea79e07bd57c152bbba8c6fc.glb",
+      "id": "shower_screen",
+      "mount": "floor",
+      "position_floor_cm": [
+       1700.5,
+       634.1,
+       0.0
+      ],
+      "position_local_cm": [
+       113.5,
+       16.6,
+       0.0
+      ],
+      "relation": "zone",
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       205.0
+      ]
+     },
+     {
+      "asset_id": "toilet_floor_compact_87379a5eec8b1efc",
+      "extent_xy_cm": [
+       36.6,
+       62.3
+      ],
+      "family": "toilet",
+      "footprint_floor_cm": [
+       1589.7,
+       640.7,
+       1626.3,
+       703.0
+      ],
+      "form": "floor_compact",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/toilet/floor_compact/1.0.0/066d96a38cca5bc58930fcb1039258e07e54279492c7e1c33039c2a4432b78da.glb",
+      "id": "toilet",
+      "mount": "floor",
+      "position_floor_cm": [
+       1608.0,
+       671.85,
+       0.0
+      ],
+      "position_local_cm": [
+       21.0,
+       54.35,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       78.13
+      ]
+     },
+     {
+      "asset_id": "vanity_single_07b8dbfe88b142fb",
+      "extent_xy_cm": [
+       80.0,
+       52.15
+      ],
+      "family": "vanity",
+      "footprint_floor_cm": [
+       1488.0,
+       650.85,
+       1568.0,
+       703.0
+      ],
+      "form": "single",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/vanity/single/1.0.0/aa53f2edfbcb7b4ebd1f87e9442afd4ada892e77dae0afa7f875b4d8afd8e45c.glb",
+      "id": "vanity",
+      "mount": "floor",
+      "position_floor_cm": [
+       1528.0,
+       676.925,
+       0.0
+      ],
+      "position_local_cm": [
+       -59.0,
+       59.425,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       98.807
+      ]
+     }
+    ],
+    "local_checks": 2,
+    "recipe": "v2_bathroom",
+    "reserved_zones": [
+     {
+      "floor_cm": [
+       1648.0,
+       531.0,
+       1748.0,
+       631.0
+      ],
+      "name": "shower_tray"
+     },
+     {
+      "floor_cm": [
+       1568.0,
+       640.7,
+       1648.0,
+       704.0
+      ],
+      "name": "toilet_side"
+     }
+    ],
+    "stations": [],
+    "status": "ok",
+    "strategy": "v2_fixture_enumeration",
+    "use_zones": [
+     {
+      "floor_cm": [
+       1588.0,
+       531.0,
+       1648.0,
+       631.0
+      ],
+      "name": "shower_entry"
+     },
+     {
+      "floor_cm": [
+       1568.0,
+       580.7,
+       1648.0,
+       640.7
+      ],
+      "name": "toilet_use"
+     },
+     {
+      "floor_cm": [
+       1488.0,
+       580.85,
+       1568.0,
+       650.85
+      ],
+      "name": "vanity_use"
+     }
+    ],
+    "validation": {
+     "errors": [],
+     "ok": true,
+     "warnings": []
+    }
    },
    "id": "bathroom_2",
    "local_origin_cm": [
@@ -4132,7 +4982,92 @@
     617.5
    ],
    "v1_floor_area_m2": 5.5706,
-   "v1_scene_items": [],
+   "v1_scene_items": [
+    {
+     "family": "shower_screen",
+     "form": "fixed",
+     "id": "shower_screen",
+     "params": {
+      "height": 205,
+      "width": 95
+     },
+     "place": {
+      "at": "editor",
+      "offset_cm": [
+       113.5,
+       16.6
+      ],
+      "zone": "zone_01"
+     },
+     "rotation": {
+      "yaw_quadrant": 2
+     }
+    },
+    {
+     "family": "shower_head",
+     "form": "handheld",
+     "id": "shower_head",
+     "params": {
+      "finish": "stainless",
+      "height": 28
+     },
+     "place": {
+      "along": 272.0,
+      "gap_cm": 0.0,
+      "height_cm": 120.0,
+      "wall": "wall_A"
+     }
+    },
+    {
+     "family": "toilet",
+     "form": "floor_compact",
+     "id": "toilet",
+     "params": {
+      "depth": 62,
+      "height": 78,
+      "width": 37
+     },
+     "place": {
+      "along": 140.0,
+      "gap_cm": 1.0,
+      "wall": "wall_C"
+     }
+    },
+    {
+     "family": "vanity",
+     "form": "single",
+     "id": "vanity",
+     "params": {
+      "body": "oak",
+      "depth": 50,
+      "height": 85,
+      "top": "ceramic_white",
+      "width": 80
+     },
+     "place": {
+      "along": 220.0,
+      "gap_cm": 1.0,
+      "wall": "wall_C"
+     }
+    },
+    {
+     "family": "mirror_cabinet",
+     "form": "single",
+     "id": "mirror_cabinet",
+     "params": {
+      "body": "lacquer_cream",
+      "depth": 16,
+      "height": 75,
+      "width": 65
+     },
+     "place": {
+      "along": 220.0,
+      "gap_cm": 1.0,
+      "height_cm": 160.0,
+      "wall": "wall_C"
+     }
+    }
+   ],
    "v1_space": {
     "ceiling": {
      "height_cm": 280.0,
@@ -5724,8 +6659,66 @@
   },
   {
    "furnishing": {
-    "items": [],
-    "status": "not_requested"
+    "asset_gaps": [],
+    "candidates_checked": 1,
+    "items": [
+     {
+      "asset_id": "shoe_cabinet_bench_e5e5e170e49a9a3f",
+      "extent_xy_cm": [
+       108.0,
+       40.9
+      ],
+      "family": "shoe_cabinet",
+      "footprint_floor_cm": [
+       931.0,
+       892.0,
+       1039.0,
+       932.9
+      ],
+      "form": "bench",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/shoe_cabinet/bench/1.0.0/bb67bafe6e58e7946f263605030ef15bcf51e7436ee75a105851a3d70eb5a293.glb",
+      "id": "shoe_storage",
+      "mount": "floor",
+      "position_floor_cm": [
+       985.0,
+       912.45,
+       0.0
+      ],
+      "position_local_cm": [
+       -80.0,
+       -77.05,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       51.0
+      ]
+     }
+    ],
+    "local_checks": 1,
+    "recipe": "v2_entry",
+    "reserved_zones": [],
+    "stations": [],
+    "status": "ok",
+    "strategy": "v2_fixture_enumeration",
+    "use_zones": [
+     {
+      "floor_cm": [
+       931.0,
+       932.9,
+       1039.0,
+       992.9
+      ],
+      "name": "shoe_storage_use"
+     }
+    ],
+    "validation": {
+     "errors": [],
+     "ok": true,
+     "warnings": []
+    }
    },
    "id": "entry",
    "local_origin_cm": [
@@ -5733,7 +6726,26 @@
     989.5
    ],
    "v1_floor_area_m2": 8.4316,
-   "v1_scene_items": [],
+   "v1_scene_items": [
+    {
+     "family": "shoe_cabinet",
+     "form": "bench",
+     "id": "shoe_storage",
+     "params": {
+      "body": "oak",
+      "depth": 38,
+      "front": "lacquer_sage",
+      "height": 51,
+      "upholstery": "linen_oat",
+      "width": 108
+     },
+     "place": {
+      "along": 134.0,
+      "gap_cm": 1.0,
+      "wall": "wall_A"
+     }
+    }
+   ],
    "v1_space": {
     "ceiling": {
      "height_cm": 280.0,
@@ -5825,8 +6837,244 @@
   },
   {
    "furnishing": {
-    "items": [],
-    "status": "not_requested"
+    "asset_gaps": [
+     {
+      "code": "NO_PUBLISHED_HOST_SURFACE",
+      "reason": "kitchen_base and countertop declare no support_surfaces; kitchen_sink needs one",
+      "station": "sink",
+      "wanted_asset": [
+       "kitchen_sink",
+       "single_bowl"
+      ]
+     },
+     {
+      "code": "NO_PUBLISHED_HOST_SURFACE",
+      "reason": "kitchen_base and countertop declare no support_surfaces; cooktop needs one",
+      "station": "cooking",
+      "wanted_asset": [
+       "cooktop",
+       "electric"
+      ]
+     }
+    ],
+    "candidates_checked": 1,
+    "items": [
+     {
+      "asset_id": "kitchen_base_door_aa2dc31d20f93d20",
+      "extent_xy_cm": [
+       60.0,
+       60.0
+      ],
+      "family": "kitchen_base",
+      "footprint_floor_cm": [
+       1176.4,
+       567.0,
+       1236.4,
+       627.0
+      ],
+      "form": "door",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/kitchen_base/door/1.0.0/4851e5bbf56dd998a158d0552333b4a7303d3e2f1b7b012a715f3ee32f346247.glb",
+      "id": "cook_base",
+      "mount": "floor",
+      "position_floor_cm": [
+       1206.4,
+       597.0,
+       0.0
+      ],
+      "position_local_cm": [
+       141.4,
+       -125.5,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       87.0
+      ]
+     },
+     {
+      "asset_id": "dishwasher_freestanding_46ab9cea7580e2c4",
+      "extent_xy_cm": [
+       60.4,
+       63.9
+      ],
+      "family": "dishwasher",
+      "footprint_floor_cm": [
+       1056.0,
+       567.0,
+       1116.4,
+       630.9
+      ],
+      "form": "freestanding",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/dishwasher/freestanding/1.0.0/0a1f376c2534d5f8d9cb2d45f3dd3a9171e73961224d66ecebd98b8f9d6a4b67.glb",
+      "id": "dishwasher",
+      "mount": "floor",
+      "position_floor_cm": [
+       1086.2,
+       598.95,
+       0.0
+      ],
+      "position_local_cm": [
+       21.2,
+       -123.55,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       85.0
+      ]
+     },
+     {
+      "asset_id": "refrigerator_freestanding_c2f47fb7049a03d6",
+      "extent_xy_cm": [
+       65.0,
+       71.1
+      ],
+      "family": "refrigerator",
+      "footprint_floor_cm": [
+       931.0,
+       567.0,
+       996.0,
+       638.1
+      ],
+      "form": "freestanding",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/refrigerator/freestanding/1.0.0/37988814b5c456a6a8ec925a91238323c49e8fce64d163c5e5877393be393914.glb",
+      "id": "fridge",
+      "mount": "floor",
+      "position_floor_cm": [
+       963.5,
+       602.55,
+       0.0
+      ],
+      "position_local_cm": [
+       -101.5,
+       -119.95,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       180.0
+      ]
+     },
+     {
+      "asset_id": "kitchen_base_door_aa2dc31d20f93d20",
+      "extent_xy_cm": [
+       60.0,
+       60.0
+      ],
+      "family": "kitchen_base",
+      "footprint_floor_cm": [
+       1116.4,
+       567.0,
+       1176.4,
+       627.0
+      ],
+      "form": "door",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/kitchen_base/door/1.0.0/4851e5bbf56dd998a158d0552333b4a7303d3e2f1b7b012a715f3ee32f346247.glb",
+      "id": "prep_base",
+      "mount": "floor",
+      "position_floor_cm": [
+       1146.4,
+       597.0,
+       0.0
+      ],
+      "position_local_cm": [
+       81.4,
+       -125.5,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       87.0
+      ]
+     },
+     {
+      "asset_id": "kitchen_base_door_aa2dc31d20f93d20",
+      "extent_xy_cm": [
+       60.0,
+       60.0
+      ],
+      "family": "kitchen_base",
+      "footprint_floor_cm": [
+       996.0,
+       567.0,
+       1056.0,
+       627.0
+      ],
+      "form": "door",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/kitchen_base/door/1.0.0/4851e5bbf56dd998a158d0552333b4a7303d3e2f1b7b012a715f3ee32f346247.glb",
+      "id": "sink_base",
+      "mount": "floor",
+      "position_floor_cm": [
+       1026.0,
+       597.0,
+       0.0
+      ],
+      "position_local_cm": [
+       -39.0,
+       -125.5,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       87.0
+      ]
+     }
+    ],
+    "local_checks": 1,
+    "recipe": "v2_kitchen_run",
+    "reserved_zones": [],
+    "stations": [
+     {
+      "footprint_floor_cm": [
+       996.0,
+       567.0,
+       1056.0,
+       627.0
+      ],
+      "on": "sink_base",
+      "station": "sink",
+      "status": "reserved_asset_gap"
+     },
+     {
+      "footprint_floor_cm": [
+       1176.4,
+       567.0,
+       1236.4,
+       627.0
+      ],
+      "on": "cook_base",
+      "station": "cooking",
+      "status": "reserved_asset_gap"
+     }
+    ],
+    "status": "ok",
+    "strategy": "v2_fixture_enumeration",
+    "use_zones": [
+     {
+      "floor_cm": [
+       931.0,
+       638.1,
+       1236.4,
+       738.1
+      ],
+      "name": "kitchen_aisle_1"
+     }
+    ],
+    "validation": {
+     "errors": [],
+     "ok": true,
+     "warnings": []
+    }
    },
    "id": "kitchen",
    "local_origin_cm": [
@@ -5834,7 +7082,96 @@
     722.5
    ],
    "v1_floor_area_m2": 13.3964,
-   "v1_scene_items": [],
+   "v1_scene_items": [
+    {
+     "family": "refrigerator",
+     "form": "freestanding",
+     "id": "fridge",
+     "params": {
+      "body": "stainless",
+      "depth": 66,
+      "door": "lacquer_cream",
+      "freezer_fraction": 0.28,
+      "height": 180,
+      "trim": "stainless",
+      "width": 65
+     },
+     "place": {
+      "along": 112.5,
+      "gap_cm": 1.0,
+      "wall": "wall_A"
+     }
+    },
+    {
+     "family": "kitchen_base",
+     "form": "door",
+     "id": "sink_base",
+     "params": {
+      "carcass": "oak",
+      "depth": 60,
+      "door": "lacquer_cream",
+      "height": 87,
+      "width": 60
+     },
+     "place": {
+      "along": 175.0,
+      "gap_cm": 1.0,
+      "wall": "wall_A"
+     }
+    },
+    {
+     "family": "dishwasher",
+     "form": "freestanding",
+     "id": "dishwasher",
+     "params": {
+      "body": "stainless",
+      "control": "metal_dark",
+      "depth": 60,
+      "front": "stainless",
+      "height": 85,
+      "width": 60
+     },
+     "place": {
+      "along": 235.2,
+      "gap_cm": 1.0,
+      "wall": "wall_A"
+     }
+    },
+    {
+     "family": "kitchen_base",
+     "form": "door",
+     "id": "prep_base",
+     "params": {
+      "carcass": "oak",
+      "depth": 60,
+      "door": "lacquer_cream",
+      "height": 87,
+      "width": 60
+     },
+     "place": {
+      "along": 295.4,
+      "gap_cm": 1.0,
+      "wall": "wall_A"
+     }
+    },
+    {
+     "family": "kitchen_base",
+     "form": "door",
+     "id": "cook_base",
+     "params": {
+      "carcass": "oak",
+      "depth": 60,
+      "door": "lacquer_cream",
+      "height": 87,
+      "width": 60
+     },
+     "place": {
+      "along": 355.4,
+      "gap_cm": 1.0,
+      "wall": "wall_A"
+     }
+    }
+   ],
    "v1_space": {
     "ceiling": {
      "height_cm": 280.0,

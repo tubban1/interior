@@ -22,6 +22,7 @@ import re
 
 from . import geometry as g
 from . import typology as ty
+from . import fixtures
 from . import validator
 from . import wallgraph as wg
 
@@ -573,8 +574,10 @@ def _candidate(brief, tpl, aspect, mirrored, outline_rect, overrides=None):
 
 
 def _furnish_plan(plan, types):
-    """Request V1 furnishing only for rooms V1 already has recipes for."""
+    """V1 furnishing for rooms V1 has recipes for; V2 fixture recipes (phase 2)
+    for kitchen, bathroom and entry. V1 RECIPES are never extended."""
     plan = copy.deepcopy(plan)
+    plan["extra_gates"] = ["G8_circulation"]  # stored with the plan: re-validation reproduces G8
     policy = []
     for sp in plan["spaces"]:
         t = types[sp["id"]]
@@ -582,6 +585,10 @@ def _furnish_plan(plan, types):
         if req:
             sp["furnish"] = {"request": req}
             policy.append({"room": sp["id"], "type": t, "policy": "furnish_v1", "request": req})
+        elif t in fixtures.V2_RECIPES:
+            sp["furnish"] = {"v2_recipe": fixtures.V2_RECIPES[t]}
+            policy.append({"room": sp["id"], "type": t, "policy": "furnish_v2_fixtures",
+                           "recipe": fixtures.V2_RECIPES[t]})
         else:
             policy.append({"room": sp["id"], "type": t, "policy": "no_v1_recipe",
                            "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended"})
@@ -592,13 +599,32 @@ MAX_DOOR_REPAIRS = 4
 
 
 def _blocked_doors(res):
-    g6 = next((x for x in res.get("gates", []) if x["id"] == "G6_passage"), None)
-    if g6 is None or g6["pass"]:
-        return []
-    probs = g6["detail"]["problems"]
-    if any(p["code"] != "DOOR_CLEARANCE_BLOCKED" for p in probs):
-        return []
-    return sorted({p["door"] for p in probs})
+    """Doors a repair may move: G6 doors with furniture in their clear zone,
+    and G8 frontier doors (reached on one side, not on the other with the
+    furniture in place). Anything else (unreachable rooms, malformed
+    entrance) is not repairable by moving a door."""
+    gates = {x["id"]: x for x in res.get("gates", [])}
+    doors = set()
+    g6 = gates.get("G6_passage")
+    if g6 is not None and not g6["pass"]:
+        probs = g6["detail"]["problems"]
+        if any(p["code"] != "DOOR_CLEARANCE_BLOCKED" for p in probs):
+            return []
+        doors |= {p["door"] for p in probs}
+    g8 = gates.get("G8_circulation")
+    if g8 is not None and not g8["pass"]:
+        sides, by_room = {}, {}
+        for row in g8["detail"].get("door_sides", []):
+            sides.setdefault(row["door"], []).append(row["reached"])
+            by_room.setdefault(row["room"], []).append((row["door"], row["reached"]))
+        doors |= {d for d, v in sides.items() if any(v) and not all(v)}
+        # Walking stops inside a room (its furniture cuts it in two): move the
+        # door(s) we arrive through, so V1 lays that room out around a new
+        # door position.
+        for rows in by_room.values():
+            if any(r for _, r in rows) and not all(r for _, r in rows):
+                doors |= {d for d, r in rows if r and all(sides[d])}
+    return sorted(doors)
 
 
 def _furnish_with_repair(nb, c, outline_rect):
@@ -616,7 +642,7 @@ def _furnish_with_repair(nb, c, outline_rect):
             return c, fplan, policy, res, repairs
         failed = set(res.get("failed_gates") or [])
         blocked = _blocked_doors(res)
-        if failed != {"G6_passage"} or not blocked:
+        if not failed <= {"G6_passage", "G8_circulation"} or not blocked:
             return c, fplan, policy, res, repairs
         modes = {d["door"]: d["mode"] for d in c["doors"]}
         for door in blocked:
@@ -726,8 +752,10 @@ def generate(brief: dict) -> dict:
         rooms_by = {r["id"]: r for r in res["rooms"]}
         for row in policy:
             fz = rooms_by[row["room"]]["furnishing"]
-            row["status"] = fz["status"] if row["policy"] == "furnish_v1" else "no_v1_recipe"
+            row["status"] = fz["status"] if row["policy"] != "no_v1_recipe" else "no_v1_recipe"
             row["items"] = len(fz.get("items", []))
+            if row["policy"] == "furnish_v2_fixtures":
+                row["asset_gaps"] = fz.get("asset_gaps", [])
         counts = {}
         for t in c["types"].values():
             counts[t] = counts.get(t, 0) + 1

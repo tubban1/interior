@@ -348,6 +348,8 @@ def gate_furniture(graph, furnishing):
                "v1_errors": f.get("validation", {}).get("errors", []),
                "outside_room_floor_frame": outside, "unpublished": unpublished,
                "assets": sorted({it["asset_id"] for it in f["items"]})}
+        if "asset_gaps" in f:  # V2 fixture rooms only; V1 rows keep their exact shape
+            row["asset_gaps"] = f["asset_gaps"]
         rows.append(row)
         if f["status"] != "ok" or not f["items"] or outside or unpublished or not row["v1_validation_ok"]:
             bad.append(row)
@@ -358,8 +360,23 @@ def gate_furniture(graph, furnishing):
 
 
 # --------------------------------------------------------------------------- pipeline
-def evaluate(plan: dict, *, furnish: bool = True) -> dict:
-    """Build, project, compile and gate one floor. Deterministic; no I/O."""
+EXTRA_GATES = ("G8_circulation",)
+
+
+def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = None) -> dict:
+    """Build, project, compile and gate one floor. Deterministic; no I/O.
+
+    G8 (M2 phase 2: walking from the entrance to every door and fixture use
+    zone with the furniture in place) is opt-in. A plan declares it with
+    ``"extra_gates": ["G8_circulation"]`` so re-validating a stored plan gives
+    the same result; ``circulation`` overrides that. Plans without the key
+    (M0.5 / M1b evidence) are evaluated exactly as before."""
+    if circulation is None:
+        extra = plan.get("extra_gates") if isinstance(plan, dict) else None
+        if extra is not None and (not isinstance(extra, list) or not set(extra) <= set(EXTRA_GATES)):
+            return {"schema": RESULT_SCHEMA, "plan_id": plan.get("id"), "ok": False, "status": "invalid",
+                    "errors": [{"code": "INVALID_EXTRA_GATES", "message": f"extra_gates must be a subset of {list(EXTRA_GATES)}"}]}
+        circulation = "G8_circulation" in (extra or [])
     try:
         graph = wg.build(plan)
     except wg.PlanError as e:
@@ -393,6 +410,9 @@ def evaluate(plan: dict, *, furnish: bool = True) -> dict:
     ]
     if furnish:
         gates.append(gate_furniture(graph, furnishing))
+    if furnish and circulation:
+        from . import circulation as circ
+        gates.append(circ.gate_circulation(graph, furnishing, _clearance_rect, _occupies_passage))
     rooms_out = []
     for r in graph["rooms"]:
         pr = projections[r["id"]]

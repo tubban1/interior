@@ -53,6 +53,17 @@ def render(result: dict, title: str | None = None) -> str:
         a, b, c, d = z["clear_zone_floor_cm"]
         out.append(f'<rect x="{X(a)}" y="{Y(d)}" width="{_fmt(c - a)}" height="{_fmt(d - b)}" fill="#2E9E5B" '
                    f'fill-opacity="0.12" stroke="#2E9E5B" stroke-dasharray="6 4" stroke-width="1.5"/>')
+    # M2 phase 2 overlays, drawn only when V2 fixture data is present (older
+    # results render byte-identically): use zones and reserved stations.
+    v2 = False
+    for room in result.get("rooms", []):
+        fz = room["furnishing"]
+        for z in fz.get("use_zones", []) + fz.get("reserved_zones", []):
+            v2 = True
+            a, b, c, d = z["floor_cm"]
+            out.append(f'<rect x="{X(a)}" y="{Y(d)}" width="{_fmt(c - a)}" height="{_fmt(d - b)}" fill="#7B4FB8" '
+                       f'fill-opacity="0.10" stroke="#7B4FB8" stroke-dasharray="3 3" stroke-width="1.2" '
+                       f'data-use-zone="{escape(z["name"])}"/>')
     # furniture
     for room in result.get("rooms", []):
         for it in room["furnishing"].get("items", []):
@@ -63,6 +74,14 @@ def render(result: dict, title: str | None = None) -> str:
             fs = max(9, min(14, (c - a) / 7))
             out.append(f'<text x="{X((a + c) / 2)}" y="{Y((b + d) / 2)}" font-size="{_fmt(fs)}" fill="#4A3320" '
                        f'text-anchor="middle" dominant-baseline="middle">{escape(it["family"])}</text>')
+    for room in result.get("rooms", []):
+        for st in room["furnishing"].get("stations", []):
+            a, b, c, d = st["footprint_floor_cm"]
+            out.append(f'<rect x="{X(a + 6)}" y="{Y(d - 6)}" width="{_fmt(c - a - 12)}" height="{_fmt(d - b - 12)}" '
+                       f'fill="none" stroke="#D9822B" stroke-width="2.5" stroke-dasharray="5 3" '
+                       f'data-station="{escape(st["station"])}"/>')
+            out.append(f'<text x="{X((a + c) / 2)}" y="{Y(b + 10)}" font-size="10" fill="#B5651D" '
+                       f'text-anchor="middle">{escape(st["station"])}: asset gap</text>')
     # wall solids
     for w in graph["walls"]:
         a, b, c, d = w["solid_rect_cm"]
@@ -145,5 +164,9 @@ def render(result: dict, title: str | None = None) -> str:
     out.append('<text x="{0}" y="{1}" font-size="12" fill="#666">legend: dark = exterior wall solid, grey = '
                'interior wall solid (one per WallGraph wall), red = door + swing, blue = window, green dashed = '
                '75 cm door clear zone, tan = floor furniture footprint</text>'.format(MARGIN, _fmt(H - 14)))
+    if v2:
+        out.append(f'<text x="{MARGIN}" y="64" font-size="12" fill="#666">phase 2: purple dashed = fixture use zone '
+                   f'/ shower tray / toilet slot (kept free; G8 walks to each use zone with 70 cm clear width), '
+                   f'orange dashed = reserved kitchen station with no published host asset</text>')
     out.append("</svg>")
     return "\n".join(out) + "\n"

@@ -23,6 +23,9 @@ def furnish(plan_id: str, room: dict, space: dict, origin) -> dict:
     spec = room.get("furnish")
     if not spec:
         return {"status": "not_requested", "items": []}
+    if spec.get("v2_recipe"):  # M2 phase 2: V2-only fixture rooms (V1 RECIPES untouched)
+        from . import fixtures
+        return fixtures.furnish(plan_id, room, space, origin, spec["v2_recipe"])
     result = layout_planner.plan(spec["request"], space, spec.get("brief"))
     if not result.get("ok"):
         return {"status": "failed", "reason": result.get("reason"),

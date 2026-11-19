@@ -123,7 +123,7 @@ class EveryTemplateIsValid(unittest.TestCase):
                     self.assertEqual(v["template"], tid)
                     self.assertEqual(set(v["gates"]), {"G1_shared_wall", "G2_wall_thickness", "G3_room_geometry",
                                                        "G4_area", "G5_door_both_sides", "G6_passage",
-                                                       "G7_furniture"})
+                                                       "G7_furniture", "G8_circulation"})
                     self.assertTrue(all(v["gates"].values()), v["gates"])
                     self.assertTrue(all(r["ok"] for r in v["room_checks"]))
                     self.assertLess(v["area"]["gross_error_ratio"], 0.01)
