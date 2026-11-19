@@ -1,0 +1,140 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 8,
+    "height": 32,
+    "trim": "metal_dark",
+    "width": 25
+  },
+  "bbox_cm": {
+    "max": [
+      12.5,
+      4.0,
+      32.0
+    ],
+    "min": [
+      -12.5,
+      -4.0,
+      0.011
+    ],
+    "size": [
+      25.0,
+      8.0,
+      31.989
+    ]
+  },
+  "clamps": [],
+  "family": "fire_blanket",
+  "form": "case",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fire_blanket_sign_red_r12",
+        "mean_srgb": [
+          0.6901,
+          0.1629,
+          0.1897
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/woven_binding_ink",
+        "mean_srgb": [
+          0.2132,
+          0.2601,
+          0.3065
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      }
+    ],
+    "mesh_objects": 29,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "fire_blanket_case_729a11c51989aeb1",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        12.5,
+        4.0,
+        32.0
+      ],
+      "min": [
+        -12.5,
+        -4.0,
+        0.011
+      ],
+      "size": [
+        25.0,
+        8.0,
+        31.989
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Wall-mounted fire blanket protective case with pull tabs; prop only",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "4d6e92df693ac2812dcdc6d7457958b7733f39177856aa597764e836fae3f34e",
+  "version": "1.0"
+}

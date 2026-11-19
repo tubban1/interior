@@ -1,5 +1,5 @@
 {
-  "count": 295,
+  "count": 298,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -34,6 +34,7 @@
     "breakfast_nook",
     "brush_storage",
     "bucket",
+    "built_in_niche",
     "cabinet",
     "cabinet_front",
     "cafe_order_counter",
@@ -103,6 +104,7 @@
     "exercise_bike",
     "exercise_mat",
     "fan",
+    "fire_blanket",
     "first_aid_cabinet",
     "fitness_bench",
     "floor_chair",
@@ -113,6 +115,7 @@
     "food_prep_station",
     "freezer",
     "fruit_bowl",
+    "gaming_chair",
     "garage_cabinet",
     "garden_bench",
     "garden_bollard",
@@ -6994,6 +6997,125 @@
           "description": "External width cm",
           "maximum": 38.4,
           "minimum": 25.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          40.0,
+          15.0,
+          120.0
+        ],
+        "min": [
+          -40.0,
+          -15.0,
+          0.0
+        ],
+        "size": [
+          80.0,
+          30.0,
+          120.0
+        ]
+      },
+      "default_params": {
+        "depth": 30,
+        "finish": "oak",
+        "height": 120,
+        "width": 80
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 30,
+          "maximum": 65,
+          "minimum": 15,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 120,
+          "maximum": 240,
+          "minimum": 60,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 80,
+          "maximum": 180,
+          "minimum": 40,
+          "unit": "cm"
+        }
+      },
+      "family": "built_in_niche",
+      "form": "rect",
+      "layout_rules": [
+        {
+          "description": "Illustrative parametric model; installation requires site-specific engineering verification.",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            40.0,
+            15.0,
+            120.0
+          ],
+          "min": [
+            -40.0,
+            -15.0,
+            0.0
+          ],
+          "size": [
+            80.0,
+            30.0,
+            120.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Recessed rectangular display niche with shelf and lighting",
+        "mount": "wall",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": {
+          "default": 30,
+          "description": "Depth",
+          "maximum": 65,
+          "minimum": 15,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 120,
+          "description": "Height",
+          "maximum": 240,
+          "minimum": 60,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 80,
+          "description": "Width",
+          "maximum": 180,
+          "minimum": 40,
           "type": "number",
           "unit": "cm"
         }
@@ -20693,6 +20815,138 @@
     {
       "bbox_cm": {
         "max": [
+          12.5,
+          4.0,
+          32.0
+        ],
+        "min": [
+          -12.5,
+          -4.0,
+          0.011
+        ],
+        "size": [
+          25.0,
+          8.0,
+          31.989
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 8,
+        "height": 32,
+        "trim": "metal_dark",
+        "width": 25
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 8,
+          "maximum": 9.6,
+          "minimum": 6.4,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 32,
+          "maximum": 38.4,
+          "minimum": 25.6,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 25,
+          "maximum": 30.0,
+          "minimum": 20.0,
+          "unit": "cm"
+        }
+      },
+      "family": "fire_blanket",
+      "form": "case",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            12.5,
+            4.0,
+            32.0
+          ],
+          "min": [
+            -12.5,
+            -4.0,
+            0.011
+          ],
+          "size": [
+            25.0,
+            8.0,
+            31.989
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Wall-mounted fire blanket protective case with pull tabs; prop only",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 8,
+          "description": "External depth cm",
+          "maximum": 9.6,
+          "minimum": 6.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 32,
+          "description": "External height cm",
+          "maximum": 38.4,
+          "minimum": 25.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 25,
+          "description": "External width cm",
+          "maximum": 30.0,
+          "minimum": 20.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           17.0,
           7.5,
           39.795
@@ -22265,6 +22519,138 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 34,
           "minimum": 34,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          35.5,
+          36.5,
+          132.0
+        ],
+        "min": [
+          -35.5,
+          -33.9,
+          -0.0
+        ],
+        "size": [
+          71.0,
+          70.4,
+          132.0
+        ]
+      },
+      "default_params": {
+        "depth": 73,
+        "finish": "oak",
+        "height": 132,
+        "width": 71
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 73,
+          "maximum": 83.95,
+          "minimum": 62.05,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 132,
+          "maximum": 151.8,
+          "minimum": 112.2,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 71,
+          "maximum": 81.65,
+          "minimum": 60.35,
+          "unit": "cm"
+        }
+      },
+      "family": "gaming_chair",
+      "form": "office",
+      "layout_rules": [
+        {
+          "description": "Reference clearance and placement only",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            35.5,
+            36.5,
+            132.0
+          ],
+          "min": [
+            -35.5,
+            -33.9,
+            -0.0
+          ],
+          "size": [
+            71.0,
+            70.4,
+            132.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "casters": "rubber_black",
+            "frame": "metal_dark",
+            "insert": "fabric_ink",
+            "shell": "vinyl_charcoal",
+            "upholstery": "leather_black"
+          },
+          "topology": "racing-style gaming chair: five-star base with twin-wheel casters, gas lift in a tapered socket, bucket seat with raised side bolsters and a recessed red centre insert that follows the cushion and waterfall, racing back with raised side bolsters flaring into shoulder wings, a recessed red centre insert with grey piping, red twin stitching and channel tufting, harness slots, strapped headrest and lumbar pillows with piping, side recline brackets, 4D armrests with tapered shrouds and shaped padded tops"
+        },
+        "description": "Distinct functional topology for gaming_chair/office; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 73,
+          "description": "Assembled depth cm",
+          "maximum": 83.95,
+          "minimum": 62.05,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Existing PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream",
+            "lacquer_sage",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 132,
+          "description": "Assembled height cm",
+          "maximum": 151.8,
+          "minimum": 112.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 71,
+          "description": "Assembled width cm",
+          "maximum": 81.65,
+          "minimum": 60.35,
           "type": "number",
           "unit": "cm"
         }

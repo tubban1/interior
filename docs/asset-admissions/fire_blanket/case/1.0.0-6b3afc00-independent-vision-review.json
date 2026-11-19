@@ -1,0 +1,35 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "fire_blanket/case",
+  "source_commit": "f98d73f8acd035f57e7f44076eb5a893f8acc8a5",
+  "source_glb_sha256": "6b3afc009076734a5a084342c1f17283bab4c35796e0ecfacaa25e58fd5f1d73",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f16\\renders\\fire_blanket__case\\sheet.png",
+  "observations": "A rounded sage lacquer wall case 25x8x32 cm with a red sign plate, flame and arrow icons, a tear strip with perforation, a keyhole back plate and two woven pull tapes with loops hanging from the bottom slot. Parts are connected, graphics are crisp and the tapes emerge from the slot. Reads as a plausible real product.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "6b3afc009076734a5a084342c1f17283bab4c35796e0ecfacaa25e58fd5f1d73",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "cd0fe460ce1e5aa741583fd428866957f4d78c6dde40c54465166706908dc6b9"
+  },
+  "reviewed_utc": "2026-11-19T03:34:36.794169+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

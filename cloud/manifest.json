@@ -1,5 +1,5 @@
 {
-  "asset_count": 291,
+  "asset_count": 294,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -26624,10 +26624,220 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/built_in_niche/rect/1.0.0-000e8c8a.json",
+      "admission_sha256": "5aa5a92c3c869445fbfaea4d89a037b0e335a98ab97eb622ea806a4881f4cc74",
+      "bbox": {
+        "max": [
+          40.0,
+          15.0,
+          120.0
+        ],
+        "min": [
+          -40.0,
+          -15.0,
+          0.0
+        ],
+        "size": [
+          80.0,
+          30.0,
+          120.0
+        ]
+      },
+      "family": "built_in_niche",
+      "form": "rect",
+      "glb_relative_path": "interior/built_in_niche/rect/1.0.0/000e8c8a615d97bbf51f2550b014ab913cecce0910b446e08d7ead94c4bc9f4d.glb",
+      "glb_sha256": "000e8c8a615d97bbf51f2550b014ab913cecce0910b446e08d7ead94c4bc9f4d",
+      "id": "built_in_niche_rect_9bf4734c145b4baf",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            40.0,
+            15.0,
+            120.0
+          ],
+          "min": [
+            -40.0,
+            -15.0,
+            0.0
+          ],
+          "size": [
+            80.0,
+            30.0,
+            120.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Recessed rectangular display niche with shelf and lighting",
+        "mount": "wall",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": 30,
+        "finish": "oak",
+        "height": 120,
+        "width": 80
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/built_in_niche/rect/1.0.0/000e8c8a615d97bbf51f2550b014ab913cecce0910b446e08d7ead94c4bc9f4d.glb",
+      "reviewed": true,
+      "size_bytes": 598408,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/fire_blanket/case/1.0.0-6b3afc00.json",
+      "admission_sha256": "ed2be5058e0f621da58be4ddcfcd1bfc6ec070689c499f242961fabe9e9396c7",
+      "bbox": {
+        "max": [
+          12.5,
+          4.0,
+          32.0
+        ],
+        "min": [
+          -12.5,
+          -4.0,
+          0.011
+        ],
+        "size": [
+          25.0,
+          8.0,
+          31.989
+        ]
+      },
+      "family": "fire_blanket",
+      "form": "case",
+      "glb_relative_path": "interior/fire_blanket/case/1.0.0/6b3afc009076734a5a084342c1f17283bab4c35796e0ecfacaa25e58fd5f1d73.glb",
+      "glb_sha256": "6b3afc009076734a5a084342c1f17283bab4c35796e0ecfacaa25e58fd5f1d73",
+      "id": "fire_blanket_case_729a11c51989aeb1",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            12.5,
+            4.0,
+            32.0
+          ],
+          "min": [
+            -12.5,
+            -4.0,
+            0.011
+          ],
+          "size": [
+            25.0,
+            8.0,
+            31.989
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Wall-mounted fire blanket protective case with pull tabs; prop only",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 8,
+        "height": 32,
+        "trim": "metal_dark",
+        "width": 25
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/fire_blanket/case/1.0.0/6b3afc009076734a5a084342c1f17283bab4c35796e0ecfacaa25e58fd5f1d73.glb",
+      "reviewed": true,
+      "size_bytes": 886116,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/gaming_chair/office/1.0.0-542fae2a.json",
+      "admission_sha256": "c18d8bc6fb7d5c6780903803f7896aa2278b703707b07bb9b3b0c8faa66acc67",
+      "bbox": {
+        "max": [
+          35.5,
+          36.5,
+          132.0
+        ],
+        "min": [
+          -35.5,
+          -33.9,
+          -0.0
+        ],
+        "size": [
+          71.0,
+          70.4,
+          132.0
+        ]
+      },
+      "family": "gaming_chair",
+      "form": "office",
+      "glb_relative_path": "interior/gaming_chair/office/1.0.0/542fae2ae91d2946f5e5d9daa3bdab65eae4ec35b053eb8efa5d342865ad07f4.glb",
+      "glb_sha256": "542fae2ae91d2946f5e5d9daa3bdab65eae4ec35b053eb8efa5d342865ad07f4",
+      "id": "gaming_chair_office_7930db38e8bf950e",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            35.5,
+            36.5,
+            132.0
+          ],
+          "min": [
+            -35.5,
+            -33.9,
+            -0.0
+          ],
+          "size": [
+            71.0,
+            70.4,
+            132.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "material_slots": {
+            "casters": "rubber_black",
+            "frame": "metal_dark",
+            "insert": "fabric_ink",
+            "shell": "vinyl_charcoal",
+            "upholstery": "leather_black"
+          },
+          "topology": "racing-style gaming chair: five-star base with twin-wheel casters, gas lift in a tapered socket, bucket seat with raised side bolsters and a recessed red centre insert that follows the cushion and waterfall, racing back with raised side bolsters flaring into shoulder wings, a recessed red centre insert with grey piping, red twin stitching and channel tufting, harness slots, strapped headrest and lumbar pillows with piping, side recline brackets, 4D armrests with tapered shrouds and shaped padded tops"
+        },
+        "description": "Distinct functional topology for gaming_chair/office; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 73,
+        "finish": "oak",
+        "height": 132,
+        "width": 71
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/gaming_chair/office/1.0.0/542fae2ae91d2946f5e5d9daa3bdab65eae4ec35b053eb8efa5d342865ad07f4.glb",
+      "reviewed": true,
+      "size_bytes": 5819220,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 248,
-  "catalog_forms": 295,
+  "catalog_families": 251,
+  "catalog_forms": 298,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -26662,6 +26872,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 358241652,
+  "total_glb_bytes": 365545396,
   "version": 1
 }
