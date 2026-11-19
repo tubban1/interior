@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:whiteboard/form:rolling",
+  "attempt_id": "claude-c1-whiteboard-rolling-4182228",
+  "contract_sha256": "74a6a1480b17600e8bad104d4978b970b026908201c979e30690efa7d61e1465",
+  "source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T06:19:17.380985+00:00",
+  "previous_packet_sha256": "1497cca344959212efe833fa6933817a8dca4aa5fc76c2285fe68da598324127",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "00c3dc860117bcda5a7081bd9161049410fdd5561bb75e9aabac0c21993cc133"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "9b2457f3b8eb0ecc0391d5c1c93532f3179103c9d7ac73b7a0e3b57440be0cc6"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "a40c960179b8353746878fa0b589a12a1eab8a432491fff83d5dbcc1817d320b"
+    }
+  ]
+}

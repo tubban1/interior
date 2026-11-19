@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "sha256": "21eb3be616209994c610259b69a3103341f2bcf062310971eab5a8c156c7165d",
+  "blender_reimport": true,
+  "item_metadata_sha256": "1befbe09b18b2fb6d6efb884a31f0888be73321cfcdc8089af78ba7f142f4d02",
+  "facts": {
+    "bbox_cm": [
+      35.998,
+      24.0,
+      2.5
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 3,
+        "materials": {
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/rubber_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.147,
+              0.1586,
+              0.1703
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.143,
+              0.1587,
+              0.1705
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/serving_board_marble_lacquer_sage_r15": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.3011,
+              0.3995,
+              0.3291
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0032,
+            "mean_srgb": [
+              0.3021,
+              0.3986,
+              0.3323
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T06:19:15.662440+00:00"
+}

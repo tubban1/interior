@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "serving_board",
+  "form": "stone",
+  "generator": "interior_engine.catalog.items.serving_board:stone",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 24,
+      "description": "External depth cm",
+      "maximum": 28.8,
+      "minimum": 19.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 2.5,
+      "description": "External height cm",
+      "maximum": 3.0,
+      "minimum": 2.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 36,
+      "description": "External width cm",
+      "maximum": 43.2,
+      "minimum": 28.8,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.serving_board:stone",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "07d9d60ab185f6b3aa6b7910be138b242570576e29440b1734d4547ecddd7745"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/serving_board.json + parameter_system.native_descriptors at registry commit 3666716352e0931d40b4c9b17cd4dabb2c21262e; GLB built from generator source at 4182228fe7f480fc3311d8e36709af3233714cf6",
+  "registry_commit": "3666716352e0931d40b4c9b17cd4dabb2c21262e",
+  "generator_source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6"
+}

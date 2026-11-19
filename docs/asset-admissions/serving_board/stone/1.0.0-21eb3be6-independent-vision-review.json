@@ -1,0 +1,35 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "serving_board/stone",
+  "source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6",
+  "source_glb_sha256": "21eb3be616209994c610259b69a3103341f2bcf062310971eab5a8c156c7165d",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f17\\renders\\serving_board__stone\\sheet.png",
+  "observations": "A 36x24cm green marble slab with bevelled edges, two dark metal bar handles attached to the short ends with plates and screws, and four rubber feet. Proportions and attachments are plausible with no floating parts. The veining is somewhat contour-line and high-contrast but reads as polished green marble.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "21eb3be616209994c610259b69a3103341f2bcf062310971eab5a8c156c7165d",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "2acf4057f9ed0effc2df4f06eb098c478c176de0abe7c92e13129a99ec5ab81a"
+  },
+  "reviewed_utc": "2026-11-19T06:18:44.580402+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

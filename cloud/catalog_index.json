@@ -1,5 +1,5 @@
 {
-  "count": 298,
+  "count": 304,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -150,6 +150,7 @@
     "locker",
     "magazine_rack",
     "mail_sorter",
+    "mattress",
     "media_console",
     "medicine_cabinet",
     "microwave",
@@ -159,6 +160,7 @@
     "model_display",
     "monitor",
     "monitor_arm",
+    "mop_holder",
     "mosquito_net",
     "mouse_pad",
     "napkin_holder",
@@ -174,6 +176,7 @@
     "pantry_pullout",
     "pegboard",
     "pet_bed",
+    "pet_crate",
     "pet_feeder",
     "pet_ramp",
     "picture_frame",
@@ -193,12 +196,14 @@
     "router",
     "rug",
     "screen_fabric",
+    "serving_board",
     "serving_cart",
     "sewing_cabinet",
     "shelf",
     "shoe_cabinet",
     "shoe_rack",
     "shower_head",
+    "shower_screen",
     "side_table",
     "smart_hub",
     "smart_switch",
@@ -248,6 +253,7 @@
     "washing_machine",
     "washing_utility_sink",
     "water_dispenser",
+    "whiteboard",
     "window",
     "window_guard",
     "workbench",
@@ -28718,6 +28724,225 @@
     {
       "bbox_cm": {
         "max": [
+          46.45,
+          100.0,
+          23.0
+        ],
+        "min": [
+          -46.45,
+          -100.0,
+          0.0
+        ],
+        "size": [
+          92.9,
+          200.0,
+          23.0
+        ]
+      },
+      "default_params": {
+        "binding": "linen_oat",
+        "fabric": "linen_oat",
+        "length": 200,
+        "quilt": "cotton_white",
+        "thickness": 23,
+        "width": 90
+      },
+      "dimension_parameters": {
+        "length": {
+          "default": 200,
+          "maximum": 210,
+          "minimum": 185,
+          "unit": "cm"
+        },
+        "thickness": {
+          "default": 23,
+          "maximum": 30,
+          "minimum": 18,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 90,
+          "maximum": 120,
+          "minimum": 80,
+          "unit": "cm"
+        }
+      },
+      "family": "mattress",
+      "form": "single",
+      "layout_rules": [
+        {
+          "description": "Must lie on a suitable bed base with level support; load rating not certified.",
+          "relation": "on"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            46.45,
+            100.0,
+            23.0
+          ],
+          "min": [
+            -46.45,
+            -100.0,
+            0.0
+          ],
+          "size": [
+            92.9,
+            200.0,
+            23.0
+          ]
+        },
+        "clearance_cm": {
+          "perimeter": 0
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "upholstered_core",
+            "quilted_pillow_top"
+          ],
+          "material_slots": {
+            "binding": "fabric",
+            "cover": "fabric",
+            "quilt": "fabric"
+          },
+          "repeat_modules": [
+            "tuft_button_000",
+            "tuft_button_001",
+            "tuft_button_002",
+            "tuft_button_003",
+            "tuft_button_004",
+            "tuft_button_005",
+            "tuft_button_006",
+            "tuft_button_007",
+            "tuft_button_008",
+            "tuft_button_009",
+            "tuft_button_010",
+            "tuft_button_011",
+            "tuft_button_012",
+            "tuft_button_013",
+            "tuft_button_014",
+            "tuft_button_015",
+            "tuft_button_016",
+            "tuft_button_017",
+            "tuft_button_018",
+            "tuft_button_019",
+            "tuft_button_020",
+            "tuft_button_021",
+            "tuft_button_022",
+            "tuft_button_023",
+            "tuft_button_024",
+            "tuft_button_025",
+            "tuft_button_026",
+            "tuft_button_027",
+            "tuft_button_028",
+            "tuft_button_029",
+            "tuft_button_030",
+            "tuft_button_031",
+            "tuft_button_032",
+            "tuft_button_033",
+            "tuft_button_034",
+            "tuft_button_035",
+            "tuft_button_036",
+            "tuft_button_037",
+            "tuft_button_038",
+            "tuft_button_039",
+            "tuft_button_040",
+            "tuft_button_041",
+            "tuft_button_042",
+            "tuft_button_043",
+            "tuft_button_044",
+            "tuft_button_045",
+            "tuft_button_046",
+            "tuft_button_047",
+            "tuft_button_048",
+            "tuft_button_049",
+            "tuft_button_050",
+            "tuft_button_051",
+            "tuft_button_052",
+            "tuft_button_053",
+            "tuft_button_054",
+            "tuft_button_055",
+            "tuft_button_056",
+            "tuft_button_057",
+            "tuft_button_058",
+            "tuft_button_059"
+          ],
+          "stretch_zone": [
+            "upholstered_core",
+            "quilted_pillow_top"
+          ]
+        },
+        "description": "Single upholstered mattress with real quilted pillow top with tufting buttons, perimeter piping and fabric carrying handles; foam/spring type not certified.",
+        "mount": "floor",
+        "role": "sleeping",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "binding": {
+          "default": "linen_oat",
+          "description": "Sewn edge piping",
+          "enum": [
+            "linen_oat",
+            "fabric_clay",
+            "fabric_ink"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "fabric": {
+          "default": "linen_oat",
+          "description": "Side fabric",
+          "enum": [
+            "linen_oat",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "length": {
+          "default": 200,
+          "description": "Single mattress outside length",
+          "maximum": 210,
+          "minimum": 185,
+          "type": "number",
+          "unit": "cm"
+        },
+        "quilt": {
+          "default": "cotton_white",
+          "description": "Quilted top fabric",
+          "enum": [
+            "cotton_white",
+            "linen_oat",
+            "sofa_fabric"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "thickness": {
+          "default": 23,
+          "description": "Actual mattress overall thickness",
+          "maximum": 30,
+          "minimum": 18,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 90,
+          "description": "Single mattress outside width",
+          "maximum": 120,
+          "minimum": 80,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           86.0,
           21.5,
           54.0
@@ -30183,6 +30408,138 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 65,
           "minimum": 65,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          41.5,
+          18.0,
+          155.0
+        ],
+        "min": [
+          -41.5,
+          -18.0,
+          0.0
+        ],
+        "size": [
+          83.0,
+          36.0,
+          155.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 36,
+        "height": 155,
+        "trim": "metal_dark",
+        "width": 83
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 36,
+          "maximum": 43.2,
+          "minimum": 28.8,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 155,
+          "maximum": 186.0,
+          "minimum": 124.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 83,
+          "maximum": 99.6,
+          "minimum": 66.4,
+          "unit": "cm"
+        }
+      },
+      "family": "mop_holder",
+      "form": "freestanding",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            41.5,
+            18.0,
+            155.0
+          ],
+          "min": [
+            -41.5,
+            -18.0,
+            0.0
+          ],
+          "size": [
+            83.0,
+            36.0,
+            155.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Freestanding five-position spring-clamp mop rack with real handles, drip tray and anti-tip feet",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 36,
+          "description": "External depth cm",
+          "maximum": 43.2,
+          "minimum": 28.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 155,
+          "description": "External height cm",
+          "maximum": 186.0,
+          "minimum": 124.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 83,
+          "description": "External width cm",
+          "maximum": 99.6,
+          "minimum": 66.4,
           "type": "number",
           "unit": "cm"
         }
@@ -32418,6 +32775,138 @@
           "description": "Exact reviewed GLB parameter. Other variants require independently reviewed GLB bytes.",
           "maximum": 82,
           "minimum": 82,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          41.331,
+          29.331,
+          61.9
+        ],
+        "min": [
+          -41.331,
+          -29.875,
+          0.0
+        ],
+        "size": [
+          82.663,
+          59.206,
+          61.9
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 60,
+        "height": 62,
+        "trim": "metal_dark",
+        "width": 84
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 60,
+          "maximum": 72.0,
+          "minimum": 48.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 62,
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 84,
+          "maximum": 100.8,
+          "minimum": 67.2,
+          "unit": "cm"
+        }
+      },
+      "family": "pet_crate",
+      "form": "soft",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            41.331,
+            29.331,
+            61.9
+          ],
+          "min": [
+            -41.331,
+            -29.875,
+            0.0
+          ],
+          "size": [
+            82.663,
+            59.206,
+            61.9
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for pet_crate/soft; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 60,
+          "description": "External depth cm",
+          "maximum": 72.0,
+          "minimum": 48.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 62,
+          "description": "External height cm",
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 84,
+          "description": "External width cm",
+          "maximum": 100.8,
+          "minimum": 67.2,
           "type": "number",
           "unit": "cm"
         }
@@ -36407,6 +36896,138 @@
     {
       "bbox_cm": {
         "max": [
+          17.999,
+          12.0,
+          2.5
+        ],
+        "min": [
+          -17.999,
+          -12.0,
+          0.0
+        ],
+        "size": [
+          35.998,
+          24.0,
+          2.5
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 24,
+        "height": 2.5,
+        "trim": "metal_dark",
+        "width": 36
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 24,
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 2.5,
+          "maximum": 3.0,
+          "minimum": 2.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 36,
+          "maximum": 43.2,
+          "minimum": 28.8,
+          "unit": "cm"
+        }
+      },
+      "family": "serving_board",
+      "form": "stone",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            17.999,
+            12.0,
+            2.5
+          ],
+          "min": [
+            -17.999,
+            -12.0,
+            0.0
+          ],
+          "size": [
+            35.998,
+            24.0,
+            2.5
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Solid stone serving slab with beveled edge and feet",
+        "mount": "floor",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 24,
+          "description": "External depth cm",
+          "maximum": 28.8,
+          "minimum": 19.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 2.5,
+          "description": "External height cm",
+          "maximum": 3.0,
+          "minimum": 2.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 36,
+          "description": "External width cm",
+          "maximum": 43.2,
+          "minimum": 28.8,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           43.903,
           21.5,
           84.95
@@ -37731,6 +38352,98 @@
           "description": "Head length",
           "maximum": 40,
           "minimum": 22,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          47.5,
+          4.4,
+          205.0
+        ],
+        "min": [
+          -47.5,
+          -1.8,
+          0.0
+        ],
+        "size": [
+          95.0,
+          6.2,
+          205.0
+        ]
+      },
+      "default_params": {
+        "height": 205,
+        "width": 95
+      },
+      "dimension_parameters": {
+        "height": {
+          "default": 205,
+          "maximum": 235,
+          "minimum": 180,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 95,
+          "maximum": 140,
+          "minimum": 60,
+          "unit": "cm"
+        }
+      },
+      "family": "shower_screen",
+      "form": "fixed",
+      "layout_rules": [
+        {
+          "description": "Illustrative placement; plumbing, safety and mounting require engineering review.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.5,
+            4.4,
+            205.0
+          ],
+          "min": [
+            -47.5,
+            -1.8,
+            0.0
+          ],
+          "size": [
+            95.0,
+            6.2,
+            205.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 50
+        },
+        "description": "Fixed glass shower screen with stabilization rail",
+        "mount": "floor",
+        "role": "bathroom",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "height": {
+          "default": 205,
+          "description": "Panel height",
+          "maximum": 235,
+          "minimum": 180,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 95,
+          "description": "Panel width",
+          "maximum": 140,
+          "minimum": 60,
           "type": "number",
           "unit": "cm"
         }
@@ -47794,6 +48507,138 @@
           "description": "Physical overall width (cm)",
           "maximum": 48.0,
           "minimum": 32.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          60.0,
+          27.5,
+          180.0
+        ],
+        "min": [
+          -60.0,
+          -27.5,
+          -0.0
+        ],
+        "size": [
+          120.0,
+          55.0,
+          180.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 55,
+        "height": 180,
+        "trim": "metal_dark",
+        "width": 120
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 55,
+          "maximum": 66.0,
+          "minimum": 44.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 180,
+          "maximum": 216.0,
+          "minimum": 144.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "maximum": 144.0,
+          "minimum": 96.0,
+          "unit": "cm"
+        }
+      },
+      "family": "whiteboard",
+      "form": "rolling",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.0,
+            27.5,
+            180.0
+          ],
+          "min": [
+            -60.0,
+            -27.5,
+            -0.0
+          ],
+          "size": [
+            120.0,
+            55.0,
+            180.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Double-sided mobile whiteboard with genuine caster wheels, rigid tube supports, marker tray and framed writing surface",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 55,
+          "description": "External depth cm",
+          "maximum": 66.0,
+          "minimum": 44.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 180,
+          "description": "External height cm",
+          "maximum": 216.0,
+          "minimum": 144.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 120,
+          "description": "External width cm",
+          "maximum": 144.0,
+          "minimum": 96.0,
           "type": "number",
           "unit": "cm"
         }

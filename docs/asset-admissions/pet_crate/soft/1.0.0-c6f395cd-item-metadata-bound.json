@@ -1,0 +1,156 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 60,
+    "height": 62,
+    "trim": "metal_dark",
+    "width": 84
+  },
+  "bbox_cm": {
+    "max": [
+      41.331,
+      29.331,
+      61.9
+    ],
+    "min": [
+      -41.331,
+      -29.875,
+      0.0
+    ],
+    "size": [
+      82.663,
+      59.206,
+      61.9
+    ]
+  },
+  "clamps": [],
+  "family": "pet_crate",
+  "form": "soft",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leather_black",
+        "mean_srgb": [
+          0.1538,
+          0.1713,
+          0.1901
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/sofa_fabric",
+        "mean_srgb": [
+          0.4997,
+          0.5613,
+          0.4587
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0763,
+          0.0913,
+          0.0637
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/wool_knit_oat",
+        "mean_srgb": [
+          0.844,
+          0.7979,
+          0.7159
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/woven_binding_ink",
+        "mean_srgb": [
+          0.2132,
+          0.2601,
+          0.3065
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      }
+    ],
+    "mesh_objects": 53,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "pet_crate_soft_fbbb4ebc73f8ba5f",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        41.331,
+        29.331,
+        61.9
+      ],
+      "min": [
+        -41.331,
+        -29.875,
+        0.0
+      ],
+      "size": [
+        82.663,
+        59.206,
+        61.9
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "ChatGPT-authored distinct topology for pet_crate/soft; geometry is a visual reference, not a safety-certified product",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "e0bcbf36560771ed90fbaa1ba9c554e9665cd3e7e8c59646a675ddf16a8ca613",
+  "version": "1.0"
+}

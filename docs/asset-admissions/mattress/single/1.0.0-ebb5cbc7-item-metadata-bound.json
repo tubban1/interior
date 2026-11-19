@@ -1,0 +1,215 @@
+{
+  "actual_params": {
+    "binding": "linen_oat",
+    "fabric": "linen_oat",
+    "length": 200,
+    "quilt": "cotton_white",
+    "thickness": 23,
+    "width": 90
+  },
+  "bbox_cm": {
+    "max": [
+      46.45,
+      100.0,
+      23.0
+    ],
+    "min": [
+      -46.45,
+      -100.0,
+      0.0
+    ],
+    "size": [
+      92.9,
+      200.0,
+      23.0
+    ]
+  },
+  "clamps": [],
+  "family": "mattress",
+  "form": "single",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/mattress_border_weave_r15",
+        "mean_srgb": [
+          0.7041,
+          0.6371,
+          0.5239
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/mattress_handle_webbing_r13",
+        "mean_srgb": [
+          0.4252,
+          0.3705,
+          0.3052
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/mattress_piping_r15",
+        "mean_srgb": [
+          0.5735,
+          0.4993,
+          0.3912
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/mattress_ticking_r13",
+        "mean_srgb": [
+          0.8251,
+          0.7911,
+          0.7292
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 84,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "mattress_single_b66a7af52a12c8a4",
+  "layout_rules": [
+    {
+      "description": "Must lie on a suitable bed base with level support; load rating not certified.",
+      "relation": "on"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        46.45,
+        100.0,
+        23.0
+      ],
+      "min": [
+        -46.45,
+        -100.0,
+        0.0
+      ],
+      "size": [
+        92.9,
+        200.0,
+        23.0
+      ]
+    },
+    "clearance_cm": {
+      "perimeter": 0
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "upholstered_core",
+        "quilted_pillow_top"
+      ],
+      "material_slots": {
+        "binding": "fabric",
+        "cover": "fabric",
+        "quilt": "fabric"
+      },
+      "repeat_modules": [
+        "tuft_button_000",
+        "tuft_button_001",
+        "tuft_button_002",
+        "tuft_button_003",
+        "tuft_button_004",
+        "tuft_button_005",
+        "tuft_button_006",
+        "tuft_button_007",
+        "tuft_button_008",
+        "tuft_button_009",
+        "tuft_button_010",
+        "tuft_button_011",
+        "tuft_button_012",
+        "tuft_button_013",
+        "tuft_button_014",
+        "tuft_button_015",
+        "tuft_button_016",
+        "tuft_button_017",
+        "tuft_button_018",
+        "tuft_button_019",
+        "tuft_button_020",
+        "tuft_button_021",
+        "tuft_button_022",
+        "tuft_button_023",
+        "tuft_button_024",
+        "tuft_button_025",
+        "tuft_button_026",
+        "tuft_button_027",
+        "tuft_button_028",
+        "tuft_button_029",
+        "tuft_button_030",
+        "tuft_button_031",
+        "tuft_button_032",
+        "tuft_button_033",
+        "tuft_button_034",
+        "tuft_button_035",
+        "tuft_button_036",
+        "tuft_button_037",
+        "tuft_button_038",
+        "tuft_button_039",
+        "tuft_button_040",
+        "tuft_button_041",
+        "tuft_button_042",
+        "tuft_button_043",
+        "tuft_button_044",
+        "tuft_button_045",
+        "tuft_button_046",
+        "tuft_button_047",
+        "tuft_button_048",
+        "tuft_button_049",
+        "tuft_button_050",
+        "tuft_button_051",
+        "tuft_button_052",
+        "tuft_button_053",
+        "tuft_button_054",
+        "tuft_button_055",
+        "tuft_button_056",
+        "tuft_button_057",
+        "tuft_button_058",
+        "tuft_button_059"
+      ],
+      "stretch_zone": [
+        "upholstered_core",
+        "quilted_pillow_top"
+      ]
+    },
+    "description": "Single upholstered mattress with real quilted pillow top with tufting buttons, perimeter piping and fabric carrying handles; foam/spring type not certified.",
+    "mount": "floor",
+    "role": "sleeping",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "1063f068a1e4334b7a3a8a353771b23cb2b31dde29ffa49c755b8db9e298f94a",
+  "version": "1.0"
+}

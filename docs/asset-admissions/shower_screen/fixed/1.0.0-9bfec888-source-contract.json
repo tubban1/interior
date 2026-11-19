@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "family": "shower_screen",
+  "form": "fixed",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:shower_screen",
+  "params": {
+    "height": {
+      "default": 205,
+      "description": "Panel height",
+      "maximum": 235,
+      "minimum": 180,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 95,
+      "description": "Panel width",
+      "maximum": 140,
+      "minimum": 60,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:shower_screen",
+    "param_keys": [
+      "height",
+      "width"
+    ],
+    "schema_sha256": "f642a10b00a00cd06094b312f4ef35be681d2e720948aa7f36171535e8c2cd42"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/shower_screen.json + parameter_system.native_descriptors at registry commit 3666716352e0931d40b4c9b17cd4dabb2c21262e; GLB built from generator source at 4182228fe7f480fc3311d8e36709af3233714cf6",
+  "registry_commit": "3666716352e0931d40b4c9b17cd4dabb2c21262e",
+  "generator_source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6"
+}

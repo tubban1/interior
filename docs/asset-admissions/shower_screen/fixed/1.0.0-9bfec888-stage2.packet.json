@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:shower_screen/form:fixed",
+  "attempt_id": "claude-c1-shower-screen-fixed-4182228",
+  "contract_sha256": "55c81f0225e330eb376cd093a509fd9a3ed2c864abd4f0a1a82dd2ac7f7b9057",
+  "source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T06:19:16.519656+00:00",
+  "previous_packet_sha256": "39f05580e59c6294e4d3b5c5d2be4cbd1655117d240a6f664ba3bbb091539bed",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "9bfec888dda5aa7f86b3fc0d345d5af7ba2f5841ea79e07bd57c152bbba8c6fc"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "57848a7446b0cf0145e5fdb490c9fd493693ef68e533932a6204948945c6046c"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "188beee4d9727c50bc1ac2fe4ca8184011cc76ce12256a20f0b7f6a5154e9463"
+    }
+  ]
+}

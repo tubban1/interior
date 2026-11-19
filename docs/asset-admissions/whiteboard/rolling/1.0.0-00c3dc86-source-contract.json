@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "whiteboard",
+  "form": "rolling",
+  "generator": "interior_engine.catalog.items.whiteboard:rolling",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 55,
+      "description": "External depth cm",
+      "maximum": 66.0,
+      "minimum": 44.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 180,
+      "description": "External height cm",
+      "maximum": 216.0,
+      "minimum": 144.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 120,
+      "description": "External width cm",
+      "maximum": 144.0,
+      "minimum": 96.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.whiteboard:rolling",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "6cc7a3a41f6aab71aa356610addba54b67dac3d07435f9194a1e9df2f46ca4a9"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/whiteboard.json + parameter_system.native_descriptors at registry commit 3666716352e0931d40b4c9b17cd4dabb2c21262e; GLB built from generator source at 4182228fe7f480fc3311d8e36709af3233714cf6",
+  "registry_commit": "3666716352e0931d40b4c9b17cd4dabb2c21262e",
+  "generator_source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6"
+}

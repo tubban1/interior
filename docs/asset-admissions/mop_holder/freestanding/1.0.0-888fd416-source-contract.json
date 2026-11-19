@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "mop_holder",
+  "form": "freestanding",
+  "generator": "interior_engine.catalog.items.mop_holder:freestanding",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 36,
+      "description": "External depth cm",
+      "maximum": 43.2,
+      "minimum": 28.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 155,
+      "description": "External height cm",
+      "maximum": 186.0,
+      "minimum": 124.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 83,
+      "description": "External width cm",
+      "maximum": 99.6,
+      "minimum": 66.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.mop_holder:freestanding",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "0dd1c4c702c545fe2ccc6bad329aa2c656f784bc97afdd9dad25d54944fa5681"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/mop_holder.json + parameter_system.native_descriptors at registry commit 3666716352e0931d40b4c9b17cd4dabb2c21262e; GLB built from generator source at 4182228fe7f480fc3311d8e36709af3233714cf6",
+  "registry_commit": "3666716352e0931d40b4c9b17cd4dabb2c21262e",
+  "generator_source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6"
+}

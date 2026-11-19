@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "family": "mattress",
+  "form": "single",
+  "generator": "interior_engine.catalog.items.mattress:single",
+  "params": {
+    "binding": {
+      "default": "linen_oat",
+      "description": "Sewn edge piping",
+      "enum": [
+        "linen_oat",
+        "fabric_clay",
+        "fabric_ink"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "fabric": {
+      "default": "linen_oat",
+      "description": "Side fabric",
+      "enum": [
+        "linen_oat",
+        "sofa_fabric",
+        "fabric_clay"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "length": {
+      "default": 200,
+      "description": "Single mattress outside length",
+      "maximum": 210,
+      "minimum": 185,
+      "type": "number",
+      "unit": "cm"
+    },
+    "quilt": {
+      "default": "cotton_white",
+      "description": "Quilted top fabric",
+      "enum": [
+        "cotton_white",
+        "linen_oat",
+        "sofa_fabric"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "thickness": {
+      "default": 23,
+      "description": "Actual mattress overall thickness",
+      "maximum": 30,
+      "minimum": 18,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 90,
+      "description": "Single mattress outside width",
+      "maximum": 120,
+      "minimum": 80,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.mattress:single",
+    "param_keys": [
+      "binding",
+      "fabric",
+      "length",
+      "quilt",
+      "thickness",
+      "width"
+    ],
+    "schema_sha256": "b4831f5efe5e69ea4807c3c3bec0100bc34786b596bfae524a5988a417011e78"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/mattress.json + parameter_system.native_descriptors at registry commit 3666716352e0931d40b4c9b17cd4dabb2c21262e; GLB built from generator source at 4182228fe7f480fc3311d8e36709af3233714cf6",
+  "registry_commit": "3666716352e0931d40b4c9b17cd4dabb2c21262e",
+  "generator_source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6"
+}

@@ -1,0 +1,105 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.929,
+    2.0,
+    0.23
+  ],
+  "imported_object_count": 85,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 4,
+    "materials": {
+      "Interior/mattress_border_weave_r15": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7041,
+          0.6371,
+          0.5239
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0037,
+        "mean_srgb": [
+          0.7043,
+          0.638,
+          0.5202
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/mattress_handle_webbing_r13": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.4252,
+          0.3705,
+          0.3052
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0015,
+        "mean_srgb": [
+          0.4237,
+          0.3696,
+          0.305
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/mattress_piping_r15": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.5735,
+          0.4993,
+          0.3912
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0024,
+        "mean_srgb": [
+          0.5759,
+          0.4975,
+          0.3916
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/mattress_ticking_r13": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.8251,
+          0.7911,
+          0.7292
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0025,
+        "mean_srgb": [
+          0.8253,
+          0.79,
+          0.7267
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 84,
+  "ok": true,
+  "sha256": "ebb5cbc74169d998af36d09bc772eb60d0ba079da1b8a9a2b0097653c9e34857"
+}
