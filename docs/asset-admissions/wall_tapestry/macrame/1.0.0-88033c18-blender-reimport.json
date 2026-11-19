@@ -1,0 +1,80 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.72,
+    0.04997,
+    0.97977
+  ],
+  "imported_object_count": 7,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/macrame_cotton_rope_r13": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.8756,
+          0.8338,
+          0.761
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0025,
+        "mean_srgb": [
+          0.8772,
+          0.8341,
+          0.7635
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/metal_dark": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/oak": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0021,
+        "mean_srgb": [
+          0.7156,
+          0.564,
+          0.3902
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 6,
+  "ok": true,
+  "sha256": "88033c189e8f9cdad1a0d4c551d1486b1bd2176c5dbac192d3088ac4f9b93f86"
+}

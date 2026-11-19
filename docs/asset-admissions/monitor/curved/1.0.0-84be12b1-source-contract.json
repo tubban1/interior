@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "family": "monitor",
+  "form": "curved",
+  "generator": "interior_engine.catalog.items.monitor:generate",
+  "params": {
+    "depth": {
+      "default": 24,
+      "description": "Assembled depth cm",
+      "maximum": 27.6,
+      "minimum": 20.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Existing PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 52,
+      "description": "Assembled height cm",
+      "maximum": 59.8,
+      "minimum": 44.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 82,
+      "description": "Assembled width cm",
+      "maximum": 94.3,
+      "minimum": 69.7,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.monitor:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "a304951906d5d2b5ba5f8543a8c16d3670b3babf60dab93329794f171ac7bcc5"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/monitor.json + parameter_system.native_descriptors at registry commit 125ddadb7d691008515cca4a4712572d28163c39; GLB built from generator source at ab1c35f8b350e3068839ccb65622503861114055",
+  "registry_commit": "125ddadb7d691008515cca4a4712572d28163c39",
+  "generator_source_commit": "ab1c35f8b350e3068839ccb65622503861114055"
+}

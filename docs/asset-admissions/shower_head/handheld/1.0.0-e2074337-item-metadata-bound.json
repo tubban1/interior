@@ -1,0 +1,104 @@
+{
+  "actual_params": {
+    "finish": "stainless",
+    "height": 28
+  },
+  "bbox_cm": {
+    "max": [
+      15.6,
+      7.0,
+      28.0
+    ],
+    "min": [
+      -5.6,
+      -3.0,
+      -17.025
+    ],
+    "size": [
+      21.2,
+      10.0,
+      45.025
+    ]
+  },
+  "clamps": [],
+  "family": "shower_head",
+  "form": "handheld",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/r13_bright_chrome",
+        "mean_srgb": [
+          0.902,
+          0.902,
+          0.8902
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/r13_spray_face_satin",
+        "mean_srgb": [
+          0.8543,
+          0.8582,
+          0.8464
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 45,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "shower_head_handheld_ed2f9e1701c379c0",
+  "layout_rules": [
+    {
+      "description": "Illustrative placement; plumbing, safety and mounting require engineering review.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        15.6,
+        7.0,
+        28.0
+      ],
+      "min": [
+        -5.6,
+        -3.0,
+        -17.025
+      ],
+      "size": [
+        21.2,
+        10.0,
+        45.025
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 50
+    },
+    "description": "Handheld shower with hose, nozzles and grip",
+    "mount": "wall",
+    "role": "bathroom",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "b7b67976780d5c6afce9a732f7a971ba356309d0c9b7493df4d18b5be983ea22",
+  "version": "1.0"
+}

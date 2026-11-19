@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "family": "water_dispenser",
+  "form": "floor",
+  "generator": "interior_engine.catalog.items.water_dispenser:generate",
+  "params": {
+    "depth": {
+      "default": 42,
+      "description": "Physical front-to-rear depth (cm)",
+      "maximum": 50.4,
+      "minimum": 33.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "lacquer_cream",
+      "description": "Native PBR finish for exterior body",
+      "enum": [
+        "oak",
+        "walnut",
+        "stainless",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark",
+        "metal_light",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 125,
+      "description": "Physical overall height (cm)",
+      "maximum": 147.5,
+      "minimum": 102.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 40,
+      "description": "Physical overall width (cm)",
+      "maximum": 48.0,
+      "minimum": 32.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.water_dispenser:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "30416264be027f47d92fcb9ad3cd3e8a002eefd40f2047ed7fe004062fe83b0f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/water_dispenser.json + parameter_system.native_descriptors at registry commit 125ddadb7d691008515cca4a4712572d28163c39; GLB built from generator source at ab1c35f8b350e3068839ccb65622503861114055",
+  "registry_commit": "125ddadb7d691008515cca4a4712572d28163c39",
+  "generator_source_commit": "ab1c35f8b350e3068839ccb65622503861114055"
+}

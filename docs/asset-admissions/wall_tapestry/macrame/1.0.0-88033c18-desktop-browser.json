@@ -1,0 +1,29 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "wall_tapestry/macrame",
+  "expected_sha256": "88033c189e8f9cdad1a0d4c551d1486b1bd2176c5dbac192d3088ac4f9b93f86",
+  "actual_sha256": "88033c189e8f9cdad1a0d4c551d1486b1bd2176c5dbac192d3088ac4f9b93f86",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.6162,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Fwall_tapestry%2Fmacrame%2F1.0.0%2F88033c189e8f9cdad1a0d4c551d1486b1bd2176c5dbac192d3088ac4f9b93f86.glb&sha=88033c189e8f9cdad1a0d4c551d1486b1bd2176c5dbac192d3088ac4f9b93f86",
+  "chrome_version": "Chrome/157.0.8103.80",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:88033c189e8f... | meshes=6 materials=4 PBR=6 base-color maps=4 normals=6 | bytes=8422192",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "598771b5f84e34860d7ce214cb4d4bd02f562b11ae401ab20aaf81557a8147c5",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1795052230073.121,\"url\":\"http://127.0.0.1:8915/fav"
+    }
+  ],
+  "checked_at": "2026-11-19T01:37:19.129Z"
+}

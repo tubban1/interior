@@ -1,0 +1,142 @@
+{
+  "actual_params": {
+    "back_height": 70,
+    "depth": 64,
+    "fabric": "linen_oat",
+    "frame": "oak",
+    "hardware": "brass",
+    "recline_deg": 23,
+    "width": 63
+  },
+  "bbox_cm": {
+    "max": [
+      31.5,
+      51.642,
+      69.455
+    ],
+    "min": [
+      -31.5,
+      -32.0,
+      0.0
+    ],
+    "size": [
+      63.0,
+      83.642,
+      69.455
+    ]
+  },
+  "clamps": [],
+  "family": "floor_chair",
+  "form": "foldable",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 36,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "floor_chair_foldable_d38f21bba2a35dde",
+  "layout_rules": [
+    {
+      "description": "Allow open floor space behind adjustable back and front access.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        31.5,
+        51.642,
+        69.455
+      ],
+      "min": [
+        -31.5,
+        -32.0,
+        0.0
+      ],
+      "size": [
+        63.0,
+        83.642,
+        69.455
+      ]
+    },
+    "clearance_cm": {
+      "behind": 45,
+      "front": 65
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "fold_joint_motion_not_browser_animated": true
+      },
+      "fixed_parts": [
+        "low_floor_runner_left",
+        "low_floor_runner_right",
+        "seat_pad",
+        "back_cushion"
+      ],
+      "material_slots": {
+        "hinges": "metal",
+        "rails": "wood",
+        "upholstery": "fabric"
+      },
+      "repeat_modules": [
+        "back_tuft_button_0",
+        "back_tuft_button_1",
+        "back_tuft_button_2",
+        "back_tuft_button_3"
+      ],
+      "reposition_supports": [
+        "hinge_pin_left",
+        "hinge_pin_right"
+      ]
+    },
+    "description": "Foldable Japanese floor chair geometry with supported angled back, separate padded regions and two physical hinge pins; static angle parameter, not animated mechanism.",
+    "mount": "floor",
+    "role": "seating",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "25ae198797b041574b6ed49969d979d00af588b0270cb1820bd3a4a676b42386",
+  "version": "1.0"
+}

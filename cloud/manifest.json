@@ -1,5 +1,5 @@
 {
-  "asset_count": 280,
+  "asset_count": 291,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -25738,10 +25738,896 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/floor_chair/foldable/1.0.0-74c0ca63.json",
+      "admission_sha256": "7f540e813177f1c4596fbea845e626376f8f9eed02da237265c7efd7cf72a269",
+      "bbox": {
+        "max": [
+          31.5,
+          51.642,
+          69.455
+        ],
+        "min": [
+          -31.5,
+          -32.0,
+          0.0
+        ],
+        "size": [
+          63.0,
+          83.642,
+          69.455
+        ]
+      },
+      "family": "floor_chair",
+      "form": "foldable",
+      "glb_relative_path": "interior/floor_chair/foldable/1.0.0/74c0ca636cc5694c621f7a9b0723643029416bd5b00f229a6fd10d32d346e895.glb",
+      "glb_sha256": "74c0ca636cc5694c621f7a9b0723643029416bd5b00f229a6fd10d32d346e895",
+      "id": "floor_chair_foldable_d38f21bba2a35dde",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            31.5,
+            51.642,
+            69.455
+          ],
+          "min": [
+            -31.5,
+            -32.0,
+            0.0
+          ],
+          "size": [
+            63.0,
+            83.642,
+            69.455
+          ]
+        },
+        "clearance_cm": {
+          "behind": 45,
+          "front": 65
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "fold_joint_motion_not_browser_animated": true
+          },
+          "fixed_parts": [
+            "low_floor_runner_left",
+            "low_floor_runner_right",
+            "seat_pad",
+            "back_cushion"
+          ],
+          "material_slots": {
+            "hinges": "metal",
+            "rails": "wood",
+            "upholstery": "fabric"
+          },
+          "repeat_modules": [
+            "back_tuft_button_0",
+            "back_tuft_button_1",
+            "back_tuft_button_2",
+            "back_tuft_button_3"
+          ],
+          "reposition_supports": [
+            "hinge_pin_left",
+            "hinge_pin_right"
+          ]
+        },
+        "description": "Foldable Japanese floor chair geometry with supported angled back, separate padded regions and two physical hinge pins; static angle parameter, not animated mechanism.",
+        "mount": "floor",
+        "role": "seating",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "back_height": 70,
+        "depth": 64,
+        "fabric": "linen_oat",
+        "frame": "oak",
+        "hardware": "brass",
+        "recline_deg": 23,
+        "width": 63
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/floor_chair/foldable/1.0.0/74c0ca636cc5694c621f7a9b0723643029416bd5b00f229a6fd10d32d346e895.glb",
+      "reviewed": true,
+      "size_bytes": 1114408,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/locker/single/1.0.0-ea914bab.json",
+      "admission_sha256": "1c071bb33a7e2a53941c5c4cfab6e007d7370b2a086bd2a35bbafaf3544736c5",
+      "bbox": {
+        "max": [
+          24.0,
+          25.5,
+          190.0
+        ],
+        "min": [
+          -24.0,
+          -25.5,
+          0.0
+        ],
+        "size": [
+          48.0,
+          51.0,
+          190.0
+        ]
+      },
+      "family": "locker",
+      "form": "single",
+      "glb_relative_path": "interior/locker/single/1.0.0/ea914bab94b843dce5495c61bf2509a20b024adb7ada85f954f7e61012ad251f.glb",
+      "glb_sha256": "ea914bab94b843dce5495c61bf2509a20b024adb7ada85f954f7e61012ad251f",
+      "id": "locker_single_f4dec4c519163e10",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            24.0,
+            25.5,
+            190.0
+          ],
+          "min": [
+            -24.0,
+            -25.5,
+            0.0
+          ],
+          "size": [
+            48.0,
+            51.0,
+            190.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 65
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wall_tipping_prevention_required": true
+          },
+          "fixed_parts": [
+            "carcass_side_left",
+            "carcass_side_right",
+            "locker_front_door",
+            "back_panel"
+          ],
+          "material_slots": {
+            "body": "metal",
+            "door": "metal",
+            "interior": "wood_or_metal"
+          },
+          "repeat_modules": [
+            "vent_slot_door_top_00",
+            "vent_slot_door_top_01",
+            "vent_slot_door_top_02",
+            "vent_slot_door_top_03",
+            "vent_slot_door_top_04",
+            "vent_slot_door_top_05"
+          ]
+        },
+        "description": "Steel single locker: face-framed carcass on a recessed plinth, inset louvred door with three hinges, lift latch, key lock and number plate, side louvres, upper shelf and hanging rail. Safe fixing to wall required.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              1,
+              160
+            ],
+            "kind": "shelf",
+            "max_load_kg": 10,
+            "name": "upper_shelf",
+            "size_cm": [
+              44,
+              44
+            ],
+            "surface_height_cm": 160
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 51,
+        "height": 190,
+        "interior": "oak",
+        "metal": "lacquer_sage",
+        "width": 48
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/locker/single/1.0.0/ea914bab94b843dce5495c61bf2509a20b024adb7ada85f954f7e61012ad251f.glb",
+      "reviewed": true,
+      "size_bytes": 1705552,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            1,
+            160
+          ],
+          "kind": "shelf",
+          "max_load_kg": 10,
+          "name": "upper_shelf",
+          "size_cm": [
+            44,
+            44
+          ],
+          "surface_height_cm": 160
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/mirror_cabinet/single/1.0.0-f21f0543.json",
+      "admission_sha256": "0c6ceca6d7a3a171fbf44602b72d626929e53f5abd76827063fbb9633309a238",
+      "bbox": {
+        "max": [
+          32.5,
+          9.15,
+          75.0
+        ],
+        "min": [
+          -32.5,
+          -11.73,
+          0.0
+        ],
+        "size": [
+          65.0,
+          20.88,
+          75.0
+        ]
+      },
+      "family": "mirror_cabinet",
+      "form": "single",
+      "glb_relative_path": "interior/mirror_cabinet/single/1.0.0/f21f05436c96e29657a78239fc2aae23f8416e43f7748fafdea7908106dd86d6.glb",
+      "glb_sha256": "f21f05436c96e29657a78239fc2aae23f8416e43f7748fafdea7908106dd86d6",
+      "id": "mirror_cabinet_single_603d6aa62d93a8d9",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            32.5,
+            9.15,
+            75.0
+          ],
+          "min": [
+            -32.5,
+            -11.73,
+            0.0
+          ],
+          "size": [
+            65.0,
+            20.88,
+            75.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 50
+        },
+        "description": "Mirrored hinged door on a shelved bathroom cabinet",
+        "mount": "wall",
+        "role": "bathroom",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "lacquer_cream",
+        "depth": 16,
+        "height": 75,
+        "width": 65
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/mirror_cabinet/single/1.0.0/f21f05436c96e29657a78239fc2aae23f8416e43f7748fafdea7908106dd86d6.glb",
+      "reviewed": true,
+      "size_bytes": 569656,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/monitor/curved/1.0.0-84be12b1.json",
+      "admission_sha256": "48d5aacd9915c673cd4e09ddf84a68a4756cbedd9058bd1410c96ab949717556",
+      "bbox": {
+        "max": [
+          40.743,
+          4.271,
+          51.7
+        ],
+        "min": [
+          -40.743,
+          -12.0,
+          0.0
+        ],
+        "size": [
+          81.486,
+          16.271,
+          51.7
+        ]
+      },
+      "family": "monitor",
+      "form": "curved",
+      "glb_relative_path": "interior/monitor/curved/1.0.0/84be12b1107a413bb456476b6664a3202e974a50f15c216a90304c0040fd6c1b.glb",
+      "glb_sha256": "84be12b1107a413bb456476b6664a3202e974a50f15c216a90304c0040fd6c1b",
+      "id": "monitor_curved_73e300f8a139ec8b",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            40.743,
+            4.271,
+            51.7
+          ],
+          "min": [
+            -40.743,
+            -12.0,
+            0.0
+          ],
+          "size": [
+            81.486,
+            16.271,
+            51.7
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "curvature_radius_cm": 150.0,
+          "material_slots": {
+            "base_top": "oak",
+            "bezel": "rubber_black",
+            "display": "display_gloss_black",
+            "housing": "metal_dark"
+          },
+          "topology": "single continuous curved panel (bezel shell, inset display, rear housing), tilt hinge, neck and base"
+        },
+        "description": "Distinct functional topology for monitor/curved; reference asset only, no safety certification.",
+        "mount": "floor",
+        "role": "accessories",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 24,
+        "finish": "oak",
+        "height": 52,
+        "width": 82
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/monitor/curved/1.0.0/84be12b1107a413bb456476b6664a3202e974a50f15c216a90304c0040fd6c1b.glb",
+      "reviewed": true,
+      "size_bytes": 717008,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/shower_head/handheld/1.0.0-e2074337.json",
+      "admission_sha256": "52aae1bc0906537268cc27d49b4159301e69683f06c9d4bf1a1092623e48691c",
+      "bbox": {
+        "max": [
+          15.6,
+          7.0,
+          28.0
+        ],
+        "min": [
+          -5.6,
+          -3.0,
+          -17.025
+        ],
+        "size": [
+          21.2,
+          10.0,
+          45.025
+        ]
+      },
+      "family": "shower_head",
+      "form": "handheld",
+      "glb_relative_path": "interior/shower_head/handheld/1.0.0/e207433764b235e6a06151809cec352b5023686a42a760989141e21e234608af.glb",
+      "glb_sha256": "e207433764b235e6a06151809cec352b5023686a42a760989141e21e234608af",
+      "id": "shower_head_handheld_ed2f9e1701c379c0",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            15.6,
+            7.0,
+            28.0
+          ],
+          "min": [
+            -5.6,
+            -3.0,
+            -17.025
+          ],
+          "size": [
+            21.2,
+            10.0,
+            45.025
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 50
+        },
+        "description": "Handheld shower with hose, nozzles and grip",
+        "mount": "wall",
+        "role": "bathroom",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "finish": "stainless",
+        "height": 28
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/shower_head/handheld/1.0.0/e207433764b235e6a06151809cec352b5023686a42a760989141e21e234608af.glb",
+      "reviewed": true,
+      "size_bytes": 1511080,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/soap_holder/freestanding/1.0.0-eddb7666.json",
+      "admission_sha256": "44079606638936dfa8dd65da59feab83c3a18b2021560893036cee2a438e9679",
+      "bbox": {
+        "max": [
+          7.0,
+          5.0,
+          7.0
+        ],
+        "min": [
+          -7.0,
+          -5.0,
+          0.0
+        ],
+        "size": [
+          14.0,
+          10.0,
+          7.0
+        ]
+      },
+      "family": "soap_holder",
+      "form": "freestanding",
+      "glb_relative_path": "interior/soap_holder/freestanding/1.0.0/eddb76665a97ae5231b162a62f742df1b4be7c812285bbc0a18c3bdbaa2dc199.glb",
+      "glb_sha256": "eddb76665a97ae5231b162a62f742df1b4be7c812285bbc0a18c3bdbaa2dc199",
+      "id": "soap_holder_freestanding_3ac083a768476b1b",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            7.0,
+            5.0,
+            7.0
+          ],
+          "min": [
+            -7.0,
+            -5.0,
+            0.0
+          ],
+          "size": [
+            14.0,
+            10.0,
+            7.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 35
+        },
+        "description": "Freestanding soap tray with drainage ridges and rubber feet",
+        "mount": "surface",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": 10,
+        "finish": "ceramic_white",
+        "height": 7,
+        "width": 14
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/soap_holder/freestanding/1.0.0/eddb76665a97ae5231b162a62f742df1b4be7c812285bbc0a18c3bdbaa2dc199.glb",
+      "reviewed": true,
+      "size_bytes": 293472,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/storage_loft/ceiling/1.0.0-d8562a8a.json",
+      "admission_sha256": "a528c9452fb57c096b645295a23c620953a67f6d37b4ad7225ef59f5aa11de91",
+      "bbox": {
+        "max": [
+          95.0,
+          37.5,
+          0.0
+        ],
+        "min": [
+          -95.0,
+          -37.5,
+          -65.0
+        ],
+        "size": [
+          190.0,
+          75.0,
+          65.0
+        ]
+      },
+      "family": "storage_loft",
+      "form": "ceiling",
+      "glb_relative_path": "interior/storage_loft/ceiling/1.0.0/d8562a8a7f0f78d0c08174f610e41236c388fd3495f6f82d5a58e5d21e5be5ad.glb",
+      "glb_sha256": "d8562a8a7f0f78d0c08174f610e41236c388fd3495f6f82d5a58e5d21e5be5ad",
+      "id": "storage_loft_ceiling_89d93c980c369e06",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            95.0,
+            37.5,
+            0.0
+          ],
+          "min": [
+            -95.0,
+            -37.5,
+            -65.0
+          ],
+          "size": [
+            190.0,
+            75.0,
+            65.0
+          ]
+        },
+        "clearance_cm": {
+          "below": 60
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "ceiling_support_engineering_required": true,
+            "load_rating_unverified": true
+          },
+          "fixed_parts": [
+            "lower_perimeter_front",
+            "lower_perimeter_rear"
+          ],
+          "material_slots": {
+            "hangers": "metal",
+            "shelf_slats": "metal_or_wood"
+          },
+          "repeat_modules": [
+            "open_floor_crossbar_00",
+            "open_floor_crossbar_01",
+            "open_floor_crossbar_02",
+            "open_floor_crossbar_03",
+            "open_floor_crossbar_04",
+            "open_floor_crossbar_05",
+            "open_floor_crossbar_06",
+            "open_floor_crossbar_07",
+            "open_floor_crossbar_08"
+          ]
+        },
+        "description": "Garage overhead rack with four ceiling hangers, perimeter frame and actual open mesh-like slats. No verified overhead loading.",
+        "mount": "ceiling",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              -60
+            ],
+            "kind": "shelf",
+            "max_load_kg": 0,
+            "name": "overhead_storage",
+            "size_cm": [
+              187.0,
+              72.0
+            ],
+            "surface_height_cm": -60
+          }
+        ]
+      },
+      "mount": "ceiling",
+      "params": {
+        "crossbars": 9,
+        "depth": 75,
+        "drop": 60,
+        "metal": "metal_dark",
+        "shelves": "oak",
+        "width": 190
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/storage_loft/ceiling/1.0.0/d8562a8a7f0f78d0c08174f610e41236c388fd3495f6f82d5a58e5d21e5be5ad.glb",
+      "reviewed": true,
+      "size_bytes": 942892,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            -60
+          ],
+          "kind": "shelf",
+          "max_load_kg": 0,
+          "name": "overhead_storage",
+          "size_cm": [
+            187.0,
+            72.0
+          ],
+          "surface_height_cm": -60
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/table_centerpiece/candle/1.0.0-faa6d2dd.json",
+      "admission_sha256": "7e5eadcb9aa53cad055d202391b511d3f2c13ed23bec1cd423189ead8a232cf1",
+      "bbox": {
+        "max": [
+          19.0,
+          11.0,
+          25.962
+        ],
+        "min": [
+          -19.0,
+          -11.0,
+          0.0
+        ],
+        "size": [
+          38.0,
+          22.0,
+          25.962
+        ]
+      },
+      "family": "table_centerpiece",
+      "form": "candle",
+      "glb_relative_path": "interior/table_centerpiece/candle/1.0.0/faa6d2dd2f2d77d69710a31b8f9eecded53250efd5fb430ee5b96118d75891ea.glb",
+      "glb_sha256": "faa6d2dd2f2d77d69710a31b8f9eecded53250efd5fb430ee5b96118d75891ea",
+      "id": "table_centerpiece_candle_8964faec38d9c3f2",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            19.0,
+            11.0,
+            25.962
+          ],
+          "min": [
+            -19.0,
+            -11.0,
+            0.0
+          ],
+          "size": [
+            38.0,
+            22.0,
+            25.962
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Three unlit candles on a low decorative centerpiece tray",
+        "mount": "floor",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 22,
+        "height": 26,
+        "trim": "metal_dark",
+        "width": 38
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/table_centerpiece/candle/1.0.0/faa6d2dd2f2d77d69710a31b8f9eecded53250efd5fb430ee5b96118d75891ea.glb",
+      "reviewed": true,
+      "size_bytes": 1878936,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/toilet_paper_holder/stand/1.0.0-f21affa7.json",
+      "admission_sha256": "a72add8728d9241b7fdd8cd9351097d69e3427d22906fc3ead49e11abea6922f",
+      "bbox": {
+        "max": [
+          11.5,
+          7.5,
+          67.0
+        ],
+        "min": [
+          -11.5,
+          -15.5,
+          0.0
+        ],
+        "size": [
+          23.0,
+          23.0,
+          67.0
+        ]
+      },
+      "family": "toilet_paper_holder",
+      "form": "stand",
+      "glb_relative_path": "interior/toilet_paper_holder/stand/1.0.0/f21affa70416c7ed7d9791077b8e534543cdb395f37d38f6303f9cfeb6671c7f.glb",
+      "glb_sha256": "f21affa70416c7ed7d9791077b8e534543cdb395f37d38f6303f9cfeb6671c7f",
+      "id": "toilet_paper_holder_stand_bfa545d4ace3e8e0",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            11.5,
+            7.5,
+            67.0
+          ],
+          "min": [
+            -11.5,
+            -15.5,
+            0.0
+          ],
+          "size": [
+            23.0,
+            23.0,
+            67.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 50
+        },
+        "description": "Free-standing toilet paper holder with roll and spare-roll arm",
+        "mount": "floor",
+        "role": "bathroom",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "finish": "stainless",
+        "height": 67
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/toilet_paper_holder/stand/1.0.0/f21affa70416c7ed7d9791077b8e534543cdb395f37d38f6303f9cfeb6671c7f.glb",
+      "reviewed": true,
+      "size_bytes": 503752,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/wall_tapestry/macrame/1.0.0-88033c18.json",
+      "admission_sha256": "503b58e61c48b4a70694e82d50bdc9e14c4520ae90ab4e293a2197cf5f3a9bf4",
+      "bbox": {
+        "max": [
+          36.0,
+          2.498,
+          104.9
+        ],
+        "min": [
+          -36.0,
+          -2.498,
+          6.923
+        ],
+        "size": [
+          72.0,
+          4.997,
+          97.977
+        ]
+      },
+      "family": "wall_tapestry",
+      "form": "macrame",
+      "glb_relative_path": "interior/wall_tapestry/macrame/1.0.0/88033c189e8f9cdad1a0d4c551d1486b1bd2176c5dbac192d3088ac4f9b93f86.glb",
+      "glb_sha256": "88033c189e8f9cdad1a0d4c551d1486b1bd2176c5dbac192d3088ac4f9b93f86",
+      "id": "wall_tapestry_macrame_bb41a07f0bedee9a",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            36.0,
+            2.498,
+            104.9
+          ],
+          "min": [
+            -36.0,
+            -2.498,
+            6.923
+          ],
+          "size": [
+            72.0,
+            4.997,
+            97.977
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Macrame tapestry of individually suspended cords, diagonal knot pattern, fringe and solid wooden dowel",
+        "mount": "wall",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 5,
+        "height": 105,
+        "trim": "metal_dark",
+        "width": 72
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/wall_tapestry/macrame/1.0.0/88033c189e8f9cdad1a0d4c551d1486b1bd2176c5dbac192d3088ac4f9b93f86.glb",
+      "reviewed": true,
+      "size_bytes": 8422192,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/water_dispenser/floor/1.0.0-8335cbc6.json",
+      "admission_sha256": "215beed2b0bdd5f4e966af3a6f33db716d22de661eea2856e4ff8a3b71498316",
+      "bbox": {
+        "max": [
+          19.95,
+          20.9,
+          125.0
+        ],
+        "min": [
+          -19.95,
+          -21.0,
+          0.0
+        ],
+        "size": [
+          39.9,
+          41.9,
+          125.0
+        ]
+      },
+      "family": "water_dispenser",
+      "form": "floor",
+      "glb_relative_path": "interior/water_dispenser/floor/1.0.0/8335cbc6adce1b1c81ddfa27a915e84623f73a760db62ccf6f3282ca507900e4.glb",
+      "glb_sha256": "8335cbc6adce1b1c81ddfa27a915e84623f73a760db62ccf6f3282ca507900e4",
+      "id": "water_dispenser_floor_15e3b9e48e25eab6",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            19.95,
+            20.9,
+            125.0
+          ],
+          "min": [
+            -19.95,
+            -21.0,
+            0.0
+          ],
+          "size": [
+            39.9,
+            41.9,
+            125.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 42,
+          "side": 10
+        },
+        "component_rules": {
+          "drip_tray": "on the pocket floor",
+          "fluid": "illustrative only",
+          "hot_cold_taps": 2,
+          "water_bottle": "inverted PET shell with water"
+        },
+        "description": "water_dispenser/floor: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification.",
+        "mount": "floor",
+        "role": "appliances",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 42,
+        "finish": "lacquer_cream",
+        "height": 125,
+        "width": 40
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/water_dispenser/floor/1.0.0/8335cbc6adce1b1c81ddfa27a915e84623f73a760db62ccf6f3282ca507900e4.glb",
+      "reviewed": true,
+      "size_bytes": 2144248,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 237,
-  "catalog_forms": 284,
+  "catalog_families": 248,
+  "catalog_forms": 295,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -25776,6 +26662,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 338438456,
+  "total_glb_bytes": 358241652,
   "version": 1
 }

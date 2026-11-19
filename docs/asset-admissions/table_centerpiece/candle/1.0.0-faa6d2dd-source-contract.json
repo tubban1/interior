@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "table_centerpiece",
+  "form": "candle",
+  "generator": "interior_engine.catalog.items.table_centerpiece:candle",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 22,
+      "description": "External depth cm",
+      "maximum": 26.4,
+      "minimum": 17.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 26,
+      "description": "External height cm",
+      "maximum": 31.2,
+      "minimum": 20.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 38,
+      "description": "External width cm",
+      "maximum": 45.6,
+      "minimum": 30.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.table_centerpiece:candle",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "61e0ab31e7c05baaafa5c14fd3702d6ad826798b2fa6647f217ecfb79f2a656a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/table_centerpiece.json + parameter_system.native_descriptors at registry commit 125ddadb7d691008515cca4a4712572d28163c39; GLB built from generator source at ab1c35f8b350e3068839ccb65622503861114055",
+  "registry_commit": "125ddadb7d691008515cca4a4712572d28163c39",
+  "generator_source_commit": "ab1c35f8b350e3068839ccb65622503861114055"
+}

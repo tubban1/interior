@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "family": "soap_holder",
+  "form": "freestanding",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:soap_holder",
+  "params": {
+    "depth": {
+      "default": 10,
+      "description": "Depth",
+      "maximum": 18,
+      "minimum": 8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "ceramic_white",
+      "description": "Finish",
+      "enum": [
+        "ceramic_white",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 7,
+      "description": "Height",
+      "maximum": 13,
+      "minimum": 5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 14,
+      "description": "Width",
+      "maximum": 25,
+      "minimum": 10,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:soap_holder",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "abc5fba3f6cd8e913e82a5495c6571aa232cf2b3bd6b52850d1d6551752f4e13"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/soap_holder.json + parameter_system.native_descriptors at registry commit 125ddadb7d691008515cca4a4712572d28163c39; GLB built from generator source at ab1c35f8b350e3068839ccb65622503861114055",
+  "registry_commit": "125ddadb7d691008515cca4a4712572d28163c39",
+  "generator_source_commit": "ab1c35f8b350e3068839ccb65622503861114055"
+}

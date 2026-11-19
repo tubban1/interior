@@ -1,0 +1,148 @@
+{
+  "actual_params": {
+    "crossbars": 9,
+    "depth": 75,
+    "drop": 60,
+    "metal": "metal_dark",
+    "shelves": "oak",
+    "width": 190
+  },
+  "bbox_cm": {
+    "max": [
+      95.0,
+      37.5,
+      0.0
+    ],
+    "min": [
+      -95.0,
+      -37.5,
+      -65.0
+    ],
+    "size": [
+      190.0,
+      75.0,
+      65.0
+    ]
+  },
+  "clamps": [],
+  "family": "storage_loft",
+  "form": "ceiling",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/storage_loft_steel_r13",
+        "mean_srgb": [
+          0.3882,
+          0.4,
+          0.4157
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 42,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "storage_loft_ceiling_89d93c980c369e06",
+  "layout_rules": [
+    {
+      "description": "Structural engineer approval and positive ceiling joist anchoring mandatory for any real installation.",
+      "relation": "ceiling"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        95.0,
+        37.5,
+        0.0
+      ],
+      "min": [
+        -95.0,
+        -37.5,
+        -65.0
+      ],
+      "size": [
+        190.0,
+        75.0,
+        65.0
+      ]
+    },
+    "clearance_cm": {
+      "below": 60
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "ceiling_support_engineering_required": true,
+        "load_rating_unverified": true
+      },
+      "fixed_parts": [
+        "lower_perimeter_front",
+        "lower_perimeter_rear"
+      ],
+      "material_slots": {
+        "hangers": "metal",
+        "shelf_slats": "metal_or_wood"
+      },
+      "repeat_modules": [
+        "open_floor_crossbar_00",
+        "open_floor_crossbar_01",
+        "open_floor_crossbar_02",
+        "open_floor_crossbar_03",
+        "open_floor_crossbar_04",
+        "open_floor_crossbar_05",
+        "open_floor_crossbar_06",
+        "open_floor_crossbar_07",
+        "open_floor_crossbar_08"
+      ]
+    },
+    "description": "Garage overhead rack with four ceiling hangers, perimeter frame and actual open mesh-like slats. No verified overhead loading.",
+    "mount": "ceiling",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          -60
+        ],
+        "kind": "shelf",
+        "max_load_kg": 0,
+        "name": "overhead_storage",
+        "size_cm": [
+          187.0,
+          72.0
+        ],
+        "surface_height_cm": -60
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5ae48cf07ed35a12c0a482071925ff2c11cffbf22f92d8e55ce7f15e672444e9",
+  "version": "1.0"
+}

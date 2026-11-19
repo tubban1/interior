@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "sha256": "f21affa70416c7ed7d9791077b8e534543cdb395f37d38f6303f9cfeb6671c7f",
+  "blender_reimport": true,
+  "item_metadata_sha256": "8216e5c699defb938f340e59696482dc40876b2e6363f7a043964921aac01487",
+  "facts": {
+    "bbox_cm": [
+      23.0,
+      23.0,
+      67.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 3,
+        "materials": {
+          "Interior/gift_kraft": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7238,
+              0.5659,
+              0.394
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.003,
+            "mean_srgb": [
+              0.7268,
+              0.566,
+              0.3934
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/r11_bath_chrome": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/r13_tissue_embossed": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9307,
+              0.9153,
+              0.8828
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0053,
+            "mean_srgb": [
+              0.9312,
+              0.9117,
+              0.8881
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 6,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T01:29:49.287863+00:00"
+}

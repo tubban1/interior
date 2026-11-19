@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:water_dispenser/form:floor",
+  "attempt_id": "claude-c1-water-dispenser-floor-ab1c35f",
+  "contract_sha256": "2038281a50561a36ca498cccc66bb1439ad377e6aa0bea9c22e5f3a5f2299fb6",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T01:29:51.075057+00:00",
+  "previous_packet_sha256": "abdb0fc7fd262f091d7d29ff47511025d22f9a125f86429ccf078a6d1c105f81",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8335cbc6adce1b1c81ddfa27a915e84623f73a760db62ccf6f3282ca507900e4"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "b8a8fa8a0ec18a1abd656b4ef4b51cdbbaeb4030b85cae49dab3dc16794ac44d"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "2e138bc03c6120445b88b9c1dad84a7b7fcad2c8838bbdc9384f87edfc89f358"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "4000335cc7e0f280ac11f2f1dd21899d870df09dfac025a38074b694c75e41eb"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "86f9643837100de34b5815e2948093ce1157be841e19c431abd9689b7a3549d5"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "f06424091b72a718f2d424ee62eb6c7f89a587a2f8b5c26be8e2f24b0f636a26"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "3c2635efdb81eacc28185d29b40d8085ef2d7212a645b1cd9411f74f4d7f8866"
+    }
+  ]
+}

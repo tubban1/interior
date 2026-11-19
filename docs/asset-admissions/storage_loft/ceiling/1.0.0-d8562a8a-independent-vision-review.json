@@ -1,0 +1,34 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "storage_loft/ceiling",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "source_glb_sha256": "d8562a8a7f0f78d0c08174f610e41236c388fd3495f6f82d5a58e5d21e5be5ad",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f15\\renders\\storage_loft__ceiling\\sheet.png",
+  "observations": "A 190x75x65 cm ceiling-hung rack: six telescoping posts with ceiling plates, dark steel frame, cross-braces, crossbars and an oak slatted deck. Joints connect logically and the proportions match real overhead garage racks. Oak is pale with light grain and dark gaps between boards are visible but plausible.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "d8562a8a7f0f78d0c08174f610e41236c388fd3495f6f82d5a58e5d21e5be5ad",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "7ab548509c81e8173482d5dce4ea8a08ec25f114525f2fb8f1dba3ab44d206c5"
+  },
+  "reviewed_utc": "2026-11-19T01:28:40.025445+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

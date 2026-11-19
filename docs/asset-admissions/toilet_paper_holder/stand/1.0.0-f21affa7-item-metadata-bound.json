@@ -1,0 +1,104 @@
+{
+  "actual_params": {
+    "finish": "stainless",
+    "height": 67
+  },
+  "bbox_cm": {
+    "max": [
+      11.5,
+      7.5,
+      67.0
+    ],
+    "min": [
+      -11.5,
+      -15.5,
+      0.0
+    ],
+    "size": [
+      23.0,
+      23.0,
+      67.0
+    ]
+  },
+  "clamps": [],
+  "family": "toilet_paper_holder",
+  "form": "stand",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/gift_kraft",
+        "mean_srgb": [
+          0.7238,
+          0.5659,
+          0.394
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2143
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/r11_bath_chrome",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/r13_tissue_embossed",
+        "mean_srgb": [
+          0.9307,
+          0.9153,
+          0.8828
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "toilet_paper_holder_stand_bfa545d4ace3e8e0",
+  "layout_rules": [
+    {
+      "description": "Illustrative placement; plumbing, safety and mounting require engineering review.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        11.5,
+        7.5,
+        67.0
+      ],
+      "min": [
+        -11.5,
+        -15.5,
+        0.0
+      ],
+      "size": [
+        23.0,
+        23.0,
+        67.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 50
+    },
+    "description": "Free-standing toilet paper holder with roll and spare-roll arm",
+    "mount": "floor",
+    "role": "bathroom",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c038ccb7e43a8ee6832f4f970aa0c6bcb49458305b26e86b5742397df774b261",
+  "version": "1.0"
+}

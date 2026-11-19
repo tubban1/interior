@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:monitor/form:curved",
+  "attempt_id": "claude-c1-monitor-curved-ab1c35f",
+  "contract_sha256": "fa2ff1ce6743b6d982db1df8136046f3f675f5e334fa6e0870fdfb57d1a2e5dc",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T01:29:45.477700+00:00",
+  "previous_packet_sha256": "c85f46bbe9bd98e85d5db5a072fb5274bb4ace8a85c97a79b0c929416493e6d8",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "84be12b1107a413bb456476b6664a3202e974a50f15c216a90304c0040fd6c1b"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "6a15b21ada41f6fdc491daa258e6cb6cf13f7b5f57b5c49305d0b71eb6ddd926"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "2b5e74cb0f05cecd3a125166e2d6d8b2ce49f70a74cb4ca2c17c88395fdbbfaf"
+    }
+  ]
+}
