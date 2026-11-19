@@ -1,0 +1,100 @@
+{
+  "schema": "interior.wholehome.template.v0",
+  "id": "t5_sunny_front_gallery",
+  "title": "南向客厅+主卧+次卧并排，北侧服务带",
+  "description": "Daylight-first: living, master bedroom and one bedroom share the whole south facade; a gallery corridor separates them from a north band with the other bedrooms, a stacked wet core (lower bathroom off the corridor, upper one off a bedroom), dining, kitchen and entry.",
+  "outline": {
+    "shape": "rect",
+    "aspects": [
+      1.6,
+      2.0
+    ]
+  },
+  "entrance_side": "north",
+  "groups": {
+    "sunny": {
+      "accepts": [
+        "master_bedroom",
+        "living",
+        "bedroom"
+      ],
+      "fill": true,
+      "max": {
+        "bedroom": 1
+      },
+      "order": [
+        "master_bedroom",
+        "living",
+        "bedroom"
+      ]
+    },
+    "north_w": {
+      "accepts": [
+        "bedroom",
+        "study",
+        "closet"
+      ],
+      "order": [
+        "study",
+        "closet",
+        "bedroom"
+      ]
+    },
+    "wet": {
+      "accepts": [
+        "bathroom"
+      ],
+      "max": {
+        "bathroom": 2
+      }
+    },
+    "north_e": {
+      "accepts": [
+        "bathroom",
+        "laundry",
+        "dining",
+        "kitchen",
+        "entry",
+        "balcony"
+      ],
+      "order": [
+        "bathroom",
+        "laundry",
+        "entry",
+        "kitchen",
+        "dining",
+        "balcony"
+      ]
+    }
+  },
+  "tree": {
+    "split": "y",
+    "children": [
+      {
+        "group": "sunny",
+        "split": "x"
+      },
+      {
+        "room": "corridor",
+        "fixed_cm": 130
+      },
+      {
+        "split": "x",
+        "children": [
+          {
+            "group": "north_w",
+            "split": "x"
+          },
+          {
+            "group": "wet",
+            "split": "y"
+          },
+          {
+            "group": "north_e",
+            "split": "x"
+          }
+        ]
+      }
+    ]
+  }
+}

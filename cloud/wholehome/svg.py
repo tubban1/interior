@@ -24,7 +24,8 @@ def _label(graph) -> str:
     return "M1b flush faces" if graph.get("wall_alignment") == "flush_room_faces" else "M0.5"
 
 
-def render(result: dict) -> str:
+def render(result: dict, title: str | None = None) -> str:
+    """``title`` (optional, M2) replaces the default heading text only."""
     graph = result["graph"]
     solids = [w["solid_rect_cm"] for w in graph["walls"]]
     x0 = min(s[0] for s in solids); y0 = min(s[1] for s in solids)
@@ -39,7 +40,8 @@ def render(result: dict) -> str:
            f'width="{_fmt(W)}" height="{_fmt(H)}" font-family="Helvetica, Arial, sans-serif">',
            f'<rect x="0" y="0" width="{_fmt(W)}" height="{_fmt(H)}" fill="#FFFFFF"/>',
            f'<text x="{MARGIN}" y="40" font-size="26" font-weight="bold" fill="#222">'
-           f'{escape(str(result["plan_id"]))} — WallGraph {_label(graph)} (computed geometry, 1 unit = 1 cm)</text>']
+           f'{escape(title or (str(result["plan_id"]) + " — WallGraph " + _label(graph)))} '
+           f'(computed geometry, 1 unit = 1 cm)</text>']
     # rooms (net polygons)
     rooms = {r["id"]: r for r in graph["rooms"]}
     for i, r in enumerate(graph["rooms"]):

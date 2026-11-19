@@ -1,0 +1,117 @@
+{
+  "schema": "interior.wholehome.template.v0",
+  "id": "t2_master_suite_end",
+  "title": "主卧套房位于端头",
+  "description": "South band: living, dining, the master bedroom and, at the far east end, a wet core: an ensuite reached only through the master bedroom (south) and a shared bathroom off the corridor (north). A corridor separates it from the north band of bedrooms, kitchen and entry.",
+  "outline": {
+    "shape": "rect",
+    "aspects": [
+      1.6,
+      1.9
+    ]
+  },
+  "entrance_side": "north",
+  "groups": {
+    "public": {
+      "accepts": [
+        "living",
+        "balcony",
+        "dining"
+      ],
+      "order": [
+        "living",
+        "balcony",
+        "dining"
+      ]
+    },
+    "suite": {
+      "accepts": [
+        "master_bedroom",
+        "closet"
+      ],
+      "order": [
+        "master_bedroom",
+        "closet"
+      ]
+    },
+    "ensuite": {
+      "accepts": [
+        "bathroom"
+      ],
+      "max": {
+        "bathroom": 1
+      }
+    },
+    "shared_bath": {
+      "accepts": [
+        "bathroom"
+      ],
+      "max": {
+        "bathroom": 1
+      }
+    },
+    "north": {
+      "accepts": [
+        "bedroom",
+        "study",
+        "bathroom",
+        "laundry",
+        "kitchen",
+        "entry"
+      ],
+      "order": [
+        "bedroom",
+        "study",
+        "bathroom",
+        "laundry",
+        "kitchen",
+        "entry"
+      ]
+    }
+  },
+  "access": {
+    "ensuite": [
+      "master_bedroom",
+      "closet"
+    ]
+  },
+  "tree": {
+    "split": "y",
+    "children": [
+      {
+        "split": "x",
+        "children": [
+          {
+            "group": "public",
+            "split": "x"
+          },
+          {
+            "group": "suite",
+            "split": "x"
+          },
+          {
+            "split": "y",
+            "children": [
+              {
+                "group": "ensuite",
+                "split": "y"
+              },
+              {
+                "group": "shared_bath",
+                "split": "y"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "room": "corridor",
+        "fixed_cm": 130
+      },
+      {
+        "group": "north",
+        "split": "x"
+      }
+    ]
+  }
+}
