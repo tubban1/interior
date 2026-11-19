@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "outdoor_climbing_frame",
+  "form": "metal",
+  "generator": "interior_engine.catalog.items.outdoor_climbing_frame:metal",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 140,
+      "description": "External depth cm",
+      "maximum": 168.0,
+      "minimum": 112.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 205,
+      "description": "External height cm",
+      "maximum": 246.0,
+      "minimum": 164.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 250,
+      "description": "External width cm",
+      "maximum": 300.0,
+      "minimum": 200.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.outdoor_climbing_frame:metal",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "d470343a5e6b226ea783da5090db030f40a55272b548f2bc522944af33ce1ffb"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/outdoor_climbing_frame.json + parameter_system.native_descriptors at registry commit 5b759f3d004c3a23f1300047e5640e3e95d0d06c; GLB built from generator source at 5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "registry_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "generator_source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c"
+}

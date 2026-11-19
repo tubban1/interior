@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:outdoor_climbing_frame/form:metal",
+  "attempt_id": "claude-c1-outdoor-climbing-frame-metal-5b759f3",
+  "contract_sha256": "db5c835f20afc1523a2db6a69c9ae7ef53af7af58ef0e494809c936e3681e7d3",
+  "source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T23:37:06.949298+00:00",
+  "previous_packet_sha256": "e8a3441c072e0ea3586a3298b10638c68ae1f56f5e2a163c178e49bba8d89e27",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "bf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "975c6585bf1fa2c0fae2d883d74ff3c1e16c5f01743344d768fa0b168709a24a"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "fb75cc19fd8c5acf8dec2891d99357e497986e22e2f93d5a672763b577cfa52c"
+    }
+  ]
+}

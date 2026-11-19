@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "family": "planter",
+  "form": "long_box",
+  "generator": "interior_engine.catalog.items.planter:generate",
+  "params": {
+    "depth": {
+      "default": 40,
+      "description": "Physical assembled depth in cm",
+      "maximum": 47.2,
+      "minimum": 32.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "terracotta",
+      "description": "Existing PBR finish for primary material",
+      "enum": [
+        "jute_rug",
+        "wool_rug",
+        "oak",
+        "walnut",
+        "lacquer_sage",
+        "metal_dark",
+        "stainless",
+        "terracotta",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 39,
+      "description": "Physical assembled height in cm",
+      "maximum": 44.85,
+      "minimum": 33.15,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 130,
+      "description": "Physical assembled width in cm",
+      "maximum": 153.4,
+      "minimum": 106.6,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.planter:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "89104260089794203e0556872d3de9c7b5da8bd482c61ff0ddfdc61da6aaa0f8"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/planter.json + parameter_system.native_descriptors at registry commit 5b759f3d004c3a23f1300047e5640e3e95d0d06c; GLB built from generator source at 5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "registry_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "generator_source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c"
+}

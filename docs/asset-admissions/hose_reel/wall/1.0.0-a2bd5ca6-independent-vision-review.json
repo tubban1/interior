@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "hose_reel/wall",
+  "source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "source_glb_sha256": "a2bd5ca6cf168a46de16252c663d09df95659ef00848249c21e1614f87f47a1d",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f23\\renders\\hose_reel__wall\\sheet.png",
+  "observations": "A 48 x 27 x 48 cm wall-mount hose reel with a square dark-steel wall frame with corner X-bracing and a central anchor plate. A sage powder-coated six-spoke drum with riveted flanges holds a glossy green PVC hose coil. The lead hose pays out over the front rim to a brass and black nozzle clipped near the bottom of the rim. The crank arm and grip, brass swivel collar and downward brass inlet are all attached and read correctly in side_right and back_threequarter. Proportions and hose capacity match real products. The powder coat shows a speckle texture, the brass reads metallic, and no floating parts or surface artifacts are visible in any view.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "side_right.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "a2bd5ca6cf168a46de16252c663d09df95659ef00848249c21e1614f87f47a1d",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "6a42aa074172e2636d7b591a18027e517a1a852f847098d0ad1ac579d030ab7b"
+  },
+  "reviewed_utc": "2026-11-19T23:36:08.541223+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

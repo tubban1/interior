@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hose_reel/form:wall",
+  "attempt_id": "claude-c1-hose-reel-wall-5b759f3",
+  "contract_sha256": "c13b8322dcbd5f4b3849bbc5a3aaa50166c65fb8976d2798ab895b5d187175d0",
+  "source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T23:37:06.224250+00:00",
+  "previous_packet_sha256": "ae34c40d2e628ed04302f725a138c2ebe88af9f5b3b04b9f1e95bdcc6c7ba632",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "a2bd5ca6cf168a46de16252c663d09df95659ef00848249c21e1614f87f47a1d"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "3e6b45d7227428e508a4333906dc0208c097fd523183e1abe91c93a461ee5348"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "dfc040c92a270e1458a9c1ec242b1867a16625592f85aa694652b5f553f0f022"
+    }
+  ]
+}

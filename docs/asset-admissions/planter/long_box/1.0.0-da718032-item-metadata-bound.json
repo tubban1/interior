@@ -1,0 +1,123 @@
+{
+  "actual_params": {
+    "depth": 40,
+    "finish": "terracotta",
+    "height": 39,
+    "width": 130
+  },
+  "bbox_cm": {
+    "max": [
+      65.0,
+      20.0,
+      39.0
+    ],
+    "min": [
+      -65.0,
+      -20.0,
+      0.0
+    ],
+    "size": [
+      130.0,
+      40.0,
+      39.0
+    ]
+  },
+  "clamps": [],
+  "family": "planter",
+  "form": "long_box",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/planter_long_box_fired_clay_r20",
+        "mean_srgb": [
+          0.6123,
+          0.3306,
+          0.2081
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/planter_long_box_potting_mix_r21",
+        "mean_srgb": [
+          0.2266,
+          0.1625,
+          0.1113
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 23,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "planter_long_box_3388b5ec40e68679",
+  "layout_rules": [
+    {
+      "description": "Observe independent mounting and access requirements; reference-scale asset only.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        65.0,
+        20.0,
+        39.0
+      ],
+      "min": [
+        -65.0,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        40.0,
+        39.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "drainage": "three plugged drainage holes in the bottom",
+      "mount": "floor-standing long trough on a steel stand, placed against a wall/railing",
+      "not_same_as": "garden_planter/rect raised planting bed"
+    },
+    "description": "planter/long_box, independent functional geometry with component identities and material slots. No building-code/structural certification.",
+    "mount": "wall",
+    "role": "plants_floral",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "d0765a362473a83e85aa2c888da9aeef6e169b162c4c1537ff81eae94a718f97",
+  "version": "1.0"
+}

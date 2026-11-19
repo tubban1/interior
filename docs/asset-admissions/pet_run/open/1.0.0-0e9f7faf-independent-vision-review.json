@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "pet_run/open",
+  "source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "source_glb_sha256": "0e9f7faf580d38c6b9574c546bb709716480ac7cd656253346b1791dd33485b7",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f23\\renders\\pet_run__open\\sheet.png",
+  "observations": "A 230x170x150 cm sage powder-coated picket dog run with eight posts on bolted dark base plates and post caps, a braced 1 m gate on the front centre post with two hinges and a drop latch engaging a keeper on the corner post, and a beige knitted shade cloth tensioned over the rear half by bungee ties and grommets to a mid cross bar. All panels, rails and pickets meet their posts, and the hardware sits on the post faces in every view. The size matches real 7.5x5.5 ft kennels. The powder coat reads as satin metal and the shade cloth shows a mesh weave; the softness of the picket edges in the low three-quarter view looks like a render depth effect, not geometry.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "0e9f7faf580d38c6b9574c546bb709716480ac7cd656253346b1791dd33485b7",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "38da7ff2d3b308ae19d521787b5a282b16c7136caedcbad198caf67b51311773"
+  },
+  "reviewed_utc": "2026-11-19T23:36:20.844884+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

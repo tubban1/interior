@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "planter/long_box",
+  "source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "source_glb_sha256": "da71803271baaca4fe2ae7b18bbf9121e70a02c2f0ebe169d564336beb776c32",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f23\\renders\\planter__long_box\\sheet.png",
+  "observations": "A 130x40x39 cm rectangular terracotta trough with a rolled rim bead and a bottom bead band, filled with potting mix to about 2 cm below the rim and sitting on a dark steel stand with rubber glides and low end stretchers. The trough rests on the stand rails with a slight, believable overhang at the ends; no gaps, floating parts or clipping are visible. The fired-clay material has mottled, matte terracotta variation and the soil shows grain and scattered clods. It is a credible patio or balcony planter that fits a contemporary catalog.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "da71803271baaca4fe2ae7b18bbf9121e70a02c2f0ebe169d564336beb776c32",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "de3784e441ca444d8c13b543268b172727e62dbaa5a4eb0ba39955774f0ea8d0"
+  },
+  "reviewed_utc": "2026-11-19T23:36:20.844884+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,5 +1,5 @@
 {
-  "asset_count": 321,
+  "asset_count": 325,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -28911,10 +28911,283 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/hose_reel/wall/1.0.0-a2bd5ca6.json",
+      "admission_sha256": "09e07a8aeac8faf752f53747c782c49a3a289849e864a5550716403d4cef6e55",
+      "bbox": {
+        "max": [
+          24.0,
+          13.5,
+          48.0
+        ],
+        "min": [
+          -24.0,
+          -13.5,
+          0.0
+        ],
+        "size": [
+          48.0,
+          27.0,
+          48.0
+        ]
+      },
+      "family": "hose_reel",
+      "form": "wall",
+      "glb_relative_path": "interior/hose_reel/wall/1.0.0/a2bd5ca6cf168a46de16252c663d09df95659ef00848249c21e1614f87f47a1d.glb",
+      "glb_sha256": "a2bd5ca6cf168a46de16252c663d09df95659ef00848249c21e1614f87f47a1d",
+      "id": "hose_reel_wall_f9b0ad6f9a608df0",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            24.0,
+            13.5,
+            48.0
+          ],
+          "min": [
+            -24.0,
+            -13.5,
+            0.0
+          ],
+          "size": [
+            48.0,
+            27.0,
+            48.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Wall-anchored circular hose reel with structural drum flanges, winding core, hose and offset crank",
+        "mount": "wall",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 27,
+        "height": 48,
+        "trim": "metal_dark",
+        "width": 48
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/hose_reel/wall/1.0.0/a2bd5ca6cf168a46de16252c663d09df95659ef00848249c21e1614f87f47a1d.glb",
+      "reviewed": true,
+      "size_bytes": 4000672,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/outdoor_climbing_frame/metal/1.0.0-bf3144b7.json",
+      "admission_sha256": "6b6cac393aff4b36c4caf32c4ee9b3a49b4a44eef405fe17aa57df1d4e2d52c1",
+      "bbox": {
+        "max": [
+          125.0,
+          70.0,
+          205.0
+        ],
+        "min": [
+          -125.0,
+          -70.0,
+          0.0
+        ],
+        "size": [
+          250.0,
+          140.0,
+          205.0
+        ]
+      },
+      "family": "outdoor_climbing_frame",
+      "form": "metal",
+      "glb_relative_path": "interior/outdoor_climbing_frame/metal/1.0.0/bf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd.glb",
+      "glb_sha256": "bf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd",
+      "id": "outdoor_climbing_frame_metal_39b3ad947a8482b5",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            125.0,
+            70.0,
+            205.0
+          ],
+          "min": [
+            -125.0,
+            -70.0,
+            0.0
+          ],
+          "size": [
+            250.0,
+            140.0,
+            205.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for outdoor_climbing_frame metal",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 140,
+        "height": 205,
+        "trim": "metal_dark",
+        "width": 250
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/outdoor_climbing_frame/metal/1.0.0/bf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd.glb",
+      "reviewed": true,
+      "size_bytes": 2334852,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/pet_run/open/1.0.0-0e9f7faf.json",
+      "admission_sha256": "561be3e7318daed021f4c0aa267c1d13f1d64883deac544d50c9c2a7b32d2d5d",
+      "bbox": {
+        "max": [
+          115.0,
+          85.0,
+          150.0
+        ],
+        "min": [
+          -115.0,
+          -85.0,
+          0.0
+        ],
+        "size": [
+          230.0,
+          170.0,
+          150.0
+        ]
+      },
+      "family": "pet_run",
+      "form": "open",
+      "glb_relative_path": "interior/pet_run/open/1.0.0/0e9f7faf580d38c6b9574c546bb709716480ac7cd656253346b1791dd33485b7.glb",
+      "glb_sha256": "0e9f7faf580d38c6b9574c546bb709716480ac7cd656253346b1791dd33485b7",
+      "id": "pet_run_open_27d2c953052f3909",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            115.0,
+            85.0,
+            150.0
+          ],
+          "min": [
+            -115.0,
+            -85.0,
+            0.0
+          ],
+          "size": [
+            230.0,
+            170.0,
+            150.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for pet_run/open; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 170,
+        "height": 150,
+        "trim": "metal_dark",
+        "width": 230
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/pet_run/open/1.0.0/0e9f7faf580d38c6b9574c546bb709716480ac7cd656253346b1791dd33485b7.glb",
+      "reviewed": true,
+      "size_bytes": 3536104,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/planter/long_box/1.0.0-da718032.json",
+      "admission_sha256": "584db45051eee12d67eca0d1b0a78a3e5a1085ec9513a68ab8dc14386d0165e3",
+      "bbox": {
+        "max": [
+          65.0,
+          20.0,
+          39.0
+        ],
+        "min": [
+          -65.0,
+          -20.0,
+          0.0
+        ],
+        "size": [
+          130.0,
+          40.0,
+          39.0
+        ]
+      },
+      "family": "planter",
+      "form": "long_box",
+      "glb_relative_path": "interior/planter/long_box/1.0.0/da71803271baaca4fe2ae7b18bbf9121e70a02c2f0ebe169d564336beb776c32.glb",
+      "glb_sha256": "da71803271baaca4fe2ae7b18bbf9121e70a02c2f0ebe169d564336beb776c32",
+      "id": "planter_long_box_3388b5ec40e68679",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            65.0,
+            20.0,
+            39.0
+          ],
+          "min": [
+            -65.0,
+            -20.0,
+            0.0
+          ],
+          "size": [
+            130.0,
+            40.0,
+            39.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "drainage": "three plugged drainage holes in the bottom",
+          "mount": "floor-standing long trough on a steel stand, placed against a wall/railing",
+          "not_same_as": "garden_planter/rect raised planting bed"
+        },
+        "description": "planter/long_box, independent functional geometry with component identities and material slots. No building-code/structural certification.",
+        "mount": "wall",
+        "role": "plants_floral",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": 40,
+        "finish": "terracotta",
+        "height": 39,
+        "width": 130
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/planter/long_box/1.0.0/da71803271baaca4fe2ae7b18bbf9121e70a02c2f0ebe169d564336beb776c32.glb",
+      "reviewed": true,
+      "size_bytes": 1770928,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 278,
-  "catalog_forms": 325,
+  "catalog_families": 282,
+  "catalog_forms": 329,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -28949,6 +29222,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 411786936,
+  "total_glb_bytes": 423429492,
   "version": 1
 }

@@ -1,0 +1,101 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    1.3,
+    0.4,
+    0.39
+  ],
+  "imported_object_count": 24,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 4,
+    "materials": {
+      "Interior/metal_dark": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/planter_long_box_fired_clay_r20": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.6123,
+          0.3306,
+          0.2081
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0011,
+        "mean_srgb": [
+          0.6112,
+          0.3311,
+          0.209
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/planter_long_box_potting_mix_r21": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.2266,
+          0.1625,
+          0.1113
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0004,
+        "mean_srgb": [
+          0.2263,
+          0.1624,
+          0.1109
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/rubber_black": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.004,
+        "mean_srgb": [
+          0.143,
+          0.1587,
+          0.1705
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 23,
+  "ok": true,
+  "sha256": "da71803271baaca4fe2ae7b18bbf9121e70a02c2f0ebe169d564336beb776c32"
+}

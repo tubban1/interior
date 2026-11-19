@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:outdoor_climbing_frame/form:metal",
+  "attempt_id": "claude-c1-outdoor-climbing-frame-metal-5b759f3",
+  "contract_sha256": "db5c835f20afc1523a2db6a69c9ae7ef53af7af58ef0e494809c936e3681e7d3",
+  "source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T23:40:48.113561+00:00",
+  "previous_packet_sha256": "2e9c5153fde2d22f2217d52dfa9a7c4762a03512803ca66c3d461bc2db92697d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "bf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "a12f1a526e5892f73a64c94384cdcfa280d28422575d763c6e50ab34992b6be3"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "55eb4c781ad444a4262435caa82fe7b733eb28c93ed9c61ffd4a767bbb104edc"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "a411e760d844b6eb7de9993711376e6a2db262cd52d6c88b1ebc49fd80957ea2"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "f6481652f3a19777482b9fed9e4ed77dbcd9adb43fe027faf1705db5f12d695b"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "55900cae2e6bbc556e9d1cdcdb1e8dc2fe953773f84ed10852f4c19922e13732"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "e3a40d4d241ff2fe62de139ba14eea9ba183c2d55988f1670df2f82e662ce387"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "184b7e462902bc1c168c5acd1d9cf59386763335342abb424116bf321ae0f141"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "1a77e63837db3799a321354be62a7c88dbfd0bc444df6676d91855a82cd2b6f2"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "dd627c9a811c80babed8923771addffe662efbfb6a1dcef326267127964f028a"
+    }
+  ]
+}
