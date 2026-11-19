@@ -97,7 +97,7 @@ def _local_to_floor_interval(layout, origin, local):
 def gate_walls_and_openings(graph, projections, grid_stats):
     rooms = {r["id"]: r for r in graph["rooms"]}
     walls = {w["id"]: w for w in graph["walls"]}
-    problems, checked = [], []
+    problems, checked, corner_checked = [], [], []
     # V1 derive() walls of each room must equal the net polygon edges in floor frame.
     for rid, pr in sorted(projections.items()):
         net = rooms[rid]["net_polygon_cm"]
@@ -125,14 +125,28 @@ def gate_walls_and_openings(graph, projections, grid_stats):
                    "face_offset_cm": g.r(off), "v1_attached": attached}
             checked.append(row)
             if not attached or abs(iv[0] - cl[0]) > 1e-3 or abs(iv[1] - cl[1]) > 1e-3 \
-                    or abs(off - wall["thickness_cm"] / 2) > 1e-3:
+                    or abs(off - wg.face_offset(wall, rid)) > 1e-3:
                 problems.append({"code": "OPENING_MISALIGNED", **row})
-        if len(faces) == 2 and abs(abs(faces[0] - faces[1]) - wall["thickness_cm"]) > 1e-3:
+            fc = o.get("from_corner")
+            if fc and fc["space"] == rid:
+                # Independent of the graph: inner corner from V1 derive() of that room.
+                lw = next(w for w in projections[rid]["layout"]["walls"] if w["id"] == o["local"][rid]["wall"])
+                ends = sorted(pt[k] + projections[rid]["origin"][k] for pt in (lw["start_cm"], lw["end_cm"]))
+                low_corner = fc["corner"] in ("west", "south")
+                clear = iv[0] - ends[0] if low_corner else ends[1] - iv[1]
+                crow = {"opening": o["id"], "room": rid, "corner": fc["corner"],
+                        "requested_clear_cm": fc["clear_cm"], "v1_clear_cm": g.r(clear)}
+                corner_checked.append(crow)
+                if abs(clear - fc["clear_cm"]) > 1e-3:
+                    problems.append({"code": "FROM_CORNER_MISMATCH", **crow})
+        if len(faces) == 2 and abs(abs(faces[0] - faces[1]) - sum(wg.wall_face_offsets(wall))) > 1e-3:
             problems.append({"code": "OPENING_FACES_NOT_ONE_WALL", "opening": o["id"]})
     ok = not problems and grid_stats["net_wall_overlap_cm2"] <= 1e-6 and grid_stats["net_net_overlap_cm2"] <= 1e-6
-    return _gate("G2_wall_thickness", "无重复墙体、重叠实体和门洞错位", ok,
-                 {"problems": problems, "openings_checked": checked,
-                  "net_wall_overlap_cm2": grid_stats["net_wall_overlap_cm2"]})
+    detail = {"problems": problems, "openings_checked": checked,
+              "net_wall_overlap_cm2": grid_stats["net_wall_overlap_cm2"]}
+    if corner_checked:
+        detail["from_corner_checked"] = corner_checked
+    return _gate("G2_wall_thickness", "无重复墙体、重叠实体和门洞错位", ok, detail)
 
 
 # --------------------------------------------------------------------------- grid areas
@@ -236,7 +250,7 @@ def _clearance_rect(wall, opening, room_id):
     # which side is the room: left/right relative to +axis heading
     left_is_pos = horiz       # horizontal heading +x: left = +y ; vertical heading +y: left = -x
     room_pos = (wall["left"] == room_id) == left_is_pos
-    face = line + (wall["thickness_cm"] / 2) * (1 if room_pos else -1)
+    face = line + wg.face_offset(wall, room_id) * (1 if room_pos else -1)
     far = face + DOOR_CLEAR_DEPTH_CM * (1 if room_pos else -1)
     a, b = sorted((face, far))
     return [lo, a, hi, b] if horiz else [a, lo, b, hi]
