@@ -33,6 +33,10 @@ def _shade_cloth():
     if m is not None:return m
     m=create("fabric_ochre").copy();m.name=nm
     nt=m.node_tree;ns=nt.nodes;lk=nt.links
+    # Round 21: the GLB bake tile follows the FIRST noise node's scale; a near-constant first
+    # noise widens the tile to 0.6 m so the coarse weave and the slub mottling both survive it.
+    first=next((nd for nd in ns if nd.type=="TEX_NOISE"),None)
+    if first is not None:first.inputs["Scale"].default_value=1.0
     for nd in list(ns):
         if nd.type=="TEX_WAVE":
             nd.inputs["Scale"].default_value=nd.inputs["Scale"].default_value*.62
@@ -64,20 +68,35 @@ def _shade_cloth():
     tapes=[]
     for ax in ("X","Y"):
         wv=ns.new("ShaderNodeTexWave");wv.wave_type="BANDS";wv.bands_direction=ax
-        wv.wave_profile="SIN";wv.inputs["Scale"].default_value=42.0
+        wv.wave_profile="SIN";wv.inputs["Scale"].default_value=20.0  # ~1.6 cm tape pitch
         wv.inputs["Distortion"].default_value=.6;wv.inputs["Detail"].default_value=1.0
         lk.new(geo.outputs["Position"],wv.inputs["Vector"]);tapes.append(wv.outputs["Fac"])
     cross=ns.new("ShaderNodeMath");cross.operation="MULTIPLY"
     lk.new(tapes[0],cross.inputs[0]);lk.new(tapes[1],cross.inputs[1])
     wr=ns.new("ShaderNodeMapRange")
-    wr.inputs["To Min"].default_value=.78;wr.inputs["To Max"].default_value=1.10
+    wr.inputs["To Min"].default_value=.68;wr.inputs["To Max"].default_value=1.12
     lk.new(cross.outputs[0],wr.inputs["Value"])
     mul2=ns.new("ShaderNodeMixRGB");mul2.blend_type="MULTIPLY";mul2.inputs["Fac"].default_value=1.0
     lk.new(mul.outputs["Color"],mul2.inputs["Color1"]);lk.new(wr.outputs["Result"],mul2.inputs["Color2"])
     lk.new(mul2.outputs["Color"],bsdf.inputs["Base Color"])
-    bump.inputs["Strength"].default_value=.55;bump.inputs["Distance"].default_value=.0012
+    bump.inputs["Strength"].default_value=.85;bump.inputs["Distance"].default_value=.0016
     lk.new(cross.outputs[0],bump.inputs["Height"])
     m.diffuse_color=rgba("#9C8460")
+    return m
+
+SHADE_UNDER=SHADE+"_under"
+def _shade_cloth_under():
+    """Round 21: same woven cloth for the underside, a touch lighter so the shadowed face still
+    reads as the same sand fabric (not a dark brown board) from low viewpoints."""
+    nm="Interior/"+SHADE_UNDER
+    m=bpy.data.materials.get(nm)
+    if m is not None:return m
+    m=_shade_cloth().copy();m.name=nm
+    for nd in m.node_tree.nodes:
+        if nd.type=="VALTORGB":
+            el=nd.color_ramp.elements
+            el[0].color=rgba("#B49E77");el[-1].color=rgba("#EADAB6")
+    m.diffuse_color=rgba("#CDB892")
     return m
 
 def _powder_coat(frame):
@@ -102,8 +121,9 @@ def _ball(o,name,c,r,mat):
     return ob
 
 def _picket(o,name,x,y,zb,zt,rmm,frame,rise=FINIAL,ball=1.1):
-    line(o,name,[(x,y,zb),(x,y,zt+rise)],rmm,frame)
-    _ball(o,name+"_finial",(x,y,zt+rise+.55),ball,frame)
+    # Round 21: pickets are welded flush into the top rail (no ball finials). Seen in a
+    # perspective front view the side-bay finials stacked into a white "coil" above each post.
+    line(o,name,[(x,y,zb),(x,y,zt)],rmm,frame)
 
 def _post(o,name,x,y,h,frame,hw):
     cube(o,name+"_plate",(PLATE,PLATE,.8),(x,y,.4),hw,1.5)
@@ -169,7 +189,7 @@ def open(p):
     o=root("pet_run_open")
     w,d,h=p["width"],p["depth"],p["height"]
     frame,hw=_powder_coat(p["body"]),p["trim"]
-    _shade_cloth()
+    _shade_cloth();_shade_cloth_under()
     xc,yc=w/2-PLATE/2,d/2-PLATE/2
     zb,zt=6.0,h-6.0
     posts=[(sx*xc,sy*yc) for sx in (-1,1) for sy in (-1,1)]+[(0,-yc),(0,yc),(-xc,0),(xc,0)]
@@ -199,19 +219,32 @@ def _gaps(vals,lo,hi,every=3):
     pick=mids[step//2::step]
     return pick
 
+def _bump(t,anchors):
+    """0 at every anchor, 1 midway between neighbouring anchors (scalloped edge between ties)."""
+    for a,b in zip(anchors,anchors[1:]):
+        if a<=t<=b and b>a:return math.sin(math.pi*(t-a)/(b-a))
+    return 0.0
+
 def _shade(o,xc,yc,zt,rear_xs,side_ys,hw):
-    """Tensioned woven shade over the rear half: a sagging canvas sheet with real thickness,
-    rolled hems, two welded panel seams, brass-ringed grommets and bungee lashings that wrap
-    the rear top rail, both side top rails and the canopy cross bar."""
+    """Round 21: a real tensioned fabric shade over the rear half. The cloth is held on all four
+    sides by bungee lashings (rear rail, canopy cross bar, both side rails) and by four corner
+    straps tied round the corner and mid posts; it droops ~3 cm in the middle and scallops
+    slightly between neighbouring tie points. Woven cloth on the top face, a matching lighter
+    woven cloth on the underside, a rolled hem, edge stitching and ringed grommets."""
     E=SHADE_EDGE
     x0,x1,y0,y1=-xc+E,xc-E,E,yc-E
-    z0=zt+RAIL_L/2+.8           # hem line, just above the rail tops
+    z0=zt+RAIL_L/2+.8           # tie line, just above the rail tops
+    gq=E+2.6                    # grommets sit just inside the hem
+    tx=_gaps(rear_xs,x0+6,x1-6)
+    ty=_gaps(side_ys,y0+6,y1-6,2)
+    ax=[x0]+tx+[x1];ay=[y0]+ty+[y1]
+    SAG,SCAL,BAND=3.0,1.3,12.0
     def zf(x,y):
-        # Round 20: the cloth droops only between the side rails, so every line across it at
-        # constant x (end edges, panel seams) stays perfectly straight and parallel.
-        u=(x-x0)/(x1-x0)
-        return z0-SHADE_SAG*math.sin(math.pi*u)
-    nx,ny=48,6
+        u=(x-x0)/(x1-x0);v=(y-y0)/(y1-y0)
+        body=SAG*math.sin(math.pi*min(1,max(0,u)))*math.sin(math.pi*min(1,max(0,v)))
+        wy=max(0.0,1-min(y-y0,y1-y)/BAND)**2;wx=max(0.0,1-min(x-x0,x1-x)/BAND)**2
+        return z0-body-SCAL*(wy*_bump(x,ax)+wx*_bump(y,ay))
+    nx,ny=96,24
     verts=[];faces=[]
     for j in range(ny+1):
         for i in range(nx+1):
@@ -223,29 +256,21 @@ def _shade(o,xc,yc,zt,rear_xs,side_ys,hw):
     me=bpy.data.meshes.new("shade_canopy");me.from_pydata(verts,[],faces);me.update()
     ob=bpy.data.objects.new("shade_canopy",me);bpy.context.collection.objects.link(ob)
     attach(ob,o,"shade_canopy")
+    me.materials.append(create(SHADE));me.materials.append(create(SHADE_UNDER))
     sol=ob.modifiers.new("canvas_thickness","SOLIDIFY");sol.thickness=.004;sol.offset=-1;sol.use_even_offset=True
+    sol.material_offset=1;sol.material_offset_rim=0
     ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
-    me.materials.append(create(SHADE))
     for f in me.polygons:f.use_smooth=True
-    # Thin rolled hem (~1 cm) around the whole edge, following the droop of the long edges.
-    def hem_ring(n=32):
-        ring=[(x0+(x1-x0)*t/n,y0) for t in range(n)]+[(x1,y0),(x1,y1)]
-        ring+=[(x1-(x1-x0)*t/n,y1) for t in range(1,n)]+[(x0,y1)]
-        pts=[(x,y,zf(x,y)-.2) for x,y in ring]
-        return pts+[pts[0]]
-    line(o,"shade_hem",hem_ring(),HEM_MM,SHADE)
-    # Double-stitched hem line just inside the rolled edge, following the canvas.
-    def edge_pts(inset,n=24):
+    def edge_pts(inset,dz,n=72):
         a0,a1,b0,b1=x0+inset,x1-inset,y0+inset,y1-inset
-        ring=[(a0+(a1-a0)*t/n,b0) for t in range(n)]+[(a1,b0+(b1-b0)*t/n) for t in range(n)]
-        ring+=[(a1-(a1-a0)*t/n,b1) for t in range(n)]+[(a0,b1-(b1-b0)*t/n) for t in range(n)]
-        pts=[(x,y,zf(x,y)+.08) for x,y in ring]
+        m=max(8,n//3)
+        ring=[(a0+(a1-a0)*t/n,b0) for t in range(n)]+[(a1,b0+(b1-b0)*t/m) for t in range(m)]
+        ring+=[(a1-(a1-a0)*t/n,b1) for t in range(n)]+[(a0,b1-(b1-b0)*t/m) for t in range(m)]
+        pts=[(x,y,zf(x,y)+dz) for x,y in ring]
         return pts+[pts[0]]
-    line(o,"shade_hem_stitch",edge_pts(4.5),1.6,SHADE)
-    # Welded panel seams: straight lines parallel to the end edges (constant height at constant x).
-    for k,sx in enumerate((x0+(x1-x0)/3,x0+2*(x1-x0)/3)):
-        zs=zf(sx,y0)+.08
-        line(o,"shade_seam_%d"%k,[(sx,y0+1.0,zs),(sx,y1-1.0,zs)],2.5,SHADE)
+    # Rolled hem (~1 cm) following the scalloped edge, and a stitch line just inside it.
+    line(o,"shade_hem",edge_pts(0,-.2),HEM_MM,SHADE)
+    line(o,"shade_hem_stitch",edge_pts(4.5,.08),1.6,SHADE)
     def grommet(name,gx,gy):
         zs=zf(gx,gy)
         ring=[(gx+.85*math.cos(2*math.pi*t/12),gy+.85*math.sin(2*math.pi*t/12),zs+.12) for t in range(12)]
@@ -260,14 +285,24 @@ def _shade(o,xc,yc,zt,rear_xs,side_ys,hw):
             (rail_q-sgn*r,rail_z-r),(gq,zs-.85)]
         pts=[(along,q,z) if axis=="x" else (q,along,z) for q,z in qz]
         line(o,name+"_bungee",pts+[pts[0]],3,"rubber_black")
-    gq=E+2.6   # grommets sit just inside the hem
-    for k,x in enumerate(_gaps(rear_xs,x0+6,x1-6)):
+    for k,x in enumerate(tx):
         lash("shade_tie_rear_%d"%k,"x",x,yc-gq,yc,zt,RAIL_L/2,1)
-    for k,x in enumerate(_gaps(rear_xs,x0+6,x1-6)):
         lash("shade_tie_bar_%d"%k,"x",x,gq,0,zt,1.3,-1)
     for s,nm in ((-1,"left"),(1,"right")):
-        for k,y in enumerate(_gaps(side_ys,y0+6,y1-6,2)):
+        for k,y in enumerate(ty):
             lash("shade_tie_%s_%d"%(nm,k),"y",y,s*(xc-gq),s*xc,zt,RAIL_S/2,s)
+    # Corner straps: each canopy corner is tied round the post it sits beside (corner posts at the
+    # rear, the side mid posts at the open front edge), just under the post cap.
+    r=POST/2+.25;zp=z0+.3
+    for sx in (-1,1):
+        for py,sy in ((yc,-1),(0,1)):
+            px=sx*xc;cx,cy=(x0 if sx<0 else x1),(y1 if sy<0 else y0)
+            gx,gy=cx-sx*2.6,cy+sy*2.6
+            nmc="shade_corner_%s_%s"%("l" if sx<0 else "r","rear" if sy<0 else "front")
+            zs=grommet(nmc,gx,gy)
+            loop=[(px-r,py-r,zp),(px+r,py-r,zp),(px+r,py+r,zp),(px-r,py+r,zp)]
+            line(o,nmc+"_post_loop",loop+[loop[0]],3,"rubber_black")
+            line(o,nmc+"_strap",[(px-sx*r,py+sy*r,zp),(gx,gy,zs+.1)],3,"rubber_black")
 
 def install(register):
     install_form(register,"pet_run","open",open,[230, 170, 150],"ChatGPT-authored distinct topology for pet_run/open; geometry is a visual reference, not a safety-certified product",role="equipment")

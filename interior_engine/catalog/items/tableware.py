@@ -493,7 +493,16 @@ def _ps_dish(o, part, prof, cer, seg, foot_k):
         return ob
     import bpy
     from interior_engine.materials.pbr import create
-    key = "ps_glaze_r20_" + cer
+    # r21 (review: dotted dark pixels on the bowl lip, the bowl's inner floor ring, the plate rim
+    # and the plate's well ring in the production three.js viewer). Every dish is ONE closed
+    # lathe (no second shell), so these were not two coincident surfaces: the stock glaze was
+    # exported doubleSided, and the viewer's sun shadow map (castShadow + receiveShadow, no
+    # bias) then renders the lit FRONT faces into the shadow map, so the glossy glaze shadowed
+    # itself in dots wherever it turns towards grazing light (lip, rim, well / floor rings).
+    # The r21 glaze is single-sided (glTF doubleSided false -> three.js FrontSide, whose shadow
+    # pass draws the BACK faces, 4-5 mm below the lit surface): no self-shadow acne. The dishes
+    # are closed solids, so no back face is ever seen.
+    key = "ps_glaze_r21_" + cer
     gl = bpy.data.materials.get("Interior/" + key)
     if gl is None:
         gl = material_variant(cer, key, ramp=RIM_GLAZE[cer][0], rough=.12)
@@ -504,8 +513,78 @@ def _ps_dish(o, part, prof, cer, seg, foot_k):
             gl.node_tree.links.remove(lnk)
         for lnk in list(p.inputs["Coat Normal"].links) if "Coat Normal" in p.inputs else []:
             gl.node_tree.links.remove(lnk)
+        gl.use_backface_culling = True
     ob.data.materials[0] = gl
     return _film_segments(ob, prof, seg, create("ceramic_bisque"), lambda k, a, b: k in foot_k)
+
+
+def _ps_plate_profile(R, well_frac, H, t, foot_frac, foot_h, lift=.03, n=18):
+    """place_setting plate only (r21, review: grey speckled halo on the table round the plate
+    base in EEVEE). dish_profile() (still used unchanged by teapot_set's tray) ends the foot ring
+    in a 3 mm band only 0-0.2 mm above z = 0, i.e. near-coplanar with the table plane, which
+    z-fought into a speckled ring. Here the foot ring is a rounded bead whose single lowest ring
+    stands `lift` (0.3 mm) clear of z = 0 and whose flanks rise 0.3 mm within 0.8 mm and 0.8 mm
+    within 2.2 mm, so no face of the dish lies within 0.3 mm of the table. Top surface, rim, lip
+    and underside are those of dish_profile. Foot-ring segments are 1..6."""
+    rw, rf = R * well_frac, R * foot_frac
+    base = foot_h + t
+
+    def ztop(r):
+        if r <= rw:
+            return base
+        s = (r - rw) / (R - rw)
+        return base + (H - t / 2 - base) * math.sin(s * math.pi / 2) ** 1.3
+
+    prof = [(0, foot_h + .05), (rf - .45, foot_h), (rf - .22, .11), (rf - .08, lift + .03), (rf, lift),
+            (rf + .08, lift + .03), (rf + .22, .11), (rf + .45, foot_h * .9)]
+    for k in range(1, n + 1):
+        r = rf + .45 + (R - rf - .45) * k / n
+        prof.append((r, ztop(r) - t))
+    zc = ztop(R) - t / 2
+    for k in range(1, 8):
+        a = -math.pi / 2 + math.pi * k / 8
+        prof.append((R + t / 2 * math.cos(a), zc + t / 2 * math.sin(a)))
+    for k in range(n, -1, -1):
+        r = rw + (R - rw) * k / n
+        prof.append((r, ztop(r)))
+    prof += [(rw * .5, base), (0, base)]
+    return prof, H
+
+
+def _ps_glass_r21():
+    """place_setting tumbler films (r21, review: transmission 0 with an opaque blue-grey base
+    colour read as frosted pale plastic in three.js, waterline barely visible). New names (the
+    published tableware/glass r16 films are untouched): a near-neutral, very light tint, low
+    alpha, glossy (roughness 0.07) with transmission 0.5 (the QA rig only converts > 0.5 to a
+    raytraced lens), so three.js renders it as a clear physical transmissive glass; the rim bead
+    and the heavy base stay a little denser so the edges read. Water: a clearly bluer, slightly
+    denser alpha body, so the waterline contrasts with the clear glass above it."""
+    import bpy
+    out = {}
+    for src, key, color, alpha, rough, spec, trans in (
+            ("glass_r16_wall", "ps_r21_glass_wall", "#E4EEF0", .20, .07, .8, .5),
+            ("glass_r16_rim", "ps_r21_glass_rim", "#D2E2E6", .42, .07, .9, .5),
+            ("glass_r16_base", "ps_r21_glass_base", "#DCE9EC", .36, .08, .8, .5),
+            ("glass_r16_water", "ps_r21_glass_water", "#8EC4DA", .40, .05, .7, 0.0)):
+        name = "Interior/" + key
+        m = bpy.data.materials.get(name)
+        if m is None:
+            m = bpy.data.materials["Interior/" + src].copy()
+            m.name = name
+            from interior_engine.materials.pbr import rgba
+            p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            p.inputs["Base Color"].default_value = rgba(color)
+            p.inputs["Alpha"].default_value = alpha
+            p.inputs["Roughness"].default_value = rough
+            p.inputs["Specular IOR Level"].default_value = spec
+            p.inputs["Transmission Weight"].default_value = trans
+            m.diffuse_color = rgba(color)[:3] + (alpha,)
+            m.roughness = rough
+            m.surface_render_method = "BLENDED"
+            m.use_raytrace_refraction = False
+            m.use_backface_culling = True
+        out["Interior/" + src] = m
+    return out
 
 
 def _ps_spoon(V, F, FM, L=20.0):
@@ -605,16 +684,18 @@ def place_setting(p):
     foot_h = .25
     # r19: lower rim (2.0 cm) over a wider foot (72 % of R): a shallower, narrower gap under the
     # rim, so the shadowed band around the plate base is small; whole dish glazed (_ps_dish).
-    prof, H = dish_profile(R, .6, 2.0, .45, .72, foot_h)
-    _ps_dish(o, "plate", prof, cer, 128, (1, 2, 3))           # foot ring contact only
+    # r21: rounded foot bead standing 0.3 mm clear of the table (no face near-coplanar with it).
+    prof, H = _ps_plate_profile(R, .6, 2.0, .45, .72, foot_h)
+    _ps_dish(o, "plate", prof, cer, 128, (1, 2, 3, 4, 5, 6))  # foot ring contact only
     top = foot_h + .45
     if p["bowl"] == "on":
         bR = p["bowl_diameter"] / 2
         outer = _spline([(bR * .48, 0), (bR * .72, 1.2), (bR * .93, 3.6), (bR, 5.8)], 18)
         bprof = vessel_profile(outer, .4, .55, .2, .5)
-        # r20: the foot ring sits 0.1 mm INTO the (now 0.3 mm dished) well instead of hovering
-        # 0.1 mm above it (near-coincident surfaces z-fought in three.js).
-        _offset(_ps_dish(o, "bowl", bprof, cer, 96, (1, 2, 3)), 0, 0, top - .03)
+        # r21: the bowl's flat foot band used to lie only 0.1 mm under the plate well, parallel
+        # to it (near-coplanar). It now sits 0.6 mm into the well, so the well surface crosses
+        # the bowl's foot flanks at ~35-40 degrees: a clean contact line, no parallel overlap.
+        _offset(_ps_dish(o, "bowl", bprof, cer, 96, (1, 2, 3)), 0, 0, top - .08)
     nap_w, nap_d = 12.0, 24.0
     nap_x = -(R + 1.2 + nap_w / 2)
     nap_top = 0.0
@@ -639,9 +720,16 @@ def place_setting(p):
         before = set(o.children)
         gR, gH = GLASS_SIZES["tumbler"]
         _r17_ps_tumbler(o, "glass", gR, gH, .25, .6)
+        swap = _ps_glass_r21()
         for ob in o.children:
             if ob not in before:
                 ob.location = (gx / 100, gy / 100, 0.0)
+                if ob.type == "MESH":
+                    for i, m in enumerate(ob.data.materials):
+                        if m is not None:
+                            src = m.name.replace("Interior/ps_r20_", "Interior/")
+                            if src in swap:
+                                ob.data.materials[i] = swap[src]
     elif p["glass"] == "wine":
         build_glass(o, "glass", "wine", 1.0, 2.5, .35, gx, gy + .6, hero=True)
     set_dynamic(o, decor=decor_meta(o, "tableware", "rect", "surface", groups=0))

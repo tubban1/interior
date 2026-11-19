@@ -12,6 +12,9 @@ Form-local outdoor-canvas variant of the fabric with a coarser, visible weave.
 channel seams sunk ~1.6 cm below the crown, a finer ~7 mm canvas pitch so the gussets no longer
 read as ticking, and ties whose tails turn to lie along the back edge (bbox depth 56.6 -> 51.0;
 the 45 cm pad depth is the registered default and is unchanged).
+
+2026-11-19 r21: each tie pair is sewn into the rear top piping seam and tied into a small flat bow
+resting against the back gusset (no tabs on the seat, nothing on the ground behind the pad).
 """
 import math
 import bmesh
@@ -157,55 +160,105 @@ def _ribbon(V,F,pts,width,thick):
     F.append((base+3,base+2,base+1,base));e=base+4*(n-1);F.append((e,e+1,e+2,e+3))
 
 
+def _ribbon_on(V,F,pts,nrm,width,thick):
+    """Fabric tape of real thickness along pts whose width lies in the cloth surface (width axis
+    = tangent x surface normal) and whose thickness is along the surface normal, so a tie can lie
+    flat against the curved back gusset and turn sideways (bow loops) without twisting."""
+    n=len(pts);base=len(V)
+    for i,(P,N) in enumerate(zip(pts,nrm)):
+        a=pts[max(i-1,0)];b=pts[min(i+1,n-1)]
+        t=[b[j]-a[j] for j in range(3)];L=math.sqrt(sum(q*q for q in t)) or 1.0
+        t=[q/L for q in t]
+        s=[t[1]*N[2]-t[2]*N[1],t[2]*N[0]-t[0]*N[2],t[0]*N[1]-t[1]*N[0]]
+        L=math.sqrt(sum(q*q for q in s)) or 1.0;s=[q/L for q in s]
+        nv=[s[1]*t[2]-s[2]*t[1],s[2]*t[0]-s[0]*t[2],s[0]*t[1]-s[1]*t[0]]
+        for sw,sn in ((-1,-1),(1,-1),(1,1),(-1,1)):
+            V.append(tuple(P[j]+sw*s[j]*width/2+sn*nv[j]*thick/2 for j in range(3)))
+    for i in range(n-1):
+        a,b=base+4*i,base+4*(i+1)
+        for k in range(4):
+            F.append((a+k,a+(k+1)%4,b+(k+1)%4,b+k))
+    F.append((base+3,base+2,base+1,base));e=base+4*(n-1);F.append((e,e+1,e+2,e+3))
+
+
 def _ties(S):
-    """Four ties, a pair at each rear corner: tucked under the top piping, hanging down the back
-    gusset, bending onto the surface and curving away in soft tails with one loose fold."""
-    # r20: the ties follow the real (crowned, bulged) shell over the back edge and down the
-    # gusset, then on the surface turn sideways and lie along the back edge as limp tails
-    # (no strip sticking straight out behind the pad).
+    """Four ties, a pair at each rear corner, sewn into the rear top piping seam and tied together
+    into a neat flat bow lying against the back gusset, so nothing lies on the seat, on the
+    bench or sticks out behind the pad."""
+    # r21: the ties no longer start as tabs on the seating surface or trail on the ground behind
+    # the pad (reviewer: 6 cm of flat tails behind the 45 cm pad, clipping any backrest). Each
+    # pair now leaves the rear seam from under the top piping cord, drops a few millimetres and is
+    # knotted into a small bow (wrapped knot band, two flat loops, two short splayed tails) that
+    # hugs the back gusset between the top and bottom piping; the whole bow stays within ~1 cm
+    # of the gusset.
     B0,C,zc,rz,ry=S["B0"],S["C"],S["zc"],S["rz"],S["ry"]
     A=S["A"];surf=S["surf"]
     V,F=[],[]
-    ht=TIE_T/2
-    off=ht+.04
-    br=.9                                         # floor bend radius
-    zf=ht+.025;zbot=zf+br
-    R=6.0
+    T=TIE_T;bw=1.6
+    L0=T/2+.04;L1=L0+T+.03;L2=L1+T+.05
+
+    def back(x,z):
+        lo,hi=-(C-rz)-60.0,(C-rz)+60.0
+        for _ in range(48):
+            m=(lo+hi)/2
+            if surf((x,B0+20.0,m))[2]<z:lo=m
+            else:hi=m
+        return surf((x,B0+20.0,(lo+hi)/2))
+
+    def at(x,z,o):
+        p=back(x,z);px=back(x+.2,z);pz=back(x,z+.2)
+        u=[pz[j]-p[j] for j in range(3)];v=[px[j]-p[j] for j in range(3)]
+        n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+        L=math.sqrt(sum(q*q for q in n)) or 1.0;n=[q/L for q in n]
+        if n[1]<0:n=[-q for q in n]
+        return tuple(p[j]+n[j]*o for j in range(3)),tuple(n)
+
+    def tape(path,width):
+        pts,nrm=[],[]
+        for x,z,o in path:
+            P,N=at(x,z,o);pts.append(P);nrm.append(N)
+        _ribbon_on(V,F,pts,nrm,width,T)
+
+    zt=S["zc"]+(C-rz)+rz*.5               # under the top piping cord (sewn into the seam)
+    f=max(.4,min(1.0,(zt-1.0)/4.36))      # bow shrinks on thin pads to stay above the bottom cord
+    zk=zt-2.0*f                           # knot centre
     for side in (-1,1):
         xc=side*(A-14.0)
-        for k,(turn,length) in ((-1,(96.0,9.0)),(1,(82.0,10.0))):
-            x0=xc+k*side*1.6
-            ld=k*side                              # inner tie turns inward, outer outward
-            pts=[]
-            for yy in (B0-ry-2.4,B0-ry-1.2):       # tail end tucked into the top seam
-                p=surf((x0,yy,C+1.0));pts.append((p[0],p[1],p[2]+off))
-            for j in range(0,13):                  # over the piped edge, riding over the cord
-                th=math.radians(90*j/12)
-                p=surf((x0,B0-ry+R*math.sin(th),(C-rz)+R*math.cos(th)))
-                o2=off+.75*math.sin(2*th)**2
-                pts.append((p[0],p[1]+o2*math.sin(th),p[2]+o2*math.cos(th)))
-            nd=10                                  # down the upper gusset, following its bulge
-            for j in range(1,nd+1):
-                zl=(C-rz)*(1-j/nd)
-                p=surf((x0,B0+R,zl));pts.append((p[0],p[1]+off,p[2]))
-            yh=pts[-1][1]
-            ztop=pts[-1][2];nh=max(2,int((ztop-zbot)/.7))
-            for j in range(1,nh+1):                # hangs free below the belly of the gusset
-                z=ztop+(zbot-ztop)*j/nh
-                pts.append((x0,yh+.05*math.sin(math.pi*j/nh),z))
-            cy,cz=yh+br,zbot
-            for j in range(1,7):
-                a=math.radians(90*j/6)
-                pts.append((x0,cy-br*math.cos(a),cz-br*math.sin(a)))
-            x,y=pts[-1][0],pts[-1][1]
-            n=int(length/.4)
-            for j in range(1,n+1):
-                t=j/n;q=min(1.0,t/.45)
-                hd=math.radians(turn*(3*q*q-2*q*q*q)+7*math.sin(math.pi*t*1.6)*t)
-                x+=ld*math.sin(hd)*length/n;y+=math.cos(hd)*length/n
-                fold=.38*math.sin(math.pi*(t-.5)/.3)**2 if .5<t<.8 else 0.0
-                pts.append((x,y,zf+fold))
-            _ribbon(V,F,pts,TIE_W,TIE_T)
+        # two ties sewn into the seam, converging into the knot
+        for k in (-1,1):
+            n=8;path=[]
+            for j in range(n+1):
+                t=j/n;e=t*t*(3-2*t)
+                path.append((xc+k*(.95-.5*e),zt-(zt-(zk+.4*f))*t,-.05+(L0+.05)*min(1.0,t*2.5)))
+            tape(path,bw)
+        # two flat loops, one each side of the knot, tucked under the knot band: a straight run
+        # out, a round tip (radius above half the tape width, so the tape never folds over itself)
+        # and a straight run back one layer higher
+        for k in (-1,1):
+            rr=max(.7,.95*f);lw=min(1.1,1.15*rr);Lp=3.4
+            cx,cz=xc+k*(Lp-rr),zk-.12*f
+            raw=[]
+            for j in range(25):                    # eases into the tip tangentially (no kink)
+                t=j/24;raw.append((xc+k*.25+(cx-xc-k*.25)*t,zk+(cz+rr-zk)*math.sin(math.pi*t/2),0.0))
+            for j in range(1,24):
+                a=math.radians(90-180*j/24);raw.append((cx+k*rr*math.cos(a),cz+rr*math.sin(a),j/24))
+            for j in range(1,25):
+                t=j/24;raw.append((cx+(xc+k*.25-cx)*t,cz-rr+(zk-.05*f-(cz-rr))*(1-math.cos(math.pi*t/2)),1.0))
+            path=[(x,z,L1+(L1-L0+.02)*u) for x,z,u in raw]
+            tape(path,lw)
+        # two short tails falling from under the knot, splaying slightly
+        for k in (-1,1):
+            n=12;path=[];zb=zk-.2-1.6*f
+            for j in range(n+1):
+                t=j/n
+                path.append((xc+k*(.3+1.25*t+.25*math.sin(math.pi*t)),zk-.2-(zk-.2-zb)*t,L0))
+            tape(path,1.4)
+        # wrapped knot band over the crossing (dives back to the cloth at both ends)
+        n=10;path=[]
+        for j in range(n+1):
+            t=j/n;x=xc-.85+1.7*t
+            path.append((x,zk+.04*math.sin(math.pi*t),L0+(L2-L0)*math.sin(math.pi*t)**.6))
+        tape(path,1.5)
     return V,F
 
 
@@ -280,11 +333,11 @@ def generate(p):
             st=line(o,"topstitch_%d_%s"%(si,"a" if off<0 else "b"),P,.9,m)
             st.data.materials[0]=canvas
 
-    # ---- four ties: a pair at each rear corner, hanging and falling into soft tails
+    # ---- four ties: a pair at each rear corner, sewn into the rear seam and tied in a flat bow
     V,F=_ties(S)
-    ties=_fix_normals(mesh_object(o,"tie_ribbons",V,F,[m],smooth=True))
+    ties=_fix_normals(mesh_object(o,"tie_ribbons",V,F,[m],smooth=False))   # r21: flat: tight bow folds gave split corner normals
     ties.data.materials[0]=canvas
-    set_dynamic(o,component_rules={"topology":"one boxed shell with a single crowned top panel and two shallow stitched channel seams, contrast top/bottom edge piping, tone-on-tone double topstitching, four paired rear-corner ties hanging into soft tails",
+    set_dynamic(o,component_rules={"topology":"one boxed shell with a single crowned top panel and two shallow stitched channel seams, contrast top/bottom edge piping, tone-on-tone double topstitching, four rear-seam ties, each pair tied in a flat bow against the back gusset",
         "material_slots":{"shell":m,"piping":trim,"topstitch":m,"ties":m},"stretch_zone":["width","depth"]})
     return o
 
