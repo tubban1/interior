@@ -141,3 +141,12 @@ Windows CI 上没有 unix socket，这组数据库测试会明确 skip；Ubuntu 
 6. Neon `v2-preview` 分支在第 3 步之后再建。ChatGPT 已核实 Neon 是 Free 计划（每个项目含 10 个分支），Interior 项目目前有 2 个分支。新分支计算资源设为可缩容到零，在 Free 额度内不产生费用。
 
 **关于 `.vercelignore` 的依据**：Vercel 文档说 `.vercelignore` 放在项目根目录，但在设置了 Root Directory 的情况下，Git 部署的行为文档和社区说法并不完全一致。所以 V1 的排除效果必须靠第 5 步的真实 Git 部署来确认，不能只靠阅读文档下结论。
+
+## 8. 2026-11-19 所有者决定：暂停新增 Vercel Preview
+
+- 所有者决定**暂停新建任何 Vercel 项目**，包括 `interior-v2-preview` 和临时的 `interior-v1-bundle-check`。原因：Vercel Pro 将在 2026-11-29 续费，团队正在评估迁移到"Cloudflare 入口 + Linux VPS + Neon + R2"。§7 的真实部署步骤 1–6 **一律不执行**，没有创建过任何资源。
+- **新的验证目标**：V1 隔离和 V2 打包的真实验证，改在最终确定的生产或预览托管平台上做（可能是 VPS），与 Interior 迁移试点一起进行。
+  - `stage_preview.py` 生成的是普通的 FastAPI 目录，入口是 `main.py` 里的 `app`，可以直接用 uvicorn 在 VPS 上运行，不依赖 Vercel。
+  - `verify_bundle.py` 读取任意文件路径清单，同样可以用来检查 VPS 上部署产物的目录。
+- **在此之前的安全边界**：#162、#163、#164 都保持 Draft，**不合并到 `main`**，所以生产环境（`interior.world2.co/mcp`）的任何构建都不会包含 V2 代码。
+- **建议的复审口径**：BLOCKER 1（幂等回执）可以按现有证据复审；BLOCKER 2 的设计部分（V1 和 V2 分开打包、检查脚本、本地测试）可以复审，"真实部署证明"作为**合并前的门禁**保留，不作为 M1 存储功能本身的门禁。
