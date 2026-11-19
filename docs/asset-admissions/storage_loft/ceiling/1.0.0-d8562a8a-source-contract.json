@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "family": "storage_loft",
+  "form": "ceiling",
+  "generator": "interior_engine.catalog.items.storage_loft:ceiling",
+  "params": {
+    "crossbars": {
+      "default": 9,
+      "description": "Actual slatted structural crossbars",
+      "maximum": 14,
+      "minimum": 7,
+      "type": "integer",
+      "unit": "count"
+    },
+    "depth": {
+      "default": 75,
+      "description": "Overhead rack platform depth",
+      "maximum": 100,
+      "minimum": 65,
+      "type": "number",
+      "unit": "cm"
+    },
+    "drop": {
+      "default": 60,
+      "description": "Drop below ceiling mounting rails",
+      "maximum": 85,
+      "minimum": 40,
+      "type": "number",
+      "unit": "cm"
+    },
+    "metal": {
+      "default": "metal_dark",
+      "description": "Hanging side rails",
+      "enum": [
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "shelves": {
+      "default": "oak",
+      "description": "Open storage slats",
+      "enum": [
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 190,
+      "description": "Overhead garage platform span",
+      "maximum": 240,
+      "minimum": 150,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.storage_loft:ceiling",
+    "param_keys": [
+      "crossbars",
+      "depth",
+      "drop",
+      "metal",
+      "shelves",
+      "width"
+    ],
+    "schema_sha256": "7dcd059dded55d30b6b86f72a62ff5b18b7c5ef0ecd810d9ca0f1b2f920ee49c"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/storage_loft.json + parameter_system.native_descriptors at registry commit 125ddadb7d691008515cca4a4712572d28163c39; GLB built from generator source at ab1c35f8b350e3068839ccb65622503861114055",
+  "registry_commit": "125ddadb7d691008515cca4a4712572d28163c39",
+  "generator_source_commit": "ab1c35f8b350e3068839ccb65622503861114055"
+}

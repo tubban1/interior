@@ -1,0 +1,139 @@
+{
+  "actual_params": {
+    "body": "lacquer_cream",
+    "depth": 16,
+    "height": 75,
+    "width": 65
+  },
+  "bbox_cm": {
+    "max": [
+      32.5,
+      9.15,
+      75.0
+    ],
+    "min": [
+      -32.5,
+      -11.73,
+      0.0
+    ],
+    "size": [
+      65.0,
+      20.88,
+      75.0
+    ]
+  },
+  "clamps": [],
+  "family": "mirror_cabinet",
+  "form": "single",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/r11_bath_chrome",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/r13_mirror_silver",
+        "mean_srgb": [
+          0.949,
+          0.9647,
+          0.9647
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 23,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "mirror_cabinet_single_603d6aa62d93a8d9",
+  "layout_rules": [
+    {
+      "description": "Illustrative placement; plumbing, safety and mounting require engineering review.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        32.5,
+        9.15,
+        75.0
+      ],
+      "min": [
+        -32.5,
+        -11.73,
+        0.0
+      ],
+      "size": [
+        65.0,
+        20.88,
+        75.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 50
+    },
+    "description": "Mirrored hinged door on a shelved bathroom cabinet",
+    "mount": "wall",
+    "role": "bathroom",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "ac6712d382929edd0f5176d609dc935fec3cca80592b29025ed07001bf44e564",
+  "version": "1.0"
+}

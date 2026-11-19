@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:shower_head/form:handheld",
+  "attempt_id": "claude-c1-shower-head-handheld-ab1c35f",
+  "contract_sha256": "3d26ac91b845a208591cafb6669ccf127335944efc774df98376cb5b4371d512",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T01:29:46.260416+00:00",
+  "previous_packet_sha256": "8b2fa9fc51aa0c5d769315487d60b65cc70b753ce345d8fd4e686a9e59ae9a44",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e207433764b235e6a06151809cec352b5023686a42a760989141e21e234608af"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "faaddef1533a596e55936f007cf429fa3842dc1b37120814492498f7b6a65b1e"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "6eba42cf4093072abf6e304526fa8f5ee812997e30ae7f741c4b2ffb06ed899c"
+    }
+  ]
+}

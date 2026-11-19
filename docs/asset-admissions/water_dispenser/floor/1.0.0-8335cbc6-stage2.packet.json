@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:water_dispenser/form:floor",
+  "attempt_id": "claude-c1-water-dispenser-floor-ab1c35f",
+  "contract_sha256": "2038281a50561a36ca498cccc66bb1439ad377e6aa0bea9c22e5f3a5f2299fb6",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T01:29:51.027171+00:00",
+  "previous_packet_sha256": "72f6c52cba701102ff431f028870e5fdc751afb0f7851a82b4e2f288622c3b3b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8335cbc6adce1b1c81ddfa27a915e84623f73a760db62ccf6f3282ca507900e4"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "2dd2e71da6541557776df40eb56b59ed11f010b3417d0834d7af5ba25aedbece"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "3d5ebfc5afe724445c33f6780cc8b12e979566c2402cc49f6addfac133c79a74"
+    }
+  ]
+}

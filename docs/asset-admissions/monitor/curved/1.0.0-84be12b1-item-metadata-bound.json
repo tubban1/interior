@@ -1,0 +1,139 @@
+{
+  "actual_params": {
+    "depth": 24,
+    "finish": "oak",
+    "height": 52,
+    "width": 82
+  },
+  "bbox_cm": {
+    "max": [
+      40.743,
+      4.271,
+      51.7
+    ],
+    "min": [
+      -40.743,
+      -12.0,
+      0.0
+    ],
+    "size": [
+      81.486,
+      16.271,
+      51.7
+    ]
+  },
+  "clamps": [],
+  "family": "monitor",
+  "form": "curved",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 13,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "monitor_curved_73e300f8a139ec8b",
+  "layout_rules": [
+    {
+      "description": "Reference clearance and placement only",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        40.743,
+        4.271,
+        51.7
+      ],
+      "min": [
+        -40.743,
+        -12.0,
+        0.0
+      ],
+      "size": [
+        81.486,
+        16.271,
+        51.7
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "curvature_radius_cm": 150.0,
+      "material_slots": {
+        "base_top": "oak",
+        "bezel": "rubber_black",
+        "display": "display_gloss_black",
+        "housing": "metal_dark"
+      },
+      "topology": "single continuous curved panel (bezel shell, inset display, rear housing), tilt hinge, neck and base"
+    },
+    "description": "Distinct functional topology for monitor/curved; reference asset only, no safety certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "ed03fde8befe810188b64949d7ecac42a7b480f0da226cd50114ed75cc58916c",
+  "version": "1.0"
+}

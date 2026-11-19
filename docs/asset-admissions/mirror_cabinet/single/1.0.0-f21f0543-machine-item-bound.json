@@ -1,0 +1,147 @@
+{
+  "ok": true,
+  "sha256": "f21f05436c96e29657a78239fc2aae23f8416e43f7748fafdea7908106dd86d6",
+  "blender_reimport": true,
+  "item_metadata_sha256": "4132f65b54c4462fed6bc1ddd5eb8cd36ca96d47c42cc0e833b31cd20de0b1cf",
+  "facts": {
+    "bbox_cm": [
+      65.0,
+      20.88,
+      75.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 6,
+        "materials": {
+          "Interior/lacquer_cream": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9182,
+              0.887,
+              0.8265
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.9178,
+              0.8896,
+              0.8272
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_light": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.742,
+              0.7381,
+              0.7147
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0038,
+            "mean_srgb": [
+              0.742,
+              0.7381,
+              0.7185
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/r11_bath_chrome": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/r13_mirror_silver": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.949,
+              0.9647,
+              0.9647
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.949,
+              0.9647,
+              0.9647
+            ],
+            "normal_map": false,
+            "transmission": 0.0,
+            "uses_image": false
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 10,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T01:29:44.732861+00:00"
+}

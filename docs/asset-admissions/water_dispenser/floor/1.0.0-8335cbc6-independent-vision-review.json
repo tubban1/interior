@@ -1,0 +1,34 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "water_dispenser/floor",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "source_glb_sha256": "8335cbc6adce1b1c81ddfa27a915e84623f73a760db62ccf6f3282ca507900e4",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f15\\renders\\water_dispenser__floor\\sheet.png",
+  "observations": "Cream-lacquer floor dispenser 40 x 42 x 125 cm with black control fascia, red and blue taps, recessed drip tray with grille, side vents, rear exposed condenser coil and rubber feet. Blue translucent bottle sits on a steel collar; materials read correctly and parts are connected. Slightly utilitarian style but coherent and well finished.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "8335cbc6adce1b1c81ddfa27a915e84623f73a760db62ccf6f3282ca507900e4",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "4000335cc7e0f280ac11f2f1dd21899d870df09dfac025a38074b694c75e41eb"
+  },
+  "reviewed_utc": "2026-11-19T01:28:30.296049+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

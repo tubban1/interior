@@ -1,0 +1,206 @@
+{
+  "actual_params": {
+    "depth": 42,
+    "finish": "lacquer_cream",
+    "height": 125,
+    "width": 40
+  },
+  "bbox_cm": {
+    "max": [
+      19.95,
+      20.9,
+      125.0
+    ],
+    "min": [
+      -19.95,
+      -21.0,
+      0.0
+    ],
+    "size": [
+      39.9,
+      41.9,
+      125.0
+    ]
+  },
+  "clamps": [],
+  "family": "water_dispenser",
+  "form": "floor",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/berry_red",
+        "mean_srgb": [
+          0.5653,
+          0.1552,
+          0.2115
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.4286
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic_charcoal",
+        "mean_srgb": [
+          0.3298,
+          0.3222,
+          0.3025
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/dispenser_bottle_pet_r13",
+        "mean_srgb": [
+          0.5255,
+          0.702,
+          0.7843
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/dispenser_shell_lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/dispenser_water_r13",
+        "mean_srgb": [
+          0.3725,
+          0.6235,
+          0.7765
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fabric_ink",
+        "mean_srgb": [
+          0.267,
+          0.3235,
+          0.3834
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_ceramic_black",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leaf_green",
+        "mean_srgb": [
+          0.344,
+          0.4164,
+          0.2513
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 53,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "water_dispenser_floor_15e3b9e48e25eab6",
+  "layout_rules": [
+    {
+      "description": "Position and clearances must follow installation constraints; decorative model not a safety-certified device.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        19.95,
+        20.9,
+        125.0
+      ],
+      "min": [
+        -19.95,
+        -21.0,
+        0.0
+      ],
+      "size": [
+        39.9,
+        41.9,
+        125.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 42,
+      "side": 10
+    },
+    "component_rules": {
+      "drip_tray": "on the pocket floor",
+      "fluid": "illustrative only",
+      "hot_cold_taps": 2,
+      "water_bottle": "inverted PET shell with water"
+    },
+    "description": "water_dispenser/floor: independent physical subassemblies including functional geometry, true part names and assembly constraints. Illustrative only, no operating or safety certification.",
+    "mount": "floor",
+    "role": "appliances",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "28d449b88d463c208ef8a5270c7b7a004accda74cc2bb70a6df7f14aac30116f",
+  "version": "1.0"
+}

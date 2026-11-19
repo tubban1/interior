@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:toilet_paper_holder/form:stand",
+  "attempt_id": "claude-c1-toilet-paper-holder-stand-ab1c35f",
+  "contract_sha256": "4de97a967d0b124b6a2d67ca5f613680ad9bcf98f4d94fa778fb61856ea1ee90",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T01:37:07.092778+00:00",
+  "previous_packet_sha256": "4c2a43631d151e6f543a5b7b67a75144eef85213a68c4975cb2da9e638c9da41",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f21affa70416c7ed7d9791077b8e534543cdb395f37d38f6303f9cfeb6671c7f"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "4f85cbeb70a37edf7daa8b5062ac2b5601736cea34bcaebccadd3ba3f11c8f5e"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "3045f24a29082f1406ee2d33ad6eb94d6909a274c1afff2bc222f3d5e57dcbf5"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "9a6a404b849f1f08cbdd194850aebf33632bfd73b5f5e2f437a9cae0553f4813"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "ab6a76d653af8dcd09f93c3c379ba8b26e9b9d14ebd1ee4eebe4d3cd928c76f7"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "8216e5c699defb938f340e59696482dc40876b2e6363f7a043964921aac01487"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "6561ae1a3556ab727ea5f62a879d9261406ad2c98883682810fe9bbea5b33d98"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "f0d66258bc7917c2aaeb8068fd42504334ca677f0fc19c3029f3df1882a96f1c"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "d9878e2a273a5a1f1b550d53ddca2b135a5b24a7346c641f2a359662ef9c12f3"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "f630988e6548a3581e54e8699f8c9b07e184f5d14143ff0572019c45aceee44b"
+    }
+  ]
+}

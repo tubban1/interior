@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "family": "toilet_paper_holder",
+  "form": "stand",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:paper_holder",
+  "params": {
+    "finish": {
+      "default": "stainless",
+      "description": "Finish",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 67,
+      "description": "Stand height",
+      "maximum": 85,
+      "minimum": 48,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:paper_holder",
+    "param_keys": [
+      "finish",
+      "height"
+    ],
+    "schema_sha256": "877338806cf005d510f1fdce31020bfbc9968e19fd3f495830db6ef917a7d0a5"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/toilet_paper_holder.json + parameter_system.native_descriptors at registry commit 125ddadb7d691008515cca4a4712572d28163c39; GLB built from generator source at ab1c35f8b350e3068839ccb65622503861114055",
+  "registry_commit": "125ddadb7d691008515cca4a4712572d28163c39",
+  "generator_source_commit": "ab1c35f8b350e3068839ccb65622503861114055"
+}

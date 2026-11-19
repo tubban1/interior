@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "family": "mirror_cabinet",
+  "form": "single",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:mirror_cabinet",
+  "params": {
+    "body": {
+      "default": "lacquer_cream",
+      "description": "Cabinet body",
+      "enum": [
+        "oak",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 16,
+      "description": "Depth",
+      "maximum": 26,
+      "minimum": 12,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 75,
+      "description": "Height",
+      "maximum": 110,
+      "minimum": 50,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 65,
+      "description": "Width",
+      "maximum": 100,
+      "minimum": 45,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_bath10:mirror_cabinet",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "056b5d9ab6b8ff6e8c46606533ebdcab7d1b71c8c82624ab9088875b318fe11f"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/mirror_cabinet.json + parameter_system.native_descriptors at registry commit 125ddadb7d691008515cca4a4712572d28163c39; GLB built from generator source at ab1c35f8b350e3068839ccb65622503861114055",
+  "registry_commit": "125ddadb7d691008515cca4a4712572d28163c39",
+  "generator_source_commit": "ab1c35f8b350e3068839ccb65622503861114055"
+}

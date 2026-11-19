@@ -1,0 +1,80 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.23,
+    0.23,
+    0.67
+  ],
+  "imported_object_count": 15,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/gift_kraft": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7238,
+          0.5659,
+          0.394
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.003,
+        "mean_srgb": [
+          0.7268,
+          0.566,
+          0.3934
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/r11_bath_chrome": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/r13_tissue_embossed": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.9307,
+          0.9153,
+          0.8828
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0053,
+        "mean_srgb": [
+          0.9312,
+          0.9117,
+          0.8881
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 14,
+  "ok": true,
+  "sha256": "f21affa70416c7ed7d9791077b8e534543cdb395f37d38f6303f9cfeb6671c7f"
+}

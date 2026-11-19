@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "wall_tapestry",
+  "form": "macrame",
+  "generator": "interior_engine.catalog.items.wall_tapestry:macrame",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 5,
+      "description": "External depth cm",
+      "maximum": 6.0,
+      "minimum": 4.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 105,
+      "description": "External height cm",
+      "maximum": 126.0,
+      "minimum": 84.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 72,
+      "description": "External width cm",
+      "maximum": 86.4,
+      "minimum": 57.6,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.wall_tapestry:macrame",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "bcb7747978958096e453526875516e863e2386e30f54c655cf1faecdfae5453d"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/wall_tapestry.json + parameter_system.native_descriptors at registry commit 125ddadb7d691008515cca4a4712572d28163c39; GLB built from generator source at ab1c35f8b350e3068839ccb65622503861114055",
+  "registry_commit": "125ddadb7d691008515cca4a4712572d28163c39",
+  "generator_source_commit": "ab1c35f8b350e3068839ccb65622503861114055"
+}

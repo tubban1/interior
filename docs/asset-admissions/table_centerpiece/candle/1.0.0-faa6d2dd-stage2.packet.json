@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:table_centerpiece/form:candle",
+  "attempt_id": "claude-c1-table-centerpiece-candle-ab1c35f",
+  "contract_sha256": "62b8cc52d9eeb64c894ed2215a4dfd85506020bf79a6683d773030220b015974",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T01:29:48.588830+00:00",
+  "previous_packet_sha256": "6745bd1bf87c89a9727def7ba85e3520ffd3f3c61d4ea738b2c5b4dea853f9fd",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "faa6d2dd2f2d77d69710a31b8f9eecded53250efd5fb430ee5b96118d75891ea"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "b1bca265e612e1bff2b8757a08c0d7d9d7f6fac0c1e85513db4bc819f28d56a9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "32afaca4004cd1fcb1ad2c170709486fe1e66fdde39d5cdf56f97387d0dc140c"
+    }
+  ]
+}

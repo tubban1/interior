@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "family": "locker",
+  "form": "single",
+  "generator": "interior_engine.catalog.items.locker:single",
+  "params": {
+    "depth": {
+      "default": 51,
+      "description": "Locker depth",
+      "maximum": 58,
+      "minimum": 45,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 190,
+      "description": "Locker height",
+      "maximum": 215,
+      "minimum": 165,
+      "type": "number",
+      "unit": "cm"
+    },
+    "interior": {
+      "default": "oak",
+      "description": "Inner shelf material",
+      "enum": [
+        "oak",
+        "walnut",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "metal": {
+      "default": "lacquer_sage",
+      "description": "Painted locker colour",
+      "enum": [
+        "lacquer_sage",
+        "metal_dark",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 48,
+      "description": "Single locker outside width",
+      "maximum": 64,
+      "minimum": 42,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.locker:single",
+    "param_keys": [
+      "depth",
+      "height",
+      "interior",
+      "metal",
+      "width"
+    ],
+    "schema_sha256": "17c84a7bdede72487a6c9916121b2c8c8fe0f9dd499b00cdf2d79db6af98a645"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/locker.json + parameter_system.native_descriptors at registry commit 125ddadb7d691008515cca4a4712572d28163c39; GLB built from generator source at ab1c35f8b350e3068839ccb65622503861114055",
+  "registry_commit": "125ddadb7d691008515cca4a4712572d28163c39",
+  "generator_source_commit": "ab1c35f8b350e3068839ccb65622503861114055"
+}

@@ -1,0 +1,76 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    1.9,
+    0.75,
+    0.65
+  ],
+  "imported_object_count": 43,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/oak": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0021,
+        "mean_srgb": [
+          0.7156,
+          0.564,
+          0.3902
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/stainless": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/storage_loft_steel_r13": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.3882,
+          0.4,
+          0.4157
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.3882,
+          0.4,
+          0.4157
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 42,
+  "ok": true,
+  "sha256": "d8562a8a7f0f78d0c08174f610e41236c388fd3495f6f82d5a58e5d21e5be5ad"
+}

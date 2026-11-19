@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:storage_loft/form:ceiling",
+  "attempt_id": "claude-c1-storage-loft-ceiling-ab1c35f",
+  "contract_sha256": "3b29abb2ffcdff34a5d28df4abe96e6ca534faa3edbee2f99c0bbcd9d881da9c",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T01:29:47.870446+00:00",
+  "previous_packet_sha256": "c21337df433ee36eb1ee125fc9ab3d82befa0ecd1d730f9d96967c2de1237ee3",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "d8562a8a7f0f78d0c08174f610e41236c388fd3495f6f82d5a58e5d21e5be5ad"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "1643f91d6ca6d1fbae2425d57da390002b6fc6aeed9c76fb0ae9ea3948b369ba"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "e61a5b5173b02a3e0675d8325d9034617b38c81d416f2c968dd8994f98e0942c"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "7ab548509c81e8173482d5dce4ea8a08ec25f114525f2fb8f1dba3ab44d206c5"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "a3c8568685a807e4ed43f360040bb8e23114d92a1a320f793b9bdcf3332b6560"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "b35db5def15724638e0ecffd570633dbe103b5ca520d307cda0b4482150834d7"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "9ee4f78515c9caa3dd2987281d9f9322482bede335bab65aea4ac6fb4ddd5e32"
+    }
+  ]
+}

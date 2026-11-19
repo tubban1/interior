@@ -1,0 +1,35 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "monitor/curved",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "source_glb_sha256": "84be12b1107a413bb456476b6664a3202e974a50f15c216a90304c0040fd6c1b",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f15\\renders\\monitor__curved\\sheet.png",
+  "observations": "Ultrawide curved monitor 81x16x52 cm with concave screen, rear housing and VESA plate, dark column and oak base. Glossy panel shows plausible reflections; the bezel mark is a generic plate, not a brand. Stand attaches properly to the back.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "front.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "84be12b1107a413bb456476b6664a3202e974a50f15c216a90304c0040fd6c1b",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "72c06cbc159a1fd14ff142eea912f787d45e3cac4b5583af941fa932e2393f54"
+  },
+  "reviewed_utc": "2026-11-19T01:28:42.562567+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

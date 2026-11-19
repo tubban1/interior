@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:toilet_paper_holder/form:stand",
+  "attempt_id": "claude-c1-toilet-paper-holder-stand-ab1c35f",
+  "contract_sha256": "4de97a967d0b124b6a2d67ca5f613680ad9bcf98f4d94fa778fb61856ea1ee90",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T01:29:49.320346+00:00",
+  "previous_packet_sha256": "a6b87a7d408bfd6dc6f2d6c323d2cfc4ac3509b25cb7be149fdffa18d8a8fc2a",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f21affa70416c7ed7d9791077b8e534543cdb395f37d38f6303f9cfeb6671c7f"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "21417d822714b818fe98e98387b9fc19b23cc83204c94224c5d6c9aeae99e76b"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "65d9e20a4271f2662ef49dff5224a5eff527992f32a38aea657a1c830ca84640"
+    }
+  ]
+}

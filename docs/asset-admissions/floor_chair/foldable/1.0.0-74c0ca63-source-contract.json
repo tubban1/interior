@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "family": "floor_chair",
+  "form": "foldable",
+  "generator": "interior_engine.catalog.items.floor_chair:foldable",
+  "params": {
+    "back_height": {
+      "default": 70,
+      "description": "Back rest inclined length",
+      "maximum": 85,
+      "minimum": 58,
+      "type": "number",
+      "unit": "cm"
+    },
+    "depth": {
+      "default": 64,
+      "description": "Floor seat depth",
+      "maximum": 75,
+      "minimum": 58,
+      "type": "number",
+      "unit": "cm"
+    },
+    "fabric": {
+      "default": "linen_oat",
+      "description": "Back/seat upholstery",
+      "enum": [
+        "linen_oat",
+        "sofa_fabric",
+        "fabric_clay"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "frame": {
+      "default": "oak",
+      "description": "Wood side support",
+      "enum": [
+        "oak",
+        "walnut",
+        "dark_wood"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "hardware": {
+      "default": "brass",
+      "description": "Hinge pins",
+      "enum": [
+        "brass",
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "recline_deg": {
+      "default": 23,
+      "description": "Recline from vertical in degrees (source unit overridden below)",
+      "maximum": 34,
+      "minimum": 12,
+      "type": "number",
+      "unit": "degrees"
+    },
+    "width": {
+      "default": 63,
+      "description": "Floor-chair outside seat width",
+      "maximum": 74,
+      "minimum": 53,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.floor_chair:foldable",
+    "param_keys": [
+      "back_height",
+      "depth",
+      "fabric",
+      "frame",
+      "hardware",
+      "recline_deg",
+      "width"
+    ],
+    "schema_sha256": "460415b3c90ac1109e3b63b0ac6830f07d234a4173f618612493e1c0543447a6"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/floor_chair.json + parameter_system.native_descriptors at registry commit 125ddadb7d691008515cca4a4712572d28163c39; GLB built from generator source at ab1c35f8b350e3068839ccb65622503861114055",
+  "registry_commit": "125ddadb7d691008515cca4a4712572d28163c39",
+  "generator_source_commit": "ab1c35f8b350e3068839ccb65622503861114055"
+}

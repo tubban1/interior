@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:mirror_cabinet/form:single",
+  "attempt_id": "claude-c1-mirror-cabinet-single-ab1c35f",
+  "contract_sha256": "a7b091db67f15d198a82544acfdc5f477091b35ffd23dd0f2c7cc5c4be70d1c0",
+  "source_commit": "ab1c35f8b350e3068839ccb65622503861114055",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T01:29:44.768903+00:00",
+  "previous_packet_sha256": "bbeb6220723fc6e805947fb1e3535cb2f3ad1e614e3567376c3f416de9747a0c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f21f05436c96e29657a78239fc2aae23f8416e43f7748fafdea7908106dd86d6"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "63adee1b9b965462a84b4fea1ccffc898f6b30b995153993ce3f77b8478b0ebf"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "b8a0f223a817e506f82470a7f364849d30b351d61ede9ff598a625c4d97c86c6"
+    }
+  ]
+}
