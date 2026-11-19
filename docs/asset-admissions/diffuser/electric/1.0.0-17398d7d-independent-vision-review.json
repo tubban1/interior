@@ -1,0 +1,39 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "diffuser/electric",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "source_glb_sha256": "17398d7d35981bb8e4e821286787229e5b9d430bb905fcf85bd1d0823fdef258",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f20\\renders\\diffuser__electric\\sheet.png",
+  "observations": "A tapered conical sage-green ceramic-look cover with even vertical fluting and a narrow rolled neck with a dark mist outlet, sitting on a dark metal plinth with a warm glowing LED seam ring. The front of the plinth has two stainless buttons and a small status LED. Every view shows clean seams, the cover sits flush on the ring, there are no floating parts, and the three.js browser views match the EEVEE renders. At 14 x 14 x 26 cm it is on the tall side for a home aroma diffuser, but that is still plausible.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json",
+    "browser/desktop_fitted.png",
+    "browser/mobile_fitted.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "17398d7d35981bb8e4e821286787229e5b9d430bb905fcf85bd1d0823fdef258",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "9fdf67cbdd7cfb0d58c8f9c236d00fe05cd4e2efcbc0ecb32a9ce6ba96176e5c"
+  },
+  "reviewed_utc": "2026-11-19T12:45:10.602004+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

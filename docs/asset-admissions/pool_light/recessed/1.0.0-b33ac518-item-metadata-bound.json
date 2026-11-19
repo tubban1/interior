@@ -1,0 +1,151 @@
+{
+  "actual_params": {
+    "depth": 12,
+    "diameter": 22,
+    "housing": "stainless",
+    "lens": "glass_opal"
+  },
+  "bbox_cm": {
+    "max": [
+      11.0,
+      9.5,
+      22.0
+    ],
+    "min": [
+      -11.0,
+      -2.5,
+      0.0
+    ],
+    "size": [
+      22.0,
+      12.0,
+      22.0
+    ]
+  },
+  "clamps": [],
+  "family": "pool_light",
+  "form": "recessed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/bulb_string_lit",
+        "mean_srgb": [
+          1.0,
+          0.9451,
+          0.8392
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/glass_opal",
+        "mean_srgb": [
+          0.9569,
+          0.9451,
+          0.9176
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 33,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "pool_light_recessed_6adb35fb411a25c6",
+  "layout_rules": [
+    {
+      "description": "Do not use as engineering cutout or electrical product without pool-specific code and watertight qualification.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        11.0,
+        9.5,
+        22.0
+      ],
+      "min": [
+        -11.0,
+        -2.5,
+        0.0
+      ],
+      "size": [
+        22.0,
+        12.0,
+        22.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 18
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "electrical_code_review_required": true,
+        "underwater_IP_certification": false
+      },
+      "fixed_parts": [
+        "recess_shell",
+        "circular_face_bezel",
+        "watertight_lens_proxy"
+      ],
+      "material_slots": {
+        "gasket": "dark_metal",
+        "housing": "metal",
+        "lens": "glass"
+      },
+      "repeat_modules": [
+        "radial_fastener_0",
+        "radial_fastener_1",
+        "radial_fastener_2",
+        "radial_fastener_3",
+        "radial_fastener_4",
+        "radial_fastener_5"
+      ]
+    },
+    "description": "Pool recessed light with bezel gasket, real glass lens shell and six fixing screws; not a functional certified underwater electrical product.",
+    "mount": "wall",
+    "role": "lighting",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "4924b53fab97714134a35d06efd1410b4dd28f0799240fd6958a386e76f740bb",
+  "version": "1.0"
+}

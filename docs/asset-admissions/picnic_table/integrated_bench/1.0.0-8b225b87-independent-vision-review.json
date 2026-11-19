@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "picnic_table/integrated_bench",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "source_glb_sha256": "8b225b872299d0a9298240e148a5f66cdd65a842207576792619ce9fb286fe48",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f20\\renders\\picnic_table__integrated_bench\\sheet.png",
+  "observations": "This is a classic A-frame picnic table, 180 x 144 x 76 cm. The top is five light oak planks at 76 cm, two-plank benches sit at 42.5 cm on each side, and the A-legs, seat crossbeams, lengthwise spine and inverted-V braces are dark-stained timber. Every member visibly bears on another: the legs reach the floor and the crossbeams carry the bench ends. Overhangs and bench offset are realistic, and the plank colour variants with subtle grain read as real wood. Carriage-bolt hardware is not modelled, but at catalog viewing distance this does not count as a defect.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "8b225b872299d0a9298240e148a5f66cdd65a842207576792619ce9fb286fe48",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "29b022d0a758a09dca4ffeb5f344c70b0a9ae9a06fff4cb793f37dd7445adaf9"
+  },
+  "reviewed_utc": "2026-11-19T12:44:56.447082+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

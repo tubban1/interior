@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:outdoor_pingpong/form:fixed",
+  "attempt_id": "claude-c1-outdoor-pingpong-fixed-713227c",
+  "contract_sha256": "fce3a2acebe4c4f5f0dfa3c58069f70b2c422c9d8dd4bba44e8110fa0b8390f2",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:51:38.167917+00:00",
+  "previous_packet_sha256": "b6fa57f7c4c33e6818bb6eb81a3e1042652b6beba078fdad3d84ba842db11f0f",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "18587ec241838fda8e4c4d02828ea770cee728529e00be74d1e50c7265b3dcde"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "85dbdd8f873a5fef008e0f047ba6d4f9bd3e9179dec6f8af7d91c7491cb6a833"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "5e296f95a8ee34d0ba8f84b2d4ee2c59d24f11f67652125ed0ce44ead09e9050"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "6df8c99bf19edc210e1f444291d55f12240c0b43343cbd9f802bddbc7639cc01"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "a0f1abafe817edbaacf17a8ac81a84cd0f372c885d60a5966557f9e66dcaeaab"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "565d49885bd9e45543b4fab8174350cb321c2902d81b78bf3b0cc3e81917d9a4"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "9abe550ad1168e939767f6b0952cc64e869234c6702a25203af42452c7656475"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "70a6f620a19b254b14b3f9cdefd6237bcfe45bfe1275505df84266354e5e32fc"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "8d22b2c369f3198a5b8f851cbc219b4afdd2bd2a5037961c2d8f2fa203578916"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "6b4e49640d45000bb4bcc65da529c2d2c9617d27e788c5d0aad4afe08c3a12ee"
+    }
+  ]
+}

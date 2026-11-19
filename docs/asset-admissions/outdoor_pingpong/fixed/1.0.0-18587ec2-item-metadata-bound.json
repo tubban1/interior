@@ -1,0 +1,129 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 152,
+    "height": 77,
+    "trim": "metal_dark",
+    "width": 274
+  },
+  "bbox_cm": {
+    "max": [
+      137.0,
+      79.25,
+      91.25
+    ],
+    "min": [
+      -137.0,
+      -79.25,
+      0.0
+    ],
+    "size": [
+      274.0,
+      158.5,
+      91.25
+    ]
+  },
+  "clamps": [],
+  "family": "outdoor_pingpong",
+  "form": "fixed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cable_dark",
+        "mean_srgb": [
+          0.1814,
+          0.1752,
+          0.1607
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/concrete",
+        "mean_srgb": [
+          0.648,
+          0.6363,
+          0.6091
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 28,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "outdoor_pingpong_fixed_71ef84a98b728b9f",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        137.0,
+        79.25,
+        91.25
+      ],
+      "min": [
+        -137.0,
+        -79.25,
+        0.0
+      ],
+      "size": [
+        274.0,
+        158.5,
+        91.25
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Distinct original geometry for outdoor_pingpong fixed",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "b9b74b9e00832ccca486eeacd3e42cb839997e8f014dcadcd45499f324bbb078",
+  "version": "1.0"
+}

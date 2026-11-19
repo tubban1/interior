@@ -1,0 +1,220 @@
+{
+  "actual_params": {
+    "channel_width": 6.5,
+    "clips": "stainless",
+    "diffuser": "glass_opal",
+    "frame": "metal_dark",
+    "height": 3.5,
+    "length": 185
+  },
+  "bbox_cm": {
+    "max": [
+      92.5,
+      3.4,
+      3.5
+    ],
+    "min": [
+      -92.5,
+      -3.4,
+      -0.0
+    ],
+    "size": [
+      185.0,
+      6.8,
+      3.5
+    ]
+  },
+  "clamps": [],
+  "family": "strip_light",
+  "form": "cove",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/bulb_opal",
+        "mean_srgb": [
+          0.9843,
+          0.9529,
+          0.8941
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/bulb_string_lit",
+        "mean_srgb": [
+          1.0,
+          0.9451,
+          0.8392
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cable_dark",
+        "mean_srgb": [
+          0.1814,
+          0.1752,
+          0.1607
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/strip_alu_anodised_r13_metal_dark",
+        "mean_srgb": [
+          0.149,
+          0.1569,
+          0.1686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/strip_diffuser_glow_r15_glass_opal_0",
+        "mean_srgb": [
+          0.9922,
+          0.9412,
+          0.8627
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/strip_diffuser_glow_r15_glass_opal_1",
+        "mean_srgb": [
+          0.9333,
+          0.8392,
+          0.698
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/strip_diffuser_glow_r15_glass_opal_2",
+        "mean_srgb": [
+          0.8235,
+          0.698,
+          0.5333
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 17,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "strip_light_cove_7f65144e55ef088a",
+  "layout_rules": [
+    {
+      "description": "Conceal in cove with power-supply and service access; never claim electrical approval.",
+      "relation": "ceiling"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        92.5,
+        3.4,
+        3.5
+      ],
+      "min": [
+        -92.5,
+        -3.4,
+        -0.0
+      ],
+      "size": [
+        185.0,
+        6.8,
+        3.5
+      ]
+    },
+    "clearance_cm": {
+      "above": 8
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "concealed_power_supply_required": true
+      },
+      "fixed_parts": [
+        "channel_profile",
+        "diffusing_cover",
+        "led_strip_inside"
+      ],
+      "material_slots": {
+        "clips": "metal",
+        "diffuser": "opal",
+        "rail": "metal"
+      },
+      "repeat_modules": [
+        "mounting_clip_00",
+        "mounting_clip_01",
+        "mounting_clip_02"
+      ],
+      "stretch_zone": [
+        "channel_profile",
+        "diffusing_cover",
+        "led_strip_inside"
+      ]
+    },
+    "description": "Linear LED cove channel with real U profile, separate opal diffuser and repeated mounting clips; power and thermal calculations not certified.",
+    "mount": "ceiling",
+    "role": "lighting",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "debbfaf19a406d5b0b6879cf5afec78eebdae203a5408580ebf904d67445365f",
+  "version": "1.0"
+}

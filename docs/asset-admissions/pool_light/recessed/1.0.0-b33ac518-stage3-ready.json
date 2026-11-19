@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:pool_light/form:recessed",
+  "attempt_id": "claude-c1-pool-light-recessed-713227c",
+  "contract_sha256": "fd7c8c2db5cb4b90022a0c3ed882a6c5b2d8355f2ff610b1967e590b9016b813",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:42.672368+00:00",
+  "previous_packet_sha256": "e20b063bf3f7923b8fb97fdf11401ba67da9379ce22a1b3e5f66c1f707ae449c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b33ac518fa070dad1a0c8732919c67325b83ae59eab73f2661619c2e082144e6"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "21f7ba445a5f950d88441b2f206dcac6b885702f8d2a2c9e2cfecece012458d6"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "bd3fb122a3aef7db261cb2a4da44c3bf59430fc325c224b96d2516dca51d555f"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "4a11a408c7a9ec03e4a55bf725f4411456d61391a86d2db7ae4dd75221006191"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "cc106977b7f7fa1cb3d0c8e900587b2c93d8a7601595a939ea75f13a471fb540"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "03be59c7e68f034071986f1384c7f949b434958ecf6860a087f9ebb65bfe3c2f"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "ab9a4954d3b21a3662858e3542ea3ba69b16a428b9302867c48929be67562dfe"
+    }
+  ]
+}

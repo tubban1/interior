@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-19T12:50:31.551948+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "diffuser_electric_84e51ab396a0fc4e",
+  "family": "diffuser",
+  "form": "electric",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-desktop-browser.json",
+          "sha256": "4b8d6a7e2b23cb31090961ed3cbbfffc544314c3b82da86ec88e9e7ab31a89cd"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-desktop-browser.png",
+          "sha256": "f038617dcd7a8230cc48c81e4524440b31a55741b67d3e4820d1a852e34edcd5"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-mobile-browser.json",
+          "sha256": "8f0a6e23401656531e3305d4d83ffafdc89dbc76a40f666ad179ed6b252491b2"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-mobile-browser.png",
+          "sha256": "e6a21530320ebf05e93e2449c3eac917e0bf2530dbd66c7cf528c0b87ad3bd51"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "71e8356822a3b387e9fade959ef51712509c1333224a0ee0957a17f7e74c9d4d",
+      "measured_bbox_cm": [
+        14.0,
+        14.11,
+        26.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-machine-item-bound.json",
+          "sha256": "7a49be2e94f7a46e7d586dd396ec920a766bcb2b6516544f1b98a9784dfb2573"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-item-metadata-bound.json",
+          "sha256": "bf3e6eea55915fbe5c33d9408167ff335c01e04082a56c20e3236c34c2595284"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-inspection.json",
+          "sha256": "98eeed9994fc84d814b85a71f4ebe3ece704bb02bdf60de4cc3d76fed60d457d"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-blender-reimport.json",
+          "sha256": "c7cc4489414f266d1d3e293e62ed70b60c634fe7a1519eb8848493b5155c53c3"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-parameter-sweep.json",
+          "sha256": "ff878871672c7ac6120ba0cacbbdbdf0d124304b40f8210eed7055d361c29849"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-source-contract.json",
+          "sha256": "5720ec754add425a88b33a8e1fe9885de68945e274aed4cc7e26e3cfcde3905b"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-stage2.packet.json",
+          "sha256": "9b36ce7b9bc4a5b337ac897165b3a35ab8e402427f09aa6351a33f40831ed16d"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-stage3-ready.json",
+          "sha256": "e70e4bf186b001ef74b72e882887aa061c3f6cb55c9d7062215a0cf07c96bb8d"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-amended-stage3.json",
+          "sha256": "c61dfc33f8a1c5c0f73f9966e6211a4b8612390b25c8c59b221ba4b8d7647267"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-source-provenance.json",
+          "sha256": "3824220c2c8c532c878ff53e22d76de6d360c75b34f7c54d15c08647fdfdd0b3"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-source-build.json",
+          "sha256": "08923d88be5863b39c002b14c75a54bb7f4b46decfaa60d77e5806c1df59b0c6"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-rights-recheck.json",
+          "sha256": "ce0652dda9758d923f2fccb63fd26b787d88cc6216fb463b297a7fb10a75e0c4"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-staging-receipt-remote-sha.json",
+          "sha256": "47496c9fb5f6625e52bca5b97218e7578efd769fc1ad71c63689755d218e58bf"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-claude-windows-remote-get.json",
+          "sha256": "036d2c26ed7604adccb9d4e57f0e9d3dd20e43a8f5cbaa6d3b5cca8c7083419a"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-release-workflow-run.json",
+          "sha256": "89f7101bb160aaa07fdfc8de40d18b4064074d59e9c4a6a4106bfd63c45ec37c"
+        }
+      ],
+      "remote_sha256": "17398d7d35981bb8e4e821286787229e5b9d430bb905fcf85bd1d0823fdef258",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-remote-desktop-qa.json",
+          "sha256": "4b8d6a7e2b23cb31090961ed3cbbfffc544314c3b82da86ec88e9e7ab31a89cd"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-remote-desktop-qa.png",
+          "sha256": "f038617dcd7a8230cc48c81e4524440b31a55741b67d3e4820d1a852e34edcd5"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-independent-vision-review.json",
+          "sha256": "d512e54f8fda9ef17458ff16aeca8e2cc46b042f5062d22d7d5293271bdf9c97"
+        },
+        {
+          "path": "docs/asset-admissions/diffuser/electric/1.0.0-17398d7d-independent-reviewed-sheet.png",
+          "sha256": "9fdf67cbdd7cfb0d58c8f9c236d00fe05cd4e2efcbc0ecb32a9ce6ba96176e5c"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "17398d7d35981bb8e4e821286787229e5b9d430bb905fcf85bd1d0823fdef258",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/diffuser/electric/1.0.0/17398d7d35981bb8e4e821286787229e5b9d430bb905fcf85bd1d0823fdef258.glb",
+  "reviewed_at": "2026-11-19T12:45:10.602004+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "17398d7d35981bb8e4e821286787229e5b9d430bb905fcf85bd1d0823fdef258",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "visual_evidence_sha256": "9fdf67cbdd7cfb0d58c8f9c236d00fe05cd4e2efcbc0ecb32a9ce6ba96176e5c"
+  }
+}

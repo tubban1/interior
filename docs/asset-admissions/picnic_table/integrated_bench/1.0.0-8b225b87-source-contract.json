@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "family": "picnic_table",
+  "form": "integrated_bench",
+  "generator": "interior_engine.catalog.items.picnic_table:integrated_bench",
+  "params": {
+    "frame": {
+      "default": "dark_wood",
+      "description": "A-frame finish",
+      "enum": [
+        "dark_wood",
+        "oak",
+        "walnut"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 76,
+      "description": "Tabletop height",
+      "maximum": 79,
+      "minimum": 73,
+      "type": "number",
+      "unit": "cm"
+    },
+    "length": {
+      "default": 180,
+      "description": "Picnic group overall length",
+      "maximum": 225,
+      "minimum": 150,
+      "type": "number",
+      "unit": "cm"
+    },
+    "span": {
+      "default": 145,
+      "description": "Outside fixed-bench seating span",
+      "maximum": 160,
+      "minimum": 130,
+      "type": "number",
+      "unit": "cm"
+    },
+    "wood": {
+      "default": "oak",
+      "description": "Plank wood",
+      "enum": [
+        "oak",
+        "walnut",
+        "dark_wood"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.picnic_table:integrated_bench",
+    "param_keys": [
+      "frame",
+      "height",
+      "length",
+      "span",
+      "wood"
+    ],
+    "schema_sha256": "d3eb06dfd7773a24ec8117ac11f9c825c7fc7a71c227f768e33481a8880de5cf"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/picnic_table.json + parameter_system.native_descriptors at registry commit 713227c32f2a802745758599b12c56cc7e97d54c; GLB built from generator source at 713227c32f2a802745758599b12c56cc7e97d54c",
+  "registry_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "generator_source_commit": "713227c32f2a802745758599b12c56cc7e97d54c"
+}

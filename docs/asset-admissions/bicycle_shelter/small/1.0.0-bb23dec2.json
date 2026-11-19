@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-19T12:49:36.599222+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "bicycle_shelter_small_f4010ccd39218190",
+  "family": "bicycle_shelter",
+  "form": "small",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-desktop-browser.json",
+          "sha256": "bf24b95d4bd0b5b799a112b5a885b0de6a94c79535f5a0f68d3638ac3490f066"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-desktop-browser.png",
+          "sha256": "daa404314c423b098dd476d2da684d1c934430b21ba7f11b35cc189a971e1712"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-mobile-browser.json",
+          "sha256": "473451a2b3a478c737f322ecfc82c36428f82fbd60e577b413081dd2334579e7"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-mobile-browser.png",
+          "sha256": "292dec2326848b786785ddcb8d4441efc6934139a11c99b59ccdb42694240e81"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "34622ed5b17ae4a3a2674b944dc640667dbf2cd7c794129ceb8940e22b154255",
+      "measured_bbox_cm": [
+        250.0,
+        189.936,
+        235.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-machine-item-bound.json",
+          "sha256": "1cf874af058119b4951dc823a8f4257dacc841a38100d90d63d96181489ffb79"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-item-metadata-bound.json",
+          "sha256": "72021fe6bfa43d95dbfe24f6ab6b1bdd2d343e85ed8e6e6f5162283a2407220d"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-inspection.json",
+          "sha256": "c54d06664af9bb1a7c9dfeeb9a7864566f9a9ffdd59c7f5d5cae91d09e748213"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-blender-reimport.json",
+          "sha256": "c3153aacab9531137f6b25eea9ee9d4d1b649c6925eac49a34d2d666d44af78f"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-parameter-sweep.json",
+          "sha256": "30f82a9306ee4cbca9242dafdd845c43a4706d258fe1ee8e994f1f80e2b92053"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-source-contract.json",
+          "sha256": "15040cc7807874c186439590fd43a29085f2addfc81da6956955a6530a2c9944"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-stage2.packet.json",
+          "sha256": "3b3944a421a24d39bd09dd0551f49c1aead5124a73894462b59ba44bd1750c37"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-stage3-ready.json",
+          "sha256": "f52c13566db2154d9eca5f9c94ff4422b0b08e9554eef74f127156793f9d5ed8"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-amended-stage3.json",
+          "sha256": "837cca05a74d19b015b1e967777efc85e7c2eabe6a811a51ae1234c4278f005d"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-source-provenance.json",
+          "sha256": "9251a5457cb9d230d35a3d86f137ab92ced4e2f3bff720f9827e0acb3fbc3de6"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-source-build.json",
+          "sha256": "13eda470a0049060fb6887b6e47fb96e4d9819067a6026d143e13fb12ac9ce34"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-rights-recheck.json",
+          "sha256": "24e620c75045a0812c5b69a2c90f0a6b26bc6a1ab6b68fd7e7bec8f0c5dbafd4"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-staging-receipt-remote-sha.json",
+          "sha256": "37212538697715002f4b564fdbb38a2915c68653f1b6fef874ab23cb0fc281cc"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-claude-windows-remote-get.json",
+          "sha256": "41cbc06efc3ea2b708ff33aa0251681c86059c5101da5a51e4df10d9e9917a3f"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-release-workflow-run.json",
+          "sha256": "89f7101bb160aaa07fdfc8de40d18b4064074d59e9c4a6a4106bfd63c45ec37c"
+        }
+      ],
+      "remote_sha256": "bb23dec25a18a562296f85ee2db020968d487f40e48f187f67ac3bffccbb7e56",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-remote-desktop-qa.json",
+          "sha256": "bf24b95d4bd0b5b799a112b5a885b0de6a94c79535f5a0f68d3638ac3490f066"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-remote-desktop-qa.png",
+          "sha256": "daa404314c423b098dd476d2da684d1c934430b21ba7f11b35cc189a971e1712"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-independent-vision-review.json",
+          "sha256": "3fac1287d8e8ca07601f929f50f69b24d85d821724c3f9d4333e54502d506a11"
+        },
+        {
+          "path": "docs/asset-admissions/bicycle_shelter/small/1.0.0-bb23dec2-independent-reviewed-sheet.png",
+          "sha256": "f780e877e1a27c8efbea415a07f57e9b60f5df3b4d1aee10ff8e51179281c7b1"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "bb23dec25a18a562296f85ee2db020968d487f40e48f187f67ac3bffccbb7e56",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bicycle_shelter/small/1.0.0/bb23dec25a18a562296f85ee2db020968d487f40e48f187f67ac3bffccbb7e56.glb",
+  "reviewed_at": "2026-11-19T12:44:57.545059+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "bb23dec25a18a562296f85ee2db020968d487f40e48f187f67ac3bffccbb7e56",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "f780e877e1a27c8efbea415a07f57e9b60f5df3b4d1aee10ff8e51179281c7b1"
+  }
+}
