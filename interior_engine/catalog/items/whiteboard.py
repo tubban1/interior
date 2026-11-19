@@ -22,18 +22,58 @@ from interior_engine.catalog.items.tableware import material_variant, use_materi
 
 
 def _gloss_board():
-    """Form-local glossy white melamine (r13: the r11 variant only set an unlinked base colour,
-    so the cream noise ramp still drove the colour and the board rendered mid-grey and matte).
-    The ramp itself is now near-white, roughness low and a clear coat adds a real reflection."""
+    """Form-local glossy white melamine (r15: the r13 lacquer_cream copy still rendered as a flat
+    matte grey slab). Built on ceramic_white, whose fine speckle + soft glaze-thickness ramp keep a
+    real (baked) texture, with the speckle ramp pushed to near-pure white, the glaze tone ramp
+    narrowed to 0.975-1.0, low roughness and a strong clear coat for a marker-board sheen."""
     import bpy
-    key = "whiteboard_melamine_gloss_r13"
+    key = "whiteboard_melamine_gloss_r15"
     fresh = bpy.data.materials.get("Interior/" + key) is None
-    m = material_variant("lacquer_cream", key, ramp=("#EDEDE9", "#F8F8F5"), rough=.07, bump_strength=.03)
+    m = material_variant("ceramic_white", key, ramp=("#F6F6F4", "#FFFFFF"), rough=.06, bump_strength=.03)
+    if fresh:
+        nodes = list(m.node_tree.nodes)
+        bsdf = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+        bsdf.inputs["Coat Weight"].default_value = .75
+        bsdf.inputs["Coat Roughness"].default_value = .03
+        for r in [n for n in nodes if n.type == "VALTORGB"][1:]:   # glaze-thickness tone ramp
+            r.color_ramp.elements[0].color = (.975, .975, .975, 1)
+            r.color_ramp.elements[-1].color = (1, 1, 1, 1)
+    return m
+
+
+def _set_metallic(m, fresh, value):
     if fresh:
         bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-        bsdf.inputs["Coat Weight"].default_value = .8
-        bsdf.inputs["Coat Roughness"].default_value = .04
+        bsdf.inputs["Metallic"].default_value = value
+        m.metallic = value
     return m
+
+
+def _graphite():
+    """r15: satin graphite powder coat for the metal_dark stand (the r13 fully metallic satin
+    variant reflected the dark studio and read near-black). Mid graphite, half-metallic sheen."""
+    import bpy
+    key = "whiteboard_graphite_powder_r15"
+    fresh = bpy.data.materials.get("Interior/" + key) is None
+    return _set_metallic(material_variant("metal_dark", key, color="#62656A", rough=.32), fresh, .45)
+
+
+def _alu():
+    """r15: bright brushed anodised aluminium for the board frame and tray (metal_light speckle
+    stretched along the profiles, light ramp, partial metallic so it stays silver, not dark)."""
+    import bpy
+    key = "whiteboard_alu_brushed_r15"
+    fresh = bpy.data.materials.get("Interior/" + key) is None
+    m = material_variant("metal_light", key, ramp=("#B4B6B7", "#E8E9E9"), rough=.24, bump_strength=.18)
+    if fresh:
+        nt = m.node_tree
+        tex = next((n for n in nt.nodes if n.type == "TEX_NOISE"), None)
+        if tex is not None and tex.inputs["Vector"].links:
+            src = tex.inputs["Vector"].links[0].from_socket
+            mul = nt.nodes.new("ShaderNodeVectorMath"); mul.operation = "MULTIPLY"
+            mul.inputs[1].default_value = (.05, 1.0, 1.0)
+            nt.links.new(src, mul.inputs[0]); nt.links.new(mul.outputs["Vector"], tex.inputs["Vector"])
+    return _set_metallic(m, fresh, .6)
 
 
 def rolling(p):
@@ -45,8 +85,10 @@ def rolling(p):
     # tray. Uprights moved 8 mm inward so the pivot collars stay inside the 120 cm width and the
     # foot bars span the full 55 cm depth (bbox now matches the declared 120 x 55 x 180).
     o = root("whiteboard_rolling"); w, d, h = p["width"], p["depth"], p["height"]; t = p["trim"]
-    metal = material_variant(t, "whiteboard_satin_r13_" + t, rough=.2)
-    alu = material_variant("stainless", "whiteboard_anodised_alu_r13", color="#C3C5C6", rough=.28) if t == "metal_dark" else metal
+    # r15: graphite powder-coat stand + bright brushed alu frame for the default metal_dark trim;
+    # the brass / oak trims keep their r13 materials.
+    metal = _graphite() if t == "metal_dark" else material_variant(t, "whiteboard_satin_r13_" + t, rough=.2)
+    alu = _alu() if t == "metal_dark" else metal
     board = _gloss_board()
     M = lambda ob: use_material(ob, metal)
     A = lambda ob: use_material(ob, alu)
@@ -92,13 +134,23 @@ def rolling(p):
         M(cylinder(o, "pivot_collar_%d" % i, ur + .8, 5.0, (s * xs, 0, zm), t, 32, 2))
         bo = cylinder(o, "pivot_boss_%d" % i, 1.4, ur + .5, (s * (fx - .5 + xs) / 2, 0, zm), t, 24, 1)
         bo.rotation_euler[1] = math.pi / 2; M(bo)
+        # r15 (review: board hung on small clamps, near-invisible from the side): a pair of
+        # 14 cm pivot hub plates sandwiches the side rail and the upright front and back, with a
+        # large tension knob on each plate over the upright axis; inner faces sink 0.05 cm into
+        # the rail / tube so the joint reads solid from every view.
+        px0, px1 = fx - rail - .5, xs + ur                # 52.0 .. 59.2 (inside the 120 cm width)
+        for k, sy in enumerate((-1, 1)):
+            M(cube(o, "pivot_hub_plate_%d_%d" % (i, k), (px1 - px0, .9, 14.0),
+                   (s * (px0 + px1) / 2, sy * (fd / 2 + .4), zm), t, 1.5, 2))
+            kn = cylinder(o, "pivot_tension_knob_%d_%d" % (i, k), 2.0, 1.8, (s * xs, sy * (fd / 2 + .85 + .8), zm), "vinyl_charcoal", 32, 3)
+            kn.rotation_euler[0] = math.pi / 2
     # ---- marker tray: back flange fixed to the bottom rail's front face, floor and lip
     r0, r1 = zb0, zb0 + rail
     yf = -fd / 2
     prof = [(yf - 6.0, r0 - 1.0), (yf, r0 - 1.0), (yf, r1), (yf - .3, r1), (yf - .3, r0 - .6),
             (yf - 5.6, r0 - .6), (yf - 5.6, r0 + 1.2), (yf - 6.0, r0 + 1.2)]
     tl = W * .5
-    M(prism(o, "marker_tray", prof, -tl / 2, tl / 2, t, 0))
+    A(prism(o, "marker_tray", prof, -tl / 2, tl / 2, t, 0))
     zp = r0 - .6 + .85
     for j, (xp, cap) in enumerate(((-20.0, "vinyl_charcoal"), (-8.0, "balloon_clay"), (4.0, "balloon_sage"))):
         yp = yf - 3.0 + (j - 1) * .5

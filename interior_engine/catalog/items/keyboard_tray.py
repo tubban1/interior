@@ -34,47 +34,75 @@ def _knuckle(o,n,c,length,r=.8,mat="stainless"):
     return k
 
 
-# 2026-11-19 repair r13: the r11 scissor lift on a floor frame read as a mini coffee table (no
-# keyboard-tray features, no way to fix it to a desk, stepped apron on one side). Rebuilt as a
-# conventional under-desk slide-out keyboard tray inside the same 75x35x12 envelope: the tray
-# board at the bottom (z 0..1.8) with a padded wrist rest along the front of the keyboard zone, a
-# dark mouse pad inset on the right, a low oak keyboard stop along the back; two vertical steel
-# side brackets rise from the board edges into two telescopic slides (inner slide + outer
-# channel) whose screw-on mounting flanges are the top of the assembly (z=12, the desk
-# underside). A rear cross brace ties the brackets. Symmetric overhangs, no floor frame.
-# Chain of contact: board -> bracket -> inner slide -> outer channel -> flange.
+# 2026-11-19 repair r13: rebuilt as an under-desk tray (board at the bottom, mechanism above).
+# 2026-11-19 repair r15: the r13 slides/flanges/cross rail read as black plates floating over the
+# board with no visible fold mechanism, and the pad and wrist rest read as flat slabs. Now each
+# side carries a legible parallelogram fold-away linkage: a board bracket (foot plate screwed to the
+# oak + vertical cheek) -> two parallel flat steel arms on stainless hinge knuckles with bolt caps ->
+# a desk hanger cheek welded to an L mounting plate with exposed screw heads at the desk underside
+# (z=h). A square cross tube ends inside the two hanger cheeks. Wrist rest = rubber base + leather
+# cushion + crowned bolster; mouse pad = rubber base with a fabric top (visible border).
+def _arm(o,n,x,a,b,mat,t=.6,hh=1.8,ext=.8):
+    dy,dz=b[0]-a[0],b[1]-a[1];L=math.hypot(dy,dz)
+    ob=_b(o,n,(t,L+2*ext,hh),(x,(a[0]+b[0])/2,(a[1]+b[1])/2),mat,.5)
+    ob.rotation_euler[0]=math.atan2(dz,dy)
+    return ob
+
+
 def generate(p):
     w,d,h,m=base.D(p);o=root("keyboard_tray_foldaway")
-    steel=material_variant("metal_dark","keyboard_tray_graphite_satin_r11",color="#55575A",rough=.27)
+    steel=material_variant("metal_dark","keyboard_tray_graphite_satin_r15",color="#6A6D71",rough=.3)
     bt=1.8                                   # tray board thickness (z 0..bt)
     _b(o,"tray_board",(w,d,bt),(0,0,bt/2),m,3)
-    # zones: keyboard on the left, mouse on the right
-    kx0,kx1=-w/2+2.0,w/2-27.0
-    mx0,mx1=w/2-25.0,w/2-6.0
-    # padded wrist rest along the front edge of the keyboard zone (sinks 0.1 into the board)
-    rest=soft(o,"wrist_rest",(kx1-kx0,5.6,2.3),((kx0+kx1)/2,-d/2+3.6,bt+1.05),"leather_black",1.0)
-    # mouse pad inset (dark vinyl, 4 mm, embedded 1 mm into the board)
-    _b(o,"mouse_pad",(mx1-mx0,d-9.0,.4),((mx0+mx1)/2,-.5,bt+.1),"vinyl_charcoal",.6)
-    # low oak keyboard stop along the rear edge, between the side brackets
-    xb=w/2-1.9                               # side bracket centre line
-    _b(o,"rear_keyboard_stop",(2*xb-.8,1.6,1.8),(0,d/2-.8,bt+.85),m,1.5)
-    zr0=h-2.6                                # outer channel underside
-    parts=[]
+    kx0,kx1=-w/2+2.0,w/2-27.0                # keyboard zone (left)
+    mx0,mx1=w/2-25.0,w/2-6.0                 # mouse zone (right)
+    # wrist rest: non-slip rubber base, leather cushion, crowned leather bolster on top
+    L=kx1-kx0;yr=-d/2+3.8;xc=(kx0+kx1)/2
+    _b(o,"wrist_rest_base",(L+.4,6.2,.5),(xc,yr,bt+.2),"rubber_black",.2)
+    soft(o,"wrist_rest",(L,5.8,1.6),(xc,yr,bt+.4+.8),"leather_black",1.0)
+    cr=cylinder(o,"wrist_rest_crown",1.2,L-1.6,(xc,yr,bt+1.6),"leather_black",vertices=32,bevel_mm=3)
+    cr.rotation_euler[1]=math.pi/2;cr.scale[0]=1.0;cr.scale[1]=2.0
+    # mouse pad: rubber base with a fabric top inset so a dark border shows
+    pd=d-9.0;yc=-.5
+    _b(o,"mouse_pad_base",(mx1-mx0,pd,.3),((mx0+mx1)/2,yc,bt+.1),"rubber_black",.4)
+    cloth=_b(o,"mouse_pad",(mx1-mx0-.6,pd-.6,.25),((mx0+mx1)/2,yc,bt+.3),"fabric_ink",.5)
+    use_material(cloth,material_variant("fabric_ink","keyboard_tray_mousepad_cloth_r15",color="#2A2D33",ramp=("#1C1F24","#3A3F48"),rough=.95))
+    _b(o,"rear_keyboard_stop",(w-7.0,1.6,1.8),(0,d/2-.8,bt+.85),m,1.5)
+    # fold-away parallelogram geometry in the (y,z) plane
+    xs=w/2-2.0                               # bracket / hanger cheek centre line
+    zl,zu=bt+1.6,h-2.0                       # lower / upper pivot heights
+    A1,A2=(-d/2+10.5,zl),(-d/2+21.5,zl)      # board-side pivots
+    B1,B2=(A2[0],zu),(A2[0]+11.0,zu)         # desk-side pivots
+    parts=[];shiny=[]
     for sgn,side in ((-1,"left"),(1,"right")):
-        # vertical side bracket: from the board (overlap .1) up into the inner slide
-        parts.append(_b(o,"side_bracket_"+side,(.8,d-10.0,zr0-.4-bt+.1),(sgn*xb,2.5,(bt-.1+zr0-.4)/2),"metal_dark",.3))
-        # foot flange of the bracket screwed onto the board
-        parts.append(_b(o,"bracket_foot_"+side,(3.0,d-10.0,.4),(sgn*(xb-1.2),2.5,bt+.15),"metal_dark",.15))
-        # telescopic slide: inner slide (overlaps bracket top and channel bottom), outer channel
-        parts.append(_b(o,"inner_slide_"+side,(1.6,d-3.0,1.4),(sgn*(w/2-2.5),.5,zr0-.6),"metal_dark",.3))
-        parts.append(_b(o,"outer_channel_"+side,(2.6,d,2.0),(sgn*(w/2-2.5),0,zr0+1.0),"metal_dark",.4))
-        # screw-on mounting flanges at the desk underside (top of the assembly)
-        for k,yy in enumerate((-d/2+2.5,d/2-2.5)):
-            parts.append(_b(o,"desk_mount_flange_%s_%d"%(side,k),(4.0,4.0,.7),(sgn*(w/2-2.5),yy,h-.35),"metal_dark",.25))
-    # rear cross brace between the brackets keeps the frame square
-    parts.append(_b(o,"rear_cross_brace",(2*xb,1.6,1.4),(0,d/2-4.0,zr0-1.4),"metal_dark",.4))
+        x=sgn*xs
+        # board bracket: foot plate screwed to the oak + vertical cheek
+        by0,by1=A1[0]-2.0,A2[0]+2.0
+        parts.append(_b(o,"bracket_foot_"+side,(3.2,by1-by0,.4),(sgn*(xs-1.3),(by0+by1)/2,bt+.15),"metal_dark",.15))
+        parts.append(_b(o,"bracket_cheek_"+side,(.6,by1-by0,zl+1.2-(bt-.1)),(x,(by0+by1)/2,(bt-.1+zl+1.2)/2),"metal_dark",.25))
+        for k,yy in enumerate((by0+1.2,(by0+by1)/2,by1-1.2)):
+            shiny.append(cylinder(o,"bracket_screw_%s_%d"%(side,k),.35,.2,(sgn*(xs-1.9),yy,bt+.42),"stainless",vertices=16,bevel_mm=.5))
+        # desk hanger: L mounting plate (top at h) + vertical cheek
+        hy0,hy1=B1[0]-1.5,B2[0]+1.5
+        zt=h-.8                                # mounting plate underside
+        parts.append(_b(o,"desk_mount_plate_"+side,(5.0,hy1-hy0+.5,.5),(sgn*(xs-2.0),(hy0+hy1)/2,zt+.25),"metal_dark",.15))
+        parts.append(_b(o,"hanger_cheek_"+side,(.6,hy1-hy0,zt+.1-(zu-1.4)),(x,(hy0+hy1)/2,(zt+.1+zu-1.4)/2),"metal_dark",.25))
+        for k,yy in enumerate((hy0+1.2,(hy0+hy1)/2,hy1-1.2)):
+            shiny.append(cylinder(o,"desk_screw_%s_%d"%(side,k),.45,.35,(sgn*(xs-3.0),yy,h-.175),"stainless",vertices=16,bevel_mm=.6))
+        # two parallel fold arms just outboard of the cheeks
+        xa=sgn*(xs+.55)
+        parts.append(_arm(o,"fold_arm_front_"+side,xa,A1,B1,"metal_dark"))
+        parts.append(_arm(o,"fold_arm_rear_"+side,xa,A2,B2,"metal_dark"))
+        # hinge knuckles through cheek + arm, with outer bolt caps
+        for n,(yy,zz) in (("a1",A1),("a2",A2),("b1",B1),("b2",B2)):
+            kn=_knuckle(o,"hinge_knuckle_%s_%s"%(side,n),(sgn*(xs+.45),yy,zz),1.9)
+            shiny.append(kn)
+            cap=_knuckle(o,"hinge_bolt_cap_%s_%s"%(side,n),(sgn*(xs+1.5),yy,zz),.4,r=.5)
+            shiny.append(cap)
+    # square cross tube between the hanger cheeks (ends sunk .1 into each cheek)
+    parts.append(_b(o,"hanger_cross_tube",(2*(xs-.3)+.2,1.6,1.6),(0,(B1[0]+B2[0])/2,zu-.4),"metal_dark",.4))
     for ob in parts:use_material(ob,steel)
-    return base.F(o,"under-desk keyboard tray: oak tray with padded wrist rest, mouse pad and rear stop, steel side brackets on two telescopic slides with desk mounting flanges")
+    return base.F(o,"under-desk fold-away keyboard tray: oak tray with crowned wrist rest, fabric mouse pad and rear stop, two parallelogram fold linkages (board brackets, parallel steel arms on hinge knuckles, desk hangers on screw-on mounting plates) and a cross tube")
 
 
 def install(register):

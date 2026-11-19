@@ -10,6 +10,40 @@ from interior_engine.catalog.modeling import attach
 from interior_engine.materials.pbr import create
 from interior_engine.catalog.items.lamp import rod,lathe
 from interior_engine.catalog.items.tableware import material_variant,clear_glass
+from interior_engine.catalog.items.tableware import _r14_glass_mat
+
+# ---------------------------------------------------------------- round-15 private helpers
+# Used only by shower (enclosed) and shower_screen (fixed).
+def _r15_glass_pane(parent,part,size,center,thin_axis,face_key="r15_bath_glass_face",face_alpha=.09):
+ """8 mm clear glass pane: faces in a very light, nearly neutral alpha-blended film
+ (transmission 0.5, raised specular, so the QA rig keeps it see-through instead of turning it
+ into a refractive slab) and the four 8 mm cut edges in a denser green film, the cue that
+ reads as real clear float glass in EEVEE and three.js alike."""
+ ob=cube(parent,part,size,center,"glass",.4)
+ face=_r14_glass_mat(face_key,"#B9CCCB",face_alpha,rough=.03,spec=1.0)
+ edge=_r14_glass_mat("r15_bath_glass_edge","#2F6A58",.82,rough=.03,spec=1.0)
+ ob.data.materials[0]=face;ob.data.materials.append(edge)
+ for poly in ob.data.polygons:
+  poly.material_index=0 if abs(poly.normal[thin_axis])>.5 else 1
+ return ob
+
+def _r15_tiled_wall(parent,name,axis,u0,u1,z0,z1,n0,n1,tile,grout,cols,rows,gap=.3,face=.5):
+ """Wall panel spanning u0..u1 (along world X if axis=='x' else world Y), z0..z1, n0..n1 in
+ the normal direction: a grout-coloured core recessed 0.4 cm behind glazed porcelain tiles on
+ BOTH faces (tiles overlap the core by 1 mm, nothing coplanar), grid of cols x rows tiles with
+ joints of gap cm, so the panel reads as a tiled wall through the glass and from outside."""
+ core_n0,core_n1=n0+face-.1,n1-face+.1
+ def box(part,uc,ul,zc,zl,nc,nl,mat,bev):
+  if axis=="x":return _r11_set(cube(parent,part,(ul,nl,zl),(uc,nc,zc),"stone_light",bev),mat)
+  return _r11_set(cube(parent,part,(nl,ul,zl),(nc,uc,zc),"stone_light",bev),mat)
+ box(name+"_grout_core",(u0+u1)/2,u1-u0,(z0+z1)/2,z1-z0,(core_n0+core_n1)/2,core_n1-core_n0,grout,0)
+ tw,th=(u1-u0)/cols,(z1-z0)/rows
+ for side,nc in (("a",n0+face/2),("b",n1-face/2)):
+  for i in range(cols):
+   for j in range(rows):
+    ua=u0+i*tw+(gap/2 if i else 0);ub=u0+(i+1)*tw-(gap/2 if i<cols-1 else 0)
+    za=z0+j*th+(gap/2 if j else 0);zb=z0+(j+1)*th-(gap/2 if j<rows-1 else 0)
+    box("%s_tile_%s_%d_%d"%(name,side,i,j),(ua+ub)/2,ub-ua,(za+zb)/2,zb-za,nc,face,tile[(i+j)%2],1.0)
 
 # ---------------------------------------------------------------- round-11 private helpers
 # Used only by kitchen_wall, medicine_cabinet, mirror_cabinet, shower, shower_head,
@@ -218,32 +252,38 @@ def shower(p):
  # the front, one side panel at the right) in a near-neutral, very faintly tinted clear glass, so
  # chrome behind it stays chrome. The tray is a mid-grey textured stone-resin slab, so tray,
  # walls and glass separate clearly.
+ # Round-15 repair (milky glass, flat pale walls and tray): 8 mm clear glass with a very light
+ # face film and green cut edges (_r15_glass_pane); the two wall panels are now glazed porcelain
+ # tiles (60-ish x 29 cm, stacked) on a recessed grout core on both faces, so the grout grid
+ # shows crisply through the glass; the tray is a darker anthracite stone-resin.
  w,d,h=p["width"],p["depth"],p["height"];o=root("shower_enclosed");T=5.0
- glass=clear_glass("r13_shower_glass","#D2DEDB",.16,.03)
  seal=clear_glass("r11_shower_seal","#6E8C87",.55,.2)
  chrome=_r11_chrome()
  tray=cube(o,"shower_tray",(w,d,T),(0,0,T/2),"stone_light",6)
- _r11_set(tray,material_variant("stone_light","r13_shower_tray_slate",ramp=("#8F8B85","#ABA7A0"),rough=.55))
+ _r11_set(tray,material_variant("stone_light","r15_shower_tray_resin",ramp=("#615E5A","#7D7973"),rough=.6))
  cube(o,"drain_grate",(12,12,.4),(0,0,T+.15),"stainless",.5)
  for i in range(5):cube(o,"drain_slot_%d"%i,(9,.7,.1),(0,-4+2*i,T+.38),"metal_dark",0)
- wall=material_variant("stone_light","r13_shower_wall_porcelain",ramp=("#D3CEC5","#E8E4DD"),rough=.32)
- _r11_set(cube(o,"back_wall_panel",(w,2,h-T),(0,d/2-1,(h+T)/2),"stone_light",2),wall)
- _r11_set(cube(o,"left_wall_panel",(2,d-2.05,h-T),(-w/2+1,-1.025,(h+T)/2),"stone_light",2),wall)
+ tiles=(material_variant("ceramic","r15_shower_tile_a",ramp=("#E3DFD7","#F1EEE8"),rough=.14),
+        material_variant("ceramic","r15_shower_tile_b",ramp=("#DCD7CE","#ECE8E1"),rough=.14))
+ grout=material_variant("concrete","r15_shower_grout",ramp=("#77736D","#8B8780"),rough=.85)
+ rows=max(1,round((h-T)/30));cols=max(1,math.ceil(w/60))
+ _r15_tiled_wall(o,"back_wall","x",-w/2,w/2,T,h,d/2-2,d/2,tiles,grout,cols,rows,gap=.4)
+ _r15_tiled_wall(o,"left_wall","y",-d/2,d/2-2.05,T,h,-w/2,-w/2+2,tiles,grout,max(1,math.ceil((d-2.05)/60)),rows,gap=.4)
  xs=w/2-1.4;yf=-d/2+1.4;gz0,gz1=T+1,h-2
  k="r"
  cube(o,"corner_post_%s"%k,(2.4,2.4,h-T),(xs,yf,(h+T)/2),"stainless",.4)
  cube(o,"wall_profile_%s"%k,(2.4,2.4,h-T),(xs,d/2-3.2,(h+T)/2),"stainless",.4)
  y0,y1=-d/2+2.3,d/2-4.1;yc=(y0+y1)/2
- _r11_set(cube(o,"side_glass_%s"%k,(.8,y1-y0,gz1-gz0),(xs,yc,(gz0+gz1)/2),"glass",.4),glass)
+ _r15_glass_pane(o,"side_glass_%s"%k,(.8,y1-y0,gz1-gz0),(xs,yc,(gz0+gz1)/2),0)
  cube(o,"side_floor_channel_%s"%k,(2.4,y1-y0,1.8),(xs,yc,T+.85),"stainless",.3)
  cube(o,"side_top_rail_%s"%k,(2.4,y1-y0+.6,3),(xs,yc,h-1.5),"stainless",.4)
  # Front wall profile on the left wall panel (2 cm thick) holds the fixed glass.
  cube(o,"wall_profile_front_l",(2.4,2.4,h-T-2.9),(-w/2+3.25,yf,(h+T-2.9)/2),"stainless",.4)
  x0=-w/2+3.4;x1=-w/2+2.3+.42*(w-4.6);dx0,dx1=x1+.8,w/2-3.4;zd0,zd1=T+1.3,h-3.4
- _r11_set(cube(o,"fixed_glass_panel",(x1-x0,.8,gz1-gz0),((x0+x1)/2,yf,(gz0+gz1)/2),"glass",.4),glass)
+ _r15_glass_pane(o,"fixed_glass_panel",(x1-x0,.8,gz1-gz0),((x0+x1)/2,yf,(gz0+gz1)/2),1)
  cube(o,"front_floor_channel",(x1-x0+.3,2.4,1.8),((x0+x1)/2-.15,yf,T+.85),"stainless",.3)
  cube(o,"front_top_rail",(w-4.35,2.4,3),(-.125,yf,h-1.5),"stainless",.4)
- _r11_set(cube(o,"hinged_glass_door",(dx1-dx0,.8,zd1-zd0),((dx0+dx1)/2,yf,(zd0+zd1)/2),"glass",.4),glass)
+ _r15_glass_pane(o,"hinged_glass_door",(dx1-dx0,.8,zd1-zd0),((dx0+dx1)/2,yf,(zd0+zd1)/2),1)
  _r11_set(cube(o,"door_sweep_seal",(dx1-dx0,1.3,1.3),((dx0+dx1)/2,yf,zd0-.5),"glass",.2),seal)
  for i,z in enumerate((T+28,h-32)):
   _r11_set(cube(o,"door_clamp_hinge_%d"%i,(4.1,2.6,7),(w/2-4.55,yf,z),"stainless",.6),chrome)
@@ -359,8 +399,9 @@ def shower_screen(p):
  # (nothing diagonal, nothing floating off into the room); the glass stands in a visible
  # stainless floor U-channel along its whole foot, so it reads as properly supported.
  chrome=_r11_chrome()
- _r11_set(cube(o,"glass_screen",(w-1.2,.8,h-1.15),(.6,0,(h+1.15)/2),"glass",.6),
-          clear_glass("r13_shower_glass","#D2DEDB",.16,.03))
+ # Round-15 repair (grey-green opaque-looking slab): 8 mm clear glass with a very light face
+ # film and green cut edges (_r15_glass_pane), transmission 0.5 so the QA rig keeps it clear.
+ _r15_glass_pane(o,"glass_screen",(w-1.2,.8,h-1.15),(.6,0,(h+1.15)/2),1,"r15_screen_glass_face",.14)
  cube(o,"wall_profile",(2.6,3.4,h-1),(-w/2+1.3,0,h/2),"stainless",.4)
  cube(o,"floor_channel",(w-1.3,2.0,1.8),(.35,0,.9),"stainless",.4)
  xc=w/2-14;zb=h-5;yb=2.6

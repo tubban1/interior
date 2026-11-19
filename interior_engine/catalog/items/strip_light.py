@@ -9,6 +9,18 @@ diffuser read as a plain white strip with no end caps, the channel was a flat da
 - light-grey moulded end caps close both ends;
 - each mounting clip is a thin saddle strap that wraps under the channel and hugs both walls
   (1.5 mm proud of the sides), so the rail visibly sits in its clips.
+
+2026-11-19 repair r15 (review: diffuser a flat opaque cream slab with no glow, power lead a tiny
+stub with nothing at the left end, clips read as grey tabs on the side face not attached to the
+mounting surface):
+- the opal dome is graded in three lit bands (bright warm core over the LED row, softer mid band,
+  dim milky shoulders under the lips) so it reads as a lit translucent diffuser;
+- both ends get matching moulded caps with a raised face panel; the left cap carries a blanking
+  plug, the right cap a hex-nut cable gland with strain-relief boot whose lead bends down into a
+  rubber grommet in the mounting surface;
+- each clip is a stainless saddle bracket with screw flanges flat on the mounting surface and two
+  slotted pan-head screws, ears hugging the profile walls and snap hooks over the lips (the
+  profile top sits one clip thickness below the overall height so the hooks stay inside it).
 """
 import math
 from interior_engine.catalog.modeling import root, cube, cylinder, line
@@ -17,23 +29,31 @@ from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items._casework import set_dynamic, prism
 from interior_engine.catalog.items.tableware import material_variant, use_material
 
-CLIP_T = .15      # clip sheet thickness (cm)
+CLIP_T = .2       # clip sheet thickness (cm)
 STRAP = .25       # clip strap under the channel (cm)
+FLANGE = 1.1      # clip screw flange reach beyond the ear (cm)
+PLATE = .2        # flange plate thickness (cm)
 WALL = .2         # aluminium wall thickness (cm)
 LIP = .6          # inward lip width (cm)
+CAP = .8          # moulded end cap thickness (cm)
+PLUG = .25        # left blanking plug projection (cm)
+NUT, BOOT = .4, 1.0   # gland hex nut and strain-relief boot lengths (cm)
+BEND = .9         # lead bend radius (cm)
+GROMMET = .75     # grommet radius in the mounting surface (cm)
 
 
-def _glow(base):
-    """Opal diffuser that reads lit: warm satin opal with a clear warm emission (r13: the r11
-    1.6-strength glow still read as an opaque white plank)."""
+def _glow(base, tier):
+    """Lit satin-opal band (r15): tier 0 = bright warm core over the LED row, 1 = mid band,
+    2 = dim milky shoulder. Graded emission so the dome reads lit and translucent, not a slab."""
     import bpy
-    key = "strip_diffuser_glow_r13_" + base
+    key = "strip_diffuser_glow_r15_%s_%d" % (base, tier)
     done = bpy.data.materials.get("Interior/" + key) is not None
-    m = material_variant(base, key, color="#F7ECDC", rough=.42)
+    col = ("#FDF0DC", "#EED6B2", "#D2B288")[tier]
+    m = material_variant(base, key, color=col, rough=(.32, .4, .5)[tier])
     if not done:
         p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-        p.inputs["Emission Color"].default_value = (1.0, .78, .50, 1.0)
-        p.inputs["Emission Strength"].default_value = 3.5
+        p.inputs["Emission Color"].default_value = ((1.0, .82, .60, 1.0), (1.0, .70, .40, 1.0), (.90, .56, .28, 1.0))[tier]
+        p.inputs["Emission Strength"].default_value = (8.0, 3.0, .6)[tier]
     return m
 
 
@@ -51,19 +71,29 @@ def _anodised(frame):
     return m
 
 
+def _xcyl(o, part, r, depth, cx, cz, mat, verts=32, bevel=.5):
+    """Cylinder lying along X centred at (cx, 0, cz)."""
+    c = cylinder(o, part, r, depth, (cx, 0, cz), mat, verts, bevel)
+    c.rotation_euler[1] = math.pi / 2
+    return c
+
+
 def cove(p):
-    """2026-11-19 r13 (review: opaque white diffuser with no glow, olive matte profile, clips that
-    barely read, no end caps or cable entry): brushed anodised profile, warm glowing satin-opal
-    diffuser over a row of lit LED chips, clips with taller ears, dark moulded end caps with a
-    cable gland and a lead dropping to the mounting surface at the right end."""
+    """2026-11-19 r15: graded lit opal dome, matching detailed end caps (blanking plug left, gland
+    with lead into a surface grommet right), screw-fixed saddle clips flat on the mounting surface."""
     o = root("strip_light_cove"); l = p["length"]; w = p["channel_width"]; h = p["height"]; f = p["frame"]
-    a = w / 2; zb = STRAP; cap = .6; lead = 1.2
-    x0, x1 = -l / 2 + cap, l / 2 - cap - lead
+    a = w / 2; zb = STRAP
+    hp = h - CLIP_T                         # profile top: the clip hooks wrap over the lips up to h
+    # x layout: plug | left cap | channel | right cap | gland | lead bend + grommet
+    xl = -l / 2 + PLUG                      # outer face of the left cap
+    x0 = xl + CAP                           # channel start
+    xg = l / 2 - GROMMET - BEND - BOOT - NUT  # outer face of the right cap
+    x1 = xg - CAP                           # channel end
     alu = _anodised(f)
     # U profile with inward lips, counter-clockwise in (y, z)
-    prof = [(-a, zb), (a, zb), (a, h), (a - LIP, h), (a - LIP, h - WALL), (a - WALL, h - WALL),
-            (a - WALL, zb + WALL), (-a + WALL, zb + WALL), (-a + WALL, h - WALL), (-a + LIP, h - WALL),
-            (-a + LIP, h), (-a, h)]
+    prof = [(-a, zb), (a, zb), (a, hp), (a - LIP, hp), (a - LIP, hp - WALL), (a - WALL, hp - WALL),
+            (a - WALL, zb + WALL), (-a + WALL, zb + WALL), (-a + WALL, hp - WALL), (-a + LIP, hp - WALL),
+            (-a + LIP, hp), (-a, hp)]
     use_material(prism(o, "channel_profile", prof, x0, x1, f, 0), alu)
     # LED tape on the channel floor with a row of lit SMD chips (seen through the opal)
     tw = w - 2 * WALL - 1.2; zt0 = zb + WALL + .15
@@ -77,38 +107,63 @@ def cove(p):
             for dy in (-.15, .15):
                 for z in (zt0 - .02, zt0 + .1):
                     CV.append((cx + dx, dy, z))
-        # vertex k = 4*ix + 2*iy + iz
         for q in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
             CF.append(tuple(c + k for k in q))
     mesh_object(o, "led_chips", CV, CF, ["bulb_string_lit"], smooth=False)
-    # domed opal diffuser held under the lips, its crown visible between them
-    di = a - WALL - .01; dl = a - LIP + .01; zt = h - WALL - .01; zl = h - 1.1
-    dome = [(dl * math.cos(math.pi * k / 10), zt + (h - .06 - zt) * math.sin(math.pi * k / 10)) for k in range(1, 10)]
+    # domed opal diffuser held under the lips, its crown visible between them; graded lit bands
+    di = a - WALL - .01; dl = a - LIP + .01; zt = hp - WALL - .01; zl = hp - 1.1
+    N = 16
+    dome = [(dl * math.cos(math.pi * k / N), zt + (hp - .06 - zt) * math.sin(math.pi * k / N)) for k in range(1, N)]
     dprof = [(-di, zl), (di, zl), (di, zt), (dl, zt)] + dome + [(-dl, zt), (-di, zt)]
-    use_material(prism(o, "diffusing_cover", dprof, x0, x1, p["diffuser"], 0), _glow(p["diffuser"]))
-    # moulded dark end caps closing the profile, a little proud of it all round
-    for side, cx in (("left", -l / 2 + cap / 2), ("right", x1 + cap / 2)):
-        cube(o, "seal_cap_" + side, (cap, w + .1, h - zb), (cx, 0, (zb + h) / 2), "vinyl_charcoal", 1.2, 2)
-    # cable gland on the right cap and the power lead dropping to the mounting surface
-    zc = zb + (h - zb) * .45
-    gl = cylinder(o, "cable_gland", .45, .5, (x1 + cap + .2, 0, zc), "rubber_black", 24, .5)
-    gl.rotation_euler[1] = math.pi / 2
-    xs0 = x1 + cap + .3                       # lead leaves the gland, bends down on a 6 mm radius
-    lead = [(xs0 - .2, 0, zc)] + [(xs0 + .6 * math.sin(math.pi / 2 * k / 8), 0, zc - .6 + .6 * math.cos(math.pi / 2 * k / 8)) for k in range(9)]
-    lead.append((xs0 + .6, 0, .3))
-    line(o, "power_lead", lead, 2.5, "cable_dark")
-    # saddle clips: strap under the channel, tall ears hugging both walls
+    dif = prism(o, "diffusing_cover", dprof, x0, x1, p["diffuser"], 0)
+    me = dif.data
+    me.materials[0] = _glow(p["diffuser"], 2)
+    me.materials.append(_glow(p["diffuser"], 1))
+    me.materials.append(_glow(p["diffuser"], 0))
+    for poly in me.polygons:
+        cy, cz = poly.center.y * 100, poly.center.z * 100
+        if cz > zt + .005 and abs(poly.normal.x) < .5:
+            r = abs(cy) / dl
+            poly.material_index = 2 if r < .36 else 1 if r < .72 else 0
+        for_smooth = cz > zt + .005 and abs(poly.normal.x) < .5
+        poly.use_smooth = for_smooth
+    # matching moulded end caps, a little proud of the profile all round, with a raised face panel
+    zc = zb + (hp - zb) * .5
+    for side, xo, sgn in (("left", xl, -1), ("right", xg, 1)):
+        cx = xo - sgn * CAP / 2
+        cube(o, "seal_cap_" + side, (CAP, w + .16, hp + .1 - zb), (cx, 0, (zb + hp + .1) / 2), "vinyl_charcoal", 1.8, 3)
+        cube(o, "seal_cap_face_" + side, (.24, w - 1.2, hp - zb - .9), (xo + sgn * .06, 0, zc), "vinyl_charcoal", .8, 2)
+    # left: blanking plug where the alternative feed would enter
+    _xcyl(o, "blanking_plug", .5, PLUG + .2, xl - PLUG / 2 + .1, zc, "rubber_black", 32, .6)
+    # right: hex-nut cable gland + strain-relief boot, lead bends down into a surface grommet
+    _xcyl(o, "cable_gland_nut", .7, NUT + .1, xg + NUT / 2 - .05, zc, "metal_dark", 6, .4)
+    _xcyl(o, "cable_gland", .46, BOOT + .05, xg + NUT + BOOT / 2 - .02, zc, "rubber_black", 32, .5)
+    xs = xg + NUT + BOOT                       # lead leaves the boot
+    xv = xs + BEND                             # vertical drop line
+    lead = [(xs - .5, 0, zc)] + [(xs + BEND * math.sin(math.pi / 2 * k / 10), 0, zc - BEND + BEND * math.cos(math.pi / 2 * k / 10)) for k in range(11)]
+    lead.append((xv, 0, .12))
+    line(o, "power_lead", lead, 3.0, "cable_dark")
+    cylinder(o, "cable_grommet", GROMMET, .3, (xv, 0, .15), "rubber_black", 32, .8)
+    # saddle snap clips: base strap under the channel with screw flanges flat on the mounting surface,
+    # ears hugging both walls and hooking over the lips, two slotted pan-head screws per clip
     count = max(2, int(l / 62) + 1)
-    b = a + CLIP_T; ear = h * .72
-    cprof = [(-b, 0), (b, 0), (b, ear), (a, ear), (a, zb), (-a, zb), (-a, ear), (-b, ear)]
+    b = a + CLIP_T; B = b + FLANGE; hk = a - .35
+    cprof = [(-B, 0), (B, 0), (B, PLATE), (b, PLATE), (b, h), (hk, h), (hk, hp), (a, hp), (a, zb), (-a, zb),
+             (-a, hp), (-hk, hp), (-hk, h), (-b, h), (-b, PLATE), (-B, PLATE)]
+    names = []
     for i in range(count):
         x = -l / 2 + 18 + (l - 36) * i / (count - 1)
-        prism(o, "mounting_clip_%02d" % i, cprof, x - 2.5, x + 2.5, p["clips"], 0)
-    set_dynamic(o, component_rules={"fixed_parts": ["channel_profile", "diffusing_cover", "led_strip_inside"], "stretch_zone": ["channel_profile", "diffusing_cover", "led_strip_inside"], "repeat_modules": ["mounting_clip_%02d" % i for i in range(count)], "material_slots": {"rail": "metal", "diffuser": "opal", "clips": "metal"}, "anchor_rules": {"concealed_power_supply_required": True}})
+        names.append("mounting_clip_%02d" % i)
+        prism(o, names[-1], cprof, x - 1.5, x + 1.5, p["clips"], .5)
+        for s, sy in (("a", 1), ("b", -1)):
+            yy = sy * (b + FLANGE / 2)
+            cylinder(o, "clip_screw_%02d%s" % (i, s), .36, .16, (x, yy, PLATE + .07), p["clips"], 24, .5)
+            cube(o, "clip_screw_slot_%02d%s" % (i, s), (.08, .5, .06), (x, yy, PLATE + .13), "metal_dark", 0)
+    set_dynamic(o, component_rules={"fixed_parts": ["channel_profile", "diffusing_cover", "led_strip_inside"], "stretch_zone": ["channel_profile", "diffusing_cover", "led_strip_inside"], "repeat_modules": names, "material_slots": {"rail": "metal", "diffuser": "opal", "clips": "metal"}, "anchor_rules": {"concealed_power_supply_required": True}})
     return o
 
 
 def install(register):
     p = {"length": number("length", 185, 70, 310, "Linear cove fixture length"), "channel_width": number("channel_width", 6.5, 5, 10, "U profile outside width"), "height": number("height", 3.5, 3, 5, "Cove profile depth"), "frame": choice("metal_dark", ("metal_dark", "stainless"), "Aluminium channel approximation"), "diffuser": choice("glass_opal", ("glass_opal", "bulb_opal"), "Translucent lens"), "clips": choice("stainless", ("stainless", "metal_dark"), "Separate installation clip finish")}
-    md = {"bbox_cm": {"min": [-92.5, -3.4, 0], "max": [92.5, 3.4, 3.5], "size": [185, 6.8, 3.5]}, "mount": "ceiling", "role": "lighting", "clearance_cm": {"above": 8}, "support_surfaces": [], "description": "Linear LED cove channel with real U profile, separate opal diffuser and repeated mounting clips; power and thermal calculations not certified."}
+    md = {"bbox_cm": {"min": [-92.5, -4.55, 0], "max": [92.5, 4.55, 3.5], "size": [185, 9.1, 3.5]}, "mount": "ceiling", "role": "lighting", "clearance_cm": {"above": 8}, "support_surfaces": [], "description": "Linear LED cove channel with real U profile, separate opal diffuser and repeated mounting clips; power and thermal calculations not certified."}
     register("strip_light", "cove", cove, p, md, [{"relation": "ceiling", "description": "Conceal in cove with power-supply and service access; never claim electrical approval."}], catalog_label_params=["length", "frame", "diffuser"])
