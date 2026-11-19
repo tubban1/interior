@@ -14,7 +14,7 @@ floated with mismatched sizes, flat colour, no legs). Rebuilt as one tailored bo
 Front = -Y, x centred, floor z = 0.
 """
 import math
-from interior_engine.catalog.modeling import root, cube, soft, line, tapered_leg
+from interior_engine.catalog.modeling import root, cube, soft, line, tapered_leg, cylinder
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.tableware import material_variant, use_material
 
@@ -42,45 +42,77 @@ def _rrect(c, hu, hv, r, axes, fixed, n=6):
     return out
 
 
+def _fabric(textile):
+    """Form-local coarse woven slipcover cloth: contrast ramp, thread pitch x0.5, full bump."""
+    import bpy
+    key = "slipcover_r13_" + textile
+    fresh = bpy.data.materials.get("Interior/" + key) is None
+    m = material_variant(textile, key, ramp=WEAVE.get(textile), bump_strength=1.0)
+    if fresh:
+        for n in m.node_tree.nodes:
+            if n.type == "TEX_WAVE":
+                n.inputs["Scale"].default_value *= .5
+    return m
+
+
 def armchair(p):
+    # 2026-11-19 repair r13 (review: salmon piping drawn as flat rectangles on the back panel, arm
+    # ends and back cushion; crude boxy slab arms / tall flat back / deep plinth; weave invisible;
+    # bun feet hidden under the skirt). Now a conventional slipcovered armchair:
+    # - piping only where a slipcover really has seams: round the seat cushion and the back
+    #   cushion at mid-thickness (the welt follows their rounded outline) and on the skirt top;
+    # - rolled arms (a narrower arm panel under a 14.5 cm diameter roll that overhangs it) and a
+    #   backrest with a rolled top; the back cushion stops 13 cm below the top so the roll shows;
+    # - short 7.5 cm dressmaker skirt on a raised base, standing on 10 cm tapered walnut legs;
+    # - coarser, higher-contrast weave (Form-local variant). Bbox unchanged.
     o = root("upholstery_cover_armchair")
     w, d, h = p["width"], p["depth"], p["height"]
     textile, piping = p["textile"], p["piping"]
-    fab = material_variant(textile, "slipcover_" + textile, ramp=WEAVE.get(textile), bump_strength=.8)
+    fab = _fabric(textile)
     parts = []
-    foot = 3.0                       # bun feet height visible under the hem
+    foot = 10.0                      # visible leg height under the skirt
     deck = h * .40                   # top of the covered base (seat deck)
     seat_t = 12.0
     arm_top = h * .70
-    aw = 15.0                        # arm width
+    aw = 15.0                        # arm width (roll diameter 14.5)
     bt = 17.0                        # backrest thickness
     yb = d / 2 - bt                  # front face of the backrest
-    xi = w / 2 - .5 - aw             # inner face of each arm
-    # ---- covered base and box skirt
+    xi = w / 2 - .5 - aw             # inner face of each arm (cushion edge)
+    # ---- covered base, short skirt and legs
     parts.append(soft(o, "fitted_base_cover", (w - 1, d - 1, deck - foot), (0, 0, (foot + deck) / 2), textile, 2.5))
-    hem = 11.4
-    parts.append(cube(o, "box_skirt_band", (w, d, hem), (0, 0, foot + hem / 2), textile, 6, 3))
-    line(o, "skirt_top_welt", _rrect((0, 0), (w - .9) / 2, (d - .9) / 2, 2.5, (0, 1), foot + hem), WELT, piping)
+    s0, s1 = foot - .5, foot + 7.0
+    parts.append(cube(o, "box_skirt_band", (w, d, s1 - s0), (0, 0, (s0 + s1) / 2), textile, 6, 3))
+    line(o, "skirt_top_welt", _rrect((0, 0), (w - .9) / 2, (d - .9) / 2, 2.5, (0, 1), s1), WELT, piping)
     for i, sx in enumerate((-1, 1)):
         for j, sy in enumerate((-1, 1)):
-            tapered_leg(o, "bun_foot_%d_%d" % (i, j), 4.6, 3.6, foot + .4, (sx * (w / 2 - 7), sy * (d / 2 - 7), (foot + .4) / 2), "walnut", 20)
-    # ---- arms (sit on the deck, run into the backrest)
+            tapered_leg(o, "bun_foot_%d_%d" % (i, j), 4.4, 3.0, foot + .4, (sx * (w / 2 - 7), sy * (d / 2 - 7), (foot + .4) / 2), "walnut", 20)
+    # ---- rolled arms (panel + overhanging roll, both run into the backrest)
+    rr = 7.25
     for sign, side in ((-1, "left"), (1, "right")):
-        cx = sign * (w / 2 - .5 - aw / 2)
         y0, y1 = -d / 2 + .5, yb + 3.0
-        parts.append(soft(o, side + "_fitted_arm_cover", (aw, y1 - y0, arm_top - deck), (cx, (y0 + y1) / 2, (deck + arm_top) / 2), textile, 5))
-        line(o, side + "_arm_front_welt", _rrect((cx, (deck + arm_top) / 2), aw / 2 - 4.6, (arm_top - deck) / 2 - 4.6, 1.5, (0, 2), y0), WELT, piping)
-    # ---- full-width backrest on the deck
-    parts.append(soft(o, "back_upper_fitted_panel", (w - 1.4, bt - .5, h - deck), (0, (yb + d / 2 - .5) / 2, (deck + h) / 2), textile, 6))
-    line(o, "back_panel_welt", _rrect((0, (deck + h) / 2), (w - 1.4) / 2 - 6, (h - deck) / 2 - 6, 2.0, (0, 2), d / 2 - .5), WELT, piping)
+        px0, px1 = w / 2 - 14.0, w / 2 - 1.0            # arm panel, inset under the roll
+        cxp = sign * (px0 + px1) / 2
+        parts.append(soft(o, side + "_fitted_arm_cover", (px1 - px0, y1 - y0, arm_top - rr - deck + 1.0), (cxp, (y0 + y1) / 2, (deck + arm_top - rr + 1.0) / 2), textile, 3))
+        roll = cylinder(o, side + "_arm_roll", rr, y1 - y0, (sign * (w / 2 - .25 - rr), (y0 + y1) / 2, arm_top - rr), textile, 48, 25)
+        roll.rotation_euler[0] = math.pi / 2
+        parts.append(roll)
+    # ---- backrest on the deck with a rolled top
+    rb = (bt - .5) / 2
+    ybc = (yb + d / 2 - .5) / 2
+    parts.append(soft(o, "back_upper_fitted_panel", (w - 1.4, bt - .5, h - rb - deck), (0, ybc, (deck + h - rb) / 2), textile, 4))
+    top = cylinder(o, "back_top_roll", rb, w - 1.4, (0, ybc, h - rb), textile, 48, 25)
+    top.rotation_euler[1] = math.pi / 2
+    parts.append(top)
     # ---- seat cushion between the arms, back cushion on it against the backrest
     sy0, sy1 = -d / 2 + 1.0, yb + .5
     parts.append(soft(o, "seat_fitted_cushion", (2 * xi + .6, sy1 - sy0, seat_t), (0, (sy0 + sy1) / 2, deck + seat_t / 2), textile, 4))
     line(o, "seat_cushion_welt", _rrect((0, (sy0 + sy1) / 2), xi + .3, (sy1 - sy0) / 2, 4.0, (0, 1), deck + seat_t / 2), WELT, piping)
     by0 = yb - 13.0
-    bz0, bz1 = deck + seat_t, h - 6.0
-    parts.append(soft(o, "back_loose_cushion", (2 * xi + .6, yb + .5 - by0, bz1 - bz0), (0, (by0 + yb + .5) / 2, (bz0 + bz1) / 2), textile, 5))
-    line(o, "back_cushion_welt", _rrect((0, (bz0 + bz1) / 2), xi - 4.5, (bz1 - bz0) / 2 - 4.5, 2.0, (0, 2), by0), WELT, piping)
+    bz0, bz1 = deck + seat_t, h - 13.0
+    cd = yb + .5 - by0
+    parts.append(soft(o, "back_loose_cushion", (2 * xi + .6, cd, bz1 - bz0), (0, (by0 + yb + .5) / 2, (bz0 + bz1) / 2), textile, 5))
+    # welt round the cushion at mid-thickness, on its rounded outline (soft radius = cd/3)
+    line(o, "back_cushion_welt", _rrect((0, (bz0 + bz1) / 2), xi + .3, (bz1 - bz0) / 2, min(5, cd / 3), (0, 2), (by0 + yb + .5) / 2), WELT, piping)
     for ob in parts:
         use_material(ob, fab)
     return o

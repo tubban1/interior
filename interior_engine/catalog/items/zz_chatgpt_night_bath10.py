@@ -187,17 +187,19 @@ def mirror_cabinet(p):
  # chrome bar pull on standoffs, hanging rail and keyhole hangers on the back.
  w,d,h=p["width"],p["depth"],p["height"];o=root("mirror_cabinet")
  _r11_carcass(o,w,d,h,p["body"],[h/3,h*2/3],1.6,1.2)
+ # Round-13 repair (dotted line along the door top: the etched border strips shared their top and
+ # side faces with the door core in a 0.2 mm overlap and z-fought): the door is now one brushed
+ # aluminium core with ONE bevelled silver mirror plate standing 0.45 cm proud of it and inset
+ # 1.2 cm on every side, so no two faces are coplanar and a clean aluminium reveal frames the
+ # mirror. The plate is a near-perfect reflector with a faint cool tint and a polished bevel that
+ # catches highlights, so it reads as silvered glass rather than a grey panel.
  chrome=_r11_chrome()
  cube(o,"door_core",(w-.4,1.0,h-.4),(0,-d/2-.6,h/2),"metal_light",.6)
- b=3.5;Wm,Hm=w-.4,h-.4;ym=-d/2-1.33
- cube(o,"mirror_glass",(Wm-2*b,.5,Hm-2*b),(0,ym,h/2),"mirror",.3)
- band=material_variant("metal_light","r11_mirror_etched_band",ramp=("#CED3D2","#E2E6E5"),rough=.5)
- for s,nm in ((-1,"bottom"),(1,"top")):
-  _r11_set(cube(o,"etched_border_%s"%nm,(Wm,.5,b),(0,ym,h/2+s*(Hm-b)/2),"metal_light",.3),band)
- for s,nm in ((-1,"left"),(1,"right")):
-  _r11_set(cube(o,"etched_border_%s"%nm,(b,.5,Hm-2*b),(s*(Wm-b)/2,ym,h/2),"metal_light",.3),band)
+ mi=1.2;ym=-d/2-1.3
+ mirror=material_variant("mirror","r13_mirror_silver",color="#F2F6F6",rough=.004)
+ _r11_set(cube(o,"mirror_glass",(w-.4-2*mi,.5,h-.4-2*mi),(0,ym,h/2),"mirror",2.0),mirror)
  for i,z in enumerate((h*.15,h*.85)):cylinder(o,"hinge_knuckle_%d"%i,.5,6,(-w/2+.5,-d/2-.1,z),"stainless",20,.2)
- hx=w/2-.2-b/2;yb=-d/2-1.58-1.6;L=18
+ hx=w/2-3.0;yb=-d/2-1.58-1.6;L=18
  _r11_set(cylinder(o,"mirror_pull_bar",.55,L,(hx,yb,h/2),"stainless",24,.3),chrome)
  for i,dz in enumerate((-(L/2-1.6),L/2-1.6)):
   _r11_set(rod(o,"pull_standoff_%d"%i,(hx,-d/2-1.5,h/2+dz),(hx,yb,h/2+dz),.4,.4,"stainless",16,.1),chrome)
@@ -209,28 +211,38 @@ def shower(p):
  # carries the fittings, framed glass (corner posts, wall profiles, floor channels, top rails)
  # in alpha-blended clear glass, a frameless door on two clamp hinges with a through-glass
  # bar handle, and a riser rail with mixer, wall bracket, overhead arm and rain head.
+ # Round-13 repair (repeating marble rows, teal glass tinting the chrome behind it, a lone wall in
+ # an open cube frame, a featureless near-white tray): a conventional CORNER enclosure. Two
+ # full-height large-format porcelain wall panels (back + left, fine non-repeating stone grain,
+ # no veins) carry the fittings; glass only on the two open sides (fixed panel + hinged door at
+ # the front, one side panel at the right) in a near-neutral, very faintly tinted clear glass, so
+ # chrome behind it stays chrome. The tray is a mid-grey textured stone-resin slab, so tray,
+ # walls and glass separate clearly.
  w,d,h=p["width"],p["depth"],p["height"];o=root("shower_enclosed");T=5.0
- glass=clear_glass("r11_shower_glass","#9FC2BC",.24,.03)
+ glass=clear_glass("r13_shower_glass","#D2DEDB",.16,.03)
  seal=clear_glass("r11_shower_seal","#6E8C87",.55,.2)
  chrome=_r11_chrome()
  tray=cube(o,"shower_tray",(w,d,T),(0,0,T/2),"stone_light",6)
- _r11_set(tray,material_variant("stone_light","r11_shower_tray_stone",ramp=("#DCD8D0","#EEEBE5"),rough=.5))
+ _r11_set(tray,material_variant("stone_light","r13_shower_tray_slate",ramp=("#8F8B85","#ABA7A0"),rough=.55))
  cube(o,"drain_grate",(12,12,.4),(0,0,T+.15),"stainless",.5)
  for i in range(5):cube(o,"drain_slot_%d"%i,(9,.7,.1),(0,-4+2*i,T+.38),"metal_dark",0)
- cube(o,"back_wall_panel",(w,2,h-T),(0,d/2-1,(h+T)/2),"marble_white",2)
+ wall=material_variant("stone_light","r13_shower_wall_porcelain",ramp=("#D3CEC5","#E8E4DD"),rough=.32)
+ _r11_set(cube(o,"back_wall_panel",(w,2,h-T),(0,d/2-1,(h+T)/2),"stone_light",2),wall)
+ _r11_set(cube(o,"left_wall_panel",(2,d-2.05,h-T),(-w/2+1,-1.025,(h+T)/2),"stone_light",2),wall)
  xs=w/2-1.4;yf=-d/2+1.4;gz0,gz1=T+1,h-2
- for s in (-1,1):
-  k="l" if s<0 else "r"
-  cube(o,"corner_post_%s"%k,(2.4,2.4,h-T),(s*xs,yf,(h+T)/2),"stainless",.4)
-  cube(o,"wall_profile_%s"%k,(2.4,2.4,h-T),(s*xs,d/2-3.2,(h+T)/2),"stainless",.4)
-  y0,y1=-d/2+2.3,d/2-4.1;yc=(y0+y1)/2
-  _r11_set(cube(o,"side_glass_%s"%k,(.8,y1-y0,gz1-gz0),(s*xs,yc,(gz0+gz1)/2),"glass",.4),glass)
-  cube(o,"side_floor_channel_%s"%k,(2.4,y1-y0,1.8),(s*xs,yc,T+.85),"stainless",.3)
-  cube(o,"side_top_rail_%s"%k,(2.4,y1-y0+.6,3),(s*xs,yc,h-1.5),"stainless",.4)
- x0=-w/2+2.3;x1=x0+.42*(w-4.6);dx0,dx1=x1+.8,w/2-3.4;zd0,zd1=T+1.3,h-3.4
+ k="r"
+ cube(o,"corner_post_%s"%k,(2.4,2.4,h-T),(xs,yf,(h+T)/2),"stainless",.4)
+ cube(o,"wall_profile_%s"%k,(2.4,2.4,h-T),(xs,d/2-3.2,(h+T)/2),"stainless",.4)
+ y0,y1=-d/2+2.3,d/2-4.1;yc=(y0+y1)/2
+ _r11_set(cube(o,"side_glass_%s"%k,(.8,y1-y0,gz1-gz0),(xs,yc,(gz0+gz1)/2),"glass",.4),glass)
+ cube(o,"side_floor_channel_%s"%k,(2.4,y1-y0,1.8),(xs,yc,T+.85),"stainless",.3)
+ cube(o,"side_top_rail_%s"%k,(2.4,y1-y0+.6,3),(xs,yc,h-1.5),"stainless",.4)
+ # Front wall profile on the left wall panel (2 cm thick) holds the fixed glass.
+ cube(o,"wall_profile_front_l",(2.4,2.4,h-T-2.9),(-w/2+3.25,yf,(h+T-2.9)/2),"stainless",.4)
+ x0=-w/2+3.4;x1=-w/2+2.3+.42*(w-4.6);dx0,dx1=x1+.8,w/2-3.4;zd0,zd1=T+1.3,h-3.4
  _r11_set(cube(o,"fixed_glass_panel",(x1-x0,.8,gz1-gz0),((x0+x1)/2,yf,(gz0+gz1)/2),"glass",.4),glass)
  cube(o,"front_floor_channel",(x1-x0+.3,2.4,1.8),((x0+x1)/2-.15,yf,T+.85),"stainless",.3)
- cube(o,"front_top_rail",(w-4.6,2.4,3),(0,yf,h-1.5),"stainless",.4)
+ cube(o,"front_top_rail",(w-4.35,2.4,3),(-.125,yf,h-1.5),"stainless",.4)
  _r11_set(cube(o,"hinged_glass_door",(dx1-dx0,.8,zd1-zd0),((dx0+dx1)/2,yf,(zd0+zd1)/2),"glass",.4),glass)
  _r11_set(cube(o,"door_sweep_seal",(dx1-dx0,1.3,1.3),((dx0+dx1)/2,yf,zd0-.5),"glass",.2),seal)
  for i,z in enumerate((T+28,h-32)):
@@ -255,12 +267,56 @@ def shower(p):
  cylinder(o,"rain_face_plate",9,.2,(0,yh,195.15),"metal_dark",64,0)
  return o
 
+def _r13_bright_chrome():
+ # Round-13: polished chrome for the handset (the rough .1 r11 chrome on a mid-grey base read as
+ # dull gunmetal): near-white metal base, low but not mirror roughness, like the approved tap.
+ return material_variant("stainless","r13_bright_chrome",color="#E6E6E3",rough=.13)
+
+def _r13_spiral_hose(parent,part,ctrl,r,amp,pitch,material,n=560,seg=20):
+ """Round-13 (shower_head only): closed spiral-wound metal hose swept along a Catmull-Rom path
+ (cm). The radius carries a single-start helical rib r+amp*cos(2*pi*s/pitch - a), so the hose
+ reads as a flexible interlocked chrome hose, not a smooth rod. Parallel-transport frames, end
+ caps fanned to the axis."""
+ pts=_r11_catmull(ctrl,n);m=len(pts)
+ def sub(a,b):return (a[0]-b[0],a[1]-b[1],a[2]-b[2])
+ def nrm(v):
+  l=math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]) or 1.0
+  return (v[0]/l,v[1]/l,v[2]/l)
+ def cross(a,b):return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+ def dot(a,b):return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+ s=[0.0]
+ for i in range(1,m):s.append(s[-1]+math.sqrt(dot(sub(pts[i],pts[i-1]),sub(pts[i],pts[i-1]))))
+ tan=[nrm(sub(pts[min(i+1,m-1)],pts[max(i-1,0)])) for i in range(m)]
+ ref=(1.0,0.0,0.0) if abs(tan[0][0])<.9 else (0.0,1.0,0.0)
+ nv=nrm(cross(cross(tan[0],ref),tan[0]));verts=[]
+ for i in range(m):
+  t=tan[i]
+  if i:
+   k=dot(nv,t);nv=nrm((nv[0]-k*t[0],nv[1]-k*t[1],nv[2]-k*t[2]))
+  bv=cross(t,nv);ph=2*math.pi*s[i]/pitch
+  for j in range(seg):
+   a=2*math.pi*j/seg;rr=r+amp*math.cos(ph-a);ca,sa=math.cos(a)*rr,math.sin(a)*rr
+   verts.append(tuple(pts[i][q]+nv[q]*ca+bv[q]*sa for q in range(3)))
+ faces=[]
+ for i in range(m-1):
+  for j in range(seg):
+   q=(j+1)%seg;faces.append((i*seg+j,i*seg+q,(i+1)*seg+q,(i+1)*seg+j))
+ c0=len(verts);verts.append(pts[0]);c1=len(verts);verts.append(pts[-1]);L=(m-1)*seg;flat=set()
+ for j in range(seg):
+  q=(j+1)%seg
+  flat.add(len(faces));faces.append((c0,q,j))
+  flat.add(len(faces));faces.append((c1,L+j,L+q))
+ return _r11_mesh(parent,part,verts,faces,material,True,flat)
+
 def shower_head(p):
  # Round-11 repair: one-piece handset (ergonomic turned grip flowing into a domed spray head),
  # satin spray face with dark rubber nozzles in rings, a wall holder whose conical cup cradles
  # the grip, and a smooth 1.5 cm hose looping down to a wall outlet elbow.
+ # Round-13 repair: bright polished chrome; satin spray face; the hose is a spiral-wound
+ # flexible metal hose in a soft, wide loop; the holder is a sturdy cone cup that the tapered
+ # grip drops into (clearance, no pinch) on a thick arm and wall rose.
  L=p["height"];o=root("shower_head_handheld");fin=p["finish"]
- mat=_r11_chrome() if fin=="stainless" else create(fin)
+ mat=_r13_bright_chrome() if fin=="stainless" else create(fin)
  R=.2*L;Lh=L-2*R+1.2;s=Lh/18.0
  prof=[(0,0),(1.15,0),(1.3,.35),(1.3,1.6),(1.18,1.8),(1.35,2.6),(1.5,5*s),(1.75,9.5*s),(1.65,12.5*s),
        (1.35,15*s),(1.2,Lh-.3),(1.1,Lh),(0,Lh)]
@@ -268,19 +324,23 @@ def shower_head(p):
  zc=Lh-1.2+R
  hd=lathe(o,"spray_head_body",[(0,0),(R*.7,0),(R-.4,.5),(R,1.4),(R-.1,2.3),(R-.45,2.6),(0,2.6)],fin,64)
  hd.rotation_euler[0]=math.pi/2;hd.location=(0,.013,zc/100);_r11_set(hd,mat)
- _r6_y_cyl(o,"spray_face",R-.9,.3,(0,-1.4,zc),"metal_light",64,.1)
+ _r11_set(_r6_y_cyl(o,"spray_face",R-.9,.3,(0,-1.4,zc),"metal_light",64,.1),
+          material_variant("metal_light","r13_spray_face_satin",ramp=("#CFD0CD","#E4E5E2"),rough=.32))
  n=0
  for rr,cnt in ((1.3,6),(2.6,12),(3.7,16)):
   if rr>R-1.3:continue
   for i in range(cnt):
    a=i*math.tau/cnt+(.5*math.tau/cnt if cnt==12 else 0)
    _r6_y_cyl(o,"nozzle_%02d"%n,.2,.3,(rr*math.cos(a),-1.6,zc+rr*math.sin(a)),"rubber_black",12,0);n+=1
- z0=Lh*.55;z1=z0+3.5;zh=(z0+z1)/2
- _r11_set(_r11_ring_lathe(o,"holder_cradle_cup",[(1.7,z0),(2.35,z0),(2.6,z1),(1.85,z1)],fin,(0,0,0),False,48),mat)
- _r11_set(rod(o,"holder_arm",(0,2.2,zh),(0,6.3,zh),1.0,1.15,fin,24,.3),mat)
+ # Holder cup on the lower, downward-tapering part of the grip (grip r ~1.53 at z0, ~1.72 at
+ # z1); cup bore 1.55 -> 1.74 leaves ~0.02 cm all round, so the grip rests in the cone.
+ z0=5.5*s;z1=9.0*s;zh=(z0+z1)/2
+ _r11_set(_r11_ring_lathe(o,"holder_cradle_cup",[(1.55,z0),(2.7,z0),(3.0,z1),(1.74,z1)],fin,(0,0,0),False,48),mat)
+ _r11_set(rod(o,"holder_arm",(0,2.4,zh),(0,6.2,zh),1.35,1.55,fin,24,.3),mat)
  _r11_set(_r6_y_cyl(o,"holder_wall_flange",3.2,1.0,(0,6.5,zh),fin,48,.6),mat)
- hose=line(o,"flexible_hose",_r11_catmull([(0,0,.3),(0,.2,-4),(.6,.8,-12),(3.5,2,-19),(8,3,-21.5),
-                                          (11.8,4,-18.5),(13,4.4,-12.5),(13,4.6,-8.4)],48),7.5,fin)
+ _r11_set(cylinder(o,"hose_handset_nut",1.05,1.8,(0,0,-.6),fin,32,.3),mat)
+ hose=_r13_spiral_hose(o,"flexible_hose",[(0,0,.3),(0,.15,-4),(.5,.6,-9.5),(2.6,1.5,-14),(6.5,2.8,-16.2),
+                                          (10.6,3.8,-14.6),(12.8,4.4,-11.3),(13,4.6,-8.6)],.72,.1,.42,fin)
  _r11_set(hose,mat)
  _r11_set(cylinder(o,"hose_outlet_nut",1.2,2.6,(13,4.6,-7.7),fin,24,.3),mat)
  _r11_set(_r6_y_cyl(o,"wall_outlet_elbow",1.0,2.6,(13,5.6,-6.9),fin,24,.2),mat)
@@ -292,15 +352,21 @@ def shower_screen(p):
  # U-profile, standing on a clear floor seal (no picture-frame top / bottom trim), braced by a
  # 19 mm chrome stabiliser bar from a through-glass clamp to a wall flange.
  w,h=p["width"],p["height"];o=root("shower_screen_fixed")
+ # Round-13 repair (teal opaque-looking glass, a diagonal stabiliser bar in plan below the glass
+ # top, a barely visible floor seal): near-neutral faintly tinted clear glass; the 19 mm bar now
+ # runs straight back along the glass, parallel to it, from a round flange on the SAME wall that
+ # carries the U-profile to a through-glass clamp 5 cm below the top edge near the free end
+ # (nothing diagonal, nothing floating off into the room); the glass stands in a visible
+ # stainless floor U-channel along its whole foot, so it reads as properly supported.
  chrome=_r11_chrome()
  _r11_set(cube(o,"glass_screen",(w-1.2,.8,h-1.15),(.6,0,(h+1.15)/2),"glass",.6),
-          clear_glass("r11_shower_glass","#9FC2BC",.24,.03))
+          clear_glass("r13_shower_glass","#D2DEDB",.16,.03))
  cube(o,"wall_profile",(2.6,3.4,h-1),(-w/2+1.3,0,h/2),"stainless",.4)
- _r11_set(cube(o,"floor_seal",(w-2.4,1.0,1.2),(1.3,0,.6),"glass",.2),clear_glass("r11_shower_seal","#6E8C87",.55,.2))
- xc=w*.2;zb=h-6;ye=1.2+xc+w/2-1.0
+ cube(o,"floor_channel",(w-1.3,2.0,1.8),(.35,0,.9),"stainless",.4)
+ xc=w/2-14;zb=h-5;yb=2.6
  _r11_set(_r6_y_cyl(o,"bar_glass_clamp",2.0,3.6,(xc,0,zb),"stainless",40,.6),chrome)
- _r11_set(rod(o,"stabilizer_bar",(xc,1.2,zb),(-w/2+1.0,ye,zb),.95,.95,"stainless",24,.2),chrome)
- _r11_set(_r6_y_cyl(o,"bar_wall_flange",2.4,1.2,(-w/2+.6,ye,zb),"stainless",40,.5,axis=1),chrome)
+ _r11_set(rod(o,"stabilizer_bar",(xc,yb,zb),(-w/2+1.0,yb,zb),.95,.95,"stainless",24,.2),chrome)
+ _r11_set(_r6_y_cyl(o,"bar_wall_flange",1.8,1.2,(-w/2+.6,yb,zb),"stainless",40,.5,axis=1),chrome)
  return o
 
 def toilet(p):
@@ -334,20 +400,52 @@ def paper_holder(p):
  # Round-11 repair: weighted floor plate, pole with welded collars, two real 1.3 cm arms with
  # up-turned end stops; each carries a hollow paper roll (visible kraft core) hanging on the arm,
  # the upper one with a loose tail sheet.
+ # Round-13 repair (flat rigid tail card, plain blocky rolls, 15 cm cantilevers with the top roll
+ # flush with the pole top): shorter 13.3 cm arms, the main roll hung 11 cm below a turned
+ # finial that now caps the pole, pillow-edged rolls in an embossed tissue finish, and a real
+ # 2.3 mm tail sheet that wraps over the top of the roll and falls down its front face with a
+ # slight outward drape.
  h=p["height"];o=root("toilet_paper_holder_stand");fin=p["finish"]
  mat=_r11_chrome() if fin=="stainless" else create(fin)
- paper=material_variant("cotton_white","r11_tissue_paper",ramp=("#E4DFD4","#F7F4ED"),rough=.9)
+ paper=material_variant("cotton_white","r13_tissue_embossed",ramp=("#E2DDD2","#F8F5EF"),rough=.9,
+                        noise_scale=420,bump_strength=.55)
  _r11_set(cylinder(o,"floor_plate",11.5,1.6,(0,-4,.8),fin,64,4),mat)
- _r11_set(rod(o,"vertical_stand",(0,0,1.0),(0,0,h),1.25,1.25,fin,32,.6),mat)
- yc=-7.65
- for tag,za in (("main",h-4.3),("spare",h*.45)):
+ _r11_set(rod(o,"vertical_stand",(0,0,1.0),(0,0,h-1.5),1.25,1.25,fin,32,.6),mat)
+ _r11_set(lathe(o,"pole_finial",[(0,h-3.0),(1.4,h-3.0),(1.62,h-2.4),(1.75,h-1.5),(1.58,h-.65),(1.0,h-.12),(0,h)],fin,48),mat)
+ yc=-7.25;ye=-13.3
+ for tag,za in (("main",h-11.0),("spare",h*.42)):
   _r11_set(cylinder(o,"%s_arm_collar"%tag,1.7,2.6,(0,0,za),fin,32,.4),mat)
-  _r11_set(rod(o,"%s_paper_arm"%tag,(0,0,za),(0,-15.2,za),.65,.65,fin,20,.3),mat)
-  _r11_set(rod(o,"%s_arm_end_stop"%tag,(0,-15.2,za),(0,-15.2,za+2.4),.65,.6,fin,20,.3),mat)
+  _r11_set(rod(o,"%s_paper_arm"%tag,(0,0,za),(0,ye,za),.65,.65,fin,20,.3),mat)
+  _r11_set(rod(o,"%s_arm_end_stop"%tag,(0,ye,za),(0,ye,za+2.4),.65,.6,fin,20,.3),mat)
   zc=za-1.35
-  _r11_ring_lathe(o,"%s_paper_roll"%tag,[(2.2,-5.25),(5.2,-5.25),(5.5,-4.95),(5.5,4.95),(5.2,5.25),(2.2,5.25)],paper,(0,yc,zc),True,64)
+  _r11_ring_lathe(o,"%s_paper_roll"%tag,[(2.2,-5.25),(4.95,-5.25),(5.32,-5.12),(5.5,-4.75),(5.5,4.75),(5.32,5.12),(4.95,5.25),(2.2,5.25)],paper,(0,yc,zc),True,64)
   _r11_ring_lathe(o,"%s_cardboard_core"%tag,[(2.0,-5.3),(2.25,-5.3),(2.25,5.3),(2.0,5.3)],"gift_kraft",(0,yc,zc),True,40)
-  if tag=="main":_r11_set(cube(o,"paper_tail",(.2,10.0,9),(5.45,yc,zc-4.5),"cotton_white",0),paper)
+  if tag=="main":
+   # Tail section in the x-z plane: an arc hugging the roll from 100 deg (just past the top)
+   # round to 0 deg (the +x side), then a hanging drop that eases 0.5 cm outward; extruded
+   # across the sheet width (y) as one closed 2.3 mm solid.
+   ri,t,hw=5.53,.23,4.9;sec=[]
+   for k in range(15):
+    a=math.radians(100-100*k/14);sec.append((ri*math.cos(a),ri*math.sin(a)))
+   for k in range(1,11):
+    u=k/10;sec.append((ri+.5*u*u,-11.0*u))
+   inn=sec;out=[]
+   for k,(x,z) in enumerate(sec):
+    x0,z0=sec[max(k-1,0)];x1,z1=sec[min(k+1,len(sec)-1)];tx,tz=x1-x0,z1-z0;l=math.hypot(tx,tz)
+    out.append((x-t*tz/l,z+t*tx/l))
+   n=len(sec);V=[]
+   for y in (yc-hw,yc+hw):
+    V+=[(x,y,zc+z) for x,z in inn]+[(x,y,zc+z) for x,z in out]
+   F=[];flat=set()
+   A,B=0,2*n                     # A: y- side, B: y+ side; inner rows 0..n-1, outer rows n..2n-1
+   for k in range(n-1):
+    F.append((A+k,B+k,B+k+1,A+k+1))              # inner (roll-facing) skin
+    F.append((A+n+k,A+n+k+1,B+n+k+1,B+n+k))      # outer skin
+    flat.add(len(F));F.append((A+k,A+k+1,A+n+k+1,A+n+k))      # y- edge
+    flat.add(len(F));F.append((B+k,B+n+k,B+n+k+1,B+k+1))      # y+ edge
+   flat.add(len(F));F.append((A,A+n,B+n,B))                   # top end
+   flat.add(len(F));F.append((A+n-1,B+n-1,B+2*n-1,A+2*n-1))   # bottom end
+   _r11_mesh(o,"paper_tail",V,F,paper,True,flat)
  return o
 
 def backsplash(p):
@@ -375,10 +473,10 @@ def backsplash(p):
 _R11_BBOX={
  ("mirror_cabinet","single"):([-32.5,-11.73,0],[32.5,9.15,75]),
  ("shower","enclosed"):([-45,-47.5,0],[45,45,210]),
- ("shower_head","handheld"):([-5.6,-1.75,-22.3],[15.6,7,28]),
- ("shower_screen","fixed"):([-47.5,-1.8,0],[47.5,69.1,205]),
+ ("shower_head","handheld"):([-5.6,-3.0,-17.03],[15.6,7,28]),  # round-13 spiral hose loop
+ ("shower_screen","fixed"):([-47.5,-1.8,0],[47.5,4.4,205]),  # round-13 bar parallel to the glass
  ("toilet","floor_compact"):([-18.3,-30.8,0],[18.3,31.5,78.13]),
- ("toilet_paper_holder","stand"):([-11.5,-15.85,0],[11.5,7.5,67]),
+ ("toilet_paper_holder","stand"):([-11.5,-15.5,0],[11.5,7.5,67]),  # round-13 shorter arms
 }
 
 def install(register):

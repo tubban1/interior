@@ -1,63 +1,97 @@
 """Freestanding floor mop and broom rack with hanging clamps and drip tray.
 
-2026-11-18 repair r11 (review: handles were 8 mm sticks ending in sage blocks, no mop heads;
-clips and blocks floated in front of a bare rectangle frame; tray had odd pockets): rebuilt as a
-real utility rack. A lipped drip tray (floor slab inside four rim walls, no coplanar feet), two
-square-tube uprights standing on base flanges, a top crossbar, a clamp rail and a lower
-stretcher through the uprights. Five spring clamps are screwed to the rail front (back plate +
-two rubber jaws biting the handle). Each tool is a real 2.4 cm handle standing on the tray floor
-on its own head: string mops (cotton cone + ferrule), push brooms (stock + bristle block) and a
-flat microfibre mop. Same params/defaults/bbox (83 x 36 x 155).
+2026-11-18 repair r11: lipped drip tray, square-tube frame, five spring clamps, real tools.
+2026-11-19 repair r13 (review: centre tool a bare pole on a square plate; outer tool in front of
+the left upright and all tools hanging forward of a single flat frame plane; frame spindly with
+no depth and a pale unrelated sage tray; crude cone / block tool heads). Rebuilt as an open box
+frame: four square-tube uprights standing on base flanges in the drip tray, two closed side
+ladders (top and bottom side rails), front and rear top rails, a front stretcher and a rear clamp
+rail. The five tools stand INSIDE the frame depth on the tray floor, clear of every upright, held
+by spring clamps on the rear rail. Tools: three string mops (ferrule + a fan of cotton strands
+around a filled core) and two upright brooms (tapered bristle head + tapered stock + socket).
+Tray and frame share the structural finish; the "body" colour is used for the broom stocks and
+the mop ferrule collars. Same params/defaults/bbox (83 x 36 x 155).
 """
-from interior_engine.catalog.modeling import root,cube,cylinder,tapered_leg
+import math
+import bpy
+from interior_engine.catalog.modeling import root,cube,cylinder,tapered_leg,line,attach
 from interior_engine.catalog.items._night14_contract import install_form
+from interior_engine.materials.pbr import create
+
+
+def _frustum(o,part,bot,top,z0,z1,x,y,mat,bevel_mm=1.0):
+ """Closed rectangular frustum (cm): bottom bot=(wx,wy) at z0, top top=(wx,wy) at z1."""
+ V=[]
+ for (wx,wy),z in ((bot,z0),(top,z1)):
+  for sx,sy in ((-1,-1),(1,-1),(1,1),(-1,1)):
+   V.append(((x+sx*wx/2)/100,(y+sy*wy/2)/100,z/100))
+ F=[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+ me=bpy.data.meshes.new(part);me.from_pydata(V,[],F);me.update()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob);attach(ob,o,part)
+ if bevel_mm:
+  bv=ob.modifiers.new("real_edge_radius","BEVEL");bv.width=bevel_mm/1000;bv.segments=2
+  ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
+ me.materials.append(create(mat))
+ return ob
 
 
 def _tool(o,i,kind,x,y,top,hw,b,t):
  """One tool standing on the tray floor (top at z=2.2) and held by its clamp."""
  if kind=="string_mop":
-  tapered_leg(o,"mop_strands_%d"%i,5.0,min(12.0,hw),14,(x,y,2+7),"cotton",24)
-  cylinder(o,"mop_ferrule_%d"%i,1.7,4,(x,y,17.5),"stainless",24,.4)
-  start=18.5
- elif kind=="broom":
-  cube(o,"broom_bristles_%d"%i,(hw-.6,3.6,7.2),(x,y,2+3.6),"jute_rug",.8)
-  cube(o,"broom_stock_%d"%i,(hw,4.4,3),(x,y,10.4),"oak",1)
-  cylinder(o,"broom_socket_%d"%i,1.6,3,(x,y,12.8),t,24,.4)
-  start=13.5
- else:  # flat microfibre mop
-  cube(o,"flat_mop_pad_%d"%i,(hw,9,1.8),(x,y,2+.9),"cotton_white",.6)
-  cube(o,"flat_mop_plate_%d"%i,(hw-.9,8,1),(x,y,4.2),b,.4)
-  cylinder(o,"flat_mop_swivel_%d"%i,1.1,4,(x,y,6.5),t,20,.3)
-  start=8.0
+  # filled cotton core plus a fan of 16 strands from the ferrule down to the tray floor
+  tapered_leg(o,"mop_core_%d"%i,4.4,7.0,14.4,(x,y,2.1+7.2),"cotton",20)
+  n=16
+  for k in range(n):
+   a=2*math.pi*(k+.5*(k%2))/n
+   r=5.3 if k%2 else 4.7
+   c,s=math.cos(a),math.sin(a)
+   pts=[(x+1.6*c,y+1.6*s,17.2),(x+(r*.78)*c,y+(r*.78)*s,9.5),(x+r*c,y+r*s,2.6)]
+   line(o,"mop_strand_%d_%02d"%(i,k),pts,5.5,"cotton")
+  cylinder(o,"mop_ferrule_%d"%i,1.9,2.4,(x,y,17.6),b,24,.4)
+  cylinder(o,"mop_ferrule_cap_%d"%i,1.5,2.4,(x,y,19.8),"stainless",24,.4)
+  start=20.5
+ else:  # upright broom: tapered bristle head, tapered stock and a threaded socket
+  _frustum(o,"broom_bristles_%d"%i,(hw,4.2),(hw*.8,3.2),2.1,11.2,x,y,"jute_rug",1.2)
+  _frustum(o,"broom_stock_%d"%i,(hw*.84,3.6),(hw*.42,2.8),10.8,15.2,x,y,b,1.5)
+  cylinder(o,"broom_socket_%d"%i,1.5,3.0,(x,y,16.3),t,24,.4)
+  start=17.2
  cylinder(o,"tool_handle_%d"%i,1.2,top-start,(x,y,(top+start)/2),"oak",24,.6)
  cylinder(o,"handle_end_cap_%d"%i,1.3,2.4,(x,y,top+.6),"rubber_black",24,.5)
 
 
 def freestanding(p):
  o=root("mop_holder_freestanding");w,d,h=p["width"],p["depth"],p["height"];b,t=p["body"],p["trim"]
- # Drip tray: slab inset inside four rim walls (rim defines the outside, no coplanar faces).
- cube(o,"drip_tray_floor",(w-1.0,d-1.0,2.0),(0,0,1.2),b,.6)
+ # Drip tray in the frame finish: slab inset inside four rim walls (no coplanar faces).
+ cube(o,"drip_tray_floor",(w-1.0,d-1.0,2.0),(0,0,1.2),t,.6)
  for s in (-1,1):
-  cube(o,"tray_rim_long_"+str(s),(w,1.2,4.5),(0,s*(d/2-.6),2.25),b,.5)
-  cube(o,"tray_rim_end_"+str(s),(1.2,d-2.0,4.4),(s*(w/2-.6),0,2.2),b,.5)
- # Frame: two 4 cm square uprights on base flanges, top crossbar, clamp rail through the posts.
- yf=8.0;ux=w/2-6
- for s in (-1,1):
-  cube(o,"upright_"+str(s),(4,4,h-2-3.8),(s*ux,yf,(2+h-3.8)/2+.1),t,1)
-  cube(o,"upright_base_flange_"+str(s),(8,8,1),(s*ux,yf,2.4),t,.4)
- cube(o,"top_crossbar",(2*ux+4,4.4,4),(0,yf,h-2),t,1)
+  cube(o,"tray_rim_long_"+str(s),(w,1.2,4.5),(0,s*(d/2-.6),2.25),t,.5)
+  cube(o,"tray_rim_end_"+str(s),(1.2,d-2.0,4.4),(s*(w/2-.6),0,2.2),t,.5)
+ # Open box frame: four 3 cm uprights (floor of the tray to the top), 2.6 cm rails between them.
+ ux=w/2-4.0;yu=d/2-5.0;u=3.0;r=2.6
+ for sx in (-1,1):
+  for sy in (-1,1):
+   tag="%d_%d"%(sx,sy)
+   cube(o,"upright_"+tag,(u,u,h-2.0),(sx*ux,sy*yu,(2.0+h)/2),t,1)
+   cube(o,"upright_base_flange_"+tag,(5,5,.8),(sx*ux,sy*yu,2.55),t,.4)
+ ly=2*yu-u+.4;lx=2*ux-u+.4               # rail lengths between uprights (ends 2 mm inside)
+ for sx in (-1,1):
+  cube(o,"side_top_rail_"+str(sx),(r,ly,r),(sx*ux,0,h-1.6),t,.8)
+  cube(o,"side_bottom_rail_"+str(sx),(r,ly,r),(sx*ux,0,10.0),t,.8)
+  cube(o,"side_mid_rail_"+str(sx),(r,ly,r),(sx*ux,0,h*.55),t,.8)
+ cube(o,"rear_top_rail",(lx,r,r),(0,yu,h-1.6),t,.8)
+ cube(o,"front_top_rail",(lx,r,r),(0,-yu,h-1.6),t,.8)
+ cube(o,"front_stretcher",(lx,r,r),(0,-yu,h*.30),t,.8)
  zr=h*.74
- cube(o,"clamp_rail",(2*ux+2,3,5),(0,yf,zr),t,.8)
- cube(o,"lower_stretcher",(2*ux+2,2.4,2.4),(0,yf,h*.30),t,.6)
- kinds=("string_mop","broom","flat_mop","broom","string_mop")
- hy=yf-4.4;top=h-12
- sp=(ux-6.5)/2;hw=min(12.5,sp*.86)
+ cube(o,"clamp_rail",(lx,r,5),(0,yu,zr),t,.8)
+ kinds=("string_mop","broom","string_mop","broom","string_mop")
+ hy=yu-3.9;top=h-12
+ sp=(ux-8.0)/2;hw=min(12.0,sp*.8)
  for i in range(5):
   x=(i-2)*sp
-  # Spring clamp: back plate screwed to the rail front face (y=yf-1.5), two rubber jaws gripping.
-  cube(o,"clamp_back_plate_%d"%i,(7,1.5,6),(x,yf-2.15,zr),t,.4)
+  # Spring clamp: back plate on the rail front face (y=yu-1.3), two rubber jaws gripping.
+  cube(o,"clamp_back_plate_%d"%i,(7,1.6,6),(x,yu-2.0,zr),t,.4)
   for s in (-1,1):
-   cylinder(o,"clamp_rubber_jaw_%d_%d"%(i,s),1.1,4.5,(x+s*2.1,yf-3.8,zr),"rubber_black",20,.3)
+   cylinder(o,"clamp_rubber_jaw_%d_%d"%(i,s),1.1,4.5,(x+s*2.1,yu-3.7,zr),"rubber_black",20,.3)
   _tool(o,i,kinds[i],x,hy,top,hw,b,t)
  return o
 

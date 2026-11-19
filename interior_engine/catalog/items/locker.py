@@ -1,12 +1,12 @@
 """Full-height single locker: hollow metal carcass, hinged door, ventilation and upper/lower compartments."""
-from interior_engine.catalog.modeling import root,cube,cylinder
+from interior_engine.catalog.modeling import root,cube,cylinder,line
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
 from interior_engine.catalog.items.tableware import material_variant,use_material
 def _painted(o,base,key):
  """Form-local satin powder-coat variant for the lacquer colours (readable sheen, fine orange peel)."""
  if not base.startswith("lacquer"):return
- mat=material_variant(base,key+"_"+base,rough=.28,bump_strength=.5)
+ mat=material_variant(base,key+"_"+base,rough=.44,bump_strength=.5)
  for ob in o.children:
   if ob.type=="MESH" and any(m and m.name=="Interior/"+base for m in ob.data.materials):use_material(ob,mat)
 def _louvres(o,tag,n,x,y_face,z_top,length,axis,mat,body):
@@ -55,19 +55,31 @@ def single(p):
  for s,n in ((-1,"left"),(1,"right")):
   _louvres(o,"side_"+n,5,1.0,s*(w/2-si),h-12,d*.42,"y","rubber_black",m)
  # recessed lift latch, key lock and number plate
+ # 2026-11-19 r13 (door "very plain", only a small plate and thin hinge pins): a dark recessed
+ # latch cup with a stainless lift lever, a cylinder key lock above it and a padlock hasp staple
+ # below it, a raised pressed stiffening panel between the louvre groups, and three full barrel
+ # hinges proud of the seam on the hinge side. Everything stays inside the front bbox plane.
  hx=dx1-5.0;hz=h*.52
- cube(o,"latch_housing",(4.2,.5,15),(hx,dyf-.2,hz),"stainless",.8)
- cube(o,"door_pull_plate",(2.4,1.3,9),(hx,dyf-.95,hz-1.0),"stainless",.8)
- lk=cylinder(o,"key_lock",.95,.6,(hx,dyf-.6,hz+5.6),"stainless",24,.2);lk.rotation_euler[0]=1.5708
+ cube(o,"latch_housing",(4.6,.4,15),(hx,dyf-.1,hz),"metal_dark",.8)
+ cube(o,"door_pull_plate",(2.2,1.4,9),(hx,dyf-.9,hz-1.0),"stainless",.8)
+ lk=cylinder(o,"key_lock",1.25,.8,(hx,dyf-.6,hz+5.6),"stainless",24,.2);lk.rotation_euler[0]=1.5708
+ kc=cube(o,"key_lock_slot",(.25,.2,1.1),(hx,dyf-1.05,hz+5.6),"metal_dark",0)
+ line(o,"padlock_hasp_staple",[(hx-.9,dyf-.1,hz-8.0),(hx-.9,dyf-1.3,hz-8.0),(hx+.9,dyf-1.3,hz-8.0),(hx+.9,dyf-.1,hz-8.0)],2.6,"stainless")
+ cube(o,"hasp_plate",(3.4,.3,2.4),(hx,dyf-.1,hz-8.0),"stainless",.4)
  cube(o,"number_plate",(7.5,.3,3.2),(0,dyf-.1,dz1-20),"brass",.4)
- # three hinge knuckles in the seam on the left edge
+ ez0,ez1=dz0+22,dz1-24
+ cube(o,"door_pressed_panel",(dw-15,.5,ez1-ez0),((dx0+4+dx1-11)/2,dyf-.15,(ez0+ez1)/2),m,4)
+ # three barrel hinges on the hinge side, knuckles proud of the seam
  for z in (dz0+12,(dz0+dz1)/2,dz1-12):
-  cylinder(o,"hinge_pin_%s"%int(z),.55,6.0,(dx0-g/2,dyf+.3,z),"stainless",16,.2)
+  cylinder(o,"hinge_pin_%s"%int(z),.8,7.0,(dx0-g/2,dyf-.05,z),"stainless",20,.25)
+  cylinder(o,"hinge_cap_%s"%int(z),.5,7.8,(dx0-g/2,dyf-.05,z),"stainless",16,.15)
  # back: stiffener channels and anti-tip wall bracket (between back panel face and wall line)
  yb=d/2-.25
  for i,z in enumerate((zp+(h-zp)*.33,zp+(h-zp)*.66)):
   cube(o,"back_stiffener_%d"%i,(w-8,.5,3.0),(0,yb,z),m,.2)
- cube(o,"anti_tip_bracket",(14,.5,5),(0,yb,h-9),"metal_dark",.2)
+ # r13: the anti-tip bracket was a flat black plate that read as a hole; it is now a slim
+ # bracket stamped in the body colour, flush with the stiffener plane.
+ cube(o,"anti_tip_bracket",(10,.5,3.2),(0,yb,h-6),m,.2)
  # interior
  cube(o,"internal_upper_shelf",(w-2*si-2*t-.4,d/2-yf-ff-1.6,1.6),(0,(yf+ff+d/2-1.3)/2,h-30),inner,.6)
  rail=cylinder(o,"hanging_rail",1.0,w-2*si-2*t-.2,(0,1.0,h-39),"stainless",20,.3);rail.rotation_euler[1]=1.5708

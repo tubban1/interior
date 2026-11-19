@@ -32,77 +32,103 @@ def _rounded(points,r,steps=5):
  return out
 
 
-def _bound_window(o,tag,axis,plane,c1,c2,s1,s2,web):
- """Mesh window + 4 binding strips lying on an outer wall face. axis: 'x' or 'y' (face normal),
- or 'z' (roof). plane: outer face coordinate; (c1,c2) centre and (s1,s2) size in the face plane."""
- bw=1.6
- def box(part,a,b,sa,sb,off,th,mat,bev):
-  if axis=="x":cube(o,part,(th,sa,sb),(plane+off,a,b),mat,bev)
-  elif axis=="y":cube(o,part,(sa,th,sb),(a,plane+off,b),mat,bev)
-  else:cube(o,part,(sa,sb,th),(a,b,plane+off),mat,bev)
- sg=1 if plane>0 else -1
- box(tag+"_mesh_window",c1,c2,s1,s2,sg*.075,.35,"insect_screen",.3)
- box(tag+"_binding_a",c1,c2-s2/2,s1+bw,bw,sg*.15,.4,web,.6)
- box(tag+"_binding_b",c1,c2+s2/2,s1+bw,bw,sg*.15,.4,web,.6)
- box(tag+"_binding_c",c1-s1/2,c2,bw,s2-bw+.2,sg*.15,.4,web,.6)
- box(tag+"_binding_d",c1+s1/2,c2,bw,s2-bw+.2,sg*.15,.4,web,.6)
+def _lbox(o,part,axis,u0,u1,v0,v1,n0,n1,mat,r=None):
+ """Box given in a wall's local frame: axis 'x' (u=y,v=z), 'y' (u=x,v=z) or 'z' (u=x,v=y)."""
+ su,sv,sn=u1-u0,v1-v0,n1-n0;cu,cv,cn=(u0+u1)/2,(v0+v1)/2,(n0+n1)/2
+ if axis=="x":size,c=(sn,su,sv),(cn,cu,cv)
+ elif axis=="y":size,c=(su,sn,sv),(cu,cn,cv)
+ else:size,c=(su,sv,sn),(cu,cv,cn)
+ if r is None:return cube(o,part,size,c,mat,.4)
+ return soft_box(o,part,size,c,mat,r)
+
+
+def _framed_wall(o,tag,axis,U,V,N,opening,F,web,screen=True,outer=1):
+ """Padded wall panel with a REAL opening: two rails + two stiles (puffy rounded edges) around
+ opening=(ou0,ou1,ov0,ov1); an alpha-blended insect screen spans the opening inside the wall,
+ so the interior / the far wall is seen through it, and the opening edge is bound with webbing.
+ outer = +1 / -1: which side of the wall (N[1] / N[0]) faces outward."""
+ (u0,u1),(v0,v1),(n0,n1)=U,V,N
+ ou0,ou1,ov0,ov1=opening
+ r=min(1.1,(n1-n0)/3)
+ _lbox(o,tag+"_rail_low",axis,u0,u1,v0,ov0,n0,n1,F,r)
+ _lbox(o,tag+"_rail_high",axis,u0,u1,ov1,v1,n0,n1,F,r)
+ # stiles a hair thinner than the rails (no coplanar faces where they overlap)
+ _lbox(o,tag+"_stile_a",axis,u0,ou0,ov0-.4,ov1+.4,n0+.12,n1-.12,F,r)
+ _lbox(o,tag+"_stile_b",axis,ou1,u1,ov0-.4,ov1+.4,n0+.12,n1-.12,F,r)
+ nm=(n0+n1)/2
+ if screen:
+  _lbox(o,tag+"_mesh_screen",axis,ou0-1.0,ou1+1.0,ov0-1.0,ov1+1.0,nm-.1,nm+.1,"insect_screen")
+ face=n1 if outer>0 else n0;sg=1 if outer>0 else -1
+ bw=1.5;f0,f1=sorted((face-sg*.1,face+sg*.3))
+ _lbox(o,tag+"_binding_low",axis,ou0-bw,ou1+bw,ov0-bw/2,ov0+bw/2,f0,f1,web)
+ _lbox(o,tag+"_binding_high",axis,ou0-bw,ou1+bw,ov1-bw/2,ov1+bw/2,f0,f1,web)
+ _lbox(o,tag+"_binding_a",axis,ou0-bw/2,ou0+bw/2,ov0+bw/2-.1,ov1-bw/2+.1,f0+.02*sg,f1-.02*sg,web)
+ _lbox(o,tag+"_binding_b",axis,ou1-bw/2,ou1+bw/2,ov0+bw/2-.1,ov1-bw/2+.1,f0+.02*sg,f1-.02*sg,web)
 
 
 def soft(p):
+ """2026-11-19 r13 (review: rigid cabinet-like panels, opaque painted-on windows, flat handle,
+ black interior): every window and the door are real openings in padded walls, filled with a
+ see-through insect screen, so the cushion and the far windows show through; all 12 body edges
+ carry round piping and the panels have deep puffy roundovers, so the body reads as sewn,
+ padded fabric; the carry handle is two webbing straps standing in an arch over the roof,
+ closed by a round padded grip."""
  o=root("pet_crate_soft")
  w,d,h=p["width"],p["depth"],p["height"]
  F=FABRIC.get(p["body"],"sofa_fabric");Wb=WEB.get(p["trim"],"woven_binding_ink")
  hw="brass" if p["trim"]=="brass" else "metal_dark"
- yfw=-d/2+3.0                 # front wall outer face (rolled door sits in front of it)
- yb=d/2
- cy=(yfw+yb)/2;sd=yb-yfw
- # base and roof (define the X / +Y outline)
- soft_box(o,"padded_base",(w,sd,3),(0,cy,1.5),F,1.0)
- soft_box(o,"padded_roof",(w,sd,2.2),(0,cy,h-3.3),F,1.0)
- z0,z1=2.5,h-4.0;zc=(z0+z1)/2;zh=z1-z0
- xo=w/2-.4                    # side wall outer face
+ T=3.0;rr=2.4
+ W=w/2-.75;yb=d/2-.75
+ yf=-d/2+2*rr+.2              # front wall outer face; the rolled door hangs in front of it
+ hb=h-8.0                     # body top; the standing carry handle reaches h
+ cy=(yf+yb)/2
+ # padded base
+ soft_box(o,"padded_base",(2*W,yb-yf,T),(0,cy,T/2),F,1.1)
+ # roof with a mesh window over its rear half
+ _framed_wall(o,"roof","z",(-W,W),(yf,yb),(hb-T,hb),(-w*.26,w*.26,cy+1.5,yb-7.0),F,Wb)
+ z0,z1=T-1.0,hb-T+1.0
  for s in (-1,1):
-  soft_box(o,"side_wall_"+str(s),(2,yb-.4-yfw,zh),(s*(xo-1),(yfw+yb-.4)/2,zc),F,.8)
-  _bound_window(o,"side_%d"%s,"x",s*xo,(yfw+yb)/2,zc+2,sd*.6,zh*.5,Wb)
- soft_box(o,"back_wall",(2*xo-4+.4,2,zh),(0,yb-.4-1,zc),F,.8)
- _bound_window(o,"back","y",yb-.4,0,zc+2,w*.5,zh*.5,Wb)
- # front frame around the door opening
- dw=w*.28;zo0=7.0;zo1=h*.8
- xs=xo-2+.2
+  N=(W-T-.15,W-.15) if s>0 else (-W+.15,-W+T+.15)
+  _framed_wall(o,"side_%d"%s,"x",(yf+.3,yb-.3),(z0,z1),N,(cy-(yb-yf)*.3,cy+(yb-yf)*.3,z0+12.0,z1-9.0),F,Wb,outer=s)
+ _framed_wall(o,"back","y",(-W+T-.2,W-T+.2),(z0,z1),(yb-T-.15,yb-.15),(-w*.25,w*.25,z0+12.0,z1-9.0),F,Wb)
+ # front frame around the large zipped door opening (no screen: the door is rolled up)
+ dw=w*.3;zo0=T+1.5;zo1=hb-11.0
+ _framed_wall(o,"front","y",(-W+T-.2,W-T+.2),(z0,z1),(yf+.15,yf+T+.15),(-dw,dw,zo0,zo1),F,Wb,screen=False,outer=-1)
+ # zip tape and pulls round the opening
  for s in (-1,1):
-  soft_box(o,"front_wall_%d"%s,(xs-dw,2,zh),(s*(xs+dw)/2,yfw+1,zc),F,.8)
- soft_box(o,"front_wall_sill",(2*dw+.4,2,zo0-z0),(0,yfw+1,(z0+zo0)/2),F,.6)
- soft_box(o,"front_wall_header",(2*dw+.4,2,z1-zo1),(0,yfw+1,(zo1+z1)/2),F,.6)
- # zip tape + pulls around the opening
- for s in (-1,1):
-  cube(o,"door_zip_tape_%d"%s,(1.0,.3,zo1-zo0),(s*(dw+.5),yfw-.05,(zo0+zo1)/2),"rubber_black",.2)
-  cube(o,"door_zip_pull_%d"%s,(1.0,.6,2.2),(s*(dw+.5),yfw-.3,zo0+3),hw,.3)
- cube(o,"door_zip_tape_sill",(2*dw+2,.3,1.0),(0,yfw-.05,zo0-.5),"rubber_black",.2)
+  cube(o,"door_zip_tape_%d"%s,(.8,.3,zo1-zo0),(s*(dw+1.3),yf+.05,(zo0+zo1)/2),"rubber_black",.2)
+  cube(o,"door_zip_pull_%d"%s,(1.0,.6,2.4),(s*(dw+1.3),yf-.3,zo0+4),hw,.3)
  # rolled-up mesh door above the opening, held by two strap loops with toggles
- rr=3.0;ry=-d/2+3.35;rz=zo1+2.2
- roll=cylinder(o,"rolled_door",rr,2*dw+1,(0,ry,rz),F,48,4)
+ ry=yf-rr+.45;rz=zo1+rr+.4
+ roll=cylinder(o,"rolled_door",rr,2*dw+2,(0,ry,rz),F,48,4)
  roll.rotation_euler[1]=math.pi/2
  for s in (-1,1):
-  x=s*dw*.55;R=rr+.15
+  x=s*dw*.6;R=rr+.2
   pts=[(x,ry+R*math.cos(2*math.pi*i/40),rz+R*math.sin(2*math.pi*i/40)) for i in range(41)]
-  line(o,"roll_strap_loop_%d"%s,pts,2,Wb)
-  cube(o,"roll_strap_toggle_%d"%s,(2.4,.5,1.6),(x,-d/2+.25,rz),hw,.3)
- # corner piping
+  line(o,"roll_strap_loop_%d"%s,pts,2.5,Wb)
+  cube(o,"roll_strap_toggle_%d"%s,(2.4,.6,1.6),(x,ry-R,rz),hw,.3)
+ # piping along all 12 body edges (rounds the silhouette like a sewn soft crate)
+ px,pyf,pyb=W-.25,yf+.25,yb-.25
  for sx in (-1,1):
-  for yy in (yfw+.2,yb-.6):
-   line(o,"corner_piping_%d_%d"%(sx,int(yy)),[(sx*(w/2-.6),yy,z0+.5),(sx*(w/2-.6),yy,z1-.2)],6,Wb)
- # fleece cushion visible through the open door
- soft_box(o,"fleece_cushion",(2*xo-4-.4,(yb-.4-2)-(yfw+2)-.4,5.5),(0,((yb-.4-2)+(yfw+2))/2,5.55),"wool_knit_oat",2.0)
- # roof mesh window (rear half) and carry straps with grip wrap (front half)
- rt=h-2.2
- _bound_window(o,"roof","z",rt,0,cy+sd*.22,w*.55,sd*.3,Wb)
- ym=cy-sd*.2
- for k,ys in enumerate((ym-2.5,ym+2.5)):
-  pts=[(-15,ys,rt-.3),(-11,ys,h-.6),(11,ys,h-.6),(15,ys,rt-.3)]
-  line(o,"carry_strap_%d"%k,_rounded(pts,3),6,Wb)
+  for yy in (pyf,pyb):
+   line(o,"piping_v_%d_%d"%(sx,yy>0),[(sx*px,yy,1.0),(sx*px,yy,hb-.25)],10,Wb)
+ for zz in (1.0,hb-.25):
+  for yy in (pyf,pyb):
+   line(o,"piping_x_%d_%d"%(zz>2,yy>0),[(-px,yy,zz),(px,yy,zz)],10,Wb)
+  for sx in (-1,1):
+   line(o,"piping_y_%d_%d"%(zz>2,sx),[(sx*px,pyf,zz),(sx*px,pyb,zz)],10,Wb)
+ # fleece cushion on the floor, seen through the door, the side and the roof screens
+ ix=W-T-.6;iy0,iy1=yf+T+.6,yb-T-.6
+ soft_box(o,"fleece_cushion",(2*ix,iy1-iy0,5.0),(0,(iy0+iy1)/2,T+2.4),"wool_knit_oat",2.0)
+ # carry handle: two webbing straps standing in an arch, joined by a round padded grip
+ ym=cy-(yb-yf)*.2;gz=h-2.0
+ for k,ys in enumerate((ym-1.1,ym+1.1)):
+  pts=[(-17,ys,hb-.4),(-13,ys,hb+1.2),(-8,ys,gz),(8,ys,gz),(13,ys,hb+1.2),(17,ys,hb-.4)]
+  line(o,"carry_strap_%d"%k,_rounded(pts,3),5,Wb)
   for s in (-1,1):
-   cube(o,"carry_strap_anchor_%d_%d"%(k,s),(3.4,2.6,.5),(s*15,ys,rt+.2),Wb,.2)
- soft_box(o,"carry_grip_wrap",(8,8,1.4),(0,ym,h-.7),Wb,.5)
+   cube(o,"carry_strap_anchor_%d_%d"%(k,s),(4.0,1.6,.5),(s*16,ys,hb+.1),Wb,.2)
+ grip=cylinder(o,"carry_grip",1.9,13,(0,ym,gz),"leather_black",40,5)
+ grip.rotation_euler[1]=math.pi/2
  return o
 
 

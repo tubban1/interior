@@ -20,12 +20,19 @@ from interior_engine.catalog.items.tableware import material_variant
 
 
 def ceiling(p):
+ # 2026-11-19 repair r13 (review: one long edge of the deck showed a strip of bare rail; deck
+ # read as short pale tiles with joints; heavy black garage fascia): the deck is now ONE solid
+ # board panel whose edges run 1 mm into all four tray members (no strip, no joints, grain along
+ # the span); the tray fascia is 3 cm lower (lip 3 cm above the deck instead of 6) in a softer
+ # satin graphite; the six hangers no longer pass through the deck: slimmer telescoping posts sit
+ # on the front / rear members, flush inside their outer faces, with the ceiling brackets, pins
+ # and side braces kept inside the declared footprint. Bbox unchanged.
  o=root("storage_loft_ceiling");w=p["width"];d=p["depth"];drop=p["drop"];m=p["metal"];n=p["crossbars"]
- if m=="metal_dark":m=material_variant("metal_dark","storage_loft_steel_r11",color="#585B5E",rough=.3).name[len("Interior/"):]
+ if m=="metal_dark":m=material_variant("metal_dark","storage_loft_steel_r13",color="#63666A",rough=.32).name[len("Interior/"):]
  deck=p["shelves"]
  if deck=="metal_dark":deck=material_variant("metal_dark","storage_loft_deck_steel_r11",color="#4E5154",rough=.38).name[len("Interior/"):]
  hx,hy=w/2,d/2
- zt=-drop;zb=zt-5.0;zl=zt+6.0           # deck top, frame bottom, lip top
+ zt=-drop;zb=zt-5.0;zl=zt+3.0           # deck top, frame bottom, lip top
  lt=1.5                                  # member / lip thickness
  # ---- tray: front/rear members full width, side members tucked between them
  for y,side in ((-hy+lt/2,"front"),(hy-lt/2,"rear")):
@@ -36,23 +43,21 @@ def ceiling(p):
  for j in range(n):
   x=-hx+6+(w-12)*j/(n-1)
   cube(o,"open_floor_crossbar_%02d"%j,(3.0,d-2*lt+.4,3.0),(x,0,zt-1.8-1.4),m,2)
- # ---- plank deck, grain along the boards
- k=5;gap=.6;inner=d-2*lt;pw=(inner-gap*(k-1)-.4)/k
- for j in range(k):
-  y=-inner/2+.2+pw/2+j*(pw+gap)
-  cube(o,"deck_plank_%02d"%j,(w-2*lt+.2,pw,1.8),(0,y,zt-.9),deck,2)
- # ---- six telescoping hangers (corners + middle of each long side) with ceiling brackets
- yp=hy-lt-1.9
- posts=[(x,s*yp) for x in (-hx+5,0.0,hx-5) for s in (-1,1)]
- for i,(x,y) in enumerate(posts):
-  cube(o,"ceiling_bracket_%d"%i,(10,6.6,.8),(x,y,-.4),m,2)
-  cube(o,"hanger_sleeve_%d"%i,(4.8,4.8,26),(x,y,-.5-13),m,2.5)
-  cube(o,"hanger_post_%d"%i,(4.0,4.0,-20-(zb+.5)),(x,y,(-20+zb+.5)/2),m,2)
-  c=cylinder(o,"locking_pin_%d"%i,.45,6.2,(x,y,-24.0),"stainless",16,1);c.rotation_euler[0]=math.pi/2
+ # ---- one solid deck panel, edges tucked 1 mm into the four members
+ cube(o,"deck_panel",(w-2*lt+.2,d-2*lt+.2,1.8),(0,0,zt-.9),deck,2)
+ # ---- six telescoping hangers standing on the front / rear members
+ pw=2.6;sw=3.3;yp=hy-1.75              # post width, sleeve width, post centre line
+ posts=[(x,s) for x in (-hx+5,0.0,hx-5) for s in (-1,1)]
+ for i,(x,s) in enumerate(posts):
+  y=s*yp
+  cube(o,"ceiling_bracket_%d"%i,(10,4.4,.8),(x,s*(hy-2.3),-.4),m,2)
+  cube(o,"hanger_sleeve_%d"%i,(sw,sw,26),(x,y,-.5-13),m,2.5)
+  cube(o,"hanger_post_%d"%i,(pw,pw,-20-(zt+.5)),(x,y,(-20+zt+.5)/2),m,2)
+  c=cylinder(o,"locking_pin_%d"%i,.45,4.0,(x,s*(yp-.6),-24.0),"stainless",16,1);c.rotation_euler[0]=math.pi/2
  # ---- diagonal braces on both long sides (inside face of the posts)
- zlo,zhi=zl-1.0,-22.0                  # lower ends on the posts above the lip, upper ends on the sleeves
+ zlo,zhi=zl+2.0,-22.0                  # lower ends on the posts above the lip, upper ends on the sleeves
  for s,side in ((-1,"front"),(1,"rear")):
-  yb=s*(yp-2.0-.2)
+  yb=s*(yp-pw/2-.2)
   for x1,z1,x2,z2,bay in ((-hx+5,zlo,0.0,zhi,"left"),(0.0,zhi,hx-5,zlo,"right")):
    L=math.hypot(x2-x1,z2-z1)
    br=cube(o,"side_brace_%s_%s"%(side,bay),(L,.5,3.0),((x1+x2)/2,yb,(z1+z2)/2),m,1.5)

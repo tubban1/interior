@@ -65,13 +65,25 @@ def glass(p):
     _film_segments(ves, prof, seg, clear_glass("jug_glass_base", "#5F807C", .55, .03),
                    lambda k, a, b: (k < lip0 and max(a[1], b[1]) <= floor_t + .12) or k >= len(prof) - 3)
     _pull_lip(ves, H * .84, H + wall)
-    # applied glass handle on -X, both ends fused inside the 3.5 mm wall
+    # applied glass handle on -X, both ends fused inside the 3.5 mm wall.
+    # 2026-11-19 r13 (machine gate: 10 faces with opposed normals at the top of the handle): the
+    # old Catmull-Rom loop turned ~90 degrees at its first control point with a bend radius below
+    # the 0.72 cm tube radius, so the inner side of the tube folded over itself. The handle is
+    # now one half-ellipse (4.2 cm reach, both ends leaving the wall horizontally) whose
+    # tightest bend radius (~2.4 cm) is > 3x the tube radius; the ends taper slightly and sit
+    # 1 mm inside the wall surface.
     zt, zb = H * .78, H * .3
-    hp = [(-(r_at(zt) - .15), 0, zt), (-(r_at(zt) + 1.6 * s), 0, zt + 1.2 * s), (-(r_at(zt) + 4.0 * s), 0, H * .7),
-          (-(r_at(H * .5) + 4.2 * s), 0, H * .5), (-(r_at(zb) + 2.8 * s), 0, zb + .6 * s), (-(r_at(zb) - .15), 0, zb)]
-    hp = _catmull(hp, 10)
+    xt, xb = -(r_at(zt) - .1), -(r_at(zb) - .1)
+    a_r, b_r, zc = 4.2 * s, (zt - zb) / 2, (zt + zb) / 2
+    hp = []
+    for i in range(49):
+        th = -math.pi / 2 + math.pi * i / 48                      # bottom -> top
+        xc = xb + (xt - xb) * (th + math.pi / 2) / math.pi
+        hp.append((xc - a_r * math.cos(th), 0, zc + b_r * math.sin(th)))
+    hp.reverse()                                                  # top -> bottom, as before
+    radii = [.72 * s * (.85 + .15 * math.sin(math.pi * i / 48)) for i in range(49)]
     V, F, M = [], [], []
-    add_sweep(V, F, M, 0, [Vector(q) for q in hp], [.72 * s] * len(hp), 18)
+    add_sweep(V, F, M, 0, [Vector(q) for q in hp], radii, 18)
     use_material(mesh_object(o, "large_glass_handle", V, F, ["glass"]), clear_glass("jug_glass_handle", "#6F918B", .42, .03))
     # still water to 60 % of the inner height, following the inner wall at 0.4 mm clearance
     top = floor_t + (H - floor_t) * .6
