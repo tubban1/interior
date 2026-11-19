@@ -1,6 +1,6 @@
 {
  "failed_gates": [],
- "fingerprint": "df56b6eca693d8b0437664641ea3632ee05e1b6814e96cb187b7516958d47c01",
+ "fingerprint": "dfc2fde63dd003a6f50a0e1a1f63e4f835979e0ca1e57a7f662467aa58e0cb7b",
  "gates": [
   {
    "detail": {
@@ -134,6 +134,7 @@
       "door": "door_entry",
       "independent_hits": [],
       "room": "living",
+      "type": "door",
       "v1_door_blocked": false
      },
      {
@@ -146,6 +147,7 @@
       "door": "door_bed",
       "independent_hits": [],
       "room": "bedroom",
+      "type": "door",
       "v1_door_blocked": false
      },
      {
@@ -158,6 +160,7 @@
       "door": "door_bed",
       "independent_hits": [],
       "room": "living",
+      "type": "door",
       "v1_door_blocked": false
      }
     ],
@@ -289,6 +292,7 @@
     "local": {
      "living": {
       "offset_cm": 688.0,
+      "v1_type": "door",
       "wall": "wall_A",
       "width_cm": 100.0
      }
@@ -318,11 +322,13 @@
     "local": {
      "bedroom": {
       "offset_cm": 288.0,
+      "v1_type": "door",
       "wall": "wall_A",
       "width_cm": 90.0
      },
      "living": {
       "offset_cm": 176.0,
+      "v1_type": "door",
       "wall": "wall_E",
       "width_cm": 90.0
      }
@@ -766,7 +772,11 @@
        0.0
       ],
       "relation": "zone",
-      "rotation_deg": 0.0
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       80.4
+      ]
      },
      {
       "asset_id": "chest_of_drawers_tall_300176f203231083",
@@ -796,7 +806,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       115.0
+      ]
      },
      {
       "asset_id": "cabinet_nightstand_cd5fbbd0b8fc8aef",
@@ -826,7 +840,11 @@
        0.0
       ],
       "relation": "relative_to",
-      "rotation_deg": 0.0
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       55.0
+      ]
      },
      {
       "asset_id": "wardrobe_sliding_7329194068189b24",
@@ -856,7 +874,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       210.0
+      ]
      }
     ],
     "recipe": "bedroom",
@@ -1061,7 +1083,11 @@
        0.0
       ],
       "relation": "zone",
-      "rotation_deg": 0.0
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       80.255
+      ]
      },
      {
       "asset_id": "coffee_table_round_5cc39def0d588e2e",
@@ -1091,7 +1117,11 @@
        0.0
       ],
       "relation": "relative_to",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.375,
+       40.0
+      ]
      },
      {
       "asset_id": "plant_floor_pot_a59ec23c81c8e376",
@@ -1121,7 +1151,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       155.074
+      ]
      },
      {
       "asset_id": "cabinet_tv_console_b6c9e4d29fe84b96",
@@ -1151,7 +1185,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       48.0
+      ]
      },
      {
       "asset_id": "sofa_three_seat_b874b48a69db155b",
@@ -1181,7 +1219,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       77.11
+      ]
      }
     ],
     "recipe": "living",

@@ -17,7 +17,7 @@
 | 三空间测试户型 / L 形副例 | `cloud/wholehome/examples/*.v0.json` |
 | 编译后的房间与家具数据 | `docs/wholehome/m05/m05_three_space.result.json` |
 | 全屋俯视图 | `docs/wholehome/m05/m05_three_space.plan.svg` |
-| 自动化测试（29 项） | `tests/test_wholehome_m05.py` |
+| 自动化测试（41 项） | `tests/test_wholehome_m05.py` |
 
 复现：
 
@@ -46,7 +46,7 @@ python -m unittest tests.test_wholehome_m05 -v
 | 门洞 | **通过** | 两扇共享门（door_bedroom、door_study）在两侧 V1 房间里都识别为 door，本地墙和偏移量都对得上。 |
 | 通道 | **通过** | 从 door_entry 出发，3 个空间都能到达。5 个门侧 75 cm 净空区：V1 没有报 `DOOR_BLOCKED`，楼层坐标下的独立相交检查也是 0。 |
 | 家具 | **通过** | 3 个房间共 13 件，全部来自已发布资产（`asset_id` 加 https `glb_url`），V1 `compile_scene` 校验 ok。家具占地在楼层坐标下复核，都在净轮廓内。 |
-| 确定性 | **通过** | 同一进程重复运行结果逐字节相同。三个独立进程（`PYTHONHASHSEED` 0/1/4242）的结果 sha256 都是 `0874302a…779c`。 |
+| 确定性 | **通过** | 同一进程重复运行结果逐字节相同。三个独立进程（`PYTHONHASHSEED` 0/1/4242）的结果 sha256 都是 `5b486fe6…22ac`（r2；r1 为 `0874302a…779c`）。 |
 | V1 隔离 | **通过** | 见 §5。 |
 
 **9/9 通过。** 共 13 件家具（含 asset_id）：
@@ -54,7 +54,7 @@ python -m unittest tests.test_wholehome_m05 -v
 - 客厅：sofa/three_seat、armchair/wood_frame、coffee_table/round、cabinet/tv_console、plant/floor_pot
 - 书房：desk/with_drawers、chair/upholstered、shelf/bookcase、storage_organizer/compartments
 
-副例 L 形户型：客厅投影成 V1 `polygon` 外壳，同一对房间之间有两段独立的墙。全部门禁通过，指纹 `df56b6ec…7c01`。
+副例 L 形户型：客厅投影成 V1 `polygon` 外壳，同一对房间之间有两段独立的墙。全部门禁通过，指纹 `dfc2fde6…cb7b`（r2）。
 
 ## 4. 失败用例（均有自动化测试，返回结构化错误码）
 
@@ -84,7 +84,7 @@ python -m unittest tests.test_wholehome_m05 -v
 - `git diff --name-status origin/main`：**只有新增文件**，见 §1，没有修改或删除任何文件。
 - 受保护路径的 diff 为空：`cloud/anonymous_mcp.py`、`agent_service.py`、`store.py`、`engine.py`、`layout_planner.py`、`cloud/interior_engine/`、`cloud/public/`、`cloud/ui/`、`docs/contracts/`。
 - `tools/review/check_tool_contract.py`：MCP candidate contract matches snapshot, **9 tools**（基线和分支相同）。
-- 全量单测：基线 442/442 OK；分支 **471/471 OK**，新增的 29 项全部通过。
+- 全量单测：基线 442/442 OK；分支 **483/483 OK**（r2，M0.5 测试 41 项）。
 - CI 的 sharded 步骤（`test_anonymous_mcp_protocol`、`test_agent_first`、`test_upholstery_appearance`）OK。`tests/verify_scene.py` 退出码 0。
 - **V1 行为快照**：7 种房间各在有门和无门两种条件下运行（共 14 个用例），每个用例跑 V1 planner 再跑 `compile_scene`。基线和分支的输出完全相同，汇总 sha `ad634de5…56aa`。
 - 测试断言 `cloud/`、`mcp/`、`web/` 下没有任何 V1 文件引用 `wholehome`。
@@ -109,3 +109,33 @@ python -m unittest tests.test_wholehome_m05 -v
 - **M1 可以按原计划进入，前提是独立审核给出 GO**，另加两项小任务：墙面对齐规则（约 0.5–1 天）和洞口净距语义（约 0.5 天）。数据表与存储方案（`projects` / `project_revisions`）不受本次结果影响。
 - **M2 需要小幅修订**：把"大空间分区配方"列为 M2 的必做项，不要等到 M3。
 - **工期**：M0.5 实际用了约 0.5 个工程日（含测试和证据），低于 2–3 天的预算，原因是 V1 引擎可以原样复用，无需改动。总工期估算 31–45 个工程日不变；M1 预算加 1–1.5 天以覆盖上面两项。
+
+## 9. 复审修订 r2（回应 ChatGPT 独立审核，REVISE @ e4c931e）
+
+不改动 WallGraph 架构，只修两处通行验证的漏洞。
+
+**BLOCKER 1：比 75 cm 窄的可通行洞口能通过检查。**
+- 新增 `wallgraph.PASSABLE_TYPES = (door, arch, french_window)`，validator 直接引用它，不再各写一份列表。
+- 以下检查现在对所有可通行类型统一生效：最小净宽 75 cm（非门类型报 `PASSAGE_TOO_NARROW`）、门槛高度为 0（`PASSAGE_SILL`）、G5 两侧识别、G6 连通性和净空区检查。
+
+**r2 实测发现的 V1 盲区。** V1 的 `scene_checks` 只给 `door` 保留 75 cm 净空，`french_window` 只保留 55 cm，`arch` 完全不保留。所以把门改成 arch 后，V1 planner 会把五斗柜放进 arch 的净空区，新的独立检查当场拦下了这种情况。V1 不能改，所以修在投影层：可通行洞口一律以 `door` 类型投影进 V1（`local[room].v1_type`），WallGraph 里仍保留真实类型。M1 的 Viewer 需要按图里的真实类型画 arch 和落地窗，不能按 V1 类型画。
+
+**BLOCKER 2：家具只要把关系写成 `attach_to` 就能绕过门侧净空检查。**
+- G6 改为只看**物理占用**：家具在楼层坐标里的占地与净空区相交，且竖向范围 `z_range_cm` 落在 0 到洞口高度之间，就算阻挡。不再参考挂载方式或关系名。
+- 缺少高度数据的对象按全高处理（保守）。
+- `furnish` 会从 V1 的 `bbox_cm` 记录每件家具的 `z_range_cm`。
+
+**新增的逆向回归测试（12 项）：**
+- 50 cm 宽的 arch、60 cm 宽的落地窗入口、门槛 30 cm 的 arch：都被拒绝。
+- 90 cm 宽的 arch：全部通过，两侧都能识别，也都有净空区。
+- 关闭投影修复时，G6 能独立拦下 V1 的盲区。
+- `attach_to` 和 `wall` 关系的落地家具、低位壁挂物、没有高度数据的对象：都算阻挡。
+- 净空区上方超过门高的壁挂物：不阻挡。
+- arch 的净空区同样受检查。
+- 真实家具都带有竖向范围。
+
+**r2 验证结果：**
+- M0.5 测试 41/41 通过，全量测试 483/483 OK。
+- CI 的 sharded 子集 OK，9 工具合同快照一致，`verify_scene` 通过，ownership 检查通过。
+- V1 行为快照与 main 完全相同（`ad634de5…56aa`）。
+- 指纹在 PYTHONHASHSEED 0/1/4242 下都是 `5b486fe6…22ac`。

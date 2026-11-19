@@ -34,6 +34,9 @@ EXTERIOR = "exterior"
 MIN_DOOR_WIDTH_CM = 75.0          # clear opening; matches V1 75 cm door guard depth
 NEAR_GAP_CM = 60.0                # facing spaces closer than this but not touching
 OPENING_TYPES = ("door", "window", "french_window", "arch")
+# Openings a person walks through. Connectivity, minimum clear width, zero
+# sill and the clear-zone obstruction check all apply to EVERY type listed here.
+PASSABLE_TYPES = ("door", "arch", "french_window")
 V1_ROOM_FUNCTIONS = ("living", "bedroom", "study", "dining", "multi_use")
 _ID = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
 DEFAULT_SURFACES = {
@@ -418,12 +421,14 @@ def _attach_openings(plan, graph):
             errors.append(_err("OPENING_OUTSIDE_WALL", f"Opening does not fit {wall['id']} "
                                f"(length {wall['length_cm']:g} cm)", oid))
             continue
-        if typ == "door" and wid < MIN_DOOR_WIDTH_CM:
-            errors.append(_err("DOOR_TOO_NARROW", f"Door clear width {wid:g} cm < {MIN_DOOR_WIDTH_CM:g} cm", oid,
+        if typ in PASSABLE_TYPES and wid < MIN_DOOR_WIDTH_CM:
+            errors.append(_err("DOOR_TOO_NARROW" if typ == "door" else "PASSAGE_TOO_NARROW",
+                               f"{typ} clear width {wid:g} cm < {MIN_DOOR_WIDTH_CM:g} cm", oid,
                                f"Use at least {MIN_DOOR_WIDTH_CM:g} cm"))
             continue
-        if typ == "door" and float(nums["sill_cm"]) != 0:
-            errors.append(_err("DOOR_SILL", "Door sill must be 0", oid))
+        if typ in PASSABLE_TYPES and float(nums["sill_cm"]) != 0:
+            errors.append(_err("DOOR_SILL" if typ == "door" else "PASSAGE_SILL",
+                               f"{typ} must have sill_cm 0 to be walkable", oid))
             continue
         if typ in ("window", "french_window") and wall["kind"] != "exterior":
             errors.append(_err("WINDOW_ON_INTERIOR_WALL", "Windows belong on exterior walls", oid))
@@ -470,7 +475,8 @@ def _project_opening(row, wall, rooms):
             return _err("OPENING_INTO_WALL_JUNCTION",
                         f"Opening runs into a crossing wall inside {sid} (clear side length {length:g} cm)",
                         row["id"], "Move the opening away from the corner")
-        row["local"][sid] = {"wall": _local_wall_id(idx), "offset_cm": g.r(t[0]), "width_cm": g.r(t[1] - t[0])}
+        row["local"][sid] = {"wall": _local_wall_id(idx), "offset_cm": g.r(t[0]), "width_cm": g.r(t[1] - t[0]),
+                             "v1_type": v1_opening_type(row["type"])}
     return None
 
 
@@ -478,6 +484,17 @@ def _project_opening(row, wall, rooms):
 # horizontal walls head +x (left = north); vertical walls head +y (left = west).
 _SIDE_RULE = {"south": (True, "left"), "north": (True, "right"),
               "west": (False, "right"), "east": (False, "left")}
+
+
+def v1_opening_type(typ: str) -> str:
+    """Every walkable opening enters V1 as ``door``.
+
+    V1 scene_checks only keeps the 75 cm approach zone clear for ``door``
+    (``french_window`` gets 55 cm, ``arch`` none), so projecting an arch as an
+    arch lets the V1 planner furnish its doorway. The WallGraph keeps the real
+    type; only the V1 projection is normalised for clearance semantics.
+    """
+    return "door" if typ in PASSABLE_TYPES else typ
 
 
 def _local_wall_id(i: int) -> str:
@@ -505,7 +522,7 @@ def to_v1_space(graph: dict, room: dict, surfaces: dict | None = None) -> tuple[
     for o in sorted(graph["openings"], key=lambda x: x["id"]):
         loc = o["local"].get(room["id"])
         if loc:
-            openings.append({"type": o["type"], "wall": loc["wall"], "offset_cm": loc["offset_cm"],
+            openings.append({"type": loc["v1_type"], "wall": loc["wall"], "offset_cm": loc["offset_cm"],
                              "width_cm": loc["width_cm"], "height_cm": o["height_cm"], "sill_cm": o["sill_cm"]})
     fn = room["function"] if room["function"] in V1_ROOM_FUNCTIONS else "multi_use"
     space = {

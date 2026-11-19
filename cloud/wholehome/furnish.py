@@ -36,6 +36,7 @@ def furnish(plan_id: str, room: dict, space: dict, origin) -> dict:
     for row in sorted(compiled["solution"]["items"], key=lambda x: x["id"]):
         x, y, z = row["position_cm"]
         w, d = row["extent_xy_cm"]
+        bb = row["bbox_cm"]
         items.append({
             "id": row["id"], "family": row["family"], "form": row["form"],
             "asset_id": row["asset_id"], "glb_url": row["glb_url"],
@@ -44,6 +45,7 @@ def furnish(plan_id: str, room: dict, space: dict, origin) -> dict:
             "position_floor_cm": [g.r(x + ox), g.r(y + oy), z],
             "rotation_deg": row["rotation_deg"],
             "extent_xy_cm": [w, d],
+            "z_range_cm": [g.r(z + bb["min"][2]), g.r(z + bb["max"][2])],
             "footprint_floor_cm": [g.r(x + ox - w / 2), g.r(y + oy - d / 2), g.r(x + ox + w / 2), g.r(y + oy + d / 2)],
         })
     val = compiled["validation"]

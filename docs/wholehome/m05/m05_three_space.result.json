@@ -1,6 +1,6 @@
 {
  "failed_gates": [],
- "fingerprint": "0874302a5f1fc05cc5307aba23222ff2124dab108196746ce713c6909084779c",
+ "fingerprint": "5b486fe6737e2e9aa9870849ff4b0a72f6585f18d1a405dfb0d8e0b8d5f522ac",
  "gates": [
   {
    "detail": {
@@ -214,6 +214,7 @@
       "door": "door_entry",
       "independent_hits": [],
       "room": "living",
+      "type": "door",
       "v1_door_blocked": false
      },
      {
@@ -226,6 +227,7 @@
       "door": "door_bedroom",
       "independent_hits": [],
       "room": "bedroom",
+      "type": "door",
       "v1_door_blocked": false
      },
      {
@@ -238,6 +240,7 @@
       "door": "door_bedroom",
       "independent_hits": [],
       "room": "living",
+      "type": "door",
       "v1_door_blocked": false
      },
      {
@@ -250,6 +253,7 @@
       "door": "door_study",
       "independent_hits": [],
       "room": "living",
+      "type": "door",
       "v1_door_blocked": false
      },
      {
@@ -262,6 +266,7 @@
       "door": "door_study",
       "independent_hits": [],
       "room": "study",
+      "type": "door",
       "v1_door_blocked": false
      }
     ],
@@ -417,6 +422,7 @@
     "local": {
      "living": {
       "offset_cm": 748.0,
+      "v1_type": "door",
       "wall": "wall_A",
       "width_cm": 100.0
      }
@@ -446,11 +452,13 @@
     "local": {
      "bedroom": {
       "offset_cm": 388.0,
+      "v1_type": "door",
       "wall": "wall_A",
       "width_cm": 90.0
      },
      "living": {
       "offset_cm": 498.0,
+      "v1_type": "door",
       "wall": "wall_C",
       "width_cm": 90.0
      }
@@ -481,11 +489,13 @@
     "local": {
      "living": {
       "offset_cm": 278.0,
+      "v1_type": "door",
       "wall": "wall_C",
       "width_cm": 90.0
      },
      "study": {
       "offset_cm": 54.0,
+      "v1_type": "door",
       "wall": "wall_A",
       "width_cm": 90.0
      }
@@ -516,6 +526,7 @@
     "local": {
      "living": {
       "offset_cm": 138.0,
+      "v1_type": "window",
       "wall": "wall_A",
       "width_cm": 240.0
      }
@@ -545,6 +556,7 @@
     "local": {
      "bedroom": {
       "offset_cm": 214.0,
+      "v1_type": "window",
       "wall": "wall_C",
       "width_cm": 180.0
      }
@@ -574,6 +586,7 @@
     "local": {
      "study": {
       "offset_cm": 138.0,
+      "v1_type": "window",
       "wall": "wall_C",
       "width_cm": 160.0
      }
@@ -1122,7 +1135,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       80.4
+      ]
      },
      {
       "asset_id": "chest_of_drawers_tall_300176f203231083",
@@ -1152,7 +1169,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       115.0
+      ]
      },
      {
       "asset_id": "cabinet_nightstand_cd5fbbd0b8fc8aef",
@@ -1182,7 +1203,11 @@
        0.0
       ],
       "relation": "relative_to",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       55.0
+      ]
      },
      {
       "asset_id": "wardrobe_sliding_7329194068189b24",
@@ -1212,7 +1237,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 0.0
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       210.0
+      ]
      }
     ],
     "recipe": "bedroom",
@@ -1426,7 +1455,11 @@
        0.0
       ],
       "relation": "zone",
-      "rotation_deg": 0.0
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       80.255
+      ]
      },
      {
       "asset_id": "coffee_table_round_5cc39def0d588e2e",
@@ -1456,7 +1489,11 @@
        0.0
       ],
       "relation": "relative_to",
-      "rotation_deg": 0.0
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.375,
+       40.0
+      ]
      },
      {
       "asset_id": "plant_floor_pot_a59ec23c81c8e376",
@@ -1486,7 +1523,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       155.074
+      ]
      },
      {
       "asset_id": "cabinet_tv_console_b6c9e4d29fe84b96",
@@ -1516,7 +1557,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       48.0
+      ]
      },
      {
       "asset_id": "sofa_three_seat_b874b48a69db155b",
@@ -1546,7 +1591,11 @@
        0.0
       ],
       "relation": "zone",
-      "rotation_deg": 0.0
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       77.11
+      ]
      }
     ],
     "recipe": "living",
@@ -1787,7 +1836,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       190.0
+      ]
      },
      {
       "asset_id": "chair_upholstered_813b66de1dcba29e",
@@ -1817,7 +1870,11 @@
        0.0
       ],
       "relation": "relative_to",
-      "rotation_deg": 0.0
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       91.5
+      ]
      },
      {
       "asset_id": "desk_with_drawers_15faf4875baaf4a7",
@@ -1847,7 +1904,11 @@
        0.0
       ],
       "relation": "zone",
-      "rotation_deg": 0.0
+      "rotation_deg": 0.0,
+      "z_range_cm": [
+       0.0,
+       75.0
+      ]
      },
      {
       "asset_id": "storage_organizer_compartments_52ad1abb9b4e0b18",
@@ -1877,7 +1938,11 @@
        0.0
       ],
       "relation": "wall",
-      "rotation_deg": 180.0
+      "rotation_deg": 180.0,
+      "z_range_cm": [
+       0.0,
+       115.0
+      ]
      }
     ],
     "recipe": "study",

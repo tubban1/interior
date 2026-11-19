@@ -17,7 +17,7 @@ from . import wallgraph as wg
 
 DOOR_CLEAR_DEPTH_CM = 75.0     # same depth as V1 scene_checks door guard
 AREA_CLOSURE_LIMIT = 0.005     # 0.5 %
-PASSABLE = ("door", "arch", "french_window")
+PASSABLE = wg.PASSABLE_TYPES
 RESULT_SCHEMA = "interior.wholehome.m05.result.v0"
 
 
@@ -211,13 +211,13 @@ def gate_area(graph, grid_stats):
 def gate_doors_both_sides(graph, projections):
     rows, bad = [], []
     for o in graph["openings"]:
-        if o["type"] != "door" or len(o["spaces"]) != 2:
+        if o["type"] not in PASSABLE or len(o["spaces"]) != 2:
             continue
         seen = {}
         for rid in o["spaces"]:
             loc = o["local"][rid]
             w = next(x for x in projections[rid]["layout"]["walls"] if x["id"] == loc["wall"])
-            seen[rid] = any(a["type"] == "door" and abs(float(a["offset_cm"]) - loc["offset_cm"]) < 1e-6
+            seen[rid] = any(a["type"] == loc["v1_type"] and abs(float(a["offset_cm"]) - loc["offset_cm"]) < 1e-6
                             for a in w["openings"])
         row = {"door": o["id"], "wall": o["wall"], "recognised_by": seen}
         rows.append(row)
@@ -240,6 +240,18 @@ def _clearance_rect(wall, opening, room_id):
     far = face + DOOR_CLEAR_DEPTH_CM * (1 if room_pos else -1)
     a, b = sorted((face, far))
     return [lo, a, hi, b] if horiz else [a, lo, b, hi]
+
+
+def _occupies_passage(item, head_cm):
+    """True when the item's body is inside the 0..head_cm walk volume.
+
+    Missing z data is treated as full height (conservative). No exception for
+    mount or relation: a floor object labelled ``attach_to`` still blocks.
+    """
+    z = item.get("z_range_cm")
+    if not z:
+        return True
+    return z[0] < head_cm - 1e-6 and z[1] > 1e-6
 
 
 def gate_passage(graph, projections, furnishing):
@@ -271,21 +283,25 @@ def gate_passage(graph, projections, furnishing):
                          "message": f"{rid} cannot be reached from the entrance through doors"})
     clear = []
     for o in graph["openings"]:
-        if o["type"] != "door":
+        if o["type"] not in PASSABLE:
             continue
         for rid in o["spaces"]:
             rect = _clearance_rect(walls[o["wall"]], o, rid)
             items = furnishing.get(rid, {}).get("items", [])
             hits = []
             for it in items:
-                if it["mount"] != "floor" or it["relation"] == "attach_to":
+                # Physical occupancy only: any object whose footprint enters the
+                # clear zone AND whose body is within the walkable height of the
+                # opening blocks it, whatever its mount or relation name says.
+                if not _occupies_passage(it, o["height_cm"]):
                     continue
                 f = it["footprint_floor_cm"]
                 ov = max(0, min(f[2], rect[2]) - max(f[0], rect[0])) * max(0, min(f[3], rect[3]) - max(f[1], rect[1]))
                 if ov > 1e-6:
                     hits.append({"item": it["id"], "overlap_cm2": g.r(ov)})
-            v1_blocked = "DOOR_BLOCKED" in furnishing.get(rid, {}).get("validation", {}).get("errors", [])
-            row = {"door": o["id"], "room": rid, "clear_zone_floor_cm": [g.r(v) for v in rect],
+            v1_errs = furnishing.get(rid, {}).get("validation", {}).get("errors", [])
+            v1_blocked = "DOOR_BLOCKED" in v1_errs or (o["type"] == "french_window" and "WINDOW_BLOCKED" in v1_errs)
+            row = {"door": o["id"], "type": o["type"], "room": rid, "clear_zone_floor_cm": [g.r(v) for v in rect],
                    "independent_hits": hits, "v1_door_blocked": v1_blocked}
             clear.append(row)
             if hits or v1_blocked:

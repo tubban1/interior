@@ -248,6 +248,94 @@ class FailureCases(unittest.TestCase):
         self.assertIn("DOOR_CLEARANCE_BLOCKED", [p["code"] for p in gate["detail"]["problems"]])
 
 
+class ReviewBlockerRegressions(unittest.TestCase):
+    """ChatGPT M0.5 review (PR #162, head e4c931e): two passage-validation holes."""
+
+    # ---- Blocker 1: every traversable opening type obeys the same width/sill rules
+    def test_narrow_arch_is_rejected(self):
+        p = load(); o = opening(p, "door_bedroom"); o["type"] = "arch"; o["width_cm"] = 50
+        r = validator.evaluate(p, furnish=True)
+        self.assertFalse(r["ok"])
+        self.assertIn("PASSAGE_TOO_NARROW", codes(r))
+
+    def test_narrow_french_window_entrance_is_rejected(self):
+        p = load(); o = opening(p, "door_entry"); o["type"] = "french_window"; o["width_cm"] = 60
+        self.assertIn("PASSAGE_TOO_NARROW", codes(validator.evaluate(p, furnish=False)))
+
+    def test_raised_arch_is_not_walkable(self):
+        p = load(); o = opening(p, "door_bedroom"); o["type"] = "arch"; o["sill_cm"] = 30
+        self.assertIn("PASSAGE_SILL", codes(validator.evaluate(p, furnish=False)))
+
+    def test_wide_arch_passes_with_both_sides_and_clear_zones(self):
+        p = load(); opening(p, "door_bedroom")["type"] = "arch"
+        r = validator.evaluate(p, furnish=True)
+        self.assertTrue(r["ok"], r.get("failed_gates"))
+        gates = {g["id"]: g for g in r["gates"]}
+        both = [x for x in gates["G5_door_both_sides"]["detail"]["interior_doors"] if x["door"] == "door_bedroom"]
+        self.assertEqual(both[0]["recognised_by"], {"bedroom": True, "living": True})
+        zones = {(z["door"], z["room"], z["type"]) for z in gates["G6_passage"]["detail"]["door_clear_zones"]}
+        self.assertIn(("door_bedroom", "bedroom", "arch"), zones)
+        self.assertIn(("door_bedroom", "living", "arch"), zones)
+        # V1 projection carries door clearance semantics; graph keeps the real type
+        arch = next(o for o in r["graph"]["openings"] if o["id"] == "door_bedroom")
+        self.assertEqual(arch["type"], "arch")
+        self.assertEqual({v["v1_type"] for v in arch["local"].values()}, {"door"})
+
+    def test_independent_check_catches_v1_blind_spot_without_projection_fix(self):
+        from unittest import mock
+        p = load(); opening(p, "door_bedroom")["type"] = "arch"
+        with mock.patch.object(wallgraph, "v1_opening_type", lambda t: t):
+            r = validator.evaluate(p, furnish=True)
+        self.assertFalse(r["ok"])
+        self.assertIn("G6_passage", r["failed_gates"])
+        self.assertIn("DOOR_CLEARANCE_BLOCKED", codes(r))
+
+    # ---- Blocker 2: clearance is decided by physical occupancy, not relation name
+    def _zone_and_graph(self, door="door_bedroom", room="bedroom", plan=None):
+        r = validator.evaluate(plan or load(), furnish=False)
+        g6 = next(g for g in r["gates"] if g["id"] == "G6_passage")
+        zone = next(z for z in g6["detail"]["door_clear_zones"] if z["door"] == door and z["room"] == room)
+        return r["graph"], zone["clear_zone_floor_cm"]
+
+    def _passage(self, item, room="bedroom", **kw):
+        graph, (a, b, c, d) = self._zone_and_graph(room=room, **kw)
+        base = {"id": "probe", "footprint_floor_cm": [a + 10, b + 10, a + 50, b + 40]}
+        base.update(item)
+        return validator.gate_passage(graph, {}, {room: {"items": [base], "validation": {"errors": []}}})
+
+    def assertBlocked(self, gate):
+        self.assertFalse(gate["pass"])
+        self.assertIn("DOOR_CLEARANCE_BLOCKED", [p["code"] for p in gate["detail"]["problems"]])
+
+    def test_floor_item_with_attach_to_relation_still_blocks(self):
+        self.assertBlocked(self._passage({"mount": "floor", "relation": "attach_to", "z_range_cm": [0, 80]}))
+
+    def test_floor_item_with_wall_relation_blocks(self):
+        self.assertBlocked(self._passage({"mount": "floor", "relation": "wall", "z_range_cm": [0, 80]}))
+
+    def test_low_wall_mounted_item_blocks(self):
+        self.assertBlocked(self._passage({"mount": "wall", "relation": "wall", "z_range_cm": [40, 120]}))
+
+    def test_item_without_height_data_is_treated_as_blocking(self):
+        self.assertBlocked(self._passage({"mount": "host", "relation": "on"}))
+
+    def test_item_above_head_height_does_not_block(self):
+        gate = self._passage({"mount": "wall", "relation": "wall", "z_range_cm": [215, 260]})
+        self.assertTrue(gate["pass"], gate["detail"]["problems"])
+
+    def test_arch_clear_zone_is_checked_too(self):
+        p = load(); opening(p, "door_bedroom")["type"] = "arch"
+        self.assertBlocked(self._passage({"mount": "floor", "relation": "attach_to", "z_range_cm": [0, 80]},
+                                         plan=p))
+
+    def test_real_furniture_records_vertical_extent(self):
+        r = validator.evaluate(load())
+        for room in r["rooms"]:
+            for it in room["furnishing"]["items"]:
+                lo, hi = it["z_range_cm"]
+                self.assertLess(lo, hi)
+
+
 class V1Isolation(unittest.TestCase):
     PROTECTED = ("cloud/anonymous_mcp.py", "cloud/agent_service.py", "cloud/store.py", "cloud/engine.py",
                  "cloud/public/viewer.js")

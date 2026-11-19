@@ -91,7 +91,7 @@ def render(result: dict) -> str:
             out.append(f'<line x1="{X(hx)}" y1="{Y(hy)}" x2="{X(ex)}" y2="{Y(ey)}" stroke="#B03A2E" stroke-width="2.5"/>')
             out.append(f'<path d="M {X(ex)} {Y(ey)} A {_fmt(r_)} {_fmt(r_)} 0 0 {sweep} {X(tx)} {Y(ty)}" '
                        f'fill="none" stroke="#B03A2E" stroke-width="1.2" stroke-dasharray="4 3"/>')
-        else:
+        elif o["type"] in ("window", "french_window"):
             for f in (-h / 2, 0, h / 2):
                 if horiz:
                     out.append(f'<line x1="{X(a)}" y1="{Y(p[1] + f)}" x2="{X(c)}" y2="{Y(p[1] + f)}" stroke="#3B7DD8" stroke-width="2"/>')
