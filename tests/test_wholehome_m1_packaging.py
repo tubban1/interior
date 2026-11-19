@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import fnmatch
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -84,6 +85,20 @@ class PackagingSplit(unittest.TestCase):
         with self.assertRaises(SystemExit):
             stage_preview.stage(ROOT / "cloud" / "x")
 
+    def test_staging_refuses_to_wipe_foreign_directories(self):
+        with tempfile.TemporaryDirectory() as d:
+            foreign = pathlib.Path(d) / "not-a-build"
+            foreign.mkdir()
+            (foreign / "keep.txt").write_text("user data")
+            with self.assertRaises(SystemExit):
+                stage_preview.stage(foreign)
+            self.assertEqual((foreign / "keep.txt").read_text(), "user data")
+            empty = pathlib.Path(d) / "empty"
+            empty.mkdir()
+            stage_preview.stage(empty)  # empty dir is fine
+            stage_preview.stage(empty)  # and so is re-staging our own output
+            self.assertTrue((empty / "BUILD_INFO.json").is_file())
+
     def test_staged_bundle_serves_only_internal_health(self):
         """Import the STAGED main.py in a clean process: cwd = staged dir, -E ignores PYTHONPATH."""
         probe = (
@@ -95,9 +110,15 @@ class PackagingSplit(unittest.TestCase):
             "paths=sorted(r.path for r in main.app.routes if hasattr(r,'methods'))\n"
             "print(json.dumps({'ok':b['example_geometry_ok'],'modules':b['modules'],'build':b['build'],"
             "'mcp':c.get('/mcp').status_code,'openapi':c.get('/openapi.json').status_code,'paths':paths,"
-            "'wholehome_from':sys.modules['wholehome'].__file__}))\n")
+            "'wholehome_from':sys.modules['wholehome'].__file__,"
+            "'repo_on_path':[p for p in sys.path if p.replace(chr(92),'/').rstrip('/').endswith('/cloud')]}))\n")
+        # Keep the OS environment (Windows needs SystemRoot etc. for asyncio/_overlapped,
+        # WinError 10106 otherwise); drop only variables that could leak source paths.
+        # -E ignores PYTHON* vars and -s the user site; cwd = staged dir is sys.path[0].
+        env = {k: v for k, v in os.environ.items()
+               if not k.upper().startswith("PYTHON") and k.upper() not in ("VIRTUAL_ENV",)}
         out = subprocess.run([sys.executable, "-E", "-s", "-c", probe], cwd=self.out, capture_output=True, text=True,
-                             env={"PATH": ""})
+                             env=env)
         self.assertEqual(out.returncode, 0, out.stderr[-2000:])
         r = json.loads(out.stdout.strip().splitlines()[-1])
         self.assertTrue(r["ok"])
@@ -106,3 +127,4 @@ class PackagingSplit(unittest.TestCase):
         self.assertTrue(r["wholehome_from"].startswith(str(self.out.resolve())) or
                         r["wholehome_from"].startswith(str(self.out)))
         self.assertEqual(r["build"]["source_commit"], self.info["source_commit"])
+        self.assertEqual(r["repo_on_path"], [])  # nothing from the repository's cloud/ leaked in

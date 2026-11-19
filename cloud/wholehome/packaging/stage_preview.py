@@ -41,6 +41,12 @@ def stage(out: pathlib.Path, ref: str = "HEAD") -> dict:
     if out == ROOT or ROOT / "cloud" in (out, *out.parents):
         raise SystemExit("refusing to stage inside cloud/ or over the repository")
     if out.exists():
+        # Only ever delete a directory this script produced (BUILD_INFO.json with our
+        # schema) or an empty one; anything else is refused, never wiped.
+        marker = out / "BUILD_INFO.json"
+        ours = marker.is_file() and '"interior.v2.preview.build.v0"' in marker.read_text(encoding="utf-8")
+        if any(out.iterdir()) and not ours:
+            raise SystemExit(f"refusing to overwrite non-staging directory: {out}")
         shutil.rmtree(out)
     out.mkdir(parents=True)
     files = {}
