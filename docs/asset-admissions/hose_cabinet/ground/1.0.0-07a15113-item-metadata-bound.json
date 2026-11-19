@@ -1,0 +1,158 @@
+{
+  "actual_params": {
+    "depth": 48,
+    "finish": "metal_dark",
+    "height": 111,
+    "width": 78
+  },
+  "bbox_cm": {
+    "max": [
+      39.0,
+      24.0,
+      111.0
+    ],
+    "min": [
+      -39.0,
+      -24.0,
+      0.0
+    ],
+    "size": [
+      78.0,
+      48.0,
+      111.0
+    ]
+  },
+  "clamps": [],
+  "family": "hose_cabinet",
+  "form": "ground",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leaf_dark",
+        "mean_srgb": [
+          0.248,
+          0.3123,
+          0.2024
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 121,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "hose_cabinet_ground_4350edcde3a9603b",
+  "layout_rules": [
+    {
+      "description": "Verify real support, anchoring and clearance independently; this is visual outdoor reference only.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        39.0,
+        24.0,
+        111.0
+      ],
+      "min": [
+        -39.0,
+        -24.0,
+        0.0
+      ],
+      "size": [
+        78.0,
+        48.0,
+        111.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 8,
+      "front": 40,
+      "side": 15
+    },
+    "component_rules": {
+      "cabinet": "closed carcass with hinged louvred front door, roof and feet",
+      "hose": "exits through a rubber grommet and hangs to a brass spray nozzle parked in a ring holster",
+      "mechanism": "reel on a wall-to-wall axle with hose loops"
+    },
+    "description": "hose_cabinet/ground, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+    "mount": "floor",
+    "role": "outdoor_garden",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "b6ac2f33078b64f0fd0b4e47f9570a0ec11f310041770b8940e8a169d6ccbd99",
+  "version": "1.0"
+}

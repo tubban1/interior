@@ -1,0 +1,63 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.8,
+    0.1,
+    0.75
+  ],
+  "imported_object_count": 41,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 2,
+    "materials": {
+      "Interior/brass": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0054,
+        "mean_srgb": [
+          0.8997,
+          0.7624,
+          0.4448
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/sculpture_forged_graphite_r20": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.2936,
+          0.2814,
+          0.2534
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0016,
+        "mean_srgb": [
+          0.2931,
+          0.2815,
+          0.255
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 40,
+  "ok": true,
+  "sha256": "86c7afc4e3785fe201cda9c8ae7bea28472a41329071ff9a889cca3ef99f3d3e"
+}
