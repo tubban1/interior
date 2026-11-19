@@ -1,0 +1,142 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 13,
+    "height": 25,
+    "trim": "metal_dark",
+    "width": 29
+  },
+  "bbox_cm": {
+    "max": [
+      14.5,
+      6.5,
+      25.0
+    ],
+    "min": [
+      -14.5,
+      -6.5,
+      0.0
+    ],
+    "size": [
+      29.0,
+      13.0,
+      25.0
+    ]
+  },
+  "clamps": [],
+  "family": "key_holder",
+  "form": "tabletop",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/wool_knit_charcoal",
+        "mean_srgb": [
+          0.3679,
+          0.3602,
+          0.3402
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 32,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "key_holder_tabletop_ecb03245c23d1363",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        14.5,
+        6.5,
+        25.0
+      ],
+      "min": [
+        -14.5,
+        -6.5,
+        0.0
+      ],
+      "size": [
+        29.0,
+        13.0,
+        25.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Distinct original geometry for key_holder tabletop",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "8df4b45dddb11d6fd42cc15c41b9740772f7f2ea496fa815e35213032a7058c0",
+  "version": "1.0"
+}

@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "family": "fitness_bench",
+  "form": "adjustable",
+  "generator": "interior_engine.catalog.items.fitness_bench:adjustable",
+  "params": {
+    "height": {
+      "default": 46,
+      "description": "Seat working height",
+      "maximum": 54,
+      "minimum": 42,
+      "type": "number",
+      "unit": "cm"
+    },
+    "length": {
+      "default": 128,
+      "description": "Full exercise bench length",
+      "maximum": 150,
+      "minimum": 112,
+      "type": "number",
+      "unit": "cm"
+    },
+    "metal": {
+      "default": "metal_dark",
+      "description": "Structural tube finish",
+      "enum": [
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "padding": {
+      "default": "fabric_ink",
+      "description": "Separate fitness cushion",
+      "enum": [
+        "fabric_ink",
+        "fabric_clay",
+        "sofa_fabric"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "recline_deg": {
+      "default": 22,
+      "description": "Back rest angle setting",
+      "maximum": 55,
+      "minimum": 0,
+      "type": "number",
+      "unit": "degrees"
+    },
+    "width": {
+      "default": 34,
+      "description": "Workout pad width",
+      "maximum": 43,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.fitness_bench:adjustable",
+    "param_keys": [
+      "height",
+      "length",
+      "metal",
+      "padding",
+      "recline_deg",
+      "width"
+    ],
+    "schema_sha256": "332f75102ae3d6663485445a9ad4b4422fee294f139ff7792f0c126727e4feb7"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/fitness_bench.json + parameter_system.native_descriptors at registry commit e7aac310efb9e96d2f5de576b9bc8a61060078ae; GLB built from generator source at 379678162d65786246ec19497aff099c659ebc3f",
+  "registry_commit": "e7aac310efb9e96d2f5de576b9bc8a61060078ae",
+  "generator_source_commit": "379678162d65786246ec19497aff099c659ebc3f"
+}

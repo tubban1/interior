@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-18T23:53:39.524577+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "door_lock_electronic_98eedb47aab32a31",
+  "family": "door_lock",
+  "form": "electronic",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-desktop-browser.json",
+          "sha256": "e9e4be46c0cbbb437c08d63dfe803da2535cd9dcc91e22eaf6a41c41d186460a"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-desktop-browser.png",
+          "sha256": "2368f661d70665776dd39054fb363ba9073a4f8a1d49239fb16a4133e149560a"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-mobile-browser.json",
+          "sha256": "a4e62e75095ae7643e4cbfc54b4734fc1b1cdfc9bae62337a7b4b9d7fa993527"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-mobile-browser.png",
+          "sha256": "1dfcd63b679712861985bf09193b8aa74ecde0004c9699ba62fdf6ff0e40fdb5"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "d399bee4c65654cd980ab1350c77a0d45331e6855221dbca46cfbc18d67e9302",
+      "measured_bbox_cm": [
+        14.544,
+        15.75,
+        25.44
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-machine-item-bound.json",
+          "sha256": "8773648aa2602f7eb7e109a2e48ae45a7c83916da0f26927e52e5faa21e17aa5"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-item-metadata-bound.json",
+          "sha256": "3b627ef32bfe4655046ba66018267a95f6aa0f7189d97424f4971b35ebd02509"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-inspection.json",
+          "sha256": "64fdf9f38b61f08b4c039c829909e082136dc27fcf57fa4cf33df6a9781ea2e2"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-blender-reimport.json",
+          "sha256": "ca6c7cbb405e1941681432d456b67b891b8dc538cec1e9878b86eedf79ef6f3c"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-parameter-sweep.json",
+          "sha256": "759e523d95eb42465d15e123d8fe77688b05d13294b2efa3afa385659e3f9507"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-source-contract.json",
+          "sha256": "3fcc40b7ddae9bec2e324e089dbd64cd306ff2ed35fb31a630df91c5766e1329"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-stage2.packet.json",
+          "sha256": "830993ece10b419869c61ad8a7ba45eec8c6dfed16ac4e68948b81f58f911c9e"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-stage3-ready.json",
+          "sha256": "bad2d21f6fdc55610d9a071fedc0deef4b9af9684788a3176385004c79032c7d"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-amended-stage3.json",
+          "sha256": "fbf3e5979dd940d875ff3da43f5bfa96a4b8641d783b7ac4d8c29566bd309212"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-source-provenance.json",
+          "sha256": "3092f74e228369e5c36853a9b9d0293698f0481ffe98d9c98cd72bb547a1a430"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-source-build.json",
+          "sha256": "88c731f8b562acf280741e095a50d84d3878016c617a18d7f88a204109024972"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-rights-recheck.json",
+          "sha256": "fa5d7af10210f573b9fe9bad25769ee5c750a02b00367a8c839a902b0c3cb453"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-staging-receipt-remote-sha.json",
+          "sha256": "b56e471d207ea069a5593e5b4b73738c307bd940db576e58a4fbcc263de203a8"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-claude-windows-remote-get.json",
+          "sha256": "a4c7774881dd912768c1081d195fb8800220d7492f7253219c8c694cf5ee209e"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-release-workflow-run.json",
+          "sha256": "ee5f807b29d19debb8c8e7cdb00754818ac25b17af7c0e1bb84ad6ed50e88038"
+        }
+      ],
+      "remote_sha256": "bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-remote-desktop-qa.json",
+          "sha256": "e9e4be46c0cbbb437c08d63dfe803da2535cd9dcc91e22eaf6a41c41d186460a"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-remote-desktop-qa.png",
+          "sha256": "2368f661d70665776dd39054fb363ba9073a4f8a1d49239fb16a4133e149560a"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-independent-vision-review.json",
+          "sha256": "da06c1bf1f415213cd286a103e951644bf42de36a697b6b7e01d4f4fe17fe37c"
+        },
+        {
+          "path": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68-independent-reviewed-sheet.png",
+          "sha256": "3e2270c7ade23974190118d4f1f4316d2a1a03ff749f7d7a45b9968d27cefe22"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/door_lock/electronic/1.0.0/bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a.glb",
+  "reviewed_at": "2026-11-18T23:47:58.230043+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.85,
+    "decision": "approve",
+    "glb_sha256": "bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "3e2270c7ade23974190118d4f1f4316d2a1a03ff749f7d7a45b9968d27cefe22"
+  }
+}

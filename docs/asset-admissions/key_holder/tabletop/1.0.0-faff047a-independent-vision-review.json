@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "key_holder/tabletop",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "source_glb_sha256": "faff047a8fa52ef6f5dfee89727d158ff8709308b1656830654c9d0bac0ca713",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f14\\renders\\key_holder__tabletop\\sheet.png",
+  "observations": "A 29x13x25 cm tabletop key stand with oak board, six black hooks, two brass keys and a felt-lined tray under a sage frame with a top ledge. Hooks are seated in rosettes, keys hang correctly, and the back is a plain panel. It is a coherent, tidy product with believable materials.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "faff047a8fa52ef6f5dfee89727d158ff8709308b1656830654c9d0bac0ca713",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "dacc5446d5f05dd1cbd0404571415e2870e83779bb9a8289f232250420efc372"
+  },
+  "reviewed_utc": "2026-11-18T23:48:01.192424+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

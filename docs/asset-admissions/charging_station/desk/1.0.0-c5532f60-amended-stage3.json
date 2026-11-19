@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:charging_station/form:desk",
+  "attempt_id": "claude-c1-charging-station-desk-3796781",
+  "contract_sha256": "4f66a920a077e4c0dbfd709f1884818a624e48637c0da177a672f2ecc09c528e",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T23:53:16.001780+00:00",
+  "previous_packet_sha256": "829ab96233f43b324a2a325719342279edd2d81e12479606e5f9903c98202d99",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "c5532f608624d880da2bdc6b82ad3df6b7eb9bf36cc103c364bf80129764b51d"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "5f7d87af44c4f35aa343ea58cbae2ff22a203c2d71c5ff633822aa71364c69f8"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "ad84bdc18e96b68bed36d0e3e94397063704a592984528e1885918b00ca47226"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "1efd4af8a39cd79bb1cf3751e8e842fe83afd8c5ae9965649b8c024ce30796e1"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "086ee908b80154635ed40fb2405ab85716830ee09a0c658e76449ddccb831b5e"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "bbef04cd84052c4c6c0393bd3006d3ab6cebbfbcfaca53eeceaf8fc0785e0168"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "2643df39bf7d56b57b5d6862fe1c8038ba2df5cf381b4de3f8d54f8a16e31bfb"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "8ddc41124b23f40314c92cfb32289351b77583aadeeefc8a8e369a8c651bd5aa"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "182cc1d5cb5298b77d707b9819e7c524d5e7ac16c461217f7ce324ff052cefc9"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "580572c5f13d24fdccee06cfe3354560272f54824fb3e14240cc7c76bcd9cfd4"
+    }
+  ]
+}

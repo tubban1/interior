@@ -1,0 +1,140 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 8,
+    "height": 27,
+    "trim": "metal_dark",
+    "width": 12
+  },
+  "bbox_cm": {
+    "max": [
+      10.694,
+      9.35,
+      26.22
+    ],
+    "min": [
+      -3.85,
+      -6.4,
+      0.78
+    ],
+    "size": [
+      14.544,
+      15.75,
+      25.44
+    ]
+  },
+  "clamps": [],
+  "family": "door_lock",
+  "form": "electronic",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/display_gloss_black",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/door_lock_backlight_r10",
+        "mean_srgb": [
+          0.9569,
+          0.9686,
+          1.0
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/door_lock_status_led_r10",
+        "mean_srgb": [
+          0.4353,
+          0.8353,
+          0.549
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 23,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "door_lock_electronic_98eedb47aab32a31",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        10.694,
+        9.35,
+        26.22
+      ],
+      "min": [
+        -3.85,
+        -6.4,
+        0.78
+      ],
+      "size": [
+        14.544,
+        15.75,
+        25.44
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Electronic door lock with keypad, separate deadbolt escutcheon, thumb turn and lever handle",
+    "mount": "floor",
+    "role": "hardware",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c18985e85c291fb71849ba503cfdbc1446ef0131eb7d26cb36074b8c6bb3396d",
+  "version": "1.0"
+}

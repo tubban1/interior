@@ -1,0 +1,97 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    1.2,
+    0.74,
+    0.025
+  ],
+  "imported_object_count": 50,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 4,
+    "materials": {
+      "Interior/entry_mat_frame_satin_r12_metal_dark": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/entry_mat_ink_pile_r12": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.1877,
+          0.221,
+          0.2711
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0012,
+        "mean_srgb": [
+          0.1879,
+          0.2222,
+          0.2721
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/metal_dark": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/rubber_black": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.004,
+        "mean_srgb": [
+          0.143,
+          0.1587,
+          0.1705
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 49,
+  "ok": true,
+  "sha256": "dfcdfe3e42023876207c8ddbd64f9c0023a9f24fa553049ded1169f67d879a99"
+}

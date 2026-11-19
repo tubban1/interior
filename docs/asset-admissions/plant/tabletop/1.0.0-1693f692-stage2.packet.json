@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:plant/form:tabletop",
+  "attempt_id": "claude-c1-plant-tabletop-3796781",
+  "contract_sha256": "a1657953625e91b57152afe47f64fdb8401170f07c0243d88da881b013fa5e47",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T23:50:04.623522+00:00",
+  "previous_packet_sha256": "7c30ce4fe33f542d19b01c72fdb9fb5d3a876fffea0e798d152d959d1da563a9",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "1693f6920b9e79b85cfdd6edd8c0076c96b487f45b69c9efa2e89c4bccf553fd"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "0843dc2f6c6ec9663fdff6b116cfba79636c4869455ad050da3da697dd04bbac"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8ffea3639d3bc0a485b8b629fb26d5a1d695440edab76f948ceec64736d7d40b"
+    }
+  ]
+}

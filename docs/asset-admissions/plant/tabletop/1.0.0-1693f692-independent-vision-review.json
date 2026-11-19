@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "plant/tabletop",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "source_glb_sha256": "1693f6920b9e79b85cfdd6edd8c0076c96b487f45b69c9efa2e89c4bccf553fd",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f14\\renders\\plant__tabletop\\sheet.png",
+  "observations": "A 15x15x38 cm sansevieria in a cream ceramic pot with a soil surface. Leaves are tapering blades with cream margins, well distributed from all angles, and the pot has soft rim and subtle glaze. Leaves are somewhat flat paddles without banding, but acceptable for a catalog prop.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "1693f6920b9e79b85cfdd6edd8c0076c96b487f45b69c9efa2e89c4bccf553fd",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "a9fd45ae15aef53cb9565e94e1c57d4bd3871bc25e86601f69c93c09f9f596ef"
+  },
+  "reviewed_utc": "2026-11-18T23:48:01.192424+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

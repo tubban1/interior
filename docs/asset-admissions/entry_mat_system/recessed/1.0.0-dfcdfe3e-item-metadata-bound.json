@@ -1,0 +1,154 @@
+{
+  "actual_params": {
+    "backing": "metal_dark",
+    "depth": 74,
+    "frame": "metal_dark",
+    "inserts": 8,
+    "pile": "fabric_ink",
+    "recess_depth": 2.5,
+    "width": 120
+  },
+  "bbox_cm": {
+    "max": [
+      60.0,
+      37.0,
+      2.5
+    ],
+    "min": [
+      -60.0,
+      -37.0,
+      0.0
+    ],
+    "size": [
+      120.0,
+      74.0,
+      2.5
+    ]
+  },
+  "clamps": [],
+  "family": "entry_mat_system",
+  "form": "recessed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/entry_mat_frame_satin_r12_metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/entry_mat_ink_pile_r12",
+        "mean_srgb": [
+          0.1877,
+          0.221,
+          0.2711
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0452,
+          0.0435,
+          0.0385
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 49,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "entry_mat_system_recessed_df06eea332e633e9",
+  "layout_rules": [
+    {
+      "description": "Requires a verified construction-floor cutout and flush accessible threshold.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        60.0,
+        37.0,
+        2.5
+      ],
+      "min": [
+        -60.0,
+        -37.0,
+        0.0
+      ],
+      "size": [
+        120.0,
+        74.0,
+        2.5
+      ]
+    },
+    "clearance_cm": {
+      "behind": 0,
+      "front": 0
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "anti_slip_certification": false,
+        "floor_recess_depth_cm": 2.5
+      },
+      "fixed_parts": [
+        "recessed_underpan",
+        "steel_border_front",
+        "steel_border_rear",
+        "steel_border_left",
+        "steel_border_right"
+      ],
+      "material_slots": {
+        "base": "rubber_proxy",
+        "insets": "fibrous_mat",
+        "receiving_frame": "metal",
+        "scraper_bars": "aluminium"
+      },
+      "repeat_modules": [
+        "replaceable_inset_00",
+        "replaceable_inset_01",
+        "replaceable_inset_02",
+        "replaceable_inset_03",
+        "replaceable_inset_04",
+        "replaceable_inset_05",
+        "replaceable_inset_06",
+        "replaceable_inset_07"
+      ]
+    },
+    "description": "Architectural recessed entry-well with true metal receiving channel and eight independent fibrous mat cartridges. Slip resistance not verified.",
+    "mount": "floor",
+    "role": "circulation",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "11362f11e8efd0a4b620656d08b1a3917c00ccadf9a935d89dcd7b1c55ba682b",
+  "version": "1.0"
+}

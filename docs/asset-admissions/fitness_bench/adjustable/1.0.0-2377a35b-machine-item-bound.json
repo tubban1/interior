@@ -1,0 +1,155 @@
+{
+  "ok": true,
+  "sha256": "2377a35bee0f4b626889481cc6fd24e68e4c1eead5f9fbe3769bb867c22f3ad0",
+  "blender_reimport": true,
+  "item_metadata_sha256": "7716910203623c85490802d54617f2629cb9fb188d98998a0729c7bd2f0a3cf9",
+  "facts": {
+    "bbox_cm": [
+      49.6,
+      117.258,
+      73.731
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 6,
+        "materials": {
+          "Interior/dark_wood": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2472,
+              0.2598,
+              0.2188
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0054,
+            "mean_srgb": [
+              0.2481,
+              0.2599,
+              0.2242
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/fitness_frame_powdercoat_r12": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.1647,
+              0.1725,
+              0.1882
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.1647,
+              0.1725,
+              0.1882
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/fitness_vinyl_fabric_ink_r12": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2496,
+              0.3068,
+              0.3764
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0036,
+            "mean_srgb": [
+              0.2477,
+              0.3098,
+              0.3728
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/rubber_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.147,
+              0.1586,
+              0.1703
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.143,
+              0.1587,
+              0.1705
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/vinyl_charcoal": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2243,
+              0.236,
+              0.2531
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0024,
+            "mean_srgb": [
+              0.2241,
+              0.2358,
+              0.2555
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T23:50:02.191439+00:00"
+}

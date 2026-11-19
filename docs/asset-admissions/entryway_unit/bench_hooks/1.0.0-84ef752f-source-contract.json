@@ -1,0 +1,89 @@
+{
+  "version": "1.0",
+  "family": "entryway_unit",
+  "form": "bench_hooks",
+  "generator": "interior_engine.catalog.items.entryway_unit:bench_hooks",
+  "params": {
+    "depth": {
+      "default": 44,
+      "description": "Bench and wall depth",
+      "maximum": 53,
+      "minimum": 38,
+      "type": "number",
+      "unit": "cm"
+    },
+    "hardware": {
+      "default": "brass",
+      "description": "Hook metal",
+      "enum": [
+        "brass",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 196,
+      "description": "Full vertical coat board height",
+      "maximum": 225,
+      "minimum": 173,
+      "type": "number",
+      "unit": "cm"
+    },
+    "hooks": {
+      "default": 5,
+      "description": "Actually modeled fixed coat hooks",
+      "maximum": 7,
+      "minimum": 4,
+      "type": "integer",
+      "unit": "count"
+    },
+    "seat": {
+      "default": "linen_oat",
+      "description": "Bench upholstery",
+      "enum": [
+        "linen_oat",
+        "sofa_fabric",
+        "fabric_clay"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 139,
+      "description": "Integrated entrance furniture span",
+      "maximum": 180,
+      "minimum": 110,
+      "type": "number",
+      "unit": "cm"
+    },
+    "wood": {
+      "default": "oak",
+      "description": "Structural wood",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.entryway_unit:bench_hooks",
+    "param_keys": [
+      "depth",
+      "hardware",
+      "height",
+      "hooks",
+      "seat",
+      "width",
+      "wood"
+    ],
+    "schema_sha256": "a0ad03998085da36dca6e528fde8f84072026bcc505302536413c78cab45f32c"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/entryway_unit.json + parameter_system.native_descriptors at registry commit e7aac310efb9e96d2f5de576b9bc8a61060078ae; GLB built from generator source at 379678162d65786246ec19497aff099c659ebc3f",
+  "registry_commit": "e7aac310efb9e96d2f5de576b9bc8a61060078ae",
+  "generator_source_commit": "379678162d65786246ec19497aff099c659ebc3f"
+}

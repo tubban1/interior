@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "highchair/baby",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "source_glb_sha256": "30f22545fd2649f1c6a945879dbd9cb5a151cbaf642876ef8143476bc29f868f",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f14\\renders\\highchair__baby\\sheet.png",
+  "observations": "A 58x62x100 cm splayed-leg highchair with sage lacquer seat shell, oak footrest, tray with cup ring and blue harness. Legs are joined by sockets and stretchers, the tray attaches to the arms, and nothing floats. Materials read as painted wood and webbing, and the style suits a modern nursery catalog.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "30f22545fd2649f1c6a945879dbd9cb5a151cbaf642876ef8143476bc29f868f",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "709713ac5c1c1d010bc427ada868f6d267ffeaadf129320ed843ecfa10458a95"
+  },
+  "reviewed_utc": "2026-11-18T23:48:01.191427+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

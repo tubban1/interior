@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "charging_station/desk",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "source_glb_sha256": "c5532f608624d880da2bdc6b82ad3df6b7eb9bf36cc103c364bf80129764b51d",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f14\\renders\\charging_station__desk\\sheet.png",
+  "observations": "A sage lacquer weighted base 43x20 cm holds three phones in black cradles leaning on sage back rests, plus a wedge watch charger with a metal ring. Metals, glossy screens and the green status LEDs read correctly. No floating or intersecting parts are seen, and the style suits a contemporary desk accessory catalog.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "c5532f608624d880da2bdc6b82ad3df6b7eb9bf36cc103c364bf80129764b51d",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "1efd4af8a39cd79bb1cf3751e8e842fe83afd8c5ae9965649b8c024ce30796e1"
+  },
+  "reviewed_utc": "2026-11-18T23:47:58.229046+00:00",
+  "reviewed_utc_source": "review file mtime"
+}
