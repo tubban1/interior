@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "football_goal",
+  "form": "fixed",
+  "generator": "interior_engine.catalog.items.football_goal:fixed",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 105,
+      "description": "External depth cm",
+      "maximum": 126.0,
+      "minimum": 84.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 160,
+      "description": "External height cm",
+      "maximum": 192.0,
+      "minimum": 128.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 240,
+      "description": "External width cm",
+      "maximum": 288.0,
+      "minimum": 192.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.football_goal:fixed",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "681d5b1a95c29b2ff5b45df8afb3eaff1b3c6a7f59e58d68ac3362620f449f6d"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/football_goal.json + parameter_system.native_descriptors at registry commit e67912b615dfc2b0fc1e17474e8bb46889e141c6; GLB built from generator source at e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "registry_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "generator_source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6"
+}

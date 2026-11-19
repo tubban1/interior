@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "basketball_hoop/freestanding",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "source_glb_sha256": "be226bca188de0676dbc07c73154fdedfc1b408349939b04c81de7e0506a72e5",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f21\\renders\\basketball_hoop__freestanding\\sheet.png",
+  "observations": "Portable hoop 112.8 x 129.9 x 288 cm. It has a 108 x 67 cm cream backboard with a dark metal frame and shooter's square, an orange rim at about 234 cm with a convincing white diamond-weave net, and a forward-leaning telescopic black post with a collar and knob. Two parallel extension arms run from post clamps to the backboard plate. The sage water-ballast base has a deck, fill cap, rear handle and transport wheels. All joints connect (rim bracket to board, arms to plate and clamps, post into the base socket), and nothing floats or intersects in any view. The light band at the top of the frame edge in side_right is an environment reflection on the flat metallic face, not a geometry fault.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "be226bca188de0676dbc07c73154fdedfc1b408349939b04c81de7e0506a72e5",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "3f345b31b97de8cf9e20a4913277e159c01e0f2d8b65b444b46be6e64f2e702e"
+  },
+  "reviewed_utc": "2026-11-19T16:14:38.009305+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

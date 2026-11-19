@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:keyboard_stand/form:X_frame",
+  "attempt_id": "claude-c1-keyboard-stand-x-frame-e67912b",
+  "contract_sha256": "582fb4b5bd863645fd9b9c8434c2beac152ce0bfe5dcf3daaa7e3e127834c9da",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T16:15:49.919531+00:00",
+  "previous_packet_sha256": "a33ee95fbad71c5d760b83959782216544da90335d9d9319ce956836683f5d14",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "f7d36626682d79a65ae8e12e70eeb4ff9365aa39e97a469a677342b1521a418d"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "335834e7af345ec6423e88ab5b29ea465903e8044f7406bc71806ceb36b78de9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "fcc3659e0f60201dd12cb6eb9a12e435148af4c5d211c7789cc95359fab63fda"
+    }
+  ]
+}

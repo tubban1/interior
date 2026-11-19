@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:football_goal/form:fixed",
+  "attempt_id": "claude-c1-football-goal-fixed-e67912b",
+  "contract_sha256": "b87a05e1c51735d84950682867e0d4a745f68cdd9bb5d240e6ee5c1c3abf002f",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T16:20:12.153909+00:00",
+  "previous_packet_sha256": "059a596c775d2fb0a207fbdba058fa3c0d22da208487081572c82100d5f718f3",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "be0d4a9aa18e0503ec8aa2f022beb4881a2b9513e57e750fcfcb407e860d296f"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "f204109e7dfdfb84ff715740f3f1c2bbc7d41b011397b1f557b56a9b5201e2ff"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "97e2f994f8df930eef03aa4aafaa857390e8a8f628d6e929585479212a46429b"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "b78e324d99e619fed5a6eec98926b3f4067801dee14bd61013e007823a127a8a"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "22f7887c9a02bbb4c745457d21fc082bb281052525f46d5da2544e289d9748d8"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "37ddecb776f0dc2d69cd77f29488aba95d704198a25a9cdb5bb35ff9bf5463d5"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "a4b10f1e4a3f7b16d3a53bcb58bf96c610c35b192f225b492dab28cdf570b3b7"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "1127653cf7c1bf044685fd733c523a9fdcf08d2e54722a41b3b2e1f4bbe0783b"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "ab3a3e48df9e0c5acd345cb2678f219330bb7f14476e83c8312be5658064d8ff"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "3bd6467220034957131c40b9f08051e857f9884416703d2c190e290189d4acfe"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "count": 312,
+  "count": 319,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -16,6 +16,7 @@
     "banner",
     "banquette",
     "bar_table",
+    "basketball_hoop",
     "bathtub",
     "beanbag",
     "bed",
@@ -117,12 +118,14 @@
     "folding_ladder",
     "folding_station",
     "food_prep_station",
+    "football_goal",
     "freezer",
     "fruit_bowl",
     "gaming_chair",
     "garage_cabinet",
     "garden_bench",
     "garden_bollard",
+    "garden_cart",
     "garden_chair",
     "garden_sofa",
     "garden_storage_box",
@@ -140,6 +143,7 @@
     "ironing_board",
     "kettle",
     "key_holder",
+    "keyboard_stand",
     "kitchen_base",
     "kitchen_faucet",
     "kitchen_island",
@@ -179,6 +183,7 @@
     "oven",
     "pan_set",
     "pantry_pullout",
+    "parking_stop",
     "pegboard",
     "pet_bed",
     "pet_crate",
@@ -203,12 +208,14 @@
     "router",
     "rug",
     "screen_fabric",
+    "seedling_tray",
     "serving_board",
     "serving_cart",
     "sewing_cabinet",
     "shelf",
     "shoe_cabinet",
     "shoe_rack",
+    "shower",
     "shower_head",
     "shower_screen",
     "side_table",
@@ -3018,6 +3025,138 @@
           "surface_height_cm": 103
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          56.4,
+          64.425,
+          288.0
+        ],
+        "min": [
+          -56.4,
+          -65.5,
+          -0.0
+        ],
+        "size": [
+          112.8,
+          129.925,
+          288.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 135,
+        "height": 300,
+        "trim": "metal_dark",
+        "width": 120
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 135,
+          "maximum": 162.0,
+          "minimum": 108.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 300,
+          "maximum": 360.0,
+          "minimum": 240.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "maximum": 144.0,
+          "minimum": 96.0,
+          "unit": "cm"
+        }
+      },
+      "family": "basketball_hoop",
+      "form": "freestanding",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            56.4,
+            64.425,
+            288.0
+          ],
+          "min": [
+            -56.4,
+            -65.5,
+            -0.0
+          ],
+          "size": [
+            112.8,
+            129.925,
+            288.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Freestanding basketball hoop with angled post, backboard, orange rim, hanging net and weighted rolling base",
+        "mount": "floor",
+        "role": "outdoor",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 135,
+          "description": "External depth cm",
+          "maximum": 162.0,
+          "minimum": 108.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 300,
+          "description": "External height cm",
+          "maximum": 360.0,
+          "minimum": 240.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 120,
+          "description": "External width cm",
+          "maximum": 144.0,
+          "minimum": 96.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {
@@ -22770,6 +22909,138 @@
     {
       "bbox_cm": {
         "max": [
+          120.0,
+          52.5,
+          159.18
+        ],
+        "min": [
+          -120.0,
+          -52.5,
+          0.0
+        ],
+        "size": [
+          240.0,
+          105.0,
+          159.18
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 105,
+        "height": 160,
+        "trim": "metal_dark",
+        "width": 240
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 105,
+          "maximum": 126.0,
+          "minimum": 84.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 160,
+          "maximum": 192.0,
+          "minimum": 128.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 240,
+          "maximum": 288.0,
+          "minimum": 192.0,
+          "unit": "cm"
+        }
+      },
+      "family": "football_goal",
+      "form": "fixed",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            120.0,
+            52.5,
+            159.18
+          ],
+          "min": [
+            -120.0,
+            -52.5,
+            0.0
+          ],
+          "size": [
+            240.0,
+            105.0,
+            159.18
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Full-size training football goal frame with tensioned mesh grid and rear supports",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 105,
+          "description": "External depth cm",
+          "maximum": 126.0,
+          "minimum": 84.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 160,
+          "description": "External height cm",
+          "maximum": 192.0,
+          "minimum": 128.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 240,
+          "description": "External width cm",
+          "maximum": 288.0,
+          "minimum": 192.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           54.0,
           32.0,
           87.0
@@ -23682,6 +23953,138 @@
           ],
           "type": "string",
           "unit": "unitless"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          55.0,
+          31.0,
+          74.0
+        ],
+        "min": [
+          -55.0,
+          -31.0,
+          -0.0
+        ],
+        "size": [
+          110.0,
+          62.0,
+          74.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 62,
+        "height": 74,
+        "trim": "metal_dark",
+        "width": 110
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 62,
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 74,
+          "maximum": 88.8,
+          "minimum": 59.2,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 110,
+          "maximum": 132.0,
+          "minimum": 88.0,
+          "unit": "cm"
+        }
+      },
+      "family": "garden_cart",
+      "form": "utility",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            55.0,
+            31.0,
+            74.0
+          ],
+          "min": [
+            -55.0,
+            -31.0,
+            -0.0
+          ],
+          "size": [
+            110.0,
+            62.0,
+            74.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Low garden utility cart with open cargo tray, four wheels and bent push handle",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 62,
+          "description": "External depth cm",
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 74,
+          "description": "External height cm",
+          "maximum": 88.8,
+          "minimum": 59.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 110,
+          "description": "External width cm",
+          "maximum": 132.0,
+          "minimum": 88.0,
+          "type": "number",
+          "unit": "cm"
         }
       },
       "support_surfaces": []
@@ -26393,6 +26796,138 @@
           "description": "External width cm",
           "maximum": 34.8,
           "minimum": 23.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          45.5,
+          23.5,
+          89.0
+        ],
+        "min": [
+          -45.5,
+          -23.5,
+          -0.0
+        ],
+        "size": [
+          91.0,
+          47.0,
+          89.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 47,
+        "height": 89,
+        "trim": "metal_dark",
+        "width": 91
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 47,
+          "maximum": 56.4,
+          "minimum": 37.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 89,
+          "maximum": 106.8,
+          "minimum": 71.2,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 91,
+          "maximum": 109.2,
+          "minimum": 72.8,
+          "unit": "cm"
+        }
+      },
+      "family": "keyboard_stand",
+      "form": "X_frame",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            45.5,
+            23.5,
+            89.0
+          ],
+          "min": [
+            -45.5,
+            -23.5,
+            -0.0
+          ],
+          "size": [
+            91.0,
+            47.0,
+            89.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for keyboard_stand X_frame",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 47,
+          "description": "External depth cm",
+          "maximum": 56.4,
+          "minimum": 37.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 89,
+          "description": "External height cm",
+          "maximum": 106.8,
+          "minimum": 71.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 91,
+          "description": "External width cm",
+          "maximum": 109.2,
+          "minimum": 72.8,
           "type": "number",
           "unit": "cm"
         }
@@ -33152,6 +33687,155 @@
     {
       "bbox_cm": {
         "max": [
+          86.0,
+          8.379,
+          12.0
+        ],
+        "min": [
+          -86.0,
+          -8.379,
+          0.0
+        ],
+        "size": [
+          172.0,
+          16.757,
+          12.0
+        ]
+      },
+      "default_params": {
+        "body": "travertine",
+        "depth": 17,
+        "height": 12,
+        "reflective": "fabric_ochre",
+        "width": 172
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 17,
+          "maximum": 21,
+          "minimum": 14,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 12,
+          "maximum": 14,
+          "minimum": 10,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 172,
+          "maximum": 190,
+          "minimum": 150,
+          "unit": "cm"
+        }
+      },
+      "family": "parking_stop",
+      "form": "concrete",
+      "layout_rules": [
+        {
+          "description": "Place in private parking bay subject to verified tyre clearance, ground fastenings and local code.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            86.0,
+            8.379,
+            12.0
+          ],
+          "min": [
+            -86.0,
+            -8.379,
+            0.0
+          ],
+          "size": [
+            172.0,
+            16.757,
+            12.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 15,
+          "front": 40
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "certified_vehicle_rating": false,
+            "floor_contact": [
+              0,
+              0,
+              0
+            ]
+          },
+          "fixed_parts": [
+            "wedge_curb",
+            "reflector_left",
+            "reflector_right"
+          ],
+          "material_slots": {
+            "curb": "stone_proxy",
+            "fasteners": "metal",
+            "reflectors": "high_visibility_proxy"
+          }
+        },
+        "description": "Physically trapezoidal wheel stop with two coloured reflector panels and fixing heads. Not certified for vehicle impacts.",
+        "mount": "floor",
+        "role": "parking",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "travertine",
+          "description": "Illustrative concrete-look material, not load certified",
+          "enum": [
+            "travertine",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 17,
+          "description": "Front-to-back tire stop depth",
+          "maximum": 21,
+          "minimum": 14,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 12,
+          "description": "Tire barrier rise",
+          "maximum": 14,
+          "minimum": 10,
+          "type": "number",
+          "unit": "cm"
+        },
+        "reflective": {
+          "default": "fabric_ochre",
+          "description": "Illustrative reflector colour",
+          "enum": [
+            "fabric_ochre",
+            "cotton_white"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 172,
+          "description": "Park stop curb span",
+          "maximum": 190,
+          "minimum": 150,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           45.0,
           17.5,
           175.0
@@ -37938,6 +38622,138 @@
     {
       "bbox_cm": {
         "max": [
+          27.0,
+          16.0,
+          11.001
+        ],
+        "min": [
+          -27.0,
+          -16.0,
+          0.0
+        ],
+        "size": [
+          54.0,
+          32.0,
+          11.001
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 32,
+        "height": 11,
+        "trim": "metal_dark",
+        "width": 54
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 32,
+          "maximum": 38.4,
+          "minimum": 25.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 11,
+          "maximum": 13.2,
+          "minimum": 8.8,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 54,
+          "maximum": 64.8,
+          "minimum": 43.2,
+          "unit": "cm"
+        }
+      },
+      "family": "seedling_tray",
+      "form": "cell_grid",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            27.0,
+            16.0,
+            11.001
+          ],
+          "min": [
+            -27.0,
+            -16.0,
+            0.0
+          ],
+          "size": [
+            54.0,
+            32.0,
+            11.001
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Propagation seedling tray with twenty-four recessed planting cells and partition grid",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 32,
+          "description": "External depth cm",
+          "maximum": 38.4,
+          "minimum": 25.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 11,
+          "description": "External height cm",
+          "maximum": 13.2,
+          "minimum": 8.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 54,
+          "description": "External width cm",
+          "maximum": 64.8,
+          "minimum": 43.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           17.999,
           12.0,
           2.5
@@ -39311,6 +40127,113 @@
           "surface_height_cm": 18
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          45.0,
+          45.0,
+          210.0
+        ],
+        "min": [
+          -45.0,
+          -47.6,
+          0.0
+        ],
+        "size": [
+          90.0,
+          92.6,
+          210.0
+        ]
+      },
+      "default_params": {
+        "depth": 90,
+        "height": 210,
+        "width": 90
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 90,
+          "maximum": 130,
+          "minimum": 75,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 210,
+          "maximum": 240,
+          "minimum": 190,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 90,
+          "maximum": 130,
+          "minimum": 75,
+          "unit": "cm"
+        }
+      },
+      "family": "shower",
+      "form": "enclosed",
+      "layout_rules": [
+        {
+          "description": "Illustrative placement; plumbing, safety and mounting require engineering review.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            45.0,
+            45.0,
+            210.0
+          ],
+          "min": [
+            -45.0,
+            -47.6,
+            0.0
+          ],
+          "size": [
+            90.0,
+            92.6,
+            210.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 50
+        },
+        "description": "Glass enclosed shower with tray, hinged door, riser and drain",
+        "mount": "floor",
+        "role": "bathroom",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 90,
+          "description": "Shower depth",
+          "maximum": 130,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 210,
+          "description": "Enclosure height",
+          "maximum": 240,
+          "minimum": 190,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 90,
+          "description": "Shower width",
+          "maximum": 130,
+          "minimum": 75,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {

@@ -1,0 +1,226 @@
+{
+  "actual_params": {
+    "depth": 90,
+    "height": 210,
+    "width": 90
+  },
+  "bbox_cm": {
+    "max": [
+      45.0,
+      45.0,
+      210.0
+    ],
+    "min": [
+      -45.0,
+      -47.6,
+      0.0
+    ],
+    "size": [
+      90.0,
+      92.6,
+      210.0
+    ]
+  },
+  "clamps": [],
+  "family": "shower",
+  "form": "enclosed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/r11_bath_chrome",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/r11_shower_seal",
+        "mean_srgb": [
+          0.4314,
+          0.549,
+          0.5294
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/r15_bath_glass_edge",
+        "mean_srgb": [
+          0.1843,
+          0.4157,
+          0.3451
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/r17_door_seal",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/r17_drain_well",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/r17_shower_glass_face",
+        "mean_srgb": [
+          0.7255,
+          0.8,
+          0.7961
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/r17_shower_grout",
+        "mean_srgb": [
+          0.8365,
+          0.819,
+          0.7819
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/r17_shower_tile_a",
+        "mean_srgb": [
+          0.5745,
+          0.624,
+          0.5492
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/r17_shower_tile_b",
+        "mean_srgb": [
+          0.5245,
+          0.5779,
+          0.501
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/r17_shower_tile_c",
+        "mean_srgb": [
+          0.6248,
+          0.6704,
+          0.5957
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/r17_shower_tray_floor",
+        "mean_srgb": [
+          0.5614,
+          0.5374,
+          0.5034
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/r17_shower_tray_resin",
+        "mean_srgb": [
+          0.7259,
+          0.6988,
+          0.6578
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 146,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "shower_enclosed_b99de3aec847f6fe",
+  "layout_rules": [
+    {
+      "description": "Illustrative placement; plumbing, safety and mounting require engineering review.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        45.0,
+        45.0,
+        210.0
+      ],
+      "min": [
+        -45.0,
+        -47.6,
+        0.0
+      ],
+      "size": [
+        90.0,
+        92.6,
+        210.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 50
+    },
+    "description": "Glass enclosed shower with tray, hinged door, riser and drain",
+    "mount": "floor",
+    "role": "bathroom",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "edb81ed9973b26c6e1192998820c08633cc1981766a45aec6dcb7c22978bc14c",
+  "version": "1.0"
+}

@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "basketball_hoop",
+  "form": "freestanding",
+  "generator": "interior_engine.catalog.items.basketball_hoop:freestanding",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 135,
+      "description": "External depth cm",
+      "maximum": 162.0,
+      "minimum": 108.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 300,
+      "description": "External height cm",
+      "maximum": 360.0,
+      "minimum": 240.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 120,
+      "description": "External width cm",
+      "maximum": 144.0,
+      "minimum": 96.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.basketball_hoop:freestanding",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "651f7d05417da40cd2b6e3cee72e27bdf2887d557765de674d9a77f8619e2b40"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/basketball_hoop.json + parameter_system.native_descriptors at registry commit e67912b615dfc2b0fc1e17474e8bb46889e141c6; GLB built from generator source at e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "registry_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "generator_source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6"
+}

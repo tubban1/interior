@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:basketball_hoop/form:freestanding",
+  "attempt_id": "claude-c1-basketball-hoop-freestanding-e67912b",
+  "contract_sha256": "d6c39f799d8ce886afc5a186312ab8eb358d6ab1387c172d422e8d1d96933037",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T16:15:46.742119+00:00",
+  "previous_packet_sha256": "3739dbd774991b912b19a780e693816eda0566da4dd7da27b7ced9b9848c9d70",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "be226bca188de0676dbc07c73154fdedfc1b408349939b04c81de7e0506a72e5"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "0814ee02f7f19d20157e11652e87e72c37ee75028f37835f4b8c5d302638e021"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "722167f8867a0013d3e408d1aafee820ef66834439aa79295d8b400c9df5532e"
+    }
+  ]
+}
