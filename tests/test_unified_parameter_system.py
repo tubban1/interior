@@ -57,7 +57,7 @@ class UnifiedParameterTests(unittest.TestCase):
             ("table","round",{"diameter":132}),
             ("chair","dining_wood",{"seat_height":48}),
             ("cabinet","nightstand",{"drawers":2,"front_style":"reeded"}),
-            ("gaming_chair","office",{}),  # native but not yet published (coffee_machine/drip was published 2026-11-18)
+            ("range_hood","integrated",{}),  # native but not yet published (gaming_chair/office was published 2026-11-19)
         ]:
             with self.subTest(family=family,form=form):
                 with self.assertRaises(engine.CloudError) as cm:

@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:gaming_chair/form:office",
+  "attempt_id": "claude-c1-gaming-chair-office-f98d73f",
+  "contract_sha256": "2b9b0563868751541a04f04e94173258221e33b00f8d44745fb47950a100d9cc",
+  "source_commit": "f98d73f8acd035f57e7f44076eb5a893f8acc8a5",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T03:34:58.829759+00:00",
+  "previous_packet_sha256": "0dbe63c0e780765f1a76a3fd08ff73ebee0ac8e469cdde18e6035c2e418af2a1",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "542fae2ae91d2946f5e5d9daa3bdab65eae4ec35b053eb8efa5d342865ad07f4"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "0d1f9d3ac4b2dbc623df80e45602bf17ca7e4ffe2d3ccbdbb4babc8479510415"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "03c62771730bb225d6d4c703ecc815849fd683ffb29db40d5a43292dba68f8e6"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "0f8288fbb7a04e341f87df09e6e34ced8943548a94ae4f1a916a1ec2345adac6"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "edbc5ac5e6752d274b866a8d700500398e6ffcc3740e8355ba75d1571e4b2eb3"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "3af1d0f5b8861c3281cc0ad855a8669805c164fea35e9ec87e28a0b5b07524ff"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "5e8a8d77256b3b167605a1fb1ae0e9dfdce96c0aff629591af827433ca475223"
+    }
+  ]
+}

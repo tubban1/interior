@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "fire_blanket",
+  "form": "case",
+  "generator": "interior_engine.catalog.items.fire_blanket:case",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 8,
+      "description": "External depth cm",
+      "maximum": 9.6,
+      "minimum": 6.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 32,
+      "description": "External height cm",
+      "maximum": 38.4,
+      "minimum": 25.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 25,
+      "description": "External width cm",
+      "maximum": 30.0,
+      "minimum": 20.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.fire_blanket:case",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "d9974669c00b860b73fd0bf4bbc57de38c877a634e9532ee53db27db94ab255a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/fire_blanket.json + parameter_system.native_descriptors at registry commit d38b3d6d54c38c4ed1f4d43d0191e8e95ed89b67; GLB built from generator source at f98d73f8acd035f57e7f44076eb5a893f8acc8a5",
+  "registry_commit": "d38b3d6d54c38c4ed1f4d43d0191e8e95ed89b67",
+  "generator_source_commit": "f98d73f8acd035f57e7f44076eb5a893f8acc8a5"
+}

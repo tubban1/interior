@@ -1,0 +1,176 @@
+{
+  "ok": true,
+  "sha256": "542fae2ae91d2946f5e5d9daa3bdab65eae4ec35b053eb8efa5d342865ad07f4",
+  "blender_reimport": true,
+  "item_metadata_sha256": "3af1d0f5b8861c3281cc0ad855a8669805c164fea35e9ec87e28a0b5b07524ff",
+  "facts": {
+    "bbox_cm": [
+      71.0,
+      70.4,
+      132.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 7,
+        "materials": {
+          "Interior/gaming_chair_pu_piping_grey": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5048,
+              0.5202,
+              0.5451
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0079,
+            "mean_srgb": [
+              0.506,
+              0.5177,
+              0.553
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/gaming_chair_pu_red": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.4683,
+              0.0859,
+              0.1162
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0054,
+            "mean_srgb": [
+              0.4674,
+              0.0862,
+              0.1216
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/leather_black_fine_grain": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.1122,
+              0.1222,
+              0.1386
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0059,
+            "mean_srgb": [
+              0.1181,
+              0.1222,
+              0.1383
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/rubber_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.147,
+              0.1586,
+              0.1703
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.143,
+              0.1587,
+              0.1705
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/vinyl_charcoal": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2243,
+              0.236,
+              0.2531
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0024,
+            "mean_srgb": [
+              0.2241,
+              0.2358,
+              0.2555
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 13,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T03:34:58.669145+00:00"
+}

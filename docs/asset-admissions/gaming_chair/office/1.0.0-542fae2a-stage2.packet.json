@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:gaming_chair/form:office",
+  "attempt_id": "claude-c1-gaming-chair-office-f98d73f",
+  "contract_sha256": "2b9b0563868751541a04f04e94173258221e33b00f8d44745fb47950a100d9cc",
+  "source_commit": "f98d73f8acd035f57e7f44076eb5a893f8acc8a5",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T03:34:58.716880+00:00",
+  "previous_packet_sha256": "d7c5111202c7f9942f6fb33ad9bdcf4bf2f406e9ab164b1beaab3030c80c0174",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "542fae2ae91d2946f5e5d9daa3bdab65eae4ec35b053eb8efa5d342865ad07f4"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "a7177bbc6ca656cb69f78c1663034cad7b1ef992312d8cb57873fd626d2b1f9d"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "458e81c08e92c41f60e72ecf141ffe4e934ee9b914f924e5adab6bb9394e1f36"
+    }
+  ]
+}

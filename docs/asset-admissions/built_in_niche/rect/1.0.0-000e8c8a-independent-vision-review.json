@@ -1,0 +1,35 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "built_in_niche/rect",
+  "source_commit": "f98d73f8acd035f57e7f44076eb5a893f8acc8a5",
+  "source_glb_sha256": "000e8c8a615d97bbf51f2550b014ab913cecce0910b446e08d7ead94c4bc9f4d",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f16\\renders\\built_in_niche__rect\\sheet.png",
+  "observations": "A recessed oak display niche 80x30x120 cm with a face frame, two shelves, a warm LED line under the top rail and a plaster back box. Oak grain, shelf edges and frame joins read cleanly with no floating or intersecting parts in any examined view. Plaster box is a plain slab, which is acceptable for a built-in.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "000e8c8a615d97bbf51f2550b014ab913cecce0910b446e08d7ead94c4bc9f4d",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "571b6e13af60109e70c8231c62cd0103b84becc32c96631fb8f9fb9549037d74"
+  },
+  "reviewed_utc": "2026-11-19T03:34:36.793169+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,128 @@
+{
+  "actual_params": {
+    "depth": 30,
+    "finish": "oak",
+    "height": 120,
+    "width": 80
+  },
+  "bbox_cm": {
+    "max": [
+      40.0,
+      15.0,
+      120.0
+    ],
+    "min": [
+      -40.0,
+      -15.0,
+      0.0
+    ],
+    "size": [
+      80.0,
+      30.0,
+      120.0
+    ]
+  },
+  "clamps": [],
+  "family": "built_in_niche",
+  "form": "rect",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/niche_led_glow_r14",
+        "mean_srgb": [
+          0.9686,
+          0.9255,
+          0.8627
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/stone_light",
+        "mean_srgb": [
+          0.8339,
+          0.7933,
+          0.7279
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 11,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "built_in_niche_rect_9bf4734c145b4baf",
+  "layout_rules": [
+    {
+      "description": "Illustrative parametric model; installation requires site-specific engineering verification.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        40.0,
+        15.0,
+        120.0
+      ],
+      "min": [
+        -40.0,
+        -15.0,
+        0.0
+      ],
+      "size": [
+        80.0,
+        30.0,
+        120.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 40
+    },
+    "description": "Recessed rectangular display niche with shelf and lighting",
+    "mount": "wall",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "7ce3a57dc436c3bab4cf1a71acd84640dfd4d35eaf51af0b7b9f31abc321ec25",
+  "version": "1.0"
+}

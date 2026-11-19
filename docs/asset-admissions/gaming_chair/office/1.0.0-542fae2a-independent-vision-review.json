@@ -1,0 +1,35 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "gaming_chair/office",
+  "source_commit": "f98d73f8acd035f57e7f44076eb5a893f8acc8a5",
+  "source_glb_sha256": "542fae2ae91d2946f5e5d9daa3bdab65eae4ec35b053eb8efa5d342865ad07f4",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f16\\renders\\gaming_chair__office\\sheet.png",
+  "observations": "A racing-style gaming chair 71x70x132 cm in black and red PU with piping, channel stitching, headrest and lumbar pillows, 4D-style arms, tilt mechanism and a five-star base with casters. Proportions and seat height are realistic, all parts connect, and leather grain and red inserts read well. No holes or intersections seen from front, back, top or low views.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "542fae2ae91d2946f5e5d9daa3bdab65eae4ec35b053eb8efa5d342865ad07f4",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "0f8288fbb7a04e341f87df09e6e34ced8943548a94ae4f1a916a1ec2345adac6"
+  },
+  "reviewed_utc": "2026-11-19T03:34:36.798160+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

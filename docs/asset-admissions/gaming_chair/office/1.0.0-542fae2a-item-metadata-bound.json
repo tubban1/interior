@@ -1,0 +1,176 @@
+{
+  "actual_params": {
+    "depth": 73,
+    "finish": "oak",
+    "height": 132,
+    "width": 71
+  },
+  "bbox_cm": {
+    "max": [
+      35.5,
+      36.5,
+      132.0
+    ],
+    "min": [
+      -35.5,
+      -33.9,
+      -0.0
+    ],
+    "size": [
+      71.0,
+      70.4,
+      132.0
+    ]
+  },
+  "clamps": [],
+  "family": "gaming_chair",
+  "form": "office",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/gaming_chair_pu_piping_grey",
+        "mean_srgb": [
+          0.5048,
+          0.5202,
+          0.5451
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.15,
+          0.15,
+          0.15
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/gaming_chair_pu_red",
+        "mean_srgb": [
+          0.4683,
+          0.0859,
+          0.1162
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.15,
+          0.15,
+          0.15
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leather_black_fine_grain",
+        "mean_srgb": [
+          0.1122,
+          0.1222,
+          0.1386
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.15,
+          0.15,
+          0.15
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 93,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "gaming_chair_office_7930db38e8bf950e",
+  "layout_rules": [
+    {
+      "description": "Reference clearance and placement only",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        35.5,
+        36.5,
+        132.0
+      ],
+      "min": [
+        -35.5,
+        -33.9,
+        -0.0
+      ],
+      "size": [
+        71.0,
+        70.4,
+        132.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "material_slots": {
+        "casters": "rubber_black",
+        "frame": "metal_dark",
+        "insert": "fabric_ink",
+        "shell": "vinyl_charcoal",
+        "upholstery": "leather_black"
+      },
+      "topology": "racing-style gaming chair: five-star base with twin-wheel casters, gas lift in a tapered socket, bucket seat with raised side bolsters and a recessed red centre insert that follows the cushion and waterfall, racing back with raised side bolsters flaring into shoulder wings, a recessed red centre insert with grey piping, red twin stitching and channel tufting, harness slots, strapped headrest and lumbar pillows with piping, side recline brackets, 4D armrests with tapered shrouds and shaped padded tops"
+    },
+    "description": "Distinct functional topology for gaming_chair/office; reference asset only, no safety certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "eaa14ab99fcac167a0baa610ffdccefea29a235711688af49e858cf8077453de",
+  "version": "1.0"
+}

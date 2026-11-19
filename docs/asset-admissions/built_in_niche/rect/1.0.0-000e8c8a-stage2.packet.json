@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:built_in_niche/form:rect",
+  "attempt_id": "claude-c1-built-in-niche-rect-f98d73f",
+  "contract_sha256": "7d48aab28ab1d458d559d24058705fc5cededce3c4cfff817b4f49c18fe61fd1",
+  "source_commit": "f98d73f8acd035f57e7f44076eb5a893f8acc8a5",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T03:34:56.203194+00:00",
+  "previous_packet_sha256": "04968ed04f3ac98ed95aced8ebb3f5aaa8fad4caf1d2ee759e92e6724221c144",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "000e8c8a615d97bbf51f2550b014ab913cecce0910b446e08d7ead94c4bc9f4d"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "dffe065dcb0653cb7d811970f4790b00027792f7a87dcd8db1d3615e8efd77da"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "2fbecc3b5e627dc7d56f1b0035cf23f2d8478641b9abc2a0642ab88fe5f12237"
+    }
+  ]
+}

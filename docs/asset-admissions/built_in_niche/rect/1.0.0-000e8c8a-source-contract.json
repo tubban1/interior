@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "family": "built_in_niche",
+  "form": "rect",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:built_in_niche",
+  "params": {
+    "depth": {
+      "default": 30,
+      "description": "Depth",
+      "maximum": 65,
+      "minimum": 15,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 120,
+      "description": "Height",
+      "maximum": 240,
+      "minimum": 60,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 80,
+      "description": "Width",
+      "maximum": 180,
+      "minimum": 40,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:built_in_niche",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "daebdf7f0caf3feb46e4eb14b8ddfd72a175c0455620ff0b07a65211d63ff07b"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/built_in_niche.json + parameter_system.native_descriptors at registry commit d38b3d6d54c38c4ed1f4d43d0191e8e95ed89b67; GLB built from generator source at f98d73f8acd035f57e7f44076eb5a893f8acc8a5",
+  "registry_commit": "d38b3d6d54c38c4ed1f4d43d0191e8e95ed89b67",
+  "generator_source_commit": "f98d73f8acd035f57e7f44076eb5a893f8acc8a5"
+}
