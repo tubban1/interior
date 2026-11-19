@@ -60,7 +60,12 @@ def parse_brief(brief: dict):
     bid = brief.get("id", "brief")
     if not isinstance(bid, str) or not re.match(r"^[a-z][a-z0-9_]{0,31}$", bid):
         return None, ("invalid", [_err("INVALID_BRIEF_ID", "id must match ^[a-z][a-z0-9_]{0,31}$")])
-    raw = dict(brief.get("rooms") or {})
+    rooms = brief.get("rooms")
+    if rooms is None:
+        rooms = {}
+    if not isinstance(rooms, dict) or not all(isinstance(k, str) for k in rooms):
+        return None, ("invalid", [_err("INVALID_ROOMS", "rooms must be an object of {room type: integer count}")])
+    raw = dict(rooms)
     counts: dict[str, int] = {}
     errors = []
     if "bedrooms" in raw:  # shorthand: N bedrooms = 1 master + (N-1) bedrooms
@@ -74,7 +79,7 @@ def parse_brief(brief: dict):
             counts["bedroom"] = max(0, n - 1)
     if "halls" in raw:  # shorthand: 1 = living, 2 = living + dining (两厅)
         n = raw.pop("halls")
-        if n not in (1, 2) or "living" in raw or "dining" in raw:
+        if type(n) is not int or n not in (1, 2) or "living" in raw or "dining" in raw:
             errors.append(_err("INVALID_ROOM_COUNT", "halls must be 1 or 2 and not combined with living/dining"))
         else:
             counts["living"] = 1
@@ -93,8 +98,18 @@ def parse_brief(brief: dict):
     basis = brief.get("area_basis", "gross")
     if basis not in ("gross", "net"):
         errors.append(_err("INVALID_AREA_BASIS", "area_basis must be gross or net"))
-    if outline is None and not (type(area) in (int, float) and math.isfinite(area) and 20 <= area <= 2000):
-        errors.append(_err("INVALID_TARGET_AREA", "target_area_m2 must be 20..2000 when no outline_cm is given"))
+    # A supplied target is always validated, with or without a measured
+    # outline: finite real number (bool excluded), 20..2000 m2. It is only
+    # optional when outline_cm is given.
+    if area is None:
+        if outline is None:
+            errors.append(_err("INVALID_TARGET_AREA", "target_area_m2 is required (20..2000) when no outline_cm is given"))
+    elif not (type(area) in (int, float) and math.isfinite(area) and 20 <= area <= 2000):
+        errors.append(_err("INVALID_TARGET_AREA", "target_area_m2 must be a finite number 20..2000"))
+    templates = brief.get("templates")
+    if templates is not None and not (isinstance(templates, list) and templates
+                                      and all(isinstance(t, str) for t in templates)):
+        errors.append(_err("INVALID_TEMPLATES", "templates must be a non-empty list of template ids"))
     variants = brief.get("variants", MAX_VARIANTS)
     if type(variants) is not int or not MIN_VARIANTS <= variants <= MAX_VARIANTS:
         errors.append(_err("INVALID_VARIANT_COUNT", f"variants must be {MIN_VARIANTS}..{MAX_VARIANTS}"))
@@ -113,8 +128,9 @@ def parse_brief(brief: dict):
     if needs:
         return None, ("needs_input", needs)
     return {"id": bid, "counts": counts, "target_area_m2": area,
+            "target_source": None if area is None else "brief",
             "area_basis": basis, "outline_cm": outline, "variants": variants,
-            "templates": brief.get("templates")}, None
+            "templates": templates}, None
 
 
 def _outline_rect(outline):
@@ -388,9 +404,14 @@ def score(graph, types, doors, brief, measured):
         actual = measured["net_total_m2"]
     else:
         actual = measured["gross_m2"]
-    target = brief["target_area_m2"] or actual
-    area_err = abs(actual - target) / target
-    s_area = max(0.0, 1.0 - area_err / 0.05)
+    target = brief["target_area_m2"]
+    if target is None:
+        # No target on this basis (measured outline + net basis without a net
+        # target): area is neutral for every candidate; nothing is invented.
+        area_err, s_area = None, 1.0
+    else:
+        area_err = abs(actual - target) / target
+        s_area = max(0.0, 1.0 - area_err / 0.05)
     # daylight-facing exterior length of living + bedrooms
     facade = lit = 0.0
     lit_rooms = set()
@@ -433,8 +454,10 @@ def score(graph, types, doors, brief, measured):
         "weights": dict(SCORE_WEIGHTS),
         "components": {k: round(v, 6) for k, v in parts.items()},
         "evidence": {
-            "area": {"basis": brief["area_basis"], "target_m2": target, "actual_m2": actual,
-                     "error_ratio": round(area_err, 6)},
+            "area": {"basis": brief["area_basis"], "target_m2": target,
+                     "target_source": brief["target_source"], "actual_m2": actual,
+                     "error_ratio": None if area_err is None else round(area_err, 6),
+                     "scoring": "neutral_no_target" if target is None else "target_error"},
             "daylight": {"facing_weights": dict(FACING_WEIGHT), "weighted_facade_cm": g.r(facade),
                          "weighted_living_bedroom_facade_cm": g.r(lit), "share": round(share, 6),
                          "rooms_with_exterior_wall": sorted(lit_rooms), "rooms_wanting_daylight": want,
@@ -612,12 +635,18 @@ def _summary_gates(result):
     return {x["id"]: x["pass"] for x in result.get("gates", [])}
 
 
+def _echo_id(brief):
+    """Echo the caller's id only when it is a plain string (always JSON-safe)."""
+    bid = brief.get("id") if isinstance(brief, dict) else None
+    return bid if isinstance(bid, str) else None
+
+
 def generate(brief: dict) -> dict:
     """Plan 2-3 ranked, fully gated variants for a brief. Deterministic."""
     nb, fail = parse_brief(brief)
     if fail:
         status, errors = fail
-        return {"schema": RESULT_SCHEMA, "brief_id": brief.get("id") if isinstance(brief, dict) else None,
+        return {"schema": RESULT_SCHEMA, "brief_id": _echo_id(brief),
                 "ok": False, "status": status, "errors": errors}
     outline_rect = None
     if nb["outline_cm"] is not None:
@@ -625,15 +654,24 @@ def generate(brief: dict) -> dict:
         if fail:
             return {"schema": RESULT_SCHEMA, "brief_id": nb["id"], "ok": False, "status": fail[0],
                     "errors": fail[1]}
-        if nb["target_area_m2"] is None:
-            nb["target_area_m2"] = round(gross_cm2([[0, 0, outline_rect[2], outline_rect[3]]]) / 1e4, 4)
+        measured_gross = round(gross_cm2([[0, 0, outline_rect[2], outline_rect[3]]]) / 1e4, 4)
+        # The measured outline's gross area is a valid target only on the
+        # gross basis. On the net basis it is never copied in as a net target.
+        if nb["target_area_m2"] is None and nb["area_basis"] == "gross":
+            nb["target_area_m2"] = measured_gross
+            nb["target_source"] = "measured_outline_gross"
     need = minimum_gross_m2(nb["counts"])
-    avail = nb["target_area_m2"] if nb["area_basis"] == "gross" else nb["target_area_m2"] * 1.12
+    if outline_rect is not None:
+        avail = measured_gross  # the physical outline bounds feasibility
+    else:
+        avail = nb["target_area_m2"] if nb["area_basis"] == "gross" else nb["target_area_m2"] * 1.12
     if avail < need:
         return {"schema": RESULT_SCHEMA, "brief_id": nb["id"], "ok": False, "status": "needs_input",
                 "room_counts": nb["counts"],
                 "errors": [_err("AREA_TOO_SMALL",
-                                f"{nb['target_area_m2']} m2 ({nb['area_basis']}) cannot hold the requested rooms "
+                                f"{avail if outline_rect is not None else nb['target_area_m2']} m2 "
+                                f"({'measured gross' if outline_rect is not None else nb['area_basis']}) "
+                                f"cannot hold the requested rooms "
                                 f"at their minimum sizes (needs about {need} m2 gross)",
                                 minimum_gross_m2=need,
                                 suggestion="Increase the area or reduce the room counts")]}
@@ -694,16 +732,21 @@ def generate(brief: dict) -> dict:
         for t in c["types"].values():
             counts[t] = counts.get(t, 0) + 1
         g4 = next(x for x in res["gates"] if x["id"] == "G4_area")["detail"]
-        target = nb["target_area_m2"]
+        ev = c["score"]["evidence"]["area"]
         variants.append({
             "variant_id": f"{nb['id']}_v{rank}",
             "rank": rank, "template": c["template"], "aspect": c["aspect"], "mirrored": c["mirrored"],
             "plan_id": c["plan_id"], "plan_basis": c["plan_basis"], "bbox_cm": c["bbox_cm"],
             "voids_cm": c["voids_cm"],
             "room_counts": {t: counts[t] for t in ty.TYPE_ORDER if t in counts},
-            "area": {"basis": nb["area_basis"], "target_m2": target, "gross_m2": g4["gross_m2"],
+            # target_m2 / error_ratio are the score's own values (one source);
+            # gross_error_ratio exists only when the target is a gross target.
+            "area": {"basis": nb["area_basis"], "target_m2": ev["target_m2"],
+                     "target_source": ev["target_source"], "error_ratio": ev["error_ratio"],
+                     "gross_m2": g4["gross_m2"],
                      "net_total_m2": g4["net_total_m2"], "wall_m2": g4["wall_m2"],
-                     "gross_error_ratio": round(abs(g4["gross_m2"] - target) / target, 6),
+                     "gross_error_ratio": (round(abs(g4["gross_m2"] - ev["target_m2"]) / ev["target_m2"], 6)
+                                           if ev["target_m2"] is not None and nb["area_basis"] == "gross" else None),
                      "closure_error_ratio": g4["closure_error_ratio"]},
             "score": c["score"],
             "gates": _summary_gates(res),
@@ -712,7 +755,8 @@ def generate(brief: dict) -> dict:
             "plan": fplan, "evaluation_fingerprint": res["fingerprint"], "evaluation": res,
         })
     out = {"schema": RESULT_SCHEMA, "brief_id": nb["id"], "ok": True, "status": "ok",
-           "room_counts": nb["counts"], "target_area_m2": nb["target_area_m2"], "area_basis": nb["area_basis"],
+           "room_counts": nb["counts"], "target_area_m2": nb["target_area_m2"],
+           "target_source": nb["target_source"], "area_basis": nb["area_basis"],
            "plan_basis": variants[0]["plan_basis"],
            "candidates_evaluated": len(candidates), "candidates_valid": len(valid),
            "ranking": [{"rank": v["rank"], "variant_id": v["variant_id"], "template": v["template"],

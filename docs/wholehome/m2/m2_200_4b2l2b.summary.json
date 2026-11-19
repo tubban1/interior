@@ -6,12 +6,12 @@
  "determinism": {
   "identical": true,
   "pythonhashseed_fingerprints": {
-   "0": "4d730ceb851547a0b18e8670e8fdd0da3d7d86a9fcaed91a7c8bee1cfffe4270",
-   "1": "4d730ceb851547a0b18e8670e8fdd0da3d7d86a9fcaed91a7c8bee1cfffe4270",
-   "4242": "4d730ceb851547a0b18e8670e8fdd0da3d7d86a9fcaed91a7c8bee1cfffe4270"
+   "0": "ca3f316fd45e425ecbb433013b07bb8a4b610bb76650fa6676257f8d24a79eb3",
+   "1": "ca3f316fd45e425ecbb433013b07bb8a4b610bb76650fa6676257f8d24a79eb3",
+   "4242": "ca3f316fd45e425ecbb433013b07bb8a4b610bb76650fa6676257f8d24a79eb3"
   }
  },
- "fingerprint": "4d730ceb851547a0b18e8670e8fdd0da3d7d86a9fcaed91a7c8bee1cfffe4270",
+ "fingerprint": "ca3f316fd45e425ecbb433013b07bb8a4b610bb76650fa6676257f8d24a79eb3",
  "furnish_rejected": [],
  "ok": true,
  "plan_basis": "concept",
@@ -48,6 +48,7 @@
  "schema": "interior.wholehome.m2.result.v0",
  "status": "ok",
  "target_area_m2": 200,
+ "target_source": "brief",
  "template_gallery": [
   {
    "aspect": 1.8,
@@ -150,10 +151,12 @@
    "area": {
     "basis": "gross",
     "closure_error_ratio": 0.0,
+    "error_ratio": 0.002608,
     "gross_error_ratio": 0.002608,
     "gross_m2": 200.5216,
     "net_total_m2": 178.3108,
     "target_m2": 200,
+    "target_source": "brief",
     "wall_m2": 22.2108
    },
    "aspect": 1.6,
@@ -532,7 +535,9 @@
       "actual_m2": 200.5216,
       "basis": "gross",
       "error_ratio": 0.002608,
-      "target_m2": 200
+      "scoring": "target_error",
+      "target_m2": 200,
+      "target_source": "brief"
      },
      "corridor": {
       "corridor_net_m2": 20.4848,
@@ -606,10 +611,12 @@
    "area": {
     "basis": "gross",
     "closure_error_ratio": 0.0,
+    "error_ratio": 0.002608,
     "gross_error_ratio": 0.002608,
     "gross_m2": 200.5216,
     "net_total_m2": 178.0396,
     "target_m2": 200,
+    "target_source": "brief",
     "wall_m2": 22.482
    },
    "aspect": 1.6,
@@ -998,7 +1005,9 @@
       "actual_m2": 200.5216,
       "basis": "gross",
       "error_ratio": 0.002608,
-      "target_m2": 200
+      "scoring": "target_error",
+      "target_m2": 200,
+      "target_source": "brief"
      },
      "corridor": {
       "corridor_net_m2": 26.4696,
@@ -1072,10 +1081,12 @@
    "area": {
     "basis": "gross",
     "closure_error_ratio": 0.0,
+    "error_ratio": 0.000798,
     "gross_error_ratio": 0.000798,
     "gross_m2": 200.1596,
     "net_total_m2": 176.2382,
     "target_m2": 200,
+    "target_source": "brief",
     "wall_m2": 23.9214
    },
    "aspect": 1.8,
@@ -1435,7 +1446,9 @@
       "actual_m2": 200.1596,
       "basis": "gross",
       "error_ratio": 0.000798,
-      "target_m2": 200
+      "scoring": "target_error",
+      "target_m2": 200,
+      "target_source": "brief"
      },
      "corridor": {
       "corridor_net_m2": 21.4592,

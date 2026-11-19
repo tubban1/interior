@@ -117,7 +117,12 @@ brief.
     `LIVING_REQUIRED`.
   * `unsupported`: `NON_RECTILINEAR_UNSUPPORTED` (owner decision B), and in phase 1
     `MEASURED_OUTLINE_NOT_RECTANGLE` for measured L/U outlines.
-  * `invalid`: malformed briefs.
+  * `invalid`: malformed briefs, always structured and strictly JSON-serialisable
+    (`json.dumps(allow_nan=False)`): `INVALID_ROOMS` (not an object), `INVALID_ROOM_COUNT`
+    (including bool `halls`), `INVALID_TARGET_AREA` (whenever a target is supplied, with or
+    without an outline: a finite number 20..2000, not bool / string / NaN / ±inf /
+    negative), `INVALID_TEMPLATES`, `INVALID_BRIEF_ID`, `INVALID_OUTLINE`. `brief_id` is
+    echoed only when it is a string.
 
   Room counts are echoed back, and rooms are never dropped.
 
@@ -163,7 +168,16 @@ brief.
 breakdown and its raw evidence are stored with each variant.
 
 * **area** = 1 − |actual − target| / target / 0.05, floored at 0. Actual is gross or net,
-  following the brief.
+  following the brief. The target and its provenance (`target_source`) are reported
+  identically in `score.evidence.area` and the variant's `area` block:
+  * `brief`: the caller's `target_area_m2`, on the caller's basis.
+  * `measured_outline_gross`: measured outline, gross basis, no target; the measured
+    gross area is the target.
+  * `null`: measured outline, **net** basis, no target. The measured gross area is never
+    copied in as a net target. Area scoring is neutral (`scoring: "neutral_no_target"`,
+    component 1.0 for every candidate), and `target_m2` / `error_ratio` are `null`.
+  `gross_error_ratio` is reported only for a gross target. With a measured outline,
+  feasibility (`AREA_TOO_SMALL`) is checked against the measured gross area.
 * **daylight** = 0.7 · min(1, share/0.75) + 0.3 · (living/bedrooms with any exterior
   wall) / (living/bedrooms). Here share is the facade-weighted exterior wall length of
   living and bedroom rooms, divided by the facade-weighted length of all exterior walls
@@ -195,7 +209,7 @@ fully furnished and gated.
 * **Template gallery** (`docs/wholehome/m2/templates/`): the best valid plan of every
   template for this brief passes 7/7. Scores: t1 85.0347, t2 82.477, t3 86.3619,
   t4 85.3566, t5 87.381.
-* **Determinism.** Fingerprint `4d730ceb851547a0b18e8670e8fdd0da3d7d86a9fcaed91a7c8bee1cfffe4270`
+* **Determinism.** Fingerprint `ca3f316fd45e425ecbb433013b07bb8a4b610bb76650fa6676257f8d24a79eb3`
   is identical for PYTHONHASHSEED 0, 1 and 4242 (recorded in the summary and re-checked by
   `tests/test_wholehome_m2_determinism.py`).
 * **Outputs** in `docs/wholehome/m2/`, all computed:
@@ -219,7 +233,7 @@ python cloud/wholehome/run_m2.py cloud/wholehome/examples/brief_200_4b2l2b.v0.js
 |---|---|
 | `tests/test_wholehome_m2_templates.py` | Registry and data validation; apportioning and clamping; unsatisfiable widths; exact tiling of an L; every template × 2 nominal briefs gives 2 variants passing 7/7 with exact counts; T4 uses flush faces and a real notch; V1 `RECIPES` gain no V2 types |
 | `tests/test_wholehome_m2_scenario.py` | 2–3 ranked variants from distinct templates; every gate passes; gross error reported and < 1 %; exact counts; score maths; access/privacy/entrance rules; from_corner verified by G2; furnish policy; committed outputs equal a fresh run; measured rectangle and net basis; door repair exercised; SVG default title unchanged |
-| `tests/test_wholehome_m2_infeasible.py` | `AREA_TOO_SMALL`; `MIN_WIDTH_UNSATISFIABLE` for a 9 m-wide outline; too many bedrooms; `ENTRY_REQUIRED`; `unsupported` for diagonal and measured-L outlines; malformed briefs |
+| `tests/test_wholehome_m2_infeasible.py` | `AREA_TOO_SMALL`; `MIN_WIDTH_UNSATISFIABLE` for a 9 m-wide outline; too many bedrooms; `ENTRY_REQUIRED`; `unsupported` for diagonal and measured-L outlines; malformed briefs; adversarial input (#166 review: non-object rooms, string/NaN/inf/negative/bool targets with and without an outline, malformed templates/id/outline, non-dict briefs), each a strict-JSON `invalid`; measured outline + net basis without a target gets no invented target and neutral, consistently reported area scoring; measured gross target is sourced; explicit net target kept; outline bounds feasibility |
 | `tests/test_wholehome_m2_determinism.py` | PYTHONHASHSEED 0/1/4242 subprocesses give the same fingerprint as the committed summary; repeat runs are identical |
 | `tests/test_wholehome_m2_isolation.py` | No V1 file references `wholehome`; no `project_store`/`ops`/`receipts` import; the diff against `origin/main` touches only V2 paths; frozen V1 paths are unchanged |
 
