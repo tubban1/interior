@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "parking_stop/concrete",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "source_glb_sha256": "4b17927de8b9e12d1234b23bb2db1e19a8a0fdd6ddd7fc72578457bdbe8012df",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f21\\renders\\parking_stop__concrete\\sheet.png",
+  "observations": "A 172 x 16.8 x 12 cm trapezoidal wheel stop, which matches real precast concrete stops of about 180 x 15 x 10-13 cm. The light grey mottled concrete has a visible aggregate texture, the amber reflector strips are set into both long faces, and the two anchor holes show a recessed stainless washer with a dark bolt cap in the top view. Drainage notches on the underside are visible in the front and low views as clean recesses. All views are consistent, with no floating parts, z-fighting or holes.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "4b17927de8b9e12d1234b23bb2db1e19a8a0fdd6ddd7fc72578457bdbe8012df",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "d74110d9bab3027c997c526245fe96daefd77baa420aedc6d769f9f40eaa55be"
+  },
+  "reviewed_utc": "2026-11-19T16:14:42.005524+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

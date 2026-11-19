@@ -1,0 +1,140 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 62,
+    "height": 74,
+    "trim": "metal_dark",
+    "width": 110
+  },
+  "bbox_cm": {
+    "max": [
+      55.0,
+      31.0,
+      74.0
+    ],
+    "min": [
+      -55.0,
+      -31.0,
+      -0.0
+    ],
+    "size": [
+      110.0,
+      62.0,
+      74.0
+    ]
+  },
+  "clamps": [],
+  "family": "garden_cart",
+  "form": "utility",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 259,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "garden_cart_utility_324827c504b49fe6",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        55.0,
+        31.0,
+        74.0
+      ],
+      "min": [
+        -55.0,
+        -31.0,
+        -0.0
+      ],
+      "size": [
+        110.0,
+        62.0,
+        74.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Low garden utility cart with open cargo tray, four wheels and bent push handle",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "11a33e1157061fa6d1f1e45a879601387e6b49a34196c0f25772f476756906e6",
+  "version": "1.0"
+}

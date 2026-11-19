@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "football_goal/fixed",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "source_glb_sha256": "be0d4a9aa18e0503ec8aa2f022beb4881a2b9513e57e750fcfcb407e860d296f",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f21\\renders\\football_goal__fixed\\sheet.png",
+  "observations": "Garden goal 240 x 105 x 159 cm, about 8 x 5 ft, which matches real fixed garden goals. The goal mouth is an off-white powder-coated tube with no front ground bar. A short roof section leads to diagonal rear stanchions and side and rear ground bars, with dark ground plates under all four feet. The square-mesh net has slight realistic sag and runs over the back, roof and both sides, held by small dark clips along the tubes. All tubes meet cleanly at the corners and the net stays inside the frame. Nothing floats or pokes through in any view.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "be0d4a9aa18e0503ec8aa2f022beb4881a2b9513e57e750fcfcb407e860d296f",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "b78e324d99e619fed5a6eec98926b3f4067801dee14bd61013e007823a127a8a"
+  },
+  "reviewed_utc": "2026-11-19T16:14:38.058990+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

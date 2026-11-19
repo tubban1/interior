@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "garden_cart/utility",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "source_glb_sha256": "066f112f6a999c5ed6ce8f92902beba014d0a811ffb5cf553beda9cec0d92859",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f21\\renders\\garden_cart__utility\\sheet.png",
+  "observations": "A four-wheel garden wagon at 110 x 62 x 74 cm. It has a sage-lacquered plank box with black steel corner posts and mid straps, pale oak cap rails, a five-slat walnut floor with visible grain, and a T-grip pull handle on a clevis at the drawbar. The knobby rubber tyres on spoked light-metal rims sit on full-width axles with brackets and hub nuts. All four wheels touch the ground, and the chassis rails, bolsters and handle connect visibly in the side, low and three-quarter views. I saw no floating parts, holes or z-fighting. The materials read correctly and the proportions match real utility wagons.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "066f112f6a999c5ed6ce8f92902beba014d0a811ffb5cf553beda9cec0d92859",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "a2de7f3d538fc13a03ede9acdaa233c1f98cdc292039d8819d4dd5450bffb274"
+  },
+  "reviewed_utc": "2026-11-19T16:15:04.399125+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "seedling_tray",
+  "form": "cell_grid",
+  "generator": "interior_engine.catalog.items.seedling_tray:cell_grid",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 32,
+      "description": "External depth cm",
+      "maximum": 38.4,
+      "minimum": 25.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 11,
+      "description": "External height cm",
+      "maximum": 13.2,
+      "minimum": 8.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 54,
+      "description": "External width cm",
+      "maximum": 64.8,
+      "minimum": 43.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.seedling_tray:cell_grid",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "45cdfa0a77cfcadb7ddc44d59e692ee48d8349f0ecde76229d2dded2bd72b42d"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/seedling_tray.json + parameter_system.native_descriptors at registry commit e67912b615dfc2b0fc1e17474e8bb46889e141c6; GLB built from generator source at e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "registry_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "generator_source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6"
+}

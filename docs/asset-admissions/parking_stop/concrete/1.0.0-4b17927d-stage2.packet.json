@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:parking_stop/form:concrete",
+  "attempt_id": "claude-c1-parking-stop-concrete-e67912b",
+  "contract_sha256": "e84f8ad681a7f8bccac85131ae287f0f7c29ec395ee683ca4cd5b77b1f2c064e",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T16:15:48.744635+00:00",
+  "previous_packet_sha256": "a41aafbdc45b1f7b692241d5914c32e144c8ee490a24bef041f18ab15cbf8e0d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "4b17927de8b9e12d1234b23bb2db1e19a8a0fdd6ddd7fc72578457bdbe8012df"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "f71b3e438e304f72256321c95d66aa241e7caf6c4993c3a96e43f56f4f3a808c"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "c53d7a0767dd6f1990a3b118a0c715e466acf262aad254ca160764705d7ae2cc"
+    }
+  ]
+}

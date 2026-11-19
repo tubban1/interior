@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "keyboard_stand/X_frame",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "source_glb_sha256": "f7d36626682d79a65ae8e12e70eeb4ff9365aa39e97a469a677342b1521a418d",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f21\\renders\\keyboard_stand__X_frame\\sheet.png",
+  "observations": "A convincing double-braced X keyboard stand, 91 x 47 x 89 cm at full height, which matches real double-X stands. Gunmetal tubes have a believable metallic sheen. Rubber-gripped support arms and rubber-capped foot bars sit on sage clamp brackets. The pivot (bolt, washers, nut, cross tube) and the height-lock plate, pull pin and knob are all physically attached. Every tube end lands in a bracket, and the feet sit flat on the floor with no floating or intersecting parts in any view. The pale sage brackets and knob are an unusual but coherent colour choice for a contemporary catalog.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "f7d36626682d79a65ae8e12e70eeb4ff9365aa39e97a469a677342b1521a418d",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "b2e5697fd720ac0fa8c50b58cffe2d6ff80927ca9c28522dccac4c84de477d79"
+  },
+  "reviewed_utc": "2026-11-19T16:14:09.813514+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

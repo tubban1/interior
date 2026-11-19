@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "family": "parking_stop",
+  "form": "concrete",
+  "generator": "interior_engine.catalog.items.parking_stop:concrete",
+  "params": {
+    "body": {
+      "default": "travertine",
+      "description": "Illustrative concrete-look material, not load certified",
+      "enum": [
+        "travertine",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 17,
+      "description": "Front-to-back tire stop depth",
+      "maximum": 21,
+      "minimum": 14,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 12,
+      "description": "Tire barrier rise",
+      "maximum": 14,
+      "minimum": 10,
+      "type": "number",
+      "unit": "cm"
+    },
+    "reflective": {
+      "default": "fabric_ochre",
+      "description": "Illustrative reflector colour",
+      "enum": [
+        "fabric_ochre",
+        "cotton_white"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 172,
+      "description": "Park stop curb span",
+      "maximum": 190,
+      "minimum": 150,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.parking_stop:concrete",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "reflective",
+      "width"
+    ],
+    "schema_sha256": "5861d26476d36c3cb89ad56b3cd9f324060b13ec9d63e3dd8a86ae82a6c31dd8"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/parking_stop.json + parameter_system.native_descriptors at registry commit e67912b615dfc2b0fc1e17474e8bb46889e141c6; GLB built from generator source at e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "registry_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "generator_source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6"
+}
