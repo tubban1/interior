@@ -3,9 +3,11 @@
 2026-11-19 r18 (review: cream foam-like body, decal-like reflector pads with grey discs, razor
 edges): the body is now a precast-concrete grey (the "travertine" choice maps to a concrete-look
 mix, "ceramic_charcoal" to a charcoal-pigmented concrete), the profile has chamfered top arrises,
-a soft edge radius, two underside drainage channels, two worn arris chips and two counterbored
+a soft edge radius, two underside drainage channels and two counterbored
 anchor holes with a galvanised washer and rebar pin head sitting below the top surface. The
-reflectors are retro-reflective tape strips bonded flush to both sloped faces."""
+reflectors are retro-reflective tape strips bonded flush to both sloped faces.
+2026-11-19 r19: removed the asymmetric arris-chip cutters (read as boolean errors); reflectors use
+a high-specular prismatic retro-reflective sheeting material instead of a matte painted look."""
 import math
 import bpy, bmesh
 from interior_engine.catalog.modeling import root,cube,cylinder
@@ -38,24 +40,64 @@ def _body_material(body):
 
 
 def _reflector_material(base):
-    """Retro-reflective tape: same hue family as the chosen colour, but a smooth glossy film."""
-    name="Interior/parking_stop_reflector_"+base
+    """Retro-reflective prismatic sheeting (r19): a high-specular clear-coated film whose base
+    colour carries a ~7 mm diamond (45 degree) prism-cell pattern inside a 2.5 cm diamond seal lattice and a
+    fine micro-prism glitter, plus a faint self-luminance standing in for retro-reflected light."""
+    name="Interior/parking_stop_reflector_r19_"+base
     m=bpy.data.materials.get(name)
     if m is not None:
         return m
-    m=create(base).copy();m.name=name
-    dark,light=("#C88F1E","#E3AE3A") if base=="fabric_ochre" else ("#D6D7D2","#ECEDE8")
-    for n in m.node_tree.nodes:
-        if n.type=="VALTORGB":
-            e=n.color_ramp.elements
-            e[0].color=rgba(dark);e[-1].color=rgba(light)
-        if n.type=="BSDF_PRINCIPLED":
-            n.inputs["Roughness"].default_value=.3
-            n.inputs["Coat Weight"].default_value=.6
-            n.inputs["Coat Roughness"].default_value=.08
-        if n.type=="BUMP":
-            n.inputs["Strength"].default_value=.02
-    m.diffuse_color=tuple((a+b)/2 for a,b in zip(rgba(dark)[:3],rgba(light)[:3]))+(1.0,)
+    m=bpy.data.materials.new(name);m.use_nodes=True
+    ns=m.node_tree.nodes;lk=m.node_tree.links
+    for n in list(ns):
+        ns.remove(n)
+    hi,lo,seal=(("#F7A900","#D88A00","#8A5A08") if base=="fabric_ochre" else ("#F4F5F2","#CDD0D2","#7F8386"))
+    out=ns.new("ShaderNodeOutputMaterial");out.location=(900,0)
+    p=ns.new("ShaderNodeBsdfPrincipled");p.location=(600,0)
+    tc=ns.new("ShaderNodeTexCoord");tc.location=(-900,0)
+    mp=ns.new("ShaderNodeMapping");mp.location=(-700,0)
+    mp.inputs["Rotation"].default_value=(0,math.radians(45),0)
+    lk.new(tc.outputs["Object"],mp.inputs["Vector"])
+    # diamond prism cells
+    chk=ns.new("ShaderNodeTexChecker");chk.location=(-450,200)
+    chk.inputs["Scale"].default_value=140.0
+    chk.inputs["Color1"].default_value=rgba(hi);chk.inputs["Color2"].default_value=rgba(lo)
+    lk.new(mp.outputs["Vector"],chk.inputs["Vector"])
+    # thin seal lines on a regular ~2.5 cm diamond lattice (bonded cell grid of prismatic sheeting)
+    waves=[]
+    for i,axis in enumerate(("X","Z")):
+        wv=ns.new("ShaderNodeTexWave");wv.location=(-450,-60-i*200)
+        wv.wave_type="BANDS";wv.bands_direction=axis
+        wv.inputs["Scale"].default_value=12.5;wv.inputs["Distortion"].default_value=0.0  # period 2*pi/(20*scale) m = 2.5 cm
+        wv.inputs["Detail"].default_value=0.0
+        lk.new(mp.outputs["Vector"],wv.inputs["Vector"])
+        waves.append(wv.outputs["Fac"])
+    both=ns.new("ShaderNodeMath");both.location=(-250,-100);both.operation="MAXIMUM"
+    lk.new(waves[0],both.inputs[0]);lk.new(waves[1],both.inputs[1])
+    line=ns.new("ShaderNodeMath");line.location=(-100,-100);line.operation="GREATER_THAN"
+    line.inputs[1].default_value=.985
+    lk.new(both.outputs[0],line.inputs[0])
+    mix=ns.new("ShaderNodeMix");mix.location=(0,150);mix.data_type="RGBA"
+    lk.new(line.outputs[0],mix.inputs["Factor"])
+    lk.new(chk.outputs["Color"],mix.inputs[6]);mix.inputs[7].default_value=rgba(seal)
+    lk.new(mix.outputs[2],p.inputs["Base Color"])
+    # micro-prism glitter drives roughness variation (sparkle under the key light)
+    gl=ns.new("ShaderNodeTexVoronoi");gl.location=(-450,-400);gl.inputs["Scale"].default_value=900.0
+    lk.new(tc.outputs["Object"],gl.inputs["Vector"])
+    rr=ns.new("ShaderNodeMapRange");rr.location=(-200,-400)
+    rr.inputs["To Min"].default_value=.06;rr.inputs["To Max"].default_value=.22
+    lk.new(gl.outputs["Distance"],rr.inputs["Value"])
+    lk.new(rr.outputs["Result"],p.inputs["Roughness"])
+    bump=ns.new("ShaderNodeBump");bump.location=(300,-250)
+    bump.inputs["Strength"].default_value=.35;bump.inputs["Distance"].default_value=.00012
+    lk.new(chk.outputs["Fac"],bump.inputs["Height"]);lk.new(bump.outputs["Normal"],p.inputs["Normal"])
+    p.inputs["Metallic"].default_value=.15
+    p.inputs["Specular IOR Level"].default_value=.8
+    p.inputs["Coat Weight"].default_value=1.0;p.inputs["Coat Roughness"].default_value=.03
+    p.inputs["Emission Color"].default_value=rgba(hi);p.inputs["Emission Strength"].default_value=.3
+    lk.new(p.outputs["BSDF"],out.inputs["Surface"])
+    m.diffuse_color=rgba(hi)
+    m.metallic=.15;m.roughness=.12
     return m
 
 
@@ -112,15 +154,11 @@ def concrete(p):
  profile=[(-d/2,0),(d/2,0),(yc,h-TOP_CHAMFER),(yc-TOP_CHAMFER,h),(-yc+TOP_CHAMFER,h),(-yc,h-TOP_CHAMFER)]
  curb=prism(o,"wedge_curb",profile,-w/2,w/2,"concrete",0)
  ax=w*.31
- ye=yc-TOP_CHAMFER/2;ze=h-TOP_CHAMFER/2   # midline of the top chamfer, for edge chips
  cutters=[]
  for x in (-ax,ax):  # anchor counterbores
   cutters.append(_cutter_cyl(HOLE_R,6,(x,0,h-HOLE_DEPTH+3)))
  for x in (-w*.18,w*.18):  # underside drainage channels, 10 cm wide, 1.5 cm high
   cutters.append(_cutter_box((10,d+4,3),(x,0,0)))
- # worn chips on the long arrises and one end corner (handling damage on precast stops)
- cutters.append(_cutter_box((5.5,2.2,2.2),(-w*.12,ye,ze),(math.radians(52),math.radians(8),math.radians(14))))
- cutters.append(_cutter_box((4.0,1.9,1.9),(w*.42,-ye,ze),(math.radians(40),math.radians(-10),math.radians(-18))))
  _carve(curb,cutters,body)
  # Anchor fixing: galvanised washer on the counterbore floor and a rebar pin head standing proud
  # of the washer but well below the top surface; both bed slightly into the concrete.

@@ -49,7 +49,7 @@ def glass(p):
       - the pouring lip is pulled from the bead with a smooth cos^6 / smoothstep falloff, so the
         rest of the rim stays a clean level circle.
     Spout +X, handle -X, standing on z=0."""
-    from interior_engine.catalog.items.tableware import _r14_glass_mat
+    from interior_engine.catalog.items.tableware import _r16_glass_mat, _r16_water_mat
     o = root("water_jug_glass")
     w, d, h = p["width"], p["depth"], p["height"]
     s = min(w / 22.0, d / 18.0)
@@ -98,10 +98,13 @@ def glass(p):
 
     seg = 96
     ves = lathe(o, "glass_vessel", prof, "glass", seg)
-    use_material(ves, _r17_glass_mat("jug_r17_glass_wall", "#7C9FAE", .42, spec=1.0))
-    _film_segments(ves, prof, seg, _r17_glass_mat("jug_r17_glass_rim", "#86A7B4", .58, spec=1.0),
+    # r19 (review: slate-blue tinted body, milky frosted plastic in three.js): near-colourless
+    # glass with only a faint cool cast, a pure alpha-blended film at transmission 0 (the approved
+    # vase / tableware r16 glass recipe), denser rolled rim and heavy base for definition.
+    use_material(ves, _r16_glass_mat("jug_r19_glass_wall", "#BCCDD1", .24))
+    _film_segments(ves, prof, seg, _r16_glass_mat("jug_r19_glass_rim", "#A9BEC4", .50),
                    lambda k, a, c: n_bead0 - 1 <= k < n_bead1)
-    _film_segments(ves, prof, seg, _r17_glass_mat("jug_r17_glass_base", "#9CC0CD", .48, spec=1.0),
+    _film_segments(ves, prof, seg, _r16_glass_mat("jug_r19_glass_base", "#C4D5D9", .44),
                    lambda k, a, c: k < n_heel - 1 or (k >= n_bead1 and max(a[1], c[1]) <= floor_t + 1e-6))
     # pouring lip: pull the top ~16 % of the body (bead included) out and up on +X
     z0l, z1l = H * .84, z_c + b
@@ -118,22 +121,57 @@ def glass(p):
         sc = (rr + 1.3 * s * k) / rr
         v.co = (x * sc / 100, y * sc / 100, (z + .5 * k) / 100)
     ves.data.update()
-    # applied clear-glass handle on -X: a half-ellipse leaving the wall horizontally at both ends,
-    # ends seated in mid-wall (tightest bend ~2.4 cm > 3x the tube radius, no folding).
+    # r19 handle (review: darker, opaque blue-grey handle; lower terminal a round knob poking
+    # through the wall). A pulled-glass handle in the SAME glass as the body: the top end is fused
+    # into the outer part of the wall (a rounded end 2-4 mm deep, never reaching the inside), the
+    # grip arcs out, and the lower end bends down onto the belly and runs ~3 cm along it as a
+    # flattened, tapering tail pressed into the outside of the wall (oval section, no knob).
     zt, zb = H * .78, H * .3
-    xt, xb = -(r_out(zt) - wall / 2), -(r_out(zb) - wall / 2)
-    a_r, b_r, zc = 4.2 * s, (zt - zb) / 2, (zt + zb) / 2
-    hp = []
-    for i in range(49):
-        th = -math.pi / 2 + math.pi * i / 48
-        xc = xb + (xt - xb) * (th + math.pi / 2) / math.pi
-        hp.append((xc - a_r * math.cos(th), 0, zc + b_r * math.sin(th)))
-    hp.reverse()
-    radii = [.85 * s * (.85 + .15 * math.sin(math.pi * i / 48)) for i in range(49)]
-    V, F, M = [], [], []
-    add_sweep(V, F, M, 0, [Vector(q) for q in hp], radii, 20)
+    zm = (zt + zb) / 2
+    ctrl = [(r_out(zt) - .2, zt), (r_out(zt) + .7 * s, zt + .03), (r_out(zt) + 1.7 * s, zt + .02),
+            (r_out(zt) + 3.4 * s, zt - .9),
+            (r_out(zm) + 4.0 * s, zm), (r_out(zb + 2.4) + 3.0 * s, zb + 2.4),
+            (r_out(zb + .6) + 1.0 * s, zb + .6), (r_out(zb - 1.2) + .3, zb - 1.2),
+            (r_out(zb - 3.0 * s) + .06, zb - 3.0 * s)]
+    path = _spline(ctrl, 112)                       # (distance from axis, z); handle on -X
+    n = len(path)
+    i_tail = next(i for i in range(n // 2, n) if path[i][1] < zb + 1.2)
+    rg, sides = .75 * s, 20
+    secs = []                                        # (centre, tangent, lateral r, normal r)
+    for i, (u, z) in enumerate(path):
+        pa, pb = path[max(i - 1, 0)], path[min(i + 1, n - 1)]
+        t = Vector((-(pb[0] - pa[0]), 0, pb[1] - pa[1])).normalized()
+        if i >= i_tail:                              # flattened tapering tail on the wall
+            q = (i - i_tail) / max(1, n - 1 - i_tail)
+            rw = rg + .2 * s * math.sin(math.pi * q) - .4 * s * q
+            rh = rg - .5 * s * q ** .7
+        else:
+            rw = rh = rg
+        secs.append((Vector((-u, 0, z)), t, rw, rh))
+    # top end: a shallow rounded dome sunk 2-4 mm into the 5 mm wall (no flat pipe-end disc)
+    c0, t0 = secs[0][0], secs[0][1]
+    secs = [(c0 - t0 * (.18 * (1 - f)), t0, rg * math.sqrt(1 - (1 - f) ** 2), rg * math.sqrt(1 - (1 - f) ** 2))
+            for f in (.25, .45, .65, .85)] + secs
+    V, F, rings = [], [], []
+    for c, t, rw, rh in secs:
+        e1 = Vector((0, 1, 0))                       # planar path in XZ: twist-free frame
+        e2 = t.cross(e1)
+        ring = []
+        for k in range(sides):
+            ang = 2 * math.pi * k / sides
+            pnt = c + e1 * (math.cos(ang) * rw) + e2 * (math.sin(ang) * rh)
+            ring.append(len(V)); V.append((pnt.x, pnt.y, pnt.z))
+        rings.append(ring)
+    for ra, rb in zip(rings, rings[1:]):
+        for k in range(sides):
+            F.append((ra[k], ra[(k + 1) % sides], rb[(k + 1) % sides], rb[k]))
+    for ring, cc, flip in ((rings[0], secs[0][0], True), (rings[-1], secs[-1][0], False)):
+        c = len(V); V.append((cc.x, cc.y, cc.z))
+        for k in range(sides):
+            f = (ring[k], ring[(k + 1) % sides], c)
+            F.append(tuple(reversed(f)) if flip else f)
     use_material(mesh_object(o, "large_glass_handle", V, F, ["glass"]),
-                 _r17_glass_mat("jug_r17_glass_handle", "#6F93A2", .62, spec=1.0))
+                 _r16_glass_mat("jug_r19_glass_handle", "#B4C8CD", .36))
     # still water to 60 % of the inner height, 0.4 mm inside wall / fillet, with a meniscus
     g, men = .04, .12
     top = floor_t + (H - floor_t) * .6
@@ -141,13 +179,16 @@ def glass(p):
     wp += [(rf - fr + (fr - g) * math.cos(-math.pi / 2 + math.pi / 2 * k / 6),
             floor_t + fr + (fr - g) * math.sin(-math.pi / 2 + math.pi / 2 * k / 6)) for k in range(7)]
     wp += [(ri(z) - g, z) for z in (z_in_bot + (top - men - z_in_bot) * k / 30 for k in range(1, 31))]
+    n_surf = len(wp)
     wp += [(ri(top + men * .5) - g, top + men * .5), (ri(top + men) - g - .03, top + men),
            (ri(top) - .14, top + .035), (ri(top) - .4, top + .008), (ri(top) - 1.0, top), (0, top)]
-    # water: alpha-blended (transmission 0.5, IOR 1.333) single body. Preview v1 used the r14
-    # transmission-0.9 water: in a vessel this large the rig's raytraced refraction turned it into
-    # a lens showing a distorted pointed image of the floor / wall horizon, so it is a film here.
-    use_material(lathe(o, "glass_water", wp, "water_clear", seg),
-                 _r17_glass_mat("jug_r17_water", "#6FAFC8", .50, rough=.02, spec=.9, ior=1.333))
+    # r19 water (review: fill nearly invisible in three.js): a clear pale-aqua alpha-blended body
+    # (transmission 0, like the approved vase / tumbler water) plus a denser surface film on the
+    # meniscus and top, so the waterline reads in three.js as well as EEVEE.
+    wat = lathe(o, "glass_water", wp, "water_clear", seg)
+    use_material(wat, _r16_water_mat("jug_r19_water", "#86C2D6", .34))
+    _film_segments(wat, wp, seg, _r16_water_mat("jug_r19_water_surface", "#9FD0E0", .58),
+                   lambda k, a, c: k >= n_surf - 1)
     return o
 
 

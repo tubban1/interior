@@ -59,16 +59,18 @@ def freestanding(p):
    line(o,"extension_arm_%s_%s"%(name,sx),[(sx*arm_x,py(zp),zp),(sx*(arm_x+2),back+2,zb)],14,t)
  # ---- rim with mounting bracket, flange and gussets ----
  cube(o,"rim_mounting_bracket",(18,2.6,13),(0,front-1.2,cz-5.5),"metal_dark",2)
- rim_r=w*.15;rim_back=front-2.45;cy=rim_back-rim_r
- pts=[(rim_r*math.cos(2*math.pi*i/48),cy+rim_r*math.sin(2*math.pi*i/48),cz) for i in range(49)]
- line(o,"circular_basketball_rim",pts,10,"terracotta")
+ # r19: regulation-size ring (real rims are a fixed 45-46 cm inside diameter regardless of board
+ # width): 23.5 cm centreline radius with a 16 mm tube -> 45.4 cm ID / 48.6 cm OD.
+ rim_r=23.5;rim_back=front-2.45;cy=rim_back-rim_r
+ pts=[(rim_r*math.cos(2*math.pi*i/64),cy+rim_r*math.sin(2*math.pi*i/64),cz) for i in range(65)]
+ line(o,"circular_basketball_rim",pts,8,"terracotta")
  cube(o,"rim_support_flange",(12,8,1.2),(0,rim_back-3.6,cz-1.5),"metal_dark",1)
  for sx in (-1,1):
   line(o,"rim_gusset_strut_%s"%sx,[(sx*5,front-1.5,cz-10),(sx*5,rim_back-7,cz-1.8)],8,"metal_dark")
  # ---- diamond-mesh net: two families of counter-twisting strands ----
- N,L,dz=12,6,h*.023
+ N,L,dz=14,7,h*.021
  def node(a,k):
-  r=rim_r*(1-.36*k/(L-1));return (r*math.cos(a),cy+r*math.sin(a),cz-k*dz)
+  r=rim_r*(1-.40*k/(L-1));return (r*math.cos(a),cy+r*math.sin(a),cz-k*dz)
  step=2*math.pi/N
  for i in range(N):
   for sgn,tag in ((1,"r"),(-1,"l")):

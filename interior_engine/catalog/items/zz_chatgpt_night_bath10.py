@@ -333,7 +333,10 @@ def shower(p):
  cube(o,"side_top_rail_%s"%k,(2.4,y1-y0+.6,3),(xs,yc,h-1.5),"stainless",.4)
  # Front wall profile on the left wall panel (2 cm thick) holds the fixed glass.
  cube(o,"wall_profile_front_l",(2.4,2.4,h-T-2.9),(-w/2+3.25,yf,(h+T-2.9)/2),"stainless",.4)
- x0=-w/2+3.4;x1=-w/2+2.3+.42*(w-4.6);dx0,dx1=x1+1.6,w/2-3.4;zd0,zd1=T+1.3,h-3.4
+ # Round-19 repair (door too narrow, ~47 cm): a real walk-in hinged door, 60 cm glass at the
+ # default 90 cm width (scaling gently with width), with a narrower fixed inline panel.
+ x0=-w/2+3.4;dx1=w/2-3.4;dw=min(w-6.8-1.6-10,max(55.0,60+.3*(w-90)))
+ dx0=dx1-dw;x1=dx0-1.6;zd0,zd1=T+1.3,h-3.4
  _r15_glass_pane(o,"fixed_glass_panel",(x1-x0,.8,gz1-gz0),((x0+x1)/2,yf,(gz0+gz1)/2),1,fk,fa)
  cube(o,"front_floor_channel",(x1-x0+.3,2.4,1.8),((x0+x1)/2-.15,yf,T+.85),"stainless",.3)
  cube(o,"front_top_rail",(w-4.35,2.4,3),(-.125,yf,h-1.5),"stainless",.4)

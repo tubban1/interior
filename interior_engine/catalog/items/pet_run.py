@@ -3,9 +3,14 @@
 Round 18 repair: modular powder-coated kennel run with six posts on bolted base plates,
 square top/bottom rails, solid round pickets, a framed and braced hinged gate with a
 spring-bolt latch, and a tensioned shade canopy over the rear half (open front half).
+Round 19: pickets rise through the top rail to ball finials; heavier radiused edges on the
+powder-coated tubes; the shade is a sagging woven canvas with rolled hems, panel seams,
+grommets and bungee lashings around the top rails and the canopy cross bar.
 """
 import math
-from interior_engine.catalog.modeling import root,cube,cylinder,soft,line
+import bpy
+from interior_engine.catalog.modeling import root,cube,cylinder,soft,line,attach
+from interior_engine.materials.pbr import create
 from interior_engine.catalog.items._night14_contract import install_form
 
 POST=4.0      # square post tube
@@ -14,34 +19,51 @@ RAIL_L=3.0    # long-side rail tube
 RAIL_S=2.8    # short-side rail tube (different so no coplanar faces at corners)
 PICKET_MM=7   # picket radius
 GAP=9.0       # picket pitch target
+FINIAL=4.0    # picket rise above the top-rail centre
+SHADE="fabric_ochre"  # woven canvas with a coarser, visible weave
+SHADE_EDGE=7.0        # shade hem inset from the rail centre lines
+SHADE_SAG=5.0         # centre sag of the tensioned canvas
+
+def _ball(o,name,c,r,mat):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=r/100,location=tuple(v/100 for v in c))
+    ob=attach(bpy.context.object,o,name);ob.data.materials.append(create(mat))
+    for f in ob.data.polygons:f.use_smooth=True
+    return ob
+
+def _picket(o,name,x,y,zb,zt,rmm,frame,rise=FINIAL,ball=1.1):
+    line(o,name,[(x,y,zb),(x,y,zt+rise)],rmm,frame)
+    _ball(o,name+"_finial",(x,y,zt+rise+.55),ball,frame)
 
 def _post(o,name,x,y,h,frame,hw):
     cube(o,name+"_plate",(PLATE,PLATE,.8),(x,y,.4),hw,1.5)
     for k,(dx,dy) in enumerate(((-3,-3),(3,3))):
         cylinder(o,"%s_anchor_%d"%(name,k),.75,.7,(x+dx,y+dy,1.0),hw,12,.6)
     top=h-.6
-    cube(o,name,(POST,POST,top-.5),(x,y,(top+.5)/2),frame,3)
-    cube(o,name+"_cap",(5.4,5.4,1.2),(x,y,h-.6),hw,3)
+    cube(o,name,(POST,POST,top-.5),(x,y,(top+.5)/2),frame,6,4)
+    cube(o,name+"_cap",(5.4,5.4,1.2),(x,y,h-.6),hw,4.5,4)
 
 def _bay_x(o,name,x0,x1,y,zb,zt,frame,with_bottom=True,with_pickets=True):
     a,b=x0+POST/2-.8,x1-POST/2+.8
-    cube(o,name+"_top",(b-a,RAIL_L,RAIL_L),((a+b)/2,y,zt),frame,2.5)
+    cube(o,name+"_top",(b-a,RAIL_L,RAIL_L),((a+b)/2,y,zt),frame,5,4)
     if with_bottom:
-        cube(o,name+"_bottom",(b-a,RAIL_L,RAIL_L),((a+b)/2,y,zb),frame,2.5)
+        cube(o,name+"_bottom",(b-a,RAIL_L,RAIL_L),((a+b)/2,y,zb),frame,5,4)
+    xs=[]
     if with_pickets:
         s,e=x0+POST/2,x1-POST/2;n=max(2,round((e-s)/GAP))
         for i in range(n):
-            x=s+(e-s)*(i+.5)/n
-            line(o,"%s_picket_%d"%(name,i),[(x,y,zb),(x,y,zt)],PICKET_MM,frame)
+            x=s+(e-s)*(i+.5)/n;xs.append(x)
+            _picket(o,"%s_picket_%d"%(name,i),x,y,zb,zt,PICKET_MM,frame)
+    return xs
 
 def _bay_y(o,name,y0,y1,x,zb,zt,frame):
     a,b=y0+POST/2-.8,y1-POST/2+.8
-    cube(o,name+"_top",(RAIL_S,b-a,RAIL_S),(x,(a+b)/2,zt),frame,2.5)
-    cube(o,name+"_bottom",(RAIL_S,b-a,RAIL_S),(x,(a+b)/2,zb),frame,2.5)
-    s,e=y0+POST/2,y1-POST/2;n=max(2,round((e-s)/GAP))
+    cube(o,name+"_top",(RAIL_S,b-a,RAIL_S),(x,(a+b)/2,zt),frame,5,4)
+    cube(o,name+"_bottom",(RAIL_S,b-a,RAIL_S),(x,(a+b)/2,zb),frame,5,4)
+    s,e=y0+POST/2,y1-POST/2;n=max(2,round((e-s)/GAP));ys=[]
     for i in range(n):
-        y=s+(e-s)*(i+.5)/n
-        line(o,"%s_picket_%d"%(name,i),[(x,y,zb),(x,y,zt)],PICKET_MM,frame)
+        y=s+(e-s)*(i+.5)/n;ys.append(y)
+        _picket(o,"%s_picket_%d"%(name,i),x,y,zb,zt,PICKET_MM,frame)
+    return ys
 
 def _gate(o,x0,x1,y,h,frame,hw):
     # Gate leaf hung in the bay between the front mid post (x0) and the front corner post (x1).
@@ -56,7 +78,8 @@ def _gate(o,x0,x1,y,h,frame,hw):
     s,e=hs+st/2,ls-st/2;n=max(2,round((e-s)/GAP))
     for i in range(n):
         x=s+(e-s)*(i+.5)/n
-        line(o,"gate_picket_%d"%i,[(x,y,pz0),(x,y,pz1)],6,frame)
+        # Gate pickets rise 2.5 cm over the 2.4 cm top rail; ball tops stay below the header rail.
+        _picket(o,"gate_picket_%d"%i,x,y,pz0,pz1,6,frame,rise=1.2+2.5,ball=1.0)
     line(o,"gate_diagonal_brace",[(s+1.0,y,pz0+1.0),(e-1.0,y,pz1-1.0)],9,frame)
     # Hinges: barrels bridge the clearance gap, leaves bolted to post and stile.
     for k,z in enumerate((zb+16,zt-16)):
@@ -81,20 +104,92 @@ def open(p):
     for i,(x,y) in enumerate(posts):
         _post(o,"post_%d"%i,x,y,h,frame,hw)
     # Long sides: rear fully fenced; front has a fixed left bay and a gated right bay.
-    _bay_x(o,"rear_left",-xc,0,yc,zb,zt,frame)
-    _bay_x(o,"rear_right",0,xc,yc,zb,zt,frame)
+    rear_xs=_bay_x(o,"rear_left",-xc,0,yc,zb,zt,frame)+_bay_x(o,"rear_right",0,xc,yc,zb,zt,frame)
     _bay_x(o,"front_left",-xc,0,-yc,zb,zt,frame)
     _bay_x(o,"front_gate_header",0,xc,-yc,zb,zt,frame,with_bottom=False,with_pickets=False)
     _gate(o,0,xc,-yc,h,frame,hw)
+    side_ys=[]
     for s,nm in ((-1,"left"),(1,"right")):
         _bay_y(o,nm+"_front",-yc,0,s*xc,zb,zt,frame)
-        _bay_y(o,nm+"_rear",0,yc,s*xc,zb,zt,frame)
+        side_ys=_bay_y(o,nm+"_rear",0,yc,s*xc,zb,zt,frame)
     # Canopy support bar between the side mid posts, then a shade canvas over the rear half.
     a=-xc+POST/2-.8
-    cube(o,"canopy_cross_bar",(2*-a,2.6,2.6),(0,0,zt),frame,2)
-    top=zt+RAIL_L/2
-    cube(o,"shade_canopy",(2*xc,yc,.8),(0,yc/2,top+.3),"linen_oat",2)
+    cube(o,"canopy_cross_bar",(2*-a,2.6,2.6),(0,0,zt),frame,5,4)
+    _shade(o,xc,yc,zt,rear_xs,side_ys,hw)
     return o
+
+def _gaps(vals,lo,hi,every=3):
+    """Lashing positions midway between neighbouring pickets, every few gaps, inside [lo,hi]."""
+    vals=sorted(vals);mids=[(a+b)/2 for a,b in zip(vals,vals[1:]) if b-a<GAP*1.25]  # skip gaps spanning a post
+    mids=[m for m in mids if lo<=m<=hi]
+    if not mids:return []
+    k=len(mids);step=max(1,round(k/max(1,round(k/every))))
+    pick=mids[step//2::step]
+    return pick
+
+def _shade(o,xc,yc,zt,rear_xs,side_ys,hw):
+    """Tensioned woven shade over the rear half: a sagging canvas sheet with real thickness,
+    rolled hems, two welded panel seams, brass-ringed grommets and bungee lashings that wrap
+    the rear top rail, both side top rails and the canopy cross bar."""
+    E=SHADE_EDGE
+    x0,x1,y0,y1=-xc+E,xc-E,E,yc-E
+    z0=zt+RAIL_L/2+1.1          # hem line, just above the rail tops
+    def zf(x,y):
+        u=(x-x0)/(x1-x0);v=(y-y0)/(y1-y0)
+        return z0-SHADE_SAG*math.sin(math.pi*u)*math.sin(math.pi*v)
+    nx,ny=48,24
+    verts=[];faces=[]
+    for j in range(ny+1):
+        for i in range(nx+1):
+            x=x0+(x1-x0)*i/nx;y=y0+(y1-y0)*j/ny
+            verts.append((x/100,y/100,zf(x,y)/100))
+    for j in range(ny):
+        for i in range(nx):
+            a=j*(nx+1)+i;faces.append((a,a+1,a+nx+2,a+nx+1))
+    me=bpy.data.meshes.new("shade_canopy");me.from_pydata(verts,[],faces);me.update()
+    ob=bpy.data.objects.new("shade_canopy",me);bpy.context.collection.objects.link(ob)
+    attach(ob,o,"shade_canopy")
+    sol=ob.modifiers.new("canvas_thickness","SOLIDIFY");sol.thickness=.005;sol.offset=-1;sol.use_even_offset=True
+    ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
+    me.materials.append(create(SHADE))
+    for f in me.polygons:f.use_smooth=True
+    # Rolled hem around the whole edge (edge sag is zero, so the hem is a flat rectangle).
+    zh=z0-.25
+    line(o,"shade_hem",[(x0,y0,zh),(x1,y0,zh),(x1,y1,zh),(x0,y1,zh),(x0,y0,zh)],9,SHADE)
+    # Double-stitched hem line just inside the rolled edge, following the canvas.
+    def edge_pts(inset,n=24):
+        a0,a1,b0,b1=x0+inset,x1-inset,y0+inset,y1-inset
+        ring=[(a0+(a1-a0)*t/n,b0) for t in range(n)]+[(a1,b0+(b1-b0)*t/n) for t in range(n)]
+        ring+=[(a1-(a1-a0)*t/n,b1) for t in range(n)]+[(a0,b1-(b1-b0)*t/n) for t in range(n)]
+        pts=[(x,y,zf(x,y)+.08) for x,y in ring]
+        return pts+[pts[0]]
+    line(o,"shade_hem_stitch",edge_pts(4.5),1.6,SHADE)
+    # Welded panel seams across the canvas following its sag.
+    for k,sx in enumerate((x0+(x1-x0)/3,x0+2*(x1-x0)/3)):
+        pts=[(sx,y0+(y1-y0)*t/20,zf(sx,y0+(y1-y0)*t/20)+.12) for t in range(21)]
+        line(o,"shade_seam_%d"%k,pts,3,SHADE)
+    def grommet(name,gx,gy):
+        zs=zf(gx,gy)
+        ring=[(gx+.85*math.cos(2*math.pi*t/12),gy+.85*math.sin(2*math.pi*t/12),zs+.12) for t in range(12)]
+        line(o,name+"_grommet",ring+[ring[0]],2.2,hw)
+        return zs
+    def lash(name,axis,along,gq,rail_q,rail_z,half,sgn):
+        # Closed bungee loop: down through the grommet, over and around the square rail.
+        gx,gy=(along,gq) if axis=="x" else (gq,along)
+        zs=grommet(name,gx,gy)
+        r=half+.4
+        qz=[(gq,zs+.35),(rail_q-sgn*r,rail_z+r),(rail_q+sgn*r,rail_z+r),(rail_q+sgn*r,rail_z-r),
+            (rail_q-sgn*r,rail_z-r),(gq,zs-.85)]
+        pts=[(along,q,z) if axis=="x" else (q,along,z) for q,z in qz]
+        line(o,name+"_bungee",pts+[pts[0]],3,"rubber_black")
+    gq=E+2.6   # grommets sit just inside the hem
+    for k,x in enumerate(_gaps(rear_xs,x0+6,x1-6)):
+        lash("shade_tie_rear_%d"%k,"x",x,yc-gq,yc,zt,RAIL_L/2,1)
+    for k,x in enumerate(_gaps(rear_xs,x0+6,x1-6)):
+        lash("shade_tie_bar_%d"%k,"x",x,gq,0,zt,1.3,-1)
+    for s,nm in ((-1,"left"),(1,"right")):
+        for k,y in enumerate(_gaps(side_ys,y0+6,y1-6,2)):
+            lash("shade_tie_%s_%d"%(nm,k),"y",y,s*(xc-gq),s*xc,zt,RAIL_S/2,s)
 
 def install(register):
     install_form(register,"pet_run","open",open,[230, 170, 150],"ChatGPT-authored distinct topology for pet_run/open; geometry is a visual reference, not a safety-certified product",role="equipment")
