@@ -43,76 +43,171 @@ from interior_engine.catalog.items._decor import mesh_object
 #   brass hoop), so each joint is visibly a forged weld;
 # - each standoff is a tube hidden behind its bar, welded to it with a flange, ending on a square
 #   wall plate fixed with two screws (a readable wall bracket instead of a floating disc).
-RINGS = (.97, .72, .50, .30)
-TOUCH = (250, 30, 150)
-STANDOFFS = ((0, 90), (0, 210), (0, 330), (1, 115), (2, 295), (3, 335))
-BW = 2.4      # in-plane bar width (cm)
-BD = 1.6      # bar depth (cm)
-GAP = .05     # clearance between tangent bars inside the collar
+#
+# 2026-11-19 r19 (review: the coplanar round-section hoops ran tangent and fused over long arcs;
+# every element was a uniform tube bent into a perfect ellipse; the clamps were placeholder cubes):
+# - the hoops are now four OPEN hand-forged flat ribbons (broad face to the viewer, 0.8 cm thick)
+#   whose width swells from tapered 1 cm tips to ~3.5 cm, whose line wobbles slightly out of round
+#   and whose depth undulates gently; the arc openings are staggered round the piece;
+# - neighbouring ribbons are nested eccentrically with a clear air gap everywhere, so no two
+#   ribbons ever touch, run tangent or cross;
+# - neighbours are joined by short forged back straps (rounded flat bar laid along the true
+#   ribbon normal, welded behind both ribbons) instead of axis-aligned clamp boxes;
+# - every ribbon keeps its own wall bracket (flange, standoff tube, wall plate, two screws).
+HOOPS = (
+    # radius, centre offset from the next-outer hoop (len, deg), arc gap (from, to deg), max width
+    (.97, (0.0, 0), (28, 62), 3.6),
+    (.72, (.075, 235), (150, 195), 3.4),
+    (.50, (.065, 20), (300, 340), 3.0),
+    (.30, (.055, 200), (62, 108), 3.2),
+)
+STRAPS = ((0, 205), (0, 268), (1, 352), (1, 52), (2, 168), (2, 238))   # (outer hoop k, angle)
+STANDOFFS = ((0, 100), (0, 215), (0, 325), (1, 120), (2, 285), (3, 330))
+T = .8        # ribbon thickness (cm)
+TIP = 1.0     # ribbon width at the tapered tips (cm)
+SW = 1.7      # strap width (cm)
+SX, SZ = 40.0, 37.5
 
 
-def _centres(sx, sz):
-    c = [(0.0, 0.0)]
-    for k, deg in enumerate(TOUCH):
-        a = math.radians(deg); u = (math.cos(a), math.sin(a))
-        # offset so the two bars' facing edges are BW + GAP apart (centreline to centreline)
-        delta = (BW + GAP) * math.hypot(u[0] / sx, u[1] / sz)
-        dd = RINGS[k] - RINGS[k + 1] - delta
-        c.append((c[-1][0] + dd * u[0], c[-1][1] + dd * u[1]))
-    return c
+def _centres():
+    c, out = (0.0, 0.0), []
+    for r, (ln, deg), _, _ in HOOPS:
+        a = math.radians(deg)
+        c = (c[0] + ln * math.cos(a), c[1] + ln * math.sin(a))
+        out.append(c)
+    return out
 
 
-def _frame(cx, cz, r, sx, sz, f):
-    """Centreline point and in-plane unit normal at hoop angle f."""
-    px, pz = (cx + r * math.cos(f)) * sx, (cz + r * math.sin(f)) * sz
-    nx, nz = math.cos(f) / sx, math.sin(f) / sz
-    ln = math.hypot(nx, nz)
-    return px, pz, nx / ln, nz / ln
+CENTRES = _centres()
 
 
-def _ribbon(o, part, cx, cz, r, sx, sz, y0, mat, n=200, ch=.18):
-    """Closed forged flat-bar hoop with a constant rounded-rectangle section."""
+def _raw(k, f):
+    """Raw (un-normalised, cm) centreline point of hoop k at angle f (radians)."""
+    r = HOOPS[k][0] * (1 + .016 * math.sin(3 * f + 1.3 * k + .4) + .009 * math.sin(5 * f + 2.1 * k))
+    cx, cz = CENTRES[k]
+    return (cx + r * math.cos(f)) * SX, (cz + r * math.sin(f)) * SZ
+
+
+def _yc(k, f):
+    return .2 * math.sin(2 * f + 1.7 * k)
+
+
+def _span(k):
+    g0, g1 = HOOPS[k][2]
+    return math.radians(g1), math.radians(g0 + 360)
+
+
+def _width(k, u):
+    s = math.sin(math.pi * u) ** .5
+    return TIP + (HOOPS[k][3] - TIP) * s * (.86 + .14 * math.sin(3 * math.pi * u + k))
+
+
+def _thick(u):
+    return T * (.75 + .25 * min(1, 6 * min(u, 1 - u)))
+
+
+def _sec(a, b, ch=.16):
+    return [(a, -b + ch), (a, b - ch), (a - ch, b), (-a + ch, b),
+            (-a, b - ch), (-a, -b + ch), (-a + ch, -b), (a - ch, -b)]
+
+
+class _Map:
+    """Affine map raw -> final cm so the ribbons fill exactly [-w/2,w/2] x [-d/2,..] x [0,h]."""
+    def __init__(self, w, d, h, xs, ys, zs):
+        self.ax = w / (max(xs) - min(xs)); self.bx = -w / 2 - self.ax * min(xs)
+        self.az = h / (max(zs) - min(zs)); self.bz = -self.az * min(zs)
+        self.by = -d / 2 - min(ys)
+
+    def __call__(self, x, y, z):
+        return (self.ax * x + self.bx, y + self.by, self.az * z + self.bz)
+
+
+def _frame(k, f, M=None):
+    """Point, outward in-plane unit normal and centre depth of hoop k at angle f."""
+    e = 1e-4
+    x0, z0 = _raw(k, f - e); x1, z1 = _raw(k, f + e); px, pz = _raw(k, f)
+    yb = 0.0
+    if M is not None:
+        x0, _, z0 = M(x0, 0, z0); x1, _, z1 = M(x1, 0, z1); px, yb, pz = M(px, 0, pz)
+    tx, tz = x1 - x0, z1 - z0
+    ln = math.hypot(tx, tz)
+    return px, pz, tz / ln, -tx / ln, _yc(k, f) + yb
+
+
+def _ribbon_mesh(k, M=None, per_deg=1.6):
+    f0, f1 = _span(k)
+    n = int(math.degrees(f1 - f0) * per_deg)
     V, F = [], []
-    a, b = BW / 2, BD / 2
-    sec = [(a, -b + ch), (a, b - ch), (a - ch, b), (-a + ch, b),
-           (-a, b - ch), (-a, -b + ch), (-a + ch, -b), (a - ch, -b)]
+    for i in range(n + 1):
+        u = i / n
+        f = f0 + (f1 - f0) * u
+        px, pz, nx, nz, yc = _frame(k, f, M)
+        for q, yy in _sec(_width(k, u) / 2, _thick(u) / 2):
+            V.append((px + nx * q, yc + yy, pz + nz * q))
+    m = 8
     for i in range(n):
-        f = 2 * math.pi * i / n
-        px, pz, nx, nz = _frame(cx, cz, r, sx, sz, f)
-        for q, yy in sec:
-            V.append((px + nx * q, y0 + yy, pz + nz * q))
-    m = len(sec)
-    for i in range(n):
-        j = (i + 1) % n
         for s in range(m):
             t = (s + 1) % m
-            F.append((i * m + s, i * m + t, j * m + t, j * m + s))
+            F.append((i * m + s, i * m + t, (i + 1) * m + t, (i + 1) * m + s))
+    F.append(tuple(range(m - 1, -1, -1)))
+    F.append(tuple(n * m + s for s in range(m)))
+    return V, F
+
+
+def _back(k, f, M):
+    """Back-face depth (toward the wall, +y) of hoop k at angle f."""
+    f0, f1 = _span(k)
+    g = f % (2 * math.pi)
+    while g < f0:
+        g += 2 * math.pi
+    u = (g - f0) / (f1 - f0)
+    return _frame(k, g, M)[4] + _thick(u) / 2
+
+
+def layout(w, d, h):
+    """Pure geometry (no bpy): ribbon meshes, strap meshes and standoff points (final cm)."""
+    raw = [_ribbon_mesh(k) for k in range(len(HOOPS))]
+    allv = [v for V, _ in raw for v in V]
+    M = _Map(w, d, h, [v[0] for v in allv], [v[1] for v in allv], [v[2] for v in allv])
+    for _ in range(3):      # the ribbon width is offset after mapping: refine so the bbox is exact
+        ribbons = [_ribbon_mesh(k, M) for k in range(len(HOOPS))]
+        xs = [v[0] for V, _ in ribbons for v in V]; zs = [v[2] for V, _ in ribbons for v in V]
+        sx, sz = w / (max(xs) - min(xs)), h / (max(zs) - min(zs))
+        M.ax *= sx; M.bx = M.bx * sx + (-w / 2 - min(xs) * sx)
+        M.az *= sz; M.bz = M.bz * sz + (-min(zs) * sz)
+    ribbons = [_ribbon_mesh(k, M) for k in range(len(HOOPS))]
+    straps = []
+    for k, deg in STRAPS:
+        f = math.radians(deg)
+        ax, az = _frame(k, f, M)[:2]
+        bx, bz = _frame(k + 1, f, M)[:2]
+        b0, b1 = _back(k, f, M), _back(k + 1, f, M)
+        ys, ye = min(b0, b1) - .2, max(b0, b1) + .5
+        dx, dz = ax - bx, az - bz
+        ln = math.hypot(dx, dz)
+        px, pz = -dz / ln, dx / ln                         # in-plane, across the strap
+        ym, hb = (ys + ye) / 2, (ye - ys) / 2
+        V = []
+        for cx, cz in ((bx, bz), (ax, az)):
+            for q, yy in _sec(SW / 2, hb, .2):
+                V.append((cx + px * q, ym + yy, cz + pz * q))
+        F = [(s, (s + 1) % 8, 8 + (s + 1) % 8, 8 + s) for s in range(8)]
+        F += [tuple(range(7, -1, -1)), tuple(range(8, 16))]
+        straps.append((k, V, F))
+    stands = []
+    for k, deg in STANDOFFS:
+        f = math.radians(deg)
+        x, z = _frame(k, f, M)[:2]
+        stands.append((k, x, z, _back(k, f, M)))
+    return ribbons, straps, stands
+
+
+def _mesh(o, part, V, F, mat):
     ob = mesh_object(o, part, V, F, [mat], smooth=True)
     bm = bmesh.new(); bm.from_mesh(ob.data)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     bm.to_mesh(ob.data); bm.free(); ob.data.update()
     return ob
-
-
-def layout(w, d, h):
-    """Pure geometry (no bpy): hoops, collar boxes and standoff points for the given size."""
-    sx, sz = (w / 2 - BW / 2) / RINGS[0], (h / 2 - BW / 2) / RINGS[0]
-    cs = _centres(sx, sz)
-    hoops = [(r, cx, cz + (h / 2) / sz) for r, (cx, cz) in zip(RINGS, cs)]
-    clamps = []
-    for k, deg in enumerate(TOUCH):
-        f = math.radians(deg)
-        a = _frame(hoops[k][1], hoops[k][2], hoops[k][0], sx, sz, f)
-        b = _frame(hoops[k + 1][1], hoops[k + 1][2], hoops[k + 1][0], sx, sz, f)
-        mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-        span = math.hypot(a[0] - b[0], a[1] - b[1]) + BW + .9
-        clamps.append((k, mx, mz, a[2], a[3], span))
-    stands = []
-    for k, deg in STANDOFFS:
-        r, cx, cz = hoops[k]
-        fr = _frame(cx, cz, r, sx, sz, math.radians(deg))
-        stands.append((k, fr[0], fr[1]))
-    return sx, sz, hoops, clamps, stands
 
 
 def metal(p):
@@ -121,38 +216,31 @@ def metal(p):
         sheen = material_variant(t, "sculpture_satin_graphite_r15b", rough=.48, ramp=("#67645B", "#8B877C"))
     else:
         sheen = material_variant(t, "sculpture_satin_r15_" + t, rough=.45)
-    y0 = -d / 2 + .5 + BD / 2                       # bar mid-plane; collars reach y = -d/2; wall at +d/2
-    sx, sz, hoops, clamps, stands = layout(w, d, h)
-    for k, (r, cx, cz) in enumerate(hoops):
+    ribbons, straps, stands = layout(w, d, h)
+    for k, (V, F) in enumerate(ribbons):
         if k == 3:
-            _ribbon(o, "brass_ribbon_hoop", cx, cz, r, sx, sz, y0, "brass")
+            _mesh(o, "brass_ribbon_hoop", V, F, "brass")
         else:
-            use_material(_ribbon(o, "hand_formed_metal_ribbon_%d" % k, cx, cz, r, sx, sz, y0, t), sheen)
-    # long welded saddle collars wrapping each tangent pair of bars
-    for k, x, z, nx, nz, span in clamps:
-        brass = k == 2
-        c = cube(o, "welded_clamp_%d" % k, (span, BD + 1.0, 4.2 if brass else 3.6), (x, y0, z),
-                 "brass" if brass else t, 3, 3)
-        c.rotation_euler[1] = math.atan2(-nz, nx)
-        if not brass:
-            use_material(c, sheen)
-    # wall brackets: weld flange on the bar back, standoff tube, square wall plate, two screws
+            use_material(_mesh(o, "hand_formed_metal_ribbon_%d" % k, V, F, t), sheen)
+    for j, (k, V, F) in enumerate(straps):
+        use_material(_mesh(o, "forged_back_strap_%d" % j, V, F, t), sheen)
+    # wall brackets: weld flange on the ribbon back, standoff tube, square wall plate, two screws
     yw = d / 2
-    yb = y0 + BD / 2                                 # back face of the bars
     pt = .6                                          # wall plate thickness
-    for j, (k, x, z) in enumerate(stands):
+    ps = 3.8
+    for j, (k, x, z, yb) in enumerate(stands):
         fl = cylinder(o, "standoff_weld_flange_%d" % j, 1.05, .5, (x, yb + .2, z), t, 32, 1.2)
         fl.rotation_euler[0] = math.pi / 2; use_material(fl, sheen)
         L = (yw - pt) - (yb + .4) + .1
         s = cylinder(o, "mounting_standoff_%d" % j, .7, L, (x, yb + .4 + L / 2 - .05, z), t, 32, .8)
         s.rotation_euler[0] = math.pi / 2; use_material(s, sheen)
-        ps = 3.8                                     # plate kept inside the declared height
+        px = min(max(x, -w / 2 + ps / 2), w / 2 - ps / 2)
         pz = min(max(z, ps / 2), h - ps / 2)
-        pl = cube(o, "wall_mount_plate_%d" % j, (ps, pt, ps), (x, yw - pt / 2, pz), t, 2, 3)
+        pl = cube(o, "wall_mount_plate_%d" % j, (ps, pt, ps), (px, yw - pt / 2, pz), t, 2, 3)
         use_material(pl, sheen)
         for sgn in (-1, 1):
             sc = cylinder(o, "wall_plate_screw_%d_%d" % (j, (sgn + 1) // 2), .3, .3,
-                          (x + sgn * 1.3, yw - pt - .1, pz), t, 16, .6)
+                          (px + sgn * 1.3, yw - pt - .1, pz), t, 16, .6)
             sc.rotation_euler[0] = math.pi / 2; use_material(sc, sheen)
     return o
 

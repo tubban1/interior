@@ -120,9 +120,9 @@ def generate(p):
     fw2=ow-1.0
     zt=hz-.8                 # flap top edge (hangs vertically, closed), tucked under the sleeve
     L=zt-(oz0+.5)
-    # r17: warmer bronze smoke, denser and glossier so the flap reads as tinted see-through vinyl
-    # against the grey QA backdrop too (r15 read as a flat grey slab in EEVEE).
-    smoke=clear_glass("pet_door_smoked_vinyl_r17",color="#6E4E30",alpha=.46,rough=.1)
+    # r19: charcoal smoked vinyl, denser, so the flap reads clearly as a flap over the oak liner in
+    # the three.js viewer too (r17 bronze at alpha .46 washed out to a pale peach sheet there).
+    smoke=clear_glass("pet_door_smoked_vinyl_r19",color="#2A2826",alpha=.64,rough=.1)
     ft2=.5
     use_material(cube(o,"swinging_flap",(fw2,ft2,L),(0,yh,zt-L/2),"glass",bevel_mm=1.2),smoke)
     cube(o,"flap_border_top",(fw2,.9,1.6),(0,yh,zt-.8),"rubber_black",bevel_mm=.4)
@@ -136,14 +136,15 @@ def generate(p):
         # stainless keeper set into the sill under each magnet pad
         cube(o,"sill_magnet_keeper_%d"%(sx>0),(3.0,2.4,.9),(sx*fw2*.3,yh,oz0+.35),"stainless",bevel_mm=.4)
     # Polished moulded edge bead just inside the rubber border (catches the light on both faces).
-    bead=clear_glass("pet_door_vinyl_bead_r17",color="#D8C3A2",alpha=.62,rough=.08)
+    bead=clear_glass("pet_door_vinyl_bead_r19",color="#4A433C",alpha=.78,rough=.08)
     bx=fw2/2-1.6+.1; bz0=zb+1.0-.1; bz1=zt-1.6+.1
     use_material(_ring(o,"flap_edge_bead",2*bx,bz1-bz0,2*bx-.9,bz1-bz0-.9,yh-.34,yh+.34,(bz0+bz1)/2,"glass",.15),bead)
-    # Frosted moulded paw emblem on both flap faces, lower third.
-    frost=clear_glass("pet_door_vinyl_frost_r17",color="#EFE4D2",alpha=.4,rough=.55)
+    # Frosted moulded paw emblem, lower third, on the FRONT face only (r19: a second emblem on the
+    # rear face showed through the vinyl 4 mm offset as a doubled / ghosted paw).
+    frost=clear_glass("pet_door_vinyl_frost_r19",color="#EFE4D2",alpha=.72,rough=.55)
     pz=oz0+L*.24
     pads=[(0,pz,2.0,1.65)]+[(dx,pz+dz,.8,.95) for dx,dz in ((-2.25,2.35),(-.8,3.45),(.8,3.45),(2.25,2.35))]
-    for fy,fn in ((-1,"front"),(1,"rear")):
+    for fy,fn in ((-1,"front"),):
         yf=yh+fy*ft2/2
         for k,(cx,cz,rx,rz) in enumerate(pads):
             _disc(o,"flap_paw_emblem_%s_%d"%(fn,k),cx,cz,rx,rz,yf-fy*.05,yf+fy*.12,frost)

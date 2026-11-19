@@ -129,32 +129,35 @@ def generate(p):
     for i in range(nc):
         x=-cw*.23+1.0+pitch_x*(i+.5)
         _torus_x(o,"hose_coil_%02d"%i,hub+1.0+(i%2)*.4,.9,(x,ry,rz),"leaf_dark")
-    # hose leaves the reel through a brass bulkhead outlet on the right cladding, sags in a loop
-    # and comes back up into a brass spray nozzle seated in a stainless holster screwed to the side
+    # hose leaves the reel through a black rubber grommet in the right cladding, turns down in one
+    # smooth bend and hangs to a brass spray nozzle that is parked (pointing down) in a stainless
+    # ring holster screwed to the side: a single open hose end, no loop back into the cabinet
     xs=cx1+.55                      # outer face of the right cladding boards
     gz=rz-hub-2.0;gy=cy+8.0
-    _cyl_x(o,"outlet_flange",2.4,.7,(xs+.3,gy,gz),"brass",40,.3)
-    hx=xs+2.1;hy=gy-15.0
-    _cyl_x(o,"outlet_spigot",1.25,2.0,(xs+1.25,gy,gz),"brass",32,.3)
-    _cyl_x(o,"outlet_nut",1.45,.8,(xs+1.0,gy,gz),"brass",6,.2)
-    # 90-degree brass elbow turns the outlet downward so the hose leaves without a kink
-    cylinder(o,"outlet_elbow",1.25,4.3,(hx,gy,gz-.8),"brass",vertices=32,bevel_mm=.4)
-    line(o,"hose_inner",[(cw*.20,ry,rz-hub-.6),(cx1-wt-1.0,gy,gz),(xs+1.0,gy,gz)],9,"leaf_dark")
-    hz0=gz-14.0
-    # hanging loop built from straight runs and large-radius arcs (bend radius 3-4.5 cm, no kinks):
-    # down from the elbow, a U at the bottom, up the far arm, a gooseneck and down into the nozzle
-    za,zg=gz-21.0,gz-3.0
-    path=[(hx,gy,gz-1.5)]+_arc(hx,gy-4.5,za,4.5,0,-180)+_arc(hx,gy-12.0,zg,3.0,0,180)+[(hx,hy,gz-4.2)]
-    line(o,"hose_outlet",path,9,"leaf_dark")
-    _b(o,"holster_backplate",(.45,6.0,13.0),(xs+.17,hy,hz0+3.5),"stainless",.4)
-    for k,z in enumerate((hz0-1.5,hz0+8.5)):
-        _cyl_x(o,"holster_screw_%d"%k,.45,.4,(xs+.5,hy,z),"stainless",16,.15)
-    _b(o,"holster_cup",(3.4,4.4,6.5),(xs+.35+1.7,hy,hz0+2.5),"stainless",.8)
-    cylinder(o,"spray_nozzle_body",1.45,8.0,(hx,hy,hz0+4.5),"brass",vertices=32,bevel_mm=.6)
-    cylinder(o,"spray_nozzle_grip",1.6,2.2,(hx,hy,hz0+7.0),"rubber_black",vertices=32,bevel_mm=.4)
-    cylinder(o,"hose_coupling",1.2,2.4,(hx,hy,hz0+9.4),"brass",vertices=6,bevel_mm=.3)
+    _cyl_x(o,"grommet_flange",2.3,.8,(xs+.25,gy,gz),"rubber_black",40,.3)
+    _torus_x(o,"grommet_lip",1.35,.35,(xs+.65,gy,gz),"rubber_black")
+    line(o,"hose_inner",[(cw*.20,ry,rz-hub-.6),(cx1-wt-1.0,gy,gz),(xs+.4,gy,gz)],9,"leaf_dark")
+    hx=xs+2.6;br=2.2               # hanging centreline and bend radius (x-z plane)
+    bend=[(hx-br+br*math.cos(math.radians(t)),gy,gz-br+br*math.sin(math.radians(t))) for t in range(90,-1,-10)]
+    zc=gz-16.0                      # hose coupling centre
+    line(o,"hose_outlet",[(xs+.4,gy,gz)]+bend+[(hx,gy,zc+1.0)],9,"leaf_dark")
+    cylinder(o,"hose_coupling",1.15,2.4,(hx,gy,zc),"brass",vertices=6,bevel_mm=.3)
+    cylinder(o,"hose_coupling_collar",1.05,.9,(hx,gy,zc-1.5),"brass",vertices=32,bevel_mm=.2)
+    cylinder(o,"spray_nozzle_grip",1.35,4.0,(hx,gy,zc-3.8),"rubber_black",vertices=32,bevel_mm=.5)
+    cylinder(o,"spray_nozzle_body",1.2,6.0,(hx,gy,zc-8.6),"brass",vertices=32,bevel_mm=.5)
+    cylinder(o,"spray_nozzle_tip",.75,1.6,(hx,gy,zc-12.2),"brass",vertices=32,bevel_mm=.3)
+    # ring holster: backplate with two screws, a short arm and a horizontal ring around the nozzle body
+    hzr=zc-7.0
+    _b(o,"holster_backplate",(.4,3.2,6.0),(xs+.15,gy,hzr-.6),"stainless",.3)
+    for k,z in enumerate((hzr-2.6,hzr+1.4)):
+        _cyl_x(o,"holster_screw_%d"%k,.4,.3,(xs+.45,gy,z),"stainless",16,.1)
+    rr_in=1.2+.28                   # ring major radius: inner edge touches the nozzle body
+    _b(o,"holster_arm",(hx-rr_in-xs+.1,1.0,.6),((xs+.3+hx-rr_in+.2)/2,gy,hzr),"stainless",.2)
+    bpy.ops.mesh.primitive_torus_add(major_segments=40,minor_segments=10,major_radius=rr_in/100,minor_radius=.28/100,
+                                     location=(hx/100,gy/100,hzr/100))
+    ring=attach(bpy.context.object,o,"holster_ring");ring.data.materials.append(create("stainless"))
     return base.meta(o,w,d,h,None,parts={"cabinet":"closed carcass with hinged louvred front door, roof and feet",
-        "mechanism":"reel on a wall-to-wall axle with hose loops","hose":"exits through a brass bulkhead outlet, hangs in a loop to a holstered brass spray nozzle"})
+        "mechanism":"reel on a wall-to-wall axle with hose loops","hose":"exits through a rubber grommet and hangs to a brass spray nozzle parked in a ring holster"})
 
 
 def install(register):

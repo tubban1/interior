@@ -99,17 +99,31 @@ def standard(p):
     for sx in (-1,1):
         x0,x1=sorted((sx*(wx-2.5),sx*(wx-.1)))
         top=u(wx-2.5)+.3
-        cube(o,"side_wall_%d"%sx,(x1-x0,2*wy-4.8,top-z0),((x0+x1)/2,0,(top+z0)/2),b,0)
+        # r19: side walls run 1.5 cm deep into the front/back gable walls so the interior
+        # corners are solid (no light-leak seam down the inside corner)
+        cube(o,"side_wall_%d"%sx,(x1-x0,2*wy-2.0,top-z0),((x0+x1)/2,0,(top+z0)/2),b,0)
+    # r19: flat interior ceiling board just above the doorway closes the dark gable cavity
+    zc0=zsp+r+1.6;zc1=zc0+1.4
+    cube(o,"interior_ceiling",(2*wx-3.0,2*wy-2.2,zc1-zc0),(0,0,(zc0+zc1)/2),b,0)
+    # r19: oak corner studs fill the four inside corners (no bright seam down the corner)
+    for sx in (-1,1):
+        for sy in (-1,1):
+            zs_a=zb+1.2;zs_b=zc0+.2
+            cube(o,"interior_corner_stud_%d_%d"%(sx,sy),(4.0,4.0,zs_b-zs_a),
+                 (sx*(wx-2.5-1.4),sy*(wy-2.5-1.4),(zs_a+zs_b)/2),"oak",.5)
 
-    # ---- arch trim, threshold ------------------------------------------------------------
-    tw=4.0;ri=r-.4;arc=[]
-    arc+=[((-ri,z0),(-r-tw,z0)),((-ri,zsp),(-r-tw,zsp))]
-    for k in range(1,36):
-        a=math.pi-math.pi*k/36
-        arc.append(((ri*math.cos(a),zsp+ri*math.sin(a)),((r+tw)*math.cos(a),zsp+(r+tw)*math.sin(a))))
-    arc+=[((ri,zsp),(r+tw,zsp)),((ri,z0),(r+tw,z0))]
-    _band_y(o,"front_door_arch_trim",arc,-wy-1.3,-wy+.1,ACCENT,False)
-    cube(o,"door_threshold",(2*r+1.0,4.2,zs0-zb+.4),(0,-wy+.6,(zs0+zb)/2),ACCENT,.6)
+    # ---- arch trim (proud casing + jamb liner through the wall), threshold ----------------
+    tw=4.0;ri=r-.4
+    def _arch(rin,rout,zbot):
+        arc=[((-rin,zbot),(-rout,zbot)),((-rin,zsp),(-rout,zsp))]
+        for k in range(1,36):
+            a=math.pi-math.pi*k/36
+            arc.append(((rin*math.cos(a),zsp+rin*math.sin(a)),(rout*math.cos(a),zsp+rout*math.sin(a))))
+        return arc+[((rin,zsp),(rout,zsp)),((rin,zbot),(rout,zbot))]
+    # casing stands 1.3 cm proud of the battens so their ends butt cleanly into its side
+    _band_y(o,"front_door_arch_trim",_arch(ri,r+tw,z0),-wy-2.2,-wy+.1,ACCENT,False)
+    _band_y(o,"front_door_jamb_liner",_arch(ri+.15,r+.3,zs0),-wy-.6,-wy+2.6,ACCENT,False)
+    cube(o,"door_threshold",(2*r+1.0,5.0,zs0-zb+.4),(0,-wy+.2,(zs0+zb)/2),ACCENT,.6)
 
     # ---- board-and-batten siding ----------------------------------------------------------
     ra=r+tw
@@ -123,13 +137,23 @@ def standard(p):
         if hi>wx-3.2:continue
         top=[(xb,zt(xb)-.1),(xa,zt(xa)-.1)]
         for side,(y0,y1) in (("front",(-wy-.9,-wy+.2)),("back",(wy-.2,wy+.9))):
-            if side=="front" and hi<=ra-.3:
-                prof=[(xa,zarc(xa)-.2),(xb,zarc(xb)-.2)]+top
-            elif side=="front" and lo<ra+.3:
+            # r19: no battens are cut against the arch casing (their stubs read as a serrated
+            # outline); the gable panel above the door stays plain and carries a louvre vent
+            if side=="front" and lo<ra+.3:
                 continue
             else:
                 prof=[(xa,z0),(xb,z0)]+top
             _prism_y(o,"%s_batten_%+.0f"%(side,xc*10),prof,y0,y1,b)
+    # r19: framed louvre vent in the plain front gable panel above the door
+    gvw,gvh,gfb=16.0,9.0,1.6;gvz=(zsp+ra+zt(0))/2
+    gy0,gy1=-wy-2.0,-wy+.2;gym=(gy0+gy1)/2
+    for q in (-1,1):
+        cube(o,"gable_vent_frame_v_%d"%q,(gfb,gy1-gy0,gvh),(q*(gvw-gfb)/2,gym,gvz),ACCENT,.4)
+        cube(o,"gable_vent_frame_h_%d"%q,(gvw-2*gfb+.2,gy1-gy0,gfb),(0,gym,gvz+q*(gvh-gfb)/2),ACCENT,.4)
+    cube(o,"gable_vent_back",(gvw-2*gfb+.4,.6,gvh-2*gfb+.4),(0,-wy-.2,gvz),"metal_dark",0)
+    for i in range(3):
+        sl=cube(o,"gable_vent_slat_%d"%i,(gvw-2*gfb+.1,.5,2.0),(0,-wy-1.0,gvz-(gvh-2*gfb)/3+i*(gvh-2*gfb)/3),ACCENT,.15)
+        sl.rotation_euler[0]=-.75
     spy=(wy-3.4)/6;ys=[0.0]+[q*j*spy for j in range(1,7) for q in (-1,1)]
     for sx in (-1,1):
         x0,x1=sorted((sx*(wx-.3),sx*(wx+1.0)))

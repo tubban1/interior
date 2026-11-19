@@ -60,8 +60,10 @@ def generate(p):
     # mouse pad is a heathered cloth top with a woven stitched border on a rubber base.
     _b(o,"front_nosing",(w-.4,1.6,.9),(0,-d/2+.8,bt+.4),m,3)
     _b(o,"rear_lip",(w-.4,1.6,1.8),(0,d/2-.8,bt+.85),m,3)
-    kx0,kx1=-w/2+5.0,w/2-27.0                # keyboard zone (left, clear of the left bracket)
-    mx0,mx1=w/2-25.0,w/2-6.0                 # mouse zone (right, clear of the right bracket)
+    # 2026-11-19 repair r19: mats pulled 3 cm further in from both ends so the bracket feet and the
+    # desk-side rails fix to bare oak (seen from above they no longer overlap the mat corners).
+    kx0,kx1=-w/2+8.0,w/2-29.0                # keyboard zone (left, clear of the left bracket)
+    mx0,mx1=w/2-26.0,w/2-8.0                 # mouse zone (right, clear of the right bracket)
     # wrist rest: non-slip rubber base, leather cushion, crowned leather bolster on top
     L=kx1-kx0;yr=-d/2+5.2;xc=(kx0+kx1)/2
     _b(o,"wrist_rest_base",(L+.4,6.2,.5),(xc,yr,bt+.2),"rubber_black",.2)
@@ -70,14 +72,16 @@ def generate(p):
     cr.rotation_euler[1]=math.pi/2;cr.scale[0]=1.0;cr.scale[1]=2.0
     # keyboard mat: felt with a darker bound edge, between wrist rest and rear lip
     ky0,ky1=yr+3.6,d/2-2.0
-    felt=material_variant("wool_rug_charcoal","keyboard_tray_felt_mat_r17",color="#8A8A86",ramp=("#7C7C78","#9A9A95"),rough=.95)
+    # r19: keyboard mat and mouse pad share ONE fine-grained charcoal wool felt (dense small noise,
+    # soft bump) so they read as a matched felt desk set instead of a grey concrete slab.
+    felt=material_variant("wool_rug_charcoal","keyboard_tray_felt_mat_r19",color="#4A4C50",ramp=("#3E4044","#5A5D62"),rough=.96,noise_scale=900,bump_strength=.08)
     _b(o,"keyboard_mat_edge",(L,ky1-ky0,.3),(xc,(ky0+ky1)/2,bt+.1),"woven_binding_ink",.4)
     use_material(_b(o,"keyboard_mat",(L-.8,ky1-ky0-.8,.25),(xc,(ky0+ky1)/2,bt+.3),"wool_rug_charcoal",.5),felt)
     # mouse pad: rubber base, heathered cloth top, raised woven stitched border
     pd=d-9.0;yc=.4;mxc=(mx0+mx1)/2;mw=mx1-mx0
     _b(o,"mouse_pad_base",(mw,pd,.3),(mxc,yc,bt+.1),"rubber_black",.4)
     cloth=_b(o,"mouse_pad",(mw-.8,pd-.8,.25),(mxc,yc,bt+.3),"wool_rug_charcoal",.5)
-    use_material(cloth,material_variant("wool_rug_charcoal","keyboard_tray_mousepad_cloth_r17b",color="#3A3E45",ramp=("#2E3238","#4A4F57"),rough=.97))
+    use_material(cloth,felt)
     for n,(sx,sy,cx,cy) in (("front",(mw,.5,mxc,yc-pd/2+.25)),("rear",(mw,.5,mxc,yc+pd/2-.25)),
                             ("left",(.5,pd-.9,mx0+.25,yc)),("right",(.5,pd-.9,mx1-.25,yc))):
         _b(o,"mouse_pad_stitch_"+n,(sx,sy,.42),(cx,cy,bt+.42),"woven_binding_ink",.6)
@@ -113,12 +117,25 @@ def generate(p):
             shiny.append(_knuckle(o,"hinge_knuckle_%s_%s"%(side,n),(x,yy,zz),1.8))
             for tag,off in (("outer",1.1),("inner",-1.1)):
                 shiny.append(_knuckle(o,"hinge_bolt_cap_%s_%s_%s"%(tag,side,n),(sgn*(xs+off),yy,zz),.4,r=.55))
-    # desk-side mounting frame: front and rear flat steel bars joining the two mounting plates
-    # (ends sunk .2 into each plate, tops flush at z=h) so the hardware reads as one screw-on frame
-    for n,yy in (("front",hy0+1.5),("rear",hy1-1.5)):
-        parts.append(_b(o,"mount_frame_bar_"+n,(2*(xs-4.3),1.8,.6),(0,yy,h-.45),"metal_dark",.2))
+    # 2026-11-19 repair r19: the desk side is a closed sheet-steel mounting plate (ends sunk into the
+    # two side mount plates, top below z=h) with folded front/rear stiffening flanges, a centre
+    # C-channel slide rail with a carriage and rubber end stops underneath, and screw heads on top,
+    # so the upper hardware reads as one finished screw-on desk plate instead of an open frame.
+    px=2*(xs-4.3);py0,py1=hy0+.3,hy1-.3;pyc=(py0+py1)/2
+    parts.append(_b(o,"desk_plate",(px,py1-py0,.5),(0,pyc,h-.5),"metal_dark",.2))
+    for n,yy in (("front",py0+.3),("rear",py1-.3)):
+        parts.append(_b(o,"desk_plate_flange_"+n,(px-.2,.5,1.4),(0,yy,h-1.15),"metal_dark",.15))
         for k,xx in enumerate((-w/6,0,w/6)):
-            shiny.append(cylinder(o,"frame_screw_%s_%d"%(n,k),.4,.3,(xx,yy,h-.15),"stainless",vertices=16,bevel_mm=.5))
+            shiny.append(cylinder(o,"frame_screw_%s_%d"%(n,k),.4,.3,(xx,yy+(1.2 if n=="front" else -1.2),h-.15),"stainless",vertices=16,bevel_mm=.5))
+    ry0,ry1=py0+1.0,py1-1.0;rl=ry1-ry0;ryc=(ry0+ry1)/2
+    parts.append(_b(o,"slide_rail_web",(3.6,rl,.4),(0,ryc,h-.9),"metal_dark",.15))
+    for sx in (-1,1):
+        parts.append(_b(o,"slide_rail_lip_%s"%("l" if sx<0 else "r"),(.35,rl,1.3),(sx*1.62,ryc,h-1.6),"metal_dark",.1))
+    shiny.append(_b(o,"slide_carriage",(2.6,4.0,1.0),(0,ryc-1.5,h-1.55),"stainless",.3))
+    for k,yy in enumerate((ryc-2.7,ryc-.3)):
+        shiny.append(cylinder(o,"slide_carriage_bolt_%d"%k,.35,.3,(0,yy,h-2.1),"stainless",vertices=16,bevel_mm=.5))
+    for n,yy in (("front",ry0+.5),("rear",ry1-.5)):
+        _b(o,"slide_end_stop_"+n,(2.8,.9,1.0),(0,yy,h-1.55),"rubber_black",.2)
     for ob in parts:use_material(ob,steel)
     return base.F(o,"under-desk fold-away keyboard tray: oak tray with front nosing and rear lip, crowned wrist rest, felt keyboard mat, stitched cloth mouse pad, two symmetric parallelogram fold linkages (board brackets, paired steel arms either side of each cheek on hinge pins, desk hangers) and a screw-on desk mounting frame")
 

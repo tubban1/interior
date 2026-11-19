@@ -464,6 +464,27 @@ def _ps_glaze(ob, cer, prof, seg, rim_k):
     return _film_segments(ob, prof, seg, rim, lambda k, a, b: k in rim_k)
 
 
+def _ps_dish(o, part, prof, cer, seg, foot_k):
+    """place_setting only (2026-11-19 r19, review: grainy grey bisque band under the plate rim,
+    tan bisque disc on the bowl's inner floor, dotted rim in three.js from the separate darker lip
+    film). One continuous glossy glaze over the whole dish (top, lip, underside and the bowl's
+    inner floor); raw bisque only on the narrow foot-ring contact segments foot_k. No separate
+    rim material, so no thin contrasting band to alias at the silhouette."""
+    ob = lathe(o, part, prof, cer, seg)
+    if cer not in RIM_GLAZE:
+        return ob
+    import bpy
+    from interior_engine.materials.pbr import create
+    fresh = bpy.data.materials.get("Interior/place_glaze_" + cer) is None
+    gl = material_variant(cer, "place_glaze_" + cer, ramp=RIM_GLAZE[cer][0], rough=.12, bump_strength=.06)
+    if fresh:
+        p = next(n for n in gl.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        p.inputs["Coat Weight"].default_value = .55
+        p.inputs["Coat Roughness"].default_value = .06
+    ob.data.materials[0] = gl
+    return _film_segments(ob, prof, seg, create("ceramic_bisque"), lambda k, a, b: k in foot_k)
+
+
 def _ps_spoon(V, F, FM, L=20.0):
     """place_setting spoon (r13: the leaf-shaped blade read as a spade): the r11 handle with a
     real oval, dished spoon bowl (6.4 x 4.2 cm, 0.8 cm deep, 1.2 mm shell) resting on the table."""
@@ -559,15 +580,16 @@ def place_setting(p):
     D = p["plate_diameter"]; R = D / 2
     cer, met = p["ceramic"], p["cutlery"]
     foot_h = .25
-    prof, H = dish_profile(R, .6, 2.3, .45, .64, foot_h)      # wider, lower foot: shorter shadowed overhang
-    _ps_glaze(glazed(o, "plate", prof, cer, 128), cer, prof, 128, range(23, 31))
+    # r19: lower rim (2.0 cm) over a wider foot (72 % of R): a shallower, narrower gap under the
+    # rim, so the shadowed band around the plate base is small; whole dish glazed (_ps_dish).
+    prof, H = dish_profile(R, .6, 2.0, .45, .72, foot_h)
+    _ps_dish(o, "plate", prof, cer, 128, (1, 2, 3))           # foot ring contact only
     top = foot_h + .45
     if p["bowl"] == "on":
         bR = p["bowl_diameter"] / 2
         outer = _spline([(bR * .48, 0), (bR * .72, 1.2), (bR * .93, 3.6), (bR, 5.8)], 18)
         bprof = vessel_profile(outer, .4, .55, .2, .5)
-        lip = 4 + len(outer) - 1
-        _ps_glaze(_offset(glazed(o, "bowl", bprof, cer, 96), 0, 0, top), cer, bprof, 96, range(lip, lip + 6))
+        _offset(_ps_dish(o, "bowl", bprof, cer, 96, (1, 2, 3)), 0, 0, top + .01)
     nap_w, nap_d = 12.0, 24.0
     nap_x = -(R + 1.2 + nap_w / 2)
     nap_top = 0.0

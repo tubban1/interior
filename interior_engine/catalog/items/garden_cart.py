@@ -10,6 +10,38 @@ def _ycyl(o,name,r,depth,c,mat,verts=32,bev=1):
  return ob
 
 
+def _wheel(o,tag,x,cy,R,t):
+ """Open spoked wagon wheel in the XZ plane at (x,cy,R): treaded rubber tyre, steel rim
+ ring, laced wire spokes running hub-to-rim (both ends buried), hub, axle nut and valve."""
+ def ring(name,r,tube_mm,mat,n=64):
+  pts=[(x+r*math.cos(2*math.pi*k/n),cy,R+r*math.sin(2*math.pi*k/n)) for k in range(n)]
+  line(o,name,pts+[pts[0]],tube_mm,mat)
+ rt=R-2.2                                   # tyre tube centre; tube r=2.0 -> outer R-0.2
+ ring("tyre_"+tag,rt,20,"rubber_black",72)
+ for k in range(36):                        # tread lugs, outer face exactly at R (z=0 contact)
+  a=2*math.pi*k/36
+  lug=cube(o,"tyre_tread_%s_%d"%(tag,k),(1.15,2.6,.75),
+           (x+math.cos(a)*(R-.375),cy,R+math.sin(a)*(R-.375)),"rubber_black",.25)
+  lug.rotation_euler[1]=-(a-math.pi/2)
+ for face in (-1,1):                        # raised sidewall bead ring on both faces
+  pts=[(x+(rt+.6)*math.cos(2*math.pi*k/64),cy+face*1.85,R+(rt+.6)*math.sin(2*math.pi*k/64)) for k in range(64)]
+  line(o,"tyre_sidewall_%s_%d"%(tag,face),pts+[pts[0]],3.5,"rubber_black")
+ rr=rt-2.0                                  # rim ring centre, overlapping the tyre bead
+ ring("rim_"+tag,rr,10,"metal_light",64)
+ rh=R*.2
+ sg=1 if cy>0 else -1                      # outward direction; hub+nut end exactly at |y|=d/2
+ _ycyl(o,"hub_"+tag,rh,5.6,(x,cy+sg*(-.2),R),t,24,1.2)
+ _ycyl(o,"axle_nut_"+tag,rh*.55,1.1,(x,cy+sg*2.95,R),t,6,.3)
+ for k in range(10):                        # laced spokes: hub flange offset alternates
+  a=2*math.pi*k/10+math.pi/10;off=(1.6 if k%2 else -1.6)
+  p0=(x+math.cos(a)*rh*.6,cy+off,R+math.sin(a)*rh*.6)
+  p1=(x+math.cos(a)*(rr+.2),cy,R+math.sin(a)*(rr+.2))
+  line(o,"spoke_%s_%d"%(tag,k),[p0,p1],4.5,"metal_light")
+ a=math.pi*.62                               # tyre valve stem poking in through the rim
+ v=cube(o,"tyre_valve_"+tag,(.7,.7,2.2),(x+math.cos(a)*(rr-1.3),cy,R+math.sin(a)*(rr-1.3)),"rubber_black",.2)
+ v.rotation_euler[1]=-(a-math.pi/2)
+
+
 def utility(p):
  # 2026-11-19 r18 QA (floating wheels, hidden slab chassis, handle through the tray wall,
  # plasticky tray, double-stacked wheels): rebuilt as a real wagon. Wheels (tyre, rim, hub)
@@ -19,6 +51,9 @@ def utility(p):
  # contract bbox exactly: x -w/2..w/2, y -d/2..d/2, z 0..h.
  o=root("garden_cart_utility");w,d,h=p["width"],p["depth"],p["height"];b,t=p["body"],p["trim"]
  cap_wood="walnut" if b=="oak" else "oak"
+ # r19 QA: sage lacquer on the horizontal floor washed out to near-white under top light; the
+ # cargo deck is a hard-wearing oiled walnut plank floor for lacquer bodies (oak/metal keep b).
+ floor_mat="walnut" if b.startswith("lacquer") else b
  R=h*.17                      # wheel radius; tyres touch z=0
  c=d/2-3.5                    # wheel centre plane; hub outer face at d/2
  X0=-w/2;X1=w/2-11            # tray rear / front outer faces
@@ -37,17 +72,7 @@ def utility(p):
    ztop=zb-1.3;zbot=R-2.4
    cube(o,"axle_bracket_%d_%s"%(i,sy),(4.2,.8,ztop-zbot),(x,sy*yr,(ztop+zbot)/2),t,.3)
    cy=sy*c
-   _ycyl(o,"tyre_%d_%s"%(i,sy),R,4.4,(x,cy,R),"rubber_black",48,6)
-   _ycyl(o,"rim_%d_%s"%(i,sy),R-2.8,5.0,(x,cy,R),"metal_light",40,2)
-   _ycyl(o,"hub_%d_%s"%(i,sy),R*.26,7.0,(x,cy,R),t,24,1.5)
-   # five raised spoke ribs pressed into the rim face, both faces
-   for face in (-1,1):
-    for k in range(5):
-     a=2*math.pi*k/5+math.pi/2
-     rr=(R*.26+R-3.2)/2;ln=R-3.2-R*.26
-     rib=cube(o,"rim_rib_%d_%s_%d_%d"%(i,sy,face,k),(1.4,.6,ln),
-              (x+math.cos(a)*rr,cy+face*2.65,R+math.sin(a)*rr),t,.2)
-     rib.rotation_euler[1]=-(a-math.pi/2)
+   _wheel(o,"%d_%s"%(i,sy),x,cy,R,t)
  # --- chassis rails (rest on bolsters, carry the tray)
  for sy in (-1,1):
   cube(o,"chassis_rail_%s"%sy,(L-10,3,3),(xc,sy*yr,zr),t,.6)
@@ -56,7 +81,7 @@ def utility(p):
  ns=5;fy=Y-.6-bt+.3;sg=.6;sw=(2*fy-(ns-1)*sg)/ns
  for k in range(ns):
   y=-fy+sw/2+k*(sw+sg)
-  cube(o,"floor_slat_%d"%k,(L-1.2-2*bt+.6,sw,2.2),(xc,y,zf0+1.1),b,.8)
+  cube(o,"floor_slat_%d"%k,(L-1.2-2*bt+.6,sw,2.2),(xc,y,zf0+1.1),floor_mat,.8)
  for sy in (-1,1):
   cube(o,"floor_batten_%s"%sy,(L-8,3.2,1.6),(xc,sy*(fy-4),zf0-.7),b,.5)
  for k in range(3):

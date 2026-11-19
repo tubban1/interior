@@ -41,7 +41,7 @@ def _cell_insert(o, w, d, h, mat):
     web = .55
     ax, ay = (px - web) / 2, (py - web) / 2          # cell mouth half sizes
     zf = T_TRAY + t / 2 + .03                         # cell floors rest on the drip-tray floor
-    bx, by = ax * .43, ay * .44                        # tapered pocket floor
+    bx, by = ax * .62, ay * .62                        # tapered pocket floor (wide enough to catch light)
     cxs = [-gx + (i + .5) * px for i in range(nx)]
     cys = [-gy + (j + .5) * py for j in range(ny)]
     xs = sorted(set([round(-ex, 4), round(ex, 4)] + [round(c + k * ax, 4) for c in cxs for k in (-1, 0, 1)]))
@@ -71,14 +71,16 @@ def _cell_insert(o, w, d, h, mat):
         F.append((b, a, low[k], low[(k + 1) % n]))
     # pocket cells: crisp mouth lip -> tapered wall -> rounded foot -> floor -> open drain hole
     xi = {x: i for i, x in enumerate(xs)}; yi = {y: j for j, y in enumerate(ys)}
-    rh = min(bx, by) * .36
+    rh = min(bx, by) * .27
     for cx in cxs:
         for cy in cys:
             top = []
             for (x, y, _) in _ring8(cx, cy, ax, ay, zt):
                 top.append(idx[xi[round(x, 4)], yi[round(y, 4)]])
             rings = [top]
-            prof = [(ax - .03, ay - .03, zt - .35), (bx + .3, by + .27, zf + .65), (bx + .06, by + .05, zf + .1), (bx, by, zf)]
+            # round-shouldered mouth (web tops read as smooth rounded ridges), then ONE continuous smooth taper
+            prof = [(ax - .12, ay - .12, zt - .04), (ax - .25, ay - .25, zt - .17), (ax - .34, ay - .34, zt - .4),
+                    (ax - .4, ay - .4, zt - .7), (bx + .25, by + .23, zf + .6), (bx + .06, by + .05, zf + .1), (bx, by, zf)]
             for hx, hy, z in prof:
                 r = []
                 for p in _ring8(cx, cy, hx, hy, z):
@@ -126,7 +128,9 @@ def _drip_tray(o, w, d, mat):
 
 def cell_grid(p):
     o = root("seedling_tray_cell_grid"); w, d, h = p["width"], p["depth"], p["height"]
-    _drip_tray(o, w, d, p["trim"])
+    # a drip tray is moulded plastic: the default dark "hardware" finish renders as matte charcoal plastic
+    trim = {"metal_dark": "vinyl_charcoal"}.get(p["trim"], p["trim"])
+    _drip_tray(o, w, d, trim)
     _cell_insert(o, w, d, h, p["body"])
     return o
 
