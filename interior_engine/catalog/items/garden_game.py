@@ -2,7 +2,7 @@
 
 Round 18 rebuild: a sloped board whose painted ply deck has a real through hole, an oak
 2x4 perimeter frame under the deck, folding back legs pivot-bolted outside the side rails with a
-cross brace, and filled fabric bean bags settled (one draped, one slumping into the hole). The whole board fills the reported
+cross brace, and filled fabric bean bags settled (one draped over another, one resting short of the hole). The whole board fills the reported
 bbox exactly (width along the board length, depth across, height at the raised back end).
 """
 import math
@@ -161,7 +161,7 @@ def cornhole(p):
     # mid-span stiffener under the deck, clear of the hole
     cube(bd,"centre_stretcher",(rail_t,W-2*rail_t-.1,rh*.8),(-L*.12,0,vd+.1-rh*.4),"oak",2.5)
     # team bean bags: filled fabric bags settled on the deck, one draped over another and
-    # one with its corner slumping into the hole
+    # one resting short of the hole (whole footprint on the deck, no rigid overhang)
     bag=7.6*s;bt=3.6
     def deck_top(u,w):
         dist=math.hypot(u-hu,w)
@@ -179,7 +179,7 @@ def cornhole(p):
         return support
     for i,(u,ww,rot,m,ph) in enumerate(((-L/2+26*s,-10*s,.3,"fabric_clay",.4),
                                         (-L/2+36*s,3*s,-.45,"fabric_ink",1.9),
-                                        (hu-13*s,4*s,.88,"fabric_clay",3.1))):
+                                        (hu-23*s,-7*s,.88,"fabric_clay",3.1))):   # fully on the deck, clear of the hole lip
         tops.append(_bean_bag(bd,"bean_bag_"+str(i+1),u,ww,rot,bag,bt,support_from(list(tops)),m,ph))
     bpy.context.view_layer.update()
     for c in list(bd.children):

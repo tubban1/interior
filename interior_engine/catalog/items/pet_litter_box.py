@@ -56,15 +56,26 @@ def open(p):
  # r17 (review: litter level with the entry sill, would spill): the cut-out is shallower, so the sill
  # stands ~6 cm above the litter as a real threshold lip.
  drop=min(5.5,h*.2)           # front-corner rim height below the back rim
- dip=min(6.4,h*.24)           # entry cut-out depth below the front rim
+ dip=min(5.6,h*.21)           # entry cut-out depth below the front rim (r20: shallower, higher sill)
  def rim(x,y,off):
   t=min(1.0,max(0.0,(B*.25-y)/(B*1.15)))
   base=h-drop*(t*t*(3-2*t))
-  g=0.0
+  return base-dip*notch(x,y)+off
+ def notch(x,y):
   if y<0 and abs(y)>B*.6:
    ax=abs(x);x0,x1=w*.18,w*.27
-   g=1.0 if ax<=x0 else (0.0 if ax>=x1 else .5+.5*math.cos(math.pi*(ax-x0)/(x1-x0)))
-  return base-dip*g+off
+   return 1.0 if ax<=x0 else (0.0 if ax>=x1 else .5+.5*math.cos(math.pi*(ax-x0)/(x1-x0)))
+  return 0.0
+ def inset(x,y):
+  # r20 (review: kink/bulge in the front-corner silhouette): the wall rings step out a fixed 2.4 cm
+  # over the local wall height, so under the lower entry notch the wall flared faster and bulged.
+  # Keep one uniform draft in z instead: the notch section is pulled in by the radius the draft has
+  # not yet reached at that lower height (front wall is flat there, so a pure +y shift).
+  g=notch(x,y)
+  if g<=0.0:return 0.0
+  t=min(1.0,max(0.0,(B*.25-y)/(B*1.15)))
+  top0=h-drop*(t*t*(3-2*t))-3.4
+  return 2.4*dip*g/(top0-1.0)
  R=lambda off:(lambda x,y:rim(x,y,off))
  # r19 (review: the rim band stood ~1.3 cm proud of the wall, so wherever the rim slopes -- the entry
  # notch, the side walls easing down -- it showed edge-on as a thin fin / 'ears'; foot bead, release
@@ -81,7 +92,14 @@ def open(p):
          (A,B,R(-.42)),(A-.14,B-.14,R(-.04)),(A-.55,B-.55,R(0.0)),(A-1.05,B-1.05,R(-.18)),
          (A-1.4,B-1.4,R(-.7)),(A-1.5,B-1.5,R(-1.5)),(A-1.52,B-1.52,R(-3.4)),
          (A-3.55,B-3.55,2.3),(A-3.85,B-3.85,1.85),(A-4.4,B-4.4,1.6),(0,0,1.6)])
- tub=_loft(o,"moulded_tray_tub",rings,b,bevel_mm=0)
+ # per-ring weight of the notch inset: 0 on the foot, rising with the wall, 1 on the rim band and the
+ # top of the inner wall, 0 again at the inner floor.
+ wts=[0.0]*7+[i/NW for i in range(1,NW+1)]+[1.0]*11+[0.0]*4
+ assert len(wts)==len(rings)
+ def warp(ri,x,y):
+  k=wts[ri]*inset(x,y)
+  return x,(y+k if k else y)
+ tub=_loft(o,"moulded_tray_tub",rings,b,bevel_mm=0,warp=warp)
  # satin injection-moulded PP: lower roughness for a soft sheen and rim highlights, a fine
  # orange-peel bump and a faint tonal mottle (form-local material variant).
  if b in ("lacquer_sage","lacquer_cream"):
@@ -93,7 +111,9 @@ def open(p):
  # sill, carries real per-vertex granular relief, a ragged bank where it meets the wall, two scoop
  # furrows, and a few hundred low-poly granules mostly along the wall line (~1/10 the vertices).
  sill=rim(0.0,-B,0.0)
- zl=min(sill-3.6,h*.43)
+ # r20 (review: litter top ~13 cm, flush with the lowest point of the entry notch): bed ~5 cm under
+ # the sill, which also sits higher now, as on real open trays.
+ zl=min(sill-6.0,h*.38)
  rr=lambda A2,B2,a:math.hypot(*_ring_xy(A2,B2,a))
  seed=[12345]
  def rnd():
@@ -110,7 +130,8 @@ def open(p):
   x1,y1=_ring_xy(A-1.52,B-1.52,a)
   zt=rim(x1,y1,-3.4)
   f=(zl+.6-2.3)/(zt-2.3)          # radius of the inner wall a little above the bed (bank height)
-  edge.append((a,rr(A-3.55,B-3.55,a)+(rr(A-1.52,B-1.52,a)-rr(A-3.55,B-3.55,a))*f+.25))
+  edge.append((a,rr(A-3.55,B-3.55,a)+(rr(A-1.52,B-1.52,a)-rr(A-3.55,B-3.55,a))*f+.25
+               -inset(x1,y1)*f*abs(math.sin(a))))
  furrows=[(-.55,.35,.05,-.15),(.15,.45,.6,-.05)]
  def seg_d(x,y,x0,y0,x1,y1):
   dx,dy=x1-x0,y1-y0;L2=dx*dx+dy*dy

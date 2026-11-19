@@ -8,6 +8,24 @@ carries a spinning rubber grip. Overall extent equals the registered w x d x h b
 import math
 from interior_engine.catalog.modeling import root,cube,cylinder,line
 from interior_engine.catalog.items._night14_contract import install_form
+from interior_engine.catalog.items.tableware import material_variant
+
+# r20: smooth powder-coat (tight colour ramp, near-zero bump) for painted wheel bodies, and a
+# smooth semi-gloss PVC hose; the stock grains read as stucco / sandpaper at reel scale.
+_POWDER={"lacquer_sage":("#8C9882","#919C87"),"lacquer_cream":("#E6DDCC","#EAE2D2"),"metal_dark":("#45443E","#4A4943")}
+def _body_mat(b):
+ if b not in _POWDER:return b
+ key="hose_reel_powder_r20_"+b
+ m=material_variant(b,key,ramp=_POWDER[b],rough=.38,noise_scale=60,noise_detail=0,bump_strength=.02,bump_distance=.00001)
+ p=next(n for n in m.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
+ p.inputs["Coat Weight"].default_value=.15;p.inputs["Coat Roughness"].default_value=.3
+ return key
+def _hose_mat():
+ key="hose_reel_pvc_hose_r20"
+ m=material_variant("vinyl_charcoal",key,color="#4F6A3A",ramp=("#4C6638","#526D3D"),rough=.27,noise_scale=40,noise_detail=0,bump_strength=.01,bump_distance=.00001)
+ p=next(n for n in m.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
+ p.inputs["Coat Weight"].default_value=.35;p.inputs["Coat Roughness"].default_value=.18
+ return key
 
 def _ring(o,name,radius,y,cz,tube_mm,mat,n=72):
  pts=[(radius*math.cos(k*math.tau/n),y,cz+radius*math.sin(k*math.tau/n)) for k in range(n)]
@@ -18,7 +36,7 @@ def _ycyl(o,name,radius,y0,y1,x,z,mat,verts=48,bevel=1):
  return c
 
 def wall(p):
- o=root("hose_reel_wall");w,d,h=p["width"],p["depth"],p["height"];b,t=p["body"],p["trim"]
+ o=root("hose_reel_wall");w,d,h=p["width"],p["depth"],p["height"];b,t=_body_mat(p["body"]),p["trim"]
  # r19: the reel no longer spans the full height; a full-size welded steel wall frame carries it,
  # so the frame (not the reel rim) defines the w x h footprint and the reel reads as wall-hung.
  R=min(w,h)*.5-2.0;cz=h*.5;yf,yb=-d/2,d/2
@@ -97,7 +115,7 @@ def wall(p):
  yt=y0+1.2   # the hanging tail drifts inward so the nozzle clears the front rim
  zd=z0-6.2  # monotone drop from the coil bottom into the nozzle collar
  pts+= [(2.5,y0+.2,z0-zd*.04),(5,y0+.6,z0-zd*.19),(6.8,yt,z0-zd*.42),(7.9,yt,z0-zd*.69),(8.3,yt,6.2)]
- hose=line(o,"coiled_hose",pts,hr*10,"leaf_green")
+ hose=line(o,"coiled_hose",pts,hr*10,_hose_mat())
  hose.data.bevel_resolution=6
  cylinder(o,"hose_nozzle_collar",1.3,2.0,(8.3,yt,5.5),"brass",24,.6)
  cylinder(o,"hose_nozzle_barrel",1.0,3.6,(8.3,yt,2.9),"brass",24,.6)

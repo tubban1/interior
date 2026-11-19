@@ -470,17 +470,40 @@ def _ps_dish(o, part, prof, cer, seg, foot_k):
     film). One continuous glossy glaze over the whole dish (top, lip, underside and the bowl's
     inner floor); raw bisque only on the narrow foot-ring contact segments foot_k. No separate
     rim material, so no thin contrasting band to alias at the silhouette."""
+    """2026-11-19 r20 (review: dark dots along the bowl / plate rims, silhouettes, the plate's
+    well edge and the bowl's inner-floor ring in three.js). Cause: the glaze's micro-bump was
+    baked into a tangent-space normal map; the flat well / inner floor discs got box-projected UVs
+    (only faces spanning several ring heights get the turned UVs), so the tangent frame jumped at
+    those rings, and at grazing silhouettes the sub-mm normal noise turned facets away from the
+    viewer (dark specks). Now: (1) the glaze has NO bump (a fired glaze is mirror-smooth), so no
+    normal map is exported; (2) the flat run that ends at the axis (plate well, bowl inner floor) is
+    re-sampled as a 0.3 mm dish with rings down to 6 % of its radius, so the whole visible surface
+    gets one continuous turned UV map (only a tiny hidden pole cap stays box-mapped). Segment
+    indices before that run are unchanged, so foot_k still addresses the foot ring."""
+    if len(prof) >= 2 and prof[-1][0] < 1e-4 and abs(prof[-2][1] - prof[-1][1]) < 1e-6:
+        z0 = prof[-1][1]
+        i = len(prof) - 1
+        while i > 0 and abs(prof[i - 1][1] - z0) < 1e-6:
+            i -= 1
+        r0 = prof[i][0]
+        dz = .03
+        prof = list(prof[:i + 1]) + [(r0 * f, z0 - dz * (1 - f)) for f in (.75, .5, .32, .18, .06)] + [(0, z0 - dz)]
     ob = lathe(o, part, prof, cer, seg)
     if cer not in RIM_GLAZE:
         return ob
     import bpy
     from interior_engine.materials.pbr import create
-    fresh = bpy.data.materials.get("Interior/place_glaze_" + cer) is None
-    gl = material_variant(cer, "place_glaze_" + cer, ramp=RIM_GLAZE[cer][0], rough=.12, bump_strength=.06)
-    if fresh:
+    key = "ps_glaze_r20_" + cer
+    gl = bpy.data.materials.get("Interior/" + key)
+    if gl is None:
+        gl = material_variant(cer, key, ramp=RIM_GLAZE[cer][0], rough=.12)
         p = next(n for n in gl.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         p.inputs["Coat Weight"].default_value = .55
         p.inputs["Coat Roughness"].default_value = .06
+        for lnk in list(p.inputs["Normal"].links):
+            gl.node_tree.links.remove(lnk)
+        for lnk in list(p.inputs["Coat Normal"].links) if "Coat Normal" in p.inputs else []:
+            gl.node_tree.links.remove(lnk)
     ob.data.materials[0] = gl
     return _film_segments(ob, prof, seg, create("ceramic_bisque"), lambda k, a, b: k in foot_k)
 
@@ -589,7 +612,9 @@ def place_setting(p):
         bR = p["bowl_diameter"] / 2
         outer = _spline([(bR * .48, 0), (bR * .72, 1.2), (bR * .93, 3.6), (bR, 5.8)], 18)
         bprof = vessel_profile(outer, .4, .55, .2, .5)
-        _offset(_ps_dish(o, "bowl", bprof, cer, 96, (1, 2, 3)), 0, 0, top + .01)
+        # r20: the foot ring sits 0.1 mm INTO the (now 0.3 mm dished) well instead of hovering
+        # 0.1 mm above it (near-coincident surfaces z-fought in three.js).
+        _offset(_ps_dish(o, "bowl", bprof, cer, 96, (1, 2, 3)), 0, 0, top - .03)
     nap_w, nap_d = 12.0, 24.0
     nap_x = -(R + 1.2 + nap_w / 2)
     nap_top = 0.0
@@ -649,8 +674,35 @@ def _r17_knife(V, F, FM, L=23.0):
 def _r17_ps_tumbler(o, part, R, H, wall, fill):
     """place_setting only (r17, review: the r14 tumbler's transmission-0.5 films rendered as a
     blurry smear at the base in three.js). Uses the approved tableware/glass r16 tumbler body
-    and alpha-only films unchanged (called, not modified)."""
-    return _r16_tumbler(o, part, R, H, wall, fill)
+    and alpha-only films unchanged (called, not modified).
+    r20 (review: a thin bright vertical seam line up the wall in three.js): the near-mirror films
+    (roughness 0.05, specular 1.0) reflected the viewer's environment as one razor-thin vertical
+    streak on the outer wall and again on the inner wall. place_setting now swaps in its own
+    copies of the r16 films (new names, tableware/glass untouched) with a satin roughness and a
+    lower specular level, so the cylinder shows a soft, broad sheen instead of a hairline."""
+    import bpy
+    before = set(o.children)
+    h = _r16_tumbler(o, part, R, H, wall, fill)
+    swap = {}
+    for src, rough, spec in (("glass_r16_wall", .2, .55), ("glass_r16_rim", .16, .6),
+                             ("glass_r16_base", .18, .55), ("glass_r16_water", .12, .5)):
+        name = "Interior/ps_r20_" + src
+        m = bpy.data.materials.get(name)
+        if m is None:
+            m = bpy.data.materials["Interior/" + src].copy()
+            m.name = name
+            p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            p.inputs["Roughness"].default_value = rough
+            p.inputs["Specular IOR Level"].default_value = spec
+            m.roughness = rough
+        swap["Interior/" + src] = m
+    for ob in o.children:
+        if ob in before or ob.type != "MESH":
+            continue
+        for i, m in enumerate(ob.data.materials):
+            if m is not None and m.name in swap:
+                ob.data.materials[i] = swap[m.name]
+    return h
 
 
 def _r14_glass_mat(key, color, alpha, transmission=.5, rough=.05, spec=.85, ior=1.5):

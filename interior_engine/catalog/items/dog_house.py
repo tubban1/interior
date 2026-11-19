@@ -105,12 +105,14 @@ def standard(p):
     # r19: flat interior ceiling board just above the doorway closes the dark gable cavity
     zc0=zsp+r+1.6;zc1=zc0+1.4
     cube(o,"interior_ceiling",(2*wx-3.0,2*wy-2.2,zc1-zc0),(0,0,(zc0+zc1)/2),b,0)
-    # r19: oak corner studs fill the four inside corners (no bright seam down the corner)
+    # r19: corner studs fill the four inside corners (no bright seam down the corner)
+    # r20: painted in the body colour so they disappear into the lining instead of reading
+    # as a lone oak pole through the doorway
     for sx in (-1,1):
         for sy in (-1,1):
             zs_a=zb+1.2;zs_b=zc0+.2
             cube(o,"interior_corner_stud_%d_%d"%(sx,sy),(4.0,4.0,zs_b-zs_a),
-                 (sx*(wx-2.5-1.4),sy*(wy-2.5-1.4),(zs_a+zs_b)/2),"oak",.5)
+                 (sx*(wx-2.5-1.4),sy*(wy-2.5-1.4),(zs_a+zs_b)/2),b,.5)
 
     # ---- arch trim (proud casing + jamb liner through the wall), threshold ----------------
     tw=4.0;ri=r-.4
@@ -176,19 +178,26 @@ def standard(p):
         yc=-ry+3+i*g
         for sx in (-1,1):
             xa,xb=sorted((sx*2.0,sx*(rx-.5)))
-            _prism_y(o,"roof_standing_seam_%d_%d"%(sx,i),[(xa,T(xa)-.2),(xb,T(xb)-.2),(xb,T(xb)+.9),(xa,T(xa)+.9)],yc-.5,yc+.5,t)
+            # r20: low-profile seams (0.6 cm proud) so they no longer stack into a louvre band
+            _prism_y(o,"roof_standing_seam_%d_%d"%(sx,i),[(xa,T(xa)-.2),(xb,T(xb)-.2),(xb,T(xb)+.6),(xa,T(xa)+.6)],yc-.5,yc+.5,t)
     cw=5.0
-    _prism_y(o,"ridge_cap",[(-cw,T(cw)-.3),(0,T0-.3),(cw,T(cw)-.3),(cw,T(cw)+1.5),(0,h),(-cw,T(cw)+1.5)],-hd,hd,t)
+    _prism_y(o,"ridge_cap",[(-cw,T(cw)-.3),(0,T0-.3),(cw,T(cw)-.3),(cw,T(cw)+1.5),(0,h),(-cw,T(cw)+1.5)],-(hd-.6),hd-.6,t)
     for sy in (-1,1):
-        ya,yb=sorted((sy*hd,sy*(ry-.1)))
-        _prism_y(o,"barge_board_%d"%sy,[(-hw,u(hw)-4.5),(0,u0-4.5),(hw,u(hw)-4.5),(hw,T(hw)+1.2),(0,T0+1.2),(-hw,T(hw)+1.2)],ya,yb,ACCENT)
+        ya,yb=sorted((sy*(hd-.2),sy*(ry-.1)))
+        _prism_y(o,"barge_board_%d"%sy,[(-hw,u(hw)-4.5),(0,u0-4.5),(hw,u(hw)-4.5),(hw,T(hw)-.1),(0,T0-.1),(-hw,T(hw)-.1)],ya,yb,ACCENT)
+        # r20: closed metal gable flashing (rake drip edge) caps the barge board and stands
+        # above the roof face so the panel ends and seam ribs are hidden at the gables
+        fa,fb_=sorted((sy*hd,sy*(ry-1.2)))
+        ex=hw-.1
+        _prism_y(o,"gable_rake_flashing_%d"%sy,[(-ex,T(ex)-1.0),(0,T0-1.0),(ex,T(ex)-1.0),(ex,T(ex)+2.5),(0,h-.2),(-ex,T(ex)+2.5)],fa,fb_,t)
     for sx in (-1,1):
         x0,x1=sorted((sx*(hw-1.4),sx*hw))
         zlo=u(hw)-4.5;zhi=T(rx)-.15
         cube(o,"eave_fascia_%d"%sx,(x1-x0,2*ry-.4,zhi-zlo),((x0+x1)/2,0,(zhi+zlo)/2),ACCENT,.6)
 
     # ---- framed louvre vents high on each side wall ---------------------------------------
-    vz=ze-h*.11;vh=10.0;vw=22.0;fb=1.6
+    # r20: vents dropped ~10 cm so their top sits ~6 cm below the eave fascia and stays visible
+    vz=ze-h*.11-10.0;vh=10.0;vw=22.0;fb=1.6
     for sx in (-1,1):
         x0,x1=sorted((sx*(wx+.9),sx*(wx+2.3)))
         xm=(x0+x1)/2
