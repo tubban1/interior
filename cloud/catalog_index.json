@@ -1,5 +1,5 @@
 {
-  "count": 325,
+  "count": 329,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -140,6 +140,7 @@
     "home_climbing_wall",
     "home_speaker",
     "hose_cabinet",
+    "hose_reel",
     "humidifier",
     "incense_holder",
     "intercom",
@@ -180,6 +181,7 @@
     "office_chair",
     "office_supply_island",
     "ottoman",
+    "outdoor_climbing_frame",
     "outdoor_pingpong",
     "outdoor_rug",
     "outdoor_shower",
@@ -194,6 +196,7 @@
     "pet_feeder",
     "pet_litter_box",
     "pet_ramp",
+    "pet_run",
     "picnic_table",
     "picture_frame",
     "pinboard",
@@ -202,6 +205,7 @@
     "plant_pot",
     "plant_stand",
     "plant_table",
+    "planter",
     "pool_light",
     "projector",
     "projector_screen",
@@ -26410,6 +26414,138 @@
     {
       "bbox_cm": {
         "max": [
+          24.0,
+          13.5,
+          48.0
+        ],
+        "min": [
+          -24.0,
+          -13.5,
+          0.0
+        ],
+        "size": [
+          48.0,
+          27.0,
+          48.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 27,
+        "height": 48,
+        "trim": "metal_dark",
+        "width": 48
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 27,
+          "maximum": 32.4,
+          "minimum": 21.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 48,
+          "maximum": 57.6,
+          "minimum": 38.4,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 48,
+          "maximum": 57.6,
+          "minimum": 38.4,
+          "unit": "cm"
+        }
+      },
+      "family": "hose_reel",
+      "form": "wall",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            24.0,
+            13.5,
+            48.0
+          ],
+          "min": [
+            -24.0,
+            -13.5,
+            0.0
+          ],
+          "size": [
+            48.0,
+            27.0,
+            48.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Wall-anchored circular hose reel with structural drum flanges, winding core, hose and offset crank",
+        "mount": "wall",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 27,
+          "description": "External depth cm",
+          "maximum": 32.4,
+          "minimum": 21.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 48,
+          "description": "External height cm",
+          "maximum": 57.6,
+          "minimum": 38.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 48,
+          "description": "External width cm",
+          "maximum": 57.6,
+          "minimum": 38.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           17.5,
           14.0,
           62.0
@@ -33273,6 +33409,138 @@
     {
       "bbox_cm": {
         "max": [
+          125.0,
+          70.0,
+          205.0
+        ],
+        "min": [
+          -125.0,
+          -70.0,
+          0.0
+        ],
+        "size": [
+          250.0,
+          140.0,
+          205.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 140,
+        "height": 205,
+        "trim": "metal_dark",
+        "width": 250
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 140,
+          "maximum": 168.0,
+          "minimum": 112.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 205,
+          "maximum": 246.0,
+          "minimum": 164.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 250,
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "unit": "cm"
+        }
+      },
+      "family": "outdoor_climbing_frame",
+      "form": "metal",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            125.0,
+            70.0,
+            205.0
+          ],
+          "min": [
+            -125.0,
+            -70.0,
+            0.0
+          ],
+          "size": [
+            250.0,
+            140.0,
+            205.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for outdoor_climbing_frame metal",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 140,
+          "description": "External depth cm",
+          "maximum": 168.0,
+          "minimum": 112.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 205,
+          "description": "External height cm",
+          "maximum": 246.0,
+          "minimum": 164.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 250,
+          "description": "External width cm",
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           137.0,
           79.25,
           91.25
@@ -35177,6 +35445,138 @@
     {
       "bbox_cm": {
         "max": [
+          115.0,
+          85.0,
+          150.0
+        ],
+        "min": [
+          -115.0,
+          -85.0,
+          0.0
+        ],
+        "size": [
+          230.0,
+          170.0,
+          150.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 170,
+        "height": 150,
+        "trim": "metal_dark",
+        "width": 230
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 170,
+          "maximum": 204.0,
+          "minimum": 136.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 150,
+          "maximum": 180.0,
+          "minimum": 120.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 230,
+          "maximum": 276.0,
+          "minimum": 184.0,
+          "unit": "cm"
+        }
+      },
+      "family": "pet_run",
+      "form": "open",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            115.0,
+            85.0,
+            150.0
+          ],
+          "min": [
+            -115.0,
+            -85.0,
+            0.0
+          ],
+          "size": [
+            230.0,
+            170.0,
+            150.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "ChatGPT-authored distinct topology for pet_run/open; geometry is a visual reference, not a safety-certified product",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 170,
+          "description": "External depth cm",
+          "maximum": 204.0,
+          "minimum": 136.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 150,
+          "description": "External height cm",
+          "maximum": 180.0,
+          "minimum": 120.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 230,
+          "description": "External width cm",
+          "maximum": 276.0,
+          "minimum": 184.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           90.0,
           72.2,
           76.0
@@ -36959,6 +37359,137 @@
           "surface_height_cm": 23.93
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          65.0,
+          20.0,
+          39.0
+        ],
+        "min": [
+          -65.0,
+          -20.0,
+          0.0
+        ],
+        "size": [
+          130.0,
+          40.0,
+          39.0
+        ]
+      },
+      "default_params": {
+        "depth": 40,
+        "finish": "terracotta",
+        "height": 39,
+        "width": 130
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 40,
+          "maximum": 47.2,
+          "minimum": 32.8,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 39,
+          "maximum": 44.85,
+          "minimum": 33.15,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 130,
+          "maximum": 153.4,
+          "minimum": 106.6,
+          "unit": "cm"
+        }
+      },
+      "family": "planter",
+      "form": "long_box",
+      "layout_rules": [
+        {
+          "description": "Observe independent mounting and access requirements; reference-scale asset only.",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            65.0,
+            20.0,
+            39.0
+          ],
+          "min": [
+            -65.0,
+            -20.0,
+            0.0
+          ],
+          "size": [
+            130.0,
+            40.0,
+            39.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 10,
+          "front": 40,
+          "side": 10
+        },
+        "component_rules": {
+          "drainage": "three plugged drainage holes in the bottom",
+          "mount": "floor-standing long trough on a steel stand, placed against a wall/railing",
+          "not_same_as": "garden_planter/rect raised planting bed"
+        },
+        "description": "planter/long_box, independent functional geometry with component identities and material slots. No building-code/structural certification.",
+        "mount": "wall",
+        "role": "plants_floral",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": {
+          "default": 40,
+          "description": "Physical assembled depth in cm",
+          "maximum": 47.2,
+          "minimum": 32.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "terracotta",
+          "description": "Existing PBR finish for primary material",
+          "enum": [
+            "jute_rug",
+            "wool_rug",
+            "oak",
+            "walnut",
+            "lacquer_sage",
+            "metal_dark",
+            "stainless",
+            "terracotta",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 39,
+          "description": "Physical assembled height in cm",
+          "maximum": 44.85,
+          "minimum": 33.15,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 130,
+          "description": "Physical assembled width in cm",
+          "maximum": 153.4,
+          "minimum": 106.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {

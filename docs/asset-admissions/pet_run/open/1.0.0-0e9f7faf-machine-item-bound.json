@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "sha256": "0e9f7faf580d38c6b9574c546bb709716480ac7cd656253346b1791dd33485b7",
+  "blender_reimport": true,
+  "item_metadata_sha256": "58de496ebdf336458ee740f04060493b48568affb8622ae0ad6bf9005a8ffcf9",
+  "facts": {
+    "bbox_cm": [
+      230.0,
+      170.0,
+      150.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 5,
+        "materials": {
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/pet_run_powdercoat_lacquer_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5544,
+              0.5992,
+              0.5154
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.552,
+              0.5991,
+              0.5128
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/pet_run_shade_cloth": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.4726,
+              0.3929,
+              0.2708
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0019,
+            "mean_srgb": [
+              0.4745,
+              0.3945,
+              0.2697
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/pet_run_shade_cloth_under": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.6828,
+              0.614,
+              0.4832
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.6831,
+              0.6166,
+              0.4846
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/rubber_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.147,
+              0.1586,
+              0.1703
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.143,
+              0.1587,
+              0.1705
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T23:37:07.569763+00:00"
+}

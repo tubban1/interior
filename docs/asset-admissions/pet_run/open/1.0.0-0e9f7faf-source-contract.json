@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "pet_run",
+  "form": "open",
+  "generator": "interior_engine.catalog.items.pet_run:open",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 170,
+      "description": "External depth cm",
+      "maximum": 204.0,
+      "minimum": 136.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 150,
+      "description": "External height cm",
+      "maximum": 180.0,
+      "minimum": 120.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 230,
+      "description": "External width cm",
+      "maximum": 276.0,
+      "minimum": 184.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.pet_run:open",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "d3065e0c766698f6848ea83f76e36749afe2c40ae0ccc18dece5bb35a4131739"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/pet_run.json + parameter_system.native_descriptors at registry commit 5b759f3d004c3a23f1300047e5640e3e95d0d06c; GLB built from generator source at 5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "registry_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "generator_source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c"
+}

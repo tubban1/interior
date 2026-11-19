@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "hose_reel",
+  "form": "wall",
+  "generator": "interior_engine.catalog.items.hose_reel:wall",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 27,
+      "description": "External depth cm",
+      "maximum": 32.4,
+      "minimum": 21.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 48,
+      "description": "External height cm",
+      "maximum": 57.6,
+      "minimum": 38.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 48,
+      "description": "External width cm",
+      "maximum": 57.6,
+      "minimum": 38.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.hose_reel:wall",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "f4d25933a5c9e79f0f3bbb253e523a748d54dfc1a15186e87b486ea8ac72a5f4"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/hose_reel.json + parameter_system.native_descriptors at registry commit 5b759f3d004c3a23f1300047e5640e3e95d0d06c; GLB built from generator source at 5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "registry_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "generator_source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c"
+}

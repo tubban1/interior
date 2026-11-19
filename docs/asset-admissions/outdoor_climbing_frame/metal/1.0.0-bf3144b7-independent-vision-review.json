@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "outdoor_climbing_frame/metal",
+  "source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "source_glb_sha256": "bf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f23\\renders\\outdoor_climbing_frame__metal\\sheet.png",
+  "observations": "A 250 x 140 x 205 cm dark-steel climbing frame. It has a 123 cm high oak-slatted deck with sage solid guard panels and baluster infill, an angled ladder with light-metal rungs entering a centred opening, and four monkey bars with rubber grips at about 200 cm. A sage climbing-wall panel with twelve bolted resin holds sits at the far end, with a top-out grab bar above it. Posts sit on base plates with rubber caps and collars. Low stretchers and corner gussets connect the structure plausibly. The back of the wall shows bolt tips and T-nuts. Oak grain is visible and the hold colours read as resin. No floating, intersecting or missing connections are visible across front, side, top, three-quarter and low views. The monkey-bar pitch of about 22 cm is on the tight side but still plausible for a children's set.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "side_right.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "bf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd",
+    "decision": "approve",
+    "confidence": 0.88,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "a411e760d844b6eb7de9993711376e6a2db262cd52d6c88b1ebc49fd80957ea2"
+  },
+  "reviewed_utc": "2026-11-19T23:36:08.541223+00:00",
+  "reviewed_utc_source": "review file mtime"
+}
