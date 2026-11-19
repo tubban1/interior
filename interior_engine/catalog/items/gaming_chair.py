@@ -53,6 +53,17 @@ bolsters; arms on a thin floating tube; plastic-looking leather; blob pillows) -
 - armrests on a conventional bracket: flat steel bar bolted under the seat plate, rectangular
   upright, black height-adjust cover with button, pad carrier, pad (both sides identical);
 - satin PU leather with a gentle tonal mottle and a deeper fine grain. bbox unchanged.
+2026-11-19 repair round 14 (review: flat uniform grey upholstery with no stitching / piping;
+blobby back slab without defined bolsters, wings or pillows; a decal-like flat seat insert; thin
+boxy arm pads on rigid black blocks):
+- black satin PU leather with red PU centre inserts, grey piping on every insert / bolster seam,
+  red twin stitch lines on the bolsters and arm pads, black channel tufting across the inserts;
+- back = thin leather shell + separate raised side bolsters that flare into shoulder wings, a
+  recessed red insert between them, charcoal-bezel harness slots, and a piped headrest pillow
+  and lumbar pillow, each held by a strap that wraps round the back;
+- seat = base cushion + separate raised side bolsters + a recessed red insert swept along the
+  same path as the cushion, so it follows the dish and rolls over the waterfall front;
+- 4D armrests: tapered rounded charcoal shroud over the column, shaped domed pad. bbox unchanged.
 """
 import math
 from interior_engine.catalog.modeling import root,cube,cylinder,line,tapered_leg
@@ -93,8 +104,8 @@ def _leather_grain():
         tex.inputs["Scale"].default_value=300;tex.inputs["Detail"].default_value=4
     ramp=next((n for n in nodes if n.type=="VALTORGB"),None)
     if ramp is not None:
-        ramp.color_ramp.elements[0].color=rgba("#17191C")
-        ramp.color_ramp.elements[-1].color=rgba("#2D3136")
+        ramp.color_ramp.elements[0].color=rgba("#111316")
+        ramp.color_ramp.elements[-1].color=rgba("#25282D")
     bump=next((n for n in nodes if n.type=="BUMP"),None)
     if bump is not None:
         bump.inputs["Strength"].default_value=.55;bump.inputs["Distance"].default_value=.0005
@@ -226,17 +237,117 @@ def _us(n):
     return [-(.75*math.cos(math.pi*j/n)+.25*(1-2*j/n)) for j in range(n+1)]
 
 
-def _pillow(o,part,center,y_dir,length,half_w,thick,mat):
-    """Soft oval pillow (rounded outline, domed front) whose flat rear lies on the plane through
-    `center` (y,z) with the long axis along the back direction y_dir=(dy,dz) (down the back)."""
-    (cy,cz),(ty,tz)=center,y_dir
-    start=(cy-ty*length/2,cz-tz*length/2)
-    pts=_trace(start,math.degrees(math.atan2(tz,ty)),[("line",length)],.6)
-    half=lambda s:half_w*(.45+.55*max(0.0,1-abs(2*s-1)**4)**.5)
-    dome=lambda s,u:max(0.0,1-abs(u)**3)**.6*max(0.0,1-abs(2*s-1)**3)**.6
-    V,F,M=_sweep_data(pts,_us(24),half,lambda s,u:.5+thick*dome(s,u),
-                      lambda s,u:.4,lambda s,u:0,lambda s,u:0,0)
-    return _skin(mesh_object(o,part,V,F,[mat],face_mats=M,smooth=True))
+def _leather(key,ramp):
+    """Satin PU leather variant (fine grain in the normal map) in a given colour pair."""
+    from interior_engine.materials.pbr import rgba
+    m,fresh=_variant(MAIN,key)
+    if not fresh:return m
+    nodes=list(m.node_tree.nodes)
+    p=next(n for n in nodes if n.type=="BSDF_PRINCIPLED")
+    p.inputs["Roughness"].default_value=.5;m.roughness=.5
+    p.inputs["Sheen Weight"].default_value=.15
+    tex=next((n for n in nodes if n.type=="TEX_NOISE"),None)
+    if tex is not None:
+        tex.inputs["Scale"].default_value=300;tex.inputs["Detail"].default_value=4
+    ramp_n=next((n for n in nodes if n.type=="VALTORGB"),None)
+    if ramp_n is not None:
+        ramp_n.color_ramp.elements[0].color=rgba(ramp[0])
+        ramp_n.color_ramp.elements[-1].color=rgba(ramp[1])
+        m.diffuse_color=tuple((a+b)/2 for a,b in zip(rgba(ramp[0])[:3],rgba(ramp[1])[:3]))+(m.diffuse_color[3],)
+    bump=next((n for n in nodes if n.type=="BUMP"),None)
+    if bump is not None:
+        bump.inputs["Strength"].default_value=.55;bump.inputs["Distance"].default_value=.0005
+    return m
+
+
+def _red():return _leather("gaming_chair_pu_red",("#5A0E14","#8E1C25"))
+def _grey():return _leather("gaming_chair_pu_piping_grey",("#6C7077","#92969C"))
+
+
+def _set(ob,mat):
+    """Put a form-local material variant in every slot of a mesh / curve."""
+    for i in range(len(ob.data.materials)):ob.data.materials[i]=mat
+    return ob
+
+
+def _band(P,us,X,Fr,Bk,fmat=None,wmat=0,post=None):
+    """Closed cushion over a sub-path P=[(a,z,na,nz,s,t)]: x=X(s,t,u), front sheet at offset
+    Fr(s,t,u) and rear sheet at Bk(s,t,u) (Fr>Bk) along the path normal. Same face layout as
+    _sweep_data (split corner quads, side and end walls)."""
+    m,n=len(P),len(us)
+    V=[]
+    for fn in (Fr,Bk):
+        for (a,z,na,nz,s,t) in P:
+            for u in us:
+                c=fn(s,t,u);v=(X(s,t,u),a+na*c,z+nz*c)
+                V.append(post(v,s) if post else v)
+    Fi=lambda k,j:k*n+j
+    Bi=lambda k,j:m*n+k*n+j
+    F=[];M=[]
+    for k in range(m-1):
+        tm=(P[k][5]+P[k+1][5])/2
+        for j in range(n-1):
+            um=(us[j]+us[j+1])/2;fm=fmat(tm,um) if fmat else 0
+            fq=(Fi(k,j),Fi(k,j+1),Fi(k+1,j+1),Fi(k+1,j));bq=(Bi(k,j),Bi(k+1,j),Bi(k+1,j+1),Bi(k,j+1))
+            if k in (0,m-2) and j in (0,n-2):
+                r=0 if (k==0)==(j==0) else 1
+                for q,mt in ((fq,fm),(bq,wmat)):
+                    q=q[r:]+q[:r]
+                    F.append((q[0],q[1],q[2]));M.append(mt);F.append((q[0],q[2],q[3]));M.append(mt)
+            else:
+                F.append(fq);M.append(fm);F.append(bq);M.append(wmat)
+        F.append((Fi(k,0),Fi(k+1,0),Bi(k+1,0),Bi(k,0)));M.append(wmat)
+        F.append((Fi(k,n-1),Bi(k,n-1),Bi(k+1,n-1),Fi(k+1,n-1)));M.append(wmat)
+    for j in range(n-1):
+        F.append((Fi(0,j),Bi(0,j),Bi(0,j+1),Fi(0,j+1)));M.append(wmat)
+        F.append((Fi(m-1,j),Fi(m-1,j+1),Bi(m-1,j+1),Bi(m-1,j)));M.append(wmat)
+    return V,_orient(V,F),M
+
+
+def _sub(pts,cum,N,s0,s1):
+    S=cum[-1];idx=[k for k in range(len(pts)) if s0<=cum[k]/S<=s1]
+    sa,sb=cum[idx[0]]/S,cum[idx[-1]]/S
+    return [(pts[k][0],pts[k][1],N[k][0],N[k][1],cum[k]/S,(cum[k]/S-sa)/(sb-sa)) for k in idx]
+
+
+def _Et(t):return max(0.0,1-abs(2*t-1)**6)**.5           # soft ends of a panel / bolster
+
+
+def _rrect(w,d,r,n=5):
+    pts=[]
+    for cx,cy,a0 in ((w/2-r,d/2-r,0),(-w/2+r,d/2-r,90),(-w/2+r,-d/2+r,180),(w/2-r,-d/2+r,270)):
+        for i in range(n+1):
+            a=math.radians(a0+90*i/n);pts.append((cx+r*math.cos(a),cy+r*math.sin(a)))
+    return pts
+
+
+def _loft(o,part,cx,cy,secs,mat):
+    """Tapered rounded-rectangle shroud: secs=[(z,w,d)] bottom..top, capped both ends."""
+    rings=[[(cx+x,cy+y,z) for x,y in _rrect(w,dd,.35*min(w,dd))] for z,w,dd in secs]
+    n=len(rings[0]);V=[v for r in rings for v in r];F=[]
+    for i in range(len(rings)-1):
+        for j in range(n):
+            F.append((i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j))
+    for i,z in ((0,secs[0][0]),(len(rings)-1,secs[-1][0])):
+        c=len(V);V.append((cx,cy,z))
+        for j in range(n):F.append((c,i*n+(j+1)%n,i*n+j))
+    F=_orient(V,F)
+    ob=mesh_object(o,part,V,F,[mat],smooth=True)
+    return ob
+
+
+def _pillow_data(start,ydir,length,half_w,thick):
+    """Rounded-rectangle pillow swept down the back from `start` (path coords); its flat rear
+    lies on the start plane. Returns V,F,M and the perimeter piping loop."""
+    pts=_trace(start,math.degrees(math.atan2(ydir[1],ydir[0])),[("line",length)],.6)
+    half=lambda s:half_w*(.6+.4*max(0.0,1-abs(2*s-1)**5)**.5)
+    dome=lambda s,u:max(0.0,1-abs(u)**4)**.5*max(0.0,1-abs(2*s-1)**4)**.5
+    V,F,M=_sweep_data(pts,_us(24),half,lambda s,u:.5+thick*dome(s,u),lambda s,u:.4,
+                      lambda s,u:0,lambda s,u:0,0)
+    cum,N=_frame(pts);S=cum[-1]
+    side=lambda sx,k:(sx*half(cum[k]/S),pts[k][0]+N[k][0]*.05,pts[k][1]+N[k][1]*.05)
+    loop=[side(1,k) for k in range(len(pts))]+[side(-1,k) for k in reversed(range(len(pts)))]
+    return V,F,M,loop+[loop[0]]
 
 
 def generate(p):
@@ -269,77 +380,163 @@ def generate(p):
     cube(o,"tilt_lever",(12,1.4,1.4),(w*.17+4,-8,mech_z-.5),FR,bevel_mm=4)
     kn=cylinder(o,"tilt_lever_grip",1.1,3.4,(w*.17+10.5,-8,mech_z-.5),"rubber_black",vertices=24,bevel_mm=2)
     kn.rotation_euler[1]=math.pi/2
-    # ---- contoured reclined back (built first: it fixes the rear and the top) ----------
-    zb0=mech_z+6                                  # back bottom on its path line
+    red,grey,blk=_red(),_grey(),_leather_grain()
+    # ---- racing back (built first: it fixes the rear and the top) ----------------------
+    # r14: a thin leather shell carries separate raised side bolsters that flare into shoulder
+    # wings, a recessed red centre insert between them (piped, stitched, channel-tufted),
+    # harness slots, and a strapped headrest pillow and lumbar pillow.
+    zb0=mech_z+6
     Lb=(h-zb0)/math.cos(TH)
     head=math.degrees(math.atan2(-math.cos(TH),-math.sin(TH)))   # top -> bottom, forward-down
     top0=(Lb*math.sin(TH),zb0+Lb*math.cos(TH))
     bpath=_trace(top0,head,[("line",Lb)],.9)
-    # r7 sculpted racing shell. Half width up the back: hips, waist, flared shoulder wings, then
-    # one S-curve into the headrest; the top (and the hidden bottom) corners are rounded.
-    HB=[(0,26.3),(.14,26.3),(.34,24.5),(.64,28.0),(.86,18.5),(1.0,15.5)]
-    WG=[(0,5.0),(.2,8.5),(.5,8.0),(.66,6.0),(.84,3.0),(1.0,2.0)]     # forward bolster depth
-    wk=min(1.0,(w/2-7.5)/28.0)                                        # narrower chairs: narrower shell
+    bcum,bN=_frame(bpath);bS=bcum[-1]
+    HB=[(0,25.0),(.12,26.0),(.34,23.8),(.6,27.5),(.69,27.2),(.78,17.5),(.85,15.6),(.93,16.4),(1.0,15.5)]
+    wk=min(1.0,(w/2-7.5)/28.0)
     def bhalf(s):
         sb=1-s
         top=_ramp(sb,.92,1.0);bot=_ramp(1-sb,.95,1.0)
         return wk*_knots(sb,HB)*(1-.8*top*top)**.5*(1-.5*bot*bot)**.5
-    def bedge(sb):return .7+1.3*(1-_ramp(sb,.10,.35))                # rolled edge, deeper at the hips
-    def bfront(s,u):
-        sb=1-s;au=abs(u)
-        lumbar=1.5*math.exp(-((sb-.2)/.1)**2)*(1-u*u)
-        wing=_knots(sb,WG)*_ramp(au,.45,.9)
-        # r12: no quilting grooves in the geometry (they read as lumps and dents)
-        return bedge(sb)+(5.5+lumbar+wing)*_Rs(u)*_Es(s)
-    def bback(s,u):
-        return bedge(1-s)+(3.0+2.0*(1-u*u))*_Rs(u)*_Es(s)             # plain convex leather shell
-    def bow(sb):                                                       # side-view contour (cm, forward)
-        return 2.0*math.exp(-((sb-.2)/.16)**2)+3.0*_ramp(sb,.78,1.0)
-    def bfmat(s,u):
-        sb=1-s
-        return 1 if (abs(u)<.34 and .1<sb<.66) else 0     # r12: insert stays inside the bolsters
-    bus=_us(96)
-    V,F,M=_sweep_data(bpath,bus,bhalf,bfront,bback,bfmat,lambda s,u:0,0)
-    bcum,bN=_frame(bpath);bS=bcum[-1]
-    nb=len(bus);mb=len(bpath)
+    def bedge(sb):return .7+1.3*(1-_ramp(sb,.10,.35))
+    def Fb(s,u):
+        sb=1-s;lumbar=1.0*math.exp(-((sb-.24)/.1)**2)*(1-u*u)
+        return bedge(sb)+(3.2+lumbar)*_Rs(u)*_Es(s)
+    def bback(s,u):return bedge(1-s)+(3.0+2.0*(1-u*u))*_Rs(u)*_Es(s)
+    def bow(sb):return 2.0*math.exp(-((sb-.2)/.16)**2)+3.0*_ramp(sb,.78,1.0)
+    post=lambda v,s:(v[0],v[1]-bow(1-s),v[2])
+    clampu=lambda x,hw:max(-1.0,min(1.0,x/hw))
+    parts=[]            # (name, V, F, M, mats) in pre-shift coordinates
+    tubes=[]            # (name, points, radius_mm, material)
+    V,F,M=_sweep_data(bpath,_us(96),bhalf,Fb,bback,lambda s,u:0,lambda s,u:0,0)
+    nb=len(_us(96));mb=len(bpath)
     V=[(x,y-bow(1-bcum[(i//nb)%mb]/bS),z) for i,(x,y,z) in enumerate(V)]
-    sy_=d/2-max(v[1] for v in V);sz_=h-max(v[2] for v in V)   # rear on +d/2, top exactly h
-    V=[(x,y+sy_,z+sz_) for x,y,z in V]
-    _skin(mesh_object(o,"contoured_back",V,F,[MAIN,INS],face_mats=M,smooth=True))
+    parts.append(("contoured_back",V,F,M,blk))
+    # side bolsters -> shoulder wings
+    BW=5.8;HBo=[(0,4.5),(.1,6.5),(.45,7.0),(.6,7.5),(.68,5.5)]
+    bsb=(.05,.68)
+    xcb=lambda s:bhalf(s)-BW+.4
+    def bol_fr(sx,s,t,u):
+        x=sx*(xcb(s)+u*BW)
+        return Fb(s,clampu(x,bhalf(s)))+.4+_knots(1-s,HBo)*_Rs(u)**.7*_Et(t)
+    Pb=_sub(bpath,bcum,bN,1-bsb[1],1-bsb[0])
+    for sx in (-1,1):
+        V,F,M=_band(Pb,_us(22),lambda s,t,u,sx=sx:sx*(xcb(s)+u*BW),
+                    lambda s,t,u,sx=sx:bol_fr(sx,s,t,u),
+                    lambda s,t,u,sx=sx:.5*Fb(s,clampu(sx*(xcb(s)+u*BW),bhalf(s))),post=post)
+        parts.append(("back_side_bolster_%d"%sx,V,F,M,blk))
+        for ui,nm in ((-.6,"inner"),(.55,"outer")):         # red twin-needle stitch on the bolster
+            tubes.append(("back_bolster_stitch_%s_%d"%(nm,sx),
+                          [post((sx*(xcb(s)+ui*BW),a+na*bol_fr(sx,s,t,ui),z+nz*bol_fr(sx,s,t,ui)),s)
+                           for (a,z,na,nz,s,t) in Pb if .04<t<.96],2.0,red))
+    # recessed red centre insert, grey piping along the bolster seam, black channel tufting
+    isb=(.07,.66)
+    hib=lambda s:bhalf(s)-2*BW+1.1
+    ins_fr=lambda s,t,u:Fb(s,clampu(u*hib(s),bhalf(s)))+.35+1.0*_Rs(u)*_Et(t)
+    Pi=_sub(bpath,bcum,bN,1-isb[1],1-isb[0])
+    V,F,M=_band(Pi,_us(40),lambda s,t,u:u*hib(s),ins_fr,
+                lambda s,t,u:.5*Fb(s,clampu(u*hib(s),bhalf(s))),post=post)
+    parts.append(("back_centre_insert",V,F,M,red))
+    for sx in (-1,1):
+        tubes.append(("back_piping_%d"%sx,[post((sx*(xcb(s)-BW+.1),a+na*(Fb(s,clampu(xcb(s)-BW,bhalf(s)))+.7),
+                                                  z+nz*(Fb(s,clampu(xcb(s)-BW,bhalf(s)))+.7)),s)
+                                            for (a,z,na,nz,s,t) in Pb if isb[0]<1-s<isb[1]],3.8,grey))
+    for c,sbc in enumerate((.2,.32,.44,.56)):
+        k=min(range(len(Pi)),key=lambda i:abs(1-Pi[i][4]-sbc));a,z,na,nz,s,t=Pi[k]
+        us=[-.9+1.8*i/16 for i in range(17)]
+        tubes.append(("back_channel_%d"%c,[post((u*hib(s),a+na*(ins_fr(s,t,u)-.05),z+nz*(ins_fr(s,t,u)-.05)),s) for u in us],2.2,blk))
+    # pillows with straps
+    def surf(s,x):
+        best=Fb(s,clampu(x,bhalf(s)));sb=1-s
+        for sx in (-1,1):
+            u=(sx*x-xcb(s))/BW
+            if abs(u)<=1 and bsb[0]<sb<bsb[1]:
+                best=max(best,bol_fr(sx,s,(sb-bsb[0])/(bsb[1]-bsb[0]),u))
+        return best
+    for nm,sbc,ln,hw_p,th in (("headrest_pillow",.865,13.0,12.0,5.5),("lumbar_pillow",.255,17.0,12.5,6.5)):
+        kc=min(range(mb),key=lambda i:abs(1-bcum[i]/bS-sbc));sc=bcum[kc]/bS
+        a,z=bpath[kc];na,nz=bN[kc];oc=Fb(sc,0)-.6
+        ydir=(-math.sin(TH),-math.cos(TH))
+        st=(a+na*oc-ydir[0]*ln/2,z+nz*oc-ydir[1]*ln/2)
+        V,F,M,loop=_pillow_data(st,ydir,ln,hw_p,th)
+        bw_=bow(sbc)
+        parts.append((nm,[(x,y-bw_,zz) for x,y,zz in V],F,M,blk))
+        tubes.append((nm+"_piping",[(x,y-bw_,zz) for x,y,zz in loop],4.0,grey))
+        bh=bhalf(sc)
+        # r14 v2: the strap is a flat 3.2 cm band (0.36 cm thick) lying on the upholstery, not a cord
+        fr=[(hw_p-2.5,oc+.6)]+[(x,surf(sc,x)+.15) for x in [hw_p+.6+(bh-.6-hw_p-.6)*i/6 for i in range(7)]]
+        fr.append((bh+.25,0.0))
+        rear=[(x,-bback(sc,clampu(x,bh))-.15) for x in [(bh-.6)*(1-2*i/14) for i in range(15)]]
+        L=fr+rear+[(-x,off) for x,off in reversed(fr)]
+        V=[];n=len(L);e,hw_b=.18,1.6
+        for i,(x,off) in enumerate(L):
+            tx=L[(i+1)%n][0]-L[i-1][0];to=L[(i+1)%n][1]-L[i-1][1];tl=math.hypot(tx,to)
+            nx,no=-to/tl,tx/tl
+            for ee,ww in ((e,hw_b),(e,-hw_b),(-e,-hw_b),(-e,hw_b)):
+                xx,oo=x+nx*ee,off+no*ee
+                V.append((xx,a+na*oo+ydir[0]*ww-bw_,z+nz*oo+ydir[1]*ww))
+        F=[(i*4+c,i*4+(c+1)%4,((i+1)%n)*4+(c+1)%4,((i+1)%n)*4+c) for i in range(n) for c in range(4)]
+        parts.append((nm+"_strap",V,_orient(V,F),[0]*len(F),blk))
+    # shift so the rear is on +d/2 and the top exactly h
+    ymax=max(max(v[1] for pt_ in parts for v in pt_[1]),max(pt[1]+r/10 for _,pts,r,_ in tubes for pt in pts))
+    sy_=d/2-ymax;sz_=h-max(v[2] for v in parts[0][1])
+    for nm,V,F,M,mt in parts:
+        _set(mesh_object(o,nm,[(x,y+sy_,z+sz_) for x,y,z in V],F,[MAIN],face_mats=M,smooth=True),mt)
+    for nm,pts,r,mt in tubes:
+        _set(line(o,nm,[(x,y+sy_,z+sz_) for x,y,z in pts],r,MAIN),mt)
     def bpt(sb,u,off):
-        """World point on the back: fraction sb from the bottom, lateral u, offset off (+front)."""
         s=1-sb;k=min(range(len(bcum)),key=lambda i:abs(bcum[i]/bS-s))
         a,z=bpath[k];na,nz=bN[k]
         return (u*bhalf(bcum[k]/bS),a+na*off+sy_-bow(sb),z+nz*off+sz_)
-    def bfront_sb(sb,u):return bfront(1-sb,u)
-    ydir=(-math.sin(TH),-math.cos(TH))           # down the back
-    Bt=bpt(0,0,0)                                 # bottom of the back path line
-    # harness slots, neck + lumbar pillows sunk into the back surface
+    Bt=bpt(0,0,0)
+    # harness slots: charcoal bezel with a recessed black slot, above the insert
     for sx in (-1,1):
-        x,y,z=bpt(.715,sx*.3,0)
-        c=bfront_sb(.715,sx*.3)-.25
-        sl=cube(o,"harness_slot_%d"%sx,(2.8,.8,7),(x,y-math.cos(TH)*c,z+math.sin(TH)*c),"rubber_black",bevel_mm=2)
-        sl.rotation_euler[0]=-TH
-    # r12: the loose neck / lumbar pillows are gone (they read as blobs); the back's own lumbar
-    # contour and integrated headrest carry the shape.
-    # ---- contoured bucket seat ------------------------------------------------------
+        sb=.70;u=sx*.3;f=Fb(1-sb,u)
+        for nm,size,off,mt in (("harness_slot_bezel",(3.8,1.2,8.0),f+.1,SHELL),("harness_slot",(2.0,1.0,6.2),f+.12,"rubber_black")):
+            x,y,z=bpt(sb,u,0)
+            sl=cube(o,"%s_%d"%(nm,sx),size,(x,y-math.cos(TH)*off,z+math.sin(TH)*off),mt,bevel_mm=3)
+            sl.rotation_euler[0]=-TH
+    # ---- bucket seat: base cushion + raised side bolsters + recessed red insert ----------
     hw_s=min(27.0,w/2-8.5)
-    zs=mech_z+2+1.5                               # seat shell line (underside 1.5 below)
-    yr=Bt[1]-2.5                                  # seat rear runs under the back's lower front
-    Ls=SEAT_L;Rw,tw=9.0,75.0                      # r7: long soft waterfall
+    zs=mech_z+2+1.5
+    yr=Bt[1]-2.5
+    Ls=SEAT_L;Rw,tw=9.0,75.0
     spath=_trace((yr,zs),180,[("line",Ls-Rw*math.radians(tw)),("arc",Rw,tw)],.9)
+    scum,sN=_frame(spath)
     def shalf(s):return hw_s*(1-.05*_ramp(s,.72,1.0))
-    def sfront(s,u):
-        au=abs(u)
-        bol=5.0*_ramp(au,.6,.93)*(1-.55*_ramp(s,.55,.95))                  # crowned, fading forward
-        pad=7.0*(1-.5*_ramp(s,.78,1.0))                                     # padding thins over the roll
-        return .8+(pad+bol)*_Rs(u)*_Es(s)
-    V,F,M=_sweep_data(spath,_us(96),shalf,sfront,lambda s,u:1.5,
-                      lambda s,u:1 if (abs(u)<.4 and .1<s<.7) else 0,lambda s,u:2,2)
-    _skin(mesh_object(o,"bucket_seat",V,F,[MAIN,INS,SHELL],face_mats=M,smooth=True))
+    def Fs(s,u):return .8+5.2*(1-.45*_ramp(s,.78,1.0))*_Rs(u)*_Es(s)
+    V,F,M=_sweep_data(spath,_us(96),shalf,Fs,lambda s,u:1.5,lambda s,u:0,lambda s,u:1,1)
+    sm=mesh_object(o,"bucket_seat",V,F,[MAIN,SHELL],face_mats=M,smooth=True)
+    sm.data.materials[0]=blk
+    BWs=6.5
+    xcs=lambda s:shalf(s)-BWs+.4
+    def sbol_fr(sx,s,t,u):
+        x=sx*(xcs(s)+u*BWs)
+        return Fs(s,clampu(x,shalf(s)))+.4+5.5*(1-.55*_ramp(s,.5,.9))*_Rs(u)**.7*_Et(t)
+    Ps=_sub(spath,scum,sN,.03,.9)
+    for sx in (-1,1):
+        V,F,M=_band(Ps,_us(22),lambda s,t,u,sx=sx:sx*(xcs(s)+u*BWs),
+                    lambda s,t,u,sx=sx:sbol_fr(sx,s,t,u),
+                    lambda s,t,u,sx=sx:.5*Fs(s,clampu(sx*(xcs(s)+u*BWs),shalf(s))))
+        _set(mesh_object(o,"seat_side_bolster_%d"%sx,V,F,[MAIN],face_mats=M,smooth=True),blk)
+        for ui,nm in ((-.6,"inner"),(.55,"outer")):
+            _set(line(o,"seat_bolster_stitch_%s_%d"%(nm,sx),
+                      [(sx*(xcs(s)+ui*BWs),a+na*sbol_fr(sx,s,t,ui),z+nz*sbol_fr(sx,s,t,ui))
+                       for (a,z,na,nz,s,t) in Ps if .04<t<.96],2.0,MAIN),red)
+    his=lambda s:shalf(s)-2*BWs+1.1
+    sins_fr=lambda s,t,u:Fs(s,clampu(u*his(s),shalf(s)))+.35+1.1*_Rs(u)*_Et(t)
+    Psi=_sub(spath,scum,sN,.04,.95)
+    V,F,M=_band(Psi,_us(40),lambda s,t,u:u*his(s),sins_fr,lambda s,t,u:.5*Fs(s,clampu(u*his(s),shalf(s))))
+    _set(mesh_object(o,"seat_centre_insert",V,F,[MAIN],face_mats=M,smooth=True),red)
+    for sx in (-1,1):
+        _set(line(o,"seat_piping_%d"%sx,[(sx*(xcs(s)-BWs+.1),a+na*(Fs(s,clampu(xcs(s)-BWs,shalf(s)))+.7),
+                                           z+nz*(Fs(s,clampu(xcs(s)-BWs,shalf(s)))+.7))
+                                          for (a,z,na,nz,s,t) in Psi if .05<s<.9],3.8,MAIN),grey)
+    for c,sc in enumerate((.2,.36,.52,.68)):
+        k=min(range(len(Psi)),key=lambda i:abs(Psi[i][4]-sc));a,z,na,nz,s,t=Psi[k]
+        us=[-.9+1.8*i/16 for i in range(17)]
+        _set(line(o,"seat_channel_%d"%c,[(u*his(s),a+na*(sins_fr(s,t,u)-.05),z+nz*(sins_fr(s,t,u)-.05)) for u in us],2.2,MAIN),blk)
     seat_top=zs+8.0
     ymid=yr-Ls/2
-    # under-seat plate on the mechanism; side recline brackets to the back
     plate_z=zs-1.5-.7+.4
     cube(o,"under_seat_plate",(2*(hw_s-1),38,1.4),(0,ymid+2,plate_z),FR,bevel_mm=4)
     bx=hw_s-1+.8
@@ -353,32 +550,35 @@ def generate(p):
         cv.rotation_euler[1]=math.pi/2
     cube(o,"recline_lever",(1.2,14,2),(bx+2.4,Bt[1]-8,zs-.5),"rubber_black",bevel_mm=4)
     # ---- 4D armrests ----------------------------------------------------------------
+    # r14: steel bar under the seat -> one tapered charcoal shroud (wide at the foot, slimmer
+    # at the top) hiding the height column, height button, pad carrier and a shaped padded
+    # top (wider middle, rounded ends, domed) with red edge stitching.
     ax=w/2-5.0;ya=-2.0
     pad_base=seat_top+18.5
     under=plate_z-.7
-    tz=under-1.5;rb=4.0                           # support tube centre height, bend radius
     for sx in (-1,1):
-        # r12 (review: thin tube bracket floating under the seat): a conventional armrest
-        # bracket - a broad flat steel bar (6 x 1.6 cm) bolted flat under the seat plate and the
-        # tilt mechanism, a rectangular steel upright rising from its outer end, a black height-
-        # adjust cover over the upper half with a button, and the pad carrier on top.
         x0,x1=sx*9.0,sx*(ax+1.6)
-        bar_t=1.6;bar_c=under-bar_t/2+.2              # top .2 cm into the seat plate
+        bar_t=1.6;bar_c=under-bar_t/2+.2
         cube(o,"arm_bracket_bar_%d"%sx,(abs(x1-x0),6.0,bar_t),((x0+x1)/2,ya,bar_c),FR,bevel_mm=3)
-        zb=bar_c-bar_t/2;zt=pad_base-2.1+.2           # upright: bar bottom .. into the carrier
-        zm=seat_top-1.0                               # cover starts a little below the seat top
-        cube(o,"arm_upright_%d"%sx,(3.2,5.0,zm+.5-zb),(sx*ax,ya,(zb+zm+.5)/2),FR,bevel_mm=3)
-        cube(o,"arm_adjust_cover_%d"%sx,(4.4,6.4,zt-zm),(sx*ax,ya,(zm+zt)/2),"rubber_black",bevel_mm=6)
-        cube(o,"arm_adjust_button_%d"%sx,(1.0,2.4,1.4),(sx*(ax+2.6),ya+1.0,zt-4.5),"rubber_black",bevel_mm=3)
+        zb=bar_c-bar_t/2-.4;zt=pad_base-2.1+.2;zm=(zb+zt)/2
+        _loft(o,"arm_upright_cover_%d"%sx,sx*ax,ya,[(zb,5.0,7.4),(zm,4.5,6.2),(zt,3.9,5.2)],SHELL)
+        cube(o,"arm_adjust_button_%d"%sx,(2.2,1.2,1.3),(sx*ax,ya-2.6-.3,zt-3.2),"rubber_black",bevel_mm=3)
         cube(o,"arm_pad_carrier_%d"%sx,(7.5,17,1.6),(sx*ax,ya,pad_base-1.3),FR,bevel_mm=5)
         apath=_trace((ya+13.5,pad_base),180,[("line",27)],1.0)
-        V,F,M=_sweep_data(apath,_us(16),lambda s:5.0,lambda s,u:1.0+2.6*_R(u)*_E(s),
-                          lambda s,u:1.0,lambda s,u:0,lambda s,u:0,0,shift=(sx*ax,0,0))
-        _skin(mesh_object(o,"arm_pad_%d"%sx,V,F,[MAIN],face_mats=M,smooth=True))
-    set_dynamic(o,component_rules={"topology":"racing-style gaming chair: five-star base with twin-wheel casters, gas lift in a tapered socket, contoured bucket seat with crowned bolsters, a quilted woven centre panel and a long waterfall front, one-piece sculpted racing-shell back with torso bolsters, shoulder wings and a tapered integrated headrest, quilted woven centre panel and harness slots, oval neck and lumbar pillows, side recline brackets, 4D armrests on bent tube supports with adjuster sleeves and domed pads",
+        ahalf=lambda s:5.0*min(1.0,1.04*(.62+.38*max(0.0,1-abs(2*s-1)**3)**.5))
+        afr=lambda s,u:1.0+2.5*_Rs(u)**.8*_Es(s)
+        V,F,M=_sweep_data(apath,_us(16),ahalf,afr,lambda s,u:1.0,lambda s,u:0,lambda s,u:0,0,shift=(sx*ax,0,0))
+        _set(mesh_object(o,"arm_pad_%d"%sx,V,F,[MAIN],face_mats=M,smooth=True),blk)
+        acum,aN=_frame(apath);aS=acum[-1]
+        for ui in (-.72,.72):
+            _set(line(o,"arm_pad_stitch_%d_%d"%(sx,int(ui>0)),
+                      [(sx*ax+ui*ahalf(acum[k]/aS),apath[k][0]+aN[k][0]*afr(acum[k]/aS,ui),apath[k][1]+aN[k][1]*afr(acum[k]/aS,ui))
+                       for k in range(len(apath)) if .1<acum[k]/aS<.9],1.8,MAIN),red)
+    set_dynamic(o,component_rules={"topology":"racing-style gaming chair: five-star base with twin-wheel casters, gas lift in a tapered socket, bucket seat with raised side bolsters and a recessed red centre insert that follows the cushion and waterfall, racing back with raised side bolsters flaring into shoulder wings, a recessed red centre insert with grey piping, red twin stitching and channel tufting, harness slots, strapped headrest and lumbar pillows with piping, side recline brackets, 4D armrests with tapered shrouds and shaped padded tops",
                                    "material_slots":{"upholstery":MAIN,"insert":INS,"shell":SHELL,"frame":FR,"casters":"rubber_black"}},
                 support_surfaces=[])
     return o
+
 
 
 def install(register):

@@ -1,27 +1,27 @@
 """Original independent topology: Small abstract human standing figurine on plinth with articulated silhouette.
 
+2026-11-19 repair r14: matte abstract Scandinavian-style stoneware sculpture (smooth loft body with
+skirt fold ridges, arms as soft relief, featureless head, opaque rounded plinth); see small().
 2026-11-18 repair r12: rebuilt as a glazed standing figure in a long dress with clasped hands,
-a face and a glazed hair cap on a simple plinth (see small()); the r10 notes below are history.
+a face and a glazed hair cap on a simple plinth; the notes below are history.
 2026-11-17 repair r10: rebuilt as a smooth stylised ceramic sculpture instead of primitive
-cylinders. Every body part is a turned or ellipsoid solid that overlaps its neighbour: feet, tapered
-legs, an oval turned torso with hips, waist and rounded shoulders, shoulder / elbow joints, tapered
-arms with hands, a neck, an egg-shaped head with nose and a hair bun, on a stepped turned plinth.
-Lacquer body choices are rendered as the matching glazed stoneware (ceramic_sage / ceramic)."""
+cylinders. Lacquer body choices are rendered as the matching stoneware (ceramic_sage / ceramic)."""
 import math
 from interior_engine.catalog.modeling import root
-from interior_engine.catalog.items.lamp import lathe,rod
+from interior_engine.catalog.items.lamp import lathe
 from interior_engine.catalog.items._night14_contract import install_form
 
-def _glaze(name):
- """Round-12: glossy glazed-stoneware Form-local variants (low roughness, a narrow colour ramp so
- the fine ceramic speckle reads as a smooth glaze instead of raw clay noise)."""
+
+def _matte(name):
+ """Round-14: matte (high roughness) Form-local stoneware variants, so neither body nor plinth
+ shows specular blobs and nothing reads as glazed glass."""
  from interior_engine.catalog.items.tableware import material_variant
- spec={"lacquer_sage":("ceramic_sage",("#879479","#97A38A")),
-       "lacquer_cream":("ceramic",("#E2D9C9","#EEE7D9")),
-       "charcoal":("ceramic_charcoal",("#3C3A37","#4A4844"))}
+ spec={"lacquer_sage":("ceramic_sage",("#86927A","#949F88")),
+       "lacquer_cream":("ceramic",("#DED5C5","#E9E1D3")),
+       "charcoal":("ceramic_charcoal",("#3E3C39","#4A4844"))}
  if name not in spec:return None
  base,ramp=spec[name]
- return material_variant(base,"figurine_glaze_r12_"+name,ramp=ramp,rough=.14,bump_strength=.04)
+ return material_variant(base,"figurine_matte_r14_"+name,ramp=ramp,rough=.78,bump_strength=.12)
 
 
 def _use(ob,mat):
@@ -30,61 +30,134 @@ def _use(ob,mat):
  return ob
 
 
-def _ellipsoid(o,part,c,r,mat,glaze=None):
+def _mesh(o,part,verts,faces,mat):
+ """Closed smooth mesh (vertices in metres) with normals recomputed outward."""
+ import bpy,bmesh
+ from interior_engine.catalog.modeling import attach
+ from interior_engine.materials.pbr import create
+ me=bpy.data.meshes.new(part);me.from_pydata(verts,[],faces);me.update()
+ bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:]);bm.to_mesh(me);bm.free()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob)
+ attach(ob,o,part)
+ for poly in me.polygons:poly.use_smooth=True
+ me.materials.append(create(mat))
+ return ob
+
+
+def _rings_to_faces(rings,seg):
+ faces=[]
+ for a,b in zip(rings,rings[1:]):
+  if len(a)==1:faces+=[(a[0],b[(i+1)%seg],b[i]) for i in range(seg)]
+  elif len(b)==1:faces+=[(a[i],a[(i+1)%seg],b[0]) for i in range(seg)]
+  else:faces+=[(a[i],a[(i+1)%seg],b[(i+1)%seg],b[i]) for i in range(seg)]
+ return faces
+
+
+def _loft(o,part,sections,mat,seg=96,folds=None):
+ """Oval-section loft. sections: (z, rx, ry) in cm; rx==0 makes a pole.
+ folds(z_cm, theta) -> relative radial offset (vertical fold ridges)."""
+ verts=[];rings=[]
+ for z,rx,ry in sections:
+  if rx<1e-4:
+   rings.append([len(verts)]);verts.append((0.0,0.0,z/100));continue
+  ring=[]
+  for i in range(seg):
+   a=2*math.pi*i/seg;f=1+(folds(z,a) if folds else 0)
+   ring.append(len(verts));verts.append((rx*f*math.cos(a)/100,ry*f*math.sin(a)/100,z/100))
+  rings.append(ring)
+ return _mesh(o,part,verts,_rings_to_faces(rings,seg),mat)
+
+
+def _sweep(o,part,ctrl,radii,mat,seg=24,n=28):
+ """Smooth tube along a Catmull-Rom path (cm) with interpolated radii and rounded closed ends."""
+ from mathutils import Vector
+ C=[Vector(c) for c in ctrl];P=[C[0]*2-C[1]]+C+[C[-1]*2-C[-2]]
+ m=len(ctrl)-1;pts=[];rr=[]
+ for j in range(n+1):
+  u=j/n*m;i=min(int(u),m-1);t=u-i
+  p0,p1,p2,p3=P[i],P[i+1],P[i+2],P[i+3]
+  pts.append(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t**3))
+  rr.append(radii[i]+(radii[i+1]-radii[i])*t)
+ tans=[(pts[min(j+1,n)]-pts[max(j-1,0)]).normalized() for j in range(n+1)]
+ up=Vector((0,0,1)) if abs(tans[0].z)<.9 else Vector((1,0,0))
+ nrm=(up-tans[0]*up.dot(tans[0])).normalized()
+ verts=[];rings=[]
+ def ring(c,r,nv,tv):
+  bv=tv.cross(nv);ids=[]
+  for i in range(seg):
+   a=2*math.pi*i/seg;v=c+(nv*math.cos(a)+bv*math.sin(a))*r
+   ids.append(len(verts));verts.append(tuple(x/100 for x in v))
+  return ids
+ frames=[]
+ for j in range(n+1):
+  tv=tans[j];nrm=(nrm-tv*nrm.dot(tv)).normalized();frames.append((pts[j],rr[j],nrm.copy(),tv))
+ c,r,nv,tv=frames[0]
+ rings.append([len(verts)]);verts.append(tuple(x/100 for x in c-tv*r))
+ for q in (.55,.87):rings.append(ring(c-tv*r*math.sqrt(1-q*q),r*q,nv,tv))
+ for c,r,nv,tv in frames:rings.append(ring(c,r,nv,tv))
+ c,r,nv,tv=frames[-1]
+ for q in (.87,.55):rings.append(ring(c+tv*r*math.sqrt(1-q*q),r*q,nv,tv))
+ rings.append([len(verts)]);verts.append(tuple(x/100 for x in c+tv*r))
+ return _mesh(o,part,verts,_rings_to_faces(rings,seg),mat)
+
+
+def _ellipsoid(o,part,c,r,mat,matte=None):
  prof=[(math.sin(math.pi*i/16),-math.cos(math.pi*i/16)) for i in range(17)]
  prof[0]=(0,-1.0);prof[-1]=(0,1.0)
  ob=lathe(o,part,prof,mat,32)
  ob.scale=tuple(r);ob.location=tuple(v/100 for v in c)
- return _use(ob,glaze)
+ return _use(ob,matte)
+
+
+def _arc(cx,cz,rad,a0,a1,steps=5):
+ return [(cx+rad*math.cos(a0+(a1-a0)*i/steps),cz+rad*math.sin(a0+(a1-a0)*i/steps)) for i in range(steps+1)]
 
 
 def small(p):
- """Round-12 repair (review: a crude mannequin with tube legs, a block torso, no face, a stiff
- A-pose, tiny slipper feet, matte speckled clay and a mismatched dark metal base). Now a
- conventional glazed-stoneware figurine of a standing woman in a long dress:
- - one smooth turned body (oval section): a flared full-length skirt standing on its hem,
-   a waist with a raised sash, bust and sloping shoulders, no legs or feet;
- - relaxed arms falling from rounded shoulders, elbows slightly out, the hands clasped in front
-   of the waist;
- - a neck and an egg-shaped head with a nose, chin and a contrasting glazed hair cap with a
-   low chignon at the back;
- - glossy glaze (sage / cream body; charcoal hair) on a simple turned plinth: the metal_dark
-   trim becomes a charcoal glazed plinth, brass and oak stay brass and oak."""
+ """Round-14 repair (review: wooden-mannequin head / neck / arms with ball joints and a nose-only
+ face, glossy hair cap with specular blobs, a glassy halo at the plinth bottom edge, a plain
+ cone dress and tiny hands). Now a stylised modern decor sculpture of a standing woman in matte
+ stoneware (contemporary Scandinavian style):
+ - one smooth oval-section loft body: a hem standing on the plinth, a flared skirt with soft
+   vertical fold ridges, waist, chest, sloping shoulders and a natural neck;
+ - arms are smooth swept forms pressed into the body as soft relief (no joints), meeting in
+   softly modelled clasped hands at the waist;
+ - an abstract smooth egg head without facial details and a low bun at the back, in the same
+   matte body glaze (no glossy hair cap);
+ - a solid opaque turned plinth with tightly rounded edges (no smooth-shading halo); metal_dark
+   trim is a matte charcoal stoneware plinth, brass and oak stay brass and oak."""
  o=root("figurine_small")
  w,d,h=p["width"],p["depth"],p["height"]
  b,t=p["body"],p["trim"]
- body_glaze=_glaze(b);fm=b if body_glaze is None else "ceramic_sage"
- hair_glaze=_glaze("charcoal")
- # Simple turned plinth (top at zp) with a softly rounded top edge.
+ body=_matte(b);fm=b if body is None else "ceramic_sage"
+ # Solid turned plinth (top at zp): small rounded bottom edge, softer rounded top edge.
  r0=min(w*.43,d*.5);zp=2.9*min(1.0,h/29)
- pl=lathe(o,"display_plinth",[(0,0),(r0,0),(r0,zp*.8),(r0-.12,zp*.95),(r0-.35,zp),(0,zp)],
-          "ceramic_charcoal" if t=="metal_dark" else t,64)
- if t=="metal_dark":_use(pl,hair_glaze)
- # Figure designed 24.57 cm tall above the plinth (hair-cap top), scaled to fit h exactly.
- k=(h-zp)/24.57
+ rb,rt=.12,.35
+ prof=[(0,0)]+_arc(r0-rb,rb,rb,-math.pi/2,0,4)+_arc(r0-rt,zp-rt,rt,0,math.pi/2,6)+[(0,zp)]
+ pl=lathe(o,"display_plinth",prof,"ceramic_charcoal" if t=="metal_dark" else t,96)
+ if t=="metal_dark":_use(pl,_matte("charcoal"))
+ # Figure designed 24.55 units tall above the plinth (bun top), scaled to fit h exactly.
+ k=(h-zp)/24.55
  def P(x,y,z):return (x*k,y*k,zp+z*k)
- # Dress body: hem 0.1 into the plinth, flared skirt, waist, bust, shoulders closing at the neck.
- prof=[(0,-.1),(3.3,-.1),(3.45,.25),(3.35,1.0),(3.0,3.5),(2.55,7.0),(2.1,10.5),(1.7,12.9),
-       (1.6,13.8),(1.72,15.0),(2.0,16.6),(2.02,17.6),(1.85,18.55),(1.35,19.25),(.75,19.65),(0,19.75)]
- tor=_use(lathe(o,"dress_body",[(r*k,zp+z*k) for r,z in prof],fm,64),body_glaze)
- tor.scale=(1,.7,1)
- # raised sash at the waist (same oval section)
- sash=[(0,zp+13.35*k),(1.74*k,zp+13.4*k),(1.78*k,zp+13.75*k),(1.74*k,zp+14.1*k),(0,zp+14.15*k)]
- sh=_use(lathe(o,"waist_sash",sash,fm,64),body_glaze);sh.scale=(1,.7,1)
+ secs=[(-.1,0,0),(-.1,3.2,2.55),(.05,3.38,2.68),(.4,3.42,2.72),(1.0,3.3,2.62),(3.0,3.0,2.36),
+       (5.0,2.74,2.15),(7.0,2.5,1.95),(9.0,2.25,1.75),(11.0,2.0,1.55),(12.6,1.8,1.38),(13.5,1.7,1.3),
+       (14.3,1.72,1.3),(15.2,1.82,1.36),(16.2,1.98,1.44),(17.2,2.08,1.44),(18.1,2.1,1.36),
+       (18.8,1.95,1.24),(19.35,1.55,1.06),(19.75,1.05,.86),(20.05,.8,.72),(20.5,.7,.66),
+       (21.2,.67,.64),(21.9,.66,.64),(22.0,0,0)]
+ def folds(z,a):
+  zz=(z-zp)/k
+  amp=0.0 if zz>12.8 else .085*min(1.0,(12.8-zz)/11.0)**1.2
+  return amp*((.5+.5*math.cos(9*a+.3))**6-.2256)
+ _use(_loft(o,"figure_body",[(zp+z*k,rx*k,ry*k) for z,rx,ry in secs],fm,96,folds),body)
+ # Arms as soft relief merged into the sides of the body, meeting at the clasped hands.
  for s in (-1,1):
   tag="left" if s<0 else "right"
-  _ellipsoid(o,"shoulder_"+tag,P(s*1.75,0,18.45),(.6*k,.55*k,.6*k),fm,body_glaze)
-  _use(rod(o,"upper_arm_"+tag,P(s*1.8,0,18.4),P(s*2.2,.25,14.9),.5*k,.42*k,fm,32,.2*k),body_glaze)
-  _ellipsoid(o,"elbow_"+tag,P(s*2.2,.25,14.9),(.42*k,.42*k,.42*k),fm,body_glaze)
-  _use(rod(o,"forearm_"+tag,P(s*2.2,.25,14.9),P(s*.55,-1.35,13.75),.42*k,.34*k,fm,32,.15*k),body_glaze)
- _ellipsoid(o,"clasped_hands",P(0,-1.45,13.7),(.8*k,.45*k,.55*k),fm,body_glaze)
- # Neck, head (nose and chin), glazed hair cap and chignon.
- _use(lathe(o,"neck",[(0,zp+19.2*k),(.55*k,zp+19.2*k),(.5*k,zp+21.2*k),(0,zp+21.2*k)],fm,32),body_glaze)
- _ellipsoid(o,"head",P(0,-.1,22.6),(1.3*k,1.45*k,1.7*k),fm,body_glaze)
- _ellipsoid(o,"nose",P(0,-1.5,22.45),(.18*k,.25*k,.38*k),fm,body_glaze)
- _ellipsoid(o,"chin",P(0,-.85,21.35),(.6*k,.35*k,.45*k),fm,body_glaze)
- _ellipsoid(o,"hair_cap",P(0,.15,22.95),(1.38*k,1.5*k,1.62*k),"ceramic_charcoal",hair_glaze)
- _ellipsoid(o,"hair_chignon",P(0,1.45,22.4),(.8*k,.65*k,.7*k),"ceramic_charcoal",hair_glaze)
+  ctrl=[P(s*1.8,0,18.55),P(s*2.12,.05,17.1),P(s*2.02,0,15.4),P(s*1.55,-.85,14.5),P(s*.55,-1.42,14.05)]
+  _use(_sweep(o,"arm_"+tag,ctrl,[.46*k,.42*k,.38*k,.36*k,.34*k],fm),body)
+ _ellipsoid(o,"clasped_hands",P(0,-1.48,14.05),(.78*k,.42*k,.5*k),fm,body)
+ # Abstract smooth head (no facial features) and a low bun, same matte glaze.
+ _ellipsoid(o,"head",P(0,.05,22.9),(1.15*k,1.3*k,1.6*k),fm,body)
+ _ellipsoid(o,"hair_bun",P(0,1.0,23.85),(.72*k,.68*k,.7*k),fm,body)
  return o
 
 def install(register):

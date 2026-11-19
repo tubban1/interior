@@ -224,58 +224,128 @@ def _rh_ring(V,F,x0,x1,y0,y1,t,z0,z1):
   k1=(k+1)%4
   F.extend([(b+8+k,b+8+k1,b+12+k1,b+12+k),(b+k,b+4+k,b+4+k1,b+k1),(b+k,b+k1,b+8+k1,b+8+k),(b+4+k,b+12+k,b+12+k1,b+4+k1)])
 
+def _rh_brushed(f):
+ # range_hood only: brushed-metal copy of the finish. The pbr grain noise (already stretched along
+ # X, i.e. along the baked tile U) also drives a colour ramp into Base Color and a stronger bump,
+ # so long directional brush streaks survive the GLB bake instead of a smooth grey gradient.
+ import bpy
+ from interior_engine.materials.pbr import create,rgba
+ name="Interior/range_hood_brushed_"+f
+ m=bpy.data.materials.get(name)
+ if m is not None:return m
+ m=create(f).copy();m.name=name;nt=m.node_tree;nodes=list(nt.nodes)
+ p=next(n for n in nodes if n.type=="BSDF_PRINCIPLED")
+ tex=next((n for n in nodes if n.type=="TEX_NOISE"),None)
+ lo,hi={"stainless":("#A4A39E","#D8D7D3"),"metal_dark":("#34332E","#5C5B53")}.get(f,("#8E8D87","#DDDCD6"))
+ if tex is not None:
+  tex.inputs["Detail"].default_value=3.0
+  mul=next((n for n in nodes if n.type=="VECT_MATH"),None)
+  if mul is not None:mul.inputs[1].default_value=(.03,1.0,.2)
+  ramp=nt.nodes.new("ShaderNodeValToRGB")
+  ramp.color_ramp.elements[0].position=.3;ramp.color_ramp.elements[0].color=rgba(lo)
+  ramp.color_ramp.elements[1].position=.7;ramp.color_ramp.elements[1].color=rgba(hi)
+  nt.links.new(tex.outputs["Fac"],ramp.inputs["Fac"]);nt.links.new(ramp.outputs["Color"],p.inputs["Base Color"])
+ p.inputs["Roughness"].default_value=.3;m.roughness=.3
+ bump=next((n for n in nodes if n.type=="BUMP"),None)
+ if bump is not None:
+  bump.inputs["Strength"].default_value=.25;bump.inputs["Distance"].default_value=.00004
+ m.diffuse_color=tuple((x+y)/2 for x,y in zip(rgba(lo)[:3],rgba(hi)[:3]))+(1.0,)
+ return m
+
+def _rh_set(ob,m):
+ ob.data.materials[0]=m
+ for poly in ob.data.polygons:poly.use_smooth=True   # bevel arcs smooth; weighted normals keep flats flat
+ return ob
+
+def _rh_shell(o,part,V,F,m,bevel_cm,segments=4,angle=40):
+ # range_hood only: closed mesh with recalculated outward normals and a smooth rolled edge.
+ import bpy,bmesh
+ from interior_engine.catalog.modeling import attach
+ me=bpy.data.meshes.new(part);me.from_pydata([(x/100,y/100,z/100) for x,y,z in V],[],F);me.update()
+ bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob);attach(ob,o,part)
+ me.materials.append(m)
+ for poly in me.polygons:poly.use_smooth=True
+ bv=ob.modifiers.new("rolled_edge","BEVEL");bv.width=bevel_cm/100;bv.segments=segments
+ bv.limit_method="ANGLE";bv.angle_limit=math.radians(angle)
+ ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
+ return ob
+
 def range_hood(p):
- from interior_engine.catalog.items._decor import mesh_object
- from interior_engine.catalog.items.tableware import material_variant
  w,d,h=p["width"],p["depth"],p["height"];o=root("range_hood_integrated");f=p["finish"]
- # 2026-11-17 repair r9 (stepped notches between rim and canopy, plain capped box chimney on a
- # thin collar, thick-plate canopy under a short chimney, crowded controls and a purposeless
- # rail, one uniform finish): a slim box-canopy wall hood with a telescopic chimney.
- # - the canopy is ONE 4.8 cm box (no separate rim bars, so no seams to misalign) with an inset
- #   top service panel and a one-piece shadow-gap lip underneath around the filters;
- # - a full-width black glass fascia carries five centred touch keys; the rail is gone;
- # - a tapered plinth (sloped front and sides, vertical back on the wall) leads into a taller
- #   two-stage telescopic chimney: outer sleeve, then a slightly slimmer satin inner sleeve that
- #   is an open tube showing the duct collar instead of a flat cap;
- # - canopy 5.6 cm of the height, chimney the rest.
- # Everything stays inside width x depth x height.
- yF=-d/2+.3;yB=d/2;CZ0=.8;CT=5.6
- cube(o,"hood_canopy",(w,yB-yF,CT-CZ0),(0,(yF+yB)/2,(CZ0+CT)/2),f,2.0)
- cube(o,"canopy_top_panel",(w-3.0,yB-.05-(yF+1.5),.25),(0,(yF+1.5+yB-.05)/2,CT+.025),f,.8)
- V=[];F=[];_rh_ring(V,F,-w/2+.3,w/2-.3,yF+.3,yB-.3,2.3,0.0,CZ0+.2)
- mesh_object(o,"hood_underside_lip",V,F,[f],smooth=False,bevel_mm=1.0)
- # Underside inside the lip: centre spine with lights, two baffle filters with pull latches.
- ix=w/2-2.6;iy0=yF+2.6;iy1=yB-2.6;ym=(iy0+iy1)/2;L=iy1-iy0
- cube(o,"filter_centre_spine",(5.0,L+.2,.9),(0,ym,.6),f,.6)
- fw=ix+.1-2.4;fx=2.4+fw/2
+ # 2026-11-19 repair r14 (review: chimney a plain box ending above a pyramid, smooth grey finish
+ # without grain, faceted shading and stray seams, filters / lights invisible, stepped double
+ # lip). A wall box-canopy hood with a telescopic duct cover:
+ # - the canopy is ONE closed formed shell (5-sided profile: back, flat top, vertical front band,
+ #   a forward-down sloped light facet, bottom) with a 1 cm rolled edge, and a 2.4 cm deep
+ #   recessed underside tray (no rim bars, plates or lips, so no seam lines);
+ # - the sloped facet faces the viewer: two LED lamps in dark bezels and, between them, a dark
+ #   intake grille with stainless louvres, so lights and filtering read from front views too;
+ # - in the underside tray: two framed stainless baffle filters over a dark plenum;
+ # - a black glass control strip on the front band with four round buttons and a power key;
+ # - the chimney (slimmer than r14 v1) stands directly on the canopy top against the wall: lower
+ #   outer sleeve, a slightly slimmer upper inner sleeve overlapping 4 cm into it with a dark joint
+ #   gasket, and a top cap flange that ends exactly at the stated height;
+ # - all metal uses a brushed copy of the finish (directional streaks survive the GLB bake).
+ M=_rh_brushed(f);MD=_rh_mat("metal_dark")
+ yF=-d/2+.8;yB=d/2;CT=8.0;RZ=2.4;mg=3.0;CH=4.0;CL=5.0;yc=yF+CL
+ x0,x1=-w/2,w/2;ix0,ix1=x0+mg,x1-mg;iy0,iy1=yc+mg,yB-mg
+ prof=[(yB,0),(yc,0),(yF,CH),(yF,CT),(yB,CT)]
+ V=[(x0,y,z) for y,z in prof]+[(x1,y,z) for y,z in prof]
+ V+=[(ix0,iy0,0),(ix1,iy0,0),(ix1,iy1,0),(ix0,iy1,0),(ix0,iy0,RZ),(ix1,iy0,RZ),(ix1,iy1,RZ),(ix0,iy1,RZ)]
+ F=[(0,1,2,3,4),(9,8,7,6,5),(4,0,5,9),(14,15,16,17)]+[(k,k+1,k+6,k+5) for k in (1,2,3)]
+ out=[1,6,5,0]
+ for k in range(4):
+  k1=(k+1)%4
+  F+=[(out[k],10+k,10+k1,out[k1]),(10+k,14+k,14+k1,10+k1)]
+ _rh_shell(o,"hood_canopy",V,F,M,1.0,5,30)
+ # Sloped light facet: unit outward normal n, facet midpoint, rotations that put a cylinder axis
+ # (local Z) or a cube's thin local Y on n.
+ ln=math.hypot(CL,CH);ny,nz=-CH/ln,-CL/ln;my,mz=(yF+yc)/2,CH/2
+ th_cyl=math.atan2(-ny,nz);th_box=math.atan2(nz,ny)
+ def on_facet(ob,off,th):
+  ob.location=(ob.location[0],(my+ny*off)/100,(mz+nz*off)/100);ob.rotation_euler[0]=th;return ob
+ lx=min(w*.3,w/2-6.0)
+ for i,s in enumerate((-1,1)):
+  on_facet(_rh_set(cylinder(o,"lamp_bezel_%d"%i,1.7,.6,(s*lx,0,0),"metal_dark",40,.2),MD),-.1,th_cyl)
+  on_facet(cylinder(o,"led_lamp_%d"%i,1.25,.5,(s*lx,0,0),"glass_opal",40,.12),.05,th_cyl)
+ gw=2*(lx-2.8);gl=3.4
+ on_facet(_rh_set(cube(o,"front_intake_grille",(gw,.4,gl),(0,0,0),"metal_dark",.1),MD),-.1,th_box)
+ ns=max(6,int((gw-1.2)/1.0));step=(gw-1.2)/(ns-1)
+ for i in range(ns):
+  on_facet(_rh_set(cube(o,"grille_louvre_%02d"%i,(.35,.3,gl-.6),(-gw/2+.6+i*step,0,0),f,.08),M),.15,th_box)
+ # Underside tray: two framed baffle filters over a dark plenum, centre bar between them.
+ fy0=iy0+1.3;fy1=iy1-1.3;fx0=.9;fx1=ix1-1.3;fw=fx1-fx0;fl=fy1-fy0;fym=(fy0+fy1)/2
+ _rh_set(cube(o,"filter_centre_bar",(2*fx0+.4,fl+1.0,RZ+.1-.6),(0,fym,(.6+RZ+.1)/2),f,.3),M)
  for s in (-1,1):
-  cube(o,"lower_grease_filter_%d"%s,(fw,L+.16,.65),(s*fx,ym,.675),"metal_dark",.4)
-  pitch=2.0;nb=max(3,int((fw-1.6)/pitch))
-  boxes(o,"filter_baffles_%d"%s,[((1.0,L-2.4,.5),(s*fx+(i-(nb-1)/2)*pitch,ym,.42)) for i in range(nb)],"stainless",.8,2)
-  cube(o,"filter_latch_%d"%s,(4.5,1.4,.4),(s*fx,iy0+2.6,.3),"rubber_black",.5)
- for i,y in enumerate((ym-L*.27,ym+L*.27)):
-  cylinder(o,"work_light_%d"%i,1.7,.3,(0,y,.2),"glass_opal",32,.2)
- # Black glass fascia across the canopy front with five centred touch keys.
- cube(o,"control_strip",(w-3.0,.45,CT-CZ0-1.6),(0,-d/2+.275,(CZ0+CT)/2),"glass_ceramic_black",.5)
- boxes(o,"touch_keys",[((1.2,.2,.3),((i-2)*2.6,-d/2+.1,(CZ0+CT)/2)) for i in range(5)],"glass_opal",.2,2)
- # 2026-11-18 repair r12 (review: open tray chimney top with an exposed duct collar, a bevelled
- # notch where a small plinth met the rear rim, a short two-stage telescopic stack of boxes):
- # a conventional pyramid chimney hood. One sloped frustum rises from almost the whole canopy
- # top (front and side slopes, vertical back flush with the canopy back, so no step or notch)
- # into ONE closed chimney box against the wall that runs to the full height with a plain closed
- # top (the duct is hidden inside it). Canopy, filters, lights and fascia are unchanged.
- cw_=min(max(22.0,w*.42),34.0);cd=min(d*.5,26.0)
- zA=CT+.05;zT=min(CT+12.05,CT+.05+(h-CT)*.42);yb=yB-.02
- bx0=w/2-3.0;by0=yF+3.0                       # frustum base: 3 cm inside the canopy front / sides
- tx=cw_/2+.25;ty=yb-cd-.25                    # frustum top: just wider than the chimney
- V=[(-bx0,by0,zA),(bx0,by0,zA),(-bx0,yb,zA),(bx0,yb,zA),
-    (-tx,ty,zT),(tx,ty,zT),(-tx,yb,zT),(tx,yb,zT)]
- F=[(0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5)]
- mesh_object(o,"chimney_transition",V,F,[f],smooth=False,bevel_mm=1.2)
- # One closed chimney box, seated .15 cm into the frustum top, up to exactly h.
- zL=zT-.15
- cube(o,"chimney",(cw_,cd,h-zL),(0,yB-cd/2,(zL+h)/2),f,1.5)
+  fxm=s*(fx0+fw/2)
+  V=[];F=[];_rh_ring(V,F,fxm-fw/2,fxm+fw/2,fy0,fy1,.8,.5,RZ+.1)
+  _rh_shell(o,"filter_frame_%d"%s,V,F,M,.15,2)
+  cube(o,"filter_plenum_%d"%s,(fw-1.4,fl-1.4,.4),(fxm,fym,RZ-.1),"metal_dark",.1)
+  pitch=1.8;nb=max(3,int((fw-1.6-.9)/pitch)+1);span=(nb-1)*pitch
+  for i in range(nb):
+   _rh_set(cube(o,"filter_baffle_%d_%02d"%(s,i),(.9,fl-1.5,1.6),(fxm-span/2+i*pitch,fym,.75+.8),f,.2),M)
+  _rh_set(cube(o,"filter_pull_tab_%d"%s,(5.0,1.2,.5),(fxm,fy0+.4,.45),"metal_dark",.15),MD)
+ # Front control strip on the vertical band: black glass, four round buttons and a power key.
+ sw=min(w-16.0,30.0);ys=-d/2+.4;zc=(CH+CT)/2+.05
+ cube(o,"control_strip",(sw,.6,2.0),(0,ys+.3,zc),"glass_ceramic_black",.5)
+ for i in range(4):
+  b=cylinder(o,"control_button_%d"%i,.6,.5,(-sw/2+3.0+i*2.8,-d/2+.25,zc),"stainless",32,.12)
+  b.rotation_euler[0]=math.pi/2
+ cube(o,"power_key",(2.6,.5,.9),(sw/2-3.0,-d/2+.25,zc),"stainless",.15)
+ cylinder(o,"power_indicator",.22,.2,(sw/2-5.2,-d/2+.35,zc),"glass_opal",16,0).rotation_euler[0]=math.pi/2
+ # Telescopic chimney standing on the canopy top against the wall.
+ cw_=min(max(20.0,w*.38),30.0);cd=min(d*.45,22.0);zJ=CT+(h-CT)*.55
+ _rh_set(cube(o,"chimney_lower_sleeve",(cw_,cd,zJ-CT+.3),(0,yB-.02-cd/2,(CT-.3+zJ)/2),f,.4),M)
+ iw,idp=cw_-1.2,cd-.6;yi=yB-.1-idp/2;zi0=zJ-4.0;zi1=h-.6
+ _rh_set(cube(o,"chimney_upper_sleeve",(iw,idp,zi1-zi0),(0,yi,(zi0+zi1)/2),f,.3),M)
+ cube(o,"chimney_joint_gasket",(iw+.12,idp+.12,.35),(0,yi,zJ+.075),"rubber_black",.05)
+ _rh_set(cube(o,"chimney_top_cap",(iw+.6,idp+.25,.6),(0,yB-.05-(idp+.25)/2,h-.3),f,.2),M)
  return o
+
+def _rh_mat(name):
+ from interior_engine.materials.pbr import create
+ return create(name)
 
 def door(p):
  # Round-10 repair: a real flush door leaf. Veneered core held 1.5 mm behind solid-wood edge

@@ -251,46 +251,67 @@ def _r6_disc_grid(parent,part,centers,radius,z_low,z_high,material,seg=12):
  attach(ob,parent,part);me.materials.append(create(material))
  return ob
 
+def _r14_shell(parent,part,xo,zo0,zo1,xi,zi0,zi1,yf,yb,back_t,mat,bevel_mm):
+ """Round-14 (built_in_niche only): one closed, welded rectangular shell (cm), symmetric in x.
+ Outer section x +-xo, z zo0..zo1; inner opening x +-xi, z zi0..zi1; front face at yf, back at yb.
+ back_t None -> an open ring (face frame); otherwise an open-front tray whose back is back_t thick."""
+ def rect(x,z0,z1,y):return [(-x,y,z0),(x,y,z0),(x,y,z1),(-x,y,z1)]
+ V=rect(xo,zo0,zo1,yf)+rect(xi,zi0,zi1,yf)+rect(xo,zo0,zo1,yb)+rect(xi,zi0,zi1,yb if back_t is None else yb-back_t)
+ OF,IF,OB,IB=0,4,8,12;F=[]
+ for k in range(4):
+  n=(k+1)%4
+  F.append((OF+k,OF+n,IF+n,IF+k))          # front ring
+  F.append((OF+k,OB+k,OB+n,OF+n))          # outer walls
+  F.append((IF+k,IF+n,IB+n,IB+k))          # inner walls
+  if back_t is None:F.append((OB+k,IB+k,IB+n,OB+n))   # back ring
+ if back_t is not None:F+=[(OB+3,OB+2,OB+1,OB+0),(IB+0,IB+1,IB+2,IB+3)]
+ me=bpy.data.meshes.new(part);me.from_pydata([(x/100,y/100,z/100) for x,y,z in V],[],F);me.update()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob);attach(ob,parent,part)
+ _r11_finish_mesh(ob,me,mat,30)
+ bv=ob.modifiers.new("real_edge_radius","BEVEL");bv.width=bevel_mm/1000;bv.segments=3
+ bv.limit_method="ANGLE";bv.angle_limit=math.radians(40)
+ ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
+ return ob
+
+def _r14_led_glow():
+ # warm 2700 K LED diffuser that reads lit (same idea as strip_light's r13 glow), niche only
+ m=_r11_mat("bulb_opal","niche_led_glow_r14",color="#F7ECDC",rough=.42)
+ pr=next(n for n in m.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
+ pr.inputs["Emission Strength"].default_value=8.0
+ return m
+
 def built_in_niche(p):
- # Round-12 repair (review: a vertical LED strip read as a door handle with no door, LED rails
- # crossed the shelves, and a big white box with an oversized flange read as a cabinet).
- # Now a plain prefabricated timber niche insert: one solid-timber box (sides, head, floor and
- # back, all in the finish) recessed in the wall, a slim 4.3 cm timber trim frame on the wall
- # face whose inner edge laps 3 mm over the box, two shelves housed into the sides and back, two
- # flush puck downlights in the head, and steel fixing angles on both sides that screw the box to
- # the wall studs. No LED strips or rails cross the opening. Outside size is unchanged (w x d x h).
+ # Round-14 repair (review: black fixing tabs read as clips, a paler top lid with an uneven rear
+ # overhang, and a closed oak box that read as a freestanding bookcase with invisible lights).
+ # Now a recessed wall-niche insert: one welded face-frame ring (the only part proud of the wall,
+ # full w x h) around a one-piece timber lining tray (same finish and grain on every face, lapped
+ # 1.5 mm by the frame), housed in a plain matte gypsum back box that is all you see from
+ # behind (no fixing hardware, no lip). The recess is lit: a warm LED line just behind the head of
+ # the frame and two flush LED downlight discs in the lining head. Outside size unchanged.
  w,d,h=p["width"],p["depth"],p["height"];o=root("built_in_niche_rect");f=p["finish"]
- fw,ft=4.3,1.5                     # trim width / thickness (front face at y=-d/2)
- ox,oz0,oz1=w/2-4.0,4.0,h-4.0      # inner (box) opening: x +-ox, z oz0..oz1
- bt=1.8                            # box board thickness
- y0=-d/2+1.0                       # box front edge (0.5 cm inside the trim)
- # trim frame: full-height jambs, head and sill between them (0.2 cm into each jamb)
- for s in (-1,1):cube(o,"trim_jamb_%s"%s,(fw,ft,h),(s*(w/2-fw/2),-d/2+ft/2,h/2),f,1.5)
- for nm,zc in (("trim_sill",fw/2),("trim_head",h-fw/2)):
-  cube(o,nm,(w-2*fw+.4,ft,fw),(0,-d/2+ft/2,zc),f,1.5)
- # timber box: sides run the full depth; head, floor and the back panel are housed between them
- # (0.1-0.2 cm into the neighbouring boards, so no two boards share a face)
- yb=d/2-.1-bt                      # back panel front face (its rear face 1 mm inside the sides)
- for s in (-1,1):cube(o,"box_side_%s"%s,(bt,d/2-y0,oz1-oz0+2*bt+.4),(s*(ox+bt/2),(y0+d/2)/2,h/2),f,1.2)
- for nm,zc in (("box_floor",oz0-bt/2),("box_head",oz1+bt/2)):
-  cube(o,nm,(2*ox+.2,yb+.2-y0,bt),(0,(y0+yb+.2)/2,zc),f,1.2)
- cube(o,"box_back",(2*ox+.4,bt,oz1-oz0+.4),(0,yb+bt/2,h/2),f,1.0)
- # shelves housed 0.2 cm into the sides and the back, set 1 cm back from the box front
- sy0=y0+1.0;sy1=yb+.2
+ fw,ft,bt=5.5,1.8,1.8              # frame width / frame thickness / lining thickness
+ yf=-d/2                           # wall face = frame front
+ xi,zi0,zi1=w/2-fw+.15,fw-.15,h-fw+.15        # lining inner (frame laps it 1.5 mm)
+ xo,zo0,zo1=xi+bt,zi0-bt,zi1+bt               # lining outer
+ ly0,ly1=yf+ft-.1,d/2-.6                      # lining front (0.1 into frame) / back
+ _r14_shell(o,"face_frame",w/2,0,h,w/2-fw,fw,h-fw,yf,yf+ft,None,f,2.5)
+ _r14_shell(o,"niche_lining",xo,zo0,zo1,xi,zi0,zi1,ly0,ly1,bt,f,1.5)
+ _r14_shell(o,"plaster_back_box",xo+.55,zo0-.55,zo1+.55,xo+.05,zo0-.05,zo1+.05,ly0,d/2,.5,"stone_light",1.5)
+ # two shelves housed 0.2 cm into the lining sides and back, set 1.2 cm behind the frame
+ sy0,sy1=yf+ft+1.2,ly1-bt+.2
  for i,zs in enumerate((h*.36,h*.66)):
-  cube(o,"display_shelf_%d"%i,(2*ox+.4,sy1-sy0,2.4),(0,(sy0+sy1)/2,zs),f,1.5)
- # two flush puck downlights in the head (trim ring 0.4 cm proud, opal lens)
- zh=oz1
+  cube(o,"display_shelf_%d"%i,(2*xi+.4,sy1-sy0,2.4),(0,(sy0+sy1)/2,zs),f,1.5)
+ glow=_r14_led_glow()
+ # LED line: aluminium profile let 0.5 mm into the lining head just behind the frame, opal diffuser below
+ ly=yf+ft+1.4
+ cube(o,"led_profile",(2*xi-2.0,1.6,.8),(0,ly,zi1-.35),"metal_light",.3)
+ _r11_use(cube(o,"led_line_diffuser",(2*xi-2.6,1.1,.5),(0,ly,zi1-.95),"bulb_opal",.6),glow)
+ # two flush downlight discs mid-depth in the lining head
+ yc=(sy0+ly1-bt)/2
  for s in (-1,1):
-  x=s*ox*.5
-  cylinder(o,"downlight_trim_%s"%s,3.0,.6,(x,0,zh+.1),"stainless",48,1.0)
-  cylinder(o,"downlight_%s"%s,2.3,.3,(x,0,zh-.3),"bulb_opal",48,.6)
- # steel fixing angles: a leg screwed to each box side and a leg against the stud behind the trim
- for s in (-1,1):
-  xo=ox+bt
-  for j,zc in enumerate((h*.25,h*.75)):
-   cube(o,"fixing_angle_side_%s_%d"%(s,j),(.4,6.0,8.0),(s*(xo+.15),-d/2+ft+4.5,zc),"metal_dark",.5)
-   cube(o,"fixing_angle_stud_%s_%d"%(s,j),(min(2.0,w/2-xo-.2),.4,8.0),(s*(xo+min(2.0,w/2-xo-.2)/2),-d/2+ft+7.3,zc),"metal_dark",.5)
+  x=s*xi*.5
+  cylinder(o,"downlight_trim_%s"%s,3.0,.4,(x,yc,zi1-.15),"stainless",48,.8)
+  _r11_use(cylinder(o,"downlight_%s"%s,2.3,.3,(x,yc,zi1-.4),"bulb_opal",48,.6),glow)
  return o
 
 def ceiling_panel(p):
@@ -344,6 +365,70 @@ def _r10_rrect_loop(hx,hy,r,z,steps=4):
    pts.append((sx*(hx-r)+r*math.cos(a),sy*(hy-r)+r*math.sin(a),z))
  return pts+[pts[0]]
 
+# Round-14 (floor_finish only): richer mid-tone heathered wool field (linen = warm camel/taupe,
+# metal_dark = graphite) with a visible pile: ~1 cm tuft speckle, soft nap shading patches (the pile
+# direction, slightly elongated along Y) and a stronger pile bump; binding a dark contrasting tape.
+def _r14_binding(parent,part,w,d,mat,a=1.6,hz=.75,rc=4.0,steps=8,m=24,e=.55):
+ """Round-14 (floor_finish only): welded, closed binding-tape tube swept round a rounded
+ rectangle. Outer edge exactly at w/2, d/2 (corner radius rc), tape a cm half-width, flattened
+ (superellipse exponent e) section 2*hz tall resting on the floor."""
+ hx,hy,r=w/2-a,d/2-a,rc-a;path=[]
+ for sx,sy,a0 in ((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)):
+  for k in range(steps+1):
+   t=math.radians(a0+90*k/steps);path.append((sx*(hx-r)+r*math.cos(t),sy*(hy-r)+r*math.sin(t),math.cos(t),math.sin(t)))
+ V=[];F=[];n=len(path)
+ for x,y,nx,ny in path:
+  for j in range(m):
+   f=2*math.pi*j/m;c,s_=math.cos(f),math.sin(f)
+   u=a*math.copysign(abs(c)**e,c);v=hz+hz*math.copysign(abs(s_)**e,s_)
+   V.append((x+nx*u,y+ny*u,v))
+ for i in range(n):
+  for j in range(m):
+   i2,j2=(i+1)%n,(j+1)%m;F.append((i*m+j,i2*m+j,i2*m+j2,i*m+j2))
+ me=bpy.data.meshes.new(part);me.from_pydata([(x/100,y/100,z/100) for x,y,z in V],[],F);me.update()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob);attach(ob,parent,part)
+ return _r11_finish_mesh(ob,me,mat,70)
+
+_R14_CARPET={"linen":(("#64503C","#9C8062"),("#2E2620","#463A30")),
+             "metal_dark":(("#3C3A37","#6A6761"),("#171615","#2A2826"))}
+
+def _r14_carpet_mats(base,fin):
+ import bpy as _b
+ from interior_engine.materials.pbr import rgba
+ fr,er=_R14_CARPET[fin]
+ fk="carpet_field_r14_"+fin;new=_b.data.materials.get("Interior/"+fk) is None
+ fm=_r11_mat(base,fk,ramp=fr,bump_strength=.85)
+ if new:
+  nt=fm.node_tree;ns,lk=nt.nodes,nt.links
+  geo=next(n for n in ns if n.type=="NEW_GEOMETRY")
+  for n in ns:
+   if n.type=="TEX_NOISE":n.inputs["Scale"].default_value=11.0     # heather cells ~9 cm
+   if n.type=="TEX_VORONOI":n.inputs["Scale"].default_value=105.0  # tufts ~1 cm
+   if n.type=="MIX_RGB":n.inputs[0].default_value=.6                # stronger tuft speckle
+  ramp=next(n for n in ns if n.type=="VALTORGB")
+  pr=next(n for n in ns if n.type=="BSDF_PRINCIPLED")
+  st=ns.new("ShaderNodeVectorMath");st.operation="MULTIPLY";st.inputs[1].default_value=(1.0,.42,1.0)
+  lk.new(geo.outputs["Position"],st.inputs[0])
+  nap=ns.new("ShaderNodeTexNoise");nap.inputs["Scale"].default_value=16.0
+  nap.inputs["Detail"].default_value=3.0;nap.inputs["Roughness"].default_value=.55
+  lk.new(st.outputs["Vector"],nap.inputs["Vector"])
+  nr=ns.new("ShaderNodeValToRGB")
+  nr.color_ramp.elements[0].position=.3;nr.color_ramp.elements[0].color=rgba("#D8D4CE")
+  nr.color_ramp.elements[1].position=.7;nr.color_ramp.elements[1].color=(1,1,1,1)
+  lk.new(nap.outputs["Fac"],nr.inputs["Fac"])
+  mx=ns.new("ShaderNodeMixRGB");mx.blend_type="MULTIPLY";mx.inputs[0].default_value=1.0
+  lk.new(ramp.outputs["Color"],mx.inputs[1]);lk.new(nr.outputs["Color"],mx.inputs[2])
+  lk.new(mx.outputs["Color"],pr.inputs["Base Color"])
+  pr.inputs["Sheen Tint"].default_value=rgba(fr[1])
+ bk="carpet_binding_r14_"+fin;newb=_b.data.materials.get("Interior/"+bk) is None
+ em=_r11_mat(base,bk,ramp=er,rough=.7)
+ if newb:
+  # dark tape must stay dark: the stock wool sheen (light tint) bleached it grey at grazing angles
+  bp=next(n for n in em.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
+  bp.inputs["Sheen Weight"].default_value=.08;bp.inputs["Sheen Tint"].default_value=rgba(er[1])
+  bp.inputs["Specular IOR Level"].default_value=.3
+ return fm,em
+
 def floor_finish(p):
  # Round-12 repair (review: flat cream colour with no pile, a printed-looking pink border stripe,
  # and a hard 1.45 cm slab with a dark rim that read as a mat). Now a plain wool carpet:
@@ -358,10 +443,8 @@ def floor_finish(p):
  w,d=p["width"],p["depth"];o=root("floor_finish_carpet")
  fin=p["finish"] if p["finish"] in _R12_CARPET_TONES else "linen"
  base=_R10_CARPET[fin][0]
- framp,eramp=_R12_CARPET_TONES[fin]
- fmat=_r11_mat(base,"carpet_field_r12_"+fin,ramp=framp) if framp else create(base)
- emat=_r11_mat(base,"carpet_edge_r12_"+fin,ramp=eramp)
- body=cube(o,"carpet_body",(w-1.6,d-1.6,1.0),(0,0,.5),base,0)
+ fmat,emat=_r14_carpet_mats(base,fin)
+ body=cube(o,"carpet_body",(w-3.2,d-3.2,1.0),(0,0,.5),base,0)
  bv=body.modifiers.new("soft_pile_edge","BEVEL");bv.width=.0035;bv.segments=4
  body.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
  _r11_use(body,fmat)
@@ -386,7 +469,9 @@ def floor_finish(p):
  sheet=mesh_object(o,"pile_tufts",V,F,[base],smooth=True)
  _r11_use(sheet,fmat)
  # serged edge cord round the whole perimeter (outer edge exactly at w/2, d/2; sits on the floor)
- _r11_use(line(o,"edge_binding",_r10_rrect_loop(w/2-.6,d/2-.6,1.0,.6),6.0,base),emat)
+ # Round-14: a 3.2 cm wide, 1.5 cm high rolled binding tape in a dark contrasting colour with
+ # softly rounded corners (outer edge exactly at w/2, d/2); it wraps the body edge and pile rim.
+ _r14_binding(o,"edge_binding",w,d,emat)
  return o
 
 def air_conditioner(p):
@@ -482,7 +567,8 @@ def install(register):
   if (family,form)==("ceiling_panel","acoustic"):md["bbox_cm"]={"min":[-30,-30,-16],"max":[30,30,0],"size":[60,60,16]}
   if (family,form)==("air_conditioner","ceiling_cassette"):md["bbox_cm"]={"min":[-33,-33,-24.99],"max":[33,33,0],"size":[66,66,24.99]}
   # Round-10 repair: the carpet is 1.45 cm thick (border band / binding top), not width-tall.
-  if (family,form)==("floor_finish","carpet"):md["bbox_cm"]={"min":[-100,-80,0],"max":[100,80,1.45],"size":[200,160,1.45]}
+  # Round-14: the rolled binding now tops out at 1.5 cm.
+  if (family,form)==("floor_finish","carpet"):md["bbox_cm"]={"min":[-100,-80,0],"max":[100,80,1.5],"size":[200,160,1.5]}
   # Round-11 repair: real default-parameter bounds of the rebuilt towel rail, vanity (door pulls,
   # mixer), washbasin (mixer), radiator (plumbed valves) and thermostat.
   _R11_BBOX={("towel_rail","bar"):([-30,-4.2,0],[30,4.2,5.2]),

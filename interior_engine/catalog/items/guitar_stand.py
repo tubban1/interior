@@ -1,58 +1,85 @@
-"""Tripod guitar stand: turned hub, three splayed legs on rubber feet, one continuous U-shaped
-foam-sleeved lower cradle, and a straight telescoping mast ending in a foam-padded neck yoke."""
+"""Tripod guitar stand: matte black cast hub over three 120-degree splayed legs on rubber boots,
+a V-shaped bent-tube lower cradle clamped to the mast with two long foam-sleeved upturned arms, and
+a telescoping mast ending in a foam-lined cast neck fork with a wire safety latch."""
 import math
-from interior_engine.catalog.modeling import root,cylinder,line
+from interior_engine.catalog.modeling import root,cylinder,line,cube
 from interior_engine.catalog.items._night14_contract import install_form
 
 def single(p):
- # 2026-11-18 repair r12: simplified to the conventional tripod stand and made symmetric about
- # x=0. The turned round hub sits at the point where all three legs have the same plan length, the
- # mast rises exactly vertically from it, the lower cradle is ONE bent tube passing through the hub
- # (mirror-symmetric arms with upturned lips), and the neck yoke is a bent foam-covered U on a
- # turned collar. Tubes are powder-coated (trim), hub/clamp castings take the body finish, foam has
- # a textured variant. Front is -y. Outer size = width x depth x height (feet reach +-w/2 and
- # +-d/2, yoke foam tops out at h).
+ # 2026-11-19 repair r14: the mast stands exactly on the hub, which sits at the centroid of a true
+ # 120-degree tripod (rear foot on +y, two front feet at +-60 degrees). The lower cradle is a real
+ # V/U bent-tube yoke in front of the mast (clamped by a collar + bracket) whose two long arms run
+ # out over the front legs and curve up into foam-covered lips. The neck yoke is a cast saddle with
+ # two prongs, foam lining and a wire safety latch. All main hardware is matte black powder-coated
+ # metal; the body finish is only a small accent (clamp knob + thin hub band), trim tints the tubes
+ # when it is not the default dark metal, foam
+ # is dark grey rubber. Front is -y. Outer size = width x depth x height.
  o=root("guitar_stand_single")
  w,d,h=p["width"],p["depth"],p["height"]
  b,t=p["body"],p["trim"]
  from interior_engine.catalog.items.tableware import material_variant,use_material
- foam=material_variant("rubber_black","guitar_stand_foam_r12",ramp=("#1A1C1F","#383B40"),rough=.95,bump_strength=.55)
- fr=2.6                               # rubber foot radius
- fx,fy=w/2-fr,d/2-fr
- # hub y where the two front legs and the rear leg have equal plan length
- y0=-fx*fx/(4*fy)
- hz=h*.26                             # hub centre height
- cylinder(o,"turned_leg_hub",3.4,7.5,(0,y0,hz),b,32,1.2)
- cylinder(o,"hub_top_cap",2.2,1.2,(0,y0,hz+4.1),b,32,.4)
- feet=[(-fx,-fy),(fx,-fy),(0,fy)]
- for i,(x,y) in enumerate(feet):
+ blk=material_variant("metal_dark","guitar_stand_matte_black_r14",ramp=("#141517","#26282B"),rough=.48)
+ foam=material_variant("rubber_black","guitar_stand_foam_r14",ramp=("#2A2C30","#3D4045"),rough=.96,bump_strength=.6)
+ def hw(ob):return use_material(ob,blk)
+ def tube(ob):return ob if t!="metal_dark" else use_material(ob,blk)
+ # --- tripod: rear foot reaches +d/2, front feet reach +-w/2, all three at the same radius R
+ fr=2.6
+ R=(w/2-fr)/math.sin(math.radians(60))
+ yh=d/2-fr-R                          # hub (and mast) centre
+ hz=h*.285                            # hub centre height
+ hw(cylinder(o,"cast_leg_hub",3.2,7.0,(0,yh,hz),"metal_dark",40,1.5))
+ # small body-finish accent band around the hub (the knob takes the same finish)
+ cylinder(o,"hub_accent_band",3.32,.9,(0,yh,hz+1.4),b,40,.2)
+ hw(cylinder(o,"hub_bottom_cap",2.3,1.4,(0,yh,hz-3.9),"metal_dark",32,.4))
+ for i,a in enumerate((90,210,330)):
+  ux,uy=math.cos(math.radians(a)),math.sin(math.radians(a))
+  x,y=R*ux,yh+R*uy
   cylinder(o,"rubber_foot_%d"%i,fr,2.4,(x,y,1.2),"rubber_black",32,6)
-  dx,dy=x,y-y0;L=math.hypot(dx,dy)
-  # leg starts 1.6 cm inside the hub wall, ends inside the foot
-  line(o,"splayed_leg_%d"%i,[(dx/L*1.8,y0+dy/L*1.8,hz-2.0),(x,y,1.8)],11,t)
-  cylinder(o,"leg_end_cap_%d"%i,1.4,1.0,(x,y,2.6),"rubber_black",24,.3)
- # straight telescoping mast: lower tube, clamp with knob, upper tube, yoke collar
- zc=h-10.0
- zk=hz+(zc-hz)*.45
- line(o,"mast_lower_tube",[(0,y0,hz+3.5),(0,y0,zk+1.0)],13,t)
- cylinder(o,"height_clamp",1.9,3.2,(0,y0,zk),b,32,.6)
- kn=cylinder(o,"clamp_knob_stem",.5,2.6,(0,y0+2.9,zk),t,16,.2);kn.rotation_euler[0]=math.pi/2
- kb=cylinder(o,"clamp_knob",1.3,1.2,(0,y0+4.6,zk),b,24,.4);kb.rotation_euler[0]=math.pi/2
- line(o,"mast_upper_tube",[(0,y0,zk-1.0),(0,y0,zc+.5)],10,t)
- cylinder(o,"yoke_collar",1.7,3.4,(0,y0,zc),b,32,.6)
- # foam U-yoke: rounded bottom bar sits in the collar top, prongs rise to z=h
- yw=3.8;rr=1.3
- use_material(line(o,"padded_neck_yoke",[(-yw,y0,h-rr),(-yw,y0,zc+3.6),(-yw+.6,y0,zc+2.2),(-yw+1.8,y0,zc+1.6),
-      (yw-1.8,y0,zc+1.6),(yw-.6,y0,zc+2.2),(yw,y0,zc+3.6),(yw,y0,h-rr)],rr*10,"rubber_black"),foam)
- # one continuous bent cradle tube through the hub, mirror-symmetric arms with upturned lips
- ya=y0-11.0;za=hz+3.0;yl=-(d/2)+2.4
- ax=9.5
- tube=[(-ax,yl,za+7.0),(-ax,yl+.6,za+1.4),(-ax+.8,ya,za),(-4.5,y0-4.5,hz+1.2),(-1.5,y0-2.0,hz+1.0),
-       (1.5,y0-2.0,hz+1.0),(4.5,y0-4.5,hz+1.2),(ax-.8,ya,za),(ax,yl+.6,za+1.4),(ax,yl,za+7.0)]
- line(o,"cradle_tube",tube,8,t)
+  tube(line(o,"splayed_leg_%d"%i,[(1.8*ux,yh+1.8*uy,hz-2.0),(x,y,2.0)],11,t))
+  # rubber boot sleeved over the last 5 cm of the leg, seated in the foot
+  L=math.hypot(R-1.8,hz-4.0);k=5.0/L
+  use_material(line(o,"leg_rubber_boot_%d"%i,[(x,y,1.9),(x-(R-1.8)*ux*k,y-(R-1.8)*uy*k,2.0+(hz-4.0)*k)],15,"rubber_black"),foam)
+ # --- telescoping mast, exactly vertical above the hub centre
+ zs=h-10.0                            # yoke saddle bottom
+ zk=hz+(zs-hz)*.48                    # height clamp
+ tube(line(o,"mast_lower_tube",[(0,yh,hz+3.0),(0,yh,zk+1.0)],13,t))
+ tube(line(o,"mast_upper_tube",[(0,yh,zk-1.0),(0,yh,zs-1.0)],10,t))
+ hw(cylinder(o,"height_clamp",1.8,3.2,(0,yh,zk),"metal_dark",32,.6))
+ kn=hw(cylinder(o,"clamp_knob_stem",.45,2.4,(0,yh+2.6,zk),"metal_dark",16,.2));kn.rotation_euler[0]=math.pi/2
+ kb=cylinder(o,"clamp_knob_accent",1.3,1.0,(0,yh+4.1,zk),b,12,.3);kb.rotation_euler[0]=math.pi/2
+ # --- neck yoke: collar, cast saddle, two prongs, foam lining, safety latch
+ hw(cylinder(o,"yoke_collar",1.7,3.0,(0,yh,zs-1.3),"metal_dark",32,.6))
+ hw(cube(o,"yoke_saddle",(10.4,3.8,2.2),(0,yh,zs+1.1),"metal_dark",4))
+ px=4.35;pt=zs+8.3                    # prong centre x, prong top
  for s,n in ((-1,"left"),(1,"right")):
-  sleeve=[(s*4.2,y0-4.9,hz+1.25),(s*(ax-.8),ya,za),(s*ax,yl+.6,za+1.4),(s*ax,yl,za+6.4)]
-  use_material(line(o,"cradle_foam_"+n,sleeve,18,"rubber_black"),foam)
+  hw(cube(o,"yoke_prong_"+n,(1.3,3.4,pt-zs-1.3),(s*px,yh,(zs+1.3+pt)/2),"metal_dark",4))
+  use_material(cube(o,"yoke_foam_side_"+n,(1.0,2.8,5.0),(s*3.25,yh,pt-2.6),"rubber_black",3),foam)
+ use_material(cube(o,"yoke_foam_bottom",(7.6,3.0,1.4),(0,yh,zs+2.8),"rubber_black",3),foam)
+ lr=.35;lt=h-lr
+ hw(line(o,"yoke_safety_latch",[(-px,yh,pt-.5),(-px,yh,lt-1.4),(-px+.35,yh,lt-.6),(-px+1.0,yh,lt),
+     (px-1.0,yh,lt),(px-.35,yh,lt-.6),(px,yh,lt-1.4),(px,yh,pt-.5)],lr*10,"metal_dark"))
+ for s,n in ((-1,"left"),(1,"right")):
+  pv=hw(cylinder(o,"latch_pivot_"+n,.55,3.8,(s*px,yh,pt-.9),"metal_dark",16,.2));pv.rotation_euler[0]=math.pi/2
+ # --- lower cradle: V bent tube clamped in front of the mast, long foam arms with upturned lips
+ zc=hz+6.0
+ hw(cylinder(o,"cradle_collar",1.9,3.4,(0,yh,zc),"metal_dark",32,.6))
+ hw(cube(o,"cradle_bracket",(4.0,2.6,2.4),(0,yh-2.9,zc),"metal_dark",3))
+ fo=1.5                               # foam sleeve radius
+ ex=w*.22                             # arm end half-spread
+ ax0,ay0=2.2,yh-5.3                   # where the V bend turns into the arm
+ ey=-d/2+fo+3.0
+ for _ in range(6):                   # arm end y so the foam lip just reaches -d/2
+  L=math.hypot(ex-ax0,ey-ay0);ux,uy=(ex-ax0)/L,(ey-ay0)/L
+  ey=-d/2+fo-2.7*uy
+ lip=lambda s,k,dz:(s*(ex+ux*k),ey+uy*k,zc+dz)
+ def side(s):
+  return [(s*.9,yh-4.4,zc),(s*ax0,ay0,zc),(s*(ax0+(ex-ax0)*.5),(ay0+ey)/2,zc+.2),(s*ex,ey,zc+.4),
+          lip(s,1.5,1.0),lip(s,2.3,2.6),lip(s,2.6,4.6)]
+ left,right=side(-1),side(1)
+ tube(line(o,"cradle_tube",left[::-1]+right,9,t))
+ for s,n in ((-1,"left"),(1,"right")):
+  sv=side(s)
+  use_material(line(o,"cradle_foam_"+n,[(s*2.9,ay0+uy/ux*.7,zc+.03)]+sv[2:-1]+[lip(s,2.7,5.2)],fo*10,"rubber_black"),foam)
  return o
 
 def install(register):

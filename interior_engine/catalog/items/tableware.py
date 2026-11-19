@@ -545,9 +545,120 @@ def place_setting(p):
     return o
 
 
+def _r14_glass_mat(key, color, alpha, transmission=.5, rough=.05, spec=.85, ior=1.5):
+    """2026-11-19 r14, tableware/glass only (new material names, so place_setting's cached
+    'glass_tumbler_plain' / 'water_blend' are untouched). Alpha-blended, single-sided film with a
+    light blue-grey tint, IOR 1.5, low roughness and a raised specular level so the rim, heel and
+    wall catch the key light. Transmission 0.5 (not higher): the QA rig converts any material with
+    transmission > 0.5 to a raytraced refractive lens, which rendered the r3 tumbler as an opaque
+    grey-green solid; at 0.5 the film stays a see-through glass in EEVEE and three.js."""
+    import bpy
+    name = "Interior/" + key
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    m = material_variant("glass", key, color=color, rough=rough, transmission=transmission, preview_alpha=alpha)
+    p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    p.inputs["Alpha"].default_value = alpha
+    p.inputs["IOR"].default_value = ior
+    p.inputs["Specular IOR Level"].default_value = spec
+    m.surface_render_method = "BLENDED"
+    m.use_raytrace_refraction = False
+    m.use_backface_culling = True
+    return m
+
+
+def _r14_water_mat(key="glass_r14_water", color="#C6E4EE", rough=.02, transmission=.9):
+    """Transmissive still water (transmission 0.9, IOR 1.333), light blue body colour."""
+    m = material_variant("water_clear", key, color=color, rough=rough, transmission=transmission, preview_alpha=.35)
+    p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    p.inputs["IOR"].default_value = 1.333
+    p.inputs["Specular IOR Level"].default_value = .7
+    return m
+
+
+def _r14_tumbler(o, part, R, H, wall, fill, seg=96):
+    """2026-11-19 r14 tableware/glass tumbler / highball (review: wall an invisible grey haze with no
+    rim, thickness or refraction; water an opaque milky solid with a flat top; base a dark smudge).
+    One watertight turned glass body traced counter-clockwise:
+      - a thick solid base (0.8-1.2 cm) with a 2 mm punt underneath and a rounded heel (r 4 mm);
+      - a tapered wall of the real wall thickness;
+      - a rolled rim bead: a circle of radius 0.75 x wall centred on the wall, outer edge exactly at
+        R and its top exactly at H (bbox unchanged), slightly thicker than the wall like a fire-
+        polished rim;
+      - the inside wall runs down into a 3.5 mm fillet onto the inner floor.
+    Rim bead and base carry denser films of the same tint, the wall a lighter one. Water follows the
+    inner wall / fillet 0.4 mm inside it (no coincident faces) and climbs ~1.2 mm up the wall in a
+    meniscus before flattening out."""
+    b = wall * .75                       # rim bead radius
+    r_c = R - b                          # bead centre radius (outer bead edge = R)
+    z_c = H - b                          # bead centre height (bead top = H)
+    r_top = r_c + wall / 2               # outer wall radius at the bead
+    rb = R * .86                         # outer radius at the heel
+    rh = .4                              # heel radius
+    floor_t = min(1.2, max(.8, .11 * H))
+    punt = .2
+    a0, a1 = math.radians(-40), math.radians(220)
+    z_bead0 = z_c + b * math.sin(a0)
+
+    def r_out(z):
+        return rb + (r_top - rb) * (z - rh) / (z_c - rh)
+
+    prof = [(0, punt), (rb * .3, punt * .92), (rb * .55, punt * .6), (rb * .75, punt * .22), (rb - rh - .08, .015)]
+    prof += [(rb - rh + rh * math.sin(math.pi / 2 * k / 6), rh - rh * math.cos(math.pi / 2 * k / 6)) for k in range(7)]
+    n_out = 18
+    z_last = z_bead0 - .2
+    zo = [rh + (z_last - rh) * k / n_out for k in range(1, n_out + 1)]
+    if min(abs(z - floor_t) for z in zo) > .1:       # ring at the top of the solid base (base film edge)
+        zo = sorted(zo + [floor_t])
+    prof += [(r_out(z), z) for z in zo]
+    n_bead0 = len(prof)
+    nb = 20
+    prof += [(r_c + b * math.cos(a0 + (a1 - a0) * k / nb), z_c + b * math.sin(a0 + (a1 - a0) * k / nb)) for k in range(nb + 1)]
+    n_bead1 = len(prof)
+    fr = .35
+    z_in_top = z_c + b * math.sin(a1) - .2
+    z_in_bot = floor_t + fr
+    ri = lambda z: r_out(z) - wall
+    n_in = 16
+    inner = [(ri(z_in_top - (z_in_top - z_in_bot) * k / n_in), z_in_top - (z_in_top - z_in_bot) * k / n_in) for k in range(n_in + 1)]
+    prof += inner
+    rf = ri(z_in_bot)
+    fil = [(rf - fr + fr * math.cos(-math.pi / 2 * k / 6), floor_t + fr + fr * math.sin(-math.pi / 2 * k / 6)) for k in range(1, 7)]
+    prof += fil + [((rf - fr) * .5, floor_t), (0, floor_t)]
+
+    ob = lathe(o, part, prof, "glass", seg)
+    use_material(ob, _r14_glass_mat("glass_r14_wall", "#86A1AD", .34, spec=1.0))
+    _film_segments(ob, prof, seg, _r14_glass_mat("glass_r14_rim", "#5E7C88", .68),
+                   lambda k, a, c: n_bead0 - 1 <= k < n_bead1)
+    _film_segments(ob, prof, seg, _r14_glass_mat("glass_r14_base", "#C3D5DB", .60),
+                   lambda k, a, c: max(a[1], c[1]) <= floor_t + 1e-6 or k < 12)
+    g, men = .04, .12
+    top = floor_t + (H - floor_t) * fill
+    if fill > 0 and top - floor_t > .15 and top - men <= z_in_bot + .1:
+        # shallow water: a flat disc inside the fillet zone
+        wp = [(0, floor_t + g), (rf - fr, floor_t + g), (rf - fr, top), (0, top)]
+        use_material(lathe(o, part + "_water", wp, "water_clear", seg), _r14_water_mat())
+    elif fill > 0 and top - floor_t > .15:
+        wp = [(0, floor_t + g), ((rf - fr) * .5, floor_t + g)]
+        wp += [(rf - fr + (fr - g) * math.cos(-math.pi / 2 + math.pi / 2 * k / 6), floor_t + fr + (fr - g) * math.sin(-math.pi / 2 + math.pi / 2 * k / 6)) for k in range(7)]
+        zs =[z_in_bot + (top - men - z_in_bot) * k / 10 for k in range(1, 11)]
+        wp += [(ri(z) - g, z) for z in zs]
+        wp += [(ri(top + men * .5) - g, top + men * .5), (ri(top + men) - g - .03, top + men),
+               (ri(top) - .14, top + .035), (ri(top) - .4, top + .008), (ri(top) - 1.0, top), (0, top)]
+        w = lathe(o, part + "_water", wp, "water_clear", seg)
+        use_material(w, _r14_water_mat())
+    return H
+
+
 def glass(p):
     o = root("tableware_glass")
-    build_glass(o, "glass", p["style"], p["scale"], p["wall_mm"], p["fill"], hero=True)
+    if p["style"] != "wine":
+        # r14: tableware/glass-only tumbler / highball; place_setting keeps build_glass(hero=True).
+        R, H = GLASS_SIZES[p["style"]]
+        _r14_tumbler(o, "glass", R * p["scale"], H * p["scale"], p["wall_mm"] / 10, p["fill"])
+    else:
+        build_glass(o, "glass", p["style"], p["scale"], p["wall_mm"], p["fill"], hero=True)
     set_dynamic(o, decor=decor_meta(o, "tableware", "round", "surface", groups=0, base_part="glass"))
     return o
 
