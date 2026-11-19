@@ -103,42 +103,74 @@ def fitted_drop(p):
     return o
 
 
-RUN_RIB = .16    # height of the woven ribs (cm)
-RUN_T = .5       # runner cloth thickness: a chunky rib-woven table runner (cm)
-# r9: runner-only cloth tones (dark thread, light thread) for the weave fabrics
-# r12: low-contrast thread pairs (the r9 high-contrast, 3.5x coarser pairs baked to a gingham
-# check that moired at catalogue distance); the stock thread pitch is kept.
-RUN_TONES = {"sofa_fabric": ("#7A8B6F", "#9AA98D"), "linen": ("#B9A688", "#D3C3A8"), "linen_oat": ("#BBA98C", "#D5C6AD"),
-             "fabric_clay": ("#A7654F", "#C08470")}
+RUN_T = .5       # runner cloth thickness: a heavy woven table runner (cm)
+RUN_BEND = 1.2   # inner radius of the soft roll over the table end (cm); the drop hangs this far off the end
+RUN_HEM = 1.6    # width of the double-folded hem band along every edge (cm)
+RUN_HEM_UP = .32 # the hem band stands this much proud of the cloth (cm)
+# r14: runner-only cloth tones (dark thread, light thread): a little more contrast than r12 so the
+# weave reads, plus low-frequency slub streaks (see _runner_fabric); stock thread pitch kept.
+RUN_TONES = {"sofa_fabric": ("#6F8164", "#A2B195"), "linen": ("#B09C7D", "#D6C7AC"), "linen_oat": ("#B29F82", "#D8C9B0"),
+             "fabric_clay": ("#9E5D48", "#C68A75")}
 
 
-def _runner_fabric(fabric):
-    """Runner-only named variant "Interior/runner_cloth_<fabric>" of a weave fabric (same warp /
-    weft graph, stock thread pitch and bake path; pbr.py, the fitted cloth and every other user
-    of the fabric are untouched). 2026-11-18 r12 (review r11: the r9 coarse high-contrast
-    variant read as a moire-ing gingham): an even, low-contrast two-tone of the fabric colour
-    with a soft thread bump, so the runner reads as one solid woven cloth. Fabrics without a
-    thread graph (cotton_white) are used as they are."""
+def _runner_fabric(fabric, fringe=False):
+    """Runner-only named variant "Interior/runner_cloth_<fabric>" (or "runner_fringe_<fabric>")
+    of a weave fabric (same warp / weft graph and stock thread pitch; pbr.py, the fitted cloth and
+    every other user of the fabric are untouched). r14 (review: flat, paper-like, no weave):
+    medium-contrast two-tone threads, irregular slub streaks along the length and a stronger
+    thread bump so the cloth reads as woven linen at catalogue distance. The fringe variant is the
+    same yarn a shade deeper with no sheen (thin yarn under grazing sheen rendered grey-white);
+    it also dresses the hem band so the border reads as a folded hem.
+    Fabrics without a thread graph (cotton_white) are used as they are."""
     import bpy
     from interior_engine.materials.pbr import create, rgba
     if fabric not in RUN_TONES:
         return create(fabric)
-    name = "Interior/runner_cloth_" + fabric
+    name = ("Interior/runner_fringe_" if fringe else "Interior/runner_cloth_") + fabric
     m = bpy.data.materials.get(name)
     if m is not None:
         return m
     m = create(fabric).copy(); m.name = name
-    nodes = list(m.node_tree.nodes)
+    nt = m.node_tree; nodes = list(nt.nodes)
     cr = next((nd for nd in nodes if nd.type == "VALTORGB"), None)
     dark, light = RUN_TONES[fabric]
+    k = .86 if fringe else 1.0
+    cd = tuple(c * k for c in rgba(dark)[:3]) + (1.0,)
+    cl = tuple(c * k for c in rgba(light)[:3]) + (1.0,)
+    bsdf = next((nd for nd in nodes if nd.type == "BSDF_PRINCIPLED"), None)
     if cr is not None:
-        cr.color_ramp.elements[0].color = rgba(dark)
-        cr.color_ramp.elements[-1].color = rgba(light)
-        m.diffuse_color = tuple((a + b) / 2 for a, b in zip(rgba(dark)[:3], rgba(light)[:3])) + (1.0,)
+        cr.color_ramp.elements[0].color = cd
+        cr.color_ramp.elements[-1].color = cl
+        m.diffuse_color = tuple((a + b) / 2 for a, b in zip(cd[:3], cl[:3])) + (1.0,)
+        noise0 = next((nd for nd in nodes if nd.type == "TEX_NOISE"), None)
+        if bsdf is not None and noise0 is not None and noise0.inputs["Vector"].links:
+            # slubs: thick/thin yarn streaks ~1-3 cm long, a few mm wide, along X
+            vec = noise0.inputs["Vector"].links[0].from_socket
+            mp = nt.nodes.new("ShaderNodeVectorMath"); mp.operation = "MULTIPLY"
+            mp.inputs[1].default_value = (6.0, 90.0, 90.0)
+            nt.links.new(vec, mp.inputs[0])
+            sl = nt.nodes.new("ShaderNodeTexNoise")
+            sl.inputs["Scale"].default_value = 4.0
+            sl.inputs["Detail"].default_value = 2.0
+            nt.links.new(mp.outputs["Vector"], sl.inputs["Vector"])
+            rp = nt.nodes.new("ShaderNodeMapRange")
+            rp.inputs["From Min"].default_value = .35; rp.inputs["From Max"].default_value = .65
+            rp.inputs["To Min"].default_value = .82; rp.inputs["To Max"].default_value = 1.12
+            nt.links.new(sl.outputs["Fac"], rp.inputs["Value"])
+            mul = nt.nodes.new("ShaderNodeMixRGB"); mul.blend_type = "MULTIPLY"
+            mul.inputs["Fac"].default_value = 1.0
+            nt.links.new(cr.outputs["Color"], mul.inputs["Color1"])
+            nt.links.new(rp.outputs["Result"], mul.inputs["Color2"])
+            nt.links.new(mul.outputs["Color"], bsdf.inputs["Base Color"])
+    if bsdf is not None:
+        if fringe:
+            bsdf.inputs["Sheen Weight"].default_value = 0.0
+        else:
+            bsdf.inputs["Sheen Tint"].default_value = cl
     bump = next((nd for nd in nodes if nd.type == "BUMP"), None)
     if bump is not None:
-        bump.inputs["Strength"].default_value = .5
-        bump.inputs["Distance"].default_value = .0003
+        bump.inputs["Strength"].default_value = .7
+        bump.inputs["Distance"].default_value = .0005
     return m
 
 
@@ -150,44 +182,6 @@ def _run_hash(i, salt):
 def _run_smooth(t):
     t = max(0.0, min(1.0, t))
     return t * t * (3 - 2 * t)
-
-
-def _runner_rows(L, drop, T=T):
-    """Centre line of the runner in the XZ plane (cm), from the -X hem to the +X hem, mirror
-    symmetric: hem -> up the hanging end -> a long soft roll over the table end -> along the top.
-    Returns (rows, xe); a row is (x, z, nx, nz, on_top, u): outward cloth normal, and u = 0 where
-    the roll leaves the table .. 1 at the hem (0 on the table)."""
-    zt = T / 2
-    half = []                                  # centre -> +X hem: (x, z, nx, nz, on_top, d)
-    if drop >= 1.5:
-        az = min(6.0, drop * .7)               # the roll is a quarter ellipse az tall, ax wide:
-        ax = .64 * az                          # the cloth leaves the table before the edge and
-        xe = L / 2 + .75 * ax - ax             # hangs .75 ax off it (clears the table edge)
-    else:
-        az = ax = 0.0
-        xe = L / 2 - 3.0                       # lies flat, ends 3 cm inside the table edge
-    n = max(2, int(round(xe / .8)))
-    for k in range(n + 1):
-        half.append((xe * k / n, zt, 0.0, 1.0, True, 0.0))
-    if drop >= 1.5:
-        d = 0.0; px, pz = xe, zt
-        for k in range(1, 13):
-            a = math.pi / 2 * k / 12
-            x, z = xe + ax * math.sin(a), zt - az + az * math.cos(a)
-            nx, nz = az * math.sin(a), ax * math.cos(a)
-            nl = math.hypot(nx, nz)
-            d += math.hypot(x - px, z - pz); px, pz = x, z
-            half.append((x, z, nx / nl, nz / nl, False, d))
-        hl = drop + zt - az
-        nh = max(2, int(round(hl / .8)))
-        for k in range(1, nh + 1):
-            half.append((px, pz - hl * k / nh, 1.0, 0.0, False, d + hl * k / nh))
-        dmax = d + hl
-    else:
-        dmax = 1.0
-    half = [(x, z, nx, nz, top, d / dmax) for x, z, nx, nz, top, d in half]
-    rows = [(-x, z, -nx, nz, top, u) for x, z, nx, nz, top, u in reversed(half[1:])] + half
-    return rows, xe
 
 
 def _run_strand(V, F, pts, radii, sides=6):
@@ -218,130 +212,217 @@ def _run_strand(V, F, pts, radii, sides=6):
         F.append((base + k2, base + k, c0)); F.append((last + k, last + k2, c1))
 
 
+def _runner_columns(wd):
+    """Across-width sample positions (cm): an even ~0.7 cm grid plus extra columns that shape the
+    rounded selvedge, the hem band and its stitch groove."""
+    h = wd / 2
+    special = [0.0, .1, .3, RUN_HEM - .45, RUN_HEM - .3, RUN_HEM - .15, RUN_HEM, RUN_HEM + .35]
+    ys = set()
+    for d in special:
+        ys.add(round(-h + d, 4)); ys.add(round(h - d, 4))
+    nc = max(24, int(round(wd / .7)))
+    for j in range(nc + 1):
+        y = -h + wd * j / nc
+        if all(abs(y - s) > .12 for s in ys):
+            ys.add(round(y, 4))
+    return sorted(ys)
+
+
+def _runner_hem(d):
+    """(extra top thickness, edge rounding factor) at distance d (cm) from a cloth edge."""
+    band = 1.0 - _run_smooth((d - RUN_HEM) / .35)
+    groove = math.exp(-((d - (RUN_HEM - .3)) / .1) ** 2)
+    up = RUN_HEM_UP * band - .09 * groove
+    f = 1.0 if d >= .3 else .4 + .6 * math.sqrt(max(0.0, 1 - ((.3 - d) / .3) ** 2))
+    return up, f
+
+
 def _runner_shell(L, wd, drop, T):
-    """tablecloth/runner cloth (2026-11-18 repair r12), pure maths (cm).
-    Review r11: plastic-bristle fringe narrower than the cloth; a rigid bent sheet with dead
-    straight 20 cm drops and a sharp roll; a high-frequency gingham weave that moired.
-    Now a plain heavy table runner as a catalogue photographs it:
-    - smooth top (no modelled ribs) with low, broad relaxation ripples;
-    - the cloth wraps the table edge tightly (centre-line radius R + T/2 round a 0.6 cm edge)
-      and then HANGS: the drop swings out a little toward the hem, carries soft gravity folds
-      (two and a half irregular waves across the width, growing from nothing at the edge to
-      ~1.6 cm at the hem, always outward so they never cut into the table end) and the hem
-      corners hang ~0.8 cm lower than the middle; both ends are mirror images;
-    - one closed shell with real thickness T.
-    Returns V, F and the hem centre points of both ends [(x, y, z)] for the fringe."""
-    xr = L / 2 - R                                 # roll centre (x), at z = -R
-    rr = R + T / 2                                 # centre-line radius over the edge
+    """tablecloth/runner cloth (2026-11-19 repair r14), pure maths (cm).
+    Review r13: razor-sharp edge folds, flat paper-like top without thickness or hem, stiff
+    planar drops. Now:
+    - the cloth lies on the top, rolls over each table end in a soft quarter round (inner radius
+      RUN_BEND, 12 segments: tangent to the top AT the edge, so the table corner never pierces
+      it) and hangs RUN_BEND off the end;
+    - the top carries subtle relaxation ripples, two faint storage creases and fan wrinkles
+      pulled toward the ends (all lift the cloth, none cut into the table);
+    - each drop flares out toward the hem and breaks into three-harmonic soft gravity folds
+      (in and out, ~2.5 cm at the hem, growing from nothing at the roll), the width gathers a
+      little, the hem line undulates and the corners hang lower; the two ends differ;
+    - one closed shell: real thickness T measured along the true surface normal, a raised
+      double-folded hem band (RUN_HEM wide, stitch groove) round all four edges and a rounded
+      selvedge.
+    Returns V, F, face material indices (1 = hem band and cut edges), the hem centre lines of
+    both ends [[(x, y, z)]] and hanging."""
     zt = T / 2
     hanging = drop >= 1.5
-    half = []                                      # (x, z, nx, nz, kind, t): kind 0 top, 1 roll, 2 hang
-    xe = xr if hanging else L / 2 - 3.0
+    half = []                                      # (x, z, kind, t): kind 0 top, 1 roll, 2 hang
+    xe = L / 2 if hanging else L / 2 - 3.0
     n = max(2, int(round(xe / .8)))
     for k in range(n + 1):
-        half.append((xe * k / n, zt, 0.0, 1.0, 0, 0.0))
+        half.append((xe * k / n, zt, 0, 0.0))
     if hanging:
-        for k in range(1, 9):
-            a_ = math.pi / 2 * k / 8
-            half.append((xr + rr * math.sin(a_), -R + rr * math.cos(a_), math.sin(a_), math.cos(a_), 1, 0.0))
-        hl = drop - R
-        nh = max(4, int(round(hl / .7)))
+        rr = RUN_BEND + zt                         # centre-line radius round (L/2, -RUN_BEND)
+        for k in range(1, 13):
+            a_ = math.pi / 2 * k / 12
+            half.append((L / 2 + rr * math.sin(a_), -RUN_BEND + rr * math.cos(a_), 1, 0.0))
+        hl = drop - RUN_BEND
+        nh = max(6, int(round(hl / .6)))
         for k in range(1, nh + 1):
-            half.append((xr + rr, -R - hl * k / nh, 1.0, 0.0, 2, k / nh))
-    rows = [(-x, z, -nx, nz, kd, t, -1) for x, z, nx, nz, kd, t in reversed(half[1:])] +            [(x, z, nx, nz, kd, t, 1) for x, z, nx, nz, kd, t in half]
+            half.append((L / 2 + rr, -RUN_BEND - hl * k / nh, 2, k / nh))
+    # arc length from the hem along the half path (for the end hem band)
+    s = [0.0]
+    for k in range(1, len(half)):
+        s.append(s[-1] + math.hypot(half[k][0] - half[k - 1][0], half[k][1] - half[k - 1][1]))
+    send = [s[-1] - q for q in s]
+    rows = [(-x, z, kd, t, -1, se) for (x, z, kd, t), se in zip(reversed(half[1:]), reversed(send[1:]))] + \
+           [(x, z, kd, t, 1, se) for (x, z, kd, t), se in zip(half, send)]
     nrow = len(rows)
-    nc = max(24, int(round(wd / .7)))
-    af = min(1.6, .35 + .06 * drop)                # fold depth at the hem
-    flare = min(1.4, .07 * drop)                   # outward swing of the hem
-    TOP, BOT = [], []
-    for (qx, qz, nx, nz, kd, t, sgn) in rows:
-        trow, brow = [], []
-        for j in range(nc + 1):
-            v = j / nc - .5
-            y = wd * v
-            x, z = qx, qz
+    ys = _runner_columns(wd)
+    w1 = len(ys)
+    af = min(2.6, .6 + .1 * drop)                  # fold depth at the hem
+    flare = min(1.6, .08 * drop)                   # outward swing of the hem
+    C = []
+    for (qx, qz, kd, t, sgn, se) in rows:
+        row = []
+        for y0 in ys:
+            v = y0 / wd
+            x, y, z = qx, y0, qz
             if kd == 0:
-                win = max(0.0, min(1.0, (xe - abs(qx)) / 12.0))
-                rip = .5 + .5 * math.sin(qx * .061 + 1.2 * math.sin(y * .09) + .6)
-                z += .2 * rip * rip * win
-                y += .2 * math.sin(qx * .052 + .8) * win
+                ax = abs(qx)
+                win = _run_smooth((xe - ax) / 6.0)
+                rip = .5 + .5 * math.sin(qx * .047 + .9 * math.sin(y * .11) + .6)
+                crease = math.exp(-((ax - L / 6) / 1.1) ** 2) * (.75 + .25 * math.sin(y * .23 + qx))
+                fan = max(0.0, math.sin(.33 * (ax * .85 + y * .55 * sgn) + 1.3)) ** 2 * math.exp(-((xe - ax - 9.0) / 6.0) ** 2)
+                z += (.32 * rip * rip + .16 * crease + .28 * fan) * win
+                y += .26 * math.sin(qx * .052 + .8) * win
             elif kd == 2:
-                ph = .9 if sgn > 0 else 2.3                # the two ends fold a little differently
-                fold = .5 + .5 * (.75 * math.sin(2 * math.pi * 2.5 * (v + .5) + ph) + .25 * math.sin(2 * math.pi * 4.0 * (v + .5) + 2 * ph))
-                x += sgn * (flare * t * t + af * t ** 1.5 * fold)
-                z -= .8 * t * (2 * abs(v)) ** 4      # corners hang a little lower
-            trow.append((x + nx * T / 2, y, z + nz * T / 2))
-            brow.append((x - nx * T / 2, y, z - nz * T / 2))
-        TOP.append(trow); BOT.append(brow)
-    V, F = [], []
-    w1 = nc + 1
+                ph = .9 if sgn > 0 else 2.3        # the two ends fold differently
+                u = v + .5 + .05 * t
+                fold = (.6 * math.sin(2 * math.pi * 2.0 * u + ph) + .3 * math.sin(2 * math.pi * 3.3 * u + 2.1 * ph)
+                        + .12 * math.sin(2 * math.pi * 5.1 * u + 3 * ph))
+                x += sgn * (flare * t * t + af * t ** 1.4 * (fold + .35))
+                y = y0 * (1 - .035 * t)            # folds gather the width a little
+                z -= .8 * t * (2 * abs(v)) ** 4 + .35 * t * t * (1 + math.sin(2 * math.pi * 1.5 * (v + .5) + ph))
+            row.append((x, y, z))
+        C.append(row)
+    TOP, BOT, DH = [], [], []
+    for i in range(nrow):
+        i0, i1 = max(0, i - 1), min(nrow - 1, i + 1)
+        se = rows[i][5]
+        trow, brow, drow = [], [], []
+        for j in range(w1):
+            j0, j1 = max(0, j - 1), min(w1 - 1, j + 1)
+            dr = [C[i1][j][m] - C[i0][j][m] for m in range(3)]
+            dc = [C[i][j1][m] - C[i][j0][m] for m in range(3)]
+            nv = (dr[1] * dc[2] - dr[2] * dc[1], dr[2] * dc[0] - dr[0] * dc[2], dr[0] * dc[1] - dr[1] * dc[0])
+            nl = math.sqrt(sum(c * c for c in nv)) or 1.0
+            nv = [c / nl for c in nv]
+            d = min(wd / 2 - abs(ys[j]), se)       # distance to the nearest cloth edge
+            up, f = _runner_hem(d)
+            drow.append(d)
+            c = C[i][j]
+            to, bo = (zt + up) * f, zt * f
+            trow.append(tuple(c[m] + nv[m] * to for m in range(3)))
+            brow.append(tuple(c[m] - nv[m] * bo for m in range(3)))
+        TOP.append(trow); BOT.append(brow); DH.append(drow)
+    V, F, FM = [], [], []
     for grid in (TOP, BOT):
         for row in grid:
             V.extend(row)
     B0 = nrow * w1
+    nc = w1 - 1
     for i in range(nrow - 1):
         for j in range(nc):
             a_ = i * w1 + j; b_ = a_ + w1
             F.append((a_, b_, b_ + 1, a_ + 1))
             F.append((B0 + a_, B0 + a_ + 1, B0 + b_ + 1, B0 + b_))
-    ring = [i * w1 for i in range(nrow)] + [(nrow - 1) * w1 + j for j in range(1, w1)] +            [i * w1 + nc for i in range(nrow - 2, -1, -1)] + [j for j in range(nc - 1, 0, -1)]
+            hem = max(DH[i][j], DH[i][j + 1], DH[i + 1][j], DH[i + 1][j + 1]) <= RUN_HEM + .01
+            FM += [1 if hem else 0, 0]
+    ring = [i * w1 for i in range(nrow)] + [(nrow - 1) * w1 + j for j in range(1, w1)] + \
+           [i * w1 + nc for i in range(nrow - 2, -1, -1)] + [j for j in range(nc - 1, 0, -1)]
     for k in range(len(ring)):
         a_, b_ = ring[k], ring[(k + 1) % len(ring)]
-        F.append((b_, a_, B0 + a_, B0 + b_))
+        F.append((b_, a_, B0 + a_, B0 + b_)); FM.append(1)
     hems = []
     for irow in (0, nrow - 1):
         hems.append([((p[0] + q[0]) / 2, p[1], (p[2] + q[2]) / 2) for p, q in zip(TOP[irow], BOT[irow])])
-    return V, F, hems, hanging
+    return V, F, FM, hems, hanging
+
+
+def _hem_at(hem, y):
+    """Interpolated hem centre point at width position y (hem sorted by y)."""
+    for k in range(len(hem) - 1):
+        a, b = hem[k], hem[k + 1]
+        if a[1] <= y <= b[1] or k == len(hem) - 2:
+            t = 0.0 if b[1] == a[1] else max(0.0, min(1.0, (y - a[1]) / (b[1] - a[1])))
+            return tuple(a[m] + (b[m] - a[m]) * t for m in range(3))
+    return hem[0]
 
 
 def _runner_fringe(hems, wd, hanging, T):
-    """Fine thread fringe across the FULL hem width (r12): a 1.4 mm twisted thread every ~4.5 mm,
-    rooted 0.3 cm up inside the hem at the hem's own points (so it follows the cloth edge and its
-    folds), hanging with a little sway; lengths vary 5-6.5 cm. Flat-lying runners (drop < 1.5)
-    get short threads lying on the table past the hem."""
+    """Knotted tassel fringe (r14): a tassel every ~2.4 cm across the hem, each one thick yarn
+    bundle of the cloth's own yarn (whipped 0.7 cm knot rooted up inside the hem band, a flared
+    0.75 cm skirt 5.5-6.5 cm long) with a few loose yarns, swaying a little. Flat-lying runners (drop < 1.5) get short tassels lying on the
+    table past the hem."""
     FV, FF = [], []
     for e, hem in enumerate(hems):
         sgn = -1 if e == 0 else 1
-        nc = len(hem) - 1
-        ns = max(10, int(round(wd / .45)))
-        for k in range(ns):
-            hsh = _run_hash(k + 101 * e, 3.7)
-            f = min(nc - 1e-6, max(0.0, ((k + .5 + .35 * (hsh - .5)) / ns) * nc))
-            j0 = min(nc - 1, int(f)); t = f - j0
-            c = tuple(hem[j0][m] + (hem[j0 + 1][m] - hem[j0][m]) * t for m in range(3))
+        lo, hi = hem[0][1] + .9, hem[-1][1] - .9
+        nt = max(6, int(round((hi - lo) / 2.4)) + 1)
+        for k in range(nt):
+            key = k + 101 * e
+            y = lo + (hi - lo) * k / (nt - 1)
+            c = _hem_at(hem, y)
+            ln = 5.5 + 1.0 * _run_hash(key, 4.1)
             if hanging:
-                ln = 5.0 + 1.5 * _run_hash(k + 101 * e, 4.1)
-                sw = sgn * .35 * (_run_hash(k + 101 * e, 5.3) - .3)
-                jy = .25 * (_run_hash(k + 101 * e, 6.7) - .5)
-                pts = [(c[0], c[1], c[2] + .3)]
-                for q in range(1, 6):
-                    u = q / 5
-                    pts.append((c[0] + sw * u ** 1.5, c[1] + jy * u ** 2, c[2] - ln * u))
-                rad = [.07, .07, .07, .068, .064, .055]
+                sw = sgn * .5 * (_run_hash(key, 5.3) - .3)
+                cx, cz = c[0], c[2]
+                # one thick tassel: whipped knot just below the hem, then a flared yarn skirt
+                prof = [(.55, .22), (.1, .3), (-.3, .36), (-.75, .36), (-1.05, .27), (-1.35, .26),
+                        (-2.2, .31), (-3.3, .36), (-4.4, .39), (-ln + .25, .38), (-ln, .2)]
+                pts = [(cx + sw * max(0.0, -dz / ln) ** 1.5, c[1], cz + dz) for dz, _ in prof]
+                _run_strand(FV, FF, pts, [r_ for _, r_ in prof], 10)
+                for q in range(3):                 # a few loose yarns escaping the bundle
+                    ang = 2 * math.pi * (q / 3 + .2 * _run_hash(key, 7 + q))
+                    ox, oy = math.cos(ang), math.sin(ang)
+                    lq = ln * (.9 + .12 * _run_hash(key, 9 + q))
+                    pts, rad = [], []
+                    for m in range(6):
+                        u = m / 5
+                        spread = .2 + .28 * u
+                        dz = -1.4 - (lq - 1.4) * u
+                        pts.append((cx + sw * (-dz / ln) ** 1.5 + ox * spread, c[1] + oy * spread, cz + dz))
+                        rad.append(.12 - .03 * u)
+                    _run_strand(FV, FF, pts, rad, 6)
             else:
-                ln = 1.7 + .5 * _run_hash(k, 4.1)
-                pts = [(c[0] - sgn * .3, c[1], T / 2), (c[0] + sgn * .4, c[1], .12),
-                       (c[0] + sgn * ln * .6, c[1], .1), (c[0] + sgn * ln, c[1], .1)]
-                rad = [.07, .08, .08, .07]
-                if sgn < 0:
-                    pts = pts[::-1]; rad = rad[::-1]
-            _run_strand(FV, FF, pts, rad, 6)
+                cx = c[0]
+                _run_strand(FV, FF, [(cx - sgn * .5, c[1], .3), (cx + sgn * .3, c[1], .3), (cx + sgn * .9, c[1], .28)],
+                            [.24, .3, .2], 8)
+                for q in range(4):
+                    oy = (q - 1.5) * .16
+                    lq = 2.2 + .5 * _run_hash(key + q, 4.1)
+                    pts = [(cx + sgn * (.6 + lq * m / 4), c[1] + oy * (1 + m / 4), .12) for m in range(5)]
+                    if sgn < 0:
+                        pts = pts[::-1]
+                    _run_strand(FV, FF, pts, [.11] * 5, 6)
     return FV, FF
 
 
 def runner(p):
-    """Plain heavy table runner (2026-11-18 repair r12; see _runner_shell / _runner_fringe and
-    _runner_fabric): a soft cloth that wraps the table ends and hangs in gentle folds, an evenly
-    woven low-contrast fabric, and a fine full-width thread fringe."""
+    """Heavy woven table runner (2026-11-19 repair r14; see _runner_shell / _runner_fringe and
+    _runner_fabric): a soft cloth with a raised hem that rolls round the table ends and hangs in
+    soft gravity folds, a slubbed woven fabric, and knotted tassels of the same yarn."""
     T = RUN_T
     o = root("tablecloth_runner")
     L, wd, drop = p["table_length"], p["width"], p["drop"]
-    V, F, hems, hanging = _runner_shell(L, wd, drop, T)
-    cloth = _runner_fabric(p["fabric"])
-    mesh_object(o, "runner", V, F, [p["fabric"]]).data.materials[0] = cloth
+    V, F, FM, hems, hanging = _runner_shell(L, wd, drop, T)
+    cloth, band = _runner_fabric(p["fabric"]), _runner_fabric(p["fabric"], True)
+    mats = mesh_object(o, "runner", V, F, [p["fabric"], p["fabric"]], FM).data.materials
+    mats[0] = cloth; mats[1] = band                # the hem band in the deeper yarn shade
     if p["end"] == "fringe":
         FV, FF = _runner_fringe(hems, wd, hanging, T)
-        mesh_object(o, "fringe", FV, FF, [p["fabric"]]).data.materials[0] = cloth
+        mesh_object(o, "fringe", FV, FF, [p["fabric"]]).data.materials[0] = band
     set_dynamic(o, support_surfaces=[{"name": "runner_top", "max_load_kg": 20, "surface_height_cm": T, "kind": "top",
                                       "size_cm": [round(L - 2 * R, 1), round(wd, 1)], "center_cm": [0, 0, T]}],
                 decor=decor_meta(o, "table_linen", "rect", "surface", 0))
@@ -378,14 +459,14 @@ def install(register):
         "drop": number("drop", 20, 0, 40, "Overhang below the table top at each end (0 = lies flat, ends 3 cm inside the edge)"),
         "fabric": choice("sofa_fabric", FABRICS, "Fabric: linen, oat linen, white cotton, sage, clay"),
         "end": choice("fringe", ["fringe", "hem"], "Knotted fringe or plain hem at both ends")},
-        {"bbox_cm": {"min": [-83.42, -17.7, -27.2], "max": [83.37, 17.7, .7], "size": [166.8, 35.4, 27.9]}, "mount": "host",  # r12: computed default build
+        {"bbox_cm": {"min": [-87.06, -17.76, -27.36], "max": [86.87, 17.76, 1.19], "size": [173.93, 35.52, 28.55]}, "mount": "host",  # r14: computed default build
          "clearance_cm": {"floor_min": 20}, "role": "decor",
          "support_surfaces": [{"name": "runner_top", "max_load_kg": 20, "surface_height_cm": RUN_T, "kind": "top", "size_cm": [158, 35], "center_cm": [0, 0, RUN_T]}],
          "attach": {"targets": ["table", "sideboard", "coffee_table"], "extend_cm": {"left": 20, "right": 20},
                     "size_rule": "runs along the long axis of the table, centred; table_length = table length; drop = overhang at each end"},
          "description": "Heavy woven table runner along the centre of a table: an even low-contrast weave, relaxed ripples on the top, wraps both short ends and hangs in soft gravity folds, with a fine full-width thread fringe. Origin = table-top surface centre, long axis = X.",
-         "decor": {"category": "table_linen", "footprint_cm": [166.8, 35.4], "footprint_area_cm2": 5904.7, "footprint_shape": "rect",
-                   "groups": 0, "host_surface": "surface", "canopy_cm": [166.8, 35.4]}},
+         "decor": {"category": "table_linen", "footprint_cm": [173.93, 35.52], "footprint_area_cm2": 6178.0, "footprint_shape": "rect",
+                   "groups": 0, "host_surface": "surface", "canopy_cm": [173.93, 35.52]}},
         [dict(attach_rule, description="Depends on a table (or sideboard / coffee table): centred on the top along its long axis, same yaw; can lie on top of a tablecloth (raise by the cloth thickness)"),
          {"relation": "on_top", "description": "Centrepiece (flowers, candles, tray) stands on the runner; place settings stay beside it"}],
         catalog_label_params=["table_length", "width", "end"])

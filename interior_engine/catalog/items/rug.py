@@ -413,76 +413,125 @@ def _edge_ring(o, part, section, mat, seg, wraps=0, amp=0.0):
     return mesh_object(o, part, V, F, [mat], smooth=True)
 
 
+# rug/round only (r14): saturated field ramp, clearly darker edge ramp, contrasting accent ring ramp.
+ROUND_R14 = {
+    "oat": (("#A8824F", "#CDAA74"), ("#4E3524", "#6E4F37"), ("#7A4430", "#A0634A")),
+    "clay": (("#8A4129", "#B5633F"), ("#3A2117", "#563324"), ("#C9B994", "#E2D5B8")),
+    "sage": (("#284A3D", "#446D58"), ("#18231D", "#2C3A31"), ("#C9B994", "#E2D5B8")),
+    "charcoal": (("#2D2C29", "#4F4D48"), ("#B98F52", "#D6AF72"), ("#B98F52", "#D6AF72")),
+    "jute": (None, ("#352B21", "#544536"), ("#352B21", "#544536")),
+}
+
+
+def _shade(hexval, f):
+    h = hexval.lstrip("#")
+    return "#" + "".join("%02X" % int(int(h[k:k + 2], 16) * f) for k in (0, 2, 4))
+
+
+def _clumps(x, y, cell):
+    """Jittered-grid cellular field: (F2 - F1 in cm, per-tuft hash). F2 - F1 is 0 on the line
+    between two tufts and grows toward each tuft centre, so it shapes cushion-like clumps."""
+    gx, gy = math.floor(x / cell), math.floor(y / cell)
+    f1 = f2 = 1e9; h = 0.0
+    for ci in range(gx - 2, gx + 3):
+        for cj in range(gy - 2, gy + 3):
+            px = (ci + .15 + .7 * _hash(ci, cj + 71)) * cell
+            py = (cj + .15 + .7 * _hash(ci + 53, cj)) * cell
+            d = math.hypot(x - px, y - py)
+            if d < f1:
+                f2 = f1; f1 = d; h = _hash(ci + 17, cj - 29)
+            elif d < f2:
+                f2 = d
+    return f2 - f1, h
+
+
 def _build_round(o, D, p):
-    """rug/round (2026-11-17 repair r9). The review saw a waxy, pale disc with CNC-like concentric
-    grooves, a bullseye and an invisible self-coloured rim. Now a plain hand-tufted wool round:
-    - no rings at all: the pile is an irregular field of soft tuft clumps (2.6 cm and 1.1 cm
-      smooth noise over a slow 9 cm undulation), deep enough to shade in every catalogue view;
-    - a deeper heathered field colour with chunky boucle tufts in the material (ROUND_TONES);
-    - a wide, clearly darker edge: whipped = a 3.4 cm rolled cord with yarn wraps every 1.5 cm,
-      bound = a flat 4 cm tape with a stitch groove; the pile dips and tucks under its inner lip;
-    - pattern=border keeps a contrasting pile band (lower, border colour) inside the edge.
-    Outer diameter is exactly D and the tallest tuft is exactly `thickness`."""
-    th, edge = p["thickness"], p["edge"]
-    field, border = COLORWAYS[p["colorway"]]
-    framp, eramp = ROUND_TONES[p["colorway"]]
-    # 2026-11-18 repair r12 (review: the boucle field variant baked to a flat mottled green
-    # noise; the distinctly darker edge band read as a drawn outline / a mat): the field and the
-    # border band now use the stock wool materials exactly as the approved, published rug/rect
-    # does, and the whipped / bound edge is self-coloured (the field yarn, one shade deeper), a
-    # soft rolled binding with visible yarn wraps instead of a contrasting ring. The pile relief
-    # is a little lower (soft clumps, no lumpy noise).
+    """rug/round (2026-11-19 repair r14). Review r13: pile almost invisible (flat pale green-grey
+    disc), faint low-contrast edge, pale colour merging with the floor. Now:
+    - a saturated deep wool colour per colourway (sage = deep green-sage, clay = terracotta,
+      oat = ochre) with the stock wool graph (tuft cells + heathered mottle), stronger pile bump;
+    - real hand-tufted pile: cushion-shaped tuft clumps (~3.6 cm cells) parted by narrow grooves of slightly darker yarn,
+      each clump its own height, ~6 mm of relief at 1.4 cm thickness, plus a slow undulation;
+    - a clearly darker (charcoal: contrasting) whipped edge cord, 3.6 cm wide and as tall as
+      the rug, with yarn wraps every 1.8 cm; the pile dips to tuck under its inner lip;
+    - pattern=plain: a contrasting 3.5 cm carved accent ring inside the edge;
+      pattern=border keeps the lower contrasting border band.
+    Outer diameter is exactly D and the edge cord top is exactly `thickness` (tallest point)."""
     from interior_engine.catalog.items.tableware import material_variant
-    fmat = create(field)
+    th, edge = p["thickness"], p["edge"]
+    cw = p["colorway"]
+    field, border = COLORWAYS[cw]
+    framp, eramp, aramp = ROUND_R14[cw]
+    def wool(base, key, ramp):
+        m = material_variant(base, key, ramp=ramp, bump_strength=1.0, bump_distance=.0025)
+        pb = next(nd for nd in m.node_tree.nodes if nd.type == "BSDF_PRINCIPLED")
+        # r14 v1 preview: the stock 0.29 pale sheen bleached the deep wool to mint at every
+        # catalogue angle; a faint self-coloured sheen keeps the colour saturated.
+        pb.inputs["Sheen Weight"].default_value = .06
+        pb.inputs["Sheen Tint"].default_value = rgba(ramp[1])
+        return m
+
+    from interior_engine.materials.pbr import rgba
+    gramp = framp or ("#8E7350", "#CDB48C")
+    fmat = wool(field, "rug_round14_field_" + cw, framp) if framp else create(field)
+    # darker yarn sides seen in the grooves between tufts
+    gmat = wool(field, "rug_round14_groove_" + cw, tuple(_shade(c, .8) for c in gramp))
     bmat = create(border)
-    emat = material_variant(field, "rug_round_edge_" + p["colorway"], ramp=ROUND_EDGE_SELF[p["colorway"]])
+    emat = wool(field if field != "jute_rug" else "wool_rug_charcoal", "rug_round14_edge_" + cw, eramp)
+    amat = wool("wool_rug", "rug_round14_accent_" + cw, aramp)
     R0 = D / 2
     whipped = edge == "whipped"
-    bw = min(3.0 if whipped else 3.6, R0 * .12)        # edge width
-    bh = th * (.86 if whipped else .62)                # edge height
+    bw = min(3.6, R0 * .12)                            # edge width
+    bh = th if whipped else th * .7                    # edge height
     ri = R0 - bw
-    amp = min(.45, th * .32)                           # pile relief
+    pk = th - .1 if whipped else th                    # tallest tuft (whipped: the cord is the top)
+    amp = min(.65, th * .46)                           # tuft relief (6.4 mm at 1.4 cm)
     zr = min(.3 * th, .4 * bh)                         # pile height where it tucks under the edge
     band = min(p["border_width"], D * .25) if p["pattern"] == "border" else 0.0
     rf = ri - band                                     # field radius
-    # hidden backing: closes the underside, stays below the pile sheet everywhere
-    top = max(.08, zr - .12)
+    acc = (ri - 10.5, ri - 7.0) if not band and ri > 24 else None   # accent ring radii
+    top = max(.08, zr - .12)                           # hidden backing, below the pile everywhere
     n = 96
     back = slab(o, "pile", [((ri - .05) * math.cos(2 * math.pi * k / n), (ri - .05) * math.sin(2 * math.pi * k / n)) for k in range(n)],
                 0, top, border if band else field, min(4.0, top * 4.0))
     back.data.materials[0] = bmat if band else fmat
-
-    def raw(x, y, rr):
-        s = _ss((ri - rr) / 2.6)                       # the pile dips to zr at the edge lip
-        v = .55 * _noise(x + 211.3, y + 87.9, 2.6) + .27 * _noise(x - 64.2, y + 153.7, 1.1) + .18 * _noise(x + 39.5, y - 301.1, 9.0)
-        low = .22 * _ss((rr - rf + .5) / 1.0) if band else 0.0     # the border band sits lower
-        return s, v, low
-
-    # peak of the relief over the field -> the tallest tuft is exactly th
-    peak = 1e-6
-    step = max(.9, R0 / 110.0)
-    kk = int(rf / step)
-    for a_ in range(-kk, kk + 1):
-        for b_ in range(-kk, kk + 1):
-            x, y = a_ * step, b_ * step
-            rr = math.hypot(x, y)
-            if rr < rf - 3.0:
-                peak = max(peak, raw(x, y, rr)[1])
+    cell = 3.6
 
     def zfun(x, y, rr):
-        s, v, low = raw(x, y, rr)
-        return zr + s * ((th - amp - zr) + amp * min(1.0, v / peak) - low * th)
+        s = _ss((ri - rr) / 2.2)                       # dip to zr at the edge lip
+        f, h = _clumps(x, y, cell)
+        v = .8 * _ss(f / 1.6) * (.45 + .55 * h) + .2 * _noise(x + 39.5, y - 301.1, 9.0)
+        z = pk - amp + amp * v
+        if band:
+            z -= .22 * th * _ss((rr - rf + .5) / 1.0)  # the border band sits lower
+        if acc:
+            for rb_ in acc:                            # carved channels either side of the ring
+                z -= .4 * _ss(1 - abs(rr - rb_) / .7)
+        return zr + s * (z - zr)
 
-    sheet = _tuft_disc(o, "surface_relief", ri + .4, zfun, (lambda rr: 1 if band and rr > rf else 0), [field, border])
+    def matfun(rr):
+        if band:
+            return 1 if rr > rf else 0
+        if acc and acc[0] <= rr <= acc[1]:
+            return 1
+        return 0
+
+    sheet = _tuft_disc(o, "surface_relief", ri + .4, zfun, matfun, [field, border], dr=.5, dt=.65)
     sheet.data.materials[0] = fmat
-    sheet.data.materials[1] = bmat if band else fmat
+    sheet.data.materials[1] = bmat if band else amat
+    sheet.data.materials.append(gmat)
+    for poly in sheet.data.polygons:                   # groove faces between the tufts
+        if poly.material_index == 0:
+            cx, cy = poly.center.x * 100, poly.center.y * 100
+            if math.hypot(cx, cy) < ri - 2.0 and _clumps(cx, cy, cell)[0] < .45:
+                poly.material_index = 2
     # edge: one closed ring solid; its inner wall is hidden in the pile
     if whipped:
         sec = [(ri, 0.0), (R0 - .5, 0.0), (R0 - .12, .18 * bh), (R0, .45 * bh), (R0 - .14, .72 * bh), (R0 - .5, .9 * bh),
-               (R0 - 1.05, .985 * bh), (R0 - bw / 2, bh), (ri + 1.05, .985 * bh), (ri + .5, .9 * bh), (ri + .14, .72 * bh),
+               (R0 - 1.1, .985 * bh), (R0 - bw / 2, bh), (ri + 1.1, .985 * bh), (ri + .5, .9 * bh), (ri + .14, .72 * bh),
                (ri, .45 * bh)]
-        wraps = max(24, int(round(2 * math.pi * R0 / 1.5)))
-        ring = _edge_ring(o, "edge_binding", sec, field, wraps * 4, wraps, .12)
+        wraps = max(24, int(round(2 * math.pi * R0 / 1.8)))
+        ring = _edge_ring(o, "edge_binding", sec, field, wraps * 4, wraps, .2)
     else:
         g = R0 - bw * .68                              # stitch groove
         sec = [(ri, 0.0), (R0 - .3, 0.0), (R0 - .06, .2 * bh), (R0, .5 * bh), (R0 - .1, .8 * bh), (R0 - .4, .97 * bh),

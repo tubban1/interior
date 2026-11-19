@@ -1,9 +1,17 @@
 """Freestanding suspended hammock chair with tripod support, hanging ropes and cloth sling."""
 import math
-from interior_engine.catalog.modeling import root,cylinder,line,soft
+from interior_engine.catalog.modeling import root,cylinder,line
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
 from interior_engine.catalog.items._decor import mesh_object
+# 2026-11-19 repair r14 (visual review: moulded-bowl sling, thin ropes, floating slab cushions,
+# bowed legs with a floating apex cap). Rebuilt: a thin 0.8 cm cloth that hangs from a fabric
+# sleeve wrapped round the walnut spreader and drapes to the seat with a catenary U across,
+# gathered pleats under the sleeve and soft diagonal tension wrinkles; 1.4 cm ropes in one clean
+# symmetric bridle (carabiner -> spreader ends -> front hem corners); pillowy cushions sunk into
+# the cloth; straight tripod legs in welded sockets on a solid apex hub with an attached cap,
+# drop rod, eye and carabiner; booted feet.
+FABRIC_T=0.8
 def _catmull(pts,n):
  """Uniform Catmull-Rom through (y,z) control points, n samples per segment (endpoints kept)."""
  P=[pts[0]]+list(pts)+[pts[-1]];out=[]
@@ -13,31 +21,49 @@ def _catmull(pts,n):
    t=s/n;t2=t*t;t3=t2*t
    out.append(tuple(.5*(2*p1[c]+(-p0[c]+p2[c])*t+(2*p0[c]-5*p1[c]+4*p2[c]-p3[c])*t2+(-p0[c]+3*p1[c]-3*p2[c]+p3[c])*t3) for c in (0,1)))
  out.append(tuple(pts[-1]));return out
-def _sling(o,w,yb,zb,zs,fabric):
- """2026-11-14 form QA r2 (rigid_seat / weak_suspension): one continuous fabric pod instead of
- two rigid cushion blocks. Side profile (y,z): back hem just below the spreader, back panel
- leaning back, seat trough, rolled front lip. Across x the fabric cradles: edges curl toward
- the sitter (u^2), so it reads as a hanging sling from every view. Real 1.4 cm thickness,
- closed manifold (top, bottom, four walls)."""
- # 2026-11-17 repair r10 (machine gate: 92 opposed-normal faces on curved_seat_sling): the old
- # back hem hooked over a tight bend (sitter-side radius < 9 cm) while the edges curled 9 cm
- # toward the sitter, so the offset surface folded through itself. Smoother profile (min
- # sitter-side bend radius 11.3 cm at every height) with a 6 cm curl: no fold (pure-Python
- # normal check at heights 170/192/215). Deeper pod: the back now rises to just under the spreader.
- ctrl=[(yb+4,zb-4),(yb+8,zs+26),(yb+6,zs+8),(yb-6,zs),(yb-22,zs+2),(yb-30,zs+10)]
- C=_catmull(ctrl,6);M=len(C);NU=17;curl=6.0;t=1.4
- N=[]
+def _norm(v):
+ L=math.sqrt(sum(c*c for c in v)) or 1.0;return tuple(c/L for c in v)
+def _sub(a,b):return tuple(x-y for x,y in zip(a,b))
+def _cross(a,b):return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+def sling_mesh(w,zb,zs):
+ """Pure geometry of the cloth (cm). Returns V, F, top/bot index grids and top normals.
+ Side profile (y,z): top row tucked inside the spreader sleeve, back panel bowing back under
+ load, seat trough, front lip. Across x a catenary U (u^2) whose depth peaks mid-seat."""
+ ctrl=[(0,zb-2.0),(1.5,zb-12),(4.5,zs+21),(6,zs+11),(3,zs+3),(-5,zs-1),(-15,zs-1),(-25,zs+2.5),(-33,zs+8)]
+ C=_catmull(ctrl,7);M=len(C);NU=61;t=FABRIC_T
+ S=[0.0]
+ for j in range(1,M):S.append(S[-1]+math.hypot(C[j][0]-C[j-1][0],C[j][1]-C[j-1][1]))
+ n2=[]
  for j in range(M):
   a=C[max(j-1,0)];b=C[min(j+1,M-1)];ty=b[0]-a[0];tz=b[1]-a[1];L=math.hypot(ty,tz) or 1
-  N.append((tz/L,-ty/L))     # toward the sitter (x cross tangent)
- V=[];top=[[0]*NU for _ in range(M)];bot=[[0]*NU for _ in range(M)]
+  n2.append((tz/L,-ty/L))     # profile normal toward the sitter
+ # the deep U is pushed along a broad-chord normal (+-10 samples, ~18 cm): its direction turns
+ # slowly through the seat bend, so the edges curling 10 cm toward the sitter never fold over
+ ns=[]
  for j in range(M):
-  v=j/(M-1);hw=w*(.40+.06*math.sin(math.pi*v)**.5)
+  a=C[max(j-10,0)];b=C[min(j+10,M-1)];ty=b[0]-a[0];tz=b[1]-a[1];L=math.hypot(ty,tz) or 1
+  ns.append((tz/L,-ty/L))
+ P=[[None]*NU for _ in range(M)]
+ for j in range(M):
+  v=j/(M-1);hw=w*(.385+.08*math.sin(math.pi*v)**.6)
+  curl=10*math.sin(math.pi*v)**.8+5*v**3
   for i in range(NU):
-   u=-1+2*i/(NU-1);c=curl*u*u
-   y=C[j][0]+N[j][0]*c;z=C[j][1]+N[j][1]*c
-   top[j][i]=len(V);V.append((u*hw,y,z))
-   bot[j][i]=len(V);V.append((u*hw,y-N[j][0]*t,z-N[j][1]*t))
+   u=-1+2*i/(NU-1)
+   dc=curl*u*u;d=0.0
+   # gathered pleats where the wider cloth is sewn into the narrower sleeve
+   d+=0.9*math.sin(7*math.pi*u)*math.exp(-S[j]/9.0)
+   # soft diagonal tension wrinkles running from the hung corners into the seat
+   d+=0.6*math.sin(2*math.pi*(2.6*v+1.3*u*u))*math.sin(math.pi*v)*(1-.6*u*u)
+   # long vertical drape folds down the back panel, fading out in the seat
+   d+=0.7*math.sin(4.5*math.pi*u+.6)*math.exp(-((S[j]-18.0)/14.0)**2)
+   P[j][i]=(u*hw,C[j][0]+n2[j][0]*d+ns[j][0]*dc,C[j][1]+n2[j][1]*d+ns[j][1]*dc)
+ V=[];top=[[0]*NU for _ in range(M)];bot=[[0]*NU for _ in range(M)];N3=[[None]*NU for _ in range(M)]
+ for j in range(M):
+  for i in range(NU):
+   du=_sub(P[j][min(i+1,NU-1)],P[j][max(i-1,0)]);dv=_sub(P[min(j+1,M-1)][i],P[max(j-1,0)][i])
+   n=_norm(_cross(dv,du));N3[j][i]=n
+   top[j][i]=len(V);V.append(P[j][i])
+   bot[j][i]=len(V);V.append(tuple(P[j][i][k]-n[k]*t for k in range(3)))
  F=[]
  for j in range(M-1):
   for i in range(NU-1):
@@ -48,67 +74,114 @@ def _sling(o,w,yb,zb,zs,fabric):
  for i in range(NU-1):
   F.append((top[0][i],top[0][i+1],bot[0][i+1],bot[0][i]))
   F.append((top[M-1][i],bot[M-1][i],bot[M-1][i+1],top[M-1][i+1]))
- mesh_object(o,"curved_seat_sling",V,F,[fabric],bevel_mm=3)
- # hems: rolled fabric edges at the back top and the front lip, where the ropes tie in
- back=[V[top[0][i]] for i in range(NU)];front=[V[top[M-1][i]] for i in range(NU)]
- line(o,"hammock_back_sling",[(x,y-N[0][0]*t/2,z-N[0][1]*t/2) for x,y,z in back],13,fabric)
- line(o,"front_lip_hem",[(x,y-N[-1][0]*t/2,z-N[-1][1]*t/2) for x,y,z in front],13,fabric)
- # 2026-11-18 r12: rolled side hems along both free edges, so the whole rim is a bound edge
- sides=[]
- for nm,i in (("left",0),("right",NU-1)):
-  edge=[(V[top[j][i]][0],V[top[j][i]][1]-N[j][0]*t/2,V[top[j][i]][2]-N[j][1]*t/2) for j in range(M)]
-  line(o,"side_hem_"+nm,edge,11,fabric);sides.append(edge)
- return back[0],back[-1],front[0],front[-1],sides
+ return V,F,top,bot,N3,C
+def pillow_mesh(center,xhat,lhat,nhat,a,b,c,bend=0.0,bendl=0.0,crown=.14,nphi=18,nth=44):
+ """Soft cushion: superellipsoid (rounded seams) with a crowned top and a bend that follows the
+ sling's U. a: half width (xhat), b: half length (lhat), c: half thickness (nhat)."""
+ sp=lambda x,e:math.copysign(abs(x)**e,x)
+ e1,e2=.55,.35;V=[];F=[]
+ def put(X,Lc,T):
+  T=T*(1+crown*max(0.0,1-(X/a)**2)*max(0.0,1-(Lc/b)**2))+bend*(X/a)**2+bendl*(Lc/b)**2
+  V.append(tuple(center[k]+xhat[k]*X+lhat[k]*Lc+nhat[k]*T for k in range(3)));return len(V)-1
+ bot=put(0,0,-c);rings=[]
+ for r in range(1,nphi):
+  ph=-math.pi/2+math.pi*r/nphi;ring=[]
+  for k in range(nth):
+   th=math.tau*k/nth
+   ring.append(put(a*sp(math.cos(ph),e1)*sp(math.cos(th),e2),b*sp(math.cos(ph),e1)*sp(math.sin(th),e2),c*sp(math.sin(ph),e1)))
+  rings.append(ring)
+ tp=put(0,0,c)
+ for k in range(nth):
+  k2=(k+1)%nth
+  F.append((bot,rings[0][k2],rings[0][k]))
+  F.append((tp,rings[-1][k],rings[-1][k2]))
+ for r in range(len(rings)-1):
+  for k in range(nth):
+   k2=(k+1)%nth;F.append((rings[r][k],rings[r][k2],rings[r+1][k2],rings[r+1][k]))
+ return V,F
+def signed_volume(V,F):
+ s=0.0
+ for f in F:
+  a=V[f[0]]
+  for q in range(1,len(f)-1):
+   b=V[f[q]];c=V[f[q+1]];s+=a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0])
+ return s/6
+def _oriented(V,F):
+ return F if signed_volume(V,F)>0 else [tuple(reversed(f)) for f in F]
+def cushion_frames(w,zs,zb,C):
+ """Seat cushion lying in the trough and back cushion leaning on the back panel, both resting
+ on the cloth and sunk only a few mm (checked against sling_mesh offline, so nothing pokes
+ through the 0.8 cm cloth). C: the sling's side profile (y,z)."""
+ seat=dict(center=(0,-11.5,zs+4.4),xhat=(1,0,0),lhat=(0,-1,0),nhat=(0,0,1),a=w*.27,b=13.5,c=4.6,bend=3.2,bendl=1.6)
+ zc=zs+.62*(zb-zs);half=len(C)//2
+ j=min(range(3,half),key=lambda k:abs(C[k][1]-zc))
+ lh=_norm((0,C[j-3][0]-C[j+3][0],C[j-3][1]-C[j+3][1]));nh=(0,-lh[2],lh[1]);c=4.4;off=c*1.14+.1
+ back=dict(center=(0,C[j][0]+nh[1]*off,C[j][1]+nh[2]*off),xhat=(1,0,0),lhat=lh,nhat=nh,a=w*.25,b=min(15.5,.31*(zb-zs)),c=c,bend=2.2)
+ return seat,back
 def stand(p):
- o=root("hammock_chair_stand");w=p["width"];h=p["height"];m=p["frame"];fabric=p["fabric"]
- # 2026-11-13 Claude P1 (Mac QA: span=165 measured 149.9 cm; legs 1.02 cm below floor):
- # "span" is the outer ground footprint across. For an equilateral tripod the widest
- # dimension across is one side (R*sqrt(3)) plus both floor-grip radii, not 2R. Legs now
- # start on top of the 2 cm floor grips so the tilted tube end cap never dips below z=0.
- # 2026-11-14 form QA r2 (stand_proportions): 4.2 cm radius tubes (8.4 cm dia) on 4.5 cm grips.
- # 2026-11-18 r12: tripod turned so one leg stands straight behind the sitter (+y) and the two
- # front legs are mirror images at +-x; each leg is one smooth bent arc (quadratic Bezier, no
- # kink) ending inside a closed cast apex hub in the frame finish (no white cap). A swivel and a
- # forged eye ring hang under the hub; the ropes gather in that ring.
- grip_r=4.5;grip_h=2.0
- leg=(p["span"]-2*grip_r)/math.sqrt(3)
- for i,a in enumerate((math.pi/2,math.pi/2+math.tau/3,math.pi/2+2*math.tau/3)):
-  x=leg*math.cos(a);y=leg*math.sin(a)
-  P0=(x,y,grip_h);Cc=(x*.22,y*.22,h-30);P2=(0,0,h-6)
-  arc=[tuple((1-u)**2*P0[k]+2*u*(1-u)*Cc[k]+u*u*P2[k] for k in range(3)) for u in [n/12 for n in range(13)]]
-  line(o,"angled_tripod_leg_%d"%i,arc,42,m)
-  cylinder(o,"floor_grip_%d"%i,grip_r,grip_h,(x,y,grip_h/2),"rubber_black",24,.5)
- cylinder(o,"top_suspension_eye",6.0,8.0,(0,0,h-6),m,32,1.5)
- cylinder(o,"apex_swivel",1.3,4.0,(0,0,h-11.5),"stainless",24,.3)
- eye=[(1.9*math.sin(math.tau*k/16),0,h-15.2+1.9*math.cos(math.tau*k/16)) for k in range(16)]
- line(o,"apex_eye_ring",eye+[eye[0]],6,"stainless")
- cylinder(o,"rope_gather_lashing",1.5,2.6,(0,0,h-18.6),p["rope"],24,.4)
- # Spreader hangs plumb under the eye; two ropes eye -> spreader ends, then the sling's back hem
- # and front lip are tied to the same spreader ends, so every rope ends on a real part.
- yb=0.0;zb=h*.55;zs=h*.32;xb=w*.40
- for i,x in enumerate((-xb,xb)):
-  line(o,"suspension_rope_%d"%i,[(0,0,h-17.6),(x,yb,zb+1.5)],9,p["rope"])
- line(o,"wooden_spreader",[(-w*.45,yb,zb),(w*.45,yb,zb)],23,"walnut")
- for side,x in (("left",-w*.45),("right",w*.45)):
-  cylinder(o,"spreader_end_cap_"+side,2.6,1.2,(x,yb,zb),"walnut",20,.3).rotation_euler=(0,math.pi/2,0)
- bl,br,fl,fr,sides=_sling(o,w,yb,zb,zs,fabric)
- for side,x,b,f,edge in (("left",-xb,bl,fl,sides[0]),("right",xb,br,fr,sides[1])):
-  # rope lashing wrapped round the spreader where every rope of this side is tied on
-  cylinder(o,"spreader_rope_lashing_"+side,3.1,3.2,(x,yb,zb),p["rope"],24,.5).rotation_euler=(0,math.pi/2,0)
-  line(o,"back_hang_rope_"+side,[(x,yb,zb-1.5),b],9,p["rope"])
-  line(o,"side_fabric_tension_"+side,[(x,yb,zb-1.5),f],9,p["rope"])
-  ends=[b,f]
-  for k,j in enumerate((len(edge)//3,2*len(edge)//3)):
-   line(o,"side_hem_rope_%s_%d"%(side,k),[(x,yb,zb-1.5),edge[j]],8,p["rope"]);ends.append(edge[j])
-  for k,e in enumerate(ends):
-   cylinder(o,"hem_knot_%s_%d"%(side,k),1.4,2.4,e,p["rope"],16,.5)
- # loose seat and back cushions resting in the sling (contrasting woven fabric)
+ o=root("hammock_chair_stand");w=p["width"];h=p["height"];m=p["frame"];fabric=p["fabric"];rope=p["rope"]
+ # "span" is the outer ground footprint across: one tripod side (R*sqrt(3)) plus both grips.
+ grip_r=6.0;grip_h=2.0;foot_z=5.5
+ R=(p["span"]-2*grip_r)/math.sqrt(3)
+ apex=(0.0,0.0,h-6.0)
+ for i,A in enumerate((math.pi/2,math.pi/2+math.tau/3,math.pi/2+2*math.tau/3)):
+  x=R*math.cos(A);y=R*math.sin(A);foot=(x,y,foot_z)
+  d=_norm(_sub(foot,apex));perp=(-math.sin(A),math.cos(A),0.0)
+  at=lambda s:tuple(apex[k]+d[k]*s for k in range(3))
+  Lleg=math.dist(apex,foot)
+  # straight powder-coated tube from the hub to the booted foot
+  line(o,"angled_tripod_leg_%d"%i,[apex,foot],36,m)
+  # welded socket on the hub with a through bolt
+  line(o,"apex_leg_socket_%d"%i,[at(4.0),at(19.0)],48,m)
+  c=at(12.0);line(o,"apex_socket_bolt_%d"%i,[tuple(c[k]-perp[k]*5.6 for k in range(3)),tuple(c[k]+perp[k]*5.6 for k in range(3))],7,"stainless")
+  # two-piece leg: coupling sleeve with a locking pin at mid length
+  c=at(Lleg*.5);line(o,"leg_coupler_%d"%i,[at(Lleg*.5-4.5),at(Lleg*.5+4.5)],44,m)
+  line(o,"leg_coupler_pin_%d"%i,[tuple(c[k]-perp[k]*5.0 for k in range(3)),tuple(c[k]+perp[k]*5.0 for k in range(3))],6,"stainless")
+  cylinder(o,"foot_boot_%d"%i,5.5,6.5,(x,y,grip_h+3.25),m,32,1.5)
+  cylinder(o,"floor_grip_%d"%i,grip_r,grip_h,(x,y,grip_h/2),"rubber_black",32,.5)
+ # solid apex hub, domed cap seated on it, drop rod with nut, forged eye and locking carabiner
+ cylinder(o,"top_suspension_eye",7.5,13.5,(0,0,h-9.25),m,40,2.0)
+ cylinder(o,"apex_cap",8.2,3.0,(0,0,h-1.5),m,40,8.0)
+ cylinder(o,"hook_drop_rod",1.1,10.0,(0,0,h-20.5),"stainless",20,.3)
+ cylinder(o,"hook_rod_nut",2.2,2.0,(0,0,h-17.0),"stainless",6,.3)
+ ez=h-27.3
+ eye=[(2.4*math.sin(math.tau*k/24),0,ez+2.4*math.cos(math.tau*k/24)) for k in range(24)]
+ line(o,"hook_eye",eye+[eye[0]],5.5,"stainless")
+ ct=ez-2.4+1.5;cz=ct-4.6
+ cara=[(0,2.3*math.sin(math.tau*k/28),cz+4.6*math.cos(math.tau*k/28)) for k in range(28)]
+ line(o,"carabiner",cara+[cara[0]],5.5,"stainless")
+ cylinder(o,"carabiner_lock_sleeve",.85,3.2,(0,2.3,cz),"stainless",16,.2)
+ lz=cz-4.6
+ loop=[(1.6*math.sin(math.tau*k/20),0,lz+1.6*math.cos(math.tau*k/20)) for k in range(20)]
+ line(o,"rope_bridle_loop",loop+[loop[0]],7,rope)
+ bz=lz-1.6-1.2
+ cylinder(o,"rope_gather_lashing",1.6,3.5,(0,0,bz),rope,24,.5)
+ # spreader bar with the cloth sleeve wrapped round it
+ zb=h*.55;zs=h*.32;xr=w*.442;xe=w*.485
+ line(o,"wooden_spreader",[(-xe,0,zb),(xe,0,zb)],20,"walnut")
+ for side,sx in (("left",-1),("right",1)):
+  cylinder(o,"spreader_end_cap_"+side,2.5,1.6,(sx*(xe+.5),0,zb),"walnut",24,.5).rotation_euler=(0,math.pi/2,0)
+ line(o,"hammock_back_sling",[(-w*.395,0,zb),(w*.395,0,zb)],29,fabric)
+ V,F,top,bot,N3,C=sling_mesh(w,zb,zs);M=len(top);NU=len(top[0]);t=FABRIC_T
+ mesh_object(o,"curved_seat_sling",V,F,[fabric])
+ mid=lambda j,i:tuple(V[top[j][i]][k]-N3[j][i][k]*t/2 for k in range(3))
+ # rolled hems: rope channel along the front lip, narrow hems along both free sides
+ line(o,"front_lip_hem",[mid(M-1,i) for i in range(NU)],9,fabric)
+ for nm,i in (("left",0),("right",NU-1)):
+  line(o,"side_hem_"+nm,[mid(j,i) for j in range(M)],5,fabric)
+ for side,sx,i in (("left",-1,0),("right",1,NU-1)):
+  x=sx*xr;corner=mid(M-1,i)
+  line(o,"suspension_rope_"+side,[(sx*.6,0,bz-1.0),(x,0,zb+1.0)],7,rope)
+  cylinder(o,"spreader_rope_knot_"+side,1.5,3.0,(x,0,zb-3.3),rope,20,.5)
+  line(o,"side_fabric_tension_"+side,[(x,0,zb-4.0),corner],7,rope)
+  cylinder(o,"hem_knot_"+side,1.5,2.6,corner,rope,20,.5)
+ # loose seat and back cushions sunk into the cloth (contrasting woven fabric)
  cf="linen_oat" if fabric!="linen_oat" else "sofa_fabric"
- soft(o,"seat_cushion",(w*.56,18,8.8),(0,yb-12,zs+4.6),cf,3.2)
- soft(o,"back_cushion",(w*.52,9,28),(0,yb+2.5,zs+18),cf,3.2)
+ for nm,fr in zip(("seat_cushion","back_cushion"),cushion_frames(w,zs,zb,C)):
+  cv,cfaces=pillow_mesh(**fr);mesh_object(o,nm,cv,_oriented(cv,cfaces),[cf])
  set_dynamic(o,component_rules={"fixed_parts":["top_suspension_eye","wooden_spreader","seat_cushion","back_cushion"],"repeat_modules":["angled_tripod_leg_%d"%i for i in range(3)],"material_slots":{"stand":"metal_or_wood","sling":"fabric","ropes":"rope"},"anchor_rules":{"occupant_load_test_required":True,"swivel_not_animated":True}})
  return o
 def install(register):
  p={"width":number("width",95,80,118,"Hammock seat occupied width"),"height":number("height",192,170,215,"Tripod overall height"),"span":number("span",165,145,195,"Tripod outer ground footprint across (widest, incl. floor grips)"),"frame":choice("metal_dark",("metal_dark","stainless","brass"),"Standalone mast material"),"fabric":choice("sofa_fabric",("sofa_fabric","linen_oat","fabric_clay"),"Suspended sling"),"rope":choice("linen_oat",("linen_oat","fabric_ink"),"Rope approximation")}
- md={"bbox_cm":{"min":[-82.5,-49.53,0],"max":[82.5,94.57,190],"size":[165,144.1,190]},"mount":"floor","role":"seating","clearance_cm":{"perimeter":85},"support_surfaces":[],"description":"Independent three-leg hanging chair with ropes, spreader and curved upholstered sling. Structural safety load must be tested by real manufacturer."}
+ md={"bbox_cm":{"min":[-82.5,-50.167,0],"max":[82.5,94.335,192],"size":[165,144.502,192]},"mount":"floor","role":"seating","clearance_cm":{"perimeter":85},"support_surfaces":[],"description":"Independent three-leg hanging chair with ropes, spreader and curved upholstered sling. Structural safety load must be tested by real manufacturer."}
  register("hammock_chair","stand",stand,p,md,[{"relation":"floor","description":"Dedicated level space and large swing clearance; this 3D design is non-load-rated."}],catalog_label_params=["height","width","fabric"])
