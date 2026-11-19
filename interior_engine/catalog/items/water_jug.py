@@ -75,6 +75,103 @@ def _r20_water_mat(key, color, alpha, rough=.02, spec=.8):
     return m
 
 
+def _r21_glass_mat(key, color, alpha, rough=.03, spec=1.0, transmission=.5, ior=1.5):
+    """2026-11-19 r21, water_jug only (review: alpha-only glass at transmission 0 read milky /
+    frosted in three.js, the handle near-opaque, and the strong blue-grey tint looked like tinted
+    plastic in EEVEE). Alpha-blended single-sided glass with transmission 0.5 (the brief's value:
+    three.js samples the backdrop through it, and the QA rig only switches to raytraced refraction
+    ABOVE 0.5), IOR 1.5, full specular, low roughness and a very light, nearly neutral soda-lime
+    tint; the denser rim / base / handle carry the visible thickness."""
+    import bpy
+    from interior_engine.catalog.items.tableware import material_variant
+    name = "Interior/" + key
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    m = material_variant("glass", key, color=color, rough=rough, transmission=transmission, preview_alpha=alpha)
+    pr = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    pr.inputs["Alpha"].default_value = alpha
+    pr.inputs["IOR"].default_value = ior
+    pr.inputs["Specular IOR Level"].default_value = spec
+    m.surface_render_method = "BLENDED"
+    m.use_raytrace_refraction = False
+    m.use_backface_culling = True
+    return m
+
+
+def _r21_water_mat(key, color, alpha, rough=.02, spec=.8):
+    """r21 water: the r20 blended water body with transmission 0.5 and a lighter tint."""
+    m = _r21_glass_mat(key, color, alpha, rough=rough, spec=spec, transmission=.5, ior=1.333)
+    return m
+
+
+def _r21_handle(r_out, zt, zb, s, wall, sides=20):
+    """r21 pulled-glass handle (handle on -X), returns (verts cm, faces).
+
+    One continuous C-shaped glass rod. BOTH ends are pressed onto the body the way a glassmaker
+    attaches a pulled handle: the path runs tangentially into the wall (the top end smears ~2 cm
+    up the shoulder, the bottom end ~2 cm down the belly), so there is no cut stub and no end cap
+    pointing into the vessel. Near the body every section flares (a molten fillet), its radial
+    half-thickness is clamped so the glass never reaches the inner wall surface (>= 1 mm left),
+    and the clamped section spreads sideways into a broad pad that tapers to a rounded tip.
+    Every ring point is wrapped around the jug axis (lateral offset -> angle at its own radius),
+    so the pads hug the round body instead of lifting off it as flat plates."""
+    R = r_out
+    zm = (zt + zb) / 2
+    ctrl = [(R(zt + 2.0) - .18, zt + 2.0), (R(zt + 1.1) - .04, zt + 1.1), (R(zt + .4) + .5 * s, zt + .5),
+            (R(zt) + 1.6 * s, zt + .05), (R(zt) + 2.8 * s, zt - .6), (R(zt) + 3.65 * s, zt - 1.7),
+            (R(zm + 2.5) + 4.0 * s, zm + 2.5), (R(zm) + 4.05 * s, zm),
+            (R(zb + 3.2) + 3.4 * s, zb + 3.2), (R(zb + 1.6) + 2.1 * s, zb + 1.6),
+            (R(zb + .5) + .85 * s, zb + .45), (R(zb - .3) + .15, zb - .35),
+            (R(zb - 1.2) - .08, zb - 1.2), (R(zb - 2.0) - .18, zb - 2.0)]
+    path = _spline(ctrl, 182)                        # (distance from axis, z)
+    n = len(path)
+    rg = .72 * s
+    m_end = 9
+    secs = []
+    for i, (u, z) in enumerate(path):
+        pa, pb = path[max(i - 1, 0)], path[min(i + 1, n - 1)]
+        t = Vector((-(pb[0] - pa[0]), 0, pb[1] - pa[1])).normalized()
+        e2x = abs(t.cross(Vector((0, 1, 0))).x)
+        gap = max(0.0, u - R(z))
+        fl = 1 + .5 * max(0.0, 1 - gap / 1.5) ** 2   # fillet flare where the rod meets the body
+        rgi = rg * fl
+        rh_n = rgi
+        if e2x > 1e-3:
+            lim = (u - (R(z) - wall + .17)) / e2x    # keep >= 1 mm of glass inside the joint
+            rh_n = max(.12, min(rgi, lim))
+        rw = rgi + (rgi - rh_n) * .35
+        e = min(i, n - 1 - i)
+        if e < m_end:                                # rounded, tapering pad tip
+            f = (e + .35) / (m_end - .65)
+            q = math.sqrt(max(0.0, 1 - (1 - min(1.0, f)) ** 2))
+            rw *= .3 + .7 * q
+            rh_n *= .3 + .7 * q
+        secs.append((Vector((-u, 0, z)), t, rw, rh_n))
+    V, F, rings = [], [], []
+    e1 = Vector((0, 1, 0))                           # planar path in XZ: twist-free frame
+    for c, t, rw, rh in secs:
+        e2 = t.cross(e1)
+        ring = []
+        for k in range(sides):
+            ang = 2 * math.pi * k / sides
+            pnt = c + e2 * (math.sin(ang) * rh)
+            lat = math.cos(ang) * rw
+            up = -pnt.x                              # radius of this point (x < 0 side)
+            phi = lat / max(up, 1.0)
+            ring.append(len(V)); V.append((-up * math.cos(phi), up * math.sin(phi), pnt.z))
+        rings.append(ring)
+    for ra, rb in zip(rings, rings[1:]):
+        for k in range(sides):
+            F.append((ra[k], ra[(k + 1) % sides], rb[(k + 1) % sides], rb[k]))
+    for ring, (cc, *_), flip in ((rings[0], secs[0], True), (rings[-1], secs[-1], False)):
+        c = len(V); V.append((cc.x, cc.y, cc.z))
+        for k in range(sides):
+            f = (ring[k], ring[(k + 1) % sides], c)
+            F.append(tuple(reversed(f)) if flip else f)
+    return V, F
+
+
 def glass(p):
     """2026-11-19 r15 (review: handle an opaque teal solid; wall grey-green frosted plastic; ragged
     white specks at the waterline; water a flat opaque slab with no meniscus; rim / spout uneven).
@@ -143,10 +240,11 @@ def glass(p):
     # r20 (review: milky, nearly invisible ghost in three.js): the published tableware/glass
     # tumbler recipe and tints (wall #9DB6BF .30, base #CFDFE4 .48) with a deeper rim bead so the
     # mouth and pouring lip draw a clear edge.
-    use_material(ves, _r20_glass_mat("jug_r20_glass_wall", "#9DB6BF", .30))
-    _film_segments(ves, prof, seg, _r20_glass_mat("jug_r20_glass_rim", "#8AA6B1", .56),
+    # r21: transmission-0.5 glass, light near-neutral tint (no more blue-grey plastic).
+    use_material(ves, _r21_glass_mat("jug_r21_glass_wall", "#D5E3E2", .20))
+    _film_segments(ves, prof, seg, _r21_glass_mat("jug_r21_glass_rim", "#B4CACB", .46),
                    lambda k, a, c: n_bead0 - 1 <= k < n_bead1)
-    _film_segments(ves, prof, seg, _r20_glass_mat("jug_r20_glass_base", "#CFDFE4", .48),
+    _film_segments(ves, prof, seg, _r21_glass_mat("jug_r21_glass_base", "#C9DCDB", .44),
                    lambda k, a, c: k < n_heel - 1 or (k >= n_bead1 and max(a[1], c[1]) <= floor_t + 1e-6))
     # pouring lip (r20, review: rim only pinched ~0.7 cm, reads as a vase): the top ~22 % of the
     # body (bead included) is pulled 2.6 cm out and 0.5 cm up on +X (top stays at h - .05) with a narrow cos^8 falloff, and
@@ -179,55 +277,11 @@ def glass(p):
     # curves into the belly and ends as a short pressed pad whose centre runs INSIDE the 5 mm wall;
     # every section's radial half-thickness is clamped so it never reaches the inner surface, and
     # the clamped sections spread sideways like glass pressed onto the body.
-    zt, zb = H * .78, H * .32
-    zm = (zt + zb) / 2
-    ctrl = [(r_out(zt) - .2, zt), (r_out(zt) + .7 * s, zt + .03), (r_out(zt) + 1.7 * s, zt + .02),
-            (r_out(zt) + 3.4 * s, zt - .9),
-            (r_out(zm) + 4.0 * s, zm), (r_out(zb + 2.6) + 2.9 * s, zb + 2.6),
-            (r_out(zb + 1.0) + 1.1 * s, zb + 1.0), (r_out(zb) + .15, zb),
-            (r_out(zb - 1.0) - .12, zb - 1.0), (r_out(zb - 1.8) - .2, zb - 1.8)]
-    path = _spline(ctrl, 112)                       # (distance from axis, z); handle on -X
-    n = len(path)
-    rg, sides = .75 * s, 20
-    secs = []                                        # (centre, tangent, lateral r, normal r)
-    for i, (u, z) in enumerate(path):
-        pa, pb = path[max(i - 1, 0)], path[min(i + 1, n - 1)]
-        t = Vector((-(pb[0] - pa[0]), 0, pb[1] - pa[1])).normalized()
-        e2x = abs(t.cross(Vector((0, 1, 0))).x)      # radial share of the section's normal axis
-        rh_n = rg
-        if i > n // 2 and e2x > 1e-3:
-            lim = (u - (r_out(z) - wall + .1)) / e2x # keep >= 1 mm of glass inside the joint
-            rh_n = max(.12, min(rg, lim))
-        rw = rg + (rg - rh_n) * .55
-        if i > n - 8:                                # round off the pad end
-            f = (n - 1 - i) / 7
-            rw *= .45 + .55 * math.sqrt(f)
-            rh_n *= .5 + .5 * math.sqrt(f)
-        secs.append((Vector((-u, 0, z)), t, rw, rh_n))
-    # top end: a shallow rounded dome sunk 2-4 mm into the 5 mm wall (no flat pipe-end disc)
-    c0, t0 = secs[0][0], secs[0][1]
-    secs = [(c0 - t0 * (.18 * (1 - f)), t0, rg * math.sqrt(1 - (1 - f) ** 2), rg * math.sqrt(1 - (1 - f) ** 2))
-            for f in (.25, .45, .65, .85)] + secs
-    V, F, rings = [], [], []
-    for c, t, rw, rh in secs:
-        e1 = Vector((0, 1, 0))                       # planar path in XZ: twist-free frame
-        e2 = t.cross(e1)
-        ring = []
-        for k in range(sides):
-            ang = 2 * math.pi * k / sides
-            pnt = c + e1 * (math.cos(ang) * rw) + e2 * (math.sin(ang) * rh)
-            ring.append(len(V)); V.append((pnt.x, pnt.y, pnt.z))
-        rings.append(ring)
-    for ra, rb in zip(rings, rings[1:]):
-        for k in range(sides):
-            F.append((ra[k], ra[(k + 1) % sides], rb[(k + 1) % sides], rb[k]))
-    for ring, cc, flip in ((rings[0], secs[0][0], True), (rings[-1], secs[-1][0], False)):
-        c = len(V); V.append((cc.x, cc.y, cc.z))
-        for k in range(sides):
-            f = (ring[k], ring[(k + 1) % sides], c)
-            F.append(tuple(reversed(f)) if flip else f)
+    # r21 (review: top end a flat-cut stub whose round cap shows through the glass; bottom end a
+    # thin hooked tail that only grazes the belly): see _r21_handle().
+    V, F = _r21_handle(r_out, H * .78, H * .32, s, wall)
     use_material(mesh_object(o, "large_glass_handle", V, F, ["glass"]),
-                 _r20_glass_mat("jug_r20_glass_handle", "#93AEB8", .42))
+                 _r21_glass_mat("jug_r21_glass_handle", "#BCD1D2", .25))
     # still water to 60 % of the inner height, 0.4 mm inside wall / fillet, with a meniscus
     g, men = .04, .12
     top = floor_t + (H - floor_t) * .6
@@ -245,8 +299,8 @@ def glass(p):
     # tumbler water tint at alpha .28 for the body, and a softer (roughness .2, lower specular)
     # surface film so the flat top no longer mirrors the backdrop horizon.
     wat = lathe(o, "glass_water", wp, "water_clear", seg)
-    use_material(wat, _r20_water_mat("jug_r20_water", "#A9D4E3", .28))
-    _film_segments(wat, wp, seg, _r20_water_mat("jug_r20_water_surface", "#97C8DA", .44, rough=.2, spec=.45),
+    use_material(wat, _r21_water_mat("jug_r21_water", "#C2DFE8", .20))
+    _film_segments(wat, wp, seg, _r21_water_mat("jug_r21_water_surface", "#A9D1DE", .36, rough=.2, spec=.45),
                    lambda k, a, c: k >= n_surf - 1)
     return o
 

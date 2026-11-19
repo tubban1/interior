@@ -4,21 +4,23 @@ r19: the reel axis runs out from the wall (Y). A full-height welded steel wall f
 and a screwed mounting plate carries a gusseted axle boss with a brass water swivel; two spoked steel wheels (tubular rim, flat spokes, hub) sit on a winding
 drum; a helically wound green hose (5 layers) ends in a hanging brass nozzle; a front crank arm
 carries a spinning rubber grip. Overall extent equals the registered w x d x h bbox.
+r21: the hose pays off over the front rim and its nozzle is parked in a rim clip; the outer layer
+is a loose partial layer with an open helical lead; riveted, orange-peel powder-coated wheels.
 """
 import math
 from interior_engine.catalog.modeling import root,cube,cylinder,line
 from interior_engine.catalog.items._night14_contract import install_form
 from interior_engine.catalog.items.tableware import material_variant
 
-# r20: smooth powder-coat (tight colour ramp, near-zero bump) for painted wheel bodies, and a
-# smooth semi-gloss PVC hose; the stock grains read as stucco / sandpaper at reel scale.
-_POWDER={"lacquer_sage":("#8C9882","#919C87"),"lacquer_cream":("#E6DDCC","#EAE2D2"),"metal_dark":("#45443E","#4A4943")}
+# r21: satin powder coat with a fine orange-peel bump and a soft mottled colour ramp (r20's
+# near-zero bump read as flat placeholder paint; the stock grain read as stucco at reel scale).
+_POWDER={"lacquer_sage":("#828E77","#9BA690"),"lacquer_cream":("#E2D8C6","#EEE6D7"),"metal_dark":("#403F3A","#4F4E48")}
 def _body_mat(b):
  if b not in _POWDER:return b
- key="hose_reel_powder_r20_"+b
- m=material_variant(b,key,ramp=_POWDER[b],rough=.38,noise_scale=60,noise_detail=0,bump_strength=.02,bump_distance=.00001)
+ key="hose_reel_powder_r21_"+b
+ m=material_variant(b,key,ramp=_POWDER[b],rough=.4,noise_scale=300,noise_detail=3,bump_strength=.22)
  p=next(n for n in m.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
- p.inputs["Coat Weight"].default_value=.15;p.inputs["Coat Roughness"].default_value=.3
+ p.inputs["Coat Weight"].default_value=.2;p.inputs["Coat Roughness"].default_value=.28
  return key
 def _hose_mat():
  key="hose_reel_pvc_hose_r20"
@@ -34,6 +36,15 @@ def _ring(o,name,radius,y,cz,tube_mm,mat,n=72):
 def _ycyl(o,name,radius,y0,y1,x,z,mat,verts=48,bevel=1):
  c=cylinder(o,name,radius,y1-y0,(x,(y0+y1)/2,z),mat,verts,bevel);c.rotation_euler[0]=math.pi/2
  return c
+
+def _catmull(ext,per=12):
+ out=[]
+ for k in range(1,len(ext)-2):
+  p0,p1,p2,p3=ext[k-1],ext[k],ext[k+1],ext[k+2]
+  for j in range(1,per+1):
+   t=j/per;t2=t*t;t3=t2*t
+   out.append(tuple(.5*(2*p1[c]+(-p0[c]+p2[c])*t+(2*p0[c]-5*p1[c]+4*p2[c]-p3[c])*t2+(-p0[c]+3*p1[c]-3*p2[c]+p3[c])*t3) for c in range(3)))
+ return out
 
 def wall(p):
  o=root("hose_reel_wall");w,d,h=p["width"],p["depth"],p["height"];b,t=_body_mat(p["body"]),p["trim"]
@@ -89,37 +100,78 @@ def wall(p):
    m=(inner+outer)/2
    sp=cube(o,"drum_flange_%s_spoke_%d"%(nm,k),(outer-inner,1.0,2.4),(m*math.cos(a),wy,cz+m*math.sin(a)),b,1.5)
    sp.rotation_euler[1]=-a
+   # r21: riveted spoke-to-rim and spoke-to-hub joints on the outer face of each wheel
+   ry0,ry1=(wy-.75,wy-.45) if nm=="front" else (wy+.45,wy+.75)
+   for rk,rad in (("rim",outer-1.8),("hub",inner+1.6)):
+    _ycyl(o,"drum_flange_%s_rivet_%s_%d"%(nm,rk,k),.42,ry0,ry1,rad*math.cos(a),cz+rad*math.sin(a),"stainless",12,.3)
  # winding drum between the wheels
  _ycyl(o,"central_winding_core",8.0,wf-.3,wb-.2,0,cz,t,64,1.5)
- # helically wound hose, densely sampled with a small clearance between neighbouring turns and
- # layers (touching/interpenetrating tubes read as lumpy melted rubber), ending at the bottom
- hr=.85;pitch=1.78;step=1.75
+ # r21: helically wound hose. Full layers reverse direction at the flanges and climb onto the next
+ # layer over most of a turn (visible crossover); the outer layer is a loose partial layer with an
+ # open 2.5 cm lead, so the helix and the step down to the layer beneath read clearly. The hose
+ # pays off the top of the coil on a taut tangent, bends forward OVER the front flange rim, hangs
+ # down in front of it and its nozzle is parked in a spring clip on the rim (well above the floor).
+ hr=.85;pitch=1.78;step=1.75;per=96;r0=8.0+hr+.05
  ya,yz=wb-.5-hr-.1,wf+.5+hr+.1         # back-most / front-most hose centre
- turns=(ya-yz)/pitch;layers=max(2,min(5,int((R-4.5-8.0-2*hr)/step)+1));per=96
- total=layers*turns;n=int(total*per)
- a0=-math.pi/2-total*math.tau
- pts=[]
+ layers=max(2,min(5,int((R-4.5-8.0-2*hr)/step)+1));full=layers-1
+ tf=(ya-yz)/pitch;pitch_o=2.5;to=max(.8,min(2.6,(ya-yz-1.5)/pitch_o))
+ a_e=math.radians(81)                 # coil end = tangent point of the pay-off line
+ total=full*tf+to;a0=a_e+total*math.tau  # winding runs clockwise in the front view
+ pts=[];u0=0.0
+ for L in range(full):
+  fwd=(full-1-L)%2==0                 # the last full layer finishes at the back flange
+  y_s,y_t=(yz,ya) if fwd else (ya,yz)
+  n=int(tf*per)
+  for i in range(n):
+   f=i/n;u=u0+f*tf;rem=(1-f)*tf
+   e=0.0
+   if rem<.75:
+    q=1-rem/.75;e=q*q*(3-2*q)
+   r=r0+L*step+step*e;ang=a0-u*math.tau
+   pts.append((r*math.cos(ang),y_s+(y_t-y_s)*f,cz+r*math.sin(ang)))
+  u0+=tf
+ n=int(to*per);r=r0+full*step
  for i in range(n+1):
-  u=i/n*total;L=min(int(u/turns),layers-1);f=u/turns-L
-  y=ya+(yz-ya)*f if (layers-1-L)%2==0 else yz+(ya-yz)*f   # last layer ends at the front
-  e=0.0
-  if f>.85 and L<layers-1:
-   q=(f-.85)/.15;e=q*q*(3-2*q)
-  r=8.0+hr+.05+L*step+step*e
-  ang=a0+u*math.tau
-  pts.append((r*math.cos(ang),y,cz+r*math.sin(ang)))
- # inner end dives into the winding core (no exposed cut end at the back wheel)
- lead=[((8.0+hr+.05-k*1.2)*math.cos(a0-k*.3),ya,cz+(8.0+hr+.05-k*1.2)*math.sin(a0-k*.3)) for k in (3,2,1)]
+  f=i/n;ang=a0-(u0+f*to)*math.tau
+  pts.append((r*math.cos(ang),ya-pitch_o*to*f,cz+r*math.sin(ang)))
+ x_e,y_e,z_e=pts[-1]
+ # inner end: dives into a brass barb fitting on the core (water path from the hollow axle)
+ l0y=pts[0][1]
+ lead=[((r0-k*1.0)*math.cos(a0+k*.12),l0y,cz+(r0-k*1.0)*math.sin(a0+k*.12)) for k in (2,1)]
  pts=lead+pts
- x0,y0,z0=pts[-1]
- yt=y0+1.2   # the hanging tail drifts inward so the nozzle clears the front rim
- zd=z0-6.2  # monotone drop from the coil bottom into the nozzle collar
- pts+= [(2.5,y0+.2,z0-zd*.04),(5,y0+.6,z0-zd*.19),(6.8,yt,z0-zd*.42),(7.9,yt,z0-zd*.69),(8.3,yt,6.2)]
+ fa=a0+.12
+ fit=cylinder(o,"drum_outlet_fitting",1.15,1.8,(8.3*math.cos(fa),l0y,cz+8.3*math.sin(fa)),"brass",24,.5)
+ fit.rotation_euler[1]=math.atan2(math.cos(fa),math.sin(fa))
+ # pay-off tail: Catmull-Rom through control points; over-rim points keep r >= 23.2 so the
+ # hose clears the 22.0 cm outer edge of the front rim while it crosses the rim plane
+ def P(rr,deg,y):return (rr*math.cos(math.radians(deg)),y,cz+rr*math.sin(math.radians(deg)))
+ yh=wf-2.0                            # hanging run plane, in front of the front rim
+ Px,Py,Pz=P(23.3,38,-2.2)
+ # v2: one wide bend over the rim (no corner control point where the pay-off line meets it)
+ xs=[(x_e,y_e,z_e),((x_e+Px)/2,(y_e+Py)/2,(z_e+Pz)/2),P(23.7,33,-3.0),P(23.4,22,yh)]
+ E=(18.0,yh,cz-14.0)
+ xs+=[(22.25,yh,cz+2.5),(22.3,yh,cz-3.5),(21.2,yh,cz-8.8),(19.4,yh,cz-12.3),E]
+ dx,dz=E[0]-19.4,E[2]-(cz-12.3);dl=math.hypot(dx,dz);dx,dz=dx/dl,dz/dl
+ pts+=_catmull([pts[-2]]+xs+[(E[0]+dx,yh,E[2]+dz)])
  hose=line(o,"coiled_hose",pts,hr*10,_hose_mat())
  hose.data.bevel_resolution=6
- cylinder(o,"hose_nozzle_collar",1.3,2.0,(8.3,yt,5.5),"brass",24,.6)
- cylinder(o,"hose_nozzle_barrel",1.0,3.6,(8.3,yt,2.9),"brass",24,.6)
- cylinder(o,"hose_nozzle_tip",.6,1.0,(8.3,yt,1.1),"brass",16,.3)
+ # nozzle parked along the rim: brass coupling, rubber-armoured body, brass bezel and spray tip
+ beta=math.atan2(dx,dz)
+ def along(nm,rad,s0,s1,mat,vv=24,bv=.6):
+  sm=(s0+s1)/2
+  c=cylinder(o,nm,rad,s1-s0,(E[0]+dx*sm,yh,E[2]+dz*sm),mat,vv,bv);c.rotation_euler[1]=beta
+  return c
+ along("hose_nozzle_coupling",1.2,-.3,1.9,"brass")
+ along("hose_nozzle_body",1.05,1.8,6.4,"rubber_black",24,1.5)
+ along("hose_nozzle_bezel",.95,6.3,7.0,"brass",24,.4)
+ along("hose_nozzle_tip",.62,6.9,8.0,"brass",16,.3)
+ # spring clip: ring around the nozzle body plus a strap welded to the front rim
+ cs=4.1;cx,czc=E[0]+dx*cs,E[2]+dz*cs
+ vx,vz=dz,-dx
+ ring=[(cx+1.25*math.sin(tt)*vx,yh+1.25*math.cos(tt),czc+1.25*math.sin(tt)*vz) for tt in (k*math.tau/32 for k in range(32))]
+ line(o,"nozzle_clip_ring",ring+[ring[0]],2.8,"stainless")
+ ra=math.atan2(czc-cz,cx);rr=R-.9
+ line(o,"nozzle_clip_strap",[(rr*math.cos(ra),wf-.3,cz+rr*math.sin(ra)),(cx,yh+1.1,czc)],4.0,"stainless")
  # crank: hub cap, flat arm, spindle and rubber grip
  cap1=wf-1.0;cap0=cap1-2.5
  _ycyl(o,"crank_hub_cap",3.5,cap0,cap1,0,cz,t)

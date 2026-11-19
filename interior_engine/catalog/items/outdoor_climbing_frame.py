@@ -49,14 +49,20 @@ def _hold(o,k,shape,fx,y,z,mat,tilt):
         _ellipsoid(o,n,(2.2,6.4,4.8),(fx+1.3,y,z),mat,tilt)
         front=fx+3.5
     elif shape=="pinch":
+        # r21: the base disc used to be tilted about the cone axis' perpendicular, so a tilted pinch
+        # dug through the 2.5 cm panel and showed on its back. Now the cone axis is the wall
+        # normal (+x) and the tilt only spins the elongated footprint about that normal (ZYX
+        # order => R = Rx(tilt)*Ry(90deg)); the base sits 0.1 cm into the front face.
         bpy.ops.mesh.primitive_cone_add(vertices=7,radius1=.034,radius2=.017,depth=.04,
-                                        location=((fx+1.2)/100,y/100,z/100))
+                                        location=((fx+1.9)/100,y/100,z/100))
         ob=attach(bpy.context.object,o,n)
-        ob.rotation_euler=(tilt,math.pi/2,0.0);ob.scale=(1.0,1.45,1.0)
+        ob.scale=(1.0,1.45,1.0)
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+        ob.rotation_mode="ZYX";ob.rotation_euler=(tilt,math.pi/2,0.0)
         b=ob.modifiers.new("moulded_round","BEVEL");b.width=.006;b.segments=3
         for poly in ob.data.polygons:poly.use_smooth=True
         _set_mat(ob,mat)
-        front=fx+1.2+2.0*math.cos(tilt);y=y-2.0*math.sin(tilt)   # bolt on the tilted tip
+        front=fx+3.9                                              # bolt on the cone tip
     else:
         ob=cube(o,n,(3.0,10.0,2.8),(fx+.8,y,z),"lacquer_cream",9)
         ob.rotation_euler[0]=tilt
@@ -64,6 +70,14 @@ def _hold(o,k,shape,fx,y,z,mat,tilt):
         front=fx+2.3
     bolt=cylinder(o,"hold_bolt_%d"%k,.75,.5,(front-.15,y,z),"stainless",12,.3)
     bolt.rotation_euler[1]=math.pi/2
+    return y,z
+
+def _tnut(o,k,bx,y,z):
+    """Flush T-nut flange with the bolt tip on the panel back face plane x=bx (facing -x)."""
+    fl=cylinder(o,"hold_tnut_%d"%k,2.0,.4,(bx-.15,y,z),"metal_light",20,.6)
+    fl.rotation_euler[1]=math.pi/2
+    tip=cylinder(o,"hold_bolt_tip_%d"%k,.6,.6,(bx-.5,y,z),"stainless",12,.2)
+    tip.rotation_euler[1]=math.pi/2
 
 def _balusters(o,name,a,b,n,zg,zt,mat,axis):
     """n vertical infill bars evenly between two upright centrelines a and b (along x or y)."""
@@ -151,7 +165,8 @@ def metal(p):
  fx=wx+1.25                           # wall face plane
  for k,(fy,fz) in enumerate(holds):
   zz=zl+8+(zw-zl-22)*fz
-  _hold(o,k,shapes[k],fx,fy*(yp-10),zz,_resin(k*3//2),tilts[k])
+  hy,hz=_hold(o,k,shapes[k],fx,fy*(yp-10),zz,_resin(k*3//2),tilts[k])
+  _tnut(o,k,wx-1.25,hy,hz)             # r21: visible T-nut/bolt backs on the panel rear face
  # Top-out: two grab poles from the wall's top stretcher up to the end top rail with a cross
  # grab bar, so the route continues to the monkey-bar end instead of dead-ending at z 152.
  for j,s in enumerate((-1,1)):

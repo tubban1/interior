@@ -3,6 +3,37 @@ import math
 from interior_engine.catalog.modeling import root,cube,cylinder,line
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
+def _comb_board(o,part,X,yf,yr,yb,z0,z1,mat):
+ """One solid comb board: outline in XY with open-front notches X[2i+1]..X[2i+2] from yf back to yr,
+ extruded z0..z1; caps are split into convex quads sharing every outline vertex (no T-junctions)."""
+ import bpy
+ from interior_engine.catalog.modeling import attach
+ from interior_engine.materials.pbr import create
+ n=(len(X)-2)//2;P=[(X[0],yb),(X[0],yr)]
+ for k in range(n+1):
+  P+=[(X[2*k],yf),(X[2*k+1],yf)]
+  if k<n:P+=[(X[2*k+1],yr),(X[2*k+2],yr)]
+ P+=[(X[-1],yr)]+[(x,yb) for x in reversed(X)][:-1]
+ # dedupe consecutive repeats (first tine start repeats (X0,yr) path ordering)
+ Q=[]
+ for q in P:
+  if not Q or Q[-1]!=q:Q.append(q)
+ # reorder so the outline runs CCW from the front-left corner
+ i0=Q.index((X[0],yf));Q=Q[i0:]+Q[:i0]
+ idx={q:i for i,q in enumerate(Q)};m=len(Q)
+ V=[(x/100,y/100,z0/100) for x,y in Q]+[(x/100,y/100,z1/100) for x,y in Q]
+ F=[(i,(i+1)%m,m+(i+1)%m,m+i) for i in range(m)]
+ caps=[]
+ for k in range(n+1):caps.append([(X[2*k],yf),(X[2*k+1],yf),(X[2*k+1],yr),(X[2*k],yr)])
+ for i in range(len(X)-1):caps.append([(X[i],yr),(X[i+1],yr),(X[i+1],yb),(X[i],yb)])
+ for c in caps:
+  t=[idx[q] for q in c];F.append(tuple(m+v for v in t));F.append(tuple(reversed(t)))
+ me=bpy.data.meshes.new(part);me.from_pydata(V,[],F);me.update()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob);attach(ob,o,part)
+ bv=ob.modifiers.new("real_edge_radius","BEVEL");bv.width=.0012;bv.segments=2;bv.limit_method="ANGLE"
+ ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
+ me.materials.append(create(mat))
+ return ob
 def rack(p):
  # Wall-anchored oak ski rack: two side frames on floor runners with square knee braces, slatted back the
  # skis lean on, a top comb board (fingers notched over the cap rail) with padded 7 cm slots that each
@@ -11,7 +42,7 @@ def rack(p):
  px=w/2-2.2;py=d/2-4.1;pf=py-3.9;liner="felt_sage"
  for side,s in (("left",-1),("right",1)):
   cube(o,"floor_runner_"+side,(4.4,d,7),(s*px,0,3.5),m,1.5)
-  cube(o,"side_post_"+side,(4,7.8,h-5.9),(s*px,py,(h-5.9)/2),m,1.5)
+  cube(o,"side_post_"+side,(4,7.8,h-4),(s*px,py,(h-4)/2),m,1.5)
   # flat knee brace face-bolted against the INNER faces of runner and post (thinner than the post, so the
   # post silhouette stays clean); it overlaps each member's inner face by 0.1-0.3 cm so it reads as bolted on
   y0,z0,y1,z1=-d/2+4.5,4,pf+2.5,h*.38+6.8;L=math.hypot(y1-y0,z1-z0);a=math.atan2(y1-y0,z1-z0)
@@ -28,25 +59,35 @@ def rack(p):
  # slatted back: skis lean on these rails; rails run into the posts
  for k,f in enumerate((.14,.36,.58,.78)):
   cube(o,"vertical_backplate" if k==0 else "back_slat_%d"%k,(w-7.4,2.4,9),(0,py,h*f),m,1)
- # felt bumper strips on the slat fronts where the ski bases rest
+ # leather bumper strips on the slat fronts where the ski bases rest (brown, so seen through the comb
+ # notches from above they do not close the sage U-lining into a frame)
  for k,f in enumerate((.14,.36,.58,.78)):
-  cube(o,"slat_bumper_%d"%k,(w-14,.65,4.2),(0,py-1.2-.3,h*f),liner,.3)
- # steel wall-anchor L brackets behind the top slat: one leg lag-screwed to the post's inner face (and
- # butting the slat back), the other flange in the wall plane, tucked behind the slat
- za=h*.78
- for side,s in (("left",-1),("right",1)):
-  yl0,yl1=py+1.1,d/2-.1
-  cube(o,"wall_anchor_post_leg_"+side,(.6,yl1-yl0,8),(s*(px-2.2),(yl0+yl1)/2,za),"stainless",.8)
-  cube(o,"wall_anchor_bracket_"+side,(6.5,.45,8),(s*(px-5.55),d/2-.275,za),"stainless",.8)
-  for k,dz in enumerate((-2.2,2.2)):
-   sc=cylinder(o,"wall_anchor_screw_%s_%d"%(side,k),.55,.5,(s*(px-6.3),d/2-.7,za+dz),"metal_dark",20,1);sc.rotation_euler[0]=math.pi/2
- # top comb: cap rail across the posts, solid fingers notched 0.3 cm down onto it, 7.4 cm slots between
- cube(o,"upper_support_rail",(w-.6,6,6),(0,d/2-6.3+3,h-7),m,1.5)
- sl=7.4;fw=(w-n*sl)/(n+1);yf=-d/2+9;yb=d/2;fl=yb-yf
+  cube(o,"slat_bumper_%d"%k,(w-14,.65,4.2),(0,py-1.2-.3,h*f),"leather_brown",.3)
+ # pegged through-mortise joints: each rail's tenon passes through the post and stands 2 mm proud of
+ # its outer face; a contrasting draw-bore peg is driven through the post front into the tenon
+ pk="walnut" if m!="walnut" else "oak"
+ jt=[(h*f,1.6,6,py,"slat_tenon_%d_"%k) for k,f in enumerate((.14,.36,.58,.78))]+[(h-7,3,4,d/2-3.3,"rail_tenon_")]
+ for z,ty,tz,yc,nm in jt:
+  for side,s in (("left",-1),("right",1)):
+   cube(o,nm+side,(4.5,ty,tz),(s*(w/2-2.25),yc,z),m,.6)
+   if nm.startswith("slat"):
+    pc=cylinder(o,nm.replace("tenon","peg")+side,.55,.5,(s*px,py-3.9-.1,z),pk,24,.5);pc.rotation_euler[0]=math.pi/2
+ # concealed oak wall cleat behind the top slat, between the posts, lag-screwed to the wall; its top
+ # sits 5 cm below the slat top so it never shows above the rail from the front
+ za=h*.78;cw=2*(px-2)+.6;cy0,cy1=py+1.2-.05,d/2-.1
+ cube(o,"wall_anchor_cleat",(cw,cy1-cy0,5),(0,(cy0+cy1)/2,za-2.5),m,1)
+ for k,x in enumerate((-cw*.36,0,cw*.36)):
+  sc=cylinder(o,"wall_anchor_screw_%d"%k,.5,.4,(x,cy1-.1,za-2.5),"metal_dark",20,.5);sc.rotation_euler[0]=math.pi/2
+ # top rail between the posts (tenoned through them), then ONE continuous oak comb board with clean
+ # open-front U-notches, each lined flush with sage felt on both cheeks and the back
+ cube(o,"upper_support_rail",(2*(px-2)+1,6,6),(0,d/2-3.3,h-7),m,1.5)
+ sl=7.4;fw=(w-n*sl)/(n+1);yf=-d/2+9;yb=d/2;yr=py-2.4;ft=.6;zb=h-4.3
  xs=[-w/2+fw/2+j*(fw+sl) for j in range(n+1)]
+ X=[-w/2]
+ for i in range(n):X+=[xs[i]+fw/2,xs[i+1]-fw/2]
+ X.append(w/2)
+ _comb_board(o,"comb_board",X,yf,yr,yb,zb,h,m)
  for j,x in enumerate(xs):
-  cube(o,"comb_tine_%02d"%j,(fw,fl,4.3),(x,(yf+yb)/2,h-2.15),m,1.2)
-  cube(o,"tine_bumper_%02d"%j,(fw-1,1.6,3.6),(x,yf-.6,h-2.2),liner,.6)
   # outermost heel dividers step inboard just enough to clear the knee braces
   xh=x-math.copysign(max(0,8.9-fw/2),x) if j in (0,n) else x
   cube(o,"heel_divider_%02d"%j,(4,d-12,10),(xh,-1,1.6+5-.1),m,1)
@@ -55,15 +96,14 @@ def rack(p):
   zp=h*.58;y2=py-1.2+.5;y3=yf+3;pl=y2-y3
   pg=cylinder(o,"mid_guide_peg_%02d"%j,1.4,pl,(x,(y2+y3)/2,zp),m,32,1);pg.rotation_euler[0]=math.pi/2
   pc=cylinder(o,"mid_guide_cap_%02d"%j,1.55,1.4,(x,y3-.6,zp),liner,32,1.5);pc.rotation_euler[0]=math.pi/2
+ fz0,fz1=zb+.1,h-.08
  for i in range(n):
-  a0,b0=xs[i]+fw/2,xs[i+1]-fw/2;cx=(a0+b0)/2
-  # oak block closing the back of the slot over the rail, then leather pads lining the slot
-  cube(o,"comb_slot_back_%02d"%i,(sl+.4,6.2,4.0),(cx,yb-3.3,h-2.2),m,.8)
-  for side,s in (("left",-1),("right",1)):
-   cube(o,"binding_grip_%02d_"%i+side,(1.2,fl-6.6,3.9),(cx+s*(sl/2-.4),yf+.3+(fl-6.6)/2,h-2.15),liner,.35)
-  cube(o,"binding_grip_%02d"%i,(sl-1.6,1.0,3.9),(cx,yb-6.6,h-2.15),liner,.35)
+  a0,b0=X[2*i+1],X[2*i+2];cx=(a0+b0)/2
+  for side,s,xa,xb in (("left",-1,a0-.05,a0+ft),("right",1,b0-ft,b0+.05)):
+   cube(o,"binding_grip_%02d_"%i+side,(xb-xa,yr+.05-(yf+.05),fz1-fz0),((xa+xb)/2,(yf+.05+yr+.05)/2,(fz0+fz1)/2),liner,.2)
+  cube(o,"binding_grip_%02d"%i,(b0-a0-2*ft+.1,ft+.05,fz1-fz0),(cx,yr-ft/2+.025,(fz0+fz1)/2),liner,.2)
   cube(o,"heel_spacer_%02d"%i,(b0-a0+fw-4.4,d-6,.8),(cx,0,1.6+.35),g,.3)
- set_dynamic(o,component_rules={"fixed_parts":["vertical_backplate","base_drip_tray","upper_support_rail"],"repeat_modules":["binding_grip_%02d"%i for i in range(n)],"material_slots":{"rails":"wood_or_metal","grips":"soft_proxy","tray":"metal"},"anchor_rules":{"wall_anchor_and_weight_rating_required":True}})
+ set_dynamic(o,component_rules={"fixed_parts":["vertical_backplate","base_drip_tray","upper_support_rail","comb_board"],"repeat_modules":["binding_grip_%02d"%i for i in range(n)],"material_slots":{"rails":"wood_or_metal","grips":"soft_proxy","tray":"metal"},"anchor_rules":{"wall_anchor_and_weight_rating_required":True}})
  return o
 def install(register):
  p={"width":number("width",112,82,165,"Wall ski rack width"),"height":number("height",185,160,220,"Vertical ski support height"),"depth":number("depth",35,29,47,"Floor tray reach"),"slots":{"type":"integer","default":4,"minimum":3,"maximum":6,"description":"Independent ski pairs in rack","unit":"count"},"frame":choice("oak",("oak","walnut","metal_dark"),"Upright structure"),"grip":choice("metal_dark",("metal_dark","fabric_ink"),"Protective grip proxy"),"tray":choice("stainless",("stainless","metal_dark"),"Water drip receiver")}
