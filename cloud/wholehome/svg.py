@@ -9,6 +9,8 @@ from __future__ import annotations
 import math
 from xml.sax.saxutils import escape
 
+from . import wallgraph as wg
+
 PALETTE = ["#EAF2E3", "#E6EEF7", "#F7EEDF", "#F3E6EE", "#E9E6F5", "#E3F1EF"]
 MARGIN = 90
 
@@ -16,6 +18,10 @@ MARGIN = 90
 def _fmt(v: float) -> str:
     s = f"{v:.2f}".rstrip("0").rstrip(".")
     return "0" if s in ("-0", "") else s
+
+
+def _label(graph) -> str:
+    return "M1b flush faces" if graph.get("wall_alignment") == "flush_room_faces" else "M0.5"
 
 
 def render(result: dict) -> str:
@@ -33,7 +39,7 @@ def render(result: dict) -> str:
            f'width="{_fmt(W)}" height="{_fmt(H)}" font-family="Helvetica, Arial, sans-serif">',
            f'<rect x="0" y="0" width="{_fmt(W)}" height="{_fmt(H)}" fill="#FFFFFF"/>',
            f'<text x="{MARGIN}" y="40" font-size="26" font-weight="bold" fill="#222">'
-           f'{escape(str(result["plan_id"]))} — WallGraph M0.5 (computed geometry, 1 unit = 1 cm)</text>']
+           f'{escape(str(result["plan_id"]))} — WallGraph {_label(graph)} (computed geometry, 1 unit = 1 cm)</text>']
     # rooms (net polygons)
     rooms = {r["id"]: r for r in graph["rooms"]}
     for i, r in enumerate(graph["rooms"]):
@@ -68,10 +74,11 @@ def render(result: dict) -> str:
         h = w["thickness_cm"] / 2
         (p, q) = o["centerline_cm"]
         horiz = w["start_cm"][1] == w["end_cm"][1]
+        f_lo, f_hi = wg.wall_face_span(w)   # == centre -/+ h for centred walls
         if horiz:
-            a, c = sorted((p[0], q[0])); b, d = p[1] - h, p[1] + h
+            a, c = sorted((p[0], q[0])); b, d = f_lo, f_hi
         else:
-            b, d = sorted((p[1], q[1])); a, c = p[0] - h, p[0] + h
+            b, d = sorted((p[1], q[1])); a, c = f_lo, f_hi
         out.append(f'<rect x="{X(a)}" y="{Y(d)}" width="{_fmt(c - a)}" height="{_fmt(d - b)}" fill="#FFFFFF"/>')
         if o["type"] == "door":
             # swing arc into the first listed room side (exterior doors swing inward)
@@ -79,12 +86,12 @@ def render(result: dict) -> str:
             r_ = o["width_cm"]
             if horiz:
                 sign = 1 if (w["left"] == rid) else -1
-                hx, hy = a, p[1] + sign * h
+                hx, hy = a, p[1] + sign * wg.face_offset(w, rid)
                 ex, ey = a, hy + sign * r_
                 tx, ty = a + r_, hy
             else:
                 sign = -1 if (w["left"] == rid) else 1
-                hx, hy = p[0] + sign * h, b
+                hx, hy = p[0] + sign * wg.face_offset(w, rid), b
                 ex, ey = hx + sign * r_, b
                 tx, ty = hx, b + r_
             sweep = 0

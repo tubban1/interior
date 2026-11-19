@@ -14,6 +14,16 @@ Conventions
 * A wall is a maximal straight run with a constant (left, right) space pair.
   Its start node is its west (horizontal) or south (vertical) end; opening
   ``offset_cm`` is measured along the centreline from that start node.
+* ``wall_alignment`` (M1b, opt-in): ``"centered"`` (default, M0.5 behaviour,
+  every room side must have one wall thickness) or ``"flush_room_faces"``:
+  on a straight room side whose walls differ in thickness, the room's net
+  edge sits at the LARGEST half-thickness and every thinner wall on that side
+  is thickened toward that room (``face_offsets_cm``), so the side stays
+  straight and the walls still fill exactly the space between net polygons.
+* An opening is placed either with ``offset_cm`` (centreline, from the wall
+  start node) or with ``from_corner: {space, corner, clear_cm}`` (M1b): the
+  clear distance from that room's inner wall-face corner to the opening edge,
+  converted exactly into the centreline offset.
 * P0 supports only rectilinear (axis-aligned) boundaries. Anything else
   returns ``status="unsupported"``; measured geometry is never replaced by an
   approximation without explicit user confirmation.
@@ -34,6 +44,10 @@ EXTERIOR = "exterior"
 MIN_DOOR_WIDTH_CM = 75.0          # clear opening; matches V1 75 cm door guard depth
 NEAR_GAP_CM = 60.0                # facing spaces closer than this but not touching
 OPENING_TYPES = ("door", "window", "french_window", "arch")
+WALL_ALIGNMENTS = ("centered", "flush_room_faces")
+# corner names valid for a wall orientation (horizontal walls run west->east,
+# vertical walls south->north)
+CORNERS = {True: ("west", "east"), False: ("south", "north")}
 # Openings a person walks through. Connectivity, minimum clear width, zero
 # sill and the clear-zone obstruction check all apply to EVERY type listed here.
 PASSABLE_TYPES = ("door", "arch", "french_window")
@@ -219,6 +233,12 @@ def build(plan: dict) -> dict:
     t_ext, t_int = th.get("exterior"), th.get("interior")
     if not all(type(t) in (int, float) and 5 <= t <= 60 for t in (t_ext, t_int)):
         raise PlanError("invalid", [_err("INVALID_THICKNESS", "wall_thickness_cm.exterior/interior must be 5..60")])
+    alignment = plan.get("wall_alignment", "centered")
+    if alignment not in WALL_ALIGNMENTS:
+        raise PlanError("invalid", [_err("INVALID_WALL_ALIGNMENT",
+                                         "wall_alignment must be one of " + ",".join(WALL_ALIGNMENTS),
+                                         None, "Omit it for centred walls or use flush_room_faces")])
+    flush = alignment == "flush_room_faces"
     spaces = _parse_spaces(plan)
     tiling = _tiling_checks(spaces)
     segs, conflicts = _elementary_segments(spaces)
@@ -268,23 +288,31 @@ def build(plan: dict) -> dict:
             "elementary_segments": run["parts"],
             "openings": [],
         })
-    # Solid rectangle per wall; ends extended to the thickest incident wall face.
-    half_at = {}
-    for w in walls:
-        for n in (w["start_node"], w["end_node"]):
-            half_at[n] = max(half_at.get(n, 0.0), w["thickness_cm"] / 2)
-    for w in walls:
-        h = w["thickness_cm"] / 2
-        es, ee = half_at[w["start_node"]], half_at[w["end_node"]]
-        (x0, y0), (x1, y1) = w["start_cm"], w["end_cm"]
-        if y0 == y1:
-            w["solid_rect_cm"] = [g.r(x0 - es), g.r(y0 - h), g.r(x1 + ee), g.r(y0 + h)]
-        else:
-            w["solid_rect_cm"] = [g.r(x0 - h), g.r(y0 - es), g.r(x0 + h), g.r(y1 + ee)]
+    if flush:
+        _assign_flush_faces(spaces, walls)
+        _flush_solids(walls)
+    else:
+        # Solid rectangle per wall; ends extended to the thickest incident wall face.
+        half_at = {}
+        for w in walls:
+            for n in (w["start_node"], w["end_node"]):
+                half_at[n] = max(half_at.get(n, 0.0), w["thickness_cm"] / 2)
+        for w in walls:
+            h = w["thickness_cm"] / 2
+            es, ee = half_at[w["start_node"]], half_at[w["end_node"]]
+            (x0, y0), (x1, y1) = w["start_cm"], w["end_cm"]
+            if y0 == y1:
+                w["solid_rect_cm"] = [g.r(x0 - es), g.r(y0 - h), g.r(x1 + ee), g.r(y0 + h)]
+            else:
+                w["solid_rect_cm"] = [g.r(x0 - h), g.r(y0 - es), g.r(x0 + h), g.r(y1 + ee)]
 
-    rooms, side_errors = _net_rooms(spaces, walls)
+    rooms, side_errors = _net_rooms(spaces, walls, flush)
     if side_errors:
         raise PlanError("invalid", side_errors)
+    if flush:
+        junction_errors = _flush_consistency(rooms, walls)
+        if junction_errors:
+            raise PlanError("invalid", junction_errors)
     graph = {
         "schema": "interior.wholehome.wallgraph.v0",
         "plan_id": plan.get("id"),
@@ -295,6 +323,8 @@ def build(plan: dict) -> dict:
         "rooms": rooms,
         "openings": [],
     }
+    if flush:
+        graph["wall_alignment"] = alignment
     _attach_openings(plan, graph)
     graph["entrance_opening"] = plan.get("entrance_opening")
     return graph
@@ -318,7 +348,109 @@ def _walls_on_edge(walls, a, b):
     return out
 
 
-def _net_rooms(spaces, walls):
+# --------------------------------------------------------------------------- wall faces
+def wall_face_offsets(wall) -> tuple[float, float]:
+    """(left, right) distance from the centreline to each wall face.
+
+    Centred walls (M0.5 default) have no ``face_offsets_cm`` and return
+    thickness/2 on both sides, computed exactly as M0.5 did.
+    """
+    f = wall.get("face_offsets_cm")
+    if f:
+        return f["left"], f["right"]
+    h = wall["thickness_cm"] / 2
+    return h, h
+
+
+def face_offset(wall, side_id: str) -> float:
+    """Distance from the centreline to the face looking into ``side_id``."""
+    left, right = wall_face_offsets(wall)
+    return left if wall["left"] == side_id else right
+
+
+def wall_face_span(wall) -> tuple[float, float]:
+    """(low, high) floor coordinate of the two faces across the wall axis."""
+    left, right = wall_face_offsets(wall)
+    if wall["start_cm"][1] == wall["end_cm"][1]:      # heading +x: left = north
+        c = wall["start_cm"][1]
+        return c - right, c + left
+    c = wall["start_cm"][0]                             # heading +y: left = west
+    return c - left, c + right
+
+
+def _assign_flush_faces(spaces, walls):
+    """flush_room_faces: each room side's faces sit at its largest half-thickness."""
+    for w in walls:
+        h = w["thickness_cm"] / 2
+        w["face_offsets_cm"] = {"left": h, "right": h}
+    for sid, s in sorted(spaces.items()):
+        for a, b in g.edges(s["boundary_cm"]):
+            on = _walls_on_edge(walls, a, b)
+            if not on:
+                continue
+            half = max(w["thickness_cm"] for w in on) / 2
+            for w in on:
+                side = "left" if w["left"] == sid else "right"
+                w["face_offsets_cm"][side] = half
+
+
+def _flush_solids(walls):
+    """Solid rect spans both faces; each end reaches the far face of the
+    perpendicular walls meeting at that node (no reach into a room beyond)."""
+    at = {}
+    for w in walls:
+        for n in (w["start_node"], w["end_node"]):
+            at.setdefault(n, []).append(w)
+    for w in walls:
+        horiz = w["start_cm"][1] == w["end_cm"][1]
+        lo, hi = wall_face_span(w)
+        reach = []
+        for node, toward_low in ((w["start_node"], True), (w["end_node"], False)):
+            perp = [p for p in at[node] if (p["start_cm"][1] == p["end_cm"][1]) != horiz]
+            # far face of a perpendicular wall along w's axis: its low face when
+            # extending toward lower coordinates, its high face otherwise.
+            ext = 0.0
+            for p in perp:
+                plo, phi = wall_face_span(p)
+                c = p["start_cm"][0] if horiz else p["start_cm"][1]
+                ext = max(ext, c - plo if toward_low else phi - c)
+            reach.append(ext)
+        (x0, y0), (x1, y1) = w["start_cm"], w["end_cm"]
+        if horiz:
+            w["solid_rect_cm"] = [g.r(x0 - reach[0]), g.r(lo), g.r(x1 + reach[1]), g.r(hi)]
+        else:
+            w["solid_rect_cm"] = [g.r(lo), g.r(y0 - reach[0]), g.r(hi), g.r(y1 + reach[1])]
+
+
+def _flush_consistency(rooms, walls):
+    """Exact grid proof that flush walls neither enter a room nor leave a hole."""
+    nets = {r_["id"]: [tuple(p) for p in r_["net_polygon_cm"]] for r_ in rooms}
+    bounds = [[tuple(p) for p in r_["boundary_cm"]] for r_ in rooms]
+    solids = [(w["id"], tuple(w["solid_rect_cm"])) for w in walls]
+    grid = g.Grid(list(nets.values()) + bounds, [rc for _, rc in solids])
+    errors, seen = [], set()
+    for _, _, cx, cy, _a in grid.cells():
+        in_net = [rid for rid, poly in nets.items() if g.contains(poly, cx, cy)]
+        hit = [wid for wid, rc in solids if rc[0] < cx < rc[2] and rc[1] < cy < rc[3]]
+        if in_net and hit:
+            key = ("in", in_net[0], hit[0])
+            if key not in seen:
+                seen.add(key)
+                errors.append(_err("FLUSH_JUNCTION_UNRESOLVED",
+                                   f"Flush wall {hit[0]} would enter room {in_net[0]} near "
+                                   f"({g.r(cx)}, {g.r(cy)})", [in_net[0], hit[0]],
+                                   "Use the same wall thickness on this junction or wall_alignment centered"))
+        elif not in_net and not hit and any(g.contains(b, cx, cy) for b in bounds):
+            key = ("gap", g.r(cx), g.r(cy))
+            if key not in seen:
+                seen.add(key)
+                errors.append(_err("FLUSH_JUNCTION_UNRESOLVED",
+                                   f"Flush walls leave an uncovered gap near ({g.r(cx)}, {g.r(cy)})", None,
+                                   "Use the same wall thickness on this junction or wall_alignment centered"))
+    return errors
+
+
+def _net_rooms(spaces, walls, flush=False):
     rooms, errors = [], []
     for sid, s in sorted(spaces.items()):
         poly = s["boundary_cm"]
@@ -331,12 +463,12 @@ def _net_rooms(spaces, walls):
                 errors.append(_err("WALL_COVERAGE_MISMATCH", "Room side not fully covered by graph walls",
                                    [sid, idx]))
                 continue
-            if len(thick) != 1:
+            if len(thick) != 1 and not flush:
                 errors.append(_err("MIXED_THICKNESS_ON_ROOM_SIDE",
                                    "P0 requires one wall thickness along a straight room side", [sid, idx],
                                    "Use one thickness for that side, or split the side with a corner"))
                 continue
-            dists.append(thick[0] / 2)
+            dists.append(thick[-1] / 2)
             sides.append([w["id"] for w in on])
         if len(dists) != len(poly):
             continue
@@ -377,7 +509,13 @@ def _attach_openings(plan, graph):
         if typ not in OPENING_TYPES:
             errors.append(_err("INVALID_OPENING_TYPE", "type must be one of " + ",".join(OPENING_TYPES), oid))
             continue
-        nums = {k: o.get(k, 0 if k == "sill_cm" else None) for k in ("offset_cm", "width_cm", "height_cm", "sill_cm")}
+        has_fc = "from_corner" in o
+        if has_fc and "offset_cm" in o:
+            errors.append(_err("AMBIGUOUS_OPENING_POSITION", "Give either offset_cm or from_corner, not both", oid,
+                               "from_corner is converted into offset_cm; keep only one of them"))
+            continue
+        nums = {k: o.get(k, 0 if k == "sill_cm" or (has_fc and k == "offset_cm") else None)
+                for k in ("offset_cm", "width_cm", "height_cm", "sill_cm")}
         if not all(type(v) in (int, float) and math.isfinite(v) and v >= 0 for v in nums.values()):
             errors.append(_err("INVALID_OPENING_DIMENSIONS", "offset/width/height/sill must be finite >= 0", oid))
             continue
@@ -417,7 +555,13 @@ def _attach_openings(plan, graph):
                 continue
             wall = cands[0]
         off, wid = float(nums["offset_cm"]), float(nums["width_cm"])
-        if wid <= 0 or off + wid > wall["length_cm"] + g.EPS:
+        corner_row = None
+        if has_fc:
+            off, corner_row, bad = _offset_from_corner(o["from_corner"], wall, rooms, wid, oid)
+            if bad:
+                errors.append(bad)
+                continue
+        if wid <= 0 or off < -g.EPS or off + wid > wall["length_cm"] + g.EPS:
             errors.append(_err("OPENING_OUTSIDE_WALL", f"Opening does not fit {wall['id']} "
                                f"(length {wall['length_cm']:g} cm)", oid))
             continue
@@ -443,6 +587,8 @@ def _attach_openings(plan, graph):
         row = {"id": oid, "type": typ, "wall": wall["id"], "offset_cm": g.r(off), "width_cm": g.r(wid),
                "height_cm": g.r(nums["height_cm"]), "sill_cm": g.r(nums["sill_cm"]),
                "centerline_cm": [p0, p1], "spaces": list(wall["spaces"]), "local": {}}
+        if corner_row is not None:
+            row["from_corner"] = corner_row
         for other in wall["openings"]:
             prev = next(x for x in graph["openings"] if x["id"] == other)
             if off < prev["offset_cm"] + prev["width_cm"] - g.EPS and prev["offset_cm"] < off + wid - g.EPS:
@@ -450,6 +596,8 @@ def _attach_openings(plan, graph):
                 break
         else:
             bad = _project_opening(row, wall, rooms)
+            if not bad and "face_offsets_cm" in wall:
+                bad = _clear_of_crossing_walls(row, wall, graph["walls"])
             if bad:
                 errors.append(bad)
                 continue
@@ -457,6 +605,71 @@ def _attach_openings(plan, graph):
             graph["openings"].append(row)
     if errors:
         raise PlanError("invalid", errors)
+
+
+def _offset_from_corner(fc, wall, rooms, width, oid):
+    """Convert ``from_corner`` into the exact centreline offset.
+
+    Returns (offset_cm, echo_row, error). The corner is the end of the
+    reference room's NET side (inner wall-face corner) that carries ``wall``.
+    """
+    horiz = wall["start_cm"][1] == wall["end_cm"][1]
+    allowed = CORNERS[horiz]
+    if not isinstance(fc, dict) or set(fc) - {"space", "corner", "clear_cm"}:
+        return 0.0, None, _err("INVALID_FROM_CORNER", "from_corner must be {space, corner, clear_cm}", oid)
+    clear = fc.get("clear_cm")
+    if type(clear) not in (int, float) or not math.isfinite(clear) or clear < 0:
+        return 0.0, None, _err("INVALID_FROM_CORNER", "from_corner.clear_cm must be a finite number >= 0", oid)
+    corner = fc.get("corner")
+    if corner not in allowed:
+        return 0.0, None, _err("INVALID_CORNER",
+                               f"{wall['id']} runs {'west-east' if horiz else 'south-north'}; "
+                               f"corner must be {' or '.join(allowed)}", oid,
+                               "Name the end of the wall the clear distance is measured from")
+    sid = fc.get("space")
+    if sid is None:
+        if len(wall["spaces"]) != 1:
+            return 0.0, None, _err("AMBIGUOUS_CORNER_SPACE",
+                                   f"{wall['id']} faces {' and '.join(wall['spaces'])}; from_corner.space is required",
+                                   oid, "Wall faces differ per room, so name the room you measured in")
+        sid = wall["spaces"][0]
+    elif sid not in wall["spaces"]:
+        return 0.0, None, _err("CORNER_SPACE_NOT_ON_WALL",
+                               f"from_corner.space {sid!r} is not beside {wall['id']}", oid,
+                               "Use one of " + ",".join(wall["spaces"]))
+    room = rooms[sid]
+    idx = next(i for i, ids in enumerate(room["side_walls"]) if wall["id"] in ids)
+    net = room["net_polygon_cm"]
+    s, e = net[idx], net[(idx + 1) % len(net)]
+    k = 0 if horiz else 1
+    lo_pt, hi_pt = sorted((s, e), key=lambda p: p[k])
+    if corner == allowed[0]:
+        ref, start = lo_pt, lo_pt[k] + clear
+    else:
+        ref, start = hi_pt, hi_pt[k] - clear - width
+    off = g.r(start - wall["start_cm"][k])
+    echo = {"space": sid, "corner": corner, "clear_cm": g.r(clear), "inner_corner_cm": list(ref)}
+    return off, echo, None
+
+
+def _clear_of_crossing_walls(row, wall, walls):
+    """Flush mode: an opening may not cut a perpendicular wall solid that meets
+    this wall at an intermediate node on a side that no room net edge guards."""
+    horiz = wall["start_cm"][1] == wall["end_cm"][1]
+    k = 0 if horiz else 1
+    lo, hi = sorted(p[k] for p in row["centerline_cm"])
+    for p in walls:
+        if p is wall or (p["start_cm"][1] == p["end_cm"][1]) == horiz:
+            continue
+        if p["start_node"] not in (wall["start_node"], wall["end_node"]) and \
+                p["end_node"] not in (wall["start_node"], wall["end_node"]):
+            continue
+        plo, phi = wall_face_span(p)
+        if lo < phi - g.EPS and plo < hi - g.EPS:
+            return _err("OPENING_INTO_WALL_JUNCTION",
+                        f"Opening cuts crossing wall {p['id']} at the end of {wall['id']}", row["id"],
+                        "Move the opening away from the corner")
+    return None
 
 
 def _project_opening(row, wall, rooms):
