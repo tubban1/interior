@@ -1,0 +1,98 @@
+{
+  "schema": "interior.wholehome.template.v0",
+  "id": "t4_l_quiet_wing",
+  "title": "L 形：动区沿南、静区在西北翼",
+  "description": "L-shaped outline with a north-east notch. The active zone runs along the whole south side (living, dining, kitchen, entry at the east end); a full-length corridor separates it from the quiet north-west wing (master, wet core, bedrooms). The corridor's north side is partly interior and partly exterior wall, so the plan uses M1b flush_room_faces.",
+  "outline": {
+    "shape": "L",
+    "aspects": [
+      1.7,
+      1.8
+    ]
+  },
+  "entrance_side": "east",
+  "groups": {
+    "active": {
+      "accepts": [
+        "living",
+        "balcony",
+        "dining",
+        "kitchen",
+        "laundry",
+        "entry"
+      ],
+      "order": [
+        "living",
+        "balcony",
+        "dining",
+        "kitchen",
+        "laundry",
+        "entry"
+      ]
+    },
+    "suite": {
+      "accepts": [
+        "master_bedroom",
+        "closet"
+      ],
+      "order": [
+        "master_bedroom",
+        "closet"
+      ]
+    },
+    "wet": {
+      "accepts": [
+        "bathroom"
+      ],
+      "max": {
+        "bathroom": 2
+      }
+    },
+    "quiet": {
+      "accepts": [
+        "bedroom",
+        "study",
+        "bathroom"
+      ],
+      "order": [
+        "bedroom",
+        "bathroom",
+        "study"
+      ]
+    }
+  },
+  "tree": {
+    "split": "y",
+    "children": [
+      {
+        "group": "active",
+        "split": "x"
+      },
+      {
+        "room": "corridor",
+        "fixed_cm": 130
+      },
+      {
+        "split": "x",
+        "children": [
+          {
+            "group": "suite",
+            "split": "x"
+          },
+          {
+            "group": "wet",
+            "split": "y"
+          },
+          {
+            "group": "quiet",
+            "split": "x"
+          },
+          {
+            "void": true,
+            "ratio": 0.1
+          }
+        ]
+      }
+    ]
+  }
+}

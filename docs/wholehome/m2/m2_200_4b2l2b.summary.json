@@ -1,0 +1,1516 @@
+{
+ "area_basis": "gross",
+ "brief_id": "m2_200_4b2l2b",
+ "candidates_evaluated": 20,
+ "candidates_valid": 20,
+ "determinism": {
+  "identical": true,
+  "pythonhashseed_fingerprints": {
+   "0": "4d730ceb851547a0b18e8670e8fdd0da3d7d86a9fcaed91a7c8bee1cfffe4270",
+   "1": "4d730ceb851547a0b18e8670e8fdd0da3d7d86a9fcaed91a7c8bee1cfffe4270",
+   "4242": "4d730ceb851547a0b18e8670e8fdd0da3d7d86a9fcaed91a7c8bee1cfffe4270"
+  }
+ },
+ "fingerprint": "4d730ceb851547a0b18e8670e8fdd0da3d7d86a9fcaed91a7c8bee1cfffe4270",
+ "furnish_rejected": [],
+ "ok": true,
+ "plan_basis": "concept",
+ "ranking": [
+  {
+   "rank": 1,
+   "score": 87.381,
+   "template": "t5_sunny_front_gallery",
+   "variant_id": "m2_200_4b2l2b_v1"
+  },
+  {
+   "rank": 2,
+   "score": 86.3619,
+   "template": "t3_two_wings_living_core",
+   "variant_id": "m2_200_4b2l2b_v2"
+  },
+  {
+   "rank": 3,
+   "score": 85.3566,
+   "template": "t4_l_quiet_wing",
+   "variant_id": "m2_200_4b2l2b_v3"
+  }
+ ],
+ "rejected_candidates": [],
+ "room_counts": {
+  "bathroom": 2,
+  "bedroom": 3,
+  "dining": 1,
+  "entry": 1,
+  "kitchen": 1,
+  "living": 1,
+  "master_bedroom": 1
+ },
+ "schema": "interior.wholehome.m2.result.v0",
+ "status": "ok",
+ "target_area_m2": 200,
+ "template_gallery": [
+  {
+   "aspect": 1.8,
+   "evaluation_fingerprint": "e02c335bbb2337d289164430c29da3a32873e4f45adc51ee7988d01d6d3a4e64",
+   "gates": {
+    "G1_shared_wall": true,
+    "G2_wall_thickness": true,
+    "G3_room_geometry": true,
+    "G4_area": true,
+    "G5_door_both_sides": true,
+    "G6_passage": true,
+    "G7_furniture": true
+   },
+   "score": 85.0347,
+   "status": "ok",
+   "svg": "templates/t1_south_public_north_private.plan.svg",
+   "template": "t1_south_public_north_private",
+   "title": "南向公共带 + 北向卧室带 + 中央走廊",
+   "variant": "m2_200_4b2l2b_t1_v1"
+  },
+  {
+   "aspect": 1.9,
+   "evaluation_fingerprint": "93dc6bc3d96fb299bba73f6614d52817839f9a60f3a549da7cfb93dbd97e9a4f",
+   "gates": {
+    "G1_shared_wall": true,
+    "G2_wall_thickness": true,
+    "G3_room_geometry": true,
+    "G4_area": true,
+    "G5_door_both_sides": true,
+    "G6_passage": true,
+    "G7_furniture": true
+   },
+   "score": 82.477,
+   "status": "ok",
+   "svg": "templates/t2_master_suite_end.plan.svg",
+   "template": "t2_master_suite_end",
+   "title": "主卧套房位于端头",
+   "variant": "m2_200_4b2l2b_t2_v1"
+  },
+  {
+   "aspect": 1.6,
+   "evaluation_fingerprint": "3f135db5918da4b439d21c2bf883c9c95bce67c46f9028b4acfbe78669915b3e",
+   "gates": {
+    "G1_shared_wall": true,
+    "G2_wall_thickness": true,
+    "G3_room_geometry": true,
+    "G4_area": true,
+    "G5_door_both_sides": true,
+    "G6_passage": true,
+    "G7_furniture": true
+   },
+   "score": 86.3619,
+   "status": "ok",
+   "svg": "templates/t3_two_wings_living_core.plan.svg",
+   "template": "t3_two_wings_living_core",
+   "title": "客厅居中，两翼卧室",
+   "variant": "m2_200_4b2l2b_t3_v1"
+  },
+  {
+   "aspect": 1.8,
+   "evaluation_fingerprint": "cb677ef89d2873556780b5be3f18371e7b0d1d13e4efb15186d4100bb634bc2a",
+   "gates": {
+    "G1_shared_wall": true,
+    "G2_wall_thickness": true,
+    "G3_room_geometry": true,
+    "G4_area": true,
+    "G5_door_both_sides": true,
+    "G6_passage": true,
+    "G7_furniture": true
+   },
+   "score": 85.3566,
+   "status": "ok",
+   "svg": "templates/t4_l_quiet_wing.plan.svg",
+   "template": "t4_l_quiet_wing",
+   "title": "L 形：动区沿南、静区在西北翼",
+   "variant": "m2_200_4b2l2b_t4_v1"
+  },
+  {
+   "aspect": 1.6,
+   "evaluation_fingerprint": "9d278b9492b1553d278a99c006fa7e4b9e545f9e636241dc8fd9ff4248b95fda",
+   "gates": {
+    "G1_shared_wall": true,
+    "G2_wall_thickness": true,
+    "G3_room_geometry": true,
+    "G4_area": true,
+    "G5_door_both_sides": true,
+    "G6_passage": true,
+    "G7_furniture": true
+   },
+   "score": 87.381,
+   "status": "ok",
+   "svg": "templates/t5_sunny_front_gallery.plan.svg",
+   "template": "t5_sunny_front_gallery",
+   "title": "南向客厅+主卧+次卧并排，北侧服务带",
+   "variant": "m2_200_4b2l2b_t5_v1"
+  }
+ ],
+ "variants": [
+  {
+   "area": {
+    "basis": "gross",
+    "closure_error_ratio": 0.0,
+    "gross_error_ratio": 0.002608,
+    "gross_m2": 200.5216,
+    "net_total_m2": 178.3108,
+    "target_m2": 200,
+    "wall_m2": 22.2108
+   },
+   "aspect": 1.6,
+   "bbox_cm": [
+    1760,
+    1100
+   ],
+   "door_repairs": [
+    {
+     "attempt": 1,
+     "blocked_doors": [
+      "door_dining"
+     ],
+     "new_modes": {
+      "door_dining": "corner"
+     }
+    },
+    {
+     "attempt": 2,
+     "blocked_doors": [
+      "door_dining"
+     ],
+     "new_modes": {
+      "door_dining": "corner_high"
+     }
+    }
+   ],
+   "doors": [
+    {
+     "access_rank": 1,
+     "door": "door_corridor",
+     "mode": "mid",
+     "placement": "mid_wall",
+     "room": "corridor",
+     "via": "entry",
+     "via_type": "entry",
+     "wall": "W10"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_master_bedroom",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "master_bedroom",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W04"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bedroom_1",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bedroom_1",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W06"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bedroom_2",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bedroom_2",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W07"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bedroom_3",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bedroom_3",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W08"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bathroom_1",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bathroom_1",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W09"
+    },
+    {
+     "access_rank": 1,
+     "door": "door_living",
+     "mode": "mid",
+     "placement": "mid_wall",
+     "room": "living",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W05"
+    },
+    {
+     "access_rank": 2,
+     "door": "door_dining",
+     "mode": "corner_high",
+     "placement": "from_corner",
+     "room": "dining",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W12"
+    },
+    {
+     "access_rank": 2,
+     "door": "door_kitchen",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "kitchen",
+     "via": "entry",
+     "via_type": "entry",
+     "wall": "W29"
+    },
+    {
+     "access_rank": 2,
+     "door": "door_bathroom_2",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bathroom_2",
+     "via": "bedroom_3",
+     "via_type": "bedroom",
+     "wall": "W26"
+    }
+   ],
+   "evaluation_fingerprint": "edfbc6bb7326107e42fc84de05b1e754e6422cda0418fba443a533911e102054",
+   "furnish_policy": [
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "主卧室 双人床 衣柜",
+     "room": "master_bedroom",
+     "status": "ok",
+     "type": "master_bedroom"
+    },
+    {
+     "items": 5,
+     "policy": "furnish_v1",
+     "request": "客厅 沙发 茶几 电视柜",
+     "room": "living",
+     "status": "ok",
+     "type": "living"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "卧室 床 衣柜",
+     "room": "bedroom_1",
+     "status": "ok",
+     "type": "bedroom"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "corridor",
+     "status": "no_v1_recipe",
+     "type": "corridor"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "卧室 床 衣柜",
+     "room": "bedroom_2",
+     "status": "ok",
+     "type": "bedroom"
+    },
+    {
+     "items": 3,
+     "policy": "furnish_v1",
+     "request": "卧室 床 衣柜",
+     "room": "bedroom_3",
+     "status": "ok",
+     "type": "bedroom"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "bathroom_1",
+     "status": "no_v1_recipe",
+     "type": "bathroom"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "bathroom_2",
+     "status": "no_v1_recipe",
+     "type": "bathroom"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "entry",
+     "status": "no_v1_recipe",
+     "type": "entry"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "kitchen",
+     "status": "no_v1_recipe",
+     "type": "kitchen"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "餐厅 餐桌 餐椅",
+     "room": "dining",
+     "status": "ok",
+     "type": "dining"
+    }
+   ],
+   "gates": {
+    "G1_shared_wall": true,
+    "G2_wall_thickness": true,
+    "G3_room_geometry": true,
+    "G4_area": true,
+    "G5_door_both_sides": true,
+    "G6_passage": true,
+    "G7_furniture": true
+   },
+   "mirrored": false,
+   "plan_basis": "concept",
+   "plan_id": "m2_200_4b2l2b__t5_a160",
+   "rank": 1,
+   "room_checks": [
+    {
+     "aspect": 1.1029,
+     "net_area_m2": 6.5124,
+     "net_cm": [
+      268.0,
+      243.0
+     ],
+     "ok": true,
+     "room": "bathroom_1",
+     "type": "bathroom"
+    },
+    {
+     "aspect": 1.1552,
+     "net_area_m2": 6.2176,
+     "net_cm": [
+      268.0,
+      232.0
+     ],
+     "ok": true,
+     "room": "bathroom_2",
+     "type": "bathroom"
+    },
+    {
+     "aspect": 1.2882,
+     "net_area_m2": 15.5109,
+     "net_cm": [
+      347.0,
+      447.0
+     ],
+     "ok": true,
+     "room": "bedroom_1",
+     "type": "bedroom"
+    },
+    {
+     "aspect": 1.5363,
+     "net_area_m2": 15.4379,
+     "net_cm": [
+      317.0,
+      487.0
+     ],
+     "ok": true,
+     "room": "bedroom_2",
+     "type": "bedroom"
+    },
+    {
+     "aspect": 1.5077,
+     "net_area_m2": 15.7301,
+     "net_cm": [
+      323.0,
+      487.0
+     ],
+     "ok": true,
+     "room": "bedroom_3",
+     "type": "bedroom"
+    },
+    {
+     "aspect": 14.7119,
+     "net_area_m2": 20.4848,
+     "net_cm": [
+      1736.0,
+      118.0
+     ],
+     "ok": true,
+     "room": "corridor",
+     "type": "corridor"
+    },
+    {
+     "aspect": 1.3091,
+     "net_area_m2": 18.1164,
+     "net_cm": [
+      372.0,
+      487.0
+     ],
+     "ok": true,
+     "room": "dining",
+     "type": "dining"
+    },
+    {
+     "aspect": 3.0823,
+     "net_area_m2": 7.6946,
+     "net_cm": [
+      158.0,
+      487.0
+     ],
+     "ok": true,
+     "room": "entry",
+     "type": "entry"
+    },
+    {
+     "aspect": 2.0462,
+     "net_area_m2": 11.5906,
+     "net_cm": [
+      238.0,
+      487.0
+     ],
+     "ok": true,
+     "room": "kitchen",
+     "type": "kitchen"
+    },
+    {
+     "aspect": 2.0089,
+     "net_area_m2": 40.1406,
+     "net_cm": [
+      898.0,
+      447.0
+     ],
+     "ok": true,
+     "room": "living",
+     "type": "living"
+    },
+    {
+     "aspect": 1.0447,
+     "net_area_m2": 20.8749,
+     "net_cm": [
+      467.0,
+      447.0
+     ],
+     "ok": true,
+     "room": "master_bedroom",
+     "type": "master_bedroom"
+    }
+   ],
+   "room_counts": {
+    "bathroom": 2,
+    "bedroom": 3,
+    "corridor": 1,
+    "dining": 1,
+    "entry": 1,
+    "kitchen": 1,
+    "living": 1,
+    "master_bedroom": 1
+   },
+   "score": {
+    "components": {
+     "area": 0.94784,
+     "corridor": 0.459312,
+     "daylight": 1.0,
+     "separation": 0.871813
+    },
+    "evidence": {
+     "area": {
+      "actual_m2": 200.5216,
+      "basis": "gross",
+      "error_ratio": 0.002608,
+      "target_m2": 200
+     },
+     "corridor": {
+      "corridor_net_m2": 20.4848,
+      "net_total_m2": 178.3108,
+      "ratio": 0.114883
+     },
+     "daylight": {
+      "exterior_length_by_room_cm": {
+       "bedroom_1": {
+        "east": 465.0,
+        "south": 365.0
+       },
+       "bedroom_2": {
+        "north": 335.0,
+        "west": 505.0
+       },
+       "bedroom_3": {
+        "north": 335.0
+       },
+       "living": {
+        "south": 910.0
+       },
+       "master_bedroom": {
+        "south": 485.0,
+        "west": 465.0
+       }
+      },
+      "facing_weights": {
+       "east": 0.5,
+       "north": 0.25,
+       "south": 1.0,
+       "west": 0.5
+      },
+      "rooms_wanting_daylight": [
+       "bedroom_1",
+       "bedroom_2",
+       "bedroom_3",
+       "living",
+       "master_bedroom"
+      ],
+      "rooms_with_exterior_wall": [
+       "bedroom_1",
+       "bedroom_2",
+       "bedroom_3",
+       "living",
+       "master_bedroom"
+      ],
+      "share": 0.801515,
+      "weighted_facade_cm": 3300.0,
+      "weighted_living_bedroom_facade_cm": 2645.0
+     },
+     "separation": {
+      "interior_wall_cm": 7255.0,
+      "quiet_active_doors": [],
+      "quiet_active_wall_cm": 930.0
+     }
+    },
+    "total": 87.381,
+    "weights": {
+     "area": 0.25,
+     "corridor": 0.15,
+     "daylight": 0.35,
+     "separation": 0.25
+    }
+   },
+   "template": "t5_sunny_front_gallery",
+   "variant_id": "m2_200_4b2l2b_v1",
+   "voids_cm": []
+  },
+  {
+   "area": {
+    "basis": "gross",
+    "closure_error_ratio": 0.0,
+    "gross_error_ratio": 0.002608,
+    "gross_m2": 200.5216,
+    "net_total_m2": 178.0396,
+    "target_m2": 200,
+    "wall_m2": 22.482
+   },
+   "aspect": 1.6,
+   "bbox_cm": [
+    1760,
+    1100
+   ],
+   "door_repairs": [],
+   "doors": [
+    {
+     "access_rank": 1,
+     "door": "door_dining",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "dining",
+     "via": "entry",
+     "via_type": "entry",
+     "wall": "W28"
+    },
+    {
+     "access_rank": 1,
+     "door": "door_corridor_2",
+     "mode": "mid",
+     "placement": "mid_wall",
+     "room": "corridor_2",
+     "via": "entry",
+     "via_type": "entry",
+     "wall": "W31"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_kitchen",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "kitchen",
+     "via": "dining",
+     "via_type": "dining",
+     "wall": "W27"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_master_bedroom",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "master_bedroom",
+     "via": "corridor_2",
+     "via_type": "corridor",
+     "wall": "W32"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bedroom_3",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bedroom_3",
+     "via": "corridor_2",
+     "via_type": "corridor",
+     "wall": "W34"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bathroom_2",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bathroom_2",
+     "via": "corridor_2",
+     "via_type": "corridor",
+     "wall": "W33"
+    },
+    {
+     "access_rank": 1,
+     "door": "door_living",
+     "mode": "mid",
+     "placement": "mid_wall",
+     "room": "living",
+     "via": "corridor_2",
+     "via_type": "corridor",
+     "wall": "W29"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_corridor",
+     "mode": "mid",
+     "placement": "mid_wall",
+     "room": "corridor",
+     "via": "living",
+     "via_type": "living",
+     "wall": "W25"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bedroom_1",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bedroom_1",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W22"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bedroom_2",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bedroom_2",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W23"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bathroom_1",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bathroom_1",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W24"
+    }
+   ],
+   "evaluation_fingerprint": "2515c4c34f7030e6f0d0fd87447999b1c8680c0988deb4f45155d4b77482e353",
+   "furnish_policy": [
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "卧室 床 衣柜",
+     "room": "bedroom_1",
+     "status": "ok",
+     "type": "bedroom"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "卧室 床 衣柜",
+     "room": "bedroom_2",
+     "status": "ok",
+     "type": "bedroom"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "bathroom_1",
+     "status": "no_v1_recipe",
+     "type": "bathroom"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "corridor",
+     "status": "no_v1_recipe",
+     "type": "corridor"
+    },
+    {
+     "items": 5,
+     "policy": "furnish_v1",
+     "request": "客厅 沙发 茶几 电视柜",
+     "room": "living",
+     "status": "ok",
+     "type": "living"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "餐厅 餐桌 餐椅",
+     "room": "dining",
+     "status": "ok",
+     "type": "dining"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "kitchen",
+     "status": "no_v1_recipe",
+     "type": "kitchen"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "entry",
+     "status": "no_v1_recipe",
+     "type": "entry"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "corridor_2",
+     "status": "no_v1_recipe",
+     "type": "corridor"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "主卧室 双人床 衣柜",
+     "room": "master_bedroom",
+     "status": "ok",
+     "type": "master_bedroom"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "bathroom_2",
+     "status": "no_v1_recipe",
+     "type": "bathroom"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "卧室 床 衣柜",
+     "room": "bedroom_3",
+     "status": "ok",
+     "type": "bedroom"
+    }
+   ],
+   "gates": {
+    "G1_shared_wall": true,
+    "G2_wall_thickness": true,
+    "G3_room_geometry": true,
+    "G4_area": true,
+    "G5_door_both_sides": true,
+    "G6_passage": true,
+    "G7_furniture": true
+   },
+   "mirrored": false,
+   "plan_basis": "concept",
+   "plan_id": "m2_200_4b2l2b__t3_a160",
+   "rank": 2,
+   "room_checks": [
+    {
+     "aspect": 1.6105,
+     "net_area_m2": 4.7644,
+     "net_cm": [
+      277.0,
+      172.0
+     ],
+     "ok": true,
+     "room": "bathroom_1",
+     "type": "bathroom"
+    },
+    {
+     "aspect": 1.8613,
+     "net_area_m2": 5.5706,
+     "net_cm": [
+      322.0,
+      173.0
+     ],
+     "ok": true,
+     "room": "bathroom_2",
+     "type": "bathroom"
+    },
+    {
+     "aspect": 1.5776,
+     "net_area_m2": 12.1049,
+     "net_cm": [
+      277.0,
+      437.0
+     ],
+     "ok": true,
+     "room": "bedroom_1",
+     "type": "bedroom"
+    },
+    {
+     "aspect": 1.5993,
+     "net_area_m2": 12.2711,
+     "net_cm": [
+      277.0,
+      443.0
+     ],
+     "ok": true,
+     "room": "bedroom_2",
+     "type": "bedroom"
+    },
+    {
+     "aspect": 1.1553,
+     "net_area_m2": 11.9784,
+     "net_cm": [
+      322.0,
+      372.0
+     ],
+     "ok": true,
+     "room": "bedroom_3",
+     "type": "bedroom"
+    },
+    {
+     "aspect": 8.748,
+     "net_area_m2": 13.2348,
+     "net_cm": [
+      123.0,
+      1076.0
+     ],
+     "ok": true,
+     "room": "corridor",
+     "type": "corridor"
+    },
+    {
+     "aspect": 8.748,
+     "net_area_m2": 13.2348,
+     "net_cm": [
+      123.0,
+      1076.0
+     ],
+     "ok": true,
+     "room": "corridor_2",
+     "type": "corridor"
+    },
+    {
+     "aspect": 1.2953,
+     "net_area_m2": 21.0366,
+     "net_cm": [
+      403.0,
+      522.0
+     ],
+     "ok": true,
+     "room": "dining",
+     "type": "dining"
+    },
+    {
+     "aspect": 2.1726,
+     "net_area_m2": 8.4316,
+     "net_cm": [
+      428.0,
+      197.0
+     ],
+     "ok": true,
+     "room": "entry",
+     "type": "entry"
+    },
+    {
+     "aspect": 1.3674,
+     "net_area_m2": 13.3964,
+     "net_cm": [
+      428.0,
+      313.0
+     ],
+     "ok": true,
+     "room": "kitchen",
+     "type": "kitchen"
+    },
+    {
+     "aspect": 1.5554,
+     "net_area_m2": 45.6906,
+     "net_cm": [
+      843.0,
+      542.0
+     ],
+     "ok": true,
+     "room": "living",
+     "type": "living"
+    },
+    {
+     "aspect": 1.5745,
+     "net_area_m2": 16.3254,
+     "net_cm": [
+      322.0,
+      507.0
+     ],
+     "ok": true,
+     "room": "master_bedroom",
+     "type": "master_bedroom"
+    }
+   ],
+   "room_counts": {
+    "bathroom": 2,
+    "bedroom": 3,
+    "corridor": 2,
+    "dining": 1,
+    "entry": 1,
+    "kitchen": 1,
+    "living": 1,
+    "master_bedroom": 1
+   },
+   "score": {
+    "components": {
+     "area": 0.94784,
+     "corridor": 0.177729,
+     "daylight": 1.0,
+     "separation": 1.0
+    },
+    "evidence": {
+     "area": {
+      "actual_m2": 200.5216,
+      "basis": "gross",
+      "error_ratio": 0.002608,
+      "target_m2": 200
+     },
+     "corridor": {
+      "corridor_net_m2": 26.4696,
+      "net_total_m2": 178.0396,
+      "ratio": 0.148673
+     },
+     "daylight": {
+      "exterior_length_by_room_cm": {
+       "bedroom_1": {
+        "south": 295.0,
+        "west": 455.0
+       },
+       "bedroom_2": {
+        "west": 455.0
+       },
+       "bedroom_3": {
+        "east": 390.0,
+        "north": 340.0
+       },
+       "living": {
+        "south": 855.0
+       },
+       "master_bedroom": {
+        "east": 525.0,
+        "south": 340.0
+       }
+      },
+      "facing_weights": {
+       "east": 0.5,
+       "north": 0.25,
+       "south": 1.0,
+       "west": 0.5
+      },
+      "rooms_wanting_daylight": [
+       "bedroom_1",
+       "bedroom_2",
+       "bedroom_3",
+       "living",
+       "master_bedroom"
+      ],
+      "rooms_with_exterior_wall": [
+       "bedroom_1",
+       "bedroom_2",
+       "bedroom_3",
+       "living",
+       "master_bedroom"
+      ],
+      "share": 0.753788,
+      "weighted_facade_cm": 3300.0,
+      "weighted_living_bedroom_facade_cm": 2487.5
+     },
+     "separation": {
+      "interior_wall_cm": 7505.0,
+      "quiet_active_doors": [],
+      "quiet_active_wall_cm": 0.0
+     }
+    },
+    "total": 86.3619,
+    "weights": {
+     "area": 0.25,
+     "corridor": 0.15,
+     "daylight": 0.35,
+     "separation": 0.25
+    }
+   },
+   "template": "t3_two_wings_living_core",
+   "variant_id": "m2_200_4b2l2b_v2",
+   "voids_cm": []
+  },
+  {
+   "area": {
+    "basis": "gross",
+    "closure_error_ratio": 0.0,
+    "gross_error_ratio": 0.000798,
+    "gross_m2": 200.1596,
+    "net_total_m2": 176.2382,
+    "target_m2": 200,
+    "wall_m2": 23.9214
+   },
+   "aspect": 1.8,
+   "bbox_cm": [
+    1940,
+    1090
+   ],
+   "door_repairs": [],
+   "doors": [
+    {
+     "access_rank": 1,
+     "door": "door_corridor",
+     "mode": "mid",
+     "placement": "mid_wall",
+     "room": "corridor",
+     "via": "entry",
+     "via_type": "entry",
+     "wall": "W08"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_master_bedroom",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "master_bedroom",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W09"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bedroom_1",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bedroom_1",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W11"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bedroom_2",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bedroom_2",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W12"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bedroom_3",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bedroom_3",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W13"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_bathroom_1",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bathroom_1",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W10"
+    },
+    {
+     "access_rank": 1,
+     "door": "door_living",
+     "mode": "mid",
+     "placement": "mid_wall",
+     "room": "living",
+     "via": "corridor",
+     "via_type": "corridor",
+     "wall": "W05"
+    },
+    {
+     "access_rank": 1,
+     "door": "door_bathroom_2",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "bathroom_2",
+     "via": "master_bedroom",
+     "via_type": "master_bedroom",
+     "wall": "W25"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_dining",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "dining",
+     "via": "living",
+     "via_type": "living",
+     "wall": "W29"
+    },
+    {
+     "access_rank": 0,
+     "door": "door_kitchen",
+     "mode": "corner",
+     "placement": "from_corner",
+     "room": "kitchen",
+     "via": "dining",
+     "via_type": "dining",
+     "wall": "W31"
+    }
+   ],
+   "evaluation_fingerprint": "81e8df4f84107ab36a46a161177aad3d66249da0d9b523f69f1e13433ac31ae1",
+   "furnish_policy": [
+    {
+     "items": 5,
+     "policy": "furnish_v1",
+     "request": "客厅 沙发 茶几 电视柜",
+     "room": "living",
+     "status": "ok",
+     "type": "living"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "餐厅 餐桌 餐椅",
+     "room": "dining",
+     "status": "ok",
+     "type": "dining"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "kitchen",
+     "status": "no_v1_recipe",
+     "type": "kitchen"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "entry",
+     "status": "no_v1_recipe",
+     "type": "entry"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "corridor",
+     "status": "no_v1_recipe",
+     "type": "corridor"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "主卧室 双人床 衣柜",
+     "room": "master_bedroom",
+     "status": "ok",
+     "type": "master_bedroom"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "bathroom_1",
+     "status": "no_v1_recipe",
+     "type": "bathroom"
+    },
+    {
+     "items": 0,
+     "note": "V1 has no recipe for this room type; left empty, V1 recipes not extended",
+     "policy": "no_v1_recipe",
+     "room": "bathroom_2",
+     "status": "no_v1_recipe",
+     "type": "bathroom"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "卧室 床 衣柜",
+     "room": "bedroom_1",
+     "status": "ok",
+     "type": "bedroom"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "卧室 床 衣柜",
+     "room": "bedroom_2",
+     "status": "ok",
+     "type": "bedroom"
+    },
+    {
+     "items": 4,
+     "policy": "furnish_v1",
+     "request": "卧室 床 衣柜",
+     "room": "bedroom_3",
+     "status": "ok",
+     "type": "bedroom"
+    }
+   ],
+   "gates": {
+    "G1_shared_wall": true,
+    "G2_wall_thickness": true,
+    "G3_room_geometry": true,
+    "G4_area": true,
+    "G5_door_both_sides": true,
+    "G6_passage": true,
+    "G7_furniture": true
+   },
+   "mirrored": false,
+   "plan_basis": "concept",
+   "plan_id": "m2_200_4b2l2b__t4_a180",
+   "rank": 3,
+   "room_checks": [
+    {
+     "aspect": 1.0403,
+     "net_area_m2": 6.3984,
+     "net_cm": [
+      248.0,
+      258.0
+     ],
+     "ok": true,
+     "room": "bathroom_1",
+     "type": "bathroom"
+    },
+    {
+     "aspect": 1.0161,
+     "net_area_m2": 6.2496,
+     "net_cm": [
+      248.0,
+      252.0
+     ],
+     "ok": true,
+     "room": "bathroom_2",
+     "type": "bathroom"
+    },
+    {
+     "aspect": 1.7517,
+     "net_area_m2": 15.5556,
+     "net_cm": [
+      298.0,
+      522.0
+     ],
+     "ok": true,
+     "room": "bedroom_1",
+     "type": "bedroom"
+    },
+    {
+     "aspect": 1.7517,
+     "net_area_m2": 15.5556,
+     "net_cm": [
+      298.0,
+      522.0
+     ],
+     "ok": true,
+     "room": "bedroom_2",
+     "type": "bedroom"
+    },
+    {
+     "aspect": 1.8188,
+     "net_area_m2": 14.9814,
+     "net_cm": [
+      287.0,
+      522.0
+     ],
+     "ok": true,
+     "room": "bedroom_3",
+     "type": "bedroom"
+    },
+    {
+     "aspect": 17.1071,
+     "net_area_m2": 21.4592,
+     "net_cm": [
+      1916.0,
+      112.0
+     ],
+     "ok": true,
+     "room": "corridor",
+     "type": "corridor"
+    },
+    {
+     "aspect": 1.1144,
+     "net_area_m2": 18.0096,
+     "net_cm": [
+      448.0,
+      402.0
+     ],
+     "ok": true,
+     "room": "dining",
+     "type": "dining"
+    },
+    {
+     "aspect": 2.2088,
+     "net_area_m2": 7.3164,
+     "net_cm": [
+      182.0,
+      402.0
+     ],
+     "ok": true,
+     "room": "entry",
+     "type": "entry"
+    },
+    {
+     "aspect": 1.4205,
+     "net_area_m2": 11.3766,
+     "net_cm": [
+      283.0,
+      402.0
+     ],
+     "ok": true,
+     "room": "kitchen",
+     "type": "kitchen"
+    },
+    {
+     "aspect": 2.4055,
+     "net_area_m2": 38.8734,
+     "net_cm": [
+      967.0,
+      402.0
+     ],
+     "ok": true,
+     "room": "living",
+     "type": "living"
+    },
+    {
+     "aspect": 1.3316,
+     "net_area_m2": 20.4624,
+     "net_cm": [
+      392.0,
+      522.0
+     ],
+     "ok": true,
+     "room": "master_bedroom",
+     "type": "master_bedroom"
+    }
+   ],
+   "room_counts": {
+    "bathroom": 2,
+    "bedroom": 3,
+    "corridor": 1,
+    "dining": 1,
+    "entry": 1,
+    "kitchen": 1,
+    "living": 1,
+    "master_bedroom": 1
+   },
+   "score": {
+    "components": {
+     "area": 0.98404,
+     "corridor": 0.401979,
+     "daylight": 0.849312,
+     "separation": 1.0
+    },
+    "evidence": {
+     "area": {
+      "actual_m2": 200.1596,
+      "basis": "gross",
+      "error_ratio": 0.000798,
+      "target_m2": 200
+     },
+     "corridor": {
+      "corridor_net_m2": 21.4592,
+      "net_total_m2": 176.2382,
+      "ratio": 0.121762
+     },
+     "daylight": {
+      "exterior_length_by_room_cm": {
+       "bedroom_1": {
+        "north": 310.0
+       },
+       "bedroom_2": {
+        "north": 310.0
+       },
+       "bedroom_3": {
+        "east": 540.0,
+        "north": 305.0
+       },
+       "living": {
+        "south": 985.0,
+        "west": 420.0
+       },
+       "master_bedroom": {
+        "north": 410.0,
+        "west": 540.0
+       }
+      },
+      "facing_weights": {
+       "east": 0.5,
+       "north": 0.25,
+       "south": 1.0,
+       "west": 0.5
+      },
+      "rooms_wanting_daylight": [
+       "bedroom_1",
+       "bedroom_2",
+       "bedroom_3",
+       "living",
+       "master_bedroom"
+      ],
+      "rooms_with_exterior_wall": [
+       "bedroom_1",
+       "bedroom_2",
+       "bedroom_3",
+       "living",
+       "master_bedroom"
+      ],
+      "share": 0.588549,
+      "weighted_facade_cm": 3515.0,
+      "weighted_living_bedroom_facade_cm": 2068.75
+     },
+     "separation": {
+      "interior_wall_cm": 7215.0,
+      "quiet_active_doors": [],
+      "quiet_active_wall_cm": 0.0
+     }
+    },
+    "total": 85.3566,
+    "weights": {
+     "area": 0.25,
+     "corridor": 0.15,
+     "daylight": 0.35,
+     "separation": 0.25
+    }
+   },
+   "template": "t4_l_quiet_wing",
+   "variant_id": "m2_200_4b2l2b_v3",
+   "voids_cm": [
+    [
+     1595,
+     550,
+     1940,
+     1090
+    ]
+   ]
+  }
+ ]
+}
