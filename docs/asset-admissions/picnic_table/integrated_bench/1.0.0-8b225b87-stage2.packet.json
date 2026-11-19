@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:picnic_table/form:integrated_bench",
+  "attempt_id": "claude-c1-picnic-table-integrated-bench-713227c",
+  "contract_sha256": "0376212ba18fd3234392066eb7204cefa4e62faecdd1595334873d3824793d5c",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:42.008049+00:00",
+  "previous_packet_sha256": "f55f3b7a82c864393d7236b4b697240796a32d5deeac666cdde7ebae4e9449f5",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8b225b872299d0a9298240e148a5f66cdd65a842207576792619ce9fb286fe48"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "2c3f011fb7313ad4291e2ff0855a76f736a6f6b4e9c947fb1b8bb34799a06b46"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8e1f7324562d41bdeb04d242fa95df9b2d15984559394abc2b49fdd8a903711b"
+    }
+  ]
+}

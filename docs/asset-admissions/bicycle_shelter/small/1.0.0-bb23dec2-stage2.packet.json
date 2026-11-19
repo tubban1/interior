@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:bicycle_shelter/form:small",
+  "attempt_id": "claude-c1-bicycle-shelter-small-713227c",
+  "contract_sha256": "80d166c899edaf549b8433d2641612ac0299fb4b20f96c41aa4dc637a0e8402b",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:38.919430+00:00",
+  "previous_packet_sha256": "d1dacfa806343487fa0825bbdcabd40f6a8ff7c8f2696b9da4159da0945a950c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "bb23dec25a18a562296f85ee2db020968d487f40e48f187f67ac3bffccbb7e56"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "13eda470a0049060fb6887b6e47fb96e4d9819067a6026d143e13fb12ac9ce34"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "007890aa1a62e584249cf6c0b21a903790e2f3cccfda972d4b6ff373927e0355"
+    }
+  ]
+}

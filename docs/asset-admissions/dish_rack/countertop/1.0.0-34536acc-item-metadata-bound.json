@@ -1,0 +1,117 @@
+{
+  "actual_params": {
+    "depth": 35,
+    "height": 28,
+    "tray": "stainless",
+    "width": 48
+  },
+  "bbox_cm": {
+    "max": [
+      24.0,
+      17.5,
+      27.989
+    ],
+    "min": [
+      -24.0,
+      -17.5,
+      0.0
+    ],
+    "size": [
+      48.0,
+      35.0,
+      27.989
+    ]
+  },
+  "clamps": [],
+  "family": "dish_rack",
+  "form": "countertop",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/dish_rack_brushed_stainless",
+        "mean_srgb": [
+          0.7627,
+          0.7588,
+          0.7414
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2308
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 112,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "dish_rack_countertop_719e5dbc55635ed9",
+  "layout_rules": [
+    {
+      "description": "Illustrative model; actual installation needs engineering verification.",
+      "relation": "surface"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        24.0,
+        17.5,
+        27.989
+      ],
+      "min": [
+        -24.0,
+        -17.5,
+        0.0
+      ],
+      "size": [
+        48.0,
+        35.0,
+        27.989
+      ]
+    },
+    "clearance_cm": {
+      "behind": 4,
+      "front": 35
+    },
+    "description": "Dish rack with plate slots, drain tray and cutlery cup",
+    "mount": "surface",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "e3c059a7dc2f890f9f532a1ecb06b5ad103594b3c17b420fcd7307d87d0a0d56",
+  "version": "1.0"
+}

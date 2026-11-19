@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "family": "pool_light",
+  "form": "recessed",
+  "generator": "interior_engine.catalog.items.pool_light:recessed",
+  "params": {
+    "depth": {
+      "default": 12,
+      "description": "Pool-wall can depth",
+      "maximum": 18,
+      "minimum": 9,
+      "type": "number",
+      "unit": "cm"
+    },
+    "diameter": {
+      "default": 22,
+      "description": "External underwater lamp diameter",
+      "maximum": 31,
+      "minimum": 17,
+      "type": "number",
+      "unit": "cm"
+    },
+    "housing": {
+      "default": "stainless",
+      "description": "Pool lamp metal",
+      "enum": [
+        "stainless",
+        "metal_dark",
+        "brass"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "lens": {
+      "default": "glass_opal",
+      "description": "Underwater lens approximation",
+      "enum": [
+        "glass_opal",
+        "glass"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.pool_light:recessed",
+    "param_keys": [
+      "depth",
+      "diameter",
+      "housing",
+      "lens"
+    ],
+    "schema_sha256": "bc7630df4470ddd5179361f13093910f08df684c479f6c7cfab34415bdb293ab"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/pool_light.json + parameter_system.native_descriptors at registry commit 713227c32f2a802745758599b12c56cc7e97d54c; GLB built from generator source at 713227c32f2a802745758599b12c56cc7e97d54c",
+  "registry_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "generator_source_commit": "713227c32f2a802745758599b12c56cc7e97d54c"
+}

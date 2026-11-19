@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "clothesline",
+  "form": "rotary",
+  "generator": "interior_engine.catalog.items.clothesline:rotary",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 250,
+      "description": "External depth cm",
+      "maximum": 300.0,
+      "minimum": 200.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 210,
+      "description": "External height cm",
+      "maximum": 252.0,
+      "minimum": 168.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 250,
+      "description": "External width cm",
+      "maximum": 300.0,
+      "minimum": 200.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.clothesline:rotary",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "7c9868a0f423a60ba9e36cd84b3f2bf958da0fd324474908030f5437744e30a0"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/clothesline.json + parameter_system.native_descriptors at registry commit 713227c32f2a802745758599b12c56cc7e97d54c; GLB built from generator source at 713227c32f2a802745758599b12c56cc7e97d54c",
+  "registry_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "generator_source_commit": "713227c32f2a802745758599b12c56cc7e97d54c"
+}

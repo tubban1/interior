@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:bicycle_shelter/form:small",
+  "attempt_id": "claude-c1-bicycle-shelter-small-713227c",
+  "contract_sha256": "80d166c899edaf549b8433d2641612ac0299fb4b20f96c41aa4dc637a0e8402b",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:38.957479+00:00",
+  "previous_packet_sha256": "c1d57642dfb4fd2e8b11241b279e0598afad5737827ee626315b826594c6ff69",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "bb23dec25a18a562296f85ee2db020968d487f40e48f187f67ac3bffccbb7e56"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "98e28cc2ae18ae93c8145b878ac6387c9e37e73ad9dd901038300cba698603bf"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "dd3ac0cf12a981b3186f2fff679eff44f3ef622e069079e88b73b8fc3da75684"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "f780e877e1a27c8efbea415a07f57e9b60f5df3b4d1aee10ff8e51179281c7b1"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "c03bdf4d756c1baf861187f2d0e26cfed9a8ffd62a54c1d0e342916bca60cdcf"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "34622ed5b17ae4a3a2674b944dc640667dbf2cd7c794129ceb8940e22b154255"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "30f82a9306ee4cbca9242dafdd845c43a4706d258fe1ee8e994f1f80e2b92053"
+    }
+  ]
+}

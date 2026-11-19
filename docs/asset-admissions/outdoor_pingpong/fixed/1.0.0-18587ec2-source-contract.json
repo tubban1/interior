@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "outdoor_pingpong",
+  "form": "fixed",
+  "generator": "interior_engine.catalog.items.outdoor_pingpong:fixed",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 152,
+      "description": "External depth cm",
+      "maximum": 182.4,
+      "minimum": 121.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 77,
+      "description": "External height cm",
+      "maximum": 92.4,
+      "minimum": 61.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 274,
+      "description": "External width cm",
+      "maximum": 328.8,
+      "minimum": 219.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.outdoor_pingpong:fixed",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "05060eca6359c63cd94c3eb8c0af0c0d3868727df302aeb433d8040d69bd904b"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/outdoor_pingpong.json + parameter_system.native_descriptors at registry commit 713227c32f2a802745758599b12c56cc7e97d54c; GLB built from generator source at 713227c32f2a802745758599b12c56cc7e97d54c",
+  "registry_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "generator_source_commit": "713227c32f2a802745758599b12c56cc7e97d54c"
+}

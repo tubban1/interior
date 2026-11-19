@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "outdoor_pingpong/fixed",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "source_glb_sha256": "18587ec241838fda8e4c4d02828ea770cee728529e00be74d1e50c7265b3dcde",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f20\\renders\\outdoor_pingpong__fixed\\sheet.png",
+  "observations": "A permanent outdoor table-tennis table: 274 x 152 cm concrete slab at 76 cm playing height on two tapered concrete pedestals with recessed plinths, an inset sage lacquer playing surface with 2 cm cream side/end lines and a thin centre line, and a dark steel-framed mesh net whose top sits 15.25 cm above the surface, matching regulation dimensions. Concrete shows a believable speckled texture and the net clamps wrap the slab edge and connect visibly. Legs reach the ground, nothing floats or intersects in any view; the sage court is low-contrast against the concrete, but reads as a deliberate muted design choice.",
+  "images_examined": [
+    "sheet.png",
+    "tech.json",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "18587ec241838fda8e4c4d02828ea770cee728529e00be74d1e50c7265b3dcde",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "6df8c99bf19edc210e1f444291d55f12240c0b43343cbd9f802bddbc7639cc01"
+  },
+  "reviewed_utc": "2026-11-19T12:44:12.007088+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

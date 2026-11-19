@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:diffuser/form:electric",
+  "attempt_id": "claude-c1-diffuser-electric-713227c",
+  "contract_sha256": "71c377009b319b900bdb22545048abacfcbb7839cfb9fe4722df615b41aa097e",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:40.100048+00:00",
+  "previous_packet_sha256": "e14c50aeae010f8a346d0b9868151ed7b332abbdc876552a7e0ba3f040d11f20",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "17398d7d35981bb8e4e821286787229e5b9d430bb905fcf85bd1d0823fdef258"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "08923d88be5863b39c002b14c75a54bb7f4b46decfaa60d77e5806c1df59b0c6"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "e6a97d133b1375b7e7e4dabdf645315769dc9b7bbc5d28c7b31940564b70ba5e"
+    }
+  ]
+}

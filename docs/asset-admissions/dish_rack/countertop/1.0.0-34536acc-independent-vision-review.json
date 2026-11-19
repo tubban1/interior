@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "dish_rack/countertop",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "source_glb_sha256": "34536acc3f2c04315e1cede4af33b44adfdffbd498b250ead13a91420b291974",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f20\\renders\\dish_rack__countertop\\sheet.png",
+  "observations": "A brushed-stainless countertop dish rack. It has a rimmed drip tray with a front pour spout and rubber feet, and a two-loop wire basket on capped legs. A back plate fence of U-shaped tines is joined in hairpin arches and rises to about 28 cm, and the free-ended front tine pegs are tied by a rail. A two-compartment cutlery caddy with dark slot vents sits in the front-right corner. Wire joints meet cleanly in the enlarged crops, the caddy clears the basket wires, and the brushed finish reads convincingly. At 48 x 35 x 28 cm it matches real countertop racks.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "34536acc3f2c04315e1cede4af33b44adfdffbd498b250ead13a91420b291974",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "27f9ca6ffacc589494e496b08fe37b79706215dbbf795136f91de46942f684e1"
+  },
+  "reviewed_utc": "2026-11-19T12:45:10.648467+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

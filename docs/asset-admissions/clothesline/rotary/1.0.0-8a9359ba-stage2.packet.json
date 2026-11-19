@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:clothesline/form:rotary",
+  "attempt_id": "claude-c1-clothesline-rotary-713227c",
+  "contract_sha256": "77fb1afc072084f990e2b1002cd57c17177986bc875e1717224216cd4b5c5b0b",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:39.529924+00:00",
+  "previous_packet_sha256": "ece865357067bdd312662954bf3369488f6e54ebb0b13e7f5bf90068344eb2f3",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8a9359ba6c0a0bb12fd3274e641bcf1e5ba1b3a6c3630b577ccad491aca93b29"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "e0a69eef81e2cf9124a03bab9cbfa8d5ebd2e1cdb2b93e21c136cf164b9dc501"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "a45b51d9b0311c3a906ff9894d64b7085bca1d64d562fc8b695d0e94befdddea"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "family": "strip_light",
+  "form": "cove",
+  "generator": "interior_engine.catalog.items.strip_light:cove",
+  "params": {
+    "channel_width": {
+      "default": 6.5,
+      "description": "U profile outside width",
+      "maximum": 10,
+      "minimum": 5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "clips": {
+      "default": "stainless",
+      "description": "Separate installation clip finish",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "diffuser": {
+      "default": "glass_opal",
+      "description": "Translucent lens",
+      "enum": [
+        "glass_opal",
+        "bulb_opal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "frame": {
+      "default": "metal_dark",
+      "description": "Aluminium channel approximation",
+      "enum": [
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 3.5,
+      "description": "Cove profile depth",
+      "maximum": 5,
+      "minimum": 3,
+      "type": "number",
+      "unit": "cm"
+    },
+    "length": {
+      "default": 185,
+      "description": "Linear cove fixture length",
+      "maximum": 310,
+      "minimum": 70,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.strip_light:cove",
+    "param_keys": [
+      "channel_width",
+      "clips",
+      "diffuser",
+      "frame",
+      "height",
+      "length"
+    ],
+    "schema_sha256": "4b73362af793eb104c9ce752a31cf927e21e7a622959bacc803acada7fe1a757"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/strip_light.json + parameter_system.native_descriptors at registry commit 713227c32f2a802745758599b12c56cc7e97d54c; GLB built from generator source at 713227c32f2a802745758599b12c56cc7e97d54c",
+  "registry_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "generator_source_commit": "713227c32f2a802745758599b12c56cc7e97d54c"
+}

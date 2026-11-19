@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-19T12:51:38.520980+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "outdoor_pingpong_fixed_71ef84a98b728b9f",
+  "family": "outdoor_pingpong",
+  "form": "fixed",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-desktop-browser.json",
+          "sha256": "dd5f1ed92550d1010c6a602d5d52ec8f19d2d665ee732dc1181a5d3a97a324d8"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-desktop-browser.png",
+          "sha256": "8d22b2c369f3198a5b8f851cbc219b4afdd2bd2a5037961c2d8f2fa203578916"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-mobile-browser.json",
+          "sha256": "61079d1753539da26d10261bd9143b25b7559a0cb629d42cb5ecb44a473301c6"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-mobile-browser.png",
+          "sha256": "6b4e49640d45000bb4bcc65da529c2d2c9617d27e788c5d0aad4afe08c3a12ee"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "565d49885bd9e45543b4fab8174350cb321c2902d81b78bf3b0cc3e81917d9a4",
+      "measured_bbox_cm": [
+        274.0,
+        158.5,
+        91.25
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-machine-item-bound.json",
+          "sha256": "a11fb15413b0517d0da01b57427d2e4c276ded3745a1f5ba9dc695774325346e"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-item-metadata-bound.json",
+          "sha256": "4f9e567fd9f8e014689409b0e36645c83634a8981c216d7d7b3d0a363a798295"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-inspection.json",
+          "sha256": "ebbfcf876914ad7f0dbc20ea5842522a2173f59a36723cf30bfcee647d58dbe1"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-blender-reimport.json",
+          "sha256": "d6c2817c7da2c43ff61f445102f29870bff7b6176ed981485b0d5181866ee45c"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-parameter-sweep.json",
+          "sha256": "9abe550ad1168e939767f6b0952cc64e869234c6702a25203af42452c7656475"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-source-contract.json",
+          "sha256": "a3c2d3e26023a83972413f6689e5574f472afca71682cc1b4d3921756c99c354"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-stage2.packet.json",
+          "sha256": "eb11db276f445ad164f8b1b1737920fbd175bb07affc1c2d7ff3933bb38122e6"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-stage3-ready.json",
+          "sha256": "0938b1b3ba49384a2365006a262a723335a88214f04ad4fd2a20d13382f82502"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-amended-stage3.json",
+          "sha256": "1cd8900c67cf7d807c92c689ea9e563069b7ee76f5bda6ee08cfb8d04e992b2e"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-source-provenance.json",
+          "sha256": "4f3293b1bbc21a3138ee41d139ce0c62531110cd820d0d7e2a808aec4a042c4d"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-source-build.json",
+          "sha256": "91e1cdf97ff747028477cabc20d378d00e6f6128459e4fd1131aa64a48c41876"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-rights-recheck.json",
+          "sha256": "58881ac8c90a7c6fe1dbd517fc4ef594fad34d2c96c1873a81bb88d7c17165b6"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-staging-receipt-remote-sha.json",
+          "sha256": "c98aca64b1f5def3f5402a79d197e5ebe9f08c09ec5fa2706f6383aafe058c11"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-claude-windows-remote-get.json",
+          "sha256": "927d48e2ad07dd2a6a4d73b3d131752651667ead4f4639c022424b15f92c692f"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-release-workflow-run.json",
+          "sha256": "89f7101bb160aaa07fdfc8de40d18b4064074d59e9c4a6a4106bfd63c45ec37c"
+        }
+      ],
+      "remote_sha256": "18587ec241838fda8e4c4d02828ea770cee728529e00be74d1e50c7265b3dcde",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-remote-desktop-qa.json",
+          "sha256": "dd5f1ed92550d1010c6a602d5d52ec8f19d2d665ee732dc1181a5d3a97a324d8"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-remote-desktop-qa.png",
+          "sha256": "8d22b2c369f3198a5b8f851cbc219b4afdd2bd2a5037961c2d8f2fa203578916"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-independent-vision-review.json",
+          "sha256": "28318037b60790fa93aaaadd30f92913cb542a68c27993738118bd5376c7c31e"
+        },
+        {
+          "path": "docs/asset-admissions/outdoor_pingpong/fixed/1.0.0-18587ec2-independent-reviewed-sheet.png",
+          "sha256": "6df8c99bf19edc210e1f444291d55f12240c0b43343cbd9f802bddbc7639cc01"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "18587ec241838fda8e4c4d02828ea770cee728529e00be74d1e50c7265b3dcde",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/outdoor_pingpong/fixed/1.0.0/18587ec241838fda8e4c4d02828ea770cee728529e00be74d1e50c7265b3dcde.glb",
+  "reviewed_at": "2026-11-19T12:44:12.007088+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "18587ec241838fda8e4c4d02828ea770cee728529e00be74d1e50c7265b3dcde",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "6df8c99bf19edc210e1f444291d55f12240c0b43343cbd9f802bddbc7639cc01"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:picnic_table/form:integrated_bench",
+  "attempt_id": "claude-c1-picnic-table-integrated-bench-713227c",
+  "contract_sha256": "0376212ba18fd3234392066eb7204cefa4e62faecdd1595334873d3824793d5c",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:42.043104+00:00",
+  "previous_packet_sha256": "59cbe235a02485479f4b9f5609ef90405126061e3bd928be03ebf5a86e3b389f",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8b225b872299d0a9298240e148a5f66cdd65a842207576792619ce9fb286fe48"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "98cd2ea30dff7460aee35927ba67db15ab61459d08829173f2dd2fc7e3bbe0b9"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "8244f8e1f64122fbe03a8a9c7b27d54fad114d6b7f142935bba7cc55a6fd81e6"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "29b022d0a758a09dca4ffeb5f344c70b0a9ae9a06fff4cb793f37dd7445adaf9"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "cd3c1372772cf1f502447acf10c07f04e4e5547dd5b8bcb1121777f5476fb50d"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "b3ac3e38444091eda4382331624b1231213804320dab938209bef4d1c759daae"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "7632e20331e886deb8d45b7bd651d150308b758e2356a6cf82ed3aa9a902801e"
+    }
+  ]
+}

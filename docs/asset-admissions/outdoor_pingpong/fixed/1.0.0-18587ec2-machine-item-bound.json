@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "sha256": "18587ec241838fda8e4c4d02828ea770cee728529e00be74d1e50c7265b3dcde",
+  "blender_reimport": true,
+  "item_metadata_sha256": "565d49885bd9e45543b4fab8174350cb321c2902d81b78bf3b0cc3e81917d9a4",
+  "facts": {
+    "bbox_cm": [
+      274.0,
+      158.5,
+      91.25
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 5,
+        "materials": {
+          "Interior/cable_dark": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.1814,
+              0.1752,
+              0.1607
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0023,
+            "mean_srgb": [
+              0.1791,
+              0.1751,
+              0.1595
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/concrete": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.648,
+              0.6363,
+              0.6091
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0002,
+            "mean_srgb": [
+              0.6481,
+              0.6364,
+              0.6089
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/lacquer_cream": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9182,
+              0.887,
+              0.8265
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.9178,
+              0.8896,
+              0.8272
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/lacquer_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5544,
+              0.5992,
+              0.5154
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.552,
+              0.5991,
+              0.5128
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T12:45:41.367861+00:00"
+}
