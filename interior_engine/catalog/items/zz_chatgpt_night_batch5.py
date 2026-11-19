@@ -333,22 +333,24 @@ def soap_holder(p):
  # rounded raised drain ribs with small drain holes between them. Ceramic is glossy glaze.
  from interior_engine.catalog.items.zz_chatgpt_night_batch6 import _r11_ring as Rg,_r11_shell,_r11_glaze,_r11_use
  w,d,h=p["width"],p["depth"],p["height"];o=root("soap_holder_freestanding")
+ # Round-13 repair (drain-hole dots read as stray blobs, rib group off the oval axis, tiny foot):
+ # the dots are gone; five rounded drain ribs now run ALONG the long (x) axis of the oval well,
+ # spaced symmetrically about its centre line and trimmed to the well-floor ellipse, so the water
+ # channels between them read as the drainage. The foot is a broad flared pedestal (base ~78 %
+ # of the dish plan, waist ~56 %) on a matching rubber ring, so the dish no longer looks top heavy.
  m=_r11_glaze(p["finish"]);a,b=w/2,d/2;e=.8
- _r11_shell(o,"rubber_pad",[Rg(0,0,0,0),Rg(a*.56,b*.54,b*.54,0),Rg(a*.56,b*.54,b*.54,.4),Rg(0,0,0,.4)],"rubber_black",48)
- _r11_shell(o,"waisted_foot",[Rg(0,0,0,.3),Rg(a*.58,b*.56,b*.56,.3),Rg(a*.6,b*.58,b*.58,.55),Rg(a*.45,b*.42,b*.42,h*.2),
-            Rg(a*.42,b*.40,b*.40,h*.33),Rg(a*.55,b*.52,b*.52,h*.45),Rg(a*.62,b*.6,b*.6,h*.52),Rg(0,0,0,h*.52)],m,48)
+ _r11_shell(o,"rubber_pad",[Rg(0,0,0,0),Rg(a*.76,b*.74,b*.74,0),Rg(a*.76,b*.74,b*.74,.4),Rg(0,0,0,.4)],"rubber_black",48)
+ _r11_shell(o,"waisted_foot",[Rg(0,0,0,.3),Rg(a*.78,b*.76,b*.76,.3),Rg(a*.8,b*.78,b*.78,.6),Rg(a*.68,b*.66,b*.66,h*.17),
+            Rg(a*.56,b*.54,b*.54,h*.31),Rg(a*.6,b*.58,b*.58,h*.43),Rg(a*.66,b*.64,b*.64,h*.52),Rg(0,0,0,h*.52)],m,48)
  def D(da,db,z):return Rg(a-da,b-db,b-db,z,0,e)
  dish=[Rg(0,0,0,h*.47),Rg(a*.5,b*.5,b*.5,h*.47,0,e),Rg(a*.8,b*.8,b*.8,h*.53,0,e),Rg(a*.96,b*.96,b*.96,h*.66,0,e),
        D(0,0,h*.8),D(.15,.15,h-.25),D(.45,.45,h),D(.75,.75,h),D(.85,.85,h-.15),D(1.1,1.1,h*.85),
        D(1.8,1.6,h*.73),D(3.0,2.4,h*.69),Rg(0,0,0,h*.68)]
  _r11_shell(o,"dish",dish,m,64)
- fz=h*.68;n=5;pitch=min(1.2,(a-3.2)/2);fa,fb=a-2.6,b-2.4
+ fz=h*.68;n=5;fa,fb=a-3.0,b-2.4;pitch=min(.95,fb*.36)
  for i in range(n):
-  x=(i-(n-1)/2)*pitch;hl=fb*math.sqrt(max(0.0,1-(x/fa)**2))
-  _r11_use(rod(o,"drain_rib_%d"%i,(x,-hl,fz+.04),(x,hl,fz+.04),.28,.28,p["finish"],16,.25),m)
- for i in range(n-1):
-  x=(i-(n-2)/2)*pitch
-  for y in (-fb*.4,fb*.4):cylinder(o,"drain_hole_%d_%s"%(i,"f" if y<0 else "b"),.22,.12,(x,y,fz+.05),"ceramic_charcoal",16,0)
+  y=(i-(n-1)/2)*pitch;hl=fa*math.sqrt(max(0.0,1-(y/fb)**2))-.25
+  _r11_use(rod(o,"drain_rib_%d"%i,(-hl,y,fz+.04),(hl,y,fz+.04),.28,.28,p["finish"],16,.25),m)
  return o
 
 def tap(p):

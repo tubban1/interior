@@ -20,7 +20,8 @@ import math
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.modeling import root, cube, cylinder, line
 from interior_engine.catalog.items.lamp import lathe, _spline
-from interior_engine.catalog.items._decor import mesh_object
+from mathutils import Vector
+from interior_engine.catalog.items._decor import mesh_object, add_sweep
 from interior_engine.catalog.items.tableware import material_variant, use_material, clear_glass, clear_water
 from interior_engine.catalog.items import _win_batch_74_83 as base
 
@@ -57,7 +58,13 @@ def generate(p):
     o = root("water_dispenser_floor")
     w, d, h, m = p["width"], p["depth"], p["height"], p["finish"]
     shell = material_variant(m, "dispenser_shell_" + m, rough=.28)
-    base_h = h * .66
+    # 2026-11-19 r13 (review: squat 27 cm bottle, ladder-like rack on the back, plain white box,
+    # faint water): the cabinet is lowered so the bottle gets the real 18.9 l proportions (~27 cm
+    # across, ~48 cm tall); a dark glass fascia carries the controls above the pocket, a
+    # stainless frame trims the pocket mouth, the rear coil is a real wire-on-tube condenser
+    # (serpentine tube with round U-bends and a comb of fine vertical wires) and the water is a
+    # deeper blue.
+    base_h = h - 48.0
     foot = 1.2
     zl, zu = base_h * .44, base_h * .80            # pocket floor / ceiling
     pd = 10.0                                       # pocket depth
@@ -89,32 +96,51 @@ def generate(p):
         # colour cap closes the tap front; the push paddle hangs from it, in front of the nozzle
         cylinder(o, "tap_colour_cap_%d" % i, 1.55, .6, (x, yb - 5.7, tz), cap, 32, 1.5).rotation_euler[0] = math.pi / 2
         cube(o, "tap_push_lever_%d" % i, (2.4, .8, 5.5), (x, yb - 6.4, tz - 1.55), cap, 3, 2)
-    # control strip with indicator lights on the head front
+    # dark glass control fascia over the head front, indicator lights on it
     cz = zu + (base_h - zu) * .5
-    cube(o, "control_strip", (w * .55, .2, 4.5), (0, -d / 2 + .2, cz), "glass_ceramic_black", 1.0, 2)
+    fh = base_h - zu - 4.0
+    cube(o, "control_fascia", (w - 6.0, .25, fh), (0, -d / 2 + .175, zu + 2.0 + fh / 2), "glass_ceramic_black", 1.5, 2)
     for i, (x, mat) in enumerate(((-w * .14, "berry_red"), (0.0, "leaf_green"), (w * .14, "fabric_ink"))):
-        led = cylinder(o, "indicator_light_%d" % i, .75, .1, (x, -d / 2 + .05, cz), mat, 24, .2)
+        led = cylinder(o, "indicator_light_%d" % i, .75, .1, (x, -d / 2 + .07, cz), mat, 24, .2)
         led.rotation_euler[0] = math.pi / 2
+    # stainless trim frame round the pocket mouth
+    fr = 1.0
+    for nm, sz, c in (("top", (2 * px + 2 * fr, .3, fr), (0, zu + fr / 2)), ("bottom", (2 * px + 2 * fr, .3, fr), (0, zl - fr / 2)),
+                      ("left", (fr, .3, zu - zl + .2), (-px - fr / 2, (zl + zu) / 2)), ("right", (fr, .29, zu - zl + .2), (px + fr / 2, (zl + zu) / 2))):
+        cube(o, "pocket_trim_" + nm, sz, (c[0], y0 - .1, c[1]), "stainless", .4, 1)
     # side louvres
     for s in (-1, 1):
         for j in range(6):
             cube(o, "side_louvre_%d_%d" % (s, j), (.2, d * .4, .7), (s * (w / 2 - .15), d * .12, foot + 6 + j * 2.0), "ceramic_charcoal", .3, 1)
-    # rear condenser coil on two rails, stood off the back panel
-    yc = d / 2 - .7
-    cx0, cx1 = -w * .34, w * .34
-    cz0, cz1 = foot + 10.0, base_h - 14.0
+    # rear wire-on-tube condenser: serpentine tube with round U-bends, a comb of fine vertical
+    # wires on its outer face, held on two brackets off the back panel
+    yc = d / 2 - .6
+    cx0, cx1 = -w * .3, w * .3
+    cz0, cz1 = foot + 12.0, base_h - 14.0
     n = 12
+    gap = (cz1 - cz0) / (n - 1)
     pts = []
     for k in range(n):
-        z = cz0 + (cz1 - cz0) * k / (n - 1)
+        z = cz0 + gap * k
         a, b = (cx0, cx1) if k % 2 == 0 else (cx1, cx0)
-        pts += [(a, yc, z), (b, yc, z)]
-    line(o, "rear_condenser_coil", pts, 3.5, "metal_dark")
+        pts += [Vector((a, yc, z)), Vector((b, yc, z))]
+        if k < n - 1:
+            sg = 1 if b > a else -1
+            for q in range(1, 10):
+                t = math.pi * q / 10
+                pts.append(Vector((b + sg * gap / 2 * math.sin(t), yc, z + gap / 2 * (1 - math.cos(t)))))
+    CV, CF, CM = [], [], []
+    add_sweep(CV, CF, CM, 0, pts, [.35] * len(pts), 10)
+    nw = int((cx1 - cx0) / 1.1)
+    for k in range(nw + 1):
+        x = cx0 + .4 + (cx1 - cx0 - .8) * k / nw
+        add_sweep(CV, CF, CM, 0, [Vector((x, yc + .4, cz0 - 1.0)), Vector((x, yc + .4, cz1 + 1.0))], [.1, .1], 6)
+    for zz in (cz0, cz1):                                  # tube ends run into the back panel
+        add_sweep(CV, CF, CM, 0, [Vector((cx0, yc, zz)), Vector((cx0, y1 - .4, zz))], [.35, .35], 10)
+    mesh_object(o, "rear_condenser_coil", CV, CF, ["metal_dark"])
     for s in (-1, 1):
-        x = s * w * .26
-        cube(o, "coil_rail_%d" % s, (.6, .5, cz1 - cz0 + 2.0), (x, yc - .5, (cz0 + cz1) / 2), "metal_dark", .5, 1)
-        for zz in (cz0, cz1):
-            cube(o, "coil_standoff_%d_%d" % (s, int(zz)), (.8, (yc - .5) - (y1 - .2), .8), (x, ((yc - .5) + (y1 - .2)) / 2, zz), "metal_dark", .5, 1)
+        x = s * (w * .3 + gap / 2 + .5)                    # overlaps the U-bends by 3.5 mm
+        cube(o, "coil_bracket_%d" % s, (1.0, (yc + .2) - (y1 - .2), cz1 - cz0 + 3.0), (x, ((yc + .2) + (y1 - .2)) / 2, (cz0 + cz1) / 2), "metal_dark", .5, 1)
     # funnel collar on the cabinet top
     col = [(3.4, base_h - .1), (8.5, base_h - .1), (8.5, base_h + 2.2), (8.2, base_h + 2.6), (7.6, base_h + 2.6),
            (3.4, base_h + 1.1), (3.4, base_h - .1)]
@@ -129,7 +155,7 @@ def generate(p):
                      (R, bh * .88), (R * .92, bh * .96), (R * .55, bh * .995), (0.0, bh)], 72)
     prof = [(r, z0 + z) for r, z in outer]
     bottle = lathe(o, "water_bottle", prof, "glass", 64, .3)
-    use_material(bottle, clear_glass("dispenser_bottle_pet", "#8DB7C9", .26, .05))
+    use_material(bottle, clear_glass("dispenser_bottle_pet_r13", "#86B3C8", .28, .05))
     cap = [(0, z0 - .2), (nr + .3, z0 - .2), (nr + .3, z0 + 2.4), (0, z0 + 2.4)]
     lathe(o, "bottle_neck_cap", cap, "fabric_ink", 32)
     lvl = bh * .70
@@ -137,7 +163,7 @@ def generate(p):
     if len(wprof) > 3:
         wprof.insert(-1, (wprof[-2][0], z0 + lvl))
         wat = lathe(o, "bottle_water", wprof, "water", 64)
-        use_material(wat, clear_water("dispenser_water", "#78AFCB", .36))
+        use_material(wat, clear_water("dispenser_water_r13", "#5F9FC6", .46))
     return base.metadata(o, w, d, h, None, parts={"water_bottle": "inverted PET shell with water", "hot_cold_taps": 2,
                                                   "drip_tray": "on the pocket floor", "fluid": "illustrative only"})
 

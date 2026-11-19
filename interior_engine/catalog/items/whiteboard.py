@@ -21,18 +21,42 @@ from interior_engine.catalog.items._casework import prism
 from interior_engine.catalog.items.tableware import material_variant, use_material
 
 
+def _gloss_board():
+    """Form-local glossy white melamine (r13: the r11 variant only set an unlinked base colour,
+    so the cream noise ramp still drove the colour and the board rendered mid-grey and matte).
+    The ramp itself is now near-white, roughness low and a clear coat adds a real reflection."""
+    import bpy
+    key = "whiteboard_melamine_gloss_r13"
+    fresh = bpy.data.materials.get("Interior/" + key) is None
+    m = material_variant("lacquer_cream", key, ramp=("#EDEDE9", "#F8F8F5"), rough=.07, bump_strength=.03)
+    if fresh:
+        bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        bsdf.inputs["Coat Weight"].default_value = .8
+        bsdf.inputs["Coat Roughness"].default_value = .04
+    return m
+
+
 def rolling(p):
+    # 2026-11-19 repair r13 (review: board mid-grey and matte; board ~107 x 105 nearly square on a
+    # 121 cm stand; block-like brass / dark pens; uniformly dark frame). Glossy white board
+    # (_gloss_board), landscape board (82.6 cm frame height on 112 cm width, top 6 cm under the
+    # upright tops), silver anodised aluminium board frame with dark corner caps against the
+    # satin graphite stand, real markers (white barrel + coloured cap) and a felt eraser in the
+    # tray. Uprights moved 8 mm inward so the pivot collars stay inside the 120 cm width and the
+    # foot bars span the full 55 cm depth (bbox now matches the declared 120 x 55 x 180).
     o = root("whiteboard_rolling"); w, d, h = p["width"], p["depth"], p["height"]; t = p["trim"]
-    metal = material_variant(t, "whiteboard_satin_" + t, rough=.24)
-    board = material_variant("lacquer_cream", "whiteboard_melamine", color="#F4F3EF", rough=.12)
+    metal = material_variant(t, "whiteboard_satin_r13_" + t, rough=.2)
+    alu = material_variant("stainless", "whiteboard_anodised_alu_r13", color="#C3C5C6", rough=.28) if t == "metal_dark" else metal
+    board = _gloss_board()
     M = lambda ob: use_material(ob, metal)
+    A = lambda ob: use_material(ob, alu)
     ur = 1.6                                         # upright tube radius
-    xs = w / 2 - ur                                  # upright axes
+    xs = w / 2 - ur - .8                             # upright axes (collar radius ur+.8 inside w/2)
     bar_z0, bar_z1 = 9.0, 12.2                       # foot bar underside / top
     # ---- foot bars, casters, uprights, stretcher
     for i, s in enumerate((-1, 1)):
         x = s * xs
-        M(cube(o, "caster_foot_%d" % i, (2 * ur, d - 1, bar_z1 - bar_z0), (x, 0, (bar_z0 + bar_z1) / 2), t, 3, 2))
+        M(cube(o, "caster_foot_%d" % i, (2 * ur, d, bar_z1 - bar_z0), (x, 0, (bar_z0 + bar_z1) / 2), t, 3, 2))
         for j, sy in enumerate((-1, 1)):
             y = sy * (d / 2 - 4.5)
             wh = cylinder(o, "caster_%d_%d" % (i, j), 3.5, 2.2, (x, y, 3.5), "rubber_black", 32, 4)
@@ -50,15 +74,18 @@ def rolling(p):
     # ---- framed board between the uprights
     fx = xs - ur                                     # frame outer half width (touches the uprights)
     rail, fd = 3.5, 3.2
-    zb0 = h * .36; zb1 = zb0 + h * .56 + 2 * rail
+    zb1 = h - 6.0; zb0 = zb1 - (h * .42 + 2 * rail)
     W = 2 * fx
     for s, name in ((-1, "bottom"), (1, "top")):
         z = zb0 + rail / 2 if s < 0 else zb1 - rail / 2
-        M(cube(o, "top_bottom_frame_" + name, (W, fd, rail), (0, 0, z), t, 3, 2))
+        A(cube(o, "top_bottom_frame_" + name, (W, fd, rail), (0, 0, z), t, 3, 2))
     for s in (-1, 1):
-        M(cube(o, "aluminium_side_rail_%d" % (0 if s < 0 else 1), (rail, fd, zb1 - zb0 - 2 * rail), (s * (fx - rail / 2), 0, (zb0 + zb1) / 2), t, 3, 2))
+        A(cube(o, "aluminium_side_rail_%d" % (0 if s < 0 else 1), (rail, fd, zb1 - zb0 - 2 * rail), (s * (fx - rail / 2), 0, (zb0 + zb1) / 2), t, 3, 2))
     pnl = cube(o, "erasable_white_panel", (W - 2 * rail + 1.0, 1.8, zb1 - zb0 - 2 * rail + 1.0), (0, 0, (zb0 + zb1) / 2), "lacquer_cream", 1.0, 2)
     use_material(pnl, board)
+    for i, (sx, sz) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
+        z = zb0 + rail / 2 if sz < 0 else zb1 - rail / 2
+        cube(o, "frame_corner_cap_%d" % i, (rail + .3, fd + .4, rail + .3), (sx * (fx - rail / 2), 0, z), "vinyl_charcoal", 4, 2)
     zm = (zb0 + zb1) / 2
     for i, s in enumerate((-1, 1)):
         # pivot collar wrapping the upright, its boss bolted to the side rail
@@ -72,9 +99,15 @@ def rolling(p):
             (yf - 5.6, r0 - .6), (yf - 5.6, r0 + 1.2), (yf - 6.0, r0 + 1.2)]
     tl = W * .5
     M(prism(o, "marker_tray", prof, -tl / 2, tl / 2, t, 0))
-    for j in range(3):
-        c = cylinder(o, "marker_pen_%d" % j, .9, 13, ((j - 1) * 15.0, yf - 3.0 - (j - 1) * .4, r0 - .6 + .9), ("brass" if j == 0 else "metal_dark"), 16, .2)
+    zp = r0 - .6 + .85
+    for j, (xp, cap) in enumerate(((-20.0, "vinyl_charcoal"), (-8.0, "balloon_clay"), (4.0, "balloon_sage"))):
+        yp = yf - 3.0 + (j - 1) * .5
+        c = cylinder(o, "marker_pen_%d" % j, .85, 11.5, (xp, yp, zp), "ceramic_white", 24, 2.5)
         c.rotation_euler[1] = math.pi / 2
+        c = cylinder(o, "marker_cap_%d" % j, .95, 3.6, (xp + 5.75 + .1, yp, zp), cap, 24, 3)
+        c.rotation_euler[1] = math.pi / 2
+    cube(o, "eraser_felt", (11.0, 4.4, 1.0), (18.5, yf - 3.0, r0 - .6 + .5 - .02), "wool_knit_charcoal", 2.5, 2)
+    cube(o, "eraser_body", (11.0, 4.6, 2.0), (18.5, yf - 3.0, r0 - .6 + 1.0 + 1.0 - .05), "vinyl_charcoal", 6, 3)
     return o
 
 

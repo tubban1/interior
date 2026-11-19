@@ -10,7 +10,7 @@ inner slide) at the bottom and a rear mounting cross-bar joining the slides. Fro
 """
 import math
 from interior_engine.catalog.registry import number,choice
-from interior_engine.catalog.modeling import root,cube,cylinder
+from interior_engine.catalog.modeling import root,cube,cylinder,soft
 from interior_engine.catalog.items import _win_batch_121_130 as base
 from interior_engine.catalog.items.tableware import material_variant,use_material
 
@@ -34,47 +34,47 @@ def _knuckle(o,n,c,length,r=.8,mat="stainless"):
     return k
 
 
+# 2026-11-19 repair r13: the r11 scissor lift on a floor frame read as a mini coffee table (no
+# keyboard-tray features, no way to fix it to a desk, stepped apron on one side). Rebuilt as a
+# conventional under-desk slide-out keyboard tray inside the same 75x35x12 envelope: the tray
+# board at the bottom (z 0..1.8) with a padded wrist rest along the front of the keyboard zone, a
+# dark mouse pad inset on the right, a low oak keyboard stop along the back; two vertical steel
+# side brackets rise from the board edges into two telescopic slides (inner slide + outer
+# channel) whose screw-on mounting flanges are the top of the assembly (z=12, the desk
+# underside). A rear cross brace ties the brackets. Symmetric overhangs, no floor frame.
+# Chain of contact: board -> bracket -> inner slide -> outer channel -> flange.
 def generate(p):
     w,d,h,m=base.D(p);o=root("keyboard_tray_foldaway")
     steel=material_variant("metal_dark","keyboard_tray_graphite_satin_r11",color="#55575A",rough=.27)
-    arm_steel=material_variant("stainless","keyboard_tray_arm_satin_r11",rough=.24)
-    bt=1.8                           # tray board thickness
-    zt0=h-bt                         # underside of the tray board
-    # keyboard surface: clear board on top, rounded wrist edge and front fascia
-    _b(o,"tray_board",(w,d-1.5,bt),(0,.75,h-bt/2),m,3)
-    _b(o,"wrist_edge",(w,1.5,bt),(0,-d/2+.75,h-bt/2),m,7)
-    _b(o,"front_fascia",(w-4,1.4,2.6),(0,-d/2+1.9,zt0-1.3),m,1.5)
-    x0=w/2-4.5                       # rail / bracket / arm line (tray overhang ~3 cm)
-    rw=3.0                           # rail and bracket width (x)
-    rh=1.6                           # base rail height
-    yr=d/2-2.0                       # cross tube centre lines (front / rear)
-    bh=.8                            # tray bracket thickness
-    zb_top=zt0-bh                    # underside of the brackets
-    kr=.8                            # knuckle radius
-    za=zb_top-kr+.1                  # upper hinge axis (knuckle touches the bracket)
-    zb=rh+kr-.1                      # lower hinge axis (knuckle sits on the rail)
-    ya=d*.30                         # hinge spread along y
+    bt=1.8                                   # tray board thickness (z 0..bt)
+    _b(o,"tray_board",(w,d,bt),(0,0,bt/2),m,3)
+    # zones: keyboard on the left, mouse on the right
+    kx0,kx1=-w/2+2.0,w/2-27.0
+    mx0,mx1=w/2-25.0,w/2-6.0
+    # padded wrist rest along the front edge of the keyboard zone (sinks 0.1 into the board)
+    rest=soft(o,"wrist_rest",(kx1-kx0,5.6,2.3),((kx0+kx1)/2,-d/2+3.6,bt+1.05),"leather_black",1.0)
+    # mouse pad inset (dark vinyl, 4 mm, embedded 1 mm into the board)
+    _b(o,"mouse_pad",(mx1-mx0,d-9.0,.4),((mx0+mx1)/2,-.5,bt+.1),"vinyl_charcoal",.6)
+    # low oak keyboard stop along the rear edge, between the side brackets
+    xb=w/2-1.9                               # side bracket centre line
+    _b(o,"rear_keyboard_stop",(2*xb-.8,1.6,1.8),(0,d/2-.8,bt+.85),m,1.5)
+    zr0=h-2.6                                # outer channel underside
     parts=[]
     for sgn,side in ((-1,"left"),(1,"right")):
-        x=sgn*x0
-        # flat steel bracket screwed under the tray, full rail length
-        parts.append(_b(o,"tray_bracket_"+side,(rw,2*yr-2.0,bh),(x,0,zt0-bh/2),"metal_dark",.4))
-        # base side rail (closed rectangular frame with the cross tubes below)
-        parts.append(_b(o,"base_rail_"+side,(rw,2*yr+2.0,rh),(x,0,rh/2),"metal_dark",.5))
-        # scissor pair: arm 0 front-top -> rear-bottom (inner), arm 1 rear-top -> front-bottom (outer)
-        L=math.hypot(2*ya,za-zb)+2*kr
-        for k,(y_top,y_bot,dx) in enumerate(((-ya,ya,-.55),(ya,-ya,.55))):
-            arm=_b(o,"fold_arm_%s_%d"%(side,k),(1.0,L,1.8),(x+sgn*dx,0,(za+zb)/2),"stainless",.3)
-            arm.rotation_euler[0]=math.atan2(zb-za,y_bot-y_top)
-            use_material(arm,arm_steel)
-        for k,(yy,zz,tag) in enumerate(((-ya,za,"top"),(ya,za,"top"),(-ya,zb,"bottom"),(ya,zb,"bottom"))):
-            _knuckle(o,"arm_hinge_%s_%s_%d"%(tag,side,k),(x,yy,zz),rw+.4)
-        _knuckle(o,"scissor_pivot_"+side,(x,0,(za+zb)/2),rw+.8,r=.6)
-    # front and rear cross tubes close the base frame (ends run into the side rails)
-    parts.append(_b(o,"front_cross_tube",(2*x0,1.8,rh),(0,-yr,rh/2),"metal_dark",.5))
-    parts.append(_b(o,"rear_mount_crossbar",(2*x0,1.8,rh),(0,yr,rh/2),"metal_dark",.5))
+        # vertical side bracket: from the board (overlap .1) up into the inner slide
+        parts.append(_b(o,"side_bracket_"+side,(.8,d-10.0,zr0-.4-bt+.1),(sgn*xb,2.5,(bt-.1+zr0-.4)/2),"metal_dark",.3))
+        # foot flange of the bracket screwed onto the board
+        parts.append(_b(o,"bracket_foot_"+side,(3.0,d-10.0,.4),(sgn*(xb-1.2),2.5,bt+.15),"metal_dark",.15))
+        # telescopic slide: inner slide (overlaps bracket top and channel bottom), outer channel
+        parts.append(_b(o,"inner_slide_"+side,(1.6,d-3.0,1.4),(sgn*(w/2-2.5),.5,zr0-.6),"metal_dark",.3))
+        parts.append(_b(o,"outer_channel_"+side,(2.6,d,2.0),(sgn*(w/2-2.5),0,zr0+1.0),"metal_dark",.4))
+        # screw-on mounting flanges at the desk underside (top of the assembly)
+        for k,yy in enumerate((-d/2+2.5,d/2-2.5)):
+            parts.append(_b(o,"desk_mount_flange_%s_%d"%(side,k),(4.0,4.0,.7),(sgn*(w/2-2.5),yy,h-.35),"metal_dark",.25))
+    # rear cross brace between the brackets keeps the frame square
+    parts.append(_b(o,"rear_cross_brace",(2*xb,1.6,1.4),(0,d/2-4.0,zr0-1.4),"metal_dark",.4))
     for ob in parts:use_material(ob,steel)
-    return base.F(o,"foldaway keyboard tray: oak top on two full-length steel brackets, scissor fold arms with hinge knuckles and centre pivots, closed steel base frame")
+    return base.F(o,"under-desk keyboard tray: oak tray with padded wrist rest, mouse pad and rear stop, steel side brackets on two telescopic slides with desk mounting flanges")
 
 
 def install(register):

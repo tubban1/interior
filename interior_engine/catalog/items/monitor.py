@@ -41,28 +41,32 @@ def generate(p):
     w,d,h,base_m=float(p["width"]),float(p["depth"]),float(p["height"]),p["finish"]
     o=root("monitor_curved")
     chord=w-1.0
-    sag=min(d*.27,w*.075)
-    R=(chord*chord/4+sag*sag)/(2*sag)
+    # 2026-11-19 r13 (review: ~55 cm radius, 16:10 panel, flat sheet with a small plate on the
+    # back, unfinished display): a real 1500R ultrawide. Sag = R - sqrt(R^2 - (chord/2)^2)
+    # (~5.6 cm on 81 cm), a 21:9-ish panel (height = chord / 2.3) raised on the stand, a rear
+    # shell covering almost the whole back with a central electronics bulge, a glossy coated
+    # display and a small chin logo.
+    R=150.0*max(1.0,chord/81.0)
+    sag=R-math.sqrt(R*R-chord*chord/4)
     half=math.asin(chord/2/R)
     yfront=-d/2+sag             # front surface at the centre line
     cy=yfront-R                 # centre of curvature sits in front of the screen (viewer side)
-    pz0,pz1=h*.24,h-.3          # panel bottom / top
+    pz1=h-.3
+    pz0=pz1-chord/2.3           # panel bottom / top
     t=1.1                       # bezel shell thickness
     # Black bezel shell (full panel).
     _arc_slab(o,"bezel_shell",cy,R,R+t,half,pz0,pz1,"rubber_black",bevel=2.0)
-    # Inset display surface, 0.6 mm proud of the bezel, narrow side/top bezels and a bottom chin.
-    bz=.75;chin=2.2
+    # Inset display surface, 0.5 mm proud of the bezel, narrow side/top bezels and a bottom chin.
+    bz=.75;chin=2.0
     hd=half-bz/R
-    _arc_slab(o,"display_surface",cy,R-.06,R+.05,hd,pz0+chin,pz1-bz,"vinyl_charcoal",bevel=0)
-    # Curved rear housing: deeper in the middle third (electronics), stepped by a soft taper.
-    hh=half*.62
-    # 2026-11-18 r11 machine gate: an angle-limited bevel wider than half an arc segment collapses
-    # the end-cap corners into zero-area faces (8 degenerate + 3 opposed on the VESA cover, whose
-    # 64 segments were 2.7 mm wide under a 3 mm bevel). Segment counts are now chosen so every
-    # segment is >= 3x the bevel width (housing 32 x 16 mm vs 4 mm, cover 10 x 17 mm vs 2.5 mm).
-    _arc_slab(o,"rear_housing",cy,R+t-.05,R+t+2.2,hh,pz0+2.5,pz1-4.0,"metal_dark",n=32,bevel=4.0)
-    _arc_slab(o,"rear_housing_cover",cy,R+t+2.1,R+t+3.0,half*.20,pz0+8.0,pz1-12.0,"metal_dark",n=10,bevel=2.5)
-    yback=yfront+t+3.0          # back of the VESA cover at the centre line
+    _arc_slab(o,"display_surface",cy,R-.05,R+.05,hd,pz0+chin,pz1-bz,"display_gloss_black",bevel=0)
+    cube(o,"chin_logo",(3.2,.12,.42),(0,yfront-.03,pz0+chin/2),"metal_light",bevel_mm=.3)
+    # Rear shell over almost the whole back, then a central electronics bulge and the VESA cover.
+    # Segment counts keep every arc segment >= 3x the bevel width (r11 machine-gate lesson).
+    _arc_slab(o,"rear_shell",cy,R+t-.05,R+t+1.4,half*.95,pz0+.7,pz1-.7,"metal_dark",n=48,bevel=4.0)
+    _arc_slab(o,"rear_housing",cy,R+t+1.3,R+t+3.4,half*.52,pz0+3.0,pz1-5.0,"metal_dark",n=24,bevel=4.0)
+    _arc_slab(o,"rear_housing_cover",cy,R+t+3.3,R+t+4.2,half*.20,pz0+7.0,pz1-10.0,"metal_dark",n=10,bevel=2.5)
+    yback=yfront+t+4.2          # back of the VESA cover at the centre line
     # Tilt hinge + neck.
     hz=pz0+(pz1-pz0)*.42
     hinge=cylinder(o,"tilt_hinge",1.5,7.5,(0,yback+1.2,hz),"metal_dark",vertices=32,bevel_mm=.8)
@@ -79,7 +83,7 @@ def generate(p):
     cube(o,"base_top_inlay",(w*.30-1.6,bd-1.6,.5),(0,bcy,1.35),base_m,bevel_mm=4.0)
     cube(o,"neck_foot",(7.0,4.0,.8),(0,ny,1.9),"metal_dark",bevel_mm=2.0)
     set_dynamic(o,component_rules={"topology":"single continuous curved panel (bezel shell, inset display, rear housing), tilt hinge, neck and base",
-        "curvature_radius_cm":round(R,1),"material_slots":{"base_top":base_m,"bezel":"rubber_black","display":"vinyl_charcoal","housing":"metal_dark"}},
+        "curvature_radius_cm":round(R,1),"material_slots":{"base_top":base_m,"bezel":"rubber_black","display":"display_gloss_black","housing":"metal_dark"}},
         support_surfaces=[])
     return o
 

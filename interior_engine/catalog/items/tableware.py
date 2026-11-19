@@ -437,37 +437,110 @@ def cup_with_handle(o, part, R, H, mat, x, y, z=0.0, yaw=0.0, wall=.35):
 
 
 # ------------------------------------------------------------------ forms
+RIM_GLAZE = {"ceramic": (("#E7DECC", "#F8F2E6"), ("#B7A386", "#CDBB9E")),
+             "ceramic_sage": (None, ("#66725B", "#7E8A72")),
+             "ceramic_charcoal": (None, ("#34322F", "#45433F"))}
+
+
+def _ps_glaze(ob, cer, prof, seg, rim_k):
+    """place_setting only (2026-11-19 r13: plate and bowl read plain matte cream): a glossy
+    coated glaze variant on the glazed faces, and a toasted/darker glaze edge where the glaze
+    thins over the rolled lip (profile segments rim_k). The bisque foot slot stays as it is."""
+    if cer not in RIM_GLAZE:
+        return ob
+    import bpy
+    body_ramp, rim_ramp = RIM_GLAZE[cer]
+    fresh = bpy.data.materials.get("Interior/place_glaze_" + cer) is None
+    gl = material_variant(cer, "place_glaze_" + cer, ramp=body_ramp, rough=.12, bump_strength=.06)
+    rim = material_variant(cer, "place_glaze_rim_" + cer, ramp=rim_ramp, rough=.14, bump_strength=.06)
+    if fresh:
+        for m in (gl, rim):
+            p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            p.inputs["Coat Weight"].default_value = .55
+            p.inputs["Coat Roughness"].default_value = .06
+    for i, m in enumerate(ob.data.materials):
+        if m is not None and m.name == "Interior/" + cer:
+            ob.data.materials[i] = gl
+    return _film_segments(ob, prof, seg, rim, lambda k, a, b: k in rim_k)
+
+
+def _ps_spoon(V, F, FM, L=20.0):
+    """place_setting spoon (r13: the leaf-shaped blade read as a spade): the r11 handle with a
+    real oval, dished spoon bowl (6.4 x 4.2 cm, 0.8 cm deep, 1.2 mm shell) resting on the table."""
+    def spec(u):
+        if u < .62:
+            hw = .48 + .3 * (1 - u / .62) ** 2
+            return (0, 0, hw, .22)
+        return (0, .55 * (u - .62) / .08, _lerp(.42, .32, (u - .62) / .08), .15)
+    _ellip_strip(V, F, FM, 0, _stations(L * .7, lambda u: spec(u * .7), 36))
+    R, dep, t = 2.1, .8, .12
+    prof = [(0, 0), (R * .5, dep * .22), (R * .8, dep * .6), (R, dep)]
+    prof += [(R - t / 2 + t / 2 * math.cos(a), dep + t / 2 * math.sin(a)) for a in (math.pi / 3, 2 * math.pi / 3)]
+    prof += [(R - t, dep), (R * .8 - t * .9, dep * .6 + t), (R * .5 - t * .5, dep * .22 + t), (0, t)]
+    seg = 48
+    rings = []
+    ky = 3.2 / R
+    yc = L * .7 + 3.2 - .45
+    for r, z in prof:
+        if r < 1e-6:
+            rings.append([len(V)]); V.append((0.0, yc, z))
+        else:
+            ring = []
+            for k in range(seg):
+                a = 2 * math.pi * k / seg
+                ring.append(len(V)); V.append((r * math.cos(a), yc + ky * r * math.sin(a), z))
+            rings.append(ring)
+    for a, b in zip(rings, rings[1:]):
+        if len(a) == 1:
+            F += [(a[0], b[(k + 1) % seg], b[k]) for k in range(seg)]
+        elif len(b) == 1:
+            F += [(a[k], a[(k + 1) % seg], b[0]) for k in range(seg)]
+        else:
+            F += [(a[k], a[(k + 1) % seg], b[(k + 1) % seg], b[k]) for k in range(seg)]
+        FM += [0] * seg
+
+
 def place_setting(p):
+    """2026-11-19 r13 (review: faceted opaque glass, spade-shaped spoon, fork stranded far left on
+    the napkin, plain matte dishes): the glass is the approved clear tumbler / clear wine glass
+    of tableware/glass (alpha-blended clear glass + clear water), the spoon has a real oval
+    dished bowl, the cutlery follows the classic layout (fork on the napkin just left of the
+    plate, knife then spoon on the right, all handle ends on one line 1.5 cm in from the plate
+    front, glass above the knife tip), and plate and bowl have a glossy glaze with a darker
+    glazed lip."""
     o = root("tableware_place_setting")
     D = p["plate_diameter"]; R = D / 2
     cer, met = p["ceramic"], p["cutlery"]
     prof, H = dish_profile(R, .6, 2.3, .45)
-    glazed(o, "plate", prof, cer, 96)
+    _ps_glaze(glazed(o, "plate", prof, cer, 96), cer, prof, 96, range(23, 31))
     top = .35 + .45
     if p["bowl"] == "on":
         bR = p["bowl_diameter"] / 2
         outer = _spline([(bR * .48, 0), (bR * .72, 1.2), (bR * .93, 3.6), (bR, 5.8)], 18)
-        _offset(glazed(o, "bowl", vessel_profile(outer, .4, .55, .2, .5), cer, 72), 0, 0, top)
-    CV, CF, CM = [], [], []
-    nap_x = -(R + 9.0)
+        bprof = vessel_profile(outer, .4, .55, .2, .5)
+        lip = 4 + len(outer) - 1
+        _ps_glaze(_offset(glazed(o, "bowl", bprof, cer, 72), 0, 0, top), cer, bprof, 72, range(lip, lip + 6))
+    nap_x = -(R + 8.0)
     nap_top = 0.0
+    y0 = -11.0                                   # common line of the handle ends
     if p["napkin"] == "left":
         napkin(o, "napkin", 13, 21, p["napkin_fabric"], nap_x, -1.0)
         nap_top = .18 * 2 + .29
     fV, fF, fM = [], [], []
     fork(fV, fF, fM)
     fx = nap_x if p["napkin"] == "left" else -(R + 3.2)
-    mesh_object(o, "fork", [(a + fx, b - 10.5, c + nap_top) for a, b, c in fV], fF, [met])
+    mesh_object(o, "fork", [(a + fx, b + y0, c + nap_top) for a, b, c in fV], fF, [met])
     kV, kF, kM = [], [], []
     knife(kV, kF, kM)
-    mesh_object(o, "knife", [(-a + R + 3.0, b - 12.0, c) for a, b, c in kV], kF, [met])
+    mesh_object(o, "knife", [(-a + R + 3.0, b + y0, c) for a, b, c in kV], kF, [met])
     sV, sF, sM = [], [], []
-    spoon(sV, sF, sM)
-    mesh_object(o, "spoon", [(a + R + 6.3, b - 10.5, c) for a, b, c in sV], sF, [met])
+    _ps_spoon(sV, sF, sM)
+    mesh_object(o, "spoon", [(a + R + 7.0, b + y0, c) for a, b, c in sV], sF, [met])
     if p["napkin"] == "on_plate":
         napkin(o, "napkin", 12, 20, p["napkin_fabric"], 0, 0, top if p["bowl"] == "off" else top + 5.4)
     if p["glass"] != "none":
-        build_glass(o, "glass", p["glass"], 1.0, 2.5, .6 if p["glass"] != "wine" else .35, R + 4.5, R + 3.5)
+        gy = y0 + 23.0 + 4.6 if p["glass"] != "wine" else y0 + 23.0 + 4.4
+        build_glass(o, "glass", p["glass"], 1.0, 2.5, .6 if p["glass"] != "wine" else .35, R + 3.5, gy, hero=True)
     set_dynamic(o, decor=decor_meta(o, "tableware", "rect", "surface", groups=0))
     return o
 
