@@ -1,0 +1,2055 @@
+{
+ "failed_gates": [],
+ "fingerprint": "0874302a5f1fc05cc5307aba23222ff2124dab108196746ce713c6909084779c",
+ "gates": [
+  {
+   "detail": {
+    "adjacent_pairs": [
+     {
+      "shared_length_cm": 560.0,
+      "spaces": [
+       "bedroom",
+       "living"
+      ],
+      "wall_ids": [
+       "W02"
+      ],
+      "wall_length_cm": 560.0
+     },
+     {
+      "shared_length_cm": 380.0,
+      "spaces": [
+       "bedroom",
+       "study"
+      ],
+      "wall_ids": [
+       "W08"
+      ],
+      "wall_length_cm": 380.0
+     },
+     {
+      "shared_length_cm": 440.0,
+      "spaces": [
+       "living",
+       "study"
+      ],
+      "wall_ids": [
+       "W03"
+      ],
+      "wall_length_cm": 440.0
+     }
+    ],
+    "duplicate_wall_pairs": [],
+    "exterior_walls": 7,
+    "graph_wall_count": 10,
+    "interior_walls": 3,
+    "length_mismatches": [],
+    "naive_per_room_wall_count": 12
+   },
+   "id": "G1_shared_wall",
+   "pass": true,
+   "title": "同一物理墙只有一个 WallGraph 实体"
+  },
+  {
+   "detail": {
+    "net_wall_overlap_cm2": 0.0,
+    "openings_checked": [
+     {
+      "face_offset_cm": 12.0,
+      "floor_interval": [
+       760.0,
+       860.0
+      ],
+      "opening": "door_entry",
+      "room": "living",
+      "v1_attached": true
+     },
+     {
+      "face_offset_cm": 6.0,
+      "floor_interval": [
+       400.0,
+       490.0
+      ],
+      "opening": "door_bedroom",
+      "room": "bedroom",
+      "v1_attached": true
+     },
+     {
+      "face_offset_cm": 6.0,
+      "floor_interval": [
+       400.0,
+       490.0
+      ],
+      "opening": "door_bedroom",
+      "room": "living",
+      "v1_attached": true
+     },
+     {
+      "face_offset_cm": 6.0,
+      "floor_interval": [
+       620.0,
+       710.0
+      ],
+      "opening": "door_study",
+      "room": "living",
+      "v1_attached": true
+     },
+     {
+      "face_offset_cm": 6.0,
+      "floor_interval": [
+       620.0,
+       710.0
+      ],
+      "opening": "door_study",
+      "room": "study",
+      "v1_attached": true
+     },
+     {
+      "face_offset_cm": 12.0,
+      "floor_interval": [
+       150.0,
+       390.0
+      ],
+      "opening": "win_living",
+      "room": "living",
+      "v1_attached": true
+     },
+     {
+      "face_offset_cm": 12.0,
+      "floor_interval": [
+       160.0,
+       340.0
+      ],
+      "opening": "win_bedroom",
+      "room": "bedroom",
+      "v1_attached": true
+     },
+     {
+      "face_offset_cm": 12.0,
+      "floor_interval": [
+       690.0,
+       850.0
+      ],
+      "opening": "win_study",
+      "room": "study",
+      "v1_attached": true
+     }
+    ],
+    "problems": []
+   },
+   "id": "G2_wall_thickness",
+   "pass": true,
+   "title": "无重复墙体、重叠实体和门洞错位"
+  },
+  {
+   "detail": {
+    "net_net_overlap_cm2": 0.0,
+    "note": "Centre-line overlaps, enclosed gaps and near-miss gaps (<60 cm) are rejected while building.",
+    "spaces": 3,
+    "uncovered_gap_cm2": 0.0
+   },
+   "id": "G3_room_geometry",
+   "pass": true,
+   "title": "空间无重叠、无异常缝隙"
+  },
+  {
+   "detail": {
+    "closure_error_ratio": 0.0,
+    "closure_limit_ratio": 0.005,
+    "constraint_errors": [],
+    "definitions": {
+     "gross_area": "union of centre-line spaces and wall solids = outer wall faces",
+     "net_area": "each room's polygon inside wall faces (shoelace on net polygon)",
+     "wall_area": "exact union of all WallGraph wall solids, counted once"
+    },
+    "gross_m2": 84.3776,
+    "net_total_m2": 74.132,
+    "per_room_net_m2": {
+     "bedroom": 19.6204,
+     "living": 39.2352,
+     "study": 15.2764
+    },
+    "wall_m2": 10.2456
+   },
+   "id": "G4_area",
+   "pass": true,
+   "title": "净面积 + 墙体占用 = 建筑总面积，误差 < 0.5%"
+  },
+  {
+   "detail": {
+    "interior_doors": [
+     {
+      "door": "door_bedroom",
+      "recognised_by": {
+       "bedroom": true,
+       "living": true
+      },
+      "wall": "W02"
+     },
+     {
+      "door": "door_study",
+      "recognised_by": {
+       "living": true,
+       "study": true
+      },
+      "wall": "W03"
+     }
+    ],
+    "missing": []
+   },
+   "id": "G5_door_both_sides",
+   "pass": true,
+   "title": "共享门两侧空间均识别到对应洞口"
+  },
+  {
+   "detail": {
+    "door_clear_zones": [
+     {
+      "clear_zone_floor_cm": [
+       760.0,
+       12.0,
+       860.0,
+       87.0
+      ],
+      "door": "door_entry",
+      "independent_hits": [],
+      "room": "living",
+      "v1_door_blocked": false
+     },
+     {
+      "clear_zone_floor_cm": [
+       400.0,
+       426.0,
+       490.0,
+       501.0
+      ],
+      "door": "door_bedroom",
+      "independent_hits": [],
+      "room": "bedroom",
+      "v1_door_blocked": false
+     },
+     {
+      "clear_zone_floor_cm": [
+       400.0,
+       339.0,
+       490.0,
+       414.0
+      ],
+      "door": "door_bedroom",
+      "independent_hits": [],
+      "room": "living",
+      "v1_door_blocked": false
+     },
+     {
+      "clear_zone_floor_cm": [
+       620.0,
+       339.0,
+       710.0,
+       414.0
+      ],
+      "door": "door_study",
+      "independent_hits": [],
+      "room": "living",
+      "v1_door_blocked": false
+     },
+     {
+      "clear_zone_floor_cm": [
+       620.0,
+       426.0,
+       710.0,
+       501.0
+      ],
+      "door": "door_study",
+      "independent_hits": [],
+      "room": "study",
+      "v1_door_blocked": false
+     }
+    ],
+    "entrance": "door_entry",
+    "problems": [],
+    "reached": [
+     "bedroom",
+     "living",
+     "study"
+    ],
+    "unreachable": []
+   },
+   "id": "G6_passage",
+   "pass": true,
+   "title": "所有空间可从入口连通，门两侧通行区通过"
+  },
+  {
+   "detail": {
+    "failed": [],
+    "rooms": [
+     {
+      "assets": [
+       "bed_platform_9056d7dc27e8640f",
+       "cabinet_nightstand_cd5fbbd0b8fc8aef",
+       "chest_of_drawers_tall_300176f203231083",
+       "wardrobe_sliding_7329194068189b24"
+      ],
+      "item_count": 4,
+      "outside_room_floor_frame": [],
+      "recipe": "bedroom",
+      "room": "bedroom",
+      "status": "ok",
+      "unpublished": [],
+      "v1_errors": [],
+      "v1_validation_ok": true
+     },
+     {
+      "assets": [
+       "armchair_wood_frame_6b9448702200af16",
+       "cabinet_tv_console_b6c9e4d29fe84b96",
+       "coffee_table_round_5cc39def0d588e2e",
+       "plant_floor_pot_a59ec23c81c8e376",
+       "sofa_three_seat_b874b48a69db155b"
+      ],
+      "item_count": 5,
+      "outside_room_floor_frame": [],
+      "recipe": "living",
+      "room": "living",
+      "status": "ok",
+      "unpublished": [],
+      "v1_errors": [],
+      "v1_validation_ok": true
+     },
+     {
+      "assets": [
+       "chair_upholstered_813b66de1dcba29e",
+       "desk_with_drawers_15faf4875baaf4a7",
+       "shelf_bookcase_dde97409f4ef5201",
+       "storage_organizer_compartments_52ad1abb9b4e0b18"
+      ],
+      "item_count": 4,
+      "outside_room_floor_frame": [],
+      "recipe": "study",
+      "room": "study",
+      "status": "ok",
+      "unpublished": [],
+      "v1_errors": [],
+      "v1_validation_ok": true
+     }
+    ],
+    "total_items": 13
+   },
+   "id": "G7_furniture",
+   "pass": true,
+   "title": "每个适用房间使用真实发布资产并通过 compile_scene"
+  }
+ ],
+ "graph": {
+  "ceiling_height_cm": 280.0,
+  "entrance_opening": "door_entry",
+  "nodes": [
+   {
+    "at_cm": [
+     0.0,
+     0.0
+    ],
+    "id": "N01"
+   },
+   {
+    "at_cm": [
+     1000.0,
+     0.0
+    ],
+    "id": "N02"
+   },
+   {
+    "at_cm": [
+     0.0,
+     420.0
+    ],
+    "id": "N03"
+   },
+   {
+    "at_cm": [
+     560.0,
+     420.0
+    ],
+    "id": "N04"
+   },
+   {
+    "at_cm": [
+     1000.0,
+     420.0
+    ],
+    "id": "N05"
+   },
+   {
+    "at_cm": [
+     0.0,
+     800.0
+    ],
+    "id": "N06"
+   },
+   {
+    "at_cm": [
+     560.0,
+     800.0
+    ],
+    "id": "N07"
+   },
+   {
+    "at_cm": [
+     1000.0,
+     800.0
+    ],
+    "id": "N08"
+   }
+  ],
+  "openings": [
+   {
+    "centerline_cm": [
+     [
+      760.0,
+      0.0
+     ],
+     [
+      860.0,
+      0.0
+     ]
+    ],
+    "height_cm": 210.0,
+    "id": "door_entry",
+    "local": {
+     "living": {
+      "offset_cm": 748.0,
+      "wall": "wall_A",
+      "width_cm": 100.0
+     }
+    },
+    "offset_cm": 760.0,
+    "sill_cm": 0.0,
+    "spaces": [
+     "living"
+    ],
+    "type": "door",
+    "wall": "W01",
+    "width_cm": 100.0
+   },
+   {
+    "centerline_cm": [
+     [
+      400.0,
+      420.0
+     ],
+     [
+      490.0,
+      420.0
+     ]
+    ],
+    "height_cm": 210.0,
+    "id": "door_bedroom",
+    "local": {
+     "bedroom": {
+      "offset_cm": 388.0,
+      "wall": "wall_A",
+      "width_cm": 90.0
+     },
+     "living": {
+      "offset_cm": 498.0,
+      "wall": "wall_C",
+      "width_cm": 90.0
+     }
+    },
+    "offset_cm": 400.0,
+    "sill_cm": 0.0,
+    "spaces": [
+     "bedroom",
+     "living"
+    ],
+    "type": "door",
+    "wall": "W02",
+    "width_cm": 90.0
+   },
+   {
+    "centerline_cm": [
+     [
+      620.0,
+      420.0
+     ],
+     [
+      710.0,
+      420.0
+     ]
+    ],
+    "height_cm": 210.0,
+    "id": "door_study",
+    "local": {
+     "living": {
+      "offset_cm": 278.0,
+      "wall": "wall_C",
+      "width_cm": 90.0
+     },
+     "study": {
+      "offset_cm": 54.0,
+      "wall": "wall_A",
+      "width_cm": 90.0
+     }
+    },
+    "offset_cm": 60.0,
+    "sill_cm": 0.0,
+    "spaces": [
+     "living",
+     "study"
+    ],
+    "type": "door",
+    "wall": "W03",
+    "width_cm": 90.0
+   },
+   {
+    "centerline_cm": [
+     [
+      150.0,
+      0.0
+     ],
+     [
+      390.0,
+      0.0
+     ]
+    ],
+    "height_cm": 150.0,
+    "id": "win_living",
+    "local": {
+     "living": {
+      "offset_cm": 138.0,
+      "wall": "wall_A",
+      "width_cm": 240.0
+     }
+    },
+    "offset_cm": 150.0,
+    "sill_cm": 80.0,
+    "spaces": [
+     "living"
+    ],
+    "type": "window",
+    "wall": "W01",
+    "width_cm": 240.0
+   },
+   {
+    "centerline_cm": [
+     [
+      160.0,
+      800.0
+     ],
+     [
+      340.0,
+      800.0
+     ]
+    ],
+    "height_cm": 150.0,
+    "id": "win_bedroom",
+    "local": {
+     "bedroom": {
+      "offset_cm": 214.0,
+      "wall": "wall_C",
+      "width_cm": 180.0
+     }
+    },
+    "offset_cm": 160.0,
+    "sill_cm": 90.0,
+    "spaces": [
+     "bedroom"
+    ],
+    "type": "window",
+    "wall": "W04",
+    "width_cm": 180.0
+   },
+   {
+    "centerline_cm": [
+     [
+      690.0,
+      800.0
+     ],
+     [
+      850.0,
+      800.0
+     ]
+    ],
+    "height_cm": 140.0,
+    "id": "win_study",
+    "local": {
+     "study": {
+      "offset_cm": 138.0,
+      "wall": "wall_C",
+      "width_cm": 160.0
+     }
+    },
+    "offset_cm": 130.0,
+    "sill_cm": 90.0,
+    "spaces": [
+     "study"
+    ],
+    "type": "window",
+    "wall": "W05",
+    "width_cm": 160.0
+   }
+  ],
+  "plan_id": "m05_three_space",
+  "rooms": [
+   {
+    "boundary_cm": [
+     [
+      0.0,
+      420.0
+     ],
+     [
+      560.0,
+      420.0
+     ],
+     [
+      560.0,
+      800.0
+     ],
+     [
+      0.0,
+      800.0
+     ]
+    ],
+    "function": "bedroom",
+    "furnish": {
+     "request": "主卧 双人床 衣柜"
+    },
+    "id": "bedroom",
+    "max_net_area_m2": null,
+    "min_net_area_m2": 12,
+    "name": "主卧",
+    "net_area_m2": 19.6204,
+    "net_polygon_cm": [
+     [
+      12.0,
+      426.0
+     ],
+     [
+      554.0,
+      426.0
+     ],
+     [
+      554.0,
+      788.0
+     ],
+     [
+      12.0,
+      788.0
+     ]
+    ],
+    "side_walls": [
+     [
+      "W02"
+     ],
+     [
+      "W08"
+     ],
+     [
+      "W04"
+     ],
+     [
+      "W07"
+     ]
+    ]
+   },
+   {
+    "boundary_cm": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1000.0,
+      0.0
+     ],
+     [
+      1000.0,
+      420.0
+     ],
+     [
+      0.0,
+      420.0
+     ]
+    ],
+    "function": "living",
+    "furnish": {
+     "request": "客厅 沙发 茶几 电视柜"
+    },
+    "id": "living",
+    "max_net_area_m2": null,
+    "min_net_area_m2": 30,
+    "name": "客厅",
+    "net_area_m2": 39.2352,
+    "net_polygon_cm": [
+     [
+      12.0,
+      12.0
+     ],
+     [
+      988.0,
+      12.0
+     ],
+     [
+      988.0,
+      414.0
+     ],
+     [
+      12.0,
+      414.0
+     ]
+    ],
+    "side_walls": [
+     [
+      "W01"
+     ],
+     [
+      "W09"
+     ],
+     [
+      "W02",
+      "W03"
+     ],
+     [
+      "W06"
+     ]
+    ]
+   },
+   {
+    "boundary_cm": [
+     [
+      560.0,
+      420.0
+     ],
+     [
+      1000.0,
+      420.0
+     ],
+     [
+      1000.0,
+      800.0
+     ],
+     [
+      560.0,
+      800.0
+     ]
+    ],
+    "function": "study",
+    "furnish": {
+     "request": "书房 书桌 书架"
+    },
+    "id": "study",
+    "max_net_area_m2": null,
+    "min_net_area_m2": 9,
+    "name": "书房",
+    "net_area_m2": 15.2764,
+    "net_polygon_cm": [
+     [
+      566.0,
+      426.0
+     ],
+     [
+      988.0,
+      426.0
+     ],
+     [
+      988.0,
+      788.0
+     ],
+     [
+      566.0,
+      788.0
+     ]
+    ],
+    "side_walls": [
+     [
+      "W03"
+     ],
+     [
+      "W10"
+     ],
+     [
+      "W05"
+     ],
+     [
+      "W08"
+     ]
+    ]
+   }
+  ],
+  "schema": "interior.wholehome.wallgraph.v0",
+  "wall_thickness_cm": {
+   "exterior": 24.0,
+   "interior": 12.0
+  },
+  "walls": [
+   {
+    "elementary_segments": 1,
+    "end_cm": [
+     1000.0,
+     0.0
+    ],
+    "end_node": "N02",
+    "id": "W01",
+    "kind": "exterior",
+    "left": "living",
+    "length_cm": 1000.0,
+    "openings": [
+     "door_entry",
+     "win_living"
+    ],
+    "right": "exterior",
+    "solid_rect_cm": [
+     -12.0,
+     -12.0,
+     1012.0,
+     12.0
+    ],
+    "spaces": [
+     "living"
+    ],
+    "start_cm": [
+     0.0,
+     0.0
+    ],
+    "start_node": "N01",
+    "thickness_cm": 24.0
+   },
+   {
+    "elementary_segments": 1,
+    "end_cm": [
+     560.0,
+     420.0
+    ],
+    "end_node": "N04",
+    "id": "W02",
+    "kind": "interior",
+    "left": "bedroom",
+    "length_cm": 560.0,
+    "openings": [
+     "door_bedroom"
+    ],
+    "right": "living",
+    "solid_rect_cm": [
+     -12.0,
+     414.0,
+     566.0,
+     426.0
+    ],
+    "spaces": [
+     "bedroom",
+     "living"
+    ],
+    "start_cm": [
+     0.0,
+     420.0
+    ],
+    "start_node": "N03",
+    "thickness_cm": 12.0
+   },
+   {
+    "elementary_segments": 1,
+    "end_cm": [
+     1000.0,
+     420.0
+    ],
+    "end_node": "N05",
+    "id": "W03",
+    "kind": "interior",
+    "left": "study",
+    "length_cm": 440.0,
+    "openings": [
+     "door_study"
+    ],
+    "right": "living",
+    "solid_rect_cm": [
+     554.0,
+     414.0,
+     1012.0,
+     426.0
+    ],
+    "spaces": [
+     "living",
+     "study"
+    ],
+    "start_cm": [
+     560.0,
+     420.0
+    ],
+    "start_node": "N04",
+    "thickness_cm": 12.0
+   },
+   {
+    "elementary_segments": 1,
+    "end_cm": [
+     560.0,
+     800.0
+    ],
+    "end_node": "N07",
+    "id": "W04",
+    "kind": "exterior",
+    "left": "exterior",
+    "length_cm": 560.0,
+    "openings": [
+     "win_bedroom"
+    ],
+    "right": "bedroom",
+    "solid_rect_cm": [
+     -12.0,
+     788.0,
+     572.0,
+     812.0
+    ],
+    "spaces": [
+     "bedroom"
+    ],
+    "start_cm": [
+     0.0,
+     800.0
+    ],
+    "start_node": "N06",
+    "thickness_cm": 24.0
+   },
+   {
+    "elementary_segments": 1,
+    "end_cm": [
+     1000.0,
+     800.0
+    ],
+    "end_node": "N08",
+    "id": "W05",
+    "kind": "exterior",
+    "left": "exterior",
+    "length_cm": 440.0,
+    "openings": [
+     "win_study"
+    ],
+    "right": "study",
+    "solid_rect_cm": [
+     548.0,
+     788.0,
+     1012.0,
+     812.0
+    ],
+    "spaces": [
+     "study"
+    ],
+    "start_cm": [
+     560.0,
+     800.0
+    ],
+    "start_node": "N07",
+    "thickness_cm": 24.0
+   },
+   {
+    "elementary_segments": 1,
+    "end_cm": [
+     0.0,
+     420.0
+    ],
+    "end_node": "N03",
+    "id": "W06",
+    "kind": "exterior",
+    "left": "exterior",
+    "length_cm": 420.0,
+    "openings": [],
+    "right": "living",
+    "solid_rect_cm": [
+     -12.0,
+     -12.0,
+     12.0,
+     432.0
+    ],
+    "spaces": [
+     "living"
+    ],
+    "start_cm": [
+     0.0,
+     0.0
+    ],
+    "start_node": "N01",
+    "thickness_cm": 24.0
+   },
+   {
+    "elementary_segments": 1,
+    "end_cm": [
+     0.0,
+     800.0
+    ],
+    "end_node": "N06",
+    "id": "W07",
+    "kind": "exterior",
+    "left": "exterior",
+    "length_cm": 380.0,
+    "openings": [],
+    "right": "bedroom",
+    "solid_rect_cm": [
+     -12.0,
+     408.0,
+     12.0,
+     812.0
+    ],
+    "spaces": [
+     "bedroom"
+    ],
+    "start_cm": [
+     0.0,
+     420.0
+    ],
+    "start_node": "N03",
+    "thickness_cm": 24.0
+   },
+   {
+    "elementary_segments": 1,
+    "end_cm": [
+     560.0,
+     800.0
+    ],
+    "end_node": "N07",
+    "id": "W08",
+    "kind": "interior",
+    "left": "bedroom",
+    "length_cm": 380.0,
+    "openings": [],
+    "right": "study",
+    "solid_rect_cm": [
+     554.0,
+     414.0,
+     566.0,
+     812.0
+    ],
+    "spaces": [
+     "bedroom",
+     "study"
+    ],
+    "start_cm": [
+     560.0,
+     420.0
+    ],
+    "start_node": "N04",
+    "thickness_cm": 12.0
+   },
+   {
+    "elementary_segments": 1,
+    "end_cm": [
+     1000.0,
+     420.0
+    ],
+    "end_node": "N05",
+    "id": "W09",
+    "kind": "exterior",
+    "left": "living",
+    "length_cm": 420.0,
+    "openings": [],
+    "right": "exterior",
+    "solid_rect_cm": [
+     988.0,
+     -12.0,
+     1012.0,
+     432.0
+    ],
+    "spaces": [
+     "living"
+    ],
+    "start_cm": [
+     1000.0,
+     0.0
+    ],
+    "start_node": "N02",
+    "thickness_cm": 24.0
+   },
+   {
+    "elementary_segments": 1,
+    "end_cm": [
+     1000.0,
+     800.0
+    ],
+    "end_node": "N08",
+    "id": "W10",
+    "kind": "exterior",
+    "left": "study",
+    "length_cm": 380.0,
+    "openings": [],
+    "right": "exterior",
+    "solid_rect_cm": [
+     988.0,
+     408.0,
+     1012.0,
+     812.0
+    ],
+    "spaces": [
+     "study"
+    ],
+    "start_cm": [
+     1000.0,
+     420.0
+    ],
+    "start_node": "N05",
+    "thickness_cm": 24.0
+   }
+  ]
+ },
+ "ok": true,
+ "plan_id": "m05_three_space",
+ "rooms": [
+  {
+   "furnishing": {
+    "candidates_checked": 103,
+    "items": [
+     {
+      "asset_id": "bed_platform_9056d7dc27e8640f",
+      "extent_xy_cm": [
+       178.996,
+       216.016
+      ],
+      "family": "bed",
+      "footprint_floor_cm": [
+       193.502,
+       436.0,
+       372.498,
+       652.016
+      ],
+      "form": "platform",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bed/platform/1.0.0/8ee82c3791761ad85bdf89db5aa3c0a80b5b772d4ce010f5dc2784caf0e40b37.glb",
+      "id": "bed",
+      "mount": "floor",
+      "position_floor_cm": [
+       283.0,
+       544.008,
+       0.0
+      ],
+      "position_local_cm": [
+       0.0,
+       -62.992,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0
+     },
+     {
+      "asset_id": "chest_of_drawers_tall_300176f203231083",
+      "extent_xy_cm": [
+       78.0,
+       46.35
+      ],
+      "family": "chest_of_drawers",
+      "footprint_floor_cm": [
+       24.0,
+       438.0,
+       102.0,
+       484.35
+      ],
+      "form": "tall",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/chest_of_drawers/tall/1.0.0/cb38e9120206728a2721f12998733c83f0aeefa4e800cd7a7dd67aa105540bef.glb",
+      "id": "drawers",
+      "mount": "floor",
+      "position_floor_cm": [
+       63.0,
+       461.175,
+       0.0
+      ],
+      "position_local_cm": [
+       -220.0,
+       -145.825,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0
+     },
+     {
+      "asset_id": "cabinet_nightstand_cd5fbbd0b8fc8aef",
+      "extent_xy_cm": [
+       48.0,
+       42.6
+      ],
+      "family": "cabinet",
+      "footprint_floor_cm": [
+       123.502,
+       522.708,
+       171.502,
+       565.308
+      ],
+      "form": "nightstand",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cabinet/nightstand/1.0.0/460b5b73e89dc2414b41ebf3a87a4987123834941a3a529c7dab3093b2a3059f.glb",
+      "id": "nightstand",
+      "mount": "floor",
+      "position_floor_cm": [
+       147.502,
+       544.008,
+       0.0
+      ],
+      "position_local_cm": [
+       -135.498,
+       -62.992,
+       0.0
+      ],
+      "relation": "relative_to",
+      "rotation_deg": 180.0
+     },
+     {
+      "asset_id": "wardrobe_sliding_7329194068189b24",
+      "extent_xy_cm": [
+       180.0,
+       68.0
+      ],
+      "family": "wardrobe",
+      "footprint_floor_cm": [
+       362.0,
+       708.0,
+       542.0,
+       776.0
+      ],
+      "form": "sliding",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/wardrobe/sliding/1.0.0/8b5bfe35ffeea6933eca023949d77f027feb7a12a4017c956c076fd20b08752d.glb",
+      "id": "wardrobe",
+      "mount": "floor",
+      "position_floor_cm": [
+       452.0,
+       742.0,
+       0.0
+      ],
+      "position_local_cm": [
+       169.0,
+       135.0,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 0.0
+     }
+    ],
+    "recipe": "bedroom",
+    "status": "ok",
+    "strategy": "balanced",
+    "validation": {
+     "errors": [],
+     "ok": true,
+     "warnings": []
+    }
+   },
+   "id": "bedroom",
+   "local_origin_cm": [
+    283.0,
+    607.0
+   ],
+   "v1_floor_area_m2": 19.6204,
+   "v1_scene_items": [
+    {
+     "family": "bed",
+     "form": "platform",
+     "id": "bed",
+     "params": {
+      "accent": "sofa_fabric",
+      "bedding": "cotton_white",
+      "duvet_drop": 28,
+      "frame_height": 22,
+      "headboard_height": 78,
+      "mattress": "160x200",
+      "mattress_thickness": 22,
+      "pillow_count": 3,
+      "wood": "oak"
+     },
+     "place": {
+      "along": "center",
+      "gap_cm": 10,
+      "wall": "wall_A"
+     }
+    },
+    {
+     "family": "cabinet",
+     "form": "nightstand",
+     "id": "nightstand",
+     "params": {
+      "base": "legs",
+      "base_height": 14,
+      "depth": 40,
+      "drawers": 1,
+      "finish": "oak",
+      "front_style": "flat",
+      "handle": "knob_brass",
+      "height": 55,
+      "lower": "open_niche",
+      "width": 48
+     },
+     "place": {
+      "distance_cm": 22,
+      "relative_to": "bed",
+      "side": "right"
+     }
+    },
+    {
+     "family": "wardrobe",
+     "form": "sliding",
+     "id": "wardrobe",
+     "params": {
+      "base_height": 8,
+      "depth": 60,
+      "door_style": "framed",
+      "finish": "oak",
+      "handle": "bar_dark",
+      "height": 210,
+      "width": 180
+     },
+     "place": {
+      "along": "start",
+      "gap_cm": 12,
+      "wall": "wall_C"
+     }
+    },
+    {
+     "family": "chest_of_drawers",
+     "form": "tall",
+     "id": "drawers",
+     "params": {
+      "body": "oak",
+      "depth": 44,
+      "drawer_count": 5,
+      "hardware": "brass",
+      "height": 115,
+      "toe_kick_height": 8,
+      "width": 78
+     },
+     "place": {
+      "along": "start",
+      "gap_cm": 12,
+      "wall": "wall_A"
+     }
+    }
+   ],
+   "v1_space": {
+    "ceiling": {
+     "height_cm": 280.0,
+     "type": "flat"
+    },
+    "context": {
+     "orientation": "north",
+     "time": "day"
+    },
+    "features": [],
+    "id": "bedroom",
+    "openings": [
+     {
+      "height_cm": 210.0,
+      "offset_cm": 388.0,
+      "sill_cm": 0.0,
+      "type": "door",
+      "wall": "wall_A",
+      "width_cm": 90.0
+     },
+     {
+      "height_cm": 150.0,
+      "offset_cm": 214.0,
+      "sill_cm": 90.0,
+      "type": "window",
+      "wall": "wall_C",
+      "width_cm": 180.0
+     }
+    ],
+    "room_function": "bedroom",
+    "shell": {
+     "depth": 362.0,
+     "type": "rect",
+     "width": 542.0
+    },
+    "surfaces": {
+     "ceiling": {
+      "color": "#F5F0E7",
+      "material": "plaster"
+     },
+     "floor": {
+      "color": "#C99B68",
+      "material": "oak"
+     },
+     "wall": {
+      "color": "#F3EDE2",
+      "material": "paint"
+     }
+    }
+   },
+   "v1_walls": [
+    {
+     "graph_walls": [
+      "W02"
+     ],
+     "id": "wall_A",
+     "length_cm": 542.0
+    },
+    {
+     "graph_walls": [
+      "W08"
+     ],
+     "id": "wall_B",
+     "length_cm": 362.0
+    },
+    {
+     "graph_walls": [
+      "W04"
+     ],
+     "id": "wall_C",
+     "length_cm": 542.0
+    },
+    {
+     "graph_walls": [
+      "W07"
+     ],
+     "id": "wall_D",
+     "length_cm": 362.0
+    }
+   ]
+  },
+  {
+   "furnishing": {
+    "candidates_checked": 134,
+    "items": [
+     {
+      "asset_id": "armchair_wood_frame_6b9448702200af16",
+      "extent_xy_cm": [
+       69.5,
+       80.65
+      ],
+      "family": "armchair",
+      "footprint_floor_cm": [
+       22.0,
+       323.35,
+       91.5,
+       404.0
+      ],
+      "form": "wood_frame",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/armchair/wood_frame/1.0.0/fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20.glb",
+      "id": "armchair",
+      "mount": "floor",
+      "position_floor_cm": [
+       56.75,
+       363.675,
+       0.0
+      ],
+      "position_local_cm": [
+       -443.25,
+       150.675,
+       0.0
+      ],
+      "relation": "zone",
+      "rotation_deg": 0.0
+     },
+     {
+      "asset_id": "coffee_table_round_5cc39def0d588e2e",
+      "extent_xy_cm": [
+       90.0,
+       90.0
+      ],
+      "family": "coffee_table",
+      "footprint_floor_cm": [
+       815.5,
+       206.0,
+       905.5,
+       296.0
+      ],
+      "form": "round",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/coffee_table/round/1.0.0/8dd6c4fe79b697a31cd057766b0cd648f674da94d410921ada302add795fe0a7.glb",
+      "id": "coffee_table",
+      "mount": "floor",
+      "position_floor_cm": [
+       860.5,
+       251.0,
+       0.0
+      ],
+      "position_local_cm": [
+       360.5,
+       38.0,
+       0.0
+      ],
+      "relation": "relative_to",
+      "rotation_deg": 0.0
+     },
+     {
+      "asset_id": "plant_floor_pot_a59ec23c81c8e376",
+      "extent_xy_cm": [
+       65.071,
+       65.765
+      ],
+      "family": "plant",
+      "footprint_floor_cm": [
+       910.929,
+       24.0,
+       976.0,
+       89.765
+      ],
+      "form": "floor_pot",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/plant/floor_pot/1.0.0/f40a4c06f5cc1059411603d7fd686866bca4fecd5f62343583dc728edc6107d0.glb",
+      "id": "plant",
+      "mount": "floor",
+      "position_floor_cm": [
+       943.4645,
+       56.8825,
+       0.0
+      ],
+      "position_local_cm": [
+       443.4645,
+       -156.1175,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0
+     },
+     {
+      "asset_id": "cabinet_tv_console_b6c9e4d29fe84b96",
+      "extent_xy_cm": [
+       180.0,
+       41.6
+      ],
+      "family": "cabinet",
+      "footprint_floor_cm": [
+       24.0,
+       24.0,
+       204.0,
+       65.6
+      ],
+      "form": "tv_console",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/cabinet/tv_console/1.0.0/45395ff839cabe5cccb643ff1d9b69e820770eaf4a971aecfd4c2741a6d54a64.glb",
+      "id": "sideboard",
+      "mount": "floor",
+      "position_floor_cm": [
+       114.0,
+       44.8,
+       0.0
+      ],
+      "position_local_cm": [
+       -386.0,
+       -168.2,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0
+     },
+     {
+      "asset_id": "sofa_three_seat_b874b48a69db155b",
+      "extent_xy_cm": [
+       235.0,
+       86.0
+      ],
+      "family": "sofa",
+      "footprint_floor_cm": [
+       743.0,
+       318.0,
+       978.0,
+       404.0
+      ],
+      "form": "three_seat",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/sofa/three_seat/1.0.0/b540be287978e1ac1067bf9a53744d51b20a2f88b51a6b99b12abf1ccc310479.glb",
+      "id": "sofa",
+      "mount": "floor",
+      "position_floor_cm": [
+       860.5,
+       361.0,
+       0.0
+      ],
+      "position_local_cm": [
+       360.5,
+       148.0,
+       0.0
+      ],
+      "relation": "zone",
+      "rotation_deg": 0.0
+     }
+    ],
+    "recipe": "living",
+    "status": "ok",
+    "strategy": "balanced",
+    "validation": {
+     "errors": [],
+     "ok": true,
+     "warnings": []
+    }
+   },
+   "id": "living",
+   "local_origin_cm": [
+    500.0,
+    213.0
+   ],
+   "v1_floor_area_m2": 39.2352,
+   "v1_scene_items": [
+    {
+     "family": "sofa",
+     "form": "three_seat",
+     "id": "sofa",
+     "params": {
+      "depth": 89,
+      "fabric": "sofa_fabric",
+      "width": 235
+     },
+     "place": {
+      "at": "corner_ne",
+      "zone": "zone_01"
+     }
+    },
+    {
+     "family": "coffee_table",
+     "form": "round",
+     "id": "coffee_table",
+     "params": {
+      "base": "tripod",
+      "diameter": 90,
+      "frame": "match_top",
+      "height": 40,
+      "top": "oak"
+     },
+     "place": {
+      "distance_cm": 22,
+      "relative_to": "sofa",
+      "side": "front"
+     }
+    },
+    {
+     "family": "cabinet",
+     "form": "tv_console",
+     "id": "sideboard",
+     "params": {
+      "base": "legs",
+      "base_height": 12,
+      "depth": 40,
+      "finish": "oak",
+      "front_style": "flat",
+      "handle": "edge_pull",
+      "height": 48,
+      "layout": "flaps_open_center",
+      "width": 180
+     },
+     "place": {
+      "along": "start",
+      "gap_cm": 12,
+      "wall": "wall_A"
+     }
+    },
+    {
+     "family": "armchair",
+     "form": "wood_frame",
+     "id": "armchair",
+     "params": {
+      "back_height": 80,
+      "depth": 78,
+      "fabric": "linen_oat",
+      "recline": 10,
+      "seat_height": 41,
+      "width": 70,
+      "wood": "oak"
+     },
+     "place": {
+      "at": "corner_nw",
+      "zone": "zone_01"
+     }
+    },
+    {
+     "family": "plant",
+     "form": "floor_pot",
+     "id": "plant",
+     "params": {
+      "height": 150,
+      "leaf_scale": 1.0,
+      "pot_diameter": 34,
+      "pot_glaze": "ceramic",
+      "pot_height": 32,
+      "pot_style": "terracotta_rim",
+      "seed": 3,
+      "species": "fiddle_leaf",
+      "spread": 1.0
+     },
+     "place": {
+      "along": "end",
+      "gap_cm": 12,
+      "wall": "wall_A"
+     }
+    }
+   ],
+   "v1_space": {
+    "ceiling": {
+     "height_cm": 280.0,
+     "type": "flat"
+    },
+    "context": {
+     "orientation": "north",
+     "time": "day"
+    },
+    "features": [],
+    "id": "living",
+    "openings": [
+     {
+      "height_cm": 210.0,
+      "offset_cm": 498.0,
+      "sill_cm": 0.0,
+      "type": "door",
+      "wall": "wall_C",
+      "width_cm": 90.0
+     },
+     {
+      "height_cm": 210.0,
+      "offset_cm": 748.0,
+      "sill_cm": 0.0,
+      "type": "door",
+      "wall": "wall_A",
+      "width_cm": 100.0
+     },
+     {
+      "height_cm": 210.0,
+      "offset_cm": 278.0,
+      "sill_cm": 0.0,
+      "type": "door",
+      "wall": "wall_C",
+      "width_cm": 90.0
+     },
+     {
+      "height_cm": 150.0,
+      "offset_cm": 138.0,
+      "sill_cm": 80.0,
+      "type": "window",
+      "wall": "wall_A",
+      "width_cm": 240.0
+     }
+    ],
+    "room_function": "living",
+    "shell": {
+     "depth": 402.0,
+     "type": "rect",
+     "width": 976.0
+    },
+    "surfaces": {
+     "ceiling": {
+      "color": "#F5F0E7",
+      "material": "plaster"
+     },
+     "floor": {
+      "color": "#C99B68",
+      "material": "oak"
+     },
+     "wall": {
+      "color": "#F3EDE2",
+      "material": "paint"
+     }
+    }
+   },
+   "v1_walls": [
+    {
+     "graph_walls": [
+      "W01"
+     ],
+     "id": "wall_A",
+     "length_cm": 976.0
+    },
+    {
+     "graph_walls": [
+      "W09"
+     ],
+     "id": "wall_B",
+     "length_cm": 402.0
+    },
+    {
+     "graph_walls": [
+      "W02",
+      "W03"
+     ],
+     "id": "wall_C",
+     "length_cm": 976.0
+    },
+    {
+     "graph_walls": [
+      "W06"
+     ],
+     "id": "wall_D",
+     "length_cm": 402.0
+    }
+   ]
+  },
+  {
+   "furnishing": {
+    "candidates_checked": 88,
+    "items": [
+     {
+      "asset_id": "shelf_bookcase_dde97409f4ef5201",
+      "extent_xy_cm": [
+       80.0,
+       32.0
+      ],
+      "family": "shelf",
+      "footprint_floor_cm": [
+       896.0,
+       438.0,
+       976.0,
+       470.0
+      ],
+      "form": "bookcase",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/shelf/bookcase/1.0.0/6e462ea39467c08bfd28949eb2ccb9e4643e01eade363f230ff2178cc831e084.glb",
+      "id": "bookcase",
+      "mount": "floor",
+      "position_floor_cm": [
+       936.0,
+       454.0,
+       0.0
+      ],
+      "position_local_cm": [
+       159.0,
+       -153.0,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0
+     },
+     {
+      "asset_id": "chair_upholstered_813b66de1dcba29e",
+      "extent_xy_cm": [
+       44.0,
+       48.059
+      ],
+      "family": "chair",
+      "footprint_floor_cm": [
+       886.0,
+       647.941,
+       930.0,
+       696.0
+      ],
+      "form": "upholstered",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/chair/upholstered/1.0.0/cd8d44ddfcbfe2bcb48a72b031cc05346da55505216ce14334b5676852556a26.glb",
+      "id": "chair",
+      "mount": "floor",
+      "position_floor_cm": [
+       908.0,
+       671.9705,
+       0.0
+      ],
+      "position_local_cm": [
+       131.0,
+       64.9705,
+       0.0
+      ],
+      "relation": "relative_to",
+      "rotation_deg": 0.0
+     },
+     {
+      "asset_id": "desk_with_drawers_15faf4875baaf4a7",
+      "extent_xy_cm": [
+       140.0,
+       60.0
+      ],
+      "family": "desk",
+      "footprint_floor_cm": [
+       838.0,
+       718.0,
+       978.0,
+       778.0
+      ],
+      "form": "with_drawers",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/desk/with_drawers/1.0.0/1bb60a7f26bd3e82615ea4e302808361e8079627affb5e612569b18f4ae69255.glb",
+      "id": "desk",
+      "mount": "floor",
+      "position_floor_cm": [
+       908.0,
+       748.0,
+       0.0
+      ],
+      "position_local_cm": [
+       131.0,
+       141.0,
+       0.0
+      ],
+      "relation": "zone",
+      "rotation_deg": 0.0
+     },
+     {
+      "asset_id": "storage_organizer_compartments_52ad1abb9b4e0b18",
+      "extent_xy_cm": [
+       90.0,
+       38.0
+      ],
+      "family": "storage_organizer",
+      "footprint_floor_cm": [
+       732.0,
+       438.0,
+       822.0,
+       476.0
+      ],
+      "form": "compartments",
+      "glb_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/storage_organizer/compartments/1.0.0/34d3c3e19ea8c27f5a5257bed9744fa15b9c15d0243d8905710e571123f75afa.glb",
+      "id": "organizer",
+      "mount": "floor",
+      "position_floor_cm": [
+       777.0,
+       457.0,
+       0.0
+      ],
+      "position_local_cm": [
+       0.0,
+       -150.0,
+       0.0
+      ],
+      "relation": "wall",
+      "rotation_deg": 180.0
+     }
+    ],
+    "recipe": "study",
+    "status": "ok",
+    "strategy": "balanced",
+    "validation": {
+     "errors": [],
+     "ok": true,
+     "warnings": []
+    }
+   },
+   "id": "study",
+   "local_origin_cm": [
+    777.0,
+    607.0
+   ],
+   "v1_floor_area_m2": 15.2764,
+   "v1_scene_items": [
+    {
+     "family": "desk",
+     "form": "with_drawers",
+     "id": "desk",
+     "params": {
+      "depth": 60,
+      "drawer_side": "right",
+      "drawers": 3,
+      "finish": "oak",
+      "handle": "bar_brass",
+      "height": 75,
+      "width": 140
+     },
+     "place": {
+      "at": "corner_ne",
+      "zone": "zone_01"
+     }
+    },
+    {
+     "family": "chair",
+     "form": "upholstered",
+     "id": "chair",
+     "params": {
+      "back_height": 84,
+      "depth": 53,
+      "fabric": "linen",
+      "seat_height": 45,
+      "width": 48,
+      "wood": "oak"
+     },
+     "place": {
+      "distance_cm": 22,
+      "relative_to": "desk",
+      "side": "front"
+     }
+    },
+    {
+     "family": "shelf",
+     "form": "bookcase",
+     "id": "bookcase",
+     "params": {
+      "back": "panel",
+      "construction": "wood_box",
+      "depth": 32,
+      "finish": "oak",
+      "height": 190,
+      "shelf_count": 5,
+      "width": 80
+     },
+     "place": {
+      "along": "end",
+      "gap_cm": 12,
+      "wall": "wall_A"
+     }
+    },
+    {
+     "family": "storage_organizer",
+     "form": "compartments",
+     "id": "organizer",
+     "params": {
+      "depth": 38,
+      "finish": "oak",
+      "height": 115,
+      "width": 90
+     },
+     "place": {
+      "along": "center",
+      "gap_cm": 12,
+      "wall": "wall_A"
+     }
+    }
+   ],
+   "v1_space": {
+    "ceiling": {
+     "height_cm": 280.0,
+     "type": "flat"
+    },
+    "context": {
+     "orientation": "north",
+     "time": "day"
+    },
+    "features": [],
+    "id": "study",
+    "openings": [
+     {
+      "height_cm": 210.0,
+      "offset_cm": 54.0,
+      "sill_cm": 0.0,
+      "type": "door",
+      "wall": "wall_A",
+      "width_cm": 90.0
+     },
+     {
+      "height_cm": 140.0,
+      "offset_cm": 138.0,
+      "sill_cm": 90.0,
+      "type": "window",
+      "wall": "wall_C",
+      "width_cm": 160.0
+     }
+    ],
+    "room_function": "study",
+    "shell": {
+     "depth": 362.0,
+     "type": "rect",
+     "width": 422.0
+    },
+    "surfaces": {
+     "ceiling": {
+      "color": "#F5F0E7",
+      "material": "plaster"
+     },
+     "floor": {
+      "color": "#C99B68",
+      "material": "oak"
+     },
+     "wall": {
+      "color": "#F3EDE2",
+      "material": "paint"
+     }
+    }
+   },
+   "v1_walls": [
+    {
+     "graph_walls": [
+      "W03"
+     ],
+     "id": "wall_A",
+     "length_cm": 422.0
+    },
+    {
+     "graph_walls": [
+      "W10"
+     ],
+     "id": "wall_B",
+     "length_cm": 362.0
+    },
+    {
+     "graph_walls": [
+      "W05"
+     ],
+     "id": "wall_C",
+     "length_cm": 422.0
+    },
+    {
+     "graph_walls": [
+      "W08"
+     ],
+     "id": "wall_D",
+     "length_cm": 362.0
+    }
+   ]
+  }
+ ],
+ "schema": "interior.wholehome.m05.result.v0",
+ "status": "ok"
+}

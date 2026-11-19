@@ -1,0 +1,20 @@
+{
+  "schema": "interior.wholehome.floor.v0",
+  "id": "m05_l_shape",
+  "description": "Secondary fixture: L-shaped living space projected as a V1 polygon shell; two separate walls between the same pair of rooms.",
+  "wall_thickness_cm": {"exterior": 24, "interior": 12},
+  "ceiling_height_cm": 280,
+  "spaces": [
+    {"id": "living", "name": "L形客厅", "function": "living",
+     "boundary_cm": [[0, 0], [1000, 0], [1000, 800], [560, 800], [560, 420], [0, 420]],
+     "furnish": {"request": "客厅 沙发"}},
+    {"id": "bedroom", "name": "卧室", "function": "bedroom",
+     "boundary_cm": [[0, 420], [560, 420], [560, 800], [0, 800]],
+     "furnish": {"request": "卧室 双人床"}}
+  ],
+  "openings": [
+    {"id": "door_entry", "type": "door", "between": ["living", "exterior"], "side": "south", "offset_cm": 700, "width_cm": 100, "height_cm": 210},
+    {"id": "door_bed", "type": "door", "between": ["living", "bedroom"], "side": "north", "offset_cm": 300, "width_cm": 90, "height_cm": 210}
+  ],
+  "entrance_opening": "door_entry"
+}
