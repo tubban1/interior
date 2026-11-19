@@ -445,93 +445,111 @@ def _clumps(x, y, cell):
     return f2 - f1, h
 
 
+def _whip_cord(o, part, R0, wc, th, amp, wrap_pitch, mat):
+    """rug/round only (r16): whipped edge cord = a rounded core of yarn wrapped helically.
+    The core is a flattened superellipse section revolved around Z; every section point is pushed
+    out along its direction by a yarn-ridge profile whose phase advances one wrap per full turn
+    around the section (slanted wraps, as a whip stitch lies). Ridges fade to zero at the floor.
+    Outer radius is exactly R0, top exactly th (ridge crests are sampled on the axes)."""
+    m, per = 16, 8                                     # section points, samples per wrap
+    wraps = max(24, int(round(2 * math.pi * R0 / wrap_pitch)))
+    seg = wraps * per
+    rc, a, hc, e = R0 - wc / 2, wc / 2 - amp, (th - amp) / 2, .8
+    sec = []
+    for q in range(m):
+        t = -math.pi / 2 + 2 * math.pi * q / m
+        c, s = math.cos(t), math.sin(t)
+        r = rc + a * math.copysign(abs(c) ** e, c)
+        z = hc * (1 + math.copysign(abs(s) ** e, s))
+        w = _ss((z / (2 * hc) - .06) / .3)
+        sec.append((r, z, c, s, w, q / m))
+    V = []
+    for i in range(seg):
+        ang = 2 * math.pi * i / seg
+        ca, sa = math.cos(ang), math.sin(ang)
+        for r, z, c, s, w, u in sec:
+            ph = wraps * i / seg + u
+            ridge = abs(math.cos(math.pi * ph)) ** .6   # rounded yarn crest, narrow parting
+            d = amp * w * ridge
+            rr, zz = r + d * c, z + d * s
+            V.append((rr * ca, rr * sa, max(0.0, zz)))
+    F = []
+    for i in range(seg):
+        j = (i + 1) % seg
+        for q in range(m):
+            q2 = (q + 1) % m
+            F.append((i * m + q, j * m + q, j * m + q2, i * m + q2))
+    return mesh_object(o, part, V, F, [mat], smooth=True)
+
+
 def _build_round(o, D, p):
-    """rug/round (2026-11-19 repair r14). Review r13: pile almost invisible (flat pale green-grey
-    disc), faint low-contrast edge, pale colour merging with the floor. Now:
-    - a saturated deep wool colour per colourway (sage = deep green-sage, clay = terracotta,
-      oat = ochre) with the stock wool graph (tuft cells + heathered mottle), stronger pile bump;
-    - real hand-tufted pile: cushion-shaped tuft clumps (~3.6 cm cells) parted by narrow grooves of slightly darker yarn,
-      each clump its own height, ~6 mm of relief at 1.4 cm thickness, plus a slow undulation;
-    - a clearly darker (charcoal: contrasting) whipped edge cord, 3.6 cm wide and as tall as
-      the rug, with yarn wraps every 1.8 cm; the pile dips to tuck under its inner lip;
-    - pattern=plain: a contrasting 3.5 cm carved accent ring inside the edge;
+    """rug/round (2026-11-19 repair r16). Review r15: pile read as cracked mosaic / pebble tiles
+    (the cellular tuft clumps + dark groove faces drew a polygon network), the edge read as a flat
+    dark plastic rim, and the cream accent ring as a hard jagged stripe. Now:
+    - a velvety cut pile: smooth, low, irregular relief (no cell borders, no groove faces); the
+      tuft grain comes from the wool material itself;
+    - the whipped edge is a 3 cm rounded cord of slanted yarn wraps (1.9 cm pitch, real relief),
+      in a deeper shade of the field wool (charcoal: contrasting tan), not a near-black band;
+    - pattern=plain: no contrast stripe; two soft carved (high-low) channels inside the edge;
       pattern=border keeps the lower contrasting border band.
     Outer diameter is exactly D and the edge cord top is exactly `thickness` (tallest point)."""
     from interior_engine.catalog.items.tableware import material_variant
+    from interior_engine.materials.pbr import rgba
     th, edge = p["thickness"], p["edge"]
     cw = p["colorway"]
     field, border = COLORWAYS[cw]
-    framp, eramp, aramp = ROUND_R14[cw]
-    def wool(base, key, ramp):
-        m = material_variant(base, key, ramp=ramp, bump_strength=1.0, bump_distance=.0025)
+    framp, eramp, _ = ROUND_R14[cw]
+
+    def wool(base, key, ramp, bump=.0025):
+        m = material_variant(base, key, ramp=ramp, bump_strength=1.0, bump_distance=bump)
         pb = next(nd for nd in m.node_tree.nodes if nd.type == "BSDF_PRINCIPLED")
-        # r14 v1 preview: the stock 0.29 pale sheen bleached the deep wool to mint at every
-        # catalogue angle; a faint self-coloured sheen keeps the colour saturated.
         pb.inputs["Sheen Weight"].default_value = .06
         pb.inputs["Sheen Tint"].default_value = rgba(ramp[1])
         return m
 
-    from interior_engine.materials.pbr import rgba
-    gramp = framp or ("#8E7350", "#CDB48C")
-    fmat = wool(field, "rug_round14_field_" + cw, framp) if framp else create(field)
-    # darker yarn sides seen in the grooves between tufts
-    gmat = wool(field, "rug_round14_groove_" + cw, tuple(_shade(c, .8) for c in gramp))
+    fmat = wool(field, "rug_round16_field_" + cw, framp, .0035) if framp else create(field)
+    if cw in ("charcoal", "jute"):
+        er = eramp
+    else:
+        er = tuple(_shade(c, .66) for c in framp)
+    emat = wool(field if field != "jute_rug" else "wool_rug_charcoal", "rug_round16_edge_" + cw, er, .004)
     bmat = create(border)
-    emat = wool(field if field != "jute_rug" else "wool_rug_charcoal", "rug_round14_edge_" + cw, eramp)
-    amat = wool("wool_rug", "rug_round14_accent_" + cw, aramp)
     R0 = D / 2
     whipped = edge == "whipped"
-    bw = min(3.6, R0 * .12)                            # edge width
+    bw = min(3.0, R0 * .08) if whipped else min(3.6, R0 * .12)   # edge width
     bh = th if whipped else th * .7                    # edge height
     ri = R0 - bw
     pk = th - .1 if whipped else th                    # tallest tuft (whipped: the cord is the top)
-    amp = min(.65, th * .46)                           # tuft relief (6.4 mm at 1.4 cm)
+    amp = min(.38, th * .27)                           # pile relief (3.8 mm at 1.4 cm)
     zr = min(.3 * th, .4 * bh)                         # pile height where it tucks under the edge
     band = min(p["border_width"], D * .25) if p["pattern"] == "border" else 0.0
     rf = ri - band                                     # field radius
-    acc = (ri - 10.5, ri - 7.0) if not band and ri > 24 else None   # accent ring radii
+    acc = (ri - 9.0, ri - 6.0) if not band and ri > 24 else None   # carved channel radii
     top = max(.08, zr - .12)                           # hidden backing, below the pile everywhere
     n = 96
     back = slab(o, "pile", [((ri - .05) * math.cos(2 * math.pi * k / n), (ri - .05) * math.sin(2 * math.pi * k / n)) for k in range(n)],
                 0, top, border if band else field, min(4.0, top * 4.0))
     back.data.materials[0] = bmat if band else fmat
-    cell = 3.6
 
     def zfun(x, y, rr):
         s = _ss((ri - rr) / 2.2)                       # dip to zr at the edge lip
-        f, h = _clumps(x, y, cell)
-        v = .8 * _ss(f / 1.6) * (.45 + .55 * h) + .2 * _noise(x + 39.5, y - 301.1, 9.0)
+        v = .5 * _noise(x, y, 2.6) + .3 * _noise(x + 39.5, y - 301.1, 7.0) + .2 * _noise(y - 11.3, x + 7.7, 19.0)
         z = pk - amp + amp * v
         if band:
             z -= .22 * th * _ss((rr - rf + .5) / 1.0)  # the border band sits lower
         if acc:
-            for rb_ in acc:                            # carved channels either side of the ring
-                z -= .4 * _ss(1 - abs(rr - rb_) / .7)
+            for rb_ in acc:                            # soft carved channels (high-low pile)
+                z -= .5 * _ss(1 - abs(rr - rb_) / 1.4)
         return zr + s * (z - zr)
 
     def matfun(rr):
-        if band:
-            return 1 if rr > rf else 0
-        if acc and acc[0] <= rr <= acc[1]:
-            return 1
-        return 0
+        return 1 if band and rr > rf else 0
 
-    sheet = _tuft_disc(o, "surface_relief", ri + .4, zfun, matfun, [field, border], dr=.5, dt=.65)
+    sheet = _tuft_disc(o, "surface_relief", ri + (.8 if whipped else .4), zfun, matfun, [field, border], dr=.5, dt=.65)
     sheet.data.materials[0] = fmat
-    sheet.data.materials[1] = bmat if band else amat
-    sheet.data.materials.append(gmat)
-    for poly in sheet.data.polygons:                   # groove faces between the tufts
-        if poly.material_index == 0:
-            cx, cy = poly.center.x * 100, poly.center.y * 100
-            if math.hypot(cx, cy) < ri - 2.0 and _clumps(cx, cy, cell)[0] < .45:
-                poly.material_index = 2
-    # edge: one closed ring solid; its inner wall is hidden in the pile
+    sheet.data.materials[1] = bmat if band else fmat
     if whipped:
-        sec = [(ri, 0.0), (R0 - .5, 0.0), (R0 - .12, .18 * bh), (R0, .45 * bh), (R0 - .14, .72 * bh), (R0 - .5, .9 * bh),
-               (R0 - 1.1, .985 * bh), (R0 - bw / 2, bh), (ri + 1.1, .985 * bh), (ri + .5, .9 * bh), (ri + .14, .72 * bh),
-               (ri, .45 * bh)]
-        wraps = max(24, int(round(2 * math.pi * R0 / 1.8)))
-        ring = _edge_ring(o, "edge_binding", sec, field, wraps * 4, wraps, .2)
+        ring = _whip_cord(o, "edge_binding", R0, bw, th, min(.26, th * .19), 1.9, field)
     else:
         g = R0 - bw * .68                              # stitch groove
         sec = [(ri, 0.0), (R0 - .3, 0.0), (R0 - .06, .2 * bh), (R0, .5 * bh), (R0 - .1, .8 * bh), (R0 - .4, .97 * bh),

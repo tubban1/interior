@@ -396,29 +396,22 @@ def _r14_carpet_mats(base,fin):
  import bpy as _b
  from interior_engine.materials.pbr import rgba
  fr,er=_R14_CARPET[fin]
- fk="carpet_field_r14_"+fin;new=_b.data.materials.get("Interior/"+fk) is None
- fm=_r11_mat(base,fk,ramp=fr,bump_strength=.85)
+ # Round-16: the r14 graph had ~9 cm heather blotches and a 6 cm nap patch noise; the GLB bake
+ # tiles the field every 50-60 cm, so those blotches showed as a repeating suede/felt motif.
+ # Now only fine, uniform cut-pile detail survives in the texture (fibre heather ~2.5 mm, tuft
+ # cells ~8 mm, strong pile bump); all larger-scale variation comes from the non-periodic
+ # geometric pile sheet in floor_finish(), so nothing repeats with the bake tile.
+ fk="carpet_field_r16_"+fin;new=_b.data.materials.get("Interior/"+fk) is None
+ fm=_r11_mat(base,fk,ramp=fr,bump_strength=1.0)
  if new:
   nt=fm.node_tree;ns,lk=nt.nodes,nt.links
-  geo=next(n for n in ns if n.type=="NEW_GEOMETRY")
   for n in ns:
-   if n.type=="TEX_NOISE":n.inputs["Scale"].default_value=11.0     # heather cells ~9 cm
-   if n.type=="TEX_VORONOI":n.inputs["Scale"].default_value=105.0  # tufts ~1 cm
-   if n.type=="MIX_RGB":n.inputs[0].default_value=.6                # stronger tuft speckle
-  ramp=next(n for n in ns if n.type=="VALTORGB")
+   if n.type=="TEX_NOISE":
+    n.inputs["Scale"].default_value=400.0;n.inputs["Detail"].default_value=2.0  # fibre heather ~2.5 mm
+   if n.type=="TEX_VORONOI":n.inputs["Scale"].default_value=130.0  # cut-pile tufts ~8 mm
+   if n.type=="MIX_RGB":n.inputs[0].default_value=.72               # tuft-dominated speckle
+   if n.type=="BUMP":n.inputs["Distance"].default_value=.0030
   pr=next(n for n in ns if n.type=="BSDF_PRINCIPLED")
-  st=ns.new("ShaderNodeVectorMath");st.operation="MULTIPLY";st.inputs[1].default_value=(1.0,.42,1.0)
-  lk.new(geo.outputs["Position"],st.inputs[0])
-  nap=ns.new("ShaderNodeTexNoise");nap.inputs["Scale"].default_value=16.0
-  nap.inputs["Detail"].default_value=3.0;nap.inputs["Roughness"].default_value=.55
-  lk.new(st.outputs["Vector"],nap.inputs["Vector"])
-  nr=ns.new("ShaderNodeValToRGB")
-  nr.color_ramp.elements[0].position=.3;nr.color_ramp.elements[0].color=rgba("#D8D4CE")
-  nr.color_ramp.elements[1].position=.7;nr.color_ramp.elements[1].color=(1,1,1,1)
-  lk.new(nap.outputs["Fac"],nr.inputs["Fac"])
-  mx=ns.new("ShaderNodeMixRGB");mx.blend_type="MULTIPLY";mx.inputs[0].default_value=1.0
-  lk.new(ramp.outputs["Color"],mx.inputs[1]);lk.new(nr.outputs["Color"],mx.inputs[2])
-  lk.new(mx.outputs["Color"],pr.inputs["Base Color"])
   pr.inputs["Sheen Tint"].default_value=rgba(fr[1])
  bk="carpet_binding_r14_"+fin;newb=_b.data.materials.get("Interior/"+bk) is None
  em=_r11_mat(base,bk,ramp=er,rough=.7)
@@ -458,10 +451,15 @@ def floor_finish(p):
   for i in range(nx+1):
    x=-a+2*a*i/nx
    s=_r12_ss(min(a-abs(x),b-abs(y))/2.2)
-   v=.5*_r12_noise(x+211.3,y+87.9,2.4)+.3*_r12_noise(x-64.2,y+153.7,.9)+.2*_r12_noise(x+39.5,y-301.1,11.0)
-   raw.append((x,y,s,v))
+   # Round-16: per-tuft relief (independent random height per ~0.9 cm pile tuft, with a small
+   # in-plane jitter so no lattice reads) over soft 2.4 cm clumping and a faint 11 cm walk-in
+   # undulation; all of it geometric and non-periodic, so nothing repeats with the bake tile.
+   h=_r12_hash(i*1.37+5.1,j*2.11-3.7)
+   v=.70*h+.20*_r12_noise(x+211.3,y+87.9,2.4)+.10*_r12_noise(x+39.5,y-301.1,11.0)
+   jx=(_r12_hash(i+17.3,j-8.9)-.5)*.32*step*s;jy=(_r12_hash(i-41.7,j+23.3)-.5)*.32*step*s
+   raw.append((x+jx,y+jy,s,v))
  peak=max(v for x,y,s,v in raw if s>=.999) if any(s>=.999 for x,y,s,v in raw) else max(v for _,_,_,v in raw)
- V=[(x,y,.96+s*(.12+.37*min(1.0,v/peak))) for x,y,s,v in raw]
+ V=[(x,y,.96+s*(.16+.33*min(1.0,v/peak))) for x,y,s,v in raw]
  F=[]
  for j in range(ny):
   for i in range(nx):

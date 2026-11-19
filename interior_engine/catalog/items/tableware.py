@@ -692,12 +692,119 @@ def _r14_tumbler(o, part, R, H, wall, fill, seg=96):
     return H
 
 
+def _r16_glass_mat(key, color, alpha, rough=.05, spec=1.0, transmission=0.0):
+    """2026-11-19 r16, tableware/glass only (new names; _r14_* stay untouched for place_setting and
+    water_jug). Same alpha-blended single-sided film as r14, transmission kept below the QA rig's
+    0.5 refraction threshold so no view turns it into a dark refractive lens. v2: transmission 0\n    (pure alpha film, as the approved vase glass): any transmission left screen-space noise in the\n    base."""
+    import bpy
+    name = "Interior/" + key
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    m = material_variant("glass", key, color=color, rough=rough, transmission=transmission, preview_alpha=alpha)
+    p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    p.inputs["Alpha"].default_value = alpha
+    p.inputs["IOR"].default_value = 1.5
+    p.inputs["Specular IOR Level"].default_value = spec
+    m.surface_render_method = "BLENDED"
+    m.use_raytrace_refraction = False
+    m.use_backface_culling = True
+    return m
+
+
+def _r16_water_mat(key="glass_r16_water", color="#B9DCE8", alpha=.30):
+    """r16 water (review: r14's transmission-0.9 DITHERED / raytraced water rendered as grainy
+    speckle from above and as an opaque dark-teal block in the straight-on views). Now an
+    alpha-blended pale-blue body like the glass film (transmission 0, no raytraced refraction,
+    no dithering), so it reads the same light, see-through tint in every view and in three.js."""
+    import bpy
+    name = "Interior/" + key
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    m = material_variant("water_clear", key, color=color, rough=.02, transmission=0.0, preview_alpha=alpha)
+    p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    p.inputs["Alpha"].default_value = alpha
+    p.inputs["IOR"].default_value = 1.333
+    p.inputs["Specular IOR Level"].default_value = .8
+    m.surface_render_method = "BLENDED"
+    m.use_raytrace_refraction = False
+    m.use_backface_culling = True
+    return m
+
+
+def _r16_tumbler(o, part, R, H, wall, fill, seg=96):
+    """2026-11-19 r16 tableware/glass tumbler / highball (review of r14: speckled water and base,
+    water an opaque dark-teal block with a dark rim band in the straight views, and a water column
+    that bellied inward at the bottom). Same watertight turned body as _r14_tumbler (thick base with
+    a punt, rounded heel, rolled rim bead with outer edge at R and top at H) but:
+      - nearly straight walls (heel radius 0.95 R instead of 0.86 R) and a small 2 mm inner fillet,
+        so the water column is a straight, barely tapered cylinder with a flat bottom edge;
+      - one light film over the wall, a slightly denser (but light, not dark) rim and base film;
+      - alpha-blended water (no dithered refraction noise) with a flat top and a 1 mm meniscus."""
+    b = wall * .75
+    r_c = R - b
+    z_c = H - b
+    r_top = r_c + wall / 2
+    rb = R * .95
+    rh = .35
+    floor_t = min(1.2, max(.8, .11 * H))
+    punt = .2
+    a0, a1 = math.radians(-40), math.radians(220)
+    z_bead0 = z_c + b * math.sin(a0)
+
+    def r_out(z):
+        return rb + (r_top - rb) * (z - rh) / (z_c - rh)
+
+    prof = [(0, punt), (rb * .3, punt * .92), (rb * .55, punt * .6), (rb * .75, punt * .22), (rb - rh - .08, .015)]
+    prof += [(rb - rh + rh * math.sin(math.pi / 2 * k / 6), rh - rh * math.cos(math.pi / 2 * k / 6)) for k in range(7)]
+    n_out = 18
+    z_last = z_bead0 - .2
+    zo = [rh + (z_last - rh) * k / n_out for k in range(1, n_out + 1)]
+    if min(abs(z - floor_t) for z in zo) > .1:
+        zo = sorted(zo + [floor_t])
+    prof += [(r_out(z), z) for z in zo]
+    n_bead0 = len(prof)
+    nb = 20
+    prof += [(r_c + b * math.cos(a0 + (a1 - a0) * k / nb), z_c + b * math.sin(a0 + (a1 - a0) * k / nb)) for k in range(nb + 1)]
+    n_bead1 = len(prof)
+    fr = .2
+    z_in_top = z_c + b * math.sin(a1) - .2
+    z_in_bot = floor_t + fr
+    ri = lambda z: r_out(z) - wall
+    n_in = 16
+    prof += [(ri(z_in_top - (z_in_top - z_in_bot) * k / n_in), z_in_top - (z_in_top - z_in_bot) * k / n_in) for k in range(n_in + 1)]
+    rf = ri(z_in_bot)
+    prof += [(rf - fr + fr * math.cos(-math.pi / 2 * k / 6), floor_t + fr + fr * math.sin(-math.pi / 2 * k / 6)) for k in range(1, 7)]
+    prof += [((rf - fr) * .5, floor_t), (0, floor_t)]
+
+    ob = lathe(o, part, prof, "glass", seg)
+    use_material(ob, _r16_glass_mat("glass_r16_wall", "#9DB6BF", .30))
+    _film_segments(ob, prof, seg, _r16_glass_mat("glass_r16_rim", "#A9C0C8", .50),
+                   lambda k, a, c: n_bead0 - 1 <= k < n_bead1)
+    _film_segments(ob, prof, seg, _r16_glass_mat("glass_r16_base", "#CFDFE4", .48),
+                   lambda k, a, c: max(a[1], c[1]) <= floor_t + 1e-6 or k < 12)
+    g, men = .04, .1
+    top = floor_t + (H - floor_t) * fill
+    if fill > 0 and top - floor_t > .15 and top - men <= z_in_bot + .1:
+        wp = [(0, floor_t + g), (rf - fr, floor_t + g), (rf - fr, top), (0, top)]
+        use_material(lathe(o, part + "_water", wp, "water_clear", seg), _r16_water_mat())
+    elif fill > 0 and top - floor_t > .15:
+        wp = [(0, floor_t + g), ((rf - fr) * .5, floor_t + g)]
+        wp += [(rf - fr + (fr - g) * math.cos(-math.pi / 2 + math.pi / 2 * k / 6), floor_t + fr + (fr - g) * math.sin(-math.pi / 2 + math.pi / 2 * k / 6)) for k in range(7)]
+        zs = [z_in_bot + (top - men - z_in_bot) * k / 8 for k in range(1, 9)]
+        wp += [(ri(z) - g, z) for z in zs]
+        wp += [(ri(top) - g - .02, top + men * .4), (ri(top) - .12, top + .02), (ri(top) - .35, top), (0, top)]
+        use_material(lathe(o, part + "_water", wp, "water_clear", seg), _r16_water_mat())
+    return H
+
+
 def glass(p):
     o = root("tableware_glass")
     if p["style"] != "wine":
-        # r14: tableware/glass-only tumbler / highball; place_setting keeps build_glass(hero=True).
+        # r16: tableware/glass-only tumbler / highball (_r14_tumbler stays for place_setting).
         R, H = GLASS_SIZES[p["style"]]
-        _r14_tumbler(o, "glass", R * p["scale"], H * p["scale"], p["wall_mm"] / 10, p["fill"])
+        _r16_tumbler(o, "glass", R * p["scale"], H * p["scale"], p["wall_mm"] / 10, p["fill"])
     else:
         build_glass(o, "glass", p["style"], p["scale"], p["wall_mm"], p["fill"], hero=True)
     set_dynamic(o, decor=decor_meta(o, "tableware", "round", "surface", groups=0, base_part="glass"))

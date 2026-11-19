@@ -236,11 +236,13 @@ def _rh_brushed(f):
  m=create(f).copy();m.name=name;nt=m.node_tree;nodes=list(nt.nodes)
  p=next(n for n in nodes if n.type=="BSDF_PRINCIPLED")
  tex=next((n for n in nodes if n.type=="TEX_NOISE"),None)
- lo,hi={"stainless":("#A4A39E","#D8D7D3"),"metal_dark":("#34332E","#5C5B53")}.get(f,("#8E8D87","#DDDCD6"))
+ # r16: finer, lower-contrast grain (review: coarse, smudged streaks at low angle).
+ lo,hi={"stainless":("#B3B2AD","#D1D0CC"),"metal_dark":("#3A3934","#55544C")}.get(f,("#A09F99","#D4D3CD"))
  if tex is not None:
-  tex.inputs["Detail"].default_value=3.0
+  tex.inputs["Detail"].default_value=1.5
+  tex.inputs["Scale"].default_value=1300
   mul=next((n for n in nodes if n.type=="VECT_MATH"),None)
-  if mul is not None:mul.inputs[1].default_value=(.03,1.0,.2)
+  if mul is not None:mul.inputs[1].default_value=(.02,1.0,.2)
   ramp=nt.nodes.new("ShaderNodeValToRGB")
   ramp.color_ramp.elements[0].position=.3;ramp.color_ramp.elements[0].color=rgba(lo)
   ramp.color_ramp.elements[1].position=.7;ramp.color_ramp.elements[1].color=rgba(hi)
@@ -248,13 +250,26 @@ def _rh_brushed(f):
  p.inputs["Roughness"].default_value=.3;m.roughness=.3
  bump=next((n for n in nodes if n.type=="BUMP"),None)
  if bump is not None:
-  bump.inputs["Strength"].default_value=.25;bump.inputs["Distance"].default_value=.00004
+  bump.inputs["Strength"].default_value=.12;bump.inputs["Distance"].default_value=.00002
  m.diffuse_color=tuple((x+y)/2 for x,y in zip(rgba(lo)[:3],rgba(hi)[:3]))+(1.0,)
  return m
+
+def _rh_grain_uv(me):
+ # range_hood only (r16): authored metre UVs with U always horizontal (X on front/back/top faces,
+ # Y on the side faces), so the brush grain runs the same horizontal way on every panel instead of
+ # following each part's longest axis (box projection flipped it on near-cubic sleeves).
+ if me.uv_layers.get("authored_m") is not None:return
+ uvl=me.uv_layers.new(name="authored_m")
+ for poly in me.polygons:
+  n=poly.normal;ax=max(range(3),key=lambda i:abs(n[i]))
+  for li in poly.loop_indices:
+   x,y,z=me.vertices[me.loops[li].vertex_index].co
+   uvl.data[li].uv=(y,z) if ax==0 else ((x,z) if ax==1 else (x,y))
 
 def _rh_set(ob,m):
  ob.data.materials[0]=m
  for poly in ob.data.polygons:poly.use_smooth=True   # bevel arcs smooth; weighted normals keep flats flat
+ _rh_grain_uv(ob.data)
  return ob
 
 def _rh_shell(o,part,V,F,m,bevel_cm,segments=4,angle=40):
@@ -266,6 +281,7 @@ def _rh_shell(o,part,V,F,m,bevel_cm,segments=4,angle=40):
  ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob);attach(ob,o,part)
  me.materials.append(m)
  for poly in me.polygons:poly.use_smooth=True
+ _rh_grain_uv(me)
  bv=ob.modifiers.new("rolled_edge","BEVEL");bv.width=bevel_cm/100;bv.segments=segments
  bv.limit_method="ANGLE";bv.angle_limit=math.radians(angle)
  ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
@@ -287,17 +303,22 @@ def range_hood(p):
  #   outer sleeve, a slightly slimmer upper inner sleeve overlapping 4 cm into it with a dark joint
  #   gasket, and a top cap flange that ends exactly at the stated height;
  # - all metal uses a brushed copy of the finish (directional streaks survive the GLB bake).
+ # r16 (review: stubby cube chimney, flat slab canopy with no transition, no wall bracket, grain
+ # direction inconsistent): the canopy top now rises from a 3 cm front band up a shallow slope to
+ # a flat rear deck; a tapered transition collar carries a slimmer, taller telescopic chimney;
+ # a visible wall bracket holds the top; all brushed parts share horizontal grain (_rh_grain_uv).
  M=_rh_brushed(f);MD=_rh_mat("metal_dark")
- yF=-d/2+.8;yB=d/2;CT=8.0;RZ=2.4;mg=3.0;CH=4.0;CL=5.0;yc=yF+CL
+ yF=-d/2+.8;yB=d/2;CT=7.0;RZ=2.4;mg=3.0;CH=4.0;CL=5.0;yc=yF+CL
+ cw_=min(max(16.0,w*.27),26.0);cd=min(d*.33,18.0);CTb=10.5;yT=yB-cd-3.5
  x0,x1=-w/2,w/2;ix0,ix1=x0+mg,x1-mg;iy0,iy1=yc+mg,yB-mg
- prof=[(yB,0),(yc,0),(yF,CH),(yF,CT),(yB,CT)]
+ prof=[(yB,0),(yc,0),(yF,CH),(yF,CT),(yT,CTb),(yB,CTb)]
  V=[(x0,y,z) for y,z in prof]+[(x1,y,z) for y,z in prof]
  V+=[(ix0,iy0,0),(ix1,iy0,0),(ix1,iy1,0),(ix0,iy1,0),(ix0,iy0,RZ),(ix1,iy0,RZ),(ix1,iy1,RZ),(ix0,iy1,RZ)]
- F=[(0,1,2,3,4),(9,8,7,6,5),(4,0,5,9),(14,15,16,17)]+[(k,k+1,k+6,k+5) for k in (1,2,3)]
- out=[1,6,5,0]
+ F=[(0,1,2,3,4,5),(11,10,9,8,7,6),(5,0,6,11),(16,17,18,19)]+[(k,k+1,k+7,k+6) for k in (1,2,3,4)]
+ out=[1,7,6,0]
  for k in range(4):
   k1=(k+1)%4
-  F+=[(out[k],10+k,10+k1,out[k1]),(10+k,14+k,14+k1,10+k1)]
+  F+=[(out[k],12+k,12+k1,out[k1]),(12+k,16+k,16+k1,12+k1)]
  _rh_shell(o,"hood_canopy",V,F,M,1.0,5,30)
  # Sloped light facet: unit outward normal n, facet midpoint, rotations that put a cylinder axis
  # (local Z) or a cube's thin local Y on n.
@@ -334,13 +355,24 @@ def range_hood(p):
   b.rotation_euler[0]=math.pi/2
  cube(o,"power_key",(2.6,.5,.9),(sw/2-3.0,-d/2+.25,zc),"stainless",.15)
  cylinder(o,"power_indicator",.22,.2,(sw/2-5.2,-d/2+.35,zc),"glass_opal",16,0).rotation_euler[0]=math.pi/2
- # Telescopic chimney standing on the canopy top against the wall.
- cw_=min(max(20.0,w*.38),30.0);cd=min(d*.45,22.0);zJ=CT+(h-CT)*.55
- _rh_set(cube(o,"chimney_lower_sleeve",(cw_,cd,zJ-CT+.3),(0,yB-.02-cd/2,(CT-.3+zJ)/2),f,.4),M)
- iw,idp=cw_-1.2,cd-.6;yi=yB-.1-idp/2;zi0=zJ-4.0;zi1=h-.6
+ # Telescopic chimney on a tapered transition collar on the rear deck, against the wall.
+ cg=2.8;zc0=CTb-.4;zc1=CTb+3.2;yc0=yB-cd-cg;ycf=yB-cd
+ V=[(-cw_/2-cg,yc0,zc0),(cw_/2+cg,yc0,zc0),(cw_/2+cg,yB,zc0),(-cw_/2-cg,yB,zc0),
+    (-cw_/2,ycf,zc1),(cw_/2,ycf,zc1),(cw_/2,yB,zc1),(-cw_/2,yB,zc1)]
+ F=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+ _rh_shell(o,"chimney_transition_collar",V,F,M,.5,3,30)
+ sw_,sd_=cw_-.3,cd-.25;zJ=CTb+(h-CTb)*.55
+ _rh_set(cube(o,"chimney_lower_sleeve",(sw_,sd_,zJ-(zc1-.6)),(0,yB-.08-sd_/2,(zc1-.6+zJ)/2),f,.4),M)
+ iw,idp=sw_-1.2,sd_-1.4;yi=yB-.95-idp/2;zi0=zJ-4.0;zi1=h-.6
  _rh_set(cube(o,"chimney_upper_sleeve",(iw,idp,zi1-zi0),(0,yi,(zi0+zi1)/2),f,.3),M)
  cube(o,"chimney_joint_gasket",(iw+.12,idp+.12,.35),(0,yi,zJ+.075),"rubber_black",.05)
- _rh_set(cube(o,"chimney_top_cap",(iw+.6,idp+.25,.6),(0,yB-.05-(idp+.25)/2,h-.3),f,.2),M)
+ _rh_set(cube(o,"chimney_top_cap",(iw+.6,idp+.3,.6),(0,yi-.15,h-.3),f,.2),M)
+ # Wall bracket: a brushed mounting flange behind the upper sleeve, 2 cm wider each side, 4 screws.
+ bw=iw+4.0;bz=h-6.0;bh=7.0
+ _rh_set(cube(o,"wall_bracket",(bw,.6,bh),(0,yB-.3,bz),f,.15),M)
+ for sx in (-1,1):
+  for sz in (-1,1):
+   cylinder(o,"bracket_screw_%d_%d"%(sx,sz),.36,.3,(sx*(bw/2-1.0),yB-.7,bz+sz*2.4),"stainless",20,.08).rotation_euler[0]=math.pi/2
  return o
 
 def _rh_mat(name):

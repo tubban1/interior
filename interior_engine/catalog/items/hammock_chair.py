@@ -11,7 +11,7 @@ from interior_engine.catalog.items._decor import mesh_object
 # symmetric bridle (carabiner -> spreader ends -> front hem corners); pillowy cushions sunk into
 # the cloth; straight tripod legs in welded sockets on a solid apex hub with an attached cap,
 # drop rod, eye and carabiner; booted feet.
-FABRIC_T=0.8
+FABRIC_T=1.2
 def _catmull(pts,n):
  """Uniform Catmull-Rom through (y,z) control points, n samples per segment (endpoints kept)."""
  P=[pts[0]]+list(pts)+[pts[-1]];out=[]
@@ -45,13 +45,13 @@ def sling_mesh(w,zb,zs):
   ns.append((tz/L,-ty/L))
  P=[[None]*NU for _ in range(M)]
  for j in range(M):
-  v=j/(M-1);hw=w*(.385+.08*math.sin(math.pi*v)**.6)
+  v=j/(M-1);hw=w*(.235+.09*math.sin(math.pi*v)**.6)
   curl=10*math.sin(math.pi*v)**.8+5*v**3
   for i in range(NU):
    u=-1+2*i/(NU-1)
    dc=curl*u*u;d=0.0
    # gathered pleats where the wider cloth is sewn into the narrower sleeve
-   d+=0.9*math.sin(7*math.pi*u)*math.exp(-S[j]/9.0)
+   d+=0.55*math.sin(5*math.pi*u)*math.exp(-S[j]/9.0)
    # soft diagonal tension wrinkles running from the hung corners into the seat
    d+=0.6*math.sin(2*math.pi*(2.6*v+1.3*u*u))*math.sin(math.pi*v)*(1-.6*u*u)
    # long vertical drape folds down the back panel, fading out in the seat
@@ -112,36 +112,60 @@ def cushion_frames(w,zs,zb,C):
  """Seat cushion lying in the trough and back cushion leaning on the back panel, both resting
  on the cloth and sunk only a few mm (checked against sling_mesh offline, so nothing pokes
  through the 0.8 cm cloth). C: the sling's side profile (y,z)."""
- seat=dict(center=(0,-11.5,zs+4.4),xhat=(1,0,0),lhat=(0,-1,0),nhat=(0,0,1),a=w*.27,b=13.5,c=4.6,bend=3.2,bendl=1.6)
+ seat=dict(center=(0,-11.5,zs+4.4),xhat=(1,0,0),lhat=(0,-1,0),nhat=(0,0,1),a=w*.19,b=13.5,c=4.6,bend=3.2,bendl=1.6)
  zc=zs+.62*(zb-zs);half=len(C)//2
  j=min(range(3,half),key=lambda k:abs(C[k][1]-zc))
- lh=_norm((0,C[j-3][0]-C[j+3][0],C[j-3][1]-C[j+3][1]));nh=(0,-lh[2],lh[1]);c=4.4;off=c*1.14+.1
- back=dict(center=(0,C[j][0]+nh[1]*off,C[j][1]+nh[2]*off),xhat=(1,0,0),lhat=lh,nhat=nh,a=w*.25,b=min(15.5,.31*(zb-zs)),c=c,bend=2.2)
+ lh=_norm((0,C[j-3][0]-C[j+3][0],C[j-3][1]-C[j+3][1]));nh=(0,-lh[2],lh[1]);c=4.4;off=c*1.14+1.5
+ back=dict(center=(0,C[j][0]+nh[1]*off,C[j][1]+nh[2]*off),xhat=(1,0,0),lhat=lh,nhat=nh,a=w*.175,b=min(15.5,.31*(zb-zs)),c=c,bend=2.2)
  return seat,back
+def _hex_nut(o,name,center,axis,r,depth,mat):
+ """Hex nut / bolt head whose axis is the horizontal unit vector `axis`."""
+ nut=cylinder(o,name,r,depth,center,mat,6,.3)
+ nut.rotation_euler=(math.pi/2,0,math.atan2(axis[0],-axis[1]));return nut
 def stand(p):
  o=root("hammock_chair_stand");w=p["width"];h=p["height"];m=p["frame"];fabric=p["fabric"];rope=p["rope"]
  # "span" is the outer ground footprint across: one tripod side (R*sqrt(3)) plus both grips.
  grip_r=6.0;grip_h=2.0;foot_z=5.5
  R=(p["span"]-2*grip_r)/math.sqrt(3)
- apex=(0.0,0.0,h-6.0)
+ # r16: the footprint is set back (cy) under the apex, so the two front legs flank the
+ # spreader plane instead of crossing it and the long rear leg rakes back like a C-stand;
+ # the hook still hangs well inside the footprint (front grips ~20 cm ahead of it).
+ cy=.28*R;apex=(0.0,0.0,h-6.0);zbr=28.0
+ feet=[];thread="linen_oat" if fabric!="linen_oat" else "sofa_fabric"
  for i,A in enumerate((math.pi/2,math.pi/2+math.tau/3,math.pi/2+2*math.tau/3)):
-  x=R*math.cos(A);y=R*math.sin(A);foot=(x,y,foot_z)
-  d=_norm(_sub(foot,apex));perp=(-math.sin(A),math.cos(A),0.0)
-  at=lambda s:tuple(apex[k]+d[k]*s for k in range(3))
+  x=R*math.cos(A);y=R*math.sin(A)+cy;foot=(x,y,foot_z)
+  d=_norm(_sub(foot,apex));hd=_norm((x,y,0.0));perp=(-hd[1],hd[0],0.0)
+  at=lambda s,d=d:tuple(apex[k]+d[k]*s for k in range(3))
   Lleg=math.dist(apex,foot)
-  # straight powder-coated tube from the hub to the booted foot
-  line(o,"angled_tripod_leg_%d"%i,[apex,foot],36,m)
-  # welded socket on the hub with a through bolt
-  line(o,"apex_leg_socket_%d"%i,[at(4.0),at(19.0)],48,m)
-  c=at(12.0);line(o,"apex_socket_bolt_%d"%i,[tuple(c[k]-perp[k]*5.6 for k in range(3)),tuple(c[k]+perp[k]*5.6 for k in range(3))],7,"stainless")
-  # two-piece leg: coupling sleeve with a locking pin at mid length
-  c=at(Lleg*.5);line(o,"leg_coupler_%d"%i,[at(Lleg*.5-4.5),at(Lleg*.5+4.5)],44,m)
-  line(o,"leg_coupler_pin_%d"%i,[tuple(c[k]-perp[k]*5.0 for k in range(3)),tuple(c[k]+perp[k]*5.0 for k in range(3))],6,"stainless")
-  cylinder(o,"foot_boot_%d"%i,5.5,6.5,(x,y,grip_h+3.25),m,32,1.5)
+  # straight powder-coated 5.6 cm tube from the hub to the booted foot
+  line(o,"angled_tripod_leg_%d"%i,[apex,foot],28,m)
+  # welded socket on the hub: stainless mouth collar, through bolt with hex head and nut
+  line(o,"apex_leg_socket_%d"%i,[at(4.0),at(20.0)],38,m)
+  line(o,"apex_socket_collar_%d"%i,[at(18.6),at(20.6)],43,"stainless")
+  c=at(12.0);line(o,"apex_socket_bolt_%d"%i,[tuple(c[k]-perp[k]*5.2 for k in range(3)),tuple(c[k]+perp[k]*5.2 for k in range(3))],7,"stainless")
+  for sg in (-1,1):_hex_nut(o,"apex_socket_nut_%d_%s"%(i,"ab"[sg>0]),tuple(c[k]+sg*perp[k]*4.3 for k in range(3)),perp,1.35,1.0,"stainless")
+  # two-piece leg: coupling sleeve with chamfered stainless edges and a locking pin
+  sm=Lleg*.5;c=at(sm);line(o,"leg_coupler_%d"%i,[at(sm-4.5),at(sm+4.5)],34,m)
+  for q,sv in (("a",sm-4.9),("b",sm+4.9)):line(o,"leg_coupler_ring_%d%s"%(i,q),[at(sv-.5),at(sv+.5)],32,"stainless")
+  line(o,"leg_coupler_pin_%d"%i,[tuple(c[k]-perp[k]*4.4 for k in range(3)),tuple(c[k]+perp[k]*4.4 for k in range(3))],6,"stainless")
+  _hex_nut(o,"leg_coupler_pin_head_%d"%i,tuple(c[k]+perp[k]*3.7 for k in range(3)),perp,.95,.8,"stainless")
+  cylinder(o,"foot_boot_%d"%i,4.4,6.5,(x,y,grip_h+3.25),m,32,1.5)
+  cylinder(o,"foot_boot_band_%d"%i,4.6,.9,(x,y,grip_h+5.6),"stainless",32,.2)
   cylinder(o,"floor_grip_%d"%i,grip_r,grip_h,(x,y,grip_h/2),"rubber_black",32,.5)
- # solid apex hub, domed cap seated on it, drop rod with nut, forged eye and locking carabiner
+  t=(apex[2]-zbr)/(apex[2]-foot_z);bp=tuple(apex[k]+(foot[k]-apex[k])*t for k in range(3))
+  feet.append((bp,at,math.dist(apex,bp),perp))
+ # side stretchers: each front leg is braced to the rear leg by a tube at 28 cm (clamped collars)
+ bk,bat,bs,_=feet[0]
+ line(o,"rear_brace_collar",[bat(bs-3.0),bat(bs+3.0)],36,m)
+ for i in (1,2):
+  fp,fat,fs,_=feet[i]
+  line(o,"front_brace_collar_%d"%i,[fat(fs-3.0),fat(fs+3.0)],36,m)
+  line(o,"side_stretcher_%d"%i,[fp,bk],15,m)
+ # solid apex hub with stainless bands, domed cap, drop rod with nut, forged eye and carabiner
  cylinder(o,"top_suspension_eye",7.5,13.5,(0,0,h-9.25),m,40,2.0)
+ for q,z in (("upper",h-4.2),("lower",h-14.6)):cylinder(o,"apex_hub_band_"+q,7.9,1.1,(0,0,z),"stainless",48,.3)
  cylinder(o,"apex_cap",8.2,3.0,(0,0,h-1.5),m,40,8.0)
+ cylinder(o,"hub_base_plate",5.0,1.2,(0,0,h-16.4),m,40,.4)
  cylinder(o,"hook_drop_rod",1.1,10.0,(0,0,h-20.5),"stainless",20,.3)
  cylinder(o,"hook_rod_nut",2.2,2.0,(0,0,h-17.0),"stainless",6,.3)
  ez=h-27.3
@@ -156,19 +180,35 @@ def stand(p):
  line(o,"rope_bridle_loop",loop+[loop[0]],7,rope)
  bz=lz-1.6-1.2
  cylinder(o,"rope_gather_lashing",1.6,3.5,(0,0,bz),rope,24,.5)
- # spreader bar with the cloth sleeve wrapped round it
- zb=h*.55;zs=h*.32;xr=w*.442;xe=w*.485
+ # spreader bar (sized to clear the front legs) with the cloth sleeve wrapped round it
+ zb=h*.50;zs=h*.30;xr=w*.268;xe=w*.285
  line(o,"wooden_spreader",[(-xe,0,zb),(xe,0,zb)],20,"walnut")
  for side,sx in (("left",-1),("right",1)):
   cylinder(o,"spreader_end_cap_"+side,2.5,1.6,(sx*(xe+.5),0,zb),"walnut",24,.5).rotation_euler=(0,math.pi/2,0)
- line(o,"hammock_back_sling",[(-w*.395,0,zb),(w*.395,0,zb)],29,fabric)
+ line(o,"hammock_back_sling",[(-w*.25,0,zb),(w*.25,0,zb)],29,fabric)
+ for side,sx in (("left",-1),("right",1)):
+  sl=[(sx*w*.25,3.05*math.sin(math.tau*k/28),zb+3.05*math.cos(math.tau*k/28)) for k in range(28)]
+  line(o,"sleeve_stitch_"+side,sl+[sl[0]],10,thread)
  V,F,top,bot,N3,C=sling_mesh(w,zb,zs);M=len(top);NU=len(top[0]);t=FABRIC_T
  mesh_object(o,"curved_seat_sling",V,F,[fabric])
  mid=lambda j,i:tuple(V[top[j][i]][k]-N3[j][i][k]*t/2 for k in range(3))
- # rolled hems: rope channel along the front lip, narrow hems along both free sides
+ up=lambda j,i:tuple(V[top[j][i]][k]+N3[j][i][k]*.05 for k in range(3))
+ dn=lambda j,i:tuple(V[bot[j][i]][k]-N3[j][i][k]*.05 for k in range(3))
+ # rolled hems: rope channel along the front lip, rolled hems along both free sides
  line(o,"front_lip_hem",[mid(M-1,i) for i in range(NU)],9,fabric)
  for nm,i in (("left",0),("right",NU-1)):
   line(o,"side_hem_"+nm,[mid(j,i) for j in range(M)],5,fabric)
+ # contrast top-stitching on both faces: inside the side hems and front hem, under the sleeve
+ # and on both sides of the welted seam where the back panel is joined to the seat panel
+ S=[0.0]
+ for j in range(1,M):S.append(S[-1]+math.hypot(C[j][0]-C[j-1][0],C[j][1]-C[j-1][1]))
+ js=min(range(M),key=lambda j:abs(S[j]-6.0));jm=min(range(M//3,M),key=lambda j:abs(C[j][1]-(zs+12)))
+ for fn,f in (("face",up),("back",dn)):
+  for nm,i in (("left",3),("right",NU-4)):line(o,"side_stitch_%s_%s"%(nm,fn),[f(j,i) for j in range(js,M-2)],6,thread)
+  line(o,"front_stitch_"+fn,[f(M-3,i) for i in range(3,NU-3)],6,thread)
+  if fn=="face":
+   for q,jj in (("a",jm-1),("b",jm+1)):line(o,"panel_seam_stitch_%s_%s"%(q,fn),[f(jj,i) for i in range(3,NU-3)],6,thread)
+ line(o,"panel_seam_welt",[mid(jm,i) for i in range(NU)],7.5,fabric)
  for side,sx,i in (("left",-1,0),("right",1,NU-1)):
   x=sx*xr;corner=mid(M-1,i)
   line(o,"suspension_rope_"+side,[(sx*.6,0,bz-1.0),(x,0,zb+1.0)],7,rope)
@@ -183,5 +223,5 @@ def stand(p):
  return o
 def install(register):
  p={"width":number("width",95,80,118,"Hammock seat occupied width"),"height":number("height",192,170,215,"Tripod overall height"),"span":number("span",165,145,195,"Tripod outer ground footprint across (widest, incl. floor grips)"),"frame":choice("metal_dark",("metal_dark","stainless","brass"),"Standalone mast material"),"fabric":choice("sofa_fabric",("sofa_fabric","linen_oat","fabric_clay"),"Suspended sling"),"rope":choice("linen_oat",("linen_oat","fabric_ink"),"Rope approximation")}
- md={"bbox_cm":{"min":[-82.5,-50.167,0],"max":[82.5,94.335,192],"size":[165,144.502,192]},"mount":"floor","role":"seating","clearance_cm":{"perimeter":85},"support_surfaces":[],"description":"Independent three-leg hanging chair with ropes, spreader and curved upholstered sling. Structural safety load must be tested by real manufacturer."}
+ md={"bbox_cm":{"min":[-82.5,-34.26,0],"max":[82.5,119.068,192],"size":[165,153.328,192]},"mount":"floor","role":"seating","clearance_cm":{"perimeter":85},"support_surfaces":[],"description":"Independent three-leg hanging chair with ropes, spreader and curved upholstered sling. Structural safety load must be tested by real manufacturer."}
  register("hammock_chair","stand",stand,p,md,[{"relation":"floor","description":"Dedicated level space and large swing clearance; this 3D design is non-load-rated."}],catalog_label_params=["height","width","fabric"])
