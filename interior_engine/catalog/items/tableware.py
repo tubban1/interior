@@ -500,14 +500,49 @@ def _ps_spoon(V, F, FM, L=20.0):
         FM += [0] * seg
 
 
+def _ps_napkin(o, part, W, D, mat, x, y, z=0.0, layers=3, th=.2, loft=2.4):
+    """place_setting only (2026-11-19 r15, review: napkin a flat slab with minimal folds). A
+    Z-folded linen napkin: three lofted layers (centre spacing 2.4 x the cloth thickness) joined
+    by round fold rolls at both ends, the top layer stopping short so the stepped edges read. The
+    upper layers droop softly towards the side edges (0 at the centre line, where the fork rests)
+    with a gentle lengthwise wave, and the side edges ripple in plan. The droop ramps in with
+    height over one layer spacing (max slope 0.4 < 1) and never exceeds the 2.8 mm air gap above
+    the flat bottom layer, so no layer or fold overtakes another."""
+    gap = th * loft
+    half = D / 2 - gap / 2
+    P = _line((-half, th / 2), (half, th / 2), 1.0)
+    for k in range(1, layers):
+        z0 = th / 2 + (k - 1) * gap
+        fwd = k % 2 == 1
+        cy = half if fwd else -half
+        P += _arc(cy, z0 + gap / 2, gap / 2, -math.pi / 2 if fwd else 3 * math.pi / 2, math.pi / 2, 9)[1:]
+        end = -cy if k < layers - 1 else -cy * .78
+        P += _line((cy, z0 + gap), (end, z0 + gap), 1.0)[1:]
+
+    def deform(xx, yy, zz, i, nrm):
+        xn = 2 * xx / W
+        wz = min(1.0, max(0.0, (zz - th / 2) / gap))
+        dz = wz * (.1 * (math.cos(2.4 * xn) - 1) + .07 * xn * xn * math.sin(.55 * yy + 1.3 * xn))
+        return (xx + .12 * xn * xn * math.sin(.45 * yy + .7), yy + .12 * math.sin(2.7 * xn + 1.1), zz + dz)
+    Vn, Fn = _sheet(P, W, 40, lambda xx, i: th, deform)
+    _offset(mesh_object(o, part, Vn, Fn, [mat]), x, y, z)
+    return th + (layers - 1) * gap
+
+
 def place_setting(p):
     """2026-11-19 r13 (review: faceted opaque glass, spade-shaped spoon, fork stranded far left on
-    the napkin, plain matte dishes): the glass is the approved clear tumbler / clear wine glass
-    of tableware/glass (alpha-blended clear glass + clear water), the spoon has a real oval
-    dished bowl, the cutlery follows the classic layout (fork on the napkin just left of the
-    plate, knife then spoon on the right, all handle ends on one line 1.5 cm in from the plate
-    front, glass above the knife tip), and plate and bowl have a glossy glaze with a darker
-    glazed lip."""
+    the napkin, plain matte dishes): the spoon has a real oval dished bowl, the cutlery follows the
+    classic layout, and plate and bowl have a glossy glaze with a darker glazed lip.
+    2026-11-19 r15 (review: spoon bowl overlapping the glass, knife tip against the plate rim,
+    ghostly glass with a flat blue water block, flat slab napkin):
+    - knife edge now faces the plate (straight spine outside), handle 4 cm off the plate rim
+      line, spoon 5 cm beyond it;
+    - handle ends on the plate front line (y = -14), so the knife tip (y 9) and spoon bowl
+      (y <= 6) stop 9-12 cm short of the glass, which stands above the knife tip (x R+3,
+      y 22): no cutlery lies under, behind or visually against it in the QA views;
+    - the tumbler is the r14 tableware/glass tumbler (rolled rim bead, thick base with punt,
+      denser rim / base films, transmissive water with a meniscus), moved into place;
+    - the napkin is a lofted three-layer Z-fold (_ps_napkin)."""
     o = root("tableware_place_setting")
     D = p["plate_diameter"]; R = D / 2
     cer, met = p["ceramic"], p["cutlery"]
@@ -522,25 +557,31 @@ def place_setting(p):
         _ps_glaze(_offset(glazed(o, "bowl", bprof, cer, 72), 0, 0, top), cer, bprof, 72, range(lip, lip + 6))
     nap_x = -(R + 8.0)
     nap_top = 0.0
-    y0 = -11.0                                   # common line of the handle ends
+    y0 = -14.0                                   # common line of the handle ends (plate front edge)
     if p["napkin"] == "left":
-        napkin(o, "napkin", 13, 21, p["napkin_fabric"], nap_x, -1.0)
-        nap_top = .18 * 2 + .29
+        nap_top = _ps_napkin(o, "napkin", 13, 21, p["napkin_fabric"], nap_x, -3.5)
     fV, fF, fM = [], [], []
     fork(fV, fF, fM)
     fx = nap_x if p["napkin"] == "left" else -(R + 3.2)
     mesh_object(o, "fork", [(a + fx, b + y0, c + nap_top) for a, b, c in fV], fF, [met])
     kV, kF, kM = [], [], []
     knife(kV, kF, kM)
-    mesh_object(o, "knife", [(-a + R + 3.0, b + y0, c) for a, b, c in kV], kF, [met])
+    mesh_object(o, "knife", [(a + R + 4.0, b + y0, c) for a, b, c in kV], kF, [met])
     sV, sF, sM = [], [], []
     _ps_spoon(sV, sF, sM)
-    mesh_object(o, "spoon", [(a + R + 7.0, b + y0, c) for a, b, c in sV], sF, [met])
+    mesh_object(o, "spoon", [(a + R + 9.0, b + y0, c) for a, b, c in sV], sF, [met])
     if p["napkin"] == "on_plate":
-        napkin(o, "napkin", 12, 20, p["napkin_fabric"], 0, 0, top if p["bowl"] == "off" else top + 5.4)
-    if p["glass"] != "none":
-        gy = y0 + 23.0 + 4.6 if p["glass"] != "wine" else y0 + 23.0 + 4.4
-        build_glass(o, "glass", p["glass"], 1.0, 2.5, .6 if p["glass"] != "wine" else .35, R + 3.5, gy, hero=True)
+        _ps_napkin(o, "napkin", 12, 20, p["napkin_fabric"], 0, 0, top if p["bowl"] == "off" else top + 5.4)
+    gx, gy = R + 3.0, 22.0
+    if p["glass"] == "tumbler":
+        before = set(o.children)
+        gR, gH = GLASS_SIZES["tumbler"]
+        _r14_tumbler(o, "glass", gR, gH, .25, .6)
+        for ob in o.children:
+            if ob not in before:
+                ob.location = (gx / 100, gy / 100, 0.0)
+    elif p["glass"] == "wine":
+        build_glass(o, "glass", "wine", 1.0, 2.5, .35, gx, gy + .6, hero=True)
     set_dynamic(o, decor=decor_meta(o, "tableware", "rect", "surface", groups=0))
     return o
 
@@ -717,7 +758,7 @@ def install(register):
           "cutlery": choice("stainless", METALS, "Cutlery finish"),
           "napkin_fabric": choice("linen_oat", NAPKINS, "Napkin fabric")}
     register("tableware", "place_setting", place_setting, pp,
-             {"bbox_cm": {"min": [-30, -14, 0], "max": [29, 21, 10], "size": [59, 35, 10]}, "mount": "surface",
+             {"bbox_cm": {"min": [-28.12, -14.21, 0], "max": [24.6, 25.75, 9.5], "size": [52.72, 39.96, 9.5]}, "mount": "surface",
               "clearance_cm": {"front": 35}, "support_surfaces": [], "role": "decor",
               "description": "One place setting as a single item: dinner plate, bowl, folded napkin with fork, knife (edge to the plate), spoon and a water glass. Origin = plate centre; diner on -Y.",
               "decor": {"category": "tableware", "footprint_cm": [59, 35], "footprint_area_cm2": 2065, "footprint_shape": "rect", "groups": 0, "host_surface": "surface", "canopy_cm": [59, 35]}},

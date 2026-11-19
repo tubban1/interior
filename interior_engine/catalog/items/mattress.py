@@ -16,18 +16,74 @@ def _woven(base,key,ramp=None,pitch=.5,bump=.9,rough=None):
   for n in m.node_tree.nodes:
    if n.type=="TEX_WAVE":n.inputs["Scale"].default_value*=pitch
  return m
-def _quilt_panel(o,part,w,l,zb,ze,amp,mat,cell=15.0):
- """Closed quilted top panel: flat underside at zb, top heightfield = ze at every quilt seam and
- at the border, rising by `amp` to a rounded puff in the middle of each ~15 cm quilt cell."""
- nx=max(3,int(round(w/cell)));ny=max(5,int(round(l/cell)));sp=8
- NX,NY=nx*sp,ny*sp
+def _rr_ring(a,b,r,pitch=None,spc=8,nc=10):
+ """Counter-clockwise rounded-rectangle outline (half sizes a,b, corner radius r) as
+ (x,y,nx,ny,rib) samples. With `pitch`, each straight side carries whole vertical quilt channels
+ (rib 0 at every stitch line and at the corners, 1 exactly on a sampled channel crown)."""
+ cx,cy=a-r,b-r;P=[]
+ sides=(((-cx,-b),(1,0),(0,-1),2*cx,(cx,-cy),-math.pi/2),((a,-cy),(0,1),(1,0),2*cy,(cx,cy),0.0),
+        ((cx,b),(-1,0),(0,1),2*cx,(-cx,cy),math.pi/2),((-a,cy),(0,-1),(-1,0),2*cy,(-cx,-cy),math.pi))
+ for (sx,sy),(dx,dy),(nx,ny),L,(ox,oy),a0 in sides:
+  nch=max(1,int(round(L/pitch))) if pitch else 1;M=nch*spc if pitch else max(2,int(L/4))
+  for i in range(M):
+   u=i/M;rib=abs(math.sin(math.pi*nch*u))**.6 if pitch else 0.0
+   P.append((sx+dx*L*u,sy+dy*L*u,nx,ny,rib))
+  for k in range(nc):
+   t=a0+math.pi/2*k/nc;P.append((ox+r*math.cos(t),oy+r*math.sin(t),math.cos(t),math.sin(t),0.0))
+ return P
+def _recalc(ob):
+ bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:]);bm.to_mesh(ob.data);bm.free();ob.data.update()
+ return ob
+def _border(o,part,w,l,hb,rc,amp,mat):
+ """Upholstered side border as one closed body: rounded plan corners, a soft 1.5 cm bottom roll,
+ a 0.8 cm top roll and vertical stitched quilt channels (amp cm deep) on every straight side."""
+ ring=_rr_ring(w/2-amp,l/2-amp,rc,pitch=5.5)
+ rb,rt=1.5,.8;prof=[]
+ for k in range(5):
+  f=math.pi/2*k/4;prof.append((rb*(1-math.sin(f)),rb*(1-math.cos(f)),1.0 if k==4 else 0.0))
+ for k in range(1,7):prof.append((0.0,rb+(hb-rt-rb)*k/6,1.0))
+ for k in range(1,5):
+  f=math.pi/2*k/4;prof.append((rt*(1-math.cos(f)),hb-rt+rt*math.sin(f),0.0))
+ N=len(ring);V=[];F=[]
+ for dr,z,wt in prof:
+  for x,y,nx,ny,rib in ring:
+   e=-dr+amp*rib*wt;V.append((x+nx*e,y+ny*e,z))
+ for k in range(len(prof)-1):
+  for i in range(N):
+   j=(i+1)%N;F.append((k*N+i,k*N+j,(k+1)*N+j,(k+1)*N+i))
+ for k,z in ((0,0.0),(len(prof)-1,hb)):
+  c=len(V);V.append((0.0,0.0,z))
+  for i in range(N):F.append((c,k*N+(i+1)%N,k*N+i))
+ ob=_recalc(mesh_object(o,part,V,F,["linen_oat"],smooth=True))
+ use_material(ob,mat)
+ return ob
+def _pillow_top(o,part,ap,bp,R,cx,cy,zb,ze,h,mat,cell=15.0,sp=12):
+ """Quilted pillow top as one closed body covering the whole mattress: a soft rounded edge roll
+ rises from the piping (ze) to the crown (h) over 5.5 cm; on the crown the cover is drawn down
+ into straight quilt seams on a ~15 cm square grid and pinched into a deep tuft dimple at every
+ inner seam crossing (where the buttons sit). Plan corners are rounded (radius R, centre cx,cy)
+ by a square-to-disc remap, so no vertex is merged and the grid stays regular."""
+ nx=max(3,int(round(2*ap/cell)));ny=max(5,int(round(2*bp/cell)))
+ NX,NY=nx*sp,ny*sp;roll=5.5;sx,sy=2*ap/nx,2*bp/ny
+ def zt(x,y):
+  d=min(ap-abs(x),bp-abs(y))
+  base=ze+(h-ze)*math.sqrt(max(0.0,1-(1-d/roll)**2)) if d<roll else h
+  q=min(1.0,max(0.0,(d-1.0)/(roll+3.0)));q=q*q*(3-2*q)
+  fx=(x+ap)/sx;fy=(y+bp)/sy
+  gx=(fx-round(fx))*sx;gy=(fy-round(fy))*sy
+  seam=max(math.exp(-(gx/1.1)**2),math.exp(-(gy/1.1)**2))
+  ix,iy=int(round(fx)),int(round(fy))
+  dim=math.exp(-(gx*gx+gy*gy)/2.3**2) if 0<ix<nx and 0<iy<ny else 0.0
+  return base-q*(1.5*seam+1.4*dim)
+ def plan(x,y):
+  dx,dy=abs(x)-cx,abs(y)-cy
+  if dx>1e-9 and dy>1e-9:
+   f=max(dx,dy)/math.hypot(dx,dy);return math.copysign(cx+dx*f,x),math.copysign(cy+dy*f,y)
+  return x,y
  V=[];F=[]
  for j in range(NY+1):
-  v=j/NY;fv=(j%sp)/sp
   for i in range(NX+1):
-   u=i/NX;fu=(i%sp)/sp
-   puff=(math.sin(math.pi*fu)*math.sin(math.pi*fv))**.8
-   V.append((-w/2+w*u,-l/2+l*v,ze+amp*puff))
+   x=-ap+2*ap*i/NX;y=-bp+2*bp*j/NY;px,py=plan(x,y);V.append((px,py,zt(x,y)))
  top=len(V)
  for j in range(NY+1):
   for i in range(NX+1):
@@ -35,59 +91,76 @@ def _quilt_panel(o,part,w,l,zb,ze,amp,mat,cell=15.0):
  for j in range(NY):
   for i in range(NX):
    a=j*(NX+1)+i
-   F.append((a,a+1,a+NX+2,a+NX+1))
-   F.append((top+a,top+a+NX+1,top+a+NX+2,top+a+1))
+   F.append((a,a+1,a+NX+2,a+NX+1));F.append((top+a,top+a+NX+1,top+a+NX+2,top+a+1))
  ring=[i for i in range(NX)]+[NX+j*(NX+1) for j in range(NY)]+[NY*(NX+1)+NX-i for i in range(NX)]+[(NY-j)*(NX+1) for j in range(NY)]
  for k in range(len(ring)):
-  a,b=ring[k],ring[(k+1)%len(ring)]
-  F.append((top+a,top+b,b,a))
- ob=mesh_object(o,part,V,F,[mat],smooth=True)
- bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:]);bm.to_mesh(ob.data);bm.free();ob.data.update()
- return ob,nx,ny
+  a,b=ring[k],ring[(k+1)%len(ring)];F.append((top+a,top+b,b,a))
+ ob=_recalc(mesh_object(o,part,V,F,["linen_oat"],smooth=True))
+ use_material(ob,mat)
+ tufts=[(-ap+sx*i,-bp+sy*j,zt(-ap+sx*i,-bp+sy*j)) for i in range(1,nx) for j in range(1,ny)]
+ return ob,tufts
+def _strap(o,part,s,y0,zc,xw,L,bow,th,hw,mat,K=16):
+ """Webbing carry handle: a flat strap (th thick, 2*hw tall) whose ends are sewn into the border
+ and whose middle bows out `bow` cm (centre line) from the border face at x=s*xw."""
+ V=[];F=[];pts=[]
+ for i in range(K+1):
+  t=i/K;pts.append((s*(xw-.3+(bow+.3)*math.sin(math.pi*t)**.8),y0+(t-.5)*L))
+ for i,(x,y) in enumerate(pts):
+  a=pts[max(0,i-1)];b=pts[min(K,i+1)];tx,ty=b[0]-a[0],b[1]-a[1];n=math.hypot(tx,ty);nx,ny=ty/n,-tx/n
+  if nx*s<0:nx,ny=-nx,-ny
+  for e,z in ((-1,-1),(1,-1),(1,1),(-1,1)):V.append((x+nx*e*th/2,y+ny*e*th/2,zc+z*hw))
+ for i in range(K):
+  for c in range(4):
+   d=(c+1)%4;F.append((4*i+c,4*i+d,4*(i+1)+d,4*(i+1)+c))
+ F.append((0,1,2,3));F.append((4*K+3,4*K+2,4*K+1,4*K))
+ return _recalc(mesh_object(o,part,V,F,[mat],smooth=False,bevel_mm=.8))
 def single(p):
  # 2026-11-18 repair r11: upholstered border box + quilted heightfield top, buttons, piping, handles.
- # 2026-11-19 repair r13 (weave unreadable: top a blown-out white slab, side flat beige; tufting
- # tiny and sparse; handles barely visible slits):
- # - Form-local woven ticking: the default cotton_white top renders as a coarse off-white woven
- #   ticking (linen_sheer graph, darker thread ramp, stronger bump); the border fabric gets a
- #   coarser, higher-contrast weave. Non-default choices keep their own colour, woven coarser.
- # - quilt: 15 cm cells, puffs 3.3 cm deep (seams sit 2 mm above the border top, the crown stays at
- #   the declared thickness), rounder puff profile, bigger tuft buttons set into each seam crossing.
- # - real webbing carry handles: stitched patch on the border, two end tabs and a strap that
- #   stands 1 cm off the side (bbox x grows to +/-(w/2+1.45)), in a darker binding tone.
+ # 2026-11-19 repair r13: Form-local woven ticking, 15 cm quilt, webbing handles.
+ # 2026-11-19 repair r15 (review: buttons read as a diagonal lattice off the quilt squares; top a
+ # thin scalloped crown on a hard box with a lip; flat tan border; handles like pasted plates):
+ # - the pillow top now spans the whole mattress with a 5.5 cm rounded edge roll from the piping
+ #   to a level crown; the quilting is drawn INTO the crown (seam channels + a deep tuft dimple
+ #   at every inner seam crossing) so the silhouette is a soft roll, not scallops, and every
+ #   button sits in its own dimple exactly on a square-grid crossing;
+ # - the border is one rounded-corner body with vertical stitched quilt channels, soft top and
+ #   bottom rolls and contrast piping covering both joins;
+ # - handles are real bowed webbing straps sewn on with box-stitched end patches.
  o=root("mattress_single");w=p["width"];l=p["length"];h=p["thickness"];c=p["fabric"]
  hb=h-3.5                                   # border (side fabric) height
- core=soft(o,"upholstered_core",(w,l,hb),(0,0,hb/2),c,round_cm=2.5)
+ amp,rc=.35,4.0                             # border channel depth; plan corner radius
  if c=="linen_oat":
-  use_material(core,_woven("linen_oat","mattress_border_weave_r13",ramp=("#93805F","#D2C0A0"),pitch=.55,bump=.85))
+  bmat=_woven("linen_oat","mattress_border_weave_r15",ramp=("#9C8A6C","#DDCDB1"),pitch=.55,bump=.9)
  else:
-  use_material(core,_woven(c,"mattress_border_weave_r13_"+c,pitch=.55,bump=.8))
- inset=.8
- ze=hb+.2                                   # seam level just above the border top (never hidden by it)
- top,nx,ny=_quilt_panel(o,"quilted_pillow_top",w-2*inset,l-2*inset,hb-1.5,ze,h-ze,p["quilt"])
+  bmat=_woven(c,"mattress_border_weave_r13_"+c,pitch=.55,bump=.8)
+ core=_border(o,"upholstered_core",w,l,hb,rc,amp,bmat)
  if p["quilt"]=="cotton_white":
-  use_material(top,_woven("linen_sheer","mattress_ticking_r13",ramp=("#C9BFAD","#EFEAE0"),pitch=.42,bump=1.0,rough=.9))
+  qmat=_woven("linen_sheer","mattress_ticking_r13",ramp=("#C9BFAD","#EFEAE0"),pitch=.42,bump=1.0,rough=.9)
  else:
-  use_material(top,_woven(p["quilt"],"mattress_quilt_weave_r13_"+p["quilt"],pitch=.5,bump=.85))
- tw,tl=w-2*inset,l-2*inset
+  qmat=_woven(p["quilt"],"mattress_quilt_weave_r13_"+p["quilt"],pitch=.5,bump=.85)
+ ccx,ccy=w/2-amp-rc,l/2-amp-rc                # common plan corner centre
+ top,tufts=_pillow_top(o,"quilted_pillow_top",w/2-.05,l/2-.05,rc+amp-.05,ccx,ccy,hb-.6,hb+.35,h,qmat)
+ dark=p["binding"]=="linen_oat"
+ pipe=material_variant("linen_oat","mattress_piping_r15",ramp=("#857258","#AE9B7C"),rough=.84) if dark else None
+ strap=material_variant("linen_oat","mattress_handle_webbing_r13",ramp=("#5E5143","#8A7A64"),rough=.86) if dark else None
  k=0
- for i in range(1,nx):
-  for j in range(1,ny):
-   x=-tw/2+tw*i/nx;y=-tl/2+tl*j/ny
-   cylinder(o,"tuft_button_%03d"%k,1.1,.7,(x,y,ze+.15),p["binding"],16,2);k+=1
- # top cord covers the panel / border join; bottom cord sits on the lower rounded shoulder
- for z,e,name in ((hb+.1,inset,"top"),(1.0,1.0,"bottom")):
-  ex,ey=w/2-e,l/2-e
-  pts=[(-ex,-ey,z),(ex,-ey,z),(ex,ey,z),(-ex,ey,z),(-ex,-ey,z)]
-  line(o,"stitched_edge_"+name,pts,7,p["binding"])
- strap=material_variant("linen_oat","mattress_handle_webbing_r13",ramp=("#5E5143","#8A7A64"),rough=.86) if p["binding"]=="linen_oat" else None
+ for x,y,z in tufts:
+  b=cylinder(o,"tuft_button_%03d"%k,1.25,.8,(x,y,z+.2),p["binding"],16,2);k+=1
+  if pipe is not None:use_material(b,pipe)
+ # piping: top cord covers the pillow-top / border join, bottom cord sits on the lower roll
+ for z,e,name in ((hb-.15,.5,"top"),(1.2,.45,"bottom")):
+  ring=_rr_ring(w/2-e,l/2-e,rc+amp-e,nc=12)
+  pts=[(x,y,z) for x,y,_,_,_ in ring];pts.append(pts[0])
+  cord=line(o,"stitched_edge_"+name,pts,e*10,p["binding"])
+  if pipe is not None:use_material(cord,pipe)
  for side,s in (("left",-1),("right",1)):
   for j,y in enumerate((-l/4,l/4)):
-   tag=side+str(j)
-   parts=[cube(o,"carry_handle_patch_"+tag,(.4,21,5.2),(s*w/2,y,hb*.5),p["binding"],.8),
-          cube(o,"carry_handle_"+tag,(.5,16,3.2),(s*(w/2+1.2),y,hb*.5),p["binding"],1.2)]
-   for k2,dy in enumerate((-7,7)):
-    parts.append(cube(o,"carry_handle_tab_%s_%d"%(tag,k2),(1.75,3,3.6),(s*(w/2+.575),y+dy,hb*.5),p["binding"],.8))
+   tag=side+str(j);zc=hb*.5
+   parts=[_strap(o,"carry_handle_"+tag,s,y,zc,w/2,16,1.27,.36,1.5,p["binding"])]
+   for k2,dy in enumerate((-8,8)):
+    parts.append(cube(o,"carry_handle_tab_%s_%d"%(tag,k2),(.8,4.0,4.4),(s*(w/2-.1),y+dy,zc),p["binding"],1.5))
+    xs=s*(w/2+.33);pts=[(xs,y+dy+u*1.55,zc+v*1.75) for u,v in ((-1,-1),(1,-1),(1,1),(-1,1),(-1,-1))]
+    parts.append(line(o,"carry_handle_stitch_%s_%d"%(tag,k2),pts,.7,p["binding"]))
    if strap is not None:
     for ob in parts:use_material(ob,strap)
  set_dynamic(o,component_rules={"fixed_parts":["upholstered_core","quilted_pillow_top"],"repeat_modules":["tuft_button_%03d"%i for i in range(k)],"stretch_zone":["upholstered_core","quilted_pillow_top"],"material_slots":{"cover":"fabric","quilt":"fabric","binding":"fabric"}})
