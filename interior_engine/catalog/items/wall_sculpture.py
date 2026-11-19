@@ -32,50 +32,55 @@ from interior_engine.catalog.items._decor import mesh_object
 #   each hoop (a band that reads 1.5-4 cm wide from the front), the width swells, and the hoop
 #   line wobbles slightly out of round;
 # - the metal is a softer satin graphite (rougher, lighter ramp) instead of dark chrome.
+#
+# 2026-11-19 r17 (review: bands crossed each other at the lower left and read as tangled; the
+# twist made the hoops look tilted at random angles; standoff pegs ended in bare discs in the air;
+# the brass hoop hung on one small block):
+# - the hoops are now one coplanar family of forged flat bars with a constant rounded-rectangle
+#   section (no twist, no wobble), each internally tangent to the next, so no band ever crosses
+#   another -- a clean eccentric "orbit" composition;
+# - every tangency is wrapped by a long welded saddle collar enclosing both bars (brass for the
+#   brass hoop), so each joint is visibly a forged weld;
+# - each standoff is a tube hidden behind its bar, welded to it with a flange, ending on a square
+#   wall plate fixed with two screws (a readable wall bracket instead of a floating disc).
 RINGS = (.97, .72, .50, .30)
 TOUCH = (250, 30, 150)
 STANDOFFS = ((0, 90), (0, 210), (0, 330), (1, 115), (2, 295), (3, 335))
-WOB = .012
-T = .5
+BW = 2.4      # in-plane bar width (cm)
+BD = 1.6      # bar depth (cm)
+GAP = .05     # clearance between tangent bars inside the collar
 
 
-def _centres(ov):
+def _centres(sx, sz):
     c = [(0.0, 0.0)]
     for k, deg in enumerate(TOUCH):
-        a = math.radians(deg); dd = RINGS[k] - RINGS[k + 1] - ov
-        c.append((c[-1][0] + dd * math.cos(a), c[-1][1] + dd * math.sin(a)))
+        a = math.radians(deg); u = (math.cos(a), math.sin(a))
+        # offset so the two bars' facing edges are BW + GAP apart (centreline to centreline)
+        delta = (BW + GAP) * math.hypot(u[0] / sx, u[1] / sz)
+        dd = RINGS[k] - RINGS[k + 1] - delta
+        c.append((c[-1][0] + dd * u[0], c[-1][1] + dd * u[1]))
     return c
 
 
-def _frame(cx, cz, r, sx, sz, k, f):
-    """Centreline point, in-plane normal, ribbon width and twist at hoop angle f."""
-    rr = r * (1 + WOB * math.sin(3 * f + 2.1 * k))
-    px, pz = (cx + rr * math.cos(f)) * sx, (cz + rr * math.sin(f)) * sz
+def _frame(cx, cz, r, sx, sz, f):
+    """Centreline point and in-plane unit normal at hoop angle f."""
+    px, pz = (cx + r * math.cos(f)) * sx, (cz + r * math.sin(f)) * sz
     nx, nz = math.cos(f) / sx, math.sin(f) / sz
     ln = math.hypot(nx, nz)
-    W = 3.0 + .8 * math.sin(2 * f + 1.3 * k) + .25 * math.sin(5 * f + k)
-    th = math.radians(55 + 30 * math.sin(2 * f + 1.7 * k + .6))
-    return px, pz, nx / ln, nz / ln, W, th
+    return px, pz, nx / ln, nz / ln
 
 
-def _extent(W, th):
-    """Half extents of the twisted section: (in-plane radial, along Y)."""
-    return (W * math.sin(th) + T * math.cos(th)) / 2, (W * math.cos(th) + T * math.sin(th)) / 2
-
-
-def _ribbon(o, part, cx, cz, r, sx, sz, y0, k, mat, n=192, ch=.1):
-    """Closed hand-formed ribbon hoop: rounded-rectangle section twisting about the centreline."""
+def _ribbon(o, part, cx, cz, r, sx, sz, y0, mat, n=200, ch=.18):
+    """Closed forged flat-bar hoop with a constant rounded-rectangle section."""
     V, F = [], []
-    sec = None
+    a, b = BW / 2, BD / 2
+    sec = [(a, -b + ch), (a, b - ch), (a - ch, b), (-a + ch, b),
+           (-a, b - ch), (-a, -b + ch), (-a + ch, -b), (a - ch, -b)]
     for i in range(n):
         f = 2 * math.pi * i / n
-        px, pz, nx, nz, W, th = _frame(cx, cz, r, sx, sz, k, f)
-        sec = [(T / 2, -W / 2 + ch), (T / 2, W / 2 - ch), (T / 2 - ch, W / 2), (-T / 2 + ch, W / 2),
-               (-T / 2, W / 2 - ch), (-T / 2, -W / 2 + ch), (-T / 2 + ch, -W / 2), (T / 2 - ch, -W / 2)]
-        c, s = math.cos(th), math.sin(th)
+        px, pz, nx, nz = _frame(cx, cz, r, sx, sz, f)
         for q, yy in sec:
-            qq, yv = q * c - yy * s, q * s + yy * c
-            V.append((px + nx * qq, y0 + yv, pz + nz * qq))
+            V.append((px + nx * q, y0 + yy, pz + nz * q))
     m = len(sec)
     for i in range(n):
         j = (i + 1) % n
@@ -90,28 +95,22 @@ def _ribbon(o, part, cx, cz, r, sx, sz, y0, k, mat, n=192, ch=.1):
 
 
 def layout(w, d, h):
-    """Pure geometry (no bpy): hoops, clamp boxes and standoff points for the given size."""
-    m = 1.4
-    sx, sz = (w / 2 - m) / (RINGS[0] * (1 + WOB)), (h / 2 - m) / (RINGS[0] * (1 + WOB))
-    zc = h * .5
-    cs = _centres(.35 / min(sx, sz))
-    hoops = [(r, cx, cz + zc / sz) for r, (cx, cz) in zip(RINGS, cs)]
+    """Pure geometry (no bpy): hoops, collar boxes and standoff points for the given size."""
+    sx, sz = (w / 2 - BW / 2) / RINGS[0], (h / 2 - BW / 2) / RINGS[0]
+    cs = _centres(sx, sz)
+    hoops = [(r, cx, cz + (h / 2) / sz) for r, (cx, cz) in zip(RINGS, cs)]
     clamps = []
     for k, deg in enumerate(TOUCH):
         f = math.radians(deg)
-        a = _frame(hoops[k][1], hoops[k][2], hoops[k][0], sx, sz, k, f)
-        b = _frame(hoops[k + 1][1], hoops[k + 1][2], hoops[k + 1][0], sx, sz, k + 1, f)
-        ea, eb = _extent(a[4], a[5]), _extent(b[4], b[5])
-        nx, nz = a[2], a[3]
-        # radial interval covered by both sections, measured along the outer hoop's normal
-        ra, rb = 0.0, (b[0] - a[0]) * nx + (b[1] - a[1]) * nz
-        lo, hi = min(ra - ea[0], rb - eb[0]), max(ra + ea[0], rb + eb[0])
-        mid = (lo + hi) / 2
-        clamps.append((k, a[0] + nx * mid, a[1] + nz * mid, nx, nz, hi - lo + .5, 2.0 * max(ea[1], eb[1]) + .5))
+        a = _frame(hoops[k][1], hoops[k][2], hoops[k][0], sx, sz, f)
+        b = _frame(hoops[k + 1][1], hoops[k + 1][2], hoops[k + 1][0], sx, sz, f)
+        mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        span = math.hypot(a[0] - b[0], a[1] - b[1]) + BW + .9
+        clamps.append((k, mx, mz, a[2], a[3], span))
     stands = []
     for k, deg in STANDOFFS:
         r, cx, cz = hoops[k]
-        fr = _frame(cx, cz, r, sx, sz, k, math.radians(deg))
+        fr = _frame(cx, cz, r, sx, sz, math.radians(deg))
         stands.append((k, fr[0], fr[1]))
     return sx, sz, hoops, clamps, stands
 
@@ -122,28 +121,39 @@ def metal(p):
         sheen = material_variant(t, "sculpture_satin_graphite_r15b", rough=.48, ramp=("#67645B", "#8B877C"))
     else:
         sheen = material_variant(t, "sculpture_satin_r15_" + t, rough=.45)
-    y0 = -d * .2                                     # ribbon mid-plane; the wall is at y = +d/2
+    y0 = -d / 2 + .5 + BD / 2                       # bar mid-plane; collars reach y = -d/2; wall at +d/2
     sx, sz, hoops, clamps, stands = layout(w, d, h)
     for k, (r, cx, cz) in enumerate(hoops):
         if k == 3:
-            _ribbon(o, "brass_ribbon_hoop", cx, cz, r, sx, sz, y0, k, "brass")
+            _ribbon(o, "brass_ribbon_hoop", cx, cz, r, sx, sz, y0, "brass")
         else:
-            use_material(_ribbon(o, "hand_formed_metal_ribbon_%d" % k, cx, cz, r, sx, sz, y0, k, t), sheen)
-    # welded clamp collars wrapping each touching pair of hoops
-    for k, x, z, nx, nz, rad, dy in clamps:
-        c = cube(o, "welded_clamp_%d" % k, (rad, dy, 2.2), (x, y0, z), "brass" if k == 2 else t, 1.2, 2)
+            use_material(_ribbon(o, "hand_formed_metal_ribbon_%d" % k, cx, cz, r, sx, sz, y0, t), sheen)
+    # long welded saddle collars wrapping each tangent pair of bars
+    for k, x, z, nx, nz, span in clamps:
+        brass = k == 2
+        c = cube(o, "welded_clamp_%d" % k, (span, BD + 1.0, 4.2 if brass else 3.6), (x, y0, z),
+                 "brass" if brass else t, 3, 3)
         c.rotation_euler[1] = math.atan2(-nz, nx)
-        if k != 2:
+        if not brass:
             use_material(c, sheen)
-    # wall standoffs (one or more per hoop) with wall rosettes
+    # wall brackets: weld flange on the bar back, standoff tube, square wall plate, two screws
     yw = d / 2
+    yb = y0 + BD / 2                                 # back face of the bars
+    pt = .6                                          # wall plate thickness
     for j, (k, x, z) in enumerate(stands):
-        yb = y0
-        L = yw - .3 - yb
-        s = cylinder(o, "mounting_standoff_%d" % j, .55, L, (x, yb + L / 2, z), t, 24, .5)
+        fl = cylinder(o, "standoff_weld_flange_%d" % j, 1.05, .5, (x, yb + .2, z), t, 32, 1.2)
+        fl.rotation_euler[0] = math.pi / 2; use_material(fl, sheen)
+        L = (yw - pt) - (yb + .4) + .1
+        s = cylinder(o, "mounting_standoff_%d" % j, .7, L, (x, yb + .4 + L / 2 - .05, z), t, 32, .8)
         s.rotation_euler[0] = math.pi / 2; use_material(s, sheen)
-        rr = cylinder(o, "wall_rosette_%d" % j, 1.8, .4, (x, yw - .2, z), t, 32, .8)
-        rr.rotation_euler[0] = math.pi / 2; use_material(rr, sheen)
+        ps = 3.8                                     # plate kept inside the declared height
+        pz = min(max(z, ps / 2), h - ps / 2)
+        pl = cube(o, "wall_mount_plate_%d" % j, (ps, pt, ps), (x, yw - pt / 2, pz), t, 2, 3)
+        use_material(pl, sheen)
+        for sgn in (-1, 1):
+            sc = cylinder(o, "wall_plate_screw_%d_%d" % (j, (sgn + 1) // 2), .3, .3,
+                          (x + sgn * 1.3, yw - pt - .1, pz), t, 16, .6)
+            sc.rotation_euler[0] = math.pi / 2; use_material(sc, sheen)
     return o
 
 

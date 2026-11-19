@@ -24,6 +24,14 @@ from interior_engine.catalog.items._decor import mesh_object, add_sweep
 from interior_engine.catalog.items.tableware import use_material, _film_segments
 
 
+def _r17_glass_mat(key, color, alpha, rough=.05, spec=.85, ior=1.5):
+    """2026-11-19 r17, water_jug only: the r14 alpha-blended glass recipe (transmission 0.5, high
+    specular) under jug-only names, with a deeper blue-grey tint and higher alpha so the wall,
+    handle and water stay visible against a pale floor in the three.js viewer."""
+    from interior_engine.catalog.items.tableware import _r14_glass_mat
+    return _r14_glass_mat(key, color, alpha, rough=rough, spec=spec, ior=ior)
+
+
 def glass(p):
     """2026-11-19 r15 (review: handle an opaque teal solid; wall grey-green frosted plastic; ragged
     white specks at the waterline; water a flat opaque slab with no meniscus; rim / spout uneven).
@@ -45,8 +53,8 @@ def glass(p):
     o = root("water_jug_glass")
     w, d, h = p["width"], p["depth"], p["height"]
     s = min(w / 22.0, d / 18.0)
-    wall, floor_t, punt, rh = .4, 1.4, .25, .4
-    b = wall * .75                                   # rolled rim bead radius
+    wall, floor_t, punt, rh = .5, 1.2, .25, .4
+    b = wall * .6                                    # rolled rim bead radius
     z_c = h - .55 - b                                # bead centre (bead top h-.55; the lip lifts .5)
     H = z_c
     curve = _spline([(5.0 * s, 0), (5.9 * s, H * .08), (6.6 * s, H * .34), (6.2 * s, H * .6), (5.3 * s, H * .8),
@@ -90,10 +98,10 @@ def glass(p):
 
     seg = 96
     ves = lathe(o, "glass_vessel", prof, "glass", seg)
-    use_material(ves, _r14_glass_mat("jug_r15_glass_wall", "#8FA9B4", .30, spec=1.0))
-    _film_segments(ves, prof, seg, _r14_glass_mat("jug_r15_glass_rim", "#5E7C88", .66),
+    use_material(ves, _r17_glass_mat("jug_r17_glass_wall", "#7C9FAE", .42, spec=1.0))
+    _film_segments(ves, prof, seg, _r17_glass_mat("jug_r17_glass_rim", "#86A7B4", .58, spec=1.0),
                    lambda k, a, c: n_bead0 - 1 <= k < n_bead1)
-    _film_segments(ves, prof, seg, _r14_glass_mat("jug_r15_glass_base", "#C3D5DB", .58),
+    _film_segments(ves, prof, seg, _r17_glass_mat("jug_r17_glass_base", "#9CC0CD", .48, spec=1.0),
                    lambda k, a, c: k < n_heel - 1 or (k >= n_bead1 and max(a[1], c[1]) <= floor_t + 1e-6))
     # pouring lip: pull the top ~16 % of the body (bead included) out and up on +X
     z0l, z1l = H * .84, z_c + b
@@ -102,12 +110,12 @@ def glass(p):
         rr = math.hypot(x, y)
         if rr < 1e-6 or x <= 0:
             continue
-        wa = (x / rr) ** 6
+        wa = (x / rr) ** 10                          # narrow, symmetric about +X
         t = min(1.0, max(0.0, (z - z0l) / (z1l - z0l)))
         k = wa * t * t * (3 - 2 * t)
         if k <= 0:
             continue
-        sc = (rr + 1.7 * s * k) / rr
+        sc = (rr + 1.3 * s * k) / rr
         v.co = (x * sc / 100, y * sc / 100, (z + .5 * k) / 100)
     ves.data.update()
     # applied clear-glass handle on -X: a half-ellipse leaving the wall horizontally at both ends,
@@ -121,11 +129,11 @@ def glass(p):
         xc = xb + (xt - xb) * (th + math.pi / 2) / math.pi
         hp.append((xc - a_r * math.cos(th), 0, zc + b_r * math.sin(th)))
     hp.reverse()
-    radii = [.72 * s * (.85 + .15 * math.sin(math.pi * i / 48)) for i in range(49)]
+    radii = [.85 * s * (.85 + .15 * math.sin(math.pi * i / 48)) for i in range(49)]
     V, F, M = [], [], []
     add_sweep(V, F, M, 0, [Vector(q) for q in hp], radii, 20)
     use_material(mesh_object(o, "large_glass_handle", V, F, ["glass"]),
-                 _r14_glass_mat("jug_r15_glass_handle", "#A3BCC6", .40, spec=1.0))
+                 _r17_glass_mat("jug_r17_glass_handle", "#6F93A2", .62, spec=1.0))
     # still water to 60 % of the inner height, 0.4 mm inside wall / fillet, with a meniscus
     g, men = .04, .12
     top = floor_t + (H - floor_t) * .6
@@ -139,7 +147,7 @@ def glass(p):
     # transmission-0.9 water: in a vessel this large the rig's raytraced refraction turned it into
     # a lens showing a distorted pointed image of the floor / wall horizon, so it is a film here.
     use_material(lathe(o, "glass_water", wp, "water_clear", seg),
-                 _r14_glass_mat("jug_r15_water", "#8EC3D6", .40, rough=.02, spec=.8, ior=1.333))
+                 _r17_glass_mat("jug_r17_water", "#6FAFC8", .50, rough=.02, spec=.9, ior=1.333))
     return o
 
 

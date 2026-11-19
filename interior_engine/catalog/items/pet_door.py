@@ -41,6 +41,47 @@ def _ring(o,part,W,H,iw,ih,y0,y1,zc,mat,bevel,outer1=None):
     return ob
 
 
+def _surround(o,part,W,H,bo,iw,ih,yw,yb,zc,mat,bevel,band=.8):
+    """r17: one-piece surround ring whose wall-face perimeter keeps the exact outer W x H for a
+    straight band (> 2x bevel, so the two edge bevels never meet) before chamfering back to bo at the rear face yb, so the bevel can no
+    longer eat the overall size (r15 measured 44.71 x 64.71 instead of 45 x 65)."""
+    s=1 if yb>yw else -1
+    loops=((yw,(W,H)),(yw+s*band,(W,H)),(yb,bo))
+    V=[];F=[]
+    corners=((-1,-1),(1,-1),(1,1),(-1,1))
+    for y,(oW,oH) in loops:
+        for sx,sz in corners:
+            V.append((sx*oW/2,y,zc+sz*oH/2))
+    for y in (yw,yb):
+        for sx,sz in corners:
+            V.append((sx*iw/2,y,zc+sz*ih/2))
+    O=[[4*k+i for i in range(4)] for k in range(3)]
+    Iw,Ib=[12,13,14,15],[16,17,18,19]
+    for i in range(4):
+        j=(i+1)%4
+        F.append((O[0][i],O[0][j],Iw[j],Iw[i]))
+        F.append((O[2][j],O[2][i],Ib[i],Ib[j]))
+        for k in range(2):
+            F.append((O[k][j],O[k][i],O[k+1][i],O[k+1][j]))
+        F.append((Iw[i],Iw[j],Ib[j],Ib[i]))
+    ob=mesh_object(o,part,V,F,[mat],smooth=False,bevel_mm=bevel)
+    bm=bmesh.new();bm.from_mesh(ob.data)
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
+    bm.to_mesh(ob.data);bm.free();ob.data.update()
+    return ob
+
+
+def _disc(o,part,cx,cz,rx,rz,y0,y1,mat,n=28):
+    """Thin elliptic prism along y (moulded emblem pad), closed with two convex n-gon caps."""
+    V=[(cx+rx*math.cos(2*math.pi*i/n),y,cz+rz*math.sin(2*math.pi*i/n)) for y in (y0,y1) for i in range(n)]
+    F=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
+    ob=mesh_object(o,part,V,F,["glass"],smooth=False)
+    bm=bmesh.new();bm.from_mesh(ob.data)
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
+    bm.to_mesh(ob.data);bm.free();ob.data.update()
+    return use_material(ob,mat)
+
+
 def generate(p):
     """2026-11-19 r15 (review: flap a flat opaque dark slab with no hinge / magnet detail; side view
     showed odd thin flange tabs and an asymmetric tunnel): the liner is now a thick sleeve stepping
@@ -58,8 +99,9 @@ def generate(p):
     for side,sy in (("front",-1),("rear",1)):
         y0,y1=sorted((sy*d/2,sy*(d/2-ft)))
         # moulded architrave profile: full size on the wall face, chamfered back to the sleeve
-        fo,bo=(w,h),(w-2*rv+.2,h-2*rv+.2)
-        _ring(o,"surround_"+side,*(fo if sy<0 else bo),ow+.6,oh+.6,y0,y1,h/2,m,3,outer1=(bo if sy<0 else fo))
+        bo=(w-2*rv+.2,h-2*rv+.2)
+        yw,yb=(y0,y1) if sy<0 else (y1,y0)   # wall face, rear (chamfered) face
+        _surround(o,"surround_"+side,w,h,bo,ow+.6,oh+.6,yw,yb,h/2,m,2.5)
     # Liner sleeve joins the two flanges (its ends sit 2 mm inside each flange).
     tl=d-2*ft+.4
     _ring(o,"tunnel_liner",w-2*rv,h-2*rv,ow,oh,-tl/2,tl/2,h/2,m,1)
@@ -78,8 +120,11 @@ def generate(p):
     fw2=ow-1.0
     zt=hz-.8                 # flap top edge (hangs vertically, closed), tucked under the sleeve
     L=zt-(oz0+.5)
-    smoke=clear_glass("pet_door_smoked_vinyl_r15",color="#7A6B5C",alpha=.34,rough=.3)
-    use_material(cube(o,"swinging_flap",(fw2,.4,L),(0,yh,zt-L/2),"glass",bevel_mm=1.0),smoke)
+    # r17: warmer bronze smoke, denser and glossier so the flap reads as tinted see-through vinyl
+    # against the grey QA backdrop too (r15 read as a flat grey slab in EEVEE).
+    smoke=clear_glass("pet_door_smoked_vinyl_r17",color="#6E4E30",alpha=.46,rough=.1)
+    ft2=.5
+    use_material(cube(o,"swinging_flap",(fw2,ft2,L),(0,yh,zt-L/2),"glass",bevel_mm=1.2),smoke)
     cube(o,"flap_border_top",(fw2,.9,1.6),(0,yh,zt-.8),"rubber_black",bevel_mm=.4)
     for sx,n in ((-1,"left"),(1,"right")):
         cube(o,"flap_border_"+n,(1.6,.86,L-.2),(sx*(fw2/2-.8),yh,zt-L/2),"rubber_black",bevel_mm=.4)
@@ -90,6 +135,18 @@ def generate(p):
             cube(o,"magnet_pad_%s%d"%(fn,sx>0),(2.4,.3,1.3),(sx*fw2*.3,yh+fy*.65,zb),"stainless",bevel_mm=.5)
         # stainless keeper set into the sill under each magnet pad
         cube(o,"sill_magnet_keeper_%d"%(sx>0),(3.0,2.4,.9),(sx*fw2*.3,yh,oz0+.35),"stainless",bevel_mm=.4)
+    # Polished moulded edge bead just inside the rubber border (catches the light on both faces).
+    bead=clear_glass("pet_door_vinyl_bead_r17",color="#D8C3A2",alpha=.62,rough=.08)
+    bx=fw2/2-1.6+.1; bz0=zb+1.0-.1; bz1=zt-1.6+.1
+    use_material(_ring(o,"flap_edge_bead",2*bx,bz1-bz0,2*bx-.9,bz1-bz0-.9,yh-.34,yh+.34,(bz0+bz1)/2,"glass",.15),bead)
+    # Frosted moulded paw emblem on both flap faces, lower third.
+    frost=clear_glass("pet_door_vinyl_frost_r17",color="#EFE4D2",alpha=.4,rough=.55)
+    pz=oz0+L*.24
+    pads=[(0,pz,2.0,1.65)]+[(dx,pz+dz,.8,.95) for dx,dz in ((-2.25,2.35),(-.8,3.45),(.8,3.45),(2.25,2.35))]
+    for fy,fn in ((-1,"front"),(1,"rear")):
+        yf=yh+fy*ft2/2
+        for k,(cx,cz,rx,rz) in enumerate(pads):
+            _disc(o,"flap_paw_emblem_%s_%d"%(fn,k),cx,cz,rx,rz,yf-fy*.05,yf+fy*.12,frost)
     cube(o,"flap_pull_tab",(3.0,.5,1.4),(0,yh-.75,zb+.2),"rubber_black",bevel_mm=.5)
     # Brush seals on the jambs and the sill at the closed-flap plane.
     for sx,n in ((-1,"left"),(1,"right")):

@@ -42,7 +42,7 @@ def _knuckle(o,n,c,length,r=.8,mat="stainless"):
 # a desk hanger cheek welded to an L mounting plate with exposed screw heads at the desk underside
 # (z=h). A square cross tube ends inside the two hanger cheeks. Wrist rest = rubber base + leather
 # cushion + crowned bolster; mouse pad = rubber base with a fabric top (visible border).
-def _arm(o,n,x,a,b,mat,t=.6,hh=1.8,ext=.8):
+def _arm(o,n,x,a,b,mat,t=.6,hh=2.2,ext=.8):
     dy,dz=b[0]-a[0],b[1]-a[1];L=math.hypot(dy,dz)
     ob=_b(o,n,(t,L+2*ext,hh),(x,(a[0]+b[0])/2,(a[1]+b[1])/2),mat,.5)
     ob.rotation_euler[0]=math.atan2(dz,dy)
@@ -54,20 +54,33 @@ def generate(p):
     steel=material_variant("metal_dark","keyboard_tray_graphite_satin_r15",color="#6A6D71",rough=.3)
     bt=1.8                                   # tray board thickness (z 0..bt)
     _b(o,"tray_board",(w,d,bt),(0,0,bt/2),m,3)
-    kx0,kx1=-w/2+2.0,w/2-27.0                # keyboard zone (left)
-    mx0,mx1=w/2-25.0,w/2-6.0                 # mouse zone (right)
+    # 2026-11-19 repair r17: full-width rounded oak front nosing and rear lip (flush-ish with the
+    # board ends, 2 mm inset to avoid coplanar side faces) frame the work surface instead of the
+    # old short inset strip; the keyboard zone is a light grey felt mat with a bound edge; the
+    # mouse pad is a heathered cloth top with a woven stitched border on a rubber base.
+    _b(o,"front_nosing",(w-.4,1.6,.9),(0,-d/2+.8,bt+.4),m,3)
+    _b(o,"rear_lip",(w-.4,1.6,1.8),(0,d/2-.8,bt+.85),m,3)
+    kx0,kx1=-w/2+5.0,w/2-27.0                # keyboard zone (left, clear of the left bracket)
+    mx0,mx1=w/2-25.0,w/2-6.0                 # mouse zone (right, clear of the right bracket)
     # wrist rest: non-slip rubber base, leather cushion, crowned leather bolster on top
-    L=kx1-kx0;yr=-d/2+3.8;xc=(kx0+kx1)/2
+    L=kx1-kx0;yr=-d/2+5.2;xc=(kx0+kx1)/2
     _b(o,"wrist_rest_base",(L+.4,6.2,.5),(xc,yr,bt+.2),"rubber_black",.2)
     soft(o,"wrist_rest",(L,5.8,1.6),(xc,yr,bt+.4+.8),"leather_black",1.0)
     cr=cylinder(o,"wrist_rest_crown",1.2,L-1.6,(xc,yr,bt+1.6),"leather_black",vertices=32,bevel_mm=3)
     cr.rotation_euler[1]=math.pi/2;cr.scale[0]=1.0;cr.scale[1]=2.0
-    # mouse pad: rubber base with a fabric top inset so a dark border shows
-    pd=d-9.0;yc=-.5
-    _b(o,"mouse_pad_base",(mx1-mx0,pd,.3),((mx0+mx1)/2,yc,bt+.1),"rubber_black",.4)
-    cloth=_b(o,"mouse_pad",(mx1-mx0-.6,pd-.6,.25),((mx0+mx1)/2,yc,bt+.3),"fabric_ink",.5)
-    use_material(cloth,material_variant("fabric_ink","keyboard_tray_mousepad_cloth_r15",color="#2A2D33",ramp=("#1C1F24","#3A3F48"),rough=.95))
-    _b(o,"rear_keyboard_stop",(w-7.0,1.6,1.8),(0,d/2-.8,bt+.85),m,1.5)
+    # keyboard mat: felt with a darker bound edge, between wrist rest and rear lip
+    ky0,ky1=yr+3.6,d/2-2.0
+    felt=material_variant("wool_rug_charcoal","keyboard_tray_felt_mat_r17",color="#8A8A86",ramp=("#7C7C78","#9A9A95"),rough=.95)
+    _b(o,"keyboard_mat_edge",(L,ky1-ky0,.3),(xc,(ky0+ky1)/2,bt+.1),"woven_binding_ink",.4)
+    use_material(_b(o,"keyboard_mat",(L-.8,ky1-ky0-.8,.25),(xc,(ky0+ky1)/2,bt+.3),"wool_rug_charcoal",.5),felt)
+    # mouse pad: rubber base, heathered cloth top, raised woven stitched border
+    pd=d-9.0;yc=.4;mxc=(mx0+mx1)/2;mw=mx1-mx0
+    _b(o,"mouse_pad_base",(mw,pd,.3),(mxc,yc,bt+.1),"rubber_black",.4)
+    cloth=_b(o,"mouse_pad",(mw-.8,pd-.8,.25),(mxc,yc,bt+.3),"wool_rug_charcoal",.5)
+    use_material(cloth,material_variant("wool_rug_charcoal","keyboard_tray_mousepad_cloth_r17b",color="#3A3E45",ramp=("#2E3238","#4A4F57"),rough=.97))
+    for n,(sx,sy,cx,cy) in (("front",(mw,.5,mxc,yc-pd/2+.25)),("rear",(mw,.5,mxc,yc+pd/2-.25)),
+                            ("left",(.5,pd-.9,mx0+.25,yc)),("right",(.5,pd-.9,mx1-.25,yc))):
+        _b(o,"mouse_pad_stitch_"+n,(sx,sy,.42),(cx,cy,bt+.42),"woven_binding_ink",.6)
     # fold-away parallelogram geometry in the (y,z) plane
     xs=w/2-2.0                               # bracket / hanger cheek centre line
     zl,zu=bt+1.6,h-2.0                       # lower / upper pivot heights
@@ -85,24 +98,29 @@ def generate(p):
         # desk hanger: L mounting plate (top at h) + vertical cheek
         hy0,hy1=B1[0]-1.5,B2[0]+1.5
         zt=h-.8                                # mounting plate underside
-        parts.append(_b(o,"desk_mount_plate_"+side,(5.0,hy1-hy0+.5,.5),(sgn*(xs-2.0),(hy0+hy1)/2,zt+.25),"metal_dark",.15))
+        parts.append(_b(o,"desk_mount_plate_"+side,(5.0,hy1-hy0+.5,.7),(sgn*(xs-2.0),(hy0+hy1)/2,zt+.35),"metal_dark",.2))
         parts.append(_b(o,"hanger_cheek_"+side,(.6,hy1-hy0,zt+.1-(zu-1.4)),(x,(hy0+hy1)/2,(zt+.1+zu-1.4)/2),"metal_dark",.25))
         for k,yy in enumerate((hy0+1.2,(hy0+hy1)/2,hy1-1.2)):
             shiny.append(cylinder(o,"desk_screw_%s_%d"%(side,k),.45,.35,(sgn*(xs-3.0),yy,h-.175),"stainless",vertices=16,bevel_mm=.6))
-        # two parallel fold arms just outboard of the cheeks
-        xa=sgn*(xs+.55)
-        parts.append(_arm(o,"fold_arm_front_"+side,xa,A1,B1,"metal_dark"))
-        parts.append(_arm(o,"fold_arm_rear_"+side,xa,A2,B2,"metal_dark"))
-        # hinge knuckles through cheek + arm, with outer bolt caps
+        # 2026-11-19 repair r17: each side is now a symmetric sandwich (one arm pair outboard AND
+        # one inboard of the cheeks), so both linkages read identically from every three-quarter view.
+        for tag,off in (("outer",.55),("inner",-.55)):
+            xa=sgn*(xs+off)
+            parts.append(_arm(o,"fold_arm_front_%s_%s"%(tag,side),xa,A1,B1,"metal_dark"))
+            parts.append(_arm(o,"fold_arm_rear_%s_%s"%(tag,side),xa,A2,B2,"metal_dark"))
+        # hinge pins through arm + cheek + arm, with bolt caps on both faces
         for n,(yy,zz) in (("a1",A1),("a2",A2),("b1",B1),("b2",B2)):
-            kn=_knuckle(o,"hinge_knuckle_%s_%s"%(side,n),(sgn*(xs+.45),yy,zz),1.9)
-            shiny.append(kn)
-            cap=_knuckle(o,"hinge_bolt_cap_%s_%s"%(side,n),(sgn*(xs+1.5),yy,zz),.4,r=.5)
-            shiny.append(cap)
-    # square cross tube between the hanger cheeks (ends sunk .1 into each cheek)
-    parts.append(_b(o,"hanger_cross_tube",(2*(xs-.3)+.2,1.6,1.6),(0,(B1[0]+B2[0])/2,zu-.4),"metal_dark",.4))
+            shiny.append(_knuckle(o,"hinge_knuckle_%s_%s"%(side,n),(x,yy,zz),1.8))
+            for tag,off in (("outer",1.1),("inner",-1.1)):
+                shiny.append(_knuckle(o,"hinge_bolt_cap_%s_%s_%s"%(tag,side,n),(sgn*(xs+off),yy,zz),.4,r=.55))
+    # desk-side mounting frame: front and rear flat steel bars joining the two mounting plates
+    # (ends sunk .2 into each plate, tops flush at z=h) so the hardware reads as one screw-on frame
+    for n,yy in (("front",hy0+1.5),("rear",hy1-1.5)):
+        parts.append(_b(o,"mount_frame_bar_"+n,(2*(xs-4.3),1.8,.6),(0,yy,h-.45),"metal_dark",.2))
+        for k,xx in enumerate((-w/6,0,w/6)):
+            shiny.append(cylinder(o,"frame_screw_%s_%d"%(n,k),.4,.3,(xx,yy,h-.15),"stainless",vertices=16,bevel_mm=.5))
     for ob in parts:use_material(ob,steel)
-    return base.F(o,"under-desk fold-away keyboard tray: oak tray with crowned wrist rest, fabric mouse pad and rear stop, two parallelogram fold linkages (board brackets, parallel steel arms on hinge knuckles, desk hangers on screw-on mounting plates) and a cross tube")
+    return base.F(o,"under-desk fold-away keyboard tray: oak tray with front nosing and rear lip, crowned wrist rest, felt keyboard mat, stitched cloth mouse pad, two symmetric parallelogram fold linkages (board brackets, paired steel arms either side of each cheek on hinge pins, desk hangers) and a screw-on desk mounting frame")
 
 
 def install(register):
