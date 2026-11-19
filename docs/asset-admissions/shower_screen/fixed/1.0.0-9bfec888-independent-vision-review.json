@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "shower_screen/fixed",
+  "source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6",
+  "source_glb_sha256": "9bfec888dda5aa7f86b3fc0d345d5af7ba2f5841ea79e07bd57c152bbba8c6fc",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f17\\renders\\shower_screen__fixed\\sheet.png",
+  "observations": "A 95x205cm fixed walk-in glass panel with a full-height wall profile, a floor channel and a top stabilizer bar clamped to the glass. In the production three.js viewer it reads clearly as transparent glass with greenish edges, on both desktop and mobile. Hardware is chrome and attached to the glass and wall flange; there are no visible gaps.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "browser/desktop_fitted.png",
+    "browser/mobile_fitted.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "9bfec888dda5aa7f86b3fc0d345d5af7ba2f5841ea79e07bd57c152bbba8c6fc",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "f9b5411ace90f9cfde673635500e3f80d754ac984d48b9f15e4ce6a5095971a4"
+  },
+  "reviewed_utc": "2026-11-19T06:18:44.582396+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

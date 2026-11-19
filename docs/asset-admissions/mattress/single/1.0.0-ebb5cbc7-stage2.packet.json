@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:mattress/form:single",
+  "attempt_id": "claude-c1-mattress-single-4182228",
+  "contract_sha256": "76817c14eb3560083c7b6aa750008cde2e5148485851dd0adf8abfafc1d838f6",
+  "source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T06:19:12.934689+00:00",
+  "previous_packet_sha256": "84e63338b8f274042b92d11e2b53f37bb3ee5578c4aed1c0724eac0cd748c466",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "ebb5cbc74169d998af36d09bc772eb60d0ba079da1b8a9a2b0097653c9e34857"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "de051b0fd6c94afc219b0daf08f0455b5b97a7f4b86aa3d06260e271c2b6616d"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "432b69cbe99be30d2e9d37fe27130908ab385005adfed211108d8ff543294ae9"
+    }
+  ]
+}

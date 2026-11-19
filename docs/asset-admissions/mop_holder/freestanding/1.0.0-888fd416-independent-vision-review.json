@@ -1,0 +1,35 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "mop_holder/freestanding",
+  "source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6",
+  "source_glb_sha256": "888fd4160de5166e2606eb31c33661cc3b99b4e2edbe417d4ed3596d5832c1ad",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f17\\renders\\mop_holder__freestanding\\sheet.png",
+  "observations": "Freestanding black square-tube frame 83x36x155 cm with stainless drip tray, five clamp holders and oak-handled mops/brooms with cotton and bristle heads. All parts are connected and plausible, no floating geometry or artifacts; the frame is a flat dark colour but reads as powder-coated steel.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "888fd4160de5166e2606eb31c33661cc3b99b4e2edbe417d4ed3596d5832c1ad",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "c360d4449feadd46d0ba5ff0c5bfbb539d56091135cbd51c803f272d1b33e8f5"
+  },
+  "reviewed_utc": "2026-11-19T06:18:48.067667+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

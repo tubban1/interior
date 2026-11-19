@@ -1,0 +1,35 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "mattress/single",
+  "source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6",
+  "source_glb_sha256": "ebb5cbc74169d998af36d09bc772eb60d0ba079da1b8a9a2b0097653c9e34857",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f17\\renders\\mattress__single\\sheet.png",
+  "observations": "Single mattress 92.9x200x23 cm, realistic size. Cream quilted pillow-top with button tufts over a beige ribbed woven border, piping at top/bottom edges and four webbing carry handles; all parts attached, clean edges, no artifacts in any view.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ebb5cbc74169d998af36d09bc772eb60d0ba079da1b8a9a2b0097653c9e34857",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "0c500eacaaadb599b18a54e068b7736382c636d82d21bcb645c81efae4144e36"
+  },
+  "reviewed_utc": "2026-11-19T06:18:48.066671+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-19T06:22:13.596012+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "mattress_single_b66a7af52a12c8a4",
+  "family": "mattress",
+  "form": "single",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-desktop-browser.json",
+          "sha256": "33aa09b16865900bc3dd062b1c454f636010f28990e8cc5940c24989df090298"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-desktop-browser.png",
+          "sha256": "cb4f80a9e25824eb03781de1eef647693c031aba7b75f24b1a477b71dd77bb65"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-mobile-browser.json",
+          "sha256": "6522bea2baf2aa07a28bb0d92be0a4182408fdad12fa335b722c5cd3c89b69a1"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-mobile-browser.png",
+          "sha256": "8fc25c4d78c1c6ec0ddf6b0651829e02ad558414ce056feecfb4a0c1a32967c2"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "709604ee20fb815d21173790992279bf9bd9380a07656c925224543a282c6fe1",
+      "measured_bbox_cm": [
+        92.9,
+        200.0,
+        23.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-machine-item-bound.json",
+          "sha256": "8d9f89199518dd4c4adca47bf70d70a556869d82e6ddaf0b075b13fc389b76b4"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-item-metadata-bound.json",
+          "sha256": "4d64443f30e6357b4e996c4e228a89fef1e2c1343c061e8bb4697af2be378849"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-inspection.json",
+          "sha256": "5b006c6459a33f8a6b188817b2f63f67d6fcc9ebec8106a83b66557e18bef37e"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-blender-reimport.json",
+          "sha256": "e1b2f7ef3dbb851b7ef8c00748b172db60c9d45184d22ff1d9602df5d42827db"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-parameter-sweep.json",
+          "sha256": "23829faf69598417b7f1775a02f53e7561c17c5aae7e74ae2b658854e2e690c6"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-source-contract.json",
+          "sha256": "681e8bbec8fe1a93206b85d34b575b8400b33cff1d8dea4e48ccfc12e9f69edf"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-stage2.packet.json",
+          "sha256": "314d77f27381b4d6593cb0242523d2fe3fddf38702d1e697a556c1040bff6bea"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-stage3-ready.json",
+          "sha256": "b61495a4a2985fb1f45a647508b77ed2495eab5d95141aa09645eef011e483b9"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-amended-stage3.json",
+          "sha256": "be96daa02a2c9928fde47b58b1a79f3dab9aaa10486fddec766faea6200de693"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-source-provenance.json",
+          "sha256": "8270e69b1a3178d3d88cdc3efe1e5eb24ffad485f0611b9dd0c2126081b83188"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-source-build.json",
+          "sha256": "de051b0fd6c94afc219b0daf08f0455b5b97a7f4b86aa3d06260e271c2b6616d"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-rights-recheck.json",
+          "sha256": "c32ef91c3ac4e6dab13d5145e052c9bd4c177f0f90ac7d1820ae8aef66ff40d9"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-staging-receipt-remote-sha.json",
+          "sha256": "c7cea8b16a730f906705ebf13b7b9a3d50f107d506cfe58baccd5eb83aba72dd"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-claude-windows-remote-get.json",
+          "sha256": "c5e9d8ddbc51d9de881cd6f17f97644b53a48373d8211765d22fd666641dabcc"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-release-workflow-run.json",
+          "sha256": "a655fc1267f0cddfb394ec68b11d4bd4fead0d22ebc1286828233ae62d954619"
+        }
+      ],
+      "remote_sha256": "ebb5cbc74169d998af36d09bc772eb60d0ba079da1b8a9a2b0097653c9e34857",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-remote-desktop-qa.json",
+          "sha256": "33aa09b16865900bc3dd062b1c454f636010f28990e8cc5940c24989df090298"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-remote-desktop-qa.png",
+          "sha256": "cb4f80a9e25824eb03781de1eef647693c031aba7b75f24b1a477b71dd77bb65"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-independent-vision-review.json",
+          "sha256": "1a3035f25dad18dd399d62773cfdc41a374d9950eee5f9ae373d9f7a4559ce2c"
+        },
+        {
+          "path": "docs/asset-admissions/mattress/single/1.0.0-ebb5cbc7-independent-reviewed-sheet.png",
+          "sha256": "0c500eacaaadb599b18a54e068b7736382c636d82d21bcb645c81efae4144e36"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "ebb5cbc74169d998af36d09bc772eb60d0ba079da1b8a9a2b0097653c9e34857",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/mattress/single/1.0.0/ebb5cbc74169d998af36d09bc772eb60d0ba079da1b8a9a2b0097653c9e34857.glb",
+  "reviewed_at": "2026-11-19T06:18:48.066671+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.87,
+    "decision": "approve",
+    "glb_sha256": "ebb5cbc74169d998af36d09bc772eb60d0ba079da1b8a9a2b0097653c9e34857",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "0c500eacaaadb599b18a54e068b7736382c636d82d21bcb645c81efae4144e36"
+  }
+}

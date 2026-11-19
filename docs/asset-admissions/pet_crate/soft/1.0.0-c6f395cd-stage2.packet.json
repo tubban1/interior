@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:pet_crate/form:soft",
+  "attempt_id": "claude-c1-pet-crate-soft-4182228",
+  "contract_sha256": "d006bae2028b1fe2cc62a92bcf56f400cfa957e8a3ca4376564c9098a506447f",
+  "source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T06:19:14.784573+00:00",
+  "previous_packet_sha256": "fb29a7ef94f11ce5edc292ef9146cf812573ebf8232c8f005b3a4a83962d18c0",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "c6f395cd446bf4cbf0452204bc55f1bac6a3ecdd6a3d2b1753e95094d8cdc42f"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "fd97f4c0e32d55b45d391dbb6216da6d7d24f935a115f8f6ef746da997b62e5b"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "cfcc30f02a96d9f86a3013014b6e45daad6ee4eb0cbe6b57cb1fac3aa9e1ff09"
+    }
+  ]
+}

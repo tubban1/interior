@@ -1,0 +1,80 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.35998,
+    0.24,
+    0.025
+  ],
+  "imported_object_count": 18,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/metal_dark": {
+        "base_color": "factor",
+        "expected_mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "max_channel_error": 0.0,
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/rubber_black": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.004,
+        "mean_srgb": [
+          0.143,
+          0.1587,
+          0.1705
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/serving_board_marble_lacquer_sage_r15": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.3011,
+          0.3995,
+          0.3291
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0032,
+        "mean_srgb": [
+          0.3021,
+          0.3986,
+          0.3323
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 17,
+  "ok": true,
+  "sha256": "21eb3be616209994c610259b69a3103341f2bcf062310971eab5a8c156c7165d"
+}

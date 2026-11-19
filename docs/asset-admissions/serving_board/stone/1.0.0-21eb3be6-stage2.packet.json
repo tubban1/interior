@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:serving_board/form:stone",
+  "attempt_id": "claude-c1-serving-board-stone-4182228",
+  "contract_sha256": "33aa9448ab6493d7f8399bbb64da9f78cb915ae226f5491f8d15f0c7b604965c",
+  "source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T06:19:15.696946+00:00",
+  "previous_packet_sha256": "5eb8dc3868cf0545e22281ca8fac9688b53799bd649b25b1d57a3a8b4fed8b33",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "21eb3be616209994c610259b69a3103341f2bcf062310971eab5a8c156c7165d"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "665690428c109755082a9e257ef1006aaaa211fe5c3b4ea177af587b8a30d0ff"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "52a8bd46e5f128c2d1c914eeefd0616525f6ebb3df553d201a791aeab348173d"
+    }
+  ]
+}

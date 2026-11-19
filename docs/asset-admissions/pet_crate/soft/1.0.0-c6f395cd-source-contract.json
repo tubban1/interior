@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "pet_crate",
+  "form": "soft",
+  "generator": "interior_engine.catalog.items.pet_crate:soft",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 60,
+      "description": "External depth cm",
+      "maximum": 72.0,
+      "minimum": 48.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 62,
+      "description": "External height cm",
+      "maximum": 74.4,
+      "minimum": 49.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 84,
+      "description": "External width cm",
+      "maximum": 100.8,
+      "minimum": 67.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.pet_crate:soft",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "c35e165942e50a51b9118fcebd358924efdad21cfa8a18776e99052d2ed57a97"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/pet_crate.json + parameter_system.native_descriptors at registry commit 3666716352e0931d40b4c9b17cd4dabb2c21262e; GLB built from generator source at 4182228fe7f480fc3311d8e36709af3233714cf6",
+  "registry_commit": "3666716352e0931d40b4c9b17cd4dabb2c21262e",
+  "generator_source_commit": "4182228fe7f480fc3311d8e36709af3233714cf6"
+}

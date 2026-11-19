@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "sha256": "9bfec888dda5aa7f86b3fc0d345d5af7ba2f5841ea79e07bd57c152bbba8c6fc",
+  "blender_reimport": true,
+  "item_metadata_sha256": "89feaad0a98d19e9c5538af523acf0cd57427fd260bf1b569c2343c892514d57",
+  "facts": {
+    "bbox_cm": [
+      95.0,
+      6.2,
+      205.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/r11_bath_chrome": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/r15_bath_glass_edge": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.1843,
+              0.4157,
+              0.3451
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.1843,
+              0.4157,
+              0.3451
+            ],
+            "normal_map": false,
+            "transmission": 0.5,
+            "uses_image": false
+          },
+          "Interior/r15_screen_glass_face": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7255,
+              0.8,
+              0.7961
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7255,
+              0.8,
+              0.7961
+            ],
+            "normal_map": false,
+            "transmission": 0.5,
+            "uses_image": false
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 7,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T06:19:16.483646+00:00"
+}

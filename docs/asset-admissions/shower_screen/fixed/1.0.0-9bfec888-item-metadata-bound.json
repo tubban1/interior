@@ -1,0 +1,115 @@
+{
+  "actual_params": {
+    "height": 205,
+    "width": 95
+  },
+  "bbox_cm": {
+    "max": [
+      47.5,
+      4.4,
+      205.0
+    ],
+    "min": [
+      -47.5,
+      -1.8,
+      0.0
+    ],
+    "size": [
+      95.0,
+      6.2,
+      205.0
+    ]
+  },
+  "clamps": [],
+  "family": "shower_screen",
+  "form": "fixed",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/r11_bath_chrome",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/r15_bath_glass_edge",
+        "mean_srgb": [
+          0.1843,
+          0.4157,
+          0.3451
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/r15_screen_glass_face",
+        "mean_srgb": [
+          0.7255,
+          0.8,
+          0.7961
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 6,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "shower_screen_fixed_7b16fb2fcd80dfc7",
+  "layout_rules": [
+    {
+      "description": "Illustrative placement; plumbing, safety and mounting require engineering review.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        47.5,
+        4.4,
+        205.0
+      ],
+      "min": [
+        -47.5,
+        -1.8,
+        0.0
+      ],
+      "size": [
+        95.0,
+        6.2,
+        205.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 50
+    },
+    "description": "Fixed glass shower screen with stabilization rail",
+    "mount": "floor",
+    "role": "bathroom",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "81631564dfa2604bd3f710a0c4dceae55050a783c3c571c284445af6f012a550",
+  "version": "1.0"
+}
