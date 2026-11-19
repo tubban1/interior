@@ -1,0 +1,33 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "entryway_unit/bench_hooks",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "source_glb_sha256": "84ef752fafa5b51559a18cb8284852ba26023633b0f0f8a27d8a2b581ba53a91",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f14\\renders\\entryway_unit__bench_hooks\\sheet.png",
+  "observations": "A 139x44x196 cm oak entryway wardrobe with a hat shelf, a brass coat-hook rail, a cushioned bench and a lower shoe shelf. The oak grain is consistent and the brass hooks are crisp. Proportions are plausible and the construction is solid with no floating parts. The plain beige cushion is the simplest element but acceptable.",
+  "images_examined": [
+    "sheet.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "84ef752fafa5b51559a18cb8284852ba26023633b0f0f8a27d8a2b581ba53a91",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "36d8cd0738c7ccca2a1a70be212886f68dd926fecee6f286eedd84aaf6cc52a5"
+  },
+  "reviewed_utc": "2026-11-18T23:47:58.231039+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:highchair/form:baby",
+  "attempt_id": "claude-c1-highchair-baby-3796781",
+  "contract_sha256": "be78f5522a70fa9005919c315acddfab6181cee716ba8c7a5aab55f9749c61bb",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T23:50:03.046422+00:00",
+  "previous_packet_sha256": "06ab47089527799861a64e5d76da359de14ecc3d75b1e394c09b8c12eda0660d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "30f22545fd2649f1c6a945879dbd9cb5a151cbaf642876ef8143476bc29f868f"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "dd03b6384a840d8094fbf64f005af669d336c959520a61995800560daba4527a"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "de57062d582cf9e3f08370cc87e758f6d537b7ea5d64c2c48abe076463da60da"
+    }
+  ]
+}

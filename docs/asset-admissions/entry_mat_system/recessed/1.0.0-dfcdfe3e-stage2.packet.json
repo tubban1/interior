@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:entry_mat_system/form:recessed",
+  "attempt_id": "claude-c1-entry-mat-system-recessed-3796781",
+  "contract_sha256": "aed1311f9b590c55dee6d4ab66101654ca6c408d3e90c5b1303bf0df533b7fc2",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T23:50:00.241936+00:00",
+  "previous_packet_sha256": "b5e2489a53cc1df0d3c4d97a3a2be8792d89326966154521adb6a2c68d10a756",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "dfcdfe3e42023876207c8ddbd64f9c0023a9f24fa553049ded1169f67d879a99"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "1f05aee7d4a6acc5d26b4ae938309ad6fd8b2c55ca3dc42140b84a210cf53933"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "82c07c06a2c8838b4055f3ac899561c58ae1d0d30300f6632cb0266f0d6cfb31"
+    }
+  ]
+}

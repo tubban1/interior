@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "family": "entry_mat_system",
+  "form": "recessed",
+  "generator": "interior_engine.catalog.items.entry_mat_system:recessed",
+  "params": {
+    "backing": {
+      "default": "metal_dark",
+      "description": "Support pan proxy",
+      "enum": [
+        "metal_dark",
+        "ceramic_charcoal"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 74,
+      "description": "Well outside depth",
+      "maximum": 95,
+      "minimum": 55,
+      "type": "number",
+      "unit": "cm"
+    },
+    "frame": {
+      "default": "metal_dark",
+      "description": "Recess metal rail",
+      "enum": [
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "inserts": {
+      "default": 8,
+      "description": "Real independently removable mat inserts",
+      "maximum": 14,
+      "minimum": 6,
+      "type": "integer",
+      "unit": "count"
+    },
+    "pile": {
+      "default": "fabric_ink",
+      "description": "Mat insert fibres",
+      "enum": [
+        "fabric_ink",
+        "linen_oat",
+        "wool_rug"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "recess_depth": {
+      "default": 2.5,
+      "description": "In-floor metal receiver depth",
+      "maximum": 3.8,
+      "minimum": 1.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 120,
+      "description": "Recessed entrance well width",
+      "maximum": 190,
+      "minimum": 90,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.entry_mat_system:recessed",
+    "param_keys": [
+      "backing",
+      "depth",
+      "frame",
+      "inserts",
+      "pile",
+      "recess_depth",
+      "width"
+    ],
+    "schema_sha256": "13b9d4cbcdfcfe5f7ef625a39919b049ea091308d85dfa45d93e26777d6dfedd"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/entry_mat_system.json + parameter_system.native_descriptors at registry commit e7aac310efb9e96d2f5de576b9bc8a61060078ae; GLB built from generator source at 379678162d65786246ec19497aff099c659ebc3f",
+  "registry_commit": "e7aac310efb9e96d2f5de576b9bc8a61060078ae",
+  "generator_source_commit": "379678162d65786246ec19497aff099c659ebc3f"
+}

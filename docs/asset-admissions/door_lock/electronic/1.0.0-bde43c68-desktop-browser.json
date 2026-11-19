@@ -1,0 +1,29 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "door_lock/electronic",
+  "expected_sha256": "bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a",
+  "actual_sha256": "bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.6886,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Fdoor_lock%2Felectronic%2F1.0.0%2Fbde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a.glb&sha=bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a",
+  "chrome_version": "Chrome/157.0.8103.80",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:bde43c68e1b6... | meshes=23 materials=8 PBR=23 base-color maps=3 normals=20 | bytes=590480",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "2368f661d70665776dd39054fb363ba9073a4f8a1d49239fb16a4133e149560a",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1795045998345.151,\"url\":\"http://127.0.0.1:8915/fav"
+    }
+  ],
+  "checked_at": "2026-11-18T23:53:29.274Z"
+}

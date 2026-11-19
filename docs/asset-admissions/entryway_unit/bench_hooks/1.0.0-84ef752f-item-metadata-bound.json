@@ -1,0 +1,161 @@
+{
+  "actual_params": {
+    "depth": 44,
+    "hardware": "brass",
+    "height": 196,
+    "hooks": 5,
+    "seat": "linen_oat",
+    "width": 139,
+    "wood": "oak"
+  },
+  "bbox_cm": {
+    "max": [
+      69.5,
+      22.0,
+      196.0
+    ],
+    "min": [
+      -69.5,
+      -22.0,
+      0.0
+    ],
+    "size": [
+      139.0,
+      44.0,
+      196.0
+    ]
+  },
+  "clamps": [],
+  "family": "entryway_unit",
+  "form": "bench_hooks",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/linen_oat",
+        "mean_srgb": [
+          0.7701,
+          0.6951,
+          0.5816
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 30,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "entryway_unit_bench_hooks_9ffcd3049c380c77",
+  "layout_rules": [
+    {
+      "description": "Flush against hallway wall with front access to shoes and coat hooks.",
+      "relation": "against_wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        69.5,
+        22.0,
+        196.0
+      ],
+      "min": [
+        -69.5,
+        -22.0,
+        0.0
+      ],
+      "size": [
+        139.0,
+        44.0,
+        196.0
+      ]
+    },
+    "clearance_cm": {
+      "front": 65,
+      "side": 15
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "wall_anchoring_required": true
+      },
+      "fixed_parts": [
+        "top_board",
+        "back_panel",
+        "wardrobe_upright_left",
+        "wardrobe_upright_right",
+        "bench_seat_deck",
+        "bench_front_apron",
+        "bench_top_pad",
+        "top_hat_shelf",
+        "hook_rail",
+        "plinth"
+      ],
+      "material_slots": {
+        "carcass": "wood",
+        "hooks": "metal",
+        "seat": "fabric"
+      },
+      "repeat_modules": [
+        "real_coat_hook_00",
+        "real_coat_hook_01",
+        "real_coat_hook_02",
+        "real_coat_hook_03",
+        "real_coat_hook_04"
+      ]
+    },
+    "description": "Real tall integrated entry wardrobe with multiple coat hooks, independent shoe bench and upper shelf; wall tipping fixings required.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          -0.7,
+          44.9
+        ],
+        "kind": "seat",
+        "max_load_kg": 140,
+        "name": "seat",
+        "size_cm": [
+          130.2,
+          40.2
+        ],
+        "surface_height_cm": 44.9
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "bb579d76c3caf46c2c6bfa0935c3dcbb70f7319ff14d1b4d3658729cfe626fff",
+  "version": "1.0"
+}

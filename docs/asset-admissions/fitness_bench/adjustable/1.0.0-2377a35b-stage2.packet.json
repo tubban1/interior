@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:fitness_bench/form:adjustable",
+  "attempt_id": "claude-c1-fitness-bench-adjustable-3796781",
+  "contract_sha256": "a83cbdde3d6f81b650cc51d8be8466f845fe4ece5ac88f49d2b3df1fe2493527",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T23:50:02.223401+00:00",
+  "previous_packet_sha256": "a72433fd1cffa99fb5ede9f7969032f4876fbdd125d372e8b0fa0c850c60b90c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2377a35bee0f4b626889481cc6fd24e68e4c1eead5f9fbe3769bb867c22f3ad0"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "acfe19350411cafbeefb5a30cfca696fc5566f4e74a50aa7aedcf2aed8e3a18b"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "61eaeb0d892e7ddfec2a90c9ee5ea28a5dbfaa4d183e23ba43f234c3c6c94ce3"
+    }
+  ]
+}

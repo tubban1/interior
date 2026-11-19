@@ -1,0 +1,143 @@
+{
+  "actual_params": {
+    "height": 38,
+    "leaf_scale": 1.0,
+    "pot_diameter": 13,
+    "pot_glaze": "ceramic",
+    "pot_height": 12,
+    "pot_style": "ceramic_cylinder",
+    "seed": 5,
+    "species": "snake",
+    "spread": 1.0
+  },
+  "bbox_cm": {
+    "max": [
+      7.937,
+      7.054,
+      37.978
+    ],
+    "min": [
+      -6.978,
+      -8.043,
+      0.0
+    ],
+    "size": [
+      14.914,
+      15.096,
+      37.978
+    ]
+  },
+  "clamps": [],
+  "family": "plant",
+  "form": "tabletop",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/ceramic",
+        "mean_srgb": [
+          0.8678,
+          0.8351,
+          0.7788
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3158
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leaf_snake_margin",
+        "mean_srgb": [
+          0.7185,
+          0.7064,
+          0.4509
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leaf_snake_plain",
+        "mean_srgb": [
+          0.2108,
+          0.3084,
+          0.1785
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/soil",
+        "mean_srgb": [
+          0.2977,
+          0.2397,
+          0.1832
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 3,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "plant_tabletop_170c87cd50c0b0dd",
+  "layout_rules": [
+    {
+      "description": "On a side table, sideboard, desk or shelf support_surface; trailing species belongs on a shelf edge or high surface (vines hang over the front)",
+      "relation": "on_top",
+      "room_functions": [
+        "living",
+        "bedroom",
+        "dining",
+        "study",
+        "multi_use"
+      ]
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        7.937,
+        7.054,
+        37.978
+      ],
+      "min": [
+        -6.978,
+        -8.043,
+        0.0
+      ],
+      "size": [
+        14.914,
+        15.096,
+        37.978
+      ]
+    },
+    "clearance_cm": {
+      "top": 3
+    },
+    "decor": {
+      "canopy_cm": [
+        14.91,
+        15.1
+      ],
+      "category": "plant",
+      "footprint_area_cm2": 132.7,
+      "footprint_cm": [
+        13.0,
+        13.0
+      ],
+      "footprint_shape": "round",
+      "groups": 1,
+      "host_surface": "surface"
+    },
+    "description": "Small potted plant for a table, sideboard or shelf: default a Sansevieria 'Laurentii' rosette of solid deep-green, yellow-edged blades in a glazed cylinder pot.",
+    "mount": "surface",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "1c2ecc7d47d6bcb99adc4a303fddd2f0f871b5dd74f6e5d9a21d3da53a082004",
+  "version": "1.0"
+}

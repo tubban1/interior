@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "charging_station",
+  "form": "desk",
+  "generator": "interior_engine.catalog.items.charging_station:desk",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 20,
+      "description": "External depth cm",
+      "maximum": 24.0,
+      "minimum": 16.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 17,
+      "description": "External height cm",
+      "maximum": 20.4,
+      "minimum": 13.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 43,
+      "description": "External width cm",
+      "maximum": 51.6,
+      "minimum": 34.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.charging_station:desk",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "3a78e5dffa5f332575cbf1d5b00c9402ae2e5d8f360440c5aee10b806d7ca40a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/charging_station.json + parameter_system.native_descriptors at registry commit e7aac310efb9e96d2f5de576b9bc8a61060078ae; GLB built from generator source at 379678162d65786246ec19497aff099c659ebc3f",
+  "registry_commit": "e7aac310efb9e96d2f5de576b9bc8a61060078ae",
+  "generator_source_commit": "379678162d65786246ec19497aff099c659ebc3f"
+}

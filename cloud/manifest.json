@@ -1,5 +1,5 @@
 {
-  "asset_count": 272,
+  "asset_count": 280,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -25037,10 +25037,711 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/charging_station/desk/1.0.0-c5532f60.json",
+      "admission_sha256": "786c1ce0be6b35c9e1aac4c9b03c63696422b1513be32e9bd97f4fbfd3d9e181",
+      "bbox": {
+        "max": [
+          21.5,
+          10.05,
+          16.892
+        ],
+        "min": [
+          -21.5,
+          -10.15,
+          0.0
+        ],
+        "size": [
+          43.0,
+          20.2,
+          16.892
+        ]
+      },
+      "family": "charging_station",
+      "form": "desk",
+      "glb_relative_path": "interior/charging_station/desk/1.0.0/c5532f608624d880da2bdc6b82ad3df6b7eb9bf36cc103c364bf80129764b51d.glb",
+      "glb_sha256": "c5532f608624d880da2bdc6b82ad3df6b7eb9bf36cc103c364bf80129764b51d",
+      "id": "charging_station_desk_109d635d1d04665d",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            21.5,
+            10.05,
+            16.892
+          ],
+          "min": [
+            -21.5,
+            -10.15,
+            0.0
+          ],
+          "size": [
+            43.0,
+            20.2,
+            16.892
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Desktop three-phone wireless charging dock with watch puck, raised phone supports and rear cable",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 20,
+        "height": 17,
+        "trim": "metal_dark",
+        "width": 43
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/charging_station/desk/1.0.0/c5532f608624d880da2bdc6b82ad3df6b7eb9bf36cc103c364bf80129764b51d.glb",
+      "reviewed": true,
+      "size_bytes": 710852,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/door_lock/electronic/1.0.0-bde43c68.json",
+      "admission_sha256": "ceec687e44559027843ab9a1205d4d90c1e005ca22125c4c0c839f73c18370ae",
+      "bbox": {
+        "max": [
+          10.694,
+          9.35,
+          26.22
+        ],
+        "min": [
+          -3.85,
+          -6.4,
+          0.78
+        ],
+        "size": [
+          14.544,
+          15.75,
+          25.44
+        ]
+      },
+      "family": "door_lock",
+      "form": "electronic",
+      "glb_relative_path": "interior/door_lock/electronic/1.0.0/bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a.glb",
+      "glb_sha256": "bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a",
+      "id": "door_lock_electronic_98eedb47aab32a31",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            10.694,
+            9.35,
+            26.22
+          ],
+          "min": [
+            -3.85,
+            -6.4,
+            0.78
+          ],
+          "size": [
+            14.544,
+            15.75,
+            25.44
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Electronic door lock with keypad, separate deadbolt escutcheon, thumb turn and lever handle",
+        "mount": "floor",
+        "role": "hardware",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 8,
+        "height": 27,
+        "trim": "metal_dark",
+        "width": 12
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/door_lock/electronic/1.0.0/bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a.glb",
+      "reviewed": true,
+      "size_bytes": 590480,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/entry_mat_system/recessed/1.0.0-dfcdfe3e.json",
+      "admission_sha256": "4697f9c228fff1842210185d1b6719ccf2ad2f640bc9cee1ffd4407e81c09b7d",
+      "bbox": {
+        "max": [
+          60.0,
+          37.0,
+          2.5
+        ],
+        "min": [
+          -60.0,
+          -37.0,
+          0.0
+        ],
+        "size": [
+          120.0,
+          74.0,
+          2.5
+        ]
+      },
+      "family": "entry_mat_system",
+      "form": "recessed",
+      "glb_relative_path": "interior/entry_mat_system/recessed/1.0.0/dfcdfe3e42023876207c8ddbd64f9c0023a9f24fa553049ded1169f67d879a99.glb",
+      "glb_sha256": "dfcdfe3e42023876207c8ddbd64f9c0023a9f24fa553049ded1169f67d879a99",
+      "id": "entry_mat_system_recessed_df06eea332e633e9",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.0,
+            37.0,
+            2.5
+          ],
+          "min": [
+            -60.0,
+            -37.0,
+            0.0
+          ],
+          "size": [
+            120.0,
+            74.0,
+            2.5
+          ]
+        },
+        "clearance_cm": {
+          "behind": 0,
+          "front": 0
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "anti_slip_certification": false,
+            "floor_recess_depth_cm": 2.5
+          },
+          "fixed_parts": [
+            "recessed_underpan",
+            "steel_border_front",
+            "steel_border_rear",
+            "steel_border_left",
+            "steel_border_right"
+          ],
+          "material_slots": {
+            "base": "rubber_proxy",
+            "insets": "fibrous_mat",
+            "receiving_frame": "metal",
+            "scraper_bars": "aluminium"
+          },
+          "repeat_modules": [
+            "replaceable_inset_00",
+            "replaceable_inset_01",
+            "replaceable_inset_02",
+            "replaceable_inset_03",
+            "replaceable_inset_04",
+            "replaceable_inset_05",
+            "replaceable_inset_06",
+            "replaceable_inset_07"
+          ]
+        },
+        "description": "Architectural recessed entry-well with true metal receiving channel and eight independent fibrous mat cartridges. Slip resistance not verified.",
+        "mount": "floor",
+        "role": "circulation",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "backing": "metal_dark",
+        "depth": 74,
+        "frame": "metal_dark",
+        "inserts": 8,
+        "pile": "fabric_ink",
+        "recess_depth": 2.5,
+        "width": 120
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/entry_mat_system/recessed/1.0.0/dfcdfe3e42023876207c8ddbd64f9c0023a9f24fa553049ded1169f67d879a99.glb",
+      "reviewed": true,
+      "size_bytes": 2175004,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/entryway_unit/bench_hooks/1.0.0-84ef752f.json",
+      "admission_sha256": "2874d45c603112220e6a531d44b388d9f00f7815743acd345f15f8a9474de69e",
+      "bbox": {
+        "max": [
+          69.5,
+          22.0,
+          196.0
+        ],
+        "min": [
+          -69.5,
+          -22.0,
+          0.0
+        ],
+        "size": [
+          139.0,
+          44.0,
+          196.0
+        ]
+      },
+      "family": "entryway_unit",
+      "form": "bench_hooks",
+      "glb_relative_path": "interior/entryway_unit/bench_hooks/1.0.0/84ef752fafa5b51559a18cb8284852ba26023633b0f0f8a27d8a2b581ba53a91.glb",
+      "glb_sha256": "84ef752fafa5b51559a18cb8284852ba26023633b0f0f8a27d8a2b581ba53a91",
+      "id": "entryway_unit_bench_hooks_9ffcd3049c380c77",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            69.5,
+            22.0,
+            196.0
+          ],
+          "min": [
+            -69.5,
+            -22.0,
+            0.0
+          ],
+          "size": [
+            139.0,
+            44.0,
+            196.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 65,
+          "side": 15
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wall_anchoring_required": true
+          },
+          "fixed_parts": [
+            "top_board",
+            "back_panel",
+            "wardrobe_upright_left",
+            "wardrobe_upright_right",
+            "bench_seat_deck",
+            "bench_front_apron",
+            "bench_top_pad",
+            "top_hat_shelf",
+            "hook_rail",
+            "plinth"
+          ],
+          "material_slots": {
+            "carcass": "wood",
+            "hooks": "metal",
+            "seat": "fabric"
+          },
+          "repeat_modules": [
+            "real_coat_hook_00",
+            "real_coat_hook_01",
+            "real_coat_hook_02",
+            "real_coat_hook_03",
+            "real_coat_hook_04"
+          ]
+        },
+        "description": "Real tall integrated entry wardrobe with multiple coat hooks, independent shoe bench and upper shelf; wall tipping fixings required.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              -0.7,
+              44.9
+            ],
+            "kind": "seat",
+            "max_load_kg": 140,
+            "name": "seat",
+            "size_cm": [
+              130.2,
+              40.2
+            ],
+            "surface_height_cm": 44.9
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 44,
+        "hardware": "brass",
+        "height": 196,
+        "hooks": 5,
+        "seat": "linen_oat",
+        "width": 139,
+        "wood": "oak"
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/entryway_unit/bench_hooks/1.0.0/84ef752fafa5b51559a18cb8284852ba26023633b0f0f8a27d8a2b581ba53a91.glb",
+      "reviewed": true,
+      "size_bytes": 1035868,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            -0.7,
+            44.9
+          ],
+          "kind": "seat",
+          "max_load_kg": 140,
+          "name": "seat",
+          "size_cm": [
+            130.2,
+            40.2
+          ],
+          "surface_height_cm": 44.9
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/fitness_bench/adjustable/1.0.0-2377a35b.json",
+      "admission_sha256": "42759e52790654607c085dcc4edb0d8ae4859839ecbcf3ecac506ad11acd45bc",
+      "bbox": {
+        "max": [
+          24.8,
+          61.158,
+          73.731
+        ],
+        "min": [
+          -24.8,
+          -56.1,
+          0.0
+        ],
+        "size": [
+          49.6,
+          117.258,
+          73.731
+        ]
+      },
+      "family": "fitness_bench",
+      "form": "adjustable",
+      "glb_relative_path": "interior/fitness_bench/adjustable/1.0.0/2377a35bee0f4b626889481cc6fd24e68e4c1eead5f9fbe3769bb867c22f3ad0.glb",
+      "glb_sha256": "2377a35bee0f4b626889481cc6fd24e68e4c1eead5f9fbe3769bb867c22f3ad0",
+      "id": "fitness_bench_adjustable_9f40fc8a29e35643",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            24.8,
+            61.158,
+            73.731
+          ],
+          "min": [
+            -24.8,
+            -56.1,
+            0.0
+          ],
+          "size": [
+            49.6,
+            117.258,
+            73.731
+          ]
+        },
+        "clearance_cm": {
+          "behind": 75,
+          "front": 90,
+          "side": 70
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "fitness_load_safety_certification": false
+          },
+          "fixed_parts": [
+            "main_lengthwise_frame",
+            "flat_fitness_seat",
+            "inclined_long_back"
+          ],
+          "material_slots": {
+            "chassis": "metal",
+            "pads": "fabric"
+          },
+          "repeat_modules": [
+            "ladder_adjustment_stop_0",
+            "ladder_adjustment_stop_1",
+            "ladder_adjustment_stop_2"
+          ]
+        },
+        "description": "Fixed geometry adjustable back workout bench with reclining upholstery, chassis, pivots and ladder adjustment stops. Gym loading must be independently certified.",
+        "mount": "floor",
+        "role": "workstations",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              46
+            ],
+            "kind": "seat",
+            "max_load_kg": 0,
+            "name": "weight_bench",
+            "size_cm": [
+              29,
+              113
+            ],
+            "surface_height_cm": 46
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "height": 46,
+        "length": 128,
+        "metal": "metal_dark",
+        "padding": "fabric_ink",
+        "recline_deg": 22,
+        "width": 34
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/fitness_bench/adjustable/1.0.0/2377a35bee0f4b626889481cc6fd24e68e4c1eead5f9fbe3769bb867c22f3ad0.glb",
+      "reviewed": true,
+      "size_bytes": 1272708,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            46
+          ],
+          "kind": "seat",
+          "max_load_kg": 0,
+          "name": "weight_bench",
+          "size_cm": [
+            29,
+            113
+          ],
+          "surface_height_cm": 46
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/highchair/baby/1.0.0-30f22545.json",
+      "admission_sha256": "6b583f7d577c6a405d8dce7dc7159a5c63cb418bc14eeb4aff073bf18fecfc99",
+      "bbox": {
+        "max": [
+          29.0,
+          31.0,
+          100.0
+        ],
+        "min": [
+          -29.0,
+          -31.0,
+          0.0
+        ],
+        "size": [
+          58.0,
+          62.0,
+          100.0
+        ]
+      },
+      "family": "highchair",
+      "form": "baby",
+      "glb_relative_path": "interior/highchair/baby/1.0.0/30f22545fd2649f1c6a945879dbd9cb5a151cbaf642876ef8143476bc29f868f.glb",
+      "glb_sha256": "30f22545fd2649f1c6a945879dbd9cb5a151cbaf642876ef8143476bc29f868f",
+      "id": "highchair_baby_0a4cbc65f9aa6576",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            29.0,
+            31.0,
+            100.0
+          ],
+          "min": [
+            -29.0,
+            -31.0,
+            0.0
+          ],
+          "size": [
+            58.0,
+            62.0,
+            100.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for highchair baby",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 62,
+        "height": 100,
+        "trim": "metal_dark",
+        "width": 58
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/highchair/baby/1.0.0/30f22545fd2649f1c6a945879dbd9cb5a151cbaf642876ef8143476bc29f868f.glb",
+      "reviewed": true,
+      "size_bytes": 1605808,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/key_holder/tabletop/1.0.0-faff047a.json",
+      "admission_sha256": "96370495d48740e2d1f9af8aa9fe411617900f195546b855e0088bacadadde1a",
+      "bbox": {
+        "max": [
+          14.5,
+          6.5,
+          25.0
+        ],
+        "min": [
+          -14.5,
+          -6.5,
+          0.0
+        ],
+        "size": [
+          29.0,
+          13.0,
+          25.0
+        ]
+      },
+      "family": "key_holder",
+      "form": "tabletop",
+      "glb_relative_path": "interior/key_holder/tabletop/1.0.0/faff047a8fa52ef6f5dfee89727d158ff8709308b1656830654c9d0bac0ca713.glb",
+      "glb_sha256": "faff047a8fa52ef6f5dfee89727d158ff8709308b1656830654c9d0bac0ca713",
+      "id": "key_holder_tabletop_ecb03245c23d1363",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            14.5,
+            6.5,
+            25.0
+          ],
+          "min": [
+            -14.5,
+            -6.5,
+            0.0
+          ],
+          "size": [
+            29.0,
+            13.0,
+            25.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for key_holder tabletop",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 13,
+        "height": 25,
+        "trim": "metal_dark",
+        "width": 29
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/key_holder/tabletop/1.0.0/faff047a8fa52ef6f5dfee89727d158ff8709308b1656830654c9d0bac0ca713.glb",
+      "reviewed": true,
+      "size_bytes": 1078148,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/plant/tabletop/1.0.0-1693f692.json",
+      "admission_sha256": "a46520086bddb90bb9245e109bf3da2783572434a251f3d0f1fdad7ef8f22f6a",
+      "bbox": {
+        "max": [
+          7.937,
+          7.054,
+          37.978
+        ],
+        "min": [
+          -6.978,
+          -8.043,
+          0.0
+        ],
+        "size": [
+          14.914,
+          15.096,
+          37.978
+        ]
+      },
+      "family": "plant",
+      "form": "tabletop",
+      "glb_relative_path": "interior/plant/tabletop/1.0.0/1693f6920b9e79b85cfdd6edd8c0076c96b487f45b69c9efa2e89c4bccf553fd.glb",
+      "glb_sha256": "1693f6920b9e79b85cfdd6edd8c0076c96b487f45b69c9efa2e89c4bccf553fd",
+      "id": "plant_tabletop_170c87cd50c0b0dd",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            7.937,
+            7.054,
+            37.978
+          ],
+          "min": [
+            -6.978,
+            -8.043,
+            0.0
+          ],
+          "size": [
+            14.914,
+            15.096,
+            37.978
+          ]
+        },
+        "clearance_cm": {
+          "top": 3
+        },
+        "decor": {
+          "canopy_cm": [
+            14.91,
+            15.1
+          ],
+          "category": "plant",
+          "footprint_area_cm2": 132.7,
+          "footprint_cm": [
+            13.0,
+            13.0
+          ],
+          "footprint_shape": "round",
+          "groups": 1,
+          "host_surface": "surface"
+        },
+        "description": "Small potted plant for a table, sideboard or shelf: default a Sansevieria 'Laurentii' rosette of solid deep-green, yellow-edged blades in a glazed cylinder pot.",
+        "mount": "surface",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "height": 38,
+        "leaf_scale": 1.0,
+        "pot_diameter": 13,
+        "pot_glaze": "ceramic",
+        "pot_height": 12,
+        "pot_style": "ceramic_cylinder",
+        "seed": 5,
+        "species": "snake",
+        "spread": 1.0
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/plant/tabletop/1.0.0/1693f6920b9e79b85cfdd6edd8c0076c96b487f45b69c9efa2e89c4bccf553fd.glb",
+      "reviewed": true,
+      "size_bytes": 2009512,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 230,
-  "catalog_forms": 277,
+  "catalog_families": 237,
+  "catalog_forms": 284,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -25075,6 +25776,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 327960076,
+  "total_glb_bytes": 338438456,
   "version": 1
 }

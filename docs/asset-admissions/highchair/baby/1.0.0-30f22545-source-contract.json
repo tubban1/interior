@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "highchair",
+  "form": "baby",
+  "generator": "interior_engine.catalog.items.highchair:baby",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 62,
+      "description": "External depth cm",
+      "maximum": 74.4,
+      "minimum": 49.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 100,
+      "description": "External height cm",
+      "maximum": 120.0,
+      "minimum": 80.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 58,
+      "description": "External width cm",
+      "maximum": 69.6,
+      "minimum": 46.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.highchair:baby",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "bd39f9589908216982abd392ae8ecbe6e887300cbf8387ea8fd6e283adb5bff1"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/highchair.json + parameter_system.native_descriptors at registry commit e7aac310efb9e96d2f5de576b9bc8a61060078ae; GLB built from generator source at 379678162d65786246ec19497aff099c659ebc3f",
+  "registry_commit": "e7aac310efb9e96d2f5de576b9bc8a61060078ae",
+  "generator_source_commit": "379678162d65786246ec19497aff099c659ebc3f"
+}

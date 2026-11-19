@@ -1,0 +1,177 @@
+{
+  "actual_params": {
+    "height": 46,
+    "length": 128,
+    "metal": "metal_dark",
+    "padding": "fabric_ink",
+    "recline_deg": 22,
+    "width": 34
+  },
+  "bbox_cm": {
+    "max": [
+      24.8,
+      61.158,
+      73.731
+    ],
+    "min": [
+      -24.8,
+      -56.1,
+      0.0
+    ],
+    "size": [
+      49.6,
+      117.258,
+      73.731
+    ]
+  },
+  "clamps": [],
+  "family": "fitness_bench",
+  "form": "adjustable",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/dark_wood",
+        "mean_srgb": [
+          0.2472,
+          0.2598,
+          0.2188
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/fitness_frame_powdercoat_r12",
+        "mean_srgb": [
+          0.1647,
+          0.1725,
+          0.1882
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fitness_vinyl_fabric_ink_r12",
+        "mean_srgb": [
+          0.2496,
+          0.3068,
+          0.3764
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 56,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "fitness_bench_adjustable_9f40fc8a29e35643",
+  "layout_rules": [
+    {
+      "description": "Exercise requires unoccupied surrounding space and engineer-approved equipment rating.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        24.8,
+        61.158,
+        73.731
+      ],
+      "min": [
+        -24.8,
+        -56.1,
+        0.0
+      ],
+      "size": [
+        49.6,
+        117.258,
+        73.731
+      ]
+    },
+    "clearance_cm": {
+      "behind": 75,
+      "front": 90,
+      "side": 70
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "fitness_load_safety_certification": false
+      },
+      "fixed_parts": [
+        "main_lengthwise_frame",
+        "flat_fitness_seat",
+        "inclined_long_back"
+      ],
+      "material_slots": {
+        "chassis": "metal",
+        "pads": "fabric"
+      },
+      "repeat_modules": [
+        "ladder_adjustment_stop_0",
+        "ladder_adjustment_stop_1",
+        "ladder_adjustment_stop_2"
+      ]
+    },
+    "description": "Fixed geometry adjustable back workout bench with reclining upholstery, chassis, pivots and ladder adjustment stops. Gym loading must be independently certified.",
+    "mount": "floor",
+    "role": "workstations",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          46
+        ],
+        "kind": "seat",
+        "max_load_kg": 0,
+        "name": "weight_bench",
+        "size_cm": [
+          29,
+          113
+        ],
+        "surface_height_cm": 46
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "4b43b5af742dd2c84674b26dd3dfb9b1b581636a1de13565ea400af7f3712c95",
+  "version": "1.0"
+}

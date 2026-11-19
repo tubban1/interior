@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:charging_station/form:desk",
+  "attempt_id": "claude-c1-charging-station-desk-3796781",
+  "contract_sha256": "4f66a920a077e4c0dbfd709f1884818a624e48637c0da177a672f2ecc09c528e",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T23:49:58.734247+00:00",
+  "previous_packet_sha256": "bd9e2e50c9dfbe71ca2f31d3b7c996fdcb13322eedee9086a6ff7c416b68fd8a",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "c5532f608624d880da2bdc6b82ad3df6b7eb9bf36cc103c364bf80129764b51d"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "a6a5bb7de26b011e73c4356b9e2709e9f0f2e3fe362b33f0f0a88c12beb5f136"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "a7add9452af4b2f8d38f6a61c53c0814ed10af673cd3915c0207f43228ffd0ce"
+    }
+  ]
+}

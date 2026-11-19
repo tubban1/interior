@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:plant/form:tabletop",
+  "attempt_id": "claude-c1-plant-tabletop-3796781",
+  "contract_sha256": "a1657953625e91b57152afe47f64fdb8401170f07c0243d88da881b013fa5e47",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T23:50:04.665009+00:00",
+  "previous_packet_sha256": "3a618288f59092d9667e56e053a4a10b3defd5aa6c494914bab288c261427ac4",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "1693f6920b9e79b85cfdd6edd8c0076c96b487f45b69c9efa2e89c4bccf553fd"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "5dc8530cf252f035d04bd92abdd53d10ae9d45768914df3a1fc060edfa124d2c"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "6d0ed7dbf902373ac7c2ea1a2c78e8e14d2145a7aa5c33af135270ebe95ee914"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "a9fd45ae15aef53cb9565e94e1c57d4bd3871bc25e86601f69c93c09f9f596ef"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "c3bbe6b4697f7779ec874a2106dc410856dc7cc1805b1ea286ebd4832873d099"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "b3c2afac08c490079ce759a63bffd685a01a99d5f920d8d59dd7450ee6a2ffe0"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "dbdf9f5f13147e9d9605a4aaf2f2cdcf1a40223b508886acacf489f3b9076d8d"
+    }
+  ]
+}

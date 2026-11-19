@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:fitness_bench/form:adjustable",
+  "attempt_id": "claude-c1-fitness-bench-adjustable-3796781",
+  "contract_sha256": "a83cbdde3d6f81b650cc51d8be8466f845fe4ece5ac88f49d2b3df1fe2493527",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T23:54:32.669468+00:00",
+  "previous_packet_sha256": "359c9c09e5f41bc459c2d806da506a2e457cb632afc2a8142bf7a2b3837a709e",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2377a35bee0f4b626889481cc6fd24e68e4c1eead5f9fbe3769bb867c22f3ad0"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "9e2b0eaaebec536056892e8092678000729a8bf31729209383c33554d300c74a"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "400a220ee6d8633df2720000ce89a2df14cca99778817150ba9ac5da996b5b46"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "418fa87d3a1ac0617e750913fa3d30bec22323a21573a681da4879c72fced2fa"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "ed39ef715cce00b81c8fceb3301faa14db856a57f522b5dbbd2bb4abd618b501"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "7716910203623c85490802d54617f2629cb9fb188d98998a0729c7bd2f0a3cf9"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "10be5fb900569c9d0253e6203ddf12f61398b79fc43d9f70a91589543e018b9a"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "dcb00c886e3bff28529b21952298df9c55da100eb451ff218a70e1234b4801d8"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "c7da04453694017c4d06546eb13afe4b9499759aca458c449f8c7226e6e3aa9b"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "1e34b6ca72889c878c2d13b64696ba981786ad92e32949dd08bc655e75dcac17"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:door_lock/form:electronic",
+  "attempt_id": "claude-c1-door-lock-electronic-3796781",
+  "contract_sha256": "c95d7c6eea64dfb03409477d6bb63596249cd89feb04b29241734749aae934c2",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T23:53:39.288987+00:00",
+  "previous_packet_sha256": "30595c0799096d6c51a1e7e64cbaed072fef5432eacb96a0f057315656605db2",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "66e0f00f17ec685c67e1f0b9f6d5a4b3fd81376d34366521b9e030195dbd128b"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "bbaab5bfc0e4082fff939471f1dddb701fe939789f3dcce99aa0d5f96f37b9a2"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "3e2270c7ade23974190118d4f1f4316d2a1a03ff749f7d7a45b9968d27cefe22"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "d8cebaca48caa5abf56d8a772d641c867064ee488aeeb6d8958c18ce41325619"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "d399bee4c65654cd980ab1350c77a0d45331e6855221dbca46cfbc18d67e9302"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "759e523d95eb42465d15e123d8fe77688b05d13294b2efa3afa385659e3f9507"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "f926e9749295f24835476a75d7c11a7d0f2bd10b79270bf1f3618035333103aa"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "2368f661d70665776dd39054fb363ba9073a4f8a1d49239fb16a4133e149560a"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "1dfcd63b679712861985bf09193b8aa74ecde0004c9699ba62fdf6ff0e40fdb5"
+    }
+  ]
+}

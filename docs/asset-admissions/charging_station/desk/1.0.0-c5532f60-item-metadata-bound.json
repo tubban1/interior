@@ -1,0 +1,162 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 20,
+    "height": 17,
+    "trim": "metal_dark",
+    "width": 43
+  },
+  "bbox_cm": {
+    "max": [
+      21.5,
+      10.05,
+      16.892
+    ],
+    "min": [
+      -21.5,
+      -10.15,
+      0.0
+    ],
+    "size": [
+      43.0,
+      20.2,
+      16.892
+    ]
+  },
+  "clamps": [],
+  "family": "charging_station",
+  "form": "desk",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/charging_phone_screen_r12",
+        "mean_srgb": [
+          0.0471,
+          0.0627,
+          0.0824
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/charging_puck_glass_r12",
+        "mean_srgb": [
+          0.0784,
+          0.0745,
+          0.0863
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/charging_status_led_r10",
+        "mean_srgb": [
+          0.4941,
+          0.8431,
+          0.6039
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 33,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "charging_station_desk_109d635d1d04665d",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        21.5,
+        10.05,
+        16.892
+      ],
+      "min": [
+        -21.5,
+        -10.15,
+        0.0
+      ],
+      "size": [
+        43.0,
+        20.2,
+        16.892
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Desktop three-phone wireless charging dock with watch puck, raised phone supports and rear cable",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "b2c4c5a848fd8b8847413a6edfe70925cce712ee48a64e9fae95fee851bee2a5",
+  "version": "1.0"
+}

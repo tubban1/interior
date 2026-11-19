@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:door_lock/form:electronic",
+  "attempt_id": "claude-c1-door-lock-electronic-3796781",
+  "contract_sha256": "c95d7c6eea64dfb03409477d6bb63596249cd89feb04b29241734749aae934c2",
+  "source_commit": "379678162d65786246ec19497aff099c659ebc3f",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-18T23:49:59.471048+00:00",
+  "previous_packet_sha256": "b213189a1e013eadab59309a195eac613738468b5267dfcf321a3be3aad421aa",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "bde43c68e1b6c54232394919ce3bbac3208dcd8ec883d2a517ce444c5431985a"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "88c731f8b562acf280741e095a50d84d3878016c617a18d7f88a204109024972"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8ff4ed84dd125b170fec768ae829a154a8cae05482396ff8c5cf35bdb3e13ee2"
+    }
+  ]
+}

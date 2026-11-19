@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "key_holder",
+  "form": "tabletop",
+  "generator": "interior_engine.catalog.items.key_holder:tabletop",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 13,
+      "description": "External depth cm",
+      "maximum": 15.6,
+      "minimum": 10.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 25,
+      "description": "External height cm",
+      "maximum": 30.0,
+      "minimum": 20.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 29,
+      "description": "External width cm",
+      "maximum": 34.8,
+      "minimum": 23.2,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.key_holder:tabletop",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "a04e1491126e00c02234ad135e4ab03556adf07cdbca0f1b7f5781917ecea3a5"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/key_holder.json + parameter_system.native_descriptors at registry commit e7aac310efb9e96d2f5de576b9bc8a61060078ae; GLB built from generator source at 379678162d65786246ec19497aff099c659ebc3f",
+  "registry_commit": "e7aac310efb9e96d2f5de576b9bc8a61060078ae",
+  "generator_source_commit": "379678162d65786246ec19497aff099c659ebc3f"
+}

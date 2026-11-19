@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "sha256": "1693f6920b9e79b85cfdd6edd8c0076c96b487f45b69c9efa2e89c4bccf553fd",
+  "blender_reimport": true,
+  "item_metadata_sha256": "b3c2afac08c490079ce759a63bffd685a01a99d5f920d8d59dd7450ee6a2ffe0",
+  "facts": {
+    "bbox_cm": [
+      14.914,
+      15.096,
+      37.978
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/ceramic": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8678,
+              0.8351,
+              0.7788
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0027,
+            "mean_srgb": [
+              0.8705,
+              0.8351,
+              0.7764
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/leaf_snake_margin": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7185,
+              0.7064,
+              0.4509
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0044,
+            "mean_srgb": [
+              0.719,
+              0.7062,
+              0.4465
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/leaf_snake_plain": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2108,
+              0.3084,
+              0.1785
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0042,
+            "mean_srgb": [
+              0.2101,
+              0.3081,
+              0.1827
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/soil": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2977,
+              0.2397,
+              0.1832
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0043,
+            "mean_srgb": [
+              0.302,
+              0.2392,
+              0.1805
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 22,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-18T23:50:04.587059+00:00"
+}

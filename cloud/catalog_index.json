@@ -1,5 +1,5 @@
 {
-  "count": 277,
+  "count": 284,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -48,6 +48,7 @@
     "chair",
     "chaise_longue",
     "changing_table",
+    "charging_station",
     "checkout_counter",
     "chest_of_drawers",
     "child_bed",
@@ -89,6 +90,7 @@
     "dishwasher",
     "document_tray",
     "door",
+    "door_lock",
     "drawing_table",
     "drum_kit",
     "dryer",
@@ -96,10 +98,13 @@
     "dumbbell_rack",
     "easel",
     "emergency_light",
+    "entry_mat_system",
+    "entryway_unit",
     "exercise_bike",
     "exercise_mat",
     "fan",
     "first_aid_cabinet",
+    "fitness_bench",
     "floor_mat",
     "flowers",
     "folding_ladder",
@@ -118,6 +123,7 @@
     "hallway_console",
     "hanging_basket",
     "headboard",
+    "highchair",
     "home_climbing_wall",
     "home_speaker",
     "humidifier",
@@ -125,6 +131,7 @@
     "intercom",
     "ironing_board",
     "kettle",
+    "key_holder",
     "kitchen_base",
     "kitchen_faucet",
     "kitchen_island",
@@ -10847,6 +10854,138 @@
     {
       "bbox_cm": {
         "max": [
+          21.5,
+          10.05,
+          16.892
+        ],
+        "min": [
+          -21.5,
+          -10.15,
+          0.0
+        ],
+        "size": [
+          43.0,
+          20.2,
+          16.892
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 20,
+        "height": 17,
+        "trim": "metal_dark",
+        "width": 43
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 20,
+          "maximum": 24.0,
+          "minimum": 16.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 17,
+          "maximum": 20.4,
+          "minimum": 13.6,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 43,
+          "maximum": 51.6,
+          "minimum": 34.4,
+          "unit": "cm"
+        }
+      },
+      "family": "charging_station",
+      "form": "desk",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            21.5,
+            10.05,
+            16.892
+          ],
+          "min": [
+            -21.5,
+            -10.15,
+            0.0
+          ],
+          "size": [
+            43.0,
+            20.2,
+            16.892
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Desktop three-phone wireless charging dock with watch puck, raised phone supports and rear cable",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 20,
+          "description": "External depth cm",
+          "maximum": 24.0,
+          "minimum": 16.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 17,
+          "description": "External height cm",
+          "maximum": 20.4,
+          "minimum": 13.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 43,
+          "description": "External width cm",
+          "maximum": 51.6,
+          "minimum": 34.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           110.0,
           46.5,
           110.0
@@ -18606,6 +18745,138 @@
     {
       "bbox_cm": {
         "max": [
+          10.694,
+          9.35,
+          26.22
+        ],
+        "min": [
+          -3.85,
+          -6.4,
+          0.78
+        ],
+        "size": [
+          14.544,
+          15.75,
+          25.44
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 8,
+        "height": 27,
+        "trim": "metal_dark",
+        "width": 12
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 8,
+          "maximum": 9.6,
+          "minimum": 6.4,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 27,
+          "maximum": 32.4,
+          "minimum": 21.6,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 12,
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "unit": "cm"
+        }
+      },
+      "family": "door_lock",
+      "form": "electronic",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            10.694,
+            9.35,
+            26.22
+          ],
+          "min": [
+            -3.85,
+            -6.4,
+            0.78
+          ],
+          "size": [
+            14.544,
+            15.75,
+            25.44
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Electronic door lock with keypad, separate deadbolt escutcheon, thumb turn and lever handle",
+        "mount": "floor",
+        "role": "hardware",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 8,
+          "description": "External depth cm",
+          "maximum": 9.6,
+          "minimum": 6.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 27,
+          "description": "External height cm",
+          "maximum": 32.4,
+          "minimum": 21.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 12,
+          "description": "External width cm",
+          "maximum": 14.4,
+          "minimum": 9.6,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           64.0,
           37.467,
           98.327
@@ -19606,6 +19877,409 @@
     {
       "bbox_cm": {
         "max": [
+          60.0,
+          37.0,
+          2.5
+        ],
+        "min": [
+          -60.0,
+          -37.0,
+          0.0
+        ],
+        "size": [
+          120.0,
+          74.0,
+          2.5
+        ]
+      },
+      "default_params": {
+        "backing": "metal_dark",
+        "depth": 74,
+        "frame": "metal_dark",
+        "inserts": 8,
+        "pile": "fabric_ink",
+        "recess_depth": 2.5,
+        "width": 120
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 74,
+          "maximum": 95,
+          "minimum": 55,
+          "unit": "cm"
+        },
+        "inserts": {
+          "default": 8,
+          "maximum": 14,
+          "minimum": 6,
+          "unit": "count"
+        },
+        "recess_depth": {
+          "default": 2.5,
+          "maximum": 3.8,
+          "minimum": 1.8,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "maximum": 190,
+          "minimum": 90,
+          "unit": "cm"
+        }
+      },
+      "family": "entry_mat_system",
+      "form": "recessed",
+      "layout_rules": [
+        {
+          "description": "Requires a verified construction-floor cutout and flush accessible threshold.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            60.0,
+            37.0,
+            2.5
+          ],
+          "min": [
+            -60.0,
+            -37.0,
+            0.0
+          ],
+          "size": [
+            120.0,
+            74.0,
+            2.5
+          ]
+        },
+        "clearance_cm": {
+          "behind": 0,
+          "front": 0
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "anti_slip_certification": false,
+            "floor_recess_depth_cm": 2.5
+          },
+          "fixed_parts": [
+            "recessed_underpan",
+            "steel_border_front",
+            "steel_border_rear",
+            "steel_border_left",
+            "steel_border_right"
+          ],
+          "material_slots": {
+            "base": "rubber_proxy",
+            "insets": "fibrous_mat",
+            "receiving_frame": "metal",
+            "scraper_bars": "aluminium"
+          },
+          "repeat_modules": [
+            "replaceable_inset_00",
+            "replaceable_inset_01",
+            "replaceable_inset_02",
+            "replaceable_inset_03",
+            "replaceable_inset_04",
+            "replaceable_inset_05",
+            "replaceable_inset_06",
+            "replaceable_inset_07"
+          ]
+        },
+        "description": "Architectural recessed entry-well with true metal receiving channel and eight independent fibrous mat cartridges. Slip resistance not verified.",
+        "mount": "floor",
+        "role": "circulation",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "backing": {
+          "default": "metal_dark",
+          "description": "Support pan proxy",
+          "enum": [
+            "metal_dark",
+            "ceramic_charcoal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 74,
+          "description": "Well outside depth",
+          "maximum": 95,
+          "minimum": 55,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "metal_dark",
+          "description": "Recess metal rail",
+          "enum": [
+            "metal_dark",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "inserts": {
+          "default": 8,
+          "description": "Real independently removable mat inserts",
+          "maximum": 14,
+          "minimum": 6,
+          "type": "integer",
+          "unit": "count"
+        },
+        "pile": {
+          "default": "fabric_ink",
+          "description": "Mat insert fibres",
+          "enum": [
+            "fabric_ink",
+            "linen_oat",
+            "wool_rug"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "recess_depth": {
+          "default": 2.5,
+          "description": "In-floor metal receiver depth",
+          "maximum": 3.8,
+          "minimum": 1.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "description": "Recessed entrance well width",
+          "maximum": 190,
+          "minimum": 90,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          69.5,
+          22.0,
+          196.0
+        ],
+        "min": [
+          -69.5,
+          -22.0,
+          0.0
+        ],
+        "size": [
+          139.0,
+          44.0,
+          196.0
+        ]
+      },
+      "default_params": {
+        "depth": 44,
+        "hardware": "brass",
+        "height": 196,
+        "hooks": 5,
+        "seat": "linen_oat",
+        "width": 139,
+        "wood": "oak"
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 44,
+          "maximum": 53,
+          "minimum": 38,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 196,
+          "maximum": 225,
+          "minimum": 173,
+          "unit": "cm"
+        },
+        "hooks": {
+          "default": 5,
+          "maximum": 7,
+          "minimum": 4,
+          "unit": "count"
+        },
+        "width": {
+          "default": 139,
+          "maximum": 180,
+          "minimum": 110,
+          "unit": "cm"
+        }
+      },
+      "family": "entryway_unit",
+      "form": "bench_hooks",
+      "layout_rules": [
+        {
+          "description": "Flush against hallway wall with front access to shoes and coat hooks.",
+          "relation": "against_wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            69.5,
+            22.0,
+            196.0
+          ],
+          "min": [
+            -69.5,
+            -22.0,
+            0.0
+          ],
+          "size": [
+            139.0,
+            44.0,
+            196.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 65,
+          "side": 15
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wall_anchoring_required": true
+          },
+          "fixed_parts": [
+            "top_board",
+            "back_panel",
+            "wardrobe_upright_left",
+            "wardrobe_upright_right",
+            "bench_seat_deck",
+            "bench_front_apron",
+            "bench_top_pad",
+            "top_hat_shelf",
+            "hook_rail",
+            "plinth"
+          ],
+          "material_slots": {
+            "carcass": "wood",
+            "hooks": "metal",
+            "seat": "fabric"
+          },
+          "repeat_modules": [
+            "real_coat_hook_00",
+            "real_coat_hook_01",
+            "real_coat_hook_02",
+            "real_coat_hook_03",
+            "real_coat_hook_04"
+          ]
+        },
+        "description": "Real tall integrated entry wardrobe with multiple coat hooks, independent shoe bench and upper shelf; wall tipping fixings required.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              -0.7,
+              44.9
+            ],
+            "kind": "seat",
+            "max_load_kg": 140,
+            "name": "seat",
+            "size_cm": [
+              130.2,
+              40.2
+            ],
+            "surface_height_cm": 44.9
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 44,
+          "description": "Bench and wall depth",
+          "maximum": 53,
+          "minimum": 38,
+          "type": "number",
+          "unit": "cm"
+        },
+        "hardware": {
+          "default": "brass",
+          "description": "Hook metal",
+          "enum": [
+            "brass",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 196,
+          "description": "Full vertical coat board height",
+          "maximum": 225,
+          "minimum": 173,
+          "type": "number",
+          "unit": "cm"
+        },
+        "hooks": {
+          "default": 5,
+          "description": "Actually modeled fixed coat hooks",
+          "maximum": 7,
+          "minimum": 4,
+          "type": "integer",
+          "unit": "count"
+        },
+        "seat": {
+          "default": "linen_oat",
+          "description": "Bench upholstery",
+          "enum": [
+            "linen_oat",
+            "sofa_fabric",
+            "fabric_clay"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 139,
+          "description": "Integrated entrance furniture span",
+          "maximum": 180,
+          "minimum": 110,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wood": {
+          "default": "oak",
+          "description": "Structural wood",
+          "enum": [
+            "oak",
+            "walnut",
+            "lacquer_cream"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            -0.7,
+            44.9
+          ],
+          "kind": "seat",
+          "max_load_kg": 140,
+          "name": "seat",
+          "size_cm": [
+            130.2,
+            40.2
+          ],
+          "surface_height_cm": 44.9
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
           72.5,
           32.5,
           110.0
@@ -20136,6 +20810,203 @@
         }
       },
       "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          24.8,
+          61.158,
+          73.731
+        ],
+        "min": [
+          -24.8,
+          -56.1,
+          0.0
+        ],
+        "size": [
+          49.6,
+          117.258,
+          73.731
+        ]
+      },
+      "default_params": {
+        "height": 46,
+        "length": 128,
+        "metal": "metal_dark",
+        "padding": "fabric_ink",
+        "recline_deg": 22,
+        "width": 34
+      },
+      "dimension_parameters": {
+        "height": {
+          "default": 46,
+          "maximum": 54,
+          "minimum": 42,
+          "unit": "cm"
+        },
+        "length": {
+          "default": 128,
+          "maximum": 150,
+          "minimum": 112,
+          "unit": "cm"
+        },
+        "recline_deg": {
+          "default": 22,
+          "maximum": 55,
+          "minimum": 0,
+          "unit": "degrees"
+        },
+        "width": {
+          "default": 34,
+          "maximum": 43,
+          "minimum": 30,
+          "unit": "cm"
+        }
+      },
+      "family": "fitness_bench",
+      "form": "adjustable",
+      "layout_rules": [
+        {
+          "description": "Exercise requires unoccupied surrounding space and engineer-approved equipment rating.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            24.8,
+            61.158,
+            73.731
+          ],
+          "min": [
+            -24.8,
+            -56.1,
+            0.0
+          ],
+          "size": [
+            49.6,
+            117.258,
+            73.731
+          ]
+        },
+        "clearance_cm": {
+          "behind": 75,
+          "front": 90,
+          "side": 70
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "fitness_load_safety_certification": false
+          },
+          "fixed_parts": [
+            "main_lengthwise_frame",
+            "flat_fitness_seat",
+            "inclined_long_back"
+          ],
+          "material_slots": {
+            "chassis": "metal",
+            "pads": "fabric"
+          },
+          "repeat_modules": [
+            "ladder_adjustment_stop_0",
+            "ladder_adjustment_stop_1",
+            "ladder_adjustment_stop_2"
+          ]
+        },
+        "description": "Fixed geometry adjustable back workout bench with reclining upholstery, chassis, pivots and ladder adjustment stops. Gym loading must be independently certified.",
+        "mount": "floor",
+        "role": "workstations",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              46
+            ],
+            "kind": "seat",
+            "max_load_kg": 0,
+            "name": "weight_bench",
+            "size_cm": [
+              29,
+              113
+            ],
+            "surface_height_cm": 46
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "height": {
+          "default": 46,
+          "description": "Seat working height",
+          "maximum": 54,
+          "minimum": 42,
+          "type": "number",
+          "unit": "cm"
+        },
+        "length": {
+          "default": 128,
+          "description": "Full exercise bench length",
+          "maximum": 150,
+          "minimum": 112,
+          "type": "number",
+          "unit": "cm"
+        },
+        "metal": {
+          "default": "metal_dark",
+          "description": "Structural tube finish",
+          "enum": [
+            "metal_dark",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "padding": {
+          "default": "fabric_ink",
+          "description": "Separate fitness cushion",
+          "enum": [
+            "fabric_ink",
+            "fabric_clay",
+            "sofa_fabric"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "recline_deg": {
+          "default": 22,
+          "description": "Back rest angle setting",
+          "maximum": 55,
+          "minimum": 0,
+          "type": "number",
+          "unit": "degrees"
+        },
+        "width": {
+          "default": 34,
+          "description": "Workout pad width",
+          "maximum": 43,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            46
+          ],
+          "kind": "seat",
+          "max_load_kg": 0,
+          "name": "weight_bench",
+          "size_cm": [
+            29,
+            113
+          ],
+          "surface_height_cm": 46
+        }
+      ]
     },
     {
       "bbox_cm": {
@@ -23240,6 +24111,138 @@
     {
       "bbox_cm": {
         "max": [
+          29.0,
+          31.0,
+          100.0
+        ],
+        "min": [
+          -29.0,
+          -31.0,
+          0.0
+        ],
+        "size": [
+          58.0,
+          62.0,
+          100.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 62,
+        "height": 100,
+        "trim": "metal_dark",
+        "width": 58
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 62,
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 100,
+          "maximum": 120.0,
+          "minimum": 80.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 58,
+          "maximum": 69.6,
+          "minimum": 46.4,
+          "unit": "cm"
+        }
+      },
+      "family": "highchair",
+      "form": "baby",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            29.0,
+            31.0,
+            100.0
+          ],
+          "min": [
+            -29.0,
+            -31.0,
+            0.0
+          ],
+          "size": [
+            58.0,
+            62.0,
+            100.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for highchair baby",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 62,
+          "description": "External depth cm",
+          "maximum": 74.4,
+          "minimum": 49.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 100,
+          "description": "External height cm",
+          "maximum": 120.0,
+          "minimum": 80.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 58,
+          "description": "External width cm",
+          "maximum": 69.6,
+          "minimum": 46.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           60.0,
           17.5,
           240.0
@@ -24149,6 +25152,138 @@
           "description": "Physical overall width (cm)",
           "maximum": 27.6,
           "minimum": 18.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          14.5,
+          6.5,
+          25.0
+        ],
+        "min": [
+          -14.5,
+          -6.5,
+          0.0
+        ],
+        "size": [
+          29.0,
+          13.0,
+          25.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 13,
+        "height": 25,
+        "trim": "metal_dark",
+        "width": 29
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 13,
+          "maximum": 15.6,
+          "minimum": 10.4,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 25,
+          "maximum": 30.0,
+          "minimum": 20.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 29,
+          "maximum": 34.8,
+          "minimum": 23.2,
+          "unit": "cm"
+        }
+      },
+      "family": "key_holder",
+      "form": "tabletop",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            14.5,
+            6.5,
+            25.0
+          ],
+          "min": [
+            -14.5,
+            -6.5,
+            0.0
+          ],
+          "size": [
+            29.0,
+            13.0,
+            25.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for key_holder tabletop",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 13,
+          "description": "External depth cm",
+          "maximum": 15.6,
+          "minimum": 10.4,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 25,
+          "description": "External height cm",
+          "maximum": 30.0,
+          "minimum": 20.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 29,
+          "description": "External width cm",
+          "maximum": 34.8,
+          "minimum": 23.2,
           "type": "number",
           "unit": "cm"
         }
