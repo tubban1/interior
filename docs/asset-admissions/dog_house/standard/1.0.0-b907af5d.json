@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-19T21:20:53.233380+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "dog_house_standard_8943baaff2cf2ede",
+  "family": "dog_house",
+  "form": "standard",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-desktop-browser.json",
+          "sha256": "8a37bf099ad6bad43a35d26ecf384e62c9367b9043c3eea399a26f8ce169fd07"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-desktop-browser.png",
+          "sha256": "7de93250397a2542f2d144cea03ab290877dffdd3a281c147df85afd9eea63ee"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-mobile-browser.json",
+          "sha256": "1e79c6d17f316303a8b746cd43514638a785828e206bc5af12ed40dd56f12280"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-mobile-browser.png",
+          "sha256": "cb05f911aa4b75ea27a9db187b63c126a9a71495d3803a585d3748b09bf5cd45"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "c9d24454995a7e9d8f59ccf6e102f71855b06060a0fab180294d21e4a102d15f",
+      "measured_bbox_cm": [
+        105.0,
+        90.0,
+        96.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-machine-item-bound.json",
+          "sha256": "875e6a3343031e1e80ade1bc2e450d1c5c1ca3a7ffa2d4cb5924f6df496cee34"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-item-metadata-bound.json",
+          "sha256": "e91cebef3b229482342b20e1db4b193460c0be4e0001eea8a5a604ff618d6fba"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-inspection.json",
+          "sha256": "cfdb0cb9286c44ed1eba7590b63b565d3ec6c7b1b5d77e2a15f5fa1b2706b4df"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-blender-reimport.json",
+          "sha256": "d064f1a91e0157feec60ba568e133f2651cd400762496c8c6de8021399347e5c"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-parameter-sweep.json",
+          "sha256": "4e19059d91f4a97c15af73f33365cd2a69597728c19e2dbf44d95307d50c586b"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-source-contract.json",
+          "sha256": "830643fa6220ea75b3c8ef0bd0c83a5650662e63fa854861093e9d2fd7abbc34"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-stage2.packet.json",
+          "sha256": "601d5e9541f020de0b5a5f4e079c72b460dcb97360087f4b0349488af459eee8"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-stage3-ready.json",
+          "sha256": "13d3626e7eb53f5935cd45fdd444b55f1eef509aed9a3f3bf89ff4b4dd3671f2"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-amended-stage3.json",
+          "sha256": "8056f11202e8e70b9a2db3d228eb2c348d799e12110aea1742c84ae34fc6b26b"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-source-provenance.json",
+          "sha256": "6caac5326675e6a00c3e16057c2c7003daee5bc161d07d5bf192f1fc14e178e3"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-source-build.json",
+          "sha256": "df5a92dfc86476572ed88ca3262bcd015b5893119570d2401f6a92596b09517a"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-rights-recheck.json",
+          "sha256": "579a32959dbb77bf601333aafd7475f37ca04145039ed1662413cb7a35af3cdc"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-staging-receipt-remote-sha.json",
+          "sha256": "168608f2ce17f343f20f6774ea8d669292518f34c94aa51aa76e8ad67828b4db"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-claude-windows-remote-get.json",
+          "sha256": "26738d3027be6b02e8b42c9256edbb52864e6ca7f394f3b16649cd73e3c6e1a7"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-release-workflow-run.json",
+          "sha256": "9b96fce60082f52c82dbee1b38502179ff652312db81dcb4317d8da76f4ddaed"
+        }
+      ],
+      "remote_sha256": "b907af5d314db7e123b8b39bd2bad6da866b849400ea135cd2bed37e9160e896",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-remote-desktop-qa.json",
+          "sha256": "8a37bf099ad6bad43a35d26ecf384e62c9367b9043c3eea399a26f8ce169fd07"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-remote-desktop-qa.png",
+          "sha256": "7de93250397a2542f2d144cea03ab290877dffdd3a281c147df85afd9eea63ee"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-independent-vision-review.json",
+          "sha256": "a2e40ad323261569779542ead9508a0a2157160a895bb6f9024e68d99c2f5acf"
+        },
+        {
+          "path": "docs/asset-admissions/dog_house/standard/1.0.0-b907af5d-independent-reviewed-sheet.png",
+          "sha256": "4d56fcf79d87e59afe0b9aebae45dfe111696598bc00f140af61ad7e26ca1731"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "b907af5d314db7e123b8b39bd2bad6da866b849400ea135cd2bed37e9160e896",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/dog_house/standard/1.0.0/b907af5d314db7e123b8b39bd2bad6da866b849400ea135cd2bed37e9160e896.glb",
+  "reviewed_at": "2026-11-19T21:14:50.736781+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "b907af5d314db7e123b8b39bd2bad6da866b849400ea135cd2bed37e9160e896",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 5,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "4d56fcf79d87e59afe0b9aebae45dfe111696598bc00f140af61ad7e26ca1731"
+  }
+}

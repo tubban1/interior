@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "pet_litter_box/open",
+  "source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "source_glb_sha256": "af64f4065418b3efed3a32727a8aabd69febfa3ae3c8dd9a287e273e070794bd",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f22b\\renders\\pet_litter_box__open\\sheet.png",
+  "observations": "A moulded sage-green open litter tray, 55 x 42 x 27 cm, with a rolled rim, a scooped low entry notch at the front and side walls that sweep up to a high back splash guard; size and form match real high-sided open litter boxes. The litter fill sits about 3 cm below the entry notch, with a believable granular clay texture, speckles, rake marks and a slight mound against the walls. The tub has a soft satin lacquer sheen with no visible seams, gaps, floating parts or shading artifacts in any view. It reads as a clean contemporary pet product.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "af64f4065418b3efed3a32727a8aabd69febfa3ae3c8dd9a287e273e070794bd",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "37a7a6ce596bb9cfa4b2c39c9bc93b7dbb545bd1e23bc087aad8d7dc0de173c8"
+  },
+  "reviewed_utc": "2026-11-19T21:15:36.295778+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

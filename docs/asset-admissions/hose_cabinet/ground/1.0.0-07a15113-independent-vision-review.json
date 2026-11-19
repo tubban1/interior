@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "hose_cabinet/ground",
+  "source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "source_glb_sha256": "07a15113771d2311e6b63947c367aeb9bd53588c573e7c63161a7014e39cdf36",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f22b\\renders\\hose_cabinet__ground\\sheet.png",
+  "observations": "A freestanding outdoor hose-reel cabinet, 78 x 48 x 111 cm including the roof overhang, which is a believable size. It has a dark powder-coated metal frame, an overhanging flat metal roof and rubber feet. The full-height front door has two oak louvre panels split by a mid rail, with surface hinges on the left and a stainless bar pull fixed by posts on the right. The sides and back are horizontal oak slats with even shadow gaps, and the oak grain reads clearly. A green hose leaves the right side through a rubber grommet and runs down to a brass coupling and spray nozzle seated in a stainless holster bracket. All of these parts are attached and sit plausibly. The metal roof reads light or dark depending on the view, which is reflection, not a material fault.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "07a15113771d2311e6b63947c367aeb9bd53588c573e7c63161a7014e39cdf36",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "e981970925abc73156d8aca4e3fb75e039fa94d551e3aeca64878ffd9a5155c9"
+  },
+  "reviewed_utc": "2026-11-19T21:15:04.260362+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

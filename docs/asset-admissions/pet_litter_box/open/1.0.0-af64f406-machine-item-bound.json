@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "sha256": "af64f4065418b3efed3a32727a8aabd69febfa3ae3c8dd9a287e273e070794bd",
+  "blender_reimport": true,
+  "item_metadata_sha256": "f5b994b9cc5a08d650087c44e496cb469409043f7e17f55e70727b87ed5f6d29",
+  "facts": {
+    "bbox_cm": [
+      55.0,
+      41.794,
+      27.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 5,
+        "materials": {
+          "Interior/litter_clay_bed_r19": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5094,
+              0.4659,
+              0.3893
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.006,
+            "mean_srgb": [
+              0.509,
+              0.4659,
+              0.3953
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/litter_granule_dark_r19": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2898,
+              0.2581,
+              0.2203
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0027,
+            "mean_srgb": [
+              0.29,
+              0.2554,
+              0.2187
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/litter_granule_light_r19": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.6881,
+              0.6433,
+              0.5634
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.003,
+            "mean_srgb": [
+              0.6895,
+              0.6403,
+              0.5649
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/litter_granule_mid_r19": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.4612,
+              0.4239,
+              0.361
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0037,
+            "mean_srgb": [
+              0.4592,
+              0.4239,
+              0.3573
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/litter_tub_r19_lacquer_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5554,
+              0.6036,
+              0.5182
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0011,
+            "mean_srgb": [
+              0.5565,
+              0.6036,
+              0.5173
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T21:16:56.319033+00:00"
+}

@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "family": "hose_cabinet",
+  "form": "ground",
+  "generator": "interior_engine.catalog.items.hose_cabinet:generate",
+  "params": {
+    "depth": {
+      "default": 48,
+      "description": "Physical overall depth (cm)",
+      "maximum": 56.6,
+      "minimum": 39.4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "metal_dark",
+      "description": "Outdoor frame or body native PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "metal_dark",
+        "metal_light",
+        "lacquer_sage",
+        "lacquer_cream",
+        "terracotta"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 111,
+      "description": "Physical overall height (cm)",
+      "maximum": 127.6,
+      "minimum": 94.3,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 78,
+      "description": "Physical overall width (cm)",
+      "maximum": 92.0,
+      "minimum": 64.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.hose_cabinet:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "b72a9bc8b4c6b801d09b1f42e0d69560da72a47bf8985c2e553780aa23c96334"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/hose_cabinet.json + parameter_system.native_descriptors at registry commit 5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458; GLB built from generator source at 5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "registry_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "generator_source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458"
+}

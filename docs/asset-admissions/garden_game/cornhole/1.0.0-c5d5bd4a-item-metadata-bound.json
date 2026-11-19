@@ -1,0 +1,139 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 65,
+    "height": 32,
+    "trim": "metal_dark",
+    "width": 120
+  },
+  "bbox_cm": {
+    "max": [
+      59.952,
+      32.48,
+      31.975
+    ],
+    "min": [
+      -59.971,
+      -32.48,
+      0.0
+    ],
+    "size": [
+      119.924,
+      64.96,
+      31.975
+    ]
+  },
+  "clamps": [],
+  "family": "garden_game",
+  "form": "cornhole",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fabric_clay",
+        "mean_srgb": [
+          0.6447,
+          0.4094,
+          0.3235
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/fabric_ink",
+        "mean_srgb": [
+          0.267,
+          0.3235,
+          0.3834
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.2
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 20,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "garden_game_cornhole_2b723ae5fb18ab42",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        59.952,
+        32.48,
+        31.975
+      ],
+      "min": [
+        -59.971,
+        -32.48,
+        0.0
+      ],
+      "size": [
+        119.924,
+        64.96,
+        31.975
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Distinct original geometry for garden_game cornhole",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "deab627ecba83da3946a8deb7e432b944cd06255ce0d4a41f20134090c5d04f5",
+  "version": "1.0"
+}

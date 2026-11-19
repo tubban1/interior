@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:garden_game/form:cornhole",
+  "attempt_id": "claude-c1-garden-game-cornhole-5d37f56",
+  "contract_sha256": "df7279509043ee636956f0062cdba8d8a055211c5e689cd6ece5a2fc75d4af5e",
+  "source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T21:16:55.576233+00:00",
+  "previous_packet_sha256": "6210084690b235295a714f87e94499b693a4e859355177fdd34068ade2173c4d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "c5d5bd4a42f807e016eb66893692808b9a37ee5dcbc1571857a7b1a180213f78"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "de3c658102725c7ec76a18ff2c41b073f5c51c0c8b6377df977bd48653c7efde"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "a75db015f19788e9c1e773a8a402bd1965951fbd6955b7e39de7032a0c2a3e28"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "920c5c95250da801732b549c27ab8b146b4c3629e52771251127768a87b0f9fa"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "03624fc9d56ea84c05b03a7f2af24d0e2f70e77b8f3d6ae199d00d407e0fb5a6"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "d60a6370cf25cdb0a5bb22c5fcb3aac20627a5220ced28d96c748a0d16377fe3"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "e7d917d07a5b21683e9bfa75c652f36427476d199fab0eb91f7556683b937d2c"
+    }
+  ]
+}

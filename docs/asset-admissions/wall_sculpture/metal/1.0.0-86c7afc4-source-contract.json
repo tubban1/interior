@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "wall_sculpture",
+  "form": "metal",
+  "generator": "interior_engine.catalog.items.wall_sculpture:metal",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 10,
+      "description": "External depth cm",
+      "maximum": 12.0,
+      "minimum": 8.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 75,
+      "description": "External height cm",
+      "maximum": 90.0,
+      "minimum": 60.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 80,
+      "description": "External width cm",
+      "maximum": 96.0,
+      "minimum": 64.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.wall_sculpture:metal",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "3369249c098a8b5555720eb6736525e2ae9c4a3349164f6db556338638f79e60"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/wall_sculpture.json + parameter_system.native_descriptors at registry commit 5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458; GLB built from generator source at 5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "registry_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "generator_source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458"
+}

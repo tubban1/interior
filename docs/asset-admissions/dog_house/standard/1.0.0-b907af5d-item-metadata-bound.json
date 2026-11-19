@@ -1,0 +1,118 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 90,
+    "height": 96,
+    "trim": "metal_dark",
+    "width": 105
+  },
+  "bbox_cm": {
+    "max": [
+      52.5,
+      45.0,
+      96.0
+    ],
+    "min": [
+      -52.5,
+      -45.0,
+      0.0
+    ],
+    "size": [
+      105.0,
+      90.0,
+      96.0
+    ]
+  },
+  "clamps": [],
+  "family": "dog_house",
+  "form": "standard",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 113,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "dog_house_standard_8943baaff2cf2ede",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        52.5,
+        45.0,
+        96.0
+      ],
+      "min": [
+        -52.5,
+        -45.0,
+        0.0
+      ],
+      "size": [
+        105.0,
+        90.0,
+        96.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Raised dog kennel with pitched roof, front arched doorway and side vents",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "25e330761149dcd6f89b2fc6b39a4ef615f6cc473bffda8ac67b26b51bfa3052",
+  "version": "1.0"
+}

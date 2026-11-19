@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "keyboard_tray/foldaway",
+  "source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "source_glb_sha256": "0c3f40013592605b4b6e7ef4794816fcb5d081c76343cdfeffd050ba6bbdcf7b",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f22b\\renders\\keyboard_tray__foldaway\\sheet.png",
+  "observations": "A 75 x 35 cm oak-veneer tray with a raised front nosing and a rear lip. It carries a felt keyboard mat with a woven binding edge, a stitched felt mouse pad and a leather wrist rest. A graphite-metal desk plate rides on paired parallelogram fold arms. The arms flank the bracket and hanger cheeks with stainless knuckles and bolt caps, and every arm visibly lands on a screwed foot plate (front_threequarter close-up), with no floating or intersecting parts. The oak grain and plywood edge, the felt texture and the satin metal all read correctly. Tech reports 0 non-manifold edges, 0 opposed normals and an exact bbox. The 37 cm keyboard mat suits a tenkeyless keyboard better than a full-size one, but it is acceptable as designed.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "0c3f40013592605b4b6e7ef4794816fcb5d081c76343cdfeffd050ba6bbdcf7b",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "0db7aec57ca8a2fdc99888ca5fb2c3eb64e4ca324b0a37dad9cd80f521e67db4"
+  },
+  "reviewed_utc": "2026-11-19T21:16:29.629215+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

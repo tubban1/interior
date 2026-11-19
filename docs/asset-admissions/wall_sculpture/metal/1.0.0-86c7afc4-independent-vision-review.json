@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "wall_sculpture/metal",
+  "source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "source_glb_sha256": "86c7afc4e3785fe201cda9c8ae7bea28472a41329071ff9a889cca3ef99f3d3e",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f22b\\renders\\wall_sculpture__metal\\sheet.png",
+  "observations": "An 80 x 75 cm wall sculpture of three concentric, open-ended dark forged-iron ribbons with a brushed-brass open hoop at the centre; the ribbons are tied together by short welded cross straps and the brass hoop is strapped to the inner ribbon. From the back and side, six thin standoff pins with small wall plates and screws hold the piece about 8 cm off the wall, and every ribbon and the hoop has its own support. The graphite texture reads as mottled dark forged metal (more cloudy than hammered, but believable), the brass reads as brushed brass, and no floating parts, holes or z-fighting are visible; the style suits a contemporary interior catalog.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "86c7afc4e3785fe201cda9c8ae7bea28472a41329071ff9a889cca3ef99f3d3e",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "12e0e57a3d6539ff21e3c0301561d907558002bc4e2056d9584d620c6bba1886"
+  },
+  "reviewed_utc": "2026-11-19T21:15:09.208954+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

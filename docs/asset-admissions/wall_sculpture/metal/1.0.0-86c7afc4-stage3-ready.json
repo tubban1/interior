@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:wall_sculpture/form:metal",
+  "attempt_id": "claude-c1-wall-sculpture-metal-5d37f56",
+  "contract_sha256": "26f639e1172e72c259e7048a8f30e1577324a38cf140bb85330adb79a6f003a4",
+  "source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T21:16:57.240820+00:00",
+  "previous_packet_sha256": "93b84c17c34d6ac40838e83d94f85a1d5135eeb34efdf0d2c4e2d8c8e7484c96",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "86c7afc4e3785fe201cda9c8ae7bea28472a41329071ff9a889cca3ef99f3d3e"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "22e35347ff098b2d16d5cb8168d72f6138aee067aa16d766d507313c7542cca4"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "a2b470b5a0053657a2d6790008366804372cde9a9a80c80c551f50298aee6f39"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "12e0e57a3d6539ff21e3c0301561d907558002bc4e2056d9584d620c6bba1886"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "b1a7829baebfa3b36ccd2eb9488c5d391e6a3655cfd149cbe7e6121568cb2f75"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "3ee3e9c2e3f77b8735ca8aac3d3fc067ea803673db59209832588c5312a74d3b"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "5145e1f033cc7065bc49882dd4f4393c3c5be20f800cd6049e41454a1154abaf"
+    }
+  ]
+}
