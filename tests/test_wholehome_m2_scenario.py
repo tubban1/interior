@@ -14,7 +14,7 @@ from wholehome import floorplan, svg, typology, validator  # noqa: E402
 BRIEF = ROOT / "cloud" / "wholehome" / "examples" / "brief_200_4b2l2b.v0.json"
 OUT = ROOT / "docs" / "wholehome" / "m2"
 ALL_GATES = {"G1_shared_wall", "G2_wall_thickness", "G3_room_geometry", "G4_area", "G5_door_both_sides",
-             "G6_passage", "G7_furniture"}
+             "G6_passage", "G7_furniture", "G8_circulation"}
 
 
 class Scenario(unittest.TestCase):
@@ -109,6 +109,9 @@ class Scenario(unittest.TestCase):
             for row in v["furnish_policy"]:
                 if row["type"] in ("living", "dining", "master_bedroom", "bedroom", "study"):
                     self.assertEqual((row["policy"], row["status"]), ("furnish_v1", "ok"), row)
+                    self.assertGreater(row["items"], 0)
+                elif row["type"] in ("kitchen", "bathroom", "entry"):  # phase 2: V2 fixture recipes
+                    self.assertEqual((row["policy"], row["status"]), ("furnish_v2_fixtures", "ok"), row)
                     self.assertGreater(row["items"], 0)
                 else:
                     self.assertEqual((row["policy"], row["status"], row["items"]), ("no_v1_recipe", "no_v1_recipe", 0))
