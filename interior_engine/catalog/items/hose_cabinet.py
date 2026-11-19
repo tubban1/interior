@@ -101,17 +101,20 @@ def generate(p):
     for side,z in (("bottom",dz0+st/2),("top",dz1-st/2)):
         _b(o,"door_rail_"+side,(dw-2*st+.6,dt,st),(0,dy,z),m,1.2)
     _b(o,"door_mid_rail",(dw-2*st+.6,dt,mr),(0,dy,mid),m,1.2)
-    ang=math.radians(40);chord,sth=3.6,.8
-    ext_z=chord*math.cos(ang)+sth*math.sin(ang)
-    slat_w=dw-2*st+.6
+    # louvre blades are recessed: their angled front edge sits ~0.6 cm behind the frame face and
+    # their ends run 0.8 cm into the stiles, so the black frame face covers the blade ends
+    ang=math.radians(40);chord,sth=3.4,.6
+    ext_y=chord*math.sin(ang)+sth*math.cos(ang)
+    slat_w=dw-2*st+1.6
+    sy=dy-dt/2+.6+ext_y/2            # blade centre: front extreme 0.6 cm behind the door face
     for sec,(a,b) in (("lower",(dz0+st,mid-mr/2)),("upper",(mid+mr/2,dz1-st))):
         ns=max(3,int(round((b-a)/3.0)));pitch=(b-a)/ns
         for i in range(ns):
             z=a+pitch*(i+.5)
-            s=_b(o,"door_louvre_%s_%02d"%(sec,i),(slat_w,sth,chord),(0,dy+.4,z),"oak",.5)
+            s=_b(o,"door_louvre_%s_%02d"%(sec,i),(slat_w,sth,chord),(0,sy,z),"oak",.5)
             s.rotation_euler[0]=-ang
         # dark insect mesh behind each louvre panel so the vent reads as a closed, shaded opening
-        _b(o,"door_vent_mesh_"+sec,(slat_w,.3,b-a+1.0),(0,dy+2.15,(a+b)/2),"rubber_black",0)
+        _b(o,"door_vent_mesh_"+sec,(slat_w,.3,b-a+1.0),(0,sy+ext_y/2+.35,(a+b)/2),"rubber_black",0)
     for side,z in (("upper",dz1-st*1.6),("lower",dz0+st*1.6)):
         cylinder(o,"door_hinge_"+side,.7,5.0,(cx0+.3,yf-.4,z),"stainless",vertices=24,bevel_mm=.4)
     _b(o,"door_pull",(1.6,1.2,18.0),(dw/2-st/2,yf-1.5,mid+6),"stainless",.6)

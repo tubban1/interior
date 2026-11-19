@@ -7,6 +7,11 @@ gussets and piping run straight (no pinched notches). Contrast piping cord sits 
 and bottom box edges. The four ties come out of the rear top seam, hang down the back gusset and
 fall onto the surface in soft curving tails with a loose fold. The shell and ties use a
 Form-local outdoor-canvas variant of the fabric with a coarser, visible weave.
+
+2026-11-19 r20: softer foam (2 cm crown, gussets bulging ~0.6 cm at mid-height, rounder edges),
+channel seams sunk ~1.6 cm below the crown, a finer ~7 mm canvas pitch so the gussets no longer
+read as ticking, and ties whose tails turn to lie along the back edge (bbox depth 56.6 -> 51.0;
+the 45 cm pad depth is the registered default and is unchanged).
 """
 import math
 import bmesh
@@ -42,16 +47,18 @@ def _canvas(fabric):
     m=base.copy();m.name=name
     nodes=list(m.node_tree.nodes)
     waves=[n for n in nodes if n.type=="TEX_WAVE"]
-    k=52.0/min(n.inputs["Scale"].default_value for n in waves)
+    # r20: ~7 mm pitch (the 2 cm pitch read as a waffle/ticking checker on the vertical gussets,
+    # where the X and Z thread bands cross); finer wander so top and gussets read as one cloth.
+    k=150.0/min(n.inputs["Scale"].default_value for n in waves)
     for n in waves:
         n.inputs["Scale"].default_value*=k
-        n.inputs["Distortion"].default_value=.32
+        n.inputs["Distortion"].default_value=.26
     for n in nodes:
         if n.type=="VECT_MATH" and n.operation=="MULTIPLY":
             v=tuple(n.inputs[1].default_value)
-            n.inputs[1].default_value=(v[0]*4,v[1]*4,v[2]*4)
+            n.inputs[1].default_value=(v[0]*2,v[1]*2,v[2]*2)
         if n.type=="BUMP":
-            n.inputs["Strength"].default_value=.62;n.inputs["Distance"].default_value=.0007
+            n.inputs["Strength"].default_value=.45;n.inputs["Distance"].default_value=.0004
     # Heathered yarn: a soft multi-centimetre tone mottle multiplied into the weave colour, so
     # even flat-lit top panels read as woven outdoor canvas rather than matte plastic.
     nt=m.node_tree;lk=nt.links
@@ -90,28 +97,41 @@ def _axis(half, r, step):
 def _shape(w,d,h):
     """Pure-python cushion geometry shared by generate() and the bbox metadata."""
     A,B=w/2,d/2
-    crown=min(.9,.12*h)              # single top-panel crown above the boxed height
+    # r20: soft foam: a real top crown, gussets that bulge out at mid-height (the core is inset
+    # by the bulge so the overall footprint stays w x d), rounder box edges, and channel seams
+    # pulled well below the crown so the three quilted sections read.
+    bl=min(.7,.08*h)                 # gusset bulge at mid-height
+    A0,B0=A-bl,B-bl
+    crown=min(2.0,.2*h)              # top-panel crown above the boxed height
     hb=h-crown;C=hb/2;zc=C           # boxed core: z 0..hb, flat bottom on the bench
-    rx=ry=min(3.0,.07*d);rz=min(1.8,.5*C)
-    seams=[-A+w/3,-A+2*w/3];sig=1.3;gd=min(1.0,.12*h)
+    rx=ry=min(3.5,.08*d);rz=min(2.2,.65*C)
+    seams=[-A+w/3,-A+2*w/3];sig=1.6;gd=min(1.8,.22*h)
 
     def deform(x,y,z):
-        s=max(0.0,(z-zc)/C);wt=s**4                 # only the top panel moves
-        ex=1-min(1.0,abs(x)/A)**8;ey=1-min(1.0,abs(y)/B)**4
-        u=((x+A)%(w/3))/(w/3)
-        dc=max(0.0,math.sin(math.pi*u))**.6
-        g=sum(math.exp(-((x-sx)/sig)**2) for sx in seams)
-        z+=wt*ey*(crown*ex*(.72+.28*dc)-gd*g)
+        zr=max(-1.0,min(1.0,(z-zc)/C))
+        cx=max(-(A0-rx),min(A0-rx,x));cy=max(-(B0-ry),min(B0-ry,y))
+        dx,dy=x-cx,y-cy;L=math.hypot(dx,dy)
+        x0,y0=x,y
+        if L>1e-9:
+            f=bl*(1-zr*zr)*min(1.0,L/rx)
+            x+=dx/L*f;y+=dy/L*f
+        s=max(0.0,zr);wt=s**3                       # top panel crowns, gussets stay soft
+        ex=1-min(1.0,abs(x0)/A)**6;ey=1-min(1.0,abs(y0)/B)**4
+        u=((x0+A)%(w/3))/(w/3)
+        dc=max(0.0,math.sin(math.pi*u))**.5
+        g=sum(math.exp(-((x0-sx)/sig)**2) for sx in seams)
+        ez=1-min(1.0,abs(y0)/(B0-ry))**6            # seams fade out before the piped edge band
+        z+=wt*(ey*crown*ex*(.6+.4*dc)-ez*gd*g)
         return x,y,z
 
     def surf(P):
-        inner=(A-rx,B-ry,C-rz);rr=(rx,ry,rz)
+        inner=(A0-rx,B0-ry,C-rz);rr=(rx,ry,rz)
         cl=[max(-inner[i],min(inner[i],P[i])) for i in range(3)]
         dv=[(P[i]-cl[i])/rr[i] for i in range(3)]
         L=math.sqrt(sum(q*q for q in dv)) or 1.0
         return deform(cl[0]+rx*dv[0]/L,cl[1]+ry*dv[1]/L,zc+cl[2]+rz*dv[2]/L)
 
-    return dict(A=A,B=B,C=C,zc=zc,hb=hb,crown=crown,rx=rx,ry=ry,rz=rz,seams=seams,
+    return dict(A=A,B=B,A0=A0,B0=B0,bl=bl,C=C,zc=zc,hb=hb,crown=crown,rx=rx,ry=ry,rz=rz,seams=seams,
                 deform=deform,surf=surf)
 
 
@@ -140,35 +160,50 @@ def _ribbon(V,F,pts,width,thick):
 def _ties(S):
     """Four ties, a pair at each rear corner: tucked under the top piping, hanging down the back
     gusset, bending onto the surface and curving away in soft tails with one loose fold."""
-    A,B,C,zc,rz,ry=S["A"],S["B"],S["C"],S["zc"],S["rz"],S["ry"]
-    c45=math.cos(math.radians(45))
+    # r20: the ties follow the real (crowned, bulged) shell over the back edge and down the
+    # gusset, then on the surface turn sideways and lie along the back edge as limp tails
+    # (no strip sticking straight out behind the pad).
+    B0,C,zc,rz,ry=S["B0"],S["C"],S["zc"],S["rz"],S["ry"]
+    A=S["A"];surf=S["surf"]
     V,F=[],[]
     ht=TIE_T/2
-    yb=B+ht+.02                                   # hanging face just clear of the gusset
+    off=ht+.04
     br=.9                                         # floor bend radius
+    zf=ht+.025;zbot=zf+br
+    R=6.0
     for side in (-1,1):
-        xc=side*(A-9.0)
-        for k,(turn,length) in ((-1,(58.0,9.5)),(1,(46.0,11.0))):
+        xc=side*(A-14.0)
+        for k,(turn,length) in ((-1,(96.0,9.0)),(1,(82.0,10.0))):
             x0=xc+k*side*1.6
             ld=k*side                              # inner tie turns inward, outer outward
-            zp=S["deform"](x0,B-ry+ry*c45,zc+(C-rz)+rz*c45)[2]
-            pts=[(x0,B-2.2,zp-.05),(x0,B-.9,zp+.02),(x0,B-.15,zp-.12),(x0,yb-.05,zp-.55),(x0,yb,zp-1.2)]
-            zf=ht+.025;ztop=zp-1.2;zbot=zf+br
-            nd=max(2,int((ztop-zbot)/.8))
+            pts=[]
+            for yy in (B0-ry-2.4,B0-ry-1.2):       # tail end tucked into the top seam
+                p=surf((x0,yy,C+1.0));pts.append((p[0],p[1],p[2]+off))
+            for j in range(0,13):                  # over the piped edge, riding over the cord
+                th=math.radians(90*j/12)
+                p=surf((x0,B0-ry+R*math.sin(th),(C-rz)+R*math.cos(th)))
+                o2=off+.75*math.sin(2*th)**2
+                pts.append((p[0],p[1]+o2*math.sin(th),p[2]+o2*math.cos(th)))
+            nd=10                                  # down the upper gusset, following its bulge
             for j in range(1,nd+1):
-                z=ztop+(zbot-ztop)*j/nd
-                pts.append((x0,yb+.04*math.sin(math.pi*j/nd),z))   # hangs with a faint belly
-            cy,cz=yb+br,zbot
+                zl=(C-rz)*(1-j/nd)
+                p=surf((x0,B0+R,zl));pts.append((p[0],p[1]+off,p[2]))
+            yh=pts[-1][1]
+            ztop=pts[-1][2];nh=max(2,int((ztop-zbot)/.7))
+            for j in range(1,nh+1):                # hangs free below the belly of the gusset
+                z=ztop+(zbot-ztop)*j/nh
+                pts.append((x0,yh+.05*math.sin(math.pi*j/nh),z))
+            cy,cz=yh+br,zbot
             for j in range(1,7):
                 a=math.radians(90*j/6)
                 pts.append((x0,cy-br*math.cos(a),cz-br*math.sin(a)))
             x,y=pts[-1][0],pts[-1][1]
-            n=int(length/.55)
+            n=int(length/.4)
             for j in range(1,n+1):
-                t=j/n
-                hd=math.radians(turn*(3*t*t-2*t*t*t))
+                t=j/n;q=min(1.0,t/.45)
+                hd=math.radians(turn*(3*q*q-2*q*q*q)+7*math.sin(math.pi*t*1.6)*t)
                 x+=ld*math.sin(hd)*length/n;y+=math.cos(hd)*length/n
-                fold=.42*max(0.0,math.sin(math.pi*(t-.2)/.42)) if .2<t<.62 else 0.0
+                fold=.38*math.sin(math.pi*(t-.5)/.3)**2 if .5<t<.8 else 0.0
                 pts.append((x,y,zf+fold))
             _ribbon(V,F,pts,TIE_W,TIE_T)
     return V,F
@@ -210,7 +245,7 @@ def generate(p):
     # ---- contrast piping cord on the top and bottom box edges (half embedded)
     pr=.5
     def contour(step=.8):
-        pts=[];ix,iy=A-rx,B-ry
+        pts=[];ix,iy=S["A0"]-rx,S["B0"]-ry
         corners=[(ix,iy,0),(-ix,iy,90),(-ix,-iy,180),(ix,-iy,270)]
         sides=[((ix,-iy),(ix,iy)),((ix,iy),(-ix,iy)),((-ix,iy),(-ix,-iy)),((-ix,-iy),(ix,-iy))]
         for (a,b),(cx,cy,a0) in zip(sides,corners):

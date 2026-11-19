@@ -1,7 +1,76 @@
 """Distinct ChatGPT-authored parametric outdoor_climbing_frame/metal Form."""
 import math
-from interior_engine.catalog.modeling import root,cube,cylinder,soft,line
+import bpy
+from interior_engine.catalog.modeling import root,cube,cylinder,line,attach
 from interior_engine.catalog.items._night14_contract import install_form
+from interior_engine.catalog.items.tableware import material_variant
+
+# 2026-11-19 Claude r20 repair (reviewer: 14/16 cm head-entrapment gaps between the long-side
+# guard rail, handrail and top rail; 34 cm fall opening above the ladder-end guards; identical
+# rounded-square puck holds in fabric/terracotta materials; climbing wall route dead-ending at
+# the top stretcher). Now: vertical infill balusters (clear gap < 9 cm) close every guard bay
+# from the guard rail up to the top rail on both long sides, both sides of the ladder entry and
+# both sides of a framed monkey-bar access opening on the deck's inner end (new guard panels
+# there too); the holds are four moulded resin shapes (jugs, slopers, pinches, crimps) in
+# Form-local textured resin materials, each with a stainless bolt head; two top-out grab poles
+# with a cross grab bar run from the wall's top stretcher to the monkey-bar end rail.
+
+_RESIN=(("r20_climb_resin_orange",("#C9652A","#DE7C3A")),
+        ("r20_climb_resin_teal",("#246F78","#33878F")),
+        ("r20_climb_resin_charcoal",("#26292D","#383B40")),
+        ("r20_climb_resin_yellow",("#C99A2A","#DDB441")))
+
+def _resin(k):
+    key,ramp=_RESIN[k%len(_RESIN)]
+    return material_variant("lacquer_cream",key,ramp=ramp,rough=.58,noise_scale=900,bump_strength=.25)
+
+def _set_mat(ob,mat):
+    if ob.data.materials:ob.data.materials[0]=mat
+    else:ob.data.materials.append(mat)
+    return ob
+
+def _ellipsoid(o,n,radii,c,mat,rx=0.0):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=1,location=tuple(v/100 for v in c))
+    ob=attach(bpy.context.object,o,n)
+    ob.scale=tuple(r/100 for r in radii)
+    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    for poly in ob.data.polygons:poly.use_smooth=True
+    ob.rotation_euler[0]=rx
+    return _set_mat(ob,mat)
+
+def _hold(o,k,shape,fx,y,z,mat,tilt):
+    """Bolt-on resin hold on the wall face plane x=fx, projecting +x (max x <= fx+4.3)."""
+    n="climbing_hold_%d_%s"%(k,shape)
+    if shape=="jug":
+        _ellipsoid(o,n,(2.6,5.2,3.6),(fx+1.6,y,z),mat,tilt)
+        _ellipsoid(o,n+"_lip",(1.9,4.0,1.5),(fx+2.1,y,z-2.2),mat,tilt)
+        front=fx+4.2
+    elif shape=="sloper":
+        _ellipsoid(o,n,(2.2,6.4,4.8),(fx+1.3,y,z),mat,tilt)
+        front=fx+3.5
+    elif shape=="pinch":
+        bpy.ops.mesh.primitive_cone_add(vertices=7,radius1=.034,radius2=.017,depth=.04,
+                                        location=((fx+1.2)/100,y/100,z/100))
+        ob=attach(bpy.context.object,o,n)
+        ob.rotation_euler=(tilt,math.pi/2,0.0);ob.scale=(1.0,1.45,1.0)
+        b=ob.modifiers.new("moulded_round","BEVEL");b.width=.006;b.segments=3
+        for poly in ob.data.polygons:poly.use_smooth=True
+        _set_mat(ob,mat)
+        front=fx+1.2+2.0*math.cos(tilt);y=y-2.0*math.sin(tilt)   # bolt on the tilted tip
+    else:
+        ob=cube(o,n,(3.0,10.0,2.8),(fx+.8,y,z),"lacquer_cream",9)
+        ob.rotation_euler[0]=tilt
+        _set_mat(ob,mat)
+        front=fx+2.3
+    bolt=cylinder(o,"hold_bolt_%d"%k,.75,.5,(front-.15,y,z),"stainless",12,.3)
+    bolt.rotation_euler[1]=math.pi/2
+
+def _balusters(o,name,a,b,n,zg,zt,mat,axis):
+    """n vertical infill bars evenly between two upright centrelines a and b (along x or y)."""
+    for k in range(1,n+1):
+        v=a+(b-a)*k/(n+1)
+        p0=(v,axis,zg) if name[0]=="x" else (axis,v,zg)
+        line(o,name[2:]+"_%d"%(k-1),[p0,(p0[0],p0[1],zt)],17,mat)
 
 # 2026-11-19 Claude r18 repair (reviewer: floating ladder stubs, braces ending in mid-air, no
 # platform/play surface, hairline splayed posts with offset duplicate segments, flat placeholder
@@ -76,13 +145,19 @@ def metal(p):
  wx=xp-1.0                            # wall plane, inside the post tubes, leaves room for holds
  cube(o,"climbing_wall",(2.5,2*yp-2.0,zw-zl-2.0),(wx,0,(zl+zw)/2),b,4)
  holds=[(-.55,.12),(.35,.18),(-.10,.30),(.60,.36),(-.60,.46),(.15,.52),(-.30,.64),
-        (.50,.70),(-.05,.80),(.35,.90),(-.50,.92)]
- hm=("terracotta","fabric_ochre","rubber_black")
+        (.50,.70),(-.05,.80),(.35,.90),(-.50,.92),(.05,1.0)]
+ shapes=("jug","crimp","sloper","pinch","jug","pinch","crimp","sloper","jug","crimp","pinch","jug")
+ tilts=(.35,-.25,.6,0.0,-.4,.9,.2,-.7,.1,-.3,.5,0.0)
+ fx=wx+1.25                           # wall face plane
  for k,(fy,fz) in enumerate(holds):
-  zz=zl+8+(zw-zl-20)*fz
-  # Rounded resin holds: 4.2 cm proud, face buried 0.2 cm in the wall; max x = xp+4.25.
-  soft(o,"climbing_hold_%d"%k,(4.2,8.5 if k%2 else 6.5,6.5 if k%2 else 8.0),
-       (wx+1.25+1.9,fy*(yp-10),zz),hm[k%3],1.4)
+  zz=zl+8+(zw-zl-22)*fz
+  _hold(o,k,shapes[k],fx,fy*(yp-10),zz,_resin(k*3//2),tilts[k])
+ # Top-out: two grab poles from the wall's top stretcher up to the end top rail with a cross
+ # grab bar, so the route continues to the monkey-bar end instead of dead-ending at z 152.
+ for j,s in enumerate((-1,1)):
+  line(o,"top_out_grab_pole_%d"%j,[(xp,s*18,zw),(xp,s*18,zt)],RG,t)
+ line(o,"top_out_grab_bar",[(xp,-18,zw+26),(xp,18,zw+26)],RG,"metal_light")
+ line(o,"top_out_grip",[(xp,-12,zw+26),(xp,12,zw+26)],21,"rubber_black")
  # Platform frame: deck bearers on post centrelines just under the boards.
  for j,y in enumerate((-yp,yp)):
   line(o,"deck_bearer_long_%d"%j,[(xa,y,zb),(xm,y,zb)],RR,t)
@@ -101,6 +176,18 @@ def metal(p):
   cube(o,"guard_panel_%d"%j,(xm-xa-2.0,1.8,46),((xa+xm)/2,y,zp+17),b,4)
   line(o,"guard_top_rail_%d"%j,[(xa,y,zg),(xm,y,zg)],RR,t)
   line(o,"handrail_%d"%j,[(xa,y,zh),(xm,y,zh)],RR,t)
+  # Infill bars guard rail -> top rail: 8 bars, clear gap (85.2-8*3.4)/9 = 6.4 cm < 9 cm.
+  _balusters(o,"x_guard_infill_%d"%j,xa,xm,8,zg,zt,t,y)
+ # Inner deck end facing the monkey bars: framed 50 cm access opening, guarded either side.
+ ua=25.0
+ for j,s in enumerate((-1,1)):
+  line(o,"bar_access_upright_%d"%j,[(xm,s*ua,zb),(xm,s*ua,zt)],RR,t)
+  pw=yp-ua
+  cube(o,"inner_guard_panel_%d"%j,(1.8,pw-2.0,46),(xm,s*(ua+pw/2),zp+17),b,4)
+  line(o,"inner_guard_rail_%d"%j,[(xm,s*ua,zg),(xm,s*yp,zg)],RR,t)
+  line(o,"inner_handrail_%d"%j,[(xm,s*ua,zh),(xm,s*yp,zh)],RR,t)
+  # 3 bars between upright (r 2.1) and post (r 2.4): clear gap (35.5-3*3.4)/4 = 6.3 cm.
+  _balusters(o,"y_inner_infill_%d"%j,s*ua,s*yp,3,zg,zt,t,xm)
  # Inclined ladder outside the platform end: stiles from their own feet to the deck bearer,
  # then rising as grab handles that bend into closed hoops tied to the corner posts.
  sy=24;rb=8
@@ -117,6 +204,9 @@ def metal(p):
   pw=yp-sy
   cube(o,"end_guard_panel_%d"%j,(1.8,pw,46),(xa,s*(sy+pw/2),zp+17),b,4)
   line(o,"end_guard_rail_%d"%j,[(xa,y,zg),(xa,s*yp,zg)],RR,t)
+  # Infill above the end guard up to the top cross rail (the stile hoop is the handrail):
+  # 3 bars between stile (r 2.1) and post (r 2.4), clear gap (36.5-3*3.4)/4 = 6.6 cm < 9 cm.
+  _balusters(o,"y_end_infill_%d"%j,y,s*yp,3,zg,zt,t,xa)
  nr=5
  for k in range(1,nr+1):
   z=zb*k/(nr+1)
