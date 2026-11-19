@@ -51,7 +51,7 @@
 
 `tests/test_wholehome_m1_store.py` 用 `initdb` 在临时目录里起一个**真实 PostgreSQL**（只开 unix socket、不开 TCP、测试结束即销毁），先执行 V1 `001` 迁移，再执行两次 V2 迁移，然后跑 18 项测试：
 
-- 创建、读取、按 revision 读取；
+- 创建、读取、按 revision 读取（r2 后共 26 项，见 §7）；
 - 跨 owner、伪造 handle、V1 handle、格式错误的 handle 都被拒绝；
 - 匿名 key 的正向和反向用例；
 - 过期项目被拒绝；
@@ -72,13 +72,13 @@
 
 Windows CI 上没有 unix socket，这组数据库测试会明确 skip；Ubuntu CI 自带 PostgreSQL，会实际执行。
 
-**全量结果：** 509/509 OK，分为 V1 442 项、M0.5 41 项、隔离 8 项、M1 存储 18 项。CI 的 sharded 子集 OK，9 工具合同快照一致，`verify_scene` 通过，ownership 检查通过。V1 的 14 个单房间用例输出与 `main` 完全相同（`ad634de5…56aa`）。
+**全量结果（r2）：** 524/524 OK，分为 V1 442 项、M0.5 41 项、隔离 8 项、M1 存储 26 项、打包 7 项（r1 时为 509）。CI 的 sharded 子集 OK，9 工具合同快照一致，`verify_scene` 通过，ownership 检查通过。V1 的 14 个单房间用例输出与 `main` 完全相同（`ad634de5…56aa`）。
 
 ## 5. 独立 Preview 资源与费用评估（决策 A，尚未创建任何资源）
 
 | 资源 | 用途 | 增量费用估算 |
 |---|---|---|
-| Vercel：同一团队下新建项目 `interior-v2-preview`，根目录为 `cloud/`，不排除 `wholehome` | 内部 `/mcp-v2` 和 V2 预览 | Pro 按开发者席位收费（每席每月 $20），项目数量不限，所以新项目本身**不增加席位费**。低流量预览的用量通常在每月 $20 的包含额度内。如果团队用的是 Hobby，有 200 个项目的上限，且不能购买额外用量。 |
+| Vercel：同一团队下新建项目 `interior-v2-preview`，**不连接 Git**，只用 CLI 从 `stage_preview.py` 生成的目录部署（r2 修订，见 §7） | 内部预览：目前只有 `/v2/healthz`，以后放 `/mcp-v2` | Pro 按开发者席位收费（每席每月 $20），项目数量不限，所以新项目本身不增加席位费。低流量预览的用量通常在每月 $20 的包含额度内。ChatGPT 已核实团队是 Pro。 |
 | 预览域名：例如 `interior-v2.world2.co` | 与生产 `interior.world2.co` 分开 | 用已有域名的子域，$0 |
 | Neon：现有项目下新建分支 `v2-preview`，执行 `v2_001` | 存放 V2 数据，与生产数据库物理隔离 | Free 和 Launch 每个项目都包含 10 个分支，超出部分每个分支每月 $1.50。Launch 的计算按 $0.106/CU-hour 计费，可缩容到零；存储 $0.35/GB-month。按预览用量（每月不到 20 CU-hour、不到 1 GB）估算，**大约每月 $0–3**。 |
 | 环境变量：`DATABASE_URL`（指向分支）、签名密钥 | 不能复用生产的签名密钥 | $0 |
@@ -91,3 +91,53 @@ Windows CI 上没有 unix socket，这组数据库测试会明确 skip；Ubuntu 
 2. 还没有对外入口：`/mcp-v2` 和 Viewer 属于后续里程碑，计划部署到独立的 Preview 项目上。
 3. 每个修订都存完整 `result`（三空间户型约 40 KB）。150 件家具的规模下需要实测大小，必要时再引入压缩或按空间去重。
 4. `.vercelignore` 还没有在真实 Vercel 构建中验证（见 §1）。
+
+## 7. 复审修订 r2（回应 ChatGPT 独立审核，REVISE @ 5d68cef）
+
+### BLOCKER 1：重试来得太晚时，返回的不是原始结果
+- **原问题**：重试时返回的是项目当前的 head，而不是第一次调用的结果；修改和 undo 的幂等记录存在修订行上，修订被清理后记录也跟着消失。
+- **新的约定**：每次带 key 的 create、edit、undo 成功后，把**第一次返回的完整响应**作为不可变回执写入 `project_receipts`。回执主键是 (owner, scope, key)，scope 为 `create` 或项目编号；触发器禁止修改回执。
+- 回执保留 30 天（`RECEIPT_TTL_DAYS`），和修订清理（`REVISION_LIMIT`）互不影响。
+- 30 天内，用同一个 key 发同样的请求，会原样返回第一次的响应，哪怕之后已经有别的修改、undo 或修订清理，也不会再写入任何数据；请求内容不同则返回 `IDEMPOTENCY_CONFLICT`。
+- create 回执不随项目删除：项目已删除或过期后，再用原来的 create key 重试会返回 `PROJECT_DELETED`，不会悄悄建出一个重复项目。edit 和 undo 的回执随项目一起删除。
+- 回执过期以后，这个 key 就被遗忘了：
+  - edit 和 undo 会因为 `expected_revision` 已过期而返回 `VERSION_CONFLICT`，不会重复写入；
+  - create 会被当作新请求处理（这是明确写下的约定）。
+- `projects` 和 `project_revisions` 表去掉了原来的幂等列。迁移从未在任何真实数据库上执行过，所以直接修订 `v2_001`。
+- **新增 8 项真实 PostgreSQL 逆向测试：**
+  - create → edit → 重试 create，返回第一次的响应（revision 1）；
+  - edit A → edit B → 重试 A，返回 A 当时的响应；
+  - undo → edit → 重试 undo；
+  - 修订被清理后重试；
+  - 项目删除后重试 create，返回 `PROJECT_DELETED`；
+  - 回执过期后重试，返回冲突而不是重复写入；
+  - 回执不可修改、按 owner 隔离；
+  - 两个线程用同一个 key 并发 create，只产生一个项目。
+- 存储测试从 18 项增加到 **26 项**。
+- 变异检查：让回执写入失效后，有 9 项测试失败。
+
+### BLOCKER 2：V1 和 V2 分开打包
+- **V1（不变）**：Vercel 从 Git 部署，根目录 `cloud/`，用 `cloud/.vercelignore` 排除 `/wholehome`。
+- **V2 Preview**：单独的 Vercel 项目，**不连接 Git**，所以 `cloud/.vercelignore` 对它不起作用。它只通过 CLI 从 `cloud/wholehome/packaging/stage_preview.py` 生成的目录部署。这个目录的内容：
+  - HEAD 上 `cloud/` 里被 git 跟踪的全部文件；
+  - V2 自己的 `.vercelignore`，**不排除** wholehome；
+  - V2 自己的 `vercel.json`；
+  - 替换后的 `main.py`，只提供内部的 `/v2/healthz`，没有 V1 MCP，也没有 openapi；
+  - `BUILD_INFO.json`，记录源 commit 和每个文件的 SHA-256。
+- `packaging/verify_bundle.py` 读取**真实部署**的文件清单（Vercel 部署文件树，或纯文本路径列表），检查两件事：V1 部署里不能有任何 `wholehome/` 文件，并且 V1 必需文件齐全；V2 部署里必须有 wholehome 的核心文件和 `BUILD_INFO.json`。
+- **本地已验证**（`tests/test_wholehome_m1_packaging.py`，7 项）：
+  - 生成的 V2 目录通过 v2 检查、不通过 v1 检查；
+  - 按 V1 规则得出的上传文件集通过 v1 检查，混进 V2 文件会被识别出来；
+  - Vercel 嵌套文件树能正确展开；
+  - 生成过程不会写入 `cloud/`；
+  - 在一个干净的独立进程里加载生成目录的 `main.py`，只有 `/v2/healthz`，`/mcp` 和 `/openapi.json` 都返回 404，构建信息与源 commit 一致。
+
+### 真实部署验证（**等待所有者批准，尚未执行**）
+1. 用 `stage_preview.py --out build/v2-preview` 生成目录。
+2. 部署前确认环境变量：只用测试数据和单独生成的密钥，不复制任何生产密钥。
+3. 用 `vercel deploy build/v2-preview` 部署到新项目 `interior-v2-preview`，这是 preview 部署，默认受 Vercel 认证保护。
+4. 读取这次部署的文件清单，用 `verify_bundle.py --mode v2` 检查。
+5. V1 需要用和生产**相同的 Git 部署方式**来验证：临时新建一个连接本仓库的 `interior-v1-bundle-check` 项目，根目录设为 `cloud/`，部署本分支，读取文件清单后用 `verify_bundle.py --mode v1` 检查，验证完删除这个项目。全程不触碰生产项目 `interior-agent-preview`，也不触碰 `interior.world2.co`。
+6. Neon `v2-preview` 分支在第 3 步之后再建。ChatGPT 已核实 Neon 是 Free 计划（每个项目含 10 个分支），Interior 项目目前有 2 个分支。新分支计算资源设为可缩容到零，在 Free 额度内不产生费用。
+
+**关于 `.vercelignore` 的依据**：Vercel 文档说 `.vercelignore` 放在项目根目录，但在设置了 Root Directory 的情况下，Git 部署的行为文档和社区说法并不完全一致。所以 V1 的排除效果必须靠第 5 步的真实 Git 部署来确认，不能只靠阅读文档下结论。

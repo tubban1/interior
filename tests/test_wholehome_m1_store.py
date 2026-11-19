@@ -295,6 +295,88 @@ class ProjectStoreRealPostgres(unittest.TestCase):
         self.assertEqual(sorted(map(str, out)), ["2", "VERSION_CONFLICT"])
         self.assertEqual(len(self.ps.list_revisions(pid, owner_id=OWNER_A)), 2)
 
+    # ------------------------------------------------------------------ late retries (review r1 BLOCKER 1)
+    def test_late_create_retry_returns_original_create_response(self):
+        a = self.new(idempotency_key="late-create-01")
+        self.ps.mutate(a["project_id"], {"kind": "remove_opening", "opening_id": "win_study"}, 1, owner_id=OWNER_A)
+        b = self.new(idempotency_key="late-create-01")
+        self.assertEqual(b, a)
+        self.assertEqual((b["revision"], b["head_revision"]), (1, 1))
+        self.assertEqual(self.ps.get(a["project_id"], owner_id=OWNER_A)["head_revision"], 2)
+
+    def test_edit_a_then_b_then_retry_a(self):
+        pid = self.new()["project_id"]
+        ra = self.ps.mutate(pid, {"kind": "remove_opening", "opening_id": "win_study"}, 1, owner_id=OWNER_A,
+                            idempotency_key="edit-a-key-01")
+        rb = self.ps.mutate(pid, {"kind": "remove_opening", "opening_id": "win_bedroom"}, 2, owner_id=OWNER_A)
+        again = self.ps.mutate(pid, {"kind": "remove_opening", "opening_id": "win_study"}, 1, owner_id=OWNER_A,
+                               idempotency_key="edit-a-key-01")
+        self.assertEqual(again, ra)
+        self.assertNotEqual(again["fingerprint"], rb["fingerprint"])
+        self.assertEqual(len(self.ps.list_revisions(pid, owner_id=OWNER_A)), 3)
+
+    def test_undo_retry_after_later_edit(self):
+        pid = self.new()["project_id"]
+        self.ps.mutate(pid, {"kind": "remove_opening", "opening_id": "win_study"}, 1, owner_id=OWNER_A)
+        u = self.ps.undo(pid, 2, owner_id=OWNER_A, idempotency_key="undo-late-001")
+        self.ps.mutate(pid, {"kind": "remove_opening", "opening_id": "win_bedroom"}, 3, owner_id=OWNER_A)
+        self.assertEqual(self.ps.undo(pid, 2, owner_id=OWNER_A, idempotency_key="undo-late-001"), u)
+        self.assertEqual(len(self.ps.list_revisions(pid, owner_id=OWNER_A)), 4)
+
+    def test_retry_after_revision_pruning(self):
+        pid = self.new()["project_id"]
+        with mock.patch.object(self.ps, "REVISION_LIMIT", 2):
+            ra = self.ps.mutate(pid, {"kind": "remove_opening", "opening_id": "win_study"}, 1, owner_id=OWNER_A,
+                                idempotency_key="pruned-key-01")
+            for rev, oid in ((2, "win_bedroom"), (3, "win_living")):
+                self.ps.mutate(pid, {"kind": "remove_opening", "opening_id": oid}, rev, owner_id=OWNER_A)
+            self.ps.mutate(pid, {"kind": "furnish_space", "space_id": "study", "furnish": None}, 4, owner_id=OWNER_A)
+            self.assertNotIn(2, [r["revision"] for r in self.ps.list_revisions(pid, owner_id=OWNER_A)])
+            again = self.ps.mutate(pid, {"kind": "remove_opening", "opening_id": "win_study"}, 1, owner_id=OWNER_A,
+                                   idempotency_key="pruned-key-01")
+        self.assertEqual(again, ra)
+        self.assertEqual(self.ps.get(pid, owner_id=OWNER_A)["head_revision"], 5)
+
+    def test_create_retry_after_delete_never_duplicates(self):
+        a = self.new(idempotency_key="deleted-key-01")
+        self.ps.delete(a["project_id"], owner_id=OWNER_A)
+        n = self.sql("SELECT count(*) FROM projects")[0][0]
+        self.assertEqual(self.code(self.new, idempotency_key="deleted-key-01"), "PROJECT_DELETED")
+        self.assertEqual(self.sql("SELECT count(*) FROM projects")[0][0], n)
+        self.assertEqual(self.sql("SELECT count(*) FROM project_receipts WHERE scope=%s", (a["project_id"],))[0][0], 0)
+
+    def test_expired_receipt_degrades_to_conflict_not_duplicate(self):
+        pid = self.new()["project_id"]
+        op = {"kind": "remove_opening", "opening_id": "win_study"}
+        self.ps.mutate(pid, op, 1, owner_id=OWNER_A, idempotency_key="expire-key-01")
+        self.sql("ALTER TABLE project_receipts DISABLE TRIGGER project_receipts_immutable")
+        try:
+            self.sql("UPDATE project_receipts SET expires_at=now()-interval '1 second' WHERE scope=%s", (pid,))
+        finally:
+            self.sql("ALTER TABLE project_receipts ENABLE TRIGGER project_receipts_immutable")
+        self.assertEqual(self.code(self.ps.mutate, pid, op, 1, owner_id=OWNER_A, idempotency_key="expire-key-01"),
+                         "VERSION_CONFLICT")
+        self.assertEqual(len(self.ps.list_revisions(pid, owner_id=OWNER_A)), 2)
+
+    def test_receipts_are_immutable_and_owner_scoped(self):
+        a = self.new(idempotency_key="immut-key-001")
+        with self.assertRaises(self.psycopg.errors.RaiseException):
+            self.sql("UPDATE project_receipts SET response='{}'::jsonb WHERE project=%s", (a["project_id"],))
+        b = self.new(OWNER_B, idempotency_key="immut-key-001")
+        self.assertNotEqual(a["project_id"], b["project_id"])
+
+    def test_concurrent_same_key_create_makes_one_project(self):
+        out = []
+
+        def run():
+            out.append(self.new(idempotency_key="race-create-01")["project_id"])
+        ts = [threading.Thread(target=run) for _ in range(2)]
+        [t.start() for t in ts]
+        [t.join() for t in ts]
+        self.assertEqual(len(set(out)), 1)
+        self.assertEqual(self.sql("SELECT count(*) FROM project_receipts WHERE idempotency_key='race-create-01'")
+                         [0][0], 1)
+
     # ------------------------------------------------------------------ delete & capacity
     def test_delete_cascades_revisions(self):
         p = self.new()

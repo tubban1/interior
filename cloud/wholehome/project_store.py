@@ -9,7 +9,15 @@
   M0.5 validator BEFORE taking the row lock, then committed only if the head
   is still ``expected_revision`` and every undeclared space is unchanged.
 * Undo appends a new revision restoring the parent of the head (V1 semantics:
-  undo never rewrites history). Retries are idempotent per key + request.
+  undo never rewrites history).
+* Idempotency contract: the first successful create/edit/undo with a key stores
+  its EXACT response as an immutable receipt (``project_receipts``), kept for
+  RECEIPT_TTL independently of revision pruning. A retry with the same key and
+  request returns that stored response unchanged, even after later edits, and
+  never writes again; a different request is IDEMPOTENT_CONFLICT. A late
+  create retry for a deleted/expired project returns PROJECT_DELETED instead of
+  creating a duplicate. After RECEIPT_TTL the key is forgotten: edits/undo then
+  fail VERSION_CONFLICT (stale expected_revision), never duplicate.
 """
 from __future__ import annotations
 
@@ -32,6 +40,7 @@ import store as v1_store  # V1, read-only use: connection + anonymous owner dige
 CloudError = engine.CloudError
 PROJECT_CAPACITY = 1000
 REVISION_LIMIT = 30
+RECEIPT_TTL_DAYS = 30
 TTL = "30 days"
 _HANDLE = re.compile(r"^imp_[0-9a-f]{32}$")
 _RETRY = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$")
@@ -111,13 +120,12 @@ def _public(project, rev):
     }
 
 
-def _insert_revision(cur, handle, revision, parent, op, plan, result, digests, key=None, req=None):
+def _insert_revision(cur, handle, revision, parent, op, plan, result, digests):
     cur.execute(
-        """INSERT INTO project_revisions(project,revision,parent_revision,op,plan,result,space_digests,
-                                          fingerprint,idempotency_key,request_fingerprint)
-           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *""",
+        """INSERT INTO project_revisions(project,revision,parent_revision,op,plan,result,space_digests,fingerprint)
+           VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *""",
         (handle, revision, parent, Jsonb(op), Jsonb(plan), Jsonb(result), Jsonb(digests),
-         result["fingerprint"], key, req))
+         result["fingerprint"]))
     return cur.fetchone()
 
 
@@ -130,41 +138,34 @@ def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key
     owner = _owner(owner_id, anonymous_key)
     _check_retry(idempotency_key)
     req = _sha({"plan": plan, "title": str(title)[:80]})
-    with v1_store.db_connection() as conn, conn.cursor() as cur:
-        if idempotency_key:
-            cur.execute("SELECT * FROM projects WHERE owner_id=%s AND idempotency_key=%s AND expires_at>now()",
-                        (owner, idempotency_key))
-            prev = cur.fetchone()
+    if idempotency_key:
+        with v1_store.db_connection() as conn, conn.cursor() as cur:
+            prev = _receipt(cur, owner, "create", idempotency_key, req)
             if prev:
-                if prev["request_fingerprint"] != req:
-                    raise CloudError("IDEMPOTENCY_CONFLICT", "The same retry key was used with a different request")
-                return _public(prev, _revision(cur, prev["handle"], prev["head_revision"]))
+                return _replay_create(cur, prev)
     result = _evaluate_ok(plan)  # expensive work outside any lock
     digests = ops.space_digests(result)
     handle = "imp_" + secrets.token_hex(16)
     with v1_store.db_connection() as conn, conn.cursor() as cur:
         cur.execute("SELECT pg_advisory_xact_lock(hashtext('interior:v2:project-capacity'))")
-        if idempotency_key:  # re-check under the lock (concurrent retry)
-            cur.execute("SELECT * FROM projects WHERE owner_id=%s AND idempotency_key=%s AND expires_at>now()",
-                        (owner, idempotency_key))
-            prev = cur.fetchone()
-            if prev:
-                if prev["request_fingerprint"] != req:
-                    raise CloudError("IDEMPOTENCY_CONFLICT", "The same retry key was used with a different request")
-                return _public(prev, _revision(cur, prev["handle"], prev["head_revision"]))
+        prev = _receipt(cur, owner, "create", idempotency_key, req)  # concurrent retry won the race
+        if prev:
+            return _replay_create(cur, prev)
         cur.execute("DELETE FROM projects WHERE expires_at<=now()")
         cur.execute("SELECT count(*) AS n FROM projects")
         if cur.fetchone()["n"] >= PROJECT_CAPACITY:
             raise CloudError("PROJECT_CAPACITY", "Whole-home preview capacity reached")
         cur.execute(
-            """INSERT INTO projects(handle,owner_id,idempotency_key,request_fingerprint,title,head_revision,expires_at)
-               VALUES (%s,%s,%s,%s,%s,1,now()+interval '30 days') RETURNING *""",
-            (handle, owner, idempotency_key, req if idempotency_key else None, str(title)[:80]))
+            """INSERT INTO projects(handle,owner_id,title,head_revision,expires_at)
+               VALUES (%s,%s,%s,1,now()+interval '30 days') RETURNING *""",
+            (handle, owner, str(title)[:80]))
         project = cur.fetchone()
         rev = _insert_revision(cur, handle, 1, None, {"kind": "create", "affected_spaces": ["*"]},
                                plan, result, digests)
+        response = _public(project, rev)
+        _store_receipt(cur, owner, "create", idempotency_key, req, handle, response)
         conn.commit()
-    return _public(project, rev)
+    return response
 
 
 def create_anonymous(plan, title=""):
@@ -211,16 +212,36 @@ def _require_expected(expected_revision):
         raise CloudError("EXPECTED_REVISION_REQUIRED", "Every edit must state expected_revision")
 
 
-def _replay(cur, handle, key, req):
+def _receipt(cur, owner, scope, key, req):
+    """Return the stored response for a live receipt, or None. Conflicting request -> error."""
     if not key:
         return None
-    cur.execute("SELECT * FROM project_revisions WHERE project=%s AND idempotency_key=%s", (handle, key))
-    prev = cur.fetchone()
-    if prev is None:
+    cur.execute("""SELECT * FROM project_receipts WHERE owner_id=%s AND scope=%s AND idempotency_key=%s
+                   AND expires_at>now()""", (owner, scope, key))
+    row = cur.fetchone()
+    if row is None:
         return None
-    if prev["request_fingerprint"] != req:
-        raise CloudError("IDEMPOTENCY_CONFLICT", "The same retry key was used with a different edit")
-    return prev
+    if row["request_fingerprint"] != req:
+        raise CloudError("IDEMPOTENCY_CONFLICT", "The same retry key was used with a different request")
+    return row
+
+
+def _store_receipt(cur, owner, scope, key, req, project, response):
+    if not key:
+        return
+    cur.execute("DELETE FROM project_receipts WHERE expires_at<=now()")
+    cur.execute("""INSERT INTO project_receipts(owner_id,scope,idempotency_key,request_fingerprint,project,
+                                                response,expires_at)
+                   VALUES (%s,%s,%s,%s,%s,%s,now()+make_interval(days=>%s))""",
+                (owner, scope, key, req, project, Jsonb(response), RECEIPT_TTL_DAYS))
+
+
+def _replay_create(cur, row):
+    cur.execute("SELECT 1 FROM projects WHERE handle=%s AND expires_at>now()", (row["project"],))
+    if cur.fetchone() is None:
+        raise CloudError("PROJECT_DELETED", "The project created with this retry key no longer exists; "
+                         "use a new key to create another", reference=row["project"])
+    return row["response"]
 
 
 def mutate(handle, op, expected_revision, *, owner_id=None, anonymous_key=None, idempotency_key=None):
@@ -230,9 +251,9 @@ def mutate(handle, op, expected_revision, *, owner_id=None, anonymous_key=None, 
     req = _sha({"op": op, "expected_revision": expected_revision})
     with v1_store.db_connection() as conn, conn.cursor() as cur:
         project = _lookup(cur, handle, owner)
-        prev = _replay(cur, handle, idempotency_key, req)
+        prev = _receipt(cur, owner, handle, idempotency_key, req)
         if prev:
-            return _public(project, prev)
+            return prev["response"]
         if project["head_revision"] != expected_revision:
             raise CloudError("VERSION_CONFLICT", "Refresh the latest project revision before editing",
                              reference=project["head_revision"])
@@ -250,21 +271,22 @@ def mutate(handle, op, expected_revision, *, owner_id=None, anonymous_key=None, 
     record["affected_spaces"] = sorted(affected)
     with v1_store.db_connection() as conn, conn.cursor() as cur:
         project = _lookup(cur, handle, owner, lock=True)
-        prev = _replay(cur, handle, idempotency_key, req)
+        prev = _receipt(cur, owner, handle, idempotency_key, req)
         if prev:
-            return _public(project, prev)
+            return prev["response"]
         if project["head_revision"] != expected_revision:
             raise CloudError("VERSION_CONFLICT", "Project changed while this edit was computed",
                              reference=project["head_revision"])
         new_rev = expected_revision + 1
-        rev = _insert_revision(cur, handle, new_rev, expected_revision, record, new_plan, result, digests,
-                               idempotency_key, req if idempotency_key else None)
+        rev = _insert_revision(cur, handle, new_rev, expected_revision, record, new_plan, result, digests)
         cur.execute("""UPDATE projects SET head_revision=%s,updated_at=now(),expires_at=now()+interval '30 days'
                        WHERE handle=%s RETURNING *""", (new_rev, handle))
         project = cur.fetchone()
         _prune(cur, handle, new_rev)
+        response = _public(project, rev)
+        _store_receipt(cur, owner, handle, idempotency_key, req, handle, response)
         conn.commit()
-    return _public(project, rev)
+    return response
 
 
 def undo(handle, expected_revision, *, owner_id=None, anonymous_key=None, idempotency_key=None):
@@ -274,9 +296,9 @@ def undo(handle, expected_revision, *, owner_id=None, anonymous_key=None, idempo
     req = _sha({"op": "undo", "expected_revision": expected_revision})
     with v1_store.db_connection() as conn, conn.cursor() as cur:
         project = _lookup(cur, handle, owner, lock=True)
-        prev = _replay(cur, handle, idempotency_key, req)
+        prev = _receipt(cur, owner, handle, idempotency_key, req)
         if prev:
-            return _public(project, prev)
+            return prev["response"]
         if project["head_revision"] != expected_revision:
             raise CloudError("VERSION_CONFLICT", "Refresh the latest project revision before undo",
                              reference=project["head_revision"])
@@ -289,14 +311,15 @@ def undo(handle, expected_revision, *, owner_id=None, anonymous_key=None, idempo
               "affected_spaces": sorted(k for k in set(head["space_digests"]) | set(target["space_digests"])
                                         if head["space_digests"].get(k) != target["space_digests"].get(k))}
         rev = _insert_revision(cur, handle, new_rev, target["parent_revision"], op, copy.deepcopy(target["plan"]),
-                               copy.deepcopy(target["result"]), copy.deepcopy(target["space_digests"]),
-                               idempotency_key, req if idempotency_key else None)
+                               copy.deepcopy(target["result"]), copy.deepcopy(target["space_digests"]))
         cur.execute("""UPDATE projects SET head_revision=%s,updated_at=now(),expires_at=now()+interval '30 days'
                        WHERE handle=%s RETURNING *""", (new_rev, handle))
         project = cur.fetchone()
         _prune(cur, handle, new_rev)
+        response = _public(project, rev)
+        _store_receipt(cur, owner, handle, idempotency_key, req, handle, response)
         conn.commit()
-    return _public(project, rev)
+    return response
 
 
 def delete(handle, *, owner_id=None, anonymous_key=None):
@@ -304,4 +327,7 @@ def delete(handle, *, owner_id=None, anonymous_key=None):
     with v1_store.db_connection() as conn, conn.cursor() as cur:
         _lookup(cur, handle, owner, lock=True)
         cur.execute("DELETE FROM projects WHERE handle=%s", (handle,))
+        # edit/undo receipts die with the project; the create receipt is kept so
+        # a late create retry reports PROJECT_DELETED instead of duplicating.
+        cur.execute("DELETE FROM project_receipts WHERE scope=%s", (handle,))
         conn.commit()
