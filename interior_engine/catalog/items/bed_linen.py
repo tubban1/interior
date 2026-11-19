@@ -1,16 +1,16 @@
-"""S1 slot 61: filled duvet cover lying flat (catalogue product shot): a soft, domed filled envelope
-that tapers to a piped perimeter seam, with gentle wrinkles and a buttoned closure placket at the
-foot end (repair r14)."""
+"""S1 slot 61: filled duvet cover lying on the bed with the head end turned down in one soft roll:
+a plump, billowed, piped envelope with a buttoned closure placket at the foot end (repair r16)."""
 import math
 from interior_engine.catalog.modeling import root
 from interior_engine.catalog.items._decor import mesh_object
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
 
-PIPE_R = .55        # piping cord radius (cm); its outer edge is the cover's outer size
+PIPE_R = .8         # piping cord radius (cm); its outer edge is the cover's outer size
 CORNER_R = 6.0      # plan radius of the sewn corners
-TAPER = 40.0        # the filling runs out to the seam over this many cm
-
+TAPER = 22.0        # the filling runs out to the head / foot seams over this many cm
+TAPER_X = 12.0      # ... and to the long side seams (plump, filled roll ends)
+FLAP_FRAC = .24     # turned-down head flap length as a fraction of the depth
 
 def _smooth(t):
     t = max(0.0, min(1.0, t))
@@ -65,18 +65,62 @@ def _softmin(p, q):
     return p * q / s if s > 1e-9 else 0.0
 
 
-def _surface(x, y, a, b, h):
-    """(seam z, bottom z, top z) of the filled envelope at plan point (x, y), seam half sizes a, b."""
-    ex, ey = a - abs(x), b - abs(y)
-    F = _softmin(_rise(ex, TAPER), _rise(ey, TAPER))
-    zs = .22 * h + .22 * math.sin(.071 * x + .053 * y + .8)          # the seam line wanders a little
-    zb = zs * (1 - _softmin(_rise(ex, 9.0), _rise(ey, 9.0)))         # underside rolls up to the seam
-    bl, cr = _relief(x, y)
-    W = _edge_wrinkle(y, ex, 1.0 if x > 0 else 2.0) + _edge_wrinkle(x, ey, 3.0 if y > 0 else 4.0)
-    r2 = .5 * (x / a) ** 2 + .5 * (y / b) ** 2
-    rel = 1.3 * bl - 2.2 * cr + 1.5 * W
-    t = h * F * (.95 - .15 * r2) + rel * min(1.0, 1.6 * F)            # domed, pillowy middle
-    return zs, zb, zb + max(.05, t)
+class _Fold:
+    """Unfolded duvet coordinates -> the cover lying on the bed with its head end turned down.
+    Unfolded y runs from the foot seam (-b) to the flap seam (y_end); local z is the height above
+    the bed of the flat-lying envelope. y <= yr lies flat; the next pi*R cm wrap round a soft roll
+    (bottom fabric outside, radius R, no crease); the rest lies back over the cover toward the foot."""
+
+    def __init__(self, w, d, h):
+        self.a, self.b, self.h = w / 2 - PIPE_R, d / 2 - PIPE_R, h
+        self.R = h + 5.0
+        self.yr = d / 2 - self.R
+        self.yf = self.yr + math.pi * self.R          # flap starts here (unfolded)
+        self.y_end = self.yf + FLAP_FRAC * d - PIPE_R
+        self.bu = (self.y_end + self.b) / 2
+        self.yc = (self.y_end - self.b) / 2
+
+    def surf(self, x, yy):
+        """(seam z, bottom z, top z) of the flat-lying envelope at unfolded (x, yy)."""
+        a, bu, h = self.a, self.bu, self.h
+        y = yy - self.yc
+        ex, ey = a - abs(x), bu - abs(y)
+        F = _softmin(_rise(ex, TAPER_X), _rise(ey, TAPER))
+        zs = .22 * h + .22 * math.sin(.071 * x + .053 * y + .8)      # the seam line wanders a little
+        zb = zs * (1 - _softmin(_rise(ex, 9.0), _rise(ey, 9.0)))     # underside rolls up to the seam
+        bl, cr = _relief(x, y)
+        W = _edge_wrinkle(y, ex, 1.0 if x > 0 else 2.0) + _edge_wrinkle(x, ey, 3.0 if y > 0 else 4.0)
+        r2 = .5 * (x / a) ** 2 + .5 * (y / bu) ** 2
+        wt = 1 - _smooth((yy - self.yr + 16.0) / 16.0)               # top relief: flat part only
+        wt *= .3 + .7 * _smooth((yy + self.b - 13.0) / 12.0)         # calmer under the foot placket
+        rel = (3.2 * bl - 3.8 * cr + 2.4 * W) * wt
+        t = h * F * (.95 - .15 * r2) + rel * min(1.0, 1.6 * F)        # domed, pillowy, billowed
+        zt = zb + max(.05, t)
+        wb = _smooth((yy - self.yf) / 16.0)                            # bottom relief: flap only
+        if wb > 0:
+            bl2, cr2 = _relief(x + 63.0, y - 41.0)
+            relb = (1.6 + 3.0 * bl2 - 3.2 * cr2 + 1.8 * W) * wb * min(1.0, 1.6 * F)
+            zb = min(zb - relb, zt - .05)
+        return zs, zb, zt
+
+    def lower_top(self, x, Y):
+        return self.surf(x, Y)[2]
+
+    def map(self, px, py, z, zt):
+        """Fold a point (plan px, py; local z; local top zt of that grid vertex) into place."""
+        R, yr = self.R, self.yr
+        if py <= yr:
+            return (px, py, z)
+        if py < self.yf:
+            th = (py - yr) / R
+            rho = R - z
+            return (px, yr + rho * math.sin(th), R - rho * math.cos(th))
+        u = py - self.yf
+        Y = yr - u
+        rest = self.lower_top(px, Y) + .6                              # resting on the cover below
+        s = _smooth(u / 34.0)
+        zin = max((1 - s) * (2 * R - zt) + s * rest, rest)            # flap underside here
+        return (px, Y, zin + zt - z)
 
 
 def _plan(x, y, a, b):
@@ -117,18 +161,24 @@ def _slab(V, F, P):
         F.append((T + q, T + p, B + p, B + q))
 
 
-def _tube_loop(V, F, pts, rad, sides=10):
-    """Closed round cord along a CCW (seen from +Z) loop of points lying roughly in a Z plane."""
+def _tube_loop(V, F, pts, outs, rad, sides=10):
+    """Closed round cord along a loop of 3D points; outs[i] points away from the cloth."""
     n = len(pts); base = len(V)
     for i in range(n):
-        p, a, b = pts[i], pts[i - 1], pts[(i + 1) % n]
-        tx, ty = b[0] - a[0], b[1] - a[1]
-        tl = math.hypot(tx, ty) or 1.0
-        sx, sy = ty / tl, -tx / tl                      # outward side of a CCW loop
+        p, pa, pb = pts[i], pts[i - 1], pts[(i + 1) % n]
+        T = [pb[k] - pa[k] for k in range(3)]
+        tl = math.sqrt(sum(c * c for c in T)) or 1.0
+        T = [c / tl for c in T]
+        o = outs[i]
+        dp = sum(o[k] * T[k] for k in range(3))
+        o = [o[k] - dp * T[k] for k in range(3)]
+        ol = math.sqrt(sum(c * c for c in o)) or 1.0
+        o = [c / ol for c in o]
+        up = (o[1] * T[2] - o[2] * T[1], o[2] * T[0] - o[0] * T[2], o[0] * T[1] - o[1] * T[0])
         for k in range(sides):
             ang = 2 * math.pi * k / sides
             c, s = rad * math.cos(ang), rad * math.sin(ang)
-            V.append((p[0] + sx * c, p[1] + sy * c, p[2] + s))
+            V.append(tuple(p[m] + o[m] * c + up[m] * s for m in range(3)))
     for i in range(n):
         A = base + i * sides; B = base + ((i + 1) % n) * sides
         for k in range(sides):
@@ -157,24 +207,33 @@ def _lathe_at(V, F, c, u1, u2, nrm, prof, seg=24):
 
 
 def _parts(w, d, h):
-    """Pure geometry (cm): {part: (V, F, flat_uv)}."""
-    a, b = w / 2 - PIPE_R, d / 2 - PIPE_R           # the seam; piping outer edge = w / 2, d / 2
-    xs, ys = _axis(-a, a), _axis(-b, b)
+    """Pure geometry (cm): {part: (V, F, uv or None)}; uv = unfolded flat-fabric coords (cm)."""
+    fd = _Fold(w, d, h)
+    a, b, bu, yc = fd.a, fd.b, fd.bu, fd.yc          # seam; piping outer edge = w / 2, d / 2
+    xs, ys = _axis(-a, a), _axis(-b, fd.y_end)
     nu, nv = len(xs), len(ys)
     parts = {}
 
-    # ---- filled envelope: top and bottom fabric sewn together on the rim
-    V, F, top, bot = [], [], {}, {}
-    S = {}
+    def plan(x, y):
+        px, py = _plan(x, y - yc, a, bu)
+        return px, py + yc
+
+    # ---- filled envelope: top and bottom fabric sewn together on the rim, head end turned down
+    V, UV, F, top, bot = [], [], [], {}, {}
+    S, MID = {}, {}
     for j, y in enumerate(ys):
         for i, x in enumerate(xs):
-            zs, zb, zt = _surface(x, y, a, b, h)
+            zs, zb, zt = fd.surf(x, y)
             S[i, j] = zt
-            px, py = _plan(x, y, a, b)
+            px, py = plan(x, y)
             if i in (0, nu - 1) or j in (0, nv - 1):
-                top[i, j] = bot[i, j] = len(V); V.append((px, py, zs)); continue
-            top[i, j] = len(V); V.append((px, py, zt))
-            bot[i, j] = len(V); V.append((px, py, zb))
+                q = fd.map(px, py, zs, zs)
+                top[i, j] = bot[i, j] = len(V); V.append(q); UV.append((px, py)); MID[i, j] = q
+                continue
+            qt, qb = fd.map(px, py, zt, zt), fd.map(px, py, zb, zt)
+            top[i, j] = len(V); V.append(qt); UV.append((px, py))
+            bot[i, j] = len(V); V.append(qb); UV.append((px, py))
+            MID[i, j] = tuple((qt[k] + qb[k]) / 2 for k in range(3))
     for j in range(nv - 1):
         for i in range(nu - 1):
             qt = (top[i, j], top[i + 1, j], top[i + 1, j + 1], top[i, j + 1])
@@ -189,18 +248,22 @@ def _parts(w, d, h):
                         F += [(q[0], q[1], q[3]), (q[1], q[2], q[3])]
                 continue
             F.append(qt); F.append(qb)
-    parts["filled_envelope"] = (V, F, True)
+    parts["filled_envelope"] = (V, F, UV)
 
-    # ---- piping cord sewn into the rim seam (CCW from +Z)
+    # ---- contrast piping cord sewn into the rim seam (CCW in the unfolded plan)
     rim = ([(i, 0) for i in range(nu - 1)] + [(nu - 1, j) for j in range(nv - 1)]
            + [(i, nv - 1) for i in range(nu - 1, 0, -1)] + [(0, j) for j in range(nv - 1, 0, -1)])
-    pts = [V[top[k]] for k in rim]
+    pts, outs = [], []
+    for i, j in rim:
+        p = V[top[i, j]]
+        n = MID[min(max(i, 1), nu - 2), min(max(j, 1), nv - 2)]
+        pts.append(p); outs.append(tuple(p[k] - n[k] for k in range(3)))
     PV, PF = [], []
-    _tube_loop(PV, PF, pts, PIPE_R)
-    parts["piped_seam"] = (PV, PF, False)
+    _tube_loop(PV, PF, pts, outs, PIPE_R)
+    parts["piped_seam"] = (PV, PF, None)
 
     # ---- closure placket along the foot (-y) end: a doubled fabric flap lying on the cover
-    e0, e1 = 2.4, 11.5
+    e0, e1 = 2.4, 12.5
     jj = [j for j, y in enumerate(ys) if -b + e0 <= y <= -b + e1]
     xe = a - CORNER_R - 1.5                          # stays clear of the rounded corners
     ii = [i for i, x in enumerate(xs) if abs(x) <= xe]
@@ -209,63 +272,63 @@ def _parts(w, d, h):
     def off(x, y):
         v = (y - yb0) / (yb1 - yb0)
         ux = _smooth((xe - abs(x)) / 4.0)
-        return (.22 + .45 * math.sin(math.pi * max(0.0, min(1.0, v))) ** .5) * (.4 + .6 * ux)
+        return (.45 + .75 * math.sin(math.pi * max(0.0, min(1.0, v))) ** .5) * (.4 + .6 * ux)
 
-    P = []
+    P, BUV = [], []
     for j in jj:
         row = []
         for i in ii:
             x, y = xs[i], ys[j]
-            px, py = _plan(x, y, a, b)
+            px, py = plan(x, y)
             row.append((px, py, S[i, j] + off(x, y), S[i, j] - .3))
         P.append(row)
     BV, BF = [], []
     _slab(BV, BF, P)
-    parts["closure_placket"] = (BV, BF, True)
+    parts["closure_placket"] = (BV, BF, [(q[0], q[1]) for q in BV])
 
     def H(x, y):
-        return _surface(x, y, a, b, h)[2] + off(x, y)
+        return fd.surf(x, y)[2] + off(x, y)
 
-    # ---- buttons down the middle of the placket (wood, slightly sunk into the flap)
-    yc = (yb0 + yb1) / 2
+    # ---- wood buttons down the middle of the placket (slightly sunk into the flap)
+    yc_ = (yb0 + yb1) / 2
     xb = a - 14.0
     nb = max(3, int(round(2 * xb / 24.0)) + 1)
-    prof = [(r * 1.3, z * 1.2) for r, z in
+    prof = [(r * 1.75, z * 1.5) for r, z in
             [(0, .30), (.35, .29), (.62, .33), (.80, .42), (.95, .40), (1.05, .28), (1.08, .14), (1.0, .02), (.7, 0.0), (0, 0.0)]]
     KV, KF = [], []
     for k in range(nb):
         x = -xb + 2 * xb * k / (nb - 1)
-        hx = (H(x + .5, yc) - H(x - .5, yc))
-        hy = (H(x, yc + .5) - H(x, yc - .5))
+        hx = (H(x + .5, yc_) - H(x - .5, yc_))
+        hy = (H(x, yc_ + .5) - H(x, yc_ - .5))
         nl = math.sqrt(hx * hx + hy * hy + 1)
         nrm = (-hx / nl, -hy / nl, 1 / nl)
         ul = math.sqrt(1 + hx * hx)
         u1 = (1 / ul, 0.0, hx / ul)
         u2 = (nrm[1] * u1[2] - nrm[2] * u1[1], nrm[2] * u1[0] - nrm[0] * u1[2], nrm[0] * u1[1] - nrm[1] * u1[0])
-        z = H(x, yc) - .08
-        _lathe_at(KV, KF, (x, yc, z), u1, u2, nrm, prof)
-    parts["placket_buttons"] = (KV, KF, False)
+        z = H(x, yc_) - .1
+        _lathe_at(KV, KF, (x, yc_, z), u1, u2, nrm, prof)
+    parts["placket_buttons"] = (KV, KF, None)
 
-    # ---- topstitching along both long edges of the placket: short half-sunk thread dashes
+    # ---- contrast topstitching along both long edges of the placket: half-sunk thread dashes
     SV, SF = [], []
-    for ysx in (yb1 - 1.1, yb0 + 1.0):
+    for ysx in (yb1 - 1.2, yb0 + 1.1):
         x = -xe + 2.0
-        while x + .7 < xe - 2.0:
-            p0 = (x, ysx, H(x, ysx)); p1 = (x + .7, ysx, H(x + .7, ysx))
-            base = len(SV); r = .13
+        while x + .9 < xe - 2.0:
+            p0 = (x, ysx, H(x, ysx)); p1 = (x + .9, ysx, H(x + .9, ysx))
+            base = len(SV); r = .2
             for p in (p0, p1):
                 for k in range(6):
                     ang = 2 * math.pi * k / 6
                     SV.append((p[0], p[1] + r * math.cos(ang), p[2] + r * math.sin(ang)))
-            SV.append((p0[0] - .12, p0[1], p0[2])); SV.append((p1[0] + .12, p1[1], p1[2]))
+            SV.append((p0[0] - .15, p0[1], p0[2])); SV.append((p1[0] + .15, p1[1], p1[2]))
             c0, c1 = base + 12, base + 13
             for k in range(6):
                 k2 = (k + 1) % 6
                 SF.append((base + k, base + k2, base + 6 + k2, base + 6 + k))
                 SF.append((c0, base + k2, base + k))
                 SF.append((c1, base + 6 + k, base + 6 + k2))
-            x += 1.15
-    parts["placket_topstitch"] = (SV, SF, False)
+            x += 1.4
+    parts["placket_topstitch"] = (SV, SF, None)
     return parts
 
 
@@ -312,8 +375,8 @@ def _duvet_fabric(fabric):
         nz.inputs["Detail"].default_value = 1.5
         lk.new(sh.outputs["Vector"], nz.inputs["Vector"])
         rp = ns.new("ShaderNodeValToRGB")
-        rp.color_ramp.elements[0].position = .58; rp.color_ramp.elements[0].color = (0, 0, 0, 1)
-        rp.color_ramp.elements[1].position = .71; rp.color_ramp.elements[1].color = (1, 1, 1, 1)
+        rp.color_ramp.elements[0].position = .64; rp.color_ramp.elements[0].color = (0, 0, 0, 1)
+        rp.color_ramp.elements[1].position = .70; rp.color_ramp.elements[1].color = (1, 1, 1, 1)
         lk.new(nz.outputs["Fac"], rp.inputs["Fac"])
         return rp.outputs["Color"]
 
@@ -333,17 +396,17 @@ def _duvet_fabric(fabric):
     lk.new(waves[0], weave.inputs[0]); lk.new(waves[1], weave.inputs[1])
 
     tone = ns.new("ShaderNodeValToRGB")
-    tone.color_ramp.elements[0].position = .32; tone.color_ramp.elements[0].color = rgba("#BFAA8A")
-    tone.color_ramp.elements[1].position = .70; tone.color_ramp.elements[1].color = rgba("#D3C3A5")
+    tone.color_ramp.elements[0].position = .32; tone.color_ramp.elements[0].color = rgba("#C6B392")
+    tone.color_ramp.elements[1].position = .70; tone.color_ramp.elements[1].color = rgba("#CEBEA0")
     lk.new(heather.outputs["Fac"], tone.inputs["Fac"])
     wr = ns.new("ShaderNodeValToRGB")
-    wr.color_ramp.elements[0].position = 0.0; wr.color_ramp.elements[0].color = rgba("#DCDCDC")
+    wr.color_ramp.elements[0].position = 0.0; wr.color_ramp.elements[0].color = rgba("#CFCFCF")
     wr.color_ramp.elements[1].position = .6; wr.color_ramp.elements[1].color = (1, 1, 1, 1)
     lk.new(weave.outputs[0], wr.inputs["Fac"])
     m1 = ns.new("ShaderNodeMix"); m1.data_type = "RGBA"; m1.blend_type = "MULTIPLY"
     m1.inputs["Factor"].default_value = 1.0
     lk.new(tone.outputs["Color"], m1.inputs[6]); lk.new(wr.outputs["Color"], m1.inputs[7])
-    sf = ns.new("ShaderNodeMath"); sf.operation = "MULTIPLY"; sf.inputs[1].default_value = .6
+    sf = ns.new("ShaderNodeMath"); sf.operation = "MULTIPLY"; sf.inputs[1].default_value = .45
     lk.new(slub.outputs[0], sf.inputs[0])
     m2 = ns.new("ShaderNodeMix"); m2.data_type = "RGBA"; m2.blend_type = "MIX"
     m2.inputs[7].default_value = rgba("#94805F")
@@ -353,7 +416,7 @@ def _duvet_fabric(fabric):
     hw.inputs[1].default_value = .4
     lk.new(weave.outputs[0], hw.inputs[0]); lk.new(slub.outputs[0], hw.inputs[2])
     bump = ns.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = .6
+    bump.inputs["Strength"].default_value = .8
     bump.inputs["Distance"].default_value = .0006
     lk.new(hw.outputs[0], bump.inputs["Height"])
     lk.new(bump.outputs["Normal"], p.inputs["Normal"])
@@ -362,41 +425,39 @@ def _duvet_fabric(fabric):
 
 
 def generate(p):
-    """2026-11-19 repair r14. The turned-down fold (r12/r13) read as a 20 cm mattress slab with a
-    hard cuff bar. Now the conventional flat product shot of a filled duvet in its cover:
-    - one closed smooth filled envelope, h thick in the middle with a gentle dome, running out
-      over the last 22 cm to a thin lens-shaped sewn edge (no vertical side wall), the underside
-      rolling up to the seam; broad billows, soft pinched creases and pull wrinkles in from the
-      edges (all >= 4 cm wide, so nothing aliases);
-    - rounded sewn corners and a self-fabric piping cord in the perimeter seam;
-    - a buttoned closure placket (doubled flap, wood buttons, topstitched inner edge) across the
-      foot end;
-    - linen = the duvet-only washed slub linen (_duvet_fabric); flat-fabric UVs, so no texture
-      seams on the domed top.
-    width / depth = the cover's outer size (piping included); height = the filled loft."""
+    """2026-11-19 repair r16 (r14 lost the registered turn-down and read as a flat board):
+    - one closed filled envelope built flat in unfolded coordinates, then folded: the head end
+      wraps round a soft roll (outer radius h + 5 cm, no crease, no bar) and lies back over the
+      cover, resting on it (never intersecting it);
+    - billows / pinched creases / edge pull wrinkles of about 3-4 cm on the top and on the
+      turned-down flap; lens-shaped sewn edges, rounded corners;
+    - contrast piping cord in the perimeter seam, buttoned placket with larger wood buttons and
+      contrast topstitching at the foot end;
+    - linen = the duvet-only washed slub linen; UVs from the unfolded fabric.
+    width / depth = outer plan size (piping / roll included); height = the filled loft."""
     w, d, h = p["width"], p["depth"], p["height"]
     fabric = p["fabric"]
     o = root("bed_linen_duvet_cover")
     cloth = _duvet_fabric(fabric)
-    stitch = "linen_oat" if fabric == "linen" else fabric
-    for part, (V, F, flat) in _parts(w, d, h).items():
+    accent = {"linen": "fabric_clay", "cotton": "fabric_ink", "velvet": "linen_oat"}[fabric]
+    for part, (V, F, uv) in _parts(w, d, h).items():
         if part == "placket_buttons":
             mesh_object(o, part, V, F, ["walnut"], smooth=True)
             continue
-        if part == "placket_topstitch":
-            mesh_object(o, part, V, F, [stitch], smooth=True)
+        if part in ("placket_topstitch", "piped_seam"):
+            mesh_object(o, part, V, F, [accent], smooth=True)      # contrast piping + thread
             continue
         ob = mesh_object(o, part, V, F, [fabric], smooth=True)
         ob.data.materials[0] = cloth
-        if flat:
-            # flat-fabric UVs (metres): the weave runs straight over the dome with no box seams
+        if uv:
+            # flat-fabric UVs (metres, unfolded): the weave runs straight over dome and roll
             uvl = ob.data.uv_layers.new(name="authored_m")
             for poly in ob.data.polygons:
                 for li in poly.loop_indices:
                     vi = ob.data.loops[li].vertex_index
-                    uvl.data[li].uv = (V[vi][0] / 100, V[vi][1] / 100)
-    set_dynamic(o, component_rules={"topology": "filled_sewn_envelope_piped_button_placket",
-        "material_slots": {"shell": fabric, "buttons": "walnut"},
+                    uvl.data[li].uv = (uv[vi][0] / 100, uv[vi][1] / 100)
+    set_dynamic(o, component_rules={"topology": "filled_sewn_envelope_turned_down_roll_piped_button_placket",
+        "material_slots": {"shell": fabric, "buttons": "walnut", "piping": accent},
         "stretch_zone": ["width", "depth"], "not_physical_simulation": True})
     return o
 
@@ -407,8 +468,9 @@ def install(register):
         "depth":number("depth",d,180,260,"Duvet cover length cm"),
         "height":number("height",h,4,12,"Filled envelope thickness cm"),
         "fabric":choice("linen",["linen","cotton","velvet"],"Shell fabric PBR material")}
-    # bbox = computed default build (r14): the flat cover, piping outer edge = width x depth.
-    md={"bbox_cm":{"min":[-100.0,-110.0,0],"max":[100.0,110.0,10.52],"size":[200.0,220.0,10.52]},
+    # bbox = computed default build (r16): cover with the head end turned down in a soft roll;
+    # piping outer edge = width, roll / foot piping = depth.
+    md={"bbox_cm":{"min":[-100.0,-110.0,0],"max":[100.0,110.0,30.38],"size":[200.0,220.0,30.38]},
         "mount":"surface","role":"bedding","clearance_cm":{"front":0,"side":0,"behind":0},
         "support_surfaces":[],"description":"Filled duvet cover lying on the bed with the head end turned down: a plump, softly billowed envelope with rounded sewn edges, folded back over itself in one soft roll."}
     register("bed_linen","duvet_cover",generate,ps,md,
