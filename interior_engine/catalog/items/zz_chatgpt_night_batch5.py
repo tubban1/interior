@@ -72,18 +72,129 @@ def countertop(p):
  cube(o,"rear_upstand",(w,1.6,9),(0,d/2-.8,t+4.5),finish,4)
  return o
 
+def _dr_brushed(f):
+ # dish_rack only: brushed copy of the tray finish (same recipe as the range hood, own name).
+ import bpy
+ name="Interior/dish_rack_brushed_"+f
+ m=bpy.data.materials.get(name)
+ if m is not None:return m
+ had=bpy.data.materials.get("Interior/range_hood_brushed_"+f) is not None
+ src=_rh_brushed(f);m=src.copy();m.name=name
+ if not had and src.users==0:bpy.data.materials.remove(src)
+ return m
+
+def _dr_loop(x0,x1,y0,y1,z,r,n=4):
+ # dish_rack only: closed rounded-rectangle wire loop (last point repeats the first).
+ pts=[]
+ for cx,cy,a0 in ((x1-r,y0+r,-90),(x1-r,y1-r,0),(x0+r,y1-r,90),(x0+r,y0+r,180)):
+  for j in range(n+1):
+   a=math.radians(a0+90*j/n);pts.append((cx+r*math.cos(a),cy+r*math.sin(a),z))
+ pts.append(pts[0]);return pts
+
+def _dr_wall(path,t,z0,z1):
+ # dish_rack only: a solid wall of thickness t following an open 2D polyline (square corners).
+ V=[];F=[];n=len(path)
+ def nrm(a,b):
+  dx,dy=b[0]-a[0],b[1]-a[1];l=math.hypot(dx,dy);return (-dy/l,dx/l)
+ for i,P in enumerate(path):
+  ns=[]
+  if i>0:ns.append(nrm(path[i-1],P))
+  if i<n-1:ns.append(nrm(P,path[i+1]))
+  nx=sum(v[0] for v in ns);ny=sum(v[1] for v in ns)
+  for z in (z0,z1):
+   V+=[(P[0]+nx*t/2,P[1]+ny*t/2,z),(P[0]-nx*t/2,P[1]-ny*t/2,z)]
+ for i in range(n-1):
+  b,c=4*i,4*i+4
+  F+=[(b,c,c+1,b+1),(b+2,b+3,c+3,c+2),(b,b+2,c+2,c),(b+1,c+1,c+3,b+3)]
+ e=4*(n-1);F+=[(0,1,3,2),(e,e+2,e+3,e+1)]
+ return V,F
+
 def dish_rack(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("dish_rack_countertop")
- cube(o,"drain_tray",(w,d,2),(0,0,1),p["tray"],.8)
- for x in (-w/2+3,w/2-3):
-  line(o,"side_frame_"+str(x),[(x,-d/2+3,3),(x,-d/2+3,h),(x,d/2-3,h),(x,d/2-3,3)],1.4,"stainless")
- for i in range(10):
-  x=(i-4.5)*(w-12)/10
-  line(o,"plate_separator_%02d"%i,[(x,-d*.34,4),(x,-d*.16,h*.67),(x,d*.18,4)],.9,"stainless")
- for y in (-d*.30,d*.30):
-  line(o,"lower_rack_"+str(y),[(-w*.43,y,5),(w*.43,y,5)],1,"stainless")
- cube(o,"cutlery_cup",(w*.17,d*.22,h*.62),(w*.38,d*.24,h*.31),p["tray"],1)
- for x in (-w*.33,w*.33):cube(o,"rubber_foot_"+str(x),(3,3,1),(x,0,.5),"metal_dark",.3)
+ # 2026-11-19 repair r18 (review: two tall stray hoops, hairline separators with no base rails,
+ # closed solid cutlery box, flat plasticky tray without slope, rim or spout). Rebuilt as a real
+ # two-piece countertop rack:
+ # - drainboard: brushed tray floor sloping 6 mm down to the front, raised drain ribs, a rolled
+ #   2 cm rim wall on three sides and the front, with a centred pour spout (lip + cheeks) through
+ #   a notch in the front rim, on four rubber feet;
+ # - chrome wire basket (5 mm frame wire) standing in the tray on four capped legs: bottom loop,
+ #   mid loop and top rim joined by uprights, a cross-wire floor grid, and plate tines welded to
+ #   the floor rails (short front prongs, tall slightly leaning back prongs tied by two rails);
+ # - open brushed cutlery caddy (hollow walls, rolled top bead, centre divider, drain slots)
+ #   standing on the grid in the front right corner of the basket.
+ M=_dr_brushed(p["tray"]);W="stainless"
+ t=.7;y0=-d/2+2.2;rim=3.2;g=min(3.0,w*.07)
+ yf,yk=y0+.15,d/2-.15
+ def zf(y):return 1.0+.6*(y-yf)/(yk-yf)
+ # Tray floor (sloped top) and the rim wall with a front notch for the spout.
+ _rh_set(prism(o,"tray_floor",[(yf,.4),(yk,.4),(yk,1.6),(yf,1.0)],-w/2+.15,w/2-.15,p["tray"],2),M)
+ a=t/2;path=[(-g,y0+a),(-w/2+a,y0+a),(-w/2+a,d/2-a),(w/2-a,d/2-a),(w/2-a,y0+a),(g,y0+a)]
+ V,F=_dr_wall(path,t,.45,rim);_rh_shell(o,"tray_rim_wall",V,F,M,.25,3,40)
+ _rh_set(prism(o,"pour_spout_lip",[(-d/2,.55),(y0+1.4,.7),(y0+1.4,1.05),(-d/2,.95)],-g-.3,g+.3,p["tray"],1.5),M)
+ # Spout cheeks: tapered wedges, full rim height at the wall falling to the lip at the tip.
+ for s in (-1,1):
+  xa,xb=(g-.05,g+.6) if s>0 else (-g-.6,-g+.05)
+  _rh_set(prism(o,"spout_cheek_%d"%s,[(-d/2+.1,.6),(y0+.5,.6),(y0+.5,rim-.1),(-d/2+.1,1.45)],xa,xb,p["tray"],1.5),M)
+ nr=max(5,int((w-6)/3.4));xs=[-w/2+3+i*(w-6)/(nr-1) for i in range(nr)]
+ for i,x in enumerate(xs):
+  ya,yb=y0+2.0,d/2-2.0
+  line(o,"drain_rib_%02d"%i,[(x,ya,zf(ya)+.05),(x,yb,zf(yb)+.05)],2.2,W)
+ for sx in (-1,1):
+  for sy in (-1,1):
+   cylinder(o,"tray_foot_%d_%d"%(sx,sy),1.0,.5,(sx*(w/2-3),(y0+d/2)/2+sy*((d/2-y0)/2-3),.25),"rubber_black",24,.1)
+ # Wire basket.
+ bx0,bx1,by0,by1=-w/2+1.8,w/2-1.8,y0+1.8,d/2-1.8;zb=3.0
+ zt=max(zb+8,min(h*.5,h-8));zm=(zb+zt)/2
+ for nm,z in (("bottom",zb),("mid",zm),("top_rim",zt)):
+  line(o,"basket_%s_loop"%nm,_dr_loop(bx0,bx1,by0,by1,z,1.2),2.5,W)
+ for i,(x,y) in enumerate(((bx0+2.5,by0),(bx1-2.5,by0),(bx0+2.5,by1),(bx1-2.5,by1))):
+  line(o,"basket_leg_%d"%i,[(x,y,zf(y)+.6),(x,y,zt)],2.5,W)
+  cylinder(o,"basket_leg_cap_%d"%i,.45,.8,(x,y,zf(y)+.35),"rubber_black",20,.1)
+ nx=max(4,int((bx1-bx0-5)/3.6))
+ for side,y in (("front",by0),("back",by1)):
+  for i in range(1,nx):
+   x=bx0+2.5+i*(bx1-bx0-5)/nx
+   line(o,"basket_%s_upright_%02d"%(side,i),[(x,y,zb),(x,y,zt)],2.0,W)
+ # Plate tines: U wires lying on the floor rails, front prong low, back prong tall and leaning.
+ cw=max(7.0,w*.24);xc1=bx1-.3;xc0=xc1-cw;cdp=min(d*.42,by1-by0-8);yc0=by0+.3;yc1=yc0+cdp
+ yA=by0+2.5;yB=by1-5.0;lean=2.0;zl=zb+.38;zp=zt-2.5
+ def yon(z):return yB+lean*(z-zl)/(h-zl)
+ # Tall prongs are paired into hairpins: a rounded arch (wire top at h) joins each pair.
+ nt=max(6,int((xc0-1.5-(bx0+1.5))/2.7)+1);nt+=nt%2
+ tx=[bx0+1.5+i*(xc0-1.5-(bx0+1.5))/(nt-1) for i in range(nt)];ar=(tx[1]-tx[0])/2;zc=h-.22-ar
+ zr,zu=zt,zc-2.0;yr,yu=yon(zr),yon(zu);ytop=yon(zc)
+ for i,x in enumerate(tx):
+  line(o,"plate_tine_%02d"%i,_rounded_path([(x,yA,zp),(x,yA,zl),(x,yB,zl),(x,ytop,zc)],1.2),2.2,W)
+ for k in range(0,nt,2):
+  xm=(tx[k]+tx[k+1])/2
+  line(o,"plate_tine_arch_%02d"%(k//2),[(xm-ar*math.cos(math.pi*j/10),ytop,zc+ar*math.sin(math.pi*j/10)) for j in range(11)],2.2,W)
+ line(o,"tine_front_rail",[(bx0,yA,zp-2.0),(xc0+.1,yA,zp-2.0)],2.0,W)
+ line(o,"tine_back_rail",[(bx0,yr,zr),(tx[-1],yr,zr)],2.0,W)
+ line(o,"tine_top_rail",[(tx[0],yu,zu),(tx[-1],yu,zu)],2.0,W)
+ # Side uprights (left side includes the tine rail anchors).
+ ns=max(3,int((by1-by0)/3.6))
+ base=[by0+i*(by1-by0)/ns for i in range(1,ns)]
+ for side,x,extra in (("left",bx0,[yA,yr]),("right",bx1,[])):
+  ys=sorted(extra+[y for y in base if all(abs(y-e)>1.3 for e in extra)])
+  for i,y in enumerate(ys):
+   line(o,"basket_%s_upright_%02d"%(side,i),[(x,y,zb),(x,y,zt)],2.0,W)
+ # Floor grid: rails along X on top, cross wires along Y just beneath them.
+ for i,y in enumerate((yA,(yA+yB)/2,yB)):
+  line(o,"floor_rail_%d"%i,[(bx0,y,zb),(bx1,y,zb)],2.0,W)
+ nc=max(5,int((bx1-bx0-3)/3.0)+1)
+ for i in range(nc):
+  x=bx0+1.5+i*(bx1-bx0-3)/(nc-1)
+  line(o,"floor_cross_wire_%02d"%i,[(x,by0,zb-.38),(x,by1,zb-.38)],2.0,W)
+ # Open cutlery caddy on the grid, front right.
+ cz0,cz1=zb+.15,zt+3.0
+ V=[];F=[];_rh_ring(V,F,xc0,xc1,yc0,yc1,.3,cz0,cz1);_rh_shell(o,"cutlery_caddy_walls",V,F,M,.1,2,40)
+ _rh_set(cube(o,"cutlery_caddy_bottom",(cw-.3,cdp-.3,.35),((xc0+xc1)/2,(yc0+yc1)/2,cz0+.185),p["tray"],1),M)
+ _rh_set(cube(o,"cutlery_caddy_divider",(.25,cdp-.4,(cz1-cz0)*.7),((xc0+xc1)/2,(yc0+yc1)/2,cz0+.3+(cz1-cz0)*.35),p["tray"],.5),M)
+ line(o,"cutlery_caddy_rolled_rim",_dr_loop(xc0+.15,xc1-.15,yc0+.15,yc1-.15,cz1,.5),3.0,W)
+ for k in range(3):
+  zs=cz0+2.0+k*1.3
+  cube(o,"caddy_front_slot_%d"%k,(cw*.6,.12,.35),((xc0+xc1)/2,yc0-.02,zs),"metal_dark",.3)
+  cube(o,"caddy_side_slot_%d"%k,(.12,cdp*.6,.35),(xc1+.02,(yc0+yc1)/2,zs),"metal_dark",.3)
  return o
 
 def food_prep_station(p):
