@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "clothesline/rotary",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "source_glb_sha256": "8a9359ba6c0a0bb12fd3274e641bcf1e5ba1b3a6c3630b577ccad491aca93b29",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f20\\renders\\clothesline__rotary\\sheet.png",
+  "observations": "A believable rotary airer, 236 cm across and 198 cm tall. It has a two-stage aluminium telescoping mast with a dark clamp collar and lever, and a surface socket with a flange and thumb screw. Four upward-sloping folding arms with black end caps are held by diagonal struts that run from a slider collar to arm clips. Six concentric charcoal cord rings have their corners threaded through the arms; the top and 3/4 views confirm a correct square-ring layout. Everything connects with no floating parts, and the materials read as brushed aluminium, black plastic fittings and vinyl line. It has only six lines at ~17 cm spacing, so it looks a little sparse next to typical 30-40 m models, but it stays plausible for a compact unit.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "8a9359ba6c0a0bb12fd3274e641bcf1e5ba1b3a6c3630b577ccad491aca93b29",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "1569cd664b7538608f74bad2c6421372f094d8dc6352884235b6b9ae20c1f750"
+  },
+  "reviewed_utc": "2026-11-19T12:44:57.545181+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

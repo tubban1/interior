@@ -1,0 +1,107 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 190,
+    "height": 235,
+    "trim": "metal_dark",
+    "width": 250
+  },
+  "bbox_cm": {
+    "max": [
+      125.0,
+      94.968,
+      235.0
+    ],
+    "min": [
+      -125.0,
+      -94.968,
+      0.0
+    ],
+    "size": [
+      250.0,
+      189.936,
+      235.0
+    ]
+  },
+  "clamps": [],
+  "family": "bicycle_shelter",
+  "form": "small",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 80,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "bicycle_shelter_small_f4010ccd39218190",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        125.0,
+        94.968,
+        235.0
+      ],
+      "min": [
+        -125.0,
+        -94.968,
+        0.0
+      ],
+      "size": [
+        250.0,
+        189.936,
+        235.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Open-sided outdoor bicycle shelter with four structural posts, pitched canopy, rear wind panel and three separate U bicycle racks",
+    "mount": "floor",
+    "role": "outdoor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "efc06e751f4e45cc9a537b982296e9ab69f1e4ef0c8d6fcfc669be5d38271b94",
+  "version": "1.0"
+}

@@ -1,0 +1,191 @@
+{
+  "actual_params": {
+    "frame": "dark_wood",
+    "height": 76,
+    "length": 180,
+    "span": 145,
+    "wood": "oak"
+  },
+  "bbox_cm": {
+    "max": [
+      90.0,
+      72.2,
+      76.0
+    ],
+    "min": [
+      -90.0,
+      -72.2,
+      0.0
+    ],
+    "size": [
+      180.0,
+      144.4,
+      76.0
+    ]
+  },
+  "clamps": [],
+  "family": "picnic_table",
+  "form": "integrated_bench",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/dark_wood_picnic_r18_frame",
+        "mean_srgb": [
+          0.2657,
+          0.1919,
+          0.1368
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak_picnic_r18_v0",
+        "mean_srgb": [
+          0.6595,
+          0.509,
+          0.3299
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak_picnic_r18_v1",
+        "mean_srgb": [
+          0.6964,
+          0.5388,
+          0.3505
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak_picnic_r18_v2",
+        "mean_srgb": [
+          0.7295,
+          0.5646,
+          0.3678
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 22,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "picnic_table_integrated_bench_4b213a2e72d6a509",
+  "layout_rules": [
+    {
+      "description": "Provide approach and walk-round clearance around integrated seats.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        90.0,
+        72.2,
+        76.0
+      ],
+      "min": [
+        -90.0,
+        -72.2,
+        0.0
+      ],
+      "size": [
+        180.0,
+        144.4,
+        76.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 90,
+      "front": 90,
+      "side": 90
+    },
+    "component_rules": {
+      "fixed_parts": [
+        "a_leg_0_left",
+        "a_leg_0_right",
+        "a_leg_1_left",
+        "a_leg_1_right"
+      ],
+      "material_slots": {
+        "A_frames": "wood",
+        "slats": "wood"
+      },
+      "repeat_modules": [
+        "table_plank_00",
+        "table_plank_01",
+        "table_plank_02",
+        "table_plank_03",
+        "table_plank_04"
+      ],
+      "stretch_zone": [
+        "table_plank_00",
+        "table_plank_01",
+        "table_plank_02",
+        "table_plank_03",
+        "table_plank_04"
+      ]
+    },
+    "description": "Outdoor fixed-bench picnic table with two attached benches and structural A frames; not weather or load certified.",
+    "mount": "floor",
+    "role": "dining",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          0,
+          76
+        ],
+        "kind": "table",
+        "max_load_kg": 50,
+        "name": "table",
+        "size_cm": [
+          171,
+          69.05
+        ],
+        "surface_height_cm": 76
+      },
+      {
+        "center_cm": [
+          0,
+          -58.725,
+          42.56
+        ],
+        "kind": "seat",
+        "max_load_kg": 150,
+        "name": "bench_left",
+        "size_cm": [
+          160,
+          27.55
+        ],
+        "surface_height_cm": 42.56
+      },
+      {
+        "center_cm": [
+          0,
+          58.725,
+          42.56
+        ],
+        "kind": "seat",
+        "max_load_kg": 150,
+        "name": "bench_right",
+        "size_cm": [
+          160,
+          27.55
+        ],
+        "surface_height_cm": 42.56
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "9a0e83022fa78c04724f5b3175ec39bc7579bd5a691a9d1fd10884f81f665d5d",
+  "version": "1.0"
+}

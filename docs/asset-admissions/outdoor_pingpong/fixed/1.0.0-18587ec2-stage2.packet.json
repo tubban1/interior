@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:outdoor_pingpong/form:fixed",
+  "attempt_id": "claude-c1-outdoor-pingpong-fixed-713227c",
+  "contract_sha256": "fce3a2acebe4c4f5f0dfa3c58069f70b2c422c9d8dd4bba44e8110fa0b8390f2",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:41.395807+00:00",
+  "previous_packet_sha256": "800950b1aacc2fe0162b66075d42cf2cfb033e372fadc199d0c1171fa48f2010",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "18587ec241838fda8e4c4d02828ea770cee728529e00be74d1e50c7265b3dcde"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "91e1cdf97ff747028477cabc20d378d00e6f6128459e4fd1131aa64a48c41876"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "b1e73089c593702889309cae4a4510cbf79067a398e27c7b84b0f49f854de627"
+    }
+  ]
+}

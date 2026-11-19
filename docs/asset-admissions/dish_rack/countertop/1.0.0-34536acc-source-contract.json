@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "family": "dish_rack",
+  "form": "countertop",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:dish_rack",
+  "params": {
+    "depth": {
+      "default": 35,
+      "description": "Depth",
+      "maximum": 55,
+      "minimum": 24,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 28,
+      "description": "Height",
+      "maximum": 45,
+      "minimum": 18,
+      "type": "number",
+      "unit": "cm"
+    },
+    "tray": {
+      "default": "stainless",
+      "description": "Tray",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 48,
+      "description": "Width",
+      "maximum": 80,
+      "minimum": 30,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch5:dish_rack",
+    "param_keys": [
+      "depth",
+      "height",
+      "tray",
+      "width"
+    ],
+    "schema_sha256": "a4557b4dd4ab26d637c27e786dfd5ffcd925a2de8672c79e49f538029c85c0fe"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/dish_rack.json + parameter_system.native_descriptors at registry commit 713227c32f2a802745758599b12c56cc7e97d54c; GLB built from generator source at 713227c32f2a802745758599b12c56cc7e97d54c",
+  "registry_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "generator_source_commit": "713227c32f2a802745758599b12c56cc7e97d54c"
+}

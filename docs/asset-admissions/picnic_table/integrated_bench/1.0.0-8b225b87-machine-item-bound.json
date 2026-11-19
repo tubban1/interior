@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "sha256": "8b225b872299d0a9298240e148a5f66cdd65a842207576792619ce9fb286fe48",
+  "blender_reimport": true,
+  "item_metadata_sha256": "b3ac3e38444091eda4382331624b1231213804320dab938209bef4d1c759daae",
+  "facts": {
+    "bbox_cm": [
+      180.0,
+      144.4,
+      76.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/dark_wood_picnic_r18_frame": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2657,
+              0.1919,
+              0.1368
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0013,
+            "mean_srgb": [
+              0.2644,
+              0.1921,
+              0.1372
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/oak_picnic_r18_v0": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.6595,
+              0.509,
+              0.3299
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0035,
+            "mean_srgb": [
+              0.6592,
+              0.5098,
+              0.3334
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/oak_picnic_r18_v1": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.6964,
+              0.5388,
+              0.3505
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0042,
+            "mean_srgb": [
+              0.6982,
+              0.5378,
+              0.3547
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/oak_picnic_r18_v2": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.7295,
+              0.5646,
+              0.3678
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.003,
+            "mean_srgb": [
+              0.7295,
+              0.5676,
+              0.3675
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 13,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T12:45:41.977298+00:00"
+}

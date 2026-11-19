@@ -1,0 +1,129 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 14,
+    "height": 26,
+    "trim": "metal_dark",
+    "width": 14
+  },
+  "bbox_cm": {
+    "max": [
+      7.0,
+      7.0,
+      26.0
+    ],
+    "min": [
+      -7.0,
+      -7.11,
+      0.0
+    ],
+    "size": [
+      14.0,
+      14.11,
+      26.0
+    ]
+  },
+  "clamps": [],
+  "family": "diffuser",
+  "form": "electric",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/bulb_string_lit",
+        "mean_srgb": [
+          1.0,
+          0.9451,
+          0.8392
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 8,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "diffuser_electric_84e51ab396a0fc4e",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        7.0,
+        7.0,
+        26.0
+      ],
+      "min": [
+        -7.0,
+        -7.11,
+        0.0
+      ],
+      "size": [
+        14.0,
+        14.11,
+        26.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Electric ultrasonic aroma diffuser with stepped vessel, vent, ring and button",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "229cefd392735fb9da0023a2e89d5987ac01f0214420b4bdd2d19ee140268d0f",
+  "version": "1.0"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:strip_light/form:cove",
+  "attempt_id": "claude-c1-strip-light-cove-713227c",
+  "contract_sha256": "6eb1890ea77cff2930815677f628ba47bf70d410f593bd576826b543b2f40c6a",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:38.269564+00:00",
+  "previous_packet_sha256": "09c28ab48065812b9dfaabf43c8ed82f3df371ef20edc151bb7fac14c66d6c1c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "0df31ef0ccc8c4ab632e7191a3cbb13bcd330e8f865cb6f070708258f7b4eaff"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "9bda5f74ea1beb3c5d8a126fa5eb85b603f8bdf1f2c90428ade4150123bf241c"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "c142d57d59c1913bf6c50dfedcf85eca94eb7d68bcff94ed5947a16fb6f96401"
+    }
+  ]
+}

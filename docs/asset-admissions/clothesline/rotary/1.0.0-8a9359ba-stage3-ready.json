@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:clothesline/form:rotary",
+  "attempt_id": "claude-c1-clothesline-rotary-713227c",
+  "contract_sha256": "77fb1afc072084f990e2b1002cd57c17177986bc875e1717224216cd4b5c5b0b",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:39.558115+00:00",
+  "previous_packet_sha256": "264e488ec8918e83a99d36413599833eb8c1241dceefc532b30843ce34b9393f",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "8a9359ba6c0a0bb12fd3274e641bcf1e5ba1b3a6c3630b577ccad491aca93b29"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "49f87b77777283b7e72aaec4c0aa49379f54827b0c315b77471bb9d369bf231a"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "79ed6359bac8cd48b3aeecb6295efdb780a308cb20c54a2ace09b43589f0f03e"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "1569cd664b7538608f74bad2c6421372f094d8dc6352884235b6b9ae20c1f750"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "d102353b44dede0838e749fd6096c427214a422ee946406506e3619b30167826"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "8dc49e03f77b2032120670bbe4d2ff5cb8e763ba0af9bd4c42dbc92c00d1ec06"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "915dc95cb567a2b37d387d7a505e625905c9a8ea09e8944860d2dab89839789a"
+    }
+  ]
+}

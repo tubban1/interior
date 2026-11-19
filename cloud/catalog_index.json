@@ -1,5 +1,5 @@
 {
-  "count": 304,
+  "count": 312,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -23,6 +23,7 @@
     "bed_rail",
     "bedside_table",
     "bench",
+    "bicycle_shelter",
     "bike_rack",
     "blind",
     "board_game_table",
@@ -57,6 +58,7 @@
     "cleaning_closet",
     "clock",
     "closet_system",
+    "clothesline",
     "co_alarm",
     "coaster",
     "coat_hook",
@@ -88,6 +90,8 @@
     "desk_hutch",
     "desk_lamp",
     "detergent_shelf",
+    "diffuser",
+    "dish_rack",
     "dishwasher",
     "document_tray",
     "door",
@@ -168,6 +172,7 @@
     "office_chair",
     "office_supply_island",
     "ottoman",
+    "outdoor_pingpong",
     "outdoor_rug",
     "outdoor_shower",
     "outdoor_storage",
@@ -179,6 +184,7 @@
     "pet_crate",
     "pet_feeder",
     "pet_ramp",
+    "picnic_table",
     "picture_frame",
     "pinboard",
     "placemat",
@@ -186,6 +192,7 @@
     "plant_pot",
     "plant_stand",
     "plant_table",
+    "pool_light",
     "projector",
     "projector_screen",
     "radiator",
@@ -217,6 +224,7 @@
     "storage_loft",
     "storage_organizer",
     "string_lights",
+    "strip_light",
     "table",
     "table_centerpiece",
     "tablecloth",
@@ -4958,6 +4966,138 @@
           "surface_height_cm": 16
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          125.0,
+          94.968,
+          235.0
+        ],
+        "min": [
+          -125.0,
+          -94.968,
+          0.0
+        ],
+        "size": [
+          250.0,
+          189.936,
+          235.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 190,
+        "height": 235,
+        "trim": "metal_dark",
+        "width": 250
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 190,
+          "maximum": 228.0,
+          "minimum": 152.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 235,
+          "maximum": 282.0,
+          "minimum": 188.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 250,
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "unit": "cm"
+        }
+      },
+      "family": "bicycle_shelter",
+      "form": "small",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            125.0,
+            94.968,
+            235.0
+          ],
+          "min": [
+            -125.0,
+            -94.968,
+            0.0
+          ],
+          "size": [
+            250.0,
+            189.936,
+            235.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Open-sided outdoor bicycle shelter with four structural posts, pitched canopy, rear wind panel and three separate U bicycle racks",
+        "mount": "floor",
+        "role": "outdoor",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 190,
+          "description": "External depth cm",
+          "maximum": 228.0,
+          "minimum": 152.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 235,
+          "description": "External height cm",
+          "maximum": 282.0,
+          "minimum": 188.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 250,
+          "description": "External width cm",
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {
@@ -12432,6 +12572,138 @@
     {
       "bbox_cm": {
         "max": [
+          118.152,
+          118.152,
+          198.5
+        ],
+        "min": [
+          -118.152,
+          -118.152,
+          0.3
+        ],
+        "size": [
+          236.305,
+          236.305,
+          198.2
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 250,
+        "height": 210,
+        "trim": "metal_dark",
+        "width": 250
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 250,
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 210,
+          "maximum": 252.0,
+          "minimum": 168.0,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 250,
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "unit": "cm"
+        }
+      },
+      "family": "clothesline",
+      "form": "rotary",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            118.152,
+            118.152,
+            198.5
+          ],
+          "min": [
+            -118.152,
+            -118.152,
+            0.3
+          ],
+          "size": [
+            236.305,
+            236.305,
+            198.2
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Rotary umbrella clothesline with central telescoping pole, four radial arms, diagonal braces and six separate closed drying cord rings",
+        "mount": "floor",
+        "role": "outdoor",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 250,
+          "description": "External depth cm",
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 210,
+          "description": "External height cm",
+          "maximum": 252.0,
+          "minimum": 168.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 250,
+          "description": "External width cm",
+          "maximum": 300.0,
+          "minimum": 200.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           6.0,
           6.0,
           0.0
@@ -18466,6 +18738,256 @@
           "surface_height_cm": 59
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          7.0,
+          7.0,
+          26.0
+        ],
+        "min": [
+          -7.0,
+          -7.11,
+          0.0
+        ],
+        "size": [
+          14.0,
+          14.11,
+          26.0
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 14,
+        "height": 26,
+        "trim": "metal_dark",
+        "width": 14
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 14,
+          "maximum": 16.8,
+          "minimum": 11.2,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 26,
+          "maximum": 31.2,
+          "minimum": 20.8,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 14,
+          "maximum": 16.8,
+          "minimum": 11.2,
+          "unit": "cm"
+        }
+      },
+      "family": "diffuser",
+      "form": "electric",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            7.0,
+            7.0,
+            26.0
+          ],
+          "min": [
+            -7.0,
+            -7.11,
+            0.0
+          ],
+          "size": [
+            14.0,
+            14.11,
+            26.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Electric ultrasonic aroma diffuser with stepped vessel, vent, ring and button",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 14,
+          "description": "External depth cm",
+          "maximum": 16.8,
+          "minimum": 11.2,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 26,
+          "description": "External height cm",
+          "maximum": 31.2,
+          "minimum": 20.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 14,
+          "description": "External width cm",
+          "maximum": 16.8,
+          "minimum": 11.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          24.0,
+          17.5,
+          27.989
+        ],
+        "min": [
+          -24.0,
+          -17.5,
+          0.0
+        ],
+        "size": [
+          48.0,
+          35.0,
+          27.989
+        ]
+      },
+      "default_params": {
+        "depth": 35,
+        "height": 28,
+        "tray": "stainless",
+        "width": 48
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 35,
+          "maximum": 55,
+          "minimum": 24,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 28,
+          "maximum": 45,
+          "minimum": 18,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 48,
+          "maximum": 80,
+          "minimum": 30,
+          "unit": "cm"
+        }
+      },
+      "family": "dish_rack",
+      "form": "countertop",
+      "layout_rules": [
+        {
+          "description": "Illustrative model; actual installation needs engineering verification.",
+          "relation": "surface"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            24.0,
+            17.5,
+            27.989
+          ],
+          "min": [
+            -24.0,
+            -17.5,
+            0.0
+          ],
+          "size": [
+            48.0,
+            35.0,
+            27.989
+          ]
+        },
+        "clearance_cm": {
+          "behind": 4,
+          "front": 35
+        },
+        "description": "Dish rack with plate slots, drain tray and cutlery cup",
+        "mount": "surface",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "surface",
+      "params": {
+        "depth": {
+          "default": 35,
+          "description": "Depth",
+          "maximum": 55,
+          "minimum": 24,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 28,
+          "description": "Height",
+          "maximum": 45,
+          "minimum": 18,
+          "type": "number",
+          "unit": "cm"
+        },
+        "tray": {
+          "default": "stainless",
+          "description": "Tray",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 48,
+          "description": "Width",
+          "maximum": 80,
+          "minimum": 30,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {
@@ -31689,6 +32211,138 @@
     {
       "bbox_cm": {
         "max": [
+          137.0,
+          79.25,
+          91.25
+        ],
+        "min": [
+          -137.0,
+          -79.25,
+          0.0
+        ],
+        "size": [
+          274.0,
+          158.5,
+          91.25
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 152,
+        "height": 77,
+        "trim": "metal_dark",
+        "width": 274
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 152,
+          "maximum": 182.4,
+          "minimum": 121.6,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 77,
+          "maximum": 92.4,
+          "minimum": 61.6,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 274,
+          "maximum": 328.8,
+          "minimum": 219.2,
+          "unit": "cm"
+        }
+      },
+      "family": "outdoor_pingpong",
+      "form": "fixed",
+      "layout_rules": [
+        {
+          "description": "Ensure safe physical support and usable access clearance",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            137.0,
+            79.25,
+            91.25
+          ],
+          "min": [
+            -137.0,
+            -79.25,
+            0.0
+          ],
+          "size": [
+            274.0,
+            158.5,
+            91.25
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for outdoor_pingpong fixed",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": {
+          "default": "lacquer_sage",
+          "description": "Main surface",
+          "enum": [
+            "lacquer_sage",
+            "lacquer_cream",
+            "oak",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "depth": {
+          "default": 152,
+          "description": "External depth cm",
+          "maximum": 182.4,
+          "minimum": 121.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 77,
+          "description": "External height cm",
+          "maximum": 92.4,
+          "minimum": 61.6,
+          "type": "number",
+          "unit": "cm"
+        },
+        "trim": {
+          "default": "metal_dark",
+          "description": "Structural hardware",
+          "enum": [
+            "metal_dark",
+            "brass",
+            "oak"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 274,
+          "description": "External width cm",
+          "maximum": 328.8,
+          "minimum": 219.2,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           89.714,
           61.0,
           1.9
@@ -33176,6 +33830,256 @@
         }
       },
       "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          90.0,
+          72.2,
+          76.0
+        ],
+        "min": [
+          -90.0,
+          -72.2,
+          0.0
+        ],
+        "size": [
+          180.0,
+          144.4,
+          76.0
+        ]
+      },
+      "default_params": {
+        "frame": "dark_wood",
+        "height": 76,
+        "length": 180,
+        "span": 145,
+        "wood": "oak"
+      },
+      "dimension_parameters": {
+        "height": {
+          "default": 76,
+          "maximum": 79,
+          "minimum": 73,
+          "unit": "cm"
+        },
+        "length": {
+          "default": 180,
+          "maximum": 225,
+          "minimum": 150,
+          "unit": "cm"
+        },
+        "span": {
+          "default": 145,
+          "maximum": 160,
+          "minimum": 130,
+          "unit": "cm"
+        }
+      },
+      "family": "picnic_table",
+      "form": "integrated_bench",
+      "layout_rules": [
+        {
+          "description": "Provide approach and walk-round clearance around integrated seats.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            90.0,
+            72.2,
+            76.0
+          ],
+          "min": [
+            -90.0,
+            -72.2,
+            0.0
+          ],
+          "size": [
+            180.0,
+            144.4,
+            76.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 90,
+          "front": 90,
+          "side": 90
+        },
+        "component_rules": {
+          "fixed_parts": [
+            "a_leg_0_left",
+            "a_leg_0_right",
+            "a_leg_1_left",
+            "a_leg_1_right"
+          ],
+          "material_slots": {
+            "A_frames": "wood",
+            "slats": "wood"
+          },
+          "repeat_modules": [
+            "table_plank_00",
+            "table_plank_01",
+            "table_plank_02",
+            "table_plank_03",
+            "table_plank_04"
+          ],
+          "stretch_zone": [
+            "table_plank_00",
+            "table_plank_01",
+            "table_plank_02",
+            "table_plank_03",
+            "table_plank_04"
+          ]
+        },
+        "description": "Outdoor fixed-bench picnic table with two attached benches and structural A frames; not weather or load certified.",
+        "mount": "floor",
+        "role": "dining",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              0,
+              76
+            ],
+            "kind": "table",
+            "max_load_kg": 50,
+            "name": "table",
+            "size_cm": [
+              171,
+              69.05
+            ],
+            "surface_height_cm": 76
+          },
+          {
+            "center_cm": [
+              0,
+              -58.725,
+              42.56
+            ],
+            "kind": "seat",
+            "max_load_kg": 150,
+            "name": "bench_left",
+            "size_cm": [
+              160,
+              27.55
+            ],
+            "surface_height_cm": 42.56
+          },
+          {
+            "center_cm": [
+              0,
+              58.725,
+              42.56
+            ],
+            "kind": "seat",
+            "max_load_kg": 150,
+            "name": "bench_right",
+            "size_cm": [
+              160,
+              27.55
+            ],
+            "surface_height_cm": 42.56
+          }
+        ]
+      },
+      "mount": "floor",
+      "params": {
+        "frame": {
+          "default": "dark_wood",
+          "description": "A-frame finish",
+          "enum": [
+            "dark_wood",
+            "oak",
+            "walnut"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 76,
+          "description": "Tabletop height",
+          "maximum": 79,
+          "minimum": 73,
+          "type": "number",
+          "unit": "cm"
+        },
+        "length": {
+          "default": 180,
+          "description": "Picnic group overall length",
+          "maximum": 225,
+          "minimum": 150,
+          "type": "number",
+          "unit": "cm"
+        },
+        "span": {
+          "default": 145,
+          "description": "Outside fixed-bench seating span",
+          "maximum": 160,
+          "minimum": 130,
+          "type": "number",
+          "unit": "cm"
+        },
+        "wood": {
+          "default": "oak",
+          "description": "Plank wood",
+          "enum": [
+            "oak",
+            "walnut",
+            "dark_wood"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            0,
+            76
+          ],
+          "kind": "table",
+          "max_load_kg": 50,
+          "name": "table",
+          "size_cm": [
+            171,
+            69.05
+          ],
+          "surface_height_cm": 76
+        },
+        {
+          "center_cm": [
+            0,
+            -58.725,
+            42.56
+          ],
+          "kind": "seat",
+          "max_load_kg": 150,
+          "name": "bench_left",
+          "size_cm": [
+            160,
+            27.55
+          ],
+          "surface_height_cm": 42.56
+        },
+        {
+          "center_cm": [
+            0,
+            58.725,
+            42.56
+          ],
+          "kind": "seat",
+          "max_load_kg": 150,
+          "name": "bench_right",
+          "size_cm": [
+            160,
+            27.55
+          ],
+          "surface_height_cm": 42.56
+        }
+      ]
     },
     {
       "bbox_cm": {
@@ -34712,6 +35616,144 @@
           "surface_height_cm": 23.93
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          11.0,
+          9.5,
+          22.0
+        ],
+        "min": [
+          -11.0,
+          -2.5,
+          0.0
+        ],
+        "size": [
+          22.0,
+          12.0,
+          22.0
+        ]
+      },
+      "default_params": {
+        "depth": 12,
+        "diameter": 22,
+        "housing": "stainless",
+        "lens": "glass_opal"
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 12,
+          "maximum": 18,
+          "minimum": 9,
+          "unit": "cm"
+        },
+        "diameter": {
+          "default": 22,
+          "maximum": 31,
+          "minimum": 17,
+          "unit": "cm"
+        }
+      },
+      "family": "pool_light",
+      "form": "recessed",
+      "layout_rules": [
+        {
+          "description": "Do not use as engineering cutout or electrical product without pool-specific code and watertight qualification.",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            11.0,
+            9.5,
+            22.0
+          ],
+          "min": [
+            -11.0,
+            -2.5,
+            0.0
+          ],
+          "size": [
+            22.0,
+            12.0,
+            22.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 18
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "electrical_code_review_required": true,
+            "underwater_IP_certification": false
+          },
+          "fixed_parts": [
+            "recess_shell",
+            "circular_face_bezel",
+            "watertight_lens_proxy"
+          ],
+          "material_slots": {
+            "gasket": "dark_metal",
+            "housing": "metal",
+            "lens": "glass"
+          },
+          "repeat_modules": [
+            "radial_fastener_0",
+            "radial_fastener_1",
+            "radial_fastener_2",
+            "radial_fastener_3",
+            "radial_fastener_4",
+            "radial_fastener_5"
+          ]
+        },
+        "description": "Pool recessed light with bezel gasket, real glass lens shell and six fixing screws; not a functional certified underwater electrical product.",
+        "mount": "wall",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "wall",
+      "params": {
+        "depth": {
+          "default": 12,
+          "description": "Pool-wall can depth",
+          "maximum": 18,
+          "minimum": 9,
+          "type": "number",
+          "unit": "cm"
+        },
+        "diameter": {
+          "default": 22,
+          "description": "External underwater lamp diameter",
+          "maximum": 31,
+          "minimum": 17,
+          "type": "number",
+          "unit": "cm"
+        },
+        "housing": {
+          "default": "stainless",
+          "description": "Pool lamp metal",
+          "enum": [
+            "stainless",
+            "metal_dark",
+            "brass"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "lens": {
+          "default": "glass_opal",
+          "description": "Underwater lens approximation",
+          "enum": [
+            "glass_opal",
+            "glass"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {
@@ -41213,6 +42255,170 @@
           "minimum": 1,
           "type": "integer",
           "unit": "unitless"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          92.5,
+          3.4,
+          3.5
+        ],
+        "min": [
+          -92.5,
+          -3.4,
+          -0.0
+        ],
+        "size": [
+          185.0,
+          6.8,
+          3.5
+        ]
+      },
+      "default_params": {
+        "channel_width": 6.5,
+        "clips": "stainless",
+        "diffuser": "glass_opal",
+        "frame": "metal_dark",
+        "height": 3.5,
+        "length": 185
+      },
+      "dimension_parameters": {
+        "channel_width": {
+          "default": 6.5,
+          "maximum": 10,
+          "minimum": 5,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 3.5,
+          "maximum": 5,
+          "minimum": 3,
+          "unit": "cm"
+        },
+        "length": {
+          "default": 185,
+          "maximum": 310,
+          "minimum": 70,
+          "unit": "cm"
+        }
+      },
+      "family": "strip_light",
+      "form": "cove",
+      "layout_rules": [
+        {
+          "description": "Conceal in cove with power-supply and service access; never claim electrical approval.",
+          "relation": "ceiling"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            92.5,
+            3.4,
+            3.5
+          ],
+          "min": [
+            -92.5,
+            -3.4,
+            -0.0
+          ],
+          "size": [
+            185.0,
+            6.8,
+            3.5
+          ]
+        },
+        "clearance_cm": {
+          "above": 8
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "concealed_power_supply_required": true
+          },
+          "fixed_parts": [
+            "channel_profile",
+            "diffusing_cover",
+            "led_strip_inside"
+          ],
+          "material_slots": {
+            "clips": "metal",
+            "diffuser": "opal",
+            "rail": "metal"
+          },
+          "repeat_modules": [
+            "mounting_clip_00",
+            "mounting_clip_01",
+            "mounting_clip_02"
+          ],
+          "stretch_zone": [
+            "channel_profile",
+            "diffusing_cover",
+            "led_strip_inside"
+          ]
+        },
+        "description": "Linear LED cove channel with real U profile, separate opal diffuser and repeated mounting clips; power and thermal calculations not certified.",
+        "mount": "ceiling",
+        "role": "lighting",
+        "support_surfaces": []
+      },
+      "mount": "ceiling",
+      "params": {
+        "channel_width": {
+          "default": 6.5,
+          "description": "U profile outside width",
+          "maximum": 10,
+          "minimum": 5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "clips": {
+          "default": "stainless",
+          "description": "Separate installation clip finish",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "diffuser": {
+          "default": "glass_opal",
+          "description": "Translucent lens",
+          "enum": [
+            "glass_opal",
+            "bulb_opal"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "frame": {
+          "default": "metal_dark",
+          "description": "Aluminium channel approximation",
+          "enum": [
+            "metal_dark",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 3.5,
+          "description": "Cove profile depth",
+          "maximum": 5,
+          "minimum": 3,
+          "type": "number",
+          "unit": "cm"
+        },
+        "length": {
+          "default": 185,
+          "description": "Linear cove fixture length",
+          "maximum": 310,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
         }
       },
       "support_surfaces": []

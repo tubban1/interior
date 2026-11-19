@@ -1,0 +1,118 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 250,
+    "height": 210,
+    "trim": "metal_dark",
+    "width": 250
+  },
+  "bbox_cm": {
+    "max": [
+      118.152,
+      118.152,
+      198.5
+    ],
+    "min": [
+      -118.152,
+      -118.152,
+      0.3
+    ],
+    "size": [
+      236.305,
+      236.305,
+      198.2
+    ]
+  },
+  "clamps": [],
+  "family": "clothesline",
+  "form": "rotary",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/metal_light",
+        "mean_srgb": [
+          0.742,
+          0.7381,
+          0.7147
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 34,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "clothesline_rotary_d5c6070de0b0c80f",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        118.152,
+        118.152,
+        198.5
+      ],
+      "min": [
+        -118.152,
+        -118.152,
+        0.3
+      ],
+      "size": [
+        236.305,
+        236.305,
+        198.2
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Rotary umbrella clothesline with central telescoping pole, four radial arms, diagonal braces and six separate closed drying cord rings",
+    "mount": "floor",
+    "role": "outdoor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "48460db6cc05f1cfe1481db82e321f5a54d6cb396106950ab681b0f79032de25",
+  "version": "1.0"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "strip_light/cove",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "source_glb_sha256": "0df31ef0ccc8c4ab632e7191a3cbb13bcd330e8f865cb6f070708258f7b4eaff",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f20\\renders\\strip_light__cove\\sheet.png",
+  "observations": "A 185 x 6.8 x 3.5 cm LED cove profile: a black anodised aluminium channel about 170 cm long, with a lit opal diffuser, end caps that sit flush, three small wrap-around mounting clips, and a cable gland on the right end cap leading to a lead about 10 cm long with an inline connector that rests on the floor. Zoomed crops show the gland seated in the end cap and the clips flush on the channel sides, with no gaps, floating parts or z-fighting. The diffuser reads as a warm-white glowing opal with a slight amber falloff at its edges in EEVEE. In the three.js desktop and mobile views it renders as a clean bright white strip in a black channel, which reads correctly as a lit linear light. The size and detail match a real surface or cove aluminium LED profile kit, and the minimal black-and-opal styling suits a contemporary catalog.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json",
+    "browser/desktop_fitted.png",
+    "browser/mobile_fitted.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "0df31ef0ccc8c4ab632e7191a3cbb13bcd330e8f865cb6f070708258f7b4eaff",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "5ad49b709281f9dd7f5f35b2507f0a0f5d91ad70a0b3846e09a26331062fbba7"
+  },
+  "reviewed_utc": "2026-11-19T12:43:16.576652+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

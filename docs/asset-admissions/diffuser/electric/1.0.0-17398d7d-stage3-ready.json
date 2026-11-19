@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:diffuser/form:electric",
+  "attempt_id": "claude-c1-diffuser-electric-713227c",
+  "contract_sha256": "71c377009b319b900bdb22545048abacfcbb7839cfb9fe4722df615b41aa097e",
+  "source_commit": "713227c32f2a802745758599b12c56cc7e97d54c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T12:45:40.137047+00:00",
+  "previous_packet_sha256": "67487b7830a2b04fd4aa42a97aaeb5e68757ab34de8fa2d7ae96f9b8f2dfd2d0",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "17398d7d35981bb8e4e821286787229e5b9d430bb905fcf85bd1d0823fdef258"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "921882c2aadfb253bf5417f555a2cfa3c976c59cd273c73f789124a4a10fe52a"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "a42376f4302de0af8e467a4c156b233840c914e12b51c641ed90b098f3e3c444"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "9fdf67cbdd7cfb0d58c8f9c236d00fe05cd4e2efcbc0ecb32a9ce6ba96176e5c"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "81afc897b66c9783f3c1d8be4ffbcca992fd9516ca3cd3ae5beaa723298c676e"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "71e8356822a3b387e9fade959ef51712509c1333224a0ee0957a17f7e74c9d4d"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "ff878871672c7ac6120ba0cacbbdbdf0d124304b40f8210eed7055d361c29849"
+    }
+  ]
+}
