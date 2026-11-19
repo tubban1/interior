@@ -437,7 +437,7 @@ def cup_with_handle(o, part, R, H, mat, x, y, z=0.0, yaw=0.0, wall=.35):
 
 
 # ------------------------------------------------------------------ forms
-RIM_GLAZE = {"ceramic": (("#E7DECC", "#F8F2E6"), ("#B7A386", "#CDBB9E")),
+RIM_GLAZE = {"ceramic": (("#E7DECC", "#F8F2E6"), ("#D3C5AC", "#E0D4BE")),   # r17: softer lip (thin dark line aliased in three.js)
              "ceramic_sage": (None, ("#66725B", "#7E8A72")),
              "ceramic_charcoal": (None, ("#34322F", "#45433F"))}
 
@@ -543,40 +543,55 @@ def place_setting(p):
     - the tumbler is the r14 tableware/glass tumbler (rolled rim bead, thick base with punt,
       denser rim / base films, transmissive water with a meniscus), moved into place;
     - the napkin is a lofted three-layer Z-fold (_ps_napkin)."""
+    """2026-11-19 r17 (review: sprawling 52 x 40 cm layout with the glass 25 cm off the plate,
+    fork / knife read as pointing the wrong way, blurry glass base and jagged rims in three.js,
+    noisy contact shadow under the plate):
+    - compact classic layout: fork (on its napkin) 1.2 cm left of the plate, knife 2 cm right of
+      it with spoon beside it, all handle ends on one line 1.5 cm inside the plate front edge;
+      the glass stands just above the knife tip, 2 cm beyond it;
+    - _r17_knife: a real table knife with a straight cutting edge facing the plate and a spine
+      that curves down to a rounded tip on the outside (the r15 dagger read edge-out);
+    - the tumbler is the approved tableware/glass r16 body (pure alpha films, no transmission
+      blur in three.js) via _r17_ps_tumbler;
+    - plate turned at 128 segments with a wider, lower foot (less dark, noisy gap under the rim),
+      softer lip glaze tone."""
     o = root("tableware_place_setting")
     D = p["plate_diameter"]; R = D / 2
     cer, met = p["ceramic"], p["cutlery"]
-    prof, H = dish_profile(R, .6, 2.3, .45)
-    _ps_glaze(glazed(o, "plate", prof, cer, 96), cer, prof, 96, range(23, 31))
-    top = .35 + .45
+    foot_h = .25
+    prof, H = dish_profile(R, .6, 2.3, .45, .64, foot_h)      # wider, lower foot: shorter shadowed overhang
+    _ps_glaze(glazed(o, "plate", prof, cer, 128), cer, prof, 128, range(23, 31))
+    top = foot_h + .45
     if p["bowl"] == "on":
         bR = p["bowl_diameter"] / 2
         outer = _spline([(bR * .48, 0), (bR * .72, 1.2), (bR * .93, 3.6), (bR, 5.8)], 18)
         bprof = vessel_profile(outer, .4, .55, .2, .5)
         lip = 4 + len(outer) - 1
-        _ps_glaze(_offset(glazed(o, "bowl", bprof, cer, 72), 0, 0, top), cer, bprof, 72, range(lip, lip + 6))
-    nap_x = -(R + 8.0)
+        _ps_glaze(_offset(glazed(o, "bowl", bprof, cer, 96), 0, 0, top), cer, bprof, 96, range(lip, lip + 6))
+    nap_w, nap_d = 12.0, 24.0
+    nap_x = -(R + 1.2 + nap_w / 2)
     nap_top = 0.0
-    y0 = -14.0                                   # common line of the handle ends (plate front edge)
+    y0 = -(R - 1.5)                              # common line of the handle ends
     if p["napkin"] == "left":
-        nap_top = _ps_napkin(o, "napkin", 13, 21, p["napkin_fabric"], nap_x, -3.5)
+        nap_top = _ps_napkin(o, "napkin", nap_w, nap_d, p["napkin_fabric"], nap_x, y0 + 11.0)
     fV, fF, fM = [], [], []
     fork(fV, fF, fM)
-    fx = nap_x if p["napkin"] == "left" else -(R + 3.2)
+    fx = nap_x if p["napkin"] == "left" else -(R + 2.8)
     mesh_object(o, "fork", [(a + fx, b + y0, c + nap_top) for a, b, c in fV], fF, [met])
     kV, kF, kM = [], [], []
-    knife(kV, kF, kM)
-    mesh_object(o, "knife", [(a + R + 4.0, b + y0, c) for a, b, c in kV], kF, [met])
+    _r17_knife(kV, kF, kM)
+    kx = R + 2.45                                # cutting edge (local x -0.45) 2 cm off the rim
+    mesh_object(o, "knife", [(a + kx, b + y0, c) for a, b, c in kV], kF, [met])
     sV, sF, sM = [], [], []
     _ps_spoon(sV, sF, sM)
-    mesh_object(o, "spoon", [(a + R + 9.0, b + y0, c) for a, b, c in sV], sF, [met])
+    mesh_object(o, "spoon", [(a + R + 7.0, b + y0, c) for a, b, c in sV], sF, [met])
     if p["napkin"] == "on_plate":
         _ps_napkin(o, "napkin", 12, 20, p["napkin_fabric"], 0, 0, top if p["bowl"] == "off" else top + 5.4)
-    gx, gy = R + 3.0, 22.0
+    gx, gy = R + 2.5, y0 + 23.0 + 2.0 + GLASS_SIZES["tumbler"][0]
     if p["glass"] == "tumbler":
         before = set(o.children)
         gR, gH = GLASS_SIZES["tumbler"]
-        _r14_tumbler(o, "glass", gR, gH, .25, .6)
+        _r17_ps_tumbler(o, "glass", gR, gH, .25, .6)
         for ob in o.children:
             if ob not in before:
                 ob.location = (gx / 100, gy / 100, 0.0)
@@ -584,6 +599,36 @@ def place_setting(p):
         build_glass(o, "glass", "wine", 1.0, 2.5, .35, gx, gy + .6, hero=True)
     set_dynamic(o, decor=decor_meta(o, "tableware", "rect", "surface", groups=0))
     return o
+
+
+def _r17_knife(V, F, FM, L=23.0):
+    """place_setting only (r17): dinner knife with a STRAIGHT cutting edge on -x (towards the
+    plate) and a spine on +x that curves down to a rounded tip on the edge line; 2 cm deep blade,
+    slim bolster, swelling handle. Rests on z = 0, handle end at y = 0, tip at y = L."""
+    edge = -.45
+
+    def spec(u):
+        if u < .45:
+            hw = .55 + .12 * math.sin(math.pi * u / .45)
+            return (0, 0, hw, .32)
+        if u < .5:
+            t = (u - .45) / .05
+            return (0, 0, _lerp(.6, .45, t), _lerp(.32, .14, t))
+        s = (u - .5) / .5
+        hw = _lerp(.45, 1.0, min(1.0, s / .1))
+        if s > .1:
+            q = (s - .1) / .9
+            # v2: tip width floor 2.2 mm (a 0.9 mm tip ring sheared into opposed corner normals)
+            hw = max(.22, 1.0 * (1 - q ** 2.2) ** .5)
+        return (edge + hw, .12 * s * s, hw, _lerp(.12, .08, s))
+    _ellip_strip(V, F, FM, 0, _stations(L, spec, 72))
+
+
+def _r17_ps_tumbler(o, part, R, H, wall, fill):
+    """place_setting only (r17, review: the r14 tumbler's transmission-0.5 films rendered as a
+    blurry smear at the base in three.js). Uses the approved tableware/glass r16 tumbler body
+    and alpha-only films unchanged (called, not modified)."""
+    return _r16_tumbler(o, part, R, H, wall, fill)
 
 
 def _r14_glass_mat(key, color, alpha, transmission=.5, rough=.05, spec=.85, ior=1.5):
@@ -865,7 +910,7 @@ def install(register):
           "cutlery": choice("stainless", METALS, "Cutlery finish"),
           "napkin_fabric": choice("linen_oat", NAPKINS, "Napkin fabric")}
     register("tableware", "place_setting", place_setting, pp,
-             {"bbox_cm": {"min": [-28.12, -14.21, 0], "max": [24.6, 25.75, 9.5], "size": [52.72, 39.96, 9.5]}, "mount": "surface",
+             {"bbox_cm": {"min": [-26.82, -13.73, 0], "max": [22.6, 20.5, 9.5], "size": [49.42, 34.23, 9.5]}, "mount": "surface",
               "clearance_cm": {"front": 35}, "support_surfaces": [], "role": "decor",
               "description": "One place setting as a single item: dinner plate, bowl, folded napkin with fork, knife (edge to the plate), spoon and a water glass. Origin = plate centre; diner on -Y.",
               "decor": {"category": "tableware", "footprint_cm": [59, 35], "footprint_area_cm2": 2065, "footprint_shape": "rect", "groups": 0, "host_surface": "surface", "canopy_cm": [59, 35]}},
