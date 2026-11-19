@@ -21,9 +21,10 @@ from interior_engine.catalog.modeling import root, cube, soft, line, tapered_leg
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.tableware import material_variant, use_material
 
-WEAVE = {"linen_oat": ("#9A8466", "#DCCBAE"), "sofa_fabric": ("#5E6F56", "#A9B79C"),
-         "fabric_clay": ("#8A503F", "#CC9577")}
+WEAVE = {"linen_oat": ("#A58E6D", "#D4C3A5"), "sofa_fabric": ("#66775D", "#A0AF93"),
+         "fabric_clay": ("#925845", "#C38B70")}
 WELT = 4.5          # piping radius, mm
+WELT_TONE = {"fabric_clay": ("#5E4637", "#7A604E"), "linen_oat": ("#BBA684", "#D2C2A3")}
 
 
 def _rrect(c, hu, hv, r, axes, fixed, n=6):
@@ -46,43 +47,54 @@ def _rrect(c, hu, hv, r, axes, fixed, n=6):
 
 
 def _fabric(textile):
-    """Form-local coarse woven slipcover cloth (r15): hopsack-scale thread pitch (~6 mm, x0.25 of
-    the base cloth), stronger contrast ramp, full bump, plus a low-frequency heathered tone mixed
-    into the ramp so the cover is not one flat colour."""
+    """Form-local slipcover cloth (r17): the base cloth's own fine thread pitch (the r15 x0.25
+    coarse pitch read as a visible houndstooth grid), a low-contrast ramp, a softer bump and a
+    low-frequency heathered tone mixed into the ramp so the cover reads as woven upholstery cloth,
+    not as one flat colour or a printed check."""
     import bpy
-    key = "slipcover_r15_" + textile
+    key = "slipcover_r17_" + textile
     fresh = bpy.data.materials.get("Interior/" + key) is None
-    m = material_variant(textile, key, ramp=WEAVE.get(textile), bump_strength=1.0)
+    m = material_variant(textile, key, ramp=WEAVE.get(textile), bump_strength=.6)
     if fresh:
         nt = m.node_tree
-        for n in nt.nodes:
-            if n.type == "TEX_WAVE":
-                n.inputs["Scale"].default_value *= .25
         ramp = next((n for n in nt.nodes if n.type == "VALTORGB"), None)
         warp = next((n for n in nt.nodes if n.type == "TEX_NOISE"), None)
+        if ramp is not None:
+            ramp.color_ramp.elements[0].position = .14
+            ramp.color_ramp.elements[-1].position = .72
         if ramp is not None and warp is not None and ramp.inputs["Fac"].is_linked and warp.inputs["Vector"].is_linked:
             weave = ramp.inputs["Fac"].links[0].from_socket
             heather = nt.nodes.new("ShaderNodeTexNoise")
-            heather.inputs["Scale"].default_value = 7.0
-            heather.inputs["Detail"].default_value = 6.0
-            heather.inputs["Roughness"].default_value = .62
+            heather.inputs["Scale"].default_value = 22.0
+            heather.inputs["Detail"].default_value = 8.0
+            heather.inputs["Roughness"].default_value = .6
             nt.links.new(warp.inputs["Vector"].links[0].from_socket, heather.inputs["Vector"])
             mix = nt.nodes.new("ShaderNodeMixRGB")
             mix.blend_type = "MIX"
-            mix.inputs[0].default_value = .3
+            mix.inputs[0].default_value = .38
             nt.links.new(weave, mix.inputs[1])
             nt.links.new(heather.outputs["Fac"], mix.inputs[2])
             nt.links.new(mix.outputs["Color"], ramp.inputs["Fac"])
     return m
 
 
-def _prism(o, part, prof, y0, y1, mat, round_cm):
-    """Convex XZ profile (cm, closed, no repeated point) extruded from y0 to y1; every cap edge and
-    90-degree long edge is rounded by round_cm (arc facets stay below the 30 deg bevel limit)."""
+def _welt_material(piping):
+    """Tonal welt cord (r17): the piping choice stays visible but is muted toward a tailored tone
+    (clay -> deep cocoa-taupe, oat -> self-tone oat) instead of a bright salmon outline."""
+    return material_variant(piping, "slipcover_welt_r17_" + piping, ramp=WELT_TONE.get(piping), bump_strength=.25)
+
+
+def _prism(o, part, prof, y0, y1, mat, round_cm, axis="y"):
+    """Convex profile (cm, closed, no repeated point) extruded from y0 to y1; every cap edge and
+    90-degree long edge is rounded by round_cm (arc facets stay below the 30 deg bevel limit).
+    axis "y": prof is (x, z); axis "x": prof is (y, z) and y0/y1 are the x limits."""
     import bpy, bmesh
     from interior_engine.catalog.modeling import attach
     n = len(prof)
-    verts = [(x / 100, y0 / 100, z / 100) for x, z in prof] + [(x / 100, y1 / 100, z / 100) for x, z in prof]
+    if axis == "x":
+        verts = [(y0 / 100, u / 100, z / 100) for u, z in prof] + [(y1 / 100, u / 100, z / 100) for u, z in prof]
+    else:
+        verts = [(x / 100, y0 / 100, z / 100) for x, z in prof] + [(x / 100, y1 / 100, z / 100) for x, z in prof]
     faces = [list(range(n)), [n + i for i in range(n)]]
     faces += [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
     me = bpy.data.meshes.new(part)
@@ -111,101 +123,103 @@ def _arc(cx, cz, r, a0, a1, n):
              cz + r * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
 
 
-def _arm_profile(xi, xo, zb, ztop, grow=0.0):
-    """Right-arm front-view outline: straight inner/outer sides under a full rolled top."""
+def _arm_profile(xi, xo, zb, ztop, grow=0.0, taper=0.0):
+    """Right-arm front-view outline: straight inner side, outer side tapering in by `taper` toward
+    the hem, under a full rolled top."""
     r = (xo - xi) / 2
     cx, cz = (xi + xo) / 2, ztop - r
-    return [(xi - grow, zb), (xo + grow, zb)] + _arc(cx, cz, r + grow, 0, 180, 18)
+    return [(xi - grow, zb), (xo - taper + grow, zb)] + _arc(cx, cz, r + grow, 0, 180, 18)
 
 
-def _back_profile(xb, zb, h, rs, inset=0.0):
-    """Front-view outline of the outside back with rounded shoulders of radius rs."""
-    return ([(-xb + inset, zb), (xb - inset, zb)] + _arc(xb - rs, h - rs, rs - inset, 0, 90, 10)
+def _back_profile(xb, zb, h, rs, inset=0.0, taper=0.0):
+    """Front-view outline of the outside back with rounded shoulders of radius rs; the sides taper
+    in by `taper` toward the hem."""
+    return ([(-xb + taper + inset, zb), (xb - taper - inset, zb)] + _arc(xb - rs, h - rs, rs - inset, 0, 90, 10)
             + _arc(-xb + rs, h - rs, rs - inset, 90, 180, 10))
 
 
 def armchair(p):
-    # 2026-11-19 repair r15 (review: box skirt read as a plinth slab wider than the body with a hard
-    # bottom lip and a notched corner; flat single-tone cloth with thin placeholder-like piping; tall
-    # flat back slab with abrupt wing sides; short tubular arms sitting stiffly against it).
-    # - the outside arms and the outside back run down into a 15 cm dressmaker skirt (hem 7 cm off
-    #   the floor, walnut legs below), so no base box is exposed; the skirt is only 2-5 mm proud of
-    #   the cover above it, with softly rounded corners and a welt on its top seam;
-    # - each arm is one rolled-arm body (full-width rounded top, not a tube on a panel) with a proud
-    #   scroll front panel outlined by a welt, as on a real slipcover;
-    # - the back is one outside-back body with 14 cm rounded shoulders and a 5.5 cm pillowy edge,
-    #   welted front and rear; the loose back cushion is raked 10 deg;
-    # - box seat cushion welted on both boxing seams; back cushion welted round its front face;
-    # - hopsack-scale weave with a heathered tone. Bbox unchanged (84 x 86 x 91 at defaults).
+    # 2026-11-19 repair r17 (review: chunky skirt/plinth wider than the body with a pink welt read as
+    # a box on a base and hid the legs; salmon piping garish on every seam; blocky slab arms and a
+    # flat front cushion band, shallow seat; weave read as a small repeating check grid).
+    # - no proud skirt band: the arms, outside back and front apron all run down to one tailored hem
+    #   13 cm off the floor, on four tapered walnut legs that are clearly visible;
+    # - welts only on the arm scroll fronts, the back edges and the back cushion, in a muted tonal
+    #   cord (the piping choice still sets its tone), thinner (3.5 mm);
+    # - rolled arms whose outer side tapers in 1.5 cm toward the hem, outside back tapering to match;
+    #   a bullnose-front seat cushion overhanging a recessed front apron by ~2.5 cm; slimmer back
+    #   (15 cm) and back cushion for a deeper visible seat;
+    # - fine native thread pitch, low-contrast heathered weave.  Bbox unchanged (84 x 86 x 91).
     o = root("upholstery_cover_armchair")
     w, d, h = p["width"], p["depth"], p["height"]
     textile, piping = p["textile"], p["piping"]
     fab = _fabric(textile)
-    parts = []
-    W = 5.0                          # welt radius, mm
-    hem, sk_top = 7.0, 22.0          # skirt hem and top seam
+    welt_mat = _welt_material(piping)
+    parts, welts = [], []
+    W = 3.5                          # welt radius, mm
+    hem = 13.0                       # tailored hem height; legs show below
+    zb = hem
     deck = h * .40                   # seat deck under the cushion
     seat_t = 13.0
-    arm_top = h * .70
-    SX, SY = w / 2 - .5, d / 2 - .5  # skirt half sizes; the skirt welt reaches exactly w/2, d/2
-    xo = SX - .2                     # outer face of the arms
-    xi = min(25.0, xo - 14.0)        # inner face of the arms
-    xb = xo + .1                     # side face of the outside back (wraps .1 proud of the arm ends)
-    yr = SY - .2                     # rear face of the outside back
-    bt = 17.3
+    arm_top = h * .68
+    xb = w / 2                       # side face of the outside back = overall half width
+    xo = xb - .4                     # outer face of the arms (back wraps .4 proud; scroll plate +.3)
+    xi = min(26.0, xo - 14.0)        # inner face of the arms
+    tp = 1.5                         # side taper toward the hem
+    yr = d / 2                       # rear face of the outside back
+    bt = 15.0
     yb = yr - bt                     # front face of the back body
-    zb = hem + 2.0                   # arms/back start inside the skirt
-    # ---- base, skirt, legs
-    by0, by1 = -(SY - .5), yb + 5.0  # base ends inside the outside back (no corner poking out)
-    parts.append(soft(o, "fitted_base_cover", (2 * (xo - .3), by1 - by0, deck - hem - 1.0),
-                      (0, (by0 + by1) / 2, (hem + 1.0 + deck) / 2), textile, 1.5))
-    parts.append(soft(o, "box_skirt_band", (2 * SX, 2 * SY, sk_top - hem), (0, 0, (hem + sk_top) / 2), textile, 1.0))
-    line(o, "skirt_top_welt", _rrect((0, 0), SX, SY, 1.0, (0, 1), sk_top - .3), W, piping)
+    yp0 = -d / 2 + W / 10            # arm scroll panel front: its welt reaches exactly -d/2
+    # ---- legs
+    lh = hem + 1.5
     for i, sx in enumerate((-1, 1)):
         for j, sy in enumerate((-1, 1)):
-            tapered_leg(o, "bun_foot_%d_%d" % (i, j), 4.2, 3.0, hem + 1.5,
-                        (sx * (w / 2 - 6.5), sy * (d / 2 - 6.5), (hem + 1.5) / 2), "walnut", 20)
+            tapered_leg(o, "bun_foot_%d_%d" % (i, j), 4.0, 2.6, lh,
+                        (sx * (w / 2 - 6.5), sy * (d / 2 - 6.5), lh / 2), "walnut", 16)
+    # ---- recessed front apron / seat deck between the arms
+    by0, by1 = -d / 2 + 3.5, yb + 5.0
+    parts.append(soft(o, "fitted_base_cover", (2 * (xi + 1.0), by1 - by0, deck + .5 - zb),
+                      (0, (by0 + by1) / 2, (zb + deck + .5) / 2), textile, 1.5))
     # ---- rolled arms with welted scroll front panels
-    ya0, ya1 = -SY + 1.1, yb + 7.0   # arm ends past the back's 5.5 cm front roundover
-    yp0, yp1 = -SY + .1, -SY + 1.5
+    ya0, ya1 = yp0 + 1.0, yb + 7.0   # arm ends past the back's 5.5 cm front roundover
     for sign, side in ((-1, "left"), (1, "right")):
-        prof = [(sign * x, z) for x, z in _arm_profile(xi, xo, zb, arm_top)]
+        prof = [(sign * x, z) for x, z in _arm_profile(xi, xo, zb, arm_top, 0.0, tp)]
         parts.append(_prism(o, side + "_fitted_arm_cover", prof, ya0, ya1, fab, 3.0))
-        plate = [(sign * x, z) for x, z in _arm_profile(xi, xo, sk_top, arm_top, .3)]
-        parts.append(_prism(o, side + "_arm_front_panel", plate, yp0, yp1, fab, .6))
-        loop = [(sign * x, yp0, z) for x, z in _arm_profile(xi, xo, sk_top + .9, arm_top, -.6)]
-        line(o, side + "_arm_front_welt", loop + [loop[0]], W, piping)
+        plate = [(sign * x, z) for x, z in _arm_profile(xi, xo, zb + .4, arm_top, .3, tp)]
+        parts.append(_prism(o, side + "_arm_front_panel", plate, yp0, yp0 + 1.4, fab, .6))
+        loop = [(sign * x, yp0, z) for x, z in _arm_profile(xi, xo, zb + 1.6, arm_top, -.7, tp)]
+        welts.append(line(o, side + "_arm_front_welt", loop + [loop[0]], W, piping))
     # ---- outside back with rounded shoulders, welted front and rear edges
     rs, rb = 14.0, 5.5
-    parts.append(_prism(o, "back_upper_fitted_panel", _back_profile(xb, zb, h, rs), yb, yr, fab, rb))
+    parts.append(_prism(o, "back_upper_fitted_panel", _back_profile(xb, zb, h, rs, 0.0, tp), yb, yr, fab, rb))
     k = .29 * rb
-    for tag, y, z0 in (("rear", yr - k, sk_top - .5), ("front", yb + k, arm_top - 4.0)):
-        pts = _back_profile(xb, z0, h, rs, k)
+    for tag, y, z0 in (("rear", yr - k, zb + 6.0), ("front", yb + k, arm_top - 10.0)):
+        t = tp * (h - rs - z0) / (h - rs - zb)      # follow the side taper at the welt's start height
+        pts = _back_profile(xb, z0, h, rs, k, t)
         pts = pts[1:] + pts[:1]                      # open path: up the right side, over, down the left
-        line(o, "back_%s_welt" % tag, [(x, y, z) for x, z in pts], W, piping)
-    # ---- box seat cushion between the arms, welted on both boxing seams
-    rc = 2.2
-    sy0, sy1 = -SY + .3, yb + .5
-    syc = (sy0 + sy1) / 2
-    parts.append(soft(o, "seat_fitted_cushion", (2 * xi + .4, sy1 - sy0, seat_t), (0, syc, deck + seat_t / 2), textile, rc))
-    kc = .29 * rc
-    for tag, z in (("top", deck + seat_t - kc), ("bottom", deck + kc)):
-        line(o, "seat_cushion_%s_welt" % tag, _rrect((0, syc), xi + .2 - kc, (sy1 - sy0) / 2 - kc, .71 * rc, (0, 1), z), W, piping)
+        welts.append(line(o, "back_%s_welt" % tag, [(x, y, z) for x, z in pts], W, piping))
+    # ---- bullnose-front seat cushion between the arms (overhangs the recessed apron)
+    f, bk = -d / 2 + 1.0, yb + .5
+    seat = ([(bk, deck), (f + 3.0, deck)] + _arc(f + 3.0, deck + 3.0, 3.0, 270, 180, 6)[1:]
+            + _arc(f + 5.5, deck + seat_t - 5.5, 5.5, 180, 90, 9) + [(bk, deck + seat_t)])
+    parts.append(_prism(o, "seat_fitted_cushion", seat, -(xi + .2), xi + .2, fab, 2.5, axis="x"))
     # ---- loose back cushion, raked 10 deg, resting on the seat cushion against the back
     th = math.radians(10)
     c, s = math.cos(th), math.sin(th)
-    hx, ht, hh = xi + .2, 7.0, 15.5
+    hx, ht, hh = xi + .2, 6.5, 15.5
     cy = yb + 1.5 - ht * c - hh * s
     cz = deck + seat_t - .8 + ht * s + hh * c
-    cush = soft(o, "back_loose_cushion", (2 * hx, 2 * ht, 2 * hh), (0, cy, cz), textile, 4.0)
+    cush = soft(o, "back_loose_cushion", (2 * hx, 2 * ht, 2 * hh), (0, cy, cz), textile, 4.3)
     cush.rotation_euler[0] = -th
     parts.append(cush)
-    kb = .29 * 4.0
-    ring = _rrect((0, 0), hx - kb, hh - kb, .71 * 4.0, (0, 2), 0.0)
+    kb = .29 * 4.3
+    ring = _rrect((0, 0), hx - kb, hh - kb, .71 * 4.3, (0, 2), 0.0)
     ly = -ht + kb
-    line(o, "back_cushion_welt", [(x, cy + ly * c + z * s, cz - ly * s + z * c) for x, _, z in ring], W, piping)
+    welts.append(line(o, "back_cushion_welt", [(x, cy + ly * c + z * s, cz - ly * s + z * c) for x, _, z in ring], W, piping))
     for ob in parts:
         use_material(ob, fab)
+    for ob in welts:
+        use_material(ob, welt_mat)
     return o
 
 

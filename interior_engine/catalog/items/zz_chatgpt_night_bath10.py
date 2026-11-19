@@ -240,6 +240,48 @@ def mirror_cabinet(p):
  _r11_back_hardware(o,w,d,h,True)
  return o
 
+# ---------------------------------------------------------------- round-17 private helpers
+# Used only by shower (enclosed).
+def _r17_tray(parent,w,d,T,rim=5.0,g=7.5,material="stone_light",floor_mat=None):
+ """Closed stone-resin tray mesh: outer walls with a 4 mm top chamfer, a flat perimeter rim
+ (walls and glass channels stand on it), an inner chamfer down 0.8 cm, then a four-way floor
+ falling another 1.2 cm to a central square drain well (2*g wide, 0.8 cm deep). Rings run
+ counter-clockwise seen from above; every quad faces outward / upward. The four sloped floor
+ faces take floor_mat (a darker anti-slip finish) so rim, chamfer and fall read separately."""
+ def ring(hx,hy,z):return [(-hx,-hy,z),(hx,-hy,z),(hx,hy,z),(-hx,hy,z)]
+ rings=[ring(w/2,d/2,0),ring(w/2,d/2,T-.4),ring(w/2-.4,d/2-.4,T),ring(w/2-rim,d/2-rim,T),
+        ring(w/2-rim-1.2,d/2-rim-1.2,T-.8),ring(g,g,T-2.0),ring(g,g,T-2.8)]
+ verts=[v for r in rings for v in r];faces=[(0,3,2,1)]
+ for a in range(len(rings)-1):
+  for k in range(4):
+   i0,i1=4*a+k,4*a+(k+1)%4
+   faces.append((i0,i1,i1+4,i0+4))
+ n=4*(len(rings)-1);faces.append((n,n+1,n+2,n+3))
+ ob=_r11_mesh(parent,"shower_tray",verts,faces,material,smooth=False)
+ if floor_mat is not None:
+  ob.data.materials.append(floor_mat)
+  for i in range(17,21):ob.data.polygons[i].material_index=1
+ return ob
+
+def _r17_tiled_wall(parent,name,axis,u0,u1,z0,z1,n0,n1,tiles,grout,tw,rows,gap=.35,face=.55):
+ """Like _r15_tiled_wall but laid in running bond (odd rows offset half a tile, cut tiles at the
+ ends) and cycling three glazed tile materials, so the wall reads as real tiles, not a panel."""
+ core_n0,core_n1=n0+face-.1,n1-face+.1
+ def box(part,uc,ul,zc,zl,nc,nl,mat,bev):
+  if axis=="x":return _r11_set(cube(parent,part,(ul,nl,zl),(uc,nc,zc),"stone_light",bev),mat)
+  return _r11_set(cube(parent,part,(nl,ul,zl),(nc,uc,zc),"stone_light",bev),mat)
+ box(name+"_grout_core",(u0+u1)/2,u1-u0,(z0+z1)/2,z1-z0,(core_n0+core_n1)/2,core_n1-core_n0,grout,0)
+ th=(z1-z0)/rows
+ for side,nc in (("a",n0+face/2),("b",n1-face/2)):
+  for j in range(rows):
+   za=z0+j*th+(gap/2 if j else 0);zb=z0+(j+1)*th-(gap/2 if j<rows-1 else 0)
+   cuts=[u0];u=u0+(tw/2 if j%2 else tw)
+   while u<u1-4:cuts.append(u);u+=tw
+   cuts.append(u1)
+   for i in range(len(cuts)-1):
+    ua=cuts[i]+(gap/2 if i else 0);ub=cuts[i+1]-(gap/2 if i<len(cuts)-2 else 0)
+    box("%s_tile_%s_%d_%d"%(name,side,i,j),(ua+ub)/2,ub-ua,(za+zb)/2,zb-za,nc,face,tiles[(i+2*j+(side=="b"))%3],1.2)
+
 def shower(p):
  # Round-11 repair: stone-resin tray with a slotted grate, marble wall panel at the back that
  # carries the fittings, framed glass (corner posts, wall profiles, floor channels, top rails)
@@ -259,39 +301,57 @@ def shower(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("shower_enclosed");T=5.0
  seal=clear_glass("r11_shower_seal","#6E8C87",.55,.2)
  chrome=_r11_chrome()
- tray=cube(o,"shower_tray",(w,d,T),(0,0,T/2),"stone_light",6)
- _r11_set(tray,material_variant("stone_light","r15_shower_tray_resin",ramp=("#615E5A","#7D7973"),rough=.6))
- cube(o,"drain_grate",(12,12,.4),(0,0,T+.15),"stainless",.5)
- for i in range(5):cube(o,"drain_slot_%d"%i,(9,.7,.1),(0,-4+2*i,T+.38),"metal_dark",0)
- tiles=(material_variant("ceramic","r15_shower_tile_a",ramp=("#E3DFD7","#F1EEE8"),rough=.14),
-        material_variant("ceramic","r15_shower_tile_b",ramp=("#DCD7CE","#ECE8E1"),rough=.14))
- grout=material_variant("concrete","r15_shower_grout",ramp=("#77736D","#8B8780"),rough=.85)
- rows=max(1,round((h-T)/30));cols=max(1,math.ceil(w/60))
- _r15_tiled_wall(o,"back_wall","x",-w/2,w/2,T,h,d/2-2,d/2,tiles,grout,cols,rows,gap=.4)
- _r15_tiled_wall(o,"left_wall","y",-d/2,d/2-2.05,T,h,-w/2,-w/2+2,tiles,grout,max(1,math.ceil((d-2.05)/60)),rows,gap=.4)
+ # Round-17 repair (flat near-white walls with indistinguishable tiles, a flat grey tray with a
+ # lost drain, near-invisible glass in three.js, unclear door): sage-grey glazed porcelain tiles
+ # (three tones, running bond, ~45 x 20 cm) on a light recessed grout; a moulded speckled
+ # stone-resin tray with chamfered edge, perimeter rim and a four-way fall to a 15 cm slotted
+ # drain; a denser glass film; a 7 mm dark seal gap between fixed panel and door (stainless edge
+ # clip on the panel, magnetic seal on the door), a soft seal at the hinge edge, larger
+ # glass-clamp hinges and a longer, thicker through-glass handle.
+ _r17_tray(o,w,d,T,material=material_variant("stone_light","r17_shower_tray_resin",ramp=("#9A9389","#D2CBC0"),rough=.45,noise_scale=90,noise_detail=6),
+           floor_mat=material_variant("stone_light","r17_shower_tray_floor",ramp=("#6F6A63","#A8A197"),rough=.7,noise_scale=110,noise_detail=6))
+ dark=material_variant("metal_dark","r17_drain_well",rough=.6)
+ cube(o,"drain_well_liner",(14.6,14.6,.4),(0,0,T-2.7),"metal_dark",0).data.materials[0]=dark
+ for i,(cx,cy,sx,sy) in enumerate(((0,-6.85,14.6,.9),(0,6.85,14.6,.9),(-6.85,0,.9,12.8),(6.85,0,.9,12.8))):
+  _r11_set(cube(o,"drain_frame_%d"%i,(sx,sy,.55),(cx,cy,T-2.37),"stainless",.15),chrome)
+ for i in range(6):
+  _r11_set(cube(o,"drain_bar_%d"%i,(12.9,.75,.45),(0,-5.0+2.0*i,T-2.4),"stainless",.1),chrome)
+ tiles=tuple(material_variant("ceramic_sage","r17_shower_tile_%s"%k,ramp=c,rough=.1) for k,c in
+             (("a",("#879581","#A2AE9B")),("b",("#7A8975","#95A28E")),("c",("#93A08C","#B0BBA8"))))
+ grout=material_variant("concrete","r17_shower_grout",ramp=("#CCC7BD","#DEDAD1"),rough=.85)
+ rows=max(1,round((h-T)/20))
+ _r17_tiled_wall(o,"back_wall","x",-w/2,w/2,T,h,d/2-2,d/2,tiles,grout,45,rows)
+ _r17_tiled_wall(o,"left_wall","y",-d/2,d/2-2.05,T,h,-w/2,-w/2+2,tiles,grout,45,rows)
  xs=w/2-1.4;yf=-d/2+1.4;gz0,gz1=T+1,h-2
+ fk,fa="r17_shower_glass_face",.17
  k="r"
  cube(o,"corner_post_%s"%k,(2.4,2.4,h-T),(xs,yf,(h+T)/2),"stainless",.4)
  cube(o,"wall_profile_%s"%k,(2.4,2.4,h-T),(xs,d/2-3.2,(h+T)/2),"stainless",.4)
  y0,y1=-d/2+2.3,d/2-4.1;yc=(y0+y1)/2
- _r15_glass_pane(o,"side_glass_%s"%k,(.8,y1-y0,gz1-gz0),(xs,yc,(gz0+gz1)/2),0)
+ _r15_glass_pane(o,"side_glass_%s"%k,(.8,y1-y0,gz1-gz0),(xs,yc,(gz0+gz1)/2),0,fk,fa)
  cube(o,"side_floor_channel_%s"%k,(2.4,y1-y0,1.8),(xs,yc,T+.85),"stainless",.3)
  cube(o,"side_top_rail_%s"%k,(2.4,y1-y0+.6,3),(xs,yc,h-1.5),"stainless",.4)
  # Front wall profile on the left wall panel (2 cm thick) holds the fixed glass.
  cube(o,"wall_profile_front_l",(2.4,2.4,h-T-2.9),(-w/2+3.25,yf,(h+T-2.9)/2),"stainless",.4)
- x0=-w/2+3.4;x1=-w/2+2.3+.42*(w-4.6);dx0,dx1=x1+.8,w/2-3.4;zd0,zd1=T+1.3,h-3.4
- _r15_glass_pane(o,"fixed_glass_panel",(x1-x0,.8,gz1-gz0),((x0+x1)/2,yf,(gz0+gz1)/2),1)
+ x0=-w/2+3.4;x1=-w/2+2.3+.42*(w-4.6);dx0,dx1=x1+1.6,w/2-3.4;zd0,zd1=T+1.3,h-3.4
+ _r15_glass_pane(o,"fixed_glass_panel",(x1-x0,.8,gz1-gz0),((x0+x1)/2,yf,(gz0+gz1)/2),1,fk,fa)
  cube(o,"front_floor_channel",(x1-x0+.3,2.4,1.8),((x0+x1)/2-.15,yf,T+.85),"stainless",.3)
  cube(o,"front_top_rail",(w-4.35,2.4,3),(-.125,yf,h-1.5),"stainless",.4)
- _r15_glass_pane(o,"hinged_glass_door",(dx1-dx0,.8,zd1-zd0),((dx0+dx1)/2,yf,(zd0+zd1)/2),1)
+ # Stainless edge clip on the fixed panel's free edge, then a 7 mm gap to the door's seal.
+ _r11_set(cube(o,"fixed_panel_edge_clip",(1.0,1.6,gz1-gz0-.4),(x1-.2,yf,(gz0+gz1)/2),"stainless",.2),chrome)
+ _r15_glass_pane(o,"hinged_glass_door",(dx1-dx0,.8,zd1-zd0),((dx0+dx1)/2,yf,(zd0+zd1)/2),1,fk,fa)
+ gasket=material_variant("rubber_black","r17_door_seal",color="#3F4847",rough=.45)
+ _r11_set(cube(o,"door_magnetic_seal",(1.0,1.8,zd1-zd0-.6),(dx0-.1,yf,(zd0+zd1)/2),"rubber_black",.2),gasket)
+ _r11_set(cube(o,"door_hinge_seal",(.8,1.4,zd1-zd0-.6),(dx1-.1,yf,(zd0+zd1)/2),"rubber_black",.2),gasket)
  _r11_set(cube(o,"door_sweep_seal",(dx1-dx0,1.3,1.3),((dx0+dx1)/2,yf,zd0-.5),"glass",.2),seal)
  for i,z in enumerate((T+28,h-32)):
-  _r11_set(cube(o,"door_clamp_hinge_%d"%i,(4.1,2.6,7),(w/2-4.55,yf,z),"stainless",.6),chrome)
- hx=dx0+5
- for k,yo in (("outer",yf-3.0),("inner",yf+3.0)):
-  _r11_set(rod(o,"door_handle_%s"%k,(hx,yo,90),(hx,yo,120),.9,.9,"stainless",24,.5),chrome)
- for i,z in enumerate((93,117)):
-  _r11_set(rod(o,"handle_through_post_%d"%i,(hx,yf-3.0,z),(hx,yf+3.0,z),.55,.55,"stainless",16,.1),chrome)
+  _r11_set(cube(o,"door_clamp_hinge_%d"%i,(6.2,3.4,9),(w/2-4.9,yf,z),"stainless",.7),chrome)
+  _r6_y_cyl(o,"hinge_cap_%d"%i,1.1,.5,(w/2-5.5,yf-1.9,z),"stainless",24,.15).data.materials[0]=chrome
+ hx=dx0+5.5
+ for k,yo in (("outer",yf-2.9),("inner",yf+2.9)):
+  _r11_set(rod(o,"door_handle_%s"%k,(hx,yo,84),(hx,yo,126),1.1,1.1,"stainless",28,.6),chrome)
+ for i,z in enumerate((87,123)):
+  _r11_set(rod(o,"handle_through_post_%d"%i,(hx,yf-2.9,z),(hx,yf+2.9,z),.65,.65,"stainless",16,.1),chrome)
  pf=d/2-2;yr=pf-5.4;yh=yr-22
  for part in (_r6_y_cyl(o,"thermostatic_mixer",3.2,6,(0,pf-2.9,100),"stainless",48,.8),
               rod(o,"mixer_lever",(0,pf-5.6,98.5),(0,pf-10,97),.6,.5,"stainless",16,.3),
@@ -513,7 +573,7 @@ def backsplash(p):
 
 _R11_BBOX={
  ("mirror_cabinet","single"):([-32.5,-11.73,0],[32.5,9.15,75]),
- ("shower","enclosed"):([-45,-47.5,0],[45,45,210]),
+ ("shower","enclosed"):([-45,-47.6,0],[45,45,210]),  # round-17 thicker handle bar
  ("shower_head","handheld"):([-5.6,-3.0,-17.03],[15.6,7,28]),  # round-13 spiral hose loop
  ("shower_screen","fixed"):([-47.5,-1.8,0],[47.5,4.4,205]),  # round-13 bar parallel to the glass
  ("toilet","floor_compact"):([-18.3,-30.8,0],[18.3,31.5,78.13]),
