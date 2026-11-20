@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "floor_finish/carpet",
+  "source_commit": "c29aa7c26ec53585975cf3c8a4dcd2911a4843fa",
+  "source_glb_sha256": "fc9f851abd0fa8ce68349770722dacb1bee21421bead2ef0acc899f94cc8d722",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f32\\renders\\floor_finish__carpet\\sheet.png",
+  "observations": "A 200x160x2 cm bound area rug in a warm linen berber with a taupe twill-tape edge and fine cream stitching visible in the top view. The size and thickness are realistic for a flat-weave or low-loop rug, the corners are softly rounded, and the binding sits cleanly around the pile with no gaps, floating parts or z-fighting. The pile shows a fine ribbed texture with scattered lighter flecks, which reads as loop pile at normal viewing distance, though the ribbing is slightly regular up close. It is a neutral contemporary piece that would fit a home interior catalog.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "fc9f851abd0fa8ce68349770722dacb1bee21421bead2ef0acc899f94cc8d722",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "eb2f419de60018675fccf3244a8c5acb149df5329e25660b55e456e09dfdef39"
+  },
+  "reviewed_utc": "2026-11-20T15:27:03.906161+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

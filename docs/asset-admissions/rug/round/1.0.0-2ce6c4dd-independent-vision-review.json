@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "rug/round",
+  "source_commit": "c29aa7c26ec53585975cf3c8a4dcd2911a4843fa",
+  "source_glb_sha256": "2ce6c4dd6ef8bcd2791546dec6eb1e4ac23420e846258489b8d12dd1025d8b63",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f32\\renders\\rug__round\\sheet.png",
+  "observations": "A 200 cm round rug, 1.4 cm thick, in sage green with a fine cream fleck pattern and a darker ribbed binding around the edge. It lies flat on the floor with no gaps or intersections, the edge is clean in every view, and the surface shows a subtle pile texture. Plausible contemporary wool or tweed rug, size is a normal large round rug.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "2ce6c4dd6ef8bcd2791546dec6eb1e4ac23420e846258489b8d12dd1025d8b63",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 5
+    },
+    "issues": [],
+    "visual_evidence_sha256": "1059b2fcf9f6ae6257855a426e140164693d91941e5924ddb97f6b0ca7503161"
+  },
+  "reviewed_utc": "2026-11-20T15:27:03.856062+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

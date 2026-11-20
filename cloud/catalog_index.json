@@ -1,5 +1,5 @@
 {
-  "count": 337,
+  "count": 338,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -117,6 +117,7 @@
     "first_aid_cabinet",
     "fitness_bench",
     "floor_chair",
+    "floor_finish",
     "floor_mat",
     "flowers",
     "folding_ladder",
@@ -22712,6 +22713,109 @@
           "description": "Floor-chair outside seat width",
           "maximum": 74,
           "minimum": 53,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          100.0,
+          80.0,
+          2.0
+        ],
+        "min": [
+          -100.0,
+          -80.0,
+          0.0
+        ],
+        "size": [
+          200.0,
+          160.0,
+          2.0
+        ]
+      },
+      "default_params": {
+        "depth": 160,
+        "finish": "linen",
+        "width": 200
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 160,
+          "maximum": 500,
+          "minimum": 100,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 200,
+          "maximum": 500,
+          "minimum": 100,
+          "unit": "cm"
+        }
+      },
+      "family": "floor_finish",
+      "form": "carpet",
+      "layout_rules": [
+        {
+          "description": "Illustrative parametric model; installation requires site-specific engineering verification.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            100.0,
+            80.0,
+            2.0
+          ],
+          "min": [
+            -100.0,
+            -80.0,
+            0.0
+          ],
+          "size": [
+            200.0,
+            160.0,
+            2.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Carpet floor covering with underlay and edge binding",
+        "mount": "floor",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 160,
+          "description": "Depth",
+          "maximum": 500,
+          "minimum": 100,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "linen",
+          "description": "Finish",
+          "enum": [
+            "linen",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 200,
+          "description": "Width",
+          "maximum": 500,
+          "minimum": 100,
           "type": "number",
           "unit": "cm"
         }

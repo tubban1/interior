@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:floor_finish/form:carpet",
+  "attempt_id": "claude-c1-floor-finish-carpet-c29aa7c",
+  "contract_sha256": "a2fa765a6a6dbf045d34c3d1f58caa8154d962e00801a83ba59d417cfe17211f",
+  "source_commit": "c29aa7c26ec53585975cf3c8a4dcd2911a4843fa",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T15:27:22.633298+00:00",
+  "previous_packet_sha256": "a59e02328c57a64d400d8c9ceeb14e8e39a308e4a27c90ab3ef9b5991e31e341",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "fc9f851abd0fa8ce68349770722dacb1bee21421bead2ef0acc899f94cc8d722"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "6ee1ccd0aab9c38bce31ad96cf6925027286c6be259dc9984224b3d4349284d3"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "c631c85af5ca3983e11266ad3335e5a2e95c061f7b108e42559930c99d533e7a"
+    }
+  ]
+}

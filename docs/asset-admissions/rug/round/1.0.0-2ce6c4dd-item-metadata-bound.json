@@ -1,0 +1,147 @@
+{
+  "actual_params": {
+    "border_width": 12,
+    "colorway": "sage",
+    "diameter": 200,
+    "edge": "whipped",
+    "extend": 60,
+    "pattern": "plain",
+    "thickness": 1.4
+  },
+  "bbox_cm": {
+    "max": [
+      99.999,
+      100.0,
+      1.4
+    ],
+    "min": [
+      -99.999,
+      -99.995,
+      0.0
+    ],
+    "size": [
+      199.998,
+      199.995,
+      1.4
+    ]
+  },
+  "clamps": [],
+  "family": "rug",
+  "form": "round",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rug_round29_edge_sage",
+        "mean_srgb": [
+          0.1375,
+          0.2357,
+          0.1915
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0034,
+          0.0087,
+          0.0056
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rug_round29_edgepart_sage",
+        "mean_srgb": [
+          0.0838,
+          0.1442,
+          0.1172
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0006,
+          0.0014,
+          0.0009
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rug_round29_field_sage",
+        "mean_srgb": [
+          0.2292,
+          0.3648,
+          0.2966
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0058,
+          0.0153,
+          0.0098
+        ],
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 3,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "rug_round_951e14c2902b5902",
+  "layout_rules": [
+    {
+      "description": "Follows a round table (dining: extend >= 60 cm for chair pull-back) or a round coffee table / reading chair; concentric with the target",
+      "relation": "attach_to",
+      "room_functions": [
+        "dining",
+        "living",
+        "multi_use",
+        "bedroom"
+      ]
+    },
+    {
+      "description": "Lies flat on the floor; furniture legs may stand on it; keep door sweeps clear (rug thickness + 0.5 cm)",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "attach": {
+      "extend_cm": {
+        "back": 60,
+        "front": 60,
+        "left": 60,
+        "right": 60
+      },
+      "size_rule": "rug diameter = target table diameter (or diagonal) + 2 * extend; dining: extend >= 60 so pulled-out chairs stay on the rug",
+      "targets": [
+        "table",
+        "coffee_table"
+      ],
+      "under_cm": 0
+    },
+    "bbox_cm": {
+      "max": [
+        99.999,
+        100.0,
+        1.4
+      ],
+      "min": [
+        -99.999,
+        -99.995,
+        0.0
+      ],
+      "size": [
+        199.998,
+        199.995,
+        1.4
+      ]
+    },
+    "clearance_cm": {
+      "door_sweep": 1.5
+    },
+    "description": "Round hand-tufted wool rug: plain field of soft irregular tuft clumps, wide darker whipped (or bound) edge, optional contrasting border band.",
+    "mount": "floor",
+    "role": "rug",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "5616810138d0511a89c17e3d2c4f725cb021e9c24a4a998784cb26e7195e6edf",
+  "version": "1.0"
+}

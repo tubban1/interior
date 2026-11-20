@@ -1,0 +1,84 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    2.0,
+    1.6,
+    0.02
+  ],
+  "imported_object_count": 5,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/carpet_berber_r29_linen": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.6337,
+          0.5664,
+          0.4525
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0017,
+        "mean_srgb": [
+          0.6335,
+          0.5673,
+          0.4542
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/carpet_thread_r29_linen": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.8637,
+          0.8142,
+          0.7143
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0035,
+        "mean_srgb": [
+          0.8672,
+          0.8144,
+          0.7116
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/carpet_twill_tape_r29_linen": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.303,
+          0.2413,
+          0.1873
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0012,
+        "mean_srgb": [
+          0.3042,
+          0.2414,
+          0.1869
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 4,
+  "ok": true,
+  "sha256": "fc9f851abd0fa8ce68349770722dacb1bee21421bead2ef0acc899f94cc8d722"
+}

@@ -1,0 +1,120 @@
+{
+  "actual_params": {
+    "depth": 160,
+    "finish": "linen",
+    "width": 200
+  },
+  "bbox_cm": {
+    "max": [
+      100.0,
+      80.0,
+      2.0
+    ],
+    "min": [
+      -100.0,
+      -80.0,
+      0.0
+    ],
+    "size": [
+      200.0,
+      160.0,
+      2.0
+    ]
+  },
+  "clamps": [],
+  "family": "floor_finish",
+  "form": "carpet",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/carpet_berber_r29_linen",
+        "mean_srgb": [
+          0.6337,
+          0.5664,
+          0.4525
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1618,
+          0.1319,
+          0.0837
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/carpet_thread_r29_linen",
+        "mean_srgb": [
+          0.8637,
+          0.8142,
+          0.7143
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2456,
+          0.2228,
+          0.1849
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/carpet_twill_tape_r29_linen",
+        "mean_srgb": [
+          0.303,
+          0.2413,
+          0.1873
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0123,
+          0.0078,
+          0.0047
+        ],
+        "tile_m": 0.2
+      }
+    ],
+    "mesh_objects": 4,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "floor_finish_carpet_b9c77e6c3da2dd12",
+  "layout_rules": [
+    {
+      "description": "Illustrative parametric model; installation requires site-specific engineering verification.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        100.0,
+        80.0,
+        2.0
+      ],
+      "min": [
+        -100.0,
+        -80.0,
+        0.0
+      ],
+      "size": [
+        200.0,
+        160.0,
+        2.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 5,
+      "front": 40
+    },
+    "description": "Carpet floor covering with underlay and edge binding",
+    "mount": "floor",
+    "role": "interior",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "3448b6f2095394a1eddfc0bb2d28ff4394655b60da112dac6b33177ebedad4f1",
+  "version": "1.0"
+}
