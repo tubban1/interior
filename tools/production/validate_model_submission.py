@@ -1,4 +1,4 @@
-"""Interior taskbook S1 preflight + S2/S3 handoff gate (read only, fail closed).
+"""Interior V3 exact-Form preflight and complete handoff gate (read only, fail closed).
 
 It does NOT sign visual QA or release; HANDOFF_OK_NOT_PUBLISHED is never
 evidence of Stage 4/5 approval. Use production_release_guard for publication.

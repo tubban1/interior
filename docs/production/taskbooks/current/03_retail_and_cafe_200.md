@@ -1,11 +1,9 @@
-# Interior 直接上线 GLB 生产任务书 · 第 3 批（200 模型）
-
-**场景范围**：住宅收尾以及商店/咖啡/餐饮。
-
-**源代码基线**：d5ca1d4036ab9a9a6c2459bb2e7fddc54491bec2；文件包含恰好 200 个可制造目标、逐项建模/审核/优化/发布要求，全部初始为 PLANNED。**本文件不包含虚假的已生成 GLB。**
+# Interior Model Factory V3 · 第 3 批 · 200 个模型任务
 
 
-> **V2 强制新门禁**：这个清单里的 Form 可能只是目录候选，绝不等于已经通过 Registry 注册。每个 Agent 必须读取 AGENT_MODEL_DELIVERY_GATE_V2.txt 并先运行 tools/production/validate_model_submission.py 的 preflight。没有真实 Schema、签收、注册就停止 Blender，状态 BLOCKED_NO_BUILD。交付模型必须运行 handoff；即使结果 HANDOFF_OK_NOT_PUBLISHED 也不是已上线。五阶段、独立审核和七项发布门禁不得省略。模型只有 GLB 文件时绝不算任务完成。
+## 当前唯一执行协议
+
+此任务书仅支持 V3，旧版的兼容性指令、旧验收口径和多余索引均已删除。请先阅读包内 CURRENT_EXECUTION_RULES_V3.txt；用 `tools/validate_model_submission.py` 做 preflight 和 handoff。没有当前 Registry 的准确 Form、参数具体默认值与签收，不允许开始 Blender 正式生产。HANDOFF_OK_NOT_PUBLISHED 不等于上线。每项最终必须完成独立视觉审核、七项发布门禁及运行时证据。
 
 ## 一、正式目标与范围
 
@@ -67,206 +65,206 @@
 
 | 序号 | 任务 ID | 名称 | Family / Form | 场景 | 关键可编辑参数 | 派工阻塞 |
 |---:|---|---|---|---|---|---|
-| 1 | INT-A-401 | 空气芳香机 | air_freshener_machine/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 2 | INT-A-402 | 饮料冰柜 | beverage_cooler/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 3 | INT-A-403 | 面包机 | bread_maker/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 4 | INT-A-404 | 地毯清洗机 | carpet_cleaner/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 5 | INT-A-405 | 胶囊咖啡机 | coffee_capsule_machine/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 6 | INT-A-406 | 电动磨豆机 | coffee_grinder_electric/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 7 | INT-A-407 | 可丽饼机 | crepe_maker/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 8 | INT-A-408 | 电热毯控制器 | electric_blanket_controller/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 9 | INT-A-409 | 煮蛋器 | electric_egg_cooker/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 10 | INT-A-410 | 暖风机 | electric_fan_heater/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 11 | INT-A-411 | 电煎板 | electric_griddle/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 12 | INT-A-412 | 电烤盘 | electric_grill/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 13 | INT-A-413 | 烧烤炉罩 | bbq_grill_cover/standard | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 新 Form 审核 |
-| 14 | INT-A-414 | 烤具挂架 | bbq_tool_hanger/standard | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 新 Form 审核 |
-| 15 | INT-A-415 | 瓶罐抽拉架 | bottle_pullout/tabletop | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 新 Form 审核 |
-| 16 | INT-A-416 | 炭桶 | charcoal_bin/standard | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 新 Form 审核 |
-| 17 | INT-A-417 | 搅拌盆 | mixing_bowl/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 18 | INT-A-418 | 饭碗 | rice_bowl/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 19 | INT-A-419 | 沙拉碗 | salad_bowl/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 20 | INT-A-420 | 汤碗 | soup_bowl/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 21 | INT-A-421 | 糖罐 | sugar_bowl/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 22 | INT-A-422 | 防疲劳地垫 | anti_fatigue_mat/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 23 | INT-A-423 | 围裙 | apron/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 24 | INT-A-424 | 浴室地垫 | bath_mat/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 25 | INT-A-425 | 长体枕 | body_pillow/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 26 | INT-A-426 | 长抱枕 | bolster/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 27 | INT-A-427 | 地毯砖 | carpet_tile/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 28 | INT-A-428 | 布餐巾 | cloth_napkin/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 29 | INT-A-429 | 厚棉被 | comforter/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 30 | INT-A-430 | 入户地垫 | doormat/single_panel | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 31 | INT-A-431 | 羽绒被 | duvet/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 32 | INT-A-432 | 被套 | duvet_cover/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 33 | INT-A-433 | 电热毯 | electric_blanket/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 34 | INT-A-434 | 床笠 | fitted_sheet/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 35 | INT-A-435 | 平床单 | flat_sheet/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 36 | INT-A-436 | 枕头 | pillow/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 37 | INT-A-437 | 枕套 | pillowcase/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 38 | INT-A-438 | 绗缝被 | quilt/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 39 | INT-A-439 | 卷帘 | roller_shade/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 40 | INT-A-440 | 装饰吸音板 | acoustic_art_panel/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | 新 Form 审核 |
-| 41 | INT-A-441 | 艺术印刷画 | art_print/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | 新 Form 审核 |
-| 42 | INT-A-442 | 盘饰墙 | decorative_plate_wall/wall_mount | 镜面/艺术 | width_cm, height_cm, frame_width_cm | 新 Form 审核 |
-| 43 | INT-A-443 | 展台 | display_plinth/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | 新 Form 审核 |
-| 44 | INT-A-444 | 组合相框墙 | gallery_wall_set/wall_mount | 镜面/艺术 | width_cm, height_cm, frame_width_cm | 新 Form 审核 |
-| 45 | INT-A-445 | 编绳壁挂 | macrame_wall_hanging/wall_mount | 镜面/艺术 | width_cm, height_cm, frame_width_cm | 新 Form 审核 |
-| 46 | INT-A-446 | 照片框 | photo_frame/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | 新 Form 审核 |
-| 47 | INT-A-447 | 照片陈列架 | photo_ledge/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | 新 Form 审核 |
-| 48 | INT-A-448 | 海报夹 | poster_hanger/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | 新 Form 审核 |
-| 49 | INT-A-449 | 灯座 | lamp_socket/single | 建筑机电 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 50 | INT-A-450 | 灯开关面板 | light_switch_faceplate/single | 建筑机电 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 51 | INT-A-451 | 水槽下水器 | sink_waste_outlet/standard | 建筑机电 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 52 | INT-A-452 | 蓄水罐 | water_storage_tank/freestanding | 建筑机电 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 53 | INT-A-453 | 门插销 | door_bolt/single_panel | 工具/维修 | length_cm, diameter_cm, thread_pitch_mm | 新 Form 审核 |
-| 54 | INT-A-454 | 染发碗 | hair_dye_bowl/standard | 个人护理 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 55 | INT-A-455 | 手持化妆镜 | hand_mirror_personal/wall_mount | 个人护理 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 56 | INT-A-456 | 理疗烤灯 | infrared_heat_lamp/single | 个人护理 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 57 | INT-A-457 | 照度计 | light_meter/single | 工具/维修 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 58 | INT-A-458 | 发光化妆镜 | makeup_mirror_lighted/wall_mount | 个人护理 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 59 | INT-A-459 | 美甲灯 | nail_uv_lamp/single | 个人护理 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 60 | INT-A-460 | 剃须碗 | shaving_bowl/standard | 个人护理 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 61 | INT-A-461 | 工地工作灯 | worksite_led_light/single | 工具/维修 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 62 | INT-A-462 | 烘焙烤盘 | baking_sheet/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 63 | INT-A-463 | 啤酒杯 | beer_glass/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 64 | INT-A-464 | 面包篮 | bread_basket/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 65 | INT-A-465 | 面包盒 | bread_box/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 66 | INT-A-466 | 黄油碟 | butter_dish/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 67 | INT-A-467 | 蛋糕罩 | cake_dome/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 68 | INT-A-468 | 蛋糕架 | cake_stand/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 新 Form 审核 |
-| 69 | INT-A-469 | 面条碗 | noodle_bowl/standard | 食品/零售道具 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 70 | INT-A-470 | 米饭碗 | rice_bowl_prepared/standard | 食品/零售道具 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 71 | INT-A-471 | 自行车前灯 | bike_light_front/single | 运动/交通 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 72 | INT-A-472 | 自行车尾灯 | bike_light_rear/single | 运动/交通 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 73 | INT-A-473 | 折叠露营椅 | camping_chair_foldable/standard | 运动/交通 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 74 | INT-A-474 | 衣物收纳盒 | clothes_storage_box/freestanding | 服装/鞋靴道具 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 75 | INT-A-475 | 衣物毛絮盒 | lint_storage_box/freestanding | 服装/鞋靴道具 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 76 | INT-A-476 | 行李箱架 | suitcase_storage_rack/freestanding | 服装/鞋靴道具 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 77 | INT-A-477 | 角阀 | angle_valve/standard | 建筑机电 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 78 | INT-A-478 | 给水防回流器 | backflow_preventer_plumbing/standard | 建筑机电 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 79 | INT-A-479 | 球阀 | ball_valve_plumbing/standard | 建筑机电 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 80 | INT-A-480 | 创可贴盒 | adhesive_bandage_box/standard | 个人护理 | width_cm, height_cm, depth_cm | 新 Form 审核 |
-| 81 | INT-A-481 | 活动扳手 | adjustable_wrench/standard | 工具/维修 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 82 | INT-A-482 | 风速计 | air_flow_meter/standard | 工具/维修 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 83 | INT-A-483 | 无气喷涂机 | airless_paint_sprayer/standard | 工具/维修 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 84 | INT-A-484 | 内六角扳手套装 | allen_key_set/standard | 工具/维修 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 85 | INT-A-485 | 角钢支架 | angle_bracket/freestanding | 工具/维修 | length_cm, diameter_cm, thread_pitch_mm | 新 Form 审核 |
-| 86 | INT-A-486 | 角度检测仪 | angle_finder/standard | 工具/维修 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 87 | INT-A-487 | 角磨机 | angle_grinder/standard | 工具/维修 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 88 | INT-A-488 | 苹果 | apple/standard | 食品/零售道具 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 89 | INT-A-489 | 杏 | apricot/standard | 食品/零售道具 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 90 | INT-A-490 | 洋蓟 | artichoke/standard | 食品/零售道具 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 91 | INT-A-491 | 芦笋 | asparagus/standard | 食品/零售道具 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 92 | INT-A-492 | 牛油果 | avocado/standard | 食品/零售道具 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 93 | INT-A-493 | 贝果 | bagel/standard | 食品/零售道具 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 94 | INT-A-494 | 运动相机 | action_camera/standard | 运动/交通 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 95 | INT-A-495 | 天文望远镜 | astronomical_telescope/standard | 运动/交通 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 96 | INT-A-496 | 婴儿自行车拖车 | baby_bike_trailer/standard | 运动/交通 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 97 | INT-A-497 | 徒步帐篷 | backpacking_tent/standard | 运动/交通 | length_cm, width_cm, height_cm | 新 Form 审核 |
-| 98 | INT-A-498 | 防护围裙 | apron_clothing/standard | 服装/鞋靴道具 | garment_size_id, chest_circumference_cm, waist_circumference_cm | 新 Form 审核 |
-| 99 | INT-A-499 | 婴儿鞋 | baby_shoes/standard | 服装/鞋靴道具 | footwear_size_id, foot_length_cm, heel_height_cm | 新 Form 审核 |
-| 100 | INT-A-500 | 背包 | backpack/standard | 服装/鞋靴道具 | footwear_size_id, foot_length_cm, heel_height_cm | 新 Form 审核 |
-| 101 | INT-B-001 | 咖啡店点单柜台 | cafe_order_counter/island_dual_pickup | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 102 | INT-B-002 | 收银台 | checkout_counter/assisted_self_service | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 103 | INT-B-003 | 会议桌 | conference_table/folding_modular | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 104 | INT-B-004 | 移动白板架 | mobile_whiteboard_stand/triple_panel | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 105 | INT-B-005 | 办公用品岛柜 | office_supply_island/lockable_drawer_bank | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 106 | INT-B-006 | 前台接待台 | reception_desk/curved_lowered_counter | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 107 | INT-B-007 | 零售中岛货架 | retail_gondola_unit/integrated_endcap | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 108 | INT-B-008 | 零售槽板展示架 | retail_slatwall_bay/corner_return | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 109 | INT-B-009 | 培训翻板桌 | training_fliptop_table/nesting_folding | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 110 | INT-B-010 | 果蔬双面陈列中岛 | produce_display_island/sloped_baskets | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 111 | INT-B-011 | 果蔬雾化靠墙陈列柜 | produce_misting_wall/multi_tier | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 112 | INT-B-012 | 多层开放冷藏展示柜 | refrigerated_multideck_case/open_front | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 113 | INT-B-013 | 玻璃门饮料冷柜组 | glass_door_beverage_bank/three_door | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 114 | INT-B-014 | 双开门冷冻食品岛柜 | frozen_food_island/double_lid | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 115 | INT-B-015 | 面包墙面斜层货架 | bakery_bread_wall_rack/angled_shelves | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 116 | INT-B-016 | 带式收银输送台 | checkout_conveyor_module/belt | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 117 | INT-B-017 | 自助结账终端 | self_checkout_kiosk/single_terminal | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 118 | INT-B-018 | 自助结账装袋台 | self_checkout_bagging_station/dual_platform | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 119 | INT-B-019 | 端头促销展示架 | retail_endcap_promo_stand/double_sided | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 120 | INT-B-020 | 散装食品重力分配柜 | retail_bulk_food_dispenser/gravity_bins | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 121 | INT-B-021 | 购物篮叠放架 | retail_basket_stack_stand/floor | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 122 | INT-B-022 | 购物车集中停靠架 | shopping_cart_bay/nested | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 123 | INT-B-023 | 货架电子价格标签轨 | store_price_label_rail/clip_on | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 124 | INT-B-024 | 商店防盗门立柱 | retail_security_gate_pair/pedestal | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 125 | INT-B-025 | 商店呼叫服务台 | retail_service_bell_station/countertop | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 126 | INT-B-026 | 报刊旋转展示架 | retail_newspaper_spinner/rotating | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 127 | INT-B-027 | 贺卡展示架 | retail_greeting_card_rack/tiers | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 128 | INT-B-028 | 阶梯商品展示台 | retail_display_plinth/stepped | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 129 | INT-B-029 | 美妆试用展示台 | retail_cosmetics_tester_bar/mirror_lit | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 130 | INT-B-030 | 试衣间隔断 | retail_fitting_room_partition/curtained | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 131 | INT-B-031 | 试衣间长凳 | retail_fitting_room_bench/compact | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 132 | INT-B-032 | 鞋类斜托展示墙 | retail_shoe_display_wall/inclined | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 133 | INT-B-033 | 小商品挂钩格栅 | retail_accessory_peg_hooks/grid | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 134 | INT-B-034 | 锁闭式玻璃展示柜 | retail_locked_vitrine/glass_door | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 135 | INT-B-035 | 礼品包装操作台 | retail_gift_wrap_station/table | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 136 | INT-B-036 | 葡萄酒瓶中岛架 | retail_wine_bottle_rack/island | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 137 | INT-B-037 | 冰淇淋冷柜 | retail_ice_cream_chest/sliding_lid | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 138 | INT-B-038 | 顾客排队引导护栏 | retail_customer_queue_rail/modular | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 139 | INT-B-039 | 门店补货手推车 | retail_floor_stock_cart/two_tier | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 140 | INT-B-040 | 双冲煮头咖啡机台 | espresso_machine_station/dual_group | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 141 | INT-B-041 | 咖啡研磨机组 | espresso_grinder_module/hopper | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 142 | INT-B-042 | 咖啡渣抽屉箱 | coffee_knock_box_drawer/pullout | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 143 | INT-B-043 | 手冲咖啡操作台 | pour_over_drip_bar/multi_station | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 144 | INT-B-044 | 滤杯和滤纸壁架 | coffee_filter_display/wall | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 145 | INT-B-045 | 咖啡杯保温柜 | coffee_cup_warmer/top_grid | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 146 | INT-B-046 | 风味糖浆瓶展示轨 | syrup_bottle_rail/countertop | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 147 | INT-B-047 | 咖啡师冲洗水槽 | barista_rinse_sink/inset | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 148 | INT-B-048 | 吧台下牛奶冷藏柜 | milk_refrigerator_underbar/glass_door | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 149 | INT-B-049 | 弧形玻璃蛋糕冷柜 | cake_display_refrigerated/curved_glass | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 150 | INT-B-050 | 面包糕点玻璃柜 | bakery_pastry_case/sliding_rear | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 151 | INT-B-051 | 椒盐面包悬挂陈列架 | bakery_pretzel_display/peg_wall | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 152 | INT-B-052 | 面包醒发移动层架 | bakery_bun_proofing_rack/mobile | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 153 | INT-B-053 | 发酵保温柜 | bakery_proofing_cabinet/vertical | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 154 | INT-B-054 | 三层烘焙炉 | bakery_deck_oven/three_deck | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 155 | INT-B-055 | 面团螺旋搅拌机 | bakery_dough_mixer/spiral | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 156 | INT-B-056 | 面团压片机 | bakery_dough_sheeter/countertop | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 157 | INT-B-057 | 咖啡出餐取餐通道 | bar_service_pass_through/open_shelf | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 158 | INT-B-058 | 外卖取餐层架 | cafe_pickup_shelf/two_tier | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 159 | INT-B-059 | 咖啡店点单屏 | cafe_order_screen/counter | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 160 | INT-B-060 | 顾客糖包吸管自助台 | cafe_condiment_island/compact | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 161 | INT-B-061 | 咖啡杯墙面展示架 | cafe_mug_display_wall/peg_rail | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 162 | INT-B-062 | 咖啡厅弧形卡座 | cafe_banquette_curved/semicircle | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 163 | INT-B-063 | 窗边共享高脚吧台 | cafe_shared_bar_counter/window | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 164 | INT-B-064 | 烘焙夹具陈列座 | cafe_pastry_tongs_holder/countertop | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 165 | INT-B-065 | 茶饮冲泡操作台 | tea_brewing_station/drain_tray | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 166 | INT-B-066 | 奶茶封口机 | bubble_tea_sealer/cup_sealer | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 167 | INT-B-067 | 茶饮配料储存台 | bubble_tea_topping_bins/countertop | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 168 | INT-B-068 | 咖啡店交班管理墙 | cafe_staff_handover_station/wall | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 169 | INT-B-069 | 咖啡店室外菜单架 | cafe_outdoor_menu_stand/a_frame | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 170 | INT-B-070 | 餐厅迎宾领位台 | restaurant_host_stand/lectern | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 171 | INT-B-071 | 餐厅高靠背双面卡座 | restaurant_booth_highback/double_sided | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 172 | INT-B-072 | 圆形宴会折叠桌 | restaurant_round_banquet_table/folding | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 173 | INT-B-073 | 餐厅服务推车 | restaurant_table_service_cart/three_tier | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 174 | INT-B-074 | 六眼商用灶台 | commercial_range_suite/six_burner | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 175 | INT-B-075 | 商用排烟罩 | commercial_ventilation_hood/wall_canopy | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 176 | INT-B-076 | 带水槽备餐工作台 | commercial_prep_table/sink_left | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 177 | INT-B-077 | 商用三槽洗锅台 | commercial_pot_wash_station/three_sink | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 178 | INT-B-078 | 带保温灯出餐台 | commercial_pass_counter/heat_lamp | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 179 | INT-B-079 | 餐盘保温柜 | commercial_plate_warmer/cabinet | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 180 | INT-B-080 | 餐具回收分类台 | commercial_dish_return_station/sorting_bins | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 181 | INT-B-081 | 揭盖式商用洗碗机 | commercial_dishwasher_hood/liftup | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 182 | INT-B-082 | 吧台制冰机 | commercial_ice_machine/under_counter | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 183 | INT-B-083 | 多口饮品分配机 | commercial_beverage_dispenser/multi_tap | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 184 | INT-B-084 | 汽水出液枪台 | commercial_soda_gun_station/bar | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 185 | INT-B-085 | 酒吧双层瓶架 | bar_bottle_speed_rail/two_tier | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 186 | INT-B-086 | 吧台洗杯器 | bar_glass_rinse_station/countertop | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 187 | INT-B-087 | 三头啤酒出液塔 | bar_draught_tap_tower/triple | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 188 | INT-B-088 | 酒吧背光瓶架墙 | bar_backlit_bottle_wall/modular | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 189 | INT-B-089 | 吧台客人脚踏杆 | bar_customer_foot_rail/brass | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 190 | INT-B-090 | 自助餐保温餐炉 | buffet_food_warmer/chafing | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 191 | INT-B-091 | 冰槽沙拉自助台 | buffet_cold_salad_bar/ice_well | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 192 | INT-B-092 | 自助餐防喷罩 | buffet_sneeze_guard/glass | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 193 | INT-B-093 | 冷库保温门 | commercial_walkin_coldroom_door/insulated | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 194 | INT-B-094 | 带轮食材储存桶 | restaurant_ingredient_bin/mobile | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 195 | INT-B-095 | 商用厨房隔油池罩 | restaurant_grease_trap/floor_access | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 196 | INT-B-096 | 双眼商用炒锅灶 | commercial_wok_range/dual_burner | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 197 | INT-B-097 | 平面燃气煎台 | commercial_gas_griddle/flat_top | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 198 | INT-B-098 | 餐厅外卖取餐架 | restaurant_delivery_pickup_rack/numbered | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 199 | INT-B-099 | 餐桌吸声屏风 | restaurant_table_divider/acoustic | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 200 | INT-B-100 | 酒店弧形接待柜台 | hotel_reception_counter/curved | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
+| 1 | INT-A-401 | 空气芳香机 | air_freshener_machine/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 2 | INT-A-402 | 饮料冰柜 | beverage_cooler/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 3 | INT-A-403 | 面包机 | bread_maker/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 4 | INT-A-404 | 地毯清洗机 | carpet_cleaner/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 5 | INT-A-405 | 胶囊咖啡机 | coffee_capsule_machine/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 6 | INT-A-406 | 电动磨豆机 | coffee_grinder_electric/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 7 | INT-A-407 | 可丽饼机 | crepe_maker/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 8 | INT-A-408 | 电热毯控制器 | electric_blanket_controller/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 9 | INT-A-409 | 煮蛋器 | electric_egg_cooker/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 10 | INT-A-410 | 暖风机 | electric_fan_heater/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 11 | INT-A-411 | 电煎板 | electric_griddle/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 12 | INT-A-412 | 电烤盘 | electric_grill/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 13 | INT-A-413 | 烧烤炉罩 | bbq_grill_cover/standard | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 14 | INT-A-414 | 烤具挂架 | bbq_tool_hanger/standard | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 15 | INT-A-415 | 瓶罐抽拉架 | bottle_pullout/tabletop | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 16 | INT-A-416 | 炭桶 | charcoal_bin/standard | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 17 | INT-A-417 | 搅拌盆 | mixing_bowl/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 18 | INT-A-418 | 饭碗 | rice_bowl/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 19 | INT-A-419 | 沙拉碗 | salad_bowl/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 20 | INT-A-420 | 汤碗 | soup_bowl/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 21 | INT-A-421 | 糖罐 | sugar_bowl/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 22 | INT-A-422 | 防疲劳地垫 | anti_fatigue_mat/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 23 | INT-A-423 | 围裙 | apron/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 24 | INT-A-424 | 浴室地垫 | bath_mat/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 25 | INT-A-425 | 长体枕 | body_pillow/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 26 | INT-A-426 | 长抱枕 | bolster/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 27 | INT-A-427 | 地毯砖 | carpet_tile/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 28 | INT-A-428 | 布餐巾 | cloth_napkin/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 29 | INT-A-429 | 厚棉被 | comforter/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 30 | INT-A-430 | 入户地垫 | doormat/single_panel | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 31 | INT-A-431 | 羽绒被 | duvet/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 32 | INT-A-432 | 被套 | duvet_cover/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 33 | INT-A-433 | 电热毯 | electric_blanket/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 34 | INT-A-434 | 床笠 | fitted_sheet/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 35 | INT-A-435 | 平床单 | flat_sheet/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 36 | INT-A-436 | 枕头 | pillow/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 37 | INT-A-437 | 枕套 | pillowcase/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 38 | INT-A-438 | 绗缝被 | quilt/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 39 | INT-A-439 | 卷帘 | roller_shade/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 40 | INT-A-440 | 装饰吸音板 | acoustic_art_panel/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 41 | INT-A-441 | 艺术印刷画 | art_print/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 42 | INT-A-442 | 盘饰墙 | decorative_plate_wall/wall_mount | 镜面/艺术 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 43 | INT-A-443 | 展台 | display_plinth/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 44 | INT-A-444 | 组合相框墙 | gallery_wall_set/wall_mount | 镜面/艺术 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 45 | INT-A-445 | 编绳壁挂 | macrame_wall_hanging/wall_mount | 镜面/艺术 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 46 | INT-A-446 | 照片框 | photo_frame/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 47 | INT-A-447 | 照片陈列架 | photo_ledge/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 48 | INT-A-448 | 海报夹 | poster_hanger/standard | 镜面/艺术 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 49 | INT-A-449 | 灯座 | lamp_socket/single | 建筑机电 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 50 | INT-A-450 | 灯开关面板 | light_switch_faceplate/single | 建筑机电 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 51 | INT-A-451 | 水槽下水器 | sink_waste_outlet/standard | 建筑机电 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 52 | INT-A-452 | 蓄水罐 | water_storage_tank/freestanding | 建筑机电 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 53 | INT-A-453 | 门插销 | door_bolt/single_panel | 工具/维修 | length_cm, diameter_cm, thread_pitch_mm | Form注册+参数签收 |
+| 54 | INT-A-454 | 染发碗 | hair_dye_bowl/standard | 个人护理 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 55 | INT-A-455 | 手持化妆镜 | hand_mirror_personal/wall_mount | 个人护理 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 56 | INT-A-456 | 理疗烤灯 | infrared_heat_lamp/single | 个人护理 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 57 | INT-A-457 | 照度计 | light_meter/single | 工具/维修 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 58 | INT-A-458 | 发光化妆镜 | makeup_mirror_lighted/wall_mount | 个人护理 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 59 | INT-A-459 | 美甲灯 | nail_uv_lamp/single | 个人护理 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 60 | INT-A-460 | 剃须碗 | shaving_bowl/standard | 个人护理 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 61 | INT-A-461 | 工地工作灯 | worksite_led_light/single | 工具/维修 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 62 | INT-A-462 | 烘焙烤盘 | baking_sheet/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 63 | INT-A-463 | 啤酒杯 | beer_glass/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 64 | INT-A-464 | 面包篮 | bread_basket/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 65 | INT-A-465 | 面包盒 | bread_box/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 66 | INT-A-466 | 黄油碟 | butter_dish/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 67 | INT-A-467 | 蛋糕罩 | cake_dome/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 68 | INT-A-468 | 蛋糕架 | cake_stand/standard | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 69 | INT-A-469 | 面条碗 | noodle_bowl/standard | 食品/零售道具 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 70 | INT-A-470 | 米饭碗 | rice_bowl_prepared/standard | 食品/零售道具 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 71 | INT-A-471 | 自行车前灯 | bike_light_front/single | 运动/交通 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 72 | INT-A-472 | 自行车尾灯 | bike_light_rear/single | 运动/交通 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 73 | INT-A-473 | 折叠露营椅 | camping_chair_foldable/standard | 运动/交通 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 74 | INT-A-474 | 衣物收纳盒 | clothes_storage_box/freestanding | 服装/鞋靴道具 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 75 | INT-A-475 | 衣物毛絮盒 | lint_storage_box/freestanding | 服装/鞋靴道具 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 76 | INT-A-476 | 行李箱架 | suitcase_storage_rack/freestanding | 服装/鞋靴道具 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 77 | INT-A-477 | 角阀 | angle_valve/standard | 建筑机电 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 78 | INT-A-478 | 给水防回流器 | backflow_preventer_plumbing/standard | 建筑机电 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 79 | INT-A-479 | 球阀 | ball_valve_plumbing/standard | 建筑机电 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 80 | INT-A-480 | 创可贴盒 | adhesive_bandage_box/standard | 个人护理 | width_cm, height_cm, depth_cm | Form注册+参数签收 |
+| 81 | INT-A-481 | 活动扳手 | adjustable_wrench/standard | 工具/维修 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 82 | INT-A-482 | 风速计 | air_flow_meter/standard | 工具/维修 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 83 | INT-A-483 | 无气喷涂机 | airless_paint_sprayer/standard | 工具/维修 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 84 | INT-A-484 | 内六角扳手套装 | allen_key_set/standard | 工具/维修 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 85 | INT-A-485 | 角钢支架 | angle_bracket/freestanding | 工具/维修 | length_cm, diameter_cm, thread_pitch_mm | Form注册+参数签收 |
+| 86 | INT-A-486 | 角度检测仪 | angle_finder/standard | 工具/维修 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 87 | INT-A-487 | 角磨机 | angle_grinder/standard | 工具/维修 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 88 | INT-A-488 | 苹果 | apple/standard | 食品/零售道具 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 89 | INT-A-489 | 杏 | apricot/standard | 食品/零售道具 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 90 | INT-A-490 | 洋蓟 | artichoke/standard | 食品/零售道具 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 91 | INT-A-491 | 芦笋 | asparagus/standard | 食品/零售道具 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 92 | INT-A-492 | 牛油果 | avocado/standard | 食品/零售道具 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 93 | INT-A-493 | 贝果 | bagel/standard | 食品/零售道具 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 94 | INT-A-494 | 运动相机 | action_camera/standard | 运动/交通 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 95 | INT-A-495 | 天文望远镜 | astronomical_telescope/standard | 运动/交通 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 96 | INT-A-496 | 婴儿自行车拖车 | baby_bike_trailer/standard | 运动/交通 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 97 | INT-A-497 | 徒步帐篷 | backpacking_tent/standard | 运动/交通 | length_cm, width_cm, height_cm | Form注册+参数签收 |
+| 98 | INT-A-498 | 防护围裙 | apron_clothing/standard | 服装/鞋靴道具 | garment_size_id, chest_circumference_cm, waist_circumference_cm | Form注册+参数签收 |
+| 99 | INT-A-499 | 婴儿鞋 | baby_shoes/standard | 服装/鞋靴道具 | footwear_size_id, foot_length_cm, heel_height_cm | Form注册+参数签收 |
+| 100 | INT-A-500 | 背包 | backpack/standard | 服装/鞋靴道具 | footwear_size_id, foot_length_cm, heel_height_cm | Form注册+参数签收 |
+| 101 | INT-B-001 | 咖啡店点单柜台 | cafe_order_counter/island_dual_pickup | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 102 | INT-B-002 | 收银台 | checkout_counter/assisted_self_service | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 103 | INT-B-003 | 会议桌 | conference_table/folding_modular | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 104 | INT-B-004 | 移动白板架 | mobile_whiteboard_stand/triple_panel | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 105 | INT-B-005 | 办公用品岛柜 | office_supply_island/lockable_drawer_bank | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 106 | INT-B-006 | 前台接待台 | reception_desk/curved_lowered_counter | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 107 | INT-B-007 | 零售中岛货架 | retail_gondola_unit/integrated_endcap | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 108 | INT-B-008 | 零售槽板展示架 | retail_slatwall_bay/corner_return | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 109 | INT-B-009 | 培训翻板桌 | training_fliptop_table/nesting_folding | 商业办公既有 Family 的第二种实体 Form | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 110 | INT-B-010 | 果蔬双面陈列中岛 | produce_display_island/sloped_baskets | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 111 | INT-B-011 | 果蔬雾化靠墙陈列柜 | produce_misting_wall/multi_tier | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 112 | INT-B-012 | 多层开放冷藏展示柜 | refrigerated_multideck_case/open_front | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 113 | INT-B-013 | 玻璃门饮料冷柜组 | glass_door_beverage_bank/three_door | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 114 | INT-B-014 | 双开门冷冻食品岛柜 | frozen_food_island/double_lid | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 115 | INT-B-015 | 面包墙面斜层货架 | bakery_bread_wall_rack/angled_shelves | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 116 | INT-B-016 | 带式收银输送台 | checkout_conveyor_module/belt | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 117 | INT-B-017 | 自助结账终端 | self_checkout_kiosk/single_terminal | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 118 | INT-B-018 | 自助结账装袋台 | self_checkout_bagging_station/dual_platform | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 119 | INT-B-019 | 端头促销展示架 | retail_endcap_promo_stand/double_sided | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 120 | INT-B-020 | 散装食品重力分配柜 | retail_bulk_food_dispenser/gravity_bins | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 121 | INT-B-021 | 购物篮叠放架 | retail_basket_stack_stand/floor | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 122 | INT-B-022 | 购物车集中停靠架 | shopping_cart_bay/nested | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 123 | INT-B-023 | 货架电子价格标签轨 | store_price_label_rail/clip_on | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 124 | INT-B-024 | 商店防盗门立柱 | retail_security_gate_pair/pedestal | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 125 | INT-B-025 | 商店呼叫服务台 | retail_service_bell_station/countertop | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 126 | INT-B-026 | 报刊旋转展示架 | retail_newspaper_spinner/rotating | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 127 | INT-B-027 | 贺卡展示架 | retail_greeting_card_rack/tiers | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 128 | INT-B-028 | 阶梯商品展示台 | retail_display_plinth/stepped | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 129 | INT-B-029 | 美妆试用展示台 | retail_cosmetics_tester_bar/mirror_lit | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 130 | INT-B-030 | 试衣间隔断 | retail_fitting_room_partition/curtained | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 131 | INT-B-031 | 试衣间长凳 | retail_fitting_room_bench/compact | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 132 | INT-B-032 | 鞋类斜托展示墙 | retail_shoe_display_wall/inclined | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 133 | INT-B-033 | 小商品挂钩格栅 | retail_accessory_peg_hooks/grid | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 134 | INT-B-034 | 锁闭式玻璃展示柜 | retail_locked_vitrine/glass_door | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 135 | INT-B-035 | 礼品包装操作台 | retail_gift_wrap_station/table | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 136 | INT-B-036 | 葡萄酒瓶中岛架 | retail_wine_bottle_rack/island | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 137 | INT-B-037 | 冰淇淋冷柜 | retail_ice_cream_chest/sliding_lid | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 138 | INT-B-038 | 顾客排队引导护栏 | retail_customer_queue_rail/modular | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 139 | INT-B-039 | 门店补货手推车 | retail_floor_stock_cart/two_tier | 零售商店 / 便利店 / 超市 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 140 | INT-B-040 | 双冲煮头咖啡机台 | espresso_machine_station/dual_group | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 141 | INT-B-041 | 咖啡研磨机组 | espresso_grinder_module/hopper | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 142 | INT-B-042 | 咖啡渣抽屉箱 | coffee_knock_box_drawer/pullout | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 143 | INT-B-043 | 手冲咖啡操作台 | pour_over_drip_bar/multi_station | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 144 | INT-B-044 | 滤杯和滤纸壁架 | coffee_filter_display/wall | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 145 | INT-B-045 | 咖啡杯保温柜 | coffee_cup_warmer/top_grid | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 146 | INT-B-046 | 风味糖浆瓶展示轨 | syrup_bottle_rail/countertop | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 147 | INT-B-047 | 咖啡师冲洗水槽 | barista_rinse_sink/inset | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 148 | INT-B-048 | 吧台下牛奶冷藏柜 | milk_refrigerator_underbar/glass_door | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 149 | INT-B-049 | 弧形玻璃蛋糕冷柜 | cake_display_refrigerated/curved_glass | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 150 | INT-B-050 | 面包糕点玻璃柜 | bakery_pastry_case/sliding_rear | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 151 | INT-B-051 | 椒盐面包悬挂陈列架 | bakery_pretzel_display/peg_wall | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 152 | INT-B-052 | 面包醒发移动层架 | bakery_bun_proofing_rack/mobile | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 153 | INT-B-053 | 发酵保温柜 | bakery_proofing_cabinet/vertical | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 154 | INT-B-054 | 三层烘焙炉 | bakery_deck_oven/three_deck | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 155 | INT-B-055 | 面团螺旋搅拌机 | bakery_dough_mixer/spiral | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 156 | INT-B-056 | 面团压片机 | bakery_dough_sheeter/countertop | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 157 | INT-B-057 | 咖啡出餐取餐通道 | bar_service_pass_through/open_shelf | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 158 | INT-B-058 | 外卖取餐层架 | cafe_pickup_shelf/two_tier | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 159 | INT-B-059 | 咖啡店点单屏 | cafe_order_screen/counter | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 160 | INT-B-060 | 顾客糖包吸管自助台 | cafe_condiment_island/compact | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 161 | INT-B-061 | 咖啡杯墙面展示架 | cafe_mug_display_wall/peg_rail | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 162 | INT-B-062 | 咖啡厅弧形卡座 | cafe_banquette_curved/semicircle | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 163 | INT-B-063 | 窗边共享高脚吧台 | cafe_shared_bar_counter/window | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 164 | INT-B-064 | 烘焙夹具陈列座 | cafe_pastry_tongs_holder/countertop | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 165 | INT-B-065 | 茶饮冲泡操作台 | tea_brewing_station/drain_tray | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 166 | INT-B-066 | 奶茶封口机 | bubble_tea_sealer/cup_sealer | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 167 | INT-B-067 | 茶饮配料储存台 | bubble_tea_topping_bins/countertop | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 168 | INT-B-068 | 咖啡店交班管理墙 | cafe_staff_handover_station/wall | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 169 | INT-B-069 | 咖啡店室外菜单架 | cafe_outdoor_menu_stand/a_frame | 咖啡厅 / 茶饮 / 烘焙 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 170 | INT-B-070 | 餐厅迎宾领位台 | restaurant_host_stand/lectern | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 171 | INT-B-071 | 餐厅高靠背双面卡座 | restaurant_booth_highback/double_sided | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 172 | INT-B-072 | 圆形宴会折叠桌 | restaurant_round_banquet_table/folding | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 173 | INT-B-073 | 餐厅服务推车 | restaurant_table_service_cart/three_tier | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 174 | INT-B-074 | 六眼商用灶台 | commercial_range_suite/six_burner | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 175 | INT-B-075 | 商用排烟罩 | commercial_ventilation_hood/wall_canopy | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 176 | INT-B-076 | 带水槽备餐工作台 | commercial_prep_table/sink_left | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 177 | INT-B-077 | 商用三槽洗锅台 | commercial_pot_wash_station/three_sink | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 178 | INT-B-078 | 带保温灯出餐台 | commercial_pass_counter/heat_lamp | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 179 | INT-B-079 | 餐盘保温柜 | commercial_plate_warmer/cabinet | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 180 | INT-B-080 | 餐具回收分类台 | commercial_dish_return_station/sorting_bins | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 181 | INT-B-081 | 揭盖式商用洗碗机 | commercial_dishwasher_hood/liftup | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 182 | INT-B-082 | 吧台制冰机 | commercial_ice_machine/under_counter | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 183 | INT-B-083 | 多口饮品分配机 | commercial_beverage_dispenser/multi_tap | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 184 | INT-B-084 | 汽水出液枪台 | commercial_soda_gun_station/bar | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 185 | INT-B-085 | 酒吧双层瓶架 | bar_bottle_speed_rail/two_tier | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 186 | INT-B-086 | 吧台洗杯器 | bar_glass_rinse_station/countertop | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 187 | INT-B-087 | 三头啤酒出液塔 | bar_draught_tap_tower/triple | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 188 | INT-B-088 | 酒吧背光瓶架墙 | bar_backlit_bottle_wall/modular | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 189 | INT-B-089 | 吧台客人脚踏杆 | bar_customer_foot_rail/brass | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 190 | INT-B-090 | 自助餐保温餐炉 | buffet_food_warmer/chafing | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 191 | INT-B-091 | 冰槽沙拉自助台 | buffet_cold_salad_bar/ice_well | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 192 | INT-B-092 | 自助餐防喷罩 | buffet_sneeze_guard/glass | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 193 | INT-B-093 | 冷库保温门 | commercial_walkin_coldroom_door/insulated | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 194 | INT-B-094 | 带轮食材储存桶 | restaurant_ingredient_bin/mobile | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 195 | INT-B-095 | 商用厨房隔油池罩 | restaurant_grease_trap/floor_access | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 196 | INT-B-096 | 双眼商用炒锅灶 | commercial_wok_range/dual_burner | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 197 | INT-B-097 | 平面燃气煎台 | commercial_gas_griddle/flat_top | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 198 | INT-B-098 | 餐厅外卖取餐架 | restaurant_delivery_pickup_rack/numbered | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 199 | INT-B-099 | 餐桌吸声屏风 | restaurant_table_divider/acoustic | 餐厅 / 酒吧 / 商用厨房 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 200 | INT-B-100 | 酒店弧形接待柜台 | hotel_reception_counter/curved | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
 
 ## 五、200 个逐项制作与出厂审核任务
 

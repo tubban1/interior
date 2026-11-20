@@ -1,11 +1,9 @@
-# Interior 直接上线 GLB 生产任务书 · 第 2 批（200 模型）
-
-**场景范围**：厨房、卫浴、灯具、软装与功能组件。
-
-**源代码基线**：d5ca1d4036ab9a9a6c2459bb2e7fddc54491bec2；文件包含恰好 200 个可制造目标、逐项建模/审核/优化/发布要求，全部初始为 PLANNED。**本文件不包含虚假的已生成 GLB。**
+# Interior Model Factory V3 · 第 2 批 · 200 个模型任务
 
 
-> **V2 强制新门禁**：这个清单里的 Form 可能只是目录候选，绝不等于已经通过 Registry 注册。每个 Agent 必须读取 AGENT_MODEL_DELIVERY_GATE_V2.txt 并先运行 tools/production/validate_model_submission.py 的 preflight。没有真实 Schema、签收、注册就停止 Blender，状态 BLOCKED_NO_BUILD。交付模型必须运行 handoff；即使结果 HANDOFF_OK_NOT_PUBLISHED 也不是已上线。五阶段、独立审核和七项发布门禁不得省略。模型只有 GLB 文件时绝不算任务完成。
+## 当前唯一执行协议
+
+此任务书仅支持 V3，旧版的兼容性指令、旧验收口径和多余索引均已删除。请先阅读包内 CURRENT_EXECUTION_RULES_V3.txt；用 `tools/validate_model_submission.py` 做 preflight 和 handoff。没有当前 Registry 的准确 Form、参数具体默认值与签收，不允许开始 Blender 正式生产。HANDOFF_OK_NOT_PUBLISHED 不等于上线。每项最终必须完成独立视觉审核、七项发布门禁及运行时证据。
 
 ## 一、正式目标与范围
 
@@ -67,206 +65,206 @@
 
 | 序号 | 任务 ID | 名称 | Family / Form | 场景 | 关键可编辑参数 | 派工阻塞 |
 |---:|---|---|---|---|---|---|
-| 1 | INT-A-201 | 锅具套装 | pan_set/skillet | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 完整参数预检 |
-| 2 | INT-A-202 | 餐垫 | placemat/round | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 完整参数预检 |
-| 3 | INT-A-203 | 摆盘木板 | serving_board/wood | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 完整参数预检 |
-| 4 | INT-A-204 | 茶壶 | teapot/glass | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 完整参数预检 |
-| 5 | INT-A-205 | 水壶 | water_jug/glass | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | 完整参数预检 |
-| 6 | INT-A-206 | 一氧化碳报警器 | co_alarm/wall | 安防 | mount_height_cm, coverage_radius_cm, power_supply | 完整参数预检 |
-| 7 | INT-A-207 | 围栏门锁扣 | fence_gate_latch/self_closing | 安防 | mount_height_cm, coverage_radius_cm, power_supply | 完整参数预检 |
-| 8 | INT-A-208 | 灭火毯 | fire_blanket/pouch | 安防 | mount_height_cm, coverage_radius_cm, power_supply | 完整参数预检 |
-| 9 | INT-A-209 | 桌面中心花饰 | table_centerpiece/floral | 活动/节庆 | occupied_width_cm, height_cm, quantity | 完整参数预检 |
-| 10 | INT-A-210 | 柜门板 | cabinet_front/shaker | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 11 | INT-A-211 | 厨房地柜 | kitchen_base/drawer | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 12 | INT-A-212 | 厨房水龙头 | kitchen_faucet/single_lever | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 13 | INT-A-213 | 厨房中岛 | kitchen_island/storage | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 14 | INT-A-214 | 厨房水槽 | kitchen_sink/double_bowl | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 15 | INT-A-215 | 厨房高柜 | kitchen_tall/pantry | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 16 | INT-A-216 | 厨房吊柜 | kitchen_wall/double_door | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 17 | INT-A-217 | 户外厨房 | outdoor_kitchen/island | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 完整参数预检 |
-| 18 | INT-A-218 | 户外冰箱 | outdoor_refrigerator/portable | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 完整参数预检 |
-| 19 | INT-A-219 | 户外水槽 | outdoor_sink/single | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 完整参数预检 |
-| 20 | INT-A-220 | 披萨烤炉 | pizza_oven/gas | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 完整参数预检 |
-| 21 | INT-A-221 | 浴缸 | bathtub/built_in | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 22 | INT-A-222 | 按摩台 | massage_table/fixed | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | 完整参数预检 |
-| 23 | INT-A-223 | 医药柜 | medicine_cabinet/mirror | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 24 | INT-A-224 | 镜柜 | mirror_cabinet/double | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 25 | INT-A-225 | 淋浴 | shower/walk_in | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 26 | INT-A-226 | 花洒头 | shower_head/rain | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 27 | INT-A-227 | 淋浴隔断 | shower_screen/sliding | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 28 | INT-A-228 | 蒸汽淋浴 | shower_steam/enclosed | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | 完整参数预检 |
-| 29 | INT-A-229 | 水疗长凳 | spa_bench/stone | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | 完整参数预检 |
-| 30 | INT-A-230 | 马桶 | toilet/wall_hung | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 31 | INT-A-231 | 厕纸架 | toilet_paper_holder/wall | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 32 | INT-A-232 | 储能电池柜 | battery_cabinet/floor | 影音/智能设备 | power_w, tilt_deg, orientation_deg | 完整参数预检 |
-| 33 | INT-A-233 | 覆盖物花坛 | mulch_bed/bark | 户外/园林 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 34 | INT-A-234 | 花坛 | flower_bed/annual | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 35 | INT-A-235 | 菜畦 | vegetable_bed/ground | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 36 | INT-A-236 | 挡水墙板 | backsplash/tile | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 37 | INT-A-237 | 烧烤炉 | barbecue_grill/charcoal | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 完整参数预检 |
-| 38 | INT-A-238 | 早餐吧台 | breakfast_bar/peninsula | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 39 | INT-A-239 | 台面 | countertop/L_corner | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 40 | INT-A-240 | 餐具沥水架 | dish_rack/wall | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 41 | INT-A-241 | 篝火坑 | fire_pit/gas | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 完整参数预检 |
-| 42 | INT-A-242 | 食品加工台 | food_prep_station/steel | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 43 | INT-A-243 | 烧烤推车 | grill_trolley/cart | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 完整参数预检 |
-| 44 | INT-A-244 | 户外料理台 | outdoor_counter/steel | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 完整参数预检 |
-| 45 | INT-A-245 | 储藏柜抽拉架 | pantry_pullout/tall | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 46 | INT-A-246 | 抽油烟机 | range_hood/integrated | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 完整参数预检 |
-| 47 | INT-A-247 | 侧炉 | side_burner/single | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 完整参数预检 |
-| 48 | INT-A-248 | 熏炉 | smoker/offset | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | 完整参数预检 |
-| 49 | INT-A-249 | 门 | door/swing | 建筑结构 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 50 | INT-A-250 | 窗 | window/casement | 建筑结构 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 51 | INT-A-251 | 坐浴盆 | bidet/integrated | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 52 | INT-A-252 | 冷水浴池 | cold_plunge/barrel | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | 完整参数预检 |
-| 53 | INT-A-253 | 按摩浴缸 | hot_tub/round | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | 完整参数预检 |
-| 54 | INT-A-254 | 桑拿房 | sauna/barrel | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | 完整参数预检 |
-| 55 | INT-A-255 | 桑拿炉 | sauna_stove/electric | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | 完整参数预检 |
-| 56 | INT-A-256 | 香皂架 | soap_holder/wall | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 57 | INT-A-257 | 蒸汽房 | steam_cabin/single | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | 完整参数预检 |
-| 58 | INT-A-258 | 水龙头 | tap/two_handle | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 59 | INT-A-259 | 毛巾架 | towel_rail/heated | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 60 | INT-A-260 | 浴室柜 | vanity/double | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 61 | INT-A-261 | 洗手盆 | washbasin/wall_hung | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 完整参数预检 |
-| 62 | INT-A-262 | 电动车充电器 | ev_charger/pedestal | 影音/智能设备 | power_w, tilt_deg, orientation_deg | 完整参数预检 |
-| 63 | INT-A-263 | 花园电缆 | garden_cable/buried | 影音/智能设备 | power_w, tilt_deg, orientation_deg | 完整参数预检 |
-| 64 | INT-A-264 | 逆变器 | inverter/freestanding | 影音/智能设备 | power_w, tilt_deg, orientation_deg | 完整参数预检 |
-| 65 | INT-A-265 | 庭院照明变压器 | landscape_transformer/low_voltage | 影音/智能设备 | power_w, tilt_deg, orientation_deg | 完整参数预检 |
-| 66 | INT-A-266 | 户外插座 | outdoor_socket/post | 影音/智能设备 | power_w, tilt_deg, orientation_deg | 完整参数预检 |
-| 67 | INT-A-267 | 沙滩伞 | beach_umbrella/small | 户外/园林 | span_cm, projection_cm, deploy_angle_deg | 完整参数预检 |
-| 68 | INT-A-268 | 鸟浴盆 | birdbath/ground | 户外/园林 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 69 | INT-A-269 | 露台地板 | decking/composite | 户外/园林 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 70 | INT-A-270 | 落水管 | downpipe/round | 户外/园林 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 71 | INT-A-271 | 排水明沟 | drainage_channel/grate | 户外/园林 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 72 | INT-A-272 | 滴头 | drip_emitter/single | 户外/园林 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 73 | INT-A-273 | 车道铺装 | driveway_surface/block | 户外/园林 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 74 | INT-A-274 | 路缘边条 | edging/metal | 户外/园林 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 75 | INT-A-275 | 喷泉 | fountain/freestanding | 户外/园林 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 76 | INT-A-276 | 法式盲沟 | french_drain/gravel | 户外/园林 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 77 | INT-A-277 | 暖气片 | radiator/vertical | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 78 | INT-A-278 | 攀爬藤蔓 | climbing_vine/arch | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 79 | INT-A-279 | 堆肥土 | compost_soil/bag | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 80 | INT-A-280 | 绿色屋顶 | green_roof/meadow | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 81 | INT-A-281 | 地被植物 | groundcover/creeping | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 82 | INT-A-282 | 树篱 | hedge/clipped | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 83 | INT-A-283 | 香草园 | herb_garden/bed | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 84 | INT-A-284 | 草坪 | lawn/artificial | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 85 | INT-A-285 | 岩石花园 | rock_garden/alpine | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 86 | INT-A-286 | 灌木 | shrub/rounded | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 87 | INT-A-287 | 多肉花园 | succulent_garden/pot | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 88 | INT-A-288 | 吸声板 | acoustic_panel/slat | 建筑结构 | surface_length_cm, width_cm, finish_thickness_cm | 完整参数预检 |
-| 89 | INT-A-289 | 门牌 | address_sign/freestanding | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 90 | INT-A-290 | 阳台护栏 | balcony_guardrail/glass | 建筑结构 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 91 | INT-A-291 | 阳台屏风 | balcony_screen/fabric | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 92 | INT-A-292 | 梁 | beam/boxed | 建筑结构 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 93 | INT-A-293 | 嵌入式壁龛 | built_in_niche/arch | 建筑结构 | surface_length_cm, width_cm, finish_thickness_cm | 完整参数预检 |
-| 94 | INT-A-294 | 车棚 | carport/single | 建筑结构 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 95 | INT-A-295 | 天花板 | ceiling_panel/flat | 建筑结构 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 96 | INT-A-296 | 天花砖 | ceiling_tile/grid | 建筑结构 | surface_length_cm, width_cm, finish_thickness_cm | 完整参数预检 |
-| 97 | INT-A-297 | 柱 | column/rect | 建筑结构 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 98 | INT-A-298 | 露台栏杆 | deck_railing/glass | 建筑结构 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 99 | INT-A-299 | 车道大门 | driveway_gate/sliding | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 100 | INT-A-300 | 围栏 | fence/mesh | 建筑结构 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 101 | INT-A-301 | 地面饰面 | floor_finish/plank | 建筑结构 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 102 | INT-A-302 | 地面过渡条 | floor_transition_strip/metal | 建筑结构 | surface_length_cm, width_cm, finish_thickness_cm | 完整参数预检 |
-| 103 | INT-A-303 | 石笼 | gabion/rect | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 104 | INT-A-304 | 花园拱架 | garden_arch/metal | 建筑结构 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 105 | INT-A-305 | 花园门 | garden_gate/double | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 106 | INT-A-306 | 花园工具棚 | garden_shed/panel | 建筑结构 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 107 | INT-A-307 | 庭院墙 | garden_wall/masonry | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 108 | INT-A-308 | 空调 | air_conditioner/split_wall | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 109 | INT-A-309 | 空气换热器 | air_exchanger/ceiling | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 110 | INT-A-310 | 吊扇 | ceiling_fan/five_blade | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 111 | INT-A-311 | 烟囱 | chimney/flue | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 112 | INT-A-312 | 自动开门器 | door_automation/sliding | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 113 | INT-A-313 | 闭门器 | door_closer/concealed | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 114 | INT-A-314 | 风管 | duct/rect | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 115 | INT-A-315 | 壁炉 | fireplace/electric | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 116 | INT-A-316 | 热泵 | heat_pump/indoor | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 117 | INT-A-317 | 温控器 | thermostat/wall | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 118 | INT-A-318 | 地暖系统 | underfloor_heating/heating_zone | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 119 | INT-A-319 | 通风格栅 | vent_grille/round | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 120 | INT-A-320 | 出风口 | vent_register/floor | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 121 | INT-A-321 | 户外坐垫罩 | outdoor_cushion_cover/single | 活动/节庆 | light_clearance_cm, wind_load, anchor_type | 完整参数预检 |
-| 122 | INT-A-322 | 无障碍标识 | accessibility_sign/floor | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 123 | INT-A-323 | 安全抓杆 | grab_bar/straight | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 124 | INT-A-324 | 扶手 | handrail/guard | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 125 | INT-A-325 | 平台升降机 | platform_lift/incline | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 126 | INT-A-326 | 楼梯升降机 | stair_lift/platform | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 127 | INT-A-327 | 楼梯防滑踏鼻 | stair_nosing/straight | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 128 | INT-A-328 | 风铃 | decorative_wind_chime/metal | 活动/节庆 | light_clearance_cm, wind_load, anchor_type | 完整参数预检 |
-| 129 | INT-A-329 | 花园旗帜 | garden_flag/post | 活动/节庆 | light_clearance_cm, wind_load, anchor_type | 完整参数预检 |
-| 130 | INT-A-330 | 花园雕塑 | garden_sculpture/metal | 活动/节庆 | light_clearance_cm, wind_load, anchor_type | 完整参数预检 |
-| 131 | INT-A-331 | 电动升降床 | adjustable_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 132 | INT-A-332 | 床裙 | bed_skirt/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 133 | INT-A-333 | 床帐篷 | bed_tent/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 134 | INT-A-334 | 折叠行军床 | camp_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 135 | INT-A-335 | 切斯特菲尔德沙发 | chesterfield_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 136 | INT-A-336 | 落地沙发 | floor_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 137 | INT-A-337 | 折叠客床 | folding_guest_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 138 | INT-A-338 | 四柱床 | four_poster_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 139 | INT-A-339 | 日式蒲团沙发 | futon_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 140 | INT-A-340 | 游戏沙发 | gaming_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 141 | INT-A-341 | 壁床 | murphy_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 142 | INT-A-342 | 电动躺椅沙发 | reclining_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 143 | INT-A-343 | 组合转角沙发 | sectional_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 144 | INT-A-344 | 榻榻米床 | tatami_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 145 | INT-A-345 | 抽拉子床 | trundle_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 146 | INT-A-346 | 直臂沙发 | tuxedo_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 147 | INT-A-347 | 膝上桌 | lap_desk/rect | 茶几/边几 | top_width_cm, top_depth_cm, top_height_cm | 新 Form 审核 |
-| 148 | INT-A-348 | 小型临时书桌 | occasional_desk/rect | 茶几/边几 | top_width_cm, top_depth_cm, top_height_cm | 新 Form 审核 |
-| 149 | INT-A-349 | 建筑线性灯 | architectural_linear_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 150 | INT-A-350 | 书柜 | bookcase/standard | 收纳/柜体 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 151 | INT-A-351 | 线形吸顶灯 | ceiling_light_bar/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 152 | INT-A-352 | 顶棚储物平台 | ceiling_storage_platform/freestanding | 收纳/柜体 | tool_load_kg, storage_clearance_cm, vehicle_clearance_cm | 新 Form 审核 |
-| 153 | INT-A-353 | 衣柜抽屉内胆 | closet_drawer_insert/standard | 收纳/柜体 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 154 | INT-A-354 | 玄关高柜 | entryway_storage_tower/freestanding | 收纳/柜体 | width_cm, depth_cm, mounting_height_cm | 新 Form 审核 |
-| 155 | INT-A-355 | 吸顶灯 | flush_mount_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 156 | INT-A-356 | 车库门电机 | garage_door_opener/single_panel | 收纳/柜体 | tool_load_kg, storage_clearance_cm, vehicle_clearance_cm | 新 Form 审核 |
-| 157 | INT-A-357 | 走廊地毯 | hallway_rug/standard | 收纳/柜体 | width_cm, depth_cm, mounting_height_cm | 新 Form 审核 |
-| 158 | INT-A-358 | 灯泡 | light_bulb/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 159 | INT-A-359 | 药品储物盒 | medicine_storage/freestanding | 收纳/柜体 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 160 | INT-A-360 | 组合储物墙 | modular_storage_wall/wall_mount | 收纳/柜体 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 161 | INT-A-361 | 感应灯 | motion_sensor_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 162 | INT-A-362 | 小夜灯 | night_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 163 | INT-A-363 | 车库吊架 | overhead_storage_rack/freestanding | 收纳/柜体 | tool_load_kg, storage_clearance_cm, vehicle_clearance_cm | 新 Form 审核 |
-| 164 | INT-A-364 | 吊灯 | pendant_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 165 | INT-A-365 | 画灯 | picture_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 166 | INT-A-366 | 抽拉收纳柜 | pullout_drawer_unit/standard | 收纳/柜体 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 167 | INT-A-367 | 阅读灯 | reading_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 168 | INT-A-368 | 灯带绳灯 | rope_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 169 | INT-A-369 | 半吸顶灯 | semi_flush_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 170 | INT-A-370 | 太阳能步道灯 | solar_path_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 171 | INT-A-371 | 便携作业照明灯 | task_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 172 | INT-A-372 | 轨道灯 | track_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 173 | INT-A-373 | 橱柜底灯 | under_cabinet_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 174 | INT-A-374 | 蒸烤一体机 | combi_oven/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 175 | INT-A-375 | 蒸箱 | steam_oven/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | 新 Form 审核 |
-| 176 | INT-A-376 | 餐具抽屉 | cutlery_drawer/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 新 Form 审核 |
-| 177 | INT-A-377 | 抽屉分隔件 | drawer_divider/straight | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 新 Form 审核 |
-| 178 | INT-A-378 | 厨余收集桶 | kitchen_compost_caddy/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 新 Form 审核 |
-| 179 | INT-A-379 | 厨房底座 | kitchen_plinth/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 新 Form 审核 |
-| 180 | INT-A-380 | 吊锅架 | kitchen_pot_rack/freestanding | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 新 Form 审核 |
-| 181 | INT-A-381 | 厨房挂杆 | kitchen_rail/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 新 Form 审核 |
-| 182 | INT-A-382 | 刀具抽屉内衬 | knife_drawer_insert/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 新 Form 审核 |
-| 183 | INT-A-383 | 水槽下整理架 | under_sink_organizer/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | 新 Form 审核 |
-| 184 | INT-A-384 | 床边收纳袋 | bedside_caddy/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 185 | INT-A-385 | 床侧护栏 | bedside_rail/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 186 | INT-A-386 | 弹簧床底 | box_spring/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | 新 Form 审核 |
-| 187 | INT-A-387 | 长排座椅 | church_pew/standard | 座椅/软包 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 188 | INT-A-388 | 双人小沙发 | loveseat/standard | 座椅/软包 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 189 | INT-A-389 | 双人长靠椅 | settee/standard | 座椅/软包 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 190 | INT-A-390 | 桑拿香薰碗 | aromatherapy_sauna_bowl/standard | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | 新 Form 审核 |
-| 191 | INT-A-391 | 浴室镜灯 | bathroom_mirror_light/wall_mount | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | 新 Form 审核 |
-| 192 | INT-A-392 | 套叠边几 | nesting_tables/rect | 茶几/边几 | top_width_cm, top_depth_cm, top_height_cm | 新 Form 审核 |
-| 193 | INT-A-393 | 枝形吊灯 | chandelier/standard | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 194 | INT-A-394 | 应急手电 | emergency_torch/standard | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 195 | INT-A-395 | 落地上照灯 | floor_uplighter/single | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 196 | INT-A-396 | LED平板灯 | led_panel/standard | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 197 | INT-A-397 | LED灯管 | led_tube/standard | 照明 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 198 | INT-A-398 | 床幔 | bed_canopy/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 199 | INT-A-399 | 隔热手套 | oven_mitt/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
-| 200 | INT-A-400 | 沙发套 | sofa_slipcover/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | 新 Form 审核 |
+| 1 | INT-A-201 | 锅具套装 | pan_set/skillet | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 2 | INT-A-202 | 餐垫 | placemat/round | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 3 | INT-A-203 | 摆盘木板 | serving_board/wood | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 4 | INT-A-204 | 茶壶 | teapot/glass | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 5 | INT-A-205 | 水壶 | water_jug/glass | 桌面/器皿 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 6 | INT-A-206 | 一氧化碳报警器 | co_alarm/wall | 安防 | mount_height_cm, coverage_radius_cm, power_supply | Form注册+参数签收 |
+| 7 | INT-A-207 | 围栏门锁扣 | fence_gate_latch/self_closing | 安防 | mount_height_cm, coverage_radius_cm, power_supply | Form注册+参数签收 |
+| 8 | INT-A-208 | 灭火毯 | fire_blanket/pouch | 安防 | mount_height_cm, coverage_radius_cm, power_supply | Form注册+参数签收 |
+| 9 | INT-A-209 | 桌面中心花饰 | table_centerpiece/floral | 活动/节庆 | occupied_width_cm, height_cm, quantity | Form注册+参数签收 |
+| 10 | INT-A-210 | 柜门板 | cabinet_front/shaker | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 11 | INT-A-211 | 厨房地柜 | kitchen_base/drawer | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 12 | INT-A-212 | 厨房水龙头 | kitchen_faucet/single_lever | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 13 | INT-A-213 | 厨房中岛 | kitchen_island/storage | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 14 | INT-A-214 | 厨房水槽 | kitchen_sink/double_bowl | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 15 | INT-A-215 | 厨房高柜 | kitchen_tall/pantry | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 16 | INT-A-216 | 厨房吊柜 | kitchen_wall/double_door | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 17 | INT-A-217 | 户外厨房 | outdoor_kitchen/island | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 18 | INT-A-218 | 户外冰箱 | outdoor_refrigerator/portable | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 19 | INT-A-219 | 户外水槽 | outdoor_sink/single | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 20 | INT-A-220 | 披萨烤炉 | pizza_oven/gas | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 21 | INT-A-221 | 浴缸 | bathtub/built_in | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 22 | INT-A-222 | 按摩台 | massage_table/fixed | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | Form注册+参数签收 |
+| 23 | INT-A-223 | 医药柜 | medicine_cabinet/mirror | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 24 | INT-A-224 | 镜柜 | mirror_cabinet/double | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 25 | INT-A-225 | 淋浴 | shower/walk_in | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 26 | INT-A-226 | 花洒头 | shower_head/rain | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 27 | INT-A-227 | 淋浴隔断 | shower_screen/sliding | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 28 | INT-A-228 | 蒸汽淋浴 | shower_steam/enclosed | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | Form注册+参数签收 |
+| 29 | INT-A-229 | 水疗长凳 | spa_bench/stone | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | Form注册+参数签收 |
+| 30 | INT-A-230 | 马桶 | toilet/wall_hung | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 31 | INT-A-231 | 厕纸架 | toilet_paper_holder/wall | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 32 | INT-A-232 | 储能电池柜 | battery_cabinet/floor | 影音/智能设备 | power_w, tilt_deg, orientation_deg | Form注册+参数签收 |
+| 33 | INT-A-233 | 覆盖物花坛 | mulch_bed/bark | 户外/园林 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 34 | INT-A-234 | 花坛 | flower_bed/annual | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 35 | INT-A-235 | 菜畦 | vegetable_bed/ground | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 36 | INT-A-236 | 挡水墙板 | backsplash/tile | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 37 | INT-A-237 | 烧烤炉 | barbecue_grill/charcoal | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 38 | INT-A-238 | 早餐吧台 | breakfast_bar/peninsula | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 39 | INT-A-239 | 台面 | countertop/L_corner | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 40 | INT-A-240 | 餐具沥水架 | dish_rack/wall | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 41 | INT-A-241 | 篝火坑 | fire_pit/gas | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 42 | INT-A-242 | 食品加工台 | food_prep_station/steel | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 43 | INT-A-243 | 烧烤推车 | grill_trolley/cart | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 44 | INT-A-244 | 户外料理台 | outdoor_counter/steel | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 45 | INT-A-245 | 储藏柜抽拉架 | pantry_pullout/tall | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 46 | INT-A-246 | 抽油烟机 | range_hood/integrated | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 47 | INT-A-247 | 侧炉 | side_burner/single | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 48 | INT-A-248 | 熏炉 | smoker/offset | 厨房/餐饮设备 | appliance_envelope_cm, heat_clearance_cm, gas_electrical_connector | Form注册+参数签收 |
+| 49 | INT-A-249 | 门 | door/swing | 建筑结构 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 50 | INT-A-250 | 窗 | window/casement | 建筑结构 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 51 | INT-A-251 | 坐浴盆 | bidet/integrated | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 52 | INT-A-252 | 冷水浴池 | cold_plunge/barrel | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | Form注册+参数签收 |
+| 53 | INT-A-253 | 按摩浴缸 | hot_tub/round | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | Form注册+参数签收 |
+| 54 | INT-A-254 | 桑拿房 | sauna/barrel | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | Form注册+参数签收 |
+| 55 | INT-A-255 | 桑拿炉 | sauna_stove/electric | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | Form注册+参数签收 |
+| 56 | INT-A-256 | 香皂架 | soap_holder/wall | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 57 | INT-A-257 | 蒸汽房 | steam_cabin/single | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | Form注册+参数签收 |
+| 58 | INT-A-258 | 水龙头 | tap/two_handle | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 59 | INT-A-259 | 毛巾架 | towel_rail/heated | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 60 | INT-A-260 | 浴室柜 | vanity/double | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 61 | INT-A-261 | 洗手盆 | washbasin/wall_hung | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 62 | INT-A-262 | 电动车充电器 | ev_charger/pedestal | 影音/智能设备 | power_w, tilt_deg, orientation_deg | Form注册+参数签收 |
+| 63 | INT-A-263 | 花园电缆 | garden_cable/buried | 影音/智能设备 | power_w, tilt_deg, orientation_deg | Form注册+参数签收 |
+| 64 | INT-A-264 | 逆变器 | inverter/freestanding | 影音/智能设备 | power_w, tilt_deg, orientation_deg | Form注册+参数签收 |
+| 65 | INT-A-265 | 庭院照明变压器 | landscape_transformer/low_voltage | 影音/智能设备 | power_w, tilt_deg, orientation_deg | Form注册+参数签收 |
+| 66 | INT-A-266 | 户外插座 | outdoor_socket/post | 影音/智能设备 | power_w, tilt_deg, orientation_deg | Form注册+参数签收 |
+| 67 | INT-A-267 | 沙滩伞 | beach_umbrella/small | 户外/园林 | span_cm, projection_cm, deploy_angle_deg | Form注册+参数签收 |
+| 68 | INT-A-268 | 鸟浴盆 | birdbath/ground | 户外/园林 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 69 | INT-A-269 | 露台地板 | decking/composite | 户外/园林 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 70 | INT-A-270 | 落水管 | downpipe/round | 户外/园林 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 71 | INT-A-271 | 排水明沟 | drainage_channel/grate | 户外/园林 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 72 | INT-A-272 | 滴头 | drip_emitter/single | 户外/园林 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 73 | INT-A-273 | 车道铺装 | driveway_surface/block | 户外/园林 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 74 | INT-A-274 | 路缘边条 | edging/metal | 户外/园林 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 75 | INT-A-275 | 喷泉 | fountain/freestanding | 户外/园林 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 76 | INT-A-276 | 法式盲沟 | french_drain/gravel | 户外/园林 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 77 | INT-A-277 | 暖气片 | radiator/vertical | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 78 | INT-A-278 | 攀爬藤蔓 | climbing_vine/arch | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 79 | INT-A-279 | 堆肥土 | compost_soil/bag | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 80 | INT-A-280 | 绿色屋顶 | green_roof/meadow | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 81 | INT-A-281 | 地被植物 | groundcover/creeping | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 82 | INT-A-282 | 树篱 | hedge/clipped | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 83 | INT-A-283 | 香草园 | herb_garden/bed | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 84 | INT-A-284 | 草坪 | lawn/artificial | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 85 | INT-A-285 | 岩石花园 | rock_garden/alpine | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 86 | INT-A-286 | 灌木 | shrub/rounded | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 87 | INT-A-287 | 多肉花园 | succulent_garden/pot | 绿植/花艺 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 88 | INT-A-288 | 吸声板 | acoustic_panel/slat | 建筑结构 | surface_length_cm, width_cm, finish_thickness_cm | Form注册+参数签收 |
+| 89 | INT-A-289 | 门牌 | address_sign/freestanding | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 90 | INT-A-290 | 阳台护栏 | balcony_guardrail/glass | 建筑结构 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 91 | INT-A-291 | 阳台屏风 | balcony_screen/fabric | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 92 | INT-A-292 | 梁 | beam/boxed | 建筑结构 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 93 | INT-A-293 | 嵌入式壁龛 | built_in_niche/arch | 建筑结构 | surface_length_cm, width_cm, finish_thickness_cm | Form注册+参数签收 |
+| 94 | INT-A-294 | 车棚 | carport/single | 建筑结构 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 95 | INT-A-295 | 天花板 | ceiling_panel/flat | 建筑结构 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 96 | INT-A-296 | 天花砖 | ceiling_tile/grid | 建筑结构 | surface_length_cm, width_cm, finish_thickness_cm | Form注册+参数签收 |
+| 97 | INT-A-297 | 柱 | column/rect | 建筑结构 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 98 | INT-A-298 | 露台栏杆 | deck_railing/glass | 建筑结构 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 99 | INT-A-299 | 车道大门 | driveway_gate/sliding | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 100 | INT-A-300 | 围栏 | fence/mesh | 建筑结构 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 101 | INT-A-301 | 地面饰面 | floor_finish/plank | 建筑结构 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 102 | INT-A-302 | 地面过渡条 | floor_transition_strip/metal | 建筑结构 | surface_length_cm, width_cm, finish_thickness_cm | Form注册+参数签收 |
+| 103 | INT-A-303 | 石笼 | gabion/rect | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 104 | INT-A-304 | 花园拱架 | garden_arch/metal | 建筑结构 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 105 | INT-A-305 | 花园门 | garden_gate/double | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 106 | INT-A-306 | 花园工具棚 | garden_shed/panel | 建筑结构 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 107 | INT-A-307 | 庭院墙 | garden_wall/masonry | 建筑结构 | boundary_length_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 108 | INT-A-308 | 空调 | air_conditioner/split_wall | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 109 | INT-A-309 | 空气换热器 | air_exchanger/ceiling | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 110 | INT-A-310 | 吊扇 | ceiling_fan/five_blade | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 111 | INT-A-311 | 烟囱 | chimney/flue | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 112 | INT-A-312 | 自动开门器 | door_automation/sliding | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 113 | INT-A-313 | 闭门器 | door_closer/concealed | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 114 | INT-A-314 | 风管 | duct/rect | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 115 | INT-A-315 | 壁炉 | fireplace/electric | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 116 | INT-A-316 | 热泵 | heat_pump/indoor | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 117 | INT-A-317 | 温控器 | thermostat/wall | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 118 | INT-A-318 | 地暖系统 | underfloor_heating/heating_zone | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 119 | INT-A-319 | 通风格栅 | vent_grille/round | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 120 | INT-A-320 | 出风口 | vent_register/floor | 环境/空气 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 121 | INT-A-321 | 户外坐垫罩 | outdoor_cushion_cover/single | 活动/节庆 | light_clearance_cm, wind_load, anchor_type | Form注册+参数签收 |
+| 122 | INT-A-322 | 无障碍标识 | accessibility_sign/floor | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 123 | INT-A-323 | 安全抓杆 | grab_bar/straight | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 124 | INT-A-324 | 扶手 | handrail/guard | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 125 | INT-A-325 | 平台升降机 | platform_lift/incline | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 126 | INT-A-326 | 楼梯升降机 | stair_lift/platform | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 127 | INT-A-327 | 楼梯防滑踏鼻 | stair_nosing/straight | 出入/无障碍 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 128 | INT-A-328 | 风铃 | decorative_wind_chime/metal | 活动/节庆 | light_clearance_cm, wind_load, anchor_type | Form注册+参数签收 |
+| 129 | INT-A-329 | 花园旗帜 | garden_flag/post | 活动/节庆 | light_clearance_cm, wind_load, anchor_type | Form注册+参数签收 |
+| 130 | INT-A-330 | 花园雕塑 | garden_sculpture/metal | 活动/节庆 | light_clearance_cm, wind_load, anchor_type | Form注册+参数签收 |
+| 131 | INT-A-331 | 电动升降床 | adjustable_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 132 | INT-A-332 | 床裙 | bed_skirt/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 133 | INT-A-333 | 床帐篷 | bed_tent/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 134 | INT-A-334 | 折叠行军床 | camp_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 135 | INT-A-335 | 切斯特菲尔德沙发 | chesterfield_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 136 | INT-A-336 | 落地沙发 | floor_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 137 | INT-A-337 | 折叠客床 | folding_guest_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 138 | INT-A-338 | 四柱床 | four_poster_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 139 | INT-A-339 | 日式蒲团沙发 | futon_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 140 | INT-A-340 | 游戏沙发 | gaming_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 141 | INT-A-341 | 壁床 | murphy_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 142 | INT-A-342 | 电动躺椅沙发 | reclining_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 143 | INT-A-343 | 组合转角沙发 | sectional_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 144 | INT-A-344 | 榻榻米床 | tatami_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 145 | INT-A-345 | 抽拉子床 | trundle_bed/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 146 | INT-A-346 | 直臂沙发 | tuxedo_sofa/standard | 座椅/软包 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 147 | INT-A-347 | 膝上桌 | lap_desk/rect | 茶几/边几 | top_width_cm, top_depth_cm, top_height_cm | Form注册+参数签收 |
+| 148 | INT-A-348 | 小型临时书桌 | occasional_desk/rect | 茶几/边几 | top_width_cm, top_depth_cm, top_height_cm | Form注册+参数签收 |
+| 149 | INT-A-349 | 建筑线性灯 | architectural_linear_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 150 | INT-A-350 | 书柜 | bookcase/standard | 收纳/柜体 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 151 | INT-A-351 | 线形吸顶灯 | ceiling_light_bar/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 152 | INT-A-352 | 顶棚储物平台 | ceiling_storage_platform/freestanding | 收纳/柜体 | tool_load_kg, storage_clearance_cm, vehicle_clearance_cm | Form注册+参数签收 |
+| 153 | INT-A-353 | 衣柜抽屉内胆 | closet_drawer_insert/standard | 收纳/柜体 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 154 | INT-A-354 | 玄关高柜 | entryway_storage_tower/freestanding | 收纳/柜体 | width_cm, depth_cm, mounting_height_cm | Form注册+参数签收 |
+| 155 | INT-A-355 | 吸顶灯 | flush_mount_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 156 | INT-A-356 | 车库门电机 | garage_door_opener/single_panel | 收纳/柜体 | tool_load_kg, storage_clearance_cm, vehicle_clearance_cm | Form注册+参数签收 |
+| 157 | INT-A-357 | 走廊地毯 | hallway_rug/standard | 收纳/柜体 | width_cm, depth_cm, mounting_height_cm | Form注册+参数签收 |
+| 158 | INT-A-358 | 灯泡 | light_bulb/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 159 | INT-A-359 | 药品储物盒 | medicine_storage/freestanding | 收纳/柜体 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 160 | INT-A-360 | 组合储物墙 | modular_storage_wall/wall_mount | 收纳/柜体 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 161 | INT-A-361 | 感应灯 | motion_sensor_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 162 | INT-A-362 | 小夜灯 | night_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 163 | INT-A-363 | 车库吊架 | overhead_storage_rack/freestanding | 收纳/柜体 | tool_load_kg, storage_clearance_cm, vehicle_clearance_cm | Form注册+参数签收 |
+| 164 | INT-A-364 | 吊灯 | pendant_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 165 | INT-A-365 | 画灯 | picture_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 166 | INT-A-366 | 抽拉收纳柜 | pullout_drawer_unit/standard | 收纳/柜体 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 167 | INT-A-367 | 阅读灯 | reading_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 168 | INT-A-368 | 灯带绳灯 | rope_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 169 | INT-A-369 | 半吸顶灯 | semi_flush_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 170 | INT-A-370 | 太阳能步道灯 | solar_path_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 171 | INT-A-371 | 便携作业照明灯 | task_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 172 | INT-A-372 | 轨道灯 | track_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 173 | INT-A-373 | 橱柜底灯 | under_cabinet_light/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 174 | INT-A-374 | 蒸烤一体机 | combi_oven/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 175 | INT-A-375 | 蒸箱 | steam_oven/standard | 电器/设备 | external_bbox_cm, door_swing_cm, vent_gap_cm | Form注册+参数签收 |
+| 176 | INT-A-376 | 餐具抽屉 | cutlery_drawer/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 177 | INT-A-377 | 抽屉分隔件 | drawer_divider/straight | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 178 | INT-A-378 | 厨余收集桶 | kitchen_compost_caddy/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 179 | INT-A-379 | 厨房底座 | kitchen_plinth/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 180 | INT-A-380 | 吊锅架 | kitchen_pot_rack/freestanding | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 181 | INT-A-381 | 厨房挂杆 | kitchen_rail/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 182 | INT-A-382 | 刀具抽屉内衬 | knife_drawer_insert/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 183 | INT-A-383 | 水槽下整理架 | under_sink_organizer/standard | 厨房/餐饮设备 | module_width_cm, module_depth_cm, counter_height_cm | Form注册+参数签收 |
+| 184 | INT-A-384 | 床边收纳袋 | bedside_caddy/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 185 | INT-A-385 | 床侧护栏 | bedside_rail/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 186 | INT-A-386 | 弹簧床底 | box_spring/standard | 睡眠家具 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 187 | INT-A-387 | 长排座椅 | church_pew/standard | 座椅/软包 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 188 | INT-A-388 | 双人小沙发 | loveseat/standard | 座椅/软包 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 189 | INT-A-389 | 双人长靠椅 | settee/standard | 座椅/软包 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 190 | INT-A-390 | 桑拿香薰碗 | aromatherapy_sauna_bowl/standard | 卫浴/水暖 | hot_clearance_cm, ventilation_flow, wet_zone | Form注册+参数签收 |
+| 191 | INT-A-391 | 浴室镜灯 | bathroom_mirror_light/wall_mount | 卫浴/水暖 | fixture_width_cm, fixture_depth_cm, mount_height_cm | Form注册+参数签收 |
+| 192 | INT-A-392 | 套叠边几 | nesting_tables/rect | 茶几/边几 | top_width_cm, top_depth_cm, top_height_cm | Form注册+参数签收 |
+| 193 | INT-A-393 | 枝形吊灯 | chandelier/standard | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 194 | INT-A-394 | 应急手电 | emergency_torch/standard | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 195 | INT-A-395 | 落地上照灯 | floor_uplighter/single | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 196 | INT-A-396 | LED平板灯 | led_panel/standard | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 197 | INT-A-397 | LED灯管 | led_tube/standard | 照明 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 198 | INT-A-398 | 床幔 | bed_canopy/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 199 | INT-A-399 | 隔热手套 | oven_mitt/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 200 | INT-A-400 | 沙发套 | sofa_slipcover/rect | 软装/纺织 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
 
 ## 五、200 个逐项制作与出厂审核任务
 

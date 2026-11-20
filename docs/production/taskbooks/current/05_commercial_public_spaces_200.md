@@ -1,11 +1,9 @@
-# Interior 直接上线 GLB 生产任务书 · 第 5 批（200 模型）
-
-**场景范围**：仓储、活动、公共服务和可复用部件。
-
-**源代码基线**：d5ca1d4036ab9a9a6c2459bb2e7fddc54491bec2；文件包含恰好 200 个可制造目标、逐项建模/审核/优化/发布要求，全部初始为 PLANNED。**本文件不包含虚假的已生成 GLB。**
+# Interior Model Factory V3 · 第 5 批 · 200 个模型任务
 
 
-> **V2 强制新门禁**：这个清单里的 Form 可能只是目录候选，绝不等于已经通过 Registry 注册。每个 Agent 必须读取 AGENT_MODEL_DELIVERY_GATE_V2.txt 并先运行 tools/production/validate_model_submission.py 的 preflight。没有真实 Schema、签收、注册就停止 Blender，状态 BLOCKED_NO_BUILD。交付模型必须运行 handoff；即使结果 HANDOFF_OK_NOT_PUBLISHED 也不是已上线。五阶段、独立审核和七项发布门禁不得省略。模型只有 GLB 文件时绝不算任务完成。
+## 当前唯一执行协议
+
+此任务书仅支持 V3，旧版的兼容性指令、旧验收口径和多余索引均已删除。请先阅读包内 CURRENT_EXECUTION_RULES_V3.txt；用 `tools/validate_model_submission.py` 做 preflight 和 handoff。没有当前 Registry 的准确 Form、参数具体默认值与签收，不允许开始 Blender 正式生产。HANDOFF_OK_NOT_PUBLISHED 不等于上线。每项最终必须完成独立视觉审核、七项发布门禁及运行时证据。
 
 ## 一、正式目标与范围
 
@@ -67,206 +65,206 @@
 
 | 序号 | 任务 ID | 名称 | Family / Form | 场景 | 关键可编辑参数 | 派工阻塞 |
 |---:|---|---|---|---|---|---|
-| 1 | INT-B-301 | 展会组合展品台 | expo_modular_stand/product_platform | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 2 | INT-B-302 | 展会绷布隔断 | expo_partition_fabric/tension | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 3 | INT-B-303 | 展会地面过线板 | expo_floor_cable_cover/rubber | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 4 | INT-B-304 | 活动拼装舞台 | event_mobile_stage/modular | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 5 | INT-B-305 | 舞台踏步 | event_stage_steps/four_riser | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 6 | INT-B-306 | 活动演讲台 | event_podium/lectern | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 7 | INT-B-307 | 活动音箱三脚架 | event_sound_speaker_stand/tripod | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 8 | INT-B-308 | 活动灯光桁架 | event_light_truss/straight | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 9 | INT-B-309 | 活动场地人流护栏 | event_crowd_control_barrier/interlock | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 10 | INT-B-310 | 活动检票扫码门 | event_ticket_scan_gate/pedestal | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 11 | INT-B-311 | 公共服务玻璃接待窗口 | public_service_counter/glazed | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 12 | INT-B-312 | 排号自助取号机 | public_number_ticket_kiosk/standing | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 13 | INT-B-313 | 公共排队叫号屏 | public_queue_display_screen/wall | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 14 | INT-B-314 | 大厅五联排等候椅 | public_waiting_chair_bank/five_seat | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 15 | INT-B-315 | 无障碍低位服务台 | public_accessible_service_desk/lowered | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 16 | INT-B-316 | 公共办事立式填写台 | public_document_writing_stand/standing | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 17 | INT-B-317 | 文件投递箱 | public_document_drop_box/lockable | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 18 | INT-B-318 | 公共资料宣传册架 | public_pamphlet_shelf/wall | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 19 | INT-B-319 | 失物招领分类柜 | public_lost_found_cabinet/segmented | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 20 | INT-B-320 | 公共信息自助终端 | public_information_kiosk/touchscreen | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 21 | INT-B-321 | 银行现金柜台窗口 | bank_cashier_window/security | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 22 | INT-B-322 | 银行自助取款机罩 | bank_atm_enclosure/in_wall | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 23 | INT-B-323 | 银行自助存款台 | bank_deposit_counter/recessed | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 24 | INT-B-324 | 银行私密咨询间卡座 | bank_private_consultation_pod/four_person | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 25 | INT-B-325 | 银行排号器立架 | bank_queue_ticket_stand/countertop | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 26 | INT-B-326 | 图书馆自助借还机 | library_self_checkout_machine/single | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 27 | INT-B-327 | 图书消毒柜外观 | library_book_sanitizer/cupboard | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 28 | INT-B-328 | 公共洗手间婴儿护理台 | public_restroom_baby_station/folding | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 29 | INT-B-329 | 公共洗手间感应水龙头 | public_restroom_touchless_faucet/sensor | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 30 | INT-B-330 | 公共场所分类垃圾箱 | public_recycling_bin_bank/multi_stream | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 31 | INT-B-331 | 双面公共指示牌立柱 | public_signage_post/two_sided | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 32 | INT-B-332 | 公共饮水台 | public_drinking_fountain/wall | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 33 | INT-B-333 | 公共衣帽寄存柜台 | public_coat_check_counter/ticketed | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 34 | INT-B-334 | 安检滚筒检查台 | public_security_screening_table/roller | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 35 | INT-B-335 | 公共急救箱壁柜 | public_first_aid_wall_box/sealed | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 36 | INT-B-336 | 书桌 | desk/L_corner | 商业场景可复用的基础家具/设备 | worktop_width_cm, worktop_depth_cm, work_height_cm | 完整参数预检 |
-| 37 | INT-B-337 | 打印机 | printer/desktop | 商业场景可复用的基础家具/设备 | device_size_cm, desk_footprint_cm, cable_clearance_cm | 完整参数预检 |
-| 38 | INT-B-338 | 引体向上杠 | pullup_bar/doorway | 商业场景可复用的基础家具/设备 | working_area_cm, equipment_bbox_cm, motion_clearance_cm | 完整参数预检 |
-| 39 | INT-B-339 | 划船机 | rowing_machine/foldable | 商业场景可复用的基础家具/设备 | working_area_cm, equipment_bbox_cm, motion_clearance_cm | 完整参数预检 |
-| 40 | INT-B-340 | 扫描仪 | scanner/flatbed | 商业场景可复用的基础家具/设备 | device_size_cm, desk_footprint_cm, cable_clearance_cm | 完整参数预检 |
-| 41 | INT-B-341 | 跑步机 | treadmill/folding | 商业场景可复用的基础家具/设备 | working_area_cm, equipment_bbox_cm, motion_clearance_cm | 完整参数预检 |
-| 42 | INT-B-342 | 重量架 | weight_rack/squat | 商业场景可复用的基础家具/设备 | working_area_cm, equipment_bbox_cm, motion_clearance_cm | 完整参数预检 |
-| 43 | INT-B-343 | 靴子沥水盘 | boot_tray/rubber | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, mounting_height_cm | 完整参数预检 |
-| 44 | INT-B-344 | 储物柜 | cabinet/display | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 45 | INT-B-345 | 抽屉柜 | chest_of_drawers/wide | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 46 | INT-B-346 | 衣帽架 | coat_rack/wall_hooks | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 47 | INT-B-347 | 搁板架 | shelf/modular | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 48 | INT-B-348 | 收纳篮 | storage_basket/rect | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 49 | INT-B-349 | 衣柜 | wardrobe/corner | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 50 | INT-B-350 | 扶手椅 | armchair/recliner | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 51 | INT-B-351 | 卡座长凳 | banquette/standard | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 52 | INT-B-352 | 长凳 | bench/dining | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 53 | INT-B-353 | 椅子 | chair/standard | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 新 Form 审核 |
-| 54 | INT-B-354 | 脚凳 | ottoman/square | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 55 | INT-B-355 | 沙发 | sofa/sleeper | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 56 | INT-B-356 | 凳子 | stool/bar | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 57 | INT-B-357 | 蜡烛 | candle/standard | 商业场景可复用的基础家具/设备 | light_position_cm, light_spread_deg, kelvin | 新 Form 审核 |
-| 58 | INT-B-358 | 灯具 | lamp/wall_sconce | 商业场景可复用的基础家具/设备 | light_position_cm, light_spread_deg, kelvin | 完整参数预检 |
-| 59 | INT-B-359 | 灯串 | string_lights/festoon | 商业场景可复用的基础家具/设备 | light_position_cm, light_spread_deg, kelvin | 完整参数预检 |
-| 60 | INT-B-360 | 餐桌 | table/new_rect | 商业场景可复用的基础家具/设备 | top_width_cm, top_depth_cm, table_height_cm | 新 Form 审核 |
-| 61 | INT-B-361 | 冷水瓶 | carafe/glass | 商业场景可复用的基础家具/设备 | diameter_cm, height_cm, capacity_ml | 完整参数预检 |
-| 62 | INT-B-362 | 餐具套装 | tableware/place_setting | 商业场景可复用的基础家具/设备 | diameter_cm, height_cm, capacity_ml | 完整参数预检 |
-| 63 | INT-B-363 | 托盘 | tray/handled | 商业场景可复用的基础家具/设备 | diameter_cm, height_cm, capacity_ml | 完整参数预检 |
-| 64 | INT-B-364 | 窗帘 | curtain/pleated | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | 完整参数预检 |
-| 65 | INT-B-365 | 靠垫 | cushion/bolster | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | 完整参数预检 |
-| 66 | INT-B-366 | 地垫 | floor_mat/bath | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | 完整参数预检 |
-| 67 | INT-B-367 | 地毯 | rug/irregular | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | 完整参数预检 |
-| 68 | INT-B-368 | 桌布 | tablecloth/runner | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | 完整参数预检 |
-| 69 | INT-B-369 | 盖毯 | throw/knitted | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | 完整参数预检 |
-| 70 | INT-B-370 | 智能温控器 | smart_thermostat/wall | 商业场景可复用的基础家具/设备 | screen_width_cm, mount_height_cm, view_distance_cm | 完整参数预检 |
-| 71 | INT-B-371 | 太阳能灯笼 | solar_lantern/post | 商业场景可复用的基础家具/设备 | power_w, tilt_deg, orientation_deg | 完整参数预检 |
-| 72 | INT-B-372 | 光伏板 | solar_panel/roof | 商业场景可复用的基础家具/设备 | power_w, tilt_deg, orientation_deg | 完整参数预检 |
-| 73 | INT-B-373 | 太阳能水泵 | solar_water_pump/pond | 商业场景可复用的基础家具/设备 | power_w, tilt_deg, orientation_deg | 完整参数预检 |
-| 74 | INT-B-374 | 低音炮 | subwoofer/cube | 商业场景可复用的基础家具/设备 | screen_width_cm, mount_height_cm, view_distance_cm | 完整参数预检 |
-| 75 | INT-B-375 | 气象站 | weather_station/roof | 商业场景可复用的基础家具/设备 | power_w, tilt_deg, orientation_deg | 完整参数预检 |
-| 76 | INT-B-376 | 灭火器 | fire_extinguisher/portable | 商业场景可复用的基础家具/设备 | mount_height_cm, coverage_radius_cm, power_supply | 完整参数预检 |
-| 77 | INT-B-377 | 泳池盖 | pool_cover/slatted | 商业场景可复用的基础家具/设备 | mount_height_cm, coverage_radius_cm, power_supply | 完整参数预检 |
-| 78 | INT-B-378 | 安防传感器 | security_sensor/door_window | 商业场景可复用的基础家具/设备 | mount_height_cm, coverage_radius_cm, power_supply | 完整参数预检 |
-| 79 | INT-B-379 | 烟雾报警器 | smoke_detector/ceiling | 商业场景可复用的基础家具/设备 | mount_height_cm, coverage_radius_cm, power_supply | 完整参数预检 |
-| 80 | INT-B-380 | 消防喷淋头 | sprinkler_head/ceiling | 商业场景可复用的基础家具/设备 | mount_height_cm, coverage_radius_cm, power_supply | 完整参数预检 |
-| 81 | INT-B-381 | 大门 | gate/swing | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 82 | INT-B-382 | 凉亭 | gazebo/open | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 83 | INT-B-383 | 玻璃砖墙 | glass_block_wall/straight | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | 完整参数预检 |
-| 84 | INT-B-384 | 玻璃隔断 | glass_partition/fixed | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 85 | INT-B-385 | 温室 | greenhouse/lean_to | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 86 | INT-B-386 | 绿篱屏障 | hedge_screen/living | 商业场景可复用的基础家具/设备 | boundary_length_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 87 | INT-B-387 | 保温板 | insulation_panel/rigid | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | 完整参数预检 |
-| 88 | INT-B-388 | 阁楼检修口 | loft_hatch/hinged | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 89 | INT-B-389 | 信箱立柱 | mailbox_post/single | 商业场景可复用的基础家具/设备 | boundary_length_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 90 | INT-B-390 | 装饰线条 | molding/crown | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | 完整参数预检 |
-| 91 | INT-B-391 | 户外楼梯 | outdoor_stair/wood | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 92 | INT-B-392 | 隔断屏风 | partition_screen/folding | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | 完整参数预检 |
-| 93 | INT-B-393 | 花架廊 | pergola/wood_post | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 94 | INT-B-394 | 隐私墙 | privacy_wall/screen | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 95 | INT-B-395 | 地产围栏 | property_fence/solid | 商业场景可复用的基础家具/设备 | boundary_length_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 96 | INT-B-396 | 坡道 | ramp/straight | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 97 | INT-B-397 | 挡土墙 | retaining_wall/block | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 98 | INT-B-398 | 屋顶天窗 | roof_skylight/fixed | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 99 | INT-B-399 | 防撞立柱 | security_bollard/fixed | 商业场景可复用的基础家具/设备 | boundary_length_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 100 | INT-B-400 | 踢脚线 | skirting/straight | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 101 | INT-B-401 | 楼梯扶手栏杆 | stair_rail/glass | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 102 | INT-B-402 | 楼梯 | staircase/straight | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 103 | INT-B-403 | 门槛 | threshold/flush | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 104 | INT-B-404 | 攀爬绿墙 | trellis_wall/lattice | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | 完整参数预检 |
-| 105 | INT-B-405 | 墙面板 | wall_panel/slat | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 106 | INT-B-406 | 墙体构件 | wall_segment/straight | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | 完整参数预检 |
-| 107 | INT-B-407 | 墙砖 | wall_tile/square | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | 完整参数预检 |
-| 108 | INT-B-408 | 墙纸 | wallpaper/roll | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | 完整参数预检 |
-| 109 | INT-B-409 | 高压清洗机 | pressure_washer/portable | 商业场景可复用的基础家具/设备 | tool_length_cm, storage_footprint_cm, maintenance_clearance_cm | 完整参数预检 |
-| 110 | INT-B-410 | 垃圾回收站 | recycling_station/dual_bin | 商业场景可复用的基础家具/设备 | bay_width_cm, service_gap_cm, access_clearance_cm | 完整参数预检 |
-| 111 | INT-B-411 | 垃圾桶 | trash_bin/pedal | 商业场景可复用的基础家具/设备 | bay_width_cm, service_gap_cm, access_clearance_cm | 完整参数预检 |
-| 112 | INT-B-412 | 垃圾分类箱 | waste_sorting_unit/under_sink | 商业场景可复用的基础家具/设备 | tool_length_cm, storage_footprint_cm, maintenance_clearance_cm | 完整参数预检 |
-| 113 | INT-B-413 | 浇水壶 | watering_can/metal | 商业场景可复用的基础家具/设备 | tool_length_cm, storage_footprint_cm, maintenance_clearance_cm | 完整参数预检 |
-| 114 | INT-B-414 | 干湿两用吸尘机 | wet_vac/compact | 商业场景可复用的基础家具/设备 | tool_length_cm, storage_footprint_cm, maintenance_clearance_cm | 完整参数预检 |
-| 115 | INT-B-415 | 门槛过渡条 | threshold_transition/flush | 商业场景可复用的基础家具/设备 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 116 | INT-B-416 | 导向标识 | wayfinding_marker/floor | 商业场景可复用的基础家具/设备 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 117 | INT-B-417 | 轮椅坡道 | wheelchair_ramp/straight | 商业场景可复用的基础家具/设备 | passage_clear_cm, turning_circle_cm, ramp_grade | 完整参数预检 |
-| 118 | INT-B-418 | 柴炉 | wood_stove/freestanding | 商业场景可复用的基础家具/设备 | device_bbox_cm, airflow_vector, duct_diameter_cm | 完整参数预检 |
-| 119 | INT-B-419 | 花园小径 | garden_path/stepping_stone | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 120 | INT-B-420 | 花园台阶 | garden_steps/slab | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 121 | INT-B-421 | 花园龙头 | garden_tap/wall | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 122 | INT-B-422 | 花园垃圾桶 | garden_waste_bin/round | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | 完整参数预检 |
-| 123 | INT-B-423 | 凉亭天幕 | gazebo_canopy/square | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | 完整参数预检 |
-| 124 | INT-B-424 | 地面稳定网格 | ground_grid/grass_grid | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 125 | INT-B-425 | 天沟 | gutter/half_round | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 126 | INT-B-426 | 灌溉管道 | irrigation_pipe/drip | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 127 | INT-B-427 | 灌溉阀箱 | irrigation_valve_box/round | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 128 | INT-B-428 | 柴火棚 | log_store/open | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | 完整参数预检 |
-| 129 | INT-B-429 | 户外铺垫 | outdoor_matting/tile | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 130 | INT-B-430 | 户外工具架 | outdoor_tool_rack/wall | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | 完整参数预检 |
-| 131 | INT-B-431 | 遮阳伞 | parasol/center_pole | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | 完整参数预检 |
-| 132 | INT-B-432 | 包裹投递箱 | parcel_drop_box/wall | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | 完整参数预检 |
-| 133 | INT-B-433 | 露台铺装 | patio_paving/slab | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 134 | INT-B-434 | 凉亭遮阳顶 | pergola_roof/louvered | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | 完整参数预检 |
-| 135 | INT-B-435 | 宠物洗澡站 | pet_washing_station/ground | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | 完整参数预检 |
-| 136 | INT-B-436 | 池塘 | pond/lined | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 137 | INT-B-437 | 泳池 | pool/plunge | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 138 | INT-B-438 | 泳池过滤器 | pool_filter/cartridge | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 139 | INT-B-439 | 泳池梯 | pool_ladder/fixed | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 140 | INT-B-440 | 泳池水泵 | pool_pump/above_ground | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 141 | INT-B-441 | 泳池安全盖 | pool_safety_cover/rigid | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 142 | INT-B-442 | 泳池浮渣器 | pool_skimmer/surface | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 143 | INT-B-443 | 户外隐私屏风 | privacy_screen/folding | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | 完整参数预检 |
-| 144 | INT-B-444 | 雨水桶 | rain_barrel/round | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 145 | INT-B-445 | 雨链 | rain_chain/cup | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 146 | INT-B-446 | 抬高平台 | raised_terrace/timber | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 147 | INT-B-447 | 伸缩遮阳篷 | retractable_awning/wall | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | 完整参数预检 |
-| 148 | INT-B-448 | 屋顶露台支座 | roof_terrace_pedestal/adjustable | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | 完整参数预检 |
-| 149 | INT-B-449 | 遮阳帆 | shade_sail/triangular | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | 完整参数预检 |
-| 150 | INT-B-450 | 渗水坑 | soakaway/crate | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 151 | INT-B-451 | 水疗池 | spa_tub/inflatable | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 152 | INT-B-452 | 喷灌器 | sprinkler/pop_up | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 153 | INT-B-453 | 日光躺椅 | sun_lounger/adjustable | 商业场景可复用的基础家具/设备 | ground_footprint_cm, weather_exposure, anchor_type | 完整参数预检 |
-| 154 | INT-B-454 | 遮阳架 | sunshade_frame/free_standing | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | 完整参数预检 |
-| 155 | INT-B-455 | 地表排水口 | surface_drain/channel | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 156 | INT-B-456 | 户外垂直卷帘 | vertical_outdoor_blind/roller | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | 完整参数预检 |
-| 157 | INT-B-457 | 蓄雨桶 | water_butt/tank | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 158 | INT-B-458 | 水渠 | water_channel/linear | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 159 | INT-B-459 | 浇水定时器 | water_timer/hose | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | 完整参数预检 |
-| 160 | INT-B-460 | 瀑布 | waterfall/rock | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | 完整参数预检 |
-| 161 | INT-B-461 | 垃圾桶棚 | wheelie_bin_shelter/single | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | 完整参数预检 |
-| 162 | INT-B-462 | 镜子 | mirror/arched | 商业场景可复用的基础家具/设备 | width_cm, height_cm, frame_width_cm | 完整参数预检 |
-| 163 | INT-B-463 | 相框 | picture_frame/round | 商业场景可复用的基础家具/设备 | width_cm, height_cm, frame_width_cm | 完整参数预检 |
-| 164 | INT-B-464 | 床头柜 | bedside_table/open | 商业场景可复用的基础家具/设备 | top_width_cm, top_depth_cm, top_height_cm | 完整参数预检 |
-| 165 | INT-B-465 | 茶几 | coffee_table/lift_top | 商业场景可复用的基础家具/设备 | top_width_cm, top_depth_cm, top_height_cm | 完整参数预检 |
-| 166 | INT-B-466 | 玄关条桌 | console_table/drawer | 商业场景可复用的基础家具/设备 | top_width_cm, top_depth_cm, top_height_cm | 完整参数预检 |
-| 167 | INT-B-467 | 边几 | side_table/rect | 商业场景可复用的基础家具/设备 | top_width_cm, top_depth_cm, top_height_cm | 完整参数预检 |
-| 168 | INT-B-468 | 鲜花 | flowers/cut_bundle | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | 完整参数预检 |
-| 169 | INT-B-469 | 盆栽植物 | plant/tall_tree | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | 完整参数预检 |
-| 170 | INT-B-470 | 花盆 | plant_pot/square | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | 完整参数预检 |
-| 171 | INT-B-471 | 玻璃生态瓶 | terrarium/glass_dome | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | 完整参数预检 |
-| 172 | INT-B-472 | 修剪造型植物 | topiary/sphere | 商业场景可复用的基础家具/设备 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 173 | INT-B-473 | 树 | tree/deciduous | 商业场景可复用的基础家具/设备 | planting_density, root_depth_cm, canopy_cm | 完整参数预检 |
-| 174 | INT-B-474 | 攀爬花架 | trellis/fan | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | 完整参数预检 |
-| 175 | INT-B-475 | 花瓶 | vase/tabletop | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | 新 Form 审核 |
-| 176 | INT-B-476 | 垂直花园 | vertical_garden/living_wall | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | 完整参数预检 |
-| 177 | INT-B-477 | 书挡 | bookend/single | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 178 | INT-B-478 | 书本 | books/open | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 179 | INT-B-479 | 钟表 | clock/mantel | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 180 | INT-B-480 | 钢琴 | piano/upright | 商业场景可复用的基础家具/设备 | instrument_bbox_cm, playing_clearance_cm, mount_type | 完整参数预检 |
-| 181 | INT-B-481 | 雕塑 | sculpture/abstract | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 182 | INT-B-482 | 缝纫机 | sewing_machine/tabletop | 商业场景可复用的基础家具/设备 | instrument_bbox_cm, playing_clearance_cm, mount_type | 完整参数预检 |
-| 183 | INT-B-483 | 雨伞架 | umbrella_stand/round | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | 完整参数预检 |
-| 184 | INT-B-484 | 游戏垫 | play_mat/foam_tile | 商业场景可复用的基础家具/设备 | reach_height_cm, load_kg, anti_tip | 完整参数预检 |
-| 185 | INT-B-485 | 游戏小屋 | playhouse/wood | 商业场景可复用的基础家具/设备 | play_zone_cm, fall_height_cm, safety_clearance_cm | 完整参数预检 |
-| 186 | INT-B-486 | 儿童游戏围栏 | playpen/foldable | 商业场景可复用的基础家具/设备 | reach_height_cm, load_kg, anti_tip | 完整参数预检 |
-| 187 | INT-B-487 | 沙坑 | sandbox/rect | 商业场景可复用的基础家具/设备 | play_zone_cm, fall_height_cm, safety_clearance_cm | 完整参数预检 |
-| 188 | INT-B-488 | 滑梯 | slide/freestanding | 商业场景可复用的基础家具/设备 | play_zone_cm, fall_height_cm, safety_clearance_cm | 完整参数预检 |
-| 189 | INT-B-489 | 秋千架 | swing_set/single | 商业场景可复用的基础家具/设备 | play_zone_cm, fall_height_cm, safety_clearance_cm | 完整参数预检 |
-| 190 | INT-B-490 | 蹦床 | trampoline/round | 商业场景可复用的基础家具/设备 | play_zone_cm, fall_height_cm, safety_clearance_cm | 完整参数预检 |
-| 191 | INT-B-491 | 气球 | balloon/arch | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | 完整参数预检 |
-| 192 | INT-B-492 | 横幅 | banner/flag | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | 完整参数预检 |
-| 193 | INT-B-493 | 床 | bed/storage | 商业场景可复用的基础家具/设备 | sleep_width_cm, sleep_length_cm, frame_width_cm | 完整参数预检 |
-| 194 | INT-B-494 | 蛋糕 | cake/standard | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | 新 Form 审核 |
-| 195 | INT-B-495 | 装饰彩带 | garland/foliage | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | 完整参数预检 |
-| 196 | INT-B-496 | 礼物盒 | gift_box/cylinder | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | 完整参数预检 |
-| 197 | INT-B-497 | 节庆树 | holiday_tree/tabletop | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | 完整参数预检 |
-| 198 | INT-B-498 | 灯笼 | lantern/paper | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | 完整参数预检 |
-| 199 | INT-B-499 | 挂饰 | ornament/bauble | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | 完整参数预检 |
-| 200 | INT-B-500 | 户外节庆灯 | outdoor_festival_lights/festoon | 商业场景可复用的基础家具/设备 | light_clearance_cm, wind_load, anchor_type | 完整参数预检 |
+| 1 | INT-B-301 | 展会组合展品台 | expo_modular_stand/product_platform | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 2 | INT-B-302 | 展会绷布隔断 | expo_partition_fabric/tension | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 3 | INT-B-303 | 展会地面过线板 | expo_floor_cable_cover/rubber | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 4 | INT-B-304 | 活动拼装舞台 | event_mobile_stage/modular | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 5 | INT-B-305 | 舞台踏步 | event_stage_steps/four_riser | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 6 | INT-B-306 | 活动演讲台 | event_podium/lectern | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 7 | INT-B-307 | 活动音箱三脚架 | event_sound_speaker_stand/tripod | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 8 | INT-B-308 | 活动灯光桁架 | event_light_truss/straight | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 9 | INT-B-309 | 活动场地人流护栏 | event_crowd_control_barrier/interlock | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 10 | INT-B-310 | 活动检票扫码门 | event_ticket_scan_gate/pedestal | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 11 | INT-B-311 | 公共服务玻璃接待窗口 | public_service_counter/glazed | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 12 | INT-B-312 | 排号自助取号机 | public_number_ticket_kiosk/standing | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 13 | INT-B-313 | 公共排队叫号屏 | public_queue_display_screen/wall | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 14 | INT-B-314 | 大厅五联排等候椅 | public_waiting_chair_bank/five_seat | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 15 | INT-B-315 | 无障碍低位服务台 | public_accessible_service_desk/lowered | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 16 | INT-B-316 | 公共办事立式填写台 | public_document_writing_stand/standing | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 17 | INT-B-317 | 文件投递箱 | public_document_drop_box/lockable | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 18 | INT-B-318 | 公共资料宣传册架 | public_pamphlet_shelf/wall | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 19 | INT-B-319 | 失物招领分类柜 | public_lost_found_cabinet/segmented | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 20 | INT-B-320 | 公共信息自助终端 | public_information_kiosk/touchscreen | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 21 | INT-B-321 | 银行现金柜台窗口 | bank_cashier_window/security | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 22 | INT-B-322 | 银行自助取款机罩 | bank_atm_enclosure/in_wall | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 23 | INT-B-323 | 银行自助存款台 | bank_deposit_counter/recessed | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 24 | INT-B-324 | 银行私密咨询间卡座 | bank_private_consultation_pod/four_person | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 25 | INT-B-325 | 银行排号器立架 | bank_queue_ticket_stand/countertop | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 26 | INT-B-326 | 图书馆自助借还机 | library_self_checkout_machine/single | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 27 | INT-B-327 | 图书消毒柜外观 | library_book_sanitizer/cupboard | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 28 | INT-B-328 | 公共洗手间婴儿护理台 | public_restroom_baby_station/folding | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 29 | INT-B-329 | 公共洗手间感应水龙头 | public_restroom_touchless_faucet/sensor | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 30 | INT-B-330 | 公共场所分类垃圾箱 | public_recycling_bin_bank/multi_stream | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 31 | INT-B-331 | 双面公共指示牌立柱 | public_signage_post/two_sided | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 32 | INT-B-332 | 公共饮水台 | public_drinking_fountain/wall | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 33 | INT-B-333 | 公共衣帽寄存柜台 | public_coat_check_counter/ticketed | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 34 | INT-B-334 | 安检滚筒检查台 | public_security_screening_table/roller | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 35 | INT-B-335 | 公共急救箱壁柜 | public_first_aid_wall_box/sealed | 公共服务 / 交通大厅 / 银行 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 36 | INT-B-336 | 书桌 | desk/L_corner | 商业场景可复用的基础家具/设备 | worktop_width_cm, worktop_depth_cm, work_height_cm | Form注册+参数签收 |
+| 37 | INT-B-337 | 打印机 | printer/desktop | 商业场景可复用的基础家具/设备 | device_size_cm, desk_footprint_cm, cable_clearance_cm | Form注册+参数签收 |
+| 38 | INT-B-338 | 引体向上杠 | pullup_bar/doorway | 商业场景可复用的基础家具/设备 | working_area_cm, equipment_bbox_cm, motion_clearance_cm | Form注册+参数签收 |
+| 39 | INT-B-339 | 划船机 | rowing_machine/foldable | 商业场景可复用的基础家具/设备 | working_area_cm, equipment_bbox_cm, motion_clearance_cm | Form注册+参数签收 |
+| 40 | INT-B-340 | 扫描仪 | scanner/flatbed | 商业场景可复用的基础家具/设备 | device_size_cm, desk_footprint_cm, cable_clearance_cm | Form注册+参数签收 |
+| 41 | INT-B-341 | 跑步机 | treadmill/folding | 商业场景可复用的基础家具/设备 | working_area_cm, equipment_bbox_cm, motion_clearance_cm | Form注册+参数签收 |
+| 42 | INT-B-342 | 重量架 | weight_rack/squat | 商业场景可复用的基础家具/设备 | working_area_cm, equipment_bbox_cm, motion_clearance_cm | Form注册+参数签收 |
+| 43 | INT-B-343 | 靴子沥水盘 | boot_tray/rubber | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, mounting_height_cm | Form注册+参数签收 |
+| 44 | INT-B-344 | 储物柜 | cabinet/display | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 45 | INT-B-345 | 抽屉柜 | chest_of_drawers/wide | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 46 | INT-B-346 | 衣帽架 | coat_rack/wall_hooks | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 47 | INT-B-347 | 搁板架 | shelf/modular | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 48 | INT-B-348 | 收纳篮 | storage_basket/rect | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 49 | INT-B-349 | 衣柜 | wardrobe/corner | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 50 | INT-B-350 | 扶手椅 | armchair/recliner | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 51 | INT-B-351 | 卡座长凳 | banquette/standard | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 52 | INT-B-352 | 长凳 | bench/dining | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 53 | INT-B-353 | 椅子 | chair/standard | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 54 | INT-B-354 | 脚凳 | ottoman/square | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 55 | INT-B-355 | 沙发 | sofa/sleeper | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 56 | INT-B-356 | 凳子 | stool/bar | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 57 | INT-B-357 | 蜡烛 | candle/standard | 商业场景可复用的基础家具/设备 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 58 | INT-B-358 | 灯具 | lamp/wall_sconce | 商业场景可复用的基础家具/设备 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 59 | INT-B-359 | 灯串 | string_lights/festoon | 商业场景可复用的基础家具/设备 | light_position_cm, light_spread_deg, kelvin | Form注册+参数签收 |
+| 60 | INT-B-360 | 餐桌 | table/new_rect | 商业场景可复用的基础家具/设备 | top_width_cm, top_depth_cm, table_height_cm | Form注册+参数签收 |
+| 61 | INT-B-361 | 冷水瓶 | carafe/glass | 商业场景可复用的基础家具/设备 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 62 | INT-B-362 | 餐具套装 | tableware/place_setting | 商业场景可复用的基础家具/设备 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 63 | INT-B-363 | 托盘 | tray/handled | 商业场景可复用的基础家具/设备 | diameter_cm, height_cm, capacity_ml | Form注册+参数签收 |
+| 64 | INT-B-364 | 窗帘 | curtain/pleated | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 65 | INT-B-365 | 靠垫 | cushion/bolster | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 66 | INT-B-366 | 地垫 | floor_mat/bath | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 67 | INT-B-367 | 地毯 | rug/irregular | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 68 | INT-B-368 | 桌布 | tablecloth/runner | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 69 | INT-B-369 | 盖毯 | throw/knitted | 商业场景可复用的基础家具/设备 | width_cm, length_cm, thickness_cm | Form注册+参数签收 |
+| 70 | INT-B-370 | 智能温控器 | smart_thermostat/wall | 商业场景可复用的基础家具/设备 | screen_width_cm, mount_height_cm, view_distance_cm | Form注册+参数签收 |
+| 71 | INT-B-371 | 太阳能灯笼 | solar_lantern/post | 商业场景可复用的基础家具/设备 | power_w, tilt_deg, orientation_deg | Form注册+参数签收 |
+| 72 | INT-B-372 | 光伏板 | solar_panel/roof | 商业场景可复用的基础家具/设备 | power_w, tilt_deg, orientation_deg | Form注册+参数签收 |
+| 73 | INT-B-373 | 太阳能水泵 | solar_water_pump/pond | 商业场景可复用的基础家具/设备 | power_w, tilt_deg, orientation_deg | Form注册+参数签收 |
+| 74 | INT-B-374 | 低音炮 | subwoofer/cube | 商业场景可复用的基础家具/设备 | screen_width_cm, mount_height_cm, view_distance_cm | Form注册+参数签收 |
+| 75 | INT-B-375 | 气象站 | weather_station/roof | 商业场景可复用的基础家具/设备 | power_w, tilt_deg, orientation_deg | Form注册+参数签收 |
+| 76 | INT-B-376 | 灭火器 | fire_extinguisher/portable | 商业场景可复用的基础家具/设备 | mount_height_cm, coverage_radius_cm, power_supply | Form注册+参数签收 |
+| 77 | INT-B-377 | 泳池盖 | pool_cover/slatted | 商业场景可复用的基础家具/设备 | mount_height_cm, coverage_radius_cm, power_supply | Form注册+参数签收 |
+| 78 | INT-B-378 | 安防传感器 | security_sensor/door_window | 商业场景可复用的基础家具/设备 | mount_height_cm, coverage_radius_cm, power_supply | Form注册+参数签收 |
+| 79 | INT-B-379 | 烟雾报警器 | smoke_detector/ceiling | 商业场景可复用的基础家具/设备 | mount_height_cm, coverage_radius_cm, power_supply | Form注册+参数签收 |
+| 80 | INT-B-380 | 消防喷淋头 | sprinkler_head/ceiling | 商业场景可复用的基础家具/设备 | mount_height_cm, coverage_radius_cm, power_supply | Form注册+参数签收 |
+| 81 | INT-B-381 | 大门 | gate/swing | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 82 | INT-B-382 | 凉亭 | gazebo/open | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 83 | INT-B-383 | 玻璃砖墙 | glass_block_wall/straight | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | Form注册+参数签收 |
+| 84 | INT-B-384 | 玻璃隔断 | glass_partition/fixed | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 85 | INT-B-385 | 温室 | greenhouse/lean_to | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 86 | INT-B-386 | 绿篱屏障 | hedge_screen/living | 商业场景可复用的基础家具/设备 | boundary_length_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 87 | INT-B-387 | 保温板 | insulation_panel/rigid | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | Form注册+参数签收 |
+| 88 | INT-B-388 | 阁楼检修口 | loft_hatch/hinged | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 89 | INT-B-389 | 信箱立柱 | mailbox_post/single | 商业场景可复用的基础家具/设备 | boundary_length_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 90 | INT-B-390 | 装饰线条 | molding/crown | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | Form注册+参数签收 |
+| 91 | INT-B-391 | 户外楼梯 | outdoor_stair/wood | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 92 | INT-B-392 | 隔断屏风 | partition_screen/folding | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | Form注册+参数签收 |
+| 93 | INT-B-393 | 花架廊 | pergola/wood_post | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 94 | INT-B-394 | 隐私墙 | privacy_wall/screen | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 95 | INT-B-395 | 地产围栏 | property_fence/solid | 商业场景可复用的基础家具/设备 | boundary_length_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 96 | INT-B-396 | 坡道 | ramp/straight | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 97 | INT-B-397 | 挡土墙 | retaining_wall/block | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 98 | INT-B-398 | 屋顶天窗 | roof_skylight/fixed | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 99 | INT-B-399 | 防撞立柱 | security_bollard/fixed | 商业场景可复用的基础家具/设备 | boundary_length_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 100 | INT-B-400 | 踢脚线 | skirting/straight | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 101 | INT-B-401 | 楼梯扶手栏杆 | stair_rail/glass | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 102 | INT-B-402 | 楼梯 | staircase/straight | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 103 | INT-B-403 | 门槛 | threshold/flush | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 104 | INT-B-404 | 攀爬绿墙 | trellis_wall/lattice | 商业场景可复用的基础家具/设备 | span_cm, height_cm, post_spacing_cm | Form注册+参数签收 |
+| 105 | INT-B-405 | 墙面板 | wall_panel/slat | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 106 | INT-B-406 | 墙体构件 | wall_segment/straight | 商业场景可复用的基础家具/设备 | wall_length_cm, thickness_cm, height_cm | Form注册+参数签收 |
+| 107 | INT-B-407 | 墙砖 | wall_tile/square | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | Form注册+参数签收 |
+| 108 | INT-B-408 | 墙纸 | wallpaper/roll | 商业场景可复用的基础家具/设备 | surface_length_cm, width_cm, finish_thickness_cm | Form注册+参数签收 |
+| 109 | INT-B-409 | 高压清洗机 | pressure_washer/portable | 商业场景可复用的基础家具/设备 | tool_length_cm, storage_footprint_cm, maintenance_clearance_cm | Form注册+参数签收 |
+| 110 | INT-B-410 | 垃圾回收站 | recycling_station/dual_bin | 商业场景可复用的基础家具/设备 | bay_width_cm, service_gap_cm, access_clearance_cm | Form注册+参数签收 |
+| 111 | INT-B-411 | 垃圾桶 | trash_bin/pedal | 商业场景可复用的基础家具/设备 | bay_width_cm, service_gap_cm, access_clearance_cm | Form注册+参数签收 |
+| 112 | INT-B-412 | 垃圾分类箱 | waste_sorting_unit/under_sink | 商业场景可复用的基础家具/设备 | tool_length_cm, storage_footprint_cm, maintenance_clearance_cm | Form注册+参数签收 |
+| 113 | INT-B-413 | 浇水壶 | watering_can/metal | 商业场景可复用的基础家具/设备 | tool_length_cm, storage_footprint_cm, maintenance_clearance_cm | Form注册+参数签收 |
+| 114 | INT-B-414 | 干湿两用吸尘机 | wet_vac/compact | 商业场景可复用的基础家具/设备 | tool_length_cm, storage_footprint_cm, maintenance_clearance_cm | Form注册+参数签收 |
+| 115 | INT-B-415 | 门槛过渡条 | threshold_transition/flush | 商业场景可复用的基础家具/设备 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 116 | INT-B-416 | 导向标识 | wayfinding_marker/floor | 商业场景可复用的基础家具/设备 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 117 | INT-B-417 | 轮椅坡道 | wheelchair_ramp/straight | 商业场景可复用的基础家具/设备 | passage_clear_cm, turning_circle_cm, ramp_grade | Form注册+参数签收 |
+| 118 | INT-B-418 | 柴炉 | wood_stove/freestanding | 商业场景可复用的基础家具/设备 | device_bbox_cm, airflow_vector, duct_diameter_cm | Form注册+参数签收 |
+| 119 | INT-B-419 | 花园小径 | garden_path/stepping_stone | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 120 | INT-B-420 | 花园台阶 | garden_steps/slab | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 121 | INT-B-421 | 花园龙头 | garden_tap/wall | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 122 | INT-B-422 | 花园垃圾桶 | garden_waste_bin/round | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | Form注册+参数签收 |
+| 123 | INT-B-423 | 凉亭天幕 | gazebo_canopy/square | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | Form注册+参数签收 |
+| 124 | INT-B-424 | 地面稳定网格 | ground_grid/grass_grid | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 125 | INT-B-425 | 天沟 | gutter/half_round | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 126 | INT-B-426 | 灌溉管道 | irrigation_pipe/drip | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 127 | INT-B-427 | 灌溉阀箱 | irrigation_valve_box/round | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 128 | INT-B-428 | 柴火棚 | log_store/open | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | Form注册+参数签收 |
+| 129 | INT-B-429 | 户外铺垫 | outdoor_matting/tile | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 130 | INT-B-430 | 户外工具架 | outdoor_tool_rack/wall | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | Form注册+参数签收 |
+| 131 | INT-B-431 | 遮阳伞 | parasol/center_pole | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | Form注册+参数签收 |
+| 132 | INT-B-432 | 包裹投递箱 | parcel_drop_box/wall | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | Form注册+参数签收 |
+| 133 | INT-B-433 | 露台铺装 | patio_paving/slab | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 134 | INT-B-434 | 凉亭遮阳顶 | pergola_roof/louvered | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | Form注册+参数签收 |
+| 135 | INT-B-435 | 宠物洗澡站 | pet_washing_station/ground | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | Form注册+参数签收 |
+| 136 | INT-B-436 | 池塘 | pond/lined | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 137 | INT-B-437 | 泳池 | pool/plunge | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 138 | INT-B-438 | 泳池过滤器 | pool_filter/cartridge | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 139 | INT-B-439 | 泳池梯 | pool_ladder/fixed | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 140 | INT-B-440 | 泳池水泵 | pool_pump/above_ground | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 141 | INT-B-441 | 泳池安全盖 | pool_safety_cover/rigid | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 142 | INT-B-442 | 泳池浮渣器 | pool_skimmer/surface | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 143 | INT-B-443 | 户外隐私屏风 | privacy_screen/folding | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | Form注册+参数签收 |
+| 144 | INT-B-444 | 雨水桶 | rain_barrel/round | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 145 | INT-B-445 | 雨链 | rain_chain/cup | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 146 | INT-B-446 | 抬高平台 | raised_terrace/timber | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 147 | INT-B-447 | 伸缩遮阳篷 | retractable_awning/wall | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | Form注册+参数签收 |
+| 148 | INT-B-448 | 屋顶露台支座 | roof_terrace_pedestal/adjustable | 商业场景可复用的基础家具/设备 | surface_area_m2, slope_percent, thickness_cm | Form注册+参数签收 |
+| 149 | INT-B-449 | 遮阳帆 | shade_sail/triangular | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | Form注册+参数签收 |
+| 150 | INT-B-450 | 渗水坑 | soakaway/crate | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 151 | INT-B-451 | 水疗池 | spa_tub/inflatable | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 152 | INT-B-452 | 喷灌器 | sprinkler/pop_up | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 153 | INT-B-453 | 日光躺椅 | sun_lounger/adjustable | 商业场景可复用的基础家具/设备 | ground_footprint_cm, weather_exposure, anchor_type | Form注册+参数签收 |
+| 154 | INT-B-454 | 遮阳架 | sunshade_frame/free_standing | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | Form注册+参数签收 |
+| 155 | INT-B-455 | 地表排水口 | surface_drain/channel | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 156 | INT-B-456 | 户外垂直卷帘 | vertical_outdoor_blind/roller | 商业场景可复用的基础家具/设备 | span_cm, projection_cm, deploy_angle_deg | Form注册+参数签收 |
+| 157 | INT-B-457 | 蓄雨桶 | water_butt/tank | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 158 | INT-B-458 | 水渠 | water_channel/linear | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 159 | INT-B-459 | 浇水定时器 | water_timer/hose | 商业场景可复用的基础家具/设备 | water_flow_lpm, pipe_diameter_cm, run_length_cm | Form注册+参数签收 |
+| 160 | INT-B-460 | 瀑布 | waterfall/rock | 商业场景可复用的基础家具/设备 | basin_width_cm, water_depth_cm, capacity_l | Form注册+参数签收 |
+| 161 | INT-B-461 | 垃圾桶棚 | wheelie_bin_shelter/single | 商业场景可复用的基础家具/设备 | utility_footprint_cm, service_gap_cm, wind_stability | Form注册+参数签收 |
+| 162 | INT-B-462 | 镜子 | mirror/arched | 商业场景可复用的基础家具/设备 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 163 | INT-B-463 | 相框 | picture_frame/round | 商业场景可复用的基础家具/设备 | width_cm, height_cm, frame_width_cm | Form注册+参数签收 |
+| 164 | INT-B-464 | 床头柜 | bedside_table/open | 商业场景可复用的基础家具/设备 | top_width_cm, top_depth_cm, top_height_cm | Form注册+参数签收 |
+| 165 | INT-B-465 | 茶几 | coffee_table/lift_top | 商业场景可复用的基础家具/设备 | top_width_cm, top_depth_cm, top_height_cm | Form注册+参数签收 |
+| 166 | INT-B-466 | 玄关条桌 | console_table/drawer | 商业场景可复用的基础家具/设备 | top_width_cm, top_depth_cm, top_height_cm | Form注册+参数签收 |
+| 167 | INT-B-467 | 边几 | side_table/rect | 商业场景可复用的基础家具/设备 | top_width_cm, top_depth_cm, top_height_cm | Form注册+参数签收 |
+| 168 | INT-B-468 | 鲜花 | flowers/cut_bundle | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | Form注册+参数签收 |
+| 169 | INT-B-469 | 盆栽植物 | plant/tall_tree | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | Form注册+参数签收 |
+| 170 | INT-B-470 | 花盆 | plant_pot/square | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | Form注册+参数签收 |
+| 171 | INT-B-471 | 玻璃生态瓶 | terrarium/glass_dome | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | Form注册+参数签收 |
+| 172 | INT-B-472 | 修剪造型植物 | topiary/sphere | 商业场景可复用的基础家具/设备 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 173 | INT-B-473 | 树 | tree/deciduous | 商业场景可复用的基础家具/设备 | planting_density, root_depth_cm, canopy_cm | Form注册+参数签收 |
+| 174 | INT-B-474 | 攀爬花架 | trellis/fan | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | Form注册+参数签收 |
+| 175 | INT-B-475 | 花瓶 | vase/tabletop | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | Form注册+参数签收 |
+| 176 | INT-B-476 | 垂直花园 | vertical_garden/living_wall | 商业场景可复用的基础家具/设备 | pot_diameter_cm, canopy_width_cm, height_cm | Form注册+参数签收 |
+| 177 | INT-B-477 | 书挡 | bookend/single | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 178 | INT-B-478 | 书本 | books/open | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 179 | INT-B-479 | 钟表 | clock/mantel | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 180 | INT-B-480 | 钢琴 | piano/upright | 商业场景可复用的基础家具/设备 | instrument_bbox_cm, playing_clearance_cm, mount_type | Form注册+参数签收 |
+| 181 | INT-B-481 | 雕塑 | sculpture/abstract | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 182 | INT-B-482 | 缝纫机 | sewing_machine/tabletop | 商业场景可复用的基础家具/设备 | instrument_bbox_cm, playing_clearance_cm, mount_type | Form注册+参数签收 |
+| 183 | INT-B-483 | 雨伞架 | umbrella_stand/round | 商业场景可复用的基础家具/设备 | width_cm, depth_cm, height_cm | Form注册+参数签收 |
+| 184 | INT-B-484 | 游戏垫 | play_mat/foam_tile | 商业场景可复用的基础家具/设备 | reach_height_cm, load_kg, anti_tip | Form注册+参数签收 |
+| 185 | INT-B-485 | 游戏小屋 | playhouse/wood | 商业场景可复用的基础家具/设备 | play_zone_cm, fall_height_cm, safety_clearance_cm | Form注册+参数签收 |
+| 186 | INT-B-486 | 儿童游戏围栏 | playpen/foldable | 商业场景可复用的基础家具/设备 | reach_height_cm, load_kg, anti_tip | Form注册+参数签收 |
+| 187 | INT-B-487 | 沙坑 | sandbox/rect | 商业场景可复用的基础家具/设备 | play_zone_cm, fall_height_cm, safety_clearance_cm | Form注册+参数签收 |
+| 188 | INT-B-488 | 滑梯 | slide/freestanding | 商业场景可复用的基础家具/设备 | play_zone_cm, fall_height_cm, safety_clearance_cm | Form注册+参数签收 |
+| 189 | INT-B-489 | 秋千架 | swing_set/single | 商业场景可复用的基础家具/设备 | play_zone_cm, fall_height_cm, safety_clearance_cm | Form注册+参数签收 |
+| 190 | INT-B-490 | 蹦床 | trampoline/round | 商业场景可复用的基础家具/设备 | play_zone_cm, fall_height_cm, safety_clearance_cm | Form注册+参数签收 |
+| 191 | INT-B-491 | 气球 | balloon/arch | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | Form注册+参数签收 |
+| 192 | INT-B-492 | 横幅 | banner/flag | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | Form注册+参数签收 |
+| 193 | INT-B-493 | 床 | bed/storage | 商业场景可复用的基础家具/设备 | sleep_width_cm, sleep_length_cm, frame_width_cm | Form注册+参数签收 |
+| 194 | INT-B-494 | 蛋糕 | cake/standard | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | Form注册+参数签收 |
+| 195 | INT-B-495 | 装饰彩带 | garland/foliage | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | Form注册+参数签收 |
+| 196 | INT-B-496 | 礼物盒 | gift_box/cylinder | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | Form注册+参数签收 |
+| 197 | INT-B-497 | 节庆树 | holiday_tree/tabletop | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | Form注册+参数签收 |
+| 198 | INT-B-498 | 灯笼 | lantern/paper | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | Form注册+参数签收 |
+| 199 | INT-B-499 | 挂饰 | ornament/bauble | 商业场景可复用的基础家具/设备 | occupied_width_cm, height_cm, quantity | Form注册+参数签收 |
+| 200 | INT-B-500 | 户外节庆灯 | outdoor_festival_lights/festoon | 商业场景可复用的基础家具/设备 | light_clearance_cm, wind_load, anchor_type | Form注册+参数签收 |
 
 ## 五、200 个逐项制作与出厂审核任务
 

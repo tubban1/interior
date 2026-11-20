@@ -1,11 +1,9 @@
-# Interior 直接上线 GLB 生产任务书 · 第 4 批（200 模型）
-
-**场景范围**：商业办公、教育、医疗、酒店、SPA。
-
-**源代码基线**：d5ca1d4036ab9a9a6c2459bb2e7fddc54491bec2；文件包含恰好 200 个可制造目标、逐项建模/审核/优化/发布要求，全部初始为 PLANNED。**本文件不包含虚假的已生成 GLB。**
+# Interior Model Factory V3 · 第 4 批 · 200 个模型任务
 
 
-> **V2 强制新门禁**：这个清单里的 Form 可能只是目录候选，绝不等于已经通过 Registry 注册。每个 Agent 必须读取 AGENT_MODEL_DELIVERY_GATE_V2.txt 并先运行 tools/production/validate_model_submission.py 的 preflight。没有真实 Schema、签收、注册就停止 Blender，状态 BLOCKED_NO_BUILD。交付模型必须运行 handoff；即使结果 HANDOFF_OK_NOT_PUBLISHED 也不是已上线。五阶段、独立审核和七项发布门禁不得省略。模型只有 GLB 文件时绝不算任务完成。
+## 当前唯一执行协议
+
+此任务书仅支持 V3，旧版的兼容性指令、旧验收口径和多余索引均已删除。请先阅读包内 CURRENT_EXECUTION_RULES_V3.txt；用 `tools/validate_model_submission.py` 做 preflight 和 handoff。没有当前 Registry 的准确 Form、参数具体默认值与签收，不允许开始 Blender 正式生产。HANDOFF_OK_NOT_PUBLISHED 不等于上线。每项最终必须完成独立视觉审核、七项发布门禁及运行时证据。
 
 ## 一、正式目标与范围
 
@@ -67,206 +65,206 @@
 
 | 序号 | 任务 ID | 名称 | Family / Form | 场景 | 关键可编辑参数 | 派工阻塞 |
 |---:|---|---|---|---|---|---|
-| 1 | INT-B-101 | 酒店行李金属推车 | hotel_luggage_trolley/bellhop | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 2 | INT-B-102 | 酒店行李储存架 | hotel_luggage_storage_rack/modular | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 3 | INT-B-103 | 房卡制卡终端 | hotel_keycard_encoder/desk | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 4 | INT-B-104 | 酒店客房钥匙格柜 | hotel_front_desk_key_cubby/wall | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 5 | INT-B-105 | 酒店大厅组合沙发 | hotel_lobby_sofa_cluster/modular | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 6 | INT-B-106 | 酒店大厅大茶几 | hotel_lobby_coffee_table/oversized | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 7 | INT-B-107 | 酒店大堂艺术展台 | hotel_lobby_art_display_plinth/stone | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 8 | INT-B-108 | 酒店门廊长凳 | hotel_porte_cochere_bench/covered | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 9 | INT-B-109 | 酒店客房清洁车 | hotel_service_trolley/housekeeping | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 10 | INT-B-110 | 酒店布草推车 | hotel_linen_cart/four_sided | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 11 | INT-B-111 | 酒店布草分类架 | hotel_linen_sorting_shelf/wall | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 12 | INT-B-112 | 客房迷你吧柜 | hotel_guestroom_minibar_cabinet/built_in | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 13 | INT-B-113 | 酒店客房保险箱 | hotel_guestroom_safe/in_cabinet | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 14 | INT-B-114 | 酒店床边控制面板 | hotel_bedside_control_panel/inset | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 15 | INT-B-115 | 酒店套房木格屏风 | hotel_room_divider/timber_screen | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 16 | INT-B-116 | 酒店折叠行李架 | hotel_foldaway_luggage_bench/webbing | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 17 | INT-B-117 | 酒店衣柜行李格 | hotel_wardrobe_luggage_cubby/integrated | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 18 | INT-B-118 | 酒店双台盆悬浮洗漱台 | hotel_bathroom_vanity_double/floating | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 19 | INT-B-119 | 酒店浴巾加热架 | hotel_towel_heater/wall | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 20 | INT-B-120 | 浴袍存取柜 | hotel_spa_robe_station/open_cubby | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 21 | INT-B-121 | 酒店早餐长柜 | hotel_breakfast_counter/buffet | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 22 | INT-B-122 | 酒店会议茶歇移动台 | hotel_conference_coffee_station/mobile | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 23 | INT-B-123 | 礼宾立式接待台 | hotel_concierge_podium/compact | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 24 | INT-B-124 | 客房送餐推车 | hotel_room_service_dining_cart/folding_sides | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 25 | INT-B-125 | 四人共享工位长桌 | office_hotdesk_bench/four_person | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 26 | INT-B-126 | 单人专注办公舱 | office_focus_pod/single_person | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 27 | INT-B-127 | 隔音电话舱 | office_phone_booth/glass_door | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 28 | INT-B-128 | 四人协作卡座 | office_huddle_booth/four_seat | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 29 | INT-B-129 | 六人会议舱 | office_meeting_pod/six_seat | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 30 | INT-B-130 | 主管右侧回转办公桌 | office_manager_desk/return_right | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 31 | INT-B-131 | 办公桌吸音隔板 | office_desk_partition/fabric | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 32 | INT-B-132 | 办公桌线缆管理软脊 | office_cable_spine/flexible | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 33 | INT-B-133 | 桌下穿孔走线槽 | office_underdesk_cable_tray/perforated | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 34 | INT-B-134 | 地面翻盖电源盒 | office_floor_power_box/flip_lid | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 35 | INT-B-135 | 办公室协作磁吸板 | office_wall_collaboration_board/magnetic | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 36 | INT-B-136 | 毛毡公告板 | office_pinboard_felt/wall | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 37 | INT-B-137 | 办公个人锁柜 | office_lockable_personal_storage/stacked | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 38 | INT-B-138 | 办公室邮件格柜 | office_mail_pigeonhole/multi_tier | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 39 | INT-B-139 | 办公打印机岛柜 | office_printer_island/storage | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 40 | INT-B-140 | 会议摄像条 | office_meeting_camera_bar/wall_mount | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 41 | INT-B-141 | 会议桌扬声免提设备 | office_conference_speakerphone/table | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 42 | INT-B-142 | 视频会议双屏支架 | office_video_conference_screen/twin | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 43 | INT-B-143 | 会议室预约门旁屏 | office_touch_booking_panel/door_side | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 44 | INT-B-144 | 双臂显示器支架 | office_desk_monitor_arm_dual/clamp | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 45 | INT-B-145 | 可调高演讲台 | office_height_adjustable_podium/lectern | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 46 | INT-B-146 | 办公室开放协作高桌 | office_breakout_high_table/oval | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 47 | INT-B-147 | 办公弧形休息卡座 | office_soft_seating_nook/curved | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 48 | INT-B-148 | 办公带轮抽屉柜 | office_mobile_storage_pedestal/three_drawer | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 49 | INT-B-149 | 办公吊顶隔音条 | office_acoustic_ceiling_baffle/slat | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 50 | INT-B-150 | 办公楼导览立柱 | office_wayfinding_directory/standing | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 51 | INT-B-151 | 办公挂衣墙 | office_coat_storage_wall/slatted | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 52 | INT-B-152 | 带轮协作高脚凳 | office_collaboration_stool/rolling | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 53 | INT-B-153 | 共享文具领用台 | office_shared_stationery_bar/pegboard | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 54 | INT-B-154 | 办公室前台旋转休闲椅 | office_reception_lounge_chair/swivel | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 55 | INT-B-155 | 学生单人课桌 | classroom_student_desk/single | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 56 | INT-B-156 | 可叠放学生椅 | classroom_student_chair/stackable | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 57 | INT-B-157 | 教师讲台 | classroom_teacher_podium/with_storage | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 58 | INT-B-158 | 三层轨道白板 | classroom_whiteboard_wall/triple_track | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 59 | INT-B-159 | 交互教学屏移动推车 | classroom_interactive_panel/trolley | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 60 | INT-B-160 | 教室吊顶投影机支架 | classroom_projector_mount/ceiling | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 61 | INT-B-161 | 儿童低矮书架 | classroom_bookshelf_low/child_height | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 62 | INT-B-162 | 课堂教具推车 | classroom_material_trolley/mobile | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 63 | INT-B-163 | 教室学生开放储物格 | classroom_cubby_bank/open | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 64 | INT-B-164 | 美术作业晾晒架 | classroom_drying_rack/art | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 65 | INT-B-165 | 双面美术画架 | classroom_art_easel/double_sided | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 66 | INT-B-166 | 化学实验室工作台 | classroom_science_lab_bench/water_gas | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 67 | INT-B-167 | 实验室可调高凳 | classroom_lab_stool/height_adjustable | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 68 | INT-B-168 | 实验室紧急洗眼台 | classroom_safety_eyewash/wall | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 69 | INT-B-169 | 教学实验通风柜 | classroom_fume_hood/bench_top | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 70 | INT-B-170 | 创客教室工作台 | classroom_maker_workbench/heavy | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 71 | INT-B-171 | 机器人零件抽屉柜 | classroom_robotics_parts_cabinet/drawer_wall | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 72 | INT-B-172 | 语言课耳机座 | classroom_language_headset_station/tabletop | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 73 | INT-B-173 | 音乐教室乐器架 | classroom_instrument_storage/rack | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 74 | INT-B-174 | 乐谱折叠架 | classroom_music_stand/folding | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 75 | INT-B-175 | 图书馆还书投递口 | library_book_return_slot/wall | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 76 | INT-B-176 | 图书馆推书车 | library_book_trolley/double_sided | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 77 | INT-B-177 | 图书馆独立阅览桌 | library_reading_carrel/single | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 78 | INT-B-178 | 图书检索终端 | library_catalog_kiosk/standing | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 79 | INT-B-179 | 培训模拟场景折叠隔断 | training_roleplay_divider/folding | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 80 | INT-B-180 | 平板电脑充电推车 | education_lockable_device_cart/charging | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 81 | INT-B-181 | 医疗接诊玻璃隔板 | clinic_reception_barrier/glazed | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 82 | INT-B-182 | 诊所患者自助报到机 | clinic_patient_checkin_kiosk/touchscreen | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 83 | INT-B-183 | 四联排候诊座椅 | clinic_waiting_chair_row/four_seat | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 84 | INT-B-184 | 可调节诊疗床 | clinic_examination_couch/adjustable | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 85 | INT-B-185 | 关节式检查灯 | clinic_examination_lamp/articulated | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 86 | INT-B-186 | 诊室双层器械车 | clinic_instrument_trolley/double_tray | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 87 | INT-B-187 | 医疗感应洗手盆 | clinic_handwash_station/sensor | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 88 | INT-B-188 | 防护用品分配墙柜 | clinic_ppe_dispensing_wall/multi_bin | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 89 | INT-B-189 | 壁挂锐器收集箱 | clinic_sharps_bin_wall_mount/lockable | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 90 | INT-B-190 | 医疗玻璃门药品柜 | clinic_medical_storage_cabinet/glass_door | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 91 | INT-B-191 | 疫苗冷藏柜外观 | clinic_vaccine_refrigerator/single_door | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 92 | INT-B-192 | 三扇患者隐私屏风 | clinic_ambulatory_privacy_screen/three_panel | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 93 | INT-B-193 | 采血护理椅 | clinic_blood_draw_chair/arm_support | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 94 | INT-B-194 | 检验样本传递柜 | clinic_sample_pass_box/two_door | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 95 | INT-B-195 | 医疗实验台 | clinic_lab_bench/chemical_resistant | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 96 | INT-B-196 | 试剂瓶层架 | clinic_lab_reagent_rack/bench_top | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 97 | INT-B-197 | 消毒托盘车 | clinic_sterilization_tray_cart/mobile | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 98 | INT-B-198 | 台式高压灭菌柜外观 | clinic_autoclave_enclosure/countertop | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 99 | INT-B-199 | 牙科诊疗椅 | clinic_dental_chair/articulated | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 100 | INT-B-200 | 牙科悬臂照明灯 | clinic_dental_overhead_light/boom | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 101 | INT-B-201 | 牙科器械收纳柜 | clinic_dental_cabinet/instrument | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 102 | INT-B-202 | 康复治疗床 | clinic_physiotherapy_treatment_table/split | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 103 | INT-B-203 | 物理治疗平行杠 | clinic_physiotherapy_parallel_bars/adjustable | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 104 | INT-B-204 | 步态训练阶梯 | clinic_gait_training_stairs/dual_rail | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 105 | INT-B-205 | 康复滑轮器械 | clinic_rehabilitation_pulley/wall | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 106 | INT-B-206 | 轮椅停放架 | clinic_wheelchair_parking_bay/floor_marked | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 107 | INT-B-207 | 病历锁闭推车 | clinic_patient_records_cart/lockable | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 108 | INT-B-208 | 急救物资储存柜 | clinic_emergency_supply_cabinet/sealed | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 109 | INT-B-209 | 移动超声推车外观 | clinic_mobile_ultrasound_cart/screen | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 110 | INT-B-210 | 四钩输液架 | clinic_infusion_stand/four_hook | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 111 | INT-B-211 | 美发带灯化妆镜台 | salon_styling_mirror_station/lit | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 112 | INT-B-212 | 美发升降椅 | salon_hairdresser_chair/hydraulic | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 113 | INT-B-213 | 理发躺式洗头台 | salon_shampoo_backwash/reclining | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 114 | INT-B-214 | 落地罩式烘发机 | salon_dryer_hood/floor_stand | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 115 | INT-B-215 | 美发多抽屉推车 | salon_trolley/multi_drawer | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 116 | INT-B-216 | 染发调色工作台 | salon_color_mix_station/counter | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 117 | INT-B-217 | 美发毛巾加热柜 | salon_towel_cabinet/heated | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 118 | INT-B-218 | 美发产品背光展示墙 | salon_product_display_wall/backlit | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 119 | INT-B-219 | 美发候客双人长凳 | salon_waiting_bench/two_seat | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 120 | INT-B-220 | 美发前台弧形柜 | salon_reception_counter/curved | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 121 | INT-B-221 | 美甲带吸尘台 | nail_service_table/dust_extractor | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 122 | INT-B-222 | 美甲技师带轮座椅 | nail_service_chair/rolling | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 123 | INT-B-223 | 指甲油陈列墙 | nail_polish_display/wall_grid | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 124 | INT-B-224 | 美甲弧形固化灯外观 | nail_uv_curing_lamp/arch | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 125 | INT-B-225 | 足疗护理座椅 | pedicure_spa_chair/foot_basin | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 126 | INT-B-226 | 美睫护理床 | lash_extension_bed/flat | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 127 | INT-B-227 | 美容放大照明灯 | beauty_magnifying_lamp/articulated | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 128 | INT-B-228 | SPA可调高按摩床 | spa_massage_table/height_adjustable | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 129 | INT-B-229 | SPA热石加热箱 | spa_stone_heater/countertop | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 130 | INT-B-230 | 精油瓶壁架 | spa_oil_bottle_rack/wall | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 131 | INT-B-231 | SPA休闲躺椅 | spa_relaxation_lounger/reclined | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 132 | INT-B-232 | SPA浴袍开放格柜 | spa_robe_cubby/open | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 133 | INT-B-233 | 蒸汽房阶梯长凳 | spa_steam_room_bench/tiered | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 134 | INT-B-234 | 桑拿炉木围栏 | spa_sauna_heater_guard/wooden | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 135 | INT-B-235 | SPA用品滑门柜 | spa_facility_storage/sliding | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 136 | INT-B-236 | 商用跑步机 | gym_treadmill_commercial/incline | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 137 | INT-B-237 | 商用椭圆机 | gym_cross_trainer/elliptical | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 138 | INT-B-238 | 商用动感单车 | gym_stationary_bike/upright | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 139 | INT-B-239 | 动感单车课程车 | gym_spin_bike/studio | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 140 | INT-B-240 | 划船训练器 | gym_rowing_machine/air_resistance | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 141 | INT-B-241 | 哑铃分级架 | gym_free_weight_rack/multi_tier | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 142 | INT-B-242 | 成套哑铃 | gym_dumbbell_set/paired_rows | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 143 | INT-B-243 | 杠铃片收纳树 | gym_barbell_plate_tree/vertical | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 144 | INT-B-244 | 四立柱深蹲架 | gym_power_rack/four_post | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 145 | INT-B-245 | 史密斯训练机 | gym_smith_machine/guided | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 146 | INT-B-246 | 可调斜角训练凳 | gym_adjustable_bench/incline | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 147 | INT-B-247 | 双滑轮龙门架 | gym_cable_cross_station/dual_pulley | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 148 | INT-B-248 | 高位下拉训练机 | gym_lat_pulldown_station/seated | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 149 | INT-B-249 | 坐式蹬腿机 | gym_leg_press_machine/seated | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 150 | INT-B-250 | 夹胸训练器 | gym_pec_deck_station/dual_arm | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 151 | INT-B-251 | 壶铃金字塔收纳架 | gym_kettlebell_storage/pyramid | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 152 | INT-B-252 | 战绳固定锚点 | gym_battle_rope_anchor/wall | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 153 | INT-B-253 | 壁挂引体向上架 | gym_pullup_station/wall | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 154 | INT-B-254 | 药球收纳架 | gym_medicine_ball_rack/open | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 155 | INT-B-255 | 泡沫轴收纳架 | gym_recovery_foam_roller_rack/wall | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 156 | INT-B-256 | 瑜伽垫悬挂架 | gym_mat_storage_hanger/wall | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 157 | INT-B-257 | 健身教室整面镜墙 | gym_studio_mirror_wall/seamless | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 158 | INT-B-258 | 双层把杆 | gym_studio_ballet_barre/double_height | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 159 | INT-B-259 | 攀岩练习板 | gym_climbing_training_board/incline | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 160 | INT-B-260 | 更衣室柜凳组合 | gym_bench_locker/integrated | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 161 | INT-B-261 | 仓库横梁托盘货架 | warehouse_pallet_rack/selective | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 162 | INT-B-262 | 单侧悬臂货架 | warehouse_cantilever_rack/single_sided | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 163 | INT-B-263 | 周转箱层架 | warehouse_bin_shelving/multi_tier | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 164 | INT-B-264 | 重力流利式货架 | warehouse_flow_rack/gravity | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 165 | INT-B-265 | 拣货四层推车 | warehouse_pick_cart/four_shelf | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 166 | INT-B-266 | 称重包装台 | warehouse_packing_bench/scale | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 167 | INT-B-267 | 运单打印机工作台 | warehouse_shipping_label_printer/bench | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 168 | INT-B-268 | 直线滚筒输送机 | warehouse_conveyor_straight/roller | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 169 | INT-B-269 | 转角输送带 | warehouse_conveyor_corner/powered | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 170 | INT-B-270 | 包裹分拣滑槽 | warehouse_sortation_chute/gravity | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 171 | INT-B-271 | 手动液压托盘车 | warehouse_pallet_jack/manual | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 172 | INT-B-272 | 双轮手推搬运车 | warehouse_hand_truck/two_wheel | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 173 | INT-B-273 | 仓库移动平台梯 | warehouse_mobile_step_ladder/platform | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 174 | INT-B-274 | 仓库防撞立柱 | warehouse_safety_bollard/steel | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 175 | INT-B-275 | 装卸月台橡胶缓冲垫 | warehouse_loading_dock_bumper/rubber | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 176 | INT-B-276 | 装卸升降搭板 | warehouse_dock_leveler/hinged | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 177 | INT-B-277 | 网笼周转车 | warehouse_roll_cage_trolley/mesh | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 178 | INT-B-278 | 可堆叠周转箱 | warehouse_stackable_tote/lid | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 179 | INT-B-279 | 四向叉车托盘 | warehouse_pallet/four_way | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 180 | INT-B-280 | 薄膜缠绕操作架 | warehouse_stretch_wrap_station/manual | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 181 | INT-B-281 | 仓库区域防护栏 | warehouse_floor_barrier/guardrail | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 182 | INT-B-282 | 仓库地磅平台 | warehouse_warehouse_scale/platform | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 183 | INT-B-283 | 退货分拣柜 | warehouse_return_sorting_bay/multi_bin | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 184 | INT-B-284 | 叉车充电墙站外观 | warehouse_charging_station_forklift/wall | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 185 | INT-B-285 | 货位吊牌标识架 | warehouse_bin_location_sign/overhead | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 186 | INT-B-286 | 博物馆独立玻璃展柜 | museum_display_vitrine/freestanding | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 187 | INT-B-287 | 博物馆嵌墙展柜 | museum_display_case_wall/recessed | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 188 | INT-B-288 | 博物馆方形展台 | museum_art_plinth/rectangular | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 189 | INT-B-289 | 展品说明牌立架 | museum_label_stand/angled | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 190 | INT-B-290 | 博物馆展线隔离绳柱 | museum_barrier_rope/stanchion | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 191 | INT-B-291 | 博物馆触摸交互台 | museum_interactive_touch_kiosk/tilted | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 192 | INT-B-292 | 博物馆投影展示幕 | museum_projection_screen/wall | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 193 | INT-B-293 | 美术馆轨道射灯 | gallery_track_spotlight/aimable | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 194 | INT-B-294 | 展厅可拆隔墙板 | gallery_wall_panel/modular | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 195 | INT-B-295 | 版画抽拉展示架 | gallery_print_rack/sliding | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 196 | INT-B-296 | 展览标准展位墙 | expo_modular_booth_wall/slat | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 197 | INT-B-297 | 展位吊装灯箱 | expo_branding_lightbox/overhead | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 198 | INT-B-298 | 展览注册台 | expo_registration_desk/front | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 199 | INT-B-299 | 宣传册旋转架 | expo_leaflet_rack/carousel | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
-| 200 | INT-B-300 | 展会锁闭展示柜 | expo_display_counter/lockable | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | 新 Family 注册 |
+| 1 | INT-B-101 | 酒店行李金属推车 | hotel_luggage_trolley/bellhop | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 2 | INT-B-102 | 酒店行李储存架 | hotel_luggage_storage_rack/modular | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 3 | INT-B-103 | 房卡制卡终端 | hotel_keycard_encoder/desk | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 4 | INT-B-104 | 酒店客房钥匙格柜 | hotel_front_desk_key_cubby/wall | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 5 | INT-B-105 | 酒店大厅组合沙发 | hotel_lobby_sofa_cluster/modular | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 6 | INT-B-106 | 酒店大厅大茶几 | hotel_lobby_coffee_table/oversized | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 7 | INT-B-107 | 酒店大堂艺术展台 | hotel_lobby_art_display_plinth/stone | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 8 | INT-B-108 | 酒店门廊长凳 | hotel_porte_cochere_bench/covered | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 9 | INT-B-109 | 酒店客房清洁车 | hotel_service_trolley/housekeeping | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 10 | INT-B-110 | 酒店布草推车 | hotel_linen_cart/four_sided | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 11 | INT-B-111 | 酒店布草分类架 | hotel_linen_sorting_shelf/wall | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 12 | INT-B-112 | 客房迷你吧柜 | hotel_guestroom_minibar_cabinet/built_in | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 13 | INT-B-113 | 酒店客房保险箱 | hotel_guestroom_safe/in_cabinet | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 14 | INT-B-114 | 酒店床边控制面板 | hotel_bedside_control_panel/inset | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 15 | INT-B-115 | 酒店套房木格屏风 | hotel_room_divider/timber_screen | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 16 | INT-B-116 | 酒店折叠行李架 | hotel_foldaway_luggage_bench/webbing | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 17 | INT-B-117 | 酒店衣柜行李格 | hotel_wardrobe_luggage_cubby/integrated | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 18 | INT-B-118 | 酒店双台盆悬浮洗漱台 | hotel_bathroom_vanity_double/floating | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 19 | INT-B-119 | 酒店浴巾加热架 | hotel_towel_heater/wall | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 20 | INT-B-120 | 浴袍存取柜 | hotel_spa_robe_station/open_cubby | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 21 | INT-B-121 | 酒店早餐长柜 | hotel_breakfast_counter/buffet | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 22 | INT-B-122 | 酒店会议茶歇移动台 | hotel_conference_coffee_station/mobile | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 23 | INT-B-123 | 礼宾立式接待台 | hotel_concierge_podium/compact | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 24 | INT-B-124 | 客房送餐推车 | hotel_room_service_dining_cart/folding_sides | 酒店 / 民宿 / 会展接待 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 25 | INT-B-125 | 四人共享工位长桌 | office_hotdesk_bench/four_person | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 26 | INT-B-126 | 单人专注办公舱 | office_focus_pod/single_person | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 27 | INT-B-127 | 隔音电话舱 | office_phone_booth/glass_door | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 28 | INT-B-128 | 四人协作卡座 | office_huddle_booth/four_seat | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 29 | INT-B-129 | 六人会议舱 | office_meeting_pod/six_seat | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 30 | INT-B-130 | 主管右侧回转办公桌 | office_manager_desk/return_right | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 31 | INT-B-131 | 办公桌吸音隔板 | office_desk_partition/fabric | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 32 | INT-B-132 | 办公桌线缆管理软脊 | office_cable_spine/flexible | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 33 | INT-B-133 | 桌下穿孔走线槽 | office_underdesk_cable_tray/perforated | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 34 | INT-B-134 | 地面翻盖电源盒 | office_floor_power_box/flip_lid | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 35 | INT-B-135 | 办公室协作磁吸板 | office_wall_collaboration_board/magnetic | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 36 | INT-B-136 | 毛毡公告板 | office_pinboard_felt/wall | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 37 | INT-B-137 | 办公个人锁柜 | office_lockable_personal_storage/stacked | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 38 | INT-B-138 | 办公室邮件格柜 | office_mail_pigeonhole/multi_tier | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 39 | INT-B-139 | 办公打印机岛柜 | office_printer_island/storage | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 40 | INT-B-140 | 会议摄像条 | office_meeting_camera_bar/wall_mount | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 41 | INT-B-141 | 会议桌扬声免提设备 | office_conference_speakerphone/table | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 42 | INT-B-142 | 视频会议双屏支架 | office_video_conference_screen/twin | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 43 | INT-B-143 | 会议室预约门旁屏 | office_touch_booking_panel/door_side | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 44 | INT-B-144 | 双臂显示器支架 | office_desk_monitor_arm_dual/clamp | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 45 | INT-B-145 | 可调高演讲台 | office_height_adjustable_podium/lectern | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 46 | INT-B-146 | 办公室开放协作高桌 | office_breakout_high_table/oval | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 47 | INT-B-147 | 办公弧形休息卡座 | office_soft_seating_nook/curved | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 48 | INT-B-148 | 办公带轮抽屉柜 | office_mobile_storage_pedestal/three_drawer | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 49 | INT-B-149 | 办公吊顶隔音条 | office_acoustic_ceiling_baffle/slat | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 50 | INT-B-150 | 办公楼导览立柱 | office_wayfinding_directory/standing | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 51 | INT-B-151 | 办公挂衣墙 | office_coat_storage_wall/slatted | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 52 | INT-B-152 | 带轮协作高脚凳 | office_collaboration_stool/rolling | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 53 | INT-B-153 | 共享文具领用台 | office_shared_stationery_bar/pegboard | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 54 | INT-B-154 | 办公室前台旋转休闲椅 | office_reception_lounge_chair/swivel | 办公室 / 共享办公 / 会议 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 55 | INT-B-155 | 学生单人课桌 | classroom_student_desk/single | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 56 | INT-B-156 | 可叠放学生椅 | classroom_student_chair/stackable | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 57 | INT-B-157 | 教师讲台 | classroom_teacher_podium/with_storage | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 58 | INT-B-158 | 三层轨道白板 | classroom_whiteboard_wall/triple_track | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 59 | INT-B-159 | 交互教学屏移动推车 | classroom_interactive_panel/trolley | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 60 | INT-B-160 | 教室吊顶投影机支架 | classroom_projector_mount/ceiling | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 61 | INT-B-161 | 儿童低矮书架 | classroom_bookshelf_low/child_height | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 62 | INT-B-162 | 课堂教具推车 | classroom_material_trolley/mobile | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 63 | INT-B-163 | 教室学生开放储物格 | classroom_cubby_bank/open | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 64 | INT-B-164 | 美术作业晾晒架 | classroom_drying_rack/art | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 65 | INT-B-165 | 双面美术画架 | classroom_art_easel/double_sided | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 66 | INT-B-166 | 化学实验室工作台 | classroom_science_lab_bench/water_gas | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 67 | INT-B-167 | 实验室可调高凳 | classroom_lab_stool/height_adjustable | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 68 | INT-B-168 | 实验室紧急洗眼台 | classroom_safety_eyewash/wall | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 69 | INT-B-169 | 教学实验通风柜 | classroom_fume_hood/bench_top | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 70 | INT-B-170 | 创客教室工作台 | classroom_maker_workbench/heavy | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 71 | INT-B-171 | 机器人零件抽屉柜 | classroom_robotics_parts_cabinet/drawer_wall | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 72 | INT-B-172 | 语言课耳机座 | classroom_language_headset_station/tabletop | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 73 | INT-B-173 | 音乐教室乐器架 | classroom_instrument_storage/rack | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 74 | INT-B-174 | 乐谱折叠架 | classroom_music_stand/folding | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 75 | INT-B-175 | 图书馆还书投递口 | library_book_return_slot/wall | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 76 | INT-B-176 | 图书馆推书车 | library_book_trolley/double_sided | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 77 | INT-B-177 | 图书馆独立阅览桌 | library_reading_carrel/single | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 78 | INT-B-178 | 图书检索终端 | library_catalog_kiosk/standing | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 79 | INT-B-179 | 培训模拟场景折叠隔断 | training_roleplay_divider/folding | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 80 | INT-B-180 | 平板电脑充电推车 | education_lockable_device_cart/charging | 教室 / 培训 / 图书馆 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 81 | INT-B-181 | 医疗接诊玻璃隔板 | clinic_reception_barrier/glazed | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 82 | INT-B-182 | 诊所患者自助报到机 | clinic_patient_checkin_kiosk/touchscreen | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 83 | INT-B-183 | 四联排候诊座椅 | clinic_waiting_chair_row/four_seat | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 84 | INT-B-184 | 可调节诊疗床 | clinic_examination_couch/adjustable | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 85 | INT-B-185 | 关节式检查灯 | clinic_examination_lamp/articulated | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 86 | INT-B-186 | 诊室双层器械车 | clinic_instrument_trolley/double_tray | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 87 | INT-B-187 | 医疗感应洗手盆 | clinic_handwash_station/sensor | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 88 | INT-B-188 | 防护用品分配墙柜 | clinic_ppe_dispensing_wall/multi_bin | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 89 | INT-B-189 | 壁挂锐器收集箱 | clinic_sharps_bin_wall_mount/lockable | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 90 | INT-B-190 | 医疗玻璃门药品柜 | clinic_medical_storage_cabinet/glass_door | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 91 | INT-B-191 | 疫苗冷藏柜外观 | clinic_vaccine_refrigerator/single_door | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 92 | INT-B-192 | 三扇患者隐私屏风 | clinic_ambulatory_privacy_screen/three_panel | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 93 | INT-B-193 | 采血护理椅 | clinic_blood_draw_chair/arm_support | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 94 | INT-B-194 | 检验样本传递柜 | clinic_sample_pass_box/two_door | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 95 | INT-B-195 | 医疗实验台 | clinic_lab_bench/chemical_resistant | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 96 | INT-B-196 | 试剂瓶层架 | clinic_lab_reagent_rack/bench_top | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 97 | INT-B-197 | 消毒托盘车 | clinic_sterilization_tray_cart/mobile | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 98 | INT-B-198 | 台式高压灭菌柜外观 | clinic_autoclave_enclosure/countertop | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 99 | INT-B-199 | 牙科诊疗椅 | clinic_dental_chair/articulated | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 100 | INT-B-200 | 牙科悬臂照明灯 | clinic_dental_overhead_light/boom | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 101 | INT-B-201 | 牙科器械收纳柜 | clinic_dental_cabinet/instrument | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 102 | INT-B-202 | 康复治疗床 | clinic_physiotherapy_treatment_table/split | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 103 | INT-B-203 | 物理治疗平行杠 | clinic_physiotherapy_parallel_bars/adjustable | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 104 | INT-B-204 | 步态训练阶梯 | clinic_gait_training_stairs/dual_rail | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 105 | INT-B-205 | 康复滑轮器械 | clinic_rehabilitation_pulley/wall | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 106 | INT-B-206 | 轮椅停放架 | clinic_wheelchair_parking_bay/floor_marked | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 107 | INT-B-207 | 病历锁闭推车 | clinic_patient_records_cart/lockable | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 108 | INT-B-208 | 急救物资储存柜 | clinic_emergency_supply_cabinet/sealed | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 109 | INT-B-209 | 移动超声推车外观 | clinic_mobile_ultrasound_cart/screen | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 110 | INT-B-210 | 四钩输液架 | clinic_infusion_stand/four_hook | 医疗 / 牙科 / 康复 / 实验室 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 111 | INT-B-211 | 美发带灯化妆镜台 | salon_styling_mirror_station/lit | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 112 | INT-B-212 | 美发升降椅 | salon_hairdresser_chair/hydraulic | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 113 | INT-B-213 | 理发躺式洗头台 | salon_shampoo_backwash/reclining | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 114 | INT-B-214 | 落地罩式烘发机 | salon_dryer_hood/floor_stand | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 115 | INT-B-215 | 美发多抽屉推车 | salon_trolley/multi_drawer | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 116 | INT-B-216 | 染发调色工作台 | salon_color_mix_station/counter | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 117 | INT-B-217 | 美发毛巾加热柜 | salon_towel_cabinet/heated | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 118 | INT-B-218 | 美发产品背光展示墙 | salon_product_display_wall/backlit | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 119 | INT-B-219 | 美发候客双人长凳 | salon_waiting_bench/two_seat | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 120 | INT-B-220 | 美发前台弧形柜 | salon_reception_counter/curved | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 121 | INT-B-221 | 美甲带吸尘台 | nail_service_table/dust_extractor | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 122 | INT-B-222 | 美甲技师带轮座椅 | nail_service_chair/rolling | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 123 | INT-B-223 | 指甲油陈列墙 | nail_polish_display/wall_grid | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 124 | INT-B-224 | 美甲弧形固化灯外观 | nail_uv_curing_lamp/arch | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 125 | INT-B-225 | 足疗护理座椅 | pedicure_spa_chair/foot_basin | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 126 | INT-B-226 | 美睫护理床 | lash_extension_bed/flat | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 127 | INT-B-227 | 美容放大照明灯 | beauty_magnifying_lamp/articulated | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 128 | INT-B-228 | SPA可调高按摩床 | spa_massage_table/height_adjustable | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 129 | INT-B-229 | SPA热石加热箱 | spa_stone_heater/countertop | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 130 | INT-B-230 | 精油瓶壁架 | spa_oil_bottle_rack/wall | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 131 | INT-B-231 | SPA休闲躺椅 | spa_relaxation_lounger/reclined | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 132 | INT-B-232 | SPA浴袍开放格柜 | spa_robe_cubby/open | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 133 | INT-B-233 | 蒸汽房阶梯长凳 | spa_steam_room_bench/tiered | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 134 | INT-B-234 | 桑拿炉木围栏 | spa_sauna_heater_guard/wooden | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 135 | INT-B-235 | SPA用品滑门柜 | spa_facility_storage/sliding | 美发 / 美容 / 按摩 / SPA | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 136 | INT-B-236 | 商用跑步机 | gym_treadmill_commercial/incline | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 137 | INT-B-237 | 商用椭圆机 | gym_cross_trainer/elliptical | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 138 | INT-B-238 | 商用动感单车 | gym_stationary_bike/upright | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 139 | INT-B-239 | 动感单车课程车 | gym_spin_bike/studio | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 140 | INT-B-240 | 划船训练器 | gym_rowing_machine/air_resistance | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 141 | INT-B-241 | 哑铃分级架 | gym_free_weight_rack/multi_tier | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 142 | INT-B-242 | 成套哑铃 | gym_dumbbell_set/paired_rows | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 143 | INT-B-243 | 杠铃片收纳树 | gym_barbell_plate_tree/vertical | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 144 | INT-B-244 | 四立柱深蹲架 | gym_power_rack/four_post | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 145 | INT-B-245 | 史密斯训练机 | gym_smith_machine/guided | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 146 | INT-B-246 | 可调斜角训练凳 | gym_adjustable_bench/incline | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 147 | INT-B-247 | 双滑轮龙门架 | gym_cable_cross_station/dual_pulley | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 148 | INT-B-248 | 高位下拉训练机 | gym_lat_pulldown_station/seated | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 149 | INT-B-249 | 坐式蹬腿机 | gym_leg_press_machine/seated | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 150 | INT-B-250 | 夹胸训练器 | gym_pec_deck_station/dual_arm | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 151 | INT-B-251 | 壶铃金字塔收纳架 | gym_kettlebell_storage/pyramid | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 152 | INT-B-252 | 战绳固定锚点 | gym_battle_rope_anchor/wall | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 153 | INT-B-253 | 壁挂引体向上架 | gym_pullup_station/wall | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 154 | INT-B-254 | 药球收纳架 | gym_medicine_ball_rack/open | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 155 | INT-B-255 | 泡沫轴收纳架 | gym_recovery_foam_roller_rack/wall | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 156 | INT-B-256 | 瑜伽垫悬挂架 | gym_mat_storage_hanger/wall | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 157 | INT-B-257 | 健身教室整面镜墙 | gym_studio_mirror_wall/seamless | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 158 | INT-B-258 | 双层把杆 | gym_studio_ballet_barre/double_height | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 159 | INT-B-259 | 攀岩练习板 | gym_climbing_training_board/incline | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 160 | INT-B-260 | 更衣室柜凳组合 | gym_bench_locker/integrated | 健身房 / 运动训练 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 161 | INT-B-261 | 仓库横梁托盘货架 | warehouse_pallet_rack/selective | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 162 | INT-B-262 | 单侧悬臂货架 | warehouse_cantilever_rack/single_sided | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 163 | INT-B-263 | 周转箱层架 | warehouse_bin_shelving/multi_tier | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 164 | INT-B-264 | 重力流利式货架 | warehouse_flow_rack/gravity | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 165 | INT-B-265 | 拣货四层推车 | warehouse_pick_cart/four_shelf | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 166 | INT-B-266 | 称重包装台 | warehouse_packing_bench/scale | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 167 | INT-B-267 | 运单打印机工作台 | warehouse_shipping_label_printer/bench | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 168 | INT-B-268 | 直线滚筒输送机 | warehouse_conveyor_straight/roller | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 169 | INT-B-269 | 转角输送带 | warehouse_conveyor_corner/powered | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 170 | INT-B-270 | 包裹分拣滑槽 | warehouse_sortation_chute/gravity | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 171 | INT-B-271 | 手动液压托盘车 | warehouse_pallet_jack/manual | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 172 | INT-B-272 | 双轮手推搬运车 | warehouse_hand_truck/two_wheel | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 173 | INT-B-273 | 仓库移动平台梯 | warehouse_mobile_step_ladder/platform | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 174 | INT-B-274 | 仓库防撞立柱 | warehouse_safety_bollard/steel | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 175 | INT-B-275 | 装卸月台橡胶缓冲垫 | warehouse_loading_dock_bumper/rubber | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 176 | INT-B-276 | 装卸升降搭板 | warehouse_dock_leveler/hinged | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 177 | INT-B-277 | 网笼周转车 | warehouse_roll_cage_trolley/mesh | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 178 | INT-B-278 | 可堆叠周转箱 | warehouse_stackable_tote/lid | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 179 | INT-B-279 | 四向叉车托盘 | warehouse_pallet/four_way | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 180 | INT-B-280 | 薄膜缠绕操作架 | warehouse_stretch_wrap_station/manual | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 181 | INT-B-281 | 仓库区域防护栏 | warehouse_floor_barrier/guardrail | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 182 | INT-B-282 | 仓库地磅平台 | warehouse_warehouse_scale/platform | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 183 | INT-B-283 | 退货分拣柜 | warehouse_return_sorting_bay/multi_bin | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 184 | INT-B-284 | 叉车充电墙站外观 | warehouse_charging_station_forklift/wall | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 185 | INT-B-285 | 货位吊牌标识架 | warehouse_bin_location_sign/overhead | 仓储 / 物流 / 配送中心 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 186 | INT-B-286 | 博物馆独立玻璃展柜 | museum_display_vitrine/freestanding | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 187 | INT-B-287 | 博物馆嵌墙展柜 | museum_display_case_wall/recessed | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 188 | INT-B-288 | 博物馆方形展台 | museum_art_plinth/rectangular | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 189 | INT-B-289 | 展品说明牌立架 | museum_label_stand/angled | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 190 | INT-B-290 | 博物馆展线隔离绳柱 | museum_barrier_rope/stanchion | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 191 | INT-B-291 | 博物馆触摸交互台 | museum_interactive_touch_kiosk/tilted | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 192 | INT-B-292 | 博物馆投影展示幕 | museum_projection_screen/wall | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 193 | INT-B-293 | 美术馆轨道射灯 | gallery_track_spotlight/aimable | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 194 | INT-B-294 | 展厅可拆隔墙板 | gallery_wall_panel/modular | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 195 | INT-B-295 | 版画抽拉展示架 | gallery_print_rack/sliding | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 196 | INT-B-296 | 展览标准展位墙 | expo_modular_booth_wall/slat | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 197 | INT-B-297 | 展位吊装灯箱 | expo_branding_lightbox/overhead | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 198 | INT-B-298 | 展览注册台 | expo_registration_desk/front | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 199 | INT-B-299 | 宣传册旋转架 | expo_leaflet_rack/carousel | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
+| 200 | INT-B-300 | 展会锁闭展示柜 | expo_display_counter/lockable | 展览 / 博物馆 / 活动会场 | width_cm, depth_cm, height_cm | Family+Form注册 |
 
 ## 五、200 个逐项制作与出厂审核任务
 
