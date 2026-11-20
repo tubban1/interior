@@ -1,5 +1,5 @@
 {
-  "asset_count": 325,
+  "asset_count": 327,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -29184,10 +29184,170 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/charging_wallbox/pedestal/1.0.0-d6a77e9b.json",
+      "admission_sha256": "9d1d16d02658c949fcd40380c45db0a5982028f563c6521df6e960ec0913af31",
+      "bbox": {
+        "max": [
+          32.882,
+          17.0,
+          145.0
+        ],
+        "min": [
+          -18.0,
+          -19.0,
+          0.0
+        ],
+        "size": [
+          50.882,
+          36.0,
+          145.0
+        ]
+      },
+      "family": "charging_wallbox",
+      "form": "pedestal",
+      "glb_relative_path": "interior/charging_wallbox/pedestal/1.0.0/d6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7.glb",
+      "glb_sha256": "d6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7",
+      "id": "charging_wallbox_pedestal_42093e9aff14a03d",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            32.882,
+            17.0,
+            145.0
+          ],
+          "min": [
+            -18.0,
+            -19.0,
+            0.0
+          ],
+          "size": [
+            50.882,
+            36.0,
+            145.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 90,
+          "side": 65
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "electric_vehicle_equipment_unverified": true,
+            "plug_not_operable": true
+          },
+          "fixed_parts": [
+            "ground_plate",
+            "pedestal_shaft",
+            "shaft_collar",
+            "wallbox_carcass"
+          ],
+          "material_slots": {
+            "cable": "black_polymer_proxy",
+            "housing": "painted_metal",
+            "pedestal": "metal"
+          },
+          "regenerated_parts": [
+            "hanging_charge_cable"
+          ]
+        },
+        "description": "Standalone non-functional EV wallbox display with cable loop, plug cradle and anchored metal pole. No electrical or charging claims.",
+        "mount": "floor",
+        "role": "infrastructure",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "hardware": "stainless",
+        "height": 145,
+        "housing": "lacquer_cream",
+        "post": "metal_dark",
+        "post_width": 13
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/charging_wallbox/pedestal/1.0.0/d6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7.glb",
+      "reviewed": true,
+      "size_bytes": 1383144,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/garden_planter/rect/1.0.0-ae56bb0d.json",
+      "admission_sha256": "543e88482a3220c98d95106741b7a114aab40a3703539a4571fb693a2dd17279",
+      "bbox": {
+        "max": [
+          52.0,
+          23.0,
+          68.0
+        ],
+        "min": [
+          -52.0,
+          -23.0,
+          0.0
+        ],
+        "size": [
+          104.0,
+          46.0,
+          68.0
+        ]
+      },
+      "family": "garden_planter",
+      "form": "rect",
+      "glb_relative_path": "interior/garden_planter/rect/1.0.0/ae56bb0dced79d3e51ec24a63fb19146c3dba9732a17dad9abc2fcd62b90f03f.glb",
+      "glb_sha256": "ae56bb0dced79d3e51ec24a63fb19146c3dba9732a17dad9abc2fcd62b90f03f",
+      "id": "garden_planter_rect_c395318605c512da",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            52.0,
+            23.0,
+            68.0
+          ],
+          "min": [
+            -52.0,
+            -23.0,
+            0.0
+          ],
+          "size": [
+            104.0,
+            46.0,
+            68.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 40,
+          "side": 15
+        },
+        "component_rules": {
+          "cap": "continuous mitred cap frame on all four sides",
+          "container": "raised rectangular oak planting bed on four corner posts",
+          "floor": "slatted drainage floor on bearers",
+          "soil": "level textured potting-mix bed with clods, ready for planting"
+        },
+        "description": "garden_planter/rect, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+        "mount": "floor",
+        "role": "outdoor_garden",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 46,
+        "finish": "oak",
+        "height": 68,
+        "width": 104
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/garden_planter/rect/1.0.0/ae56bb0dced79d3e51ec24a63fb19146c3dba9732a17dad9abc2fcd62b90f03f.glb",
+      "reviewed": true,
+      "size_bytes": 1751308,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 282,
-  "catalog_forms": 329,
+  "catalog_families": 284,
+  "catalog_forms": 331,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -29222,6 +29382,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 423429492,
+  "total_glb_bytes": 426563944,
   "version": 1
 }
