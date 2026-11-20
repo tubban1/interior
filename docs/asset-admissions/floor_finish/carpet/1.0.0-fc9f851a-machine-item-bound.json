@@ -1,0 +1,100 @@
+{
+  "ok": true,
+  "sha256": "fc9f851abd0fa8ce68349770722dacb1bee21421bead2ef0acc899f94cc8d722",
+  "blender_reimport": true,
+  "item_metadata_sha256": "97771388c585b6596d98eed22928cd8202caf3cfdbbd26b534c0ca7df87a8abe",
+  "facts": {
+    "bbox_cm": [
+      200.0,
+      160.0,
+      2.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 3,
+        "materials": {
+          "Interior/carpet_berber_r29_linen": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.6337,
+              0.5664,
+              0.4525
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0017,
+            "mean_srgb": [
+              0.6335,
+              0.5673,
+              0.4542
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/carpet_thread_r29_linen": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8637,
+              0.8142,
+              0.7143
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0035,
+            "mean_srgb": [
+              0.8672,
+              0.8144,
+              0.7116
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/carpet_twill_tape_r29_linen": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.303,
+              0.2413,
+              0.1873
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0012,
+            "mean_srgb": [
+              0.3042,
+              0.2414,
+              0.1869
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 8,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-20T15:27:22.603912+00:00"
+}

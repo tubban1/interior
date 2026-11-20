@@ -1,5 +1,5 @@
 {
-  "asset_count": 333,
+  "asset_count": 335,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -29818,10 +29818,157 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/floor_finish/carpet/1.0.0-fc9f851a.json",
+      "admission_sha256": "d6fd807bba003992cf864877b339cfe58e6f857558693b230fc5e66f6012caf5",
+      "bbox": {
+        "max": [
+          100.0,
+          80.0,
+          2.0
+        ],
+        "min": [
+          -100.0,
+          -80.0,
+          0.0
+        ],
+        "size": [
+          200.0,
+          160.0,
+          2.0
+        ]
+      },
+      "family": "floor_finish",
+      "form": "carpet",
+      "glb_relative_path": "interior/floor_finish/carpet/1.0.0/fc9f851abd0fa8ce68349770722dacb1bee21421bead2ef0acc899f94cc8d722.glb",
+      "glb_sha256": "fc9f851abd0fa8ce68349770722dacb1bee21421bead2ef0acc899f94cc8d722",
+      "id": "floor_finish_carpet_b9c77e6c3da2dd12",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            100.0,
+            80.0,
+            2.0
+          ],
+          "min": [
+            -100.0,
+            -80.0,
+            0.0
+          ],
+          "size": [
+            200.0,
+            160.0,
+            2.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 5,
+          "front": 40
+        },
+        "description": "Carpet floor covering with underlay and edge binding",
+        "mount": "floor",
+        "role": "interior",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 160,
+        "finish": "linen",
+        "width": 200
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/floor_finish/carpet/1.0.0/fc9f851abd0fa8ce68349770722dacb1bee21421bead2ef0acc899f94cc8d722.glb",
+      "reviewed": true,
+      "size_bytes": 4095876,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/rug/round/1.0.0-2ce6c4dd.json",
+      "admission_sha256": "50a72f98763c4b33740d20ee7f9e818114642216726d1fa916cbb042a4604364",
+      "bbox": {
+        "max": [
+          99.999,
+          100.0,
+          1.4
+        ],
+        "min": [
+          -99.999,
+          -99.995,
+          0.0
+        ],
+        "size": [
+          199.998,
+          199.995,
+          1.4
+        ]
+      },
+      "family": "rug",
+      "form": "round",
+      "glb_relative_path": "interior/rug/round/1.0.0/2ce6c4dd6ef8bcd2791546dec6eb1e4ac23420e846258489b8d12dd1025d8b63.glb",
+      "glb_sha256": "2ce6c4dd6ef8bcd2791546dec6eb1e4ac23420e846258489b8d12dd1025d8b63",
+      "id": "rug_round_951e14c2902b5902",
+      "metadata": {
+        "attach": {
+          "extend_cm": {
+            "back": 60,
+            "front": 60,
+            "left": 60,
+            "right": 60
+          },
+          "size_rule": "rug diameter = target table diameter (or diagonal) + 2 * extend; dining: extend >= 60 so pulled-out chairs stay on the rug",
+          "targets": [
+            "table",
+            "coffee_table"
+          ],
+          "under_cm": 0
+        },
+        "bbox_cm": {
+          "max": [
+            99.999,
+            100.0,
+            1.4
+          ],
+          "min": [
+            -99.999,
+            -99.995,
+            0.0
+          ],
+          "size": [
+            199.998,
+            199.995,
+            1.4
+          ]
+        },
+        "clearance_cm": {
+          "door_sweep": 1.5
+        },
+        "description": "Round hand-tufted wool rug: plain field of soft irregular tuft clumps, wide darker whipped (or bound) edge, optional contrasting border band.",
+        "mount": "floor",
+        "role": "rug",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "border_width": 12,
+        "colorway": "sage",
+        "diameter": 200,
+        "edge": "whipped",
+        "extend": 60,
+        "pattern": "plain",
+        "thickness": 1.4
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/rug/round/1.0.0/2ce6c4dd6ef8bcd2791546dec6eb1e4ac23420e846258489b8d12dd1025d8b63.glb",
+      "reviewed": true,
+      "size_bytes": 15327668,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 290,
-  "catalog_forms": 337,
+  "catalog_families": 291,
+  "catalog_forms": 338,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -29856,6 +30003,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 440086124,
+  "total_glb_bytes": 459509668,
   "version": 1
 }

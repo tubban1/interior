@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "family": "floor_finish",
+  "form": "carpet",
+  "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:floor_finish",
+  "params": {
+    "depth": {
+      "default": 160,
+      "description": "Depth",
+      "maximum": 500,
+      "minimum": 100,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "linen",
+      "description": "Finish",
+      "enum": [
+        "linen",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 200,
+      "description": "Width",
+      "maximum": 500,
+      "minimum": 100,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.zz_chatgpt_night_batch6:floor_finish",
+    "param_keys": [
+      "depth",
+      "finish",
+      "width"
+    ],
+    "schema_sha256": "390d0c5052bd20e83b17d89418e75fd557b4f405426cdf7dedcd1279d7bf7640"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/floor_finish.json + parameter_system.native_descriptors at registry commit c29aa7c26ec53585975cf3c8a4dcd2911a4843fa; GLB built from generator source at c29aa7c26ec53585975cf3c8a4dcd2911a4843fa",
+  "registry_commit": "c29aa7c26ec53585975cf3c8a4dcd2911a4843fa",
+  "generator_source_commit": "c29aa7c26ec53585975cf3c8a4dcd2911a4843fa"
+}

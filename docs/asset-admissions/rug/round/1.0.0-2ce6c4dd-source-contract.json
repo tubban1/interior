@@ -1,0 +1,118 @@
+{
+  "version": "1.0",
+  "family": "rug",
+  "form": "round",
+  "generator": "interior_engine.catalog.items.rug:round_rug",
+  "params": {
+    "border_width": {
+      "default": 12,
+      "description": "Border band width (pattern=border)",
+      "maximum": 30,
+      "minimum": 4,
+      "type": "number",
+      "unit": "cm"
+    },
+    "colorway": {
+      "default": "sage",
+      "description": "Field colour (border / binding take a matching contrast)",
+      "enum": [
+        "oat",
+        "clay",
+        "sage",
+        "charcoal",
+        "jute"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "diameter": {
+      "default": 200,
+      "description": "Stand-alone diameter",
+      "maximum": 300,
+      "minimum": 90,
+      "type": "number",
+      "unit": "cm"
+    },
+    "edge": {
+      "default": "whipped",
+      "description": "Edge finish: flat bound tape, round whipped cord, or bound + fringe on the short ends",
+      "enum": [
+        "bound",
+        "whipped"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "extend": {
+      "default": 60,
+      "description": "Attach: extension past the target table edge on every side",
+      "maximum": 100,
+      "minimum": 0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "pattern": {
+      "default": "plain",
+      "description": "Plain field, or a raised (carved) field inside a contrasting border band",
+      "enum": [
+        "plain",
+        "border"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "thickness": {
+      "default": 1.4,
+      "description": "Pile thickness (flatweave ~0.6, wool tufted 1.2-2, shag 3)",
+      "maximum": 3.0,
+      "minimum": 0.6,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {
+      "colorway": {
+        "override": {
+          "default": "sage"
+        }
+      },
+      "diameter": {
+        "override": {
+          "default": 200,
+          "description": "Stand-alone diameter",
+          "maximum": 300,
+          "minimum": 90
+        },
+        "ref": "diameter"
+      },
+      "edge": {
+        "override": {
+          "default": "whipped",
+          "enum": [
+            "bound",
+            "whipped"
+          ]
+        }
+      },
+      "extend": {
+        "override": {},
+        "ref": "extend"
+      }
+    },
+    "generator": "interior_engine.catalog.items.rug:round_rug",
+    "param_keys": [
+      "border_width",
+      "colorway",
+      "diameter",
+      "edge",
+      "extend",
+      "pattern",
+      "thickness"
+    ],
+    "schema_sha256": "7bd2899c8b8dceafd159e1c60cfcec0c059ed9d6ecdbae132db8b2ead7e69851"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/rug.json + parameter_system.native_descriptors at registry commit c29aa7c26ec53585975cf3c8a4dcd2911a4843fa; GLB built from generator source at c29aa7c26ec53585975cf3c8a4dcd2911a4843fa",
+  "registry_commit": "c29aa7c26ec53585975cf3c8a4dcd2911a4843fa",
+  "generator_source_commit": "c29aa7c26ec53585975cf3c8a4dcd2911a4843fa"
+}

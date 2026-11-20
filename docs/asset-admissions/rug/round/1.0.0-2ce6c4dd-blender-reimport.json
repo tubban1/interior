@@ -1,0 +1,84 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    1.99998,
+    1.99995,
+    0.014
+  ],
+  "imported_object_count": 4,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/rug_round29_edge_sage": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.1375,
+          0.2357,
+          0.1915
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0014,
+        "mean_srgb": [
+          0.1387,
+          0.2348,
+          0.1929
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/rug_round29_edgepart_sage": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.0838,
+          0.1442,
+          0.1172
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0017,
+        "mean_srgb": [
+          0.0837,
+          0.1425,
+          0.1164
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/rug_round29_field_sage": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.2292,
+          0.3648,
+          0.2966
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0008,
+        "mean_srgb": [
+          0.2284,
+          0.3654,
+          0.2971
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 3,
+  "ok": true,
+  "sha256": "2ce6c4dd6ef8bcd2791546dec6eb1e4ac23420e846258489b8d12dd1025d8b63"
+}
