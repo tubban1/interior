@@ -4,6 +4,9 @@
 
 **源代码基线**：d5ca1d4036ab9a9a6c2459bb2e7fddc54491bec2；文件包含恰好 200 个可制造目标、逐项建模/审核/优化/发布要求，全部初始为 PLANNED。**本文件不包含虚假的已生成 GLB。**
 
+
+> **V2 强制新门禁**：这个清单里的 Form 可能只是目录候选，绝不等于已经通过 Registry 注册。每个 Agent 必须读取 AGENT_MODEL_DELIVERY_GATE_V2.txt 并先运行 tools/production/validate_model_submission.py 的 preflight。没有真实 Schema、签收、注册就停止 Blender，状态 BLOCKED_NO_BUILD。交付模型必须运行 handoff；即使结果 HANDOFF_OK_NOT_PUBLISHED 也不是已上线。五阶段、独立审核和七项发布门禁不得省略。模型只有 GLB 文件时绝不算任务完成。
+
 ## 一、正式目标与范围
 
 本文件每个任务必须最终交付真实的、可直接加载至 Interior Studio 的 GLB 2.0，配有完整的可编辑 Form 参数、参数化 Blender 生成器、准确元数据、QA、权属、云端二进制和 MCP 生产验证。任务是制造计划而不是已发布资产；发布状态只依据实际不可变二进制 SHA、Admission Receipt、Manifest 和运行时回读判定。
@@ -269,6 +272,8 @@
 
 ### Task INT-A-001 · 床架底座
 
+**新增床架专项硬条件**：先注册 bed_base/slatted；说明床头板是集成部件还是独立 Family；实测排骨条数量和净距、中央梁、支脚和参数变化后的承托面。不满足 BLOCKED_NO_BUILD。
+
 - **身份/当前阶段**：Family=bed_base，Form=slatted，类别=sleeping；原优先任务的未发布目标 Form。同 Family 当前已发布基线 Form：adjustable。本次目标不得与基线重复。
 - **模型用途及关键结构**：床架底座，用于睡眠家具的独立可参数化模型，目标形态为 slatted。必须体现其专用用途、真实外部轮廓、内部结构和可编辑的功能部件。；必须有如下真实建模部件：床架、床头、支撑、床面、床垫层或软包。床面尺寸、靠背体积、床底支撑和床头落点；禁止纯方块占位。
 - **参数/编辑要求**：sleep_width_cm, sleep_length_cm, frame_width_cm, frame_height_cm, side_clearance_cm, width_cm, depth_cm, height_cm, primary_material_ref。需签收具体默认值、最小最大值/枚举，修改任一尺寸必须有效改变实测 Mesh，材质/动作参数必须有真实物体效果。来源 JSON 是草案，不得直接作为已签合同。
@@ -279,6 +284,8 @@
 - **独立模型描述文件**：descriptors/INT-A-001.json
 
 ### Task INT-A-002 · 床侧栏
+
+**新增床侧栏专项硬条件**：先注册 bed_rail/safety；提交 risk_profile.json，明确用途、适用用户和床型、安装宿主锚点、护栏所有开口与床边组合净距；约 19.15 cm 样本间距需要复测。不能以 GLB 外观证明真实安全认证。不满足 BLOCKED_NO_BUILD。
 
 - **身份/当前阶段**：Family=bed_rail，Form=safety，类别=sleeping；原优先任务的未发布目标 Form。同 Family 当前已发布基线 Form：decorative。本次目标不得与基线重复。
 - **模型用途及关键结构**：床侧栏，用于睡眠家具的独立可参数化模型，目标形态为 safety。必须体现其专用用途、真实外部轮廓、内部结构和可编辑的功能部件。；必须有如下真实建模部件：床架、床头、支撑、床面、床垫层或软包。床面尺寸、靠背体积、床底支撑和床头落点；禁止纯方块占位。

@@ -4,6 +4,9 @@
 
 **源代码基线**：d5ca1d4036ab9a9a6c2459bb2e7fddc54491bec2；文件包含恰好 200 个可制造目标、逐项建模/审核/优化/发布要求，全部初始为 PLANNED。**本文件不包含虚假的已生成 GLB。**
 
+
+> **V2 强制新门禁**：这个清单里的 Form 可能只是目录候选，绝不等于已经通过 Registry 注册。每个 Agent 必须读取 AGENT_MODEL_DELIVERY_GATE_V2.txt 并先运行 tools/production/validate_model_submission.py 的 preflight。没有真实 Schema、签收、注册就停止 Blender，状态 BLOCKED_NO_BUILD。交付模型必须运行 handoff；即使结果 HANDOFF_OK_NOT_PUBLISHED 也不是已上线。五阶段、独立审核和七项发布门禁不得省略。模型只有 GLB 文件时绝不算任务完成。
+
 ## 一、正式目标与范围
 
 本文件每个任务必须最终交付真实的、可直接加载至 Interior Studio 的 GLB 2.0，配有完整的可编辑 Form 参数、参数化 Blender 生成器、准确元数据、QA、权属、云端二进制和 MCP 生产验证。任务是制造计划而不是已发布资产；发布状态只依据实际不可变二进制 SHA、Admission Receipt、Manifest 和运行时回读判定。
