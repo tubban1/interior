@@ -1,0 +1,159 @@
+{
+  "actual_params": {
+    "depth": 62,
+    "finish": "metal_dark",
+    "height": 43,
+    "width": 87
+  },
+  "bbox_cm": {
+    "max": [
+      43.5,
+      31.0,
+      43.0
+    ],
+    "min": [
+      -43.5,
+      -31.0,
+      0.0
+    ],
+    "size": [
+      87.0,
+      62.0,
+      43.0
+    ]
+  },
+  "clamps": [],
+  "family": "garden_fire_bowl",
+  "form": "rect",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/concrete",
+        "mean_srgb": [
+          0.648,
+          0.6363,
+          0.6091
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/garden_fire_bowl_lava_basalt",
+        "mean_srgb": [
+          0.2786,
+          0.2597,
+          0.2446
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/garden_fire_bowl_lava_scoria",
+        "mean_srgb": [
+          0.3726,
+          0.2322,
+          0.182
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 56,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "garden_fire_bowl_rect_5f7fdef018f8652a",
+  "layout_rules": [
+    {
+      "description": "Verify real support, anchoring and clearance independently; this is visual outdoor reference only.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        43.5,
+        31.0,
+        43.0
+      ],
+      "min": [
+        -43.5,
+        -31.0,
+        0.0
+      ],
+      "size": [
+        87.0,
+        62.0,
+        43.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 8,
+      "front": 40,
+      "side": 15
+    },
+    "component_rules": {
+      "bowl": "tapered steel pan filled with a full lava-rock bed around a stainless burner pan and ring",
+      "clearance_warning": "No fire safety certification",
+      "fire": "unlit cold reference geometry",
+      "gas": "burner inlet, gas line, valve box with control knob and igniter"
+    },
+    "description": "garden_fire_bowl/rect, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+    "mount": "floor",
+    "role": "outdoor_garden",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "9b3f030415a6b0737e88bc7ecf04bb9f12fb37156dc3040a30a09ca4c7e34ba6",
+  "version": "1.0"
+}

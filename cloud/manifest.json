@@ -1,5 +1,5 @@
 {
-  "asset_count": 327,
+  "asset_count": 329,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -29344,10 +29344,192 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/balcony_table/folding_rail/1.0.0-e42996d3.json",
+      "admission_sha256": "b174fd7120499d14cf17abd4737327f35a407ce2c81d07a3fa08df59150b2759",
+      "bbox": {
+        "max": [
+          47.5,
+          25.0,
+          74.0
+        ],
+        "min": [
+          -47.5,
+          -25.0,
+          42.4
+        ],
+        "size": [
+          95.0,
+          50.0,
+          31.6
+        ]
+      },
+      "family": "balcony_table",
+      "form": "folding_rail",
+      "glb_relative_path": "interior/balcony_table/folding_rail/1.0.0/e42996d3c6ae9ecb4908576f78b9c89d9e34236450f8a57345f4bfd68ad14d8c.glb",
+      "glb_sha256": "e42996d3c6ae9ecb4908576f78b9c89d9e34236450f8a57345f4bfd68ad14d8c",
+      "id": "balcony_table_folding_rail_6c42014498ef9930",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.5,
+            25.0,
+            74.0
+          ],
+          "min": [
+            -47.5,
+            -25.0,
+            42.4
+          ],
+          "size": [
+            95.0,
+            50.0,
+            31.6
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 40,
+          "side": 15
+        },
+        "component_rules": {
+          "folding": "two hinged diagonal struts from bearer nose to the inner hook leg",
+          "installation": "balcony handrail hook; J-hook brackets wrap a 4-8 cm wide handrail",
+          "material_slots": {
+            "brackets": "metal_dark",
+            "top": "oak"
+          },
+          "orientation": "tabletop shown deployed",
+          "rail_implied": "no railing included; hook channel 8.5 cm clear, thumb-screw clamp takes up the slack, top surface at mounting height"
+        },
+        "description": "balcony_table/folding_rail, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+        "mount": "wall",
+        "role": "outdoor_garden",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              -6.73,
+              74
+            ],
+            "kind": "top",
+            "max_load_kg": 15,
+            "name": "main",
+            "size_cm": [
+              95,
+              36.55
+            ],
+            "surface_height_cm": 74
+          }
+        ]
+      },
+      "mount": "wall",
+      "params": {
+        "depth": 50,
+        "finish": "oak",
+        "height": 74,
+        "width": 95
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/balcony_table/folding_rail/1.0.0/e42996d3c6ae9ecb4908576f78b9c89d9e34236450f8a57345f4bfd68ad14d8c.glb",
+      "reviewed": true,
+      "size_bytes": 1082052,
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            -6.73,
+            74
+          ],
+          "kind": "top",
+          "max_load_kg": 15,
+          "name": "main",
+          "size_cm": [
+            95,
+            36.55
+          ],
+          "surface_height_cm": 74
+        }
+      ],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/garden_fire_bowl/rect/1.0.0-997c2f1f.json",
+      "admission_sha256": "7cd2be7f948bb71b571dafd09829e5c60edd1f56865b96979931c5ff024fbc66",
+      "bbox": {
+        "max": [
+          43.5,
+          31.0,
+          43.0
+        ],
+        "min": [
+          -43.5,
+          -31.0,
+          0.0
+        ],
+        "size": [
+          87.0,
+          62.0,
+          43.0
+        ]
+      },
+      "family": "garden_fire_bowl",
+      "form": "rect",
+      "glb_relative_path": "interior/garden_fire_bowl/rect/1.0.0/997c2f1f47a3ff5add50252e1fac6cec78dd782af5f520ef68fb23c390e27d35.glb",
+      "glb_sha256": "997c2f1f47a3ff5add50252e1fac6cec78dd782af5f520ef68fb23c390e27d35",
+      "id": "garden_fire_bowl_rect_5f7fdef018f8652a",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            43.5,
+            31.0,
+            43.0
+          ],
+          "min": [
+            -43.5,
+            -31.0,
+            0.0
+          ],
+          "size": [
+            87.0,
+            62.0,
+            43.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 40,
+          "side": 15
+        },
+        "component_rules": {
+          "bowl": "tapered steel pan filled with a full lava-rock bed around a stainless burner pan and ring",
+          "clearance_warning": "No fire safety certification",
+          "fire": "unlit cold reference geometry",
+          "gas": "burner inlet, gas line, valve box with control knob and igniter"
+        },
+        "description": "garden_fire_bowl/rect, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+        "mount": "floor",
+        "role": "outdoor_garden",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 62,
+        "finish": "metal_dark",
+        "height": 43,
+        "width": 87
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/garden_fire_bowl/rect/1.0.0/997c2f1f47a3ff5add50252e1fac6cec78dd782af5f520ef68fb23c390e27d35.glb",
+      "reviewed": true,
+      "size_bytes": 6746172,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 284,
-  "catalog_forms": 331,
+  "catalog_families": 286,
+  "catalog_forms": 333,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -29382,6 +29564,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 426563944,
+  "total_glb_bytes": 434392168,
   "version": 1
 }

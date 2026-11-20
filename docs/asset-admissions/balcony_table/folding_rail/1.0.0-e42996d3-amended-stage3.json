@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:balcony_table/form:folding_rail",
+  "attempt_id": "claude-c1-balcony-table-folding-rail-a387214",
+  "contract_sha256": "3ffe38e7a25cf6353b20692a32ab8f38655a39c44a17dc378346eed34888c4fd",
+  "source_commit": "a3872144431f70d9a365091ce20748cad0ba14f3",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T03:18:01.765252+00:00",
+  "previous_packet_sha256": "5d4ff625d6a877c5395d54a491f9beaedf3a0022f54feeec0920bead104cbf71",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e42996d3c6ae9ecb4908576f78b9c89d9e34236450f8a57345f4bfd68ad14d8c"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "a818a188918e35595188e40950b03cd0036d52b0d9541eb95788b8fcd5d00e79"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "dec0ffc34ba78618cb926348dac68bb37b445a2bde7464254c38d2cde2e4fd4e"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "e57fb9f700b7fcd84354cde538780968cd8c9068fd30ee84111d331d81b034b8"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "29d66a66084eb86f1a66cdf6ee4e571c00e7506a86302a5919d144c851310580"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "0231e35bd667d39175fa83060546d69c36f598677511bb92dc790cc347b14ae0"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "3534a3e611bc76f939dcd973d44592e345b5f9ff225eb31ceb3a18c897cf7cf6"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "fcffbf18cc3846f17980c4eedc646785a599a2278191e8bc900a3105f1b8afb3"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "5c49a4073ba4a1e2479defb6f1c0fa678cb3cc15f40f723b627b6e1901a92e6c"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "6ece7768eeb69f9c8edbd736c1d85b2f2ac0ae734ebed20c8635185c7fd196aa"
+    }
+  ]
+}

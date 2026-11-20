@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "family": "garden_fire_bowl",
+  "form": "rect",
+  "generator": "interior_engine.catalog.items.garden_fire_bowl:generate",
+  "params": {
+    "depth": {
+      "default": 62,
+      "description": "Physical overall depth (cm)",
+      "maximum": 73.2,
+      "minimum": 50.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "metal_dark",
+      "description": "Outdoor frame or body native PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "metal_dark",
+        "metal_light",
+        "lacquer_sage",
+        "lacquer_cream",
+        "terracotta"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 43,
+      "description": "Physical overall height (cm)",
+      "maximum": 49.4,
+      "minimum": 36.5,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 87,
+      "description": "Physical overall width (cm)",
+      "maximum": 102.7,
+      "minimum": 71.3,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.garden_fire_bowl:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "fdb4dcc6f8e85994907e83d6ddfa72beb606ac51d56d396fd01d013c544fdb6c"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/garden_fire_bowl.json + parameter_system.native_descriptors at registry commit a3872144431f70d9a365091ce20748cad0ba14f3; GLB built from generator source at a3872144431f70d9a365091ce20748cad0ba14f3",
+  "registry_commit": "a3872144431f70d9a365091ce20748cad0ba14f3",
+  "generator_source_commit": "a3872144431f70d9a365091ce20748cad0ba14f3"
+}

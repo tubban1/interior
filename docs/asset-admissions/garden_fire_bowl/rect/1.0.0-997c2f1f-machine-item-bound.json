@@ -1,0 +1,176 @@
+{
+  "ok": true,
+  "sha256": "997c2f1f47a3ff5add50252e1fac6cec78dd782af5f520ef68fb23c390e27d35",
+  "blender_reimport": true,
+  "item_metadata_sha256": "bbfe43eed432b996de83f6d1692e95bd6c64576fe396e300e8230536caf75f40",
+  "facts": {
+    "bbox_cm": [
+      87.0,
+      62.0,
+      43.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 7,
+        "materials": {
+          "Interior/brass": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8943,
+              0.7622,
+              0.4427
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0054,
+            "mean_srgb": [
+              0.8997,
+              0.7624,
+              0.4448
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/concrete": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.648,
+              0.6363,
+              0.6091
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0002,
+            "mean_srgb": [
+              0.6481,
+              0.6364,
+              0.6089
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/garden_fire_bowl_lava_basalt": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2786,
+              0.2597,
+              0.2446
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0027,
+            "mean_srgb": [
+              0.2761,
+              0.2604,
+              0.2473
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/garden_fire_bowl_lava_scoria": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.3726,
+              0.2322,
+              0.182
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.3737,
+              0.2325,
+              0.186
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/rubber_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.147,
+              0.1586,
+              0.1703
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.143,
+              0.1587,
+              0.1705
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 15,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-20T03:15:15.118779+00:00"
+}
