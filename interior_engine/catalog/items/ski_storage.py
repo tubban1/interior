@@ -50,11 +50,11 @@ def _prism(o,part,prof,x0,x1,mat):
  me.materials.append(create(mat))
  return ob
 def rack(p):
- # Wall-anchored oak ski rack: two side frames on floor runners with square knee braces, slatted back the
- # skis lean on, a top comb board (fingers notched over the cap rail) with padded 7 cm slots that each
- # hold one ski pair, steel wall-anchor brackets, and a stainless drip tray with heel dividers.
+ # Wall-anchored oak ski rack: two side frames on floor runners with knee braces, slatted back the skis
+ # lean on, a bracketed comb board at ski-waist height with leather-padded 7 cm slots that each hold one ski
+ # pair standing tail-down in a heel bay, a flush top cap, and a stainless drip tray with heel dividers.
  o=root("ski_storage_rack");w=p["width"];h=p["height"];d=p["depth"];n=p["slots"];m=p["frame"];g=p["grip"]
- px=w/2-2.2;py=d/2-4.1;pf=py-3.9;liner="felt_sage"
+ px=w/2-2.2;py=d/2-4.1;pf=py-3.9;liner="leather_brown"
  for side,s in (("left",-1),("right",1)):
   cube(o,"floor_runner_"+side,(4.4,d,7),(s*px,0,3.5),m,1.5)
   cube(o,"side_post_"+side,(4,7.8,h-4),(s*px,py,(h-4)/2),m,1.5)
@@ -89,12 +89,17 @@ def rack(p):
   cube(o,"slat_bumper_%d"%k,(w-14,.65,4.2),(0,py-1.2-.3,h*f),"leather_brown",.3)
  # pegged through-mortise joints: each rail's tenon passes through the post and stands 2 mm proud of
  # its outer face; a contrasting draw-bore peg is driven through the post front into the tenon
+ # mid-height ski comb (waist/binding height of a ski standing tail-down in the heel bays): its own
+ # back rail tenoned through the posts, a leather-lined comb board fitted between the posts and resting on
+ # that rail, carried by an oak knee bracket under every tine
+ zt=h*.68;zb=zt-4.5;zr0,zr1=h*.58+4,zt+.5;ry=py-.15
+ cube(o,"comb_back_rail",(w-7.4,3,zr1-zr0),(0,ry,(zr0+zr1)/2),m,1)
  pk="walnut" if m!="walnut" else "oak"
- jt=[(h*f,1.6,6,py,"slat_tenon_%d_"%k) for k,f in enumerate((.14,.36,.58,.78))]+[(h-7,3,4,d/2-3.3,"rail_tenon_")]
+ jt=[(h*f,1.6,6,py,"slat_tenon_%d_"%k) for k,f in enumerate((.14,.36,.58,.78))]+[((zr0+zr1)/2,1.8,7,ry,"comb_rail_tenon_"),(h-7,3,4,d/2-3.3,"rail_tenon_")]
  for z,ty,tz,yc,nm in jt:
   for side,s in (("left",-1),("right",1)):
    cube(o,nm+side,(4.5,ty,tz),(s*(w/2-2.25),yc,z),m,.6)
-   if nm.startswith("slat"):
+   if not nm.startswith("rail"):
     pc=cylinder(o,nm.replace("tenon","peg")+side,.55,.5,(s*px,py-3.9-.1,z),pk,24,.5);pc.rotation_euler[0]=math.pi/2
  # concealed oak wall cleat behind the top slat, between the posts, lag-screwed to the wall; its top
  # sits 5 cm below the slat top so it never shows above the rail from the front
@@ -102,29 +107,26 @@ def rack(p):
  cube(o,"wall_anchor_cleat",(cw,cy1-cy0,5),(0,(cy0+cy1)/2,za-2.5),m,1)
  for k,x in enumerate((-cw*.36,0,cw*.36)):
   sc=cylinder(o,"wall_anchor_screw_%d"%k,.5,.4,(x,cy1-.1,za-2.5),"metal_dark",20,.5);sc.rotation_euler[0]=math.pi/2
- # top rail between the posts (tenoned through them), then ONE continuous oak comb board with clean
- # open-front U-notches, each lined flush with sage felt on both cheeks and the back
+ # top rail between the posts (tenoned through them) under a flush oak cap that only just covers the posts
  cube(o,"upper_support_rail",(2*(px-2)+1,6,6),(0,d/2-3.3,h-7),m,1.5)
- sl=7.4;fw=(w-n*sl)/(n+1);yf=-d/2+9;yb=d/2;yr=py-2.4;ft=.6;zb=h-4.3
- xs=[-w/2+fw/2+j*(fw+sl) for j in range(n+1)]
- X=[-w/2]
+ cube(o,"top_cap",(w,d/2-(py-4.1),4.3),(0,(d/2+py-4.1)/2,h-2.15),m,1)
+ sl=7.4;xe=px-2+.3;fw=(2*xe-n*sl)/(n+1);yb=ry-1.5+.3;yf=yb-16;yr=yf+12.5;ft=.6
+ xs=[-xe+fw/2+j*(fw+sl) for j in range(n+1)]
+ X=[-xe]
  for i in range(n):X+=[xs[i]+fw/2,xs[i+1]-fw/2]
- X.append(w/2)
- _comb_board(o,"comb_board",X,yf,yr,yb,zb,h,m)
+ X.append(xe)
+ _comb_board(o,"comb_board",X,yf,yr,yb,zb,zt,m)
  for j,x in enumerate(xs):
+  # knee bracket under each tine: back edge housed in the comb rail, top edge housed in the board
+  _prism(o,"comb_bracket_%02d"%j,[(yb-.1,max(zb-8,zr0+.5)),(yb-.1,zb+.3),(yf+3,zb+.3)],x-1.2,x+1.2,m)
   # outermost heel dividers step inboard slightly to keep a drainage gap at the runners
   xh=x-math.copysign(max(0,8.9-fw/2),x) if j in (0,n) else x
   cube(o,"heel_divider_%02d"%j,(4,d-12,10),(xh,-1,1.6+5-.1),m,1)
-  # mid-height guide: oak dowel pegs on the third slat in line with each comb tine keep each ski pair
-  # separated halfway up; felt tip caps at the front
-  zp=h*.58;y2=py-1.2+.5;y3=yf+3;pl=y2-y3
-  pg=cylinder(o,"mid_guide_peg_%02d"%j,1.4,pl,(x,(y2+y3)/2,zp),m,32,1);pg.rotation_euler[0]=math.pi/2
-  pc=cylinder(o,"mid_guide_cap_%02d"%j,1.55,1.4,(x,y3-.6,zp),liner,32,1.5);pc.rotation_euler[0]=math.pi/2
- fz0,fz1=zb+.1,h-.08
+ fz0,fz1=zb+.1,zt-.45
  for i in range(n):
   a0,b0=X[2*i+1],X[2*i+2];cx=(a0+b0)/2
   for side,s,xa,xb in (("left",-1,a0-.05,a0+ft),("right",1,b0-ft,b0+.05)):
-   cube(o,"binding_grip_%02d_"%i+side,(xb-xa,yr+.05-(yf-.12),fz1-fz0),((xa+xb)/2,(yf-.12+yr+.05)/2,(fz0+fz1)/2),liner,.2)
+   cube(o,"binding_grip_%02d_"%i+side,(xb-xa,yr+.05-(yf+.4),fz1-fz0),((xa+xb)/2,(yf+.4+yr+.05)/2,(fz0+fz1)/2),liner,.2)
   cube(o,"binding_grip_%02d"%i,(b0-a0-2*ft+.1,ft+.05,fz1-fz0),(cx,yr-ft/2+.025,(fz0+fz1)/2),liner,.2)
   cube(o,"heel_spacer_%02d"%i,(b0-a0+fw-4.4,d-6,.8),(cx,0,1.6+.35),g,.3)
  set_dynamic(o,component_rules={"fixed_parts":["vertical_backplate","base_drip_tray","upper_support_rail","comb_board"],"repeat_modules":["binding_grip_%02d"%i for i in range(n)],"material_slots":{"rails":"wood_or_metal","grips":"soft_proxy","tray":"metal"},"anchor_rules":{"wall_anchor_and_weight_rating_required":True}})

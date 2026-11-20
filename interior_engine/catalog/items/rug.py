@@ -482,6 +482,67 @@ def _whip_cord(o, part, R0, wc, th, amp, wrap_pitch, mat):
     return mesh_object(o, part, V, F, [mat], smooth=True)
 
 
+def _loop_pile(m, pitch_x=.025, pitch_y=.01875, mix_h=.58, bump_d=.005, warp=.0025):
+    """rug/round only (r26; review: field read as cloudy mottled felt / marble, no visible tufts or
+    weave at catalogue distance). Re-drives the wool graph of material `m` (a Form-local copy) with
+    a chunky hand-loomed loop pile: brick-staggered rows of rounded wool loops (2.5 x 1.9 cm,
+    darker in the partings between loops), heathered by the stock mottle at a lower weight, and
+    hand-irregular (a gentle +-2.5 mm domain warp). The lattice is periodic in 0.30 m (12 loops x
+    16 rows, even row count for the stagger), so it bakes seamlessly on the 0.60 m wool tile. Height drives both the colour ramp and the bump."""
+    if m.get("loop_pile"):
+        return m                                                    # cached variant, already done
+    m["loop_pile"] = 1
+    nt = m.node_tree; ns, lk = nt.nodes, nt.links
+    pb = next(n for n in ns if n.type == "BSDF_PRINCIPLED")
+    geo = next(n for n in ns if n.type == "NEW_GEOMETRY")
+    ramp = next(n for n in ns if n.type == "VALTORGB")
+    bump = next(n for n in ns if n.type == "BUMP")
+    mix = ramp.inputs["Fac"].links[0].from_node
+
+    def math_(op, a, b=None):
+        n = ns.new("ShaderNodeMath"); n.operation = op
+        for k, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[k].default_value = v
+            else:
+                lk.new(v, n.inputs[k])
+        return n.outputs[0]
+
+    wn = ns.new("ShaderNodeTexNoise")                               # hand-made loop irregularity
+    wn.noise_dimensions = "2D"
+    wn.inputs["Scale"].default_value = 22.0; wn.inputs["Detail"].default_value = 1.0
+    lk.new(geo.outputs["Position"], wn.inputs["Vector"])
+    sep = ns.new("ShaderNodeSeparateXYZ"); lk.new(geo.outputs["Position"], sep.inputs[0])
+    wc = ns.new("ShaderNodeSeparateColor"); lk.new(wn.outputs["Color"], wc.inputs[0])
+    wx = math_("MULTIPLY", math_("SUBTRACT", wc.outputs[0], .5), 2 * warp)
+    wy = math_("MULTIPLY", math_("SUBTRACT", wc.outputs[1], .5), 2 * warp)
+    u = math_("DIVIDE", math_("ADD", sep.outputs["X"], wx), pitch_x)
+    v = math_("DIVIDE", math_("ADD", sep.outputs["Y"], wy), pitch_y)
+    odd = math_("FLOORED_MODULO", math_("FLOOR", v), 2.0)          # 0 / 1 per row
+    u2 = math_("ADD", u, math_("MULTIPLY", odd, .5))                # half-loop stagger
+    fx = math_("SUBTRACT", math_("FRACT", u2), .5)
+    fy = math_("SUBTRACT", math_("FRACT", v), .5)
+    cx = math_("COSINE", math_("MULTIPLY", fx, math.pi))
+    cy = math_("COSINE", math_("MULTIPLY", fy, math.pi))
+    dome = math_("POWER", math_("MAXIMUM", math_("MULTIPLY", cx, cy), 0.0), .65)   # rounded loop
+    fib = ns.new("ShaderNodeTexNoise")                              # fine fibre grain (close-ups)
+    fib.inputs["Scale"].default_value = 420.0; fib.inputs["Detail"].default_value = 2.0
+    lk.new(geo.outputs["Position"], fib.inputs["Vector"])
+    h = math_("ADD", math_("MULTIPLY", dome, .88), math_("MULTIPLY", fib.outputs["Fac"], .12))
+    lk.new(h, mix.inputs[2]); mix.inputs[0].default_value = mix_h
+    lk.new(h, bump.inputs["Height"])
+    bump.inputs["Strength"].default_value = 1.0; bump.inputs["Distance"].default_value = bump_d
+    e = ramp.color_ramp.elements
+    e[0].position = .22; e[-1].position = .80
+    for n in list(ns):                                              # stock 3 mm tuft cells: unused now
+        if n.type == "TEX_VORONOI" or (n.type == "MATH" and not n.outputs[0].is_linked):
+            ns.remove(n)
+    pb.inputs["Roughness"].default_value = .95
+    return m
+
+
 def _build_round(o, D, p):
     """rug/round (2026-11-19 repair r16). Review r15: pile read as cracked mosaic / pebble tiles
     (the cellular tuft clumps + dark groove faces drew a polygon network), the edge read as a flat
@@ -507,12 +568,14 @@ def _build_round(o, D, p):
         pb.inputs["Sheen Tint"].default_value = rgba(ramp[1])
         return m
 
-    fmat = wool(field, "rug_round16_field_" + cw, framp, .0035) if framp else create(field)
+    # r26 (review: cloudy felt field, hard dark outline edge): loop-pile field material, and the
+    # whipped edge is self-coloured, only a shade deeper than the field (was 0.66 = near-black).
+    fmat = _loop_pile(wool(field, "rug_round26_field_" + cw, framp, .0035)) if framp else create(field)
     if cw in ("charcoal", "jute"):
         er = eramp
     else:
-        er = tuple(_shade(c, .66) for c in framp)
-    emat = wool(field if field != "jute_rug" else "wool_rug_charcoal", "rug_round16_edge_" + cw, er, .004)
+        er = tuple(_shade(c, .86) for c in framp)
+    emat = wool(field if field != "jute_rug" else "wool_rug_charcoal", "rug_round26_edge_" + cw, er, .004)
     bmat = create(border)
     R0 = D / 2
     whipped = edge == "whipped"
@@ -524,7 +587,7 @@ def _build_round(o, D, p):
     zr = min(.3 * th, .4 * bh)                         # pile height where it tucks under the edge
     band = min(p["border_width"], D * .25) if p["pattern"] == "border" else 0.0
     rf = ri - band                                     # field radius
-    acc = (ri - 9.0, ri - 6.0) if not band and ri > 24 else None   # carved channel radii
+    acc = None   # r26: no carved channels (they read as concentric banding artefacts)
     top = max(.08, zr - .12)                           # hidden backing, below the pile everywhere
     n = 96
     back = slab(o, "pile", [((ri - .05) * math.cos(2 * math.pi * k / n), (ri - .05) * math.sin(2 * math.pi * k / n)) for k in range(n)],

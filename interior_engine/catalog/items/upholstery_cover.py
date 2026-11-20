@@ -64,6 +64,61 @@ def _fabric_r22(textile):
     return m
 
 
+def _fabric_r26(textile):
+    """r26 heathered linen (review: the r22 opened-up weave read as a fine mechanical grid / moire
+    on every large panel). The stock thread weave stays at its real sub-mm pitch and is only
+    lightly weighted into the colour; most of the colour variation comes from fine heather flecks
+    (~3 mm, mixed light/dark yarn) and faint short weft slubs, so the cloth reads as an even
+    heathered linen with no regular grid at catalog distance."""
+    import bpy
+    key = "slipcover_r26_" + textile
+    fresh = bpy.data.materials.get("Interior/" + key) is None
+    m = material_variant(textile, key, rough=.88, bump_strength=.22)
+    if fresh:
+        ns, lk = m.node_tree.nodes, m.node_tree.links
+        cr = next((n for n in ns if n.type == "VALTORGB"), None)
+        geo = next((n for n in ns if n.type == "NEW_GEOMETRY"), None)
+        if cr is not None and geo is not None and cr.inputs["Fac"].links:
+            src = cr.inputs["Fac"].links[0].from_socket
+
+            def fine(stretch, scale, lo, hi, detail):
+                v = ns.new("ShaderNodeVectorMath")
+                v.operation = "MULTIPLY"
+                v.inputs[1].default_value = stretch
+                lk.new(geo.outputs["Position"], v.inputs[0])
+                nz = ns.new("ShaderNodeTexNoise")
+                nz.inputs["Scale"].default_value = scale
+                nz.inputs["Detail"].default_value = detail
+                nz.inputs["Roughness"].default_value = .5
+                lk.new(v.outputs["Vector"], nz.inputs["Vector"])
+                mr = ns.new("ShaderNodeMapRange")
+                mr.inputs["From Min"].default_value = lo
+                mr.inputs["From Max"].default_value = hi
+                mr.clamp = True
+                lk.new(nz.outputs["Fac"], mr.inputs["Value"])
+                return mr.outputs["Result"]
+
+            fleck = fine((1.0, 1.0, 1.0), 320.0, .34, .66, 2.0)    # heather flecks ~3 mm
+            slub = fine((1.0, 6.0, 6.0), 60.0, .52, .70, 2.0)      # faint weft slubs ~1.7 cm
+            a = ns.new("ShaderNodeMath")
+            a.operation = "MULTIPLY_ADD"
+            lk.new(src, a.inputs[0])
+            a.inputs[1].default_value = .16
+            a.inputs[2].default_value = .22
+            b = ns.new("ShaderNodeMath")
+            b.operation = "MULTIPLY_ADD"
+            lk.new(fleck, b.inputs[0])
+            b.inputs[1].default_value = .30
+            lk.new(a.outputs[0], b.inputs[2])
+            e = ns.new("ShaderNodeMath")
+            e.operation = "MULTIPLY_ADD"
+            lk.new(slub, e.inputs[0])
+            e.inputs[1].default_value = .10
+            lk.new(b.outputs[0], e.inputs[2])
+            lk.new(e.outputs[0], cr.inputs["Fac"])
+    return m
+
+
 def _welt_material(piping):
     """Tonal welt cord (r17): the piping choice stays visible but is muted toward a tailored tone
     (clay -> deep cocoa-taupe, oat -> self-tone oat) instead of a bright salmon outline."""
@@ -286,7 +341,7 @@ def _slack_body(o, part, prof, y0, y1, mat, round_cm, side_disp=None, rear_disp=
     return ob
 
 
-def _skirt_loop(o, part, hx, hy, rc, z0, z1, mat, flare=.25, amp=.32, t_cm=.6):
+def _skirt_loop(o, part, hx, hy, rc, z0, z1, mat, flare=.25, amp=.32, t_cm=.6, cy=0.0, pleat_depth=.45):
     """r20 tailored skirt: ONE closed band round a rounded rectangle (no corner slits), hanging
     straight from z1 (tucked under the body) to a free hem at z0; it relaxes outward by `flare`
     toward the hem with a low, irregular drape (two incommensurate long waves, not a scallop) and
@@ -320,7 +375,7 @@ def _skirt_loop(o, part, hx, hy, rc, z0, z1, mat, flare=.25, amp=.32, t_cm=.6):
 
     def pleat(u):
         dmin = min(min(abs(u - c), per - abs(u - c)) for c in corners)
-        return -.45 * math.exp(-(dmin / 1.1) ** 2)
+        return -pleat_depth * math.exp(-(dmin / 1.1) ** 2)
 
     nv = 8
     N = len(pts)
@@ -330,7 +385,7 @@ def _skirt_loop(o, part, hx, hy, rc, z0, z1, mat, flare=.25, amp=.32, t_cm=.6):
         for x, y, nx, ny, u in pts:
             off = f ** 1.3 * (flare + drape(u)) + f ** .8 * pleat(u)
             z = z1 - (z1 - z0) * f + .3 * f * f * drape(u)
-            verts.append(((x + nx * off) / 100, (y + ny * off) / 100, z / 100))
+            verts.append(((x + nx * off) / 100, (cy + y + ny * off) / 100, z / 100))
     faces = [[j * N + i, j * N + (i + 1) % N, (j + 1) * N + (i + 1) % N, (j + 1) * N + i]
              for j in range(nv) for i in range(N)]
     me = bpy.data.meshes.new(part)
@@ -375,14 +430,25 @@ def armchair(p):
     #   variant;
     # - larger shoulder radius, slimmer arms, taller and plumper back cushion;
     # - turned walnut feet (tapered spindle, collar under the skirt, toe bead), skirt hem raised.
+    # 2026-11-20 repair r26 (review: ragged bottom edge of a recessed front apron against the
+    # skirt, wavy skirt hem, a step where the arm fronts meet the base, linen reading as a fine
+    # grid, stiff boxy dated look):
+    # - the front apron is now nearly flush with the arm fronts (0.25 cm behind) and wider, so
+    #   its rounded ends hide inside the arms: the arm-to-base junction is one clean crease, and
+    #   apron, arms and back all end at the same rounded hem line;
+    # - the skirt is a straight pressed band tucked up under that hem (inside the body outline),
+    #   with a dead-straight hem and no drape or corner dents, above slim tapered walnut legs;
+    # - plump crowned seat cushion; soft belly on the outside arms; pillowed outside back;
+    # - heathered linen (_fabric_r26): weave lightly weighted, fine flecks, no grid.
+    # Bbox unchanged (84 x 86 x 91).
     o = root("upholstery_cover_armchair")
     w, d, h = p["width"], p["depth"], p["height"]
     textile, piping = p["textile"], p["piping"]
-    fab = _fabric_r22(textile)
+    fab = _fabric_r26(textile)
     welt_mat = _welt_material(piping)
     parts, welts = [], []
     W = 3.5                          # welt radius, mm
-    hem = 13.0                       # body hem; the skirt hangs below it, legs show under the skirt
+    hem = 19.0                       # body hem; the skirt hangs below it, legs show under the skirt
     zb = hem
     deck = h * .355                  # seat deck under the cushion
     seat_t = 12.0
@@ -392,30 +458,28 @@ def armchair(p):
     xi = min(28.0, xo - 13.6)        # inner face of the arms
     tp = .3                          # arm side taper toward the hem
     tpb = 1.0                        # outside back side taper toward the hem
-    yr = d / 2                       # rear face of the outside back
-    bt = 15.0
+    back_puff = 1.0                  # pillowed outside back (rear face crown, cm)
+    yr = d / 2 - back_puff           # rear rim of the outside back
+    bt = 14.0
     yb = yr - bt                     # front face of the back body
-    # ---- legs
+    # ---- slim tapered walnut legs (4.4 -> 2.8 cm), tops hidden inside the body
+    sk_hem = 12.0
     lh = hem + 1.5
-    sk_top, sk_hem = 19.0, 8.0
     for i, sx in enumerate((-1, 1)):
         for j, sy in enumerate((-1, 1)):
-            fx, fy = sx * (w / 2 - 5.5), sy * (d / 2 - 5.5)
-            tapered_leg(o, "bun_foot_%d_%d" % (i, j), 5.2, 3.4, lh, (fx, fy, lh / 2), "walnut", 24)
-            cylinder(o, "foot_collar_%d_%d" % (i, j), 2.9, 1.5, (fx, fy, sk_hem - 1.2), "walnut", 24, 4)
-            cylinder(o, "foot_toe_bead_%d_%d" % (i, j), 2.05, .9, (fx, fy, 1.7), "walnut", 24, 3)
-    # ---- skirt band geometry (centre line of the cloth at its tucked top)
-    skx, sky = xb - 1.5, d / 2 - 1.4
-    sk_flare = 1.1
-    # ---- front apron / seat deck between the arms, just proud of the skirt's tucked top
-    by0, by1 = -d / 2 + .7, yb + 5.0
-    parts.append(soft(o, "fitted_base_cover", (2 * (xi + 1.0), by1 - by0, deck + .5 - zb),
-                      (0, (by0 + by1) / 2, (zb + deck + .5) / 2), textile, 1.5))
-    # ---- rolled arms with slack: drape folds gathering toward the hem, bloused hem roll, tuck
-    # crease where the inside arm meets the seat; scroll front stays crisp for its welt
+            fx, fy = sx * (w / 2 - 6.0), sy * (d / 2 - 6.0)
+            tapered_leg(o, "slim_leg_%d_%d" % (i, j), 4.4, 2.8, lh, (fx, fy, lh / 2), "walnut", 24)
+    # ---- front apron / seat deck between the arms; front face 0.25 cm behind the arm fronts and
+    # 4 cm into each arm so its own rounded ends are buried (no notch at the arm corners)
+    ya0 = -d / 2                     # arm front face
+    by0, by1 = ya0 + .25, yb + 5.0
     ra = 3.0
+    parts.append(soft(o, "fitted_base_cover", (2 * (xi + 4.0), by1 - by0, deck + .5 - zb),
+                      (0, (by0 + by1) / 2, (zb + deck + .5) / 2), textile, ra))
+    # ---- soft rounded track arms: inside-arm slack and a tuck at the seat, a gentle belly on the
+    # outside arm; scroll front stays crisp for its welt
     ka = .29 * ra
-    ya0, ya1 = -d / 2 + .6, yb + 7.0
+    ya1 = yb + 7.0
     zt = arm_top - (xo - xi) / 2
     mid = (xi + xo) / 2
     seat_top = deck + seat_t
@@ -426,14 +490,14 @@ def armchair(p):
             if abs(nx) < .6 or z > zt:
                 return 0.0
             fe = _smooth(ya0 + 1.0, ya0 + 8.0, y) * (1 - _smooth(ya1 - 9.0, ya1 - 2.0, y))
-            fold = .6 * math.sin(2 * math.pi * y / 16.5 + ph) + .4 * math.sin(2 * math.pi * y / 7.1 + 2.3 * ph)
-            if abs(x) > mid:         # outside arm: hangs straight to a clean hem (r22)
-                return 0.0
+            if abs(x) > mid:         # outside arm: soft belly, zero at hem, roll and ends
+                return .33 * fe * _smooth(zb + 1.0, zb + 9.0, z) * (1 - _smooth(zt - 7.0, zt - 1.0, z))
             if z < seat_top - 3.0:   # inside arm below the seat: hidden
                 return 0.0
+            fold = .6 * math.sin(2 * math.pi * y / 16.5 + ph) + .4 * math.sin(2 * math.pi * y / 7.1 + 2.3 * ph)
             g = min(1.0, max(0.0, (z - seat_top) / (zt - seat_top)))
             tuck = -.55 * math.exp(-((z - (seat_top + .5)) / 2.2) ** 2)
-            return (.35 * (1 - g) * fold + tuck) * fe
+            return (.3 * (1 - g) * fold + tuck) * fe
 
         prof = [(sign * x, z) for x, z in _arm_profile(xi, xo, zb, arm_top, 0.0, tp)]
         parts.append(_slack_body(o, side + "_fitted_arm_cover", prof, ya0, ya1, fab, ra, arm_disp))
@@ -443,19 +507,31 @@ def armchair(p):
         x_out = xo - ka - tp * (1 - (zs - zb) / (arm_top - (xo - xi) / 2 - zb))
         path = [(x_out, zs)] + ring[2:] + [(x_in, zs)]   # up the outer side, over the roll, down
         welts.append(line(o, side + "_arm_front_welt", [(sign * x, ya0 + ka, z) for x, z in path], W, piping))
-    # ---- outside back with soft rounded shoulders, no welts; slack channels on its rear face
+    # ---- outside back with soft rounded shoulders; its rear face is gently pillowed
     rs, rb = 26.0, 5.5
-    parts.append(_slack_body(o, "back_upper_fitted_panel", _back_profile(xb, zb, h, rs, 0.0, tpb), yb, yr, fab, rb))
-    # ---- one closed tailored skirt all round: top tucked inside the body, flaring to sit flush
-    # with the cover hem at z=zb and just outside it below (hem outer face ~ the bbox)
-    parts.append(_skirt_loop(o, "tailored_skirt", skx, sky, 4.0, sk_hem, sk_top, fab, sk_flare, .1))
-    # ---- bullnose-front seat cushion between the arms; stops 0.7 cm short of each arm (tucked)
-    f, bk = -d / 2 + 1.0, yb + .5
-    seat = ([(bk, deck), (f + 3.0, deck)] + _arc(f + 3.0, deck + 3.0, 3.0, 270, 180, 6)[1:]
-            + _arc(f + 5.5, deck + seat_t - 5.5, 5.5, 180, 90, 9) + [(bk, deck + seat_t)])
-    parts.append(_prism(o, "seat_fitted_cushion", seat, -(xi - .7), xi - .7, fab, 2.5, axis="x"))
+    parts.append(_slack_body(o, "back_upper_fitted_panel", _back_profile(xb, zb, h, rs, 0.0, tpb), yb, yr, fab, rb,
+                             rear_disp=lambda x, z: back_puff))
+    # ---- straight pressed skirt band all round, top tucked up inside the body, outer face kept
+    # ~0.6 cm inside the cover hem outline, dead-straight hem at sk_hem
+    sk_out_x = xb - tpb - .6                         # 0.6 inside the back side at the hem
+    sk_front, sk_rear = ya0 + .25 + .65, yr - .6     # inside the apron front / back rear rim
+    sk_cy = (sk_front + sk_rear) / 2
+    parts.append(_skirt_loop(o, "tailored_skirt", sk_out_x - .3, (sk_rear - sk_front) / 2 - .3, 5.2,
+                             sk_hem, zb + 3.0, fab, 0.0, 0.0, cy=sk_cy, pleat_depth=0.0))
+    # ---- plump crowned box seat cushion between the arms (0.7 cm short of each arm)
+    hxs = xi - .7
+    f, bk = ya0 + .6, yb + .5
+
+    def crown(x, z, y, nx, nz):
+        if nz < .9:
+            return 0.0
+        ux = max(0.0, 1 - (x / hxs) ** 2)
+        return 2.2 * ux * _smooth(f, f + 12.0, y) * (1 - _smooth(bk - 10.0, bk, y))
+
+    seat = [(-hxs, deck), (hxs, deck), (hxs, deck + seat_t), (-hxs, deck + seat_t)]
+    parts.append(_slack_body(o, "seat_fitted_cushion", seat, f, bk, fab, 3.0, crown))
     # ---- loose back cushion, raked 10 deg, resting on the seat cushion against the back
-    # (51 x 16 x 39 cm, top ~6 cm under the back crest)
+    # (51 x 18 x 41 cm, top ~6 cm under the back crest)
     th = math.radians(10)
     c, s = math.cos(th), math.sin(th)
     hx, ht, hh = xi - .4, 9.0, 20.5
