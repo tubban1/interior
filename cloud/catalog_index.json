@@ -1,5 +1,5 @@
 {
-  "count": 333,
+  "count": 335,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -232,6 +232,7 @@
     "shower_head",
     "shower_screen",
     "side_table",
+    "ski_storage",
     "smart_hub",
     "smart_switch",
     "soap_holder",
@@ -265,6 +266,7 @@
     "tray_table",
     "tv",
     "umbrella_cabinet",
+    "upholstery_cover",
     "utility_cart",
     "utility_shelf",
     "vacuum",
@@ -42517,6 +42519,184 @@
     {
       "bbox_cm": {
         "max": [
+          56.0,
+          17.5,
+          185.0
+        ],
+        "min": [
+          -56.0,
+          -17.5,
+          0.0
+        ],
+        "size": [
+          112.0,
+          35.0,
+          185.0
+        ]
+      },
+      "default_params": {
+        "depth": 35,
+        "frame": "oak",
+        "grip": "metal_dark",
+        "height": 185,
+        "slots": 4,
+        "tray": "stainless",
+        "width": 112
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 35,
+          "maximum": 47,
+          "minimum": 29,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 185,
+          "maximum": 220,
+          "minimum": 160,
+          "unit": "cm"
+        },
+        "slots": {
+          "default": 4,
+          "maximum": 6,
+          "minimum": 3,
+          "unit": "count"
+        },
+        "width": {
+          "default": 112,
+          "maximum": 165,
+          "minimum": 82,
+          "unit": "cm"
+        }
+      },
+      "family": "ski_storage",
+      "form": "rack",
+      "layout_rules": [
+        {
+          "description": "Set on level garage floor with wall anchor for tall structure.",
+          "relation": "against_wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            56.0,
+            17.5,
+            185.0
+          ],
+          "min": [
+            -56.0,
+            -17.5,
+            0.0
+          ],
+          "size": [
+            112.0,
+            35.0,
+            185.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 60,
+          "side": 20
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wall_anchor_and_weight_rating_required": true
+          },
+          "fixed_parts": [
+            "vertical_backplate",
+            "base_drip_tray",
+            "upper_support_rail",
+            "comb_board"
+          ],
+          "material_slots": {
+            "grips": "soft_proxy",
+            "rails": "wood_or_metal",
+            "tray": "metal"
+          },
+          "repeat_modules": [
+            "binding_grip_00",
+            "binding_grip_01",
+            "binding_grip_02",
+            "binding_grip_03"
+          ]
+        },
+        "description": "Ski equipment drying rack with separately slotted ski channels, binding grips and deep drain tray; security/load testing required.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 35,
+          "description": "Floor tray reach",
+          "maximum": 47,
+          "minimum": 29,
+          "type": "number",
+          "unit": "cm"
+        },
+        "frame": {
+          "default": "oak",
+          "description": "Upright structure",
+          "enum": [
+            "oak",
+            "walnut",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "grip": {
+          "default": "metal_dark",
+          "description": "Protective grip proxy",
+          "enum": [
+            "metal_dark",
+            "fabric_ink"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 185,
+          "description": "Vertical ski support height",
+          "maximum": 220,
+          "minimum": 160,
+          "type": "number",
+          "unit": "cm"
+        },
+        "slots": {
+          "default": 4,
+          "description": "Independent ski pairs in rack",
+          "maximum": 6,
+          "minimum": 3,
+          "type": "integer",
+          "unit": "count"
+        },
+        "tray": {
+          "default": "stainless",
+          "description": "Water drip receiver",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 112,
+          "description": "Wall ski rack width",
+          "maximum": 165,
+          "minimum": 82,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
           6.45,
           6.45,
           16.9
@@ -49611,6 +49791,136 @@
           "description": "Open umbrella holder width",
           "maximum": 46,
           "minimum": 28,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          42.0,
+          43.0,
+          91.0
+        ],
+        "min": [
+          -42.0,
+          -43.0,
+          0.0
+        ],
+        "size": [
+          84.0,
+          86.0,
+          91.0
+        ]
+      },
+      "default_params": {
+        "depth": 86,
+        "height": 91,
+        "piping": "fabric_clay",
+        "textile": "linen_oat",
+        "width": 84
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 86,
+          "maximum": 102,
+          "minimum": 70,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 91,
+          "maximum": 108,
+          "minimum": 76,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 84,
+          "maximum": 105,
+          "minimum": 72,
+          "unit": "cm"
+        }
+      },
+      "family": "upholstery_cover",
+      "form": "armchair",
+      "layout_rules": [
+        {
+          "description": "Represent textile wrapped on a pre-existing freestanding armchair. Not structurally load-bearing.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            42.0,
+            43.0,
+            91.0
+          ],
+          "min": [
+            -42.0,
+            -43.0,
+            0.0
+          ],
+          "size": [
+            84.0,
+            86.0,
+            91.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 58
+        },
+        "description": "Self-generated upholstered armchair slipcover with fitted back, seat, separate draped arms, side/front/back skirts and seams; not load bearing.",
+        "mount": "floor",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 86,
+          "description": "Overall fitted cover depth in cm",
+          "maximum": 102,
+          "minimum": 70,
+          "type": "number",
+          "unit": "cm"
+        },
+        "height": {
+          "default": 91,
+          "description": "Overall fitted cover height in cm",
+          "maximum": 108,
+          "minimum": 76,
+          "type": "number",
+          "unit": "cm"
+        },
+        "piping": {
+          "default": "fabric_clay",
+          "description": "Visible sewn-edge piping",
+          "enum": [
+            "fabric_clay",
+            "linen_oat"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "textile": {
+          "default": "linen_oat",
+          "description": "Fitted woven fabric",
+          "enum": [
+            "linen_oat",
+            "fabric_clay",
+            "sofa_fabric"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "width": {
+          "default": 84,
+          "description": "Overall fitted armchair width in cm",
+          "maximum": 105,
+          "minimum": 72,
           "type": "number",
           "unit": "cm"
         }

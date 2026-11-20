@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "family": "ski_storage",
+  "form": "rack",
+  "generator": "interior_engine.catalog.items.ski_storage:rack",
+  "params": {
+    "depth": {
+      "default": 35,
+      "description": "Floor tray reach",
+      "maximum": 47,
+      "minimum": 29,
+      "type": "number",
+      "unit": "cm"
+    },
+    "frame": {
+      "default": "oak",
+      "description": "Upright structure",
+      "enum": [
+        "oak",
+        "walnut",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "grip": {
+      "default": "metal_dark",
+      "description": "Protective grip proxy",
+      "enum": [
+        "metal_dark",
+        "fabric_ink"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 185,
+      "description": "Vertical ski support height",
+      "maximum": 220,
+      "minimum": 160,
+      "type": "number",
+      "unit": "cm"
+    },
+    "slots": {
+      "default": 4,
+      "description": "Independent ski pairs in rack",
+      "maximum": 6,
+      "minimum": 3,
+      "type": "integer",
+      "unit": "count"
+    },
+    "tray": {
+      "default": "stainless",
+      "description": "Water drip receiver",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 112,
+      "description": "Wall ski rack width",
+      "maximum": 165,
+      "minimum": 82,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.ski_storage:rack",
+    "param_keys": [
+      "depth",
+      "frame",
+      "grip",
+      "height",
+      "slots",
+      "tray",
+      "width"
+    ],
+    "schema_sha256": "dd7e27ed16e2b9071b000158fc0975d1f93c9cbe93daeeac51741860eec1471c"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/ski_storage.json + parameter_system.native_descriptors at registry commit 25fe7c405a17df59788c814e7e8800117765a679; GLB built from generator source at 25fe7c405a17df59788c814e7e8800117765a679",
+  "registry_commit": "25fe7c405a17df59788c814e7e8800117765a679",
+  "generator_source_commit": "25fe7c405a17df59788c814e7e8800117765a679"
+}

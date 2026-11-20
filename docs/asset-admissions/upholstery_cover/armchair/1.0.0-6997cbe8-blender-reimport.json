@@ -1,0 +1,84 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "dimensions_m": [
+    0.84,
+    0.86,
+    0.91
+  ],
+  "imported_object_count": 15,
+  "material_fidelity": {
+    "errors": [],
+    "expected_materials": 3,
+    "materials": {
+      "Interior/slipcover_r26_linen_oat": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.7985,
+          0.7259,
+          0.6129
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0055,
+        "mean_srgb": [
+          0.793,
+          0.7263,
+          0.6087
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/slipcover_welt_r20_fabric_clay": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.5171,
+          0.4282,
+          0.3556
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0075,
+        "mean_srgb": [
+          0.5246,
+          0.4226,
+          0.3559
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      },
+      "Interior/walnut": {
+        "base_color": "texture",
+        "expected_mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "image": [
+          1024,
+          1024
+        ],
+        "max_channel_error": 0.0005,
+        "mean_srgb": [
+          0.4129,
+          0.2835,
+          0.1946
+        ],
+        "normal_map": true,
+        "transmission": 0.0,
+        "uses_image": true
+      }
+    },
+    "meshes_without_uv": [],
+    "ok": true,
+    "tolerance_srgb": 0.04
+  },
+  "mesh_objects": 14,
+  "ok": true,
+  "sha256": "6997cbe8bb6b709f16538228bfaed29fa2b4efa2e1b6899753849d2c012738d7"
+}

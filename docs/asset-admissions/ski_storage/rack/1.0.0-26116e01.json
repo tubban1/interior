@@ -1,0 +1,186 @@
+{
+  "admission_assembled_at": "2026-11-20T05:12:12.446025+00:00",
+  "admission_assembled_by": "anthropic/claude-opus-5-5",
+  "asset_id": "ski_storage_rack_c3c683370d0c3bc6",
+  "family": "ski_storage",
+  "form": "rack",
+  "gates": {
+    "devices": {
+      "desktop": true,
+      "mobile": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-desktop-browser.json",
+          "sha256": "f673d092b5a758331afc1b0577cb5cdd580b88fa8bd6e7cda3f46003b51880cd"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-desktop-browser.png",
+          "sha256": "19145137aa9350c86fb00629a51a783281e2b2afc3b2e00d80fc38eba6314e1c"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-mobile-browser.json",
+          "sha256": "ae6ab0156e2b5b96266b7bd47f31d8e42e4c61e56ff93e17e748e782702db994"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-mobile-browser.png",
+          "sha256": "c7519c02c0acdd9852370004cd5f27b288735fdcb565a043341bd491a5c0e687"
+        }
+      ],
+      "qualification": "Real Windows headless Chrome WebGL2 1000x760 desktop and 390x844 touch-emulated mobile viewport loading the immutable remote Blob URL with exact SHA and fitted framing; not a physical phone.",
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "geometry": {
+      "glb_validator_errors": 0,
+      "item_metadata_sha256": "7a19a8d25cde2ed38e27cfb76ce48c20933b4e3c3b60d24be48e6b044830fd3c",
+      "measured_bbox_cm": [
+        112.0,
+        35.0,
+        185.0
+      ],
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-machine-item-bound.json",
+          "sha256": "fa5ce0f62acd1f1f549bcd09aaaa95a2ac7dfc81a2a1648a048c600ee2967c91"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-item-metadata-bound.json",
+          "sha256": "2d1435bef1bd28772dac87be97b388b9a73d49d3ed3103a98a5f998a6d707ba5"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-inspection.json",
+          "sha256": "00cea068f66a5807f981c9649134e7931c4b1a4f43770955887c217e50a59930"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-blender-reimport.json",
+          "sha256": "8096dcfe4d1bcb11c4277e0131b8e46cc401f70c3479551f58a265fb9ff5e8e8"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-parameter-sweep.json",
+          "sha256": "ac403f6def0aa4ad7cc9b3a940c1cdedd16ee056ad3e276c51b468b5cfb07c9a"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-source-contract.json",
+          "sha256": "a5bfd4bea1167c8ea88f8bd13f582eaf141ff536c36217b507179e715be2c840"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-stage2.packet.json",
+          "sha256": "dcf01ec8795ab87d5039d71182200583ebb7827b578c4a6eb963f121b29fa50c"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-stage3-ready.json",
+          "sha256": "626ee1d41d26b5f836034afdfcf6acaa53df1fae4abdfee378fbbf8627127cca"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-amended-stage3.json",
+          "sha256": "26a0bcfa18a256dc4fc0f1b35bfc03e1251571c10092be18a6b8782092b6f5f3"
+        }
+      ],
+      "reimport_material_fidelity": true,
+      "reviewer": "system:claude/blender-5.2.3-reimport",
+      "status": "PASS"
+    },
+    "rights": {
+      "license_verified": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-source-provenance.json",
+          "sha256": "2082f3e51884e8130c1ba245abedea4791b096ca72026c8943a92d3e69f7d7e1"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-source-build.json",
+          "sha256": "fca313186a48d060221f1e0726061d891301e5862f9c7b84458301e83e74f345"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-rights-recheck.json",
+          "sha256": "b0deb47bb108a1e3b6909ce7da972c56672d358f2b12c4efb4d527b5f0b2f8a6"
+        }
+      ],
+      "reviewer": "system:interior-first-party-source-audit",
+      "status": "PASS"
+    },
+    "rollback": {
+      "fallback_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-rollback-real-test.json",
+          "sha256": "8c472354ae9e963075309fc0e1fe73fe1cdf21c39e3b1491559e0267c8f7f887"
+        }
+      ],
+      "qualification": "Reuse genuine 2026-11-14 production alias rollback/restore test on same Vercel project (same evidence as earlier admissions). No new production rollback exercise.",
+      "reviewer": "system:interior-vercel-alias-rollback",
+      "status": "PASS"
+    },
+    "staging": {
+      "deployed_tested": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-staging-receipt-remote-sha.json",
+          "sha256": "2fd036fb99d24ef13beb3a2eb1805e64012535e7826f8e61b5eec7176155e6ea"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-claude-windows-remote-get.json",
+          "sha256": "80202c50e9856ad2365290264423a2794b07810ab2c6aaf0b96bc6214c51da4e"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-release-workflow-run.json",
+          "sha256": "68d971c0212d6f1bba61013eab057ade7edfbd0d345462504d38b48abde77df7"
+        }
+      ],
+      "remote_sha256": "26116e01b6d0a18b9c86001c83294a46d033ffa5074f76de9ac54b62afcc478a",
+      "reviewer": "system:interior-blob-release-workflow/claude-windows-get",
+      "status": "PASS"
+    },
+    "studio": {
+      "browser_rendered": true,
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-remote-desktop-qa.json",
+          "sha256": "f673d092b5a758331afc1b0577cb5cdd580b88fa8bd6e7cda3f46003b51880cd"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-remote-desktop-qa.png",
+          "sha256": "19145137aa9350c86fb00629a51a783281e2b2afc3b2e00d80fc38eba6314e1c"
+        }
+      ],
+      "reviewer": "system:interior-windows-real-chrome",
+      "status": "PASS"
+    },
+    "visual": {
+      "proofs": [
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-independent-vision-review.json",
+          "sha256": "19bac5cd4ee0dda4a01d46f0508f4842631cab272b7ea56b6da023c37812c6f6"
+        },
+        {
+          "path": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01-independent-reviewed-sheet.png",
+          "sha256": "81282c772f9dbaf91a177f7ef374f0ae6de130e6625e727f5c1f027a97feab63"
+        }
+      ],
+      "reviewer": "vision:anthropic/claude-sonnet-5-5",
+      "status": "PASS",
+      "verdict": "ADMITTED"
+    }
+  },
+  "glb_sha256": "26116e01b6d0a18b9c86001c83294a46d033ffa5074f76de9ac54b62afcc478a",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/ski_storage/rack/1.0.0/26116e01b6d0a18b9c86001c83294a46d033ffa5074f76de9ac54b62afcc478a.glb",
+  "reviewed_at": "2026-11-20T05:09:07.214210+00:00",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "schema_version": "1.0",
+  "version": "1.0.0",
+  "vision_assessment": {
+    "confidence": 0.86,
+    "decision": "approve",
+    "glb_sha256": "26116e01b6d0a18b9c86001c83294a46d033ffa5074f76de9ac54b62afcc478a",
+    "issues": [],
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "scores": {
+      "material_fidelity": 4,
+      "proportions": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "visual_evidence_sha256": "81282c772f9dbaf91a177f7ef374f0ae6de130e6625e727f5c1f027a97feab63"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:upholstery_cover/form:armchair",
+  "attempt_id": "claude-c1-upholstery-cover-armchair-25fe7c4",
+  "contract_sha256": "024142cb66c62eb8eb394d103e263dacbdb6fc43a56df0468ad902f152c813d1",
+  "source_commit": "25fe7c405a17df59788c814e7e8800117765a679",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T05:09:37.480789+00:00",
+  "previous_packet_sha256": "a7547efdb05d2f8e882e161ef2f46272c67b1e3e4d8a78e57dda4880eaa77ae6",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "6997cbe8bb6b709f16538228bfaed29fa2b4efa2e1b6899753849d2c012738d7"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "404f078edf8b613a8a66666a814aa1ece5f7c4698bd565d234090b5e41768996"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "7bb37f1418ab3db676176e0d9952dbcdce9240c92a056f4e53587eab9ac3aefd"
+    }
+  ]
+}
