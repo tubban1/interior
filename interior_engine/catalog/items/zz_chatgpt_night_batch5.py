@@ -420,7 +420,12 @@ def range_hood(p):
  # a visible wall bracket holds the top; all brushed parts share horizontal grain (_rh_grain_uv).
  M=_rh_brushed(f);MD=_rh_mat("metal_dark")
  yF=-d/2+.8;yB=d/2;CT=7.0;RZ=2.4;mg=3.0;CH=4.0;CL=5.0;yc=yF+CL
- cw_=min(max(16.0,w*.27),26.0);cd=min(d*.33,18.0);CTb=10.5;yT=yB-cd-3.5
+ # r26 (review: 15 cm stack on a 60 cm slab, bracket ears, untidy back ledge / cap / gasket,
+ # inverted telescope, small collar, plain flat deck): chimney is now ~46 percent of the hood width
+ # (26-40 cm) and ~20 cm deep; a large pyramidal transition collar covers most of the rear deck;
+ # the UPPER sleeve is the outer one (slightly wider, sliding over the lower one, no gasket), the
+ # top lid is inset (no overhang) and the wall bracket sits concealed inside the upper sleeve.
+ cw_=min(max(26.0,w*.46),40.0);cd=min(max(d*.42,18.0),26.0);CTb=10.5;yT=yB-cd-7.0
  x0,x1=-w/2,w/2;ix0,ix1=x0+mg,x1-mg;iy0,iy1=yc+mg,yB-mg
  prof=[(yB,0),(yc,0),(yF,CH),(yF,CT),(yT,CTb),(yB,CTb)]
  V=[(x0,y,z) for y,z in prof]+[(x1,y,z) for y,z in prof]
@@ -467,23 +472,24 @@ def range_hood(p):
  cube(o,"power_key",(2.6,.5,.9),(sw/2-3.0,-d/2+.25,zc),"stainless",.15)
  cylinder(o,"power_indicator",.22,.2,(sw/2-5.2,-d/2+.35,zc),"glass_opal",16,0).rotation_euler[0]=math.pi/2
  # Telescopic chimney on a tapered transition collar on the rear deck, against the wall.
- cg=2.8;zc0=CTb-.4;zc1=CTb+3.2;yc0=yB-cd-cg;ycf=yB-cd
- V=[(-cw_/2-cg,yc0,zc0),(cw_/2+cg,yc0,zc0),(cw_/2+cg,yB,zc0),(-cw_/2-cg,yB,zc0),
-    (-cw_/2,ycf,zc1),(cw_/2,ycf,zc1),(cw_/2,yB,zc1),(-cw_/2,yB,zc1)]
+ # Lower (inner) sleeve lw x ld, upper (outer) sleeve cw_ x cd, both backed onto the wall.
+ lw,ld=cw_-1.0,cd-.6;ylf=yB-.1-ld
+ zc0=CTb-.4;zc1=CTb+6.5;cwb=min(w-10.0,cw_+16.0);ycb=yT+.8
+ V=[(-cwb/2,ycb,zc0),(cwb/2,ycb,zc0),(cwb/2,yB,zc0),(-cwb/2,yB,zc0),
+    (-lw/2-.25,ylf-.25,zc1),(lw/2+.25,ylf-.25,zc1),(lw/2+.25,yB,zc1),(-lw/2-.25,yB,zc1)]
  F=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
- _rh_shell(o,"chimney_transition_collar",V,F,M,.5,3,30)
- sw_,sd_=cw_-.3,cd-.25;zJ=CTb+(h-CTb)*.55
- _rh_set(cube(o,"chimney_lower_sleeve",(sw_,sd_,zJ-(zc1-.6)),(0,yB-.08-sd_/2,(zc1-.6+zJ)/2),f,.4),M)
- iw,idp=sw_-1.2,sd_-1.4;yi=yB-.95-idp/2;zi0=zJ-4.0;zi1=h-.6
- _rh_set(cube(o,"chimney_upper_sleeve",(iw,idp,zi1-zi0),(0,yi,(zi0+zi1)/2),f,.3),M)
- cube(o,"chimney_joint_gasket",(iw+.12,idp+.12,.35),(0,yi,zJ+.075),"rubber_black",.05)
- _rh_set(cube(o,"chimney_top_cap",(iw+.6,idp+.3,.6),(0,yi-.15,h-.3),f,.2),M)
- # Wall bracket: a brushed mounting flange behind the upper sleeve, 2 cm wider each side, 4 screws.
- bw=iw+4.0;bz=h-6.0;bh=7.0
- _rh_set(cube(o,"wall_bracket",(bw,.6,bh),(0,yB-.3,bz),f,.15),M)
+ _rh_shell(o,"chimney_transition_collar",V,F,M,.6,4,25)
+ zJ=zc1+(h-zc1)*.5
+ _rh_set(cube(o,"chimney_lower_sleeve",(lw,ld,zJ+3.0-(zc1-1.0)),(0,yB-.1-ld/2,(zc1-1.0+zJ+3.0)/2),f,.3),M)
+ zu1=h-.25
+ _rh_set(cube(o,"chimney_upper_sleeve",(cw_,cd,zu1-zJ),(0,yB-.02-cd/2,(zJ+zu1)/2),f,.35),M)
+ _rh_set(cube(o,"chimney_top_cap",(cw_-.5,cd-.5,.45),(0,yB-.02-cd/2,h-.225),f,.15),M)
+ # Wall bracket: mounting flange and 4 screws, concealed inside the upper sleeve's back wall.
+ bw=cw_-6.0;bz=h-6.0;bh=7.0
+ _rh_set(cube(o,"wall_bracket",(bw,.6,bh),(0,yB-.6,bz),f,.15),M)
  for sx in (-1,1):
   for sz in (-1,1):
-   cylinder(o,"bracket_screw_%d_%d"%(sx,sz),.36,.3,(sx*(bw/2-1.0),yB-.7,bz+sz*2.4),"stainless",20,.08).rotation_euler[0]=math.pi/2
+   cylinder(o,"bracket_screw_%d_%d"%(sx,sz),.36,.3,(sx*(bw/2-1.0),yB-1.0,bz+sz*2.4),"stainless",20,.08).rotation_euler[0]=math.pi/2
  return o
 
 def _rh_mat(name):
