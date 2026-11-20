@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:ski_storage/form:rack",
+  "attempt_id": "claude-c1-ski-storage-rack-25fe7c4",
+  "contract_sha256": "21454279eee93c9e118caaa433096eab126140dfa164a75fcca1b83980e26082",
+  "source_commit": "25fe7c405a17df59788c814e7e8800117765a679",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T05:09:36.880548+00:00",
+  "previous_packet_sha256": "63e8de3914d3b6cb24efdd533dc46bb2255037e458776745bfb068add4b72741",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "26116e01b6d0a18b9c86001c83294a46d033ffa5074f76de9ac54b62afcc478a"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "46a92f0345692a384cf91bd7c35f9189a88f11da4c87e92510b78c0f24593f76"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "631e3e6836722508d19fe08c1551b09fff923f7aac492fdbd97b775bc94c9060"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "81282c772f9dbaf91a177f7ef374f0ae6de130e6625e727f5c1f027a97feab63"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "9a7c8eed354c3a2b5570212a7c47f1321d58c464b87f113820dd625b5c164854"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "7a19a8d25cde2ed38e27cfb76ce48c20933b4e3c3b60d24be48e6b044830fd3c"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "ac403f6def0aa4ad7cc9b3a940c1cdedd16ee056ad3e276c51b468b5cfb07c9a"
+    }
+  ]
+}

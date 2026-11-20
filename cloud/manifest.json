@@ -1,5 +1,5 @@
 {
-  "asset_count": 329,
+  "asset_count": 331,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -29526,10 +29526,168 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/ski_storage/rack/1.0.0-26116e01.json",
+      "admission_sha256": "9f763cb02005435b20cc3ac6256339972efe39abd3cf547b4c87cc6cdff5b02a",
+      "bbox": {
+        "max": [
+          56.0,
+          17.5,
+          185.0
+        ],
+        "min": [
+          -56.0,
+          -17.5,
+          0.0
+        ],
+        "size": [
+          112.0,
+          35.0,
+          185.0
+        ]
+      },
+      "family": "ski_storage",
+      "form": "rack",
+      "glb_relative_path": "interior/ski_storage/rack/1.0.0/26116e01b6d0a18b9c86001c83294a46d033ffa5074f76de9ac54b62afcc478a.glb",
+      "glb_sha256": "26116e01b6d0a18b9c86001c83294a46d033ffa5074f76de9ac54b62afcc478a",
+      "id": "ski_storage_rack_c3c683370d0c3bc6",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            56.0,
+            17.5,
+            185.0
+          ],
+          "min": [
+            -56.0,
+            -17.5,
+            0.0
+          ],
+          "size": [
+            112.0,
+            35.0,
+            185.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 60,
+          "side": 20
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "wall_anchor_and_weight_rating_required": true
+          },
+          "fixed_parts": [
+            "vertical_backplate",
+            "base_drip_tray",
+            "upper_support_rail",
+            "comb_board"
+          ],
+          "material_slots": {
+            "grips": "soft_proxy",
+            "rails": "wood_or_metal",
+            "tray": "metal"
+          },
+          "repeat_modules": [
+            "binding_grip_00",
+            "binding_grip_01",
+            "binding_grip_02",
+            "binding_grip_03"
+          ]
+        },
+        "description": "Ski equipment drying rack with separately slotted ski channels, binding grips and deep drain tray; security/load testing required.",
+        "mount": "floor",
+        "role": "storage",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 35,
+        "frame": "oak",
+        "grip": "metal_dark",
+        "height": 185,
+        "slots": 4,
+        "tray": "stainless",
+        "width": 112
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/ski_storage/rack/1.0.0/26116e01b6d0a18b9c86001c83294a46d033ffa5074f76de9ac54b62afcc478a.glb",
+      "reviewed": true,
+      "size_bytes": 1788804,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/upholstery_cover/armchair/1.0.0-6997cbe8.json",
+      "admission_sha256": "ec2adf5cf5fb3fabc591c9457c06fbe7ac5db37eefce7a33b301aa4411606b0d",
+      "bbox": {
+        "max": [
+          42.0,
+          43.0,
+          91.0
+        ],
+        "min": [
+          -42.0,
+          -43.0,
+          0.0
+        ],
+        "size": [
+          84.0,
+          86.0,
+          91.0
+        ]
+      },
+      "family": "upholstery_cover",
+      "form": "armchair",
+      "glb_relative_path": "interior/upholstery_cover/armchair/1.0.0/6997cbe8bb6b709f16538228bfaed29fa2b4efa2e1b6899753849d2c012738d7.glb",
+      "glb_sha256": "6997cbe8bb6b709f16538228bfaed29fa2b4efa2e1b6899753849d2c012738d7",
+      "id": "upholstery_cover_armchair_b3d5bb3d27d739e7",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            42.0,
+            43.0,
+            91.0
+          ],
+          "min": [
+            -42.0,
+            -43.0,
+            0.0
+          ],
+          "size": [
+            84.0,
+            86.0,
+            91.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 58
+        },
+        "description": "Self-generated upholstered armchair slipcover with fitted back, seat, separate draped arms, side/front/back skirts and seams; not load bearing.",
+        "mount": "floor",
+        "role": "decor",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": 86,
+        "height": 91,
+        "piping": "fabric_clay",
+        "textile": "linen_oat",
+        "width": 84
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/upholstery_cover/armchair/1.0.0/6997cbe8bb6b709f16538228bfaed29fa2b4efa2e1b6899753849d2c012738d7.glb",
+      "reviewed": true,
+      "size_bytes": 1681544,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 286,
-  "catalog_forms": 333,
+  "catalog_families": 288,
+  "catalog_forms": 335,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -29564,6 +29722,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 434392168,
+  "total_glb_bytes": 437862516,
   "version": 1
 }

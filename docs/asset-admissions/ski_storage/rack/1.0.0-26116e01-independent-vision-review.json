@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "ski_storage/rack",
+  "source_commit": "25fe7c405a17df59788c814e7e8800117765a679",
+  "source_glb_sha256": "26116e01b6d0a18b9c86001c83294a46d033ffa5074f76de9ac54b62afcc478a",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f29\\renders\\ski_storage__rack\\sheet.png",
+  "observations": "Freestanding oak ski rack 112 x 35 x 185 cm: two posts with top cap, pegged slats carrying brown leather bumper strips, and a slotted comb shelf at about 121 cm on five diagonal brackets. Its four open-front slots line up with the four heel bays on a stainless drip tray between oak floor runners, and diagonal braces with bolts tie the runners to the posts. Oak grain and the metal tray read correctly. All joints connect, with no floating or intersecting parts across the front, three-quarter, side and top views. The braces looking cut off in the low three-quarter view and the light streaks under the comb (light through the slots) come from the render rig and lighting, not the model.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "26116e01b6d0a18b9c86001c83294a46d033ffa5074f76de9ac54b62afcc478a",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "81282c772f9dbaf91a177f7ef374f0ae6de130e6625e727f5c1f027a97feab63"
+  },
+  "reviewed_utc": "2026-11-20T05:09:07.214210+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

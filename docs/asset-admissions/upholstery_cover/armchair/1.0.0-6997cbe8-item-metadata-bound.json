@@ -1,0 +1,117 @@
+{
+  "actual_params": {
+    "depth": 86,
+    "height": 91,
+    "piping": "fabric_clay",
+    "textile": "linen_oat",
+    "width": 84
+  },
+  "bbox_cm": {
+    "max": [
+      42.0,
+      43.0,
+      91.0
+    ],
+    "min": [
+      -42.0,
+      -43.0,
+      0.0
+    ],
+    "size": [
+      84.0,
+      86.0,
+      91.0
+    ]
+  },
+  "clamps": [],
+  "family": "upholstery_cover",
+  "form": "armchair",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/slipcover_r26_linen_oat",
+        "mean_srgb": [
+          0.7985,
+          0.7259,
+          0.6129
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.1331,
+          0.1091,
+          0.0763
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/slipcover_welt_r20_fabric_clay",
+        "mean_srgb": [
+          0.5171,
+          0.4282,
+          0.3556
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 14,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "upholstery_cover_armchair_b3d5bb3d27d739e7",
+  "layout_rules": [
+    {
+      "description": "Represent textile wrapped on a pre-existing freestanding armchair. Not structurally load-bearing.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        42.0,
+        43.0,
+        91.0
+      ],
+      "min": [
+        -42.0,
+        -43.0,
+        0.0
+      ],
+      "size": [
+        84.0,
+        86.0,
+        91.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 8,
+      "front": 58
+    },
+    "description": "Self-generated upholstered armchair slipcover with fitted back, seat, separate draped arms, side/front/back skirts and seams; not load bearing.",
+    "mount": "floor",
+    "role": "decor",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "538abcc98a25613f22d6c68d4da178f8938478cf90c5e066ed4b546d25c8e8d6",
+  "version": "1.0"
+}

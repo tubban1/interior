@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "upholstery_cover/armchair",
+  "source_commit": "25fe7c405a17df59788c814e7e8800117765a679",
+  "source_glb_sha256": "6997cbe8bb6b709f16538228bfaed29fa2b4efa2e1b6899753849d2c012738d7",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f29\\renders\\upholstery_cover__armchair\\sheet.png",
+  "observations": "A tailored oat-linen slipcovered armchair, 84 x 86 x 91 cm: a rounded tub-style back panel, track arms with contrasting clay piping on the arm fronts, a loose piped back cushion, a fitted seat cushion at about 46.5 cm, a short tailored skirt band, and four tapered walnut legs. The seat height, arm height (about 62 cm) and seat depth are realistic, and the parts meet cleanly in every view with no floating pieces, gaps or z-fighting. The fabric reads as a fine woven linen and the walnut reads as wood. It would fit a contemporary catalog, although the cover looks fitted and smooth rather than visibly removable.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "side_right.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "6997cbe8bb6b709f16538228bfaed29fa2b4efa2e1b6899753849d2c012738d7",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "3c096a689acdfe0004e83aa78610d89866b3dcb92ee9dd7db01b1b01a6836bdb"
+  },
+  "reviewed_utc": "2026-11-20T05:09:06.354685+00:00",
+  "reviewed_utc_source": "review file mtime"
+}
