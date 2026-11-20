@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "fence_gate_latch",
+  "form": "manual",
+  "generator": "interior_engine.catalog.items.fence_gate_latch:manual",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 9,
+      "description": "External depth cm",
+      "maximum": 10.8,
+      "minimum": 7.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 12,
+      "description": "External height cm",
+      "maximum": 14.4,
+      "minimum": 9.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 18,
+      "description": "External width cm",
+      "maximum": 21.6,
+      "minimum": 14.4,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.fence_gate_latch:manual",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "c8705ea66eda4171057e2d44d458ee8e1c4a560558df0fdbceeb60697d7adfac"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/fence_gate_latch.json + parameter_system.native_descriptors at registry commit 33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d; GLB built from generator source at 33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d",
+  "registry_commit": "33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d",
+  "generator_source_commit": "33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d"
+}

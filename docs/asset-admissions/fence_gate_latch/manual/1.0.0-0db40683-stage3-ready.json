@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:fence_gate_latch/form:manual",
+  "attempt_id": "claude-c1-fence-gate-latch-manual-33e8ab7",
+  "contract_sha256": "54f1f65606882f0cf34f8d330a53fc14f8dd6dfcfa03c16aaf897f8532122c05",
+  "source_commit": "33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T11:32:07.635984+00:00",
+  "previous_packet_sha256": "70aaef2a8a714e453fb56a89e955efe0abce832997280c3db224d2df645a859e",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "0db4068322a0b00b33492cff85a6eb4065da1b4494956cfada5b20816a514db4"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "1f41745ba035604a7de708eb0fc0f8c9628d2a141e2a68b2109523f1c2468918"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "71bb05c0823953b6cbb367b0da268f473781e98a094233772811afd1f848363a"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "0381f53d44194a15df302dfdce4994b0443030dd2b3f3570dca2430f1163dc2e"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "a933d0d5c6b2925e09d79dcf8bfa028887146d537810d16d424ca199022f11dc"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "cb51ac2522ba2c7305b9fa0a0c3110db31fddf5532154477bdfdd3477c5dfeb7"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "5a9b6fc004816a4df425eb339c460852905757b8c63a99060e08c733a9a3a4d7"
+    }
+  ]
+}

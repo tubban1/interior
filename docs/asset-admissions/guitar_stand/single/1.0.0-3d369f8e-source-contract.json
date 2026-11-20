@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "guitar_stand",
+  "form": "single",
+  "generator": "interior_engine.catalog.items.guitar_stand:single",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 39,
+      "description": "External depth cm",
+      "maximum": 46.8,
+      "minimum": 31.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 77,
+      "description": "External height cm",
+      "maximum": 92.4,
+      "minimum": 61.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 42,
+      "description": "External width cm",
+      "maximum": 50.4,
+      "minimum": 33.6,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.guitar_stand:single",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "f5f2491a1b7d66497bf5503165ae62347e81e71114d0b3b9fcfe3babc469bb14"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/guitar_stand.json + parameter_system.native_descriptors at registry commit 33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d; GLB built from generator source at 33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d",
+  "registry_commit": "33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d",
+  "generator_source_commit": "33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d"
+}
