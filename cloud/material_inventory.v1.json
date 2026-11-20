@@ -3129,6 +3129,134 @@
       ]
     },
     {
+      "asset_id": "charging_wallbox_pedestal_42093e9aff14a03d",
+      "family": "charging_wallbox",
+      "form": "pedestal",
+      "glb_sha256": "d6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/cable_dark",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.5
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/ev_lcd_panel",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.12
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/ev_led_bar_green",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": false,
+          "roughness": 0.22
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/ev_screen_glass_black",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.05
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/ev_ui_glyph_dim",
+          "mesh_primitives": 1,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.4
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/ev_ui_glyph_green",
+          "mesh_primitives": 8,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.4
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": false,
+          "has_roughness_texture": false,
+          "material": "Interior/ev_ui_glyph_white",
+          "mesh_primitives": 29,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.4
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/lacquer_cream",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.48
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/metal_dark",
+          "mesh_primitives": 16,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.42
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/rubber_black",
+          "mesh_primitives": 7,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.91
+        },
+        {
+          "has_base_color_texture": false,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/stainless",
+          "mesh_primitives": 20,
+          "metallic": 1.0,
+          "opaque": true,
+          "roughness": 0.22
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/vinyl_charcoal",
+          "mesh_primitives": 5,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.69
+        }
+      ]
+    },
+    {
       "asset_id": "checkout_counter_staff_return_43f1eea1088b8f92",
       "family": "checkout_counter",
       "form": "staff_return",
@@ -7111,6 +7239,34 @@
           "metallic": 0.0,
           "opaque": true,
           "roughness": 0.45
+        }
+      ]
+    },
+    {
+      "asset_id": "garden_planter_rect_c395318605c512da",
+      "family": "garden_planter",
+      "form": "rect",
+      "glb_sha256": "ae56bb0dced79d3e51ec24a63fb19146c3dba9732a17dad9abc2fcd62b90f03f",
+      "materials": [
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/oak",
+          "mesh_primitives": 26,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.45
+        },
+        {
+          "has_base_color_texture": true,
+          "has_normal_map": true,
+          "has_roughness_texture": false,
+          "material": "Interior/planter_long_box_potting_mix_r21",
+          "mesh_primitives": 2,
+          "metallic": 0.0,
+          "opaque": true,
+          "roughness": 0.96
         }
       ]
     },

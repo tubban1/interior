@@ -1,5 +1,5 @@
 {
-  "count": 329,
+  "count": 331,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -52,6 +52,7 @@
     "chaise_longue",
     "changing_table",
     "charging_station",
+    "charging_wallbox",
     "checkout_counter",
     "chest_of_drawers",
     "child_bed",
@@ -129,6 +130,7 @@
     "garden_cart",
     "garden_chair",
     "garden_game",
+    "garden_planter",
     "garden_sofa",
     "garden_storage_box",
     "garden_table",
@@ -11405,6 +11407,152 @@
           "description": "External width cm",
           "maximum": 51.6,
           "minimum": 34.4,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          32.882,
+          17.0,
+          145.0
+        ],
+        "min": [
+          -18.0,
+          -19.0,
+          0.0
+        ],
+        "size": [
+          50.882,
+          36.0,
+          145.0
+        ]
+      },
+      "default_params": {
+        "hardware": "stainless",
+        "height": 145,
+        "housing": "lacquer_cream",
+        "post": "metal_dark",
+        "post_width": 13
+      },
+      "dimension_parameters": {
+        "height": {
+          "default": 145,
+          "maximum": 173,
+          "minimum": 125,
+          "unit": "cm"
+        },
+        "post_width": {
+          "default": 13,
+          "maximum": 18,
+          "minimum": 10,
+          "unit": "cm"
+        }
+      },
+      "family": "charging_wallbox",
+      "form": "pedestal",
+      "layout_rules": [
+        {
+          "description": "Vehicle charging spaces require certified electrical equipment and accessible mounting clearances.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            32.882,
+            17.0,
+            145.0
+          ],
+          "min": [
+            -18.0,
+            -19.0,
+            0.0
+          ],
+          "size": [
+            50.882,
+            36.0,
+            145.0
+          ]
+        },
+        "clearance_cm": {
+          "front": 90,
+          "side": 65
+        },
+        "component_rules": {
+          "anchor_rules": {
+            "electric_vehicle_equipment_unverified": true,
+            "plug_not_operable": true
+          },
+          "fixed_parts": [
+            "ground_plate",
+            "pedestal_shaft",
+            "shaft_collar",
+            "wallbox_carcass"
+          ],
+          "material_slots": {
+            "cable": "black_polymer_proxy",
+            "housing": "painted_metal",
+            "pedestal": "metal"
+          },
+          "regenerated_parts": [
+            "hanging_charge_cable"
+          ]
+        },
+        "description": "Standalone non-functional EV wallbox display with cable loop, plug cradle and anchored metal pole. No electrical or charging claims.",
+        "mount": "floor",
+        "role": "infrastructure",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "hardware": {
+          "default": "stainless",
+          "description": "Fixing/plug housing",
+          "enum": [
+            "stainless",
+            "metal_dark"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 145,
+          "description": "Total charging pedestal equipment height",
+          "maximum": 173,
+          "minimum": 125,
+          "type": "number",
+          "unit": "cm"
+        },
+        "housing": {
+          "default": "lacquer_cream",
+          "description": "Wallbox outer body",
+          "enum": [
+            "lacquer_cream",
+            "metal_dark",
+            "lacquer_sage"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "post": {
+          "default": "metal_dark",
+          "description": "Pedestal pole",
+          "enum": [
+            "metal_dark",
+            "stainless"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "post_width": {
+          "default": 13,
+          "description": "Structural post width",
+          "maximum": 18,
+          "minimum": 10,
           "type": "number",
           "unit": "cm"
         }
@@ -24511,6 +24659,136 @@
           "description": "External width cm",
           "maximum": 144.0,
           "minimum": 96.0,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          52.0,
+          23.0,
+          68.0
+        ],
+        "min": [
+          -52.0,
+          -23.0,
+          0.0
+        ],
+        "size": [
+          104.0,
+          46.0,
+          68.0
+        ]
+      },
+      "default_params": {
+        "depth": 46,
+        "finish": "oak",
+        "height": 68,
+        "width": 104
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 46,
+          "maximum": 54.3,
+          "minimum": 37.7,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 68,
+          "maximum": 78.2,
+          "minimum": 57.8,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 104,
+          "maximum": 122.7,
+          "minimum": 85.3,
+          "unit": "cm"
+        }
+      },
+      "family": "garden_planter",
+      "form": "rect",
+      "layout_rules": [
+        {
+          "description": "Verify real support, anchoring and clearance independently; this is visual outdoor reference only.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            52.0,
+            23.0,
+            68.0
+          ],
+          "min": [
+            -52.0,
+            -23.0,
+            0.0
+          ],
+          "size": [
+            104.0,
+            46.0,
+            68.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 40,
+          "side": 15
+        },
+        "component_rules": {
+          "cap": "continuous mitred cap frame on all four sides",
+          "container": "raised rectangular oak planting bed on four corner posts",
+          "floor": "slatted drainage floor on bearers",
+          "soil": "level textured potting-mix bed with clods, ready for planting"
+        },
+        "description": "garden_planter/rect, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+        "mount": "floor",
+        "role": "outdoor_garden",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 46,
+          "description": "Physical overall depth (cm)",
+          "maximum": 54.3,
+          "minimum": 37.7,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Outdoor frame or body native PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "metal_dark",
+            "metal_light",
+            "lacquer_sage",
+            "lacquer_cream",
+            "terracotta"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 68,
+          "description": "Physical overall height (cm)",
+          "maximum": 78.2,
+          "minimum": 57.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 104,
+          "description": "Physical overall width (cm)",
+          "maximum": 122.7,
+          "minimum": 85.3,
           "type": "number",
           "unit": "cm"
         }

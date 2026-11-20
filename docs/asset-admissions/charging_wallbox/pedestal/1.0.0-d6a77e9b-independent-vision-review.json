@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "charging_wallbox/pedestal",
+  "source_commit": "de4ec2da8d54d6cb217fd7c0b5f1265c4b6e4d75",
+  "source_glb_sha256": "d6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f27\\renders\\charging_wallbox__pedestal\\sheet.png",
+  "observations": "A cream-lacquered charger head (34x24x50 cm) with a dark overhanging rain hood sits on a black 13 cm square post, about 145 cm tall overall, on a bolted 34 cm ground plate with washers and studs. The front has a black fascia with a legible LCD (bolt icon, 80%, 7.4 kW, level bar), a mint LED strip and an RFID pad. The right side has a recessed holster with the plug seated, side vent louvres, and a coiled cable that leaves a bottom gland and loops cleanly with no intersections. The rear service panel has four screws. Every part touches its neighbour in all views, and the size and detail match real pedestal EV chargers.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "d6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "1c71140770fdbbc9a5899901d9b833fe33494c6e39d7c01eca3ee66b95874517"
+  },
+  "reviewed_utc": "2026-11-20T02:46:45.691641+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "charging_wallbox/pedestal",
+  "expected_sha256": "d6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7",
+  "actual_sha256": "d6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.6785,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Fcharging_wallbox%2Fpedestal%2F1.0.0%2Fd6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7.glb&sha=d6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7",
+  "chrome_version": "Chrome/157.0.8103.80",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:d6a77e9b35c2... | meshes=92 materials=15 PBR=92 base-color maps=15 normals=51 | bytes=1383144",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "e888fbbec274e80fc17aee2859a70647b1e89d19dc22d19accad78954d0d58ce",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1795142975064.938,\"url\":\"http://127.0.0.1:8915/fav"
+    }
+  ],
+  "checked_at": "2026-11-20T02:49:47.308Z"
+}

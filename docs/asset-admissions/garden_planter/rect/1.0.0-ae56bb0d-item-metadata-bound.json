@@ -1,0 +1,102 @@
+{
+  "actual_params": {
+    "depth": 46,
+    "finish": "oak",
+    "height": 68,
+    "width": 104
+  },
+  "bbox_cm": {
+    "max": [
+      52.0,
+      23.0,
+      68.0
+    ],
+    "min": [
+      -52.0,
+      -23.0,
+      0.0
+    ],
+    "size": [
+      104.0,
+      46.0,
+      68.0
+    ]
+  },
+  "clamps": [],
+  "family": "garden_planter",
+  "form": "rect",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/planter_long_box_potting_mix_r21",
+        "mean_srgb": [
+          0.2266,
+          0.1625,
+          0.1113
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 28,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "garden_planter_rect_c395318605c512da",
+  "layout_rules": [
+    {
+      "description": "Verify real support, anchoring and clearance independently; this is visual outdoor reference only.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        52.0,
+        23.0,
+        68.0
+      ],
+      "min": [
+        -52.0,
+        -23.0,
+        0.0
+      ],
+      "size": [
+        104.0,
+        46.0,
+        68.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 8,
+      "front": 40,
+      "side": 15
+    },
+    "component_rules": {
+      "cap": "continuous mitred cap frame on all four sides",
+      "container": "raised rectangular oak planting bed on four corner posts",
+      "floor": "slatted drainage floor on bearers",
+      "soil": "level textured potting-mix bed with clods, ready for planting"
+    },
+    "description": "garden_planter/rect, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+    "mount": "floor",
+    "role": "outdoor_garden",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "88a32737e678cd7fd2152d8fcb093e9ab2a77006d9f95800517c9d17b2ef7345",
+  "version": "1.0"
+}

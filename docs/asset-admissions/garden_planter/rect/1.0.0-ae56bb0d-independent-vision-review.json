@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "garden_planter/rect",
+  "source_commit": "51ca979a20f3fd63087eeae07983bab82c40eadc",
+  "source_glb_sha256": "ae56bb0dced79d3e51ec24a63fb19146c3dba9732a17dad9abc2fcd62b90f03f",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f26\\renders\\garden_planter__rect\\sheet.png",
+  "observations": "An elevated rectangular planter in light oak, 104 x 46 x 68 cm: four 6 cm square posts with two horizontal boards on each face, a mitred cap frame and a perimeter stretcher rail about 10 cm off the floor. The grain runs correctly, horizontal on the boards and rails and vertical on the posts, and the cap mitres are clean. The trough is filled almost to the rim with a convincing textured potting mix with small clods (about 22 cm of soil above the slatted floor). Joints all meet and nothing floats, intersects visibly or shows bad shading in any view. The proportions match common raised-bed planters.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "ae56bb0dced79d3e51ec24a63fb19146c3dba9732a17dad9abc2fcd62b90f03f",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 5,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "77f281a09927b3314c1a58bf0d6423f9f37b1ed43d0772e48a8f0c8cfee7ed7a"
+  },
+  "reviewed_utc": "2026-11-20T02:18:45.938761+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

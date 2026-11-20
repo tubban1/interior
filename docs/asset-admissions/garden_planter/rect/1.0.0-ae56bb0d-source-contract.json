@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "family": "garden_planter",
+  "form": "rect",
+  "generator": "interior_engine.catalog.items.garden_planter:generate",
+  "params": {
+    "depth": {
+      "default": 46,
+      "description": "Physical overall depth (cm)",
+      "maximum": 54.3,
+      "minimum": 37.7,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Outdoor frame or body native PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "metal_dark",
+        "metal_light",
+        "lacquer_sage",
+        "lacquer_cream",
+        "terracotta"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 68,
+      "description": "Physical overall height (cm)",
+      "maximum": 78.2,
+      "minimum": 57.8,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 104,
+      "description": "Physical overall width (cm)",
+      "maximum": 122.7,
+      "minimum": 85.3,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.garden_planter:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "1a4f21ec6e7713058c859303ac451ba9d7028eca05508c0ca70c6fe4049e7a7e"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/garden_planter.json + parameter_system.native_descriptors at registry commit 51ca979a20f3fd63087eeae07983bab82c40eadc; GLB built from generator source at 51ca979a20f3fd63087eeae07983bab82c40eadc",
+  "registry_commit": "51ca979a20f3fd63087eeae07983bab82c40eadc",
+  "generator_source_commit": "51ca979a20f3fd63087eeae07983bab82c40eadc"
+}
