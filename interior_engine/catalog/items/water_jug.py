@@ -21,74 +21,40 @@ from interior_engine.catalog.modeling import root
 from interior_engine.catalog.items._night14_contract import install_form
 from interior_engine.catalog.items.lamp import lathe, _spline
 from interior_engine.catalog.items._decor import mesh_object, add_sweep
-from interior_engine.catalog.items.tableware import use_material, _film_segments, _r16_glass_mat, _r16_water_mat
-
-
-def _r17_glass_mat(key, color, alpha, rough=.05, spec=.85, ior=1.5):
-    """2026-11-19 r17, water_jug only (kept for reference; no longer called)."""
-    from interior_engine.catalog.items.tableware import _r14_glass_mat
-    return _r14_glass_mat(key, color, alpha, rough=rough, spec=spec, ior=ior)
-
-
-def _r20_glass_mat(key, color, alpha, rough=.035, spec=1.0):
-    """2026-11-19 r20, water_jug only: a local copy of the PUBLISHED tableware/glass tumbler recipe
-    (tableware._r16_glass_mat as used by _r16_tumbler): alpha-blended, single-sided, IOR 1.5,
-    specular level 1.0, with the tumbler's own blue-grey tints (#9DB6BF wall, denser rim and heavy
-    base). The r19 jug used a much paler #BCCDD1 at alpha .24, which matched the viewer's beige
-    backdrop and read as a milky ghost; this copies the published values and slightly lowers the
-    roughness so the rim, heel and handle carry crisp highlights."""
+def _r23_material_variant(base, key, color, rough, transmission, preview_alpha):
+    """r23, water_jug only: local copy of the named-variant helper (no tableware import any more:
+    that file is being changed by another agent). Copies the stock pbr material `base` under
+    "Interior/<key>" with a constant base colour, roughness and transmission."""
     import bpy
-    from interior_engine.catalog.items.tableware import material_variant
+    from interior_engine.materials.pbr import create, rgba
     name = "Interior/" + key
     m = bpy.data.materials.get(name)
     if m is not None:
         return m
-    m = material_variant("glass", key, color=color, rough=rough, transmission=0.0, preview_alpha=alpha)
+    m = create(base).copy()
+    m.name = name
     pr = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    pr.inputs["Alpha"].default_value = alpha
-    pr.inputs["IOR"].default_value = 1.5
-    pr.inputs["Specular IOR Level"].default_value = spec
-    m.surface_render_method = "BLENDED"
-    m.use_raytrace_refraction = False
-    m.use_backface_culling = True
+    pr.inputs["Base Color"].default_value = rgba(color)
+    pr.inputs["Roughness"].default_value = rough
+    pr.inputs["Transmission Weight"].default_value = transmission
+    m.roughness = rough
+    m.diffuse_color = tuple(rgba(color)[:3]) + (preview_alpha,)
     return m
 
 
-def _r20_water_mat(key, color, alpha, rough=.02, spec=.8):
-    """r20 water, local copy of the published tumbler water (tableware._r16_water_mat) with a
-    roughness parameter: the top surface uses a softer roughness so the flat disc no longer
-    mirrors the backdrop horizon as a hard diagonal split."""
+def _r23_glass_mat(key, color, alpha, rough=.03, spec=1.0, transmission=.5, ior=1.5, base="glass"):
+    """2026-11-20 r23, water_jug only. The recipe of the PUBLISHED, reviewer-approved shower /
+    enclosed glass (zz_chatgpt_night_bath10._r15_glass_pane -> tableware._r14_glass_mat):
+    stock 'glass' graph, alpha-blended single-sided film, transmission 0.5 (three.js samples the
+    real backdrop through it; the QA rig only raytraces ABOVE 0.5), IOR 1.5, specular level 1.0,
+    roughness 0.03, near-neutral #B9CCCB face tint at a low alpha, and a dense green #2F6A58
+    'cut edge' film that is the cue for real glass thickness."""
     import bpy
-    from interior_engine.catalog.items.tableware import material_variant
     name = "Interior/" + key
     m = bpy.data.materials.get(name)
     if m is not None:
         return m
-    m = material_variant("water_clear", key, color=color, rough=rough, transmission=0.0, preview_alpha=alpha)
-    pr = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    pr.inputs["Alpha"].default_value = alpha
-    pr.inputs["IOR"].default_value = 1.333
-    pr.inputs["Specular IOR Level"].default_value = spec
-    m.surface_render_method = "BLENDED"
-    m.use_raytrace_refraction = False
-    m.use_backface_culling = True
-    return m
-
-
-def _r21_glass_mat(key, color, alpha, rough=.03, spec=1.0, transmission=.5, ior=1.5):
-    """2026-11-19 r21, water_jug only (review: alpha-only glass at transmission 0 read milky /
-    frosted in three.js, the handle near-opaque, and the strong blue-grey tint looked like tinted
-    plastic in EEVEE). Alpha-blended single-sided glass with transmission 0.5 (the brief's value:
-    three.js samples the backdrop through it, and the QA rig only switches to raytraced refraction
-    ABOVE 0.5), IOR 1.5, full specular, low roughness and a very light, nearly neutral soda-lime
-    tint; the denser rim / base / handle carry the visible thickness."""
-    import bpy
-    from interior_engine.catalog.items.tableware import material_variant
-    name = "Interior/" + key
-    m = bpy.data.materials.get(name)
-    if m is not None:
-        return m
-    m = material_variant("glass", key, color=color, rough=rough, transmission=transmission, preview_alpha=alpha)
+    m = _r23_material_variant(base, key, color, rough, transmission, alpha)
     pr = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     pr.inputs["Alpha"].default_value = alpha
     pr.inputs["IOR"].default_value = ior
@@ -99,10 +65,27 @@ def _r21_glass_mat(key, color, alpha, rough=.03, spec=1.0, transmission=.5, ior=
     return m
 
 
-def _r21_water_mat(key, color, alpha, rough=.02, spec=.8):
-    """r21 water: the r20 blended water body with transmission 0.5 and a lighter tint."""
-    m = _r21_glass_mat(key, color, alpha, rough=rough, spec=spec, transmission=.5, ior=1.333)
-    return m
+def use_material(ob, mat):
+    """Replace every material slot of ob with mat (local copy)."""
+    for i in range(len(ob.data.materials)):
+        ob.data.materials[i] = mat
+    return ob
+
+
+def _film_segments(ob, prof, seg, mat, pred):
+    """Local copy: give the lathe faces of profile segments k with pred(k, a, b) true their own
+    material slot (lathe() emits `seg` faces per profile segment, in order)."""
+    polys = ob.data.polygons
+    pairs = list(zip(prof, prof[1:]))
+    if len(polys) != seg * len(pairs):
+        return ob
+    slot = len(ob.data.materials)
+    ob.data.materials.append(mat)
+    for k, (a, b) in enumerate(pairs):
+        if pred(k, a, b):
+            for f in range(k * seg, (k + 1) * seg):
+                polys[f].material_index = slot
+    return ob
 
 
 def _r21_handle(r_out, zt, zb, s, wall, sides=20):
@@ -172,7 +155,7 @@ def _r21_handle(r_out, zt, zb, s, wall, sides=20):
     return V, F
 
 
-def _r22_handle(r_out, zt, zb, s, wall, sides=24):
+def _r22_handle(r_out, zt, zb, s, wall, sides=24, depth=.22, flare=.42, flen=2.2, rgf=.6, low_diag=False):
     """r22 pulled-glass handle (handle on -X), returns (verts cm, faces).
 
     Review r21: the upper joint was a lumpy blob with a notch and the lower terminal a flattened
@@ -194,21 +177,31 @@ def _r22_handle(r_out, zt, zb, s, wall, sides=24):
     Rt, Rb = r_out(zt), r_out(zb)
     zm = (zt + zb) / 2
     xo = max(Rt, Rb, r_out(zm)) + 3.9 * s           # outer grip line
-    ctrl = [along(zt, -.22), along(zt, .35), along(zt, 1.1),
+    ctrl = [along(zt, -depth), along(zt, .35), along(zt, 1.1),
             (Rt + 2.2 * s, zt - .15), (xo - .55 * s, zt - 1.6), (xo, zt - 4.0),
-            (xo + .05 * s, zm), (xo - .15 * s, zb + 3.6),
-            (Rb + 2.4 * s, zb + .9), along(zb, 1.1), along(zb, .35), along(zb, -.22)]
+            (xo + .05 * s, zm)]
+    if low_diag:
+        # r23: the lower end runs down-and-in on a ~40 deg diagonal onto the belly (no horizontal
+        # stub that reads as a knob), then turns onto the surface normal for the last 3 mm.
+        # v2: evenly spaced control points (the v1 tight turn onto the normal folded the rings,
+        # 52 opposed faces); the rod meets the belly ~27 deg below horizontal and ends 1.8 mm
+        # into the 5 mm wall, so its tilted end cap stays inside the glass.
+        ctrl += [(xo - .4 * s, zb + 4.8), (Rb + 2.8 * s, zb + 2.9), (Rb + 1.6 * s, zb + 1.5),
+                 (Rb + .7, zb + .45), along(zb, -.18)]
+    else:
+        ctrl += [(xo - .15 * s, zb + 3.6),
+                 (Rb + 2.4 * s, zb + .9), along(zb, 1.1), along(zb, .35), along(zb, -depth)]
     path = _spline(ctrl, 220)
     n = len(path)
-    rg = .6 * s
+    rg = rgf * s
     secs = []
     for i, (u, z) in enumerate(path):
         pa, pb = path[max(i - 1, 0)], path[min(i + 1, n - 1)]
         t = Vector((-(pb[0] - pa[0]), 0, pb[1] - pa[1])).normalized()
         nu, nz = nrm(z)
         gap = (u - r_out(z)) * nu
-        q = max(0.0, min(1.0, 1 - gap / 2.2))         # v2: long, gentle fillet, no nail-head
-        fl = 1 + .42 * q ** 2.6
+        q = max(0.0, min(1.0, 1 - gap / flen))         # v2: long, gentle fillet, no nail-head
+        fl = 1 + flare * q ** 2.6
         secs.append((Vector((-u, 0, z)), t, rg * 1.08 * fl, rg * .94 * fl))
     V, F, rings = [], [], []
     e1 = Vector((0, 1, 0))
@@ -252,7 +245,7 @@ def glass(p):
     w, d, h = p["width"], p["depth"], p["height"]
     s = min(w / 22.0, d / 18.0)
     wall, floor_t, punt, rh = .5, 1.2, .25, .4
-    b = wall * .75                                   # rolled rim bead radius (r22: tumbler's .75 x wall)
+    b = wall * .56                                   # r23: slim fire-polished rim (was a heavy .75 x wall bead)
     z_c = h - .55 - b                                # bead centre (bead top h-.55; the lip lifts .5)
     H = z_c
     curve = _spline([(5.0 * s, 0), (5.9 * s, H * .08), (6.6 * s, H * .34), (6.2 * s, H * .6), (5.3 * s, H * .8),
@@ -305,11 +298,18 @@ def glass(p):
     # two discs): exactly the PUBLISHED tableware/glass tumbler films (tableware._r16_glass_mat:
     # alpha-blended, transmission 0, IOR 1.5, roughness .05, specular 1.0; wall #9DB6BF .30, rim
     # #A9C0C8 .50, base #CFDFE4 .48) under jug-specific names.
-    use_material(ves, _r16_glass_mat("jug_r22_glass_wall", "#9DB6BF", .30))
-    _film_segments(ves, prof, seg, _r16_glass_mat("jug_r22_glass_rim", "#A9C0C8", .50),
-                   lambda k, a, c: n_bead0 - 1 <= k < n_bead1)
-    _film_segments(ves, prof, seg, _r16_glass_mat("jug_r22_glass_base", "#CFDFE4", .48),
-                   lambda k, a, c: k < n_heel - 1 or (k >= n_bead1 and max(a[1], c[1]) <= floor_t + 1e-6))
+    # r23 (review f24: milky / frosted in three.js, opaque grey-blue in EEVEE, white base disc,
+    # heavy enamel-like bead): the published shower/enclosed glass recipe (_r23_glass_mat):
+    # near-neutral #B9CCCB film at alpha .17, transmission .5, specular 1, roughness .03 on the
+    # wall; the slim rim and the outer band of the solid base carry the green cut-edge film
+    # (#2F6A58) that reads as real glass thickness; the punt and inner floor a light green-grey
+    # film instead of the pale disc.
+    use_material(ves, _r23_glass_mat("jug_r23_glass_wall", "#B9CCCB", .17))
+    _film_segments(ves, prof, seg, _r23_glass_mat("jug_r23_glass_edge", "#2F6A58", .40),
+                   lambda k, a, c: n_bead0 - 1 <= k < n_bead1
+                   or (4 <= k < n_bead0 and max(a[1], c[1]) <= floor_t + 1e-6))
+    _film_segments(ves, prof, seg, _r23_glass_mat("jug_r23_glass_base", "#8FB5AA", .24),
+                   lambda k, a, c: k < 4 or (k >= n_bead1 and max(a[1], c[1]) <= floor_t + 1e-6))
     # pouring lip (r20, review: rim only pinched ~0.7 cm, reads as a vase): the top ~22 % of the
     # body (bead included) is pulled 2.6 cm out and 0.5 cm up on +X (top stays at h - .05) with a narrow cos^8 falloff, and
     # the flanks either side of the lip are drawn in slightly, so the rim forms a real beak-shaped
@@ -345,9 +345,11 @@ def glass(p):
     # thin hooked tail that only grazes the belly): see _r21_handle().
     # r22: see _r22_handle() (clean, round fused joints), in the same tumbler wall film as the body
     # (v1 used the denser base film and the rod read as opaque white plastic).
-    V, F = _r22_handle(r_out, H * .78, H * .32, s, wall)
+    # r23 (review f24: lower end a visible knob through the wall): ends seated only 1 mm into
+    # the 5 mm wall with a short, slight fillet (x1.18 over 1.2 cm) instead of a trumpet flare.
+    V, F = _r22_handle(r_out, H * .78, H * .32, s, wall, depth=.1, flare=.18, flen=1.2, rgf=.62, low_diag=True)
     use_material(mesh_object(o, "large_glass_handle", V, F, ["glass"]),
-                 _r16_glass_mat("jug_r22_glass_wall", "#9DB6BF", .30))
+                 _r23_glass_mat("jug_r23_glass_handle", "#B9CCCB", .22))
     # still water to 60 % of the inner height, 0.4 mm inside wall / fillet, with a meniscus
     g, men = .04, .1
     top = floor_t + (H - floor_t) * .6
@@ -356,6 +358,7 @@ def glass(p):
             floor_t + fr + (fr - g) * math.sin(-math.pi / 2 + math.pi / 2 * k / 6)) for k in range(7)]
     wp += [(ri(z) - g, z) for z in (z_in_bot + (top - men - z_in_bot) * k / 30 for k in range(1, 31))]
     # r22: the tumbler's meniscus (climbs ~1 mm up the wall, then a flat top)
+    n_top = len(wp)
     wp += [(ri(top) - g - .02, top + men * .4), (ri(top) - .12, top + .02), (ri(top) - .35, top), (0, top)]
     # r19 water (review: fill nearly invisible in three.js): a clear pale-aqua alpha-blended body
     # (transmission 0, like the approved vase / tumbler water) plus a denser surface film on the
@@ -367,7 +370,14 @@ def glass(p):
     # r22: ONE water body in exactly the published tumbler water (tableware._r16_water_mat:
     # #B9DCE8, alpha .30, transmission 0, IOR 1.333) -- no denser top film, so the side walls of
     # the column read with the same tint as the surface and it is a volume, not two discs.
-    use_material(wat, _r16_water_mat("jug_r22_water", "#B9DCE8", .30))
+    # r23 (review f24: water nearly invisible in the browser): a clearly tinted aqua body
+    # (alpha .40, transmission 0 so it is blended over the real backdrop, IOR 1.333) and a denser,
+    # brighter film on the meniscus and top, so the waterline reads in three.js and EEVEE.
+    use_material(wat, _r23_glass_mat("jug_r23_water", "#62AFC6", .40, rough=.02, spec=.8,
+                                     transmission=0.0, ior=1.333, base="water_clear"))
+    _film_segments(wat, wp, seg, _r23_glass_mat("jug_r23_water_top", "#86C8DC", .55, rough=.04, spec=.8,
+                                               transmission=0.0, ior=1.333, base="water_clear"),
+                   lambda k, a, c: k >= n_top - 1)
     return o
 
 

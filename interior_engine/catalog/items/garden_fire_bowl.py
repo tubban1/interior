@@ -7,9 +7,16 @@ wood finish); under the rim hangs a tapered steel fire pan (one closed solid wit
 filled with a lava-rock bed around a stainless burner ring with a centre gas inlet; an ash pan
 hangs under the pan floor; a gas control knob and igniter button sit on the front of the pan;
 two solid U handles are welded to the pan ends under the rim overhang. Unlit, cold geometry.
+
+2026-11-20 r23: one coherent fuel (gas). Full two-course bed of solid lava rock (basalt + scoria,
+Form-local porous materials) over a closed grit fill, stainless burner pan with ported tube ring,
+feed tube and inlet hub, gas line under the pan to a valve box carrying knob and igniter; the
+wood-style ash pan is gone; end handles dropped low with real hand clearance.
 """
 import math,random
+import bpy
 from interior_engine.catalog.modeling import root,cube,cylinder,line
+from interior_engine.materials.pbr import create,rgba
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items import _win_batch_84_93 as base
 from interior_engine.catalog.items._decor import mesh_object
@@ -32,28 +39,104 @@ def _pan(o,n,w0,d0,w1,d1,wi,di,z_bot,z_top,z_bed,mat):
     return mesh_object(o,n,V,F,[mat],smooth=False,bevel_mm=6)
 
 
-def _rocks(o,n,a,b,z,seed):
+def _lava(name,base_hex,dark,light):
+    """Form-local porous lava-rock material: a copy of the stock concrete PBR with a basalt colour
+    ramp, finer pore scale, rougher surface and a deeper bump."""
+    full="Interior/garden_fire_bowl_"+name
+    m=bpy.data.materials.get(full)
+    if m is not None:return m
+    m=create("concrete").copy();m.name=full
+    m.diffuse_color=rgba(base_hex);m.roughness=.96
+    for n in m.node_tree.nodes:
+        if n.type=="BSDF_PRINCIPLED":
+            n.inputs["Base Color"].default_value=rgba(base_hex);n.inputs["Roughness"].default_value=.96
+        elif n.type=="TEX_NOISE":
+            n.inputs["Scale"].default_value=260.0
+            if "Detail" in n.inputs:n.inputs["Detail"].default_value=8.0
+        elif n.type=="VALTORGB":
+            n.color_ramp.elements[0].position=.32;n.color_ramp.elements[0].color=rgba(dark)
+            n.color_ramp.elements[1].position=.68;n.color_ramp.elements[1].color=rgba(light)
+        elif n.type=="BUMP":
+            n.inputs["Strength"].default_value=.55;n.inputs["Distance"].default_value=.0012
+    return m
+
+
+def _frustum(V,F,ax0,ay0,z0,ax1,ay1,z1):
+    """Closed rectangular frustum (outward winding): half sizes ax0/ay0 at z0, ax1/ay1 at z1."""
+    k=len(V)
+    V+=[(-ax0,-ay0,z0),(ax0,-ay0,z0),(ax0,ay0,z0),(-ax0,ay0,z0),
+        (-ax1,-ay1,z1),(ax1,-ay1,z1),(ax1,ay1,z1),(-ax1,ay1,z1)]
+    F.append((k+3,k+2,k+1,k))
+    for i in range(4):
+        j=(i+1)%4;F.append((k+i,k+j,k+4+j,k+4+i))
+    F.append((k+4,k+5,k+6,k+7))
+
+
+def _rock(V,F,FM,r,cx,cy,cz,rad,mi):
+    """One closed irregular rock: three jittered 8-gon rings plus top and bottom apex."""
+    k=len(V);n=8
+    sq=r.uniform(.62,.85)                                   # rocks sit flatter than spheres
+    rot=r.uniform(0,2*math.pi);el=r.uniform(.8,1.25)
+    for lat,zf in ((-.55,-.62),(0.0,0.0),(.55,.62)):
+        rr=math.cos(lat*1.25)
+        for t in range(n):
+            a=rot+t*2*math.pi/n+r.uniform(-.18,.18)
+            q=rad*rr*r.uniform(.70,1.18)
+            V.append((cx+q*math.cos(a)*el,cy+q*math.sin(a)/el,cz+rad*sq*zf*r.uniform(.85,1.15)))
+    V.append((cx+r.uniform(-.2,.2)*rad,cy+r.uniform(-.2,.2)*rad,cz+rad*sq*r.uniform(.85,1.05)))
+    V.append((cx,cy,cz-rad*sq*.9))
+    top,bot=k+3*n,k+3*n+1
+    for t in range(n):
+        u=(t+1)%n
+        for ring in (0,1):
+            a0,b0=k+ring*n,k+(ring+1)*n
+            F.append((a0+t,a0+u,b0+u,b0+t));FM.append(mi)
+        F.append((k+2*n+t,k+2*n+u,top));FM.append(mi)
+        F.append((k+u,k+t,bot));FM.append(mi)
+
+
+def _media(o,n,ax,ay,z_bed,z_wall_top,ax_top,ay_top,z_fill,tray,seed):
+    """Full fire-media bed: a closed lava-grit fill covering the whole pan bed, heaped with two
+    dense courses of 2-4 cm lava rocks (charcoal basalt and red scoria, both solid nuggets) that
+    run wall to wall and right up to the burner pan."""
     r=random.Random(seed)
     V=[];F=[];FM=[]
-    nx,ny=max(6,int(a/3.2)),max(4,int(b/3.2))
-    for i in range(nx):
-        for j in range(ny):
-            cx=-a/2+(i+.5)*a/nx+r.uniform(-.6,.6)
-            cy=-b/2+(j+.5)*b/ny+r.uniform(-.6,.6)
-            rr=r.uniform(1.3,1.9);hz=r.uniform(.7,1.3)
-            k=len(V)
-            ring=[]
-            for t in range(7):
-                ang=t*2*math.pi/7+r.uniform(-.25,.25);rad=rr*r.uniform(.75,1.1)
-                ring.append((cx+rad*math.cos(ang),cy+rad*math.sin(ang),z+hz*.45))
-            V+=ring+[(cx,cy,z+hz),(cx,cy,z-.3)]
-            top,bot=k+7,k+8
-            mi=0 if r.random()<.75 else 1
-            for t in range(7):
-                u=(t+1)%7
-                F.append((k+t,k+u,top));FM.append(mi)
-                F.append((k+u,k+t,bot));FM.append(mi)
-    return mesh_object(o,n,V,F,["ceramic_charcoal","terracotta"],FM,smooth=False)
+    def half(z):                                            # inner pan wall half sizes at height z
+        f=(z-z_bed)/(z_wall_top-z_bed)
+        return ax+(ax_top-ax)*f,ay+(ay_top-ay)*f
+    hx,hy=half(z_fill)
+    _frustum(V,F,ax-.15,ay-.15,z_bed+.25,hx-.1,hy-.1,z_fill)
+    FM+=[0]*6
+    tx,ty=tray
+    for course,(sp,zc,rlo,rhi) in enumerate(((2.55,z_fill+.55,1.25,1.75),(2.75,z_fill+1.55,1.15,1.65))):
+        nx,ny=int(2*hx/sp),int(2*hy/sp)
+        for i in range(nx):
+            for j in range(ny):
+                cx=-hx+(i+.5+course*.5)*2*hx/nx+r.uniform(-.55,.55)
+                cy=-hy+(j+.5+course*.5)*2*hy/ny+r.uniform(-.55,.55)
+                rad=r.uniform(rlo,rhi)
+                cz=zc+r.uniform(-.25,.35)
+                wx,wy=half(cz)
+                if abs(cx)>wx-rad*.55 or abs(cy)>wy-rad*.55:continue
+                if abs(cx)<tx+rad*.85 and abs(cy)<ty+rad*.85:continue
+                if course==1 and r.random()<.18:continue    # upper course leaves a few gaps
+                _rock(V,F,FM,r,cx,cy,cz,rad,0 if r.random()<.72 else 1)
+    ob=mesh_object(o,n,V,F,["ceramic_charcoal","terracotta"],FM,smooth=False)
+    ob.data.materials[0]=_lava("lava_basalt","#3A3633","#2A2725","#5B5550")
+    ob.data.materials[1]=_lava("lava_scoria","#5A3A30","#43291F","#74493A")
+    return ob
+
+
+def _tray(o,n,ax,ay,z0,z1,wall,floor,mat):
+    """Burner pan: closed stainless tray, outer ax x ay half size, vertical walls, recessed floor."""
+    def rect(a,b,z):return [(-a,-b,z),(a,-b,z),(a,b,z),(-a,b,z)]
+    V=rect(ax,ay,z0)+rect(ax,ay,z1)+rect(ax-wall,ay-wall,z1)+rect(ax-wall,ay-wall,z0+floor)
+    F=[(3,2,1,0)]
+    for i in range(4):
+        j=(i+1)%4
+        F.append((i,j,4+j,4+i));F.append((4+i,4+j,8+j,8+i));F.append((8+i,8+j,12+j,12+i))
+    F.append((12,13,14,15))
+    return mesh_object(o,n,V,F,[mat],smooth=False,bevel_mm=2)
 
 
 def generate(p):
@@ -87,31 +170,82 @@ def generate(p):
     w1,d1=wi*.78,di*.70
     z_bed=z_rb-6.5
     _pan(o,"fire_pan",w0,d0,w1,d1,wi,di,z_bot,z_rb+.05,z_bed,body)
-    # lava-rock bed and burner ring with centre gas inlet
-    _rocks(o,"lava_rock_bed",wi*.82,di*.74,z_bed,88)
-    bw,bd=wi*.56,di*.42
-    zb=z_bed+1.6
-    pts=[(-bw/2,-bd/2,zb),(bw/2,-bd/2,zb),(bw/2,bd/2,zb),(-bw/2,bd/2,zb),(-bw/2,-bd/2,zb)]
-    line(o,"burner_ring",pts,9,"stainless")
-    cylinder(o,"gas_inlet_hub",1.6,2.4,(0,-bd/2,zb-.4),"stainless",vertices=24,bevel_mm=1)
-    # ash pan under the pan floor, with pull
-    cube(o,"ash_pan",(w1*.7,d1*.7,2.4),(0,0,z_bot-1.15),body,bevel_mm=3)
-    cube(o,"ash_pan_pull",(6,1.2,1.2),(0,-d1*.35-.5,z_bot-1.2),"stainless",bevel_mm=3)
-    # gas control knob + igniter on the front pan wall (below the rim overhang)
-    yfw=-(d0/2+(d1/2-d0/2)*.35)                # front wall surface at 35% of the pan depth
-    zk=z_rb-depth*.35
-    k=cylinder(o,"gas_control_knob",2.0,2.2,(-w*.18,yfw-1.0,zk),"stainless",vertices=32,bevel_mm=3)
+    # Gas fire table (propane/natural gas): stainless burner pan with a tube burner ring sits in
+    # the middle of a full lava-rock bed; gas runs from the burner inlet down through the pan
+    # floor to the valve box that carries the control knob and igniter. No wood/ash hardware.
+    z_fill=z_bed+2.6
+    tx,ty=wi*.28,di*.19                        # burner pan half sizes
+    tz0,tz1=z_fill-.25,z_fill+1.9
+    _media(o,"lava_rock_bed",wi*.46,di*.45,z_bed,z_rb+.05,wi/2,di/2,z_fill,(tx,ty),88)
+    _tray(o,"burner_pan",tx,ty,tz0,tz1,.7,.6,"stainless")
+    # fine lava granules bedded in the burner pan so only the ported ring and hub stand proud
+    rg=random.Random(89);GV=[];GF=[];GM=[]
+    gx,gy=tx-.7,ty-.7;sp=1.15
+    nx,ny=int(2*gx/sp),int(2*gy/sp)
+    for i in range(nx):
+        for j in range(ny):
+            rad=rg.uniform(.5,.72)
+            cx=-gx+(i+.5)*2*gx/nx+rg.uniform(-.2,.2);cy=-gy+(j+.5)*2*gy/ny+rg.uniform(-.2,.2)
+            cx=max(-gx+rad*.6,min(gx-rad*.6,cx));cy=max(-gy+rad*.6,min(gy-rad*.6,cy))
+            _rock(GV,GF,GM,rg,cx,cy,tz0+.6+rad*.55,rad,0 if rg.random()<.8 else 1)
+    gr=mesh_object(o,"burner_pan_granules",GV,GF,["ceramic_charcoal","terracotta"],GM,smooth=False)
+    gr.data.materials[0]=_lava("lava_basalt","#3A3633","#2A2725","#5B5550")
+    gr.data.materials[1]=_lava("lava_scoria","#5A3A30","#43291F","#74493A")
+    bz=tz0+.6+.85                              # burner tube centre, resting on the tray floor
+    bx,by=tx-2.6,ty-2.4
+    c=1.6                                      # corner radius of the ring
+    ring=[]
+    for cxs,cys,a0 in ((bx-c,by-c,0),(-bx+c,by-c,90),(-bx+c,-by+c,180),(bx-c,-by+c,270)):
+        for s in range(4):
+            a=math.radians(a0+s*30)
+            ring.append((cxs+c*math.cos(a),cys+c*math.sin(a),bz))
+    ring.append(ring[0])
+    line(o,"burner_ring",ring,9,"stainless")
+    line(o,"burner_feed_tube",[(0,-by,bz),(0,by,bz)],8,"stainless")
+    cylinder(o,"gas_inlet_hub",1.5,1.6,(0,0,tz0+.6+.75),"stainless",vertices=24,bevel_mm=1)
+    # burner ports: small dark holes along the top of the ring tube
+    port_pts=[]
+    nlong=max(4,int((2*bx-2*c)/3.4))
+    for k2 in range(nlong):
+        x=-bx+c+(k2+.5)*(2*bx-2*c)/nlong
+        port_pts+=[(x,-by),(x,by)]
+    nshort=max(1,int((2*by-2*c)/3.4))
+    for k2 in range(nshort):
+        y=-by+c+(k2+.5)*(2*by-2*c)/nshort
+        port_pts+=[(-bx,y),(bx,y)]
+    for k2,(x,y) in enumerate(port_pts):
+        cylinder(o,"burner_port_%02d"%k2,.24,.36,(x,y,bz+.8),"rubber_black",vertices=10,bevel_mm=0)
+    # valve box hung under the front rim ledge, against the pan flange
+    vx=-w*.18;vw,vz0,vz1=16.0,z_rb-8.0,z_rb-.02
+    vy1=-(d0/2)+1.0                            # back face slightly into the pan flange
+    vy0=-(d/2)+3.4                             # front face 3.4 cm inside the ledge edge
+    cube(o,"gas_valve_box",(vw,vy1-vy0,vz1-vz0),(vx,(vy0+vy1)/2,(vz0+vz1)/2),"stainless",bevel_mm=3)
+    zk=(vz0+vz1)/2-.4
+    k=cylinder(o,"gas_control_knob",2.0,2.2,(vx-2.5,vy0-1.05,zk),"stainless",vertices=32,bevel_mm=3)
     k.rotation_euler[0]=math.pi/2
-    b=cylinder(o,"igniter_button",.9,1.2,(-w*.18+5.5,yfw-.5,zk),"rubber_black",vertices=24,bevel_mm=2)
+    cube(o,"gas_control_knob_grip",(.8,1.0,2.9),(vx-2.5,vy0-2.45,zk),"stainless",bevel_mm=2)
+    b=cylinder(o,"igniter_button",.9,1.2,(vx+4.0,vy0-.55,zk),"rubber_black",vertices=24,bevel_mm=2)
     b.rotation_euler[0]=math.pi/2
-    # welded U handles on the pan ends, inside the rim overhang
+    # gas line: inlet fitting through the pan floor, flex line under the pan up to the valve box,
+    # plus the brass tank-hose connector on the valve box underside
+    cylinder(o,"gas_inlet_fitting",1.1,2.0,(0,0,z_bot-.6),"brass",vertices=6,bevel_mm=1)
+    yf=-(d1/2)+1.5
+    line(o,"gas_line",[(0,0,z_bot-1.4),(0,0,z_bot-2.4),(vx*.55,yf*.6,z_bot-2.4),(vx,yf,z_bot-2.4),
+                       (vx,(vy0+vy1)/2,vz0+.6)],5,"stainless")
+    cylinder(o,"tank_hose_connector",.9,2.4,(vx+vw/2-3.0,(vy0+vy1)/2,vz0-1.0),"brass",vertices=6,bevel_mm=1)
+    # welded U handles on the pan ends, dropped low under the sloped pan walls: the grip bar sits
+    # ~9 cm under the ledge with ~8 cm of hand room between bar and pan wall
+    zh=z_bot+6.0
     for sx in (-1,1):
-        xw=sx*(w0/2+(w1/2-w0/2)*.25)          # end wall surface at 25% depth
-        zh=z_rb-depth*.25
-        xo=sx*(w/2-rim_w*.35)
-        line(o,"end_handle_%d"%sx,[(xw-sx*.5,-di*.18,zh),(xo,-di*.18,zh),(xo,di*.18,zh),(xw-sx*.5,di*.18,zh)],7,"stainless")
-    return base.meta(o,w,d,h,None,parts={"fire":"unlit cold reference geometry","bowl":"tapered steel pan with lava-rock bed and burner ring",
-                                        "ash_pan":"under pan","clearance_warning":"No fire safety certification"})
+        xw=sx*(w1/2+(w0/2-w1/2)*(zh-z_bot)/depth)          # end wall surface at the handle height
+        xo=sx*(w/2-rim_w*.32)
+        hy=min(9.0,d1*.32)
+        line(o,"end_handle_%d"%sx,[(xw-sx*.6,-hy,zh),(xo,-hy,zh),(xo,hy,zh),(xw-sx*.6,hy,zh)],8,"stainless")
+        for sy in (-1,1):
+            c2=cylinder(o,"end_handle_mount_%d_%d"%(sx,sy),1.3,.8,(xw+sx*.15,sy*hy,zh),"stainless",vertices=20,bevel_mm=1)
+            c2.rotation_euler[1]=math.pi/2
+    return base.meta(o,w,d,h,None,parts={"fire":"unlit cold reference geometry","bowl":"tapered steel pan filled with a full lava-rock bed around a stainless burner pan and ring",
+                                        "gas":"burner inlet, gas line, valve box with control knob and igniter","clearance_warning":"No fire safety certification"})
 
 
 def install(register):

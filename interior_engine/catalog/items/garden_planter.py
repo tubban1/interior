@@ -7,12 +7,18 @@ full-height corner posts with two stacked boards per side, a slatted floor on be
 leg rails, a soil bed with mounded soil and three groups of planting (two low leafy herb
 clumps and a taller centre plant on stems) that reaches the declared height. No part is below
 z=0 and every part touches its neighbour.
+
+2026-11-20 repair r23 (review: ball-cluster herbs read as clay toys, two empty soil discs,
+mounds off-centre under the herbs, cap rails on the long sides only leaving stepped corner
+notches): plants and disc mounds removed; the bed is a level, textured potting-mix surface with
+gentle relief and half-buried clods (shared with the published planter/long_box). A continuous
+four-sided cap frame with 45-degree mitres sits on posts and boards at the declared height, so
+the trough is deeper (24 cm) and the overall bbox is unchanged.
 """
-import math
-import bpy
 from interior_engine.catalog.registry import number,choice
-from interior_engine.catalog.modeling import root,cube,line,attach
-from interior_engine.materials.pbr import create
+from interior_engine.catalog.modeling import root,cube
+from interior_engine.catalog.items._decor import mesh_object
+from interior_engine.catalog.items import planter as _pl
 from interior_engine.catalog.items import _win_batch_84_93 as base
 
 
@@ -20,38 +26,54 @@ def _plank(o,n,s,c,m,bev=1.6):
     return cube(o,n,s,c,m,bevel_mm=bev)
 
 
-def _blob(o,n,radii,c,mat,seg=20,rings=10):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg,ring_count=rings,radius=1,
-                                         location=tuple(v/100 for v in c))
-    ob=attach(bpy.context.object,o,n)
-    ob.scale=tuple(r/100 for r in radii)
-    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
-    for poly in ob.data.polygons:poly.use_smooth=True
-    ob.data.materials.append(create(mat))
-    return ob
+def _cap_frame(o,w,d,z0,z1,c,m,g=.08):
+    """r23: one continuous cap frame round all four sides, four boards with true 45-degree mitres
+    at the corners (0.06 cm glue line, no coincident faces). Outer edge flush with the posts."""
+    A,B=w/2,d/2
+    pieces=(((-A+g,-B),(A-g,-B),(A-c-g,-B+c),(-A+c+g,-B+c)),        # front
+            ((A,-B+g),(A,B-g),(A-c,B-c-g),(A-c,-B+c+g)),            # right end
+            ((A-g,B),(-A+g,B),(-A+c+g,B-c),(A-c-g,B-c)),            # back
+            ((-A,B-g),(-A,-B+g),(-A+c,-B+c+g),(-A+c,B-c-g)))        # left end
+    V=[];F=[]
+    for P in pieces:
+        area=sum(P[i][0]*P[(i+1)%4][1]-P[(i+1)%4][0]*P[i][1] for i in range(4))
+        if area<0:P=P[::-1]
+        b=len(V)
+        V+=[(x,y,z0) for x,y in P]+[(x,y,z1) for x,y in P]
+        F.append((b+3,b+2,b+1,b))
+        F.append((b+4,b+5,b+6,b+7))
+        for i in range(4):
+            j=(i+1)%4
+            F.append((b+i,b+j,b+4+j,b+4+i))
+    return mesh_object(o,"cap_frame_mitred",V,F,[m],smooth=False,bevel_mm=1.5)
 
 
 def generate(p):
     o=root("garden_planter_rect");w,d,h,m=p["width"],p["depth"],p["height"],p["finish"]
-    rim=h*.80                      # top of trough boards
-    wall=20.0                      # trough board depth (two 9.7 cm boards + gap)
+    # r23: no plants (the ball-cluster herbs read as clay toys); the bed is sold planted-ready with a
+    # level, textured potting-mix surface. The trough rises to the declared height: a mitred cap
+    # frame runs round all four sides on top of the posts and boards.
+    capt=2.2
+    rim=h-capt                     # top of trough boards = underside of the cap frame
+    wall=24.0                      # trough board depth (two 11.7 cm boards + 0.6 cm gap)
     post=6.0
     px,py=w/2-post/2,d/2-post/2
-    # four full-height corner posts, flush with the outside corners
+    # four full-height corner posts, flush with the outside corners, tucked 1 mm into the cap
     for sx in (-1,1):
         for sy in (-1,1):
-            _plank(o,"corner_post_%d_%d"%(sx,sy),(post,post,rim+1.0),(sx*px,sy*py,(rim+1.0)/2),m,2)
-    # two stacked boards on every side, fixed between the posts (overlap 0.5 cm into posts)
+            _plank(o,"corner_post_%d_%d"%(sx,sy),(post,post,rim+.1),(sx*px,sy*py,(rim+.1)/2),m,2)
+    # two stacked boards on every side, fixed between the posts (overlap 0.5 cm into posts);
+    # the top boards run 1 mm up into the cap so all four sides meet the cap the same way
     bh=(wall-.6)/2
     for k in range(2):
-        zc=rim-bh/2-k*(bh+.6)
+        zc=rim-bh/2-k*(bh+.6)+(.05 if k==0 else 0)
+        hh=bh+(.1 if k==0 else 0)
         for side,y in (("front",-d/2+1.5),("back",d/2-1.5)):
-            _plank(o,"side_board_%s_%d"%(side,k),(w-2*post+1.0,3.0,bh),(0,y,zc),m,1.2)
+            _plank(o,"side_board_%s_%d"%(side,k),(w-2*post+1.0,3.0,hh),(0,y,zc),m,1.2)
         for side,x in (("left",-w/2+1.5),("right",w/2-1.5)):
-            _plank(o,"end_board_%s_%d"%(side,k),(3.0,d-2*post+1.0,bh),(x,0,zc),m,1.2)
-    # top capping rail on the long sides
-    for side,y in (("front",-d/2+2.5),("back",d/2-2.5)):
-        _plank(o,"cap_rail_"+side,(w-2*post+1.0,5.0,1.0),(0,y,rim+.5),m,1)
+            _plank(o,"end_board_%s_%d"%(side,k),(3.0,d-2*post+1.0,hh),(x,0,zc),m,1.2)
+    # continuous mitred cap frame on all four sides
+    _cap_frame(o,w,d,rim,h,6.5,m)
     # slatted floor on two bearers, inside the trough
     fz=rim-wall
     for side,y in (("front",-d/2+4.5),("back",d/2-4.5)):
@@ -66,31 +88,15 @@ def generate(p):
         _plank(o,"lower_rail_"+side,(w-2*post+1.0,3.0,5.0),(0,y,lz),m,1.2)
     for side,x in (("left",-px),("right",px)):
         _plank(o,"lower_rail_"+side,(3.0,d-2*post+1.0,5.0),(x,0,lz),m,1.2)
-    # soil bed: fill to 3 cm under the rim with low mounds on top
-    sw,sd=w-7.0,d-7.0
-    sz0,sz1=fz+2.0,rim-3.0
-    _plank(o,"soil_fill",(sw,sd,sz1-sz0),(0,0,(sz0+sz1)/2),"soil",3)
-    for i,(fx,fy,r) in enumerate(((-.36,.10,7),(-.12,-.18,6),(.14,.16,6.5),(.36,-.12,7),(0,.0,8))):
-        _blob(o,"soil_mound_%d"%i,(r,min(r,sd*.35),1.6),(fx*sw,fy*sd,sz1),"soil")
-    # planting: two low leafy herb clumps and a taller centre plant reaching the declared height
-    ry=min(9.0,sd/2-1.5)
-    for gi,gx in enumerate((-w*.30,w*.30)):
-        leaves=((0,0,5.5,"leaf_green"),(-5,-3,4.2,"leaf_olive"),(5,3,4.5,"leaf_olive"),
-                (4,-4,3.8,"leaf_green"),(-4,4,4.0,"leaf_green"),(0,0,8.5,"leaf_olive"))
-        for li,(dx,dy,dz,mat) in enumerate(leaves):
-            r=6.5 if li==0 else 4.6
-            _blob(o,"herb_%d_leaf_%d"%(gi,li),(r,min(r,ry*.75),r*.62),(gx+dx,max(-ry,min(ry,dy)),sz1+dz),mat)
-    top=h
-    stem_top=top-6.0
-    for si,(sx,sy) in enumerate(((-3,0),(3,1),(0,-2))):
-        line(o,"centre_plant_stem_%d"%si,[(sx*.3,sy*.3,sz1),(sx*.7,sy*.6,(sz1+stem_top)/2),(sx,sy,stem_top)],5,"stem_green")
-    crown=((0,0,stem_top+1.5,6.5,4.5),(-5,1,stem_top-2,4.5,3.4),(5,-1,stem_top-3,4.5,3.4),
-           (-3,-3,stem_top-8,4.0,3.0),(3,3,stem_top-10,4.0,3.0),(0,2,sz1+6,6.0,4.0))
-    for ci,(cx,cy,cz,r,rz) in enumerate(crown):
-        _blob(o,"centre_plant_foliage_%d"%ci,(r,min(r,ry*.8),rz),(cx,cy,min(cz,top-rz)),"leaf_green" if ci%2==0 else "leaf_dark")
+    # soil: one continuous potting-mix bed wall to wall (same textured mix and relief as the
+    # published planter/long_box), edge ring buried 3.5 mm into the boards, half-buried clods
+    sw,sd=w-6.0+.7,d-6.0+.7
+    smat=_pl._soil_mat()
+    hgt,_ring=_pl._soil(o,sw,sd,0.0,fz+1.95,rim-6.0,smat)
+    _pl._clods(o,hgt,sw,sd,0.0,smat)
     return base.meta(o,w,d,h,None,parts={"container":"raised rectangular oak planting bed on four corner posts",
-        "floor":"slatted drainage floor on bearers","soil":"separate soil material with mounds",
-        "planting":"two herb clumps and one taller centre plant"})
+        "cap":"continuous mitred cap frame on all four sides","floor":"slatted drainage floor on bearers",
+        "soil":"level textured potting-mix bed with clods, ready for planting"})
 
 
 def install(register):
