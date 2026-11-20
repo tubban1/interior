@@ -190,7 +190,14 @@ def clickclack(p):
  # - the arms stop at the back's front face; behind them the real click-clack mechanism shows on
  #   each mattress end: a steel seat plate along the seat end, a back plate on the back end and a
  #   ratchet disc + pivot bolt joining them at the hinge point.
- at=6.0;xo=w/2-.4;xi=xo-at;g=.5         # arm thickness, arm outer / inner face, arm gap
+ # r27 (review: 6 cm flat slab arms stopping at y=16 left the deck corner and side rail bare and
+ # the hinge plates / ratchet exposed in the gap; square arm tops with no upholstery softness):
+ # - the arms are the adjustable (fold-flat) pillow arms of real click-clack sofa beds: one
+ #   plump upholstered body each (7.5 cm, rounded all round, outer face crowned), running the
+ #   full frame depth from the seat front to the rear rail, tucked 2 cm into the rail/deck;
+ # - the click-clack hinge plates, ratchet and pivot now sit in the arm/mattress joint, fully
+ #   shrouded by the full-depth arm (no bare deck, no exposed hardware).
+ at=7.5;xo=w/2-.4;xi=xo-at;g=.5         # arm thickness, arm outer / inner face, arm gap
  zc0,zc1=seat-29.0,seat-16.0            # frame rails bottom / top (14 / 27 cm at defaults)
  sd=d*.62;yf=-d/2;sr=yf+sd              # seat depth, front, rear
  t=18.0;L=d*.64;by,bz=sr-3,zc1-2
@@ -220,22 +227,26 @@ def clickclack(p):
  hb=17.2;lyc=t/2-hb/2
  _quilted_mattress(o,"click_clack_back",sw,L,hb,nch,crown,lambda x,s_,h:(x,-h,s_),on_back(0,lyc,0),-a,fab)
  # ---- slim soft arms on the side rails, from the seat front back to the back's front face
- ya0=yf+.5;za0=zc1-.3;za1=seat+17
+ ya0=yf+.5;za0=zc1-2.0;za1=seat+17
  ply=lyc+.6
  plz=((seat-10.0)-cz+ply*sa)/ca         # pivot on the back end, at seat-plate height
  _,hy,hz=on_back(0,ply,plz)
- ya1=hy-5.0                             # arm stops just ahead of the exposed ratchet disc
- for x,side in ((-(xo-at/2),"left"),(xo-at/2,"right")):
-  soft(o,"soft_side_arm_"+side,(at,ya1-ya0,za1-za0),(x,(ya0+ya1)/2,(za0+za1)/2),fab,2.5)
+ ya1=yr-.3                              # r27: full-depth arm, ends flush with the rear rail
+ ah=za1-za0;ad=ya1-ya0;ayc=(ya0+ya1)/2;azc=(za0+za1)/2
+ for s,side in ((-1,"left"),(1,"right")):
+  xc=s*(xo-at/2-.35)                  # crowned outer face peaks at x=+-(w/2-.35), inside the frame
+  # pillow arm: W = height (z), D = depth (y), H = thickness (x, +h = outward, crowned)
+  _quilted_mattress(o,"soft_side_arm_"+side,ah,ad,at,1,.4,
+   (lambda x,s_,h,s=s:(s*h,s_,x)),(xc,ayc,azc),0.0,fab,r=3.4)
  # ---- click-clack mechanism on each mattress end, exposed behind the arm
  hm=p["hinge"]
  for side,s in (("left",-1),("right",1)):
   xp=s*(sw/2+.15)
   cube(o,"clickclack_seat_plate_"+side,(.4,26.0,4.0),(xp,hy-12.0,hz),hm,1)
-  bp=cube(o,"clickclack_back_plate_"+side,(.4,4.0,26.0),on_back(xp,ply,plz+11.0),hm,1);bp.rotation_euler[0]=-a
+  bp=cube(o,"clickclack_back_plate_"+side,(.4,4.0,18.0),on_back(xp,ply,plz+7.0),hm,1);bp.rotation_euler[0]=-a
   h=cylinder(o,"hinge_ratchet_disc_"+side,2.6,.5,(s*(sw/2+.55),hy,hz),hm,40,1.0);h.rotation_euler[1]=Q
   bt=cylinder(o,"hinge_pivot_bolt_"+side,1.0,.6,(s*(sw/2+.9),hy,hz),"stainless",24,.4);bt.rotation_euler[1]=Q
-  for k,(sx,sy,sz) in enumerate(((xp,hy-7.5,hz),on_back(xp,ply,plz+9.0),on_back(xp,ply,plz+18.0))):
+  for k,(sx,sy,sz) in enumerate(((xp,hy-7.5,hz),on_back(xp,ply,plz+6.0),on_back(xp,ply,plz+13.0))):
    sc=cylinder(o,"clickclack_screw_%s_%d"%(side,k),.45,.3,(s*(sw/2+.4),sy,sz),"stainless",16,.3);sc.rotation_euler[1]=Q
  set_dynamic(o,support_surfaces=[{"name":"seat","kind":"seat","surface_height_cm":seat,"size_cm":[sw-8,sd-8],"center_cm":[0,yf+sd/2-2,seat],"max_load_kg":170}],component_rules={"fixed_parts":["frame_side_rail_left","frame_side_rail_right","front_sleep_seat","click_clack_back"],"reposition_supports":["hinge_ratchet_disc_left","hinge_ratchet_disc_right"],"material_slots":{"upholstery":"fabric","chassis":"wood","hinges":"metal"},"anchor_rules":{"folding_mechanism_not_certified":True}})
  return o
