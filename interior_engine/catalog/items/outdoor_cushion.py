@@ -27,6 +27,10 @@ Stronger outdoor-canvas weave (coarser ~9 mm pitch, higher thread contrast and d
 bulge, 2.5 cm rounded corners), one fine canvas weave scale on every panel (triplanar, isotropic
 grain and slubs), piping centred on the top and bottom seams at the outer edge, and one larger
 tied bow (two loops, two tails) at each back corner. bbox metadata computed from the geometry.
+
+2026-11-20 r27: canvas rebuilt so the gussets match the top in scale and tone: no 2.5 cm slub
+mottle, no sub-texel bump octaves (they aliased in the export bake into dark grit on vertical
+panels); a fine warp/weft yarn grain, light bump and a soft +-4 % tonal drift. Geometry unchanged.
 """
 import math
 import bmesh
@@ -71,33 +75,61 @@ def _canvas(fabric):
         if n.type not in ("OUTPUT_MATERIAL","BSDF_PRINCIPLED"):ns.remove(n)
     p=next(n for n in ns if n.type=="BSDF_PRINCIPLED")
 
+    # r27: the r26 copy looked right on the top but the face-on gussets read darker, coarse and
+    # blotchy: (1) a 2.5 cm "slub" mottle multiplied the colour by up to -16 %, which is invisible
+    # on the foreshortened top and dominant on a gusset seen square-on; (2) a strong bump whose
+    # finest octave (~0.4 mm) was below the 0.59 mm texel of the 0.6 m / 1024 px export bake, so
+    # the baked normal map was aliased pixel noise that the raking key light turned into dark
+    # grit on every vertical panel. Now: the exporter box-projects the shell in world metres with
+    # this material's single 0.6 m tile (same texel density on top, gussets and bottom), and the
+    # texture itself is resolution-safe: a fine two-direction canvas grain (warp/weft streaks of
+    # ~2.5-3 mm, >= 4 texels each), a light bump and only a soft +-4 % large-scale tonal drift.
     geo=ns.new("ShaderNodeNewGeometry");P=geo.outputs["Position"]          # world metres
-    # Yarn grain: isotropic 3D noise at ~4-6 mm, so every panel shows the same texture scale
-    # whatever its orientation or its texel density in the exported 1024 px bake (a regular
-    # thread grid finer than a texel aliases into a coarse checker on the gussets).
+    # First noise node sets the export tile (tile = 300/scale, clamped to 0.60 m): keep 150.
     gr=ns.new("ShaderNodeTexNoise");gr.inputs["Scale"].default_value=150.0
-    gr.inputs["Detail"].default_value=4.0;gr.inputs["Roughness"].default_value=.55
+    gr.inputs["Detail"].default_value=1.0;gr.inputs["Roughness"].default_value=.5
     lk.new(P,gr.inputs["Vector"])
-    tex=gr.outputs["Fac"]
+
+    def streak(sx,sy,sz):
+        """Noise stretched along one axis: elongated yarn streaks (warp or weft)."""
+        mp=ns.new("ShaderNodeMapping");mp.inputs["Scale"].default_value=(sx,sy,sz)
+        lk.new(P,mp.inputs["Vector"])
+        nz=ns.new("ShaderNodeTexNoise");nz.inputs["Scale"].default_value=1.0
+        nz.inputs["Detail"].default_value=1.0;nz.inputs["Roughness"].default_value=.5
+        lk.new(mp.outputs["Vector"],nz.inputs["Vector"])
+        return nz.outputs["Fac"]
+    # warp runs along X (pad length), weft across: fine on short axis, long on the thread axis.
+    # Z gets the fine frequency in both so gussets show the same thread size as the top.
+    wa=streak(60.0,360.0,360.0);we=streak(360.0,60.0,360.0)
+    th=ns.new("ShaderNodeMath");th.operation="ADD";lk.new(wa,th.inputs[0]);lk.new(we,th.inputs[1])
+    yarn=ns.new("ShaderNodeMath");yarn.operation="MULTIPLY_ADD"
+    lk.new(th.outputs[0],yarn.inputs[0]);yarn.inputs[1].default_value=.35
+    lk.new(gr.outputs["Fac"],yarn.inputs[2])                                  # grain + .35*(warp+weft)
+    nrm=ns.new("ShaderNodeMath");nrm.operation="MULTIPLY"
+    lk.new(yarn.outputs[0],nrm.inputs[0]);nrm.inputs[1].default_value=1/1.7   # mean ~.5
+    tex=nrm.outputs[0]
     ramp=ns.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position=.28;ramp.color_ramp.elements[0].color=dark
-    ramp.color_ramp.elements[1].position=.70;ramp.color_ramp.elements[1].color=light
+    # centred on the yarn signal's mean (.5) so the overall tone stays the r26 cream
+    ramp.color_ramp.elements[0].position=.32;ramp.color_ramp.elements[0].color=tuple(
+        dark[i]*.72+light[i]*.28 if i<3 else 1.0 for i in range(4))
+    ramp.color_ramp.elements[1].position=.68;ramp.color_ramp.elements[1].color=tuple(
+        dark[i]*.22+light[i]*.78 if i<3 else 1.0 for i in range(4))
     lk.new(tex,ramp.inputs["Fac"])
-    sl=ns.new("ShaderNodeTexNoise");sl.inputs["Scale"].default_value=40.0
-    sl.inputs["Detail"].default_value=5.0;sl.inputs["Roughness"].default_value=.6
+    sl=ns.new("ShaderNodeTexNoise");sl.inputs["Scale"].default_value=6.0       # ~15 cm drift
+    sl.inputs["Detail"].default_value=1.0;sl.inputs["Roughness"].default_value=.5
     lk.new(P,sl.inputs["Vector"])
     tone=ns.new("ShaderNodeValToRGB")
-    tone.color_ramp.elements[0].position=.34;tone.color_ramp.elements[0].color=(.84,.83,.80,1)
-    tone.color_ramp.elements[1].position=.68;tone.color_ramp.elements[1].color=(1,1,1,1)
+    tone.color_ramp.elements[0].position=.30;tone.color_ramp.elements[0].color=(.95,.95,.94,1)
+    tone.color_ramp.elements[1].position=.70;tone.color_ramp.elements[1].color=(1.03,1.03,1.03,1)
     lk.new(sl.outputs["Fac"],tone.inputs["Fac"])
     mx=ns.new("ShaderNodeMix");mx.data_type="RGBA";mx.blend_type="MULTIPLY"
     mx.inputs["Factor"].default_value=1.0
     lk.new(ramp.outputs["Color"],mx.inputs[6]);lk.new(tone.outputs["Color"],mx.inputs[7])
     lk.new(mx.outputs[2],p.inputs["Base Color"])
-    bump=ns.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.45
-    bump.inputs["Distance"].default_value=.0005
+    bump=ns.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18
+    bump.inputs["Distance"].default_value=.0003
     lk.new(tex,bump.inputs["Height"]);lk.new(bump.outputs["Normal"],p.inputs["Normal"])
-    p.inputs["Roughness"].default_value=.84
+    p.inputs["Roughness"].default_value=.86
     return m
 
 

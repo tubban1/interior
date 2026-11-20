@@ -353,9 +353,10 @@ def _ss(t):
     return t * t * (3 - 2 * t)
 
 
-def _tuft_disc(o, part, Rs, zfun, matfun, mats, dr=.6, dt=.9):
+def _tuft_disc(o, part, Rs, zfun, matfun, mats, dr=.6, dt=.9, facefun=None):
     """Open pile sheet of radius Rs (cm): rings whose point count grows with the radius, zippered
-    by angle (every triangle +Z). zfun(x, y, rr) -> z; matfun(rr) -> material slot at radius rr."""
+    by angle (every triangle +Z). zfun(x, y, rr) -> z; matfun(rr) -> material slot at radius rr.
+    facefun(slot, x, y) (optional, r27) may re-map a triangle's slot from its centroid."""
     k = max(1.0, Rs / 100.0)          # vertex budget (~55 k) on very large rugs
     dr, dt = dr * k, dt * k
     nr = max(4, int(round(Rs / dr)))
@@ -385,7 +386,11 @@ def _tuft_disc(o, part, Rs, zfun, matfun, mats, dr=.6, dt=.9):
                 F.append((A[ia % na], B[ib % nb], B[(ib + 1) % nb])); ib += 1
             else:
                 F.append((A[ia % na], B[ib % nb], A[(ia + 1) % na])); ia += 1
-            FM.append(mi)
+            if facefun is None:
+                FM.append(mi)
+            else:
+                f = F[-1]
+                FM.append(facefun(mi, sum(V[k][0] for k in f) / 3, sum(V[k][1] for k in f) / 3))
     return mesh_object(o, part, V, F, mats, FM, smooth=True)
 
 
@@ -482,22 +487,23 @@ def _whip_cord(o, part, R0, wc, th, amp, wrap_pitch, mat):
     return mesh_object(o, part, V, F, [mat], smooth=True)
 
 
-def _loop_pile(m, pitch_x=.025, pitch_y=.01875, mix_h=.58, bump_d=.005, warp=.0025):
-    """rug/round only (r26; review: field read as cloudy mottled felt / marble, no visible tufts or
-    weave at catalogue distance). Re-drives the wool graph of material `m` (a Form-local copy) with
-    a chunky hand-loomed loop pile: brick-staggered rows of rounded wool loops (2.5 x 1.9 cm,
-    darker in the partings between loops), heathered by the stock mottle at a lower weight, and
-    hand-irregular (a gentle +-2.5 mm domain warp). The lattice is periodic in 0.30 m (12 loops x
-    16 rows, even row count for the stagger), so it bakes seamlessly on the 0.60 m wool tile. Height drives both the colour ramp and the bump."""
-    if m.get("loop_pile"):
-        return m                                                    # cached variant, already done
-    m["loop_pile"] = 1
+def _cut_pile(m, tuft_scale=230.0, bump_d=.0028):
+    """rug/round only (r27; review r26: the loop lattice read as a dimpled rubber bath mat, and the
+    field was one flat sage). Re-drives the wool graph of the Form-local copy `m` as a low hand-tufted
+    cut pile: two overlapping, domain-warped Voronoi tuft fields (~4-5 mm and ~3 mm, fully random
+    seeds, no lattice) give rounded tuft tips with darker partings, each tuft its own yarn shade;
+    fine fibre-end grain (~0.7 mm) for close-ups; heathered yarn mottling at ~5 cm and ~25 cm
+    (+-6-8 % value). Nothing is periodic, so the bake's seamless crossfade hides the tile wrap."""
+    if m.get("cut_pile"):
+        return m
+    m["cut_pile"] = 1
     nt = m.node_tree; ns, lk = nt.nodes, nt.links
     pb = next(n for n in ns if n.type == "BSDF_PRINCIPLED")
     geo = next(n for n in ns if n.type == "NEW_GEOMETRY")
     ramp = next(n for n in ns if n.type == "VALTORGB")
     bump = next(n for n in ns if n.type == "BUMP")
-    mix = ramp.inputs["Fac"].links[0].from_node
+    mottle = next(n for n in ns if n.type == "TEX_NOISE")         # stock ~5 cm heather (kept first)
+    P = geo.outputs["Position"]
 
     def math_(op, a, b=None):
         n = ns.new("ShaderNodeMath"); n.operation = op
@@ -510,35 +516,59 @@ def _loop_pile(m, pitch_x=.025, pitch_y=.01875, mix_h=.58, bump_d=.005, warp=.00
                 lk.new(v, n.inputs[k])
         return n.outputs[0]
 
-    wn = ns.new("ShaderNodeTexNoise")                               # hand-made loop irregularity
-    wn.noise_dimensions = "2D"
-    wn.inputs["Scale"].default_value = 22.0; wn.inputs["Detail"].default_value = 1.0
-    lk.new(geo.outputs["Position"], wn.inputs["Vector"])
-    sep = ns.new("ShaderNodeSeparateXYZ"); lk.new(geo.outputs["Position"], sep.inputs[0])
-    wc = ns.new("ShaderNodeSeparateColor"); lk.new(wn.outputs["Color"], wc.inputs[0])
-    wx = math_("MULTIPLY", math_("SUBTRACT", wc.outputs[0], .5), 2 * warp)
-    wy = math_("MULTIPLY", math_("SUBTRACT", wc.outputs[1], .5), 2 * warp)
-    u = math_("DIVIDE", math_("ADD", sep.outputs["X"], wx), pitch_x)
-    v = math_("DIVIDE", math_("ADD", sep.outputs["Y"], wy), pitch_y)
-    odd = math_("FLOORED_MODULO", math_("FLOOR", v), 2.0)          # 0 / 1 per row
-    u2 = math_("ADD", u, math_("MULTIPLY", odd, .5))                # half-loop stagger
-    fx = math_("SUBTRACT", math_("FRACT", u2), .5)
-    fy = math_("SUBTRACT", math_("FRACT", v), .5)
-    cx = math_("COSINE", math_("MULTIPLY", fx, math.pi))
-    cy = math_("COSINE", math_("MULTIPLY", fy, math.pi))
-    dome = math_("POWER", math_("MAXIMUM", math_("MULTIPLY", cx, cy), 0.0), .65)   # rounded loop
-    fib = ns.new("ShaderNodeTexNoise")                              # fine fibre grain (close-ups)
-    fib.inputs["Scale"].default_value = 420.0; fib.inputs["Detail"].default_value = 2.0
-    lk.new(geo.outputs["Position"], fib.inputs["Vector"])
-    h = math_("ADD", math_("MULTIPLY", dome, .88), math_("MULTIPLY", fib.outputs["Fac"], .12))
-    lk.new(h, mix.inputs[2]); mix.inputs[0].default_value = mix_h
-    lk.new(h, bump.inputs["Height"])
-    bump.inputs["Strength"].default_value = 1.0; bump.inputs["Distance"].default_value = bump_d
+    def noise(scale, detail, rough=.5, vec=P):
+        n = ns.new("ShaderNodeTexNoise"); n.noise_dimensions = "3D"
+        n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = detail
+        n.inputs["Roughness"].default_value = rough
+        lk.new(vec, n.inputs["Vector"])
+        return n
+
+    def wsum(*pairs):
+        acc = None
+        for w, s in pairs:
+            t = math_("MULTIPLY", s, w)
+            acc = t if acc is None else math_("ADD", acc, t)
+        return acc
+
+    warp = noise(55.0, 2.0)                                       # hand-tufted irregularity (+-2 mm)
+    off = ns.new("ShaderNodeVectorMath"); off.operation = "MULTIPLY_ADD"
+    lk.new(warp.outputs["Color"], off.inputs[0]); off.inputs[1].default_value = (.004, .004, 0.0)
+    lk.new(P, off.inputs[2])
+    Pw = off.outputs[0]
+
+    def tufts(scale, shift):
+        sh = ns.new("ShaderNodeVectorMath"); sh.operation = "ADD"
+        lk.new(Pw, sh.inputs[0]); sh.inputs[1].default_value = shift
+        v = ns.new("ShaderNodeTexVoronoi"); v.feature = "F1"
+        v.inputs["Scale"].default_value = scale; v.inputs["Randomness"].default_value = 1.0
+        lk.new(sh.outputs[0], v.inputs["Vector"])
+        dome = math_("POWER", math_("MAXIMUM", math_("SUBTRACT", 1.0, math_("MULTIPLY", v.outputs["Distance"], 1.45)), 0.0), .7)
+        sc = ns.new("ShaderNodeSeparateColor"); lk.new(v.outputs["Color"], sc.inputs[0])
+        return dome, sc.outputs[0]
+
+    d1, r1 = tufts(tuft_scale, (0.0, 0.0, 0.0))
+    d2, r2 = tufts(tuft_scale * 1.55, (.137, .291, 0.0))
+    tuft = math_("MAXIMUM", d1, math_("MULTIPLY", d2, .85))       # tuft tips, dark partings
+    tone = wsum((.6, r1), (.4, r2))                               # per-tuft yarn shade
+    d3, r3 = tufts(tuft_scale * .37, (.511, .073, 0.0))           # ~1.2 cm tuft clusters (catalogue distance)
+    fibre = noise(1400.0, 3.0, .6).outputs["Fac"]                 # fibre ends
+    mottle.inputs["Scale"].default_value = 18.0
+    heath = noise(3.6, 3.0, .55).outputs["Fac"]                   # ~25 cm abrash within the tile
+    fac = wsum((.16, mottle.outputs["Fac"]), (.10, heath), (.16, tone), (.24, r3), (.10, d3), (.14, tuft), (.10, fibre))
+    for s in list(ramp.inputs["Fac"].links):
+        lk.remove(s)
+    lk.new(fac, ramp.inputs["Fac"])
     e = ramp.color_ramp.elements
-    e[0].position = .22; e[-1].position = .80
-    for n in list(ns):                                              # stock 3 mm tuft cells: unused now
-        if n.type == "TEX_VORONOI" or (n.type == "MATH" and not n.outputs[0].is_linked):
-            ns.remove(n)
+    e[0].position = .18; e[-1].position = .84
+    h = wsum((.50, tuft), (.20, fibre), (.12, tone), (.18, d3))
+    for s in list(bump.inputs["Height"].links):
+        lk.remove(s)
+    lk.new(h, bump.inputs["Height"])
+    bump.inputs["Strength"].default_value = .75; bump.inputs["Distance"].default_value = bump_d
+    for _ in range(5):                                            # stock 3 mm cells / old mix: unused
+        for n in list(ns):
+            if n.type in ("TEX_VORONOI", "MIX_RGB", "MIX", "MATH") and not any(o.is_linked for o in n.outputs):
+                ns.remove(n)
     pb.inputs["Roughness"].default_value = .95
     return m
 
@@ -570,7 +600,11 @@ def _build_round(o, D, p):
 
     # r26 (review: cloudy felt field, hard dark outline edge): loop-pile field material, and the
     # whipped edge is self-coloured, only a shade deeper than the field (was 0.66 = near-black).
-    fmat = _loop_pile(wool(field, "rug_round26_field_" + cw, framp, .0035)) if framp else create(field)
+    # r27 (review r26: loop lattice = rubber bath mat; one flat sage): irregular low cut pile with
+    # heathered yarn, plus a second, ~5 % deeper dye lot laid in as soft large-scale abrash patches
+    # (stochastic per-triangle dither across ~15 cm transitions, so no hard outline).
+    fmat = _cut_pile(wool(field, "rug_round27_field_" + cw, framp, .0028)) if framp else create(field)
+    amat = _cut_pile(wool(field, "rug_round27_abrash_" + cw, tuple(_shade(c, .95) for c in framp), .0028)) if framp else fmat
     if cw in ("charcoal", "jute"):
         er = eramp
     else:
@@ -583,7 +617,7 @@ def _build_round(o, D, p):
     bh = th if whipped else th * .7                    # edge height
     ri = R0 - bw
     pk = th - .1 if whipped else th                    # tallest tuft (whipped: the cord is the top)
-    amp = min(.38, th * .27)                           # pile relief (3.8 mm at 1.4 cm)
+    amp = min(.26, th * .19)                           # pile relief (2.6 mm at 1.4 cm): even cut pile
     zr = min(.3 * th, .4 * bh)                         # pile height where it tucks under the edge
     band = min(p["border_width"], D * .25) if p["pattern"] == "border" else 0.0
     rf = ri - band                                     # field radius
@@ -596,7 +630,7 @@ def _build_round(o, D, p):
 
     def zfun(x, y, rr):
         s = _ss((ri - rr) / 2.2)                       # dip to zr at the edge lip
-        v = .5 * _noise(x, y, 2.6) + .3 * _noise(x + 39.5, y - 301.1, 7.0) + .2 * _noise(y - 11.3, x + 7.7, 19.0)
+        v = .3 * _noise(x, y, 1.7) + .3 * _noise(x + 39.5, y - 301.1, 7.0) + .4 * _noise(y - 11.3, x + 7.7, 38.0)
         z = pk - amp + amp * v
         if band:
             z -= .22 * th * _ss((rr - rf + .5) / 1.0)  # the border band sits lower
@@ -608,9 +642,17 @@ def _build_round(o, D, p):
     def matfun(rr):
         return 1 if band and rr > rf else 0
 
-    sheet = _tuft_disc(o, "surface_relief", ri + (.8 if whipped else .4), zfun, matfun, [field, border], dr=.5, dt=.65)
+    def abrash(slot, x, y):                            # field faces only: soft dye-lot patches
+        if slot != 0 or amat is fmat:
+            return slot
+        a = .7 * _noise(x + 211.0, y - 57.0, 60.0) + .3 * _noise(y + 93.0, x + 18.0, 27.0)
+        return 2 if _hash(int(math.floor(x * 7.3 + 1e4)), int(math.floor(y * 7.3 + 1e4))) < _ss((a - .35) / .4) else 0
+
+    sheet = _tuft_disc(o, "surface_relief", ri + (.8 if whipped else .4), zfun, matfun, [field, border, field],
+                       dr=.5, dt=.65, facefun=abrash)
     sheet.data.materials[0] = fmat
     sheet.data.materials[1] = bmat if band else fmat
+    sheet.data.materials[2] = amat
     if whipped:
         ring = _whip_cord(o, "edge_binding", R0, bw, th, min(.26, th * .19), 1.9, field)
     else:

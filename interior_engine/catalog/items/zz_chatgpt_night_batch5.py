@@ -400,96 +400,76 @@ def _rh_shell(o,part,V,F,m,bevel_cm,segments=4,angle=40):
 
 def range_hood(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("range_hood_integrated");f=p["finish"]
- # 2026-11-19 repair r14 (review: chimney a plain box ending above a pyramid, smooth grey finish
- # without grain, faceted shading and stray seams, filters / lights invisible, stepped double
- # lip). A wall box-canopy hood with a telescopic duct cover:
- # - the canopy is ONE closed formed shell (5-sided profile: back, flat top, vertical front band,
- #   a forward-down sloped light facet, bottom) with a 1 cm rolled edge, and a 2.4 cm deep
- #   recessed underside tray (no rim bars, plates or lips, so no seam lines);
- # - the sloped facet faces the viewer: two LED lamps in dark bezels and, between them, a dark
- #   intake grille with stainless louvres, so lights and filtering read from front views too;
- # - in the underside tray: two framed stainless baffle filters over a dark plenum;
- # - a black glass control strip on the front band with four round buttons and a power key;
- # - the chimney (slimmer than r14 v1) stands directly on the canopy top against the wall: lower
- #   outer sleeve, a slightly slimmer upper inner sleeve overlapping 4 cm into it with a dark joint
- #   gasket, and a top cap flange that ends exactly at the stated height;
- # - all metal uses a brushed copy of the finish (directional streaks survive the GLB bake).
- # r16 (review: stubby cube chimney, flat slab canopy with no transition, no wall bracket, grain
- # direction inconsistent): the canopy top now rises from a 3 cm front band up a shallow slope to
- # a flat rear deck; a tapered transition collar carries a slimmer, taller telescopic chimney;
- # a visible wall bracket holds the top; all brushed parts share horizontal grain (_rh_grain_uv).
- M=_rh_brushed(f);MD=_rh_mat("metal_dark")
- yF=-d/2+.8;yB=d/2;CT=7.0;RZ=2.4;mg=3.0;CH=4.0;CL=5.0;yc=yF+CL
- # r26 (review: 15 cm stack on a 60 cm slab, bracket ears, untidy back ledge / cap / gasket,
- # inverted telescope, small collar, plain flat deck): chimney is now ~46 percent of the hood width
- # (26-40 cm) and ~20 cm deep; a large pyramidal transition collar covers most of the rear deck;
- # the UPPER sleeve is the outer one (slightly wider, sliding over the lower one, no gasket), the
- # top lid is inset (no overhang) and the wall bracket sits concealed inside the upper sleeve.
- cw_=min(max(26.0,w*.46),40.0);cd=min(max(d*.42,18.0),26.0);CTb=10.5;yT=yB-cd-7.0
- x0,x1=-w/2,w/2;ix0,ix1=x0+mg,x1-mg;iy0,iy1=yc+mg,yB-mg
- prof=[(yB,0),(yc,0),(yF,CH),(yF,CT),(yT,CTb),(yB,CTb)]
- V=[(x0,y,z) for y,z in prof]+[(x1,y,z) for y,z in prof]
- V+=[(ix0,iy0,0),(ix1,iy0,0),(ix1,iy1,0),(ix0,iy1,0),(ix0,iy0,RZ),(ix1,iy0,RZ),(ix1,iy1,RZ),(ix0,iy1,RZ)]
- F=[(0,1,2,3,4,5),(11,10,9,8,7,6),(5,0,6,11),(16,17,18,19)]+[(k,k+1,k+7,k+6) for k in (1,2,3,4)]
- out=[1,7,6,0]
+ # 2026-11-20 repair r27 (review: wrong product type, a wall chimney hood). Rebuilt as a real
+ # cabinet-integrated hood: the extractor insert is built into the bottom of an oak wall cabinet.
+ # - wall-cabinet housing w x (d-P) x h: oak sides, top board, back panel and an inset oak door
+ #   (dark bar pull) above the extractor; the cabinet front sits P cm behind the item's front plane;
+ # - fixed insert body in the cabinet bottom (finish metal) with a recessed underside tray holding
+ #   two framed metal baffle grease filters over a dark plenum, under an oak bottom board;
+ # - a slide-out telescopic visor drawn out of the insert to the front plane: brushed front lip
+ #   below the door, a tray whose underside carries two LED lamps and a black glass control strip
+ #   with four buttons; an oak back panel closes the cabinet down to its underside;
+ # - a short round duct collar (spigot with flange, dark open throat) through the cabinet top.
+ # No chimney. The finish parameter drives every metal part of the insert and visor.
+ from interior_engine.catalog.items._casework import PANEL_T,TOP_T,front as cfront,panel
+ from interior_engine.catalog.items.lamp import lathe
+ M=_rh_brushed(f);MD=_rh_mat("metal_dark");C="oak"
+ P=min(max(d*.18,6.0),10.0);yc=-d/2+P;yB=d/2;HV=min(max(h*.16,6.0),9.0)
+ iw=w-2*PANEL_T;cdp=yB-yc;ymc=(yc+yB)/2;zt1=h-.6;zt0=zt1-TOP_T
+ # Cabinet housing.
+ for s,nm in ((-1,"left"),(1,"right")):
+  panel(o,"cabinet_side_"+nm,(PANEL_T,cdp,zt0+.1),(s*(w/2-PANEL_T/2),ymc,(zt0+.1)/2),C,2.0)
+ panel(o,"cabinet_top",(w,cdp,TOP_T),(0,ymc,(zt0+zt1)/2),C,2.5)
+ zb0=HV;zb1=HV+1.8
+ panel(o,"cabinet_back",(iw+.2,.8,zt0),(0,yB-.4,(zt0+.2)/2),C,1.0)
+ yb0=yc+2.2
+ panel(o,"hood_shelf_board",(iw+.2,yB-.7-yb0,zb1-zb0),(0,(yb0+yB-.7)/2,(zb0+zb1)/2),C,1.2)
+ cfront(o,"cabinet_door",-iw/2,iw/2,zb0,zt0,yc,C,"plain","door","bar_dark",1)
+ # Fixed insert body with a recessed filter tray in its underside.
+ bx=iw/2+.1;by0=yc+2.0;by1=yB-.7;bz0=1.0;bz1=HV+.4;RZ=1.6
+ rx=bx-2.0;ry0=by0+4.0;ry1=by1-2.0
+ V=[(-bx,by0,bz0),(bx,by0,bz0),(bx,by1,bz0),(-bx,by1,bz0),(-bx,by0,bz1),(bx,by0,bz1),(bx,by1,bz1),(-bx,by1,bz1),
+    (-rx,ry0,bz0),(rx,ry0,bz0),(rx,ry1,bz0),(-rx,ry1,bz0),(-rx,ry0,bz0+RZ),(rx,ry0,bz0+RZ),(rx,ry1,bz0+RZ),(-rx,ry1,bz0+RZ)]
+ F=[(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(12,13,14,15)]
  for k in range(4):
-  k1=(k+1)%4
-  F+=[(out[k],12+k,12+k1,out[k1]),(12+k,16+k,16+k1,12+k1)]
- _rh_shell(o,"hood_canopy",V,F,M,1.0,5,30)
- # Sloped light facet: unit outward normal n, facet midpoint, rotations that put a cylinder axis
- # (local Z) or a cube's thin local Y on n.
- ln=math.hypot(CL,CH);ny,nz=-CH/ln,-CL/ln;my,mz=(yF+yc)/2,CH/2
- th_cyl=math.atan2(-ny,nz);th_box=math.atan2(nz,ny)
- def on_facet(ob,off,th):
-  ob.location=(ob.location[0],(my+ny*off)/100,(mz+nz*off)/100);ob.rotation_euler[0]=th;return ob
- lx=min(w*.3,w/2-6.0)
- for i,s in enumerate((-1,1)):
-  on_facet(_rh_set(cylinder(o,"lamp_bezel_%d"%i,1.7,.6,(s*lx,0,0),"metal_dark",40,.2),MD),-.1,th_cyl)
-  on_facet(cylinder(o,"led_lamp_%d"%i,1.25,.5,(s*lx,0,0),"glass_opal",40,.12),.05,th_cyl)
- gw=2*(lx-2.8);gl=3.4
- on_facet(_rh_set(cube(o,"front_intake_grille",(gw,.4,gl),(0,0,0),"metal_dark",.1),MD),-.1,th_box)
- ns=max(6,int((gw-1.2)/1.0));step=(gw-1.2)/(ns-1)
- for i in range(ns):
-  on_facet(_rh_set(cube(o,"grille_louvre_%02d"%i,(.35,.3,gl-.6),(-gw/2+.6+i*step,0,0),f,.08),M),.15,th_box)
- # Underside tray: two framed baffle filters over a dark plenum, centre bar between them.
- fy0=iy0+1.3;fy1=iy1-1.3;fx0=.9;fx1=ix1-1.3;fw=fx1-fx0;fl=fy1-fy0;fym=(fy0+fy1)/2
- _rh_set(cube(o,"filter_centre_bar",(2*fx0+.4,fl+1.0,RZ+.1-.6),(0,fym,(.6+RZ+.1)/2),f,.3),M)
+  k1=(k+1)%4;F+=[(k,k1,8+k1,8+k),(8+k,8+k1,12+k1,12+k)]
+ _rh_shell(o,"insert_body",V,F,M,.4,3,30)
+ fy0=ry0+.8;fy1=ry1-.8;fx0=.9;fx1=rx-.8;fw=fx1-fx0;fl=fy1-fy0;fym=(fy0+fy1)/2;zf0=bz0+.3;zf1=bz0+RZ+.05
+ _rh_set(cube(o,"filter_centre_bar",(2*fx0+.4,fl+1.0,zf1-zf0),(0,fym,(zf0+zf1)/2),f,.3),M)
  for s in (-1,1):
   fxm=s*(fx0+fw/2)
-  V=[];F=[];_rh_ring(V,F,fxm-fw/2,fxm+fw/2,fy0,fy1,.8,.5,RZ+.1)
+  V=[];F=[];_rh_ring(V,F,fxm-fw/2,fxm+fw/2,fy0,fy1,.8,zf0,zf1)
   _rh_shell(o,"filter_frame_%d"%s,V,F,M,.15,2)
-  cube(o,"filter_plenum_%d"%s,(fw-1.4,fl-1.4,.4),(fxm,fym,RZ-.1),"metal_dark",.1)
+  cube(o,"filter_plenum_%d"%s,(fw-1.4,fl-1.4,.4),(fxm,fym,bz0+RZ-.1),"metal_dark",.1)
   pitch=1.8;nb=max(3,int((fw-1.6-.9)/pitch)+1);span=(nb-1)*pitch
   for i in range(nb):
-   _rh_set(cube(o,"filter_baffle_%d_%02d"%(s,i),(.9,fl-1.5,1.6),(fxm-span/2+i*pitch,fym,.75+.8),f,.2),M)
-  _rh_set(cube(o,"filter_pull_tab_%d"%s,(5.0,1.2,.5),(fxm,fy0+.4,.45),"metal_dark",.15),MD)
- # Front control strip on the vertical band: black glass, four round buttons and a power key.
- sw=min(w-16.0,30.0);ys=-d/2+.4;zc=(CH+CT)/2+.05
- cube(o,"control_strip",(sw,.6,2.0),(0,ys+.3,zc),"glass_ceramic_black",.5)
- for i in range(4):
-  b=cylinder(o,"control_button_%d"%i,.6,.5,(-sw/2+3.0+i*2.8,-d/2+.25,zc),"stainless",32,.12)
-  b.rotation_euler[0]=math.pi/2
- cube(o,"power_key",(2.6,.5,.9),(sw/2-3.0,-d/2+.25,zc),"stainless",.15)
- cylinder(o,"power_indicator",.22,.2,(sw/2-5.2,-d/2+.35,zc),"glass_opal",16,0).rotation_euler[0]=math.pi/2
- # Telescopic chimney on a tapered transition collar on the rear deck, against the wall.
- # Lower (inner) sleeve lw x ld, upper (outer) sleeve cw_ x cd, both backed onto the wall.
- lw,ld=cw_-1.0,cd-.6;ylf=yB-.1-ld
- zc0=CTb-.4;zc1=CTb+6.5;cwb=min(w-10.0,cw_+16.0);ycb=yT+.8
- V=[(-cwb/2,ycb,zc0),(cwb/2,ycb,zc0),(cwb/2,yB,zc0),(-cwb/2,yB,zc0),
-    (-lw/2-.25,ylf-.25,zc1),(lw/2+.25,ylf-.25,zc1),(lw/2+.25,yB,zc1),(-lw/2-.25,yB,zc1)]
+   _rh_set(cube(o,"filter_baffle_%d_%02d"%(s,i),(.9,fl-1.5,RZ-.5),(fxm-span/2+i*pitch,fym,bz0+.35+(RZ-.5)/2),f,.2),M)
+  _rh_set(cube(o,"filter_pull_tab_%d"%s,(5.0,1.2,.5),(fxm,fy0+.4,bz0+.4),"metal_dark",.15),MD)
+ # Slide-out telescopic visor (drawn out to the front plane).
+ tx=iw/2-.5;ty0=-d/2+1.0;ty1=yc+3.0;tz0=.3;tz1=HV-.6
+ V=[(-tx,ty0,tz0),(tx,ty0,tz0),(tx,ty1,tz0),(-tx,ty1,tz0),(-tx,ty0,tz1),(tx,ty0,tz1),(tx,ty1,tz1),(-tx,ty1,tz1)]
  F=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
- _rh_shell(o,"chimney_transition_collar",V,F,M,.6,4,25)
- zJ=zc1+(h-zc1)*.5
- _rh_set(cube(o,"chimney_lower_sleeve",(lw,ld,zJ+3.0-(zc1-1.0)),(0,yB-.1-ld/2,(zc1-1.0+zJ+3.0)/2),f,.3),M)
- zu1=h-.25
- _rh_set(cube(o,"chimney_upper_sleeve",(cw_,cd,zu1-zJ),(0,yB-.02-cd/2,(zJ+zu1)/2),f,.35),M)
- _rh_set(cube(o,"chimney_top_cap",(cw_-.5,cd-.5,.45),(0,yB-.02-cd/2,h-.225),f,.15),M)
- # Wall bracket: mounting flange and 4 screws, concealed inside the upper sleeve's back wall.
- bw=cw_-6.0;bz=h-6.0;bh=7.0
- _rh_set(cube(o,"wall_bracket",(bw,.6,bh),(0,yB-.6,bz),f,.15),M)
- for sx in (-1,1):
-  for sz in (-1,1):
-   cylinder(o,"bracket_screw_%d_%d"%(sx,sz),.36,.3,(sx*(bw/2-1.0),yB-1.0,bz+sz*2.4),"stainless",20,.08).rotation_euler[0]=math.pi/2
+ _rh_shell(o,"visor_tray",V,F,M,.4,3,30)
+ lx_=iw/2-.25;ly0=-d/2;ly1=-d/2+1.4
+ V=[(-lx_,ly0,0),(lx_,ly0,0),(lx_,ly1,0),(-lx_,ly1,0),(-lx_,ly0,HV),(lx_,ly0,HV),(lx_,ly1,HV),(-lx_,ly1,HV)]
+ _rh_shell(o,"visor_front_lip",V,F,M,.5,4,30)
+ # Visor underside: two LED lamps and a black glass control strip between them.
+ yl=-d/2+1.0+(ty1-ty0)*.42;lx=min(w*.3,tx-3.0)
+ for i,s in enumerate((-1,1)):
+  _rh_set(cylinder(o,"lamp_bezel_%d"%i,1.8,.25,(s*lx,yl,.375),"metal_dark",40,.2),MD)
+  cylinder(o,"led_lamp_%d"%i,1.35,.3,(s*lx,yl,.3),"glass_opal",40,.12)
+ sw=max(8.0,2*lx-8.0)
+ cube(o,"control_strip",(sw,2.4,.3),(0,yl,.25),"glass_ceramic_black",.5)
+ for i in range(4):
+  cylinder(o,"control_button_%d"%i,.5,.2,(-sw/2+2.5+i*2.4,yl,.2),"stainless",32,.12)
+ cube(o,"power_key",(2.4,.9,.2),(sw/2-2.6,yl,.2),"stainless",.15)
+ cylinder(o,"power_indicator",.2,.2,(sw/2-4.6,yl,.2),"glass_opal",16,0)
+ # Short duct collar through the cabinet top: spigot with flange and a dark open throat.
+ ycol=ymc+min(2.0,cdp*.1);rc=min(7.5,cdp/2-3.0)
+ col=lathe(o,"duct_collar",[(0,zt0-1.0),(rc,zt0-1.0),(rc,h),(rc-.5,h),(rc-.5,h-3.0),(0,h-3.0)],"metal_light",64)
+ col.location=(0,ycol/100,0)
+ cylinder(o,"duct_collar_flange",rc+1.5,.3,(0,ycol,zt1-.05),"metal_light",64,.1)
+ cylinder(o,"duct_throat_shadow",rc-.55,.3,(0,ycol,h-1.0),"rubber_black",64,0)
  return o
 
 def _rh_mat(name):
