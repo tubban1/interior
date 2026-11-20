@@ -1,12 +1,14 @@
 """Windows S1 #85 balcony_table/folding_rail, physically distinct assembly; all geometry in cm.
 
 Form QA round 2 (2026-11-14): standalone generator (previously forwarded to
-_win_batch_84_93.balcony_table). Each bracket is now ONE continuous extruded J-hook
+_win_batch_84_93.balcony_table). Each bracket is ONE continuous extruded J-hook
 profile (cantilever bearer + hook over the handrail + long inner leg with a rubber pad),
-the folding struts run from the bearer front to that inner leg, and a short neutral
-balcony-railing section is included as mounting context so the hook visibly wraps a rail
-and the asset spans the declared 0..height envelope. The railing section is a context
-part, not furniture.
+the folding struts run from the bearer front to that inner leg.
+Repair r23 (2026-11-20): the stand-in balcony railing is no longer baked into the
+product. The asset is sold as table top + folding brackets + hook clamps only; the rail
+is implied by the open 4 cm hook channel, its rubber seat and the thumb-screw clamps.
+The top surface sits at z=height (mounting height); the inner anti-tip leg drop scales
+with height, so the bbox starts at the leg feet, not at the floor.
 """
 import math
 import bpy,bmesh
@@ -38,19 +40,26 @@ def _pin_x(o,part,r,length,pos,mat="brass"):
     c.rotation_euler[1]=math.pi/2
     return c
 
+LEG_K=.35   # inner anti-tip leg drop as a fraction of height (26 cm at the 74 cm default)
+TOP_T=2.7;HOOK_DROP=3.0
+
+def bbox_for(w,d,h):
+    zmin=h-TOP_T-HOOK_DROP-LEG_K*h
+    return {"min":[-w/2,-d/2,round(zmin,3)],"max":[w/2,d/2,h],"size":[w,d,round(h-zmin,3)]}
+
 def generate(p):
     w,d,h,m=p["width"],p["depth"],p["height"],p["finish"]
     o=root("balcony_table_folding_rail")
     bracket="metal_dark" if m!="metal_dark" else "metal_light"
-    rail_mat="metal_light" if m!="metal_light" else "metal_dark"
-    top_t=2.7;zb=h-top_t                     # underside of the slatted top
-    hr=zb-3.0                                # handrail top = bearer underside at the hook
+    top_t=TOP_T;zb=h-top_t                   # underside of the slatted top
+    hr=zb-HOOK_DROP                          # implied handrail top = hook channel ceiling
     rail_d=4.0;rail_h=4.0
-    yr=d/2-.6-rail_d/2                      # handrail centre line (outer hook face ends at d/2)
+    knob_l=2.2                               # clamp thumb-screw knob outside the outer lip
+    yr=d/2-knob_l-.6-rail_d/2                # implied handrail centre line
     yi0,yi1=yr-rail_d/2-.6,yr-rail_d/2       # inner hook leg
     yo0,yo1=yr+rail_d/2,yr+rail_d/2+.6       # outer hook lip
     yf=-d/2+3.0                              # bearer nose
-    leg_bot=hr-26.0
+    leg_bot=hr-LEG_K*h
     bx=w*.34;bt=4.0                          # bracket x positions and plate width
     # ---- Two continuous J-hook brackets (one extruded solid each) ----
     prof=[(yf,zb),(yo1,zb),(yo1,hr-6.0),(yo0,hr-6.0),(yo0,hr),(yi1,hr),
@@ -67,6 +76,14 @@ def generate(p):
         line(o,"folding_strut_%d"%i,[sa,sb],8,"stainless")
         _pin_x(o,"strut_pivot_top_%d"%i,.9,bt+1.0,sa)
         _pin_x(o,"strut_pivot_leg_%d"%i,.9,bt+1.0,(x,yi0-.3,leg_bot+5.5))
+        # Hook clamp: thumb screw through the outer lip with a pressure pad that grips the rail.
+        zc=hr-rail_h*.6
+        sy0=yo0-.7;sy1=d/2-1.0
+        sc=cylinder(o,"clamp_screw_%d"%i,.45,sy1-sy0,(x,(sy0+sy1)/2,zc),"stainless",vertices=16,bevel_mm=.2)
+        sc.rotation_euler[0]=math.pi/2
+        kb=cylinder(o,"clamp_knob_%d"%i,1.5,1.2,(x,d/2-.6,zc),"rubber_black",vertices=24,bevel_mm=2)
+        kb.rotation_euler[0]=math.pi/2
+        cube(o,"clamp_pressure_pad_%d"%i,(bt-.6,.6,2.4),(x,yo0-.4,zc),"rubber_black",bevel_mm=.5)
     # Cross battens tie the two brackets together under the top.
     cube(o,"front_batten",(2*bx+bt,3.0,2.4),(0,yf+2.0,zb-1.2),bracket,bevel_mm=1.0)
     cube(o,"rear_batten",(2*bx+bt,3.0,2.4),(0,yi0-1.6,zb-1.2),bracket,bevel_mm=1.0)
@@ -75,23 +92,11 @@ def generate(p):
     for j in range(n):
         x=-w/2+pw/2+j*(pw+gap)
         cube(o,"top_slat_%02d"%j,(pw,yi0+.6+d/2,top_t),(x,(-d/2+yi0+.6)/2,zb+top_t/2),m,bevel_mm=2.5)
-    # ---- Balcony railing section (mounting context): handrail, posts, bottom rail, balusters ----
-    rt=hr-.4                                 # handrail top; the 4 mm rubber pad fills the gap
-    cube(o,"context_handrail",(w,rail_d,rail_h),(0,yr,rt-rail_h/2),rail_mat,bevel_mm=4)
-    post=3.6
-    for sx in (-1,1):
-        cube(o,"context_post_%s"%sx,(post,post,rt-rail_h),(sx*(w/2-post/2),yr,(rt-rail_h)/2),rail_mat,bevel_mm=1.5)
-    cube(o,"context_bottom_rail",(w-2*post,2.4,2.4),(0,yr,9.0),rail_mat,bevel_mm=1.0)
-    cube(o,"context_mid_rail",(w-2*post,2.4,2.4),(0,yr,leg_bot+3.0),rail_mat,bevel_mm=1.0)
-    span=w-2*post;k=max(4,int(span/11.0))
-    for i in range(k):
-        x=-span/2+(i+.5)*span/k
-        cube(o,"context_baluster_%02d"%i,(1.6,1.6,rt-rail_h-10.2),(x,yr,10.2+(rt-rail_h-10.2)/2),rail_mat,bevel_mm=.6)
     set_dynamic(o,support_surfaces=[{"name":"main","kind":"top","surface_height_cm":h,"size_cm":[w,round(yi0+.6+d/2,2)],
         "center_cm":[0,round((-d/2+yi0+.6)/2,2),h],"max_load_kg":15}],
         component_rules={"installation":"balcony handrail hook; J-hook brackets wrap a %.0fx%.0f cm handrail"%(rail_d,rail_h),
                          "folding":"two hinged diagonal struts from bearer nose to the inner hook leg",
-                         "context_parts":["context_handrail","context_post_*","context_bottom_rail","context_mid_rail","context_baluster_*"],
+                         "rail_implied":"no railing included; hook channel %.0f cm wide, top surface at mounting height"%rail_d,
                          "orientation":"tabletop shown deployed","material_slots":{"top":m,"brackets":bracket}})
     return o
 
@@ -102,7 +107,7 @@ def install(register):
         "depth":number("depth",d,round(d*.82,1),round(d*1.18,1),"Physical overall depth (cm)"),
         "height":number("height",h,round(h*.85,1),round(h*1.15,1),"Physical overall height (cm)"),
         "finish":choice("oak",FIN,"Outdoor frame or body native PBR finish")}
-    metadata={"bbox_cm":{"min":[-w/2,-d/2,0],"max":[w/2,d/2,h],"size":[w,d,h]},
+    metadata={"bbox_cm":bbox_for(w,d,h),
       "mount":"wall","role":"outdoor_garden",
       "clearance_cm":{"front":40,"side":15,"behind":8},"support_surfaces":[],
       "description":"balcony_table/folding_rail, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified."}
