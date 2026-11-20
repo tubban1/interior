@@ -34,6 +34,21 @@ def _comb_board(o,part,X,yf,yr,yb,z0,z1,mat):
  ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
  me.materials.append(create(mat))
  return ob
+def _prism(o,part,prof,x0,x1,mat):
+ """Solid prism: convex (y,z) outline extruded along x from x0 to x1 (cm)."""
+ import bpy
+ from interior_engine.catalog.modeling import attach
+ from interior_engine.materials.pbr import create
+ a=sum(prof[i][0]*prof[(i+1)%len(prof)][1]-prof[(i+1)%len(prof)][0]*prof[i][1] for i in range(len(prof)))
+ if a<0:prof=list(reversed(prof))
+ m=len(prof);V=[(x0/100,y/100,z/100) for y,z in prof]+[(x1/100,y/100,z/100) for y,z in prof]
+ F=[(i,(i+1)%m,m+(i+1)%m,m+i) for i in range(m)]+[tuple(range(m,2*m)),tuple(reversed(range(m)))]
+ me=bpy.data.meshes.new(part);me.from_pydata(V,[],F);me.update()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob);attach(ob,o,part)
+ bv=ob.modifiers.new("real_edge_radius","BEVEL");bv.width=.0012;bv.segments=2;bv.limit_method="ANGLE"
+ ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
+ me.materials.append(create(mat))
+ return ob
 def rack(p):
  # Wall-anchored oak ski rack: two side frames on floor runners with square knee braces, slatted back the
  # skis lean on, a top comb board (fingers notched over the cap rail) with padded 7 cm slots that each
@@ -43,14 +58,23 @@ def rack(p):
  for side,s in (("left",-1),("right",1)):
   cube(o,"floor_runner_"+side,(4.4,d,7),(s*px,0,3.5),m,1.5)
   cube(o,"side_post_"+side,(4,7.8,h-4),(s*px,py,(h-4)/2),m,1.5)
-  # flat knee brace face-bolted against the INNER faces of runner and post (thinner than the post, so the
-  # post silhouette stays clean); it overlaps each member's inner face by 0.1-0.3 cm so it reads as bolted on
-  y0,z0,y1,z1=-d/2+4.5,4,pf+2.5,h*.38+6.8;L=math.hypot(y1-y0,z1-z0);a=math.atan2(y1-y0,z1-z0)
-  bx=px-2-1.2
-  b=cube(o,"diagonal_brace_"+side,(2.6,3.4,L),(s*bx,(y0+y1)/2,(z0+z1)/2),m,.8);b.rotation_euler[0]=-a
-  # carriage bolt heads on the brace inner face where it laps the runner and the post
-  for k,t in enumerate((.07,.9)):
-   bt=cylinder(o,"brace_bolt_%s_%d"%(side,k),.75,.4,(s*(bx-1.3-.15),y0+(y1-y0)*t,z0+(z1-z0)*t),"metal_dark",24,1);bt.rotation_euler[1]=math.pi/2
+  # knee brace in the post plane (hidden behind the post/runner from the front): its foot is cut level
+  # and housed 0.5 cm into the runner top, its head is cut plumb and housed 0.5 cm into the post front
+  # face below the lowest rail pegs, so it visibly bears on both members
+  t=3.6;yF,zF=-d/2+4.5,7;yH,zH=py-3.9,h*.27;dy,dz=yH-yF,zH-zF;L=math.hypot(dy,dz);uy,uz=dy/L,dz/L
+  hb=t/2
+  def _cut(off,zc=None,yc=None):
+   # intersection of the axis line offset by off along the normal (-uz,uy) with z=zc or y=yc
+   oy,oz=yF-uz*off,zF+uy*off
+   if zc is not None:return (oy+(zc-oz)*uy/uz,zc)
+   return (yc,oz+(yc-oy)*uz/uy)
+  zb_,yh_=zF-.5,yH+.5
+  prof=[_cut(-hb,zc=zb_),_cut(-hb,yc=yh_),_cut(hb,yc=yh_),_cut(hb,zc=zb_)]
+  _prism(o,"diagonal_brace_"+side,prof,s*px-1.5,s*px+1.5,m)
+  # lag-bolt heads on the brace's upper face, driven into the runner and the post
+  for k,(tt) in enumerate((.12,.86)):
+   cy,cz=yF+dy*tt-uz*(hb+.1),zF+dz*tt+uy*(hb+.1)
+   bt=cylinder(o,"brace_bolt_%s_%d"%(side,k),.75,.4,(s*px,cy,cz),"metal_dark",24,1);bt.rotation_euler[0]=math.atan2(uz,uy)
  # stainless drip tray between the runners: base plate with front/back lips
  tw=w-8.8+.4;td=d-.4
  cube(o,"base_drip_tray",(tw,td,1.6),(0,0,.8),p["tray"],.5)
@@ -88,7 +112,7 @@ def rack(p):
  X.append(w/2)
  _comb_board(o,"comb_board",X,yf,yr,yb,zb,h,m)
  for j,x in enumerate(xs):
-  # outermost heel dividers step inboard just enough to clear the knee braces
+  # outermost heel dividers step inboard slightly to keep a drainage gap at the runners
   xh=x-math.copysign(max(0,8.9-fw/2),x) if j in (0,n) else x
   cube(o,"heel_divider_%02d"%j,(4,d-12,10),(xh,-1,1.6+5-.1),m,1)
   # mid-height guide: oak dowel pegs on the third slat in line with each comb tine keep each ski pair
@@ -100,7 +124,7 @@ def rack(p):
  for i in range(n):
   a0,b0=X[2*i+1],X[2*i+2];cx=(a0+b0)/2
   for side,s,xa,xb in (("left",-1,a0-.05,a0+ft),("right",1,b0-ft,b0+.05)):
-   cube(o,"binding_grip_%02d_"%i+side,(xb-xa,yr+.05-(yf+.05),fz1-fz0),((xa+xb)/2,(yf+.05+yr+.05)/2,(fz0+fz1)/2),liner,.2)
+   cube(o,"binding_grip_%02d_"%i+side,(xb-xa,yr+.05-(yf-.12),fz1-fz0),((xa+xb)/2,(yf-.12+yr+.05)/2,(fz0+fz1)/2),liner,.2)
   cube(o,"binding_grip_%02d"%i,(b0-a0-2*ft+.1,ft+.05,fz1-fz0),(cx,yr-ft/2+.025,(fz0+fz1)/2),liner,.2)
   cube(o,"heel_spacer_%02d"%i,(b0-a0+fw-4.4,d-6,.8),(cx,0,1.6+.35),g,.3)
  set_dynamic(o,component_rules={"fixed_parts":["vertical_backplate","base_drip_tray","upper_support_rail","comb_board"],"repeat_modules":["binding_grip_%02d"%i for i in range(n)],"material_slots":{"rails":"wood_or_metal","grips":"soft_proxy","tray":"metal"},"anchor_rules":{"wall_anchor_and_weight_rating_required":True}})

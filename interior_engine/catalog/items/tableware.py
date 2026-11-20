@@ -652,6 +652,160 @@ def _ps_napkin(o, part, W, D, mat, x, y, z=0.0, layers=3, th=.2, loft=2.4):
     return th + (layers - 1) * gap
 
 
+# ------------------------------------------------------------------ r22 place_setting dishes
+# 2026-11-20 r22 (review, production three.js viewer: broken dark dotted line round the bowl lip
+# and the bowl's inner floor ring, dark specks near the plate's well edge; EEVEE: grainy grey
+# ring on the table under the plate rim). The three.js QA viewer has no shadow map, so the dots
+# are shading, not z-fighting or shadow acne: smooth vertex normals averaged across the old
+# profiles' creases (6-segment 4 mm lip, 45-degree floor chamfer, sin^1.3 well edge with an
+# infinite-curvature start, 0.4 mm-wide foot steps) point away from the camera on front-facing
+# facets near grazing angles, and the near-mirror clear coat (roughness 0.06) turned each such
+# facet into a dark sub-pixel speck. The r22 dishes are built from curvature-continuous curves
+# (no creases anywhere, every turn an arc or a C1 Hermite / power blend), densely sampled, with
+# a 2.25 mm rounded lip, and a single satin glaze (roughness 0.35, no coat, no normal map),
+# single-sided (three.js FrontSide; in the production viewer's shadow pass the back faces 4.5 mm
+# below the lit surface are drawn, so there is no self-shadow acne either).
+def _r22_hermite(knots, n):
+    """C1 curve through knots [(r, z, tr, tz)] (unit-ish tangent directions); cubic Hermite per
+    span with tangent length = chord. n samples per span; returns points incl. both ends."""
+    out = [(knots[0][0], knots[0][1])]
+    for (r0, z0, a0, b0), (r1, z1, a1, b1) in zip(knots, knots[1:]):
+        c = math.hypot(r1 - r0, z1 - z0)
+        l0, l1 = math.hypot(a0, b0), math.hypot(a1, b1)
+        m0 = (a0 / l0 * c, b0 / l0 * c)
+        m1 = (a1 / l1 * c, b1 / l1 * c)
+        for i in range(1, n + 1):
+            t = i / n
+            h00, h10, h01, h11 = 2 * t ** 3 - 3 * t * t + 1, t ** 3 - 2 * t * t + t, -2 * t ** 3 + 3 * t * t, t ** 3 - t * t
+            out.append((h00 * r0 + h10 * m0[0] + h01 * r1 + h11 * m1[0], h00 * z0 + h10 * m0[1] + h01 * z1 + h11 * m1[1]))
+    return out
+
+
+def _r22_plate_profile(R, well_frac, H, t, foot_frac, foot_h, lift=.05, n=32):
+    """place_setting plate (r22). Top: flat well, then a cavetto / flange rising by a
+    sin(pi/2 * smoothstep) ease (zero slope at the well edge AND at the lip, finite curvature), so
+    there is no crease at the well edge. Underside: the top offset by t, slightly domed inside the
+    foot, with a foot ring that is a cosine bead (C1) whose single lowest ring stands `lift` clear
+    of z = 0; the plate body under the foot is foot_h above the table. Lip: an 18-segment
+    semicircle of radius t / 2 joining top and underside tangentially (outer edge at R + t / 2,
+    as before, so the bbox is unchanged). Counter-clockwise for lathe()."""
+    rw, rf, hw = R * well_frac, R * foot_frac, .8
+    base = foot_h + t
+    A = H - t / 2 - base
+
+    def ztop(r):
+        if r <= rw:
+            return base
+        s = min(1.0, (r - rw) / (R - rw))
+        return base + A * math.sin(math.pi / 2 * s * s * (3 - 2 * s))
+
+    def zund(r):
+        z = ztop(r) - t
+        if r < rw:
+            z += .04 * (1 - r / rw) ** 2                     # slight dome inside the foot
+        if abs(r - rf) < hw:
+            w = .5 * (1 + math.cos(math.pi * (r - rf) / hw))
+            z -= (z - lift) * w
+        return z
+
+    rs = [(rf - hw * 1.4) * k / 12 for k in range(13)]
+    rs += [rf + hw * (k / 14 - 1) for k in range(29)]          # foot bead, 0.57 mm steps
+    rs += [rf + hw * 1.4]
+    rs += [rf + hw * 1.4 + (R - rf - hw * 1.4) * k / n for k in range(1, n + 1)]
+    prof = [(r, zund(r)) for r in rs]
+    zc = ztop(R) - t / 2
+    for k in range(1, 18):
+        a = -math.pi / 2 + math.pi * k / 18
+        prof.append((R + t / 2 * math.cos(a), zc + t / 2 * math.sin(a)))
+    for k in range(n, -1, -1):
+        r = rw + (R - rw) * k / n
+        prof.append((r, ztop(r)))
+    prof += [(rw * .5, base), (0, base)]
+    return prof
+
+
+def _r22_bowl_profile(bR, wall=.45, Hb=5.8):
+    """place_setting bowl (r22). Outer: domed recess under the floor, a rounded foot ring (single
+    lowest ring at z = 0, ~1.3 mm bead radius), a C1 Hermite body (the r13-r21 silhouette, lifted
+    onto the foot) arriving vertical at the rim; an 18-segment semicircular lip of radius wall / 2
+    (2.25 mm); inside: the body offset by `wall` along its normals down to the floor, then a
+    power-curve floor (z = zf + d (r / r0)^p, p matched to the wall slope: one smooth fillet into a
+    flat floor, no chamfer). Counter-clockwise for lathe()."""
+    k = bR / 7.5
+    K = [(0.0, .36, 1, 0), (2.45 * k, .30, 1, -.05), (2.9 * k, 0.0, 1, 0), (3.35 * k, .42, 1, 1.2),
+         (4.2 * k, .85, 1, .62), (5.4 * k, 1.55, 1, .95), (6.95 * k, 3.75, .4, 1), (bR, Hb, 0, 1)]
+    foot = _r22_hermite(K[:4], 12)
+    body = _r22_hermite(K[3:], 14)
+    outer = foot + body[1:]
+    prof = list(outer)
+    for j in range(1, 18):
+        a = math.pi * j / 18
+        prof.append((bR - wall / 2 + wall / 2 * math.cos(a), Hb + wall / 2 * math.sin(a)))
+    # inner wall: offset of the body samples (top -> K4) by `wall` along the inward normal
+    inner = []
+    for i in range(len(body) - 1, -1, -1):
+        r, z = body[i]
+        pa, pb = body[max(0, i - 1)], body[min(len(body) - 1, i + 1)]
+        tr, tz = pb[0] - pa[0], pb[1] - pa[1]
+        L = math.hypot(tr, tz)
+        if i == len(body) - 1:
+            tr, tz, L = 0.0, 1.0, 1.0                         # rim arrives vertical (K7)
+        inner.append((r - wall * tz / L, z + wall * tr / L))
+        if i == 14:                                          # body[14] = K4: floor starts here
+            break
+    r0, z0 = inner[-1]
+    tr, tz = K[4][2], K[4][3]
+    slope = tz / tr
+    zf = .95
+    p = slope * r0 / (z0 - zf)
+    for j in range(1, 17):
+        u = 1 - (j / 16) ** 1.6
+        inner.append((r0 * u, zf + (z0 - zf) * u ** p))
+    prof += inner[:-1] + [(0.0, zf)]
+    return prof
+
+
+def _r22_glaze(cer):
+    """Satin glaze for the r22 dishes: the stock glazed-stoneware graph (baked speckle colour),
+    the RIM_GLAZE body ramp, roughness 0.35, no clear coat, no bump (no normal map), single-sided."""
+    import bpy
+    key = "ps_glaze_r22_" + cer
+    gl = bpy.data.materials.get("Interior/" + key)
+    if gl is None:
+        # cream: a narrower speckle ramp than RIM_GLAZE (v1 browser check: the darkest speckle
+        # texels read as faint dots on the bowl at viewer distance); sage / charcoal unchanged.
+        ramp = ("#ECE4D4", "#F7F1E5") if cer == "ceramic" else RIM_GLAZE[cer][0]
+        gl = material_variant(cer, key, ramp=ramp, rough=.35)
+        p = next(n for n in gl.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        p.inputs["Coat Weight"].default_value = 0.0
+        for lnk in list(p.inputs["Normal"].links):
+            gl.node_tree.links.remove(lnk)
+        for lnk in list(p.inputs["Coat Normal"].links) if "Coat Normal" in p.inputs else []:
+            gl.node_tree.links.remove(lnk)
+        gl.use_backface_culling = True
+    return gl
+
+
+def _r22_dish(o, part, prof, cer, seg, foot_z):
+    """Lathe one r22 dish. A flat run ending at the axis (plate well) is re-sampled as a 0.3 mm
+    dish (as r20, so the turned UV map covers it). Glazed finishes get _r22_glaze everywhere
+    except the foot-ring contact faces (both profile ends at z <= foot_z), which stay bisque."""
+    if len(prof) >= 2 and prof[-1][0] < 1e-4 and abs(prof[-2][1] - prof[-1][1]) < 1e-6:
+        z0 = prof[-1][1]
+        i = len(prof) - 1
+        while i > 0 and abs(prof[i - 1][1] - z0) < 1e-6:
+            i -= 1
+        r0 = prof[i][0]
+        prof = list(prof[:i + 1]) + [(r0 * f, z0 - .03 * (1 - f)) for f in (.75, .5, .32, .18, .06)] + [(0, z0 - .03)]
+    ob = lathe(o, part, prof, cer, seg)
+    if cer not in RIM_GLAZE:
+        return ob, prof
+    from interior_engine.materials.pbr import create
+    ob.data.materials[0] = _r22_glaze(cer)
+    _film_segments(ob, prof, seg, create("ceramic_bisque"), lambda k, a, b: max(a[1], b[1]) <= foot_z)
+    return ob, prof
+
+
 def place_setting(p):
     """2026-11-19 r13 (review: faceted opaque glass, spade-shaped spoon, fork stranded far left on
     the napkin, plain matte dishes): the spoon has a real oval dished bowl, the cutlery follows the
@@ -681,21 +835,25 @@ def place_setting(p):
     o = root("tableware_place_setting")
     D = p["plate_diameter"]; R = D / 2
     cer, met = p["ceramic"], p["cutlery"]
-    foot_h = .25
-    # r19: lower rim (2.0 cm) over a wider foot (72 % of R): a shallower, narrower gap under the
-    # rim, so the shadowed band around the plate base is small; whole dish glazed (_ps_dish).
-    # r21: rounded foot bead standing 0.3 mm clear of the table (no face near-coplanar with it).
-    prof, H = _ps_plate_profile(R, .6, 2.0, .45, .72, foot_h)
-    _ps_dish(o, "plate", prof, cer, 128, (1, 2, 3, 4, 5, 6))  # foot ring contact only
-    top = foot_h + .45
+    # r22: dishes rebuilt for the three.js viewer (see _r22_plate_profile / _r22_bowl_profile):
+    # crease-free, densely turned sections, 2.25 mm rounded lips, satin single-sided glaze. The
+    # plate body now stands 4 mm clear of the table (foot_h 0.25 -> 0.4) on a cosine foot bead
+    # whose lowest ring is 0.5 mm up, so no face is near-coplanar with the table and more light
+    # reaches under the rim (softer, cleaner shadow than the old 2.5 mm slot).
+    foot_h, t = .4, .45
+    pprof = _r22_plate_profile(R, .6, 2.0, t, .72, foot_h)
+    _r22_dish(o, "plate", pprof, cer, 160, .09)
+    top = foot_h + t
     if p["bowl"] == "on":
         bR = p["bowl_diameter"] / 2
-        outer = _spline([(bR * .48, 0), (bR * .72, 1.2), (bR * .93, 3.6), (bR, 5.8)], 18)
-        bprof = vessel_profile(outer, .4, .55, .2, .5)
-        # r21: the bowl's flat foot band used to lie only 0.1 mm under the plate well, parallel
-        # to it (near-coplanar). It now sits 0.6 mm into the well, so the well surface crosses
-        # the bowl's foot flanks at ~35-40 degrees: a clean contact line, no parallel overlap.
-        _offset(_ps_dish(o, "bowl", bprof, cer, 96, (1, 2, 3)), 0, 0, top - .08)
+        bprof = _r22_bowl_profile(bR)
+        # the bowl's foot bead (lowest ring at local z 0, radius rc) sits 0.4 mm into the well,
+        # whose re-sampled 0.3 mm dish is linear in r: the well crosses the bead flanks, no
+        # parallel overlap.
+        rw, rc = R * .6, 2.9 * bR / 7.5
+        well_z = top - .03 * (1 - rc / rw)
+        bob, _ = _r22_dish(o, "bowl", bprof, cer, 128, .05)
+        _offset(bob, 0, 0, well_z - .04)
     nap_w, nap_d = 12.0, 24.0
     nap_x = -(R + 1.2 + nap_w / 2)
     nap_top = 0.0
@@ -717,19 +875,14 @@ def place_setting(p):
         _ps_napkin(o, "napkin", 12, 20, p["napkin_fabric"], 0, 0, top if p["bowl"] == "off" else top + 5.4)
     gx, gy = R + 2.5, y0 + 23.0 + 2.0 + GLASS_SIZES["tumbler"][0]
     if p["glass"] == "tumbler":
+        # r22: exactly the published tableware/glass tumbler (_r16_tumbler: same body and the same
+        # glass_r16_* alpha-film / water materials, no place_setting-only swaps), moved into place.
         before = set(o.children)
         gR, gH = GLASS_SIZES["tumbler"]
-        _r17_ps_tumbler(o, "glass", gR, gH, .25, .6)
-        swap = _ps_glass_r21()
+        _r16_tumbler(o, "glass", gR, gH, .25, .6)
         for ob in o.children:
             if ob not in before:
                 ob.location = (gx / 100, gy / 100, 0.0)
-                if ob.type == "MESH":
-                    for i, m in enumerate(ob.data.materials):
-                        if m is not None:
-                            src = m.name.replace("Interior/ps_r20_", "Interior/")
-                            if src in swap:
-                                ob.data.materials[i] = swap[src]
     elif p["glass"] == "wine":
         build_glass(o, "glass", "wine", 1.0, 2.5, .35, gx, gy + .6, hero=True)
     set_dynamic(o, decor=decor_meta(o, "tableware", "rect", "surface", groups=0))

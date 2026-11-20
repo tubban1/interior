@@ -16,7 +16,9 @@ rolled arms with welted scroll fronts, rounded-shoulder back, welts on real boxi
 heathered hopsack-scale weave (see armchair()).
 2026-11-19 r19: scroll fronts are one piece with the arms (no proud plates); back front welt
 starts where it leaves the arm roll; full-size back cushion; loose flared dressmaker skirt with
-soft folds and a free hem; seat tucked short of the arms; slubbed matte linen (see _fabric()).
+soft folds and a free hem; seat tucked short of the arms; slubbed matte linen.
+2026-11-20 r22: straight clean hems tucked inside a flush skirt, stock woven fabric, rounder
+shoulders + bigger back cushion, turned walnut feet (see armchair()).
 Front = -Y, x centred, floor z = 0.
 """
 import math
@@ -24,8 +26,6 @@ from interior_engine.catalog.modeling import root, cube, soft, line, tapered_leg
 from interior_engine.catalog.registry import number, choice
 from interior_engine.catalog.items.tableware import material_variant, use_material
 
-WEAVE = {"linen_oat": ("#957D5D", "#DCCBAE"), "sofa_fabric": ("#66775D", "#A0AF93"),
-         "fabric_clay": ("#925845", "#C38B70")}
 WELT = 4.5          # piping radius, mm
 WELT_TONE = {"fabric_clay": ("#7C6553", "#9A8470"), "linen_oat": ("#BBA684", "#D2C2A3")}
 
@@ -49,66 +49,18 @@ def _rrect(c, hu, hv, r, axes, fixed, n=6):
     return out
 
 
-def _fabric(textile):
-    """Form-local slipcover cloth (r19; r17 read as flat mottled suede): a coarser (x0.6) thread
-    pitch, a contrastier ramp, slub streaks along warp and weft (anisotropic noise, the irregular
-    thick threads that make linen read as linen, not a check grid), only a faint heather, the slubs
-    embossed in the bump, and a matte dry hand (high roughness, almost no sheen, low specular)."""
+def _fabric_r22(textile):
+    """r22 clean woven cloth: the stock fabric graph (as on the published armchair / sofas) with
+    no slub or heather noise; only the thread pitch is opened up (x0.5, ~1 cm hopsack) and the
+    bump deepened a little so the even weave still reads at catalog viewing distance."""
     import bpy
-    key = "slipcover_r19_" + textile
+    key = "slipcover_r22_" + textile
     fresh = bpy.data.materials.get("Interior/" + key) is None
-    m = material_variant(textile, key, ramp=WEAVE.get(textile), rough=.9, bump_strength=.85)
+    m = material_variant(textile, key, rough=.86, bump_strength=.6, bump_distance=.0004)
     if fresh:
-        nt = m.node_tree
-        p = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
-        if p is not None:
-            p.inputs["Sheen Weight"].default_value = .04
-            p.inputs["Specular IOR Level"].default_value = .3
-        for n in nt.nodes:
+        for n in m.node_tree.nodes:
             if n.type == "TEX_WAVE":
-                n.inputs["Scale"].default_value *= .6
-        ramp = next((n for n in nt.nodes if n.type == "VALTORGB"), None)
-        warp = next((n for n in nt.nodes if n.type == "TEX_NOISE"), None)
-        bump = next((n for n in nt.nodes if n.type == "BUMP"), None)
-        if ramp is not None:
-            ramp.color_ramp.elements[0].position = .12
-            ramp.color_ramp.elements[-1].position = .6
-        if ramp is not None and warp is not None and ramp.inputs["Fac"].is_linked and warp.inputs["Vector"].is_linked:
-            weave = ramp.inputs["Fac"].links[0].from_socket
-            vec = warp.inputs["Vector"].links[0].from_socket
-
-            def slub(stretch, scale=1.0, lo=.42, hi=.68):
-                vm = nt.nodes.new("ShaderNodeVectorMath")
-                vm.operation = "MULTIPLY"
-                vm.inputs[1].default_value = stretch
-                nt.links.new(vec, vm.inputs[0])
-                nz = nt.nodes.new("ShaderNodeTexNoise")
-                nz.inputs["Scale"].default_value = scale
-                nz.inputs["Detail"].default_value = 3.0
-                nz.inputs["Roughness"].default_value = .5
-                nt.links.new(vm.outputs["Vector"], nz.inputs["Vector"])
-                mr = nt.nodes.new("ShaderNodeMapRange")
-                mr.clamp = True
-                mr.inputs["From Min"].default_value = lo
-                mr.inputs["From Max"].default_value = hi
-                nt.links.new(nz.outputs["Fac"], mr.inputs["Value"])
-                return mr.outputs["Result"]
-
-            def mix(a, b, f):
-                mx = nt.nodes.new("ShaderNodeMixRGB")
-                mx.blend_type = "MIX"
-                mx.inputs[0].default_value = f
-                nt.links.new(a, mx.inputs[1])
-                nt.links.new(b, mx.inputs[2])
-                return mx.outputs["Color"]
-
-            weft = slub((28.0, 380.0, 380.0))       # ~3.5 cm long, ~2.5 mm wide streaks along X
-            warp_s = slub((380.0, 28.0, 380.0))     # same along Y (and Z through X-stretch)
-            heather = slub((7.0, 7.0, 7.0), 1.0, .3, .7)
-            cloth = mix(mix(weave, weft, .34), warp_s, .22)
-            nt.links.new(mix(cloth, heather, .1), ramp.inputs["Fac"])
-            if bump is not None:
-                nt.links.new(cloth, bump.inputs["Height"])
+                n.inputs["Scale"].default_value *= .5
     return m
 
 
@@ -415,10 +367,18 @@ def armchair(p):
     #   removed), in a quieter tonal cord;
     # - seat top 44.3 cm (deck .355 h + 12 cm cushion), taller/plumper back cushion reaching ~6 cm
     #   under the crest.  Bbox unchanged (84 x 86 x 91).
+    # 2026-11-20 repair r22 (review: crumpled/wavy arm and back hems sitting proud of the skirt;
+    # blotchy slub fabric; small back cushion on a big boxy back; feet read as thin pegs):
+    # - outside arms / outside back hang straight (no blouse or drape folds); the skirt is tucked
+    #   inside the body at its top and flares out to sit flush with / just outside the cover hem;
+    # - the stock woven fabric (same graph as the published armchair/sofas) instead of the slub
+    #   variant;
+    # - larger shoulder radius, slimmer arms, taller and plumper back cushion;
+    # - turned walnut feet (tapered spindle, collar under the skirt, toe bead), skirt hem raised.
     o = root("upholstery_cover_armchair")
     w, d, h = p["width"], p["depth"], p["height"]
     textile, piping = p["textile"], p["piping"]
-    fab = _fabric(textile)
+    fab = _fabric_r22(textile)
     welt_mat = _welt_material(piping)
     parts, welts = [], []
     W = 3.5                          # welt radius, mm
@@ -429,29 +389,33 @@ def armchair(p):
     arm_top = h * .68
     xb = w / 2                       # side face of the outside back = overall half width
     xo = xb - .4                     # outer face of the arms
-    xi = min(26.0, xo - 14.0)        # inner face of the arms
-    tp = 1.5                         # side taper toward the hem
+    xi = min(28.0, xo - 13.6)        # inner face of the arms
+    tp = .3                          # arm side taper toward the hem
+    tpb = 1.0                        # outside back side taper toward the hem
     yr = d / 2                       # rear face of the outside back
     bt = 15.0
     yb = yr - bt                     # front face of the back body
     # ---- legs
     lh = hem + 1.5
+    sk_top, sk_hem = 19.0, 8.0
     for i, sx in enumerate((-1, 1)):
         for j, sy in enumerate((-1, 1)):
-            tapered_leg(o, "bun_foot_%d_%d" % (i, j), 4.0, 2.6, lh,
-                        (sx * (w / 2 - 6.5), sy * (d / 2 - 6.5), lh / 2), "walnut", 16)
-    # ---- skirt band geometry (centre line of the cloth)
-    skx, sky = xb - tp - 1.6, d / 2 - 1.6
-    sk_top, sk_hem = 18.0, 5.0
-    # ---- front apron / seat deck between the arms, flush just behind the skirt's top
-    by0, by1 = -sky + .45, yb + 5.0
+            fx, fy = sx * (w / 2 - 5.5), sy * (d / 2 - 5.5)
+            tapered_leg(o, "bun_foot_%d_%d" % (i, j), 5.2, 3.4, lh, (fx, fy, lh / 2), "walnut", 24)
+            cylinder(o, "foot_collar_%d_%d" % (i, j), 2.9, 1.5, (fx, fy, sk_hem - 1.2), "walnut", 24, 4)
+            cylinder(o, "foot_toe_bead_%d_%d" % (i, j), 2.05, .9, (fx, fy, 1.7), "walnut", 24, 3)
+    # ---- skirt band geometry (centre line of the cloth at its tucked top)
+    skx, sky = xb - 1.5, d / 2 - 1.4
+    sk_flare = 1.1
+    # ---- front apron / seat deck between the arms, just proud of the skirt's tucked top
+    by0, by1 = -d / 2 + .7, yb + 5.0
     parts.append(soft(o, "fitted_base_cover", (2 * (xi + 1.0), by1 - by0, deck + .5 - zb),
                       (0, (by0 + by1) / 2, (zb + deck + .5) / 2), textile, 1.5))
     # ---- rolled arms with slack: drape folds gathering toward the hem, bloused hem roll, tuck
     # crease where the inside arm meets the seat; scroll front stays crisp for its welt
     ra = 3.0
     ka = .29 * ra
-    ya0, ya1 = -d / 2, yb + 7.0
+    ya0, ya1 = -d / 2 + .6, yb + 7.0
     zt = arm_top - (xo - xi) / 2
     mid = (xi + xo) / 2
     seat_top = deck + seat_t
@@ -463,10 +427,8 @@ def armchair(p):
                 return 0.0
             fe = _smooth(ya0 + 1.0, ya0 + 8.0, y) * (1 - _smooth(ya1 - 9.0, ya1 - 2.0, y))
             fold = .6 * math.sin(2 * math.pi * y / 16.5 + ph) + .4 * math.sin(2 * math.pi * y / 7.1 + 2.3 * ph)
-            if abs(x) > mid:         # outside arm
-                g = min(1.0, max(0.0, (zt - z) / (zt - zb)))
-                blouse = .5 * math.exp(-((z - (zb + 3.5)) / 3.5) ** 2)
-                return (.55 * g ** 1.3 * fold + blouse) * fe
+            if abs(x) > mid:         # outside arm: hangs straight to a clean hem (r22)
+                return 0.0
             if z < seat_top - 3.0:   # inside arm below the seat: hidden
                 return 0.0
             g = min(1.0, max(0.0, (z - seat_top) / (zt - seat_top)))
@@ -482,17 +444,11 @@ def armchair(p):
         path = [(x_out, zs)] + ring[2:] + [(x_in, zs)]   # up the outer side, over the roll, down
         welts.append(line(o, side + "_arm_front_welt", [(sign * x, ya0 + ka, z) for x, z in path], W, piping))
     # ---- outside back with soft rounded shoulders, no welts; slack channels on its rear face
-    rs, rb = 16.0, 5.5
-
-    def back_rear(x, z):
-        f = .55 * (.5 + .5 * math.sin(2 * math.pi * x / 14.0 + .6)) + .25 * (.5 + .5 * math.sin(2 * math.pi * x / 5.3 + 2.1))
-        wz = .35 + .65 * min(1.0, max(0.0, (h - z) / (h - zb)))
-        return -f * wz                               # inward only: bbox stays at yr
-
-    parts.append(_slack_body(o, "back_upper_fitted_panel", _back_profile(xb, zb, h, rs, 0.0, tp), yb, yr, fab, rb,
-                             None, back_rear))
-    # ---- one closed tailored skirt all round
-    parts.append(_skirt_loop(o, "tailored_skirt", skx, sky, 2.5, sk_hem, sk_top, fab))
+    rs, rb = 26.0, 5.5
+    parts.append(_slack_body(o, "back_upper_fitted_panel", _back_profile(xb, zb, h, rs, 0.0, tpb), yb, yr, fab, rb))
+    # ---- one closed tailored skirt all round: top tucked inside the body, flaring to sit flush
+    # with the cover hem at z=zb and just outside it below (hem outer face ~ the bbox)
+    parts.append(_skirt_loop(o, "tailored_skirt", skx, sky, 4.0, sk_hem, sk_top, fab, sk_flare, .1))
     # ---- bullnose-front seat cushion between the arms; stops 0.7 cm short of each arm (tucked)
     f, bk = -d / 2 + 1.0, yb + .5
     seat = ([(bk, deck), (f + 3.0, deck)] + _arc(f + 3.0, deck + 3.0, 3.0, 270, 180, 6)[1:]
@@ -502,7 +458,7 @@ def armchair(p):
     # (51 x 16 x 39 cm, top ~6 cm under the back crest)
     th = math.radians(10)
     c, s = math.cos(th), math.sin(th)
-    hx, ht, hh = xi - .4, 8.0, 19.5
+    hx, ht, hh = xi - .4, 9.0, 20.5
     cy = yb + 1.5 - ht * c - hh * s
     cz = deck + seat_t - .8 + ht * s + hh * c
     cush = soft(o, "back_loose_cushion", (2 * hx, 2 * ht, 2 * hh), (0, cy, cz), textile, 4.8)
