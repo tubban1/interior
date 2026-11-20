@@ -60,14 +60,45 @@ def pedestal(p):
   cube(o,"display_bezel_"+nm,sz,(dx,ff-.4,zd+dz),"vinyl_charcoal",2)
  lcd=_mat("ev_lcd_panel","display_gloss_black","#0E1A22","#14425A",1.2)
  _use(cube(o,"touch_display_black",(18.8,.4,12.8),(0,ff,zd),"metal_dark",.5),lcd)
- ui=_mat("ev_display_glyph","glass_opal","#5FA9BE","#A8E6F5",5.0)
- for k,(w,dx,dz,th) in enumerate(((14,0,4.6,.5),(9,-2.5,1.6,1.4),(6,-4,-1,.7),(14,0,-4,1.4))):
-  _use(cube(o,"status_display" if k==0 else "display_glyph_%d"%k,(w,.2,th),(dx,ff-.25,zd+dz),"metal_dark",.3),ui)
- # Smoked cover glass: dark tint so the lit LCD/glyphs read through it (a pale tint rendered
- # as a frosted grey slab in v1); blended, no raytraced refraction, high specular glints.
- glass=_mat("ev_screen_glass","glass_clear","#27323A",None,0,**{"Transmission Weight":.5,"Specular IOR Level":.9,"Roughness":.03,"Coat Weight":1.0,"Coat Roughness":.02})
- glass.use_raytrace_refraction=False;glass.surface_render_method="BLENDED"
+ # r24 (reviewer: screen read as a matte grainy blue-grey plate; UI glyphs hidden behind the
+ # semi-transmissive cover glass). The cover is now OPAQUE glossy black glass (no transmission,
+ # roughness .05, high specular, clear coat) and the UI sits ON its face as thin emissive
+ # elements raised 0.3 mm: status bar, charge ring + bolt, "80%" readout, "7.4 kW", level bar.
+ glass=_mat("ev_screen_glass_black","display_gloss_black","#06080B",None,0,**{"Transmission Weight":0.0,"Roughness":.05,"Specular IOR Level":1.0,"Coat Weight":1.0,"Coat Roughness":.02})
+ glass.use_raytrace_refraction=False
  _use(cube(o,"display_cover_glass",(18.8,.35,12.8),(0,ff-.675,zd),"metal_dark",.5),glass)
+ gf=ff-.85  # glass front face; glyphs span gf-.03 .. gf+.03 (0.3 mm proud, rest set into glass)
+ ui=_mat("ev_ui_glyph_white","display_gloss_black","#CDEFFA","#A8E6F5",4.0,**{"Coat Weight":0.0,"Roughness":.4})
+ acc=_mat("ev_ui_glyph_green","display_gloss_black","#5FE0A0","#3BE08E",3.5,**{"Coat Weight":0.0,"Roughness":.4})
+ dim=_mat("ev_ui_glyph_dim","display_gloss_black","#1D3A31","#1E5A44",.5,**{"Coat Weight":0.0,"Roughness":.4})
+ def g(part,w,th,x,z,m):return _use(cube(o,part,(w,.06,th),(x,gf,zd+z),"metal_dark",0),m)
+ def gl(part,pts,m,r=1.2):  # thin tube glyph, front 0.3 mm proud of the glass
+  return _use(line(o,part,[(x,gf-.03+r/10,zd+z) for x,z in pts],r,"metal_dark"),m)
+ g("status_display",16,.18,0,5.2,ui)  # top status rule
+ for k,x in enumerate((5.6,6.5,7.4)):g("display_status_dot_%d"%k,.45,.45,x,4.55,acc)
+ # Charge ring (80% arc) with a lightning bolt inside.
+ cx,cz,R=-4.7,.6,3.0
+ arc=[(cx+R*math.sin(t*2*math.pi*.8/40),cz+R*math.cos(t*2*math.pi*.8/40)) for t in range(41)]
+ gl("display_charge_ring",arc,acc,1.5)
+ gl("display_glyph_bolt",[(cx+.5,cz+1.5),(cx-.5,cz-.1),(cx+.5,cz-.1),(cx-.5,cz-1.6)],ui,1.3)
+ # Seven-segment readouts: "80%" (large) and "7.4 kW" (small).
+ SEG={"0":"abcdef","8":"abcdefg","7":"abc","4":"bcfg"}
+ def digit(tag,ch,x,z,H,W,t,m):
+  q=.08;vl=H/2-1.5*t-2*q
+  for sgm in SEG[ch]:
+   if sgm in "adg":g("display_digit_%s_%s"%(tag,sgm),W,t,x,z+{"a":H/2-t/2,"g":0,"d":-H/2+t/2}[sgm],m)
+   else:
+    sx=-1 if sgm in "ef" else 1;sz=1 if sgm in "bf" else -1
+    g("display_digit_%s_%s"%(tag,sgm),t,vl,x+sx*(W/2-t/2),z+sz*(t/2+q+vl/2),m)
+ digit("pct_tens","8",1.0,1.6,4.0,2.2,.4,ui);digit("pct_units","0",3.8,1.6,4.0,2.2,.4,ui)
+ gl("display_glyph_1",[(5.6,-.2),(7.2,3.4)],ui,1.0)  # percent sign
+ g("display_percent_dot_a",.5,.5,5.75,3.05,ui);g("display_percent_dot_b",.5,.5,7.05,.15,ui)
+ digit("kw_int","7",1.0,-2.3,2.0,1.1,.22,ui);g("display_decimal_point",.32,.32,2.0,-3.14,ui)
+ digit("kw_dec","4",3.0,-2.3,2.0,1.1,.22,ui)
+ gl("display_glyph_2",[(4.4,-1.3),(4.4,-3.3)],ui,.9);gl("display_kw_k_arm",[(5.3,-1.3),(4.5,-2.3),(5.3,-3.3)],ui,.9)
+ gl("display_kw_w",[(5.7,-1.3),(6.1,-3.3),(6.5,-2.0),(6.9,-3.3),(7.3,-1.3)],ui,.9)
+ # Charge level bar: 4 of 5 segments lit.
+ for k in range(5):g("display_glyph_3" if k==0 else "display_level_seg_%d"%k,2.6,.8,-6.0+3.0*k,-4.9,acc if k<4 else dim)
  cube(o,"brand_badge",(8,.3,1.0),(0,ff-.1,h-9),hw,.6)
  # RFID card pad on the lower fascia with a raised ring icon.
  _cyl_y(o,"rfid_pad",3.4,.4,(0,ff-.15,h-39),"vinyl_charcoal",48,.8)

@@ -84,14 +84,27 @@ def generate(p):
         kb=cylinder(o,"clamp_knob_%d"%i,1.5,1.2,(x,d/2-.6,zc),"rubber_black",vertices=24,bevel_mm=2)
         kb.rotation_euler[0]=math.pi/2
         cube(o,"clamp_pressure_pad_%d"%i,(bt-.6,.6,2.4),(x,yo0-.4,zc),"rubber_black",bevel_mm=.5)
-    # Cross battens tie the two brackets together under the top.
-    cube(o,"front_batten",(2*bx+bt,3.0,2.4),(0,yf+2.0,zb-1.2),bracket,bevel_mm=1.0)
-    cube(o,"rear_batten",(2*bx+bt,3.0,2.4),(0,yi0-1.6,zb-1.2),bracket,bevel_mm=1.0)
+    # Cross battens tie the two brackets together under the top. Repair r24: they run
+    # (almost) the full top width so every slat, including the two outermost ones, sits on
+    # both battens; top face sinks .05 cm into the slats (no coplanar faces).
+    bl=w-3.0;bz=zb-1.15
+    by_f=yf+2.0;by_r=yi0-1.6
+    cube(o,"front_batten",(bl,3.0,2.4),(0,by_f,bz),bracket,bevel_mm=1.0)
+    cube(o,"rear_batten",(bl,3.0,2.4),(0,by_r,bz),bracket,bevel_mm=1.0)
+    # Front edge rail just behind the slat noses, screwed to every slat: one continuous
+    # frame member so the top reads as a single rigid framed panel from the front.
+    ey=-d/2+1.4
+    cube(o,"front_edge_rail",(bl,1.6,2.4),(0,ey,bz),bracket,bevel_mm=1.0)
     # ---- Slatted top (finish), ends at the hook so the hook over the rail stays visible ----
     n=8;gap=.8;pw=(w-(n-1)*gap)/n
     for j in range(n):
         x=-w/2+pw/2+j*(pw+gap)
         cube(o,"top_slat_%02d"%j,(pw,yi0+.6+d/2,top_t),(x,(-d/2+yi0+.6)/2,zb+top_t/2),m,bevel_mm=2.5)
+        # Two stainless screws per slat per batten, driven up from the batten underside.
+        for k,by in enumerate((by_f,by_r,ey)):
+            for s,dx in enumerate((-pw*.22,pw*.22)):
+                if abs(abs(x+dx)-bx)<bt/2+.6: continue   # would sit inside a bracket plate
+                cylinder(o,"slat_screw_%02d_%d_%d"%(j,k,s),.42,.3,(x+dx,by,bz-1.2-.1),"stainless",vertices=16,bevel_mm=.3)
     set_dynamic(o,support_surfaces=[{"name":"main","kind":"top","surface_height_cm":h,"size_cm":[w,round(yi0+.6+d/2,2)],
         "center_cm":[0,round((-d/2+yi0+.6)/2,2),h],"max_load_kg":15}],
         component_rules={"installation":"balcony handrail hook; J-hook brackets wrap a %.0fx%.0f cm handrail"%(rail_d,rail_h),
