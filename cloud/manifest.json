@@ -1,5 +1,5 @@
 {
-  "asset_count": 331,
+  "asset_count": 333,
   "assets": [
     {
       "admission_receipt": "docs/asset-admissions/headboard/freestanding/1.0.0-72a44161.json",
@@ -29684,10 +29684,144 @@
       "support_surfaces": [],
       "tier_params": {},
       "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/fence_gate_latch/manual/1.0.0-0db40683.json",
+      "admission_sha256": "f5b4bc37ad040a14f648f16ac32c73b74ad269be2e0825d1f377801b76196857",
+      "bbox": {
+        "max": [
+          9.0,
+          4.5,
+          12.0
+        ],
+        "min": [
+          -9.0,
+          -4.5,
+          0.0
+        ],
+        "size": [
+          18.0,
+          9.0,
+          12.0
+        ]
+      },
+      "family": "fence_gate_latch",
+      "form": "manual",
+      "glb_relative_path": "interior/fence_gate_latch/manual/1.0.0/0db4068322a0b00b33492cff85a6eb4065da1b4494956cfada5b20816a514db4.glb",
+      "glb_sha256": "0db4068322a0b00b33492cff85a6eb4065da1b4494956cfada5b20816a514db4",
+      "id": "fence_gate_latch_manual_bc7a83b40900e978",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            9.0,
+            4.5,
+            12.0
+          ],
+          "min": [
+            -9.0,
+            -4.5,
+            0.0
+          ],
+          "size": [
+            18.0,
+            9.0,
+            12.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Manual gate latch with keeper, striker and bolt",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 9,
+        "height": 12,
+        "trim": "metal_dark",
+        "width": 18
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/fence_gate_latch/manual/1.0.0/0db4068322a0b00b33492cff85a6eb4065da1b4494956cfada5b20816a514db4.glb",
+      "reviewed": true,
+      "size_bytes": 581576,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
+    },
+    {
+      "admission_receipt": "docs/asset-admissions/guitar_stand/single/1.0.0-3d369f8e.json",
+      "admission_sha256": "40bc53a04fd144a4904b44db041bcd7dda1b12968445dc56693380cb3774d589",
+      "bbox": {
+        "max": [
+          21.0,
+          19.5,
+          76.996
+        ],
+        "min": [
+          -21.0,
+          -19.495,
+          0.0
+        ],
+        "size": [
+          42.0,
+          38.995,
+          76.996
+        ]
+      },
+      "family": "guitar_stand",
+      "form": "single",
+      "glb_relative_path": "interior/guitar_stand/single/1.0.0/3d369f8eff9f511d70d09b9ef84669b7c5b17f0786582bfb5528339e4d71f176.glb",
+      "glb_sha256": "3d369f8eff9f511d70d09b9ef84669b7c5b17f0786582bfb5528339e4d71f176",
+      "id": "guitar_stand_single_fd94b5b8ede0950f",
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            21.0,
+            19.5,
+            76.996
+          ],
+          "min": [
+            -21.0,
+            -19.495,
+            0.0
+          ],
+          "size": [
+            42.0,
+            38.995,
+            76.996
+          ]
+        },
+        "clearance_cm": {
+          "behind": 6,
+          "front": 55
+        },
+        "description": "Distinct original geometry for guitar_stand single",
+        "mount": "floor",
+        "role": "equipment",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "body": "lacquer_sage",
+        "depth": 39,
+        "height": 77,
+        "trim": "metal_dark",
+        "width": 42
+      },
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/guitar_stand/single/1.0.0/3d369f8eff9f511d70d09b9ef84669b7c5b17f0786582bfb5528339e4d71f176.glb",
+      "reviewed": true,
+      "size_bytes": 1642032,
+      "support_surfaces": [],
+      "tier_params": {},
+      "version": "1.0.0"
     }
   ],
-  "catalog_families": 288,
-  "catalog_forms": 335,
+  "catalog_families": 290,
+  "catalog_forms": 337,
   "determinism_checks": [
     {
       "asset_id": "armchair_lounge_856ce6958e6b0fa74c62",
@@ -29722,6 +29856,6 @@
   ],
   "elapsed_seconds": 18.42,
   "tier_design": "One immutable approved GLB per reviewed Family/Form at its exact signed parameter values; other values require an independently reviewed and published SHA.",
-  "total_glb_bytes": 437862516,
+  "total_glb_bytes": 440086124,
   "version": 1
 }

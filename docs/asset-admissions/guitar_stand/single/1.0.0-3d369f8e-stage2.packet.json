@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:guitar_stand/form:single",
+  "attempt_id": "claude-c1-guitar-stand-single-33e8ab7",
+  "contract_sha256": "0537c7aad201cb70908494fdf5b9a838c45f03def57126870eb3a1aef88f69b0",
+  "source_commit": "33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T11:32:06.876806+00:00",
+  "previous_packet_sha256": "c8ae3d554650857993b02bfd3d192bc720bccf890b6cf7a267945582bd7a44ed",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "3d369f8eff9f511d70d09b9ef84669b7c5b17f0786582bfb5528339e4d71f176"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "be6c426f6650ab3ec34fa9c00676373e7d261ae88f862802d9fa87a49ddc0ca6"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "6c8fe2748408237a8f4ecc135661b24b5b9fba1e38ac7b49f98bcddc376ea4d9"
+    }
+  ]
+}

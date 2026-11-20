@@ -1,0 +1,120 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 9,
+    "height": 12,
+    "trim": "metal_dark",
+    "width": 18
+  },
+  "bbox_cm": {
+    "max": [
+      9.0,
+      4.5,
+      12.0
+    ],
+    "min": [
+      -9.0,
+      -4.5,
+      0.0
+    ],
+    "size": [
+      18.0,
+      9.0,
+      12.0
+    ]
+  },
+  "clamps": [],
+  "family": "fence_gate_latch",
+  "form": "manual",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/powdercoat_fgl_r27_lacquer_sage",
+        "mean_srgb": [
+          0.4567,
+          0.5037,
+          0.4193
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 26,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "fence_gate_latch_manual_bc7a83b40900e978",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        9.0,
+        4.5,
+        12.0
+      ],
+      "min": [
+        -9.0,
+        -4.5,
+        0.0
+      ],
+      "size": [
+        18.0,
+        9.0,
+        12.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Manual gate latch with keeper, striker and bolt",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "fba7a085be123104ad4370792a80e28a119319252248a4854f91a6b12b567246",
+  "version": "1.0"
+}

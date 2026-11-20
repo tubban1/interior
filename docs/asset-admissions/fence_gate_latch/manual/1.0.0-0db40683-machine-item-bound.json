@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "sha256": "0db4068322a0b00b33492cff85a6eb4065da1b4494956cfada5b20816a514db4",
+  "blender_reimport": true,
+  "item_metadata_sha256": "cb51ac2522ba2c7305b9fa0a0c3110db31fddf5532154477bdfdd3477c5dfeb7",
+  "facts": {
+    "bbox_cm": [
+      18.0,
+      9.0,
+      12.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/brass": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.8943,
+              0.7622,
+              0.4427
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0054,
+            "mean_srgb": [
+              0.8997,
+              0.7624,
+              0.4448
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/powdercoat_fgl_r27_lacquer_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.4567,
+              0.5037,
+              0.4193
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0011,
+            "mean_srgb": [
+              0.4568,
+              0.5039,
+              0.4204
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-20T11:32:07.587493+00:00"
+}

@@ -1,0 +1,129 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 39,
+    "height": 77,
+    "trim": "metal_dark",
+    "width": 42
+  },
+  "bbox_cm": {
+    "max": [
+      21.0,
+      19.5,
+      76.996
+    ],
+    "min": [
+      -21.0,
+      -19.495,
+      0.0
+    ],
+    "size": [
+      42.0,
+      38.995,
+      76.996
+    ]
+  },
+  "clamps": [],
+  "family": "guitar_stand",
+  "form": "single",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/guitar_stand_foam_r27",
+        "mean_srgb": [
+          0.1224,
+          0.1285,
+          0.1424
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.2143
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/guitar_stand_satin_black_r26",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 30,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "guitar_stand_single_fd94b5b8ede0950f",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        21.0,
+        19.5,
+        76.996
+      ],
+      "min": [
+        -21.0,
+        -19.495,
+        0.0
+      ],
+      "size": [
+        42.0,
+        38.995,
+        76.996
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Distinct original geometry for guitar_stand single",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "94efab4ea5a6577f4fed6a8e9d012d25048f54ac2356141c759b8796df3277cc",
+  "version": "1.0"
+}
