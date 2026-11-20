@@ -22,15 +22,16 @@ def _smooth(t):
 COMPRESS = .6       # loft kept in the roll and the turned-down flap (folding presses the filling)
 ROLL_IN = 2.6       # mean inner radius of the fold (cm)
 ROLL_KY = 1.15      # the fold bulges a little further out than up (soft, slightly slumped)
-EDGE_R0, EDGE_RK = 4.0, .9   # r28: thick rounded bullnose edge, EDGE_R0 + EDGE_RK * height cm wide
+EDGE_R0, EDGE_RK = 3.0, .45  # r29: plump round edge, full loft within EDGE_R0 + EDGE_RK * height cm
 
 
 def _baffle_puff(x, y):
-    """r28: the filled insert's ~55 cm box baffles show softly through the cover: rounded
-    puffs with soft (unstitched) valleys between them, about -1.3..+0.5 cm."""
-    L = 55.0
+    """r29: the filled insert's ~50 cm box baffles billow through the cover: plump rounded
+    puffs with soft (unstitched) valleys between them, about -2.7..+0.9 cm, mean ~0, so the
+    whole surface reads as lofted filling (not a flat mat)."""
+    L = 50.0
     sx, sy = abs(math.sin(math.pi * (x + L / 2) / L)), abs(math.sin(math.pi * y / L))
-    return 1.8 * (sx * sy) ** .45 - 1.3
+    return 3.6 * (sx * sy) ** .35 - 2.7
 
 
 def _bull(e, R):
@@ -153,13 +154,15 @@ class _Fold:
         R = EDGE_R0 + EDGE_RK * h
         q = _bull(ex, R) * _bull(ey, R)
         r2 = .5 * (x / a) ** 2 + .5 * (y / bu) ** 2
-        dome = h * k * (1.0 - .3 * r2)                                  # peak = height, centre
+        dome = h * k * (1.0 - .08 * r2)       # r29: full loft out to the edges (peak = height)
         zs = .45 * h * k                                                # seam at mid edge height
-        wt = 1 - _smooth((yy - self.yr + 22.0) / 18.0)                 # top relief: open part only
+        # top relief: open part only; r29: calm under the turned-down flap so the flap hem rests
+        # on a smooth surface (no wobbly hem / seam line)
+        wt = 1 - _smooth((yy - self.yr + 72.0) / 20.0)
         wt *= .4 + .6 * _smooth((yy + self.b - 26.0) / 10.0)           # calm under the placket
         sf, cr = _soft_folds(x, y)
         rel = (1.1 * _billow(x, y) + .5 * sf + .15 * cr + .65 * _creases(x, y)) * wt
-        rel += _baffle_puff(x, y) * (.5 + .5 * wt)
+        rel += _baffle_puff(x, y) * wt
         # near the fold the filling bunches a little (soft compression ripples)
         wc = _smooth((yy - self.yr + 40.0) / 22.0) * (1 - _smooth((yy - self.yr + 4.0) / 6.0))
         rel += wc * .35 * _fold_ripple(x + 9.0)
@@ -359,7 +362,7 @@ def _parts(w, d, h):
     # ---- closure placket along the foot (-y) end: a sewn, hemmed fabric overlap lying on the
     # cover. r27: thin cloth (not a moulded strip) that follows the wrinkles below, is pinched
     # flat at each button and gapes / lifts in soft scallops between them.
-    e0, e1 = 12.0, 25.0       # r28: on the flat top of the foot end, readable from above
+    e0, e1 = 8.0, 21.0        # r29: right at the foot opening, on the full-loft top
     jj = [j for j, y in enumerate(ys) if -b + e0 <= y <= -b + e1]
     xe = a - 21.0                                    # stays clear of the empty corner ears
     ii = [i for i, x in enumerate(xs) if abs(x) <= xe]
@@ -401,7 +404,7 @@ def _parts(w, d, h):
 
     # ---- fabric-covered buttons sitting proud on the placket, near its free edge
     yk = yb0 + .6 * (yb1 - yb0)
-    prof = [(r * 2.2, z * 2.0) for r, z in
+    prof = [(r * 2.0, z * 2.8) for r, z in   # r29: domed, proud buttons
             [(0, .30), (.35, .29), (.62, .33), (.80, .42), (.95, .40), (1.05, .28), (1.08, .14), (1.0, .02), (.7, -.05), (0, -.05)]]
     KV, KF = [], []
     for x in bxs:
@@ -520,7 +523,7 @@ def _duvet_fabric(fabric):
     gr.color_ramp.elements[1].position = .7; gr.color_ramp.elements[1].color = (1, 1, 1, 1)
     lk.new(grain.outputs["Fac"], gr.inputs["Fac"])
     wr = ns.new("ShaderNodeValToRGB")            # weave: thread crossings light, gaps darker
-    wr.color_ramp.elements[0].position = 0.0; wr.color_ramp.elements[0].color = rgba("#9A9A9A")
+    wr.color_ramp.elements[0].position = 0.0; wr.color_ramp.elements[0].color = rgba("#8E8E8E")
     wr.color_ramp.elements[1].position = .55; wr.color_ramp.elements[1].color = (1, 1, 1, 1)
     lk.new(weave.outputs[0], wr.inputs["Fac"])
     m0 = ns.new("ShaderNodeMix"); m0.data_type = "RGBA"; m0.blend_type = "MULTIPLY"
@@ -548,7 +551,7 @@ def _duvet_fabric(fabric):
     lk.new(weave.outputs[0], hw.inputs[0]); lk.new(sb.outputs[0], hw.inputs[2])
     bump = ns.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = 1.0
-    bump.inputs["Distance"].default_value = .0012
+    bump.inputs["Distance"].default_value = .0018
     lk.new(hw.outputs[0], bump.inputs["Height"])
     lk.new(bump.outputs["Normal"], p.inputs["Normal"])
     m.diffuse_color = rgba("#CDBFA4")

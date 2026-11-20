@@ -1,5 +1,10 @@
 """Original independent topology: Small abstract human standing figurine on plinth with articulated silhouette.
 
+2026-11-20 repair r29: bolder modern-ceramic stylisation; the figure is wrapped in a long cloak with
+the arms absorbed into the silhouette (rounded shoulders, elbow swells, forearms as a relief folded
+under the cloak front, a raised wrap edge), a soft cowl hugging a full neck, a 20% larger head and
+deeper irregular skirt folds. No separate hands.
+
 2026-11-20 repair r27: one smooth sculpted hair cap with a clean rolled hairline (no per-face
 seam) and a smooth chignon; a lathed torso tapering from a rounded shoulder line to the waist;
 tapered bell sleeves meeting at the front with the hands tucked in as one smooth clasped mass.
@@ -142,7 +147,7 @@ def _hair_cap_geo(secs,seg=200,nt=64,zc=22.3,k=1.06):
  meet the skin over a soft rounded lip, so the boundary is a clean curve, not a face-mask stair."""
  ztop=secs[-1][0]
  def H(a):
-  f=-math.sin(a);return HAIR_Z+.55*f+.42*f*f
+  f=-math.sin(a);return HAIR_Z+.55*f+.42*f*f-.72*max(0.0,-f)**3
  verts=[];rings=[]
  # Hidden inner closure point well inside the head.
  rings.append([len(verts)]);verts.append((0.0,0.0,zc))
@@ -246,51 +251,62 @@ def _figure_parts():
  """All figure parts in design units (figure faces -Y, plinth top at z=0). Returns a list of
  (part, (verts, faces), role, face_role) where role is a material role and face_role is an
  optional function choosing dress (0) or skin (1) per face, or a per-face skin/hair list."""
- # Body: rolled round hem on the plinth, flared skirt, waist, chest, shoulders sloping into a
- # fuller neck (neck/head width about 0.72) that sits slightly behind the chin.
+ # Round-29 (review: tiny blob hands, thin neck under a stand-off collar, boxy tube torso, cone
+ # hem). Bolder modern-ceramic stylisation: the figure is wrapped in one long cloak. The arms are
+ # absorbed into the silhouette: rounded sloping shoulders carry the sleeves, soft elbow swells at
+ # the sides and the forearms read as a diagonal relief folded under the cloak front, crossed by
+ # the raised overlap edge of the wrap. A soft cowl rolls up around a full neck so the head grows
+ # out of it, and the skirt falls in deep, irregular folds to the hem.
  secs=[(-.1,0,0),(-.1,3.22,2.58),(0.0,3.4,2.72),(.18,3.5,2.8),(.42,3.48,2.78),(.7,3.38,2.7),
-       (1.1,3.3,2.62),(2.0,3.15,2.49),(3.0,3.0,2.36),(4.0,2.87,2.25),(5.0,2.74,2.15),(6.0,2.62,2.05),
-       (7.0,2.5,1.95),(8.0,2.37,1.85),(9.0,2.25,1.75),(10.0,2.12,1.65),(11.0,2.0,1.55),(11.8,1.86,1.44),
-       (12.6,1.7,1.3),(13.5,1.68,1.28),(14.5,1.82,1.33),(15.5,2.02,1.4),(16.5,2.22,1.46),(17.4,2.44,1.43),
-       (18.1,2.6,1.37),(18.55,2.46,1.26),(18.9,2.12,1.13),(19.2,1.68,1.02),(19.5,1.24,.94),(NECKLINE,1.02,.9,0.0),
-       (20.2,.96,.87,.05),(20.6,.93,.86,.07),(21.0,.92,.86,.1),(21.6,.9,.84,.12),(21.7,0,0,.12)]
+       (1.1,3.3,2.62),(2.0,3.17,2.5),(3.0,3.04,2.4),(4.0,2.92,2.3),(5.0,2.8,2.2),(6.0,2.69,2.1),
+       (7.0,2.58,2.01),(8.0,2.48,1.92),(9.0,2.39,1.84),(10.0,2.31,1.77),(11.0,2.24,1.71),(11.8,2.18,1.66),
+       (12.6,2.1,1.6),(13.5,2.2,1.66,-.02),(14.5,2.34,1.72,-.05),(15.5,2.46,1.74,-.06),(16.5,2.58,1.7,-.04),
+       (17.3,2.7,1.6,0.0),(17.9,2.72,1.5,.02),(18.4,2.56,1.38,.03),(18.8,2.22,1.24,.03),(19.1,1.78,1.12,.03),
+       (19.35,1.38,1.02,.03),(19.6,1.14,.96,.03),(NECKLINE,1.04,.92,.05),(20.2,.99,.9,.06),(20.6,.96,.88,.08),
+       (21.0,.94,.87,.1),(21.6,.92,.85,.12),(21.7,0,0,.12)]
  def folds(z,a):
-  # Deeper, slightly twisting fabric folds falling from under the sash (zero mean), strongest at the hem.
-  amp=0.0 if z>12.4 else .125*min(1.0,(12.4-z)/9.5)**.9
-  ph=a+.03*z
-  return amp*(.6*math.cos(8*ph+.3)+.4*math.cos(13*ph+1.7))
+  f=0.0
+  if z<12.4:
+   # Deep irregular skirt folds falling from the sash, strongest at the hem (zero mean).
+   amp=.155*min(1.0,(12.4-z)/9.5)**.8;ph=a+.035*z
+   f+=amp*(.55*math.cos(7*ph+.3)+.3*math.cos(12*ph+1.7)+.15*math.cos(19*ph+.4+.2*z))
+  elif 13.2<z<18.0:
+   # Gentle cloak drape from the shoulders over the bodice.
+   f+=.022*math.sin(math.pi*(z-13.2)/4.8)*math.cos(9*a+.8)
+  if z>12.9:
+   # Forearms folded under the cloak front (one slightly higher), and soft elbow swells.
+   fr=max(0.0,-math.sin(a))**2;zc=14.3+.35*math.cos(a)
+   f+=.13*fr*math.exp(-((z-zc)/.6)**2)-.03*fr*math.exp(-((z-zc-1.0)/.3)**2)
+   f+=.07*math.cos(a)**4*math.exp(-((z-14.9)/1.1)**2)
+  return f
  body=_loft_geo(secs,192,folds)
  parts=[("figure_body",body,"dress",lambda fv:1 if min(v[2] for v in fv)>=NECKLINE-1e-6 else 0)]
- # Stand-up rolled collar at the neckline (shortens the bare neck, finishes the bodice edge).
- collar=[(19.55,0,0,0.0),(19.55,1.44,1.04,0.0),(19.75,1.5,1.12,.01),(20.15,1.25,1.06,.04),(20.5,1.12,1.0,.06),
-         (20.68,1.06,.96,.07),(20.74,.99,.91,.07),(20.74,0,0,.07)]
- parts.append(("collar",_loft_geo(collar,128),"dress",None))
+ def surf(z,a,out=0.0):
+  zz,rx,ry,cy=(_sec_at([s if len(s)>3 else s+(0.0,) for s in secs[1:-1]],z)+(0.0,))[:4]
+  f=1+folds(z,a)
+  return ((rx*f+out)*math.cos(a),cy+(ry*f+out)*math.sin(a),z)
+ # Soft rolled cowl hugging the neck: its top lip tucks into the neck surface (no stand-off gap).
+ cowl=[(19.25,0,0,.03),(19.25,1.66,1.18,.03),(19.5,1.72,1.24,.03),(19.85,1.58,1.18,.04),(20.2,1.34,1.08,.06),
+       (20.48,1.14,1.0,.07),(20.7,1.0,.92,.08),(20.78,.9,.84,.08),(20.78,0,0,.08)]
+ # Tipped back 12 degrees so the cowl rises higher at the nape and dips under the chin.
+ parts.append(("collar",_tilt(_loft_geo(cowl,128,lambda z,a:.02*math.cos(6*a+1.1)*min(1.0,max(0.0,(z-19.3)/.5))),(0,.08,19.9),12),"dress",None))
+ # Raised overlap edge of the wrap: from under the cowl (left shoulder) diagonally across the
+ # folded forearms down into the sash on the right.
+ ctrl=[surf(19.15+(13.0-19.15)*u,-math.pi/2-.62+1.12*u,.02) for u in [i/9 for i in range(10)]]
+ parts.append(("wrap_edge",_sweep_geo(ctrl,[.1]*10,16,72),"dress",None))
  # Tied sash at the high waist: a proud band with a knot and two falling tails at the back.
- sash=[(12.62,0,0),(12.62,1.76,1.35),(12.68,1.86,1.43),(12.98,1.83,1.41),(13.04,1.73,1.33),(13.04,0,0)]
+ sash=[(12.62,0,0),(12.62,2.06,1.57),(12.68,2.18,1.68),(12.98,2.17,1.68),(13.04,2.07,1.6),(13.04,0,0)]
  parts.append(("sash",_loft_geo(sash,128),"sash",None))
- parts.append(("sash_knot",_ellipsoid_geo((0,1.43,12.83),(.3,.17,.22),32,12),"sash",None))
+ parts.append(("sash_knot",_ellipsoid_geo((0,1.82,12.83),(.34,.18,.25),32,12),"sash",None))
  for s in (-1,1):
   parts.append(("sash_tail_"+("left" if s<0 else "right"),
-                _sweep_geo([(s*.08,1.45,12.72),(s*.22,1.5,12.0),(s*.32,1.58,11.2)],[.12,.11,.1],16,16),"sash",None))
- # Round-28 (review: sausage-tube arms fused to the torso, tiny hands). Shaped bell sleeves: a full
- # sleeve cap on wider shoulders, a slimmer upper arm standing clear of the waist (visible gap at
- # the elbow), then flaring to wide sleeve mouths finished with a rolled cuff. The two clasped
- # hands (one resting over the other, thumb on top) sit proud in front of the cuffs.
- for s in (-1,1):
-  tag="left" if s<0 else "right"
-  ctrl=[(s*2.15,.05,18.45),(s*2.78,.12,17.4),(s*2.82,0,15.8),(s*1.8,-1.25,14.45),(s*.78,-1.62,14.22)]
-  parts.append(("arm_"+tag,_sweep_geo(ctrl,[.74,.58,.5,.68,.92],48,56),"dress",None))
-  tv=_norm((-s*1.02,-.37,-.23))
-  parts.append(("cuff_"+tag,_torus_geo(_v((s*.78,-1.62,14.22),tv,.05),tv,.86,.17,48,14),"dress",None))
- parts.append(("hand_lower",_ellipsoid_geo((0,-2.36,14.04),(.78,.44,.36),48,18),"skin",None))
- parts.append(("hand_upper",_ellipsoid_geo((.06,-2.54,14.32),(.7,.4,.32),48,18),"skin",None))
- parts.append(("thumb",_ellipsoid_geo((-.46,-2.86,14.46),(.24,.14,.16),24,10),"skin",None))
+                _sweep_geo([(s*.08,1.76,12.72),(s*.22,1.77,12.0),(s*.32,1.79,11.2)],[.12,.11,.1],16,16),"sash",None))
  # Head group (tilted 6 degrees down, serene): sculpted head with jaw and chin, a soft nose,
  # painted closed eyes and brows, rose lips, and charcoal hair combed back into a coiled bun.
   # Round-28 (review: head poking forward on a thin neck, tiny face): the head is now upright (2
  # degree nod), set back over the fuller neck and 10% larger, with larger face features.
  D=HEAD_DROP;piv=(0,.08,21.0-D);spiv=(0,.08,20.95-D)
- def P(geo):return _shift(_scale(_tilt(geo,piv,2),spiv,1.1),(0,.22,.15))
+ def P(geo):return _shift(_scale(_tilt(geo,piv,2),spiv,1.2),(0,.2,.12))
  def T(geo):return P(_drop(geo))
  hs=_head_secs([(z-D,rx,ry,cy) for z,rx,ry,cy in HEAD_SECS])
  parts.append(("head",P(_loft_geo(hs,160)),"skin",None))
@@ -311,7 +327,9 @@ def _figure_parts():
  # Round-28 (review: figure slightly off-centre on the plinth): centre the whole figure's plan
  # extent exactly on the plinth axis.
  xs=[v[0] for _p,(vs,_f),_r,_fr in parts for v in vs];ys=[v[1] for _p,(vs,_f),_r,_fr in parts for v in vs]
- off=(-(min(xs)+max(xs))/2,-(min(ys)+max(ys))/2,0)
+ # Round-29: keep the head and cowl on the plinth axis in X (the fold phase makes the hem
+ # extent slightly asymmetric, which previously pushed the head off-centre).
+ off=(0.0,-(min(ys)+max(ys))/2,0)
  return [(pn,_shift(g,off),r,fr) for pn,g,r,fr in parts]
 
 

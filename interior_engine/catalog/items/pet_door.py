@@ -109,7 +109,22 @@ def _flap_vinyl(key="pet_door_smoked_vinyl_r28",color="#8A9399",alpha=.5,rough=.
     return m
 
 
-FLAP_BOW=.3   # r28: forward bow (cm, toward the exterior) of the flexible flap at mid-height
+def _satin_alloy(key,color,metallic,rough):
+    """r29: variant of the published brushed metal_dark graph (keeps its directional brushing bump)
+    with a lighter alloy tone and partial metallic, so under the QA rig it reads as satin aluminium
+    with a sheen instead of mirroring the dark backdrop into a black slab."""
+    import bpy
+    m=bpy.data.materials.get("Interior/"+key)
+    if m is not None:
+        return m
+    m=material_variant("metal_dark",key,color=color,rough=rough)
+    pr=next(n for n in m.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
+    pr.inputs["Metallic"].default_value=metallic
+    m.metallic=metallic
+    return m
+
+
+FLAP_BOW=.55  # r29 (was .3; deeper bow so the gloss flap shows a running highlight)  # r28: forward bow (cm, toward the exterior) of the flexible flap at mid-height
 
 
 def _bow(t):
@@ -152,7 +167,10 @@ def generate(p):
     o=root("pet_door_door")
     # r28: satin anodised aluminium (darker cool grey, metallic, roughness .3) instead of the r27
     # pale high-key ramp that read as matte white / cream inside the tunnel.
-    alu=material_variant("stainless","pet_door_anodised_liner_r28b",ramp=("#4E5358","#7E8388"),rough=.32)
+    # r29 (review: the r28 stainless variant's ramp was ignored by the stainless graph, so the liner
+    # rendered as pale matte paper): the published brushed "metal_dark" alloy, darker and metallic
+    # with directional brushing, for the liner and the lock channels.
+    alu=_satin_alloy("pet_door_liner_satin_r29b","#73787D",.8,.3).name[len("Interior/"):]
     bristle=material_variant("wool_knit_charcoal","pet_door_brush_r27",ramp=("#1E1E1F","#3A3936"),noise_scale=2600)
     tf=min(6.0,w*.133,h*.092)       # trim face width beyond the tunnel
     TW,TH=w-2*tf,h-2*tf             # tunnel (outer sleeve) outer size
@@ -162,17 +180,17 @@ def generate(p):
     tt=1.6
     ye0,ye1=-d/2+.15,-d/2+.15+tt     # exterior trim: face, wall side (screw heads reach -d/2)
     yi0,yi1=d/2-1.6-tt,d/2-1.6       # interior trim: wall side, face (r28: set 1 cm deeper so the locking-panel D-pull reaches +d/2)
-    bo=(w-1.6,h-1.6); io=(CW-.2,CH-.2)
+    bo=(w-.4,h-.4); io=(CW-.2,CH-.2)
     _surround(o,"exterior_trim_frame",w,h,bo,io[0],io[1],ye1,ye0,zc,m,2.5)
     _surround(o,"interior_trim_frame",w,h,bo,io[0],io[1],yi0,yi1,zc,m,2.5)
     # Rubber weather gaskets between each trim and the wall face (show as a dark line in profile).
-    for n,y0,y1 in (("exterior",ye1-.05,ye1+.3),("interior",yi0-.3,yi0+.05)):
-        _ring(o,"weather_gasket_"+n,w-2.2,h-2.2,w-3.8,h-3.8,y0,y1,zc,"rubber_black",.3)   # 8 mm perimeter bead
+    for n,y0,y1 in (("exterior",ye1-.05,ye1+.2),("interior",yi0-.2,yi0+.05)):
+        _ring(o,"weather_gasket_"+n,w-2.4,h-2.4,w-3.0,h-3.0,y0,y1,zc,"rubber_black",.15)   # r29: 3 mm bead (was 8 mm bar)
     # Telescoping liner: outer sleeve from the exterior trim, inner sleeve from the interior trim,
     # overlapping across the middle of the wall; each end is buried inside its trim.
-    use_material(_ring(o,"tunnel_liner_outer_sleeve",TW,TH,CW,CH,ye1-.35,1.6,zc,"stainless",.6),alu)
+    _ring(o,"tunnel_liner_outer_sleeve",TW,TH,CW,CH,ye1-.35,1.6,zc,alu,.6)
     IW,IH=TW-.9,TH-.9
-    use_material(_ring(o,"tunnel_liner_inner_sleeve",IW,IH,IW-2*wl,IH-2*wl,-1.6,yi0+.2,zc,"stainless",.6),alu)
+    _ring(o,"tunnel_liner_inner_sleeve",IW,IH,IW-2*wl,IH-2*wl,-1.6,yi0+.2,zc,alu,.6)
     for sx in (-1,1):
         for dz in (-12,12):
             _screw(o,"liner_joint_screw_%d_%d"%(sx>0,dz>0),sx*(IW/2-wl),0,zc+dz,"x",r=.38)
@@ -185,24 +203,28 @@ def generate(p):
     # ---- exterior flap: aluminium hinge rail under the tunnel head, pivot rod, clamp bar, vinyl.
     yh=ye1+.6
     ztop=zs+CH
-    cube(o,"flap_hinge_rail",(CW+.1,1.4,1.45),(0,yh,ztop-.675),"metal_dark",bevel_mm=.5)
-    line(o,"flap_pivot_rod",[(-CW/2-.1,yh+.75,ztop-1.6),(CW/2+.1,yh+.75,ztop-1.6)],2.5,"stainless")
+    # r29: slim hinge rail / clamp / bottom bar (review: thick black bars across the opening).
+    cube(o,"flap_hinge_rail",(CW+.1,1.0,.9),(0,yh,ztop-.425),"metal_dark",bevel_mm=.3)
+    line(o,"flap_pivot_rod",[(-CW/2-.1,yh+.5,ztop-1.0),(CW/2+.1,yh+.5,ztop-1.0)],2.5,"stainless")
     fw2=CW-1.0
-    zt=ztop-1.45
-    cube(o,"flap_top_clamp_bar",(fw2,.9,1.6),(0,yh,zt-.75),"metal_dark",bevel_mm=.4)
+    zt=ztop-.9
+    cube(o,"flap_top_clamp_bar",(fw2,.7,1.0),(0,yh,zt-.45),"metal_dark",bevel_mm=.25)
     zb0=zs+.4                         # bottom bar underside, 1 mm over the keeper
-    smoke=_flap_vinyl("pet_door_smoked_vinyl_r28b",color="#9AA4AA",alpha=.42,rough=.03,spec=1.0)
-    fz0,fz1=zb0+.9,zt-1.2
+    # r29: lighter, subtler tint and lower alpha so the flap reads see-through, mirror-gloss for a highlight.
+    smoke=_flap_vinyl("pet_door_smoked_vinyl_r29",color="#B9C3C8",alpha=.3,rough=.015,spec=1.0)
+    fz0,fz1=zb0+.6,zt-.7
     _bowed_flap(o,"flexible_vinyl_flap",fw2,yh,fz0,fz1,.3,smoke)
-    cube(o,"magnetic_weighted_bottom_bar",(fw2,.9,1.8),(0,yh,zb0+.9),"metal_dark",bevel_mm=.4)
+    cube(o,"magnetic_weighted_bottom_bar",(fw2,.7,1.1),(0,yh,zb0+.55),"metal_dark",bevel_mm=.25)
     cube(o,"sill_magnet_keeper",(fw2+.4,1.8,.35),(0,yh,zs+.125),"stainless",bevel_mm=.3)
     # Brush weather seals: aluminium holder fixed to each jamb, dense dark bristle the flap edge sits in.
     for sx,n in ((-1,"left"),(1,"right")):
         zl=ztop-1.5-(zs+.35)
-        cube(o,"jamb_brush_holder_"+n,(.45,1.2,zl),(sx*(CW/2-.15),yh,zs+.35+zl/2),"metal_dark",bevel_mm=.2)
-        use_material(cube(o,"jamb_brush_seal_"+n,(.55,.9,zl-.2),(sx*(CW/2-.6),yh,zs+.35+zl/2),"wool_knit_charcoal",bevel_mm=.15),bristle)
+        cube(o,"jamb_brush_holder_"+n,(.45,.9,zl),(sx*(CW/2-.15),yh,zs+.35+zl/2),"metal_dark",bevel_mm=.2)
+        use_material(cube(o,"jamb_brush_seal_"+n,(.35,.9,zl-.2),(sx*(CW/2-.5),yh,zs+.35+zl/2),"wool_knit_charcoal",bevel_mm=.15),bristle)
     # One moulded frosted paw emblem on the exterior face only (the dense tint hides it from behind).
-    frost=material_variant("lacquer_cream","pet_door_paw_print_r28",ramp=("#ECE7DC","#F7F3EA"),rough=.45)   # r28: opaque printed paw
+    # r29 (review: the opaque cream paw read as a flat sticker): a frosted, semi-translucent moulded
+    # boss in the same vinyl, standing 1 mm proud, so it reads as embossed into the flap.
+    frost=_flap_vinyl("pet_door_paw_frost_r29",color="#DCE3E6",alpha=.62,rough=.32,spec=.6)
     L=fz1-fz0; pz=fz0+L*.2
     pads=[(0,pz,2.4,2.0)]+[(dx,pz+dz,.95,1.15) for dx,dz in ((-2.7,2.8),(-.95,4.1),(.95,4.1),(2.7,2.8))]
     yf=yh-.15
@@ -213,18 +235,24 @@ def generate(p):
     zc0,zc1=zs-1.9,ztop+2.9          # channel bottom / top
     xw=CW/2+1.35                      # inner face of the channel side walls
     for sx,n in ((-1,"left"),(1,"right")):
-        use_material(cube(o,"lock_channel_wall_"+n,(.5,.65,zc1-zc0),(sx*(xw+.25),yi1+.275,(zc0+zc1)/2),"stainless",bevel_mm=.15),alu)
-        use_material(cube(o,"lock_channel_lip_"+n,(1.95,.13,zc1-zc0-.1),(sx*(xw-.725),yi1+.515,(zc0+zc1)/2),"stainless",bevel_mm=.1),alu)
-    use_material(cube(o,"lock_channel_bottom",(2*xw-.04,.61,.45),(0,yi1+.255,zc0+.225),"stainless",bevel_mm=.15),alu)
-    use_material(cube(o,"lock_channel_bottom_lip",(2*xw-.04,.1,1.45),(0,yi1+.52,zc0+.05+.725),"stainless",bevel_mm=0),alu)
+        cube(o,"lock_channel_wall_"+n,(.5,.65,zc1-zc0),(sx*(xw+.25),yi1+.275,(zc0+zc1)/2),alu,bevel_mm=.15)
+        cube(o,"lock_channel_lip_"+n,(1.95,.13,zc1-zc0-.1),(sx*(xw-.725),yi1+.515,(zc0+zc1)/2),alu,bevel_mm=.1)
+    cube(o,"lock_channel_bottom",(2*xw-.04,.61,.45),(0,yi1+.255,zc0+.225),alu,bevel_mm=.15)
+    cube(o,"lock_channel_bottom_lip",(2*xw-.04,.1,1.45),(0,yi1+.52,zc0+.05+.725),alu,bevel_mm=0)
     pz0,pz1=zc0+.5,ztop+2.5
     # r28: mid-grey moulded panel (the r27 cream slab blended with the aluminium channels), a
     # stainless D-pull handle standing proud of it, and dark end caps on the channel heads.
-    panel=material_variant("vinyl_charcoal","pet_door_lock_panel_r28",ramp=("#575B60","#6B6F74"),rough=.5)
-    use_material(cube(o,"slide_in_locking_panel",(2*xw-.1,.35,pz1-pz0),(0,yi1+.225,(pz0+pz1)/2),"vinyl_charcoal",bevel_mm=.6),panel)
-    for k,dz in enumerate((-.9,-.3,.3,.9)):   # moulded finger-grip ribs at the panel foot
-        use_material(cube(o,"locking_panel_grip_rib_%d"%k,(10.0,.2,.3),(0,yi1+.44,pz0+5.0+dz),"vinyl_charcoal",bevel_mm=.08),panel)
-    hz=pz1-4.0; yb=d/2-.45
+    # r29 (review: painted-sheet look, handle crowded at the top): brushed graphite aluminium panel
+    # (published brushed metal_dark graph, lighter satin tone) with a raised moulded perimeter rim,
+    # and the D-pull centred on the panel.
+    panel=_satin_alloy("pet_door_lock_panel_r29b","#9A9EA3",.55,.34)
+    use_material(cube(o,"slide_in_locking_panel",(2*xw-.1,.35,pz1-pz0),(0,yi1+.225,(pz0+pz1)/2),"metal_dark",bevel_mm=.6),panel)
+    rx=xw-2.6; rz0,rz1=pz0+1.6,pz1-1.0
+    for sx,n in ((-1,"left"),(1,"right")):
+        use_material(cube(o,"locking_panel_rim_"+n,(1.0,.14,rz1-rz0+1.0),(sx*rx,yi1+.46,(rz0+rz1)/2),"metal_dark",bevel_mm=.3),panel)
+    for z,n in ((rz0,"bottom"),(rz1,"top")):
+        use_material(cube(o,"locking_panel_rim_"+n,(2*rx-1.0,.14,1.0),(0,yi1+.46,z),"metal_dark",bevel_mm=.3),panel)
+    hz=(pz0+pz1)/2; yb=d/2-.45
     for sx in (-1,1):
         cube(o,"locking_panel_handle_post_%d"%(sx>0),(.8,yb-(yi1+.36),.8),(sx*4.0,(yi1+.36+yb)/2,hz),"stainless",bevel_mm=.2)
     line(o,"locking_panel_d_pull_handle",[(-4.4,yb,hz),(4.4,yb,hz)],4.5,"stainless")
