@@ -12,6 +12,9 @@ two solid U handles are welded to the pan ends under the rim overhang. Unlit, co
 Form-local porous materials) over a closed grit fill, stainless burner pan with ported tube ring,
 feed tube and inlet hub, gas line under the pan to a valve box carrying knob and igniter; the
 wood-style ash pan is gone; end handles dropped low with real hand clearance.
+
+2026-11-20 r25: end aprons matching the front/rear aprons enclose both short ends; the carry
+handles are now recessed hand-grip slots in the end aprons just under the rim.
 """
 import math,random
 import bpy
@@ -155,6 +158,45 @@ def _tray(o,n,ax,ay,z0,z1,wall,floor,mat):
     return mesh_object(o,n,V,F,[mat],smooth=False,bevel_mm=2)
 
 
+def _recalc(ob):
+    import bmesh
+    bm=bmesh.new();bm.from_mesh(ob.data)
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    bm.to_mesh(ob.data);bm.free();ob.data.update()
+    return ob
+
+
+def _slab_hole_x(o,n,x0,x1,hy,z0,z1,gy,gz0,gz1,mat):
+    """Closed slab in the YZ plane between x0 and x1 (|y|<=hy, z0..z1) with a rectangular
+    through-slot |y|<=gy, gz0..gz1."""
+    def rect(a,b0,b1,x):return [(x,-a,b0),(x,a,b0),(x,a,b1),(x,-a,b1)]
+    V=rect(hy,z0,z1,x0)+rect(gy,gz0,gz1,x0)+rect(hy,z0,z1,x1)+rect(gy,gz0,gz1,x1)
+    F=[]
+    for i in range(4):
+        j=(i+1)%4
+        F.append((i,j,4+j,4+i))                              # outer face ring
+        F.append((8+j,8+i,12+i,12+j))                        # inner face ring
+        F.append((j,i,8+i,8+j))                              # slab edges
+        F.append((4+i,4+j,12+j,12+i))                        # slot walls
+    return _recalc(mesh_object(o,n,V,F,[mat],smooth=False))   # flat, no bevel: bevel+weighted normals flipped corners at the slot
+
+
+def _cup_x(o,n,x_lip,x_back,gy,gz0,gz1,wt,mat):
+    """Closed finger pocket opening toward x_lip: inner cavity |y|<=gy, gz0..gz1, walls wt,
+    floor wt thick at x_back."""
+    def rect(a,b0,b1,x):return [(x,-a,b0),(x,a,b0),(x,a,b1),(x,-a,b1)]
+    xf=x_back+(wt if x_lip>x_back else -wt)
+    V=rect(gy+wt,gz0-wt,gz1+wt,x_lip)+rect(gy,gz0,gz1,x_lip)+rect(gy,gz0,gz1,xf)+rect(gy+wt,gz0-wt,gz1+wt,x_back)
+    F=[]
+    for i in range(4):
+        j=(i+1)%4
+        F.append((i,j,4+j,4+i))                              # lip ring
+        F.append((4+i,4+j,8+j,8+i))                          # cavity walls
+        F.append((12+i,12+j,j,i))                            # outer walls
+    F.append((8,9,10,11));F.append((15,14,13,12))           # cavity floor, back
+    return _recalc(mesh_object(o,n,V,F,[mat],smooth=False))
+
+
 def generate(p):
     w,d,h,m=p["width"],p["depth"],p["height"],p["finish"]
     o=root("garden_fire_bowl_rect")
@@ -262,17 +304,19 @@ def generate(p):
     gi.rotation_euler[0]=math.pi/2
     line(o,"gas_line",[(vx,vy1-.6,zg),(vx,yw+.4,zg)],5,"stainless")
     cylinder(o,"tank_hose_connector",.9,2.4,(vx+vw/2-3.0,(vy0+vy1)/2+1.0,vz0-1.0),"brass",vertices=6,bevel_mm=1)
-    # welded U handles on the pan ends, dropped low under the sloped pan walls: the grip bar sits
-    # ~9 cm under the ledge with ~8 cm of hand room between bar and pan wall
-    zh=z_bot+6.0
+    # r25: matching end aprons close both short ends between the legs (same section, height and
+    # finish as the front/rear aprons), so the pan is enclosed on all four sides. Each end apron
+    # carries a recessed hand-grip slot just under the rim, backed by a closed steel finger pocket
+    # (the old U handles on the sloped pan wall are gone).
+    ax0=lx+ls/2-1.2                            # end apron outer face, inset 1.2 cm from the leg face
+    ae_len=2*(ly-ls/2)+.6                      # spans leg to leg, 3 mm into each leg
+    gz1=z_rb-2.0;gz0=gz1-3.5;gy=6.5            # grip slot: 13 x 3.5 cm, top 2 cm under the rim
     for sx in (-1,1):
-        xw=sx*(w1/2+(w0/2-w1/2)*(zh-z_bot)/depth)          # end wall surface at the handle height
-        xo=sx*(w/2-rim_w*.32)
-        hy=min(9.0,d1*.32)
-        line(o,"end_handle_%d"%sx,[(xw-sx*.6,-hy,zh),(xo,-hy,zh),(xo,hy,zh),(xw-sx*.6,hy,zh)],8,"stainless")
-        for sy in (-1,1):
-            c2=cylinder(o,"end_handle_mount_%d_%d"%(sx,sy),1.3,.8,(xw+sx*.15,sy*hy,zh),"stainless",vertices=20,bevel_mm=1)
-            c2.rotation_euler[1]=math.pi/2
+        xo,xi=sx*ax0,sx*(ax0-ap_t)
+        _slab_hole_x(o,"apron_end_%d"%sx,xo,xi,ae_len/2,ap_z0,ap_z1,gy,gz0,gz1,body)
+        e=.2;wt=.6;dp=2.6                       # pocket: 2 mm larger than the slot, 6 mm walls
+        _cup_x(o,"apron_end_grip_pocket_%d"%sx,sx*(ax0-ap_t+.1),sx*(ax0-ap_t-dp),
+               gy+e,gz0-e,gz1+e,wt,body)
     return base.meta(o,w,d,h,None,parts={"fire":"unlit cold reference geometry","bowl":"tapered steel pan filled with a full lava-rock bed around a stainless burner pan and ring",
                                         "gas":"burner inlet, gas line, valve box with control knob and igniter","clearance_warning":"No fire safety certification"})
 

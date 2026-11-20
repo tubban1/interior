@@ -6,7 +6,10 @@ profile (cantilever bearer + hook over the handrail + long inner leg with a rubb
 the folding struts run from the bearer front to that inner leg.
 Repair r23 (2026-11-20): the stand-in balcony railing is no longer baked into the
 product. The asset is sold as table top + folding brackets + hook clamps only; the rail
-is implied by the open 4 cm hook channel, its rubber seat and the thumb-screw clamps.
+is implied by the open hook channel, its rubber seat and the thumb-screw clamps.
+Repair r25 (2026-11-20): hook throat widened to an 8.5 cm clear channel (fits 4-8 cm
+handrails); the clamp pad is retracted flush against the outer lip and the thumb screw
+stands off the lip on an exposed shank, so the clamp shows real travel.
 The top surface sits at z=height (mounting height); the inner anti-tip leg drop scales
 with height, so the bbox starts at the leg feet, not at the floor.
 """
@@ -53,11 +56,16 @@ def generate(p):
     bracket="metal_dark" if m!="metal_dark" else "metal_light"
     top_t=TOP_T;zb=h-top_t                   # underside of the slatted top
     hr=zb-HOOK_DROP                          # implied handrail top = hook channel ceiling
-    rail_d=4.0;rail_h=4.0
-    knob_l=2.2                               # clamp thumb-screw knob outside the outer lip
-    yr=d/2-knob_l-.6-rail_d/2                # implied handrail centre line
-    yi0,yi1=yr-rail_d/2-.6,yr-rail_d/2       # inner hook leg
-    yo0,yo1=yr+rail_d/2,yr+rail_d/2+.6       # outer hook lip
+    throat=8.5                               # clear hook channel with the clamp pad retracted
+    rail_min,rail_max=4.0,8.0                # handrail widths the clamp range covers
+    rail_h=4.0
+    knob_t=1.2;shank_out=2.6                 # thumb-screw knob and its exposed travel outside the lip
+    pad_t=.6
+    yo1=d/2-knob_t-shank_out                 # outer face of the outer hook lip
+    yo0=yo1-.6                               # inner face of the outer hook lip
+    yi1=yo0-pad_t+.05-throat                 # inner face of the inner hook leg
+    yi0=yi1-.6
+    yr=(yi1+yo0)/2                           # hook channel centre line
     yf=-d/2+3.0                              # bearer nose
     leg_bot=hr-LEG_K*h
     bx=w*.34;bt=4.0                          # bracket x positions and plate width
@@ -67,8 +75,8 @@ def generate(p):
     for i,x in enumerate((-bx,bx)):
         _profile_x(o,"rail_hook_bracket_%d"%i,x-bt/2,x+bt/2,prof,bracket,1.5)
         # Rubber pads: one under the hook on the rail, one where the inner leg bears on the balusters.
-        cube(o,"hook_rubber_pad_%d"%i,(bt-.4,rail_d+.2,.4),(x,yr,hr-.2),"rubber_black",bevel_mm=.5)
-        pad_y0=yi1;pad_y1=yr-1.2
+        cube(o,"hook_rubber_pad_%d"%i,(bt-.4,yo0-yi1+.2,.4),(x,yr,hr-.2),"rubber_black",bevel_mm=.5)
+        pad_y0=yi1;pad_y1=yi1+.8
         cube(o,"leg_rubber_foot_%d"%i,(bt+1.0,pad_y1-pad_y0,5.0),(x,(pad_y0+pad_y1)/2,leg_bot+3.0),"rubber_black",bevel_mm=1.0)
         # Folding strut: bearer nose underside -> inner leg, brass pivots at both ends.
         sa=(x,yf+3.0,zb-2.2-.2)
@@ -76,14 +84,18 @@ def generate(p):
         line(o,"folding_strut_%d"%i,[sa,sb],8,"stainless")
         _pin_x(o,"strut_pivot_top_%d"%i,.9,bt+1.0,sa)
         _pin_x(o,"strut_pivot_leg_%d"%i,.9,bt+1.0,(x,yi0-.3,leg_bot+5.5))
-        # Hook clamp: thumb screw through the outer lip with a pressure pad that grips the rail.
+        # Hook clamp: thumb screw through the outer lip, shown backed out: the pressure pad
+        # is retracted flush against the lip, the shank runs out through a welded nut and
+        # the knob stands off the lip by the screw's remaining travel.
         zc=hr-rail_h*.6
-        sy0=yo0-.7;sy1=d/2-1.0
+        sy0=yo0-pad_t+.1;sy1=d/2-.8
         sc=cylinder(o,"clamp_screw_%d"%i,.45,sy1-sy0,(x,(sy0+sy1)/2,zc),"stainless",vertices=16,bevel_mm=.2)
         sc.rotation_euler[0]=math.pi/2
         kb=cylinder(o,"clamp_knob_%d"%i,1.5,1.2,(x,d/2-.6,zc),"rubber_black",vertices=24,bevel_mm=2)
         kb.rotation_euler[0]=math.pi/2
-        cube(o,"clamp_pressure_pad_%d"%i,(bt-.6,.6,2.4),(x,yo0-.4,zc),"rubber_black",bevel_mm=.5)
+        cube(o,"clamp_pressure_pad_%d"%i,(bt-.6,pad_t,2.4),(x,yo0-pad_t/2+.05,zc),"rubber_black",bevel_mm=.5)
+        nt=cylinder(o,"clamp_lip_nut_%d"%i,.85,.8,(x,yo1+.35,zc),"stainless",vertices=6,bevel_mm=.3)
+        nt.rotation_euler[0]=math.pi/2
     # Cross battens tie the two brackets together under the top. Repair r24: they run
     # (almost) the full top width so every slat, including the two outermost ones, sits on
     # both battens; top face sinks .05 cm into the slats (no coplanar faces).
@@ -107,9 +119,9 @@ def generate(p):
                 cylinder(o,"slat_screw_%02d_%d_%d"%(j,k,s),.42,.3,(x+dx,by,bz-1.2-.1),"stainless",vertices=16,bevel_mm=.3)
     set_dynamic(o,support_surfaces=[{"name":"main","kind":"top","surface_height_cm":h,"size_cm":[w,round(yi0+.6+d/2,2)],
         "center_cm":[0,round((-d/2+yi0+.6)/2,2),h],"max_load_kg":15}],
-        component_rules={"installation":"balcony handrail hook; J-hook brackets wrap a %.0fx%.0f cm handrail"%(rail_d,rail_h),
+        component_rules={"installation":"balcony handrail hook; J-hook brackets wrap a %.0f-%.0f cm wide handrail"%(rail_min,rail_max),
                          "folding":"two hinged diagonal struts from bearer nose to the inner hook leg",
-                         "rail_implied":"no railing included; hook channel %.0f cm wide, top surface at mounting height"%rail_d,
+                         "rail_implied":"no railing included; hook channel %.1f cm clear, thumb-screw clamp takes up the slack, top surface at mounting height"%throat,
                          "orientation":"tabletop shown deployed","material_slots":{"top":m,"brackets":bracket}})
     return o
 
