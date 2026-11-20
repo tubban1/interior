@@ -15,6 +15,13 @@ the 45 cm pad depth is the registered default and is unchanged).
 
 2026-11-19 r21: each tie pair is sewn into the rear top piping seam and tied into a small flat bow
 resting against the back gusset (no tabs on the seat, nothing on the ground behind the pad).
+
+2026-11-20 r22: crisp boxed top seam: small (1.6 x 1.0 cm) box-edge rounding, a 1.2 cm crown that
+rises straight from the piped edge and only ~0.1 cm gusset bulge, so the top piping cord sits on
+the actual top seam at the outer edge (its outer face is flush with the pad footprint) with no
+ledge outside it. The bows stand proud of the gusset in the piping colour, with raised loops, a
+chunky knot and two ~3.5 cm tails draping down the back gusset (within ~1.5 cm of the cloth).
+Stronger outdoor-canvas weave (coarser ~9 mm pitch, higher thread contrast and deeper bump).
 """
 import math
 import bmesh
@@ -52,16 +59,22 @@ def _canvas(fabric):
     waves=[n for n in nodes if n.type=="TEX_WAVE"]
     # r20: ~7 mm pitch (the 2 cm pitch read as a waffle/ticking checker on the vertical gussets,
     # where the X and Z thread bands cross); finer wander so top and gussets read as one cloth.
-    k=150.0/min(n.inputs["Scale"].default_value for n in waves)
+    # r22: ~9 mm pitch with high thread contrast: the 7 mm low-contrast weave read flat at
+    # catalogue distance.
+    k=95.0/min(n.inputs["Scale"].default_value for n in waves)
     for n in waves:
         n.inputs["Scale"].default_value*=k
-        n.inputs["Distortion"].default_value=.26
+        n.inputs["Distortion"].default_value=.3
     for n in nodes:
         if n.type=="VECT_MATH" and n.operation=="MULTIPLY":
             v=tuple(n.inputs[1].default_value)
             n.inputs[1].default_value=(v[0]*2,v[1]*2,v[2]*2)
         if n.type=="BUMP":
-            n.inputs["Strength"].default_value=.45;n.inputs["Distance"].default_value=.0004
+            n.inputs["Strength"].default_value=.85;n.inputs["Distance"].default_value=.0009
+        if n.type=="VALTORGB" and len(n.color_ramp.elements)==2 and n.inputs["Fac"].links                 and n.inputs["Fac"].links[0].from_node.type in ("MIX_RGB","MIX"):
+            e0,e1=n.color_ramp.elements
+            c0=tuple(e0.color);e0.color=(c0[0]*.72,c0[1]*.70,c0[2]*.66,1.0)
+            e0.position=.18;e1.position=.52
     # Heathered yarn: a soft multi-centimetre tone mottle multiplied into the weave colour, so
     # even flat-lit top panels read as woven outdoor canvas rather than matte plastic.
     nt=m.node_tree;lk=nt.links
@@ -70,14 +83,14 @@ def _canvas(fabric):
     if bsdf is not None and geo is not None and bsdf.inputs["Base Color"].links:
         src=bsdf.inputs["Base Color"].links[0].from_socket
         st=nt.nodes.new("ShaderNodeVectorMath");st.operation="MULTIPLY"
-        st.inputs[1].default_value=(1.0,7.0,1.0)          # slubs stretched along the warp
+        st.inputs[1].default_value=(1.0,2.2,1.0)          # r22: short slubs (long ones read as wood grain)
         lk.new(geo.outputs["Position"],st.inputs[0])
         nz=nt.nodes.new("ShaderNodeTexNoise")
-        nz.inputs["Scale"].default_value=11.0;nz.inputs["Detail"].default_value=6.0
+        nz.inputs["Scale"].default_value=60.0;nz.inputs["Detail"].default_value=6.0
         nz.inputs["Roughness"].default_value=.62
         lk.new(st.outputs["Vector"],nz.inputs["Vector"])
         tone=nt.nodes.new("ShaderNodeValToRGB")
-        tone.color_ramp.elements[0].position=.36;tone.color_ramp.elements[0].color=(.86,.85,.83,1)
+        tone.color_ramp.elements[0].position=.32;tone.color_ramp.elements[0].color=(.80,.79,.76,1)
         tone.color_ramp.elements[1].position=.66;tone.color_ramp.elements[1].color=(1,1,1,1)
         lk.new(nz.outputs["Fac"],tone.inputs["Fac"])
         mx=nt.nodes.new("ShaderNodeMix");mx.data_type="RGBA";mx.blend_type="MULTIPLY"
@@ -103,11 +116,15 @@ def _shape(w,d,h):
     # r20: soft foam: a real top crown, gussets that bulge out at mid-height (the core is inset
     # by the bulge so the overall footprint stays w x d), rounder box edges, and channel seams
     # pulled well below the crown so the three quilted sections read.
-    bl=min(.7,.08*h)                 # gusset bulge at mid-height
-    A0,B0=A-bl,B-bl
-    crown=min(2.0,.2*h)              # top-panel crown above the boxed height
+    # r22: crisp boxed edge so the top piping sits on the real top seam at the outer edge: small
+    # edge rounding, the core inset just enough that the piping cord's outer face lands on the
+    # pad footprint, and only a slight gusset bulge that stays inside the piping.
+    bl=min(.12,.015*h)               # gusset bulge at mid-height
+    ins=.19                          # core inset: piping outer face flush with w x d
+    A0,B0=A-ins,B-ins
+    crown=min(1.2,.15*h)             # top-panel crown above the boxed height
     hb=h-crown;C=hb/2;zc=C           # boxed core: z 0..hb, flat bottom on the bench
-    rx=ry=min(3.5,.08*d);rz=min(2.2,.65*C)
+    rx=ry=min(1.6,.05*d);rz=min(1.0,.4*C)
     seams=[-A+w/3,-A+2*w/3];sig=1.6;gd=min(1.8,.22*h)
 
     def deform(x,y,z):
@@ -119,7 +136,9 @@ def _shape(w,d,h):
             f=bl*(1-zr*zr)*min(1.0,L/rx)
             x+=dx/L*f;y+=dy/L*f
         s=max(0.0,zr);wt=s**3                       # top panel crowns, gussets stay soft
-        ex=1-min(1.0,abs(x0)/A)**6;ey=1-min(1.0,abs(y0)/B)**4
+        # crown rises from zero at the piped seam to nearly full within ~4 cm of the edge
+        de=max(0.0,min(A0-abs(x0),B0-abs(y0)))
+        ex=1.0;ey=1-math.exp(-de/1.7)
         u=((x0+A)%(w/3))/(w/3)
         dc=max(0.0,math.sin(math.pi*u))**.5
         g=sum(math.exp(-((x0-sx)/sig)**2) for sx in seams)
@@ -244,21 +263,26 @@ def _ties(S):
                 a=math.radians(90-180*j/24);raw.append((cx+k*rr*math.cos(a),cz+rr*math.sin(a),j/24))
             for j in range(1,25):
                 t=j/24;raw.append((cx+(xc+k*.25-cx)*t,cz-rr+(zk-.05*f-(cz-rr))*(1-math.cos(math.pi*t/2)),1.0))
-            path=[(x,z,L1+(L1-L0+.02)*u) for x,z,u in raw]
+            # r22: loops billow out from the gusset (up to ~0.5 cm) instead of lying flat
+            nr=len(raw)-1
+            path=[(x,z,L1+(L1-L0+.02)*u+.5*math.sin(math.pi*i/nr)) for i,(x,z,u) in enumerate(raw)]
             tape(path,lw)
-        # two short tails falling from under the knot, splaying slightly
+        # r22: two tails hanging from under the knot down the back gusset: they leave the knot
+        # proud of the cloth, belly out ~1 cm, splay slightly and end above the bottom piping
         for k in (-1,1):
-            n=12;path=[];zb=zk-.2-1.6*f
+            n=18;path=[];z0=zk-.25;zb=max(1.4,z0-3.6*f)
             for j in range(n+1):
                 t=j/n
-                path.append((xc+k*(.3+1.25*t+.25*math.sin(math.pi*t)),zk-.2-(zk-.2-zb)*t,L0))
-            tape(path,1.4)
-        # wrapped knot band over the crossing (dives back to the cloth at both ends)
-        n=10;path=[]
+                path.append((xc+k*(.35+.85*t+.2*math.sin(math.pi*t)),z0-(z0-zb)*t,
+                             L1+.35+.5*math.sin(math.pi*t*.9)-.3*t))
+            tape(path,1.2)
+        # chunky wrapped knot band over the crossing (dives back to the cloth at both ends)
+        n=12;path=[];pts,nrm=[],[]
         for j in range(n+1):
-            t=j/n;x=xc-.85+1.7*t
-            path.append((x,zk+.04*math.sin(math.pi*t),L0+(L2-L0)*math.sin(math.pi*t)**.6))
-        tape(path,1.5)
+            t=j/n;x=xc-.9+1.8*t
+            P,N=at(x,zk+.04*math.sin(math.pi*t),L0+(L2+.75-L0)*math.sin(math.pi*t)**.6)
+            pts.append(P);nrm.append(N)
+        _ribbon_on(V,F,pts,nrm,1.7,.55)
     return V,F
 
 
@@ -335,10 +359,10 @@ def generate(p):
 
     # ---- four ties: a pair at each rear corner, sewn into the rear seam and tied in a flat bow
     V,F=_ties(S)
-    ties=_fix_normals(mesh_object(o,"tie_ribbons",V,F,[m],smooth=False))   # r21: flat: tight bow folds gave split corner normals
-    ties.data.materials[0]=canvas
-    set_dynamic(o,component_rules={"topology":"one boxed shell with a single crowned top panel and two shallow stitched channel seams, contrast top/bottom edge piping, tone-on-tone double topstitching, four rear-seam ties, each pair tied in a flat bow against the back gusset",
-        "material_slots":{"shell":m,"piping":trim,"topstitch":m,"ties":m},"stretch_zone":["width","depth"]})
+    ties=_fix_normals(mesh_object(o,"tie_ribbons",V,F,[trim],smooth=False))   # r21: flat: tight bow folds gave split corner normals
+    # r22: ties in the piping colour so the bows read as real fabric ties, not embossed decals
+    set_dynamic(o,component_rules={"topology":"one boxed shell with a single crowned top panel and two shallow stitched channel seams, contrast top/bottom edge piping, tone-on-tone double topstitching, four rear-seam ties, each pair tied in a bow with hanging tails against the back gusset",
+        "material_slots":{"shell":m,"piping":trim,"topstitch":m,"ties":trim},"stretch_zone":["width","depth"]})
     return o
 
 
