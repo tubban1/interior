@@ -398,103 +398,111 @@ def _rh_shell(o,part,V,F,m,bevel_cm,segments=4,angle=40):
  ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
  return ob
 
+def _rh_sweep(path,r,n=48):
+ # range_hood only (r29): closed round tube swept along a polyline in the YZ plane (x constant),
+ # with flat end caps. Returns (V,F) for _rh_shell.
+ V=[];F=[];m=len(path)
+ for i,P in enumerate(path):
+  A=path[max(0,i-1)];B=path[min(m-1,i+1)]
+  ty,tz=B[1]-A[1],B[2]-A[2];l=math.hypot(ty,tz);ty,tz=ty/l,tz/l
+  uy,uz=-tz,ty
+  for k in range(n):
+   a=2*math.pi*k/n;c,s=math.cos(a),math.sin(a)
+   V.append((P[0]+r*c,P[1]+r*s*uy,P[2]+r*s*uz))
+ for i in range(m-1):
+  for k in range(n):
+   k1=(k+1)%n;F.append((i*n+k,i*n+k1,(i+1)*n+k1,(i+1)*n+k))
+ F.append(tuple(range(n-1,-1,-1)));F.append(tuple((m-1)*n+k for k in range(n)))
+ return V,F
+
 def range_hood(p):
  w,d,h=p["width"],p["depth"],p["height"];o=root("range_hood_integrated");f=p["finish"]
- # 2026-11-20 repair r28 (review: read as a plain oak cabinet; filters, lamps and controls hidden on
- # the underside; duct only a flat disc). Rebuilt as a cabinet-integrated slide-out hood whose
- # identifying parts face the front and three-quarter views:
- # - a full-width stainless hood module (lower ~38% of the height) with its front fascia flush with
- #   the cabinet front, carrying a framed baffle grease filter (perimeter intake) above the visor;
- # - a slide-out visor drawn out to the item's front plane: deep brushed front lip with a black glass
- #   control strip (fan buttons, power key, speed LEDs) on its front face, side telescopic rails,
- #   two LED lamps on the visor underside;
- # - a short oak wall cabinet above with an overlay lift-up flap (3 mm reveals, dark bar pull);
- # - a real round extraction duct (open pipe with seam beads, hose clamp and flange) rising from the
- #   cabinet top to the item's top.
- # The finish parameter drives every metal part of the hood module and visor.
- from interior_engine.catalog.items._casework import PANEL_T,TOP_T,FRONT_T,front as cfront,panel
- from interior_engine.catalog.items.lamp import lathe
- M=_rh_brushed(f);MD=_rh_mat("metal_dark");C="oak";MP=_rh_duct_mat()
- F6=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
- def box(x0,x1,y0,y1,z0,z1):
-  return [(x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)]
+ # 2026-11-20 repair r29 (review: capped canister duct, oak-over-steel box read as a cabinet or small
+ # appliance, oak flap without a seam, loose visor tray). The oak is gone: an all-metal wall canopy hood
+ # as in an appliance catalogue, every part in the finish metal:
+ # - one welded canopy shell: back flat to the wall, a vertical front fascia carrying a black glass
+ #   control strip, a hipped top sloping back to a flat duct deck, and below the fascia a 45 degree
+ #   inclined intake face (commercial-canopy style) that faces the viewer;
+ # - on that inclined face two framed baffle-filter cassettes with pull tabs and two round LED lamps;
+ # - a round extraction duct: flange and clamp collar on the deck, rising and turning through a
+ #   seamed 90 degree elbow straight back into a square wall sleeve plate, so it visibly runs on into
+ #   the wall instead of ending in a cap.
+ M=_rh_brushed(f);MD=_rh_mat("metal_dark");MP=_rh_duct_mat(f)
  yF=-d/2;yB=d/2
- P=min(max(d*.2,7.0),11.0);ycf=yF+P                 # cabinet / hood-module front plane
- HS=min(max(h*.38,11.0),26.0)                       # stainless hood module height
- HD=min(max(h*.28,8.0),24.0);zc=h-HD                # duct rises from the cabinet top (zc) to h
- HL=min(max(h*.15,5.5),9.0)                         # visor front-lip height
- # Stainless hood module (full width, flush with the cabinet front).
- _rh_shell(o,"hood_module_body",box(-w/2,w/2,ycf,yB,0,HS),F6,M,.4,3,30)
- # Baffle grease filter in the module fascia, above the visor.
- fx=w/2-3.0;fz0=HL+1.0;fz1=HS-1.4
- if fz1-fz0>2.5:
-  fzm=(fz0+fz1)/2;fh=fz1-fz0
-  cube(o,"filter_plenum",(2*fx-.6,.2,fh-.6),(0,ycf-.15,fzm),"metal_dark",0)
-  for nm,sz,c in (("top",(2*fx,.6,.8),(0,ycf-.4,fz1-.4)),("bottom",(2*fx,.6,.8),(0,ycf-.4,fz0+.4)),
-                  ("left",(.8,.6,fh),(-fx+.4,ycf-.4,fzm)),("right",(.8,.6,fh),(fx-.4,ycf-.4,fzm))):
-   _rh_set(cube(o,"filter_frame_"+nm,sz,c,f,.2),M)
-  pitch=1.6;nb=max(5,int((2*fx-2.4)/pitch));span=(nb-1)*pitch
-  for i in range(nb):
-   _rh_set(cube(o,"filter_baffle_%02d"%i,(.75,.8,fh-1.3),(-span/2+i*pitch,ycf-.55,fzm),f,.2),M)
-  _rh_set(cube(o,"filter_pull_tab",(5.0,.9,.6),(0,ycf-.9,fz0+.3),"metal_dark",.15),MD)
- # Slide-out visor: slab pulled out of the module, deep front lip at the item's front plane.
- vx=w/2-1.2;vy0=yF+1.6;vy1=ycf+4.0;vz0=.4;vz1=HL-.5
- _rh_shell(o,"visor_slab",box(-vx,vx,vy0,vy1,vz0,vz1),F6,M,.3,3,30)
- lx_=w/2-1.0;ly0=yF+.35;ly1=yF+2.1
- _rh_shell(o,"visor_front_lip",box(-lx_,lx_,ly0,ly1,0,HL),F6,M,.5,4,30)
- for s in (-1,1):
-  _rh_set(cube(o,"visor_rail_%d"%s,(.4,ycf-vy0-1.0,1.0),(s*(vx-.05),(vy0+1.0+ycf)/2,(vz0+vz1)/2),"metal_dark",.1),MD)
- # Control strip on the lip front: black glass, five fan/light buttons, power key, speed LEDs.
- sw=min(28.0,w*.46);zs=HL/2;sh=min(2.6,HL-1.6)
- cube(o,"control_strip",(sw,.5,sh),(0,yF+.3,zs),"glass_ceramic_black",.5)
- bp=2.6;bx0=-sw/2+2.4
- for i in range(5):
-  b=cylinder(o,"control_button_%d"%i,.55,.3,(bx0+i*bp,yF+.15,zs-.2),"stainless",32,.12);b.rotation_euler[0]=math.pi/2
- for i in range(4):
-  b=cylinder(o,"speed_led_%d"%i,.15,.2,(bx0+bp*(1+i),yF+.1,zs+.75),"glass_opal",16,0);b.rotation_euler[0]=math.pi/2
- pk=cylinder(o,"power_key",.8,.3,(sw/2-2.2,yF+.15,zs),"stainless",40,.12);pk.rotation_euler[0]=math.pi/2
- pr=cylinder(o,"power_key_ring",1.05,.2,(sw/2-2.2,yF+.2,zs),"glass_opal",40,.05);pr.rotation_euler[0]=math.pi/2
- # Two LED lamps under the visor slab.
- yl=(ly1+ycf)/2;lx=min(w*.3,vx-3.0)
+ rd=min(7.5,w*.13,d*.17,h*.2);Ps=2*rd+3;zh=h-Ps/2              # duct radius, wall plate, duct axis z
+ HT=min(26.0,h*.49,h-Ps/2-3-(rd+1.2))                           # canopy top (duct deck) height
+ HB=HT*.32;HF=HT*.59                                            # inclined face top / fascia top
+ yt=yF+d*.4                                                     # front edge of the flat duct deck
+ yS=yF+.4                                                       # fascia plane; control strip stands proud of it
+ prof=[(yS+HB,0),(yB,0),(yB,HT),(yt,HT),(yS,HF),(yS,HB)]
+ V=[(x,y,z) for x in (-w/2,w/2) for y,z in prof];n=len(prof)
+ F=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
+ _rh_shell(o,"canopy_shell",V,F,M,.6,4,20)
+ # Inclined intake face: points by distance t down the slope and offset a outward.
+ L=HB*math.sqrt(2);r2=math.sqrt(.5)
+ def S(t,a):return (yS+r2*t-r2*a,HB-r2*t-r2*a)
+ def slab(nm,x,dx,t0,t1,a0,a1,m,bev=.15):
+  y,z=S((t0+t1)/2,(a0+a1)/2);ob=cube(o,nm,(dx,a1-a0,t1-t0),(x,y,z),"stainless",bev);ob.rotation_euler[0]=math.pi/4
+  return _rh_set(ob,m)
+ t0,t1=min(1.0,L*.15),L-min(1.0,L*.15);fl=t1-t0
+ xl=w/2-max(4.5,min(6.0,w*.08));lr=min(1.8,L*.2,(w/2-xl)*.6)
+ fx=xl-lr-2.2
+ for ci,(c0,c1) in enumerate(((-fx,-.5),(.5,fx))):
+  cx=(c0+c1)/2;cw=c1-c0
+  slab("filter_plenum_%d"%ci,cx,cw-.4,t0+.2,t1-.2,-.1,.1,MD,0)
+  slab("filter_frame_top_%d"%ci,cx,cw,t0,t0+.7,-.08,.8,M)
+  slab("filter_frame_bottom_%d"%ci,cx,cw,t1-.7,t1,-.08,.8,M)
+  for s in (-1,1):slab("filter_frame_side_%d_%d"%(ci,s),cx+s*(cw/2-.35),.7,t0,t1,-.08,.8,M)
+  pitch=1.5;nb=max(3,int((cw-2.0)/pitch));span=(nb-1)*pitch
+  for i in range(nb):slab("filter_baffle_%d_%02d"%(ci,i),cx-span/2+i*pitch,.7,t0+.6,t1-.6,-.05,.6,M)
+  slab("filter_pull_tab_%d"%ci,cx,min(5.0,cw*.3),t1-.6,t1-.1,.7,1.25,MD)
  for i,s in enumerate((-1,1)):
-  _rh_set(cylinder(o,"lamp_bezel_%d"%i,1.8,.25,(s*lx,yl,vz0-.025),"metal_dark",40,.2),MD)
-  cylinder(o,"led_lamp_%d"%i,1.35,.3,(s*lx,yl,vz0-.1),"glass_opal",40,.12)
- # Oak wall cabinet above the module, with an overlay lift-up flap.
- zt0=zc-TOP_T;ys0=ycf+FRONT_T+.1;ys1=yB-.05;ysm=(ys0+ys1)/2
- for s,nm in ((-1,"left"),(1,"right")):
-  panel(o,"cabinet_side_"+nm,(PANEL_T,ys1-ys0,zt0-HS+.3),(s*(w/2-PANEL_T/2-.05),ysm,(HS-.2+zt0+.1)/2),C,2.0)
- panel(o,"cabinet_back",(w-2*PANEL_T+.2,.8,zt0-HS+.3),(0,yB-.45,(HS-.2+zt0+.1)/2),C,1.0)
- panel(o,"cabinet_top",(w,yB-ycf,TOP_T),(0,(ycf+yB)/2,zt0+TOP_T/2),C,2.5)
- cfront(o,"cabinet_flap",-w/2,w/2,HS,zt0,ycf,C,"plain","flap","bar_dark",0)
- # Round extraction duct rising from the cabinet top: open pipe, seam beads, hose clamp, flange.
- rc=min(7.5,(yB-ycf)/2-2.5);ycol=(ycf+yB)/2+min(1.5,(yB-ycf)*.05)
- dz0=zt0+1.0;dep=min(5.0,HD*.4)
- # open thin-walled pipe; a dark inner sleeve and backdraft damper read as the duct opening
- pipe=lathe(o,"duct_pipe",[(rc,dz0),(rc,h)],"stainless",64,.4)
- pipe.location=(0,ycol/100,0);_rh_set(pipe,MP)
- sl=lathe(o,"duct_inner_sleeve",[(rc-.42,h-dep),(rc-.42,h-.3)],"rubber_black",64,.25)
- sl.location=(0,ycol/100,0)
- cylinder(o,"duct_backdraft_damper",rc-.6,.3,(0,ycol,h-dep+.15),"rubber_black",64,.1)
- cylinder(o,"duct_damper_spindle",.35,2*rc-1.4,(0,ycol,h-dep+.45),"rubber_black",16,0).rotation_euler[1]=math.pi/2
- _rh_set(cylinder(o,"duct_flange",rc+1.8,.5,(0,ycol,zc+.2),"stainless",64,.15),MP)
- _rh_set(cylinder(o,"duct_top_bead",rc+.18,.5,(0,ycol,h-.3),"stainless",64,.15),MP)
- for i,t in enumerate((.42,.68)):
-  _rh_set(cylinder(o,"duct_seam_%d"%i,rc+.12,.35,(0,ycol,zc+HD*t),"stainless",64,.1),MP)
- zcl=zc+min(2.8,HD*.22)
- _rh_set(cylinder(o,"duct_clamp_band",rc+.3,1.4,(0,ycol,zcl),"metal_dark",64,.2),MD)
- _rh_set(cube(o,"duct_clamp_screw_housing",(1.6,1.4,1.2),(rc+.6,ycol,zcl),"metal_dark",.2),MD)
+  y,z=S(L/2,.1);b=_rh_set(cylinder(o,"lamp_bezel_%d"%i,lr,.3,(s*xl,y,z),"metal_dark",40,.2),MD);b.rotation_euler[0]=math.radians(135)
+  y,z=S(L/2,.22);c=cylinder(o,"led_lamp_%d"%i,lr*.75,.3,(s*xl,y,z),"glass_opal",40,.12);c.rotation_euler[0]=math.radians(135)
+ # Control strip on the fascia: black glass, five fan/light buttons, speed LEDs, power key.
+ sw=min(28.0,w*.46);zs=(HB+HF)/2;sh=max(1.2,min(2.6,HF-HB-1.6))
+ cube(o,"control_strip",(sw,.5,sh),(0,yF+.3,zs),"glass_ceramic_black",.5)
+ bp=2.6;bx0=-sw/2+2.4;br=min(.55,sh*.25)
+ for i in range(5):
+  b=cylinder(o,"control_button_%d"%i,br,.3,(bx0+i*bp,yF+.16,zs-.15),"stainless",32,.12);b.rotation_euler[0]=math.pi/2
+ for i in range(4):
+  b=cylinder(o,"speed_led_%d"%i,.15,.2,(bx0+bp*(1+i)-bp/2,yF+.12,zs+sh*.3),"glass_opal",16,0);b.rotation_euler[0]=math.pi/2
+ pk=cylinder(o,"power_key",min(.8,sh*.32),.3,(sw/2-2.2,yF+.16,zs),"stainless",40,.12);pk.rotation_euler[0]=math.pi/2
+ # Round duct: deck flange + clamp collar, vertical run, seamed 90 degree elbow, run into a wall plate.
+ yc=yt+rd+2.0;R=max(rd+1.2,min(9.5,zh-HT-3,yB-.6-yc-1.5));zb=zh-R
+ path=[(0,yc,HT-.5),(0,yc,zb)]
+ for j in range(1,13):
+  a=math.pi/2*j/12;path.append((0,yc+R-R*math.cos(a),zb+R*math.sin(a)))
+ path.append((0,yB-.3,zh))
+ _rh_shell(o,"duct_pipe",*_rh_sweep(path,rd),MP,.2,2,60)
+ _rh_set(cylinder(o,"duct_deck_flange",rd+1.2,.5,(0,yc,HT+.2),"stainless",64,.15),M)
+ _rh_set(cylinder(o,"duct_collar",rd+.3,min(3.0,zb-HT-.3),(0,yc,HT+min(3.0,zb-HT-.3)/2+.1),"stainless",64,.2),M)
+ def bead(nm,c,t):
+  pts=[(0,c[1]-t[0]*.25,c[2]-t[1]*.25),(0,c[1]+t[0]*.25,c[2]+t[1]*.25)]
+  _rh_shell(o,nm,*_rh_sweep(pts,rd+.15),MP,.1,2,60)
+ for j,a in enumerate((0,math.pi/6,math.pi/3,math.pi/2)):
+  bead("duct_elbow_seam_%d"%j,(0,yc+R-R*math.cos(a),zb+R*math.sin(a)),(math.sin(a),math.cos(a)))
+ # Wall sleeve / mounting plate: from inside the canopy deck up to the item top, so it is one
+ # connected rear bracket (not a loose square) that the elbow enters.
+ zp0=HT-.3;zp1=zh+Ps/2
+ _rh_shell(o,"wall_sleeve_plate",[(x,y,z) for x in (-Ps/2,Ps/2) for y,z in ((yB-.62,zp0),(yB-.02,zp0),(yB-.02,zp1),(yB-.62,zp1))],
+           [(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],M,.2,3,40)
+ for sx in (-1,1):
+  for zz in (zp1-1.4,HT+1.6):
+   sc=cylinder(o,"wall_plate_screw_%d_%d"%(sx,round(zz)),.45,.3,(sx*(Ps/2-1.4),yB-.65,zz),"stainless",24,.1)
+   sc.rotation_euler[0]=math.pi/2;_rh_set(sc,M)
  return o
 
-def _rh_duct_mat():
- # range_hood only (r28): satin copy of the brushed stainless for the duct pipe, rougher so the
- # round pipe does not mirror the oak top as a glassy band.
+def _rh_duct_mat(f="stainless"):
+ # range_hood only: satin copy of the brushed finish for the round duct, rougher so the pipe does
+ # not mirror its surroundings as a glassy band.
  import bpy
- name="Interior/range_hood_duct_stainless"
+ name="Interior/range_hood_duct_"+f
  m=bpy.data.materials.get(name)
  if m is not None:return m
- m=_rh_brushed("stainless").copy();m.name=name
+ m=_rh_brushed(f).copy();m.name=name
  p=next(n for n in m.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
- p.inputs["Roughness"].default_value=.48;m.roughness=.48
+ p.inputs["Roughness"].default_value=.42;m.roughness=.42
  return m
 
 def _rh_mat(name):

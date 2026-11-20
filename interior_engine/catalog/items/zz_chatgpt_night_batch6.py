@@ -631,21 +631,139 @@ def _r28_pile_mat(key,ramp,kind):
  pr.inputs["Sheen Tint"].default_value=rgba(ramp[1])
  return m
 
+# Round-29 (floor_finish only). Review f31: the pile read as speckled sand / felt with no fibre
+# structure and the self-coloured binding vanished, so the carpet read as a flat slab. Now a wool
+# loop-pile (Berber) carpet: 1.2 cm loop rows running along the length, ~7.5 mm loops staggered row
+# to row, a per-row yarn tone and elongated Berber flecks (2.5 cm cells) that sit in the rows, so the
+# direction reads at catalog distance; finished with a distinctly darker woven cotton twill tape
+# (3.2 cm) held by a neat line of contrasting lock stitches along its inner half.
+_R29_CARPET={"linen":{"pile":("#76634A","#C2B190"),"fleck":("#5A4838","#E3D8C2"),
+                      "tape":("#3E3126","#5A4838"),"thread":("#D6C8AC","#E9DFCA")},
+             "metal_dark":{"pile":("#2F2D2B","#75726C"),"fleck":("#1E1D1C","#9E9A93"),
+                           "tape":("#1D1C1B","#33312F"),"thread":("#8C8881","#A6A29A")}}
+
+def _r29_carpet_mat(key,tones,kind):
+ """Form-local wool loop-pile ('pile') or cotton twill tape ('tape') material, built from scratch
+ (floor_finish only). The first noise node sets the export bake tile (pile 300/500 = 0.6 m, tape
+ 300/1500 = 0.2 m); row / loop / fleck pitches divide the half tile, so the seamless wrap keeps them."""
+ import bpy as _b
+ from interior_engine.materials.pbr import rgba
+ name="Interior/"+key;m=_b.data.materials.get(name)
+ if m is not None:return m
+ m=_b.data.materials.new(name);m.use_nodes=True
+ nt=m.node_tree;ns,lk=nt.nodes,nt.links;ns.clear()
+ out=ns.new("ShaderNodeOutputMaterial");pr=ns.new("ShaderNodeBsdfPrincipled")
+ lk.new(pr.outputs["BSDF"],out.inputs["Surface"])
+ pos=ns.new("ShaderNodeNewGeometry").outputs["Position"]
+ def noise(scale,detail):
+  n=ns.new("ShaderNodeTexNoise");n.inputs["Scale"].default_value=scale;n.inputs["Detail"].default_value=detail
+  n.inputs["Roughness"].default_value=.5;lk.new(pos,n.inputs["Vector"]);return n.outputs["Fac"]
+ def op(o,a,b=None,clamp=False):
+  n=ns.new("ShaderNodeMath");n.operation=o;n.use_clamp=clamp
+  for i,v in enumerate((a,b)):
+   if v is None:continue
+   if isinstance(v,(int,float)):n.inputs[i].default_value=v
+   else:lk.new(v,n.inputs[i])
+  return n.outputs[0]
+ def madd(x,a,b):
+  n=ns.new("ShaderNodeMath");n.operation="MULTIPLY_ADD";lk.new(x,n.inputs[0])
+  n.inputs[1].default_value=a;n.inputs[2].default_value=b;return n.outputs[0]
+ def white(x,y):
+  c=ns.new("ShaderNodeCombineXYZ");lk.new(x,c.inputs[0]);lk.new(y,c.inputs[1])
+  w=ns.new("ShaderNodeTexWhiteNoise");w.noise_dimensions="3D";lk.new(c.outputs[0],w.inputs["Vector"])
+  return w.outputs["Value"]
+ def arch(f,pw):   # 0 at the cell edges, 1 mid-cell
+  return op("POWER",op("SINE",op("MULTIPLY",f,math.pi)),pw)
+ def ramp(fac,lo,hi,p0,p1):
+  r=ns.new("ShaderNodeValToRGB");e=r.color_ramp.elements
+  e[0].position,e[0].color=p0,rgba(lo);e[1].position,e[1].color=p1,rgba(hi)
+  lk.new(fac,r.inputs["Fac"]);return r.outputs["Color"]
+ def mixc(fac,a,hexcol):
+  n=ns.new("ShaderNodeMixRGB");n.blend_type="MIX";lk.new(fac,n.inputs[0])
+  lk.new(a,n.inputs[1]);n.inputs[2].default_value=rgba(hexcol);return n.outputs[0]
+ sep=ns.new("ShaderNodeSeparateXYZ");lk.new(pos,sep.inputs[0]);X,Y=sep.outputs[0],sep.outputs[1]
+ bump=ns.new("ShaderNodeBump");lk.new(bump.outputs["Normal"],pr.inputs["Normal"])
+ if kind=="pile":
+  fib=noise(500.0,2.0)                                   # FIRST noise: ~2 mm fibre ends, 0.6 m tile
+  ry=op("MULTIPLY",Y,250.0/3.0)                         # 1.2 cm loop rows along X
+  rid=op("FLOOR",ry);row=arch(op("FRACT",ry),1.0)
+  lx=op("ADD",op("MULTIPLY",X,400.0/3.0),op("MULTIPLY",rid,.5))  # 7.5 mm loops, half-staggered
+  loop=arch(op("FRACT",lx),.7)
+  h=op("ADD",op("MULTIPLY",row,madd(loop,.32,.68)),madd(fib,.16,-.08))
+  rtone=white(rid,op("MULTIPLY",rid,0.0))                # per-row yarn tone
+  hz=noise(60.0,2.0)                                     # gentle ~1.5 cm heather
+  c=op("ADD",op("ADD",madd(h,.72,.12),madd(rtone,.14,-.07)),madd(hz,.10,-.05),clamp=True)
+  col=ramp(c,tones["pile"][0],tones["pile"][1],.08,.92)
+  fx=op("ADD",op("MULTIPLY",X,40.0),op("MULTIPLY",rid,.37))   # 2.5 cm fleck cells in each row
+  cell=white(op("FLOOR",fx),rid);shape=op("MULTIPLY",arch(op("FRACT",fx),.6),row)
+  dk=op("MULTIPLY",op("GREATER_THAN",cell,.95),shape);lt=op("MULTIPLY",op("LESS_THAN",cell,.03),shape)
+  col=mixc(op("MULTIPLY",dk,.5),col,tones["fleck"][0]);col=mixc(op("MULTIPLY",lt,.4),col,tones["fleck"][1])
+  lk.new(col,pr.inputs["Base Color"]);lk.new(h,bump.inputs["Height"])
+  bump.inputs["Strength"].default_value=1.0;bump.inputs["Distance"].default_value=.0035
+  pr.inputs["Roughness"].default_value=.95;pr.inputs["Sheen Weight"].default_value=.3
+  pr.inputs["Sheen Roughness"].default_value=.55;pr.inputs["Sheen Tint"].default_value=rgba(tones["pile"][1])
+ else:
+  fib=noise(1500.0,2.0)                                  # FIRST noise: 0.2 m tile
+  tw=ns.new("ShaderNodeTexWave");tw.wave_type="BANDS";tw.bands_direction="DIAGONAL"
+  tw.inputs["Scale"].default_value=2*math.pi/(20*.0028);tw.inputs["Distortion"].default_value=.3
+  lk.new(pos,tw.inputs["Vector"])                        # ~2.8 mm cotton twill ribs
+  h=op("ADD",op("MULTIPLY",tw.outputs["Fac"],.75),op("MULTIPLY",fib,.25))
+  col=ramp(madd(h,.6,.2),tones["tape"][0],tones["tape"][1],.1,.9)
+  lk.new(col,pr.inputs["Base Color"]);lk.new(h,bump.inputs["Height"])
+  bump.inputs["Strength"].default_value=.6;bump.inputs["Distance"].default_value=.0008
+  pr.inputs["Roughness"].default_value=.82;pr.inputs["Sheen Weight"].default_value=.12
+  pr.inputs["Sheen Tint"].default_value=rgba(tones["tape"][1]);pr.inputs["Specular IOR Level"].default_value=.35
+ return m
+
+def _r29_tape_v(u,a,hz,e):
+ """Height (cm) of the _r14_binding superellipse section's upper surface at offset u from the
+ tape centre line (|u| <= a)."""
+ c=min(1.0,abs(u)/a)**(1.0/e);s_=math.sqrt(max(0.0,1-c*c))
+ return hz+hz*s_**e
+
+def _r29_stitches(parent,part,w,d,off,rc,z,mat,pitch=.9,ln=.56,wd=.15,th=.12):
+ """Neat lock stitches: small thread capsules (8-vertex tapered boxes) every ~`pitch` cm along a
+ rounded rectangle `off` cm inside the carpet edge, centred at height z (floor_finish only)."""
+ hx,hy,r=w/2-off,d/2-off,rc-off;poly=[]
+ for sx,sy,a0 in ((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)):
+  for k in range(17):
+   t=math.radians(a0+90*k/16);poly.append((sx*(hx-r)+r*math.cos(t),sy*(hy-r)+r*math.sin(t)))
+ poly.append(poly[0]);cum=[0.0]
+ for (x0,y0),(x1,y1) in zip(poly,poly[1:]):cum.append(cum[-1]+math.hypot(x1-x0,y1-y0))
+ L=cum[-1];n=int(L//pitch);V=[];F=[];seg=0
+ for k in range(n):
+  s=(k+.5)*L/n
+  while cum[seg+1]-cum[seg]<1e-9 or cum[seg+1]<s:seg+=1
+  (x0,y0),(x1,y1)=poly[seg],poly[seg+1];sl=cum[seg+1]-cum[seg];f=(s-cum[seg])/sl
+  cx,cy=x0+(x1-x0)*f,y0+(y1-y0)*f;tx,ty=(x1-x0)/sl,(y1-y0)/sl;nx_,ny_=-ty,tx
+  b=len(V)
+  for dz in (-th/2,th/2):
+   hl=ln/2*(1 if dz<0 else .9);hw=wd/2*(1 if dz<0 else .75)
+   for sl_,sw in ((-1,-1),(1,-1),(1,1),(-1,1)):
+    V.append((cx+tx*sl_*hl+nx_*sw*hw,cy+ty*sl_*hl+ny_*sw*hw,z+dz))
+  F+=[(b,b+3,b+2,b+1),(b+4,b+5,b+6,b+7),(b,b+1,b+5,b+4),(b+1,b+2,b+6,b+5),(b+2,b+3,b+7,b+6),(b+3,b,b+4,b+7)]
+ me=bpy.data.meshes.new(part);me.from_pydata([(x/100,y/100,zz/100) for x,y,zz in V],[],F);me.update()
+ ob=bpy.data.objects.new(part,me);bpy.context.collection.objects.link(ob);attach(ob,parent,part)
+ return _r11_finish_mesh(ob,me,mat,30)
+
 def floor_finish(p):
  from interior_engine.catalog.items._decor import mesh_object
  w,d=p["width"],p["depth"];o=root("floor_finish_carpet")
- fin=p["finish"] if p["finish"] in _R28_CARPET else "linen"
- tones=_R28_CARPET[fin]
- mf=_r28_pile_mat("carpet_pile_r28_"+fin,tones["field"],"pile")
- mt=_r28_pile_mat("carpet_tape_r28_"+fin,tones["binding"],"tape")
+ fin=p["finish"] if p["finish"] in _R29_CARPET else "linen"
+ tones=_R29_CARPET[fin]
+ mf=_r29_carpet_mat("carpet_berber_r29_"+fin,tones,"pile")
+ mt=_r29_carpet_mat("carpet_twill_tape_r29_"+fin,tones,"tape")
+ mth=_r11_mat("wool_rug","carpet_thread_r29_"+fin,ramp=tones["thread"],rough=.6)
  # backing / primary-backing body (hidden under the pile and the binding)
  body=cube(o,"carpet_body",(w-3.0,d-3.0,1.0),(0,0,.5),"wool_rug",0)
  bv=body.modifiers.new("soft_pile_edge","BEVEL");bv.width=.0035;bv.segments=4
  body.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
  _r11_use(body,mt)
- # one continuous cut-pile sheet; rim (inset 1.3 cm) tucks under the binding into the body top,
- # then rolls softly up over 2 cm to the 2.0 cm pile surface (above the 1.5 cm tape)
- RIM,RISE=1.3,2.0
+ # binding tape: 3.2 cm wide (a=1.6), 1.7 cm tall, outer edge exactly at w/2, d/2
+ A,HZ,E,RC=1.6,.85,.7,4.0
+ # one continuous loop-pile sheet; its rim (2.4 cm in) tucks under the tape, emerges from the
+ # tape's inner edge at about half its height and rolls softly up to the 2.0 cm pile surface
+ RIM,RISE=2.4,2.0
  a,b=w/2-RIM,d/2-RIM
  st=max(.9,math.sqrt(w*d/40000.0))
  nx,ny=max(2,math.ceil(2*a/st))+1,max(2,math.ceil(2*b/st))+1
@@ -653,11 +771,11 @@ def floor_finish(p):
  raw=[];lo,hi=1e9,-1e9
  for j,y in enumerate(Y):
   for i,x in enumerate(X):
-   h=_r12_hash(i*1.37+5.1,j*2.11-3.7)          # +-0.8 mm per-tuft relief only (no nap swirls)
+   h=_r12_hash(i*1.37+5.1,j*2.11-3.7)          # +-0.8 mm per-loop relief
    lo,hi=min(lo,h),max(hi,h);raw.append((x,y,h))
  V=[]
  for x,y,h in raw:
-  z=1.84+.16*(h-lo)/(hi-lo)                    # pile tips 1.84-2.00 cm: even, level cut pile
+  z=1.84+.16*(h-lo)/(hi-lo)
   t=min(a-abs(x),b-abs(y))
   z=.96+(z-.96)*_r12_ss(t/RISE)
   V.append((x,y,z))
@@ -665,10 +783,12 @@ def floor_finish(p):
  for j in range(ny-1):
   for i in range(nx-1):
    k=j*nx+i;F.append((k,k+1,k+nx+1,k+nx))
- sheet=mesh_object(o,"cut_pile",V,F,["wool_rug"],smooth=True)
+ sheet=mesh_object(o,"loop_pile",V,F,["wool_rug"],smooth=True)
  sheet.data.materials[0]=mf
- # rounded self-coloured binding tape (outer edge exactly at w/2, d/2; 1.5 cm tall, 2.2 cm wide)
- _r14_binding(o,"edge_binding",w,d,mt,a=1.1,hz=.75,rc=3.0,e=.7)
+ _r14_binding(o,"edge_binding",w,d,mt,a=A,hz=HZ,rc=RC,e=E)
+ # lock-stitch line along the inner half of the tape top (u = -0.42 a from the tape centre)
+ U=-.42*A
+ _r29_stitches(o,"binding_stitches",w,d,A-U,RC,_r29_tape_v(U,A,HZ,E)+.01,mth)
  return o
 
 def air_conditioner(p):
