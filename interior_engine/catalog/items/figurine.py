@@ -40,7 +40,7 @@ def _glazes(body):
  sash=material_variant("ceramic_sage","figurine_sash_r26_"+body,ramp=sramp,rough=.5,noise_scale=140,bump_strength=.05)
  s=material_variant("ceramic_bisque","figurine_bisque_r26",ramp=("#B49B7E","#CDB89B"),rough=.82,noise_scale=260,bump_strength=.08)
  hair=material_variant("ceramic_charcoal","figurine_hair_r26",ramp=("#34322F","#4A4743"),rough=.6,noise_scale=260,bump_strength=.06)
- lips=material_variant("ceramic_bisque","figurine_lips_r26",ramp=("#9C6252","#B2786A"),rough=.6,noise_scale=260,bump_strength=.04)
+ lips=material_variant("ceramic_bisque","figurine_lips_r28",ramp=("#91503F","#A96253"),rough=.6,noise_scale=260,bump_strength=.04)
  return {"dress":d,"skin":s,"hair":hair,"lips":lips,"sash":sash}
 
 
@@ -230,6 +230,14 @@ def _on_face(pts,inset):
  return [(x,_head_y(x,z)+inset,z) for x,z in pts]
 
 
+def _scale(geo,pivot,k):
+ return [tuple(c+(v-c)*k for v,c in zip(p,pivot)) for p in geo[0]],geo[1]
+
+
+def _shift(geo,d):
+ return [_v(p,d) for p in geo[0]],geo[1]
+
+
 def _drop(geo):
  return [(x,y,z-HEAD_DROP) for x,y,z in geo[0]],geo[1]
 
@@ -243,19 +251,19 @@ def _figure_parts():
  secs=[(-.1,0,0),(-.1,3.22,2.58),(0.0,3.4,2.72),(.18,3.5,2.8),(.42,3.48,2.78),(.7,3.38,2.7),
        (1.1,3.3,2.62),(2.0,3.15,2.49),(3.0,3.0,2.36),(4.0,2.87,2.25),(5.0,2.74,2.15),(6.0,2.62,2.05),
        (7.0,2.5,1.95),(8.0,2.37,1.85),(9.0,2.25,1.75),(10.0,2.12,1.65),(11.0,2.0,1.55),(11.8,1.86,1.44),
-       (12.6,1.7,1.3),(13.5,1.68,1.28),(14.5,1.8,1.33),(15.5,1.98,1.4),(16.5,2.14,1.45),(17.4,2.3,1.42),
-       (18.1,2.42,1.36),(18.55,2.3,1.25),(18.9,2.0,1.12),(19.2,1.6,1.0),(19.5,1.2,.92),(NECKLINE,1.0,.88,0.0),
-       (20.2,.88,.8,.04),(20.6,.8,.75,.07),(21.0,.78,.74,.08),(21.6,.77,.73,.08),(21.7,0,0,.08)]
+       (12.6,1.7,1.3),(13.5,1.68,1.28),(14.5,1.82,1.33),(15.5,2.02,1.4),(16.5,2.22,1.46),(17.4,2.44,1.43),
+       (18.1,2.6,1.37),(18.55,2.46,1.26),(18.9,2.12,1.13),(19.2,1.68,1.02),(19.5,1.24,.94),(NECKLINE,1.02,.9,0.0),
+       (20.2,.96,.87,.05),(20.6,.93,.86,.07),(21.0,.92,.86,.1),(21.6,.9,.84,.12),(21.7,0,0,.12)]
  def folds(z,a):
   # Deeper, slightly twisting fabric folds falling from under the sash (zero mean), strongest at the hem.
-  amp=0.0 if z>12.4 else .105*min(1.0,(12.4-z)/9.5)**.9
+  amp=0.0 if z>12.4 else .125*min(1.0,(12.4-z)/9.5)**.9
   ph=a+.03*z
   return amp*(.6*math.cos(8*ph+.3)+.4*math.cos(13*ph+1.7))
  body=_loft_geo(secs,192,folds)
  parts=[("figure_body",body,"dress",lambda fv:1 if min(v[2] for v in fv)>=NECKLINE-1e-6 else 0)]
  # Stand-up rolled collar at the neckline (shortens the bare neck, finishes the bodice edge).
- collar=[(19.55,0,0,0.0),(19.55,1.36,.98,0.0),(19.7,1.4,1.06,.01),(20.0,1.13,.98,.04),(20.3,1.0,.9,.06),
-         (20.4,.92,.84,.07),(20.44,.8,.74,.07),(20.44,0,0,.07)]
+ collar=[(19.55,0,0,0.0),(19.55,1.44,1.04,0.0),(19.75,1.5,1.12,.01),(20.15,1.25,1.06,.04),(20.5,1.12,1.0,.06),
+         (20.68,1.06,.96,.07),(20.74,.99,.91,.07),(20.74,0,0,.07)]
  parts.append(("collar",_loft_geo(collar,128),"dress",None))
  # Tied sash at the high waist: a proud band with a knot and two falling tails at the back.
  sash=[(12.62,0,0),(12.62,1.76,1.35),(12.68,1.86,1.43),(12.98,1.83,1.41),(13.04,1.73,1.33),(13.04,0,0)]
@@ -264,35 +272,47 @@ def _figure_parts():
  for s in (-1,1):
   parts.append(("sash_tail_"+("left" if s<0 else "right"),
                 _sweep_geo([(s*.08,1.45,12.72),(s*.22,1.5,12.0),(s*.32,1.58,11.2)],[.12,.11,.1],16,16),"sash",None))
- # Round-27 (review: tubular torso/arms, crude finger stacks). Tapered bell sleeves grow out of a
- # rounded shoulder line, narrow at the elbow and flare toward the wrists, where the two sleeve
- # mouths meet and merge at the front; the hands are tucked inside, with only one smooth clasped
- # bisque mass showing between the sleeve ends.
+ # Round-28 (review: sausage-tube arms fused to the torso, tiny hands). Shaped bell sleeves: a full
+ # sleeve cap on wider shoulders, a slimmer upper arm standing clear of the waist (visible gap at
+ # the elbow), then flaring to wide sleeve mouths finished with a rolled cuff. The two clasped
+ # hands (one resting over the other, thumb on top) sit proud in front of the cuffs.
  for s in (-1,1):
   tag="left" if s<0 else "right"
-  ctrl=[(s*1.9,.05,18.4),(s*2.5,.1,17.5),(s*2.55,-.05,15.7),(s*1.6,-1.2,14.4),(s*.35,-1.55,14.15)]
-  parts.append(("arm_"+tag,_sweep_geo(ctrl,[.6,.55,.46,.52,.66],40,48),"dress",None))
- parts.append(("hands_clasped",_ellipsoid_geo((0,-2.13,14.12),(.42,.3,.36),48,18),"skin",None))
+  ctrl=[(s*2.15,.05,18.45),(s*2.78,.12,17.4),(s*2.82,0,15.8),(s*1.8,-1.25,14.45),(s*.78,-1.62,14.22)]
+  parts.append(("arm_"+tag,_sweep_geo(ctrl,[.74,.58,.5,.68,.92],48,56),"dress",None))
+  tv=_norm((-s*1.02,-.37,-.23))
+  parts.append(("cuff_"+tag,_torus_geo(_v((s*.78,-1.62,14.22),tv,.05),tv,.86,.17,48,14),"dress",None))
+ parts.append(("hand_lower",_ellipsoid_geo((0,-2.36,14.04),(.78,.44,.36),48,18),"skin",None))
+ parts.append(("hand_upper",_ellipsoid_geo((.06,-2.54,14.32),(.7,.4,.32),48,18),"skin",None))
+ parts.append(("thumb",_ellipsoid_geo((-.46,-2.86,14.46),(.24,.14,.16),24,10),"skin",None))
  # Head group (tilted 6 degrees down, serene): sculpted head with jaw and chin, a soft nose,
  # painted closed eyes and brows, rose lips, and charcoal hair combed back into a coiled bun.
- D=HEAD_DROP;piv=(0,.08,21.0-D)
- def T(geo):return _tilt(_drop(geo),piv,6)
+  # Round-28 (review: head poking forward on a thin neck, tiny face): the head is now upright (2
+ # degree nod), set back over the fuller neck and 10% larger, with larger face features.
+ D=HEAD_DROP;piv=(0,.08,21.0-D);spiv=(0,.08,20.95-D)
+ def P(geo):return _shift(_scale(_tilt(geo,piv,2),spiv,1.1),(0,.22,.15))
+ def T(geo):return P(_drop(geo))
  hs=_head_secs([(z-D,rx,ry,cy) for z,rx,ry,cy in HEAD_SECS])
- parts.append(("head",_tilt(_loft_geo(hs,160),piv,6),"skin",None))
- parts.append(("hair_cap",_tilt(_hair_cap_geo(hs),piv,6),"hair",None))
- parts.append(("nose",T(_ellipsoid_geo((0,-1.2,22.45),(.14,.2,.34),32,12)),"skin",None))
+ parts.append(("head",P(_loft_geo(hs,160)),"skin",None))
+ parts.append(("hair_cap",P(_hair_cap_geo(hs)),"hair",None))
+ parts.append(("nose",T(_ellipsoid_geo((0,-1.2,22.45),(.17,.24,.4),32,12)),"skin",None))
  for s in (-1,1):
-  tag="left" if s<0 else "right";xc=s*.44
-  lid=[(xc+.2*u,22.68-.055*(1-u*u)) for u in (-1,-.6,-.2,.2,.6,1)]
-  parts.append(("eye_"+tag,T(_sweep_geo(_on_face(lid,.03),[.05]*6,12,16)),"hair",None))
-  brow=[(s*(.16+.46*t),22.93+.07*math.sin(math.pi*t)-.03*t) for t in (0,.25,.5,.75,1)]
-  parts.append(("brow_"+tag,T(_sweep_geo(_on_face(brow,.025),[.045,.05,.05,.045,.035],12,16)),"hair",None))
- parts.append(("lip_upper",T(_ellipsoid_geo((0,_head_y(0,21.9)+.045,21.9),(.21,.08,.062),24,10)),"lips",None))
- parts.append(("lip_lower",T(_ellipsoid_geo((0,_head_y(0,21.79)+.045,21.79),(.17,.08,.066),24,10)),"lips",None))
+  tag="left" if s<0 else "right"
+  xc=s*.45
+  lid=[(xc+.25*u,22.68-.085*(1-u*u)) for u in (-1,-.6,-.2,.2,.6,1)]
+  parts.append(("eye_"+tag,T(_sweep_geo(_on_face(lid,.035),[.06,.072,.075,.075,.072,.06],12,16)),"hair",None))
+  brow=[(s*(.14+.5*t),22.97+.09*math.sin(math.pi*t)-.04*t) for t in (0,.25,.5,.75,1)]
+  parts.append(("brow_"+tag,T(_sweep_geo(_on_face(brow,.03),[.055,.065,.065,.058,.045],12,16)),"hair",None))
+ parts.append(("lip_upper",T(_ellipsoid_geo((0,_head_y(0,21.93)+.05,21.93),(.27,.1,.08),24,10)),"lips",None))
+ parts.append(("lip_lower",T(_ellipsoid_geo((0,_head_y(0,21.77)+.05,21.77),(.23,.1,.085),24,10)),"lips",None))
  # Smooth low chignon blending into the back of the cap (same glaze, no seam).
  bz=22.45
  parts.append(("hair_bun",T(_ellipsoid_geo((0,_head_y(0,bz,True)+.3,bz),(.62,.42,.5),48,18)),"hair",None))
- return parts
+ # Round-28 (review: figure slightly off-centre on the plinth): centre the whole figure's plan
+ # extent exactly on the plinth axis.
+ xs=[v[0] for _p,(vs,_f),_r,_fr in parts for v in vs];ys=[v[1] for _p,(vs,_f),_r,_fr in parts for v in vs]
+ off=(-(min(xs)+max(xs))/2,-(min(ys)+max(ys))/2,0)
+ return [(pn,_shift(g,off),r,fr) for pn,g,r,fr in parts]
 
 
 def small(p):

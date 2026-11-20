@@ -459,7 +459,8 @@ def _whip_cord(o, part, R0, wc, th, amp, wrap_pitch, mat):
     m, per = 16, 8                                     # section points, samples per wrap
     wraps = max(24, int(round(2 * math.pi * R0 / wrap_pitch)))
     seg = wraps * per
-    rc, a, hc, e = R0 - wc / 2, wc / 2 - amp, (th - amp) / 2, .8
+    # r28: flatter-shouldered core (e .8 -> .6) so the cord meets the pile high, not in a moat
+    rc, a, hc, e = R0 - wc / 2, wc / 2 - amp, (th - amp) / 2, .6
     sec = []
     for q in range(m):
         t = -math.pi / 2 + 2 * math.pi * q / m
@@ -552,19 +553,22 @@ def _cut_pile(m, tuft_scale=230.0, bump_d=.0028):
     tone = wsum((.6, r1), (.4, r2))                               # per-tuft yarn shade
     d3, r3 = tufts(tuft_scale * .37, (.511, .073, 0.0))           # ~1.2 cm tuft clusters (catalogue distance)
     fibre = noise(1400.0, 3.0, .6).outputs["Fac"]                 # fibre ends
-    mottle.inputs["Scale"].default_value = 18.0
-    heath = noise(3.6, 3.0, .55).outputs["Fac"]                   # ~25 cm abrash within the tile
-    fac = wsum((.16, mottle.outputs["Fac"]), (.10, heath), (.16, tone), (.24, r3), (.10, d3), (.14, tuft), (.10, fibre))
+    # r28 (review f30: blotchy abrash noise, repeating star-like marks): the ~25 cm heather was
+    # larger than the baked tile (~20 cm, set by this first noise's scale), so the crossfade drew
+    # blotches that repeated every tile. Only an even, fine yarn texture remains: tufts, per-tuft
+    # shade and fibre ends (all <= 1.2 cm), with a faint ~4 cm heather well inside the tile.
+    mottle.inputs["Scale"].default_value = 15.0
+    fac = wsum((.03, mottle.outputs["Fac"]), (.24, tone), (.14, r3), (.10, d3), (.31, tuft), (.18, fibre))
     for s in list(ramp.inputs["Fac"].links):
         lk.remove(s)
     lk.new(fac, ramp.inputs["Fac"])
     e = ramp.color_ramp.elements
-    e[0].position = .18; e[-1].position = .84
+    e[0].position = .26; e[-1].position = .74   # r28: crisper tuft / parting contrast (fine grain only)
     h = wsum((.50, tuft), (.20, fibre), (.12, tone), (.18, d3))
     for s in list(bump.inputs["Height"].links):
         lk.remove(s)
     lk.new(h, bump.inputs["Height"])
-    bump.inputs["Strength"].default_value = .75; bump.inputs["Distance"].default_value = bump_d
+    bump.inputs["Strength"].default_value = .95; bump.inputs["Distance"].default_value = bump_d
     for _ in range(5):                                            # stock 3 mm cells / old mix: unused
         for n in list(ns):
             if n.type in ("TEX_VORONOI", "MIX_RGB", "MIX", "MATH") and not any(o.is_linked for o in n.outputs):
@@ -594,7 +598,9 @@ def _build_round(o, D, p):
     def wool(base, key, ramp, bump=.0025):
         m = material_variant(base, key, ramp=ramp, bump_strength=1.0, bump_distance=bump)
         pb = next(nd for nd in m.node_tree.nodes if nd.type == "BSDF_PRINCIPLED")
-        pb.inputs["Sheen Weight"].default_value = .06
+        # r28 (review f30: no fibre shading at grazing angles): a real wool sheen, tinted with the
+        # yarn's own light shade (so it lifts the colour instead of bleaching it).
+        pb.inputs["Sheen Weight"].default_value = .22
         pb.inputs["Sheen Tint"].default_value = rgba(ramp[1])
         return m
 
@@ -603,25 +609,30 @@ def _build_round(o, D, p):
     # r27 (review r26: loop lattice = rubber bath mat; one flat sage): irregular low cut pile with
     # heathered yarn, plus a second, ~5 % deeper dye lot laid in as soft large-scale abrash patches
     # (stochastic per-triangle dither across ~15 cm transitions, so no hard outline).
-    fmat = _cut_pile(wool(field, "rug_round27_field_" + cw, framp, .0028)) if framp else create(field)
-    amat = _cut_pile(wool(field, "rug_round27_abrash_" + cw, tuple(_shade(c, .95) for c in framp), .0028)) if framp else fmat
+    # r28 (review f30: blotchy abrash patches): one even dye lot, no per-triangle abrash dither.
+    fmat = _cut_pile(wool(field, "rug_round28_field_" + cw, framp, .0032)) if framp else create(field)
     if cw in ("charcoal", "jute"):
         er = eramp
     else:
-        er = tuple(_shade(c, .86) for c in framp)
-    emat = wool(field if field != "jute_rug" else "wool_rug_charcoal", "rug_round26_edge_" + cw, er, .004)
+        er = tuple(_shade(c, .9) for c in framp)       # r28: self-coloured, only a shade deeper
+    emat = wool(field if field != "jute_rug" else "wool_rug_charcoal", "rug_round28_edge_" + cw, er, .004)
     bmat = create(border)
     R0 = D / 2
     whipped = edge == "whipped"
     bw = min(3.0, R0 * .08) if whipped else min(3.6, R0 * .12)   # edge width
-    bh = th if whipped else th * .7                    # edge height
+    # r28 (review f30: the 1.4 cm cord stood far above a ~0.3 cm pile = a tray with a raised lip):
+    # the pile is now the full thickness (tips at `thickness`, ~1.2 cm of pile over the backing),
+    # and the edge binding stops 1.2 mm BELOW the pile tips. The pile rolls down into the binding
+    # only over its last ~2 cm (a stitched seam, not a moat), ending inside the cord.
+    et = th - .12                                      # edge binding top, just below the pile top
+    bh = et
     ri = R0 - bw
-    pk = th - .1 if whipped else th                    # tallest tuft (whipped: the cord is the top)
-    amp = min(.26, th * .19)                           # pile relief (2.6 mm at 1.4 cm): even cut pile
-    zr = min(.3 * th, .4 * bh)                         # pile height where it tucks under the edge
+    pk = th                                            # tallest tuft = thickness (bbox top)
+    amp = min(.10, th * .08)                           # fine, even tuft relief (no large undulation)
+    zr = max(.3, et - .38)                             # pile height where it ends inside the edge
+    re = ri + (1.0 if whipped else .4)                 # pile sheet end radius (inside the edge)
     band = min(p["border_width"], D * .25) if p["pattern"] == "border" else 0.0
     rf = ri - band                                     # field radius
-    acc = None   # r26: no carved channels (they read as concentric banding artefacts)
     top = max(.08, zr - .12)                           # hidden backing, below the pile everywhere
     n = 96
     back = slab(o, "pile", [((ri - .05) * math.cos(2 * math.pi * k / n), (ri - .05) * math.sin(2 * math.pi * k / n)) for k in range(n)],
@@ -629,32 +640,21 @@ def _build_round(o, D, p):
     back.data.materials[0] = bmat if band else fmat
 
     def zfun(x, y, rr):
-        s = _ss((ri - rr) / 2.2)                       # dip to zr at the edge lip
-        v = .3 * _noise(x, y, 1.7) + .3 * _noise(x + 39.5, y - 301.1, 7.0) + .4 * _noise(y - 11.3, x + 7.7, 38.0)
+        s = _ss((re - rr) / 1.6)                       # roll down into the binding at the rim
+        v = .6 * _noise(x, y, 1.1) + .4 * _noise(x + 39.5, y - 301.1, 3.2)
         z = pk - amp + amp * v
         if band:
             z -= .22 * th * _ss((rr - rf + .5) / 1.0)  # the border band sits lower
-        if acc:
-            for rb_ in acc:                            # soft carved channels (high-low pile)
-                z -= .5 * _ss(1 - abs(rr - rb_) / 1.4)
         return zr + s * (z - zr)
 
     def matfun(rr):
         return 1 if band and rr > rf else 0
 
-    def abrash(slot, x, y):                            # field faces only: soft dye-lot patches
-        if slot != 0 or amat is fmat:
-            return slot
-        a = .7 * _noise(x + 211.0, y - 57.0, 60.0) + .3 * _noise(y + 93.0, x + 18.0, 27.0)
-        return 2 if _hash(int(math.floor(x * 7.3 + 1e4)), int(math.floor(y * 7.3 + 1e4))) < _ss((a - .35) / .4) else 0
-
-    sheet = _tuft_disc(o, "surface_relief", ri + (.8 if whipped else .4), zfun, matfun, [field, border, field],
-                       dr=.5, dt=.65, facefun=abrash)
+    sheet = _tuft_disc(o, "surface_relief", re, zfun, matfun, [field, border], dr=.5, dt=.65)
     sheet.data.materials[0] = fmat
     sheet.data.materials[1] = bmat if band else fmat
-    sheet.data.materials[2] = amat
     if whipped:
-        ring = _whip_cord(o, "edge_binding", R0, bw, th, min(.26, th * .19), 1.9, field)
+        ring = _whip_cord(o, "edge_binding", R0, bw, et, min(.24, th * .17), 1.9, field)
     else:
         g = R0 - bw * .68                              # stitch groove
         sec = [(ri, 0.0), (R0 - .3, 0.0), (R0 - .06, .2 * bh), (R0, .5 * bh), (R0 - .1, .8 * bh), (R0 - .4, .97 * bh),

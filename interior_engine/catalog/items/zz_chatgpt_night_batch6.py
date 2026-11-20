@@ -570,37 +570,96 @@ def _r27_pile_mat(key,ramp,kind):
  pr.inputs["Sheen Tint"].default_value=rgba(ramp[1])
  return m
 
+# Round-28 (floor_finish only). Review f30: the pile read as blotchy camouflage mottling on a rigid
+# slab, and the dark binding read as a separate rim / plastic tray. Now: no cm-scale noise at all in
+# the pile - only an even ~9 mm tuft speckle x ~3 mm fibre texture, with a mild
+# (+-4 %) yarn heather; geometry carries only +-0.8 mm per-tuft relief (no nap swirls); the binding is a
+# self-coloured tape a shade deeper than the pile, rounder in section and 1.5 cm tall, so it sits
+# below the 2.0 cm pile surface, which rolls softly down into it.
+_R28_CARPET={"linen":{"field":("#7A664C","#C0AC8C"),"binding":("#83705A","#A38F72")},
+             "metal_dark":{"field":("#3A3836","#6C6964"),"binding":("#3E3C3A","#5B5955")}}
+
+def _r28_pile_mat(key,ramp,kind):
+ """Form-local wool cut-pile variant (floor_finish only). 'pile': ~4 mm tuft cells x ~3 mm fibre
+ noise, mild +-4 % heather at ~1.5 cm; 'tape': fine woven binding tape."""
+ import bpy as _b
+ from interior_engine.materials.pbr import rgba
+ m=_b.data.materials.get("Interior/"+key)
+ if m is not None:return m
+ m=_r11_mat("wool_rug",key,ramp=ramp)
+ nt=m.node_tree;ns,lk=nt.nodes,nt.links
+ pos=next(n for n in ns if n.type=="NEW_GEOMETRY").outputs["Position"]
+ mot=next(n for n in ns if n.type=="TEX_NOISE")
+ vor=next(n for n in ns if n.type=="TEX_VORONOI")
+ inv=next(n for n in ns if n.type=="MATH" and n.operation=="SUBTRACT")
+ mix=next(n for n in ns if n.type=="MIX_RGB")
+ bump=next(n for n in ns if n.type=="BUMP")
+ cr=next(n for n in ns if n.type=="VALTORGB")
+ pr=next(n for n in ns if n.type=="BSDF_PRINCIPLED")
+ def tex_noise(scale,detail):
+  n=ns.new("ShaderNodeTexNoise");n.inputs["Scale"].default_value=scale;n.inputs["Detail"].default_value=detail
+  n.inputs["Roughness"].default_value=.5;lk.new(pos,n.inputs["Vector"]);return n.outputs["Fac"]
+ def madd(src,a,b):
+  n=ns.new("ShaderNodeMath");n.operation="MULTIPLY_ADD"
+  lk.new(src,n.inputs[0]);n.inputs[1].default_value=a;n.inputs[2].default_value=b;return n.outputs[0]
+ def mul(x,y):
+  n=ns.new("ShaderNodeMath");n.operation="MULTIPLY";lk.new(x,n.inputs[0]);lk.new(y,n.inputs[1]);return n.outputs[0]
+ def add(x,y):
+  n=ns.new("ShaderNodeMath");n.operation="ADD";lk.new(x,n.inputs[0]);lk.new(y,n.inputs[1]);return n.outputs[0]
+ if kind=="pile":
+  mot.inputs["Scale"].default_value=260.0;mot.inputs["Detail"].default_value=4.0   # ~4 mm fibre tone
+  vor.inputs["Scale"].default_value=115.0;vor.inputs["Randomness"].default_value=.9 # ~9 mm tufts (even speckle)
+  fibre=tex_noise(420.0,5.0)                                                         # ~2.5 mm fibre ends
+  h=mul(inv.outputs[0],madd(fibre,.5,.6))
+  mix.inputs[0].default_value=.8
+  heather=madd(tex_noise(70.0,2.0),.08,-.04)                                         # mild +-4 % heather
+  col=ns.new("ShaderNodeMath");col.operation="ADD";col.use_clamp=True
+  lk.new(mix.outputs[0],col.inputs[0]);lk.new(heather,col.inputs[1])
+  lk.new(h,mix.inputs[2]);lk.new(col.outputs[0],cr.inputs["Fac"])
+  lk.new(add(h,madd(fibre,.4,0.0)),bump.inputs["Height"])
+  cr.color_ramp.elements[0].position=.2;cr.color_ramp.elements[1].position=.8
+  bump.inputs["Strength"].default_value=1.0;bump.inputs["Distance"].default_value=.0030
+  pr.inputs["Sheen Weight"].default_value=.4;pr.inputs["Sheen Roughness"].default_value=.55
+  pr.inputs["Roughness"].default_value=.95
+ else:
+  mot.inputs["Scale"].default_value=300.0
+  vor.inputs["Scale"].default_value=520.0  # ~2 mm tape weave
+  mix.inputs[0].default_value=.6;lk.new(inv.outputs[0],mix.inputs[2]);lk.new(inv.outputs[0],bump.inputs["Height"])
+  cr.color_ramp.elements[0].position=.2;cr.color_ramp.elements[1].position=.8
+  bump.inputs["Strength"].default_value=.5;bump.inputs["Distance"].default_value=.0008
+  pr.inputs["Sheen Weight"].default_value=.25;pr.inputs["Roughness"].default_value=.9
+ pr.inputs["Sheen Tint"].default_value=rgba(ramp[1])
+ return m
+
 def floor_finish(p):
  from interior_engine.catalog.items._decor import mesh_object
  w,d=p["width"],p["depth"];o=root("floor_finish_carpet")
- fin=p["finish"] if p["finish"] in _R27_CARPET else "linen"
- tones=_R27_CARPET[fin]
- mf=_r27_pile_mat("carpet_pile_r27_"+fin,tones["field"],"pile")
- mt=_r27_pile_mat("carpet_tape_r27_"+fin,tones["binding"],"tape")
+ fin=p["finish"] if p["finish"] in _R28_CARPET else "linen"
+ tones=_R28_CARPET[fin]
+ mf=_r28_pile_mat("carpet_pile_r28_"+fin,tones["field"],"pile")
+ mt=_r28_pile_mat("carpet_tape_r28_"+fin,tones["binding"],"tape")
  # backing / primary-backing body (hidden under the pile and the binding)
  body=cube(o,"carpet_body",(w-3.0,d-3.0,1.0),(0,0,.5),"wool_rug",0)
  bv=body.modifiers.new("soft_pile_edge","BEVEL");bv.width=.0035;bv.segments=4
  body.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
  _r11_use(body,mt)
- # one continuous cut-pile sheet; rim (inset 1.3 cm) tucks under the binding into the body top
- RIM,RISE=1.3,1.6
+ # one continuous cut-pile sheet; rim (inset 1.3 cm) tucks under the binding into the body top,
+ # then rolls softly up over 2 cm to the 2.0 cm pile surface (above the 1.5 cm tape)
+ RIM,RISE=1.3,2.0
  a,b=w/2-RIM,d/2-RIM
- st=max(.9,math.sqrt(w*d/40000.0))           # ~0.9 cm tufts at the default size, bounded mesh when large
+ st=max(.9,math.sqrt(w*d/40000.0))
  nx,ny=max(2,math.ceil(2*a/st))+1,max(2,math.ceil(2*b/st))+1
  X=[-a+2*a*i/(nx-1) for i in range(nx)];Y=[-b+2*b*j/(ny-1) for j in range(ny)]
  raw=[];lo,hi=1e9,-1e9
  for j,y in enumerate(Y):
   for i,x in enumerate(X):
-   # nap: two octaves of non-periodic value noise (pile brushed in soft swirls), plus per-tuft height
-   nap=.62*_r12_noise(x+211.3,y+87.9,19.0)+.38*_r12_noise(x-57.1,y+301.7,7.5)
-   tuft=_r12_hash(i*1.37+5.1,j*2.11-3.7)
-   h=.25*nap+.75*tuft
+   h=_r12_hash(i*1.37+5.1,j*2.11-3.7)          # +-0.8 mm per-tuft relief only (no nap swirls)
    lo,hi=min(lo,h),max(hi,h);raw.append((x,y,h))
  V=[]
  for x,y,h in raw:
-  z=1.50+.50*(h-lo)/(hi-lo)                    # pile tips 1.50-2.00 cm: tufts stand apart
-  t=min(a-abs(x),b-abs(y))                     # distance inside the rim
-  z=.96+(z-.96)*_r12_ss(t/RISE)                # rolls down under the binding tape
+  z=1.84+.16*(h-lo)/(hi-lo)                    # pile tips 1.84-2.00 cm: even, level cut pile
+  t=min(a-abs(x),b-abs(y))
+  z=.96+(z-.96)*_r12_ss(t/RISE)
   V.append((x,y,z))
  F=[]
  for j in range(ny-1):
@@ -608,8 +667,8 @@ def floor_finish(p):
    k=j*nx+i;F.append((k,k+1,k+nx+1,k+nx))
  sheet=mesh_object(o,"cut_pile",V,F,["wool_rug"],smooth=True)
  sheet.data.materials[0]=mf
- # rolled binding tape (outer edge exactly at w/2, d/2; 1.8 cm tall, 2.2 cm wide)
- _r14_binding(o,"edge_binding",w,d,mt,a=1.1,hz=.9,rc=3.0)
+ # rounded self-coloured binding tape (outer edge exactly at w/2, d/2; 1.5 cm tall, 2.2 cm wide)
+ _r14_binding(o,"edge_binding",w,d,mt,a=1.1,hz=.75,rc=3.0,e=.7)
  return o
 
 def air_conditioner(p):
