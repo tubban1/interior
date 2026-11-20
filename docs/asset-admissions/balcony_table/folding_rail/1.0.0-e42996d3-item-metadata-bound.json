@@ -1,0 +1,157 @@
+{
+  "actual_params": {
+    "depth": 50,
+    "finish": "oak",
+    "height": 74,
+    "width": 95
+  },
+  "bbox_cm": {
+    "max": [
+      47.5,
+      25.0,
+      74.0
+    ],
+    "min": [
+      -47.5,
+      -25.0,
+      42.4
+    ],
+    "size": [
+      95.0,
+      50.0,
+      31.6
+    ]
+  },
+  "clamps": [],
+  "family": "balcony_table",
+  "form": "folding_rail",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "anisotropy_export": 0.0,
+        "anisotropy_source": 0.7599999904632568,
+        "base_color": "texture 1024px",
+        "material": "Interior/brass",
+        "mean_srgb": [
+          0.8943,
+          0.7622,
+          0.4427
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 73,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "balcony_table_folding_rail_6c42014498ef9930",
+  "layout_rules": [
+    {
+      "description": "Verify real support, anchoring and clearance independently; this is visual outdoor reference only.",
+      "relation": "wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        47.5,
+        25.0,
+        74.0
+      ],
+      "min": [
+        -47.5,
+        -25.0,
+        42.4
+      ],
+      "size": [
+        95.0,
+        50.0,
+        31.6
+      ]
+    },
+    "clearance_cm": {
+      "behind": 8,
+      "front": 40,
+      "side": 15
+    },
+    "component_rules": {
+      "folding": "two hinged diagonal struts from bearer nose to the inner hook leg",
+      "installation": "balcony handrail hook; J-hook brackets wrap a 4-8 cm wide handrail",
+      "material_slots": {
+        "brackets": "metal_dark",
+        "top": "oak"
+      },
+      "orientation": "tabletop shown deployed",
+      "rail_implied": "no railing included; hook channel 8.5 cm clear, thumb-screw clamp takes up the slack, top surface at mounting height"
+    },
+    "description": "balcony_table/folding_rail, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+    "mount": "wall",
+    "role": "outdoor_garden",
+    "support_surfaces": [
+      {
+        "center_cm": [
+          0,
+          -6.73,
+          74
+        ],
+        "kind": "top",
+        "max_load_kg": 15,
+        "name": "main",
+        "size_cm": [
+          95,
+          36.55
+        ],
+        "surface_height_cm": 74
+      }
+    ]
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "c9d8a4d4a350f7c3fbc0b879023f6d4a877eed8453245ba36dc250c701880442",
+  "version": "1.0"
+}

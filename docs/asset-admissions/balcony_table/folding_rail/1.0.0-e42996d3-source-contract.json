@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "family": "balcony_table",
+  "form": "folding_rail",
+  "generator": "interior_engine.catalog.items.balcony_table:generate",
+  "params": {
+    "depth": {
+      "default": 50,
+      "description": "Physical overall depth (cm)",
+      "maximum": 59.0,
+      "minimum": 41.0,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Outdoor frame or body native PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "metal_dark",
+        "metal_light",
+        "lacquer_sage",
+        "lacquer_cream",
+        "terracotta"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 74,
+      "description": "Physical overall height (cm)",
+      "maximum": 85.1,
+      "minimum": 62.9,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 95,
+      "description": "Physical overall width (cm)",
+      "maximum": 112.1,
+      "minimum": 77.9,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.balcony_table:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "5a9c4f11ac098b8b2a1f532b2cccf3c45449af78b0a8e5af9a04321b223be78a"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/balcony_table.json + parameter_system.native_descriptors at registry commit a3872144431f70d9a365091ce20748cad0ba14f3; GLB built from generator source at a3872144431f70d9a365091ce20748cad0ba14f3",
+  "registry_commit": "a3872144431f70d9a365091ce20748cad0ba14f3",
+  "generator_source_commit": "a3872144431f70d9a365091ce20748cad0ba14f3"
+}

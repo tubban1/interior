@@ -1,5 +1,5 @@
 {
-  "count": 331,
+  "count": 333,
   "families": [
     "acoustic_panel",
     "air_compressor",
@@ -12,6 +12,7 @@
     "backsplash",
     "balance_ball",
     "balcony_shelf",
+    "balcony_table",
     "balloon",
     "banner",
     "banquette",
@@ -129,6 +130,7 @@
     "garden_bollard",
     "garden_cart",
     "garden_chair",
+    "garden_fire_bowl",
     "garden_game",
     "garden_planter",
     "garden_sofa",
@@ -2007,6 +2009,172 @@
             37
           ],
           "surface_height_cm": 155
+        }
+      ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          47.5,
+          25.0,
+          74.0
+        ],
+        "min": [
+          -47.5,
+          -25.0,
+          42.4
+        ],
+        "size": [
+          95.0,
+          50.0,
+          31.6
+        ]
+      },
+      "default_params": {
+        "depth": 50,
+        "finish": "oak",
+        "height": 74,
+        "width": 95
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 50,
+          "maximum": 59.0,
+          "minimum": 41.0,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 74,
+          "maximum": 85.1,
+          "minimum": 62.9,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 95,
+          "maximum": 112.1,
+          "minimum": 77.9,
+          "unit": "cm"
+        }
+      },
+      "family": "balcony_table",
+      "form": "folding_rail",
+      "layout_rules": [
+        {
+          "description": "Verify real support, anchoring and clearance independently; this is visual outdoor reference only.",
+          "relation": "wall"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            47.5,
+            25.0,
+            74.0
+          ],
+          "min": [
+            -47.5,
+            -25.0,
+            42.4
+          ],
+          "size": [
+            95.0,
+            50.0,
+            31.6
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 40,
+          "side": 15
+        },
+        "component_rules": {
+          "folding": "two hinged diagonal struts from bearer nose to the inner hook leg",
+          "installation": "balcony handrail hook; J-hook brackets wrap a 4-8 cm wide handrail",
+          "material_slots": {
+            "brackets": "metal_dark",
+            "top": "oak"
+          },
+          "orientation": "tabletop shown deployed",
+          "rail_implied": "no railing included; hook channel 8.5 cm clear, thumb-screw clamp takes up the slack, top surface at mounting height"
+        },
+        "description": "balcony_table/folding_rail, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+        "mount": "wall",
+        "role": "outdoor_garden",
+        "support_surfaces": [
+          {
+            "center_cm": [
+              0,
+              -6.73,
+              74
+            ],
+            "kind": "top",
+            "max_load_kg": 15,
+            "name": "main",
+            "size_cm": [
+              95,
+              36.55
+            ],
+            "surface_height_cm": 74
+          }
+        ]
+      },
+      "mount": "wall",
+      "params": {
+        "depth": {
+          "default": 50,
+          "description": "Physical overall depth (cm)",
+          "maximum": 59.0,
+          "minimum": 41.0,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "oak",
+          "description": "Outdoor frame or body native PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "metal_dark",
+            "metal_light",
+            "lacquer_sage",
+            "lacquer_cream",
+            "terracotta"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 74,
+          "description": "Physical overall height (cm)",
+          "maximum": 85.1,
+          "minimum": 62.9,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 95,
+          "description": "Physical overall width (cm)",
+          "maximum": 112.1,
+          "minimum": 77.9,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": [
+        {
+          "center_cm": [
+            0,
+            -6.73,
+            74
+          ],
+          "kind": "top",
+          "max_load_kg": 15,
+          "name": "main",
+          "size_cm": [
+            95,
+            36.55
+          ],
+          "surface_height_cm": 74
         }
       ]
     },
@@ -24532,6 +24700,136 @@
           "surface_height_cm": 91
         }
       ]
+    },
+    {
+      "bbox_cm": {
+        "max": [
+          43.5,
+          31.0,
+          43.0
+        ],
+        "min": [
+          -43.5,
+          -31.0,
+          0.0
+        ],
+        "size": [
+          87.0,
+          62.0,
+          43.0
+        ]
+      },
+      "default_params": {
+        "depth": 62,
+        "finish": "metal_dark",
+        "height": 43,
+        "width": 87
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 62,
+          "maximum": 73.2,
+          "minimum": 50.8,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 43,
+          "maximum": 49.4,
+          "minimum": 36.5,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 87,
+          "maximum": 102.7,
+          "minimum": 71.3,
+          "unit": "cm"
+        }
+      },
+      "family": "garden_fire_bowl",
+      "form": "rect",
+      "layout_rules": [
+        {
+          "description": "Verify real support, anchoring and clearance independently; this is visual outdoor reference only.",
+          "relation": "floor"
+        }
+      ],
+      "metadata": {
+        "bbox_cm": {
+          "max": [
+            43.5,
+            31.0,
+            43.0
+          ],
+          "min": [
+            -43.5,
+            -31.0,
+            0.0
+          ],
+          "size": [
+            87.0,
+            62.0,
+            43.0
+          ]
+        },
+        "clearance_cm": {
+          "behind": 8,
+          "front": 40,
+          "side": 15
+        },
+        "component_rules": {
+          "bowl": "tapered steel pan filled with a full lava-rock bed around a stainless burner pan and ring",
+          "clearance_warning": "No fire safety certification",
+          "fire": "unlit cold reference geometry",
+          "gas": "burner inlet, gas line, valve box with control knob and igniter"
+        },
+        "description": "garden_fire_bowl/rect, real assembled structural parts with functional shape and explicit physical constraints. Reference asset not safety/load certified.",
+        "mount": "floor",
+        "role": "outdoor_garden",
+        "support_surfaces": []
+      },
+      "mount": "floor",
+      "params": {
+        "depth": {
+          "default": 62,
+          "description": "Physical overall depth (cm)",
+          "maximum": 73.2,
+          "minimum": 50.8,
+          "type": "number",
+          "unit": "cm"
+        },
+        "finish": {
+          "default": "metal_dark",
+          "description": "Outdoor frame or body native PBR finish",
+          "enum": [
+            "oak",
+            "walnut",
+            "metal_dark",
+            "metal_light",
+            "lacquer_sage",
+            "lacquer_cream",
+            "terracotta"
+          ],
+          "type": "string",
+          "unit": "unitless"
+        },
+        "height": {
+          "default": 43,
+          "description": "Physical overall height (cm)",
+          "maximum": 49.4,
+          "minimum": 36.5,
+          "type": "number",
+          "unit": "cm"
+        },
+        "width": {
+          "default": 87,
+          "description": "Physical overall width (cm)",
+          "maximum": 102.7,
+          "minimum": 71.3,
+          "type": "number",
+          "unit": "cm"
+        }
+      },
+      "support_surfaces": []
     },
     {
       "bbox_cm": {

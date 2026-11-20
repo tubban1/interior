@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:balcony_table/form:folding_rail",
+  "attempt_id": "claude-c1-balcony-table-folding-rail-a387214",
+  "contract_sha256": "3ffe38e7a25cf6353b20692a32ab8f38655a39c44a17dc378346eed34888c4fd",
+  "source_commit": "a3872144431f70d9a365091ce20748cad0ba14f3",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T03:15:14.452636+00:00",
+  "previous_packet_sha256": "91ef7a80bda31cd2ece44692a3c3de7c09a52a53f26b09343e6f729ea7ff449e",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "e42996d3c6ae9ecb4908576f78b9c89d9e34236450f8a57345f4bfd68ad14d8c"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "95f74f189032c741ff3471360073c562e54d72c9be58841c7f66272168c128c9"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "2c4192c4070e17027e1c7028b78537d24bdd54f37828789c78cfb1dd28821676"
+    }
+  ]
+}
