@@ -1,4 +1,5 @@
 """Freestanding suspended hammock chair with tripod support, hanging ropes and cloth sling."""
+import bisect
 import math
 import bpy
 from interior_engine.catalog.modeling import root,cylinder,line
@@ -66,7 +67,7 @@ def pod_rows(w,zt,R,apex_z,foot_z):
  """Side profile rows (r,z) of the pod's outer surface, scaled to width/height and clamped so
  the pod clears every leg (leg axis radius at height z minus 2.8 cm tube minus 6 cm)."""
  k=w/95.0;sc=(zt-34.0)/103.0;rows=[]
- for r,z in _catmull(POD_CTRL,10):
+ for r,z in _catmull(POD_CTRL,7):
   s=min(1.0,max(0.0,(z-58.0)/79.0));zz=34.0+(z-34.0)*sc;rr=r*(k+(1-k)*s)
   L=R*(apex_z-zz)/(apex_z-foot_z);rows.append((min(rr,L-8.8),zz))
  return rows
@@ -168,38 +169,62 @@ def _col_be(u,g):
  columns (|u|>.3) give way to the opening, so the back/side columns stay at fixed angles from
  row to row (no shear where the opening starts; d(be)/du >= pi-2.14*g > 0 keeps them ordered)."""
  a=abs(u);return math.copysign(a*math.pi-g*_smooth((a-.3)/.7),u)
-def sliver_faces(V,F,lim=.12):
+def sliver_faces(V,F,cand,lim=.12):
  """Indices of faces that must be flat-shaded: the few sheared strip faces where the oval
- opening's round bottom meets the welded rows (a row-based shell cannot avoid them; they sit
- under the rolled hem). A face is flagged when any triangle of either diagonal split tilts more
- than ~83 deg from a smooth corner normal; repeated with flagged faces excluded from the fan."""
- def nz(v):
-  L=math.sqrt(sum(c*c for c in v));return tuple(c/L for c in v) if L>1e-12 else (0.0,0.0,0.0)
- def tri_n(a,b,c):return nz(_cross(_sub(V[b],V[a]),_sub(V[c],V[a])))
- fn=[nz(tuple(sum(x) for x in zip(*[_cross(_sub(V[f[q]],V[f[0]]),_sub(V[f[q+1]],V[f[0]])) for q in range(1,len(f)-1)]))) for f in F]
+ opening's round bottom meets the welded rows, and twisted edge faces along the opening (a
+ row-based shell cannot avoid them; they sit under the rolled hem). Only the candidate faces
+ `cand` (that region, from pod_mesh) are tested; corner normals are accumulated from the faces
+ round their vertices only. A face is flagged when any triangle of either diagonal split tilts
+ more than ~83 deg from a smooth corner normal, by both corner-angle and face-area weighting;
+ repeated with flagged faces excluded from the fan (they become sharp)."""
+ sq=math.sqrt;acos=math.acos
+ def nz(x,y,z):
+  L=sq(x*x+y*y+z*z) or 1e-30;return x/L,y/L,z/L
+ def tri(a,b,c):
+  A=V[a];B=V[b];C=V[c];ux=B[0]-A[0];uy=B[1]-A[1];uz=B[2]-A[2];vx=C[0]-A[0];vy=C[1]-A[1];vz=C[2]-A[2]
+  return uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx
+ cand=set(cand);cv={v for k in cand for v in F[k]}
+ near=[k for k,f in enumerate(F) if any(v in cv for v in f)]
+ fn={};fa={}
+ for k in near:
+  f=F[k]
+  if len(f)==4:
+   A,B,C,D=(V[q] for q in f);ux,uy,uz=C[0]-A[0],C[1]-A[1],C[2]-A[2];vx,vy,vz=D[0]-B[0],D[1]-B[1],D[2]-B[2]
+   n=(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)
+  else:n=tri(*f)
+  fa[k]=n;fn[k]=nz(*n)
+ tris={}
+ for k in cand:
+  f=F[k];T=[(f[0],f[1],f[2]),(f[0],f[2],f[3]),(f[0],f[1],f[3]),(f[1],f[2],f[3])] if len(f)==4 else [tuple(f)]
+  tris[k]=[(t,nz(*tri(*t))) for t in T]
  flat=set()
- fa=[_cross(_sub(V[f[2]],V[f[0]]),_sub(V[f[-1]],V[f[1]])) if len(f)==4 else _cross(_sub(V[f[1]],V[f[0]]),_sub(V[f[2]],V[f[0]])) for f in F]
  for _ in range(6):
-  # two corner-normal estimates (corner-angle and face-area weighted); a face must clear both
-  vn=[[0.0,0.0,0.0] for _ in V];va=[[0.0,0.0,0.0] for _ in V]
-  for k,f in enumerate(F):
+  vn={v:[0.0,0.0,0.0] for v in cv};va={v:[0.0,0.0,0.0] for v in cv}
+  for k in near:
    if k in flat:continue
-   L=len(f)
+   f=F[k];L=len(f);n=fn[k];m=fa[k]
    for t in range(L):
-    e1=nz(_sub(V[f[t-1]],V[f[t]]));e2=nz(_sub(V[f[(t+1)%L]],V[f[t]]))
-    ang=math.acos(max(-1.0,min(1.0,sum(x*y for x,y in zip(e1,e2)))))
-    for c in range(3):vn[f[t]][c]+=fn[k][c]*ang;va[f[t]][c]+=fa[k][c]
-  vn=[nz(v) for v in vn];va=[nz(v) for v in va];new=set()
-  for k,f in enumerate(F):
+    q=f[t]
+    if q not in cv:continue
+    P=V[q];A=V[f[t-1]];B=V[f[(t+1)%L]]
+    e1=nz(A[0]-P[0],A[1]-P[1],A[2]-P[2]);e2=nz(B[0]-P[0],B[1]-P[1],B[2]-P[2])
+    ang=acos(max(-1.0,min(1.0,e1[0]*e2[0]+e1[1]*e2[1]+e1[2]*e2[2])))
+    a=vn[q];a[0]+=n[0]*ang;a[1]+=n[1]*ang;a[2]+=n[2]*ang
+    b=va[q];b[0]+=m[0];b[1]+=m[1];b[2]+=m[2]
+  vn={q:nz(*x) for q,x in vn.items()};va={q:nz(*x) for q,x in va.items()};new=set()
+  for k in cand:
    if k in flat:continue
-   tris=[(f[0],f[1],f[2]),(f[0],f[2],f[3]),(f[0],f[1],f[3]),(f[1],f[2],f[3])] if len(f)==4 else [tuple(f)]
-   for tr in tris:
-    tn=tri_n(*tr)
-    if any(min(sum(x*y for x,y in zip(vn[v],tn)),sum(x*y for x,y in zip(va[v],tn)))<lim for v in tr):new.add(k);break
+   bad=False
+   for t,tn in tris[k]:
+    for q in t:
+     a=vn[q];b=va[q]
+     if a[0]*tn[0]+a[1]*tn[1]+a[2]*tn[2]<lim or b[0]*tn[0]+b[1]*tn[1]+b[2]*tn[2]<lim:bad=True;break
+    if bad:break
+   if bad:new.add(k)
   if not new:break
   flat|=new
  return flat
-def pod_mesh(w,zt,R,apex_z,foot_z,NU=161):
+def pod_mesh(w,zt,R,apex_z,foot_z,NU=113):
  """Closed thick shell of the pod. Returns V,F and the outer/inner index grids, per-row
  normals, gaps and profile rows. Columns run round from the left edge of the opening, past the
  back (beta=0, +y) to its right edge; rows that are closed (below the lip) weld the seam."""
@@ -226,25 +251,38 @@ def pod_mesh(w,zt,R,apex_z,foot_z,NU=161):
    d+=.3*math.sin(2*be)*math.sin(math.tau*(z-34.0)/(10*sc))*math.exp(-((z-(34+28*sc))/(13*sc))**2)
    for G,off in ((O,d),(I,d-T)):
     G[j][i]=len(V);V.append(((r+off*nr)*math.sin(be),(r+off*nr)*math.cos(be),z+off*nz))
- F=[]
+ F=[];cand=[]  # cand: faces round the opening that may need flat shading (see sliver_faces)
+ kb=max(j for j in range(M) if gaps[j]==0.0);edge=max(3,NU//32)
  for j in range(M-1):
+  lip=kb-3<=j<=kb+12
   for i in range(NU-1):
+   if (lip and abs(-1+2*(i+.5)/(NU-1))>.45) or (gaps[j+1]>0 and (i<edge or i>=NU-1-edge)):cand+=[len(F),len(F)+1]
    F.append((O[j][i],O[j+1][i],O[j+1][i+1],O[j][i+1]))
    F.append((I[j][i],I[j][i+1],I[j+1][i+1],I[j+1][i]))
   if gaps[j+1]>0:
+   cand+=[len(F),len(F)+1]
    F.append((O[j][0],I[j][0],I[j+1][0],O[j+1][0]))
    F.append((O[j][NU-1],O[j+1][NU-1],I[j+1][NU-1],I[j][NU-1]))
  for i in range(NU-1):F.append((O[M-1][i],I[M-1][i],I[M-1][i+1],O[M-1][i+1]))
  z0=rows[0][1];oc=len(V);V.append((0,0,z0-.1));ic=len(V);V.append((0,0,z0+T-.1))
  for i in range(NU-1):
   F.append((oc,O[0][i],O[0][i+1]));F.append((ic,I[0][i+1],I[0][i]))
- return V,F,O,I,nrm,gaps,rows
+ return V,F,O,I,nrm,gaps,rows,cand
 def _interp(xs,ys,x):
+ """Piecewise-linear lookup: first q with x<=xs[q] (bisect when xs is sorted, same result)."""
  if x<=xs[0]:return ys[0]
- for q in range(1,len(xs)):
-  if x<=xs[q]:
-   t=(x-xs[q-1])/((xs[q]-xs[q-1]) or 1);return ys[q-1]+(ys[q]-ys[q-1])*t
- return ys[-1]
+ if _sorted(xs):
+  q=bisect.bisect_left(xs,x)
+  if q>=len(xs):return ys[-1]
+ else:
+  q=next((k for k in range(1,len(xs)) if x<=xs[k]),None)
+  if q is None:return ys[-1]
+ t=(x-xs[q-1])/((xs[q]-xs[q-1]) or 1);return ys[q-1]+(ys[q]-ys[q-1])*t
+_SORTED={}
+def _sorted(xs):
+ k=id(xs)
+ if k not in _SORTED or _SORTED[k][0] is not xs:_SORTED[k]=(xs,all(xs[i]<=xs[i+1] for i in range(len(xs)-1)))
+ return _SORTED[k][1]
 def pod_cushions(w,rows,nrm,zt):
  """Round seat cushion bedded in the bowl and a curved lumbar cushion against the back wall,
  each sunk 3 mm into the 1.5 cm padded shell (solved against the inner profile)."""
@@ -341,10 +379,10 @@ def stand(p):
  for q,dz in (("a",1.2),("b",-1.2)):cylinder(o,"rope_lashing_turn_"+q,1.95,.5,(0,0,bz+dz),thread,24,.15)
  # padded canvas pod hung from a walnut spreader ring
  zt=h-64.0
- V,F,O,I,nrm,gaps,rows=pod_mesh(w,zt,R,apex[2],foot_z);M=len(rows);NU=len(O[0])
+ V,F,O,I,nrm,gaps,rows,cand=pod_mesh(w,zt,R,apex[2],foot_z);M=len(rows);NU=len(O[0])
  canvas=canvas_material(fabric)
  FO=_oriented(V,F);shell=mesh_object(o,"cocoon_pod_shell",V,FO,[canvas])
- for k in sliver_faces(V,FO):shell.data.polygons[k].use_smooth=False
+ for k in sliver_faces(V,FO,cand):shell.data.polygons[k].use_smooth=False
  mid=lambda j,i:tuple((V[O[j][i]][k]+V[I[j][i]][k])/2 for k in range(3))
  # rolled hem round the entry opening (one continuous U from ring to lip to ring)
  kb=max(j for j in range(M) if gaps[j]==0.0)
