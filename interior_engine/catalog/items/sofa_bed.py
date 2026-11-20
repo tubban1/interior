@@ -98,13 +98,16 @@ def _wood(f):
  return key
 
 
-def _quilted_mattress(o,part,W,D,H,n,crown,mapper,loc,rx,mat,r=4.0,gd=2.4,gw=2.3):
+def _quilted_mattress(o,part,W,D,H,n,crown,mapper,loc,rx,mat,r=4.0,gd=2.4,gw=2.3,rear_crown=0.0,piping=(),pipe_r=.55):
  """r22: ONE closed mattress body (W wide, D long, H thick) whose +h face carries n channels:
  each channel is crowned (+crown) and the channels are separated by sewn grooves gd deep formed
  in the same surface. All edges have an r roundover; the -h face is flat. mapper maps local
- (x along W, s along D, h through H) to object axes; loc / rx place the object."""
+ (x along W, s along D, h through H) to object axes; loc / rx place the object.
+ r28: optional rear_crown (a soft upholstered bulge of the -h face, zero at the edges) and
+ piping: a welted cord (closed tube, pipe_r) sewn round the "top" (+h) and / or "bottom" (-h)
+ face seam, sitting on the 45-degree point of the edge roundover and following the quilting."""
  import bpy,bmesh
- from interior_engine.catalog.modeling import attach
+ from interior_engine.catalog.modeling import attach,line
  from interior_engine.materials.pbr import create
  def axis(half,step_in,step_out):
   pts=[];v=-half
@@ -121,8 +124,11 @@ def _quilted_mattress(o,part,W,D,H,n,crown,mapper,loc,rx,mat,r=4.0,gd=2.4,gw=2.3
   cr=crown*math.sin(math.pi*min(1.0,max(0.0,fr)))
   dx=min(fr,1-fr)*pitch;k=round(u)
   gv=gd*math.cos(math.pi*dx/(2*gw))**2 if (dx<gw and 0<k<n) else 0.0
-  fade=1-.55*drop/r
-  return H/2-drop+(cr-gv)*fade,-H/2+drop
+  # r28: crown / grooves fade out over a boxed border band so the piped seam runs straight
+  dm=min(W/2-abs(x),D/2-abs(sv));fade=max(0.0,min(1.0,(dm-r*(1-1/math.sqrt(2)))/4.0))
+  fade=fade*fade*(3-2*fade)
+  bulge=rear_crown*math.cos(math.pi*x/W)*math.cos(math.pi*sv/D) if rear_crown else 0.0
+  return H/2-drop+(cr-gv)*fade,-H/2+drop-bulge
  nx,ny=len(xs),len(ss);verts=[];top={};bot={}
  for i,x in enumerate(xs):
   for j,sv in enumerate(ss):
@@ -146,6 +152,28 @@ def _quilted_mattress(o,part,W,D,H,n,crown,mapper,loc,rx,mat,r=4.0,gd=2.4,gw=2.3
  me.materials.append(create(mat))
  for poly in me.polygons:poly.use_smooth=True
  ob.modifiers.new("weighted_normals","WEIGHTED_NORMAL")
+ if piping:
+  rs=r/math.sqrt(2);a2=W/2-r;b2=D/2-r;off=pipe_r*.45;k=1/math.sqrt(2)
+  cr_,sr_=math.cos(rx),math.sin(rx)
+  loop=[]                                # (x, s, outward nx, outward ns) round the seam
+  def run(x0,s0,x1,s1,nx_,ns_):
+   m=max(2,int(math.hypot(x1-x0,s1-s0)/.5))
+   for i in range(m):loop.append((x0+(x1-x0)*i/m,s0+(s1-s0)*i/m,nx_,ns_))
+  def arc(cx,cs,t0):
+   for i in range(8):
+    t=t0+Q*i/8;loop.append((cx+rs*math.cos(t),cs+rs*math.sin(t),math.cos(t),math.sin(t)))
+  run(a2+rs,-b2,a2+rs,b2,1,0);arc(a2,b2,0.0)
+  run(a2,b2+rs,-a2,b2+rs,0,1);arc(-a2,b2,Q)
+  run(-a2-rs,b2,-a2-rs,-b2,-1,0);arc(-a2,-b2,2*Q)
+  run(-a2,-b2-rs,a2,-b2-rs,0,-1);arc(a2,-b2,3*Q)
+  for face in piping:
+   sg=1 if face=="top" else -1;pts=[]
+   for x,sv,nx_,ns_ in loop:
+    h=surf(x,sv)[0 if sg>0 else 1]
+    px,py,pz=mapper(x+nx_*off*k,sv+ns_*off*k,h+sg*off*k)
+    pts.append((loc[0]+px,loc[1]+py*cr_-pz*sr_,loc[2]+py*sr_+pz*cr_))
+   pts.append(pts[0])
+   line(o,part+"_piping_"+face,pts,pipe_r*10,mat)
  return ob
 
 
@@ -197,7 +225,17 @@ def clickclack(p):
  #   full frame depth from the seat front to the rear rail, tucked 2 cm into the rail/deck;
  # - the click-clack hinge plates, ratchet and pivot now sit in the arm/mattress joint, fully
  #   shrouded by the full-depth arm (no bare deck, no exposed hardware).
- at=7.5;xo=w/2-.4;xi=xo-at;g=.5         # arm thickness, arm outer / inner face, arm gap
+ # r28 (review: backrest detached with dark wedge gaps at both ends; seat/back a flat slab with no
+ # piping; plain hard-cornered back board; channel layout read inconsistent; step/kink in the frame
+ # at the arm junction; boxy arms):
+ # - each arm's rear end is now raked at the back angle and runs up to the back's rear face, so
+ #   the back end is enclosed by the arm from the rail to the arm top (no wedge), gap 3 mm;
+ # - seat, back and arms carry sewn piping round their faces; deeper channel grooves and crowns;
+ # - the back's rear is a softly crowned upholstered panel with 6 cm roundovers and its own
+ #   piping, plus a steel click-clack bracket at each end tying it into the rear rail;
+ # - front / rear rails now run the full width, flush with the side rails (no reveal step), and
+ #   the arms start flush with the frame front.
+ at=7.5;xo=w/2-.4;xi=xo-at;g=.3         # arm thickness, arm outer / inner face, arm gap
  zc0,zc1=seat-29.0,seat-16.0            # frame rails bottom / top (14 / 27 cm at defaults)
  sd=d*.62;yf=-d/2;sr=yf+sd              # seat depth, front, rear
  t=18.0;L=d*.64;by,bz=sr-3,zc1-2
@@ -208,10 +246,9 @@ def clickclack(p):
  rt=3.5;fy0=yf+2.0                      # rail thickness, frame front face
  # ---- open walnut frame: full-depth side rails, front/rear rails set 4 mm lower (reveal)
  for side,s in (("left",-1),("right",1)):
-  cube(o,"frame_side_rail_"+side,(rt,yr-fy0,zc1-zc0),(s*(w/2-rt/2),(fy0+yr)/2,(zc0+zc1)/2),f,8)
- rl=w-2*rt+.6
- cube(o,"frame_front_rail",(rl,rt,zc1-zc0-.8),(0,fy0+rt/2,(zc0+zc1)/2),f,8)
- cube(o,"frame_rear_rail",(rl,rt,zc1-zc0),(0,yr-rt/2,(zc0+zc1)/2),f,8)
+  cube(o,"frame_side_rail_"+side,(rt-.1,yr-fy0-2*rt+.4,zc1-zc0-.2),(s*(w/2-rt/2-.05),(fy0+yr)/2,(zc0+zc1)/2),f,8)
+ cube(o,"frame_front_rail",(w,rt,zc1-zc0),(0,fy0+rt/2,(zc0+zc1)/2),f,8)
+ cube(o,"frame_rear_rail",(w,rt,zc1-zc0),(0,yr-rt/2,(zc0+zc1)/2),f,8)
  cube(o,"frame_centre_stretcher",(4,yr-fy0-2*rt+.6,8),(0,(fy0+yr)/2,zc0+4.4),f,4)
  cube(o,"slatted_deck",(w-2*rt+.6,yr-fy0-2*rt+.6,2),(0,(fy0+yr)/2,zc1-1.6),f,3)
  lx=w/2-4.5
@@ -220,24 +257,31 @@ def clickclack(p):
    if x!=0.0:cube(o,"corner_block_%d_%d"%(i,j),(8,8,8),(math.copysign(w/2-rt-3.6,x),y+(2.7 if j==0 else -2.7),zc0+4.4),f,3)
    tapered_leg(o,"leg_%d_%d"%(i,j),5.6,3.4,zc0+1.0,(x,y,(zc0+1.0)/2),f,20)
  # ---- ONE channel-quilted seat mattress lying on the deck (crown peaks at seat height)
- sw=2*(xi-g);zs0=zc1-1.0;sdd=sd+2.5;nch=7;crown=.9
+ sw=2*(xi-.7-g);zs0=zc1-1.0;sdd=sd+2.5;nch=7;crown=1.5
  hs=seat-zs0-crown
- _quilted_mattress(o,"front_sleep_seat",sw,sdd,hs,nch,crown,lambda x,s_,h:(x,s_,h),(0,yf+sdd/2,zs0+hs/2),0.0,fab)
- # ---- ONE channel-quilted back mattress: quilted face forward (-ly), plain finished rear face
+ _quilted_mattress(o,"front_sleep_seat",sw,sdd,hs,nch,crown,lambda x,s_,h:(x,s_,h),(0,yf+sdd/2,zs0+hs/2),0.0,fab,
+  r=5.0,gd=3.4,gw=2.6,piping=("top",))
+ # ---- ONE channel-quilted back mattress: quilted face forward (-ly), crowned upholstered rear
+ # face; same 7 channels at the same x pitch as the seat, so the grooves line up seat-to-back
  hb=17.2;lyc=t/2-hb/2
- _quilted_mattress(o,"click_clack_back",sw,L,hb,nch,crown,lambda x,s_,h:(x,-h,s_),on_back(0,lyc,0),-a,fab)
- # ---- slim soft arms on the side rails, from the seat front back to the back's front face
- ya0=yf+.5;za0=zc1-2.0;za1=seat+17
+ _quilted_mattress(o,"click_clack_back",sw,L,hb,nch,crown,lambda x,s_,h:(x,-h,s_),on_back(0,lyc,0),-a,fab,
+  r=6.0,gd=3.4,gw=2.6,rear_crown=1.2,piping=("top","bottom"))
+ # ---- slim soft arms on the side rails, from the frame front back to the back's rear face
+ ya0=fy0;za0=zc1-3.5;za1=seat+17   # r28: rounded arm foot sunk into the rail
  ply=lyc+.6
  plz=((seat-10.0)-cz+ply*sa)/ca         # pivot on the back end, at seat-plate height
  _,hy,hz=on_back(0,ply,plz)
  ya1=yr-.3                              # r27: full-depth arm, ends flush with the rear rail
  ah=za1-za0;ad=ya1-ya0;ayc=(ya0+ya1)/2;azc=(za0+za1)/2
+ # r28: rake the arm's rear end at the back angle so that at the arm top it reaches the back's
+ # rear face (which is yr-.6 at the rail top and leans back at tan(a)); front end stays vertical
+ ytop=yr-.6+(za1-zc1)*math.tan(a)-.4
+ kr=(ytop-ya1)/ah
  for s,side in ((-1,"left"),(1,"right")):
-  xc=s*(xo-at/2-.35)                  # crowned outer face peaks at x=+-(w/2-.35), inside the frame
+  xc=s*(xo-at/2-.7)                   # crowned outer face peaks at x=+-(w/2-.1); inner face sw/2+g
   # pillow arm: W = height (z), D = depth (y), H = thickness (x, +h = outward, crowned)
-  _quilted_mattress(o,"soft_side_arm_"+side,ah,ad,at,1,.4,
-   (lambda x,s_,h,s=s:(s*h,s_,x)),(xc,ayc,azc),0.0,fab,r=3.4)
+  _quilted_mattress(o,"soft_side_arm_"+side,ah,ad,at,1,1.0,
+   (lambda x,s_,h,s=s:(s*h,s_+(x+ah/2)*kr*(s_+ad/2)/ad,x)),(xc,ayc,azc),0.0,fab,r=3.6,piping=("top",),pipe_r=.5)
  # ---- click-clack mechanism on each mattress end, exposed behind the arm
  hm=p["hinge"]
  for side,s in (("left",-1),("right",1)):
@@ -248,12 +292,20 @@ def clickclack(p):
   bt=cylinder(o,"hinge_pivot_bolt_"+side,1.0,.6,(s*(sw/2+.9),hy,hz),"stainless",24,.4);bt.rotation_euler[1]=Q
   for k,(sx,sy,sz) in enumerate(((xp,hy-7.5,hz),on_back(xp,ply,plz+6.0),on_back(xp,ply,plz+13.0))):
    sc=cylinder(o,"clickclack_screw_%s_%d"%(side,k),.45,.3,(s*(sw/2+.4),sy,sz),"stainless",16,.3);sc.rotation_euler[1]=Q
+  # r28: visible rear click-clack bracket: a steel strap screwed to the back's rear face and
+  # dropping into the rear rail, so the back reads as hinged to the frame in the rear views
+  bx=s*(sw/2-8.0)
+  rb=cube(o,"clickclack_rear_bracket_"+side,(3.6,.4,13.0),on_back(bx,t/2+.25,lz_c+4.5),hm,1);rb.rotation_euler[0]=-a
+  for k,dz in enumerate((3.0,8.5)):
+   sc=cylinder(o,"clickclack_rear_screw_%s_%d"%(side,k),.55,.3,on_back(bx,t/2+.5,lz_c+dz),"stainless",16,.3)
+   sc.rotation_euler[0]=Q-a
  set_dynamic(o,support_surfaces=[{"name":"seat","kind":"seat","surface_height_cm":seat,"size_cm":[sw-8,sd-8],"center_cm":[0,yf+sd/2-2,seat],"max_load_kg":170}],component_rules={"fixed_parts":["frame_side_rail_left","frame_side_rail_right","front_sleep_seat","click_clack_back"],"reposition_supports":["hinge_ratchet_disc_left","hinge_ratchet_disc_right"],"material_slots":{"upholstery":"fabric","chassis":"wood","hinges":"metal"},"anchor_rules":{"folding_mechanism_not_certified":True}})
  return o
 def install(register):
  p={"width":number("width",185,155,215,"Full sofa-bed outside width"),"depth":number("depth",94,85,108,"Seat and back assembly depth"),"seat_height":number("seat_height",43,40,49,"Sofa seat deck height"),"back_angle":number("back_angle",17,5,45,"Static back recline from vertical"),"frame":choice("walnut",("walnut","oak","dark_wood"),"Box chassis"),"fabric":choice("sofa_fabric",("sofa_fabric","linen_oat","fabric_clay"),"Independent soft modules"),"hinge":choice("metal_dark",("metal_dark","stainless"),"Clickclack hinge metal")}
  p["back_angle"]["unit"]="degrees"
- # bbox measured from the r22 preview build at the defaults (frame rails x=+-92.5, seat front
- # y=-47.0, back mattress rear-top roll y=42.02 / z=81.34).
- md={"bbox_cm":{"min":[-92.5,-47.0,0],"max":[92.5,42.02,81.34],"size":[185,89.02,81.34]},"mount":"floor","role":"sleeping","clearance_cm":{"front":110,"behind":75,"side":50},"support_surfaces":[],"description":"Reclining sofa bed with two independent upholstered modules, frame, real side hinge pins and soft arms. Geometry illustrates click-clack folding positions."}
+ # r28: bbox measured from the r28 v2 preview build (size 185 x 88.76 x 80.85).
+ # (was: bbox measured from the r22 preview build at the defaults (frame rails x=+-92.5, seat front
+ # y=-47.0, back mattress rear-top roll y=42.02 / z=81.34).)
+ md={"bbox_cm":{"min":[-92.5,-47.0,0],"max":[92.5,41.76,80.85],"size":[185,88.76,80.85]},"mount":"floor","role":"sleeping","clearance_cm":{"front":110,"behind":75,"side":50},"support_surfaces":[],"description":"Reclining sofa bed with two independent upholstered modules, frame, real side hinge pins and soft arms. Geometry illustrates click-clack folding positions."}
  register("sofa_bed","clickclack",clickclack,p,md,[{"relation":"floor","description":"Requires substantial front and rear clearance when converted for sleeping."}],catalog_label_params=["width","back_angle","fabric"])

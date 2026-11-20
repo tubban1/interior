@@ -31,6 +31,13 @@ tied bow (two loops, two tails) at each back corner. bbox metadata computed from
 2026-11-20 r27: canvas rebuilt so the gussets match the top in scale and tone: no 2.5 cm slub
 mottle, no sub-texel bump octaves (they aliased in the export bake into dark grit on vertical
 panels); a fine warp/weft yarn grain, light bump and a soft +-4 % tonal drift. Geometry unchanged.
+
+2026-11-20 r28: top piping moved up to the top edge (60 deg on the seam roll, cord top ~0.6 cm below
+the crown) and bottom piping on the bottom edge; the top is a gentle 1.2 cm crown that rises over
+~30 % of the half depth with each channel pillowed, instead of a 2 cm plateau that read as an inset
+lid. Ties rebuilt as real fabric straps: two straps from the rear seam into a wrapped knot, two
+open ribbon loops that stand ~2 cm off the gusset and two loose diagonal tails over the bottom
+piping, at each back corner. Slightly stronger canvas weave contrast/bump. bbox computed.
 """
 import math
 import bmesh
@@ -111,9 +118,9 @@ def _canvas(fabric):
     ramp=ns.new("ShaderNodeValToRGB")
     # centred on the yarn signal's mean (.5) so the overall tone stays the r26 cream
     ramp.color_ramp.elements[0].position=.32;ramp.color_ramp.elements[0].color=tuple(
-        dark[i]*.72+light[i]*.28 if i<3 else 1.0 for i in range(4))
+        dark[i]*.80+light[i]*.20 if i<3 else 1.0 for i in range(4))
     ramp.color_ramp.elements[1].position=.68;ramp.color_ramp.elements[1].color=tuple(
-        dark[i]*.22+light[i]*.78 if i<3 else 1.0 for i in range(4))
+        dark[i]*.16+light[i]*.84 if i<3 else 1.0 for i in range(4))
     lk.new(tex,ramp.inputs["Fac"])
     sl=ns.new("ShaderNodeTexNoise");sl.inputs["Scale"].default_value=6.0       # ~15 cm drift
     sl.inputs["Detail"].default_value=1.0;sl.inputs["Roughness"].default_value=.5
@@ -126,7 +133,7 @@ def _canvas(fabric):
     mx.inputs["Factor"].default_value=1.0
     lk.new(ramp.outputs["Color"],mx.inputs[6]);lk.new(tone.outputs["Color"],mx.inputs[7])
     lk.new(mx.outputs[2],p.inputs["Base Color"])
-    bump=ns.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18
+    bump=ns.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.26   # r28: weave reads at catalog distance
     bump.inputs["Distance"].default_value=.0003
     lk.new(tex,bump.inputs["Height"]);lk.new(bump.outputs["Normal"],p.inputs["Normal"])
     p.inputs["Roughness"].default_value=.86
@@ -153,13 +160,16 @@ def _core(w,d,h,ins):
     quilted channels remain as shallow sewn dips in the top dome."""
     A,B=w/2,d/2
     bl=min(.4,.05*h)                 # gusset bulge at mid-height (piping stays flush with it)
-    crown=min(2.0,.25*h)             # top dome above the top seam
+    crown=min(1.2,.15*h)             # r28: gentle crown above the piped top seam (was a 2 cm plateau)
     crb=min(.5,.065*h)               # bottom dome below the bottom seam (centre touches z=0)
     A0,B0=A-ins,B-ins
     hb=h-crown-crb;C=hb/2;zc=crb+C
     rx=ry=min(2.5,.06*d);rz=min(1.2,.4*C)
-    seams=[-A+w/3,-A+2*w/3];sig=1.8;gd=min(1.0,.12*h)
-    sl=max(2.0,.18*min(A0,B0))      # dome rise length from the seam
+    seams=[-A+w/3,-A+2*w/3];sig=2.2;gd=min(.7,.09*h)
+    # r28: the crown now rises gradually across the whole panel (rise length ~30 % of the half
+    # depth instead of ~4 cm), so the top reads as a pillowed panel meeting the piped edge, not a
+    # flat lid standing above an inset piping line.
+    sl=max(2.0,.3*min(A0,B0))
     gmax=(1-math.exp(-A0/sl))*(1-math.exp(-B0/sl))
 
     def dome(x,y):
@@ -179,7 +189,7 @@ def _core(w,d,h,ins):
         u=((x0+A)%(w/3))/(w/3)
         dc=max(0.0,math.sin(math.pi*u))**.5
         gs=sum(math.exp(-((x0-sx)/sig)**2) for sx in seams)
-        z+=wt*g*(crown*(.6+.4*dc)-gd*gs)-wb*g*crb
+        z+=wt*g*(crown*(.45+.55*dc)-gd*gs)-wb*g*crb       # r28: each channel puffs up
         return x,y,z
 
     def surf(P):
@@ -210,7 +220,8 @@ def _piping(S):
         for t in range(10):
             th=math.radians(a0+9*t);pts.append((cx,cy,(math.cos(th),math.sin(th))))
     out={}
-    for tag,phi in (("top",45.0),("bottom",-45.0)):
+    # r28: the top cord sits high on the top seam roll (60 deg) so it reads as the top edge
+    for tag,phi in (("top",60.0),("bottom",-45.0)):
         c,s=math.cos(math.radians(phi)),math.sin(math.radians(phi))
         P=[]
         for cx,cy,(nx,ny) in pts:
@@ -272,21 +283,41 @@ def _ribbon_on(V,F,pts,nrm,width,thick):
     F.append((base+3,base+2,base+1,base));e=base+4*(n-1);F.append((e,e+1,e+2,e+3))
 
 
+def _tape(V,F,pts,wv,width,thick):
+    """Fabric tape of real thickness along pts with an explicit per-point width direction (used for
+    bow loops, whose tip turns straight out of the cloth so the surface-based frame degenerates)."""
+    n=len(pts);base=len(V)
+    for i,P in enumerate(pts):
+        a=pts[max(i-1,0)];b=pts[min(i+1,n-1)]
+        t=[b[j]-a[j] for j in range(3)];L=math.sqrt(sum(q*q for q in t)) or 1.0
+        t=[q/L for q in t];w=list(wv[i])
+        dp=sum(w[j]*t[j] for j in range(3));w=[w[j]-dp*t[j] for j in range(3)]
+        L=math.sqrt(sum(q*q for q in w)) or 1.0;w=[q/L for q in w]
+        nv=[t[1]*w[2]-t[2]*w[1],t[2]*w[0]-t[0]*w[2],t[0]*w[1]-t[1]*w[0]]
+        for sw,sn in ((-1,-1),(1,-1),(1,1),(-1,1)):
+            V.append(tuple(P[j]+sw*w[j]*width/2+sn*nv[j]*thick/2 for j in range(3)))
+    for i in range(n-1):
+        a,b=base+4*i,base+4*(i+1)
+        for k in range(4):
+            F.append((a+k,a+(k+1)%4,b+(k+1)%4,b+k))
+    F.append((base+3,base+2,base+1,base));e=base+4*(n-1);F.append((e,e+1,e+2,e+3))
+
+
 def _ties(S):
-    """Four ties, a pair at each rear corner, sewn into the rear top piping seam and tied together
-    into a neat flat bow lying against the back gusset, so nothing lies on the seat, on the
-    bench or sticks out behind the pad."""
-    # r21: the ties no longer start as tabs on the seating surface or trail on the ground behind
-    # the pad (reviewer: 6 cm of flat tails behind the 45 cm pad, clipping any backrest). Each
-    # pair now leaves the rear seam from under the top piping cord, drops a few millimetres and is
-    # knotted into a small bow (wrapped knot band, two flat loops, two short splayed tails) that
-    # hugs the back gusset between the top and bottom piping; the whole bow stays within ~1 cm
-    # of the gusset.
-    B0,C,zc,rz,ry=S["B0"],S["C"],S["zc"],S["rz"],S["ry"]
+    """Four fabric tie straps, a pair at each back corner, sewn into the rear top piping seam and
+    tied into a real bow on the back gusset: two straps down to a wrapped knot, two open teardrop
+    loops that stand ~2 cm off the cloth and two loose tails hanging diagonally over the bottom
+    piping."""
+    # r28 (reviewer: "tie ribbons are tiny dark blobs ... unclear knot shape and no visible
+    # tails"): the r26 loops were flat rings lying in the gusset plane (width in the cloth), which
+    # read as washers. Now each loop is a flattened ribbon loop whose face looks out of the cushion
+    # and whose tip folds over outward (open teardrop in plan, visible from the top and 3/4 views),
+    # 2.2 cm wide tape, ~4.6 cm loops, a chunky knot band and two 1.8 cm tails ~4 cm long that
+    # splay down past the bottom piping. Bows sit 8 cm in from each back corner.
+    B0,C,zc,rz=S["B0"],S["C"],S["zc"],S["rz"]
     A=S["A"];surf=S["surf"]
     V,F=[],[]
-    T=TIE_T;bw=2.0
-    L0=T/2+.04;L1=L0+T+.03;L2=L1+T+.05
+    T=TIE_T
 
     def back(x,z):
         lo,hi=-(C-rz)-60.0,(C-rz)+60.0
@@ -302,55 +333,60 @@ def _ties(S):
         n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
         L=math.sqrt(sum(q*q for q in n)) or 1.0;n=[q/L for q in n]
         if n[1]<0:n=[-q for q in n]
-        return tuple(p[j]+n[j]*o for j in range(3)),tuple(n)
+        Lu=math.sqrt(sum(q*q for q in u)) or 1.0;u=[q/Lu for q in u]
+        return tuple(p[j]+n[j]*o for j in range(3)),tuple(n),tuple(u)
 
-    def tape(path,width):
+    def tape(path,width,thick=T):
         pts,nrm=[],[]
         for x,z,o in path:
-            P,N=at(x,z,o);pts.append(P);nrm.append(N)
-        _ribbon_on(V,F,pts,nrm,width,T)
+            P,N,_=at(x,z,o);pts.append(P);nrm.append(N)
+        _ribbon_on(V,F,pts,nrm,width,thick)
 
-    # r26: one clearly readable tied bow at each back corner: the tie pair leaves the rear top
-    # seam under the piping, is knotted ~1.7 cm lower, throws two short loops sideways and lets
-    # two tails hang down the back gusset to just above the bottom piping (wider tape, loops that
-    # stand ~1 cm off the cloth, a chunky knot).
-    zt=S["zc"]+(C-rz)+rz*.5               # under the top piping cord (sewn into the seam)
-    f=max(.5,min(1.0,(zt-1.0)/4.6))       # bow shrinks on thin pads to stay above the bottom cord
-    zk=zt-1.7*f                           # knot centre
-    zs=S["zc"]+(C-rz)+rz*.5*max(0.0,min(1.0,(C-2.4)/.5))   # thin pads: leave below the tight seam roll
+    zt=zc+(C-rz)+rz*.6                    # under the top piping cord (sewn into the seam)
+    zbp=max(p[2] for p in S["piping"]["bottom"])+PR     # top of the bottom piping cord
+    f=max(.45,min(1.0,(zt-zbp-1.0)/4.0))  # bow shrinks on thin pads
+    zk=zt-1.8*f                           # knot centre
+    a2=3.2*f+.4;H=.8*f+.2                 # loop straight length, tip fold radius
+    L1=T/2+.06
+    Lk=L1+2*H+T+.35                         # knot band crown, over both loop strands
     for side in (-1,1):
-        xc=side*(A-9.0)
+        xc=side*(A-8.0)
+        # two straps from the rear top seam (under the piping) down into the knot
         for k in (-1,1):
-            n=8;path=[]
-            for j in range(n+1):
-                t=j/n;e=t*t*(3-2*t)
-                path.append((xc+k*(1.0-.55*t),zs-(zs-(zk+.4*f))*t,-.05+(L0+.05)*min(1.0,t*2.5)))
-            tape(path,bw)
-        for k in (-1,1):
-            rr=max(1.0,1.3*f);lw=min(1.25,.75*rr);Lp=4.4*f+.4
-            cx,cz=xc+k*(Lp-rr),zk-.2*f
-            raw=[]
-            for j in range(25):
-                t=j/24;raw.append((xc+k*.3+(cx-xc-k*.3)*t,zk+(cz+rr-zk)*math.sin(math.pi*t/2),0.0))
-            for j in range(1,24):
-                a=math.radians(90-180*j/24);raw.append((cx+k*rr*math.cos(a),cz+rr*math.sin(a),j/24))
-            for j in range(1,25):
-                t=j/24;raw.append((cx+(xc+k*.3-cx)*t,cz-rr+(zk-.05*f-(cz-rr))*(1-math.cos(math.pi*t/2)),1.0))
-            nr=len(raw)-1
-            path=[(x,z,L1+(L1-L0+.02)*u+.8*math.sin(math.pi*i/nr)) for i,(x,z,u) in enumerate(raw)]
-            tape(path,lw)
-        for k in (-1,1):
-            n=18;path=[];z0=zk-.3;zb=max(1.8,z0-3.2*f)
+            n=10;path=[]
             for j in range(n+1):
                 t=j/n
-                path.append((xc+k*(.4+1.1*t),z0-(z0-zb)*t,L2+.9-.6*t+.3*math.sin(math.pi*t)))
-            tape(path,1.5)
-        n=12;pts,nrm=[],[]
+                path.append((xc+k*(1.1-.6*t),zt-(zt-zk)*t,-.05+(L1+.1)*min(1.0,t*2.0)))
+            tape(path,2.0)
+        # two open loops (flattened ribbon, face outward): out strand on the cloth, a round fold of
+        # radius H turning away from the cloth, return strand 2H out (open loop seen from above)
+        for k in (-1,1):
+            raw=[]
+            for j in range(13):raw.append((a2*j/12,L1))
+            for j in range(1,16):
+                ph=math.pi*j/16;raw.append((a2+H*math.sin(ph),L1+H*(1-math.cos(ph))))
+            for j in range(13):raw.append((a2*(1-j/12),L1+2*H))
+            pts,wv=[],[]
+            for u,o in raw:
+                q=min(1.0,u/a2)
+                P,N,U=at(xc+k*(.35+u),zk+.3*f*q*q*(3-2*q),o)
+                pts.append(P);wv.append(U)
+            _tape(V,F,pts,wv,2.1*f+.3,T)
+        # two loose tails hanging diagonally over the bottom piping, slightly kicked out at the ends
+        for k in (-1,1):
+            n=20;path=[];z0=zk-.5*f;zb=zbp+.5
+            for j in range(n+1):
+                t=j/n
+                path.append((xc+k*(.4+2.8*f*t),z0-(z0-zb)*t,Lk-.3-(Lk-1.6)*min(1.0,t*1.6)+.25*t*t))
+            tape(path,1.6*f+.3)
+        # knot band wrapped over the loop roots and tails
+        # half-ellipse wrap (bend radius >= 1 cm everywhere, so the 6 mm band never folds)
+        n=36;pts,wv=[],[];hw=1.4*f+.3
         for j in range(n+1):
-            t=j/n;x=xc-1.0+2.0*t
-            P,N=at(x,zk+.04*math.sin(math.pi*t),L0+(L2+1.3-L0)*math.sin(math.pi*t)**.6)
-            pts.append(P);nrm.append(N)
-        _ribbon_on(V,F,pts,nrm,2.1,.6)
+            ph=math.pi*j/n
+            P,N,U=at(xc-hw*math.cos(ph),zk+.15*f,.02+(Lk-.02)*math.sin(ph))
+            pts.append(P);wv.append(U)
+        _tape(V,F,pts,wv,2.6*f+.2,.6)
     return V,F
 
 

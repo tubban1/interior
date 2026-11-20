@@ -7,7 +7,7 @@ from interior_engine.catalog.items._decor import mesh_object
 from interior_engine.catalog.registry import number,choice
 from interior_engine.catalog.items._casework import set_dynamic
 
-SEAM_R = .55        # r27: soft self-fabric rolled seam (cm); its outer edge is the cover's outer size
+SEAM_R = .75        # r27: soft self-fabric rolled seam (cm); its outer edge is the cover's outer size
 CORNER_R = 11.0     # plan radius of the sewn corners (soft, rounded)
 TAPER = 26.0        # the filling runs out to the head / foot seams over this many cm
 TAPER_X = 24.0      # ... and to the long side seams (wide, slumped bullnose edge)
@@ -22,6 +22,21 @@ def _smooth(t):
 COMPRESS = .6       # loft kept in the roll and the turned-down flap (folding presses the filling)
 ROLL_IN = 2.6       # mean inner radius of the fold (cm)
 ROLL_KY = 1.15      # the fold bulges a little further out than up (soft, slightly slumped)
+EDGE_R0, EDGE_RK = 4.0, .9   # r28: thick rounded bullnose edge, EDGE_R0 + EDGE_RK * height cm wide
+
+
+def _baffle_puff(x, y):
+    """r28: the filled insert's ~55 cm box baffles show softly through the cover: rounded
+    puffs with soft (unstitched) valleys between them, about -1.3..+0.5 cm."""
+    L = 55.0
+    sx, sy = abs(math.sin(math.pi * (x + L / 2) / L)), abs(math.sin(math.pi * y / L))
+    return 1.8 * (sx * sy) ** .45 - 1.3
+
+
+def _bull(e, R):
+    """r28: quarter-round edge profile, 0 at the seam (vertical tangent), 1 from R cm in."""
+    u = max(0.0, min(1.0, e / R))
+    return math.sqrt(max(0.0, 1 - (1 - u) ** 2))
 
 
 def _g(x, p1, p2, s):
@@ -122,40 +137,41 @@ class _Fold:
 
     def Rx(self, x):
         """Roll radius across the width: tracks the local pressed loft, plus irregularity."""
-        return _kc(x) * self.h + ROLL_IN + .9 * _g(x, 97.0, 41.0, 2.2)
+        return COMPRESS * self.h + ROLL_IN      # r28: a neat, even turn-down roll
 
     def surf(self, x, yy):
-        """(seam z, bottom z, top z) of the flat-lying envelope at unfolded (x, yy)."""
+        """(seam z, bottom z, top z) of the flat-lying envelope at unfolded (x, yy).
+        r28 (review: flat sheet, no loft): a filled, domed cross-section. The sewn seam runs at
+        mid-height of the full edge; top and bottom fabric leave it vertically and round over a
+        thick quarter-round bullnose (EDGE_R wide) into a domed top that peaks at `height` in the
+        middle. The underside lies flat on the bed; on the turned-down flap (whose underside is
+        what shows) it is domed too, so the flap reads as the same plump duvet folded back."""
         a, bu, h = self.a, self.bu, self.h
         y = yy - self.yc
         ex, ey = a - abs(x), bu - abs(y)
-        F = _softmin(_rise(ex, TAPER_X), _rise(ey, TAPER))
-        # empty corner "ears": the filling never reaches the sewn corners
-        F *= .5 + .5 * _smooth(max(ex, ey) / 32.0)
-        # the sewn seam wanders a little in height (slumped, not a ruled line)
-        zs = h * (.17 + .04 * math.sin(x * .061 + y * .047 + 1.0) + .02 * math.sin(x * .17 - y * .13))
-        zb = zs * (1 - _softmin(_rise(ex, 11.0), _rise(ey, 11.0)))   # underside rolls up to the seam
-        bl = _billow(x, y)
-        W = _edge_wrinkle(y, ex, 1.0 if x > 0 else 2.0) + _edge_wrinkle(x, ey, 3.0 if y > 0 else 4.0)
+        k = 1 - (1 - COMPRESS) * _smooth((yy - self.yr + 26.0) / 24.0)  # pressed at the fold
+        R = EDGE_R0 + EDGE_RK * h
+        q = _bull(ex, R) * _bull(ey, R)
         r2 = .5 * (x / a) ** 2 + .5 * (y / bu) ** 2
-        kc = _kc(x)
-        k = 1 - (1 - kc) * _smooth((yy - self.yr + 26.0) / 24.0)
-        wt = 1 - _smooth((yy - self.yr + 22.0) / 18.0)               # top relief: open part only
-        wt *= .45 + .55 * _smooth((yy + self.b - 14.0) / 12.0)       # calmer under the foot placket
+        dome = h * k * (1.0 - .3 * r2)                                  # peak = height, centre
+        zs = .45 * h * k                                                # seam at mid edge height
+        wt = 1 - _smooth((yy - self.yr + 22.0) / 18.0)                 # top relief: open part only
+        wt *= .4 + .6 * _smooth((yy + self.b - 26.0) / 10.0)           # calm under the placket
         sf, cr = _soft_folds(x, y)
-        rel = (2.3 * bl + 1.0 * sf + .4 * cr + 1.2 * W + 1.6 * _creases(x, y)) * wt
-        # near the fold the filling bunches: wrinkles run toward the fold (compression)
+        rel = (1.1 * _billow(x, y) + .5 * sf + .15 * cr + .65 * _creases(x, y)) * wt
+        rel += _baffle_puff(x, y) * (.5 + .5 * wt)
+        # near the fold the filling bunches a little (soft compression ripples)
         wc = _smooth((yy - self.yr + 40.0) / 22.0) * (1 - _smooth((yy - self.yr + 4.0) / 6.0))
-        rel += wc * .9 * _fold_ripple(x + 9.0)
-        puff = .98 + .16 * (1 - _smooth((yy - self.yr + 30.0) / 24.0))  # plump open body
-        t = h * k * F * (puff - .26 * r2) + rel * min(1.0, 1.6 * F)     # domed, softly filled
-        zt = zb + max(.3, t)
-        wb = _smooth((yy - self.yf) / 14.0)                            # bottom relief: flap only
+        rel += wc * .35 * _fold_ripple(x + 9.0)
+        zt = zs + (dome - zs) * q + rel * q * q
+        zb = zs * (1 - q)
+        wb = _smooth((yy - self.yf) / 14.0)                            # flap: domed underside
         if wb > 0:
             sf2, cr2 = _soft_folds(x + 63.0, y - 41.0)
-            relb = (.6 + .9 * _billow(x + 63.0, y - 41.0) + .6 * sf2 + .3 * cr2 + .5 * W
-                    + .9 * _creases(x + 31.0, y - 17.0, 1.7)) * wb * min(1.0, 1.6 * F)
-            zb = min(zb - relb, zt - .3)
+            relb = (.6 * _billow(x + 63.0, y - 41.0) + _baffle_puff(x, y + 23.0) + .25 * sf2 + .1 * cr2
+                    + .35 * _creases(x + 31.0, y - 17.0, 1.7)) * q * q
+            zb = zs - (zs + wb * (.75 * (dome - zs) - zs + relb)) * q
+        zt = max(zt, zb + .3)
         return zs, zb, zt
 
     def lower_top(self, x, Y):
@@ -163,7 +179,7 @@ class _Fold:
 
     def flap_y(self, px, u):
         """r27: the turned-down hem is not ruled: flap length varies and runs slightly skewed."""
-        return self.yr - u * (1 + .07 * _g(px, 83.0, 37.0, 1.1) + .05 * px / self.a)
+        return self.yr - u                      # r28: straight, square turn-down hem
 
     def map(self, px, py, z, zt):
         """Fold a point (plan px, py; local z; local top zt of that grid vertex) into place."""
@@ -174,7 +190,7 @@ class _Fold:
         if py < self.yf:
             th = math.pi * (py - yr) / (self.yf - yr)
             s = math.sin(th)
-            rho = R - z + _fold_ripple(px) * s * s
+            rho = R - z + .3 * _fold_ripple(px) * s * s
             return (px, yr + ROLL_KY * rho * s, R - rho * math.cos(th))
         u = py - self.yf
         Y = self.flap_y(px, u)
@@ -192,10 +208,7 @@ def _plan(x, y, a, b):
     if dx > 0 and dy > 0:
         k = max(dx, dy) / math.hypot(dx, dy)
         x, y = math.copysign(cx + dx * k, x), math.copysign(cy + dy * k, y)
-    ex, ey = a - abs(x), b - abs(y)
-    ox = (.65 + .45 * math.sin(y * .083 + (1.0 if x > 0 else 2.6)) + .2 * math.sin(y * .21)) * (1 - _smooth(ex / 14.0))
-    oy = (.65 + .45 * math.sin(x * .077 + (.4 if y > 0 else 3.3)) + .2 * math.sin(x * .19)) * (1 - _smooth(ey / 14.0))
-    return x - math.copysign(ox, x), y - math.copysign(oy, y)
+    return x, y                             # r28: straight tailored seam line (no wobble)
 
 
 def _axis(lo, hi, step=GRID, ramp=4.0, ne=6):
@@ -340,13 +353,13 @@ def _parts(w, d, h):
         n = MID[min(max(i, 1), nu - 2), min(max(j, 1), nv - 2)]
         pts.append(p); outs.append(tuple(p[k] - n[k] for k in range(3)))
     PV, PF = [], []
-    _tube_loop(PV, PF, pts, outs, SEAM_R)
+    _tube_loop(PV, PF, pts, outs, SEAM_R, sides=12)
     parts["piped_seam"] = (PV, PF, None)
 
     # ---- closure placket along the foot (-y) end: a sewn, hemmed fabric overlap lying on the
     # cover. r27: thin cloth (not a moulded strip) that follows the wrinkles below, is pinched
     # flat at each button and gapes / lifts in soft scallops between them.
-    e0, e1 = 3.0, 12.0
+    e0, e1 = 12.0, 25.0       # r28: on the flat top of the foot end, readable from above
     jj = [j for j, y in enumerate(ys) if -b + e0 <= y <= -b + e1]
     xe = a - 21.0                                    # stays clear of the empty corner ears
     ii = [i for i, x in enumerate(xs) if abs(x) <= xe]
@@ -388,7 +401,7 @@ def _parts(w, d, h):
 
     # ---- fabric-covered buttons sitting proud on the placket, near its free edge
     yk = yb0 + .6 * (yb1 - yb0)
-    prof = [(r * 1.7, z * 1.6) for r, z in
+    prof = [(r * 2.2, z * 2.0) for r, z in
             [(0, .30), (.35, .29), (.62, .33), (.80, .42), (.95, .40), (1.05, .28), (1.08, .14), (1.0, .02), (.7, -.05), (0, -.05)]]
     KV, KF = [], []
     for x in bxs:
@@ -446,8 +459,9 @@ def _duvet_fabric(fabric):
     out = ns.new("ShaderNodeOutputMaterial"); out.location = (1100, 0)
     p = ns.new("ShaderNodeBsdfPrincipled"); p.location = (850, 0)
     lk.new(p.outputs["BSDF"], out.inputs["Surface"])
-    p.inputs["Roughness"].default_value = .88
-    p.inputs["Sheen Weight"].default_value = .22
+    # r28 (review: reads as felt / fleece): crisp washed linen, little velvety sheen
+    p.inputs["Roughness"].default_value = .76
+    p.inputs["Sheen Weight"].default_value = .05
     p.inputs["Sheen Tint"].default_value = rgba("#EFE5D3")
     p.inputs["Sheen Roughness"].default_value = .5
     pos = ns.new("ShaderNodeNewGeometry").outputs["Position"]
@@ -476,18 +490,18 @@ def _duvet_fabric(fabric):
 
     # slub streaks: thick yarn runs ~2 mm wide and 1.5-5 cm long; weft (x) dominant, warp fewer
     dark = ns.new("ShaderNodeMath"); dark.operation = "MAXIMUM"
-    lk.new(fac_noise((.07, 1.0, 1.0), (0.0, 0.0, 0.0), 480.0, 1.0, .60, .74), dark.inputs[0])
-    lk.new(fac_noise((1.0, .08, 1.0), (3.7, 1.9, 0.0), 480.0, 1.0, .66, .78), dark.inputs[1])
+    lk.new(fac_noise((.05, 1.0, 1.0), (0.0, 0.0, 0.0), 480.0, 1.0, .57, .70), dark.inputs[0])
+    lk.new(fac_noise((1.0, .06, 1.0), (3.7, 1.9, 0.0), 480.0, 1.0, .62, .74), dark.inputs[1])
     light = fac_noise((.06, 1.0, 1.0), (7.3, 2.2, 5.0), 430.0, 1.0, .63, .76)
     # flax mottle 2-5 cm (tonal variation)
     mottle = ns.new("ShaderNodeTexNoise")
-    mottle.inputs["Scale"].default_value = 28.0
-    mottle.inputs["Detail"].default_value = 3.0
+    mottle.inputs["Scale"].default_value = 14.0
+    mottle.inputs["Detail"].default_value = 1.0
     mottle.inputs["Roughness"].default_value = .55
     lk.new(pos, mottle.inputs["Vector"])
     # ~3 mm plain weave (the exporter snaps the band frequencies to whole periods)
     waves = []
-    for axis, sc in (("X", 104.7), ("Y", 109.0)):
+    for axis, sc in (("X", 74.0), ("Y", 77.0)):
         wv = ns.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = axis
         wv.inputs["Scale"].default_value = sc
         wv.inputs["Distortion"].default_value = .4
@@ -498,15 +512,15 @@ def _duvet_fabric(fabric):
     lk.new(waves[0], weave.inputs[0]); lk.new(waves[1], weave.inputs[1])
 
     tone = ns.new("ShaderNodeValToRGB")          # flax mottle: oat with +-7 % value drift
-    tone.color_ramp.elements[0].position = .32; tone.color_ramp.elements[0].color = rgba("#BEAC8D")
-    tone.color_ramp.elements[1].position = .70; tone.color_ramp.elements[1].color = rgba("#D6C7AB")
+    tone.color_ramp.elements[0].position = .32; tone.color_ramp.elements[0].color = rgba("#C7B697")
+    tone.color_ramp.elements[1].position = .70; tone.color_ramp.elements[1].color = rgba("#D3C4A8")
     lk.new(mottle.outputs["Fac"], tone.inputs["Fac"])
     gr = ns.new("ShaderNodeValToRGB")            # fibre grain
-    gr.color_ramp.elements[0].position = .3; gr.color_ramp.elements[0].color = rgba("#E2E2E2")
+    gr.color_ramp.elements[0].position = .3; gr.color_ramp.elements[0].color = rgba("#F2F2F2")
     gr.color_ramp.elements[1].position = .7; gr.color_ramp.elements[1].color = (1, 1, 1, 1)
     lk.new(grain.outputs["Fac"], gr.inputs["Fac"])
     wr = ns.new("ShaderNodeValToRGB")            # weave: thread crossings light, gaps darker
-    wr.color_ramp.elements[0].position = 0.0; wr.color_ramp.elements[0].color = rgba("#B9B9B9")
+    wr.color_ramp.elements[0].position = 0.0; wr.color_ramp.elements[0].color = rgba("#9A9A9A")
     wr.color_ramp.elements[1].position = .55; wr.color_ramp.elements[1].color = (1, 1, 1, 1)
     lk.new(weave.outputs[0], wr.inputs["Fac"])
     m0 = ns.new("ShaderNodeMix"); m0.data_type = "RGBA"; m0.blend_type = "MULTIPLY"
@@ -515,7 +529,7 @@ def _duvet_fabric(fabric):
     m1 = ns.new("ShaderNodeMix"); m1.data_type = "RGBA"; m1.blend_type = "MULTIPLY"
     m1.inputs["Factor"].default_value = 1.0
     lk.new(m0.outputs[2], m1.inputs[6]); lk.new(wr.outputs["Color"], m1.inputs[7])
-    sd = ns.new("ShaderNodeMath"); sd.operation = "MULTIPLY"; sd.inputs[1].default_value = .55
+    sd = ns.new("ShaderNodeMath"); sd.operation = "MULTIPLY"; sd.inputs[1].default_value = .7
     lk.new(dark.outputs[0], sd.inputs[0])
     m2 = ns.new("ShaderNodeMix"); m2.data_type = "RGBA"; m2.blend_type = "MIX"
     m2.inputs[7].default_value = rgba("#9C8662")
@@ -530,11 +544,11 @@ def _duvet_fabric(fabric):
     sb = ns.new("ShaderNodeMath"); sb.operation = "MAXIMUM"
     lk.new(dark.outputs[0], sb.inputs[0]); lk.new(light, sb.inputs[1])
     hw = ns.new("ShaderNodeMath"); hw.operation = "MULTIPLY_ADD"
-    hw.inputs[1].default_value = .6
+    hw.inputs[1].default_value = 1.0
     lk.new(weave.outputs[0], hw.inputs[0]); lk.new(sb.outputs[0], hw.inputs[2])
     bump = ns.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = 1.0
-    bump.inputs["Distance"].default_value = .0008
+    bump.inputs["Distance"].default_value = .0012
     lk.new(hw.outputs[0], bump.inputs["Height"])
     lk.new(bump.outputs["Normal"], p.inputs["Normal"])
     m.diffuse_color = rgba("#CDBFA4")
@@ -562,6 +576,9 @@ def generate(p):
     cloth = _duvet_fabric(fabric)
     accent = {"linen": "linen_oat", "cotton": "fabric_ink", "velvet": "linen_oat"}[fabric]
     for part, (V, F, uv) in _parts(w, d, h).items():
+        if part == "placket_buttons":
+            mesh_object(o, part, V, F, ["walnut"], smooth=True)    # r28: contrasting wood buttons
+            continue
         if part == "placket_topstitch":
             mesh_object(o, part, V, F, [accent], smooth=True)      # tonal thread
             continue
@@ -575,7 +592,7 @@ def generate(p):
                     vi = ob.data.loops[li].vertex_index
                     uvl.data[li].uv = (uv[vi][0] / 100, uv[vi][1] / 100)
     set_dynamic(o, component_rules={"topology": "filled_sewn_envelope_slumped_wrinkled_turned_down_roll_button_placket",
-        "material_slots": {"shell": fabric, "buttons": fabric, "seam": fabric, "thread": accent},
+        "material_slots": {"shell": fabric, "buttons": "walnut", "seam": fabric, "thread": accent},
         "stretch_zone": ["width", "depth"], "not_physical_simulation": True})
     return o
 
@@ -586,9 +603,9 @@ def install(register):
         "depth":number("depth",d,180,260,"Duvet cover length cm"),
         "height":number("height",h,4,12,"Filled envelope thickness cm"),
         "fabric":choice("linen",["linen","cotton","velvet"],"Shell fabric PBR material")}
-    # bbox = computed default build (r27): slumped, wrinkled cover with the head end turned down in
+    # bbox = computed default build (r28): domed filled cover, seam at mid edge height, neat turn-down;
     # an irregular soft roll; seam outer edge = width, roll / foot seam ~ depth.
-    md={"bbox_cm":{"min":[-100.0,-109.96,0],"max":[99.93,108.48,21.02],"size":[199.93,218.44,21.02]},
+    md={"bbox_cm":{"min":[-100.0,-110.0,0],"max":[100.0,108.68,17.2],"size":[200.0,218.68,17.2]},
         "mount":"surface","role":"bedding","clearance_cm":{"front":0,"side":0,"behind":0},
         "support_surfaces":[],"description":"Filled duvet cover lying on the bed with the head end turned down: a plump, softly billowed envelope with rounded sewn edges, folded back over itself in one soft roll."}
     register("bed_linen","duvet_cover",generate,ps,md,
