@@ -121,6 +121,22 @@ def _media(o,n,ax,ay,z_bed,z_wall_top,ax_top,ay_top,z_fill,tray,seed):
                 if abs(cx)<tx+rad*.85 and abs(cy)<ty+rad*.85:continue
                 if course==1 and r.random()<.18:continue    # upper course leaves a few gaps
                 _rock(V,F,FM,r,cx,cy,cz,rad,0 if r.random()<.72 else 1)
+    # r24: a raised course banked against the four pan walls so the rock fill reaches the rim
+    # and no band of bare dark pan wall shows between the rocks and the ledge
+    zc=z_fill+2.35;sp=2.6
+    for side in range(4):
+        cz0=zc
+        wx,wy=half(cz0)
+        along=2*wx if side<2 else 2*wy
+        nr=max(2,int(along/sp))
+        for t in range(nr):
+            rad=r.uniform(1.2,1.55);cz=zc+r.uniform(-.2,.25)
+            wx,wy=half(cz)
+            inset=rad*.95
+            u=-1+(t+.5)*2/nr
+            if side<2:cx,cy=u*(wx-inset),(-1 if side==0 else 1)*(wy-inset)
+            else:cx,cy=(-1 if side==2 else 1)*(wx-inset),u*(wy-inset)
+            _rock(V,F,FM,r,cx+r.uniform(-.3,.3),cy,cz,rad,0 if r.random()<.72 else 1)
     ob=mesh_object(o,n,V,F,["ceramic_charcoal","terracotta"],FM,smooth=False)
     ob.data.materials[0]=_lava("lava_basalt","#3A3633","#2A2725","#5B5550")
     ob.data.materials[1]=_lava("lava_scoria","#5A3A30","#43291F","#74493A")
@@ -215,10 +231,19 @@ def generate(p):
         port_pts+=[(-bx,y),(bx,y)]
     for k2,(x,y) in enumerate(port_pts):
         cylinder(o,"burner_port_%02d"%k2,.24,.36,(x,y,bz+.8),"rubber_black",vertices=10,bevel_mm=0)
-    # valve box hung under the front rim ledge, against the pan flange
+    # r24: front and rear aprons (body finish) hang from the rim between the legs and run below
+    # the pan bottom, so the pan, valve body and plumbing are enclosed as on a catalog fire table
+    ap_t=1.0;ap_y0=ly+ls/2-1.2                 # apron outer face, inset 1.2 cm from the leg face
+    ap_z0=z_bot-2.5;ap_z1=z_rb+.4               # top edge seats 4 mm into the rim ledge
+    ap_len=2*(lx-ls/2)+.6                      # spans leg to leg, 3 mm into each leg
+    for sy in (-1,1):
+        cube(o,"apron_%s"%("rear" if sy>0 else "front"),(ap_len,ap_t,ap_z1-ap_z0),
+             (0,sy*(ap_y0-ap_t/2),(ap_z0+ap_z1)/2),body,bevel_mm=2)
+    # valve box hung under the front rim ledge, against the pan flange; its face stands 3 mm
+    # proud of the front apron so the knob and igniter sit on the outside
     vx=-w*.18;vw,vz0,vz1=16.0,z_rb-8.0,z_rb-.02
     vy1=-(d0/2)+1.0                            # back face slightly into the pan flange
-    vy0=-(d/2)+3.4                             # front face 3.4 cm inside the ledge edge
+    vy0=-ap_y0-.3
     cube(o,"gas_valve_box",(vw,vy1-vy0,vz1-vz0),(vx,(vy0+vy1)/2,(vz0+vz1)/2),"stainless",bevel_mm=3)
     zk=(vz0+vz1)/2-.4
     k=cylinder(o,"gas_control_knob",2.0,2.2,(vx-2.5,vy0-1.05,zk),"stainless",vertices=32,bevel_mm=3)
@@ -228,11 +253,15 @@ def generate(p):
     b.rotation_euler[0]=math.pi/2
     # gas line: inlet fitting through the pan floor, flex line under the pan up to the valve box,
     # plus the brass tank-hose connector on the valve box underside
-    cylinder(o,"gas_inlet_fitting",1.1,2.0,(0,0,z_bot-.6),"brass",vertices=6,bevel_mm=1)
-    yf=-(d1/2)+1.5
-    line(o,"gas_line",[(0,0,z_bot-1.4),(0,0,z_bot-2.4),(vx*.55,yf*.6,z_bot-2.4),(vx,yf,z_bot-2.4),
-                       (vx,(vy0+vy1)/2,vz0+.6)],5,"stainless")
-    cylinder(o,"tank_hose_connector",.9,2.4,(vx+vw/2-3.0,(vy0+vy1)/2,vz0-1.0),"brass",vertices=6,bevel_mm=1)
+    # r24: the gas line is a short concealed run from the valve box back face straight into a
+    # bulkhead fitting on the pan front wall, entirely behind the front apron; nothing hangs under
+    # the pan. The tank-hose connector sits under the valve box, also behind the apron.
+    zg=(vz0+vz1)/2-1.0
+    yw=-(d1/2+(d0/2-d1/2)*(zg-z_bot)/depth)    # pan outer front wall at the line height
+    gi=cylinder(o,"gas_inlet_fitting",1.1,1.4,(vx,yw-.5,zg),"brass",vertices=6,bevel_mm=1)
+    gi.rotation_euler[0]=math.pi/2
+    line(o,"gas_line",[(vx,vy1-.6,zg),(vx,yw+.4,zg)],5,"stainless")
+    cylinder(o,"tank_hose_connector",.9,2.4,(vx+vw/2-3.0,(vy0+vy1)/2+1.0,vz0-1.0),"brass",vertices=6,bevel_mm=1)
     # welded U handles on the pan ends, dropped low under the sloped pan walls: the grip bar sits
     # ~9 cm under the ledge with ~8 cm of hand room between bar and pan wall
     zh=z_bot+6.0
