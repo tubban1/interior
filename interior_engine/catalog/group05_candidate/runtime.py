@@ -78,7 +78,9 @@ def create_item(n,params):
                 loop_uv.uv = (round(u * 131072) / 131072, round(v * 131072) / 131072)
     bpy.context.view_layer.update()
     low,high=bounds(b.objects);assert np.all(high-low>1.e-8),id
-    if edits and n not in {329,347}:
+    # Replacing only the recliner finishes preserves its current geometric fit.
+    recliner_finishes_only = n == 350 and edits.keys() <= {'upholstery_ref', 'frame_finish_ref'}
+    if edits and n not in {329,347} and not recliner_finishes_only:
         ref=entry['calibration'];scale=np.array(ref['fit_scale']);offset=np.array(ref['fit_offset_relative'])*dims/100
     else:
         scale=((box[1]-box[0])/100)/(high-low);offset=box[0]/100-low*scale
