@@ -783,7 +783,13 @@ def residential(n,s):
         s.legs('seat.mount',0,0,w*.64,d*.52,5,z*.66,5,frame)
         s.box('seat.pan',0,-d*.05,z*.72,w*.75,sd,7,frame,.1)
         upholstered_seat(s.b, 'seat.cushion', s.q((0, -d*.06, z-5.5)), s.q((w*.74, sd, 11)), m)
-        s.yz('padded.back',-w*.36,w*.36,[(d*.12,z-1),(d*.24,z-3),(d*.45,h-8),(d*.40,h),(d*.30,h-2)],m)
+        back = s.yz('padded.back',-w*.36,w*.36,[(d*.12,z-1),(d*.24,z-3),(d*.45,h-8),(d*.40,h),(d*.30,h-2)],m)
+        roll = back.modifiers.new('Upholstered back edge', 'BEVEL')
+        roll.width = min(.026, w * .00030)
+        roll.segments = 5
+        roll.affect = 'EDGES'
+        roll.harden_normals = True
+        back.modifiers.new('Back cushion normals', 'WEIGHTED_NORMAL')
         for a in (-1,1):
             xx=a*w*.43
             s.box('arm.frame',xx,0,z*.77,w*.14,d*.65,z*.70,frame,.12)

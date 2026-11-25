@@ -65,6 +65,9 @@ def create_item(n,params):
     # Freeze authored bevels and local transforms before fitting so diagonal shafts retain their axes.
     dg=bpy.context.evaluated_depsgraph_get()
     for ob in b.objects:
+        if n == 350 and any(len(face.vertices) > 4 for face in ob.data.polygons):
+            tessellate = ob.modifiers.new('Triangulate upholstery export n-gons', 'TRIANGULATE')
+            tessellate.min_vertices = 5
         evaluated=ob.evaluated_get(dg);mesh=bpy.data.meshes.new_from_object(evaluated,depsgraph=dg,preserve_all_data_layers=True)
         mesh.transform(ob.matrix_world);ob.modifiers.clear();ob.matrix_world=Matrix.Identity(4);ob.data=mesh
         if n == 429 and ob.name.startswith('interlocking_base.'):
