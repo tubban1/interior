@@ -85,21 +85,24 @@ def seat_group(n,b):
     elif n==354:
         for x in (-.368,.368):
             for y in (-.368,.368):cyl('short.foot',(x,y,.055),(.11,.11,.11),wood,'Z',16)
-        box('seat.base',(0,0,.46),(.96,.96,.70),cloth,.17)
-        # The seams bound the usable seat insert. Outer bolsters retain the square footprint.
-        if sd > 1:
-            raise ValueError("Usable seat depth cannot exceed the ottoman depth")
-        pad_height = max(.04, sh - .765)
-        pad_z = sh - pad_height / 2
-        box('soft.top', (0, 0, pad_z), (1, sd, pad_height), cloth, .18)
-        bolster_depth = (1 - sd) / 2
-        if bolster_depth > .0001:
-            for sign in (-1, 1):
-                box('seat.edge.bolster', (0, sign*(sd+bolster_depth)/2, pad_z),
-                    (1, bolster_depth, pad_height), cloth, .18)
-        frame(b,'welting',0,0,.775,.968,.968,.014,(.018,.018),'woven')
+        # Seat height is the usable central insert. The padded edge sets the overall height.
+        base_top=sh*.80
+        box('seat.base',(0,0,(.11+base_top)/2),(.96,.96,base_top-.11),cloth,.17)
+        pad_height=sh-base_top
+        pad_z=(base_top+sh)/2
+        box('soft.top',(0,0,pad_z),(.96,sd,pad_height),cloth,.18)
+        edge_z=(base_top+1)/2
+        for sign in (-1,1):
+            box('seat.side.bolster',(sign*.49,0,edge_z),(.02,1,1-base_top),cloth,.18)
+        bolster_depth=(1-sd)/2
+        if bolster_depth>.0001:
+            for sign in (-1,1):
+                box('seat.edge.bolster',(0,sign*(sd+bolster_depth)/2,edge_z),
+                    (.96,bolster_depth,1-base_top),cloth,.18)
+        frame(b,'welting',0,0,base_top,.968,.968,.014,(.018,.018),'woven')
         for x in (-.19,.19):
-            for y in (-.19,.19):cyl('tuft.button',(x,y,sh),(.051,.051,.022),'woven','Z',12)
+            for y in (-.19,.19):
+                cyl('tuft.button',(x,y,sh-.011),(.051,.051,.022),'woven','Z',12)
     elif n==355:
         for x in (-.414,.414):
             for y in (-.373,.373):box('plinth.foot',(x,y,.057),(.036,.064,.114),wood)
