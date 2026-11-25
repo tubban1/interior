@@ -1,0 +1,194 @@
+{
+  "actual_params": {
+    "depth": 35,
+    "finish": "oak",
+    "height": 12,
+    "width": 75
+  },
+  "bbox_cm": {
+    "max": [
+      37.5,
+      17.5,
+      12.0
+    ],
+    "min": [
+      -37.5,
+      -17.5,
+      0.0
+    ],
+    "size": [
+      75.0,
+      35.0,
+      12.0
+    ]
+  },
+  "clamps": [],
+  "family": "keyboard_tray",
+  "form": "foldaway",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/keyboard_tray_felt_mat_r19",
+        "mean_srgb": [
+          0.2812,
+          0.2905,
+          0.3075
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0452,
+          0.0435,
+          0.0385
+        ],
+        "tile_m": 0.3333
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/keyboard_tray_graphite_satin_r15",
+        "mean_srgb": [
+          0.4157,
+          0.4275,
+          0.4431
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/keyboard_tray_mousepad_felt_r20",
+        "mean_srgb": [
+          0.2078,
+          0.2171,
+          0.2341
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0452,
+          0.0435,
+          0.0385
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/keyboard_tray_mousepad_stitch_r20",
+        "mean_srgb": [
+          0.1473,
+          0.155,
+          0.1682
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0452,
+          0.0435,
+          0.0385
+        ],
+        "tile_m": 0.2143
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leather_black",
+        "mean_srgb": [
+          0.1538,
+          0.1713,
+          0.1901
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/woven_binding_ink",
+        "mean_srgb": [
+          0.2132,
+          0.2601,
+          0.3065
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      }
+    ],
+    "mesh_objects": 81,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "keyboard_tray_foldaway_9a72ab4ecbf4377f",
+  "layout_rules": [
+    {
+      "description": "Reference clearance and placement only",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        37.5,
+        17.5,
+        12.0
+      ],
+      "min": [
+        -37.5,
+        -17.5,
+        0.0
+      ],
+      "size": [
+        75.0,
+        35.0,
+        12.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 10,
+      "front": 40,
+      "side": 10
+    },
+    "component_rules": {
+      "material_slots": {
+        "main": "existing_pbr"
+      },
+      "topology": "under-desk fold-away keyboard tray: oak tray with front nosing and rear lip, crowned wrist rest, felt keyboard mat, stitched cloth mouse pad, two symmetric parallelogram fold linkages (board brackets, paired steel arms either side of each cheek on hinge pins, desk hangers) and a screw-on desk mounting frame"
+    },
+    "description": "Distinct functional topology for keyboard_tray/foldaway; reference asset only, no safety certification.",
+    "mount": "floor",
+    "role": "accessories",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "a8f4698f61229ef9e188563a05badadbf5633558b120e85eb915fa3cb323bda7",
+  "version": "1.0"
+}

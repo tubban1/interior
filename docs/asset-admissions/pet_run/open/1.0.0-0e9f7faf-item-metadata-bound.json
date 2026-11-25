@@ -1,0 +1,139 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 170,
+    "height": 150,
+    "trim": "metal_dark",
+    "width": 230
+  },
+  "bbox_cm": {
+    "max": [
+      115.0,
+      85.0,
+      150.0
+    ],
+    "min": [
+      -115.0,
+      -85.0,
+      0.0
+    ],
+    "size": [
+      230.0,
+      170.0,
+      150.0
+    ]
+  },
+  "clamps": [],
+  "family": "pet_run",
+  "form": "open",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/pet_run_powdercoat_lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/pet_run_shade_cloth",
+        "mean_srgb": [
+          0.4726,
+          0.3929,
+          0.2708
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0725,
+          0.0393,
+          0.0109
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/pet_run_shade_cloth_under",
+        "mean_srgb": [
+          0.6828,
+          0.614,
+          0.4832
+        ],
+        "normal": "tangent 1024px",
+        "sheen_color_linear": [
+          0.0725,
+          0.0393,
+          0.0109
+        ],
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 203,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "pet_run_open_27d2c953052f3909",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        115.0,
+        85.0,
+        150.0
+      ],
+      "min": [
+        -115.0,
+        -85.0,
+        0.0
+      ],
+      "size": [
+        230.0,
+        170.0,
+        150.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "ChatGPT-authored distinct topology for pet_run/open; geometry is a visual reference, not a safety-certified product",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "e3b4aedf692d839a7c4839eb44d913ca696a3b391b7ffdb9591ae193350e4094",
+  "version": "1.0"
+}

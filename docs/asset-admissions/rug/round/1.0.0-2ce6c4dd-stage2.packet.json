@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:rug/form:round",
+  "attempt_id": "claude-c1-rug-round-c29aa7c",
+  "contract_sha256": "34cd3c00a22338836639f389573c502d9ad15617394f4a560124992289cce8e7",
+  "source_commit": "c29aa7c26ec53585975cf3c8a4dcd2911a4843fa",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T15:27:23.421472+00:00",
+  "previous_packet_sha256": "dada40eb663e9d45edeaec5e2ff0df23b8cf74304b1e1175a24bfc299d3e6774",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2ce6c4dd6ef8bcd2791546dec6eb1e4ac23420e846258489b8d12dd1025d8b63"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "1b2978ef6edb749059845ca92ebdb6843d8c9a0eda672406105263fd19f1016b"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "6120da7ba96ae608f8d04070164a6f70c85aa2033ab2c291827b3a442822b96e"
+    }
+  ]
+}

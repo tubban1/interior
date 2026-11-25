@@ -1,0 +1,39 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "shower/enclosed",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "source_glb_sha256": "fca6e35f87bec10cbb8a53c8cd4fb1e5f5299cc0cfdf264c335e29223f78b2dc",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f21\\renders\\shower__enclosed\\sheet.png",
+  "observations": "A 90 x 90 x 210 cm corner shower pod: low stone-resin tray with a central square chrome grate, tiled back and left walls in a running-bond three-tone sage tile, a fixed front glass panel plus a hinged frameless door with clamp hinges on the right corner post, a full side glass panel, and a chrome thermostatic riser with a rain head. In the three.js browser captures the glass reads as clear and light, and the tile and chrome hold up; hinges, handle through-posts, riser bracket and top rails all connect to their supports. The full-height dark magnetic seal line at the door/fixed-panel junction is a little heavy but plausible.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json",
+    "browser/desktop_fitted.png",
+    "browser/mobile_fitted.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "fca6e35f87bec10cbb8a53c8cd4fb1e5f5299cc0cfdf264c335e29223f78b2dc",
+    "decision": "approve",
+    "confidence": 0.85,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "848bc9a6b680d57e8114917c44628a3312f315a67f19f59b2139004804376bfd"
+  },
+  "reviewed_utc": "2026-11-19T16:15:24.151020+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

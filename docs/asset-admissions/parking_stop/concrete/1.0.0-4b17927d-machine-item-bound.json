@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "sha256": "4b17927de8b9e12d1234b23bb2db1e19a8a0fdd6ddd7fc72578457bdbe8012df",
+  "blender_reimport": true,
+  "item_metadata_sha256": "a596150526e2b4d8e7af9459910393454ea8416dcdd6b752e55b2f4a7359b2d1",
+  "facts": {
+    "bbox_cm": [
+      172.0,
+      16.757,
+      12.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/parking_stop_concrete_travertine": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.6329,
+              0.6251,
+              0.5995
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.006,
+            "mean_srgb": [
+              0.6301,
+              0.6251,
+              0.6055
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/parking_stop_reflector_r19_fabric_ochre": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.9079,
+              0.602,
+              0.0
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0043,
+            "mean_srgb": [
+              0.9089,
+              0.6029,
+              0.0043
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 11,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T16:15:48.717283+00:00"
+}

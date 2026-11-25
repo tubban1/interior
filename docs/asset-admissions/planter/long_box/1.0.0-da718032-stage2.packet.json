@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:planter/form:long_box",
+  "attempt_id": "claude-c1-planter-long-box-5b759f3",
+  "contract_sha256": "dfc55086f3bfa9ed43c6aa9b01a4e9e46004f0ebd8a8da959139117b02495d16",
+  "source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T23:37:08.268905+00:00",
+  "previous_packet_sha256": "d701f5aa69801f8dff5e9416e9e1618d53f2fbec037ebbefacc675dd2a47df2e",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "da71803271baaca4fe2ae7b18bbf9121e70a02c2f0ebe169d564336beb776c32"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "fb6bcc5401fa8970346fd5f559d3149b6c8192b560628dc2b02f9bb54c159893"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "e23e0c8ab7a276d0cf08baa1f72388557bbda428872a3030dddbd1606f401298"
+    }
+  ]
+}

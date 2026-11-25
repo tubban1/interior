@@ -1,0 +1,153 @@
+{
+  "actual_params": {
+    "depth": 35,
+    "frame": "oak",
+    "grip": "metal_dark",
+    "height": 185,
+    "slots": 4,
+    "tray": "stainless",
+    "width": 112
+  },
+  "bbox_cm": {
+    "max": [
+      56.0,
+      17.5,
+      185.0
+    ],
+    "min": [
+      -56.0,
+      -17.5,
+      0.0
+    ],
+    "size": [
+      112.0,
+      35.0,
+      185.0
+    ]
+  },
+  "clamps": [],
+  "family": "ski_storage",
+  "form": "rack",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/leather_brown",
+        "mean_srgb": [
+          0.5473,
+          0.3999,
+          0.2911
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/oak",
+        "mean_srgb": [
+          0.7145,
+          0.5639,
+          0.3881
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/walnut",
+        "mean_srgb": [
+          0.4134,
+          0.2831,
+          0.1945
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      }
+    ],
+    "mesh_objects": 77,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "ski_storage_rack_c3c683370d0c3bc6",
+  "layout_rules": [
+    {
+      "description": "Set on level garage floor with wall anchor for tall structure.",
+      "relation": "against_wall"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        56.0,
+        17.5,
+        185.0
+      ],
+      "min": [
+        -56.0,
+        -17.5,
+        0.0
+      ],
+      "size": [
+        112.0,
+        35.0,
+        185.0
+      ]
+    },
+    "clearance_cm": {
+      "front": 60,
+      "side": 20
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "wall_anchor_and_weight_rating_required": true
+      },
+      "fixed_parts": [
+        "vertical_backplate",
+        "base_drip_tray",
+        "upper_support_rail",
+        "comb_board"
+      ],
+      "material_slots": {
+        "grips": "soft_proxy",
+        "rails": "wood_or_metal",
+        "tray": "metal"
+      },
+      "repeat_modules": [
+        "binding_grip_00",
+        "binding_grip_01",
+        "binding_grip_02",
+        "binding_grip_03"
+      ]
+    },
+    "description": "Ski equipment drying rack with separately slotted ski channels, binding grips and deep drain tray; security/load testing required.",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "293dfb74199b153390c310337d4cd0934eed09dd7f58633552e0983711a3ed75",
+  "version": "1.0"
+}

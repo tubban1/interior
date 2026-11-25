@@ -353,9 +353,10 @@ def _ss(t):
     return t * t * (3 - 2 * t)
 
 
-def _tuft_disc(o, part, Rs, zfun, matfun, mats, dr=.6, dt=.9):
+def _tuft_disc(o, part, Rs, zfun, matfun, mats, dr=.6, dt=.9, facefun=None):
     """Open pile sheet of radius Rs (cm): rings whose point count grows with the radius, zippered
-    by angle (every triangle +Z). zfun(x, y, rr) -> z; matfun(rr) -> material slot at radius rr."""
+    by angle (every triangle +Z). zfun(x, y, rr) -> z; matfun(rr) -> material slot at radius rr.
+    facefun(slot, x, y) (optional, r27) may re-map a triangle's slot from its centroid."""
     k = max(1.0, Rs / 100.0)          # vertex budget (~55 k) on very large rugs
     dr, dt = dr * k, dt * k
     nr = max(4, int(round(Rs / dr)))
@@ -385,7 +386,11 @@ def _tuft_disc(o, part, Rs, zfun, matfun, mats, dr=.6, dt=.9):
                 F.append((A[ia % na], B[ib % nb], B[(ib + 1) % nb])); ib += 1
             else:
                 F.append((A[ia % na], B[ib % nb], A[(ia + 1) % na])); ia += 1
-            FM.append(mi)
+            if facefun is None:
+                FM.append(mi)
+            else:
+                f = F[-1]
+                FM.append(facefun(mi, sum(V[k][0] for k in f) / 3, sum(V[k][1] for k in f) / 3))
     return mesh_object(o, part, V, F, mats, FM, smooth=True)
 
 
@@ -445,7 +450,7 @@ def _clumps(x, y, cell):
     return f2 - f1, h
 
 
-def _whip_cord(o, part, R0, wc, th, amp, wrap_pitch, mat):
+def _whip_cord(o, part, R0, wc, th, amp, wrap_pitch, mat, parting=None):
     """rug/round only (r16): whipped edge cord = a rounded core of yarn wrapped helically.
     The core is a flattened superellipse section revolved around Z; every section point is pushed
     out along its direction by a yarn-ridge profile whose phase advances one wrap per full turn
@@ -454,7 +459,8 @@ def _whip_cord(o, part, R0, wc, th, amp, wrap_pitch, mat):
     m, per = 16, 8                                     # section points, samples per wrap
     wraps = max(24, int(round(2 * math.pi * R0 / wrap_pitch)))
     seg = wraps * per
-    rc, a, hc, e = R0 - wc / 2, wc / 2 - amp, (th - amp) / 2, .8
+    # r28: flatter-shouldered core (e .8 -> .6) so the cord meets the pile high, not in a moat
+    rc, a, hc, e = R0 - wc / 2, wc / 2 - amp, (th - amp) / 2, .6
     sec = []
     for q in range(m):
         t = -math.pi / 2 + 2 * math.pi * q / m
@@ -469,17 +475,155 @@ def _whip_cord(o, part, R0, wc, th, amp, wrap_pitch, mat):
         ca, sa = math.cos(ang), math.sin(ang)
         for r, z, c, s, w, u in sec:
             ph = wraps * i / seg + u
-            ridge = abs(math.cos(math.pi * ph)) ** .6   # rounded yarn crest, narrow parting
+            if parting is None:
+                ridge = abs(math.cos(math.pi * ph)) ** .6   # rounded yarn crest, narrow parting
+            else:
+                # r29 (review f31: serrated / scalloped rim silhouette): smooth sinusoidal wrap crest
+                # (no cusped partings); the wraps read through tone (darker parting faces) instead.
+                ridge = .5 + .5 * math.cos(2 * math.pi * ph)
             d = amp * w * ridge
             rr, zz = r + d * c, z + d * s
             V.append((rr * ca, rr * sa, max(0.0, zz)))
-    F = []
+    F = []; FM = []
     for i in range(seg):
         j = (i + 1) % seg
         for q in range(m):
             q2 = (q + 1) % m
             F.append((i * m + q, j * m + q, j * m + q2, i * m + q2))
-    return mesh_object(o, part, V, F, [mat], smooth=True)
+            if parting is not None:
+                ph = wraps * (i + .5) / seg + (q + .5) / m
+                FM.append(1 if math.cos(2 * math.pi * ph) < -.62 else 0)
+    if parting is None:
+        return mesh_object(o, part, V, F, [mat], smooth=True)
+    ob = mesh_object(o, part, V, F, [mat, mat], FM, smooth=True)
+    ob.data.materials[1] = parting
+    return ob
+
+
+def _cut_pile(m, tuft_scale=230.0, bump_d=.0028, r29=False, fleck=None):
+    """rug/round only (r27; review r26: the loop lattice read as a dimpled rubber bath mat, and the
+    field was one flat sage). Re-drives the wool graph of the Form-local copy `m` as a low hand-tufted
+    cut pile: two overlapping, domain-warped Voronoi tuft fields (~4-5 mm and ~3 mm, fully random
+    seeds, no lattice) give rounded tuft tips with darker partings, each tuft its own yarn shade;
+    fine fibre-end grain (~0.7 mm) for close-ups; heathered yarn mottling at ~5 cm and ~25 cm
+    (+-6-8 % value). Nothing is periodic, so the bake's seamless crossfade hides the tile wrap."""
+    if m.get("cut_pile"):
+        return m
+    m["cut_pile"] = 1
+    nt = m.node_tree; ns, lk = nt.nodes, nt.links
+    pb = next(n for n in ns if n.type == "BSDF_PRINCIPLED")
+    geo = next(n for n in ns if n.type == "NEW_GEOMETRY")
+    ramp = next(n for n in ns if n.type == "VALTORGB")
+    bump = next(n for n in ns if n.type == "BUMP")
+    mottle = next(n for n in ns if n.type == "TEX_NOISE")         # stock ~5 cm heather (kept first)
+    P = geo.outputs["Position"]
+
+    def math_(op, a, b=None):
+        n = ns.new("ShaderNodeMath"); n.operation = op
+        for k, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[k].default_value = v
+            else:
+                lk.new(v, n.inputs[k])
+        return n.outputs[0]
+
+    def noise(scale, detail, rough=.5, vec=P):
+        n = ns.new("ShaderNodeTexNoise"); n.noise_dimensions = "3D"
+        n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = detail
+        n.inputs["Roughness"].default_value = rough
+        lk.new(vec, n.inputs["Vector"])
+        return n
+
+    def wsum(*pairs):
+        acc = None
+        for w, s in pairs:
+            t = math_("MULTIPLY", s, w)
+            acc = t if acc is None else math_("ADD", acc, t)
+        return acc
+
+    warp = noise(55.0, 2.0)                                       # hand-tufted irregularity (+-2 mm)
+    off = ns.new("ShaderNodeVectorMath"); off.operation = "MULTIPLY_ADD"
+    lk.new(warp.outputs["Color"], off.inputs[0]); off.inputs[1].default_value = (.004, .004, 0.0)
+    lk.new(P, off.inputs[2])
+    Pw = off.outputs[0]
+
+    def tufts(scale, shift):
+        sh = ns.new("ShaderNodeVectorMath"); sh.operation = "ADD"
+        lk.new(Pw, sh.inputs[0]); sh.inputs[1].default_value = shift
+        v = ns.new("ShaderNodeTexVoronoi"); v.feature = "F1"
+        v.inputs["Scale"].default_value = scale; v.inputs["Randomness"].default_value = 1.0
+        lk.new(sh.outputs[0], v.inputs["Vector"])
+        dome = math_("POWER", math_("MAXIMUM", math_("SUBTRACT", 1.0, math_("MULTIPLY", v.outputs["Distance"], 1.45)), 0.0), .7)
+        sc = ns.new("ShaderNodeSeparateColor"); lk.new(v.outputs["Color"], sc.inputs[0])
+        return dome, sc.outputs[0]
+
+    d1, r1 = tufts(tuft_scale, (0.0, 0.0, 0.0))
+    d2, r2 = tufts(tuft_scale * 1.55, (.137, .291, 0.0))
+    tuft = math_("MAXIMUM", d1, math_("MULTIPLY", d2, .85))       # tuft tips, dark partings
+    tone = wsum((.6, r1), (.4, r2))                               # per-tuft yarn shade
+    d3, r3 = tufts(tuft_scale * .37, (.511, .073, 0.0))           # ~1.2 cm tuft clusters (catalogue distance)
+    if r29:
+        # r29 (review f31: pile read as flat felt / painted noise at catalogue distance): chunky
+        # ~7 mm tuft heads with deep partings, each tuft and each ~1.6 cm tuft cluster its own yarn
+        # shade, so the nubby tufted structure survives at ~3 mm per pixel.
+        mottle.inputs["Scale"].default_value = 15.0
+        fibre = noise(1100.0, 3.0, .6).outputs["Fac"]
+        # v2: the clusters read as painted mottle, so they are weaker; a heathered fleck yarn (a few
+        # whole tufts in a pale contrast yarn, as in berber / heather wool) gives the pile its
+        # visible yarn structure at catalogue distance.
+        fac = wsum((.02, mottle.outputs["Fac"]), (.26, tone), (.10, r3), (.06, d3), (.42, tuft), (.14, fibre))
+        if fleck:
+            pick = math_("GREATER_THAN", r1, .9)
+            fac = math_("ADD", fac, math_("MULTIPLY", math_("MULTIPLY", pick, d1), .75))
+        for s in list(ramp.inputs["Fac"].links):
+            lk.remove(s)
+        lk.new(fac, ramp.inputs["Fac"])
+        e = ramp.color_ramp.elements
+        e[0].position = .34; e[-1].position = .70
+        if fleck:
+            from interior_engine.materials.pbr import rgba
+            lt = tuple(e[-1].color)
+            e.new(.80).color = lt
+            e.new(.97).color = rgba(fleck)
+        h = wsum((.52, tuft), (.12, fibre), (.10, tone), (.26, d3))
+        for s in list(bump.inputs["Height"].links):
+            lk.remove(s)
+        lk.new(h, bump.inputs["Height"])
+        bump.inputs["Strength"].default_value = 1.0; bump.inputs["Distance"].default_value = bump_d
+        for _ in range(5):
+            for n in list(ns):
+                if n.type in ("TEX_VORONOI", "MIX_RGB", "MIX", "MATH") and not any(o.is_linked for o in n.outputs):
+                    ns.remove(n)
+            for n in list(ns):
+                if n.type == "TEX_NOISE" and n is not mottle and not any(o.is_linked for o in n.outputs):
+                    ns.remove(n)
+        pb.inputs["Roughness"].default_value = .95
+        return m
+    fibre = noise(1400.0, 3.0, .6).outputs["Fac"]                 # fibre ends
+    # r28 (review f30: blotchy abrash noise, repeating star-like marks): the ~25 cm heather was
+    # larger than the baked tile (~20 cm, set by this first noise's scale), so the crossfade drew
+    # blotches that repeated every tile. Only an even, fine yarn texture remains: tufts, per-tuft
+    # shade and fibre ends (all <= 1.2 cm), with a faint ~4 cm heather well inside the tile.
+    mottle.inputs["Scale"].default_value = 15.0
+    fac = wsum((.03, mottle.outputs["Fac"]), (.24, tone), (.14, r3), (.10, d3), (.31, tuft), (.18, fibre))
+    for s in list(ramp.inputs["Fac"].links):
+        lk.remove(s)
+    lk.new(fac, ramp.inputs["Fac"])
+    e = ramp.color_ramp.elements
+    e[0].position = .26; e[-1].position = .74   # r28: crisper tuft / parting contrast (fine grain only)
+    h = wsum((.50, tuft), (.20, fibre), (.12, tone), (.18, d3))
+    for s in list(bump.inputs["Height"].links):
+        lk.remove(s)
+    lk.new(h, bump.inputs["Height"])
+    bump.inputs["Strength"].default_value = .95; bump.inputs["Distance"].default_value = bump_d
+    for _ in range(5):                                            # stock 3 mm cells / old mix: unused
+        for n in list(ns):
+            if n.type in ("TEX_VORONOI", "MIX_RGB", "MIX", "MATH") and not any(o.is_linked for o in n.outputs):
+                ns.remove(n)
+    pb.inputs["Roughness"].default_value = .95
+    return m
 
 
 def _build_round(o, D, p):
@@ -500,31 +644,54 @@ def _build_round(o, D, p):
     field, border = COLORWAYS[cw]
     framp, eramp, _ = ROUND_R14[cw]
 
-    def wool(base, key, ramp, bump=.0025):
+    def wool(base, key, ramp, bump=.0025, sheen=.22):
         m = material_variant(base, key, ramp=ramp, bump_strength=1.0, bump_distance=bump)
         pb = next(nd for nd in m.node_tree.nodes if nd.type == "BSDF_PRINCIPLED")
-        pb.inputs["Sheen Weight"].default_value = .06
+        # r28 (review f30: no fibre shading at grazing angles): a real wool sheen, tinted with the
+        # yarn's own light shade (so it lifts the colour instead of bleaching it).
+        # r29: less sheen (it washed the tuft contrast out into a pale felt).
+        pb.inputs["Sheen Weight"].default_value = sheen
         pb.inputs["Sheen Tint"].default_value = rgba(ramp[1])
         return m
 
-    fmat = wool(field, "rug_round16_field_" + cw, framp, .0035) if framp else create(field)
+    # r26 (review: cloudy felt field, hard dark outline edge): loop-pile field material, and the
+    # whipped edge is self-coloured, only a shade deeper than the field (was 0.66 = near-black).
+    # r27 (review r26: loop lattice = rubber bath mat; one flat sage): irregular low cut pile with
+    # heathered yarn, plus a second, ~5 % deeper dye lot laid in as soft large-scale abrash patches
+    # (stochastic per-triangle dither across ~15 cm transitions, so no hard outline).
+    # r28 (review f30: blotchy abrash patches): one even dye lot, no per-triangle abrash dither.
+    fleck = ROUND_R14[cw][2][0] if cw != "charcoal" else "#8A8780"
+    fmat = _cut_pile(wool(field, "rug_round29_field_" + cw, framp, .0045, .1), 130.0, .0045, r29=True,
+                     fleck=fleck) if framp else create(field)
     if cw in ("charcoal", "jute"):
         er = eramp
     else:
-        er = tuple(_shade(c, .66) for c in framp)
-    emat = wool(field if field != "jute_rug" else "wool_rug_charcoal", "rug_round16_edge_" + cw, er, .004)
+        # r29 (review f31: binding had no tonal separation from the field): a clearly deeper
+        # self-coloured binding yarn, with darker partings between the wraps.
+        er = tuple(_shade(c, .7) for c in framp)
+    ebase = field if field != "jute_rug" else "wool_rug_charcoal"
+    emat = wool(ebase, "rug_round29_edge_" + cw, er, .004, .12)
+    pmat = wool(ebase, "rug_round29_edgepart_" + cw, tuple(_shade(c, .62) for c in er), .004, .05)
     bmat = create(border)
     R0 = D / 2
     whipped = edge == "whipped"
-    bw = min(3.0, R0 * .08) if whipped else min(3.6, R0 * .12)   # edge width
-    bh = th if whipped else th * .7                    # edge height
+    # r29 (review f31: binding ~1.3 cm, nearly invisible): a 4 cm whipped binding
+    bw = min(4.0, R0 * .08) if whipped else min(3.6, R0 * .12)   # edge width
+    # r28 (review f30: the 1.4 cm cord stood far above a ~0.3 cm pile = a tray with a raised lip):
+    # the pile is now the full thickness (tips at `thickness`, ~1.2 cm of pile over the backing),
+    # and the edge binding stops 1.2 mm BELOW the pile tips. The pile rolls down into the binding
+    # only over its last ~2 cm (a stitched seam, not a moat), ending inside the cord.
+    et = th - .12                                      # edge binding top, just below the pile top
+    bh = et
     ri = R0 - bw
-    pk = th - .1 if whipped else th                    # tallest tuft (whipped: the cord is the top)
-    amp = min(.38, th * .27)                           # pile relief (3.8 mm at 1.4 cm)
-    zr = min(.3 * th, .4 * bh)                         # pile height where it tucks under the edge
+    pk = th                                            # tallest tuft = thickness (bbox top)
+    # r29 (review f31: flat felt): real tuft-clump relief (~2.5 mm over ~1.4 cm clumps) that
+    # raking light picks out; still smooth noise (no cell borders).
+    amp = min(.32, th * .23)
+    zr = max(.3, et - .38)                             # pile height where it ends inside the edge
+    re = ri + (.7 if whipped else .4)                  # pile sheet end radius (inside the edge)
     band = min(p["border_width"], D * .25) if p["pattern"] == "border" else 0.0
     rf = ri - band                                     # field radius
-    acc = (ri - 9.0, ri - 6.0) if not band and ri > 24 else None   # carved channel radii
     top = max(.08, zr - .12)                           # hidden backing, below the pile everywhere
     n = 96
     back = slab(o, "pile", [((ri - .05) * math.cos(2 * math.pi * k / n), (ri - .05) * math.sin(2 * math.pi * k / n)) for k in range(n)],
@@ -532,24 +699,27 @@ def _build_round(o, D, p):
     back.data.materials[0] = bmat if band else fmat
 
     def zfun(x, y, rr):
-        s = _ss((ri - rr) / 2.2)                       # dip to zr at the edge lip
-        v = .5 * _noise(x, y, 2.6) + .3 * _noise(x + 39.5, y - 301.1, 7.0) + .2 * _noise(y - 11.3, x + 7.7, 19.0)
+        s = _ss((re - rr) / 1.6)                       # roll down into the binding at the rim
+        v = .7 * _noise(x, y, 1.25) + .3 * _noise(x + 39.5, y - 301.1, 3.6)
         z = pk - amp + amp * v
         if band:
             z -= .22 * th * _ss((rr - rf + .5) / 1.0)  # the border band sits lower
-        if acc:
-            for rb_ in acc:                            # soft carved channels (high-low pile)
-                z -= .5 * _ss(1 - abs(rr - rb_) / 1.4)
         return zr + s * (z - zr)
 
     def matfun(rr):
         return 1 if band and rr > rf else 0
 
-    sheet = _tuft_disc(o, "surface_relief", ri + (.8 if whipped else .4), zfun, matfun, [field, border], dr=.5, dt=.65)
+    sheet = _tuft_disc(o, "surface_relief", re, zfun, matfun, [field, border], dr=.42, dt=.5)
+    # r29: the deeper tuft noise never quite reaches 1, so lift the sheet until its tallest tuft is
+    # exactly `thickness` (bbox top), as before.
+    vs = sheet.data.vertices
+    dz = pk / 100 - max(v.co.z for v in vs)
+    for v in vs:
+        v.co.z += dz
     sheet.data.materials[0] = fmat
     sheet.data.materials[1] = bmat if band else fmat
     if whipped:
-        ring = _whip_cord(o, "edge_binding", R0, bw, th, min(.26, th * .19), 1.9, field)
+        ring = _whip_cord(o, "edge_binding", R0, bw, et, min(.07, th * .05), 1.9, field, parting=pmat)
     else:
         g = R0 - bw * .68                              # stitch groove
         sec = [(ri, 0.0), (R0 - .3, 0.0), (R0 - .06, .2 * bh), (R0, .5 * bh), (R0 - .1, .8 * bh), (R0 - .4, .97 * bh),

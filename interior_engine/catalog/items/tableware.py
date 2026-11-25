@@ -204,7 +204,8 @@ def knife(V, F, FM, L=23.0):
     _ellip_strip(V, F, FM, 0, _stations(L, spec, 48))
 
 
-def fork(V, F, FM, L=20.0):
+def fork(V, F, FM, L=20.0, ring=12):
+    """ring: cross-section segments (12 = original; place_setting r23 passes 24, tines 16)."""
     head0, tine0 = .68, .8
 
     def spec(u):
@@ -215,14 +216,15 @@ def fork(V, F, FM, L=20.0):
             return (0, .5 * (u - .6) / .08, _lerp(.42, .55, (u - .6) / .08), .16)
         s = (u - head0) / (tine0 - head0 + .005)
         return (0, .5 + .4 * s, _lerp(.55, 1.25, min(1, s) ** .7), .13)
-    _ellip_strip(V, F, FM, 0, _stations(L * (tine0 + .01), lambda u: spec(u * (tine0 + .01)), 40))
+    _ellip_strip(V, F, FM, 0, _stations(L * (tine0 + .01), lambda u: spec(u * (tine0 + .01)), 40), ring)
+    tn = 8 if ring == 12 else 16                      # tine stations / ring (original: 8)
     for k in (-1.5, -.5, .5, 1.5):                    # four tapered tines, curving up
         st = []
-        for i in range(9):
-            s = i / 8
+        for i in range(tn + 1):
+            s = i / tn
             y = L * (tine0 - .005 + (1 - tine0 + .005) * s)
             st.append((k * .62, y, .13 + .9 + .55 * s * s, _lerp(.17, .08, s), _lerp(.12, .07, s)))
-        _ellip_strip(V, F, FM, 0, st, 8)
+        _ellip_strip(V, F, FM, 0, st, tn)
 
 
 def spoon(V, F, FM, L=20.0):
@@ -470,22 +472,124 @@ def _ps_dish(o, part, prof, cer, seg, foot_k):
     film). One continuous glossy glaze over the whole dish (top, lip, underside and the bowl's
     inner floor); raw bisque only on the narrow foot-ring contact segments foot_k. No separate
     rim material, so no thin contrasting band to alias at the silhouette."""
+    """2026-11-19 r20 (review: dark dots along the bowl / plate rims, silhouettes, the plate's
+    well edge and the bowl's inner-floor ring in three.js). Cause: the glaze's micro-bump was
+    baked into a tangent-space normal map; the flat well / inner floor discs got box-projected UVs
+    (only faces spanning several ring heights get the turned UVs), so the tangent frame jumped at
+    those rings, and at grazing silhouettes the sub-mm normal noise turned facets away from the
+    viewer (dark specks). Now: (1) the glaze has NO bump (a fired glaze is mirror-smooth), so no
+    normal map is exported; (2) the flat run that ends at the axis (plate well, bowl inner floor) is
+    re-sampled as a 0.3 mm dish with rings down to 6 % of its radius, so the whole visible surface
+    gets one continuous turned UV map (only a tiny hidden pole cap stays box-mapped). Segment
+    indices before that run are unchanged, so foot_k still addresses the foot ring."""
+    if len(prof) >= 2 and prof[-1][0] < 1e-4 and abs(prof[-2][1] - prof[-1][1]) < 1e-6:
+        z0 = prof[-1][1]
+        i = len(prof) - 1
+        while i > 0 and abs(prof[i - 1][1] - z0) < 1e-6:
+            i -= 1
+        r0 = prof[i][0]
+        dz = .03
+        prof = list(prof[:i + 1]) + [(r0 * f, z0 - dz * (1 - f)) for f in (.75, .5, .32, .18, .06)] + [(0, z0 - dz)]
     ob = lathe(o, part, prof, cer, seg)
     if cer not in RIM_GLAZE:
         return ob
     import bpy
     from interior_engine.materials.pbr import create
-    fresh = bpy.data.materials.get("Interior/place_glaze_" + cer) is None
-    gl = material_variant(cer, "place_glaze_" + cer, ramp=RIM_GLAZE[cer][0], rough=.12, bump_strength=.06)
-    if fresh:
+    # r21 (review: dotted dark pixels on the bowl lip, the bowl's inner floor ring, the plate rim
+    # and the plate's well ring in the production three.js viewer). Every dish is ONE closed
+    # lathe (no second shell), so these were not two coincident surfaces: the stock glaze was
+    # exported doubleSided, and the viewer's sun shadow map (castShadow + receiveShadow, no
+    # bias) then renders the lit FRONT faces into the shadow map, so the glossy glaze shadowed
+    # itself in dots wherever it turns towards grazing light (lip, rim, well / floor rings).
+    # The r21 glaze is single-sided (glTF doubleSided false -> three.js FrontSide, whose shadow
+    # pass draws the BACK faces, 4-5 mm below the lit surface): no self-shadow acne. The dishes
+    # are closed solids, so no back face is ever seen.
+    key = "ps_glaze_r21_" + cer
+    gl = bpy.data.materials.get("Interior/" + key)
+    if gl is None:
+        gl = material_variant(cer, key, ramp=RIM_GLAZE[cer][0], rough=.12)
         p = next(n for n in gl.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         p.inputs["Coat Weight"].default_value = .55
         p.inputs["Coat Roughness"].default_value = .06
+        for lnk in list(p.inputs["Normal"].links):
+            gl.node_tree.links.remove(lnk)
+        for lnk in list(p.inputs["Coat Normal"].links) if "Coat Normal" in p.inputs else []:
+            gl.node_tree.links.remove(lnk)
+        gl.use_backface_culling = True
     ob.data.materials[0] = gl
     return _film_segments(ob, prof, seg, create("ceramic_bisque"), lambda k, a, b: k in foot_k)
 
 
-def _ps_spoon(V, F, FM, L=20.0):
+def _ps_plate_profile(R, well_frac, H, t, foot_frac, foot_h, lift=.03, n=18):
+    """place_setting plate only (r21, review: grey speckled halo on the table round the plate
+    base in EEVEE). dish_profile() (still used unchanged by teapot_set's tray) ends the foot ring
+    in a 3 mm band only 0-0.2 mm above z = 0, i.e. near-coplanar with the table plane, which
+    z-fought into a speckled ring. Here the foot ring is a rounded bead whose single lowest ring
+    stands `lift` (0.3 mm) clear of z = 0 and whose flanks rise 0.3 mm within 0.8 mm and 0.8 mm
+    within 2.2 mm, so no face of the dish lies within 0.3 mm of the table. Top surface, rim, lip
+    and underside are those of dish_profile. Foot-ring segments are 1..6."""
+    rw, rf = R * well_frac, R * foot_frac
+    base = foot_h + t
+
+    def ztop(r):
+        if r <= rw:
+            return base
+        s = (r - rw) / (R - rw)
+        return base + (H - t / 2 - base) * math.sin(s * math.pi / 2) ** 1.3
+
+    prof = [(0, foot_h + .05), (rf - .45, foot_h), (rf - .22, .11), (rf - .08, lift + .03), (rf, lift),
+            (rf + .08, lift + .03), (rf + .22, .11), (rf + .45, foot_h * .9)]
+    for k in range(1, n + 1):
+        r = rf + .45 + (R - rf - .45) * k / n
+        prof.append((r, ztop(r) - t))
+    zc = ztop(R) - t / 2
+    for k in range(1, 8):
+        a = -math.pi / 2 + math.pi * k / 8
+        prof.append((R + t / 2 * math.cos(a), zc + t / 2 * math.sin(a)))
+    for k in range(n, -1, -1):
+        r = rw + (R - rw) * k / n
+        prof.append((r, ztop(r)))
+    prof += [(rw * .5, base), (0, base)]
+    return prof, H
+
+
+def _ps_glass_r21():
+    """place_setting tumbler films (r21, review: transmission 0 with an opaque blue-grey base
+    colour read as frosted pale plastic in three.js, waterline barely visible). New names (the
+    published tableware/glass r16 films are untouched): a near-neutral, very light tint, low
+    alpha, glossy (roughness 0.07) with transmission 0.5 (the QA rig only converts > 0.5 to a
+    raytraced lens), so three.js renders it as a clear physical transmissive glass; the rim bead
+    and the heavy base stay a little denser so the edges read. Water: a clearly bluer, slightly
+    denser alpha body, so the waterline contrasts with the clear glass above it."""
+    import bpy
+    out = {}
+    for src, key, color, alpha, rough, spec, trans in (
+            ("glass_r16_wall", "ps_r21_glass_wall", "#E4EEF0", .20, .07, .8, .5),
+            ("glass_r16_rim", "ps_r21_glass_rim", "#D2E2E6", .42, .07, .9, .5),
+            ("glass_r16_base", "ps_r21_glass_base", "#DCE9EC", .36, .08, .8, .5),
+            ("glass_r16_water", "ps_r21_glass_water", "#8EC4DA", .40, .05, .7, 0.0)):
+        name = "Interior/" + key
+        m = bpy.data.materials.get(name)
+        if m is None:
+            m = bpy.data.materials["Interior/" + src].copy()
+            m.name = name
+            from interior_engine.materials.pbr import rgba
+            p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            p.inputs["Base Color"].default_value = rgba(color)
+            p.inputs["Alpha"].default_value = alpha
+            p.inputs["Roughness"].default_value = rough
+            p.inputs["Specular IOR Level"].default_value = spec
+            p.inputs["Transmission Weight"].default_value = trans
+            m.diffuse_color = rgba(color)[:3] + (alpha,)
+            m.roughness = rough
+            m.surface_render_method = "BLENDED"
+            m.use_raytrace_refraction = False
+            m.use_backface_culling = True
+        out["Interior/" + src] = m
+    return out
+
+
+def _ps_spoon(V, F, FM, L=20.0, ring=12):
     """place_setting spoon (r13: the leaf-shaped blade read as a spade): the r11 handle with a
     real oval, dished spoon bowl (6.4 x 4.2 cm, 0.8 cm deep, 1.2 mm shell) resting on the table."""
     def spec(u):
@@ -493,7 +597,7 @@ def _ps_spoon(V, F, FM, L=20.0):
             hw = .48 + .3 * (1 - u / .62) ** 2
             return (0, 0, hw, .22)
         return (0, .55 * (u - .62) / .08, _lerp(.42, .32, (u - .62) / .08), .15)
-    _ellip_strip(V, F, FM, 0, _stations(L * .7, lambda u: spec(u * .7), 36))
+    _ellip_strip(V, F, FM, 0, _stations(L * .7, lambda u: spec(u * .7), 36), ring)
     R, dep, t = 2.1, .8, .12
     prof = [(0, 0), (R * .5, dep * .22), (R * .8, dep * .6), (R, dep)]
     prof += [(R - t / 2 + t / 2 * math.cos(a), dep + t / 2 * math.sin(a)) for a in (math.pi / 3, 2 * math.pi / 3)]
@@ -529,25 +633,187 @@ def _ps_napkin(o, part, W, D, mat, x, y, z=0.0, layers=3, th=.2, loft=2.4):
     with a gentle lengthwise wave, and the side edges ripple in plan. The droop ramps in with
     height over one layer spacing (max slope 0.4 < 1) and never exceeds the 2.8 mm air gap above
     the flat bottom layer, so no layer or fold overtakes another."""
+    # r23 (review, three.js: jagged napkin edges): the path is sampled every 4 mm (was 1 cm) with
+    # 16-segment fold rolls (was 9), the sheet has 96 columns (was 40), and the two side edges are
+    # a rounded hem: over the last 5 mm the cloth thins on a quarter-ellipse to 45 % (no square
+    # 2 mm cap whose averaged normals shaded as a dark, stepped line). Same fold shape and height.
     gap = th * loft
     half = D / 2 - gap / 2
-    P = _line((-half, th / 2), (half, th / 2), 1.0)
+    P = _line((-half, th / 2), (half, th / 2), .4)
     for k in range(1, layers):
         z0 = th / 2 + (k - 1) * gap
         fwd = k % 2 == 1
         cy = half if fwd else -half
-        P += _arc(cy, z0 + gap / 2, gap / 2, -math.pi / 2 if fwd else 3 * math.pi / 2, math.pi / 2, 9)[1:]
+        P += _arc(cy, z0 + gap / 2, gap / 2, -math.pi / 2 if fwd else 3 * math.pi / 2, math.pi / 2, 16)[1:]
         end = -cy if k < layers - 1 else -cy * .78
-        P += _line((cy, z0 + gap), (end, z0 + gap), 1.0)[1:]
+        P += _line((cy, z0 + gap), (end, z0 + gap), .4)[1:]
+
+    def hem(xx, i):
+        e = (abs(xx) - (W / 2 - .5)) / .5
+        return th if e <= 0 else th * (.45 + .55 * math.sqrt(max(0.0, 1 - e * e)))
 
     def deform(xx, yy, zz, i, nrm):
         xn = 2 * xx / W
         wz = min(1.0, max(0.0, (zz - th / 2) / gap))
         dz = wz * (.1 * (math.cos(2.4 * xn) - 1) + .07 * xn * xn * math.sin(.55 * yy + 1.3 * xn))
         return (xx + .12 * xn * xn * math.sin(.45 * yy + .7), yy + .12 * math.sin(2.7 * xn + 1.1), zz + dz)
-    Vn, Fn = _sheet(P, W, 40, lambda xx, i: th, deform)
+    Vn, Fn = _sheet(P, W, 96, hem, deform)
     _offset(mesh_object(o, part, Vn, Fn, [mat]), x, y, z)
     return th + (layers - 1) * gap
+
+
+# ------------------------------------------------------------------ r22 place_setting dishes
+# 2026-11-20 r22 (review, production three.js viewer: broken dark dotted line round the bowl lip
+# and the bowl's inner floor ring, dark specks near the plate's well edge; EEVEE: grainy grey
+# ring on the table under the plate rim). The three.js QA viewer has no shadow map, so the dots
+# are shading, not z-fighting or shadow acne: smooth vertex normals averaged across the old
+# profiles' creases (6-segment 4 mm lip, 45-degree floor chamfer, sin^1.3 well edge with an
+# infinite-curvature start, 0.4 mm-wide foot steps) point away from the camera on front-facing
+# facets near grazing angles, and the near-mirror clear coat (roughness 0.06) turned each such
+# facet into a dark sub-pixel speck. The r22 dishes are built from curvature-continuous curves
+# (no creases anywhere, every turn an arc or a C1 Hermite / power blend), densely sampled, with
+# a 2.25 mm rounded lip, and a single satin glaze (roughness 0.35, no coat, no normal map),
+# single-sided (three.js FrontSide; in the production viewer's shadow pass the back faces 4.5 mm
+# below the lit surface are drawn, so there is no self-shadow acne either).
+def _r22_hermite(knots, n):
+    """C1 curve through knots [(r, z, tr, tz)] (unit-ish tangent directions); cubic Hermite per
+    span with tangent length = chord. n samples per span; returns points incl. both ends."""
+    out = [(knots[0][0], knots[0][1])]
+    for (r0, z0, a0, b0), (r1, z1, a1, b1) in zip(knots, knots[1:]):
+        c = math.hypot(r1 - r0, z1 - z0)
+        l0, l1 = math.hypot(a0, b0), math.hypot(a1, b1)
+        m0 = (a0 / l0 * c, b0 / l0 * c)
+        m1 = (a1 / l1 * c, b1 / l1 * c)
+        for i in range(1, n + 1):
+            t = i / n
+            h00, h10, h01, h11 = 2 * t ** 3 - 3 * t * t + 1, t ** 3 - 2 * t * t + t, -2 * t ** 3 + 3 * t * t, t ** 3 - t * t
+            out.append((h00 * r0 + h10 * m0[0] + h01 * r1 + h11 * m1[0], h00 * z0 + h10 * m0[1] + h01 * z1 + h11 * m1[1]))
+    return out
+
+
+def _r22_plate_profile(R, well_frac, H, t, foot_frac, foot_h, lift=.05, n=32):
+    """place_setting plate (r22). Top: flat well, then a cavetto / flange rising by a
+    sin(pi/2 * smoothstep) ease (zero slope at the well edge AND at the lip, finite curvature), so
+    there is no crease at the well edge. Underside: the top offset by t, slightly domed inside the
+    foot, with a foot ring that is a cosine bead (C1) whose single lowest ring stands `lift` clear
+    of z = 0; the plate body under the foot is foot_h above the table. Lip: an 18-segment
+    semicircle of radius t / 2 joining top and underside tangentially (outer edge at R + t / 2,
+    as before, so the bbox is unchanged). Counter-clockwise for lathe()."""
+    rw, rf, hw = R * well_frac, R * foot_frac, .8
+    base = foot_h + t
+    A = H - t / 2 - base
+
+    def ztop(r):
+        if r <= rw:
+            return base
+        s = min(1.0, (r - rw) / (R - rw))
+        return base + A * math.sin(math.pi / 2 * s * s * (3 - 2 * s))
+
+    def zund(r):
+        z = ztop(r) - t
+        if r < rw:
+            z += .04 * (1 - r / rw) ** 2                     # slight dome inside the foot
+        if abs(r - rf) < hw:
+            w = .5 * (1 + math.cos(math.pi * (r - rf) / hw))
+            z -= (z - lift) * w
+        return z
+
+    rs = [(rf - hw * 1.4) * k / 12 for k in range(13)]
+    rs += [rf + hw * (k / 14 - 1) for k in range(29)]          # foot bead, 0.57 mm steps
+    rs += [rf + hw * 1.4]
+    rs += [rf + hw * 1.4 + (R - rf - hw * 1.4) * k / n for k in range(1, n + 1)]
+    prof = [(r, zund(r)) for r in rs]
+    zc = ztop(R) - t / 2
+    for k in range(1, 18):
+        a = -math.pi / 2 + math.pi * k / 18
+        prof.append((R + t / 2 * math.cos(a), zc + t / 2 * math.sin(a)))
+    for k in range(n, -1, -1):
+        r = rw + (R - rw) * k / n
+        prof.append((r, ztop(r)))
+    prof += [(rw * .5, base), (0, base)]
+    return prof
+
+
+def _r22_bowl_profile(bR, wall=.45, Hb=5.8):
+    """place_setting bowl (r22). Outer: domed recess under the floor, a rounded foot ring (single
+    lowest ring at z = 0, ~1.3 mm bead radius), a C1 Hermite body (the r13-r21 silhouette, lifted
+    onto the foot) arriving vertical at the rim; an 18-segment semicircular lip of radius wall / 2
+    (2.25 mm); inside: the body offset by `wall` along its normals down to the floor, then a
+    power-curve floor (z = zf + d (r / r0)^p, p matched to the wall slope: one smooth fillet into a
+    flat floor, no chamfer). Counter-clockwise for lathe()."""
+    k = bR / 7.5
+    K = [(0.0, .36, 1, 0), (2.45 * k, .30, 1, -.05), (2.9 * k, 0.0, 1, 0), (3.35 * k, .42, 1, 1.2),
+         (4.2 * k, .85, 1, .62), (5.4 * k, 1.55, 1, .95), (6.95 * k, 3.75, .4, 1), (bR, Hb, 0, 1)]
+    foot = _r22_hermite(K[:4], 12)
+    body = _r22_hermite(K[3:], 14)
+    outer = foot + body[1:]
+    prof = list(outer)
+    for j in range(1, 18):
+        a = math.pi * j / 18
+        prof.append((bR - wall / 2 + wall / 2 * math.cos(a), Hb + wall / 2 * math.sin(a)))
+    # inner wall: offset of the body samples (top -> K4) by `wall` along the inward normal
+    inner = []
+    for i in range(len(body) - 1, -1, -1):
+        r, z = body[i]
+        pa, pb = body[max(0, i - 1)], body[min(len(body) - 1, i + 1)]
+        tr, tz = pb[0] - pa[0], pb[1] - pa[1]
+        L = math.hypot(tr, tz)
+        if i == len(body) - 1:
+            tr, tz, L = 0.0, 1.0, 1.0                         # rim arrives vertical (K7)
+        inner.append((r - wall * tz / L, z + wall * tr / L))
+        if i == 14:                                          # body[14] = K4: floor starts here
+            break
+    r0, z0 = inner[-1]
+    tr, tz = K[4][2], K[4][3]
+    slope = tz / tr
+    zf = .95
+    p = slope * r0 / (z0 - zf)
+    for j in range(1, 17):
+        u = 1 - (j / 16) ** 1.6
+        inner.append((r0 * u, zf + (z0 - zf) * u ** p))
+    prof += inner[:-1] + [(0.0, zf)]
+    return prof
+
+
+def _r22_glaze(cer):
+    """Satin glaze for the r22 dishes: the stock glazed-stoneware graph (baked speckle colour),
+    the RIM_GLAZE body ramp, roughness 0.35, no clear coat, no bump (no normal map), single-sided."""
+    import bpy
+    key = "ps_glaze_r22_" + cer
+    gl = bpy.data.materials.get("Interior/" + key)
+    if gl is None:
+        # cream: a narrower speckle ramp than RIM_GLAZE (v1 browser check: the darkest speckle
+        # texels read as faint dots on the bowl at viewer distance); sage / charcoal unchanged.
+        ramp = ("#ECE4D4", "#F7F1E5") if cer == "ceramic" else RIM_GLAZE[cer][0]
+        gl = material_variant(cer, key, ramp=ramp, rough=.35)
+        p = next(n for n in gl.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        p.inputs["Coat Weight"].default_value = 0.0
+        for lnk in list(p.inputs["Normal"].links):
+            gl.node_tree.links.remove(lnk)
+        for lnk in list(p.inputs["Coat Normal"].links) if "Coat Normal" in p.inputs else []:
+            gl.node_tree.links.remove(lnk)
+        gl.use_backface_culling = True
+    return gl
+
+
+def _r22_dish(o, part, prof, cer, seg, foot_z):
+    """Lathe one r22 dish. A flat run ending at the axis (plate well) is re-sampled as a 0.3 mm
+    dish (as r20, so the turned UV map covers it). Glazed finishes get _r22_glaze everywhere
+    except the foot-ring contact faces (both profile ends at z <= foot_z), which stay bisque."""
+    if len(prof) >= 2 and prof[-1][0] < 1e-4 and abs(prof[-2][1] - prof[-1][1]) < 1e-6:
+        z0 = prof[-1][1]
+        i = len(prof) - 1
+        while i > 0 and abs(prof[i - 1][1] - z0) < 1e-6:
+            i -= 1
+        r0 = prof[i][0]
+        prof = list(prof[:i + 1]) + [(r0 * f, z0 - .03 * (1 - f)) for f in (.75, .5, .32, .18, .06)] + [(0, z0 - .03)]
+    ob = lathe(o, part, prof, cer, seg)
+    if cer not in RIM_GLAZE:
+        return ob, prof
+    from interior_engine.materials.pbr import create
+    ob.data.materials[0] = _r22_glaze(cer)
+    _film_segments(ob, prof, seg, create("ceramic_bisque"), lambda k, a, b: max(a[1], b[1]) <= foot_z)
+    return ob, prof
 
 
 def place_setting(p):
@@ -579,41 +845,56 @@ def place_setting(p):
     o = root("tableware_place_setting")
     D = p["plate_diameter"]; R = D / 2
     cer, met = p["ceramic"], p["cutlery"]
-    foot_h = .25
-    # r19: lower rim (2.0 cm) over a wider foot (72 % of R): a shallower, narrower gap under the
-    # rim, so the shadowed band around the plate base is small; whole dish glazed (_ps_dish).
-    prof, H = dish_profile(R, .6, 2.0, .45, .72, foot_h)
-    _ps_dish(o, "plate", prof, cer, 128, (1, 2, 3))           # foot ring contact only
-    top = foot_h + .45
+    # r22: dishes rebuilt for the three.js viewer (see _r22_plate_profile / _r22_bowl_profile):
+    # crease-free, densely turned sections, 2.25 mm rounded lips, satin single-sided glaze. The
+    # plate body now stands 4 mm clear of the table (foot_h 0.25 -> 0.4) on a cosine foot bead
+    # whose lowest ring is 0.5 mm up, so no face is near-coplanar with the table and more light
+    # reaches under the rim (softer, cleaner shadow than the old 2.5 mm slot).
+    foot_h, t = .4, .45
+    pprof = _r22_plate_profile(R, .6, 2.0, t, .72, foot_h)
+    _r22_dish(o, "plate", pprof, cer, 160, .09)
+    top = foot_h + t
     if p["bowl"] == "on":
         bR = p["bowl_diameter"] / 2
-        outer = _spline([(bR * .48, 0), (bR * .72, 1.2), (bR * .93, 3.6), (bR, 5.8)], 18)
-        bprof = vessel_profile(outer, .4, .55, .2, .5)
-        _offset(_ps_dish(o, "bowl", bprof, cer, 96, (1, 2, 3)), 0, 0, top + .01)
+        bprof = _r22_bowl_profile(bR)
+        # the bowl's foot bead (lowest ring at local z 0, radius rc) sits 0.4 mm into the well,
+        # whose re-sampled 0.3 mm dish is linear in r: the well crosses the bead flanks, no
+        # parallel overlap.
+        rw, rc = R * .6, 2.9 * bR / 7.5
+        well_z = top - .03 * (1 - rc / rw)
+        bob, _ = _r22_dish(o, "bowl", bprof, cer, 128, .05)
+        _offset(bob, 0, 0, well_z - .04)
     nap_w, nap_d = 12.0, 24.0
     nap_x = -(R + 1.2 + nap_w / 2)
     nap_top = 0.0
     y0 = -(R - 1.5)                              # common line of the handle ends
     if p["napkin"] == "left":
         nap_top = _ps_napkin(o, "napkin", nap_w, nap_d, p["napkin_fabric"], nap_x, y0 + 11.0)
+    # r23 (review, three.js: steel cutlery dotted / beaded): 24-segment cross-sections (tines 16,
+    # was 12 / 8) and a Form-local satin metal (_r23_cutlery_mat: roughness 0.42, constant alloy
+    # colour, no baked speckle / brushed normal map, whose box-projected UV seams on these thin
+    # curved bodies shaded as rows of dots).
+    cm = _r23_cutlery_mat(met)
     fV, fF, fM = [], [], []
-    fork(fV, fF, fM)
+    fork(fV, fF, fM, ring=24)
     fx = nap_x if p["napkin"] == "left" else -(R + 2.8)
-    mesh_object(o, "fork", [(a + fx, b + y0, c + nap_top) for a, b, c in fV], fF, [met])
+    use_material(mesh_object(o, "fork", [(a + fx, b + y0, c + nap_top) for a, b, c in fV], fF, [met]), cm)
     kV, kF, kM = [], [], []
-    _r17_knife(kV, kF, kM)
+    _r17_knife(kV, kF, kM, ring=24)
     kx = R + 2.45                                # cutting edge (local x -0.45) 2 cm off the rim
-    mesh_object(o, "knife", [(a + kx, b + y0, c) for a, b, c in kV], kF, [met])
+    use_material(mesh_object(o, "knife", [(a + kx, b + y0, c) for a, b, c in kV], kF, [met]), cm)
     sV, sF, sM = [], [], []
-    _ps_spoon(sV, sF, sM)
-    mesh_object(o, "spoon", [(a + R + 7.0, b + y0, c) for a, b, c in sV], sF, [met])
+    _ps_spoon(sV, sF, sM, ring=24)
+    use_material(mesh_object(o, "spoon", [(a + R + 7.0, b + y0, c) for a, b, c in sV], sF, [met]), cm)
     if p["napkin"] == "on_plate":
         _ps_napkin(o, "napkin", 12, 20, p["napkin_fabric"], 0, 0, top if p["bowl"] == "off" else top + 5.4)
     gx, gy = R + 2.5, y0 + 23.0 + 2.0 + GLASS_SIZES["tumbler"][0]
     if p["glass"] == "tumbler":
+        # r23: the same tumbler as tableware/glass (_r23_tumbler, approved bathroom-glass recipe),
+        # moved into place.
         before = set(o.children)
         gR, gH = GLASS_SIZES["tumbler"]
-        _r17_ps_tumbler(o, "glass", gR, gH, .25, .6)
+        _r23_tumbler(o, "glass", gR, gH, .25, .6)
         for ob in o.children:
             if ob not in before:
                 ob.location = (gx / 100, gy / 100, 0.0)
@@ -623,7 +904,30 @@ def place_setting(p):
     return o
 
 
-def _r17_knife(V, F, FM, L=23.0):
+def _r23_cutlery_mat(met):
+    """place_setting cutlery finish (r23): the stock metal with roughness 0.42 (satin / brushed),
+    Base Color, Roughness and Normal unlinked (constant alloy colour, no normal map)."""
+    import bpy
+    from interior_engine.materials.pbr import rgba
+    # v2 (browser check of v1 at roughness 0.3: the thin handles still sparkled into a beaded
+    # edge on mobile, sub-pixel env-map reflections): roughness 0.42, a brushed satin.
+    key = "ps_r23b_cutlery_" + met
+    m = bpy.data.materials.get("Interior/" + key)
+    if m is not None:
+        return m
+    col = {"stainless": "#C4C3BF", "brass": "#B18A51", "metal_dark": "#4B4A43"}.get(met, "#C4C3BF")
+    m = material_variant(met, key, color=col, rough=.42)
+    p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    for sock in ("Base Color", "Roughness", "Normal"):
+        for lnk in list(p.inputs[sock].links):
+            m.node_tree.links.remove(lnk)
+    p.inputs["Base Color"].default_value = rgba(col)
+    p.inputs["Roughness"].default_value = .42
+    p.inputs["Metallic"].default_value = 1.0 if not p.inputs["Metallic"].is_linked else p.inputs["Metallic"].default_value
+    return m
+
+
+def _r17_knife(V, F, FM, L=23.0, ring=12):
     """place_setting only (r17): dinner knife with a STRAIGHT cutting edge on -x (towards the
     plate) and a spine on +x that curves down to a rounded tip on the edge line; 2 cm deep blade,
     slim bolster, swelling handle. Rests on z = 0, handle end at y = 0, tip at y = L."""
@@ -643,14 +947,41 @@ def _r17_knife(V, F, FM, L=23.0):
             # v2: tip width floor 2.2 mm (a 0.9 mm tip ring sheared into opposed corner normals)
             hw = max(.22, 1.0 * (1 - q ** 2.2) ** .5)
         return (edge + hw, .12 * s * s, hw, _lerp(.12, .08, s))
-    _ellip_strip(V, F, FM, 0, _stations(L, spec, 72))
+    _ellip_strip(V, F, FM, 0, _stations(L, spec, 72), ring)
 
 
 def _r17_ps_tumbler(o, part, R, H, wall, fill):
     """place_setting only (r17, review: the r14 tumbler's transmission-0.5 films rendered as a
     blurry smear at the base in three.js). Uses the approved tableware/glass r16 tumbler body
-    and alpha-only films unchanged (called, not modified)."""
-    return _r16_tumbler(o, part, R, H, wall, fill)
+    and alpha-only films unchanged (called, not modified).
+    r20 (review: a thin bright vertical seam line up the wall in three.js): the near-mirror films
+    (roughness 0.05, specular 1.0) reflected the viewer's environment as one razor-thin vertical
+    streak on the outer wall and again on the inner wall. place_setting now swaps in its own
+    copies of the r16 films (new names, tableware/glass untouched) with a satin roughness and a
+    lower specular level, so the cylinder shows a soft, broad sheen instead of a hairline."""
+    import bpy
+    before = set(o.children)
+    h = _r16_tumbler(o, part, R, H, wall, fill)
+    swap = {}
+    for src, rough, spec in (("glass_r16_wall", .2, .55), ("glass_r16_rim", .16, .6),
+                             ("glass_r16_base", .18, .55), ("glass_r16_water", .12, .5)):
+        name = "Interior/ps_r20_" + src
+        m = bpy.data.materials.get(name)
+        if m is None:
+            m = bpy.data.materials["Interior/" + src].copy()
+            m.name = name
+            p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            p.inputs["Roughness"].default_value = rough
+            p.inputs["Specular IOR Level"].default_value = spec
+            m.roughness = rough
+        swap["Interior/" + src] = m
+    for ob in o.children:
+        if ob in before or ob.type != "MESH":
+            continue
+        for i, m in enumerate(ob.data.materials):
+            if m is not None and m.name in swap:
+                ob.data.materials[i] = swap[m.name]
+    return h
 
 
 def _r14_glass_mat(key, color, alpha, transmission=.5, rough=.05, spec=.85, ior=1.5):
@@ -866,12 +1197,116 @@ def _r16_tumbler(o, part, R, H, wall, fill, seg=96):
     return H
 
 
+def _r23_glass_mats():
+    """2026-11-20 r23 tumbler glass (tableware/glass and the place_setting tumbler; review: r16 /
+    r21 films read as a faint ghost or grey / milky plastic in three.js and EEVEE, water vanished,
+    the base was an opaque milky disc, and a hard vertical white streak ran up the wall).
+    Same recipe as the published, reviewer-approved bathroom glass (zz_chatgpt_night_bath10
+    _r15_glass_pane via _r14_glass_mat): an alpha-blended single-sided film with transmission 0.5
+    (three.js renders it in its physical transmission pass, the QA rig keeps it a see-through
+    film), a very light near-neutral face tint at alpha 0.17 and specular 1.0, while the THICK
+    glass (rolled rim bead, side of the solid base) carries the pane's denser green "cut edge"
+    film, which is what draws a real glass outline in both renderers. The curved wall uses a
+    satin-glossy roughness of 0.07 instead of the flat pane's 0.03, so the room environment
+    reflects as a soft, broad sheen rather than one razor-thin vertical streak.
+    Water is NOT transmissive: an alpha-blended aqua body (three.js draws it in the transparent
+    pass after the transmissive glass, so it stays visible through the wall) with a denser
+    waterline / meniscus band. New material names; r14 / r16 / bath materials are untouched."""
+    import bpy
+    # v2 (browser check of v1: the pane's full-strength #2F6A58 edge film read as a saturated green
+    # plastic ring on a round rim and as a green plastic band round the base): the same green
+    # glass hue, desaturated and lighter, at the density of thick clear glass seen edge-on.
+    m = {"face": _r14_glass_mat("r23_tumbler_glass_face", "#B9CCCB", .19, rough=.07, spec=1.0),
+         "edge": _r14_glass_mat("r23_tumbler_glass_edge_v2", "#7C9F95", .55, rough=.03, spec=1.0),
+         "base": _r14_glass_mat("r23_tumbler_glass_base_v2", "#A3C1B8", .38, rough=.04, spec=1.0)}
+    for k, key, color, alpha in (("water", "r23_tumbler_water", "#78B2C8", .40),
+                                 ("line", "r23_tumbler_waterline", "#4A8CA6", .70)):
+        name = "Interior/" + key
+        w = bpy.data.materials.get(name)
+        if w is None:
+            w = material_variant("water_clear", key, color=color, rough=.03, transmission=0.0, preview_alpha=alpha)
+            p = next(n for n in w.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            p.inputs["Alpha"].default_value = alpha
+            p.inputs["IOR"].default_value = 1.333
+            p.inputs["Specular IOR Level"].default_value = .8
+            w.surface_render_method = "BLENDED"
+            w.use_raytrace_refraction = False
+            w.use_backface_culling = True
+        m[k] = w
+    return m
+
+
+def _r23_tumbler(o, part, R, H, wall, fill, seg=96):
+    """r23 tumbler / highball: exactly the _r16_tumbler body and water geometry (thick base with a
+    punt, rounded heel, rolled rim bead with outer edge at R and top at H, flat-bottomed water
+    column with a 1 mm meniscus; same bbox), re-dressed with the _r23_glass_mats recipe:
+    rim bead = green cut-edge film, heel + side of the solid base = denser green base film,
+    everything else (wall, punt, inner floor) = light face film; water body + waterline band."""
+    M = _r23_glass_mats()
+    b = wall * .75
+    r_c = R - b
+    z_c = H - b
+    r_top = r_c + wall / 2
+    rb = R * .95
+    rh = .35
+    floor_t = min(1.2, max(.8, .11 * H))
+    punt = .2
+    a0, a1 = math.radians(-40), math.radians(220)
+    z_bead0 = z_c + b * math.sin(a0)
+
+    def r_out(z):
+        return rb + (r_top - rb) * (z - rh) / (z_c - rh)
+
+    prof = [(0, punt), (rb * .3, punt * .92), (rb * .55, punt * .6), (rb * .75, punt * .22), (rb - rh - .08, .015)]
+    prof += [(rb - rh + rh * math.sin(math.pi / 2 * k / 6), rh - rh * math.cos(math.pi / 2 * k / 6)) for k in range(7)]
+    n_out = 18
+    z_last = z_bead0 - .2
+    zo = [rh + (z_last - rh) * k / n_out for k in range(1, n_out + 1)]
+    if min(abs(z - floor_t) for z in zo) > .1:
+        zo = sorted(zo + [floor_t])
+    prof += [(r_out(z), z) for z in zo]
+    n_bead0 = len(prof)
+    nb = 20
+    prof += [(r_c + b * math.cos(a0 + (a1 - a0) * k / nb), z_c + b * math.sin(a0 + (a1 - a0) * k / nb)) for k in range(nb + 1)]
+    n_bead1 = len(prof)
+    fr = .2
+    z_in_top = z_c + b * math.sin(a1) - .2
+    z_in_bot = floor_t + fr
+    ri = lambda z: r_out(z) - wall
+    n_in = 16
+    prof += [(ri(z_in_top - (z_in_top - z_in_bot) * k / n_in), z_in_top - (z_in_top - z_in_bot) * k / n_in) for k in range(n_in + 1)]
+    rf = ri(z_in_bot)
+    prof += [(rf - fr + fr * math.cos(-math.pi / 2 * k / 6), floor_t + fr + fr * math.sin(-math.pi / 2 * k / 6)) for k in range(1, 7)]
+    prof += [((rf - fr) * .5, floor_t), (0, floor_t)]
+
+    ob = lathe(o, part, prof, "glass", seg)
+    use_material(ob, M["face"])
+    _film_segments(ob, prof, seg, M["edge"], lambda k, a, c: n_bead0 - 1 <= k < n_bead1)
+    _film_segments(ob, prof, seg, M["base"], lambda k, a, c: 4 <= k < n_bead0 - 1 and max(a[1], c[1]) <= floor_t + 1e-6)
+    g, men = .04, .1
+    top = floor_t + (H - floor_t) * fill
+    if fill > 0 and top - floor_t > .15 and top - men <= z_in_bot + .1:
+        wp = [(0, floor_t + g), (rf - fr, floor_t + g), (rf - fr, top), (0, top)]
+        use_material(lathe(o, part + "_water", wp, "water_clear", seg), M["water"])
+    elif fill > 0 and top - floor_t > .15:
+        wp = [(0, floor_t + g), ((rf - fr) * .5, floor_t + g)]
+        wp += [(rf - fr + (fr - g) * math.cos(-math.pi / 2 + math.pi / 2 * k / 6), floor_t + fr + (fr - g) * math.sin(-math.pi / 2 + math.pi / 2 * k / 6)) for k in range(7)]
+        zs = [z_in_bot + (top - men - z_in_bot) * k / 8 for k in range(1, 9)]
+        wp += [(ri(z) - g, z) for z in zs]
+        wp += [(ri(top) - g - .02, top + men * .4), (ri(top) - .12, top + .02), (ri(top) - .35, top), (0, top)]
+        w = use_material(lathe(o, part + "_water", wp, "water_clear", seg), M["water"])
+        # waterline: the last 1 mm of the water wall and the meniscus ring (not the flat centre)
+        n = len(wp)
+        _film_segments(w, wp, seg, M["line"], lambda k, a, c: n - 5 <= k < n - 2)
+    return H
+
+
 def glass(p):
     o = root("tableware_glass")
     if p["style"] != "wine":
-        # r16: tableware/glass-only tumbler / highball (_r14_tumbler stays for place_setting).
+        # r23: _r16 body with the approved bathroom-glass recipe (_r23_tumbler / _r23_glass_mats).
         R, H = GLASS_SIZES[p["style"]]
-        _r16_tumbler(o, "glass", R * p["scale"], H * p["scale"], p["wall_mm"] / 10, p["fill"])
+        _r23_tumbler(o, "glass", R * p["scale"], H * p["scale"], p["wall_mm"] / 10, p["fill"])
     else:
         build_glass(o, "glass", p["style"], p["scale"], p["wall_mm"], p["fill"], hero=True)
     set_dynamic(o, decor=decor_meta(o, "tableware", "round", "surface", groups=0, base_part="glass"))

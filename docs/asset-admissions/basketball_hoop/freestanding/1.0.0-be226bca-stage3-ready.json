@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:basketball_hoop/form:freestanding",
+  "attempt_id": "claude-c1-basketball-hoop-freestanding-e67912b",
+  "contract_sha256": "d6c39f799d8ce886afc5a186312ab8eb358d6ab1387c172d422e8d1d96933037",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T16:15:46.773571+00:00",
+  "previous_packet_sha256": "b4f92f999411ba99260ac320d2299ca0c1490f644515cfdcced3b63d608e8b43",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "be226bca188de0676dbc07c73154fdedfc1b408349939b04c81de7e0506a72e5"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "9638520f734685a4eab4a495f093e379ab86125873bdd16c7c817d89f0a5111e"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "b56dc9dc4f17da53e369b0f5ee1dc77d1f6b4b166279546c430927f73edaee95"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "3f345b31b97de8cf9e20a4913277e159c01e0f2d8b65b444b46be6e64f2e702e"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "ecdaf2dea44d05eac35c6ee2ae7b77c35ac84fd794ac4de67322ac896baed5cb"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "2289b1ce766a2faaa33859bd71401e0567f22e54135619f6323f7d92a19f6a70"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "ab45fbfc4a8fc2ceec31631c9876449c675bb0bb2ae21bf89f644476681b6060"
+    }
+  ]
+}

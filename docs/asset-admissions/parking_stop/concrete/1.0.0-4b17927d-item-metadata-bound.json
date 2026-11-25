@@ -1,0 +1,138 @@
+{
+  "actual_params": {
+    "body": "travertine",
+    "depth": 17,
+    "height": 12,
+    "reflective": "fabric_ochre",
+    "width": 172
+  },
+  "bbox_cm": {
+    "max": [
+      86.0,
+      8.379,
+      12.0
+    ],
+    "min": [
+      -86.0,
+      -8.379,
+      0.0
+    ],
+    "size": [
+      172.0,
+      16.757,
+      12.0
+    ]
+  },
+  "clamps": [],
+  "family": "parking_stop",
+  "form": "concrete",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/parking_stop_concrete_travertine",
+        "mean_srgb": [
+          0.6329,
+          0.6251,
+          0.5995
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/parking_stop_reflector_r19_fabric_ochre",
+        "mean_srgb": [
+          0.9079,
+          0.602,
+          0.0
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      }
+    ],
+    "mesh_objects": 11,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "parking_stop_concrete_32d68ca4d7a4ebfd",
+  "layout_rules": [
+    {
+      "description": "Place in private parking bay subject to verified tyre clearance, ground fastenings and local code.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        86.0,
+        8.379,
+        12.0
+      ],
+      "min": [
+        -86.0,
+        -8.379,
+        0.0
+      ],
+      "size": [
+        172.0,
+        16.757,
+        12.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 15,
+      "front": 40
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "certified_vehicle_rating": false,
+        "floor_contact": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fixed_parts": [
+        "wedge_curb",
+        "reflector_left",
+        "reflector_right"
+      ],
+      "material_slots": {
+        "curb": "stone_proxy",
+        "fasteners": "metal",
+        "reflectors": "high_visibility_proxy"
+      }
+    },
+    "description": "Physically trapezoidal wheel stop with two coloured reflector panels and fixing heads. Not certified for vehicle impacts.",
+    "mount": "floor",
+    "role": "parking",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "8d1bfb103fe2adf87d91349c858fea0b7a85e7fbfd3108705a3b51fb13411e81",
+  "version": "1.0"
+}

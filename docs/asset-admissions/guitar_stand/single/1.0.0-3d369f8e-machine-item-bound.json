@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "sha256": "3d369f8eff9f511d70d09b9ef84669b7c5b17f0786582bfb5528339e4d71f176",
+  "blender_reimport": true,
+  "item_metadata_sha256": "b2641e79793ab2eb853ade304e475e47f7cb7904060a56bdf436484c5ee769cd",
+  "facts": {
+    "bbox_cm": [
+      42.0,
+      38.995,
+      76.996
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 5,
+        "materials": {
+          "Interior/guitar_stand_foam_r27": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.1224,
+              0.1285,
+              0.1424
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0028,
+            "mean_srgb": [
+              0.1252,
+              0.1291,
+              0.1448
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/guitar_stand_satin_black_r26": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/lacquer_sage": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.5544,
+              0.5992,
+              0.5154
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0026,
+            "mean_srgb": [
+              0.552,
+              0.5991,
+              0.5128
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/rubber_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.147,
+              0.1586,
+              0.1703
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.143,
+              0.1587,
+              0.1705
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/stainless": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.7882,
+              0.7843,
+              0.7686
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 14,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-20T11:32:06.844969+00:00"
+}

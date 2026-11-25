@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "garden_cart",
+  "form": "utility",
+  "generator": "interior_engine.catalog.items.garden_cart:utility",
+  "params": {
+    "body": {
+      "default": "lacquer_sage",
+      "description": "Main surface",
+      "enum": [
+        "lacquer_sage",
+        "lacquer_cream",
+        "oak",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "depth": {
+      "default": 62,
+      "description": "External depth cm",
+      "maximum": 74.4,
+      "minimum": 49.6,
+      "type": "number",
+      "unit": "cm"
+    },
+    "height": {
+      "default": 74,
+      "description": "External height cm",
+      "maximum": 88.8,
+      "minimum": 59.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "trim": {
+      "default": "metal_dark",
+      "description": "Structural hardware",
+      "enum": [
+        "metal_dark",
+        "brass",
+        "oak"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "width": {
+      "default": 110,
+      "description": "External width cm",
+      "maximum": 132.0,
+      "minimum": 88.0,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.garden_cart:utility",
+    "param_keys": [
+      "body",
+      "depth",
+      "height",
+      "trim",
+      "width"
+    ],
+    "schema_sha256": "7cc62e0c95b80bad524b0e2c7dd52bbf1a05f7774ee0280048be5cba24ef3a98"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/garden_cart.json + parameter_system.native_descriptors at registry commit e67912b615dfc2b0fc1e17474e8bb46889e141c6; GLB built from generator source at e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "registry_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "generator_source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6"
+}

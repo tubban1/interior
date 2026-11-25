@@ -1,0 +1,29 @@
+{
+  "schema": "interior.stage5.real_browser.v1",
+  "form": "outdoor_climbing_frame/metal",
+  "expected_sha256": "bf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd",
+  "actual_sha256": "bf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd",
+  "status": "PASS",
+  "fitted_projected_max_ndc": 0.6587,
+  "framing": "PASS",
+  "webgl2": true,
+  "viewport": {
+    "width": 1000,
+    "height": 760,
+    "mobile": false,
+    "device_scale_factor": 1,
+    "touch_points": 0
+  },
+  "page_url": "http://127.0.0.1:8915/stage5_chair_20261116/qa_remote_viewer.html?src=https%3A%2F%2Fvlwyg51hasygvszb.public.blob.vercel-storage.com%2Finterior%2Foutdoor_climbing_frame%2Fmetal%2F1.0.0%2Fbf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd.glb&sha=bf3144b75cf39cafe13b760a3a975509caff4a24c0e7b247153357b94fe269dd",
+  "chrome_version": "Chrome/157.0.8103.80",
+  "actual_browser_text": "Interior / actual GLB browser QA\nREADY / SHA VERIFIED\nsha256:bf3144b75cf3... | meshes=182 materials=14 PBR=182 base-color maps=75 normals=182 | bytes=2334852",
+  "screenshot": "desktop_fitted.png",
+  "screenshot_sha256": "1a77e63837db3799a321354be62a7c88dbfd0bc444df6676d91855a82cd2b6f2",
+  "errors": [
+    {
+      "type": "Log.entryAdded",
+      "details": "{\"entry\":{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 404 (File not found)\",\"timestamp\":1795131633934.019,\"url\":\"http://127.0.0.1:8915/fav"
+    }
+  ],
+  "checked_at": "2026-11-19T23:40:40.777Z"
+}

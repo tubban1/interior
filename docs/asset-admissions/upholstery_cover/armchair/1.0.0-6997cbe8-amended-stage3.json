@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:upholstery_cover/form:armchair",
+  "attempt_id": "claude-c1-upholstery-cover-armchair-25fe7c4",
+  "contract_sha256": "024142cb66c62eb8eb394d103e263dacbdb6fc43a56df0468ad902f152c813d1",
+  "source_commit": "25fe7c405a17df59788c814e7e8800117765a679",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T05:12:23.851943+00:00",
+  "previous_packet_sha256": "9753df2eb750e7dd7f8e86bdf4cd8d75ac0d2c45967e6d530e7a6f4f4bd160ed",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "6997cbe8bb6b709f16538228bfaed29fa2b4efa2e1b6899753849d2c012738d7"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "5298003abd818221103c9382aa443b59c62cecbfd631d7e77f8c839af06a55fa"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "349d35c0e3f9b03efb707e8abcd08f13e2006c42aea814a3e4d8e2d77e875aca"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "3c096a689acdfe0004e83aa78610d89866b3dcb92ee9dd7db01b1b01a6836bdb"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "bb844e7fdf819b9d29cd032aedff517a6ff9fe8afcfda2a32178ffe83f923716"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "3ca0936c415c68b9b0a3986992c34d17cab74d8118d20b1daed870411e059589"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "85c3506efd73b8c2c6342077a749f15d0327635eff232c3d8c9475940902ee1a"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "9ce65cf7205ec1833fa3e1bf59e1a67fd073a0e2e8a1de2b14474d3bd626e55c"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "9e9cfe10441fa9658750b0ce7bd2e9eef5c2c19eb390dca0015aee0a66d45d63"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "737714bd5a74015242da80c4b9e2f363be75a6279123a37efbb0239d86af1446"
+    }
+  ]
+}

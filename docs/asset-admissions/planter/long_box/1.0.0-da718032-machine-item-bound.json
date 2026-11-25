@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "sha256": "da71803271baaca4fe2ae7b18bbf9121e70a02c2f0ebe169d564336beb776c32",
+  "blender_reimport": true,
+  "item_metadata_sha256": "15b75132be7b80aeda39ba01b7a6383db920501645183eb02c5ae680d358fc23",
+  "facts": {
+    "bbox_cm": [
+      130.0,
+      40.0,
+      39.0
+    ],
+    "reimport": {
+      "material_fidelity": {
+        "errors": [],
+        "expected_materials": 4,
+        "materials": {
+          "Interior/metal_dark": {
+            "base_color": "factor",
+            "expected_mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "max_channel_error": 0.0,
+            "mean_srgb": [
+              0.2941,
+              0.2902,
+              0.2627
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/planter_long_box_fired_clay_r20": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.6123,
+              0.3306,
+              0.2081
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0011,
+            "mean_srgb": [
+              0.6112,
+              0.3311,
+              0.209
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/planter_long_box_potting_mix_r21": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.2266,
+              0.1625,
+              0.1113
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.0004,
+            "mean_srgb": [
+              0.2263,
+              0.1624,
+              0.1109
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          },
+          "Interior/rubber_black": {
+            "base_color": "texture",
+            "expected_mean_srgb": [
+              0.147,
+              0.1586,
+              0.1703
+            ],
+            "image": [
+              1024,
+              1024
+            ],
+            "max_channel_error": 0.004,
+            "mean_srgb": [
+              0.143,
+              0.1587,
+              0.1705
+            ],
+            "normal_map": true,
+            "transmission": 0.0,
+            "uses_image": true
+          }
+        },
+        "meshes_without_uv": [],
+        "ok": true,
+        "tolerance_srgb": 0.04
+      }
+    }
+  },
+  "checks": {
+    "inspection_ok": true,
+    "reimport_material_fidelity": true,
+    "parameter_cases": 17,
+    "parameter_errors": 0,
+    "glb_external_uris": 0
+  },
+  "evidence": [
+    "inspection.json",
+    "reimport.json",
+    "parameters.json"
+  ],
+  "checked_utc": "2026-11-19T23:37:08.241562+00:00"
+}

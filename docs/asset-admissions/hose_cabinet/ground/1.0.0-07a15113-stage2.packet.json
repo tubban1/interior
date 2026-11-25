@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:hose_cabinet/form:ground",
+  "attempt_id": "claude-c1-hose-cabinet-ground-5d37f56",
+  "contract_sha256": "5a46934dd88944d48efc673f6eeb4e02d5f8a2229ac0480a37390c8f5ce4e45c",
+  "source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T21:16:57.950689+00:00",
+  "previous_packet_sha256": "34e2f79fbe4c2fe51d4eeb4447f41831623b089ce5fdf31d19e46b57ec6c5a27",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "07a15113771d2311e6b63947c367aeb9bd53588c573e7c63161a7014e39cdf36"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "b84a3aa9904404a834640a397d7d36441ec483ca1c6897fc4dbdbf1d51b5382e"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "081f6b11a769aef97a3dfe04ab8e54fbe5b9809836f2d4de9c32f72d9b50603a"
+    }
+  ]
+}

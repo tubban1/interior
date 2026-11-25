@@ -61,8 +61,11 @@ HOOPS = (
     (.50, (.065, 20), (300, 340), 3.0),
     (.30, (.055, 200), (62, 108), 3.2),
 )
-STRAPS = ((0, 205), (0, 268), (1, 352), (1, 52), (2, 168), (2, 238))   # (outer hoop k, angle)
-STANDOFFS = ((0, 100), (0, 215), (0, 325), (1, 120), (2, 285), (3, 330))
+# r20: straps moved off the free tips (two landed at u~0.03 on the inner ribbon of their pair).
+STRAPS = ((0, 232), (0, 268), (1, 15), (1, 52), (2, 168), (2, 238))    # (outer hoop k, angle)
+# r20: standoffs are placed by ribbon parameter u (0 = one free tip, 1 = the other) well inside
+# each ribbon body and clear of the back straps, never at a free tip.
+STANDOFFS = ((0, .15), (0, .32), (0, .84), (1, .37), (2, .42), (3, .66))
 T = .8        # ribbon thickness (cm)
 TIP = 1.0     # ribbon width at the tapered tips (cm)
 SW = 1.7      # strap width (cm)
@@ -111,6 +114,21 @@ def _sec(a, b, ch=.16):
             (-a, b - ch), (-a, -b + ch), (-a + ch, -b), (a - ch, -b)]
 
 
+RS = 3       # r20: arc segments per rounded ribbon corner
+
+
+def _sec_round(a, b):
+    """r20: rounded-rectangle ribbon section (quarter-arc corners of nearly the full half
+    thickness), so the forged edges roll over and catch a highlight instead of a flat chamfer."""
+    rr = .85 * min(a, b)
+    out = []
+    for cx, cz, a0 in ((a - rr, b - rr, 0), (-a + rr, b - rr, 90), (-a + rr, -b + rr, 180), (a - rr, -b + rr, 270)):
+        for i in range(RS + 1):
+            t = math.radians(a0 + 90 * i / RS)
+            out.append((cx + rr * math.cos(t), cz + rr * math.sin(t)))
+    return out
+
+
 class _Map:
     """Affine map raw -> final cm so the ribbons fill exactly [-w/2,w/2] x [-d/2,..] x [0,h]."""
     def __init__(self, w, d, h, xs, ys, zs):
@@ -142,9 +160,9 @@ def _ribbon_mesh(k, M=None, per_deg=1.6):
         u = i / n
         f = f0 + (f1 - f0) * u
         px, pz, nx, nz, yc = _frame(k, f, M)
-        for q, yy in _sec(_width(k, u) / 2, _thick(u) / 2):
+        for q, yy in _sec_round(_width(k, u) / 2, _thick(u) / 2):
             V.append((px + nx * q, yc + yy, pz + nz * q))
-    m = 8
+    m = 4 * (RS + 1)
     for i in range(n):
         for s in range(m):
             t = (s + 1) % m
@@ -195,10 +213,11 @@ def layout(w, d, h):
         F += [tuple(range(7, -1, -1)), tuple(range(8, 16))]
         straps.append((k, V, F))
     stands = []
-    for k, deg in STANDOFFS:
-        f = math.radians(deg)
+    for k, u in STANDOFFS:
+        f0, f1 = _span(k)
+        f = f0 + (f1 - f0) * u
         x, z = _frame(k, f, M)[:2]
-        stands.append((k, x, z, _back(k, f, M)))
+        stands.append((k, x, z, _back(k, f, M), _width(k, u)))
     return ribbons, straps, stands
 
 
@@ -210,10 +229,65 @@ def _mesh(o, part, V, F, mat):
     return ob
 
 
+def _forged_graphite():
+    """r20 Form-local hand-forged blackened steel (review: the graphite was one flat colour with
+    only a fine normal map). Copy of metal_dark with (1) a multi-scale heat-patina mottle driving
+    Base Color, so the bars show forged tonal variation from near-black scale to worn pewter,
+    and (2) a hammer-peen Voronoi relief chained onto the stock brushed grain bump. All nodes
+    are procedural on world-metre Position, so gltf_materials bakes them into the GLB tiles."""
+    import bpy
+    from interior_engine.materials.pbr import create, rgba
+    name = "Interior/sculpture_forged_graphite_r20"
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    m = create("metal_dark").copy()
+    m.name = name
+    ns, lk = m.node_tree.nodes, m.node_tree.links
+    p = next(n for n in ns if n.type == "BSDF_PRINCIPLED")
+    geo = next(n for n in ns if n.type == "NEW_GEOMETRY")
+    old_grain = next(n for n in ns if n.type == "TEX_NOISE")
+    brush = old_grain.inputs["Vector"].links[0].from_node
+    old_bump = next(n for n in ns if n.type == "BUMP")
+    ns.remove(old_grain)
+    # mottle first: gltf_materials sizes the bake tile from the first noise node (-> 0.6 m tile)
+    mottle = ns.new("ShaderNodeTexNoise")
+    mottle.inputs["Scale"].default_value = 55
+    mottle.inputs["Detail"].default_value = 6
+    mottle.inputs["Roughness"].default_value = .55
+    lk.new(geo.outputs["Position"], mottle.inputs["Vector"])
+    grain = ns.new("ShaderNodeTexNoise")
+    grain.inputs["Scale"].default_value = 820
+    grain.inputs["Detail"].default_value = 1
+    lk.new(brush.outputs["Vector"], grain.inputs["Vector"])
+    lk.new(grain.outputs["Fac"], old_bump.inputs["Height"])
+    ramp = ns.new("ShaderNodeValToRGB")
+    els = ramp.color_ramp.elements
+    els[0].position, els[0].color = .30, rgba("#33312C")
+    els[1].position, els[1].color = .72, rgba("#69645A")
+    mid = els.new(.52); mid.color = rgba("#4A4740")
+    lk.new(mottle.outputs["Fac"], ramp.inputs["Fac"])
+    lk.new(ramp.outputs["Color"], p.inputs["Base Color"])
+    peen = ns.new("ShaderNodeTexVoronoi")
+    peen.inputs["Scale"].default_value = 85
+    lk.new(geo.outputs["Position"], peen.inputs["Vector"])
+    hb = ns.new("ShaderNodeBump")
+    hb.inputs["Strength"].default_value = .32
+    hb.inputs["Distance"].default_value = .0005
+    lk.new(peen.outputs["Distance"], hb.inputs["Height"])
+    lk.new(old_bump.outputs["Normal"], hb.inputs["Normal"])
+    lk.new(hb.outputs["Normal"], p.inputs["Normal"])
+    p.inputs["Metallic"].default_value = .82
+    p.inputs["Roughness"].default_value = .46
+    m.metallic, m.roughness = .82, .46
+    m.diffuse_color = rgba("#555147")[:3] + (1.0,)
+    return m
+
+
 def metal(p):
     o = root("wall_sculpture_metal"); w, d, h = p["width"], p["depth"], p["height"]; t = p["trim"]
     if t == "metal_dark":
-        sheen = material_variant(t, "sculpture_satin_graphite_r15b", rough=.48, ramp=("#67645B", "#8B877C"))
+        sheen = _forged_graphite()
     else:
         sheen = material_variant(t, "sculpture_satin_r15_" + t, rough=.45)
     ribbons, straps, stands = layout(w, d, h)
@@ -224,23 +298,27 @@ def metal(p):
             use_material(_mesh(o, "hand_formed_metal_ribbon_%d" % k, V, F, t), sheen)
     for j, (k, V, F) in enumerate(straps):
         use_material(_mesh(o, "forged_back_strap_%d" % j, V, F, t), sheen)
-    # wall brackets: weld flange on the ribbon back, standoff tube, square wall plate, two screws
+    # concealed wall brackets (r20 review: 3.8 cm square plates peeked out beside the ribbons):
+    # every part is centred on the ribbon centreline and narrower than the local ribbon width --
+    # weld flange, standoff tube, round wall plate (half the ribbon width) and two small screws.
     yw = d / 2
     pt = .6                                          # wall plate thickness
-    ps = 3.8
-    for j, (k, x, z, yb) in enumerate(stands):
-        fl = cylinder(o, "standoff_weld_flange_%d" % j, 1.05, .5, (x, yb + .2, z), t, 32, 1.2)
-        fl.rotation_euler[0] = math.pi / 2; use_material(fl, sheen)
+    for j, (k, x, z, yb, wd) in enumerate(stands):
+        rf = min(1.0, .36 * wd)
+        rt = min(.45, .7 * rf)
+        rp = max(rt + .25, .26 * wd)
+        fl = cylinder(o, "standoff_weld_flange_%d" % j, rf, .5, (x, yb + .2, z), "brass" if k == 3 else t, 32, .8)
+        fl.rotation_euler[0] = math.pi / 2
+        if k != 3:                                   # the brass hoop keeps a brass weld flange
+            use_material(fl, sheen)
         L = (yw - pt) - (yb + .4) + .1
-        s = cylinder(o, "mounting_standoff_%d" % j, .7, L, (x, yb + .4 + L / 2 - .05, z), t, 32, .8)
+        s = cylinder(o, "mounting_standoff_%d" % j, rt, L, (x, yb + .4 + L / 2 - .05, z), t, 32, .6)
         s.rotation_euler[0] = math.pi / 2; use_material(s, sheen)
-        px = min(max(x, -w / 2 + ps / 2), w / 2 - ps / 2)
-        pz = min(max(z, ps / 2), h - ps / 2)
-        pl = cube(o, "wall_mount_plate_%d" % j, (ps, pt, ps), (px, yw - pt / 2, pz), t, 2, 3)
-        use_material(pl, sheen)
+        pl = cylinder(o, "wall_mount_plate_%d" % j, rp, pt, (x, yw - pt / 2, z), t, 32, 1.0)
+        pl.rotation_euler[0] = math.pi / 2; use_material(pl, sheen)
         for sgn in (-1, 1):
-            sc = cylinder(o, "wall_plate_screw_%d_%d" % (j, (sgn + 1) // 2), .3, .3,
-                          (px + sgn * 1.3, yw - pt - .1, pz), t, 16, .6)
+            sc = cylinder(o, "wall_plate_screw_%d_%d" % (j, (sgn + 1) // 2), .13, .3,
+                          (x + sgn * (rp - .2), yw - pt - .1, z), t, 16, .4)
             sc.rotation_euler[0] = math.pi / 2; use_material(sc, sheen)
     return o
 

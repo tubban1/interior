@@ -1,0 +1,226 @@
+{
+  "actual_params": {
+    "hardware": "stainless",
+    "height": 145,
+    "housing": "lacquer_cream",
+    "post": "metal_dark",
+    "post_width": 13
+  },
+  "bbox_cm": {
+    "max": [
+      32.882,
+      17.0,
+      145.0
+    ],
+    "min": [
+      -18.0,
+      -19.0,
+      0.0
+    ],
+    "size": [
+      50.882,
+      36.0,
+      145.0
+    ]
+  },
+  "clamps": [],
+  "family": "charging_wallbox",
+  "form": "pedestal",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/cable_dark",
+        "mean_srgb": [
+          0.1814,
+          0.1752,
+          0.1607
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/ev_lcd_panel",
+        "mean_srgb": [
+          0.0549,
+          0.102,
+          0.1333
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/ev_led_bar_green",
+        "mean_srgb": [
+          0.1804,
+          0.6196,
+          0.4157
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/ev_screen_glass_black",
+        "mean_srgb": [
+          0.0235,
+          0.0314,
+          0.0431
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/ev_ui_glyph_dim",
+        "mean_srgb": [
+          0.1137,
+          0.2275,
+          0.1922
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/ev_ui_glyph_green",
+        "mean_srgb": [
+          0.3725,
+          0.8784,
+          0.6275
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/ev_ui_glyph_white",
+        "mean_srgb": [
+          0.8039,
+          0.9373,
+          0.9804
+        ],
+        "normal": null,
+        "tile_m": 0.25
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_cream",
+        "mean_srgb": [
+          0.9182,
+          0.887,
+          0.8265
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/metal_dark",
+        "mean_srgb": [
+          0.2941,
+          0.2902,
+          0.2627
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/rubber_black",
+        "mean_srgb": [
+          0.147,
+          0.1586,
+          0.1703
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "factor",
+        "material": "Interior/stainless",
+        "mean_srgb": [
+          0.7882,
+          0.7843,
+          0.7686
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3659
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 92,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "charging_wallbox_pedestal_42093e9aff14a03d",
+  "layout_rules": [
+    {
+      "description": "Vehicle charging spaces require certified electrical equipment and accessible mounting clearances.",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        32.882,
+        17.0,
+        145.0
+      ],
+      "min": [
+        -18.0,
+        -19.0,
+        0.0
+      ],
+      "size": [
+        50.882,
+        36.0,
+        145.0
+      ]
+    },
+    "clearance_cm": {
+      "front": 90,
+      "side": 65
+    },
+    "component_rules": {
+      "anchor_rules": {
+        "electric_vehicle_equipment_unverified": true,
+        "plug_not_operable": true
+      },
+      "fixed_parts": [
+        "ground_plate",
+        "pedestal_shaft",
+        "shaft_collar",
+        "wallbox_carcass"
+      ],
+      "material_slots": {
+        "cable": "black_polymer_proxy",
+        "housing": "painted_metal",
+        "pedestal": "metal"
+      },
+      "regenerated_parts": [
+        "hanging_charge_cable"
+      ]
+    },
+    "description": "Standalone non-functional EV wallbox display with cable loop, plug cradle and anchored metal pole. No electrical or charging claims.",
+    "mount": "floor",
+    "role": "infrastructure",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "0904e676bab80c78874f15f3cb880175884230047eb4944ddf3f4c9ee9ca1b5b",
+  "version": "1.0"
+}

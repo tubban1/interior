@@ -1,0 +1,36 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "garden_fire_bowl/rect",
+  "source_commit": "a3872144431f70d9a365091ce20748cad0ba14f3",
+  "source_glb_sha256": "997c2f1f47a3ff5add50252e1fac6cec78dd782af5f520ef68fb23c390e27d35",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f28\\renders\\garden_fire_bowl__rect\\sheet.png",
+  "observations": "A rectangular 87 x 62 x 43 cm gas fire table: a light, mottled precast-concrete rim made of four butt-jointed ledges sits on a dark powder-coated steel apron with four square legs, double perimeter stretchers and rubber foot pads. A recessed fire pan holds grey and red lava rock around a stainless rectangular burner with a granule-filled pan. The front apron carries a stainless control plate with a valve knob and igniter button, and the end aprons have recessed grip pockets. The rim overlaps the pan edge with no gaps, the legs reach the floor, and no z-fighting or floating parts are visible. The steel is a plain dark colour with a normal map only, which is acceptable for a powder coat. The height suits a low lounge fire table.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "997c2f1f47a3ff5add50252e1fac6cec78dd782af5f520ef68fb23c390e27d35",
+    "decision": "approve",
+    "confidence": 0.87,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "b04ad229b28d6b8d0c467dac358f3a81bfccc333e5ded68308460f3086dca6b7"
+  },
+  "reviewed_utc": "2026-11-20T03:14:48.101991+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

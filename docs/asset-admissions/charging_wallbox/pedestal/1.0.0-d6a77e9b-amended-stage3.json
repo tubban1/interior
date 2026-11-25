@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:charging_wallbox/form:pedestal",
+  "attempt_id": "claude-c1-charging-wallbox-pedestal-de4ec2d",
+  "contract_sha256": "382d640b3ac5e4a0713d301b857ddb83607f8ea768f734ed2f1c6ad564e543e7",
+  "source_commit": "de4ec2da8d54d6cb217fd7c0b5f1265c4b6e4d75",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T02:49:57.346568+00:00",
+  "previous_packet_sha256": "442d77164fd3cb425869dff398f2bd71ca8f06a54e3452d6106ed06bf8b5f81b",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "d6a77e9b35c225e300b3b5f7a1872b72d01cc888daf1923ab857e8c1a028a4b7"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "661854564d8023cad136f645dd62bbbd389577b986ddd94e7e07e067126a96a2"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "879a7a493c6e84473d17797cad7135ae22794e4fb8a0509b93bdddf1ceb64d43"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "1c71140770fdbbc9a5899901d9b833fe33494c6e39d7c01eca3ee66b95874517"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "3e1da5d3f33f3c99535e83a6430686bc063fbdee0f3535cfb3f000d83217c460"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "1fc7acdd53fbf82a7b252836fc7db2bba253e75287e9fb21d69d6e424f1f9779"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "82c1aa4ec5f14058a029d52de703c1663ce5f75b7e7aaac971ca1791fddfad0b"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "464250dfe7fa62558e151b2a243c7eb2d9c3de5532fe5fc4722e39a760e7ddbc"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "e888fbbec274e80fc17aee2859a70647b1e89d19dc22d19accad78954d0d58ce"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "3c1793b382f3d38344f8f43bcc621ca55f17b63bff61758cf457ad5f3827d3c5"
+    }
+  ]
+}

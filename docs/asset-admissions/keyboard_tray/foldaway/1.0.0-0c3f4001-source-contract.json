@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "family": "keyboard_tray",
+  "form": "foldaway",
+  "generator": "interior_engine.catalog.items.keyboard_tray:generate",
+  "params": {
+    "depth": {
+      "default": 35,
+      "description": "Assembled depth cm",
+      "maximum": 40.25,
+      "minimum": 29.75,
+      "type": "number",
+      "unit": "cm"
+    },
+    "finish": {
+      "default": "oak",
+      "description": "Existing PBR finish",
+      "enum": [
+        "oak",
+        "walnut",
+        "lacquer_cream",
+        "lacquer_sage",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 12,
+      "description": "Assembled height cm",
+      "maximum": 13.8,
+      "minimum": 10.2,
+      "type": "number",
+      "unit": "cm"
+    },
+    "width": {
+      "default": 75,
+      "description": "Assembled width cm",
+      "maximum": 86.25,
+      "minimum": 63.75,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.keyboard_tray:generate",
+    "param_keys": [
+      "depth",
+      "finish",
+      "height",
+      "width"
+    ],
+    "schema_sha256": "ff83f418a42751ca3b023a3d357e5a3486634b9372816f232fab1e6fef1fddc9"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/keyboard_tray.json + parameter_system.native_descriptors at registry commit 5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458; GLB built from generator source at 5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "registry_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "generator_source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458"
+}

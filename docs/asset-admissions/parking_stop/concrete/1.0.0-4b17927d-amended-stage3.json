@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:parking_stop/form:concrete",
+  "attempt_id": "claude-c1-parking-stop-concrete-e67912b",
+  "contract_sha256": "e84f8ad681a7f8bccac85131ae287f0f7c29ec395ee683ca4cd5b77b1f2c064e",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T16:21:21.530629+00:00",
+  "previous_packet_sha256": "716b6ded9518b911a7a3bbbb8b739697acaedef82c4c76179d8fd6791cef7584",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "4b17927de8b9e12d1234b23bb2db1e19a8a0fdd6ddd7fc72578457bdbe8012df"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "784361960a6dd36288819550d0bf9def11b840ced233b51e3e7e41c1afd3b12e"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "8709e3be70fc475a820135e8b6d60f99ce6a74f9b619a2e6e82dcef9883801ae"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "d74110d9bab3027c997c526245fe96daefd77baa420aedc6d769f9f40eaa55be"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "f72bb086594b8efd6982cea5f945c7403f8228f3ff50a5e0ee9e42b7b63a31c8"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "a596150526e2b4d8e7af9459910393454ea8416dcdd6b752e55b2f4a7359b2d1"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "e1b7ff13f07f6c807c0d552ccb285639464b31b706f110189bc56c04281890b7"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "e019d8e845a9d69720f98d6a2483ac5b3204da6b0c9b49180ec341029c898c0f"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "b1985d987e65c1c77eafcb335fd806efabef9d38892378b525ca6e21ba0de91d"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "fd2e9c1a1c49cef6c72e936e57abeb9b4a28d4420da924731a820b5c94b43bd6"
+    }
+  ]
+}

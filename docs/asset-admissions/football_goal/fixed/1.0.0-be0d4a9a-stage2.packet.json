@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:football_goal/form:fixed",
+  "attempt_id": "claude-c1-football-goal-fixed-e67912b",
+  "contract_sha256": "b87a05e1c51735d84950682867e0d4a745f68cdd9bb5d240e6ee5c1c3abf002f",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T16:15:47.338881+00:00",
+  "previous_packet_sha256": "2b5a215c03182dd54ff4a72fe316849c907bc1e3bdf04ed21e3b3237aad5fa65",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "be0d4a9aa18e0503ec8aa2f022beb4881a2b9513e57e750fcfcb407e860d296f"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "5c607fea1047a78858d3311b827e2a3a75d8da39ddd22786b9cea921e4744895"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "d016de31e21f977bcdd8b2d84cc94e266dac6cd268373ae345127ae743882c8c"
+    }
+  ]
+}

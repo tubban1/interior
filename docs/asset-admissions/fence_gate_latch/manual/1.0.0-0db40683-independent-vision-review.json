@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "fence_gate_latch/manual",
+  "source_commit": "33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d",
+  "source_glb_sha256": "0db4068322a0b00b33492cff85a6eb4065da1b4494956cfada5b20816a514db4",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f30\\renders\\fence_gate_latch__manual\\sheet.png",
+  "observations": "An 18x9x12 cm surface-mount slide bolt in sage powder-coat, with a slotted housing, stainless 16 mm bolt, black mushroom knob, a keeper block on a separate plate, rivets, and a brass padlock through a dark staple. Real-world size is plausible and the parts are connected: the bolt engages the keeper and the plates sit flush. Metals show believable sheen, and the powder coat is flat but convincing. The black staple and tab under the knob are slightly cluttered, but nothing floats or intersects badly.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "0db4068322a0b00b33492cff85a6eb4065da1b4494956cfada5b20816a514db4",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "0381f53d44194a15df302dfdce4994b0443030dd2b3f3570dca2430f1163dc2e"
+  },
+  "reviewed_utc": "2026-11-20T11:31:33.886820+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

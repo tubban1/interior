@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "guitar_stand/single",
+  "source_commit": "33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d",
+  "source_glb_sha256": "3d369f8eff9f511d70d09b9ef84669b7c5b17f0786582bfb5528339e4d71f176",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f30\\renders\\guitar_stand__single\\sheet.png",
+  "observations": "A tripod guitar stand 42 x 39 x 77 cm with a padded U yoke on a slightly back-leaning telescoping mast, a clamp knob, a back-rest pad and a forward cradle with two curved foam arms. Proportions and size match real folding stands, and the lean, cradle placement and leg splay are coherent. All parts connect (collars, hub, boots on the legs) with no floating or intersecting parts visible in any view. Satin black metal, foam and sage accents read cleanly and match a contemporary catalog look.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "3d369f8eff9f511d70d09b9ef84669b7c5b17f0786582bfb5528339e4d71f176",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "be1b0a943f15694c5a1dbe6a081a5c59ccca603e96de7bdfa9aa46b54131c1de"
+  },
+  "reviewed_utc": "2026-11-20T11:31:34.339460+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

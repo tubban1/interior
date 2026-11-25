@@ -1,0 +1,67 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:guitar_stand/form:single",
+  "attempt_id": "claude-c1-guitar-stand-single-33e8ab7",
+  "contract_sha256": "0537c7aad201cb70908494fdf5b9a838c45f03def57126870eb3a1aef88f69b0",
+  "source_commit": "33e8ab7ff20fc70a6d389d95ecc7e9a081c2051d",
+  "executor": {
+    "agent": "anthropic/claude-stage5-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T11:35:33.091936+00:00",
+  "previous_packet_sha256": "1be27a5b0a92a55664c7bc48b72cdac5352f68b62e04ef0bb9cd7aa1b7a70a7d",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "3d369f8eff9f511d70d09b9ef84669b7c5b17f0786582bfb5528339e4d71f176"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "6500d5ba398d5c695da0fb800d83492b4c78324eee2ed9c4642036514a6a627a"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "1bc461927a7a90b9273956d7a1aa8d78a13826d0add5f31708e1ba988779e6a3"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "be1b0a943f15694c5a1dbe6a081a5c59ccca603e96de7bdfa9aa46b54131c1de"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "cddb6d138dd09193669babdddca13f3ab33e7a2ea54532aa1d27f77be7a08c2e"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "b2641e79793ab2eb853ade304e475e47f7cb7904060a56bdf436484c5ee769cd"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "686efe26b70617751f2d8641116a84729fa0b0b8852e8f0b5b5b27f78245bcf5"
+    },
+    {
+      "role": "producer_stage3",
+      "path": "ready_stage3.packet.json",
+      "sha256": "3deaa502d36c09c078906cdd1a1f284c116148e27f9c9b00698bccd74901ddeb"
+    },
+    {
+      "role": "viewer_capture_desktop",
+      "path": "desktop_fitted.png",
+      "sha256": "6d7a4b56b31af8fbebccdac1b85e7a2279468be5fdc192f04741a517be6051d9"
+    },
+    {
+      "role": "viewer_capture_mobile",
+      "path": "mobile_fitted.png",
+      "sha256": "324b9a71a88d3c5dbfa88bc6fc037c71a42b8d904ac165d9b698712cbf01dd12"
+    }
+  ]
+}

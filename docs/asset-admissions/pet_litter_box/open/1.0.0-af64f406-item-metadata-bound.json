@@ -1,0 +1,129 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 42,
+    "height": 27,
+    "trim": "metal_dark",
+    "width": 55
+  },
+  "bbox_cm": {
+    "max": [
+      27.5,
+      21.0,
+      27.0
+    ],
+    "min": [
+      -27.5,
+      -20.794,
+      0.0
+    ],
+    "size": [
+      55.0,
+      41.794,
+      27.0
+    ]
+  },
+  "clamps": [],
+  "family": "pet_litter_box",
+  "form": "open",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/litter_clay_bed_r19",
+        "mean_srgb": [
+          0.5094,
+          0.4659,
+          0.3893
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/litter_granule_dark_r19",
+        "mean_srgb": [
+          0.2898,
+          0.2581,
+          0.2203
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/litter_granule_light_r19",
+        "mean_srgb": [
+          0.6881,
+          0.6433,
+          0.5634
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/litter_granule_mid_r19",
+        "mean_srgb": [
+          0.4612,
+          0.4239,
+          0.361
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/litter_tub_r19_lacquer_sage",
+        "mean_srgb": [
+          0.5554,
+          0.6036,
+          0.5182
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.3333
+      }
+    ],
+    "mesh_objects": 6,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "pet_litter_box_open_cf56d15277c0c9f5",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        27.5,
+        21.0,
+        27.0
+      ],
+      "min": [
+        -27.5,
+        -20.794,
+        0.0
+      ],
+      "size": [
+        55.0,
+        41.794,
+        27.0
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "ChatGPT-authored distinct topology for pet_litter_box/open; geometry is a visual reference, not a safety-certified product",
+    "mount": "floor",
+    "role": "equipment",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "f2685fe8f357b60aa9b448a8bc84541cc2074f81967c8f501cc0b2357d6ac885",
+  "version": "1.0"
+}

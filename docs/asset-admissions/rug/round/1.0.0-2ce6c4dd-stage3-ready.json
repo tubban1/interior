@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:rug/form:round",
+  "attempt_id": "claude-c1-rug-round-c29aa7c",
+  "contract_sha256": "34cd3c00a22338836639f389573c502d9ad15617394f4a560124992289cce8e7",
+  "source_commit": "c29aa7c26ec53585975cf3c8a4dcd2911a4843fa",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T15:27:23.557055+00:00",
+  "previous_packet_sha256": "bc8d86038aceebeaf39e3dbf23a226d5627f3c5b015c2d8e4899271f2b722cbc",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "2ce6c4dd6ef8bcd2791546dec6eb1e4ac23420e846258489b8d12dd1025d8b63"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "7c92451e319d08568248746d822de5a8670a78244bf80bbedbe1670378db6cae"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "a8b62f22c29bb0f1bba263773f75eea12d88ebe0e4bae8222fde5a5054ea284f"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "1059b2fcf9f6ae6257855a426e140164693d91941e5924ddb97f6b0ca7503161"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "4ccd2b255f92205e44b6341b6e4cd4f51293ba08db72a80522d0658ec61e937a"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "8ecc63f02982439232266cf42f07285ee7160cc359bbb1918e7e7d26b78d49b7"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "e80ff9692cef88ba212755992ebfd97208bbc97e48f97c606ae2778d4da4bbe3"
+    }
+  ]
+}

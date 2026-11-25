@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "dog_house/standard",
+  "source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "source_glb_sha256": "b907af5d314db7e123b8b39bd2bad6da866b849400ea135cd2bed37e9160e896",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f22b\\renders\\dog_house__standard\\sheet.png",
+  "observations": "A 105 x 90 x 96 cm gable dog house with sage board-and-batten walls, cream corner posts, fascias and arched door trim, a dark standing-seam metal roof with ridge cap, louvred gable and side vents, an oak floor deck visible through the door, and four dark raised feet. All parts sit flush and connect cleanly in every view; the roof overhangs evenly, the feet reach the ground and the plinth band is continuous. Size and door opening suit a medium-to-large dog, and the painted-timber/metal-roof styling fits a contemporary garden catalog. Only minor nitpicks: the rake flashing end caps show as small dark squares at the eave corners in side_right, and the side vent frames protrude a little past the corner posts in the front silhouette. Both are plausible real-world details, not defects.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "b907af5d314db7e123b8b39bd2bad6da866b849400ea135cd2bed37e9160e896",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "4d56fcf79d87e59afe0b9aebae45dfe111696598bc00f140af61ad7e26ca1731"
+  },
+  "reviewed_utc": "2026-11-19T21:14:50.736781+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "balcony_table/folding_rail",
+  "source_commit": "a3872144431f70d9a365091ce20748cad0ba14f3",
+  "source_glb_sha256": "e42996d3c6ae9ecb4908576f78b9c89d9e34236450f8a57345f4bfd68ad14d8c",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f28\\renders\\balcony_table__folding_rail\\sheet.png",
+  "observations": "A 95 x 50 cm slatted oak top on dark steel battens, hung from two C-shaped rail hooks with rubber-padded clamp screws and black knobs. Two hanging legs with rubber feet brace against the inside of the rail, and stainless diagonal folding struts with brass pivots run from the lower leg to the front batten, so the cantilever is visibly triangulated. All parts connect: hooks, clamp pads, struts and slat screws line up with the battens, and no floating or intersecting parts show in any view. The oak grain, satin steel and stainless read correctly. The model is placed with min z 42.4 cm and the hook seat at about 68 cm, so it hovers in renders without a rail. That is expected for a rail-mounted product sold without the rail, but scene placement should snap it to the rail top.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "e42996d3c6ae9ecb4908576f78b9c89d9e34236450f8a57345f4bfd68ad14d8c",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 4,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "e57fb9f700b7fcd84354cde538780968cd8c9068fd30ee84111d331d81b034b8"
+  },
+  "reviewed_utc": "2026-11-20T03:14:48.101991+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:pet_run/form:open",
+  "attempt_id": "claude-c1-pet-run-open-5b759f3",
+  "contract_sha256": "b225306af000aa3ad8b488149485362627e30532f21c24dbd8bb8df9fe712064",
+  "source_commit": "5b759f3d004c3a23f1300047e5640e3e95d0d06c",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T23:37:07.596124+00:00",
+  "previous_packet_sha256": "487d6efdc9cb3a74d55c513ec0dd29ad2bb404f25383e503cd02b6b15093c8d3",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "0e9f7faf580d38c6b9574c546bb709716480ac7cd656253346b1791dd33485b7"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "ba59395b6b124264aa2006c908d256cd2efccbf2f2a5a5d0e8ec8cff5823d19a"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "8af291fbbe2e43ea94cb5473a617119bc1ed99f2b59553b186e50a20b39400e3"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "family": "charging_wallbox",
+  "form": "pedestal",
+  "generator": "interior_engine.catalog.items.charging_wallbox:pedestal",
+  "params": {
+    "hardware": {
+      "default": "stainless",
+      "description": "Fixing/plug housing",
+      "enum": [
+        "stainless",
+        "metal_dark"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "height": {
+      "default": 145,
+      "description": "Total charging pedestal equipment height",
+      "maximum": 173,
+      "minimum": 125,
+      "type": "number",
+      "unit": "cm"
+    },
+    "housing": {
+      "default": "lacquer_cream",
+      "description": "Wallbox outer body",
+      "enum": [
+        "lacquer_cream",
+        "metal_dark",
+        "lacquer_sage"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "post": {
+      "default": "metal_dark",
+      "description": "Pedestal pole",
+      "enum": [
+        "metal_dark",
+        "stainless"
+      ],
+      "type": "string",
+      "unit": "unitless"
+    },
+    "post_width": {
+      "default": 13,
+      "description": "Structural post width",
+      "maximum": 18,
+      "minimum": 10,
+      "type": "number",
+      "unit": "cm"
+    }
+  },
+  "registry_entry": {
+    "delta": {},
+    "generator": "interior_engine.catalog.items.charging_wallbox:pedestal",
+    "param_keys": [
+      "hardware",
+      "height",
+      "housing",
+      "post",
+      "post_width"
+    ],
+    "schema_sha256": "63e1e0ade1d7151dec8fc613a6c80f189c9c876b7183d73869f8001773dc1c24"
+  },
+  "snapshot_source": "cloud/parameter_registry/families/charging_wallbox.json + parameter_system.native_descriptors at registry commit de4ec2da8d54d6cb217fd7c0b5f1265c4b6e4d75; GLB built from generator source at de4ec2da8d54d6cb217fd7c0b5f1265c4b6e4d75",
+  "registry_commit": "de4ec2da8d54d6cb217fd7c0b5f1265c4b6e4d75",
+  "generator_source_commit": "de4ec2da8d54d6cb217fd7c0b5f1265c4b6e4d75"
+}

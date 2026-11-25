@@ -7,6 +7,43 @@ gussets and piping run straight (no pinched notches). Contrast piping cord sits 
 and bottom box edges. The four ties come out of the rear top seam, hang down the back gusset and
 fall onto the surface in soft curving tails with a loose fold. The shell and ties use a
 Form-local outdoor-canvas variant of the fabric with a coarser, visible weave.
+
+2026-11-19 r20: softer foam (2 cm crown, gussets bulging ~0.6 cm at mid-height, rounder edges),
+channel seams sunk ~1.6 cm below the crown, a finer ~7 mm canvas pitch so the gussets no longer
+read as ticking, and ties whose tails turn to lie along the back edge (bbox depth 56.6 -> 51.0;
+the 45 cm pad depth is the registered default and is unchanged).
+
+2026-11-19 r21: each tie pair is sewn into the rear top piping seam and tied into a small flat bow
+resting against the back gusset (no tabs on the seat, nothing on the ground behind the pad).
+
+2026-11-20 r22: crisp boxed top seam: small (1.6 x 1.0 cm) box-edge rounding, a 1.2 cm crown that
+rises straight from the piped edge and only ~0.1 cm gusset bulge, so the top piping cord sits on
+the actual top seam at the outer edge (its outer face is flush with the pad footprint) with no
+ledge outside it. The bows stand proud of the gusset in the piping colour, with raised loops, a
+chunky knot and two ~3.5 cm tails draping down the back gusset (within ~1.5 cm of the cloth).
+Stronger outdoor-canvas weave (coarser ~9 mm pitch, higher thread contrast and deeper bump).
+
+2026-11-20 r26: soft lofted box cushion (top dome 2.0 cm, bottom dome 0.5 cm, 0.4 cm gusset
+bulge, 2.5 cm rounded corners), one fine canvas weave scale on every panel (triplanar, isotropic
+grain and slubs), piping centred on the top and bottom seams at the outer edge, and one larger
+tied bow (two loops, two tails) at each back corner. bbox metadata computed from the geometry.
+
+2026-11-20 r27: canvas rebuilt so the gussets match the top in scale and tone: no 2.5 cm slub
+mottle, no sub-texel bump octaves (they aliased in the export bake into dark grit on vertical
+panels); a fine warp/weft yarn grain, light bump and a soft +-4 % tonal drift. Geometry unchanged.
+
+2026-11-20 r28: top piping moved up to the top edge (60 deg on the seam roll, cord top ~0.6 cm below
+the crown) and bottom piping on the bottom edge; the top is a gentle 1.2 cm crown that rises over
+~30 % of the half depth with each channel pillowed, instead of a 2 cm plateau that read as an inset
+lid. Ties rebuilt as real fabric straps: two straps from the rear seam into a wrapped knot, two
+open ribbon loops that stand ~2 cm off the gusset and two loose diagonal tails over the bottom
+piping, at each back corner. Slightly stronger canvas weave contrast/bump. bbox computed.
+
+2026-11-20 r29: real boxed construction. Top panel and boxing band meet at a crisp seam (0.45 cm
+edge roll, plan corners rounded separately), and the welt cord runs along that seam, half buried
+in both panels, in a darker tone-on-tone canvas instead of a hard ink-blue frame on the top face.
+The bows are replaced by four plain flat tie tapes tucked under the rear top welt, hanging flat
+down the back boxing band (bbox depth 51.0 -> 45.2). Pillowed top crown 1.6 cm, deeper channels.
 """
 import math
 import bmesh
@@ -16,7 +53,7 @@ from interior_engine.catalog.items._casework import set_dynamic
 from interior_engine.catalog.items._decor import mesh_object
 
 TRIM = {"linen":"fabric_ink","cotton":"fabric_ink","velvet":"linen_oat"}
-TIE_W, TIE_T = 2.4, .3
+TIE_W, TIE_T = 2.0, .25
 
 
 def _fix_normals(ob):
@@ -26,54 +63,87 @@ def _fix_normals(ob):
     return ob
 
 
-def _canvas(fabric):
-    """Form-local outdoor-canvas copy of the shell fabric: same warp/weft graph with a ~2 cm
-    thread pitch, more thread wander and a deeper bump so the weave reads at catalogue distance
-    (the stock ~5 mm pitch renders as flat matte beige). Fabrics without a weave are returned
-    unchanged."""
+def _canvas(fabric,shade=1.0):
+    """r29: shade<1 gives a darker tone-on-tone welt/tie variant of the same canvas.
+    r26: Form-local outdoor canvas built from the stock fabric's two thread colours with ONE
+    texture scale on every panel: an isotropic ~5 mm yarn grain (colour + bump) and an isotropic
+    heathered slub mottle. The r22 copy mixed an X*Z thread grid on the gussets with an X*Y grid
+    on top, and its ~3 mm pitch aliased in the 1024 px bake into a coarse checker on the sides.
+    Fabrics without a woven graph (velvet) keep their stock material."""
     import bpy
     from interior_engine.materials.pbr import create
-    name="Interior/"+fabric+"_outdoor_canvas"
+    name="Interior/"+fabric+("_bench_canvas" if shade==1.0 else "_bench_welt_%d"%round(shade*100))
     m=bpy.data.materials.get(name)
     if m is not None:return m
     base=create(fabric)
     if not base.use_nodes or not any(n.type=="TEX_WAVE" for n in base.node_tree.nodes):
         return base
+    bp=next(n for n in base.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
+    dark=light=tuple(bp.inputs["Base Color"].default_value)
+    if bp.inputs["Base Color"].links and bp.inputs["Base Color"].links[0].from_node.type=="VALTORGB":
+        el=bp.inputs["Base Color"].links[0].from_node.color_ramp.elements
+        dark,light=tuple(el[0].color),tuple(el[-1].color)
     m=base.copy();m.name=name
-    nodes=list(m.node_tree.nodes)
-    waves=[n for n in nodes if n.type=="TEX_WAVE"]
-    k=52.0/min(n.inputs["Scale"].default_value for n in waves)
-    for n in waves:
-        n.inputs["Scale"].default_value*=k
-        n.inputs["Distortion"].default_value=.32
-    for n in nodes:
-        if n.type=="VECT_MATH" and n.operation=="MULTIPLY":
-            v=tuple(n.inputs[1].default_value)
-            n.inputs[1].default_value=(v[0]*4,v[1]*4,v[2]*4)
-        if n.type=="BUMP":
-            n.inputs["Strength"].default_value=.62;n.inputs["Distance"].default_value=.0007
-    # Heathered yarn: a soft multi-centimetre tone mottle multiplied into the weave colour, so
-    # even flat-lit top panels read as woven outdoor canvas rather than matte plastic.
-    nt=m.node_tree;lk=nt.links
-    bsdf=next((n for n in nt.nodes if n.type=="BSDF_PRINCIPLED"),None)
-    geo=next((n for n in nt.nodes if n.type=="NEW_GEOMETRY"),None)
-    if bsdf is not None and geo is not None and bsdf.inputs["Base Color"].links:
-        src=bsdf.inputs["Base Color"].links[0].from_socket
-        st=nt.nodes.new("ShaderNodeVectorMath");st.operation="MULTIPLY"
-        st.inputs[1].default_value=(1.0,7.0,1.0)          # slubs stretched along the warp
-        lk.new(geo.outputs["Position"],st.inputs[0])
-        nz=nt.nodes.new("ShaderNodeTexNoise")
-        nz.inputs["Scale"].default_value=11.0;nz.inputs["Detail"].default_value=6.0
-        nz.inputs["Roughness"].default_value=.62
-        lk.new(st.outputs["Vector"],nz.inputs["Vector"])
-        tone=nt.nodes.new("ShaderNodeValToRGB")
-        tone.color_ramp.elements[0].position=.36;tone.color_ramp.elements[0].color=(.86,.85,.83,1)
-        tone.color_ramp.elements[1].position=.66;tone.color_ramp.elements[1].color=(1,1,1,1)
-        lk.new(nz.outputs["Fac"],tone.inputs["Fac"])
-        mx=nt.nodes.new("ShaderNodeMix");mx.data_type="RGBA";mx.blend_type="MULTIPLY"
-        mx.inputs["Factor"].default_value=1.0
-        lk.new(src,mx.inputs[6]);lk.new(tone.outputs["Color"],mx.inputs[7])
-        lk.new(mx.outputs[2],bsdf.inputs["Base Color"])
+    nt=m.node_tree;ns=nt.nodes;lk=nt.links
+    for n in list(ns):
+        if n.type not in ("OUTPUT_MATERIAL","BSDF_PRINCIPLED"):ns.remove(n)
+    p=next(n for n in ns if n.type=="BSDF_PRINCIPLED")
+
+    # r27: the r26 copy looked right on the top but the face-on gussets read darker, coarse and
+    # blotchy: (1) a 2.5 cm "slub" mottle multiplied the colour by up to -16 %, which is invisible
+    # on the foreshortened top and dominant on a gusset seen square-on; (2) a strong bump whose
+    # finest octave (~0.4 mm) was below the 0.59 mm texel of the 0.6 m / 1024 px export bake, so
+    # the baked normal map was aliased pixel noise that the raking key light turned into dark
+    # grit on every vertical panel. Now: the exporter box-projects the shell in world metres with
+    # this material's single 0.6 m tile (same texel density on top, gussets and bottom), and the
+    # texture itself is resolution-safe: a fine two-direction canvas grain (warp/weft streaks of
+    # ~2.5-3 mm, >= 4 texels each), a light bump and only a soft +-4 % large-scale tonal drift.
+    geo=ns.new("ShaderNodeNewGeometry");P=geo.outputs["Position"]          # world metres
+    # First noise node sets the export tile (tile = 300/scale, clamped to 0.60 m): keep 150.
+    gr=ns.new("ShaderNodeTexNoise");gr.inputs["Scale"].default_value=150.0
+    gr.inputs["Detail"].default_value=1.0;gr.inputs["Roughness"].default_value=.5
+    lk.new(P,gr.inputs["Vector"])
+
+    def streak(sx,sy,sz):
+        """Noise stretched along one axis: elongated yarn streaks (warp or weft)."""
+        mp=ns.new("ShaderNodeMapping");mp.inputs["Scale"].default_value=(sx,sy,sz)
+        lk.new(P,mp.inputs["Vector"])
+        nz=ns.new("ShaderNodeTexNoise");nz.inputs["Scale"].default_value=1.0
+        nz.inputs["Detail"].default_value=1.0;nz.inputs["Roughness"].default_value=.5
+        lk.new(mp.outputs["Vector"],nz.inputs["Vector"])
+        return nz.outputs["Fac"]
+    # warp runs along X (pad length), weft across: fine on short axis, long on the thread axis.
+    # Z gets the fine frequency in both so gussets show the same thread size as the top.
+    wa=streak(60.0,360.0,360.0);we=streak(360.0,60.0,360.0)
+    th=ns.new("ShaderNodeMath");th.operation="ADD";lk.new(wa,th.inputs[0]);lk.new(we,th.inputs[1])
+    yarn=ns.new("ShaderNodeMath");yarn.operation="MULTIPLY_ADD"
+    lk.new(th.outputs[0],yarn.inputs[0]);yarn.inputs[1].default_value=.35
+    lk.new(gr.outputs["Fac"],yarn.inputs[2])                                  # grain + .35*(warp+weft)
+    nrm=ns.new("ShaderNodeMath");nrm.operation="MULTIPLY"
+    lk.new(yarn.outputs[0],nrm.inputs[0]);nrm.inputs[1].default_value=1/1.7   # mean ~.5
+    tex=nrm.outputs[0]
+    ramp=ns.new("ShaderNodeValToRGB")
+    # centred on the yarn signal's mean (.5) so the overall tone stays the r26 cream
+    ramp.color_ramp.elements[0].position=.32;ramp.color_ramp.elements[0].color=tuple(
+        (dark[i]*.80+light[i]*.20)*shade if i<3 else 1.0 for i in range(4))
+    ramp.color_ramp.elements[1].position=.68;ramp.color_ramp.elements[1].color=tuple(
+        (dark[i]*.16+light[i]*.84)*shade if i<3 else 1.0 for i in range(4))
+    lk.new(tex,ramp.inputs["Fac"])
+    sl=ns.new("ShaderNodeTexNoise");sl.inputs["Scale"].default_value=6.0       # ~15 cm drift
+    sl.inputs["Detail"].default_value=1.0;sl.inputs["Roughness"].default_value=.5
+    lk.new(P,sl.inputs["Vector"])
+    tone=ns.new("ShaderNodeValToRGB")
+    tone.color_ramp.elements[0].position=.30;tone.color_ramp.elements[0].color=(.95,.95,.94,1)
+    tone.color_ramp.elements[1].position=.70;tone.color_ramp.elements[1].color=(1.03,1.03,1.03,1)
+    lk.new(sl.outputs["Fac"],tone.inputs["Fac"])
+    mx=ns.new("ShaderNodeMix");mx.data_type="RGBA";mx.blend_type="MULTIPLY"
+    mx.inputs["Factor"].default_value=1.0
+    lk.new(ramp.outputs["Color"],mx.inputs[6]);lk.new(tone.outputs["Color"],mx.inputs[7])
+    lk.new(mx.outputs[2],p.inputs["Base Color"])
+    bump=ns.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.26   # r28: weave reads at catalog distance
+    bump.inputs["Distance"].default_value=.0003
+    lk.new(tex,bump.inputs["Height"]);lk.new(bump.outputs["Normal"],p.inputs["Normal"])
+    p.inputs["Roughness"].default_value=.86
     return m
 
 
@@ -87,32 +157,122 @@ def _axis(half, r, step):
     return [-(inner+b) for b in reversed(band)]+mid+[inner+b for b in band]
 
 
-def _shape(w,d,h):
-    """Pure-python cushion geometry shared by generate() and the bbox metadata."""
+def _plan_axis(half, re, rp, step):
+    """r29 plan lattice: coarse in the middle, ~4 mm through the plan-corner zone (so the rounded
+    corner is smooth) and angle-uniform over the small seam roll at the edge."""
+    a=half-rp;inner=half-re
+    n=max(2,int(math.ceil(2*a/step)));n+=n%2
+    mid=[-a+2*a*i/n for i in range(n+1)]
+    m=max(2,int(math.ceil((rp-re)/.4)))
+    pos=[a+(rp-re)*i/m for i in range(1,m+1)]+[inner+re*math.tan(math.radians(45*k/6)) for k in range(1,7)]
+    return [-q for q in reversed(pos)]+mid+pos
+
+
+PR=.45                                 # piping cord radius (cm)
+PO=.12                                 # cord centre pushed out of the seam roll (cm)
+
+
+def _core(w,d,h,ins):
+    """Pure-python cushion geometry (cm). r29: a real boxed cushion. The top panel and the boxing
+    band (gusset) meet at a crisp sewn seam (edge roll only ~0.45 cm), the plan corners are
+    rounded separately (2.5 cm), and the piping welt is the seam itself: its cord centre lies on
+    the seam roll so it is half buried in both the top panel and the boxing band. The top panel
+    is pillowed (1.6 cm crown rising from the seam) with three channels sewn into it."""
     A,B=w/2,d/2
-    crown=min(.9,.12*h)              # single top-panel crown above the boxed height
-    hb=h-crown;C=hb/2;zc=C           # boxed core: z 0..hb, flat bottom on the bench
-    rx=ry=min(3.0,.07*d);rz=min(1.8,.5*C)
-    seams=[-A+w/3,-A+2*w/3];sig=1.3;gd=min(1.0,.12*h)
+    bl=min(.35,.045*h)               # gusset bulge at mid-height
+    crown=min(1.6,.2*h)
+    crb=min(.5,.065*h)               # bottom dome below the bottom seam (centre touches z=0)
+    A0,B0=A-ins,B-ins
+    hb=h-crown-crb;C=hb/2;zc=crb+C
+    rp=min(2.5,.06*d)                # plan corner radius
+    re=min(.45,.15*C)                # seam roll radius (crisp boxed edge)
+    seams=[-A+w/3,-A+2*w/3];sig=2.0;gd=min(1.0,.12*h)
+    sl=max(2.0,.3*min(A0,B0))
+    gmax=(1-math.exp(-A0/sl))*(1-math.exp(-B0/sl))
+
+    def dome(x,y):
+        dx=max(0.0,A0-abs(x));dy=max(0.0,B0-abs(y))
+        return (1-math.exp(-dx/sl))*(1-math.exp(-dy/sl))/gmax
+
+    def cmap(x,y):
+        """square plan corner -> quarter disc of radius rp (identity outside the corner zones)"""
+        ux=abs(x)-(A0-rp);vy=abs(y)-(B0-rp)
+        if ux>0 and vy>0:
+            s=max(ux,vy)/math.hypot(ux,vy)
+            x=math.copysign(A0-rp+ux*s,x);y=math.copysign(B0-rp+vy*s,y)
+        return x,y
+
+    def pn(x,y):
+        """outward plan normal and distance from the plan-corner centre line"""
+        qx=abs(x)-(A0-rp);qy=abs(y)-(B0-rp)
+        sx=math.copysign(1.0,x);sy=math.copysign(1.0,y)
+        if qx>0 and qy>0:
+            r=math.hypot(qx,qy);return (sx*qx/r,sy*qy/r),r
+        if qx>=qy:return (sx,0.0),qx
+        return (0.0,sy),qy
 
     def deform(x,y,z):
-        s=max(0.0,(z-zc)/C);wt=s**4                 # only the top panel moves
-        ex=1-min(1.0,abs(x)/A)**8;ey=1-min(1.0,abs(y)/B)**4
-        u=((x+A)%(w/3))/(w/3)
-        dc=max(0.0,math.sin(math.pi*u))**.6
-        g=sum(math.exp(-((x-sx)/sig)**2) for sx in seams)
-        z+=wt*ey*(crown*ex*(.72+.28*dc)-gd*g)
+        zr=max(-1.0,min(1.0,(z-zc)/C))
+        (nx,ny),r=pn(x,y)
+        t=max(0.0,min(1.0,(r-(rp-re))/re))
+        f=bl*(1-zr*zr)*t
+        x0,y0=x,y
+        x+=nx*f;y+=ny*f
+        g=dome(x0,y0)
+        wt=max(0.0,zr)**3;wb=max(0.0,-zr)**3
+        u=((x0+A)%(w/3))/(w/3)
+        dc=max(0.0,math.sin(math.pi*u))**.5
+        gs=sum(math.exp(-((x0-sx)/sig)**2) for sx in seams)
+        z+=wt*g*(crown*(.45+.55*dc)-gd*gs)-wb*g*crb
         return x,y,z
 
     def surf(P):
-        inner=(A-rx,B-ry,C-rz);rr=(rx,ry,rz)
+        inner=(A0-re,B0-re,C-re)
         cl=[max(-inner[i],min(inner[i],P[i])) for i in range(3)]
-        dv=[(P[i]-cl[i])/rr[i] for i in range(3)]
+        dv=[P[i]-cl[i] for i in range(3)]
         L=math.sqrt(sum(q*q for q in dv)) or 1.0
-        return deform(cl[0]+rx*dv[0]/L,cl[1]+ry*dv[1]/L,zc+cl[2]+rz*dv[2]/L)
+        x,y=cmap(cl[0]+re*dv[0]/L,cl[1]+re*dv[1]/L)
+        return deform(x,y,zc+cl[2]+re*dv[2]/L)
 
-    return dict(A=A,B=B,C=C,zc=zc,hb=hb,crown=crown,rx=rx,ry=ry,rz=rz,seams=seams,
-                deform=deform,surf=surf)
+    S=dict(A=A,B=B,A0=A0,B0=B0,bl=bl,C=C,zc=zc,hb=hb,crown=crown,re=re,rp=rp,seams=seams,
+           deform=deform,surf=surf,cmap=cmap,pn=pn)
+    S["piping"]=_piping(S)
+    return S
+
+
+def _piping(S):
+    """r29: centre lines of the top and bottom welts. Each cord runs along the 45 deg line of the
+    seam roll between panel and boxing band and is pushed out only PO, so it is half sewn into
+    both panels (continuous with them) instead of lying on the top face."""
+    A0,B0,C,zc,re=S["A0"],S["B0"],S["C"],S["zc"],S["re"]
+    cmap,pn,deform=S["cmap"],S["pn"],S["deform"]
+    c=math.sqrt(.5)
+    a=A0-re+re*c;b=B0-re+re*c
+    sq=[(a,-b),(a,b),(-a,b),(-a,-b)]
+    out={}
+    for tag,s in (("top",1.0),("bottom",-1.0)):
+        z0=zc+s*(C-re+re*c)
+        P=[]
+        for i in range(4):
+            p,q=sq[i],sq[(i+1)%4]
+            L=math.hypot(q[0]-p[0],q[1]-p[1]);n=max(2,int(math.ceil(L/.3)))
+            for j in range(n):
+                f=j/n
+                X,Y=cmap(p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f)
+                X,Y,Z=deform(X,Y,z0)
+                (nx,ny),_=pn(X,Y)
+                zz=Z+s*PO*c
+                if s<0:zz=max(zz,PR)              # bottom cord rests on the bench
+                P.append((X+nx*PO*c,Y+ny*PO*c,zz))
+        out[tag]=P
+    return out
+
+
+def _shape(w,d,h):
+    """Core inset so the outermost cloth/piping lands exactly on the w x d footprint."""
+    S=_core(w,d,h,0.0)
+    ex=max(max(abs(p[0]) for p in S["piping"]["top"])+PR-S["A"],S["bl"])
+    return _core(w,d,h,ex)
 
 
 def _ribbon(V,F,pts,width,thick):
@@ -137,54 +297,89 @@ def _ribbon(V,F,pts,width,thick):
     F.append((base+3,base+2,base+1,base));e=base+4*(n-1);F.append((e,e+1,e+2,e+3))
 
 
+def _ribbon_on(V,F,pts,nrm,width,thick):
+    """Fabric tape of real thickness along pts whose width lies in the cloth surface (width axis
+    = tangent x surface normal) and whose thickness is along the surface normal, so a tie can lie
+    flat against the curved back gusset and turn sideways (bow loops) without twisting."""
+    n=len(pts);base=len(V)
+    for i,(P,N) in enumerate(zip(pts,nrm)):
+        a=pts[max(i-1,0)];b=pts[min(i+1,n-1)]
+        t=[b[j]-a[j] for j in range(3)];L=math.sqrt(sum(q*q for q in t)) or 1.0
+        t=[q/L for q in t]
+        s=[t[1]*N[2]-t[2]*N[1],t[2]*N[0]-t[0]*N[2],t[0]*N[1]-t[1]*N[0]]
+        L=math.sqrt(sum(q*q for q in s)) or 1.0;s=[q/L for q in s]
+        nv=[s[1]*t[2]-s[2]*t[1],s[2]*t[0]-s[0]*t[2],s[0]*t[1]-s[1]*t[0]]
+        for sw,sn in ((-1,-1),(1,-1),(1,1),(-1,1)):
+            V.append(tuple(P[j]+sw*s[j]*width/2+sn*nv[j]*thick/2 for j in range(3)))
+    for i in range(n-1):
+        a,b=base+4*i,base+4*(i+1)
+        for k in range(4):
+            F.append((a+k,a+(k+1)%4,b+(k+1)%4,b+k))
+    F.append((base+3,base+2,base+1,base));e=base+4*(n-1);F.append((e,e+1,e+2,e+3))
+
+
+def _tape(V,F,pts,wv,width,thick):
+    """Fabric tape of real thickness along pts with an explicit per-point width direction (used for
+    bow loops, whose tip turns straight out of the cloth so the surface-based frame degenerates)."""
+    n=len(pts);base=len(V)
+    for i,P in enumerate(pts):
+        a=pts[max(i-1,0)];b=pts[min(i+1,n-1)]
+        t=[b[j]-a[j] for j in range(3)];L=math.sqrt(sum(q*q for q in t)) or 1.0
+        t=[q/L for q in t];w=list(wv[i])
+        dp=sum(w[j]*t[j] for j in range(3));w=[w[j]-dp*t[j] for j in range(3)]
+        L=math.sqrt(sum(q*q for q in w)) or 1.0;w=[q/L for q in w]
+        nv=[t[1]*w[2]-t[2]*w[1],t[2]*w[0]-t[0]*w[2],t[0]*w[1]-t[1]*w[0]]
+        for sw,sn in ((-1,-1),(1,-1),(1,1),(-1,1)):
+            V.append(tuple(P[j]+sw*w[j]*width/2+sn*nv[j]*thick/2 for j in range(3)))
+    for i in range(n-1):
+        a,b=base+4*i,base+4*(i+1)
+        for k in range(4):
+            F.append((a+k,a+(k+1)%4,b+(k+1)%4,b+k))
+    F.append((base+3,base+2,base+1,base));e=base+4*(n-1);F.append((e,e+1,e+2,e+3))
+
+
 def _ties(S):
-    """Four ties, a pair at each rear corner: tucked under the top piping, hanging down the back
-    gusset, bending onto the surface and curving away in soft tails with one loose fold."""
-    A,B,C,zc,rz,ry=S["A"],S["B"],S["C"],S["zc"],S["rz"],S["ry"]
-    c45=math.cos(math.radians(45))
+    """r29: four plain flat fabric tapes, a pair at each back corner. Each tape's root is tucked
+    under the rear top welt (sewn into the seam), then it hangs straight down flat against the
+    boxing band with a slight outward splay and a square-cut end just above the bottom welt."""
+    B0,C,zc,re=S["B0"],S["C"],S["zc"],S["re"]
+    A=S["A"];surf=S["surf"]
     V,F=[],[]
-    ht=TIE_T/2
-    yb=B+ht+.02                                   # hanging face just clear of the gusset
-    br=.9                                         # floor bend radius
+
+    def back(x,z):
+        lo,hi=-C-60.0,C+60.0
+        for _ in range(48):
+            m=(lo+hi)/2
+            if surf((x,B0+20.0,m))[2]<z:lo=m
+            else:hi=m
+        return surf((x,B0+20.0,(lo+hi)/2))
+
+    def at(x,z,o):
+        p=back(x,z);px=back(x+.2,z);pz=back(x,z+.2)
+        u=[pz[j]-p[j] for j in range(3)];v=[px[j]-p[j] for j in range(3)]
+        n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+        L=math.sqrt(sum(q*q for q in n)) or 1.0;n=[q/L for q in n]
+        if n[1]<0:n=[-q for q in n]
+        return tuple(p[j]+n[j]*o for j in range(3)),tuple(n)
+
+    zt=zc+(C-re)+.1                       # root: under the rear top welt
+    zbp=max(p[2] for p in S["piping"]["bottom"])+PR
+    ze=zbp+.25                            # square-cut end just above the bottom welt
     for side in (-1,1):
         xc=side*(A-9.0)
-        for k,(turn,length) in ((-1,(58.0,9.5)),(1,(46.0,11.0))):
-            x0=xc+k*side*1.6
-            ld=k*side                              # inner tie turns inward, outer outward
-            zp=S["deform"](x0,B-ry+ry*c45,zc+(C-rz)+rz*c45)[2]
-            pts=[(x0,B-2.2,zp-.05),(x0,B-.9,zp+.02),(x0,B-.15,zp-.12),(x0,yb-.05,zp-.55),(x0,yb,zp-1.2)]
-            zf=ht+.025;ztop=zp-1.2;zbot=zf+br
-            nd=max(2,int((ztop-zbot)/.8))
-            for j in range(1,nd+1):
-                z=ztop+(zbot-ztop)*j/nd
-                pts.append((x0,yb+.04*math.sin(math.pi*j/nd),z))   # hangs with a faint belly
-            cy,cz=yb+br,zbot
-            for j in range(1,7):
-                a=math.radians(90*j/6)
-                pts.append((x0,cy-br*math.cos(a),cz-br*math.sin(a)))
-            x,y=pts[-1][0],pts[-1][1]
-            n=int(length/.55)
-            for j in range(1,n+1):
+        for k in (-1,1):
+            n=24;pts,nrm=[],[]
+            for j in range(n+1):
                 t=j/n
-                hd=math.radians(turn*(3*t*t-2*t*t*t))
-                x+=ld*math.sin(hd)*length/n;y+=math.cos(hd)*length/n
-                fold=.42*max(0.0,math.sin(math.pi*(t-.2)/.42)) if .2<t<.62 else 0.0
-                pts.append((x,y,zf+fold))
-            _ribbon(V,F,pts,TIE_W,TIE_T)
+                P,N=at(xc+k*(1.35+1.0*t*t),zt-(zt-ze)*t,-.1+.24*min(1.0,t*4.0)+.08*t**3)
+                pts.append(P);nrm.append(N)
+            _ribbon_on(V,F,pts,nrm,TIE_W,TIE_T)
     return V,F
 
 
-def generate(p):
-    w,d,h=float(p["width"]),float(p["depth"]),float(p["height"])
-    o=root("outdoor_cushion_bench")
-    m=p["fabric"];trim=TRIM.get(m,"fabric_ink")
-    S=_shape(w,d,h)
-    A,B,C,zc,rx,ry,rz=S["A"],S["B"],S["C"],S["zc"],S["rx"],S["ry"],S["rz"]
-    deform,surf=S["deform"],S["surf"]
-    canvas=_canvas(m)
-
-    # ---- single continuous shell from a welded cube-surface lattice
-    xs=_axis(A,rx,1.0);ys=_axis(B,ry,1.0);zs=_axis(C,rz,.6)
+def _shell(S):
+    A0,B0,C,re,rp,surf=S["A0"],S["B0"],S["C"],S["re"],S["rp"],S["surf"]
+    xs=_plan_axis(A0,re,rp,1.0);ys=_plan_axis(B0,re,rp,1.0);zs=_axis(C,re,.6)
     NX,NY,NZ=len(xs),len(ys),len(zs)
     V,F,idx=[],[],{}
     def vid(i,j,k):
@@ -204,34 +399,30 @@ def generate(p):
         for j in range(NY-1):
             for k in range(NZ-1):
                 F.append((vid(i,j,k),vid(i,j+1,k),vid(i,j+1,k+1),vid(i,j,k+1)))
+    return V,F
+
+
+def generate(p):
+    w,d,h=float(p["width"]),float(p["depth"]),float(p["height"])
+    o=root("outdoor_cushion_bench")
+    m=p["fabric"];trim=TRIM.get(m,"fabric_ink")
+    S=_shape(w,d,h)
+    B0,C,surf=S["B0"],S["C"],S["surf"]
+    canvas=_canvas(m)
+    # r29: welt and ties in a darker tone-on-tone version of the same canvas (the r28 ink-blue
+    # cord read as a hard wire frame); fabrics without a woven canvas keep the stock trim fabric.
+    welt=_canvas(m,.6)
+    if welt is canvas:welt=None
+
+    # ---- single continuous shell from a welded cube-surface lattice
+    V,F=_shell(S)
     shell=_fix_normals(mesh_object(o,"pad_shell",V,F,[m],smooth=True))
     shell.data.materials[0]=canvas
 
-    # ---- contrast piping cord on the top and bottom box edges (half embedded)
-    pr=.5
-    def contour(step=.8):
-        pts=[];ix,iy=A-rx,B-ry
-        corners=[(ix,iy,0),(-ix,iy,90),(-ix,-iy,180),(ix,-iy,270)]
-        sides=[((ix,-iy),(ix,iy)),((ix,iy),(-ix,iy)),((-ix,iy),(-ix,-iy)),((-ix,-iy),(ix,-iy))]
-        for (a,b),(cx,cy,a0) in zip(sides,corners):
-            L=math.hypot(b[0]-a[0],b[1]-a[1]);n=max(1,int(L/step))
-            nrm=((b[1]-a[1])/L,-(b[0]-a[0])/L)
-            for t in range(n):
-                f=t/n;pts.append((a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,nrm))
-            for t in range(10):
-                th=math.radians(a0+9*t);pts.append((cx,cy,(math.cos(th),math.sin(th))))
-        return pts
-    ring=contour()
-    for tag,phi in (("top",45.0),("bottom",-45.0)):
-        c,s=math.cos(math.radians(phi)),math.sin(math.radians(phi))
-        P=[]
-        for cx,cy,(nx,ny) in ring:
-            q=(cx+rx*c*nx,cy+ry*c*ny,zc+math.copysign(C-rz,s)+rz*s)
-            x,y,z=deform(*q)
-            zz=z+.45*pr*s
-            if s<0:zz=max(zz,pr+.02)                # bottom cord stays on the bench, not below it
-            P.append((x+.45*pr*c*nx,y+.45*pr*c*ny,zz))
-        line(o,"piping_%s"%tag,P+[P[0]],pr*10,trim)
+    # ---- welted seams: the piping cord IS the top/bottom seam, half sewn into panel and band
+    for tag,P in S["piping"].items():
+        pc=line(o,"piping_%s"%tag,P+[P[0]],PR*10,trim)
+        if welt is not None:pc.data.materials[0]=welt
 
     # ---- tone-on-tone double topstitching either side of each shallow channel seam
     for si,sx in enumerate(S["seams"]):
@@ -239,24 +430,31 @@ def generate(p):
             P=[]
             n=48
             for t in range(n+1):
-                y=-(B-ry*.9)+2*(B-ry*.9)*t/n
+                y=-(B0-2.0)+2*(B0-2.0)*t/n
                 x,yy,z=surf((sx+off,y,C))
                 P.append((x,yy,z+.02))
             st=line(o,"topstitch_%d_%s"%(si,"a" if off<0 else "b"),P,.9,m)
             st.data.materials[0]=canvas
 
-    # ---- four ties: a pair at each rear corner, hanging and falling into soft tails
+    # ---- four flat tie tapes: a pair at each rear corner, tucked under the rear top welt
     V,F=_ties(S)
-    ties=_fix_normals(mesh_object(o,"tie_ribbons",V,F,[m],smooth=True))
-    ties.data.materials[0]=canvas
-    set_dynamic(o,component_rules={"topology":"one boxed shell with a single crowned top panel and two shallow stitched channel seams, contrast top/bottom edge piping, tone-on-tone double topstitching, four paired rear-corner ties hanging into soft tails",
-        "material_slots":{"shell":m,"piping":trim,"topstitch":m,"ties":m},"stretch_zone":["width","depth"]})
+    ties=_fix_normals(mesh_object(o,"tie_ribbons",V,F,[trim],smooth=False))
+    if welt is not None:ties.data.materials[0]=welt
+    set_dynamic(o,component_rules={"topology":"one boxed shell with a pillowed top panel, crisp welted top and bottom seams and two stitched channel seams, tone-on-tone double topstitching, four flat tie tapes sewn into the rear top seam hanging down the back boxing band",
+        "material_slots":{"shell":m,"piping":m if welt is not None else trim,"topstitch":m,"ties":m if welt is not None else trim},"stretch_zone":["width","depth"]})
     return o
 
 
-def _tie_ymax(w,d,h):
-    V,_=_ties(_shape(w,d,h))
-    return round(max(v[1] for v in V),3)
+def _bbox(w,d,h):
+    """Exact default-parameter bounds (cm) of shell, piping cords (+ cord radius) and ties."""
+    S=_shape(w,d,h)
+    pts=list(_shell(S)[0])+list(_ties(S)[0])
+    for P in S["piping"].values():
+        for x,y,z in P:
+            pts+=[(x-PR,y-PR,z-PR),(x+PR,y+PR,z+PR)]
+    lo=[round(min(p[i] for p in pts),3) for i in range(3)]
+    hi=[round(max(p[i] for p in pts),3) for i in range(3)]
+    return lo,hi
 
 
 def install(register):
@@ -265,8 +463,8 @@ def install(register):
         "depth":number("depth",d,35,65,"Bench pad depth cm"),
         "height":number("height",h,5,13,"Foam and shell thickness cm"),
         "fabric":choice("linen",["linen","cotton","velvet"],"Outdoor-look upholstery finish")}
-    ymax=_tie_ymax(w,d,h)
-    md={"bbox_cm":{"min":[-w/2,-d/2,0],"max":[w/2,ymax,h],"size":[w,round(ymax+d/2,3),h]},
+    lo,hi=_bbox(w,d,h)
+    md={"bbox_cm":{"min":lo,"max":hi,"size":[round(hi[i]-lo[i],3) for i in range(3)]},
         "mount":"surface","role":"seating_accessory","clearance_cm":{"front":0,"side":0,"behind":0},
         "support_surfaces":[],"description":"Three-channel bench pad with four independent securing ties and contrast edge piping; no weather certification."}
     register("outdoor_cushion","bench",generate,ps,md,

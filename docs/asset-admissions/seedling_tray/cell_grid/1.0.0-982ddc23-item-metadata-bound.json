@@ -1,0 +1,96 @@
+{
+  "actual_params": {
+    "body": "lacquer_sage",
+    "depth": 32,
+    "height": 11,
+    "trim": "metal_dark",
+    "width": 54
+  },
+  "bbox_cm": {
+    "max": [
+      27.0,
+      16.0,
+      11.001
+    ],
+    "min": [
+      -27.0,
+      -16.0,
+      0.0
+    ],
+    "size": [
+      54.0,
+      32.0,
+      11.001
+    ]
+  },
+  "clamps": [],
+  "family": "seedling_tray",
+  "form": "cell_grid",
+  "glb_materials": {
+    "bake_samples": 4,
+    "materials": [
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/lacquer_sage",
+        "mean_srgb": [
+          0.5544,
+          0.5992,
+          0.5154
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.5769
+      },
+      {
+        "base_color": "texture 1024px",
+        "material": "Interior/vinyl_charcoal",
+        "mean_srgb": [
+          0.2243,
+          0.236,
+          0.2531
+        ],
+        "normal": "tangent 1024px",
+        "tile_m": 0.6
+      }
+    ],
+    "mesh_objects": 2,
+    "texture_px": 1024
+  },
+  "input_params": {},
+  "item_id": "seedling_tray_cell_grid_6ff16f39f3ba40e8",
+  "layout_rules": [
+    {
+      "description": "Ensure safe physical support and usable access clearance",
+      "relation": "floor"
+    }
+  ],
+  "metadata": {
+    "bbox_cm": {
+      "max": [
+        27.0,
+        16.0,
+        11.001
+      ],
+      "min": [
+        -27.0,
+        -16.0,
+        0.0
+      ],
+      "size": [
+        54.0,
+        32.0,
+        11.001
+      ]
+    },
+    "clearance_cm": {
+      "behind": 6,
+      "front": 55
+    },
+    "description": "Propagation seedling tray with twenty-four recessed planting cells and partition grid",
+    "mount": "floor",
+    "role": "storage",
+    "support_surfaces": []
+  },
+  "thumbnail": "preview.png",
+  "thumbnail_sha256": "370a94c86b6fdb6b17c0aaa36917da2e99c4354459137e9ed9253a43272f6aff",
+  "version": "1.0"
+}

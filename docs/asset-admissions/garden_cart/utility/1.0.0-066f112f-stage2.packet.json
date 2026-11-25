@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:garden_cart/form:utility",
+  "attempt_id": "claude-c1-garden-cart-utility-e67912b",
+  "contract_sha256": "3f8b7dcf9b2cd8b5042a3e0a2cca9c150a7a7baae54fafe0969dfd98e4406b65",
+  "source_commit": "e67912b615dfc2b0fc1e17474e8bb46889e141c6",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T16:15:47.946665+00:00",
+  "previous_packet_sha256": "280a06e5e97e0b929f23436f5b07722cc003afb4a8d2751eceeac4962ec225f4",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "066f112f6a999c5ed6ce8f92902beba014d0a811ffb5cf553beda9cec0d92859"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "4b2c7362fd2dad77f39421ceb51b7ed453c132522ad885650eb077f0fb6731be"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "9898ff69be9a18b5c6bbca91195a84ff80316f6b5405107061e796f69da44ed8"
+    }
+  ]
+}

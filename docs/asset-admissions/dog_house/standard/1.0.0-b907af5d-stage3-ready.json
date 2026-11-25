@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:dog_house/form:standard",
+  "attempt_id": "claude-c1-dog-house-standard-5d37f56",
+  "contract_sha256": "2692dcd3973a1c3255bc9778a22868425ff8e46b359afb70c0e4b1002ffbbd42",
+  "source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-19T21:16:58.757607+00:00",
+  "previous_packet_sha256": "52b6636d96416b8b7e9df1defb9178cbabf8bf1e4ae83d866aaf70c121382a7c",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "b907af5d314db7e123b8b39bd2bad6da866b849400ea135cd2bed37e9160e896"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "a6f5048183b51af109c045c1c5d126969bc53fc74fdfeb4d974fa3b1badb1f2e"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "7a921ad5eda30aeed0f3d487ef1f51c213ae40e754a9d5ba6d0ce116d21ac089"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "4d56fcf79d87e59afe0b9aebae45dfe111696598bc00f140af61ad7e26ca1731"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "d4c3cd759755335f954554f87d1bde0408d95bab0bd020d11c92b40f57d290d4"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "c9d24454995a7e9d8f59ccf6e102f71855b06060a0fab180294d21e4a102d15f"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "4e19059d91f4a97c15af73f33365cd2a69597728c19e2dbf44d95307d50c586b"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 2,
+  "result": "completed",
+  "task_id": "family:garden_fire_bowl/form:rect",
+  "attempt_id": "claude-c1-garden-fire-bowl-rect-a387214",
+  "contract_sha256": "f3d712054038f0b82b14edf03254cf2284723d6710254701987cbf938a30dabc",
+  "source_commit": "a3872144431f70d9a365091ce20748cad0ba14f3",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T03:15:15.145076+00:00",
+  "previous_packet_sha256": "3c6df9459baeeba95ed232eab40da278678c1ca619a9ee2e18037b8a39d830e9",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "997c2f1f47a3ff5add50252e1fac6cec78dd782af5f520ef68fb23c390e27d35"
+    },
+    {
+      "role": "build_record",
+      "path": "build.json",
+      "sha256": "d651ac65c9727b697597d111e73e0469ca4fc07e3be0e64c488e497faf135726"
+    },
+    {
+      "role": "reimport_record",
+      "path": "reimport.json",
+      "sha256": "391af3a3f2e5000596b60ca708872b7fb52a73fe0e9a38d6af1aee539997a5f5"
+    }
+  ]
+}

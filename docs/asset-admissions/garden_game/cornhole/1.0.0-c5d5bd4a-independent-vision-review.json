@@ -1,0 +1,37 @@
+{
+  "schema": "interior.visual_independent_observation.v1",
+  "reviewer": "vision:anthropic/claude-sonnet-5-5",
+  "producer_agent": "anthropic/claude-opus-5-5 (pipeline operator; generator authored by earlier project agents)",
+  "target": "garden_game/cornhole",
+  "source_commit": "5d37f56c9f464e2c1c4f3c6477a0b4b97ac7e458",
+  "source_glb_sha256": "c5d5bd4a42f807e016eb66893692808b9a37ee5dcbc1571857a7b1a180213f78",
+  "image_path": "C:\\Users\\i95i\\mcp-workspace\\interior\\output\\interior_full_campaign_20261117\\claude\\f22b\\renders\\garden_game__cornhole\\sheet.png",
+  "observations": "A single cornhole board about 120 x 58 cm on the deck, rising to about 32 cm at the back. That is close to the regulation 4 ft x 2 ft size and 12 in back height. The deck is sage lacquer over oak side, front and back rails, with clear long grain. The 15 cm hole is cut cleanly near the raised end and you can see the floor through it in the top and three-quarter views. Dark metal folding legs with a cross brace are bolted to the outside of the side rails with washers and wing nuts. The front edge sits on the ground, and three fabric bean bags (about 15 cm square) rest on the slope without floating or sinking in. In side_right, the undersides of the rails and the centre stretcher are visible, shaded but plausible. I saw no holes, z-fighting or detached parts.",
+  "images_examined": [
+    "sheet.png",
+    "front.png",
+    "front_threequarter.png",
+    "back_threequarter.png",
+    "top.png",
+    "low_front_threequarter.png",
+    "side_right.png",
+    "tech.json"
+  ],
+  "independence": "Separate Sonnet instance given only render images and tech facts; no producer conclusions. Same vendor as operator.",
+  "vision_assessment": {
+    "model_id": "vision:anthropic/claude-sonnet-5-5",
+    "glb_sha256": "c5d5bd4a42f807e016eb66893692808b9a37ee5dcbc1571857a7b1a180213f78",
+    "decision": "approve",
+    "confidence": 0.86,
+    "scores": {
+      "proportions": 5,
+      "material_fidelity": 4,
+      "style_fit": 4,
+      "visible_geometry": 4
+    },
+    "issues": [],
+    "visual_evidence_sha256": "920c5c95250da801732b549c27ab8b146b4c3629e52771251127768a87b0f9fa"
+  },
+  "reviewed_utc": "2026-11-19T21:15:04.099558+00:00",
+  "reviewed_utc_source": "review file mtime"
+}

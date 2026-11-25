@@ -1,0 +1,52 @@
+{
+  "schema_version": "interior.five_stage.packet.v1",
+  "stage": 3,
+  "result": "ready",
+  "task_id": "family:floor_finish/form:carpet",
+  "attempt_id": "claude-c1-floor-finish-carpet-c29aa7c",
+  "contract_sha256": "a2fa765a6a6dbf045d34c3d1f58caa8154d962e00801a83ba59d417cfe17211f",
+  "source_commit": "c29aa7c26ec53585975cf3c8a4dcd2911a4843fa",
+  "executor": {
+    "agent": "anthropic/claude-release-integrator",
+    "host": "windows"
+  },
+  "created_at": "2026-11-20T15:27:22.685374+00:00",
+  "previous_packet_sha256": "ea99a631a64c0943b77509c2081bacdfa3c6c7d69929da9ae23deff6e687ac73",
+  "evidence": [
+    {
+      "role": "candidate_glb",
+      "path": "asset.glb",
+      "sha256": "fc9f851abd0fa8ce68349770722dacb1bee21421bead2ef0acc899f94cc8d722"
+    },
+    {
+      "role": "machine_qa",
+      "path": "machine_qa.json",
+      "sha256": "bfb7a0a4ce9624c779d3d288e1982497561e6ca9adbbdc0032657f2165554f64"
+    },
+    {
+      "role": "visual_review",
+      "path": "visual_review.json",
+      "sha256": "e1c05fb4ab022bbe072125299c23dc7ca146e966a033d5c358862720d960d68f"
+    },
+    {
+      "role": "viewer_capture",
+      "path": "reviewed_image.png",
+      "sha256": "eb2f419de60018675fccf3244a8c5acb149df5329e25660b55e456e09dfdef39"
+    },
+    {
+      "role": "provenance",
+      "path": "rights_verified.json",
+      "sha256": "911ad26b145cdaaef213a700fcab3efad942f3140653d2ed992e219fc830285b"
+    },
+    {
+      "role": "item_metadata",
+      "path": "item.json",
+      "sha256": "97771388c585b6596d98eed22928cd8202caf3cfdbbd26b534c0ca7df87a8abe"
+    },
+    {
+      "role": "parameter_sweep",
+      "path": "parameters.json",
+      "sha256": "18856b7fa48c292cc44c130ab33f3781eb9df0cdad9cbecd678349cdfe7fb823"
+    }
+  ]
+}
