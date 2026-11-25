@@ -255,9 +255,12 @@ def home_objects(n,b):
         rim=[shape(2*pi*j/count) for j in range(count)]
         extrusion(b,'organic.cut.pile',rim,2,0,.89,m)
         # Narrow inset annulus follows the actual concave perimeter.
-        solid_grid(b,'inset.woven.border',count,1,
-                    lambda u,v:tuple(x*(.91+.075*v) for x in shape(2*pi*u))+(.89,),
-                    (0,0,.11),'ochre')
+        # Continuous annulus; reuse the first cross section at the closing seam.
+        sections = [(.91,.89),(.985,.89),(.985,1),(.91,1)]
+        vertices = [(x*r,y*r,z) for x,y in rim for r,z in sections]
+        faces = [(4*j+k,4*j+(k+1)%4,4*((j+1)%count)+(k+1)%4,4*((j+1)%count)+k)
+                 for j in range(count) for k in range(4)]
+        b.mesh('inset.woven.border',vertices,faces,'ochre')
         inner=[(x*.62,y*.62) for x,y in rim]
         extrusion(b,'tonal.medallion',inner,2,.89,.93,'woven')
     elif n==368:
@@ -604,12 +607,28 @@ def outdoor(n,b):
     if n==391:
         steps=max(4,round(h/18));rise=1/steps;run=1/steps;th=p['panel_thickness_cm']/h
         # Cut stringer top follows tread undersides, including the low first-step notch.
-        prof=[(-.5,0),(.5,.78),(.5,1-th)]
-        for k in reversed(range(steps)):
-            y=-.50+k*run
-            prof.append((y,(k+1)*rise-th))
-            if k:prof.append((y,k*rise-th))
-        for x in (-.37,0,.37):extrusion(b,'notched.stair.stringer',prof,0,x-.022,x+.022,'smoked_oak')
+        for x in (-.37,0,.37):
+            verts=[]; faces=[]; index={}
+            def vi(point):
+                key=tuple(round(v,9) for v in point)
+                if key not in index:
+                    index[key]=len(verts); verts.append(point)
+                return index[key]
+            for j in range(steps):
+                y0=j/steps-.5; y1=(j+1)/steps-.5
+                z0=.78*j/steps; z1=.78*(j+1)/steps; top=(j+1)/steps-th
+                profile=[(y0,z0),(y1,z1),(y1,top),(y0,top)]
+                if j: profile.append((y0,j/steps-th))
+                left=[vi((x-.022,y,z)) for y,z in profile]
+                right=[vi((x+.022,y,z)) for y,z in profile]
+                # Triangulate side caps around an interior point to preserve the riser seam.
+                for ring,side in [(left,x-.022),(right,x+.022)]:
+                    center=vi((side,(y0+y1)/2,(.5*(z0+z1)+top)/2))
+                    for k in range(len(ring)): faces.append((center,ring[k],ring[(k+1)%len(ring)]))
+                for k in [0,2,3]+([1] if j==steps-1 else []):
+                    k2=(k+1)%len(left)
+                    faces.append((left[k],left[k2],right[k2],right[k]))
+            b.mesh('notched.stair.stringer',verts,faces,'smoked_oak')
         for j in range(steps):
             for xx in (-.37,0,.37):
                 box('tread.clasp.bearer',(xx,-.50+(j+.5)*run,(j+1)*rise-th-.012),(.059,.96*run,.043),'smoked_oak')

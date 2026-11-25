@@ -86,6 +86,22 @@ def create_item(n,params):
         scale=((box[1]-box[0])/100)/(high-low);offset=box[0]/100-low*scale
     transform=Matrix.Diagonal([*scale,1]);transform.translation=offset
     for ob in b.objects:ob.data.transform(transform)
+    # Twisted quads and tight bends need normals based on the final export triangles.
+    suspect={412:'front_pull',435:'handshower_hose',445:'gutter_hook',481:'twisted pierced sculpture'}
+    if n in suspect:
+        import bmesh
+        for ob in b.objects:
+            if ob.name != suspect[n]: continue
+            mesh=ob.data
+            bm=bmesh.new(); bm.from_mesh(mesh)
+            bmesh.ops.triangulate(bm,faces=bm.faces[:])
+            bm.to_mesh(mesh); bm.free(); mesh.update()
+            normals=[corner.vector.copy() for corner in mesh.corner_normals]
+            for face in mesh.polygons:
+                for loop in face.loop_indices:
+                    if normals[loop].dot(face.normal)<.02:
+                        normals[loop]=face.normal.copy()
+            mesh.normals_split_custom_set(normals)
     for light in b.lights:light.location=transform@light.location
 
     parent=root(item['family']+'_'+item['form'])
