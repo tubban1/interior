@@ -6,7 +6,7 @@ published asset registry embedded in the validator result. No models are faked.
 from __future__ import annotations
 
 
-def project(result: dict) -> dict:
+def project(result: dict, plan: dict | None = None) -> dict:
     if not isinstance(result, dict) or result.get("ok") is not True:
         raise ValueError("A successful whole-home evaluation is required")
     from . import swing
@@ -56,7 +56,7 @@ def project(result: dict) -> dict:
         "plan_id": graph["plan_id"], "ceiling_height_cm": graph["ceiling_height_cm"],
         "rooms": rooms, "walls": walls, "items": items,
         "openings": [o for w in walls for o in w["openings"]],
-        "asset_gaps": gaps, "door_swing": swing.check(result),
+        "asset_gaps": gaps, "door_swing": swing.check(result, plan),
         "validation": {"ok": True, "gates": [
             {"id": g["id"], "pass": g["pass"]} for g in result["gates"]
         ]},

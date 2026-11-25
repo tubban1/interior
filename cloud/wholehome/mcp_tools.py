@@ -36,11 +36,13 @@ def register(service, base_url, run_blocking, fail):
 
     @service.tool(
         name="create_home", title="Create a complete whole-home project",
-        description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual.",
+        description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual. For safe retries pass an unchanged 32+ character cryptographically random base64url retry_token.",
         annotations=marks("Create a complete whole-home project"))
-    async def create_home(brief: dict, title: str = "", rank: int = 1) -> dict:
+    async def create_home(brief: dict, title: str = "", rank: int = 1,
+                          retry_token: str | None = None) -> dict:
         try:
-            return await run_blocking(integration.create, brief, title, rank, base_url)
+            return await run_blocking(integration.create, brief, title, rank,
+                                      base_url, retry_token)
         except Exception as exc:
             return fail(exc)
 

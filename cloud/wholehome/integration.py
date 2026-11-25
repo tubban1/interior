@@ -6,6 +6,8 @@ for anonymous MCP requests; project_key is the sole edit authority.
 from __future__ import annotations
 
 import re
+import hashlib
+import anonymous_access
 from . import floorplan, project_store, scene, view_access, swing, ops, validator
 
 HANDLE = re.compile(r"^imp_[0-9a-f]{32}$")
@@ -16,7 +18,8 @@ def propose(brief: dict) -> dict:
     return floorplan.generate(brief)
 
 
-def create(brief: dict, title: str = "", rank: int = 1, base_url: str = "") -> dict:
+def create(brief: dict, title: str = "", rank: int = 1, base_url: str = "",
+           retry_token: str | None = None) -> dict:
     proposed = propose(brief)
     if not proposed.get("ok"):
         return {"ok": False, "saved": False, "proposal": proposed}
@@ -31,7 +34,17 @@ def create(brief: dict, title: str = "", rank: int = 1, base_url: str = "") -> d
             "code": "DOOR_SWING_BLOCKED",
             "message": "The requested layout lacks a collision-free door-leaf swing",
             "doors": [x for x in swing_check["doors"] if not x["pass"]]}}
-    stored, key = project_store.create_anonymous(chosen["plan"], title)
+    if retry_token is None:
+        stored, key = project_store.create_anonymous(chosen["plan"], title)
+    else:
+        # V1's server-derived retry capability is recoverable across instances.
+        # Raw nonce is never persisted; only an opaque deterministic receipt ID.
+        key = anonymous_access.derive_retry_key(retry_token)
+        receipt_id = "h" + hashlib.sha256(
+            ("wholehome:create:" + retry_token).encode("utf-8")).hexdigest()
+        stored = project_store.create(chosen["plan"], title,
+                                      anonymous_key=key,
+                                      idempotency_key=receipt_id)
     response = summary(stored, base_url)
     response.update({"project_key": key, "selected_variant": chosen["variant_id"],
                      "alternatives": [{"rank": v["rank"], "variant_id": v["variant_id"],
@@ -102,7 +115,7 @@ def remove(project_id: str, project_key: str) -> dict:
 
 def private_scene(project_id: str, project_key: str, base_url: str = "") -> dict:
     saved = project_store.get(project_id, anonymous_key=project_key)
-    result = scene.project(saved["result"])
+    result = scene.project(saved["result"], saved["plan"])
     result["viewer_url"] = view_access.url(project_id, base_url) if base_url else None
     result["revision"] = saved["revision"]
     return result
@@ -122,4 +135,4 @@ def public_scene(project_id: str, view_token: str) -> dict:
         stored = project_store._revision(cur, project_id, row["head_revision"])
         if stored is None:
             raise PermissionError("Revision unavailable")
-        return scene.project(stored["result"])
+        return scene.project(stored["result"], stored["plan"])
