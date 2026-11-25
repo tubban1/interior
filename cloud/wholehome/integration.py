@@ -34,15 +34,18 @@ def create(brief: dict, title: str = "", rank: int = 1, base_url: str = "",
             "code": "DOOR_SWING_BLOCKED",
             "message": "The requested layout lacks a collision-free door-leaf swing",
             "doors": [x for x in swing_check["doors"] if not x["pass"]]}}
+    # A saved V2 project must keep the physical door-swing gate on every edit.
+    save_plan = dict(chosen["plan"])
+    save_plan["door_swing_required"] = True
     if retry_token is None:
-        stored, key = project_store.create_anonymous(chosen["plan"], title)
+        stored, key = project_store.create_anonymous(save_plan, title)
     else:
         # V1's server-derived retry capability is recoverable across instances.
         # Raw nonce is never persisted; only an opaque deterministic receipt ID.
         key = anonymous_access.derive_retry_key(retry_token)
         receipt_id = "h" + hashlib.sha256(
             ("wholehome:create:" + retry_token).encode("utf-8")).hexdigest()
-        stored = project_store.create(chosen["plan"], title,
+        stored = project_store.create(save_plan, title,
                                       anonymous_key=key,
                                       idempotency_key=receipt_id)
     response = summary(stored, base_url)

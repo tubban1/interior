@@ -96,7 +96,7 @@ async def bounds_and_rate(request:Request,call_next):
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
         })
-    if public_mcp or request.url.path.startswith("/api/view/"):
+    if public_mcp or request.url.path.startswith(("/api/view/", "/api/v2/scene/")):
         try:
             if int(request.headers.get("content-length") or 0)>HTTP_MAX_BODY:
                 return JSONResponse({"error":"payload too large"},status_code=413)
@@ -304,4 +304,3 @@ if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
 
 app.mount("/anonymous", mcp.streamable_http_app())
 app.mount("/", mcp.streamable_http_app())
-

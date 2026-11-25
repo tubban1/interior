@@ -43,6 +43,7 @@ def check(result: dict, plan: dict | None = None) -> dict:
         return {"pass": False, "code": "INVALID_PLAN", "doors": []}
     graph = result["graph"]
     rooms = {r["id"]: r for r in graph["rooms"]}
+    wall_half = {w["id"]: w["thickness_cm"] / 2 for w in graph["walls"]}
     footprints = {}
     for room in result["rooms"]:
         boxes = []
@@ -79,9 +80,27 @@ def check(result: dict, plan: dict | None = None) -> dict:
                     # The full leaf must clear furniture through its entire sweep.
                     # The first 20 degrees near a wall are inspected for furniture
                     # but not against wall polygons (the hinge is at wall centre).
-                    swept_clear = all(
-                        not _collides(hinge, base_direction, length, side * angle, boxes)
-                        for angle in (2.5*i for i in range(1, 37)))
+                    swept_clear = True
+                    for angle in (2.5*i for i in range(1, 37)):
+                        if _collides(hinge, base_direction, length, side*angle, boxes):
+                            swept_clear = False
+                            break
+                        # Never accept an opening whose leaf would sweep out of
+                        # the owning room or through another wall. The first few
+                        # centimetres at the hinge are inside wall thickness and
+                        # are exempt until past the net-wall face.
+                        safe_perpendicular_cm = wall_half.get(op["wall"], 6) + 2
+                        for fraction in (0.25, 0.5, 0.75, 0.98):
+                            inward = length * fraction * abs(math.sin(math.radians(angle)))
+                            if inward <= safe_perpendicular_cm:
+                                continue
+                            at = _swing_point(hinge, base_direction, length,
+                                              side*angle, fraction)
+                            if not inside(poly, at):
+                                swept_clear = False
+                                break
+                        if not swept_clear:
+                            break
                     if not swept_clear:
                         continue
                     options.append({

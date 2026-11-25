@@ -113,5 +113,33 @@ class WholeHomeBoundary(unittest.TestCase):
             writer.assert_not_called()
 
 
+    def test_store_refuses_unsafe_swing_even_if_geometry_passes(self):
+        import copy
+        from wholehome import project_store
+        import engine
+        unsafe = copy.deepcopy(self.plan)
+        unsafe["door_swing_required"] = True
+        door = next(x for x in unsafe["openings"] if x["type"] == "door")
+        door["swing"] = {"room": "not_a_room", "hinge": "start", "direction": "cw"}
+        with self.assertRaises(engine.CloudError) as error:
+            project_store._evaluate_ok(unsafe)
+        self.assertEqual(error.exception.code, "DOOR_SWING_BLOCKED")
+
+    def test_swing_rejects_room_sized_furniture_obstruction(self):
+        import copy
+        blocked = copy.deepcopy(self.evaluation)
+        polygon = {r["id"]: r["net_polygon_cm"] for r in blocked["graph"]["rooms"]}
+        for room in blocked["rooms"]:
+            pts = polygon[room["id"]]
+            rect = [min(x for x,y in pts)-20, min(y for x,y in pts)-20,
+                    max(x for x,y in pts)+20, max(y for x,y in pts)+20]
+            room["furnishing"]["items"].append({
+                "id": "synthetic_obstruction", "footprint_floor_cm": rect,
+                "z_range_cm": [0, 180]})
+        result = swing.check(blocked, self.plan)
+        self.assertFalse(result["pass"])
+        self.assertTrue(any(not x["pass"] for x in result["doors"]))
+
+
 if __name__ == "__main__":
     unittest.main()

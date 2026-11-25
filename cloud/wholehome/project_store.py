@@ -88,6 +88,15 @@ def _evaluate_ok(plan):
         code = {"unsupported": "PLAN_UNSUPPORTED", "needs_input": "PLAN_NEEDS_INPUT"}.get(result["status"], "PLAN_INVALID")
         raise CloudError(code, "Floor plan did not pass whole-home validation",
                          reference=result.get("failed_gates"), details=errors)
+    if plan.get("door_swing_required") is True:
+        from . import swing
+        swept = swing.check(result, plan)
+        if not swept["pass"]:
+            blocked = [x for x in swept["doors"] if not x["pass"]]
+            raise CloudError("DOOR_SWING_BLOCKED",
+                             "Door leaf cannot swing without collisions",
+                             reference=[x["id"] for x in blocked], details=blocked)
+        result["door_swing"] = swept
     result["fingerprint"] = validator.fingerprint(result)
     return result
 
@@ -259,6 +268,11 @@ def mutate(handle, op, expected_revision, *, owner_id=None, anonymous_key=None, 
                              reference=project["head_revision"])
         head = _revision(cur, handle, expected_revision)
     new_plan, affected, post = ops.apply(head["plan"], head["result"], op)
+    # A strict V2 project cannot disable its physical safety gate on a
+    # replace_plan operation or any other subsequent revision.
+    if head["plan"].get("door_swing_required") is True and new_plan.get("door_swing_required") is not True:
+        raise CloudError("DOOR_SWING_GUARD_REQUIRED",
+                         "Whole-home door-leaf safety gate cannot be disabled")
     result = _evaluate_ok(new_plan)
     if post:
         affected = set(affected) | post(result)
