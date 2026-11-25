@@ -170,7 +170,18 @@ def f410(q):
         q.cyl('lid_hinge',x,.46,.98,pitch*.75,.042,.026,'metal','X',16)
 
 def f411(q):
-    profile=[(0,0),(.84,0),(.91,.02),(.95,.12),(1,.94),(.99,1),(.91,1),(.88,.08),(0,.08)]
+    # The lid sets the outer width. Make the removable pail's finished mouth match the contract.
+    lid_fraction=.97
+    aperture=q.p['bay_width_cm']*lid_fraction/q.w
+    lip=.22*lid_fraction/q.w
+    if aperture+2*lip >= .94*.99:
+        raise ValueError('Inner pail and rim must fit inside the bin shell')
+    profile=[(0,0),(.84,0),(.91,.02),(.95,.12),(1,.94),(1,1),(.99,1),(.89,.08),(0,.08)]
+    pail_width=aperture+2*lip
+    inner=aperture/pail_width
+    q.lathe('removable_inner_pail',0,.035,.516,pail_width,.76,.824,
+            [(0,0),(.84,0),(.90,.09),(1,.98),(1,1),(inner,1),(inner,.98),(.82,.08),(0,.08)],
+            'dark_molded_polymer')
     q.lathe('brushed_tapered_bin',0,.035,.50,.94,.86,.89,profile,q.mat)
     q.lathe('nonslip_plinth',0,.035,.057,.94,.86,.11,[(0,0),(.91,0),(1,.25),(1,.78),(.94,1),(0,1)],'rubber')
     q.lathe('hinged_lid',0,.035,.952,.97,.89,.084,[(0,0),(.95,0),(1,.25),(.95,.70),(.74,.93),(0,1)],'satin_stainless')
