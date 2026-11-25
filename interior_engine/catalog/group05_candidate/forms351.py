@@ -86,7 +86,17 @@ def seat_group(n,b):
         for x in (-.368,.368):
             for y in (-.368,.368):cyl('short.foot',(x,y,.055),(.11,.11,.11),wood,'Z',16)
         box('seat.base',(0,0,.46),(.96,.96,.70),cloth,.17)
-        box('soft.top',(0,0,(sh+.765)/2),(1,1,sh-.765),cloth,.26)
+        # The seams bound the usable seat insert. Outer bolsters retain the square footprint.
+        if sd > 1:
+            raise ValueError("Usable seat depth cannot exceed the ottoman depth")
+        pad_height = max(.04, sh - .765)
+        pad_z = sh - pad_height / 2
+        box('soft.top', (0, 0, pad_z), (1, sd, pad_height), cloth, .18)
+        bolster_depth = (1 - sd) / 2
+        if bolster_depth > .0001:
+            for sign in (-1, 1):
+                box('seat.edge.bolster', (0, sign*(sd+bolster_depth)/2, pad_z),
+                    (1, bolster_depth, pad_height), cloth, .18)
         frame(b,'welting',0,0,.775,.968,.968,.014,(.018,.018),'woven')
         for x in (-.19,.19):
             for y in (-.19,.19):cyl('tuft.button',(x,y,sh),(.051,.051,.022),'woven','Z',12)
