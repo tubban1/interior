@@ -162,3 +162,9 @@ def install(register):
              meta(180, 60, 210, 60, "Sliding-door wardrobe: two by-passing doors on top / floor tracks (no swing clearance), centre divider, hat shelves and rails. Back on +Y."),
              [{"relation": "wall", "description": "Back (+Y) against a solid wall; only 60 cm free in front needed (no door swing) - preferred in narrow bedrooms and beside the bed", "room_functions": ["bedroom", "multi_use", "attic_study"]},
               rules_hinged[1]], catalog_label_params=["width", "height", "door_style", "finish"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_corner(params):
+    return _group05_create(349, params)

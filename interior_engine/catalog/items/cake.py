@@ -218,3 +218,9 @@ def install(register):
     register("cake", "round_tiered", round_tiered, tp,
              meta(31, 32, "Tiered round celebration cake (2-4 frosted tiers, bead borders, optional drip on the top tier, berries, candles).", 32),
              rules, catalog_label_params=["diameter", "tiers", "frosting"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_standard(params):
+    return _group05_create(494, params)

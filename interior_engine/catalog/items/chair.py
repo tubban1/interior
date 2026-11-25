@@ -165,3 +165,9 @@ def install(register):
     register("chair","upholstered",upholstered,{**params,"fabric":choice("linen",["linen","sofa_fabric","fabric_clay"],"Upholstery")},meta(48,53,85),rule,catalog_label_params=["width","seat_height","back_height","fabric"])
     register("chair","folding",folding,{**params,"width":number("width",46,40,54,"Foldable chair width"),"depth":number("depth",53,44,60,"Depth while open")},meta(46,53,84),rule)
     register("chair","rocking",rocking,{**params,"width":number("width",62,54,78,"Rocker width"),"depth":number("depth",83,70,98,"Rocking runner depth"),"seat_height":number("seat_height",42,38,47,"Rocking seat height"),"back_height":number("back_height",93,82,106,"Back height")},meta(62,83,93),rule)
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_standard(params):
+    return _group05_create(353, params)

@@ -216,3 +216,9 @@ def install(register):
     register("table","square",square_table,{"side":number("side",90,65,125,"Square tabletop side"),"height":number("height",74,65,82,"Top height"),"wood":choice("oak",["oak","walnut"],"Wood finish")},meta(90,90,74),rule)
     register("table","oval",oval_table,{"width":number("width",182,130,240,"Long ellipse axis"),"depth":number("depth",96,70,126,"Short ellipse axis"),"height":number("height",75,65,82,"Top height"),"wood":choice("oak",["oak","walnut"],"Wood finish")},meta(182,96,75),rule)
     register("table","extendable",extendable_table,{"width":number("width",155,110,220,"Closed tabletop width"),"depth":number("depth",85,65,110,"Tabletop depth"),"height":number("height",75,65,82,"Top height"),"extension_length":number("extension_length",40,25,65,"Extra inserted panel width"),"extended":{"type":"boolean","default":True,"description":"Whether middle leaf is fitted","unit":"unitless"},"wood":choice("oak",["oak","walnut"],"Wood finish")},meta(195,85,75),rule)
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_new_rect(params):
+    return _group05_create(360, params)

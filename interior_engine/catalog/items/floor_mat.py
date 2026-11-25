@@ -152,3 +152,9 @@ def install(register):
       {"relation":"floor","description":"Keep door sweep clearance and avoid tripping hazards; anti-slip requires verified product."},
       {"relation":"near","description":"Place near entry threshold but do not overlap door arc."}],
       catalog_label_params=["width","depth","pile"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_bath(params):
+    return _group05_create(366, params)

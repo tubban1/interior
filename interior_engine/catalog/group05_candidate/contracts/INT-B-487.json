@@ -1,0 +1,173 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "sandbox",
+    "form": "rect",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/sandbox.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 123.2,
+        "maximum": 156.8,
+        "default": 140.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / sandbox width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 88.0,
+        "maximum": 112.0,
+        "default": 100.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / sandbox depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 23.76,
+        "maximum": 30.24,
+        "default": 27.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / sandbox height cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "oiled_ash",
+          "smoked_oak"
+        ],
+        "default": "oiled_ash",
+        "binding": "沙坑框饰材槽",
+        "description": "沙坑框饰材槽 / sandbox primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "children_pets",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "周边": 70.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "矩形沙坑保留围框、内衬和砂面；量边缘可触形态并核对儿童使用条件。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -70.0,
+          -50.0,
+          0
+        ],
+        [
+          70.0,
+          50.0,
+          27.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "design",
+        "default": 16.0,
+        "label": "砂面至坑底的设计深度"
+      },
+      "material": {
+        "slot": "沙坑框",
+        "proposed_default": "oiled_ash",
+        "alternative": "smoked_oak"
+      },
+      "construction_review": "矩形沙坑保留围框、内衬和砂面；量边缘可触形态并核对儿童使用条件。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 123.2,
+      "maximum": 156.8,
+      "default": 140.0,
+      "description": "X 向整体外廓 / sandbox width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 88.0,
+      "maximum": 112.0,
+      "default": 100.0,
+      "description": "Y 向整体外廓 / sandbox depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 23.76,
+      "maximum": 30.24,
+      "default": 27.0,
+      "description": "Z 向整体外廓 / sandbox height cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "oiled_ash",
+        "smoked_oak"
+      ],
+      "default": "oiled_ash",
+      "description": "沙坑框饰材槽 / sandbox primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "children_pets",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "周边": 70.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "矩形沙坑保留围框、内衬和砂面；量边缘可触形态并核对儿童使用条件。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -70.0,
+        -50.0,
+        0
+      ],
+      [
+        70.0,
+        50.0,
+        27.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9980040176624866,
+      1.0,
+      1.0101010859619233
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      -0.010101014605814921
+    ]
+  }
+}

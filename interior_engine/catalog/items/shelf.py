@@ -182,3 +182,9 @@ def install(register):
              [{"relation": "wall", "description": "Fixed to a solid wall, lowest board top 120-170 cm above the floor (above a desk / sideboard: 35-50 cm above its top); not over a bed headboard", "room_functions": ["living", "attic_study", "bedroom", "dining", "multi_use"]},
               {"relation": "above", "description": "Optionally centred above a desk, sideboard or bench; light decor only (support_surfaces board*, ~12 kg)"}],
              catalog_label_params=["width", "depth", "tiers", "bracket"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_modular(params):
+    return _group05_create(347, params)

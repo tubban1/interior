@@ -1,0 +1,209 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "gift_box",
+    "form": "cylinder",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/gift_box.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 18.48,
+        "maximum": 23.52,
+        "default": 21.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / gift_box width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 18.48,
+        "maximum": 23.52,
+        "default": 21.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / gift_box depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 22.0,
+        "maximum": 28.0,
+        "default": 25.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / gift_box height cm"
+      },
+      "pattern_scale_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 2.94,
+        "maximum": 4.06,
+        "default": 3.5,
+        "binding": "筒面印纹节距",
+        "description": "筒面印纹节距 / gift_box pattern scale cm"
+      },
+      "occupied_width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 18.48,
+        "maximum": 23.52,
+        "default": 21.0,
+        "binding": "occupied_width_cm 与 width_cm 共用端面",
+        "description": "礼物盒对应部件和外廓共用此轴两端 / occupied_width_cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "natural_paper",
+          "warm_white_paper"
+        ],
+        "default": "natural_paper",
+        "binding": "盒体纸面饰材槽",
+        "description": "盒体纸面饰材槽 / gift_box primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "celebrations",
+      "mount": {
+        "type": "support",
+        "datum": "base",
+        "anchor": "台面或搁板与底部接触面的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "上方": 20.0
+      },
+      "support_surfaces": {
+        "host_contact": "台面或搁板与底部接触面的中心",
+        "object_review": "筒形礼盒由圆筒、底与套盖成形；量盖口配合间隙及带饰位置。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -10.5,
+          -10.5,
+          0
+        ],
+        [
+          10.5,
+          10.5,
+          25.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {
+        "occupied_width_cm": "width_cm"
+      },
+      "equal_plan_axes": true,
+      "detail": {
+        "key": "pattern_scale_cm",
+        "default": 3.5,
+        "label": "筒面印纹节距"
+      },
+      "material": {
+        "slot": "盒体纸面",
+        "proposed_default": "natural_paper",
+        "alternative": "warm_white_paper"
+      },
+      "construction_review": "筒形礼盒由圆筒、底与套盖成形；量盖口配合间隙及带饰位置。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 18.48,
+      "maximum": 23.52,
+      "default": 21.0,
+      "description": "X 向整体外廓 / gift_box width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 18.48,
+      "maximum": 23.52,
+      "default": 21.0,
+      "description": "Y 向整体外廓 / gift_box depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 22.0,
+      "maximum": 28.0,
+      "default": 25.0,
+      "description": "Z 向整体外廓 / gift_box height cm"
+    },
+    "pattern_scale_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 2.94,
+      "maximum": 4.06,
+      "default": 3.5,
+      "description": "筒面印纹节距 / gift_box pattern scale cm"
+    },
+    "occupied_width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 18.48,
+      "maximum": 23.52,
+      "default": 21.0,
+      "description": "礼物盒对应部件和外廓共用此轴两端 / occupied_width_cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "natural_paper",
+        "warm_white_paper"
+      ],
+      "default": "natural_paper",
+      "description": "盒体纸面饰材槽 / gift_box primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "celebrations",
+    "mount": "support",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "上方": 20.0
+    },
+    "support_surfaces": {
+      "host_contact": "台面或搁板与底部接触面的中心",
+      "object_review": "筒形礼盒由圆筒、底与套盖成形；量盖口配合间隙及带饰位置。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -10.5,
+        -10.5,
+        0
+      ],
+      [
+        10.5,
+        10.5,
+        25.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0000000312214816,
+      1.0000000312214816,
+      1.0020039821635196
+    ],
+    "fit_offset_relative": [
+      6.608470384673551e-17,
+      6.608470384673551e-17,
+      0.0
+    ]
+  }
+}

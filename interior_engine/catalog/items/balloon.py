@@ -209,3 +209,9 @@ def install(register):
         "anchor": anchor, "seed": seed},
         meta(70, 205, "Bunch of 3-5 helium latex balloons on one weight: two tiers of heads leaning out, strings converging to the weight with ribbon curls."),
         rules, catalog_label_params=["count", "diameter", "palette"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_arch(params):
+    return _group05_create(491, params)

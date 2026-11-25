@@ -1,0 +1,222 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "trellis_wall",
+    "form": "lattice",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/trellis_wall.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 162.8,
+        "maximum": 207.2,
+        "default": 185.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / trellis_wall width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 16.72,
+        "maximum": 21.28,
+        "default": 19.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / trellis_wall depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 162.8,
+        "maximum": 207.2,
+        "default": 185.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / trellis_wall height cm"
+      },
+      "panel_thickness_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 2.016,
+        "maximum": 2.784,
+        "default": 2.4,
+        "binding": "格条厚",
+        "description": "格条厚 / trellis_wall panel thickness cm"
+      },
+      "post_spacing_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 58.8,
+        "maximum": 81.2,
+        "default": 70,
+        "binding": "主支撑立条中心距",
+        "description": "主支撑立条中心距 / trellis_wall post spacing cm"
+      },
+      "mount_offset_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 4.2,
+        "maximum": 5.8,
+        "default": 5,
+        "binding": "格架背面至墙的距离",
+        "description": "格架背面至墙的距离 / trellis_wall mount offset cm"
+      },
+      "span_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 162.8,
+        "maximum": 207.2,
+        "default": 185.0,
+        "binding": "span_cm 与 width_cm 共用端面",
+        "description": "攀爬绿墙对应部件和外廓共用此轴两端 / span_cm"
+      }
+    },
+    "metadata": {
+      "role": "architectural_shell",
+      "mount": {
+        "type": "wall",
+        "datum": "back",
+        "anchor": "墙上安装背平面的中心，靠安装面的方向为 +Y"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "前侧": 50.0
+      },
+      "support_surfaces": {
+        "host_contact": "墙上安装背平面的中心，靠安装面的方向为 +Y",
+        "object_review": "格栅绿墙将爬藤与承托格架分开；测格距、拉结点和根端位置。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -92.5,
+          -19.0,
+          -92.5
+        ],
+        [
+          92.5,
+          0,
+          92.5
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {
+        "span_cm": "width_cm"
+      },
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "panel_thickness_cm",
+        "default": 2.4,
+        "label": "格条厚"
+      },
+      "material": {
+        "slot": "格架木条",
+        "proposed_default": "oiled_ash",
+        "alternative": "smoked_oak"
+      },
+      "construction_review": "格栅绿墙将爬藤与承托格架分开；测格距、拉结点和根端位置。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 162.8,
+      "maximum": 207.2,
+      "default": 185.0,
+      "description": "X 向整体外廓 / trellis_wall width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 16.72,
+      "maximum": 21.28,
+      "default": 19.0,
+      "description": "Y 向整体外廓 / trellis_wall depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 162.8,
+      "maximum": 207.2,
+      "default": 185.0,
+      "description": "Z 向整体外廓 / trellis_wall height cm"
+    },
+    "panel_thickness_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 2.016,
+      "maximum": 2.784,
+      "default": 2.4,
+      "description": "格条厚 / trellis_wall panel thickness cm"
+    },
+    "post_spacing_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 58.8,
+      "maximum": 81.2,
+      "default": 70,
+      "description": "主支撑立条中心距 / trellis_wall post spacing cm"
+    },
+    "mount_offset_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 4.2,
+      "maximum": 5.8,
+      "default": 5,
+      "description": "格架背面至墙的距离 / trellis_wall mount offset cm"
+    },
+    "span_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 162.8,
+      "maximum": 207.2,
+      "default": 185.0,
+      "description": "攀爬绿墙对应部件和外廓共用此轴两端 / span_cm"
+    }
+  },
+  "metadata": {
+    "role": "architectural_shell",
+    "mount": "wall",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "前侧": 50.0
+    },
+    "support_surfaces": {
+      "host_contact": "墙上安装背平面的中心，靠安装面的方向为 +Y",
+      "object_review": "格栅绿墙将爬藤与承托格架分开；测格距、拉结点和根端位置。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -92.5,
+        -19.0,
+        -92.5
+      ],
+      [
+        92.5,
+        0,
+        92.5
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9845287463295691,
+      1.0752688415784741,
+      0.9999999871125095
+    ],
+    "fit_offset_relative": [
+      0.01219951791544579,
+      -0.5,
+      -0.5
+    ]
+  }
+}

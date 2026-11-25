@@ -1,0 +1,207 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "vertical_garden",
+    "form": "living_wall",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/vertical_garden.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 96.8,
+        "maximum": 123.2,
+        "default": 110.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / vertical_garden width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 22.88,
+        "maximum": 29.12,
+        "default": 26.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / vertical_garden depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 135.52,
+        "maximum": 172.48,
+        "default": 154.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / vertical_garden height cm"
+      },
+      "leaf_count": {
+        "type": "integer",
+        "unit": "unitless",
+        "minimum": 77,
+        "maximum": 143,
+        "default": 110,
+        "binding": "单幅墙可见叶片数",
+        "description": "单幅墙可见叶片数 / vertical_garden leaf count"
+      },
+      "canopy_width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 18.48,
+        "maximum": 25.52,
+        "default": 22,
+        "binding": "每个种植模块的叶冠宽",
+        "description": "每个种植模块的叶冠宽 / vertical_garden canopy width cm"
+      },
+      "pot_finish_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "warm_gray_molded_polymer",
+          "dark_molded_polymer"
+        ],
+        "default": "warm_gray_molded_polymer",
+        "binding": "种植槽饰材槽",
+        "description": "种植槽饰材槽 / vertical_garden pot finish ref"
+      }
+    },
+    "metadata": {
+      "role": "plants_floral",
+      "mount": {
+        "type": "wall",
+        "datum": "back",
+        "anchor": "墙上安装背平面的中心，靠安装面的方向为 +Y"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "前侧": 65.0
+      },
+      "support_surfaces": {
+        "host_contact": "墙上安装背平面的中心，靠安装面的方向为 +Y",
+        "object_review": "活体垂直花园拆种植模块、供水线和背部挂架；核查每层补种与检修空间。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -55.0,
+          -26.0,
+          -77.0
+        ],
+        [
+          55.0,
+          0,
+          77.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "leaf_count",
+        "default": 110.0,
+        "label": "单幅墙可见叶片数"
+      },
+      "material": {
+        "slot": "种植槽",
+        "proposed_default": "warm_gray_molded_polymer",
+        "alternative": "dark_molded_polymer"
+      },
+      "construction_review": "活体垂直花园拆种植模块、供水线和背部挂架；核查每层补种与检修空间。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 96.8,
+      "maximum": 123.2,
+      "default": 110.0,
+      "description": "X 向整体外廓 / vertical_garden width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 22.88,
+      "maximum": 29.12,
+      "default": 26.0,
+      "description": "Y 向整体外廓 / vertical_garden depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 135.52,
+      "maximum": 172.48,
+      "default": 154.0,
+      "description": "Z 向整体外廓 / vertical_garden height cm"
+    },
+    "leaf_count": {
+      "type": "integer",
+      "unit": "unitless",
+      "minimum": 77,
+      "maximum": 143,
+      "default": 110,
+      "description": "单幅墙可见叶片数 / vertical_garden leaf count"
+    },
+    "canopy_width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 18.48,
+      "maximum": 25.52,
+      "default": 22,
+      "description": "每个种植模块的叶冠宽 / vertical_garden canopy width cm"
+    },
+    "pot_finish_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "warm_gray_molded_polymer",
+        "dark_molded_polymer"
+      ],
+      "default": "warm_gray_molded_polymer",
+      "description": "种植槽饰材槽 / vertical_garden pot finish ref"
+    }
+  },
+  "metadata": {
+    "role": "plants_floral",
+    "mount": "wall",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "前侧": 65.0
+    },
+    "support_surfaces": {
+      "host_contact": "墙上安装背平面的中心，靠安装面的方向为 +Y",
+      "object_review": "活体垂直花园拆种植模块、供水线和背部挂架；核查每层补种与检修空间。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -55.0,
+        -26.0,
+        -77.0
+      ],
+      [
+        55.0,
+        0,
+        77.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0050251755437203,
+      1.2061856889340963,
+      0.9593501304523052
+    ],
+    "fit_offset_relative": [
+      0.0,
+      -0.5789691149822335,
+      -0.5
+    ]
+  }
+}

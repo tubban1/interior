@@ -139,3 +139,9 @@ def install(register):
           "room_functions": ["dining", "living", "bedroom", "multi_use"]},
          {"relation": "wall", "description": "One festive wall decor group; may share a wall with string lights only if the two do not overlap (bunting below the string-light hook line or on a different wall section)"}],
         catalog_label_params=["length", "flags", "palette"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_flag(params):
+    return _group05_create(492, params)

@@ -1,0 +1,190 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "irrigation_valve_box",
+    "form": "round",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/irrigation_valve_box.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 28.16,
+        "maximum": 35.84,
+        "default": 32.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / irrigation_valve_box width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 28.16,
+        "maximum": 35.84,
+        "default": 32.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / irrigation_valve_box depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 24.64,
+        "maximum": 31.36,
+        "default": 28.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / irrigation_valve_box height cm"
+      },
+      "pipe_diameter_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 2.688,
+        "maximum": 3.712,
+        "default": 3.2,
+        "binding": "阀箱侧壁穿管的外径",
+        "description": "阀箱侧壁穿管的外径 / irrigation_valve_box pipe diameter cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "warm_gray_molded_polymer",
+          "dark_molded_polymer"
+        ],
+        "default": "warm_gray_molded_polymer",
+        "binding": "阀箱盖饰材槽",
+        "description": "阀箱盖饰材槽 / irrigation_valve_box primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "outdoor_garden",
+      "mount": {
+        "type": "recess",
+        "datum": "top",
+        "anchor": "地面或池岸完成面中心，主体沿负 Z 沉入"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "上方": 40.0
+      },
+      "support_surfaces": {
+        "host_contact": "地面或池岸完成面中心，主体沿负 Z 沉入",
+        "object_review": "圆形灌溉阀箱按地坪嵌装，带可取井盖和进出管孔；测阀件维护开口。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -16.0,
+          -16.0,
+          -28.0
+        ],
+        [
+          16.0,
+          16.0,
+          0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": true,
+      "detail": {
+        "key": "design",
+        "default": 25.0,
+        "label": "可取井盖净孔径"
+      },
+      "material": {
+        "slot": "阀箱盖",
+        "proposed_default": "warm_gray_molded_polymer",
+        "alternative": "dark_molded_polymer"
+      },
+      "construction_review": "圆形灌溉阀箱按地坪嵌装，带可取井盖和进出管孔；测阀件维护开口。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 28.16,
+      "maximum": 35.84,
+      "default": 32.0,
+      "description": "X 向整体外廓 / irrigation_valve_box width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 28.16,
+      "maximum": 35.84,
+      "default": 32.0,
+      "description": "Y 向整体外廓 / irrigation_valve_box depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 24.64,
+      "maximum": 31.36,
+      "default": 28.0,
+      "description": "Z 向整体外廓 / irrigation_valve_box height cm"
+    },
+    "pipe_diameter_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 2.688,
+      "maximum": 3.712,
+      "default": 3.2,
+      "description": "阀箱侧壁穿管的外径 / irrigation_valve_box pipe diameter cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "warm_gray_molded_polymer",
+        "dark_molded_polymer"
+      ],
+      "default": "warm_gray_molded_polymer",
+      "description": "阀箱盖饰材槽 / irrigation_valve_box primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "outdoor_garden",
+    "mount": "recess",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "上方": 40.0
+    },
+    "support_surfaces": {
+      "host_contact": "地面或池岸完成面中心，主体沿负 Z 沉入",
+      "object_review": "圆形灌溉阀箱按地坪嵌装，带可取井盖和进出管孔；测阀件维护开口。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -16.0,
+        -16.0,
+        -28.0
+      ],
+      [
+        16.0,
+        16.0,
+        0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9830424900063071,
+      1.0101010155743475,
+      1.0045202963000266
+    ],
+    "fit_offset_relative": [
+      0.0,
+      -8.673617379884035e-17,
+      -1.0050226013024128
+    ]
+  }
+}

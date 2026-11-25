@@ -805,3 +805,9 @@ def install(register):
     register("rug", "runner", runner, np_, meta(240, 75, 1.4, "Runner (flatweave jute or wool) for bed sides, kitchen and corridors."),
              attach_rule("Follows the long side of a bed (one per side, foot end flush with or past the bed foot), a kitchen counter or a corridor; long axis parallel to the target", ["bedroom", "kitchen", "corridor", "multi_use"]),
              catalog_label_params=["length", "width", "colorway", "edge"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_irregular(params):
+    return _group05_create(367, params)

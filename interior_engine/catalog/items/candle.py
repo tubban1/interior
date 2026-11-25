@@ -174,3 +174,9 @@ def install(register):
         "wax": wax("wax_ivory"), "lit": lit},
         meta(7, 7, "Tealight in an aluminium cup, optionally in a thick-walled tinted glass or ceramic votive with a solid base; small flame.", 3.7),
         rules, catalog_label_params=["holder", "holder_diameter", "holder_height"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_standard(params):
+    return _group05_create(357, params)

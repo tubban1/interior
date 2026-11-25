@@ -1,0 +1,190 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "fire_extinguisher",
+    "form": "portable",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/fire_extinguisher.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 21.12,
+        "maximum": 26.88,
+        "default": 24.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / fire_extinguisher width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 15.84,
+        "maximum": 20.16,
+        "default": 18.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / fire_extinguisher depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 44.0,
+        "maximum": 56.0,
+        "default": 50.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / fire_extinguisher height cm"
+      },
+      "maintenance_access_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 37.8,
+        "maximum": 52.2,
+        "default": 45.0,
+        "binding": "提手前侧取放区",
+        "description": "提手前侧取放区 / fire_extinguisher maintenance access cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "graphite_powder_coat",
+          "warm_gray_powder_coat"
+        ],
+        "default": "graphite_powder_coat",
+        "binding": "瓶体涂层饰材槽",
+        "description": "瓶体涂层饰材槽 / fire_extinguisher primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "safety_security",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "提取侧": 45.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "手提灭火器分别建阀头、筒体、喷管、压把与提手；外观不证明灭火性能或压力状态。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -12.0,
+          -9.0,
+          0
+        ],
+        [
+          12.0,
+          9.0,
+          50.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "maintenance_access_cm",
+        "default": 45.0,
+        "label": "提手前侧取放区"
+      },
+      "material": {
+        "slot": "瓶体涂层",
+        "proposed_default": "graphite_powder_coat",
+        "alternative": "warm_gray_powder_coat"
+      },
+      "construction_review": "手提灭火器分别建阀头、筒体、喷管、压把与提手；外观不证明灭火性能或压力状态。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 21.12,
+      "maximum": 26.88,
+      "default": 24.0,
+      "description": "X 向整体外廓 / fire_extinguisher width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 15.84,
+      "maximum": 20.16,
+      "default": 18.0,
+      "description": "Y 向整体外廓 / fire_extinguisher depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 44.0,
+      "maximum": 56.0,
+      "default": 50.0,
+      "description": "Z 向整体外廓 / fire_extinguisher height cm"
+    },
+    "maintenance_access_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 37.8,
+      "maximum": 52.2,
+      "default": 45.0,
+      "description": "提手前侧取放区 / fire_extinguisher maintenance access cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "graphite_powder_coat",
+        "warm_gray_powder_coat"
+      ],
+      "default": "graphite_powder_coat",
+      "description": "瓶体涂层饰材槽 / fire_extinguisher primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "safety_security",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "提取侧": 45.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "手提灭火器分别建阀头、筒体、喷管、压把与提手；外观不证明灭火性能或压力状态。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -12.0,
+        -9.0,
+        0
+      ],
+      [
+        12.0,
+        9.0,
+        50.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.148819187482549,
+      1.1273956870911157,
+      1.0162601345308293
+    ],
+    "fit_offset_relative": [
+      0.07263925354875934,
+      -0.009019164175167908,
+      0.0
+    ]
+  }
+}

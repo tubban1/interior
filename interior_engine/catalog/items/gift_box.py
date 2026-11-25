@@ -286,3 +286,9 @@ def install(register):
     register("gift_box", "flat", flat, params(30, 22, 7, (12, 50), (3, 14), "gift_kraft", "ribbon_rust", 2.0),
              fmd,
              rules, catalog_label_params=["width", "depth", "height", "paper"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_cylinder(params):
+    return _group05_create(496, params)

@@ -116,3 +116,9 @@ def install(register):
           "handle": choice("bar_brass", ["bar_brass", "bar_dark", "knob_brass", "edge_pull"], "Drawer pull hardware")}
     register("desk", "with_drawers", with_drawers, dp, meta(140, 60, 75, "Desk with a drawer pedestal on one side (inset fronts, pulls, plinth) and two legs on the other. Back on +Y."),
              rules, catalog_label_params=["width", "drawers", "drawer_side", "finish"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_L_corner(params):
+    return _group05_create(336, params)

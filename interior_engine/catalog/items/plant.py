@@ -572,3 +572,9 @@ def install(register):
              meta(40, 110, "ceiling", "ceiling", "Trailing pothos in a pot hung on three cords from a ceiling hook (origin = hook, hangs to -Z).", {"below": 30}),
              [{"relation": "ceiling", "description": "Hung from the ceiling near a window or in a corner, lowest leaf >= 190 cm above the floor where people walk (or over a sideboard / shelf); never over a walkway below head height", "room_functions": ["living", "bedroom", "dining", "multi_use"]}],
              catalog_label_params=["drop", "trail", "pot_style"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_tall_tree(params):
+    return _group05_create(469, params)

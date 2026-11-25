@@ -93,3 +93,9 @@ def install(register):
     register("sofa","two_seat",two_seat,{"width":number("width",182,150,208,"Overall width"),**common},meta(182,89),rules)
     register("sofa","three_seat",three_seat,{"width":number("width",235,211,290,"Overall width"),**common},meta(235,89),rules)
     register("sofa","L_corner",L_corner,{"width":number("width",265,225,320,"Overall width"),**common,"chaise_depth":number("chaise_depth",163,135,205,"Full chaise projection"),"chaise_side":choice("left",["left","right"],"Orientation from sofa front")},meta(265,163),[{"relation":"corner","description":"Place long back against main wall and chaise along adjacent wall","room_functions":["living","multi_use"]},{"relation":"floor","description":"Support feet and chaise foot rest on floor"}],catalog_label_params=["width","depth","chaise_depth","chaise_side"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_sleeper(params):
+    return _group05_create(355, params)

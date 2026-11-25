@@ -155,3 +155,9 @@ def install(register):
              [{"relation": "wall", "description": "Back (+Y) leaning on a free wall section, top touching the wall (wall_contact_y_cm); 120 cm free in front to see a full figure", "room_functions": ["bedroom", "entry", "multi_use", "living"]},
               {"relation": "beside", "description": "Beside the wardrobe or in a dressing corner; not behind a door swing or in a walking line"}],
              catalog_label_params=["width", "height", "shape", "frame"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_arched(params):
+    return _group05_create(462, params)

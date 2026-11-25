@@ -54,3 +54,9 @@ def install(register):
         {"relation":"against_wall","description":"Back +Y near wall; anchor for anti-tip protection subject to review.","room_functions":["entry","hallway","living"]},
         {"relation":"floor","description":"Free-standing floor legs; keep front walking space clear."}],
         catalog_label_params=["width","depth","top_material"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_drawer(params):
+    return _group05_create(466, params)

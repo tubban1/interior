@@ -1,0 +1,190 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "water_timer",
+    "form": "hose",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/water_timer.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 8.8,
+        "maximum": 11.2,
+        "default": 10.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / water_timer width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 6.16,
+        "maximum": 7.84,
+        "default": 7.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / water_timer depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 14.96,
+        "maximum": 19.04,
+        "default": 17.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / water_timer height cm"
+      },
+      "pipe_diameter_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 1.848,
+        "maximum": 2.552,
+        "default": 2.2,
+        "binding": "软管接嘴外径",
+        "description": "软管接嘴外径 / water_timer pipe diameter cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "warm_gray_molded_polymer",
+          "dark_molded_polymer"
+        ],
+        "default": "warm_gray_molded_polymer",
+        "binding": "定时器壳饰材槽",
+        "description": "定时器壳饰材槽 / water_timer primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "outdoor_garden",
+      "mount": {
+        "type": "faucet",
+        "datum": "top",
+        "anchor": "龙头下方接头轴线与端面交点"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "表盘侧": 16.0
+      },
+      "support_surfaces": {
+        "host_contact": "龙头下方接头轴线与端面交点",
+        "object_review": "软管浇水定时器两端分别接龙头和软管；核实安装后刻度盘可读和电池盖可开。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -5.0,
+          -3.5,
+          -17.0
+        ],
+        [
+          5.0,
+          3.5,
+          0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "design",
+        "default": 4.0,
+        "label": "表盘直径"
+      },
+      "material": {
+        "slot": "定时器壳",
+        "proposed_default": "warm_gray_molded_polymer",
+        "alternative": "dark_molded_polymer"
+      },
+      "construction_review": "软管浇水定时器两端分别接龙头和软管；核实安装后刻度盘可读和电池盖可开。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 8.8,
+      "maximum": 11.2,
+      "default": 10.0,
+      "description": "X 向整体外廓 / water_timer width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 6.16,
+      "maximum": 7.84,
+      "default": 7.0,
+      "description": "Y 向整体外廓 / water_timer depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 14.96,
+      "maximum": 19.04,
+      "default": 17.0,
+      "description": "Z 向整体外廓 / water_timer height cm"
+    },
+    "pipe_diameter_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 1.848,
+      "maximum": 2.552,
+      "default": 2.2,
+      "description": "软管接嘴外径 / water_timer pipe diameter cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "warm_gray_molded_polymer",
+        "dark_molded_polymer"
+      ],
+      "default": "warm_gray_molded_polymer",
+      "description": "定时器壳饰材槽 / water_timer primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "outdoor_garden",
+    "mount": "faucet",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "表盘侧": 16.0
+    },
+    "support_surfaces": {
+      "host_contact": "龙头下方接头轴线与端面交点",
+      "object_review": "软管浇水定时器两端分别接龙头和软管；核实安装后刻度盘可读和电池盖可开。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -5.0,
+        -3.5,
+        -17.0
+      ],
+      [
+        5.0,
+        3.5,
+        0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.162790658185134,
+      1.0582010530998598,
+      1.0204081885973402
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.06613757313979549,
+      -1.005102041010628
+    ]
+  }
+}

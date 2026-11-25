@@ -293,3 +293,9 @@ def install(register):
         "frame_height":number("frame_height",30,22,40,"Top of the side rails (mattress underside)"),
         "headboard_height":number("headboard_height",100,80,125,"Headboard top above floor")},
         meta(180,216,100,30,22),rules,catalog_label_params=label)
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_storage(params):
+    return _group05_create(493, params)

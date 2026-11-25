@@ -1,0 +1,190 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "sprinkler_head",
+    "form": "ceiling",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/sprinkler_head.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 7.04,
+        "maximum": 8.96,
+        "default": 8.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / sprinkler_head width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 7.04,
+        "maximum": 8.96,
+        "default": 8.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / sprinkler_head depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 5.28,
+        "maximum": 6.72,
+        "default": 6.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / sprinkler_head height cm"
+      },
+      "maintenance_access_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 12.6,
+        "maximum": 17.4,
+        "default": 15.0,
+        "binding": "下方工具预留",
+        "description": "下方工具预留 / sprinkler_head maintenance access cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "satin_stainless",
+          "brushed_stainless"
+        ],
+        "default": "satin_stainless",
+        "binding": "饰盘饰材槽",
+        "description": "饰盘饰材槽 / sprinkler_head primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "safety_security",
+      "mount": {
+        "type": "ceiling",
+        "datum": "top",
+        "anchor": "顶面开口或安装盘中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "下方": 15.0
+      },
+      "support_surfaces": {
+        "host_contact": "顶面开口或安装盘中心",
+        "object_review": "吊顶喷淋头分饰盘、支架、溅水盘及接口；核对吊顶标高和喷头露出量。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -4.0,
+          -4.0,
+          -6.0
+        ],
+        [
+          4.0,
+          4.0,
+          0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": true,
+      "detail": {
+        "key": "maintenance_access_cm",
+        "default": 15.0,
+        "label": "下方工具预留"
+      },
+      "material": {
+        "slot": "饰盘",
+        "proposed_default": "satin_stainless",
+        "alternative": "brushed_stainless"
+      },
+      "construction_review": "吊顶喷淋头分饰盘、支架、溅水盘及接口；核对吊顶标高和喷头露出量。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 7.04,
+      "maximum": 8.96,
+      "default": 8.0,
+      "description": "X 向整体外廓 / sprinkler_head width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 7.04,
+      "maximum": 8.96,
+      "default": 8.0,
+      "description": "Y 向整体外廓 / sprinkler_head depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 5.28,
+      "maximum": 6.72,
+      "default": 6.0,
+      "description": "Z 向整体外廓 / sprinkler_head height cm"
+    },
+    "maintenance_access_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 12.6,
+      "maximum": 17.4,
+      "default": 15.0,
+      "description": "下方工具预留 / sprinkler_head maintenance access cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "satin_stainless",
+        "brushed_stainless"
+      ],
+      "default": "satin_stainless",
+      "description": "饰盘饰材槽 / sprinkler_head primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "safety_security",
+    "mount": "ceiling",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "下方": 15.0
+    },
+    "support_surfaces": {
+      "host_contact": "顶面开口或安装盘中心",
+      "object_review": "吊顶喷淋头分饰盘、支架、溅水盘及接口；核对吊顶标高和喷头露出量。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -4.0,
+        -4.0,
+        -6.0
+      ],
+      [
+        4.0,
+        4.0,
+        0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0000000223517422,
+      1.0000000223517422,
+      1.0017399377955578
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      -1.0017399154049254
+    ]
+  }
+}

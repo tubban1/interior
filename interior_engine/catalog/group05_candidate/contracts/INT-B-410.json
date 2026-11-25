@@ -1,0 +1,260 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "recycling_station",
+    "form": "dual_bin",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/recycling_station.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 86.24,
+        "maximum": 109.76,
+        "default": 98.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / recycling_station width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 48.4,
+        "maximum": 61.6,
+        "default": 55.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / recycling_station depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 86.24,
+        "maximum": 109.76,
+        "default": 98.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / recycling_station height cm"
+      },
+      "bay_width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 35.28,
+        "maximum": 48.72,
+        "default": 42.0,
+        "binding": "每个桶仓内净宽",
+        "description": "每个桶仓内净宽 / recycling_station bay width cm"
+      },
+      "service_gap_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 18.48,
+        "maximum": 25.52,
+        "default": 22,
+        "binding": "箱体后侧检修缝",
+        "description": "箱体后侧检修缝 / recycling_station service gap cm"
+      },
+      "access_clearance_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 60.48,
+        "maximum": 83.52,
+        "default": 72,
+        "binding": "内桶推车抽出余量",
+        "description": "内桶推车抽出余量 / recycling_station access clearance cm"
+      },
+      "utility_height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 86.24,
+        "maximum": 109.76,
+        "default": 98.0,
+        "binding": "utility_height_cm 与 height_cm 共用端面",
+        "description": "垃圾回收站对应部件和外廓共用此轴两端 / utility_height_cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "graphite_powder_coat",
+          "warm_gray_powder_coat"
+        ],
+        "default": "graphite_powder_coat",
+        "binding": "箱门饰材槽",
+        "description": "箱门饰材槽 / recycling_station primary material ref"
+      },
+      "front_clearance_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 63.0,
+        "maximum": 87.0,
+        "default": 75.0,
+        "binding": "操作或接近侧占用区预留",
+        "description": "操作或接近侧占用区预留 / recycling_station front clearance cm"
+      }
+    },
+    "metadata": {
+      "role": "laundry_utility",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "抽桶侧": 75.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "双桶回收站分两独立桶架与抽取路径；检查顶盖开启与通道。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -49.0,
+          -27.5,
+          0
+        ],
+        [
+          49.0,
+          27.5,
+          98.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {
+        "utility_height_cm": "height_cm"
+      },
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "bay_width_cm",
+        "default": 42.0,
+        "label": "每个桶仓内净宽"
+      },
+      "material": {
+        "slot": "箱门",
+        "proposed_default": "graphite_powder_coat",
+        "alternative": "warm_gray_powder_coat"
+      },
+      "construction_review": "双桶回收站分两独立桶架与抽取路径；检查顶盖开启与通道。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 86.24,
+      "maximum": 109.76,
+      "default": 98.0,
+      "description": "X 向整体外廓 / recycling_station width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 48.4,
+      "maximum": 61.6,
+      "default": 55.0,
+      "description": "Y 向整体外廓 / recycling_station depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 86.24,
+      "maximum": 109.76,
+      "default": 98.0,
+      "description": "Z 向整体外廓 / recycling_station height cm"
+    },
+    "bay_width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 35.28,
+      "maximum": 48.72,
+      "default": 42.0,
+      "description": "每个桶仓内净宽 / recycling_station bay width cm"
+    },
+    "service_gap_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 18.48,
+      "maximum": 25.52,
+      "default": 22,
+      "description": "箱体后侧检修缝 / recycling_station service gap cm"
+    },
+    "access_clearance_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 60.48,
+      "maximum": 83.52,
+      "default": 72,
+      "description": "内桶推车抽出余量 / recycling_station access clearance cm"
+    },
+    "utility_height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 86.24,
+      "maximum": 109.76,
+      "default": 98.0,
+      "description": "垃圾回收站对应部件和外廓共用此轴两端 / utility_height_cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "graphite_powder_coat",
+        "warm_gray_powder_coat"
+      ],
+      "default": "graphite_powder_coat",
+      "description": "箱门饰材槽 / recycling_station primary material ref"
+    },
+    "front_clearance_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 63.0,
+      "maximum": 87.0,
+      "default": 75.0,
+      "description": "操作或接近侧占用区预留 / recycling_station front clearance cm"
+    }
+  },
+  "metadata": {
+    "role": "laundry_utility",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "抽桶侧": 75.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "双桶回收站分两独立桶架与抽取路径；检查顶盖开启与通道。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -49.0,
+        -27.5,
+        0
+      ],
+      [
+        49.0,
+        27.5,
+        98.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9999999805372592,
+      1.0000000325116256,
+      1.0070493440757342
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.010000007044185548,
+      0.0
+    ]
+  }
+}

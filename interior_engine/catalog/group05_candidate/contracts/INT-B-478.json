@@ -1,0 +1,173 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "books",
+    "form": "open",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/books.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 31.68,
+        "maximum": 40.32,
+        "default": 36.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / books width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 22.0,
+        "maximum": 28.0,
+        "default": 25.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / books depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 4.4,
+        "maximum": 5.6,
+        "default": 5.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / books height cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "natural_paper",
+          "warm_white_paper"
+        ],
+        "default": "natural_paper",
+        "binding": "书页饰材槽",
+        "description": "书页饰材槽 / books primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "accessories",
+      "mount": {
+        "type": "support",
+        "datum": "base",
+        "anchor": "台面或搁板与底部接触面的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "上方": 15.0
+      },
+      "support_surfaces": {
+        "host_contact": "台面或搁板与底部接触面的中心",
+        "object_review": "翻开的书需有书脊、左右页块和弯曲中缝；核对打开角及桌面接触边。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -18.0,
+          -12.5,
+          0
+        ],
+        [
+          18.0,
+          12.5,
+          5.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "design",
+        "default": 2.0,
+        "label": "单侧页块厚度"
+      },
+      "material": {
+        "slot": "书页",
+        "proposed_default": "natural_paper",
+        "alternative": "warm_white_paper"
+      },
+      "construction_review": "翻开的书需有书脊、左右页块和弯曲中缝；核对打开角及桌面接触边。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 31.68,
+      "maximum": 40.32,
+      "default": 36.0,
+      "description": "X 向整体外廓 / books width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 22.0,
+      "maximum": 28.0,
+      "default": 25.0,
+      "description": "Y 向整体外廓 / books depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 4.4,
+      "maximum": 5.6,
+      "default": 5.0,
+      "description": "Z 向整体外廓 / books height cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "natural_paper",
+        "warm_white_paper"
+      ],
+      "default": "natural_paper",
+      "description": "书页饰材槽 / books primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "accessories",
+    "mount": "support",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "上方": 15.0
+    },
+    "support_surfaces": {
+      "host_contact": "台面或搁板与底部接触面的中心",
+      "object_review": "翻开的书需有书脊、左右页块和弯曲中缝；核对打开角及桌面接触边。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -18.0,
+        -12.5,
+        0
+      ],
+      [
+        18.0,
+        12.5,
+        5.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9990010085451354,
+      1.0,
+      1.1750881441149361
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      -0.02350176399857256
+    ]
+  }
+}

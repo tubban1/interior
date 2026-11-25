@@ -1,0 +1,210 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "gazebo_canopy",
+    "form": "square",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/gazebo_canopy.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 264.0,
+        "maximum": 336.0,
+        "default": 300.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / gazebo_canopy width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 264.0,
+        "maximum": 336.0,
+        "default": 300.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / gazebo_canopy depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 36.96,
+        "maximum": 47.04,
+        "default": 42.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / gazebo_canopy height cm"
+      },
+      "span_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 264.0,
+        "maximum": 336.0,
+        "default": 300.0,
+        "binding": "span_cm 与 width_cm 共用端面",
+        "description": "凉亭天幕对应部件和外廓共用此轴两端 / span_cm"
+      },
+      "projection_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 264.0,
+        "maximum": 336.0,
+        "default": 300.0,
+        "binding": "projection_cm 与 depth_cm 共用端面",
+        "description": "凉亭天幕对应部件和外廓共用此轴两端 / projection_cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "sand_weave",
+          "graphite_weave"
+        ],
+        "default": "sand_weave",
+        "binding": "天幕饰材槽",
+        "description": "天幕饰材槽 / gazebo_canopy primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "outdoor_garden",
+      "mount": {
+        "type": "suspend",
+        "datum": "top",
+        "anchor": "以两端或多点悬挂的最高标高为基准；原点取外廓上平面中心，实际吊点另核"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "下方": 70.0
+      },
+      "support_surfaces": {
+        "host_contact": "以两端或多点悬挂的最高标高为基准；原点取外廓上平面中心，实际吊点另核",
+        "object_review": "方形凉亭天幕沿四角张紧，边缘下垂；核查高低角排水方向。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -150.0,
+          -150.0,
+          -42.0
+        ],
+        [
+          150.0,
+          150.0,
+          0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {
+        "span_cm": "width_cm",
+        "projection_cm": "depth_cm"
+      },
+      "equal_plan_axes": true,
+      "detail": {
+        "key": "design",
+        "default": 18.0,
+        "label": "布面中央弧垂"
+      },
+      "material": {
+        "slot": "天幕",
+        "proposed_default": "sand_weave",
+        "alternative": "graphite_weave"
+      },
+      "construction_review": "方形凉亭天幕沿四角张紧，边缘下垂；核查高低角排水方向。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 264.0,
+      "maximum": 336.0,
+      "default": 300.0,
+      "description": "X 向整体外廓 / gazebo_canopy width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 264.0,
+      "maximum": 336.0,
+      "default": 300.0,
+      "description": "Y 向整体外廓 / gazebo_canopy depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 36.96,
+      "maximum": 47.04,
+      "default": 42.0,
+      "description": "Z 向整体外廓 / gazebo_canopy height cm"
+    },
+    "span_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 264.0,
+      "maximum": 336.0,
+      "default": 300.0,
+      "description": "凉亭天幕对应部件和外廓共用此轴两端 / span_cm"
+    },
+    "projection_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 264.0,
+      "maximum": 336.0,
+      "default": 300.0,
+      "description": "凉亭天幕对应部件和外廓共用此轴两端 / projection_cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "sand_weave",
+        "graphite_weave"
+      ],
+      "default": "sand_weave",
+      "description": "天幕饰材槽 / gazebo_canopy primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "outdoor_garden",
+    "mount": "suspend",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "下方": 70.0
+    },
+    "support_surfaces": {
+      "host_contact": "以两端或多点悬挂的最高标高为基准；原点取外廓上平面中心，实际吊点另核",
+      "object_review": "方形凉亭天幕沿四角张紧，边缘下垂；核查高低角排水方向。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -150.0,
+        -150.0,
+        -42.0
+      ],
+      [
+        150.0,
+        150.0,
+        0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9887040382591773,
+      0.9887040382591773,
+      1.0905488118202786
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      -1.132418897010231
+    ]
+  }
+}

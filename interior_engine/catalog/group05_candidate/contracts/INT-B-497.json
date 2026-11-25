@@ -1,0 +1,226 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "holiday_tree",
+    "form": "tabletop",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/holiday_tree.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 34.32,
+        "maximum": 43.68,
+        "default": 39.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / holiday_tree width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 34.32,
+        "maximum": 43.68,
+        "default": 39.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / holiday_tree depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 57.2,
+        "maximum": 72.8,
+        "default": 65.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / holiday_tree height cm"
+      },
+      "quantity": {
+        "type": "integer",
+        "unit": "unitless",
+        "minimum": 11,
+        "maximum": 21,
+        "default": 16,
+        "binding": "枝间球形挂饰个数",
+        "description": "枝间球形挂饰个数 / holiday_tree quantity"
+      },
+      "pattern_scale_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 7.56,
+        "maximum": 10.44,
+        "default": 9,
+        "binding": "装饰带回绕的竖向节距",
+        "description": "装饰带回绕的竖向节距 / holiday_tree pattern scale cm"
+      },
+      "occupied_width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 34.32,
+        "maximum": 43.68,
+        "default": 39.0,
+        "binding": "occupied_width_cm 与 width_cm 共用端面",
+        "description": "节庆树对应部件和外廓共用此轴两端 / occupied_width_cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "fresh_green",
+          "deep_green"
+        ],
+        "default": "fresh_green",
+        "binding": "装饰树叶饰材槽",
+        "description": "装饰树叶饰材槽 / holiday_tree primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "celebrations",
+      "mount": {
+        "type": "support",
+        "datum": "base",
+        "anchor": "台面或搁板与底部接触面的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "周边": 18.0
+      },
+      "support_surfaces": {
+        "host_contact": "台面或搁板与底部接触面的中心",
+        "object_review": "桌上节庆树保留枝层、挂饰与桌面树座；核对最低枝标高和支撑范围。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -19.5,
+          -19.5,
+          0
+        ],
+        [
+          19.5,
+          19.5,
+          65.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {
+        "occupied_width_cm": "width_cm"
+      },
+      "equal_plan_axes": true,
+      "detail": {
+        "key": "quantity",
+        "default": 16.0,
+        "label": "枝间球形挂饰个数"
+      },
+      "material": {
+        "slot": "装饰树叶",
+        "proposed_default": "fresh_green",
+        "alternative": "deep_green"
+      },
+      "construction_review": "桌上节庆树保留枝层、挂饰与桌面树座；核对最低枝标高和支撑范围。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 34.32,
+      "maximum": 43.68,
+      "default": 39.0,
+      "description": "X 向整体外廓 / holiday_tree width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 34.32,
+      "maximum": 43.68,
+      "default": 39.0,
+      "description": "Y 向整体外廓 / holiday_tree depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 57.2,
+      "maximum": 72.8,
+      "default": 65.0,
+      "description": "Z 向整体外廓 / holiday_tree height cm"
+    },
+    "quantity": {
+      "type": "integer",
+      "unit": "unitless",
+      "minimum": 11,
+      "maximum": 21,
+      "default": 16,
+      "description": "枝间球形挂饰个数 / holiday_tree quantity"
+    },
+    "pattern_scale_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 7.56,
+      "maximum": 10.44,
+      "default": 9,
+      "description": "装饰带回绕的竖向节距 / holiday_tree pattern scale cm"
+    },
+    "occupied_width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 34.32,
+      "maximum": 43.68,
+      "default": 39.0,
+      "description": "节庆树对应部件和外廓共用此轴两端 / occupied_width_cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "fresh_green",
+        "deep_green"
+      ],
+      "default": "fresh_green",
+      "description": "装饰树叶饰材槽 / holiday_tree primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "celebrations",
+    "mount": "support",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "周边": 18.0
+    },
+    "support_surfaces": {
+      "host_contact": "台面或搁板与底部接触面的中心",
+      "object_review": "桌上节庆树保留枝层、挂饰与桌面树座；核对最低枝标高和支撑范围。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -19.5,
+        -19.5,
+        0
+      ],
+      [
+        19.5,
+        19.5,
+        65.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0416666949247455,
+      1.0654647691368433,
+      0.9049774050049647
+    ],
+    "fit_offset_relative": [
+      -7.116814260417671e-17,
+      0.001399364941651049,
+      0.0
+    ]
+  }
+}

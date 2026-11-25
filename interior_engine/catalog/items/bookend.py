@@ -89,3 +89,9 @@ def install(register):
         {"relation":"on","description":"Place on stable shelf with adequate depth and load rating."},
         {"relation":"between","description":"Books occupy the adjustable gap between separate left and right supports."}],
         catalog_label_params=["plate_width","height","pair_spacing"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_single(params):
+    return _group05_create(477, params)

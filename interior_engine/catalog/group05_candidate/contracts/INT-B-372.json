@@ -1,0 +1,224 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "solar_panel",
+    "form": "roof",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/solar_panel.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 96.8,
+        "maximum": 123.2,
+        "default": 110.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / solar_panel width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 154.0,
+        "maximum": 196.0,
+        "default": 175.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / solar_panel depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 11.44,
+        "maximum": 14.56,
+        "default": 13.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / solar_panel height cm"
+      },
+      "tilt_deg": {
+        "type": "number",
+        "unit": "degrees",
+        "minimum": 6.72,
+        "maximum": 9.28,
+        "default": 8,
+        "binding": "组件对屋面的局部倾角",
+        "description": "组件对屋面的局部倾角 / solar_panel tilt deg"
+      },
+      "orientation_deg": {
+        "type": "number",
+        "unit": "degrees",
+        "minimum": 151.2,
+        "maximum": 208.8,
+        "default": 180,
+        "binding": "顺屋面安装方向角",
+        "description": "顺屋面安装方向角 / solar_panel orientation deg"
+      },
+      "cable_route_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 71.4,
+        "maximum": 98.6,
+        "default": 85,
+        "binding": "背框引线到汇线夹路线",
+        "description": "背框引线到汇线夹路线 / solar_panel cable route cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "clear_anodized_aluminum",
+          "dark_anodized_aluminum"
+        ],
+        "default": "clear_anodized_aluminum",
+        "binding": "光伏边框饰材槽",
+        "description": "光伏边框饰材槽 / solar_panel primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "media_smart_home",
+      "mount": {
+        "type": "roof",
+        "datum": "base",
+        "anchor": "屋面安装承面中心；局部 Z 沿屋面法线"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "侧面": 50.0
+      },
+      "support_surfaces": {
+        "host_contact": "屋面安装承面中心；局部 Z 沿屋面法线",
+        "object_review": "屋面光伏板需有边框、组件面与斜屋面支架；量底面高度、坡角和排布间距。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -55.0,
+          -87.5,
+          0
+        ],
+        [
+          55.0,
+          87.5,
+          13.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "design",
+        "default": 3.5,
+        "label": "组件边框厚"
+      },
+      "material": {
+        "slot": "光伏边框",
+        "proposed_default": "clear_anodized_aluminum",
+        "alternative": "dark_anodized_aluminum"
+      },
+      "construction_review": "屋面光伏板需有边框、组件面与斜屋面支架；量底面高度、坡角和排布间距。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 96.8,
+      "maximum": 123.2,
+      "default": 110.0,
+      "description": "X 向整体外廓 / solar_panel width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 154.0,
+      "maximum": 196.0,
+      "default": 175.0,
+      "description": "Y 向整体外廓 / solar_panel depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 11.44,
+      "maximum": 14.56,
+      "default": 13.0,
+      "description": "Z 向整体外廓 / solar_panel height cm"
+    },
+    "tilt_deg": {
+      "type": "number",
+      "unit": "degrees",
+      "minimum": 6.72,
+      "maximum": 9.28,
+      "default": 8,
+      "description": "组件对屋面的局部倾角 / solar_panel tilt deg"
+    },
+    "orientation_deg": {
+      "type": "number",
+      "unit": "degrees",
+      "minimum": 151.2,
+      "maximum": 208.8,
+      "default": 180,
+      "description": "顺屋面安装方向角 / solar_panel orientation deg"
+    },
+    "cable_route_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 71.4,
+      "maximum": 98.6,
+      "default": 85,
+      "description": "背框引线到汇线夹路线 / solar_panel cable route cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "clear_anodized_aluminum",
+        "dark_anodized_aluminum"
+      ],
+      "default": "clear_anodized_aluminum",
+      "description": "光伏边框饰材槽 / solar_panel primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "media_smart_home",
+    "mount": "roof",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "侧面": 50.0
+    },
+    "support_surfaces": {
+      "host_contact": "屋面安装承面中心；局部 Z 沿屋面法线",
+      "object_review": "屋面光伏板需有边框、组件面与斜屋面支架；量底面高度、坡角和排布间距。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -55.0,
+        -87.5,
+        0
+      ],
+      [
+        55.0,
+        87.5,
+        13.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9999999783255843,
+      1.0,
+      0.9615385052856141
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

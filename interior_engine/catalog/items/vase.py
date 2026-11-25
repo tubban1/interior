@@ -308,3 +308,9 @@ def install(register):
     umd["decor"]["canopy_cm"] = [11.76, 7.1]
     register("vase", "bud", bud, up, umd,
              rules, catalog_label_params=["diameter", "height", "finish"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_tabletop(params):
+    return _group05_create(475, params)

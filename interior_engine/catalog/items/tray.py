@@ -101,3 +101,9 @@ def install(register):
         "handles": choice("brass", ["brass", "none"], "Brass bar handles on the short ends")},
         meta(52, 30, 4, "Rounded-rectangle tray with real wall thickness and brass bar handles on the short ends.", "rect"),
         rules, catalog_label_params=["width", "depth", "material"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_handled(params):
+    return _group05_create(363, params)

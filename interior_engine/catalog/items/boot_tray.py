@@ -66,3 +66,9 @@ def install(register):
         {"relation":"floor","description":"Near doorway without blocking swing or accessible route."},
         {"relation":"under","description":"Use under wet boots; water resistance, capacity and slip risk need separate review."}],
         catalog_label_params=["width","depth","body"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_rubber(params):
+    return _group05_create(343, params)

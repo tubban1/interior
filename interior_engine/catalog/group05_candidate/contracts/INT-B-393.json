@@ -1,0 +1,205 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "pergola",
+    "form": "wood_post",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/pergola.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 299.2,
+        "maximum": 380.8,
+        "default": 340.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / pergola width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 215.6,
+        "maximum": 274.4,
+        "default": 245.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / pergola depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 228.8,
+        "maximum": 291.2,
+        "default": 260.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / pergola height cm"
+      },
+      "post_spacing_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 235.2,
+        "maximum": 324.8,
+        "default": 280.0,
+        "binding": "长边端柱中心距",
+        "description": "长边端柱中心距 / pergola post spacing cm"
+      },
+      "panel_thickness_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 2.52,
+        "maximum": 3.48,
+        "default": 3,
+        "binding": "顶部格条厚",
+        "description": "顶部格条厚 / pergola panel thickness cm"
+      },
+      "span_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 299.2,
+        "maximum": 380.8,
+        "default": 340.0,
+        "binding": "span_cm 与 width_cm 共用端面",
+        "description": "花架廊对应部件和外廓共用此轴两端 / span_cm"
+      }
+    },
+    "metadata": {
+      "role": "architectural_shell",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "入口侧": 90.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "木柱花架廊要有立柱、主梁与顶部疏条；量柱跨、挑出距离及顶部间隙。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -170.0,
+          -122.5,
+          0
+        ],
+        [
+          170.0,
+          122.5,
+          260.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {
+        "span_cm": "width_cm"
+      },
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "post_spacing_cm",
+        "default": 280.0,
+        "label": "长边端柱中心距"
+      },
+      "material": {
+        "slot": "顶木条",
+        "proposed_default": "oiled_ash",
+        "alternative": "smoked_oak"
+      },
+      "construction_review": "木柱花架廊要有立柱、主梁与顶部疏条；量柱跨、挑出距离及顶部间隙。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 299.2,
+      "maximum": 380.8,
+      "default": 340.0,
+      "description": "X 向整体外廓 / pergola width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 215.6,
+      "maximum": 274.4,
+      "default": 245.0,
+      "description": "Y 向整体外廓 / pergola depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 228.8,
+      "maximum": 291.2,
+      "default": 260.0,
+      "description": "Z 向整体外廓 / pergola height cm"
+    },
+    "post_spacing_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 235.2,
+      "maximum": 324.8,
+      "default": 280.0,
+      "description": "长边端柱中心距 / pergola post spacing cm"
+    },
+    "panel_thickness_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 2.52,
+      "maximum": 3.48,
+      "default": 3,
+      "description": "顶部格条厚 / pergola panel thickness cm"
+    },
+    "span_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 299.2,
+      "maximum": 380.8,
+      "default": 340.0,
+      "description": "花架廊对应部件和外廓共用此轴两端 / span_cm"
+    }
+  },
+  "metadata": {
+    "role": "architectural_shell",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "入口侧": 90.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "木柱花架廊要有立柱、主梁与顶部疏条；量柱跨、挑出距离及顶部间隙。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -170.0,
+        -122.5,
+        0
+      ],
+      [
+        170.0,
+        122.5,
+        260.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9999999719507562,
+      0.9999999805372592,
+      1.0290508485675967
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

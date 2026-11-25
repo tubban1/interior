@@ -82,3 +82,9 @@ def install(register):
         {"relation":"floor","description":"Floor-supported planter; verify moisture protection and surface load separately."},
         {"relation":"near","description":"Provide sufficient daylight and care clearance for the plant, not included in model."}],
         catalog_label_params=["diameter","height","body"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_square(params):
+    return _group05_create(470, params)

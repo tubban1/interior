@@ -1,0 +1,224 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "stool",
+    "form": "bar",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/stool.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 38.72,
+        "maximum": 49.28,
+        "default": 44.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / stool width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 38.72,
+        "maximum": 49.28,
+        "default": 44.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / stool depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 73.04,
+        "maximum": 92.96,
+        "default": 83.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / stool height cm"
+      },
+      "seat_height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 63.0,
+        "maximum": 87.0,
+        "default": 75.0,
+        "binding": "高凳座面",
+        "description": "高凳座面 / stool seat height cm"
+      },
+      "seat_depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 31.92,
+        "maximum": 44.08,
+        "default": 38,
+        "binding": "高凳座盘纵深",
+        "description": "高凳座盘纵深 / stool seat depth cm"
+      },
+      "frame_finish_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "oiled_ash",
+          "smoked_oak"
+        ],
+        "default": "oiled_ash",
+        "binding": "承托框架表面",
+        "description": "承托框架表面 / stool frame finish ref"
+      },
+      "front_clearance_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 50.4,
+        "maximum": 69.6,
+        "default": 60.0,
+        "binding": "操作或接近侧占用区预留",
+        "description": "操作或接近侧占用区预留 / stool front clearance cm"
+      }
+    },
+    "metadata": {
+      "role": "seating",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "前侧": 60.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "吧凳须有高位坐面、搁脚横撑及抗倾底架；量座高与脚踏高差。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -22.0,
+          -22.0,
+          0
+        ],
+        [
+          22.0,
+          22.0,
+          83.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": true,
+      "detail": {
+        "key": "seat_height_cm",
+        "default": 75.0,
+        "label": "高凳座面"
+      },
+      "material": {
+        "slot": "圆座面",
+        "proposed_default": "oiled_ash",
+        "alternative": "smoked_oak"
+      },
+      "construction_review": "吧凳须有高位坐面、搁脚横撑及抗倾底架；量座高与脚踏高差。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 38.72,
+      "maximum": 49.28,
+      "default": 44.0,
+      "description": "X 向整体外廓 / stool width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 38.72,
+      "maximum": 49.28,
+      "default": 44.0,
+      "description": "Y 向整体外廓 / stool depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 73.04,
+      "maximum": 92.96,
+      "default": 83.0,
+      "description": "Z 向整体外廓 / stool height cm"
+    },
+    "seat_height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 63.0,
+      "maximum": 87.0,
+      "default": 75.0,
+      "description": "高凳座面 / stool seat height cm"
+    },
+    "seat_depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 31.92,
+      "maximum": 44.08,
+      "default": 38,
+      "description": "高凳座盘纵深 / stool seat depth cm"
+    },
+    "frame_finish_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "oiled_ash",
+        "smoked_oak"
+      ],
+      "default": "oiled_ash",
+      "description": "承托框架表面 / stool frame finish ref"
+    },
+    "front_clearance_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 50.4,
+      "maximum": 69.6,
+      "default": 60.0,
+      "description": "操作或接近侧占用区预留 / stool front clearance cm"
+    }
+  },
+  "metadata": {
+    "role": "seating",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "前侧": 60.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "吧凳须有高位坐面、搁脚横撑及抗倾底架；量座高与脚踏高差。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -22.0,
+        -22.0,
+        0
+      ],
+      [
+        22.0,
+        22.0,
+        83.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.036269417483224,
+      1.036269417483224,
+      0.9974164373396034
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      0.0025835110887462978
+    ]
+  }
+}

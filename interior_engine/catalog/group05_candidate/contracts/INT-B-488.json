@@ -1,0 +1,173 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "slide",
+    "form": "freestanding",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/slide.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 80.96,
+        "maximum": 103.04,
+        "default": 92.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / slide width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 206.8,
+        "maximum": 263.2,
+        "default": 235.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / slide depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 127.6,
+        "maximum": 162.4,
+        "default": 145.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / slide height cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "warm_gray_molded_polymer",
+          "dark_molded_polymer"
+        ],
+        "default": "warm_gray_molded_polymer",
+        "binding": "滑道饰材槽",
+        "description": "滑道饰材槽 / slide primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "children_pets",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "滑出侧": 160.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "独立滑梯由爬梯、平台、滑道和支撑组成；查落地区及平台护边，不作安全认证。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -46.0,
+          -117.5,
+          0
+        ],
+        [
+          46.0,
+          117.5,
+          145.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "design",
+        "default": 46.0,
+        "label": "滑道内侧宽"
+      },
+      "material": {
+        "slot": "滑道",
+        "proposed_default": "warm_gray_molded_polymer",
+        "alternative": "dark_molded_polymer"
+      },
+      "construction_review": "独立滑梯由爬梯、平台、滑道和支撑组成；查落地区及平台护边，不作安全认证。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 80.96,
+      "maximum": 103.04,
+      "default": 92.0,
+      "description": "X 向整体外廓 / slide width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 206.8,
+      "maximum": 263.2,
+      "default": 235.0,
+      "description": "Y 向整体外廓 / slide depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 127.6,
+      "maximum": 162.4,
+      "default": 145.0,
+      "description": "Z 向整体外廓 / slide height cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "warm_gray_molded_polymer",
+        "dark_molded_polymer"
+      ],
+      "default": "warm_gray_molded_polymer",
+      "description": "滑道饰材槽 / slide primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "children_pets",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "滑出侧": 160.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "独立滑梯由爬梯、平台、滑道和支撑组成；查落地区及平台护边，不作安全认证。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -46.0,
+        -117.5,
+        0
+      ],
+      [
+        46.0,
+        117.5,
+        145.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.3687779924817165,
+      1.0113290730057944,
+      1.0192179326653599
+    ],
+    "fit_offset_relative": [
+      0.0,
+      -0.004448759972990513,
+      -0.0005096097372307903
+    ]
+  }
+}
