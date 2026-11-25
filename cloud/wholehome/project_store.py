@@ -11,7 +11,7 @@
 * Undo appends a new revision restoring the parent of the head (V1 semantics:
   undo never rewrites history).
 * Idempotency contract: the first successful create/edit/undo with a key stores
-  its EXACT response as an immutable receipt (``project_receipts``), kept for
+  its EXACT response as an immutable receipt (``wholehome_project_receipts``), kept for
   RECEIPT_TTL independently of revision pruning. A retry with the same key and
   request returns that stored response unchanged, even after later edits, and
   never writes again; a different request is IDEMPOTENT_CONFLICT. A late
@@ -39,6 +39,7 @@ import store as v1_store  # V1, read-only use: connection + anonymous owner dige
 
 CloudError = engine.CloudError
 PROJECT_CAPACITY = 1000
+UNEDITED_ANONYMOUS_TTL = "1 day"  # unsaved/new anonymous drafts may be reclaimed before edited ones
 REVISION_LIMIT = 30
 RECEIPT_TTL_DAYS = 30
 TTL = "30 days"
@@ -101,10 +102,39 @@ def _evaluate_ok(plan):
     return result
 
 
+def _require_v2_schema(cur):
+    """Fail explicitly if the isolated V2 migration has not been installed."""
+    cur.execute("SELECT to_regclass('wholehome_projects') AS table_name")
+    if cur.fetchone()["table_name"] is None:
+        raise CloudError("WHOLEHOME_SCHEMA_NOT_MIGRATED",
+                         "Whole-home storage is not yet enabled; the V2 migration is required")
+
+
+def _reclaim_unedited_anonymous(cur):
+    """Reclaim ONE untouched anonymous draft, not edited or authenticated projects.
+
+    Capacity safety valve: an attacker cannot occupy all future project slots
+    indefinitely with disposable new keys. All revised projects are protected.
+    The first-in-created project is evicted deterministically.
+    """
+    cur.execute("""
+        SELECT handle FROM wholehome_projects
+         WHERE owner_id LIKE 'anonymous:%' AND head_revision=1
+         ORDER BY created_at, handle
+         LIMIT 1 FOR UPDATE SKIP LOCKED
+    """)
+    victim=cur.fetchone()
+    if not victim:
+        return False
+    cur.execute("DELETE FROM wholehome_projects WHERE handle=%s", (victim["handle"],))
+    return True
+
+
 def _lookup(cur, handle, owner, lock=False):
     if not isinstance(handle, str) or not _HANDLE.fullmatch(handle):
         raise CloudError(*DENIED)
-    cur.execute("SELECT * FROM projects WHERE handle=%s AND expires_at>now()" + (" FOR UPDATE" if lock else ""),
+    _require_v2_schema(cur)
+    cur.execute("SELECT * FROM wholehome_projects WHERE handle=%s AND expires_at>now()" + (" FOR UPDATE" if lock else ""),
                 (handle,))
     row = cur.fetchone()
     if row is None or not hmac.compare_digest(row["owner_id"], owner):
@@ -113,7 +143,7 @@ def _lookup(cur, handle, owner, lock=False):
 
 
 def _revision(cur, handle, revision):
-    cur.execute("SELECT * FROM project_revisions WHERE project=%s AND revision=%s", (handle, revision))
+    cur.execute("SELECT * FROM wholehome_project_revisions WHERE project=%s AND revision=%s", (handle, revision))
     return cur.fetchone()
 
 
@@ -131,7 +161,7 @@ def _public(project, rev):
 
 def _insert_revision(cur, handle, revision, parent, op, plan, result, digests):
     cur.execute(
-        """INSERT INTO project_revisions(project,revision,parent_revision,op,plan,result,space_digests,fingerprint)
+        """INSERT INTO wholehome_project_revisions(project,revision,parent_revision,op,plan,result,space_digests,fingerprint)
            VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *""",
         (handle, revision, parent, Jsonb(op), Jsonb(plan), Jsonb(result), Jsonb(digests),
          result["fingerprint"]))
@@ -139,7 +169,7 @@ def _insert_revision(cur, handle, revision, parent, op, plan, result, digests):
 
 
 def _prune(cur, handle, head):
-    cur.execute("DELETE FROM project_revisions WHERE project=%s AND revision<=%s", (handle, head - REVISION_LIMIT))
+    cur.execute("DELETE FROM wholehome_project_revisions WHERE project=%s AND revision<=%s", (handle, head - REVISION_LIMIT))
 
 
 # --------------------------------------------------------------------------- create / read
@@ -149,6 +179,7 @@ def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key
     req = _sha({"plan": plan, "title": str(title)[:80]})
     if idempotency_key:
         with v1_store.db_connection() as conn, conn.cursor() as cur:
+            _require_v2_schema(cur)
             prev = _receipt(cur, owner, "create", idempotency_key, req)
             if prev:
                 return _replay_create(cur, prev)
@@ -156,17 +187,20 @@ def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key
     digests = ops.space_digests(result)
     handle = "imp_" + secrets.token_hex(16)
     with v1_store.db_connection() as conn, conn.cursor() as cur:
+        _require_v2_schema(cur)
         cur.execute("SELECT pg_advisory_xact_lock(hashtext('interior:v2:project-capacity'))")
         prev = _receipt(cur, owner, "create", idempotency_key, req)  # concurrent retry won the race
         if prev:
             return _replay_create(cur, prev)
-        cur.execute("DELETE FROM projects WHERE expires_at<=now()")
-        cur.execute("SELECT count(*) AS n FROM projects")
+        cur.execute("DELETE FROM wholehome_projects WHERE expires_at<=now()")
+        cur.execute("SELECT count(*) AS n FROM wholehome_projects")
         if cur.fetchone()["n"] >= PROJECT_CAPACITY:
-            raise CloudError("PROJECT_CAPACITY", "Whole-home preview capacity reached")
+            if PROJECT_CAPACITY <= 0 or not _reclaim_unedited_anonymous(cur):
+                raise CloudError("PROJECT_CAPACITY",
+                                 "Whole-home capacity is reserved for existing edited projects")
         cur.execute(
-            """INSERT INTO projects(handle,owner_id,title,head_revision,expires_at)
-               VALUES (%s,%s,%s,1,now()+interval '30 days') RETURNING *""",
+            """INSERT INTO wholehome_projects(handle,owner_id,title,head_revision,expires_at)
+               VALUES (%s,%s,%s,1,now()+interval '1 day') RETURNING *""",
             (handle, owner, str(title)[:80]))
         project = cur.fetchone()
         rev = _insert_revision(cur, handle, 1, None, {"kind": "create", "affected_spaces": ["*"]},
@@ -197,7 +231,7 @@ def list_revisions(handle, *, owner_id=None, anonymous_key=None):
     owner = _resolve_owner(owner_id, anonymous_key)
     with v1_store.db_connection() as conn, conn.cursor() as cur:
         _lookup(cur, handle, owner)
-        cur.execute("""SELECT revision,parent_revision,op,fingerprint,created_at FROM project_revisions
+        cur.execute("""SELECT revision,parent_revision,op,fingerprint,created_at FROM wholehome_project_revisions
                        WHERE project=%s ORDER BY revision""", (handle,))
         return [{"revision": r["revision"], "parent_revision": r["parent_revision"], "op": r["op"],
                  "fingerprint": r["fingerprint"], "created_at": r["created_at"].isoformat()}
@@ -207,7 +241,7 @@ def list_revisions(handle, *, owner_id=None, anonymous_key=None):
 def list_for_owner(owner_id, limit=8):
     owner = _owner(owner_id, None)
     with v1_store.db_connection() as conn, conn.cursor() as cur:
-        cur.execute("""SELECT handle,title,head_revision,updated_at,expires_at FROM projects
+        cur.execute("""SELECT handle,title,head_revision,updated_at,expires_at FROM wholehome_projects
                        WHERE owner_id=%s AND expires_at>now() ORDER BY updated_at DESC, handle LIMIT %s""",
                     (owner, max(1, min(int(limit), 50))))
         return [{"project_id": r["handle"], "title": r["title"], "revision": r["head_revision"],
@@ -225,7 +259,7 @@ def _receipt(cur, owner, scope, key, req):
     """Return the stored response for a live receipt, or None. Conflicting request -> error."""
     if not key:
         return None
-    cur.execute("""SELECT * FROM project_receipts WHERE owner_id=%s AND scope=%s AND idempotency_key=%s
+    cur.execute("""SELECT * FROM wholehome_project_receipts WHERE owner_id=%s AND scope=%s AND idempotency_key=%s
                    AND expires_at>now()""", (owner, scope, key))
     row = cur.fetchone()
     if row is None:
@@ -238,15 +272,15 @@ def _receipt(cur, owner, scope, key, req):
 def _store_receipt(cur, owner, scope, key, req, project, response):
     if not key:
         return
-    cur.execute("DELETE FROM project_receipts WHERE expires_at<=now()")
-    cur.execute("""INSERT INTO project_receipts(owner_id,scope,idempotency_key,request_fingerprint,project,
+    cur.execute("DELETE FROM wholehome_project_receipts WHERE expires_at<=now()")
+    cur.execute("""INSERT INTO wholehome_project_receipts(owner_id,scope,idempotency_key,request_fingerprint,project,
                                                 response,expires_at)
                    VALUES (%s,%s,%s,%s,%s,%s,now()+make_interval(days=>%s))""",
                 (owner, scope, key, req, project, Jsonb(response), RECEIPT_TTL_DAYS))
 
 
 def _replay_create(cur, row):
-    cur.execute("SELECT 1 FROM projects WHERE handle=%s AND expires_at>now()", (row["project"],))
+    cur.execute("SELECT 1 FROM wholehome_projects WHERE handle=%s AND expires_at>now()", (row["project"],))
     if cur.fetchone() is None:
         raise CloudError("PROJECT_DELETED", "The project created with this retry key no longer exists; "
                          "use a new key to create another", reference=row["project"])
@@ -293,7 +327,7 @@ def mutate(handle, op, expected_revision, *, owner_id=None, anonymous_key=None, 
                              reference=project["head_revision"])
         new_rev = expected_revision + 1
         rev = _insert_revision(cur, handle, new_rev, expected_revision, record, new_plan, result, digests)
-        cur.execute("""UPDATE projects SET head_revision=%s,updated_at=now(),expires_at=now()+interval '30 days'
+        cur.execute("""UPDATE wholehome_projects SET head_revision=%s,updated_at=now(),expires_at=now()+interval '30 days'
                        WHERE handle=%s RETURNING *""", (new_rev, handle))
         project = cur.fetchone()
         _prune(cur, handle, new_rev)
@@ -326,7 +360,7 @@ def undo(handle, expected_revision, *, owner_id=None, anonymous_key=None, idempo
                                         if head["space_digests"].get(k) != target["space_digests"].get(k))}
         rev = _insert_revision(cur, handle, new_rev, target["parent_revision"], op, copy.deepcopy(target["plan"]),
                                copy.deepcopy(target["result"]), copy.deepcopy(target["space_digests"]))
-        cur.execute("""UPDATE projects SET head_revision=%s,updated_at=now(),expires_at=now()+interval '30 days'
+        cur.execute("""UPDATE wholehome_projects SET head_revision=%s,updated_at=now(),expires_at=now()+interval '30 days'
                        WHERE handle=%s RETURNING *""", (new_rev, handle))
         project = cur.fetchone()
         _prune(cur, handle, new_rev)
@@ -340,8 +374,8 @@ def delete(handle, *, owner_id=None, anonymous_key=None):
     owner = _resolve_owner(owner_id, anonymous_key)
     with v1_store.db_connection() as conn, conn.cursor() as cur:
         _lookup(cur, handle, owner, lock=True)
-        cur.execute("DELETE FROM projects WHERE handle=%s", (handle,))
+        cur.execute("DELETE FROM wholehome_projects WHERE handle=%s", (handle,))
         # edit/undo receipts die with the project; the create receipt is kept so
         # a late create retry reports PROJECT_DELETED instead of duplicating.
-        cur.execute("DELETE FROM project_receipts WHERE scope=%s", (handle,))
+        cur.execute("DELETE FROM wholehome_project_receipts WHERE scope=%s", (handle,))
         conn.commit()

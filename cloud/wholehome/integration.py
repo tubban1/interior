@@ -130,7 +130,7 @@ def public_scene(project_id: str, view_token: str) -> dict:
         raise PermissionError("Invalid or expired viewer capability")
     from .furnish import engine
     with project_store.v1_store.db_connection() as conn, conn.cursor() as cur:
-        cur.execute("SELECT head_revision FROM projects WHERE handle=%s AND expires_at>now()",
+        cur.execute("SELECT head_revision FROM wholehome_projects WHERE handle=%s AND expires_at>now()",
                     (project_id,))
         row = cur.fetchone()
         if row is None:

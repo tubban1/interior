@@ -23,7 +23,10 @@ class WholeHomeHTTP(unittest.TestCase):
         })
         cls.scope.start()
         # Import after flag is set so the HTTP routes are registered.
+        import importlib
         import main
+        # Full unittest discovery may have imported main before the flag was set.
+        main = importlib.reload(main)
         cls.server=main
         from fastapi.testclient import TestClient
         cls.client=TestClient(main.app)
@@ -32,6 +35,9 @@ class WholeHomeHTTP(unittest.TestCase):
     def tearDownClass(cls):
         cls.client.close()
         cls.scope.stop()
+        # Restore the flag-off module for suites that import main after this class.
+        import importlib
+        importlib.reload(cls.server)
 
     def test_missing_capability_does_not_disclose_scene(self):
         r=self.client.get("/api/v2/scene/"+self.handle)

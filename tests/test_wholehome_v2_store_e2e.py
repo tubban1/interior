@@ -57,7 +57,7 @@ class WholeHomeRealDatabase(unittest.TestCase):
         self.assertEqual((replay["project_id"],replay["project_key"]),
                          (project_id,key))
         with project_store.v1_store.db_connection() as conn,conn.cursor() as cur:
-            cur.execute("SELECT count(*) n FROM projects")
+            cur.execute("SELECT count(*) n FROM wholehome_projects")
             self.assertEqual(cur.fetchone()["n"],1)
         seen=integration.read(project_id,key)
         self.assertEqual(len(seen["plan"]["spaces"]),11)

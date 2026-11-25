@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from mcp.types import ToolAnnotations
 from . import integration
+from .input_contract import WholeHomeBrief, HomeOperation, as_dict
 
 
 def register(service, base_url, run_blocking, fail):
@@ -13,11 +14,11 @@ def register(service, base_url, run_blocking, fail):
 
     @service.tool(
         name="plan_home", title="Explore whole-home floorplans",
-        description="Generate 2-3 ranked, validated whole-home concepts from a structured brief, with real doors, windows and approved furnishings. Does not save. State measured dimensions only if supplied; otherwise plan_basis=concept. The brief requires area, room counts and an entrance.",
+        description="Generate 2-3 ranked, validated whole-home concepts from a structured brief, with real doors, windows and approved furnishings. Does not save. State measured dimensions only if supplied; otherwise plan_basis=concept. Example brief: {'schema':'interior.wholehome.brief.v0','target_area_m2':200,'rooms':{'entry':1,'living':1,'dining':1,'kitchen':1,'master_bedroom':1,'bedroom':3,'bathroom':2},'variants':3}.",
         annotations=marks("Explore whole-home floorplans", True))
-    async def plan_home(brief: dict) -> dict:
+    async def plan_home(brief: WholeHomeBrief) -> dict:
         try:
-            result = await run_blocking(integration.propose, brief)
+            result = await run_blocking(integration.propose, as_dict(brief))
             if not result.get("ok"):
                 return result
             return {"ok": True, "saved": False, "plan_basis": result.get("plan_basis"),
@@ -38,10 +39,10 @@ def register(service, base_url, run_blocking, fail):
         name="create_home", title="Create a complete whole-home project",
         description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual. For safe retries pass an unchanged 32+ character cryptographically random base64url retry_token.",
         annotations=marks("Create a complete whole-home project"))
-    async def create_home(brief: dict, title: str = "", rank: int = 1,
+    async def create_home(brief: WholeHomeBrief, title: str = "", rank: int = 1,
                           retry_token: str | None = None) -> dict:
         try:
-            return await run_blocking(integration.create, brief, title, rank,
+            return await run_blocking(integration.create, as_dict(brief), title, rank,
                                       base_url, retry_token)
         except Exception as exc:
             return fail(exc)
@@ -58,13 +59,13 @@ def register(service, base_url, run_blocking, fail):
 
     @service.tool(
         name="edit_home", title="Edit rooms and openings in a whole-home",
-        description="Modify a saved whole-home project. Get the latest revision first. operation.kind is furnish_space, set_opening, remove_opening, set_space_boundary, or replace_plan. For set_opening send an opening object with id/type/placement. Use expected_revision for conflict prevention. Other spaces are scope-protected.",
+        description="Modify a saved whole-home project. Get the latest revision first. operation.kind is furnish_space, set_opening, remove_opening, set_space_boundary, or replace_plan. Example: {'kind':'remove_opening','opening_id':'window_living'}. For set_opening send an opening object with id/type/width_cm and wall/between placement. Use expected_revision for conflict prevention. Other spaces are scope-protected.",
         annotations=marks("Edit rooms and openings in a whole-home"))
     async def edit_home(project_id: str, project_key: str, expected_revision: int,
-                        operation: dict, retry_token: str | None = None) -> dict:
+                        operation: HomeOperation, retry_token: str | None = None) -> dict:
         try:
             return await run_blocking(integration.edit, project_id, project_key,
-                                      expected_revision, operation, retry_token, base_url)
+                                      expected_revision, as_dict(operation), retry_token, base_url)
         except Exception as exc:
             return fail(exc)
 

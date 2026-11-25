@@ -44,6 +44,32 @@ class WholeHomeBoundary(unittest.TestCase):
             "get_home_scene", "delete_home",
         }.issubset(server._tool_manager._tools))
 
+    def test_v2_input_contract_is_discoverable_by_chatgpt(self):
+        import asyncio
+        from anonymous_mcp import create_server
+        with patch.dict(os.environ, {"INTERIOR_WHOLEHOME_V2_ENABLED": "1"}):
+            service = create_server("http://127.0.0.1:8000")
+        tools = {t.name: t for t in asyncio.run(service.list_tools())}
+        self.assertEqual(len(tools), 16)
+        for name in ("plan_home", "create_home"):
+            schema = tools[name].inputSchema
+            self.assertIn("WholeHomeBrief", schema["$defs"])
+            props = schema["$defs"]["WholeHomeBrief"]["properties"]
+            self.assertEqual(props["schema"]["const"], "interior.wholehome.brief.v0")
+            area = props["target_area_m2"]
+            bounds = next((option for option in area.get("anyOf", [area])
+                           if option.get("type") == "number"), None)
+            self.assertIsNotNone(bounds)
+            self.assertEqual(bounds["minimum"], 20)
+            self.assertEqual(bounds["maximum"], 2000)
+            self.assertIn("rooms", props)
+            room_props = schema["$defs"]["RoomCounts"]["properties"]
+            self.assertIn("master_bedroom", room_props)
+            self.assertIn("bathroom", room_props)
+        operation = tools["edit_home"].inputSchema["properties"]["operation"]
+        self.assertEqual(operation["discriminator"]["propertyName"], "kind")
+        self.assertEqual(len(operation["oneOf"]), 5)
+
     def test_signed_link_is_readonly_and_domain_separated(self):
         with patch.dict(os.environ, {"INTERIOR_VIEW_SIGNING_KEY": "qa-secret-" * 7}):
             token = view_access.issue(self.handle, now=1790000000)

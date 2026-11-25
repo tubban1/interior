@@ -337,20 +337,23 @@ class ReviewBlockerRegressions(unittest.TestCase):
 
 
 class V1Isolation(unittest.TestCase):
-    PROTECTED = ("cloud/anonymous_mcp.py", "cloud/agent_service.py", "cloud/store.py", "cloud/engine.py",
-                 "cloud/public/viewer.js")
-
-    def test_no_v1_module_imports_wholehome(self):
+    """M0.5 must remain compatible with the unified, opt-in V2 bridge."""
+    def test_no_unapproved_v1_module_imports_wholehome(self):
+        approved = {"cloud/main.py", "cloud/anonymous_mcp.py",
+                    "cloud/public/wholehome-viewer.js", "cloud/ui/wholehome.html"}
         offenders = []
         for base in ("cloud", "mcp", "web"):
             for path in (ROOT / base).rglob("*"):
-                if path.suffix not in (".py", ".js", ".json", ".html") or "wholehome" in path.parts:
+                if (not path.is_file() or path.suffix not in (".py", ".js", ".json", ".html")
+                        or "wholehome" in path.parts or "__pycache__" in path.parts):
                     continue
-                if "wholehome" in path.read_text(encoding="utf-8", errors="ignore"):
-                    offenders.append(str(path.relative_to(ROOT)))
+                rel = path.relative_to(ROOT).as_posix()
+                if "wholehome" in path.read_text(encoding="utf8", errors="ignore") and rel not in approved:
+                    offenders.append(rel)
         self.assertEqual(offenders, [])
 
-    def test_public_tool_surface_does_not_mention_whole_home(self):
+    def test_public_tool_surface_keeps_v2_feature_flag(self):
         text = (ROOT / "cloud" / "anonymous_mcp.py").read_text(encoding="utf-8")
-        self.assertNotIn("wholehome", text)
+        self.assertIn('os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1"', text)
+        self.assertIn('from wholehome import mcp_tools', text)
         self.assertNotIn("WallGraph", text)

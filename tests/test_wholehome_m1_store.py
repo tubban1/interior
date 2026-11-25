@@ -130,24 +130,24 @@ class ProjectStoreRealPostgres(unittest.TestCase):
         for bad in (other, "idk1_short", "not-a-key"):
             self.assertEqual(self.code(self.ps.get, p["project_id"], anonymous_key=bad), "PROJECT_ACCESS_DENIED")
         self.assertEqual(self.code(self.ps.get, p["project_id"], owner_id=OWNER_A), "PROJECT_ACCESS_DENIED")
-        row = self.sql("SELECT owner_id FROM projects WHERE handle=%s", (p["project_id"],))[0][0]
+        row = self.sql("SELECT owner_id FROM wholehome_projects WHERE handle=%s", (p["project_id"],))[0][0]
         self.assertTrue(row.startswith("anonymous:"))
         self.assertNotIn(key, row)
 
     def test_expired_project_is_denied(self):
         p = self.new()
-        self.sql("UPDATE projects SET expires_at=now()-interval '1 second' WHERE handle=%s", (p["project_id"],))
+        self.sql("UPDATE wholehome_projects SET expires_at=now()-interval '1 second' WHERE handle=%s", (p["project_id"],))
         self.assertEqual(self.code(self.ps.get, p["project_id"], owner_id=OWNER_A), "PROJECT_ACCESS_DENIED")
 
     def test_invalid_plan_is_not_saved(self):
         bad = copy.deepcopy(PLAN)
         next(o for o in bad["openings"] if o["id"] == "door_bedroom")["width_cm"] = 50
-        before = self.sql("SELECT count(*) FROM projects")[0][0]
+        before = self.sql("SELECT count(*) FROM wholehome_projects")[0][0]
         self.assertEqual(self.code(self.ps.create, bad, owner_id=OWNER_A), "PLAN_INVALID")
         diag = copy.deepcopy(PLAN)
         diag["spaces"][0]["boundary_cm"] = [[0, 0], [1000, 0], [1000, 420], [100, 420], [0, 300]]
         self.assertEqual(self.code(self.ps.create, diag, owner_id=OWNER_A), "PLAN_UNSUPPORTED")
-        self.assertEqual(self.sql("SELECT count(*) FROM projects")[0][0], before)
+        self.assertEqual(self.sql("SELECT count(*) FROM wholehome_projects")[0][0], before)
 
     # ------------------------------------------------------------------ V1 isolation
     def test_v1_drafts_and_v2_projects_never_see_each_other(self):
@@ -238,7 +238,7 @@ class ProjectStoreRealPostgres(unittest.TestCase):
         self.assertEqual([r["revision"] for r in self.ps.list_revisions(pid, owner_id=OWNER_A)], [1, 2, 3, 4, 5])
         self.assertEqual(self.ps.get(pid, owner_id=OWNER_A, revision=3)["fingerprint"], r3["fingerprint"])
         with self.assertRaises(self.psycopg.errors.RaiseException):
-            self.sql("UPDATE project_revisions SET op='{}'::jsonb WHERE project=%s AND revision=1", (pid,))
+            self.sql("UPDATE wholehome_project_revisions SET op='{}'::jsonb WHERE project=%s AND revision=1", (pid,))
 
     def test_retention_limit_and_pruned_undo(self):
         p = self.new()
@@ -340,20 +340,20 @@ class ProjectStoreRealPostgres(unittest.TestCase):
     def test_create_retry_after_delete_never_duplicates(self):
         a = self.new(idempotency_key="deleted-key-01")
         self.ps.delete(a["project_id"], owner_id=OWNER_A)
-        n = self.sql("SELECT count(*) FROM projects")[0][0]
+        n = self.sql("SELECT count(*) FROM wholehome_projects")[0][0]
         self.assertEqual(self.code(self.new, idempotency_key="deleted-key-01"), "PROJECT_DELETED")
-        self.assertEqual(self.sql("SELECT count(*) FROM projects")[0][0], n)
-        self.assertEqual(self.sql("SELECT count(*) FROM project_receipts WHERE scope=%s", (a["project_id"],))[0][0], 0)
+        self.assertEqual(self.sql("SELECT count(*) FROM wholehome_projects")[0][0], n)
+        self.assertEqual(self.sql("SELECT count(*) FROM wholehome_project_receipts WHERE scope=%s", (a["project_id"],))[0][0], 0)
 
     def test_expired_receipt_degrades_to_conflict_not_duplicate(self):
         pid = self.new()["project_id"]
         op = {"kind": "remove_opening", "opening_id": "win_study"}
         self.ps.mutate(pid, op, 1, owner_id=OWNER_A, idempotency_key="expire-key-01")
-        self.sql("ALTER TABLE project_receipts DISABLE TRIGGER project_receipts_immutable")
+        self.sql("ALTER TABLE wholehome_project_receipts DISABLE TRIGGER wholehome_project_receipts_immutable")
         try:
-            self.sql("UPDATE project_receipts SET expires_at=now()-interval '1 second' WHERE scope=%s", (pid,))
+            self.sql("UPDATE wholehome_project_receipts SET expires_at=now()-interval '1 second' WHERE scope=%s", (pid,))
         finally:
-            self.sql("ALTER TABLE project_receipts ENABLE TRIGGER project_receipts_immutable")
+            self.sql("ALTER TABLE wholehome_project_receipts ENABLE TRIGGER wholehome_project_receipts_immutable")
         self.assertEqual(self.code(self.ps.mutate, pid, op, 1, owner_id=OWNER_A, idempotency_key="expire-key-01"),
                          "VERSION_CONFLICT")
         self.assertEqual(len(self.ps.list_revisions(pid, owner_id=OWNER_A)), 2)
@@ -361,7 +361,7 @@ class ProjectStoreRealPostgres(unittest.TestCase):
     def test_receipts_are_immutable_and_owner_scoped(self):
         a = self.new(idempotency_key="immut-key-001")
         with self.assertRaises(self.psycopg.errors.RaiseException):
-            self.sql("UPDATE project_receipts SET response='{}'::jsonb WHERE project=%s", (a["project_id"],))
+            self.sql("UPDATE wholehome_project_receipts SET response='{}'::jsonb WHERE project=%s", (a["project_id"],))
         b = self.new(OWNER_B, idempotency_key="immut-key-001")
         self.assertNotEqual(a["project_id"], b["project_id"])
 
@@ -374,7 +374,7 @@ class ProjectStoreRealPostgres(unittest.TestCase):
         [t.start() for t in ts]
         [t.join() for t in ts]
         self.assertEqual(len(set(out)), 1)
-        self.assertEqual(self.sql("SELECT count(*) FROM project_receipts WHERE idempotency_key='race-create-01'")
+        self.assertEqual(self.sql("SELECT count(*) FROM wholehome_project_receipts WHERE idempotency_key='race-create-01'")
                          [0][0], 1)
 
     # ------------------------------------------------------------------ delete & capacity
@@ -384,12 +384,46 @@ class ProjectStoreRealPostgres(unittest.TestCase):
         self.ps.mutate(pid, {"kind": "remove_opening", "opening_id": "win_study"}, 1, owner_id=OWNER_A)
         self.ps.delete(pid, owner_id=OWNER_A)
         self.assertEqual(self.code(self.ps.get, pid, owner_id=OWNER_A), "PROJECT_ACCESS_DENIED")
-        self.assertEqual(self.sql("SELECT count(*) FROM project_revisions WHERE project=%s", (pid,))[0][0], 0)
+        self.assertEqual(self.sql("SELECT count(*) FROM wholehome_project_revisions WHERE project=%s", (pid,))[0][0], 0)
 
     def test_capacity(self):
-        n = self.sql("SELECT count(*) FROM projects")[0][0]
-        with mock.patch.object(self.ps, "PROJECT_CAPACITY", n):
+        n = self.sql("SELECT count(*) FROM wholehome_projects")[0][0]
+        # A zero-capacity hard stop must return a stable structured error.
+        with mock.patch.object(self.ps, "PROJECT_CAPACITY", 0):
             self.assertEqual(self.code(self.new), "PROJECT_CAPACITY")
+
+    def test_anonymous_capacity_reclaims_only_unedited_projects(self):
+        p, key = self.ps.create_anonymous(copy.deepcopy(PLAN), "unmodified concept")
+        self.assertEqual(self.ps.get(p["project_id"], anonymous_key=key)["revision"], 1)
+        n = self.sql("SELECT count(*) FROM wholehome_projects")[0][0]
+        # At saturation an untouched anonymous concept may be reclaimed.
+        with mock.patch.object(self.ps, "PROJECT_CAPACITY", n):
+            successor, successor_key = self.ps.create_anonymous(copy.deepcopy(PLAN), "next concept")
+        self.assertNotEqual(successor["project_id"], p["project_id"])
+        self.assertEqual(self.ps.get(successor["project_id"], anonymous_key=successor_key)["revision"], 1)
+        self.assertEqual(self.sql("SELECT count(*) FROM wholehome_projects")[0][0], n)
+
+    def test_migration_rollback_and_reapply_isolated_schema(self):
+        # Independent disposable PostgreSQL cluster: no other test's data is touched.
+        pg = PgCluster()
+        url = pg.start()
+        try:
+            sql_dir = ROOT / "cloud/wholehome/migrations"
+            down = (sql_dir / "v2_001_projects_down.sql").read_text("utf8")
+            up = (sql_dir / "v2_001_projects.sql").read_text("utf8")
+            v1 = (ROOT / "cloud/migrations/001_owner_designs.sql").read_text("utf8")
+            with self.psycopg.connect(url) as conn:
+                conn.execute(v1)
+                conn.execute(up)
+                assert conn.execute("SELECT to_regclass('wholehome_projects')").fetchone()[0]
+                conn.execute(down)
+                self.assertIsNone(conn.execute("SELECT to_regclass('wholehome_projects')").fetchone()[0])
+                self.assertIsNotNone(conn.execute("SELECT to_regclass('drafts')").fetchone()[0])
+                conn.execute(up)
+                self.assertIsNotNone(conn.execute("SELECT to_regclass('wholehome_projects')").fetchone()[0])
+                conn.commit()
+        finally:
+            pg.stop()
 
 
 class OpsScopeUnit(unittest.TestCase):
