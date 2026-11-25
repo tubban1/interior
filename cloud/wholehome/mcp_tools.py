@@ -1,0 +1,100 @@
+"""ChatGPT-facing Whole-home V2 tools. Installed only behind the release flag."""
+from __future__ import annotations
+
+from mcp.types import ToolAnnotations
+from . import integration
+
+
+def register(service, base_url, run_blocking, fail):
+    def marks(title: str, readonly=False, destructive=False):
+        return ToolAnnotations(title=title, readOnlyHint=readonly,
+                               idempotentHint=readonly, destructiveHint=destructive,
+                               openWorldHint=False)
+
+    @service.tool(
+        name="plan_home", title="Explore whole-home floorplans",
+        description="Generate 2-3 ranked, validated whole-home concepts from a structured brief, with real doors, windows and approved furnishings. Does not save. State measured dimensions only if supplied; otherwise plan_basis=concept. The brief requires area, room counts and an entrance.",
+        annotations=marks("Explore whole-home floorplans", True))
+    async def plan_home(brief: dict) -> dict:
+        try:
+            result = await run_blocking(integration.propose, brief)
+            if not result.get("ok"):
+                return result
+            return {"ok": True, "saved": False, "plan_basis": result.get("plan_basis"),
+                    "brief_id": result.get("brief_id"),
+                    "ranking": result["ranking"], "variants": [
+                        {"rank": v["rank"], "variant_id": v["variant_id"],
+                         "template": v["template"], "score": v["score"],
+                         "area": v["area"], "room_counts": v["room_counts"],
+                         "gates": v["gates"], "doors": v["doors"],
+                         "asset_gaps": [dict(room=x["room"], **g)
+                                        for x in v["furnish_policy"]
+                                        for g in x.get("asset_gaps", [])]}
+                        for v in result["variants"]]}
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(
+        name="create_home", title="Create a complete whole-home project",
+        description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual.",
+        annotations=marks("Create a complete whole-home project"))
+    async def create_home(brief: dict, title: str = "", rank: int = 1) -> dict:
+        try:
+            return await run_blocking(integration.create, brief, title, rank, base_url)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(
+        name="get_home", title="Read a private whole-home project",
+        description="Read all rooms, doors/windows, furniture, and the current revision. Requires private project_key; do not share it or include it in a URL.",
+        annotations=marks("Read a private whole-home project", True))
+    async def get_home(project_id: str, project_key: str) -> dict:
+        try:
+            return await run_blocking(integration.read, project_id, project_key, base_url)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(
+        name="edit_home", title="Edit rooms and openings in a whole-home",
+        description="Modify a saved whole-home project. Get the latest revision first. operation.kind is furnish_space, set_opening, remove_opening, set_space_boundary, or replace_plan. For set_opening send an opening object with id/type/placement. Use expected_revision for conflict prevention. Other spaces are scope-protected.",
+        annotations=marks("Edit rooms and openings in a whole-home"))
+    async def edit_home(project_id: str, project_key: str, expected_revision: int,
+                        operation: dict, retry_token: str | None = None) -> dict:
+        try:
+            return await run_blocking(integration.edit, project_id, project_key,
+                                      expected_revision, operation, retry_token, base_url)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(
+        name="undo_home", title="Undo a whole-home revision",
+        description="Undo the last project change by creating a new revision. Requires secret project_key and the expected current revision.",
+        annotations=marks("Undo a whole-home revision"))
+    async def undo_home(project_id: str, project_key: str,
+                        expected_revision: int, retry_token: str | None = None) -> dict:
+        try:
+            return await run_blocking(integration.undo, project_id, project_key,
+                                      expected_revision, retry_token, base_url)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(
+        name="get_home_scene", title="Open the furnished 3D whole-home",
+        description="Return authenticated 3D Viewer URL and a truthful room/wall/opening/furniture scene. Read-only and never embeds project_key in the URL. Report asset_gaps.",
+        annotations=marks("Open the furnished 3D whole-home", True))
+    async def get_home_scene(project_id: str, project_key: str) -> dict:
+        try:
+            return await run_blocking(integration.private_scene, project_id,
+                                      project_key, base_url)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(
+        name="delete_home", title="Permanently delete a whole-home",
+        description="Permanently erase a saved private whole-home and all retained revisions. This operation cannot be undone.",
+        annotations=marks("Permanently delete a whole-home", destructive=True))
+    async def delete_home(project_id: str, project_key: str) -> dict:
+        try:
+            return await run_blocking(integration.remove, project_id, project_key)
+        except Exception as exc:
+            return fail(exc)

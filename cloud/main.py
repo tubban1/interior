@@ -270,6 +270,38 @@ def viewer_stylesheet():
 # use the exact same no-auth server, size limits and rate guards. Do not remove
 # /anonymous/mcp before an actual native ChatGPT app reconnection proves that
 # its registered URL has changed. Starlette requires specific mount first.
+# Whole-home V2 is opt-in until independent Claude review and a verified release.
+# Read-only viewer URLs use domain-separated HMAC, not the creator project key.
+if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
+    from wholehome import integration as home_v2
+
+    @app.get("/v2/view/{handle}", include_in_schema=False)
+    def home_viewer(handle: str):
+        if not home_v2.HANDLE.fullmatch(handle):
+            return Response(status_code=404)
+        return FileResponse(HERE / "ui" / "wholehome.html", media_type="text/html",
+                            headers={"Cache-Control": "no-store",
+                                     "Referrer-Policy": "no-referrer"})
+
+    @app.get("/v2/wholehome-viewer.js", include_in_schema=False)
+    def home_viewer_js():
+        return FileResponse(HERE / "public" / "wholehome-viewer.js",
+                            media_type="text/javascript",
+                            headers={"Cache-Control": "no-store"})
+
+    @app.get("/api/v2/scene/{handle}", include_in_schema=False)
+    async def authorized_home_view(handle: str, x_viewer_capability: str | None = Header(None)):
+        try:
+            result = await run_in_threadpool(home_v2.public_scene, handle, x_viewer_capability)
+            return JSONResponse(result, headers={"Cache-Control": "no-store",
+                                                  "Referrer-Policy": "no-referrer"})
+        except PermissionError:
+            return JSONResponse({"error": "VIEW_ACCESS_DENIED"}, status_code=403,
+                                headers={"Cache-Control": "no-store"})
+        except Exception:
+            return JSONResponse({"error": "VIEW_UNAVAILABLE"}, status_code=503,
+                                headers={"Cache-Control": "no-store"})
+
 app.mount("/anonymous", mcp.streamable_http_app())
 app.mount("/", mcp.streamable_http_app())
 

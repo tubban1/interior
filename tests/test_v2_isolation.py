@@ -1,10 +1,7 @@
-"""V1/V2 isolation guard for whole-home branches.
+"""V2 release-boundary guard: V1 functionality survives with the V2 flag OFF.
 
-1. Every V2 file lives under cloud/wholehome/ and is excluded from the V1
-   Vercel upload by cloud/.vercelignore.
-2. No V1 runtime/UI file references the V2 package.
-3. On a whole-home branch, the diff against origin/main touches ONLY the V2
-   allowlist; any V1 file change fails CI.
+New MCP tools and viewer routes are explicit opt-in; geometry and persistence
+remain in cloud/wholehome. No production deployment is implied by this test.
 """
 from __future__ import annotations
 
@@ -18,14 +15,18 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 V2_ALLOWLIST = (
     "cloud/wholehome/",
     "cloud/.vercelignore",
+    "cloud/anonymous_mcp.py",
+    "cloud/main.py",
+    "cloud/public/wholehome-viewer.js",
+    "cloud/ui/wholehome.html",
     "docs/wholehome/",
     "tests/test_wholehome_",
     "tests/test_v2_",
 )
 V1_FROZEN = (
-    "cloud/anonymous_mcp.py", "cloud/agent_service.py", "cloud/store.py", "cloud/engine.py",
-    "cloud/layout_planner.py", "cloud/main.py", "cloud/modern_mcp.py", "cloud/view_access.py",
-    "cloud/public/", "cloud/ui/", "cloud/interior_engine/", "cloud/migrations/", "cloud/vercel.json",
+    "cloud/agent_service.py", "cloud/store.py", "cloud/engine.py",
+    "cloud/layout_planner.py", "cloud/modern_mcp.py", "cloud/view_access.py",
+    "cloud/public/viewer.js", "cloud/public/viewer.css", "cloud/ui/viewer.html", "cloud/interior_engine/", "cloud/migrations/", "cloud/vercel.json",
     "cloud/requirements.txt", "docs/contracts/",
 )
 
@@ -59,12 +60,14 @@ def _git(*args):
 
 
 class BundleExclusion(unittest.TestCase):
-    def test_every_v2_file_is_excluded_from_v1_upload(self):
+    def test_wholehome_bundle_is_not_excluded(self):
         pats = _ignore_patterns()
-        v2 = [p.relative_to(ROOT / "cloud").as_posix() for p in (ROOT / "cloud" / "wholehome").rglob("*")
-              if p.is_file() and "__pycache__" not in p.parts]
-        self.assertTrue(v2)
-        self.assertEqual([f for f in v2 if not _ignored(f, pats)], [])
+        required = ["wholehome/wallgraph.py", "wholehome/project_store.py",
+                    "wholehome/mcp_tools.py", "public/wholehome-viewer.js"]
+        self.assertEqual([x for x in required if _ignored(x, pats)], [])
+        for name in ("main.py", "anonymous_mcp.py"):
+            body = (ROOT / "cloud" / name).read_text("utf8")
+            self.assertIn("INTERIOR_WHOLEHOME_V2_ENABLED", body)
 
     def test_v1_runtime_files_are_not_excluded(self):
         pats = _ignore_patterns()
@@ -72,9 +75,11 @@ class BundleExclusion(unittest.TestCase):
                     "interior_engine/space/layout.py", "manifest.json"):
             self.assertFalse(_ignored(rel, pats), rel)
 
-    def test_no_v2_python_outside_package(self):
-        stray = [p.relative_to(ROOT).as_posix() for p in (ROOT / "cloud").glob("*.py")
-                 if "wholehome" in p.read_text(encoding="utf-8", errors="ignore")]
+    def test_v2_only_exposed_by_explicit_bridge_modules(self):
+        allowed = {"main.py", "anonymous_mcp.py"}
+        stray = [p.name for p in (ROOT / "cloud").glob("*.py")
+                 if p.name not in allowed and
+                 "wholehome" in p.read_text(encoding="utf8",errors="ignore")]
         self.assertEqual(stray, [])
 
     def test_no_v1_file_references_v2(self):
@@ -85,7 +90,9 @@ class BundleExclusion(unittest.TestCase):
                         or "__pycache__" in path.parts):
                     continue
                 text = path.read_text(encoding="utf-8", errors="ignore")
-                if "wholehome" in text or "project_store" in text:
+                if ("wholehome" in text or "project_store" in text) and                    path.relative_to(ROOT).as_posix() not in (
+                       "cloud/main.py", "cloud/anonymous_mcp.py",
+                       "cloud/public/wholehome-viewer.js", "cloud/ui/wholehome.html"):
                     offenders.append(path.relative_to(ROOT).as_posix())
         self.assertEqual(offenders, [])
 
@@ -118,5 +125,5 @@ class FreezeRuleItself(unittest.TestCase):
 
     def test_ignore_rule_does_not_hide_similar_v1_names(self):
         pats = _ignore_patterns()
-        self.assertTrue(_ignored("wholehome/project_store.py", pats))
+        self.assertFalse(_ignored("wholehome/project_store.py", pats))
         self.assertFalse(_ignored("public/wholehome_viewer.js", pats))

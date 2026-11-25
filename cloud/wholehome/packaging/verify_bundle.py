@@ -14,6 +14,9 @@ import sys
 
 V2_REQUIRED = ("wholehome/__init__.py", "wholehome/wallgraph.py", "wholehome/validator.py",
                "wholehome/project_store.py", "wholehome/preview_app.py", "BUILD_INFO.json")
+INTEGRATED_REQUIRED = ("wholehome/mcp_tools.py", "wholehome/integration.py", "wholehome/scene.py",
+                       "wholehome/view_access.py", "wholehome/swing.py",
+                       "public/wholehome-viewer.js", "ui/wholehome.html")
 V1_REQUIRED = ("main.py", "anonymous_mcp.py", "engine.py", "store.py", "public/viewer.js")
 
 
@@ -53,6 +56,11 @@ def _strip(paths):
 def check(paths, mode: str) -> dict:
     tails = _strip(paths)
     v2_present = sorted(p for p in paths if "/wholehome/" in "/" + p)
+    if mode == "integrated":
+        required = V1_REQUIRED + V2_REQUIRED[:-1] + INTEGRATED_REQUIRED
+        missing = [r for r in required if r not in tails]
+        return {"mode": mode, "ok": not missing, "missing": missing,
+                "v2_file_count": len(v2_present)}
     if mode == "v1":
         missing = [r for r in V1_REQUIRED if r not in tails]
         ok = not v2_present and not missing
@@ -63,7 +71,7 @@ def check(paths, mode: str) -> dict:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=("v1", "v2"), required=True)
+    ap.add_argument("--mode", choices=("v1", "v2", "integrated"), required=True)
     ap.add_argument("files")
     a = ap.parse_args()
     r = check(load(pathlib.Path(a.files)), a.mode)

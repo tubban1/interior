@@ -55,15 +55,16 @@ class PackagingSplit(unittest.TestCase):
         self.assertIn("wholehome.preview_app", (self.out / "main.py").read_text())
         self.assertEqual(json.loads((self.out / "vercel.json").read_text())["framework"], "fastapi")
 
-    def test_v1_upload_set_excludes_v2_and_keeps_v1(self):
+    def test_integrated_upload_set_contains_v1_and_v2(self):
         files = v1_upload_set()
-        self.assertTrue(verify_bundle.check(files, "v1")["ok"])
-        self.assertFalse(verify_bundle.check(files, "v2")["ok"])
+        self.assertTrue(verify_bundle.check(files, "integrated")["ok"],
+                        verify_bundle.check(files, "integrated")["missing"])
 
     def test_verifier_rejects_crossed_bundles(self):
         self.assertFalse(verify_bundle.check(self.staged, "v1")["ok"])  # V2 bundle is not a valid V1 bundle
-        leaked = v1_upload_set() + ["wholehome/project_store.py"]
-        self.assertEqual(verify_bundle.check(leaked, "v1")["v2_files_found"], ["wholehome/project_store.py"])
+        integrated = v1_upload_set()
+        self.assertIn("wholehome/project_store.py", integrated)
+        self.assertFalse(verify_bundle.check(integrated, "v1")["ok"])
 
     def test_vercel_tree_format_is_flattened(self):
         tree = [{"name": "src", "type": "directory", "children": [
