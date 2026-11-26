@@ -85,6 +85,17 @@ class WholeHomeHTTP(unittest.TestCase):
         self.assertLess(script.index("(function render()"),script.index("const loader=new GLTFLoader()"))
         self.assertIn("Math.min(4,items.length)",script)
 
+    def test_embedded_editor_csp_limits_asset_hosts(self):
+        # Security review must not grant the widget access to EVERY Blob tenant.
+        import urllib.parse
+        manifest=json.loads((ROOT/"cloud/manifest.json").read_text("utf8"))
+        hosts={urllib.parse.urlsplit(a["public_url"]).hostname for a in manifest["assets"]
+               if a.get("reviewed") and a.get("public_url")}
+        self.assertEqual(hosts, {"vlwyg51hasygvszb.public.blob.vercel-storage.com"})
+        csp_source=(ROOT/"cloud/wholehome/mcp_tools.py").read_text("utf8")
+        self.assertIn("https://vlwyg51hasygvszb.public.blob.vercel-storage.com",csp_source)
+        self.assertNotIn("https://*.public.blob.vercel-storage.com",csp_source)
+
     def test_mcp_transport_uses_verified_source_not_client_claim(self):
         from wholehome import integration, source_guard
         from unittest.mock import patch
