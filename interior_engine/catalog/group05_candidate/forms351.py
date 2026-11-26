@@ -99,19 +99,36 @@ def seat_group(n,b):
         pad_height=sh-base_top
         pad_z=(base_top+sh)/2
         upholstered_seat(b,'soft.top',(0,0,pad_z),(.84,sd,pad_height),cloth)
-        edge_z=(base_top+1)/2
-        for sign in (-1,1):
-            upholstered_seat(b,'seat.side.bolster',(sign*.46,0,edge_z),(.08,1,1-base_top),cloth)
-        bolster_depth=(1-sd)/2
-        if bolster_depth>.0001:
+        # A continuous upholstered perimeter has no end-grain-like corner joints.
+        if (1-sd)*d < .9:
             for sign in (-1,1):
-                center=(0,sign*(sd+bolster_depth)/2,edge_z)
-                size=(.84,bolster_depth,1-base_top)
-                if bolster_depth*d>=1.2:
-                    upholstered_seat(b,'seat.edge.bolster',center,size,cloth)
-                else:
-                    box('seat.edge.bolster',center,size,cloth,.20)
-        frame(b,'welting',0,0,base_top,.968,.968,.014,(.018,.018),'woven')
+                upholstered_seat(b,'side.roll',(sign*.46,0,(1+base_top)/2),(.08,1,1-base_top),cloth)
+        else:
+            inner=(.415,sd/2-.003)
+            profiles=[(.15,.03),(.04,.12),(0,.40),(.12,.72),(.32,.94),(.48,1),(.70,.94),(.89,.74),(1,.46),(.97,.08)]
+            verts=[];faces=[];steps=10;count=4*(steps+1)
+            for t,elevation in profiles:
+                hw=.5*(1-t)+inner[0]*t
+                hd=.5*(1-t)+inner[1]*t
+                radius=.076*(1-t)+.042*t
+                for corner,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+                    for k in range(steps+1):
+                        angle=(corner+k/steps)*pi/2
+                        verts.append((sx*(hw-radius)+radius*cos(angle),sy*(hd-radius)+radius*sin(angle),base_top+elevation*(1-base_top)))
+            for ring in range(len(profiles)):
+                for j in range(count):
+                    k=(j+1)%count;u=ring*count;v=((ring+1)%len(profiles))*count
+                    faces.append((u+j,u+k,v+k,v+j))
+            roll=b.mesh('continuous.upholstered.roll',verts,faces,cloth)
+            for face in roll.data.polygons:face.use_smooth=True
+        mat=b.material(cloth)
+        shader=next(node for node in mat.node_tree.nodes if node.type=='BSDF_PRINCIPLED')
+        base_color=shader.inputs['Base Color'];linked=base_color.links[0].from_socket
+        mix=mat.node_tree.nodes.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.54
+        mix.inputs[2].default_value=mat.diffuse_color
+        mat.node_tree.links.new(linked,mix.inputs[1]);mat.node_tree.links.new(mix.outputs[0],base_color)
+        for node in mat.node_tree.nodes:
+            if node.type=='BUMP':node.inputs['Strength'].default_value*=.48
     elif n==355:
         for x in (-.414,.414):
             for y in (-.373,.373):box('plinth.foot',(x,y,.057),(.036,.064,.114),wood)
