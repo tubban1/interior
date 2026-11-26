@@ -126,7 +126,10 @@ async def bounds_and_rate(request:Request,call_next):
     source_token = None
     if public_mcp and os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
         from wholehome import source_guard
-        source_token = source_guard.set_from_request(request)
+        # The body was already buffered (size-capped) above; only a tools/call
+        # _meta subject from attested ChatGPT egress is ever trusted.
+        source_token = source_guard.set_from_request(
+            request, getattr(request, "_body", None) if request.method == "POST" else None)
     try:
         if public_mcp and request.headers.get("Mcp-Protocol-Version")=="2026-07-28":
             response=await modern_mcp.handle(request,mcp)

@@ -16,6 +16,7 @@ V2_REQUIRED = ("wholehome/__init__.py", "wholehome/wallgraph.py", "wholehome/val
                "wholehome/project_store.py", "wholehome/preview_app.py", "BUILD_INFO.json")
 INTEGRATED_REQUIRED = ("wholehome/mcp_tools.py", "wholehome/integration.py", "wholehome/scene.py",
                        "wholehome/view_access.py", "wholehome/swing.py",
+                       "wholehome/source_guard.py", "wholehome/chatgpt_egress.json",
                        "public/wholehome-viewer.js", "ui/wholehome.html")
 V1_REQUIRED = ("main.py", "anonymous_mcp.py", "engine.py", "store.py", "public/viewer.js")
 

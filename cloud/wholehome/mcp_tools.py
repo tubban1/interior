@@ -37,7 +37,7 @@ def register(service, base_url, run_blocking, fail):
 
     @service.tool(
         name="create_home", title="Create a complete whole-home project",
-        description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual. Projects are retained for 30 days since creation or the last edit, then expire. Each trusted network source has a limited number of active projects; no other user's project is evicted. For safe retries pass an unchanged 32+ character cryptographically random base64url retry_token.",
+        description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual. Projects are retained for 30 days since creation or the last edit, then expire. Each ChatGPT user (or other verified network source) has a limited number of active projects; no other user's project is evicted. For safe retries pass an unchanged 32+ character cryptographically random base64url retry_token.",
         annotations=marks("Create a complete whole-home project"))
     async def create_home(brief: WholeHomeBrief, title: str = "", rank: int = 1,
                           retry_token: str | None = None) -> dict:

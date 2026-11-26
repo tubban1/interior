@@ -11,6 +11,7 @@ import copy
 import glob
 import json
 import os
+import secrets
 import pathlib
 import shutil
 import subprocess
@@ -124,9 +125,9 @@ class ProjectStoreRealPostgres(unittest.TestCase):
                          "AUTH_IDENTITY_MISSING")
 
     def test_anonymous_capability(self):
-        p, key = self.ps.create_anonymous(copy.deepcopy(PLAN), "anon", source_hash="a"*64)
+        p, key = self.ps.create_anonymous(copy.deepcopy(PLAN), "anon", source_hash=secrets.token_hex(32))
         self.assertEqual(self.ps.get(p["project_id"], anonymous_key=key)["revision"], 1)
-        other = self.ps.create_anonymous(copy.deepcopy(PLAN), "other", source_hash="a"*64)[1]
+        other = self.ps.create_anonymous(copy.deepcopy(PLAN), "other", source_hash=secrets.token_hex(32))[1]
         for bad in (other, "idk1_short", "not-a-key"):
             self.assertEqual(self.code(self.ps.get, p["project_id"], anonymous_key=bad), "PROJECT_ACCESS_DENIED")
         self.assertEqual(self.code(self.ps.get, p["project_id"], owner_id=OWNER_A), "PROJECT_ACCESS_DENIED")
@@ -402,7 +403,8 @@ class ProjectStoreRealPostgres(unittest.TestCase):
     def test_anonymous_source_quota_preserves_live_unedited_and_edited_projects(self):
         # Source A rotates random keys, and edits them. Neither changes the
         # trusted network-source quota; source B must still be able to create.
-        source_a, source_b = "a"*64, "b"*64
+        # Fresh sources: this shared test database also holds earlier tests' projects.
+        source_a, source_b = secrets.token_hex(32), secrets.token_hex(32)
         with mock.patch.object(self.ps, "SOURCE_PROJECT_LIMIT", 2):
             first, key_a = self.ps.create_anonymous(copy.deepcopy(PLAN), "A normal concept",
                                                     source_hash=source_a)

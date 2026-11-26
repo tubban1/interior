@@ -25,6 +25,7 @@ import copy
 import hashlib
 import hmac
 import json
+import logging
 from datetime import datetime, timezone
 import re
 import secrets
@@ -39,8 +40,10 @@ import anonymous_access  # V1, read-only use
 import store as v1_store  # V1, read-only use: connection + anonymous owner digest
 
 CloudError = engine.CloudError
+_log = logging.getLogger("interior.wholehome")
 PROJECT_CAPACITY = 1000
-SOURCE_PROJECT_LIMIT = 20  # per trusted network source, including edited projects
+CAPACITY_WARN_RATIO = 0.8
+SOURCE_PROJECT_LIMIT = 20  # per trusted source (ChatGPT subject or IP / IPv6 /64), incl. edited
 REVISION_LIMIT = 30
 RECEIPT_TTL_DAYS = 30
 TTL = "30 days"
@@ -198,10 +201,14 @@ def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key
                         (source_hash,))
             if cur.fetchone()["n"] >= SOURCE_PROJECT_LIMIT:
                 raise CloudError("SOURCE_PROJECT_LIMIT",
-                                 "This network source has reached its active whole-home project limit; "
+                                 "This source has reached its active whole-home project limit; "
                                  "delete an unused project or wait for expiration")
         cur.execute("SELECT count(*) AS n FROM wholehome_projects WHERE expires_at>now()")
-        if cur.fetchone()["n"] >= PROJECT_CAPACITY:
+        active = cur.fetchone()["n"]
+        if active >= CAPACITY_WARN_RATIO * PROJECT_CAPACITY:
+            # Operational alert hook: log drains / Vercel alerts match this line.
+            _log.warning("wholehome capacity high: active=%d capacity=%d", active, PROJECT_CAPACITY)
+        if active >= PROJECT_CAPACITY:
             raise CloudError("PROJECT_CAPACITY",
                              "Whole-home project capacity reached; existing projects are preserved")
         cur.execute(
