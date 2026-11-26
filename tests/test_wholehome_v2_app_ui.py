@@ -55,6 +55,12 @@ class WholeHomeChatGPTUI(unittest.TestCase):
         self.assertIn(r"\u53a8\u623f",js)
         self.assertIn(r"\u6c34\u69fd",js)
         self.assertIn(r"\u7076\u5177",js)
+        editor=(ROOT/"cloud/wholehome/ui/wholehome-card-v1.html").read_text("utf8")
+        self.assertIn('id="saveItem"',editor)
+        self.assertIn('"move_furniture"',editor)
+        self.assertIn('id="itemX"',editor)
+        self.assertIn('id="itemY"',editor)
+
 
     def test_v1_has_no_v2_editor_resource(self):
         with patch.dict(os.environ,{"INTERIOR_WHOLEHOME_V2_ENABLED":"0"}):

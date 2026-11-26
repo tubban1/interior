@@ -74,6 +74,14 @@ class FurnishSpace(BaseModel):
     space_id: str
     furnish: FurnishRequest | None = None
 
+class MoveFurniture(BaseModel):
+    kind: Literal["move_furniture"]
+    space_id: str
+    item_id: str
+    position_floor_cm: list[float] = Field(
+        min_length=2, max_length=2,
+        description="Real-world furniture center [x,y] in cm, verified against V1 collision rules")
+
 class OpeningInput(BaseModel):
     model_config=ConfigDict(extra="allow")
     id: str
@@ -100,7 +108,7 @@ class ReplacePlan(BaseModel):
     kind: Literal["replace_plan"]
     plan: dict[str,Any]
 
-HomeOperation=Annotated[FurnishSpace|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,
+HomeOperation=Annotated[FurnishSpace|MoveFurniture|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,
                        Field(discriminator="kind")]
 
 def as_dict(value):

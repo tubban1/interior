@@ -182,6 +182,30 @@ class ProjectStoreRealPostgres(unittest.TestCase):
         self.assertEqual(r3["op"]["affected_spaces"], ["bedroom", "living"])
         self.assertEqual(r3["space_digests"]["study"], r2["space_digests"]["study"])
 
+    def test_move_furniture_persists_and_undo_restores_original_position(self):
+        project = self.new()
+        pid = project["project_id"]
+        before = self.ps.get(pid, owner_id=OWNER_A)
+        room = next(x for x in before["result"]["rooms"] if x["id"]=="living")
+        item = next(x for x in room["furnishing"]["items"] if x["id"]=="armchair")
+        original = item["position_floor_cm"][:2]
+        target = [original[0]+2, original[1]+2]
+        moved = self.ps.mutate(pid, {"kind":"move_furniture",
+            "space_id":"living", "item_id":"armchair", "position_floor_cm":target},
+            1, owner_id=OWNER_A)
+        self.assertEqual(moved["revision"], 2)
+        reloaded = self.ps.get(pid, owner_id=OWNER_A)
+        self.assertEqual(reloaded["revision"],2)
+        living = next(x for x in reloaded["result"]["rooms"] if x["id"]=="living")
+        current = next(x for x in living["furnishing"]["items"] if x["id"]=="armchair")
+        self.assertEqual(current["position_floor_cm"][:2],target)
+        undone=self.ps.undo(pid,2,owner_id=OWNER_A)
+        self.assertEqual(undone["revision"],3)
+        restored=next(x for x in self.ps.get(pid,owner_id=OWNER_A)["result"]["rooms"]
+                      if x["id"]=="living")
+        armchair=next(x for x in restored["furnishing"]["items"] if x["id"]=="armchair")
+        self.assertEqual(armchair["position_floor_cm"][:2],original)
+
     def test_expected_revision_required_and_stale_rejected(self):
         p = self.new()
         op = {"kind": "remove_opening", "opening_id": "win_study"}

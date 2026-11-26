@@ -45,7 +45,10 @@ def project(result: dict, plan: dict | None = None) -> dict:
             items.append({
                 "room_id": room["id"], "id": it["id"], "family": it.get("family"),
                 "form": it.get("form"), "glb_url": uri,
-                "asset_id": it.get("asset_id"),
+                "asset_id": it.get("asset_id"), "mount": it.get("mount"),
+                "editable": (it.get("mount") == "floor" and
+                             any(row["id"] == it["id"] for row in room["v1_scene_items"])),
+                "extent_xy_cm": it.get("extent_xy_cm"),
                 "position_cm": it["position_floor_cm"],
                 "rotation_deg": it.get("rotation_deg", 0),
             })

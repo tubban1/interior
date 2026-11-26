@@ -57,6 +57,11 @@ KITCHEN_MODULES = (  # role, (family, form), required; order = run order from th
     ("prep_base", ("kitchen_base", "door"), True),
     ("cook_base", ("kitchen_base", "door"), True),
 )
+# Verified kitchen stations are installed only if a reviewed published
+# cabinet declares a measured worktop and (for sinks) an actual cutout.
+# With today's 335 assets the required surfaces do not exist, so asset_gaps
+# remain truthful. When supplier QA publishes correct GLB+metadata, the same
+# V2 planner can compile mounts without faking any 3D geometry.
 # Functions with no published host surface; reserved on the named base.
 KITCHEN_STATIONS = (
     {"station": "sink", "on": "sink_base", "wanted_asset": ["kitchen_sink", "single_bowl"],
@@ -88,6 +93,65 @@ def _asset(fam_form):
 def _size(fam_form):
     w, d, h = _asset(fam_form)["bbox"]["size"]
     return float(w), float(d), float(h)
+
+
+def _verified_kitchen_station(host_asset, guest_asset, station):
+    """Reject surface metadata that cannot physically fit the published guest."""
+    surfaces = host_asset.get("metadata", {}).get("support_surfaces") or []
+    hw, hd, _ = (float(v) for v in host_asset["bbox"]["size"])
+    gw, gd, _ = (float(v) for v in guest_asset["bbox"]["size"])
+    for surface in surfaces:
+        if not isinstance(surface, dict) or surface.get("installation_verified") is not True:
+            continue
+        size=surface.get("size_cm")
+        if (not isinstance(size, list) or len(size) != 2 or
+                any(type(v) not in (float,int) or v <= 0 for v in size)):
+            continue
+        if size[0] > hw + 0.01 or size[1] > hd + 0.01:
+            continue
+        if size[0]+0.01 < gw or size[1]+0.01 < gd:
+            continue
+        if station == "sink":
+            cut=surface.get("cutout_cm")
+            if (not isinstance(cut,list) or len(cut)!=2 or
+                    any(type(v) not in (int,float) or v<=0 for v in cut) or
+                    cut[0] > size[0] or cut[1] > size[1] or
+                    cut[0]+0.01 < gw or cut[1]+0.01 < gd):
+                continue
+        if surface.get("kind") not in ("worktop", "countertop"):
+            continue
+        return True
+    return False
+
+
+def _install_published_kitchen_stations(rows, compiled, space, plan_id, room_id):
+    base_rows=list(rows)
+    for station in KITCHEN_STATIONS:
+        guest_ff=tuple(station["wanted_asset"])
+        host=next((x for x in rows if x["id"]==station["on"]),None)
+        if host is None:
+            continue
+        try:
+            host_asset=engine.find_asset(host["family"],host["form"],host.get("params",{}))
+            guest_asset=_asset(guest_ff)
+        except (engine.CloudError,_Fail):
+            continue
+        if _verified_kitchen_station(host_asset,guest_asset,station["station"]):
+            base_rows.append(_item(station["station"],guest_ff,
+                                   {"on":station["on"],"at":"center"}))
+    if len(base_rows)==len(rows):
+        return rows,compiled
+    candidate={"version":"1.0","id":f"{plan_id}_{room_id}","space":space,
+               "items":base_rows,"intent":{"notes":"verified kitchen installation"}}
+    try:
+        result=engine.compile_scene(candidate)
+        if result["validation"].get("ok"):
+            return base_rows,result
+    except (engine.CloudError,TypeError,ValueError,KeyError):
+        pass
+    # Failed mounting is never treated as success: preserve the valid base
+    # layout, report real asset gaps, and await corrected supplier evidence.
+    return rows,compiled
 
 
 # --------------------------------------------------------------------------- local frame
@@ -380,6 +444,9 @@ def furnish(plan_id: str, room: dict, space: dict, origin, recipe: str) -> dict:
             if not val.get("ok"):
                 last = sorted({e.get("code") for e in val.get("errors", [])})
                 continue
+            if recipe=="v2_kitchen_run":
+                rows,compiled=_install_published_kitchen_stations(
+                    rows, compiled, space, plan_id, room["id"])
             return _result(recipe, rows, compiled, r, origin, tried, local)
         raise _Fail("FIXTURE_LAYOUT_UNSATISFIABLE",
                     f"no {recipe} layout satisfies the reservations, walkability and V1 validation",
@@ -417,10 +484,12 @@ def _result(recipe, rows, compiled, book, origin, tried, local):
     if recipe == "v2_kitchen_run":
         for s in KITCHEN_STATIONS:
             host = by_id[s["on"]]
+            installed = s["station"] in by_id
             stations.append({"station": s["station"], "on": s["on"], "footprint_floor_cm": host["footprint_floor_cm"],
-                             "status": "reserved_asset_gap"})
-            gaps.append({"station": s["station"], "code": s["gap"], "wanted_asset": s["wanted_asset"],
-                         "reason": s["reason"]})
+                             "status": "installed_verified" if installed else "reserved_asset_gap"})
+            if not installed:
+                gaps.append({"station": s["station"], "code": s["gap"], "wanted_asset": s["wanted_asset"],
+                             "reason": s["reason"]})
     val = compiled["validation"]
     return {
         "status": "ok" if val.get("ok") else "invalid",

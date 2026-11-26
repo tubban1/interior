@@ -68,7 +68,7 @@ class WholeHomeBoundary(unittest.TestCase):
             self.assertIn("bathroom", room_props)
         operation = tools["edit_home"].inputSchema["properties"]["operation"]
         self.assertEqual(operation["discriminator"]["propertyName"], "kind")
-        self.assertEqual(len(operation["oneOf"]), 5)
+        self.assertEqual(len(operation["oneOf"]), 6)
 
     def test_signed_link_is_readonly_and_domain_separated(self):
         with patch.dict(os.environ, {"INTERIOR_VIEW_SIGNING_KEY": "qa-secret-" * 7}):

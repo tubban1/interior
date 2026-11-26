@@ -26,13 +26,21 @@ def furnish(plan_id: str, room: dict, space: dict, origin) -> dict:
     if spec.get("v2_recipe"):  # M2 phase 2: V2-only fixture rooms (V1 RECIPES untouched)
         from . import fixtures
         return fixtures.furnish(plan_id, room, space, origin, spec["v2_recipe"])
-    result = layout_planner.plan(spec["request"], space, spec.get("brief"))
-    if not result.get("ok"):
-        return {"status": "failed", "reason": result.get("reason"),
-                "unmet_requirements": result.get("unmet_requirements", []),
-                "candidates_checked": result.get("candidates_checked"), "items": []}
+    if "explicit_items" in spec:
+        rows = spec["explicit_items"]
+        if not (isinstance(rows, list) and 1 <= len(rows) <= 30):
+            raise engine.CloudError("INVALID_FURNITURE_MOVE",
+                                    "Editable furniture list must contain 1-30 reviewed items")
+        result = {"ok": True, "items": rows, "recipe": "v2_manual",
+                  "strategy": "server_verified_editor", "candidates_checked": 1}
+    else:
+        result = layout_planner.plan(spec["request"], space, spec.get("brief"))
+        if not result.get("ok"):
+            return {"status": "failed", "reason": result.get("reason"),
+                    "unmet_requirements": result.get("unmet_requirements", []),
+                    "candidates_checked": result.get("candidates_checked"), "items": []}
     scene = {"version": "1.0", "id": f"{plan_id}_{room['id']}", "space": space,
-             "items": result["items"], "intent": {"notes": spec["request"]}}
+             "items": result["items"], "intent": {"notes": spec.get("request", "Verified editor")}}
     compiled = engine.compile_scene(scene)  # authoritative V1 compile of the chosen candidate
     ox, oy = origin
     items = []

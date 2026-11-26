@@ -10,12 +10,13 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 
 from .furnish import engine  # V1 CloudError via the same import path
 
 CloudError = engine.CloudError
 ALL = "*"
-KINDS = ("furnish_space", "set_opening", "remove_opening", "set_space_boundary", "replace_plan")
+KINDS = ("furnish_space", "move_furniture", "set_opening", "remove_opening", "set_space_boundary", "replace_plan")
 
 
 def _space(plan, sid):
@@ -54,6 +55,52 @@ def apply(plan: dict, result: dict, op: dict):
         else:
             s["furnish"] = copy.deepcopy(fz)
         return new, {s["id"]}, None
+    if kind == "move_furniture":
+        sid, iid = op.get("space_id"), op.get("item_id")
+        target = op.get("position_floor_cm")
+        if (not isinstance(sid, str) or not isinstance(iid, str) or
+                not isinstance(target, list) or len(target) != 2 or
+                any(type(x) not in (int, float) or not math.isfinite(x)
+                    for x in target)):
+            raise CloudError("INVALID_FURNITURE_MOVE",
+                             "space_id, item_id and finite floor [x,y] in cm are required")
+        space = _space(new, sid)
+        current = next((r for r in result.get("rooms", []) if r["id"] == sid), None)
+        if current is None or not current.get("v1_scene_items"):
+            raise CloudError("FURNITURE_EDIT_UNSUPPORTED",
+                             "This room has no editable V1 furnishing recipe", reference=sid)
+        from .furnish import engine
+        rows = copy.deepcopy(current["v1_scene_items"])
+        row = next((x for x in rows if x["id"] == iid), None)
+        if row is None:
+            raise CloudError("UNKNOWN_FURNITURE", "Furniture not found in room", reference=iid)
+        asset = engine.find_asset(row["family"], row["form"], row.get("params", {}))
+        if asset.get("metadata", {}).get("mount", "floor") != "floor":
+            raise CloudError("FURNITURE_EDIT_UNSUPPORTED",
+                             "Direct dragging is only permitted for floor-mounted furniture")
+        origin = current["local_origin_cm"]
+        local = [float(target[0]) - origin[0], float(target[1]) - origin[1]]
+        layout = engine.make_space(current["v1_space"])
+        zone = next((z for z in layout["zones"] if z["id"] == "zone_01"), None)
+        if zone is None:
+            raise CloudError("FURNITURE_EDIT_UNSUPPORTED", "Editable floor zone is missing")
+        verts = zone["polygon_cm"]
+        center = [sum(pt[axis] for pt in verts) / len(verts) for axis in (0, 1)]
+        offset = [round(local[i] - center[i], 3) for i in (0, 1)]
+        if any(abs(v) > 2000 for v in offset):
+            raise CloudError("INVALID_FURNITURE_MOVE", "Requested position is out of bounds")
+        row["place"] = {"zone": "zone_01", "at": "editor", "offset_cm": offset}
+        original = next((x for x in current["furnishing"].get("items", [])
+                         if x["id"] == iid), None)
+        if original:
+            yaw = float(original.get("rotation_deg", 0))
+            if abs(yaw / 90 - round(yaw / 90)) < 1e-5:
+                row["rotation"] = {"yaw_quadrant": int(round(yaw / 90)) % 4}
+        # Never bypass the V1 compiler: the persisted explicit_items are
+        # recompiled on every edit/undo and checked against all G1-G8 gates.
+        space["furnish"] = {"request": "Verified furniture layout",
+                            "explicit_items": rows}
+        return new, {sid}, None
     if kind == "set_opening":
         o = op.get("opening")
         if not isinstance(o, dict) or not isinstance(o.get("id"), str):

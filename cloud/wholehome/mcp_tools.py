@@ -81,7 +81,7 @@ def register(service, base_url, run_blocking, fail):
 
     @service.tool(
         name="edit_home", title="修改全屋房间、门窗与家具",
-        description="修改已保存的全屋项目。先用 get_home 获取最新版本，expected_revision 防止编辑冲突。operation.kind 可选 furnish_space（家具）、set_opening（门窗）、remove_opening（删除门窗）、set_space_boundary（调整房间边界）、replace_plan（替换方案）。示例：{'kind':'remove_opening','opening_id':'window_living'}。set_opening 需提供 id、type、width_cm 以及 wall/between 位置。未授权房间须保持不变。",
+        description="修改已保存的全屋项目。先用 get_home 获取最新版本，expected_revision 防止编辑冲突。operation.kind 可选 furnish_space?move_furniture???????????（家具）、set_opening（门窗）、remove_opening（删除门窗）、set_space_boundary（调整房间边界）、replace_plan（替换方案）。示例：{'kind':'remove_opening','opening_id':'window_living'}。set_opening 需提供 id、type、width_cm 以及 wall/between 位置。未授权房间须保持不变。",
         annotations=marks("修改全屋房间、门窗与家具", destructive=True))
     async def edit_home(project_id: str, project_key: str, expected_revision: int,
                         operation: HomeOperation, retry_token: str | None = None) -> dict:
