@@ -98,7 +98,6 @@ def seat_group(n,b):
         box('seat.base',(0,0,(.11+base_top)/2),(.96,.96,base_top-.11),cloth,.17)
         pad_height=sh-base_top
         pad_z=(base_top+sh)/2
-        from .finishes import upholstered_seat
         upholstered_seat(b,'soft.top',(0,0,pad_z),(.84,sd,pad_height),cloth)
         edge_z=(base_top+1)/2
         for sign in (-1,1):
