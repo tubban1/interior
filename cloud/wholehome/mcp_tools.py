@@ -16,8 +16,8 @@ def register(service, base_url, run_blocking, fail):
                                openWorldHint=False)
 
     @service.resource(
-        HOME_CARD_URI, name="Interior validated whole-home editor",
-        description="2D/3D whole-home with server-validated room, door and window edits",
+        HOME_CARD_URI, name="Interior 全屋交互设计器",
+        description="在 ChatGPT 内查看 2D/3D 全屋，门窗和房间修改由服务端验收保存",
         mime_type="text/html;profile=mcp-app",
         meta={"ui": {"prefersBorder": True,
                      "csp": {"connectDomains": [
@@ -32,9 +32,9 @@ def register(service, base_url, run_blocking, fail):
                 "wholehome-card-v1.html").read_text(encoding="utf-8")
 
     @service.tool(
-        name="plan_home", title="Explore whole-home floorplans",
-        description="Generate 2-3 ranked, validated whole-home concepts from a structured brief, with real doors, windows and approved furnishings. Does not save. State measured dimensions only if supplied; otherwise plan_basis=concept. Example brief: {'schema':'interior.wholehome.brief.v0','target_area_m2':200,'rooms':{'entry':1,'living':1,'dining':1,'kitchen':1,'master_bedroom':1,'bedroom':3,'bathroom':2},'variants':3}.",
-        annotations=marks("Explore whole-home floorplans", True))
+        name="plan_home", title="生成并比较全屋方案",
+        description="根据结构化需求生成 2–3 套按评分排序的全屋概念方案，包含门窗、已发布家具和布局验证。本工具不保存项目；只有用户提供实测尺寸时才声称为实测，否则 plan_basis=concept。示例 brief：{'schema':'interior.wholehome.brief.v0','target_area_m2':200,'rooms':{'entry':1,'living':1,'dining':1,'kitchen':1,'master_bedroom':1,'bedroom':3,'bathroom':2},'variants':3}。",
+        annotations=marks("生成并比较全屋方案", True))
     async def plan_home(brief: WholeHomeBrief) -> dict:
         try:
             result = await run_blocking(integration.propose, as_dict(brief))
@@ -55,10 +55,10 @@ def register(service, base_url, run_blocking, fail):
             return fail(exc)
 
     @service.tool(
-        name="create_home", title="Create a complete whole-home project",
-        description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual. Projects are retained for 30 days since creation or the last edit, then expire. Each ChatGPT user (or other verified network source) has a limited number of active projects; no other user's project is evicted. After creation call get_home_scene to display the interactive in-chat editor. For safe retries pass an unchanged 32+ character cryptographically random base64url retry_token.",
+        name="create_home", title="创建并保存全屋设计",
+        description="按排名创建一套全新私人全屋项目。首次返回 project_id 和只显示一次的秘密 project_key，后续编辑必须提供此密钥，绝不能公开或放入 URL。Viewer 链接只包含独立签名的只读凭证。概念方案不得冒充实测施工图。项目从创建或最后编辑起保留 30 天；按用户/可信网络来源限额，不会挤掉其他人的项目。创建后调用 get_home_scene 打开 ChatGPT 内交互式编辑器。需要安全重试时，使用不变且随机的长度至少 32 的 base64url retry_token。",
         meta={"ui": {"resourceUri": HOME_CARD_URI}},
-        annotations=marks("Create a complete whole-home project"))
+        annotations=marks("创建并保存全屋设计"))
     async def create_home(brief: WholeHomeBrief, title: str = "", rank: int = 1,
                           retry_token: str | None = None) -> dict:
         try:
@@ -70,9 +70,9 @@ def register(service, base_url, run_blocking, fail):
             return fail(exc)
 
     @service.tool(
-        name="get_home", title="Read a private whole-home project",
-        description="Read all rooms, doors/windows, furniture, and the current revision. Requires private project_key; do not share it or include it in a URL.",
-        annotations=marks("Read a private whole-home project", True))
+        name="get_home", title="读取已保存的全屋项目",
+        description="读取私人全屋项目中的房间、门窗、家具及当前版本号。必须提供项目密钥 project_key，不得分享或放入 URL。",
+        annotations=marks("读取已保存的全屋项目", True))
     async def get_home(project_id: str, project_key: str) -> dict:
         try:
             return await run_blocking(integration.read, project_id, project_key, base_url)
@@ -80,9 +80,9 @@ def register(service, base_url, run_blocking, fail):
             return fail(exc)
 
     @service.tool(
-        name="edit_home", title="Edit rooms and openings in a whole-home",
-        description="Modify a saved whole-home project. Get the latest revision first. operation.kind is furnish_space, set_opening, remove_opening, set_space_boundary, or replace_plan. Example: {'kind':'remove_opening','opening_id':'window_living'}. For set_opening send an opening object with id/type/width_cm and wall/between placement. Use expected_revision for conflict prevention. Other spaces are scope-protected.",
-        annotations=marks("Edit rooms and openings in a whole-home", destructive=True))
+        name="edit_home", title="修改全屋房间、门窗与家具",
+        description="修改已保存的全屋项目。先用 get_home 获取最新版本，expected_revision 防止编辑冲突。operation.kind 可选 furnish_space（家具）、set_opening（门窗）、remove_opening（删除门窗）、set_space_boundary（调整房间边界）、replace_plan（替换方案）。示例：{'kind':'remove_opening','opening_id':'window_living'}。set_opening 需提供 id、type、width_cm 以及 wall/between 位置。未授权房间须保持不变。",
+        annotations=marks("修改全屋房间、门窗与家具", destructive=True))
     async def edit_home(project_id: str, project_key: str, expected_revision: int,
                         operation: HomeOperation, retry_token: str | None = None) -> dict:
         try:
@@ -92,9 +92,9 @@ def register(service, base_url, run_blocking, fail):
             return fail(exc)
 
     @service.tool(
-        name="undo_home", title="Undo a whole-home revision",
-        description="Undo the last project change by creating a new revision. Requires secret project_key and the expected current revision.",
-        annotations=marks("Undo a whole-home revision", destructive=True))
+        name="undo_home", title="撤销上一次全屋修改",
+        description="撤销上一次全屋修改并创建新的版本记录。必须提供 project_key 和当前 expected_revision。",
+        annotations=marks("撤销上一次全屋修改", destructive=True))
     async def undo_home(project_id: str, project_key: str,
                         expected_revision: int, retry_token: str | None = None) -> dict:
         try:
@@ -104,10 +104,10 @@ def register(service, base_url, run_blocking, fail):
             return fail(exc)
 
     @service.tool(
-        name="get_home_scene", title="Open the furnished 3D whole-home",
-        description="Return authenticated 3D Viewer URL and a truthful room/wall/opening/furniture scene. Read-only and never embeds project_key in the URL. Report asset_gaps.",
+        name="get_home_scene", title="打开全屋 3D 设计器",
+        description="返回经过验证的 3D 场景和只读 Viewer 链接，包含真实的房间、墙体、门窗、家具与资产缺口 asset_gaps。Viewer 链接绝不包含 project_key。本工具在 ChatGPT 内打开交互式全屋设计组件。",
         meta={"ui": {"resourceUri": HOME_CARD_URI}},
-        annotations=marks("Open the furnished 3D whole-home", True))
+        annotations=marks("打开全屋 3D 设计器", True))
     async def get_home_scene(project_id: str, project_key: str) -> dict:
         try:
             return await run_blocking(integration.private_scene, project_id,
@@ -116,9 +116,9 @@ def register(service, base_url, run_blocking, fail):
             return fail(exc)
 
     @service.tool(
-        name="delete_home", title="Permanently delete a whole-home",
-        description="Permanently erase a saved private whole-home and all retained revisions. This operation cannot be undone.",
-        annotations=marks("Permanently delete a whole-home", destructive=True))
+        name="delete_home", title="永久删除全屋项目",
+        description="永久删除私人全屋项目和全部修订记录，不可撤销。",
+        annotations=marks("永久删除全屋项目", destructive=True))
     async def delete_home(project_id: str, project_key: str) -> dict:
         try:
             return await run_blocking(integration.remove, project_id, project_key)

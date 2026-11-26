@@ -14,7 +14,12 @@ async function initialize(){
  if(data.schema!=="interior.wholehome.scene.v2")throw Error("当前场景数据版本不兼容");
  document.getElementById("summary").textContent=data.rooms.length+" 间房间 · "+data.openings.length+" 处门窗 · "+data.items.length+" 件已发布家具模型";
  for(const room of data.rooms){const li=document.createElement("li"),name=document.createElement("span"),area=document.createElement("small");name.textContent=room.name||room.id;area.textContent=room.net_area_m2.toFixed(1)+" ㎡";li.append(name,area);roomsEl.append(li);}
- document.getElementById("gaps").textContent=data.asset_gaps.length?data.asset_gaps.map(x=>x.room+": "+(x.station||x.item||x.code||"模型暂不可用")).join("; "):"暂无模型缺口";
+ const roomLabels={kitchen:"\u53a8\u623f",bathroom:"\u536b\u751f\u95f4",living:"\u5ba2\u5385",dining:"\u9910\u5385",bedroom:"\u5367\u5ba4"};
+ const assetLabels={sink:"\u6c34\u69fd",cooking:"\u7076\u5177",cooktop:"\u7076\u5177",faucet:"\u6c34\u9f99\u5934",countertop:"\u53f0\u9762"};
+ document.getElementById("gaps").textContent=data.asset_gaps.length?data.asset_gaps.map(x=>
+   (roomLabels[x.room]||x.room||"\u7a7a\u95f4")+": "+
+   (assetLabels[x.station]||assetLabels[x.item]||x.station||x.item||x.code||"\u6a21\u578b\u6682\u4e0d\u53ef\u7528")
+ ).join("; "):"\u6682\u65e0\u6a21\u578b\u7f3a\u53e3";
  const scene=new THREE.Scene();scene.background=new THREE.Color("#e9edf0");
  const camera=new THREE.PerspectiveCamera(45,1,.05,500);
  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;stage.appendChild(renderer.domElement);

@@ -37,6 +37,25 @@ class WholeHomeChatGPTUI(unittest.TestCase):
             self.assertNotIn("project_key=",html)
         asyncio.run(audit())
 
+    def test_v2_tool_labels_and_public_viewer_are_chinese(self):
+        import asyncio
+        with patch.dict(os.environ, {"INTERIOR_WHOLEHOME_V2_ENABLED": "1"}):
+            service=create_server("https://preview.example")
+        async def check():
+            tools={t.name:t for t in await service.list_tools()}
+            for name in ("plan_home","create_home","get_home","edit_home",
+                         "undo_home","get_home_scene","delete_home"):
+                self.assertIn("\u5168\u5c4b", tools[name].title)
+                self.assertIn("\u5168\u5c4b", tools[name].description)
+        asyncio.run(check())
+        html=(ROOT/"cloud/ui/wholehome.html").read_text("utf8")
+        self.assertIn("\u623f\u95f4\u4e0e\u5bb6\u5177",html)
+        self.assertNotIn("Loading verified project",html)
+        js=(ROOT/"cloud/public/wholehome-viewer.js").read_text("utf8")
+        self.assertIn(r"\u53a8\u623f",js)
+        self.assertIn(r"\u6c34\u69fd",js)
+        self.assertIn(r"\u7076\u5177",js)
+
     def test_v1_has_no_v2_editor_resource(self):
         with patch.dict(os.environ,{"INTERIOR_WHOLEHOME_V2_ENABLED":"0"}):
             service=create_server("https://preview.example")
