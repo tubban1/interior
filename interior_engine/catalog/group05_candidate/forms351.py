@@ -57,11 +57,10 @@ def seat_group(n,b):
         box('upholstery.plinth',(0,.015,(sh-.105+.11)/2),(.99,.94,sh-.105-.11),wood)
         box('back.carcase',(0,.444,.53),(.99,.112,.94),wood,.04)
         for j in range(3):
-            upholstered_seat(b, f'seat.cushion.{j}', ((j-1)/3, -.5+sd/2, sh-.055), (.328, sd, .11), cloth)
-            box(f'back.pad.{j}',((j-1)/3,.327,(sh+1)/2),(.329,.16,1-sh),cloth,.22)
-        for j in (1,2,4,5,7,8):
-            x=-.5+j/9
-            box('back.channel.welt',(x,.244,.75),(.002,.018,.43),cloth,.3)
+            center=(j-1)/3
+            upholstered_seat(b, f'seat.cushion.{j}', (center,-.5+sd/2,sh-.055), (.328,sd,.11),cloth)
+            box(f'back.mount.{j}',(center,.387,(sh+1)/2),(.29,.05,1-sh-.04),wood,.10)
+            box(f'back.pad.{j}',(center,.32,(sh+1)/2-.012),(.326,.166,1-sh+.024),cloth,.32)
     elif n==352:
         for sign in (-1,1):
             # Wide trestles are joined by a stretcher which passes through each transverse leg.
@@ -78,18 +77,18 @@ def seat_group(n,b):
         for x in (-1,1):
             for y in (-1,1):
                 foot = (x*.448,y*.465,.013)
-                box('leg.glide',foot,(.083,.07,.026),wood,.08)
+                cyl('leg.glide',foot,(.074,.070,.026),'smoked_oak','Z',24)
                 upper_y = rear+.062 if y>0 else rear-sd+.075
-                rod('tapered.leg',foot,(x*.34,upper_y,sh-.06),.035,wood)
-            rod('back.stile',(x*.34,rear+.061,sh-.088),(x*.37,.455,.975),.030,wood)
-        frame(b,'seat.apron',0,rear-sd/2,sh-.092,.78,sd-.055,.072,(.055,.055),wood)
-        upholstered_seat(b,'upholstered.seat',(0,rear-sd/2,sh-.031),(.98,sd,.062),cloth)
-        box('back.socket.rail',(0,rear+.061,sh-.068),(.744,.082,.085),wood,.06)
+                rod('tapered.leg',foot,(x*.34,upper_y,sh-.053),.040,wood)
+            rod('back.stile',(x*.34,rear+.052,sh-.088),(x*.37,.455,.975),.030,wood)
+        frame(b,'seat.apron',0,rear-sd/2,sh-.075,.87,sd-.038,.070,(.055,.055),wood)
+        upholstered_seat(b,'upholstered.seat',(0,rear-sd/2,sh-.022),(.96,sd,.044),cloth)
+        box('back.socket.rail',(0,rear+.052,sh-.068),(.744,.068,.085),wood,.06)
         for x in (-1,1):
             box('rear.apron.bridge',(x*.34,rear+.005,sh-.085),(.06,.12,.052),wood,.05)
         box('shaped.backrest',(0,.445,.86),(.81,.09,.28),wood,.21)
         for j in range(3):
-            rod('lumbar.spindle',((j-1)*.207,rear+.061,sh-.051),((j-1)*.222,.441,.753),.018,wood)
+            rod('lumbar.spindle',((j-1)*.207,rear+.052,sh-.051),((j-1)*.222,.441,.753),.018,wood)
     elif n==354:
         for x in (-.368,.368):
             for y in (-.368,.368):cyl('short.foot',(x,y,.055),(.11,.11,.11),wood,'Z',16)

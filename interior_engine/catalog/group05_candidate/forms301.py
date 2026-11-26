@@ -576,19 +576,31 @@ def workstations(n,s):
             s.xy('return.wing', [(-w/2, -d/2), (-w/2+foot_w, -d/2),
                  (-w/2+foot_w, d/2-arm), (seam_x, d/2-arm), (seam_x, d/2),
                  (-w/2, d/2)], h-t, h, m)
-        # The rail at the working edge establishes the usable vertical knee opening.
-        rail_top = h - t
-        rail_bottom = p['legroom_cm']
-        if rail_bottom < rail_top:
-            open_left = -w / 2 + foot_w
-            open_right = w / 2
-            s.box('knee.opening.rail', (open_left + open_right)/2, d/2-arm+2,
-                  (rail_top+rail_bottom)/2, open_right-open_left, 2,
-                  rail_top-rail_bottom, 'metal')
-        for xx,yy in [(-w*.46,-d*.43),(-w*.19,-d*.43),(-w*.46,d*.44),(w*.46,d*.44),(w*.46,d*.5-arm+4)]:
-            s.box('desk.post',xx,yy,(h-t)/2,4,4,h-t,'metal')
-        s.box('main.rail',cx,d*.43,h-5,length*.94,3.3,5,'metal')
-        s.box('return.rail',-w*.45,0,h-5,3,d*.9,5,'metal')
+        # Join the two worktop wings with a continuous frame. All post centres
+        # are four centimetres in from their respective supported edges.
+        inset = 4.0
+        left, right = -w/2+inset, w/2-inset
+        inner = -w/2 + foot_w-inset
+        front, back = -d/2+inset, d/2-inset
+        elbow = d/2-arm+inset
+        rail_top = h-t
+        rail_bottom = min(rail_top, p['legroom_cm'])
+        for x,y in [(left,front),(inner,front),(left,back),(right,back),(right,elbow),(inner,elbow)]:
+            s.box('desk.post',x,y,rail_top/2,4,4,rail_top,'metal')
+        def rail(name,x1,y1,x2,y2,bottom):
+            height=rail_top-bottom
+            if height<=0:return
+            # Rail ends meet the inner faces of the four-centimetre posts.
+            sx=abs(x2-x1)-4 if x1!=x2 else 2.8
+            sy=abs(y2-y1)-4 if y1!=y2 else 2.8
+            s.box(name,(x1+x2)/2,(y1+y2)/2,(rail_top+bottom)/2,sx,sy,height,'metal')
+        rail('knee.opening.rail',inner,elbow,right,elbow,rail_bottom)
+        shallow=max(rail_bottom,rail_top-5)
+        rail('main.rail',left,back,right,back,shallow)
+        rail('return.rail',left,front,left,back,shallow)
+        rail('return.inner.rail',inner,front,inner,elbow,shallow)
+        rail('return.end.rail',left,front,inner,front,shallow)
+        rail('main.end.rail',right,elbow,right,back,shallow)
         s.box('wire.tray',cx,d*.39,h-8,p['cable_route_cm'],8,4,'graphite')
         s.cable(h-6)
     elif n==337:
@@ -778,7 +790,7 @@ def residential(n,s):
             z=13+(j+1)*p['shelf_spacing_cm'];s.xy('corner.shelf',[(x*.93,y*.93) for x,y in xy],z,z+1.8,'oak')
     elif n==350:
         z=p['seat_height_cm'];sd=p['seat_depth_cm'];frame=p['frame_finish_ref']
-        s.box('swivel.plinth',0,0,3,w*.78,d*.66,6,frame,.12)
+        s.box('swivel.plinth',0,-d*.025,3,w*.82,d*.74,6,frame,.16)
         s.frame('recliner.underframe',0,0,z*.38,w*.76,d*.65,4,frame)
         s.legs('seat.mount',0,0,w*.64,d*.52,5,z*.66,5,frame)
         s.box('seat.pan',0,-d*.05,z*.72,w*.75,sd,7,frame,.1)
@@ -793,7 +805,9 @@ def residential(n,s):
         for a in (-1,1):
             xx=a*w*.43
             s.box('arm.frame',xx,0,z*.77,w*.14,d*.65,z*.70,frame,.12)
-            s.box('arm.pad',xx,-d*.015,z*1.17,w*.16,d*.71,z*.16,m,.21)
+            upholstered_seat(s.b,'arm.pad',s.q((xx,-d*.015,z*1.17)),s.q((w*.16,d*.71,z*.17)),m)
             s.cyl('recline.pivot',xx,d*.19,z*.84,w*.16,4.5,4.5,'chrome','X')
+            s.path('footrest.scissor',[(a*w*.33,-d*.16,z*.55),(a*w*.33,-d*.31,z*.64),(a*w*.33,-d*.37,z*.55)],1.35,'metal')
+            s.cyl('footrest.hinge',a*w*.33,-d*.37,z*.55,3.2,3.8,3.8,'chrome','X')
             s.path('footrest.linkage',[(a*w*.30,-d*.20,z*.74),(a*w*.30,-d*.33,z*.35),(a*w*.30,-d*.38,z*.43)],1,'metal')
         s.yz('folded.legrest',-w*.34,w*.34,[(-d*.44,z*.34),(-d*.37,z*.32),(-d*.32,z*.85),(-d*.40,z*.86)],m)

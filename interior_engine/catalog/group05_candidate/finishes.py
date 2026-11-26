@@ -71,3 +71,33 @@ def upholstered_seat(builder, name, center, size, material):
     ob.data.polygons[0].use_smooth=False
     return ob
 
+
+def refine_seat_weave(material):
+    # Soften the crossovers and vary warp and weft pitch separately.
+    graph = material.node_tree
+    for crossing in list(graph.nodes):
+        if crossing.type != 'MATH' or crossing.operation != 'MULTIPLY':
+            continue
+        inputs = [socket.links[0].from_socket for socket in crossing.inputs[:2] if socket.is_linked]
+        if len(inputs) != 2 or any(socket.node.type != 'TEX_WAVE' for socket in inputs):
+            continue
+        # Both yarn directions should remain visible between their crossings.
+        weave = graph.nodes.new('ShaderNodeMixRGB')
+        weave.inputs[0].default_value = .29
+        for i, socket in enumerate(inputs, 1):
+            graph.links.new(socket, weave.inputs[i])
+        for link in list(crossing.outputs[0].links):
+            graph.links.new(weave.outputs[0], link.to_socket)
+    for node in material.node_tree.nodes:
+        if node.type == 'TEX_WAVE':
+            direction = node.bands_direction
+            node.inputs['Scale'].default_value *= {'X':2.25,'Y':1.55,'Z':1.75}[direction]
+        elif node.type == 'VALTORGB':
+            ramp = node.color_ramp
+            first, last = ramp.elements[0], ramp.elements[-1]
+            low, high = tuple(first.color), tuple(last.color)
+            first.color = tuple(.65*a+.35*b for a,b in zip(low,high))
+            last.color = tuple(.32*a+.68*b for a,b in zip(low,high))
+            first.position, last.position = .05,.84
+        elif node.type == 'BUMP':
+            node.inputs['Strength'].default_value *= .38

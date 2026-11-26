@@ -59,6 +59,9 @@ def create_item(n,params):
     fix=SOURCE/f'修订{n}.py'
     patch=importlib.import_module(__package__+f'.修订{n}') if fix.is_file() else None
     (getattr(patch,'build',None) or recipe.build)(n,b)
+    if n in (350,351,353):
+        from .finishes import refine_seat_weave
+        refine_seat_weave(b.material(vals['upholstery_ref']))
     if hasattr(patch,'apply'):patch.apply(b)
     assert len(b.objects)>=2 and len(set(o.name for o in b.objects))==len(b.objects),id
     bpy.context.view_layer.update()
