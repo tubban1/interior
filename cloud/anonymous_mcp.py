@@ -7,6 +7,7 @@ Interior website account sessions are never accepted through MCP.
 from __future__ import annotations
 
 from typing import Annotated, Any
+import os
 import asyncio
 import hashlib
 import json
@@ -105,6 +106,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         try:
             response = dict(agent_service.compact_capabilities())
             response["mcp_endpoint"] = "/mcp"
+            if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
+                response["whole_home"] = {"enabled": True, "mode": "measured_or_concept",
+                    "workflow": "plan_home -> create_home -> get_home/edit_home/get_home_scene/undo_home",
+                    "safety": "project_key is secret; viewer_url is signed read-only; never invent measurements"}
             return response
         except Exception as exc:
             return fail(exc)
@@ -562,4 +567,8 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         return response
 
     service._mcp_server.request_handlers[CallToolRequest]=signal_tool_failure
+    if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
+        from wholehome import mcp_tools
+        mcp_tools.register(service, base_url, run_blocking, fail)
+
     return service

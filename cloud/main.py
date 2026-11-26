@@ -34,6 +34,14 @@ HERE = pathlib.Path(__file__).resolve().parent
 BASE_URL = os.getenv("INTERIOR_PUBLIC_BASE_URL") or ("https://" + os.environ["VERCEL_URL"] if os.getenv("VERCEL_URL") else "http://127.0.0.1:8000")
 # MCP Apps: one read-only inline result card, not a second UI service.
 SCENE_CARD_URI = "ui://interior/scene-card-v1.html"
+# A stable preview branch alias must be explicitly admitted by the MCP
+# DNS-rebinding guard. Production receives no additional host permission.
+_PREVIEW_BRANCH_HOSTS = []
+if os.getenv("VERCEL_ENV") == "preview":
+    _PREVIEW_BRANCH_HOSTS = [
+        "interior-agent-preview-git-dev-d11649-tubbans-projects-c58b36e6.vercel.app",
+        *([os.environ["VERCEL_BRANCH_URL"]] if os.getenv("VERCEL_BRANCH_URL") else []),
+    ]
 HTTP_MAX_BODY = 100_000
 
 # Public MCP has no OAuth. Website account sessions are never trusted by MCP.
@@ -41,9 +49,11 @@ mcp = anonymous_mcp.create_server(BASE_URL, TransportSecuritySettings(
     enable_dns_rebinding_protection=True,
     allowed_hosts=["localhost:*","127.0.0.1:*","[::1]:*",
                    "interior.world2.co",urlsplit(BASE_URL).netloc,
-                   *([os.environ["VERCEL_URL"]] if os.getenv("VERCEL_URL") else [])],
+                   *([os.environ["VERCEL_URL"]] if os.getenv("VERCEL_URL") else []),
+                   *_PREVIEW_BRANCH_HOSTS],
     allowed_origins=["http://localhost:*","http://127.0.0.1:*",
-                     "https://interior.world2.co",BASE_URL]))
+                     "https://interior.world2.co",BASE_URL,
+                     *["https://"+h for h in _PREVIEW_BRANCH_HOSTS]]))
 tool_auth.annotate_tool_list(mcp, [{"type":"noauth"}])
 
 @asynccontextmanager
@@ -96,7 +106,7 @@ async def bounds_and_rate(request:Request,call_next):
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
         })
-    if public_mcp or request.url.path.startswith("/api/view/"):
+    if public_mcp or request.url.path.startswith(("/api/view/", "/api/v2/scene/")):
         try:
             if int(request.headers.get("content-length") or 0)>HTTP_MAX_BODY:
                 return JSONResponse({"error":"payload too large"},status_code=413)
@@ -120,10 +130,24 @@ async def bounds_and_rate(request:Request,call_next):
                 return JSONResponse({"error":"rate limit exceeded"},status_code=429)
         except Exception:
             return JSONResponse({"error":"request temporarily unavailable"},status_code=503)
-    if public_mcp and request.headers.get("Mcp-Protocol-Version")=="2026-07-28":
-        response=await modern_mcp.handle(request,mcp)
-    else:
-        response = await call_next(request)
+    # Source identity is transport-attested and scoped to this MCP request.
+    # Only V2 create_home reads it. Never accept a client-supplied source ID.
+    source_guard = None
+    source_token = None
+    if public_mcp and os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
+        from wholehome import source_guard
+        # The body was already buffered (size-capped) above; only a tools/call
+        # _meta subject from attested ChatGPT egress is ever trusted.
+        source_token = source_guard.set_from_request(
+            request, getattr(request, "_body", None) if request.method == "POST" else None)
+    try:
+        if public_mcp and request.headers.get("Mcp-Protocol-Version")=="2026-07-28":
+            response=await modern_mcp.handle(request,mcp)
+        else:
+            response = await call_next(request)
+    finally:
+        if source_token is not None:
+            source_guard.reset(source_token)
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
@@ -177,9 +201,19 @@ async def readiness():
                              "published_assets":sum(bool(x.get("public_url")) and x.get("reviewed") is True
                                                      for x in engine.MANIFEST["assets"])},
                             headers={"Cache-Control":"no-store"})
-    except Exception:
-        return JSONResponse({"status":"unavailable","database":"unavailable"},
-                            status_code=503,headers={"Cache-Control":"no-store"})
+    except Exception as exc:
+        # Preview-only diagnostics are limited to safe error categories.
+        # Never return a connection string, host, password or SQL statement.
+        body={"status":"unavailable","database":"unavailable"}
+        if os.getenv("VERCEL_ENV")=="preview":
+            body["preview_diagnostics"]={
+                "database_url_present": bool(os.getenv("DATABASE_URL")),
+                "database_url_scheme_valid": os.getenv("DATABASE_URL","").startswith(
+                    ("postgresql://","postgres://")),
+                "error_code": getattr(exc,"code",type(exc).__name__)[:48],
+            }
+        return JSONResponse(body,status_code=503,
+                            headers={"Cache-Control":"no-store"})
 
 
 @app.get("/api/catalog/search", include_in_schema=False)
@@ -270,6 +304,40 @@ def viewer_stylesheet():
 # use the exact same no-auth server, size limits and rate guards. Do not remove
 # /anonymous/mcp before an actual native ChatGPT app reconnection proves that
 # its registered URL has changed. Starlette requires specific mount first.
+# Whole-home V2 is opt-in until independent Claude review and a verified release.
+# Read-only viewer URLs use domain-separated HMAC, not the creator project key.
+if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
+    from wholehome import integration as home_v2
+
+    @app.get("/v2/view/{handle}", include_in_schema=False)
+    def home_viewer(handle: str):
+        if not home_v2.HANDLE.fullmatch(handle):
+            return Response(status_code=404)
+        return FileResponse(HERE / "ui" / "wholehome.html", media_type="text/html",
+                            headers={"Cache-Control": "no-store",
+                                     "Referrer-Policy": "no-referrer"})
+
+    @app.get("/v2/wholehome-viewer.js", include_in_schema=False)
+    def home_viewer_js():
+        # Vercel deploys cloud/public/* at the site root, not inside the
+        # Python lambda. Redirect legacy V2 links to the real static asset.
+        return Response(status_code=307, headers={
+            "Location": "/wholehome-viewer.js",
+            "Cache-Control": "no-store",
+        })
+
+    @app.get("/api/v2/scene/{handle}", include_in_schema=False)
+    async def authorized_home_view(handle: str, x_viewer_capability: str | None = Header(None)):
+        try:
+            result = await run_in_threadpool(home_v2.public_scene, handle, x_viewer_capability)
+            return JSONResponse(result, headers={"Cache-Control": "no-store",
+                                                  "Referrer-Policy": "no-referrer"})
+        except PermissionError:
+            return JSONResponse({"error": "VIEW_ACCESS_DENIED"}, status_code=403,
+                                headers={"Cache-Control": "no-store"})
+        except Exception:
+            return JSONResponse({"error": "VIEW_UNAVAILABLE"}, status_code=503,
+                                headers={"Cache-Control": "no-store"})
+
 app.mount("/anonymous", mcp.streamable_http_app())
 app.mount("/", mcp.streamable_http_app())
-

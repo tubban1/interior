@@ -1,0 +1,30 @@
+{
+  "schema": "interior.wholehome.floor.v0",
+  "id": "m05_three_space",
+  "description": "Hand-written rectilinear 3-space flat for the M0.5 shared-wall spike. Boundaries are wall centrelines in cm, +x east, +y north.",
+  "wall_thickness_cm": {"exterior": 24, "interior": 12},
+  "ceiling_height_cm": 280,
+  "spaces": [
+    {"id": "living", "name": "客厅", "function": "living",
+     "boundary_cm": [[0, 0], [1000, 0], [1000, 420], [0, 420]],
+     "min_net_area_m2": 30,
+     "furnish": {"request": "客厅 沙发 茶几 电视柜"}},
+    {"id": "bedroom", "name": "主卧", "function": "bedroom",
+     "boundary_cm": [[0, 420], [560, 420], [560, 800], [0, 800]],
+     "min_net_area_m2": 12,
+     "furnish": {"request": "主卧 双人床 衣柜"}},
+    {"id": "study", "name": "书房", "function": "study",
+     "boundary_cm": [[560, 420], [1000, 420], [1000, 800], [560, 800]],
+     "min_net_area_m2": 9,
+     "furnish": {"request": "书房 书桌 书架"}}
+  ],
+  "openings": [
+    {"id": "door_entry", "type": "door", "between": ["living", "exterior"], "side": "south", "offset_cm": 760, "width_cm": 100, "height_cm": 210},
+    {"id": "door_bedroom", "type": "door", "between": ["living", "bedroom"], "offset_cm": 400, "width_cm": 90, "height_cm": 210},
+    {"id": "door_study", "type": "door", "between": ["living", "study"], "offset_cm": 60, "width_cm": 90, "height_cm": 210},
+    {"id": "win_living", "type": "window", "between": ["living", "exterior"], "side": "south", "offset_cm": 150, "width_cm": 240, "height_cm": 150, "sill_cm": 80},
+    {"id": "win_bedroom", "type": "window", "between": ["bedroom", "exterior"], "side": "north", "offset_cm": 160, "width_cm": 180, "height_cm": 150, "sill_cm": 90},
+    {"id": "win_study", "type": "window", "between": ["study", "exterior"], "side": "north", "offset_cm": 130, "width_cm": 160, "height_cm": 140, "sill_cm": 90}
+  ],
+  "entrance_opening": "door_entry"
+}

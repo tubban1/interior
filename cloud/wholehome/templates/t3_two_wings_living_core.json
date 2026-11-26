@@ -1,0 +1,124 @@
+{
+  "schema": "interior.wholehome.template.v0",
+  "id": "t3_two_wings_living_core",
+  "title": "客厅居中，两翼卧室",
+  "description": "A central living core (living south; dining, kitchen and entry north) between two bedroom wings. Each wing has its own corridor along the core, so bedrooms never open onto the dining or kitchen.",
+  "outline": {
+    "shape": "rect",
+    "aspects": [
+      1.4,
+      1.6
+    ]
+  },
+  "entrance_side": "north",
+  "groups": {
+    "wing_w": {
+      "accepts": [
+        "bedroom",
+        "study",
+        "bathroom"
+      ],
+      "order": [
+        "bedroom",
+        "bathroom",
+        "study"
+      ]
+    },
+    "core_s": {
+      "accepts": [
+        "living",
+        "balcony"
+      ],
+      "order": [
+        "living",
+        "balcony"
+      ]
+    },
+    "core_dining": {
+      "accepts": [
+        "dining"
+      ]
+    },
+    "core_service": {
+      "accepts": [
+        "kitchen",
+        "laundry",
+        "entry"
+      ],
+      "order": [
+        "kitchen",
+        "laundry",
+        "entry"
+      ]
+    },
+    "wing_e": {
+      "accepts": [
+        "master_bedroom",
+        "bedroom",
+        "study",
+        "bathroom",
+        "closet"
+      ],
+      "order": [
+        "master_bedroom",
+        "closet",
+        "bathroom",
+        "bedroom",
+        "study"
+      ]
+    }
+  },
+  "tree": {
+    "split": "x",
+    "children": [
+      {
+        "split": "x",
+        "children": [
+          {
+            "group": "wing_w",
+            "split": "y"
+          },
+          {
+            "room": "corridor",
+            "fixed_cm": 135
+          }
+        ]
+      },
+      {
+        "split": "y",
+        "children": [
+          {
+            "group": "core_s",
+            "split": "x"
+          },
+          {
+            "split": "x",
+            "children": [
+              {
+                "group": "core_dining",
+                "split": "y"
+              },
+              {
+                "group": "core_service",
+                "split": "y"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "split": "x",
+        "children": [
+          {
+            "room": "corridor",
+            "fixed_cm": 135
+          },
+          {
+            "group": "wing_e",
+            "split": "y"
+          }
+        ]
+      }
+    ]
+  }
+}

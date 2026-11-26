@@ -1,0 +1,94 @@
+{
+  "schema": "interior.wholehome.template.v0",
+  "id": "t1_south_public_north_private",
+  "title": "南向公共带 + 北向卧室带 + 中央走廊",
+  "description": "Three east-west bands: public rooms on the sunny south side, a full-length corridor, private rooms on the north side. Bathrooms are stacked as a wet core between the master bedroom and the other bedrooms (lower one off the corridor, upper one off the master). The entry closes the east end of the public band.",
+  "outline": {
+    "shape": "rect",
+    "aspects": [
+      1.5,
+      1.8
+    ]
+  },
+  "entrance_side": "south",
+  "groups": {
+    "public": {
+      "accepts": [
+        "living",
+        "balcony",
+        "dining",
+        "kitchen",
+        "laundry",
+        "entry"
+      ],
+      "order": [
+        "living",
+        "balcony",
+        "dining",
+        "kitchen",
+        "laundry",
+        "entry"
+      ]
+    },
+    "suite": {
+      "accepts": [
+        "master_bedroom",
+        "closet"
+      ],
+      "order": [
+        "master_bedroom",
+        "closet"
+      ]
+    },
+    "wet": {
+      "accepts": [
+        "bathroom"
+      ],
+      "max": {
+        "bathroom": 2
+      }
+    },
+    "private": {
+      "accepts": [
+        "bedroom",
+        "study",
+        "bathroom"
+      ],
+      "order": [
+        "bedroom",
+        "bathroom",
+        "study"
+      ]
+    }
+  },
+  "tree": {
+    "split": "y",
+    "children": [
+      {
+        "group": "public",
+        "split": "x"
+      },
+      {
+        "room": "corridor",
+        "fixed_cm": 130
+      },
+      {
+        "split": "x",
+        "children": [
+          {
+            "group": "suite",
+            "split": "x"
+          },
+          {
+            "group": "wet",
+            "split": "y"
+          },
+          {
+            "group": "private",
+            "split": "x"
+          }
+        ]
+      }
+    ]
+  }
+}
