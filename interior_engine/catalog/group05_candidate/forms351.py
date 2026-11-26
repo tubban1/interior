@@ -90,19 +90,21 @@ def seat_group(n,b):
         box('seat.base',(0,0,(.11+base_top)/2),(.96,.96,base_top-.11),cloth,.17)
         pad_height=sh-base_top
         pad_z=(base_top+sh)/2
-        box('soft.top',(0,0,pad_z),(.96,sd,pad_height),cloth,.18)
+        from .finishes import upholstered_seat
+        upholstered_seat(b,'soft.top',(0,0,pad_z),(.84,sd,pad_height),cloth)
         edge_z=(base_top+1)/2
         for sign in (-1,1):
-            box('seat.side.bolster',(sign*.49,0,edge_z),(.02,1,1-base_top),cloth,.18)
+            upholstered_seat(b,'seat.side.bolster',(sign*.46,0,edge_z),(.08,1,1-base_top),cloth)
         bolster_depth=(1-sd)/2
         if bolster_depth>.0001:
             for sign in (-1,1):
-                box('seat.edge.bolster',(0,sign*(sd+bolster_depth)/2,edge_z),
-                    (.96,bolster_depth,1-base_top),cloth,.18)
+                center=(0,sign*(sd+bolster_depth)/2,edge_z)
+                size=(.84,bolster_depth,1-base_top)
+                if bolster_depth*d>=1.2:
+                    upholstered_seat(b,'seat.edge.bolster',center,size,cloth)
+                else:
+                    box('seat.edge.bolster',center,size,cloth,.20)
         frame(b,'welting',0,0,base_top,.968,.968,.014,(.018,.018),'woven')
-        for x in (-.19,.19):
-            for y in (-.19,.19):
-                cyl('tuft.button',(x,y,sh-.011),(.051,.051,.022),'woven','Z',12)
     elif n==355:
         for x in (-.414,.414):
             for y in (-.373,.373):box('plinth.foot',(x,y,.057),(.036,.064,.114),wood)

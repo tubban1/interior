@@ -51,7 +51,7 @@ def create_item(n,params):
         for key,pbr in s.get('appearance_proposals',{}).items():
             FORM_PBR[key]={'sRGB':pbr.get('base_color_srgb',''),'roughness':pbr.get('roughness',.5)}
     b=Builder(dims.tolist(),vals);b.layout=item['layout_rules'];b.resolved=answer
-    if n in (336, 350, 351, 353):
+    if n in (336, 350, 351, 353, 354):
         from .finishes import finish_material
         original_material = b.material
         b.material = lambda key: finish_material(key, original_material)
@@ -68,7 +68,7 @@ def create_item(n,params):
         evaluated=ob.evaluated_get(dg);mesh=bpy.data.meshes.new_from_object(evaluated,depsgraph=dg,preserve_all_data_layers=True)
         mesh.transform(ob.matrix_world);ob.modifiers.clear();ob.matrix_world=Matrix.Identity(4);ob.data=mesh
         # Apply after bevel evaluation, when the final export polygons exist.
-        if n in (336, 350, 351, 353) and any(len(face.vertices) > 4 for face in mesh.polygons):
+        if n in (336, 350, 351, 353, 354) and any(len(face.vertices) > 4 for face in mesh.polygons):
             ob.modifiers.new('Triangulate final export faces', 'TRIANGULATE')
         if n == 429 and ob.name.startswith('interlocking_base.'):
             # Bevel interpolation can vary in the last UV bit. Snap the evaluated
