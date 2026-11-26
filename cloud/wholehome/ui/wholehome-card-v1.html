@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Interior Whole-home</title>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <style>
@@ -14,41 +14,92 @@ aside{background:white;padding:12px;border:1px solid #dce3dc;border-radius:12px;
 label{font-size:11px;font-weight:600;display:grid;gap:3px}select,input,textarea{font:12px system-ui;width:100%;padding:7px;border:1px solid #cad5cb;border-radius:7px;background:#fff;color:#244a38}textarea{min-height:55px}
 #info,#gaps,#message{font-size:11px;color:#687b6c;overflow-wrap:anywhere}#message.bad{color:#a34a3a}#message.good{color:#266742}
 #checks{display:flex;flex-wrap:wrap;gap:4px}#checks span{border:1px solid #cbded1;border-radius:9px;padding:3px 5px;font-size:10px;background:#eff8f2}#checks span.bad{border-color:#d8a8a8;background:#fff0f0}
-@media(max-width:680px){.layout{grid-template-columns:1fr}.stage,#plan,#three{height:310px;min-height:310px}aside{display:grid;grid-template-columns:1fr 1fr}aside h2,aside #checks,aside #info,aside #gaps,aside #message,aside button{grid-column:span 2}}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.stage,#plan,#three{height:310px;min-height:310px}aside{display:grid;grid-template-columns:1fr 1fr}aside h2,aside details,aside #checks,aside #info,aside #gaps,aside #message,aside button{grid-column:span 2}}
 </style></head><body><main>
-<header><div><div class="brand">INTERIOR · VERIFIED WHOLE-HOME</div><h1>全屋设计 · 验证后保存</h1></div><span id="status" class="status">等待项目</span></header>
+<header><div><div class="brand">INTERIOR · VERIFIED WHOLE-HOME</div><h1 data-i18n="homeTitle">Whole-home · Verified edits</h1></div><span id="status" class="status" data-i18n="waiting">Waiting for a home</span></header>
 <div class="buttons">
-<button id="b2d" type="button" aria-pressed="true">2D 户型</button><button id="b3d" type="button" aria-pressed="false">3D 全屋</button>
-<button id="reload" type="button">刷新</button><button id="undo" type="button" disabled>撤销</button><button id="open" type="button" disabled>全屏 3D</button>
+<button id="b2d" type="button" aria-pressed="true" data-i18n="plan2d">2D Plan</button><button id="b3d" type="button" aria-pressed="false" data-i18n="home3d">3D Home</button>
+<button id="reload" type="button" data-i18n="refresh">Refresh</button><button id="undo" type="button" disabled data-i18n="undo">Undo</button><button id="open" type="button" disabled data-i18n="fullscreen">Open 3D</button>
 </div>
-<div class="layout"><div class="stage"><canvas id="plan" width="800" height="500" aria-label="选择房间和门窗"></canvas><div id="three"></div><div class="hint">单位 cm · 编辑由 MCP 服务端检查碰撞、面积和通行</div></div>
+<div class="layout"><div class="stage"><canvas id="plan" width="800" height="500" aria-label="Select rooms and openings" data-i18n-aria="planAria"></canvas><div id="three"></div><div class="hint" data-i18n="hint">cm · All edits are verified before saving</div></div>
 <aside>
-<h2>设计检查</h2><div id="checks"></div><div id="info">请先使用 Interior 创建全屋。</div>
-<h2>调整门窗</h2>
-<label>门或窗<select id="opening"><option value="">请选择</option></select></label>
-<label>宽度 cm<input id="width" type="number" min="30" max="600" step="10"></label>
-<label>沿墙偏移 cm<input id="offset" type="number" min="0" step="10"></label>
-<button id="saveDoor" class="primary" type="button" disabled>验证并保存门窗</button>
-<h2>布置家具</h2>
-<label>房间<select id="room"><option value="">请选择</option></select></label>
-<label>需求<textarea id="furnish" placeholder="例如：换成宽 240cm 的衣柜，保持通道 70cm"></textarea></label>
-<button id="saveRoom" class="primary" type="button" disabled>验证并更新房间</button>
-<h2>拖动真实家具</h2>
-<label>家具<select id="item"><option value="">选择可移动家具</option></select></label>
-<label>家具中心 X（cm）<input id="itemX" type="number" step="5"></label>
-<label>家具中心 Y（cm）<input id="itemY" type="number" step="5"></label>
-<button id="saveItem" class="primary" type="button" disabled>验证并保存家具位置</button>
-<div id="gaps"></div><div id="message" role="status" aria-live="polite">私有项目密钥只用于 MCP 调用，不放入页面链接。</div>
+<h2 data-i18n="checksTitle">Design checks</h2><details id="gateDetails"><summary id="gateSummary" data-i18n="checkPending">⚠ Check pending</summary><div id="checks"></div></details><div id="info" data-i18n="createFirst">Create a home to start.</div>
+<h2 data-i18n="openingsTitle">Doors & windows</h2>
+<label><span data-i18n="openingLabel">Opening</span><select id="opening"><option value="">Select opening</option></select></label>
+<label><span data-i18n="widthLabel">Width · cm</span><input id="width" type="number" min="30" max="600" step="10"></label>
+<label><span data-i18n="offsetLabel">Wall offset · cm</span><input id="offset" type="number" min="0" step="10"></label>
+<button id="saveDoor" class="primary" type="button" disabled data-i18n="saveOpening">Verify & save</button>
+<h2 data-i18n="furnishTitle">Furniture layout</h2>
+<label><span data-i18n="roomLabel">Room</span><select id="room"><option value="">Select room</option></select></label>
+<label><span data-i18n="requestLabel">Request</span><textarea id="furnish" placeholder="e.g. Wider wardrobe, keep 70 cm clear" data-i18n-placeholder="requestPlaceholder"></textarea></label>
+<button id="saveRoom" class="primary" type="button" disabled data-i18n="saveRoom">Verify & update</button>
+<h2 data-i18n="moveTitle">Move furniture</h2>
+<label><span data-i18n="itemLabel">Furniture</span><select id="item"><option value="">Select movable item</option></select></label>
+<label><span data-i18n="xLabel">Center X · cm</span><input id="itemX" type="number" step="5"></label>
+<label><span data-i18n="yLabel">Center Y · cm</span><input id="itemY" type="number" step="5"></label>
+<button id="saveItem" class="primary" type="button" disabled data-i18n="savePosition">Verify & save position</button>
+<details id="gapDetails"><summary id="gapSummary" data-i18n="gapNone">✓ No asset gaps reported</summary><div id="gaps"></div></details><div id="message" role="status" aria-live="polite">Private credentials stay out of links.</div><details id="messageDetails" hidden><summary data-i18n="why">Why?</summary><div id="messageReason"></div></details>
 </aside></div></main>
 <script>
 "use strict";(()=>{
 const $=id=>document.getElementById(id);let scene=null,plan=null,projectId=null,key=null,selectedDoor="",selectedRoom="",selectedItem="",busy=false,mode="2d",renderer=null,transform=null;
+
+const WORDS={
+  en:{
+    homeTitle:"Whole-home · Verified edits",waiting:"Waiting for a home",plan2d:"2D Plan",home3d:"3D Home",refresh:"Refresh",undo:"Undo",fullscreen:"Open 3D",
+    planAria:"Select rooms and openings",hint:"cm · Edits are checked before saving",checksTitle:"Design checks",checkPending:"⚠ Check pending",createFirst:"Create a home to start.",
+    openingsTitle:"Doors & windows",openingLabel:"Opening",widthLabel:"Width · cm",offsetLabel:"Wall offset · cm",saveOpening:"Verify & save",
+    furnishTitle:"Furniture layout",roomLabel:"Room",requestLabel:"Request",requestPlaceholder:"e.g. Wider wardrobe, keep 70 cm clear",saveRoom:"Verify & update",
+    moveTitle:"Move furniture",itemLabel:"Furniture",xLabel:"Center X · cm",yLabel:"Center Y · cm",savePosition:"Verify & save position",
+    gapNone:"✓ No asset gaps reported",gapCount:"⚠ Asset gaps · {count}",statusVerified:"✓ Verified · {count}",statusBlocked:"✕ Blocked · {count}",why:"Why?",
+    keySafety:"Private credentials stay out of links.",invalid:"Validation failed",awaitScene:"Waiting for home design…",
+    saved:"Saved · v{revision}",summary:"Rooms {rooms} · Openings {openings} · Models {items}",
+    selectOpening:"Select opening",selectRoom:"Select room",selectItem:"Select movable item",
+    refreshOk:"Updated from server",refreshFail:"Refresh failed",checking:"Checking placement…",editSaved:"Saved · v{revision}",editRejected:"Change not saved",
+    positionPicked:"New position ready. Save to apply.",openingPicked:"New offset ready. Save to apply.",
+    invalidPosition:"Select an item and enter valid coordinates.",invalidOpening:"Check opening width and offset.",
+    undoDone:"Undo saved",undoFailed:"Undo failed",invalidViewer:"Invalid 3D link",
+    modelsLoading:"Loading models · {done}/{total}",modelsLoadingErrors:"Loading models · {done}/{total} · {failed} failed",
+    modelsPartial:"3D incomplete · {failed} models failed",modelsDone:"3D ready · {loaded} models",embedded3dFailed:"3D failed. Try Open 3D."
+  },
+  zh:{
+    homeTitle:"全屋设计 · 验证后保存",waiting:"等待全屋项目",plan2d:"2D 户型",home3d:"3D 全屋",refresh:"刷新",undo:"撤销",fullscreen:"打开 3D",
+    planAria:"选择房间与门窗",hint:"单位 cm · 修改需经服务端验证",checksTitle:"设计检查",checkPending:"⚠ 待检查",createFirst:"请先创建全屋项目",
+    openingsTitle:"门窗调整",openingLabel:"门或窗",widthLabel:"宽度 · cm",offsetLabel:"墙面偏移 · cm",saveOpening:"验证并保存",
+    furnishTitle:"家具布局",roomLabel:"房间",requestLabel:"需求",requestPlaceholder:"例如：衣柜加宽，保留70cm通道",saveRoom:"验证并更新",
+    moveTitle:"移动家具",itemLabel:"家具",xLabel:"中心 X · cm",yLabel:"中心 Y · cm",savePosition:"验证并保存位置",
+    gapNone:"✓ 无已知资产缺口",gapCount:"⚠ 资产缺口 · {count}",statusVerified:"✓ 已验证 · {count}",statusBlocked:"✕ 已阻止 · {count}",why:"原因",
+    keySafety:"私有密钥不会进入分享链接",invalid:"验证未通过",awaitScene:"等待全屋设计…",
+    saved:"已保存 · v{revision}",summary:"房间 {rooms} · 门窗 {openings} · 模型 {items}",
+    selectOpening:"选择门窗",selectRoom:"选择房间",selectItem:"选择可移动家具",
+    refreshOk:"已同步服务端",refreshFail:"刷新失败",checking:"正在检查布局…",editSaved:"已保存 · v{revision}",editRejected:"修改未保存",
+    positionPicked:"新位置已准备，保存后生效",openingPicked:"新偏移已准备，保存后生效",
+    invalidPosition:"请选择家具并输入有效坐标",invalidOpening:"请检查门窗宽度和偏移",
+    undoDone:"撤销已保存",undoFailed:"撤销失败",invalidViewer:"3D 链接无效",
+    modelsLoading:"模型加载 {done}/{total}",modelsLoadingErrors:"模型加载 {done}/{total} · {failed} 失败",
+    modelsPartial:"3D 不完整 · {failed} 件失败",modelsDone:"3D 已就绪 · {loaded} 件",embedded3dFailed:"3D 加载失败，请打开全屏"
+  }
+};
+let lang="en",lastNotice=null;
+function detectLang(value){return /^zh(?:-|$)/i.test(String(value||"en"))?"zh":"en";}
+function t(key,args={}){const raw=WORDS[lang][key]??WORDS.en[key];if(typeof raw!=="string")throw Error("Missing translation: "+key);return raw.replace(/\{(\w+)\}/g,(_,name)=>String(args[name]??""));}
+function showNotice(){if(!lastNotice)return;const {code,bad,args}=lastNotice;$("message").className=bad?"bad":"good";$("message").textContent=t(code,args);const reason=args.reason;const detail=$("messageDetails");detail.hidden=!reason;$("messageReason").textContent=reason?String(reason):"";}
+function applyLocale(value){
+  const next=detectLang(value||window.openai?.locale||document.documentElement.lang||"en");
+  lang=next;
+  for(const node of document.querySelectorAll("[data-i18n]"))node.textContent=t(node.dataset.i18n);
+  for(const node of document.querySelectorAll("[data-i18n-placeholder]"))node.placeholder=t(node.dataset.i18nPlaceholder);
+  for(const node of document.querySelectorAll("[data-i18n-aria]"))node.setAttribute("aria-label",t(node.dataset.i18nAria));
+  if(scene)populate();else draw();
+  showNotice();
+}
+
 let reqId=1;const pending=new Map();
 function rpc(method,params){const id=reqId++;window.parent.postMessage({jsonrpc:"2.0",id,method,params:params||{}},"*");return new Promise((resolve,reject)=>pending.set(id,{resolve,reject}));}
 function unwrap(r){if(r?.structuredContent)return r.structuredContent;if(r?.result?.structuredContent)return r.result.structuredContent;if(Array.isArray(r?.content)){const t=r.content.find(x=>x.type==="text")?.text;if(t){try{return JSON.parse(t)}catch{}}}return r;}
 async function call(name,args){return unwrap(window.openai?.callTool?await window.openai.callTool(name,args):await rpc("tools/call",{name,arguments:args}));}
-function note(t,bad=false){$("message").className=bad?"bad":"good";$("message").textContent=t;}
-function err(r){return r?.error?.message||r?.error?.code||r?.reason||"未通过验证";}
+function note(code,bad=false,args={}){lastNotice={code,bad,args};showNotice();}
+function err(r){return r?.error?.message||r?.error?.code||r?.reason||t("invalid");}
 function editable(){return Boolean(scene&&projectId&&key&&!busy);}
 function buttons(){$("saveDoor").disabled=!(editable()&&selectedDoor);$("saveItem").disabled=!(editable()&&selectedItem);$("saveRoom").disabled=!(editable()&&selectedRoom&&$("furnish").value.trim());$("undo").disabled=!(editable()&&scene.revision>1);$("reload").disabled=!editable();$("open").disabled=!scene?.viewer_url;}
 function sceneData(raw){const r=unwrap(raw);if(!r||typeof r!=="object")return;if(r.project_key&&r.project_id){projectId=r.project_id;key=r.project_key;void refresh();return;}if(r.schema!=="interior.wholehome.scene.v2")return;scene=r;projectId=r.project_id||projectId;populate();draw();if(mode==="3d")void render3d();buttons();}
@@ -58,12 +109,12 @@ let projection=null;
 function draw(){
 const c=$("plan"),ctx=c.getContext("2d"),w=Math.max(310,c.clientWidth||650),h=Math.max(280,c.clientHeight||345),dpr=Math.min(devicePixelRatio||1,2);
 c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.scale(dpr,dpr);ctx.fillStyle="#e8eee9";ctx.fillRect(0,0,w,h);
-if(!scene){ctx.fillStyle="#648270";ctx.font="14px system-ui";ctx.fillText("等待全屋设计结果",18,h/2);return;}
+if(!scene){ctx.fillStyle="#648270";ctx.font="14px system-ui";ctx.fillText(t("awaitScene"),18,h/2);return;}
 const b=bounds(),s=Math.min((w-38)/(b.xmax-b.xmin||1),(h-38)/(b.ymax-b.ymin||1)),dx=(w-(b.xmax-b.xmin)*s)/2,dy=(h-(b.ymax-b.ymin)*s)/2;
 const pos=p=>[dx+(p[0]-b.xmin)*s,h-dy-(p[1]-b.ymin)*s];projection={b,s,dx,dy,w,h,pos};
 const palette=["#cce2d2","#eadcc9","#d7dfe6","#e6d4d4","#dae4cd","#dbd5e8"];
 for(const [i,r] of scene.rooms.entries()){if(!r.outline_cm?.length)continue;ctx.beginPath();r.outline_cm.forEach((p,k)=>k?ctx.lineTo(...pos(p)):ctx.moveTo(...pos(p)));ctx.closePath();ctx.fillStyle=r.id===selectedRoom?"#8abb9c":palette[i%palette.length];ctx.fill();ctx.strokeStyle="#b3c5b5";ctx.lineWidth=1;ctx.stroke();
-const cp=r.outline_cm.reduce((a,p)=>[a[0]+p[0]/r.outline_cm.length,a[1]+p[1]/r.outline_cm.length],[0,0]);const [x,y]=pos(cp);ctx.fillStyle="#315b44";ctx.textAlign="center";ctx.font="600 10px system-ui";ctx.fillText(r.name||r.id,x,y-5);ctx.font="10px system-ui";ctx.fillText(Number(r.net_area_m2).toFixed(1)+"㎡",x,y+9);}
+const cp=r.outline_cm.reduce((a,p)=>[a[0]+p[0]/r.outline_cm.length,a[1]+p[1]/r.outline_cm.length],[0,0]);const [x,y]=pos(cp);ctx.fillStyle="#315b44";ctx.textAlign="center";ctx.font="600 10px system-ui";ctx.fillText(r.name||r.id,x,y-5);ctx.font="10px system-ui";ctx.fillText(Number(r.net_area_m2).toFixed(1)+" m²",x,y+9);}
 for(const wall of scene.walls||[]){ctx.beginPath();ctx.moveTo(...pos(wall.start_cm));ctx.lineTo(...pos(wall.end_cm));ctx.strokeStyle="#42554a";ctx.lineWidth=Math.max(2,Math.min(6,wall.thickness_cm*s));ctx.stroke();}
 for(const o of scene.openings||[]){ctx.beginPath();ctx.moveTo(...pos(o.centerline_cm[0]));ctx.lineTo(...pos(o.centerline_cm[1]));ctx.strokeStyle=o.id===selectedDoor?"#e25932":o.type.includes("window")?"#4099bf":"#d09a52";ctx.lineWidth=o.id===selectedDoor?7:5;ctx.stroke();}
 for(const it of scene.items||[]){
@@ -88,22 +139,25 @@ function selectItem(room,id){
  draw();buttons();
 }
 function populate(){
-$("status").textContent="已保存 · v"+scene.revision;$("info").textContent=scene.rooms.length+" 间空间 · "+scene.openings.length+" 处门窗 · "+scene.items.length+" 件已发布模型";
+$("status").textContent=t("saved",{revision:scene.revision});$("info").textContent=t("summary",{rooms:scene.rooms.length,openings:scene.openings.length,items:scene.items.length});
+const gates=scene.validation?.gates||[];const rejected=gates.filter(g=>g.pass===false);const unchecked=gates.filter(g=>g.pass!==true);
+$("gateSummary").textContent=rejected.length?t("statusBlocked",{count:rejected.length}):unchecked.length||!gates.length?t("checkPending"):t("statusVerified",{count:gates.length});
+
 $("checks").replaceChildren(...(scene.validation?.gates||[]).map(g=>{const x=document.createElement("span");x.className=g.pass?"":"bad";x.textContent=(g.pass?"✓ ":"! ")+g.id;return x;}));
-const sd=selectedDoor;$("opening").replaceChildren(new Option("请选择门窗",""));for(const o of scene.openings){$("opening").add(new Option(o.type+" · "+o.id+" / "+o.width_cm+"cm",o.id));}if(scene.openings.some(o=>o.id===sd))selectDoor(sd);else selectedDoor="";
-const sr=selectedRoom;$("room").replaceChildren(new Option("请选择房间",""));for(const r of scene.rooms){$("room").add(new Option((r.name||r.id)+" · "+r.net_area_m2+"㎡",r.id));}if(scene.rooms.some(r=>r.id===sr))selectRoom(sr);else selectedRoom="";
+const sd=selectedDoor;$("opening").replaceChildren(new Option(t("selectOpening"),""));for(const o of scene.openings){$("opening").add(new Option(o.type+" · "+o.id+" / "+o.width_cm+"cm",o.id));}if(scene.openings.some(o=>o.id===sd))selectDoor(sd);else selectedDoor="";
+const sr=selectedRoom;$("room").replaceChildren(new Option(t("selectRoom"),""));for(const r of scene.rooms){$("room").add(new Option((r.name||r.id)+" · "+r.net_area_m2+"㎡",r.id));}if(scene.rooms.some(r=>r.id===sr))selectRoom(sr);else selectedRoom="";
 const priorItem=selectedItem;
-$("item").replaceChildren(new Option("选择可移动家具",""));
+$("item").replaceChildren(new Option(t("selectItem"),""));
 for(const it of scene.items.filter(x=>x.editable)){
  $("item").add(new Option(it.room_id+" / "+it.family+" / "+it.id,it.room_id+"|"+it.id));
 }
 const oldItem=scene.items.find(x=>x.editable&&x.id===priorItem&&x.room_id===selectedRoom);
 if(oldItem)selectItem(oldItem.room_id,oldItem.id);else selectedItem="";
 
-$("gaps").textContent=scene.asset_gaps?.length?"真实资产缺口："+scene.asset_gaps.map(x=>x.room+":"+(x.station||x.code||x.item)).join("、"):"未报告缺少发布资产";
+const gaps=scene.asset_gaps||[];$("gapSummary").textContent=gaps.length?t("gapCount",{count:gaps.length}):t("gapNone");$("gaps").textContent=gaps.map(x=>x.room+": "+(x.station||x.code||x.item)).join("; ");
 }
-async function refresh(){if(!projectId||!key)return;busy=true;buttons();try{const s=await call("get_home_scene",{project_id:projectId,project_key:key});if(s?.ok===false)throw Error(err(s));sceneData(s);const d=await call("get_home",{project_id:projectId,project_key:key});if(d?.ok===false)throw Error(err(d));plan=d.plan||null;note("已同步服务器最新版本，编辑会重新验证。");}catch(e){note("刷新失败："+String(e.message||e),true);}finally{busy=false;buttons();}}
-async function edit(op){if(!editable())return;busy=true;buttons();note("检查碰撞、尺寸及通行中…");try{const r=await call("edit_home",{project_id:projectId,project_key:key,expected_revision:scene.revision,operation:op});if(!r?.ok)throw Error(err(r));busy=false;await refresh();note("修改已验证并保存至版本 "+scene.revision);}catch(e){note("修改拒绝："+String(e.message||e),true)}finally{busy=false;buttons();}}
+async function refresh(){if(!projectId||!key)return;busy=true;buttons();try{const s=await call("get_home_scene",{project_id:projectId,project_key:key});if(s?.ok===false)throw Error(err(s));sceneData(s);const d=await call("get_home",{project_id:projectId,project_key:key});if(d?.ok===false)throw Error(err(d));plan=d.plan||null;note("refreshOk");}catch(e){note("refreshFail",true,{reason:String(e.message||e)});}finally{busy=false;buttons();}}
+async function edit(op){if(!editable())return;busy=true;buttons();note("checking");try{const r=await call("edit_home",{project_id:projectId,project_key:key,expected_revision:scene.revision,operation:op});if(!r?.ok)throw Error(err(r));busy=false;await refresh();note("editSaved",false,{revision:scene.revision});}catch(e){note("editRejected",true,{reason:String(e.message||e)})}finally{busy=false;buttons();}}
 $("plan").addEventListener("pointerdown",e=>{
 if(!projection||!scene)return;const rc=$("plan").getBoundingClientRect(),p=[(e.clientX-rc.left)*projection.w/rc.width,(e.clientY-rc.top)*projection.h/rc.height];let nearest=null,min=14;
 for(const o of scene.openings){const a=projection.pos(o.centerline_cm[0]),b=projection.pos(o.centerline_cm[1]);const d=Math.hypot(p[0]-(a[0]+b[0])/2,p[1]-(a[1]+b[1])/2);if(d<min){min=d;nearest=o;}}
@@ -125,10 +179,10 @@ if(transform.item){
  const y=b.ymin+(projection.h-projection.dy-p[1])/s;
  $("itemX").value=Math.round(x/5)*5;
  $("itemY").value=Math.round(y/5)*5;
- note("已选择新家具位置，点击验证保存后才会提交。");
+ note("positionPicked");
  transform=null;return;
 }
-const o=scene.openings.find(x=>x.id===transform.id),w=scene.walls.find(x=>x.id===o.wall);if(w){const a=projection.pos(w.start_cm),b=projection.pos(w.end_cm),vec=[b[0]-a[0],b[1]-a[1]],t=Math.max(0,Math.min(1,((p[0]-a[0])*vec[0]+(p[1]-a[1])*vec[1])/(vec[0]*vec[0]+vec[1]*vec[1])));$("offset").value=Math.max(0,Math.round((t*w.length_cm-o.width_cm/2)/10)*10);note("已预填新位置；点击保存后才会真正修改。");}}transform=null;});
+const o=scene.openings.find(x=>x.id===transform.id),w=scene.walls.find(x=>x.id===o.wall);if(w){const a=projection.pos(w.start_cm),b=projection.pos(w.end_cm),vec=[b[0]-a[0],b[1]-a[1]],t=Math.max(0,Math.min(1,((p[0]-a[0])*vec[0]+(p[1]-a[1])*vec[1])/(vec[0]*vec[0]+vec[1]*vec[1])));$("offset").value=Math.max(0,Math.round((t*w.length_cm-o.width_cm/2)/10)*10);note("openingPicked");}}transform=null;});
 $("item").addEventListener("change",e=>{
  const it=scene?.items?.find(x=>x.editable&&(x.room_id+"|"+x.id)===e.target.value);
  if(it)selectItem(it.room_id,it.id);
@@ -137,17 +191,17 @@ $("saveItem").addEventListener("click",()=>{
  const it=scene?.items?.find(x=>x.editable&&x.id===selectedItem&&x.room_id===selectedRoom);
  const sx=$("itemX").value,sy=$("itemY").value,x=Number(sx),y=Number(sy);
  if(!it||!sx||!sy||!Number.isFinite(x)||!Number.isFinite(y)){
-  note("请选择真实可移动家具，并填写有效位置。",true);return;
+  note("invalidPosition",true);return;
  }
  void edit({kind:"move_furniture",space_id:selectedRoom,item_id:selectedItem,
             position_floor_cm:[x,y]});
 });
 $("opening").addEventListener("change",e=>selectDoor(e.target.value));$("room").addEventListener("change",e=>selectRoom(e.target.value));$("furnish").addEventListener("input",buttons);
-$("saveDoor").addEventListener("click",()=>{const o=(plan?.openings||[]).find(x=>x.id===selectedDoor),w=Number($("width").value),v=Number($("offset").value);if(!o||w<30||w>600||v<0||!Number.isFinite(w)||!Number.isFinite(v)){note("门窗参数无效或尚未读取原始布局",true);return;}void edit({kind:"set_opening",opening:{...o,width_cm:w,offset_cm:v}});});
+$("saveDoor").addEventListener("click",()=>{const o=(plan?.openings||[]).find(x=>x.id===selectedDoor),w=Number($("width").value),v=Number($("offset").value);if(!o||w<30||w>600||v<0||!Number.isFinite(w)||!Number.isFinite(v)){note("invalidOpening",true);return;}void edit({kind:"set_opening",opening:{...o,width_cm:w,offset_cm:v}});});
 $("saveRoom").addEventListener("click",()=>{const request=$("furnish").value.trim();if(request&&selectedRoom)void edit({kind:"furnish_space",space_id:selectedRoom,furnish:{request}});});
-$("undo").addEventListener("click",async()=>{if(!editable())return;busy=true;buttons();try{const r=await call("undo_home",{project_id:projectId,project_key:key,expected_revision:scene.revision});if(!r?.ok)throw Error(err(r));busy=false;await refresh();note("撤销成功，已保存新版本");}catch(e){note("撤销失败："+(e.message||e),true)}finally{busy=false;buttons();}});
+$("undo").addEventListener("click",async()=>{if(!editable())return;busy=true;buttons();try{const r=await call("undo_home",{project_id:projectId,project_key:key,expected_revision:scene.revision});if(!r?.ok)throw Error(err(r));busy=false;await refresh();note("undoDone");}catch(e){note("undoFailed",true,{reason:String(e.message||e)})}finally{busy=false;buttons();}});
 $("reload").addEventListener("click",refresh);
-$("open").addEventListener("click",()=>{try{const u=new URL(scene.viewer_url);if(u.protocol!=="https:")throw Error();if(window.openai?.openExternal)window.openai.openExternal({href:u.href});else window.open(u.href,"_blank","noopener,noreferrer");}catch{note("Viewer 链接无效",true)}});
+$("open").addEventListener("click",()=>{try{const u=new URL(scene.viewer_url);if(u.protocol!=="https:")throw Error();if(window.openai?.openExternal)window.openai.openExternal({href:u.href});else window.open(u.href,"_blank","noopener,noreferrer");}catch{note("invalidViewer",true)}});
 $("b2d").addEventListener("click",()=>{mode="2d";$("plan").style.display="block";$("three").style.display="none";$("b2d").setAttribute("aria-pressed","true");$("b3d").setAttribute("aria-pressed","false");draw()});
 $("b3d").addEventListener("click",()=>{mode="3d";$("plan").style.display="none";$("three").style.display="block";$("b2d").setAttribute("aria-pressed","false");$("b3d").setAttribute("aria-pressed","true");void render3d()});
 async function render3d(){
@@ -165,7 +219,7 @@ const resize=()=>{if(renderer!==r)return;const w=host.clientWidth,h=host.clientH
 resize();new ResizeObserver(resize).observe(host);
 function frame(){if(renderer!==r||!r.domElement.isConnected)return;requestAnimationFrame(frame);controls.update();r.render(world,camera)}frame();
 const loader=new GLTFLoader(),assets=[...(scene.items||[])];let loaded=0,failed=0,next=0;
-const progress=()=>note("???????? ? ?? "+(loaded+failed)+"/"+assets.length+" ?"+(failed?" ? "+failed+" ?????":""));
+const progress=()=>note(failed?"modelsLoadingErrors":"modelsLoading",!!failed,{done:loaded+failed,total:assets.length,failed});
 progress();
 async function loadOne(it){
  try{
@@ -179,12 +233,15 @@ async function loadOne(it){
 }
 void Promise.all(Array.from({length:Math.min(4,assets.length)},async()=>{
  while(next<assets.length)await loadOne(assets[next++]);
-})).then(()=>note(failed?failed+" ?????????????????":"?? "+loaded+" ?????????",!!failed));
-}catch(e){note("内嵌 3D 加载失败，可打开全屏 3D："+(e.message||e),true);$("b2d").click();}
+})).then(()=>note(failed?"modelsPartial":"modelsDone",!!failed,{loaded,failed}));
+}catch(e){note("embedded3dFailed",true,{reason:String(e.message||e)});$("b2d").click();}
 }
-window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.jsonrpc!=="2.0")return;const m=e.data;if(m.id!==undefined&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);return;}if(m.method==="ui/notifications/tool-input")inputData(m.params);if(m.method==="ui/notifications/tool-result")sceneData(m.params);});
+window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.jsonrpc!=="2.0")return;const m=e.data;if(m.id!==undefined&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);return;}if(m.method==="ui/notifications/host-context-changed")applyLocale(m.params?.locale||m.params?.hostContext?.locale);
+if(m.method==="ui/notifications/tool-input")inputData(m.params);if(m.method==="ui/notifications/tool-result")sceneData(m.params);});
 if(window.openai?.toolInput)inputData(window.openai.toolInput);if(window.openai?.toolOutput)sceneData(window.openai.toolOutput);
-rpc("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"Interior whole-home",version:"1.0"},appCapabilities:{availableDisplayModes:["inline","fullscreen"]}}).then(()=>window.parent.postMessage({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}},"*")).catch(()=>{});
-draw();buttons();
+rpc("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"Interior whole-home",version:"1.0"},appCapabilities:{availableDisplayModes:["inline","fullscreen"]}}).then(result=>{applyLocale(result?.hostContext?.locale||window.openai?.locale||document.documentElement.lang);window.parent.postMessage({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}},"*");}).catch(()=>{});
+window.addEventListener("openai:set_globals",event=>{if(event.detail?.globals?.locale)applyLocale(event.detail.globals.locale)});
+new MutationObserver(()=>applyLocale(document.documentElement.lang)).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+applyLocale(window.openai?.locale||document.documentElement.lang);note("keySafety");buttons();
 })();
 </script></body></html>
