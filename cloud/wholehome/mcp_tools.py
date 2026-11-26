@@ -4,12 +4,22 @@ from __future__ import annotations
 from mcp.types import ToolAnnotations
 from . import integration, source_guard
 import pathlib
+import os
 
 HOME_CARD_URI = "ui://interior/wholehome-editor-v1.html"
 from .input_contract import WholeHomeBrief, HomeOperation, as_dict
 
 
 def register(service, base_url, run_blocking, fail):
+    # Only Vercel's exact deployment host is eligible in Preview.
+    # Do not broaden the published app's CSP or trust an arbitrary URL.
+    preview_origin = ""
+    if os.getenv("VERCEL_ENV") == "preview":
+        host = (os.getenv("VERCEL_URL") or "").lower()
+        if (host.startswith("interior-agent-preview-") and
+                host.endswith(".vercel.app") and
+                "/" not in host and ":" not in host and " " not in host):
+            preview_origin = "https://" + host
     def marks(title: str, readonly=False, destructive=False):
         return ToolAnnotations(title=title, readOnlyHint=readonly,
                                idempotentHint=readonly, destructiveHint=destructive,
@@ -22,10 +32,12 @@ def register(service, base_url, run_blocking, fail):
         meta={"ui": {"prefersBorder": True,
                      "csp": {"connectDomains": [
                                  "https://interior.world2.co",
-                                 "https://*.public.blob.vercel-storage.com"],
+                                 "https://*.public.blob.vercel-storage.com",
+                                 *([preview_origin] if preview_origin else [])],
                              "resourceDomains": ["https://cdn.jsdelivr.net",
                                                  "https://interior.world2.co",
-                                                 "https://*.public.blob.vercel-storage.com"],
+                                                 "https://*.public.blob.vercel-storage.com",
+                                                 *([preview_origin] if preview_origin else [])],
                              "frameDomains": []}}})
     def wholehome_editor() -> str:
         return (pathlib.Path(__file__).resolve().parent / "ui" /
@@ -81,7 +93,7 @@ def register(service, base_url, run_blocking, fail):
 
     @service.tool(
         name="edit_home", title="修改全屋房间、门窗与家具",
-        description="修改已保存的全屋项目。先用 get_home 获取最新版本，expected_revision 防止编辑冲突。operation.kind 可选 furnish_space?move_furniture???????????（家具）、set_opening（门窗）、remove_opening（删除门窗）、set_space_boundary（调整房间边界）、replace_plan（替换方案）。示例：{'kind':'remove_opening','opening_id':'window_living'}。set_opening 需提供 id、type、width_cm 以及 wall/between 位置。未授权房间须保持不变。",
+        description="\u4fee\u6539\u5df2\u4fdd\u5b58\u7684\u5168\u5c4b\u9879\u76ee\u3002\u5148\u8c03\u7528 get_home \u8bfb\u53d6\u5f53\u524d project_id\u3001plan \u548c revision\uff0c\u5e76\u5c06 revision \u4f20\u7ed9 expected_revision \u9632\u6b62\u5e76\u53d1\u8986\u76d6\u3002operation.kind \u652f\u6301\uff1afurnish_space\uff08\u91cd\u65b0\u89c4\u5212\u623f\u95f4\u5bb6\u5177\uff0c\u63d0\u4f9b space_id \u4e0e furnish.request\uff09\u3001move_furniture\uff08\u79fb\u52a8\u5df2\u53d1\u5e03\u4e14\u843d\u5730\u7684\u6307\u5b9a\u5bb6\u5177\uff0c\u63d0\u4f9b space_id\u3001item_id\u3001position_floor_cm:[x,y]\uff0c\u5355\u4f4d\u5398\u7c73\uff1b\u670d\u52a1\u7aef\u9a8c\u8bc1\u78b0\u649e\u4e0e\u901a\u884c\u540e\u624d\u4fdd\u5b58\uff09\u3001set_opening\uff08\u65b0\u589e\u6216\u4fee\u6539\u95e8\u7a97\uff0c\u4f20 opening\uff09\u3001remove_opening\uff08\u5220\u9664\u95e8\u7a97\uff0c\u4f20 opening_id\uff09\u3001set_space_boundary\uff08\u66f4\u6539\u623f\u95f4\u8fb9\u754c\uff09\u3001replace_plan\uff08\u66ff\u6362\u6574\u5957\u65b9\u6848\uff09\u3002\u79fb\u52a8\u793a\u4f8b\uff1a{'kind':'move_furniture','space_id':'living','item_id':'armchair','position_floor_cm':[540,410]}\u3002\u95e8\u7a97\u793a\u4f8b\uff1a{'kind':'remove_opening','opening_id':'window_living'}\u3002\u6240\u6709\u4fee\u6539\u5fc5\u987b\u6301\u6709 project_key\uff0c\u672a\u6307\u5b9a\u7684\u5176\u4ed6\u623f\u95f4\u4fdd\u6301\u4e0d\u53d8\uff1b\u5931\u8d25\u4e0d\u4f1a\u4fdd\u5b58\uff0c\u53ef\u4f7f\u7528 undo_home \u64a4\u9500\u3002",
         annotations=marks("修改全屋房间、门窗与家具", destructive=True))
     async def edit_home(project_id: str, project_key: str, expected_revision: int,
                         operation: HomeOperation, retry_token: str | None = None) -> dict:

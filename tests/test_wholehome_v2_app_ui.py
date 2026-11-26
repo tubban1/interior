@@ -62,6 +62,45 @@ class WholeHomeChatGPTUI(unittest.TestCase):
         self.assertIn('id="itemY"',editor)
 
 
+    def test_edit_home_description_survives_actual_tools_list(self):
+        with patch.dict(os.environ, {"INTERIOR_WHOLEHOME_V2_ENABLED":"1"}):
+            service=create_server("https://preview.example")
+        async def audit():
+            tools={t.name:t for t in await service.list_tools()}
+            desc=tools["edit_home"].description
+            self.assertIn("move_furniture", desc)
+            self.assertIn("\u79fb\u52a8\u5df2\u53d1\u5e03", desc)
+            self.assertIn("position_floor_cm:[x,y]", desc)
+            self.assertNotIn("?", desc)
+            self.assertIn("expected_revision", desc)
+            self.assertIn("furnish_space", desc)
+            self.assertIn("set_opening", desc)
+        asyncio.run(audit())
+
+    def test_preview_csp_accepts_exact_vercel_host_not_wildcard(self):
+        host="interior-agent-preview-qa-example.vercel.app"
+        with patch.dict(os.environ, {"INTERIOR_WHOLEHOME_V2_ENABLED":"1",
+                                      "VERCEL_ENV":"preview","VERCEL_URL":host}):
+            service=create_server("https://"+host)
+        async def audit():
+            resources={str(r.uri):r for r in await service.list_resources()}
+            meta=resources[URI].meta["ui"]["csp"]
+            self.assertIn("https://"+host,meta["connectDomains"])
+            self.assertIn("https://"+host,meta["resourceDomains"])
+            self.assertNotIn("https://*.vercel.app",meta["connectDomains"])
+        asyncio.run(audit())
+
+    def test_production_csp_does_not_include_preview_hosts(self):
+        with patch.dict(os.environ, {"INTERIOR_WHOLEHOME_V2_ENABLED":"1",
+                                      "VERCEL_ENV":"production",
+                                      "VERCEL_URL":"interior-agent-preview-qa-example.vercel.app"}):
+            service=create_server("https://interior.world2.co")
+        async def audit():
+            resources={str(r.uri):r for r in await service.list_resources()}
+            meta=resources[URI].meta["ui"]["csp"]
+            self.assertFalse(any(x.endswith(".vercel.app") for x in meta["connectDomains"]))
+        asyncio.run(audit())
+
     def test_v1_has_no_v2_editor_resource(self):
         with patch.dict(os.environ,{"INTERIOR_WHOLEHOME_V2_ENABLED":"0"}):
             service=create_server("https://preview.example")
