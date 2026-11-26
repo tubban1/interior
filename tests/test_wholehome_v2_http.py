@@ -96,6 +96,34 @@ class WholeHomeHTTP(unittest.TestCase):
         self.assertIn("https://vlwyg51hasygvszb.public.blob.vercel-storage.com",csp_source)
         self.assertNotIn("https://*.public.blob.vercel-storage.com",csp_source)
 
+    def test_native_editor_localization_and_no_3d_progress_corruption(self):
+        import re
+        editor=(ROOT/"cloud/wholehome/ui/wholehome-card-v1.html").read_text("utf8")
+        self.assertIn('<html lang="en">',editor)
+        self.assertIn("window.openai?.locale",editor)
+        self.assertIn("ui/notifications/host-context-changed",editor)
+        self.assertIn("new MutationObserver",editor)
+        self.assertNotIn("????????",editor)
+        self.assertIn("modelsLoadingErrors",editor)
+        self.assertIn('id="messageDetails"',editor)
+        self.assertIn('id="gateDetails"',editor)
+        self.assertIn('id="gapDetails"',editor)
+        start=editor.index("const WORDS={")
+        finish=editor.index("let lang=",start)
+        dictionary=editor[start:finish]
+        en=dictionary.split("  en:{",1)[1].split("  zh:{",1)[0]
+        zh=dictionary.split("  zh:{",1)[1]
+        labels=lambda text:set(re.findall(r'([A-Za-z]\w*):"[^"]*"',text))
+        english,chinese=labels(en),labels(zh)
+        self.assertEqual(english,chinese)
+        self.assertGreater(len(english),45)
+        referenced=set(re.findall(r'data-i18n(?:-placeholder|-aria)?="([^"]+)"',editor))
+        referenced.update(re.findall(r'\bt\("([^"]+)"',editor))
+        referenced.update(re.findall(r'\bnote\("([^"]+)"',editor))
+        self.assertFalse(referenced-english,referenced-english)
+        # Scene names and user-entered data remain data, not hardcoded UI copy.
+        self.assertNotRegex(editor[:start]+editor[finish:],r'[\u4e00-\u9fff]')
+
     def test_mcp_transport_uses_verified_source_not_client_claim(self):
         from wholehome import integration, source_guard
         from unittest.mock import patch
