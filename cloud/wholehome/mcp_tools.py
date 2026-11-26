@@ -25,6 +25,8 @@ def register(service, base_url, run_blocking, fail):
                                idempotentHint=readonly, destructiveHint=destructive,
                                openWorldHint=False)
 
+    # Published 335/335 GLB URLs use this ONE reviewed Blob origin.
+    # No wildcard: OpenAI blocks UI templates with overly broad CSP.
     @service.resource(
         HOME_CARD_URI, name="Interior 全屋交互设计器",
         description="在 ChatGPT 内查看 2D/3D 全屋，门窗和房间修改由服务端验收保存",
@@ -32,11 +34,11 @@ def register(service, base_url, run_blocking, fail):
         meta={"ui": {"prefersBorder": True,
                      "csp": {"connectDomains": [
                                  "https://interior.world2.co",
-                                 "https://*.public.blob.vercel-storage.com",
+                                 "https://vlwyg51hasygvszb.public.blob.vercel-storage.com",
                                  *([preview_origin] if preview_origin else [])],
                              "resourceDomains": ["https://cdn.jsdelivr.net",
                                                  "https://interior.world2.co",
-                                                 "https://*.public.blob.vercel-storage.com",
+                                                 "https://vlwyg51hasygvszb.public.blob.vercel-storage.com",
                                                  *([preview_origin] if preview_origin else [])],
                              "frameDomains": []}}})
     def wholehome_editor() -> str:
