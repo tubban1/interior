@@ -51,8 +51,18 @@ def db_connection():
             yield conn
     except CloudError:
         raise
-    except psycopg.Error:
-        # Never expose connection details, SQL or provider credentials to clients.
+    except psycopg.Error as exc:
+        # Do not expose connection details, SQL or credentials to clients.
+        if os.getenv("VERCEL_ENV") == "preview":
+            import logging
+            reason = str(exc).lower()
+            category = ("AUTH_FAILED" if "password authentication failed" in reason
+                        else "NETWORK" if "timeout" in reason or "connection refused" in reason
+                        else "DNS" if "name or service not known" in reason or "could not translate host" in reason
+                        else "TLS" if "ssl" in reason or "certificate" in reason
+                        else "CONNECTION_OTHER")
+            logging.getLogger(__name__).warning("preview_db_failure category=%s psycopg_type=%s",
+                                                category,type(exc).__name__)
         raise CloudError("STORAGE_UNAVAILABLE", "Draft store temporarily unavailable")
 
 def _lookup(cur, handle, lock=False):

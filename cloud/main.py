@@ -191,9 +191,19 @@ async def readiness():
                              "published_assets":sum(bool(x.get("public_url")) and x.get("reviewed") is True
                                                      for x in engine.MANIFEST["assets"])},
                             headers={"Cache-Control":"no-store"})
-    except Exception:
-        return JSONResponse({"status":"unavailable","database":"unavailable"},
-                            status_code=503,headers={"Cache-Control":"no-store"})
+    except Exception as exc:
+        # Preview-only diagnostics are limited to safe error categories.
+        # Never return a connection string, host, password or SQL statement.
+        body={"status":"unavailable","database":"unavailable"}
+        if os.getenv("VERCEL_ENV")=="preview":
+            body["preview_diagnostics"]={
+                "database_url_present": bool(os.getenv("DATABASE_URL")),
+                "database_url_scheme_valid": os.getenv("DATABASE_URL","").startswith(
+                    ("postgresql://","postgres://")),
+                "error_code": getattr(exc,"code",type(exc).__name__)[:48],
+            }
+        return JSONResponse(body,status_code=503,
+                            headers={"Cache-Control":"no-store"})
 
 
 @app.get("/api/catalog/search", include_in_schema=False)
