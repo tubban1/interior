@@ -28,7 +28,7 @@ def register(service, base_url, run_blocking, fail):
                                                  "https://*.public.blob.vercel-storage.com"],
                              "frameDomains": []}}})
     def wholehome_editor() -> str:
-        return (pathlib.Path(__file__).resolve().parents[1] / "ui" /
+        return (pathlib.Path(__file__).resolve().parent / "ui" /
                 "wholehome-card-v1.html").read_text(encoding="utf-8")
 
     @service.tool(
