@@ -55,12 +55,22 @@ class WholeHomeHTTP(unittest.TestCase):
         r=self.client.get("/v2/view/"+self.handle)
         self.assertEqual(r.status_code,200)
         self.assertIn('type="importmap"',r.text)
-        self.assertIn('/v2/wholehome-viewer.js',r.text)
+        # Vercel extracts cloud/public/* as root static files. A lambda
+        # FileResponse('/var/task/public/wholehome-viewer.js') failed with 500.
+        self.assertIn('src="/wholehome-viewer.js"',r.text)
+        self.assertIn("\u623f\u95f4\u4e0e\u5bb6\u5177",r.text)
+        self.assertIn('lang="zh-CN"',r.text)
         self.assertNotIn("project_key",r.text)
-        module=self.client.get("/v2/wholehome-viewer.js")
-        self.assertEqual(module.status_code,200)
-        self.assertIn("GLTFLoader",module.text)
-        self.assertIn("door_swing",module.text)
+        legacy=self.client.get("/v2/wholehome-viewer.js", follow_redirects=False)
+        self.assertEqual(legacy.status_code,307)
+        self.assertEqual(legacy.headers["location"],"/wholehome-viewer.js")
+        # The static deployment must expose this exact path (independent
+        # smoke test hits actual Vercel Preview HTTP 200).
+        script=(ROOT/"cloud/public/wholehome-viewer.js").read_text("utf8")
+        self.assertIn("GLTFLoader",script)
+        self.assertIn("door_swing",script)
+        self.assertLess(script.index("(function render()"),script.index("const loader=new GLTFLoader()"))
+        self.assertIn("Math.min(4,items.length)",script)
 
     def test_mcp_transport_uses_verified_source_not_client_claim(self):
         from wholehome import integration, source_guard

@@ -3,18 +3,18 @@ import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 const stage=document.getElementById("stage"),error=document.getElementById("error"),status=document.getElementById("status"),roomsEl=document.getElementById("rooms");
 const M=n=>Number(n)/100;
-function problem(s){error.textContent=s;error.style.display="block";status.textContent="Viewer unavailable";}
+function problem(s){error.textContent=s;error.style.display="block";status.textContent="3D 查看器不可用";}
 const handle=decodeURIComponent(location.pathname.split("/").pop()),token=new URLSearchParams(location.hash.substring(1)).get("v");
-if(!/^imp_[0-9a-f]{32}$/.test(handle)||!token)problem("The read-only viewer link is missing its capability.");
-else initialize().catch(e=>problem(e.message||"Unable to load whole-home"));
+if(!/^imp_[0-9a-f]{32}$/.test(handle)||!token)problem("该链接缺少只读访问凭证。请从 ChatGPT 中重新打开全屋设计。");
+else initialize().catch(e=>problem(e.message||"无法加载全屋设计"));
 async function initialize(){
  const response=await fetch("/api/v2/scene/"+encodeURIComponent(handle),{headers:{"X-Viewer-Capability":token},cache:"no-store",credentials:"omit"});
- if(!response.ok)throw Error("This whole-home view is unavailable or its link has expired.");
+ if(!response.ok)throw Error("无法读取全屋项目，或只读链接已经过期。请重新获取查看链接。");
  const data=await response.json();
- if(data.schema!=="interior.wholehome.scene.v2")throw Error("Unsupported scene version");
- document.getElementById("summary").textContent=data.rooms.length+" rooms · "+data.openings.length+" openings · "+data.items.length+" published furniture models";
- for(const room of data.rooms){const li=document.createElement("li"),name=document.createElement("span"),area=document.createElement("small");name.textContent=room.name||room.id;area.textContent=room.net_area_m2.toFixed(1)+" m²";li.append(name,area);roomsEl.append(li);}
- document.getElementById("gaps").textContent=data.asset_gaps.length?data.asset_gaps.map(x=>x.room+": "+(x.station||x.item||x.code||"asset unavailable")).join("; "):"No reported asset gaps";
+ if(data.schema!=="interior.wholehome.scene.v2")throw Error("当前场景数据版本不兼容");
+ document.getElementById("summary").textContent=data.rooms.length+" 间房间 · "+data.openings.length+" 处门窗 · "+data.items.length+" 件已发布家具模型";
+ for(const room of data.rooms){const li=document.createElement("li"),name=document.createElement("span"),area=document.createElement("small");name.textContent=room.name||room.id;area.textContent=room.net_area_m2.toFixed(1)+" ㎡";li.append(name,area);roomsEl.append(li);}
+ document.getElementById("gaps").textContent=data.asset_gaps.length?data.asset_gaps.map(x=>x.room+": "+(x.station||x.item||x.code||"模型暂不可用")).join("; "):"暂无模型缺口";
  const scene=new THREE.Scene();scene.background=new THREE.Color("#e9edf0");
  const camera=new THREE.PerspectiveCamera(45,1,.05,500);
  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;stage.appendChild(renderer.domElement);
@@ -64,16 +64,53 @@ async function initialize(){
   mesh.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);
   mesh.name="door_leaf_"+door.id;mesh.castShadow=true;scene.add(mesh);
  }
- const loader=new GLTFLoader();let loaded=0,failed=0;
- await Promise.all(data.items.map(async item=>{
-  try{const gltf=await loader.loadAsync(item.glb_url),p=item.position_cm;
-   gltf.scene.position.set(M(p[0]),M(p[2]),-M(p[1]));gltf.scene.rotation.y=Number(item.rotation_deg||0)*Math.PI/180;
-   gltf.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});scene.add(gltf.scene);loaded++;
-  }catch(e){failed++;console.warn("Published asset failed to load",item.asset_id||item.id,e);}
- }));
- function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ // Render immediately. GLB assets are fetched AFTER the shell is visible:
+ // one slow or blocked furniture download cannot leave a blank viewport.
+ function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  renderer.setSize(Math.max(w,1),Math.max(h,1),false);
+  camera.aspect=Math.max(w,1)/Math.max(h,1);
+  camera.updateProjectionMatrix();
+ }
  new ResizeObserver(resize).observe(stage);resize();
  (function render(){requestAnimationFrame(render);orbit.update();renderer.render(scene,camera);})();
- status.textContent=data.rooms.length+" rooms · "+data.openings.length+" openings · "+loaded+"/"+data.items.length+" GLBs";
- if(failed)problem(failed+" published furniture models could not be loaded. No substitute geometry was invented.");
+ status.dataset.renderStarted="yes";
+ const loader=new GLTFLoader();
+ const items=Array.isArray(data.items)?data.items:[];
+ let loaded=0,failed=0,next=0;
+ function progress(){
+  status.textContent=data.rooms.length+" \u95f4\u623f\u95f4 \u00b7 "+
+    data.openings.length+" \u5904\u95e8\u7a97 \u00b7 "+
+    "\u5bb6\u5177\u6a21\u578b "+(loaded+failed)+"/"+items.length+
+    (failed?" \u00b7 "+failed+" \u4ef6\u52a0\u8f7d\u5931\u8d25":"");
+ }
+ progress();
+ async function loadOne(item){
+  try{
+   // Per-item deadline, without blocking the working room-and-wall renderer.
+   const gltf=await Promise.race([
+    loader.loadAsync(item.glb_url),
+    new Promise((_,reject)=>setTimeout(()=>reject(Error("asset_timeout")),20000))
+   ]);
+   const pos=item.position_cm;
+   gltf.scene.position.set(M(pos[0]),M(pos[2]),-M(pos[1]));
+   gltf.scene.rotation.y=Number(item.rotation_deg||0)*Math.PI/180;
+   gltf.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+   scene.add(gltf.scene);
+   loaded++;
+  }catch(e){failed++;console.warn("GLB model loading failed",item.asset_id||item.id,e);}
+  progress();
+ }
+ async function loadAll(){
+  const workers=Array.from({length:Math.min(4,items.length)},async()=>{
+   while(next<items.length)await loadOne(items[next++]);
+  });
+  await Promise.all(workers);
+  if(failed){
+   error.textContent=failed+" \u4ef6\u5df2\u53d1\u5e03\u7684\u5bb6\u5177\u6a21\u578b\u52a0\u8f7d\u5931\u8d25\uff0c\u6ca1\u6709\u751f\u6210\u865a\u5047\u6a21\u578b\u3002";
+   error.style.display="block";
+  }
+ }
+ void loadAll();
+
 }

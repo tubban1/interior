@@ -319,9 +319,12 @@ if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
 
     @app.get("/v2/wholehome-viewer.js", include_in_schema=False)
     def home_viewer_js():
-        return FileResponse(HERE / "public" / "wholehome-viewer.js",
-                            media_type="text/javascript",
-                            headers={"Cache-Control": "no-store"})
+        # Vercel deploys cloud/public/* at the site root, not inside the
+        # Python lambda. Redirect legacy V2 links to the real static asset.
+        return Response(status_code=307, headers={
+            "Location": "/wholehome-viewer.js",
+            "Cache-Control": "no-store",
+        })
 
     @app.get("/api/v2/scene/{handle}", include_in_schema=False)
     async def authorized_home_view(handle: str, x_viewer_capability: str | None = Header(None)):

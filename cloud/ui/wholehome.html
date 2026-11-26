@@ -1,15 +1,23 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Interior | Whole-home V2</title>
+<title>Interior · 全屋设计 V2</title>
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}body{font:14px/1.5 system-ui,-apple-system,sans-serif;margin:0;background:#f5f3ee;color:#24272a}header{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;background:white;border-bottom:1px solid #e5e0d8}h1{font-size:17px;margin:0}.tag{color:#74808a;font-size:12px}main{display:grid;grid-template-columns:1fr 270px;height:calc(100vh - 60px)}#stage{position:relative;min-height:400px}canvas{display:block}aside{border-left:1px solid #ddd;background:white;overflow:auto;padding:16px}h2{font-size:14px;margin:0 0 8px}#rooms{padding:0;list-style:none}#rooms li{border-bottom:1px solid #eceae6;padding:7px 0;display:flex;justify-content:space-between;gap:12px}.stat{font-size:12px;color:#697782}#error{position:absolute;top:20px;left:20px;right:20px;z-index:3;padding:10px 15px;background:#fff6e4;border:1px solid #d1ae63;display:none}#status{position:absolute;bottom:18px;left:20px;font-size:12px;color:#55606a;background:rgba(255,255,255,.9);padding:5px 10px;border-radius:6px}@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:minmax(390px,65vh) 1fr}aside{border-left:0;border-top:1px solid #ddd}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
-</head><body>
-<header><h1>interior <span class="tag">/ Whole-home V2</span></h1><span class="tag">Read-only 3D · centimetre geometry</span></header>
-<main><section id="stage"><div id="error" role="alert"></div><div id="status">Loading verified project…</div></section>
-<aside><h2>Rooms & furniture</h2><div id="summary" class="stat"></div><ol id="rooms"></ol><h2>Known limitations</h2><p id="gaps" class="stat">Checking assets…</p><p class="stat">Concept plans are not surveyed architectural drawings. Furniture is loaded from published assets only.</p></aside></main>
-<script type="module" src="/v2/wholehome-viewer.js"></script></body></html>
+</head><body><script>
+window.addEventListener("error", function () {
+  const hint=document.getElementById("error"), stat=document.getElementById("status");
+  if(!hint||!stat||stat.dataset.renderStarted==="yes") return;
+  hint.textContent="3D 模块加载失败，请检查网络并刷新重试。";
+  hint.style.display="block";
+  stat.textContent="加载失败";
+});
+</script>
+<header><h1>interior <span class="tag">/ 全屋设计 V2</span></h1><span class="tag">只读 3D · 厘米级尺寸</span></header>
+<main><section id="stage"><div id="error" role="alert"></div><div id="status">正在加载已验证的全屋项目…</div></section>
+<aside><h2>房间与家具</h2><div id="summary" class="stat"></div><ol id="rooms"></ol><h2>已知限制</h2><p id="gaps" class="stat">正在检查家具模型…</p><p class="stat">当前为概念户型，并非实测施工图。家具只加载已审核发布的真实模型。</p></aside></main>
+<script type="module" src="/wholehome-viewer.js" onerror="document.getElementById('error').textContent='3D 渲染模块加载失败，请刷新重试。';document.getElementById('error').style.display='block';document.getElementById('status').textContent='加载失败';"></script></body></html>
