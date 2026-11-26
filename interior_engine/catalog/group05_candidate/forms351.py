@@ -266,6 +266,15 @@ def home_objects(n,b):
         b.mesh('inset.woven.border',vertices,faces,'ochre')
         inner=[(x*.62,y*.62) for x,y in rim]
         extrusion(b,'tonal.medallion',inner,2,.89,.93,'woven')
+        # A woven lozenge repeats along the medallion. The irregular rim spans
+        # only part of normalized X, so convert finished pitch to recipe space.
+        rim_span=max(x for x,y in rim)-min(x for x,y in rim)
+        step=p['pattern_pitch_cm']*rim_span/w
+        repeats=int(.18/step)
+        for j in range(-repeats,repeats+1):
+            cx=j*step
+            outline=[(cx-.17*step,0),(cx,.018),(cx+.17*step,0),(cx,-.018)]
+            extrusion(b,'woven.lozenge',outline,2,.93,.95,'ochre')
     elif n==368:
         def runner(u,v):
             edge=abs(2*u-1)
