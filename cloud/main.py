@@ -37,8 +37,7 @@ SCENE_CARD_URI = "ui://interior/scene-card-v1.html"
 # A stable preview branch alias must be explicitly admitted by the MCP
 # DNS-rebinding guard. Production receives no additional host permission.
 _PREVIEW_BRANCH_HOSTS = []
-if (os.getenv("VERCEL_ENV") == "preview" and
-        os.getenv("VERCEL_GIT_COMMIT_REF") == "dev/wholehome"):
+if os.getenv("VERCEL_ENV") == "preview":
     _PREVIEW_BRANCH_HOSTS = [
         "interior-agent-preview-git-dev-d11649-tubbans-projects-c58b36e6.vercel.app",
         *([os.environ["VERCEL_BRANCH_URL"]] if os.getenv("VERCEL_BRANCH_URL") else []),
