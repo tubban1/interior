@@ -121,6 +121,8 @@ def private_scene(project_id: str, project_key: str, base_url: str = "") -> dict
     result = scene.project(saved["result"], saved["plan"])
     result["viewer_url"] = view_access.url(project_id, base_url) if base_url else None
     result["revision"] = saved["revision"]
+    result["project_id"] = project_id
+    result["ok"] = True
     return result
 
 

@@ -3,6 +3,9 @@ from __future__ import annotations
 
 from mcp.types import ToolAnnotations
 from . import integration, source_guard
+import pathlib
+
+HOME_CARD_URI = "ui://interior/wholehome-editor-v1.html"
 from .input_contract import WholeHomeBrief, HomeOperation, as_dict
 
 
@@ -11,6 +14,22 @@ def register(service, base_url, run_blocking, fail):
         return ToolAnnotations(title=title, readOnlyHint=readonly,
                                idempotentHint=readonly, destructiveHint=destructive,
                                openWorldHint=False)
+
+    @service.resource(
+        HOME_CARD_URI, name="Interior validated whole-home editor",
+        description="2D/3D whole-home with server-validated room, door and window edits",
+        mime_type="text/html;profile=mcp-app",
+        meta={"ui": {"prefersBorder": True,
+                     "csp": {"connectDomains": [
+                                 "https://interior.world2.co",
+                                 "https://*.public.blob.vercel-storage.com"],
+                             "resourceDomains": ["https://cdn.jsdelivr.net",
+                                                 "https://interior.world2.co",
+                                                 "https://*.public.blob.vercel-storage.com"],
+                             "frameDomains": []}}})
+    def wholehome_editor() -> str:
+        return (pathlib.Path(__file__).resolve().parents[1] / "ui" /
+                "wholehome-card-v1.html").read_text(encoding="utf-8")
 
     @service.tool(
         name="plan_home", title="Explore whole-home floorplans",
@@ -37,7 +56,8 @@ def register(service, base_url, run_blocking, fail):
 
     @service.tool(
         name="create_home", title="Create a complete whole-home project",
-        description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual. Projects are retained for 30 days since creation or the last edit, then expire. Each ChatGPT user (or other verified network source) has a limited number of active projects; no other user's project is evicted. For safe retries pass an unchanged 32+ character cryptographically random base64url retry_token.",
+        description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual. Projects are retained for 30 days since creation or the last edit, then expire. Each ChatGPT user (or other verified network source) has a limited number of active projects; no other user's project is evicted. After creation call get_home_scene to display the interactive in-chat editor. For safe retries pass an unchanged 32+ character cryptographically random base64url retry_token.",
+        meta={"ui": {"resourceUri": HOME_CARD_URI}},
         annotations=marks("Create a complete whole-home project"))
     async def create_home(brief: WholeHomeBrief, title: str = "", rank: int = 1,
                           retry_token: str | None = None) -> dict:
@@ -86,6 +106,7 @@ def register(service, base_url, run_blocking, fail):
     @service.tool(
         name="get_home_scene", title="Open the furnished 3D whole-home",
         description="Return authenticated 3D Viewer URL and a truthful room/wall/opening/furniture scene. Read-only and never embeds project_key in the URL. Report asset_gaps.",
+        meta={"ui": {"resourceUri": HOME_CARD_URI}},
         annotations=marks("Open the furnished 3D whole-home", True))
     async def get_home_scene(project_id: str, project_key: str) -> dict:
         try:
