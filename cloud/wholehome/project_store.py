@@ -44,6 +44,14 @@ _log = logging.getLogger("interior.wholehome")
 PROJECT_CAPACITY = 1000
 CAPACITY_WARN_RATIO = 0.8
 SOURCE_PROJECT_LIMIT = 20  # per trusted source (ChatGPT subject or IP / IPv6 /64), incl. edited
+# Hard, transactionally serialized limits. A forged ChatGPT subject never
+# creates a fresh egress network bucket. Creation events survive deletion.
+SOURCE_DAY_LIMIT = 10
+NETWORK_DAY_LIMIT = 80
+NETWORK_30D_LIMIT = 160
+GLOBAL_DAY_LIMIT = 180
+GLOBAL_30D_LIMIT = 700
+
 REVISION_LIMIT = 30
 RECEIPT_TTL_DAYS = 30
 TTL = "30 days"
@@ -123,6 +131,44 @@ def _creation_source(owner, source_hash):
     return source_hash
 
 
+def _creation_network(owner, network_hash):
+    if not owner.startswith("anonymous:"):
+        return None
+    if not isinstance(network_hash, str) or re.fullmatch(r"[0-9a-f]{64}", network_hash) is None:
+        raise CloudError("SOURCE_UNVERIFIED",
+                         "An independently attested egress network is required for creation")
+    return network_hash
+
+
+def _enforce_creation_budget(cur, source_hash, network_hash):
+    """Atomic under the global advisory lock. Ledger entries outlive deletion."""
+    if source_hash is None:
+        return  # Authenticated internal owner, not the anonymous MCP.
+    cur.execute("SELECT to_regclass('wholehome_creation_events') AS table_name")
+    if cur.fetchone()["table_name"] is None:
+        raise CloudError("WHOLEHOME_QUOTA_SCHEMA_MISSING",
+                         "Whole-home creation is disabled until the quota migration is applied")
+    # Prune old ledger records only; never evict a user's active project.
+    cur.execute("DELETE FROM wholehome_creation_events WHERE created_at < now()-interval '31 days'")
+    checks = (
+        ("GLOBAL_DAILY_LIMIT", GLOBAL_DAY_LIMIT,
+         "created_at > now()-interval '24 hours'", ()),
+        ("GLOBAL_30D_LIMIT", GLOBAL_30D_LIMIT,
+         "created_at > now()-interval '30 days'", ()),
+        ("NETWORK_DAILY_LIMIT", NETWORK_DAY_LIMIT,
+         "network_hash=%s AND created_at > now()-interval '24 hours'", (network_hash,)),
+        ("NETWORK_30D_LIMIT", NETWORK_30D_LIMIT,
+         "network_hash=%s AND created_at > now()-interval '30 days'", (network_hash,)),
+        ("SOURCE_DAILY_LIMIT", SOURCE_DAY_LIMIT,
+         "source_hash=%s AND created_at > now()-interval '24 hours'", (source_hash,)),
+    )
+    for code, limit, where, args in checks:
+        cur.execute("SELECT count(*) AS n FROM wholehome_creation_events WHERE "+where,args)
+        if cur.fetchone()["n"] >= limit:
+            raise CloudError(code, "Whole-home creation quota reached. Existing projects "
+                             "are preserved; please retry after the rolling quota resets")
+
+
 def _lookup(cur, handle, owner, lock=False):
     if not isinstance(handle, str) or not _HANDLE.fullmatch(handle):
         raise CloudError(*DENIED)
@@ -170,9 +216,10 @@ def _prune(cur, handle, head):
 
 # --------------------------------------------------------------------------- create / read
 def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key=None,
-           source_hash=None):
+           source_hash=None, network_hash=None):
     owner = _owner(owner_id, anonymous_key)
     source_hash = _creation_source(owner, source_hash)
+    network_hash = _creation_network(owner, network_hash)
     _check_retry(idempotency_key)
     req = _sha({"plan": plan, "title": str(title)[:80]})
     if idempotency_key:
@@ -193,6 +240,7 @@ def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key
         # Never delete another user's live project to make room. Keep expired
         # tombstones for seven days so an authorized client sees PROJECT_EXPIRED.
         cur.execute("DELETE FROM wholehome_projects WHERE expires_at<=now()-interval '7 days'")
+        _enforce_creation_budget(cur, source_hash, network_hash)
         if source_hash is not None:
             # The existing global advisory lock makes cross-instance quota
             # enforcement atomic, even when keys rotate or projects are edited.
@@ -218,16 +266,20 @@ def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key
         project = cur.fetchone()
         rev = _insert_revision(cur, handle, 1, None, {"kind": "create", "affected_spaces": ["*"]},
                                plan, result, digests)
+        if source_hash is not None:
+            cur.execute("""INSERT INTO wholehome_creation_events (source_hash,network_hash)
+                           VALUES (%s,%s)""", (source_hash,network_hash))
         response = _public(project, rev)
         _store_receipt(cur, owner, "create", idempotency_key, req, handle, response)
         conn.commit()
     return response
 
 
-def create_anonymous(plan, title="", *, source_hash=None):
+def create_anonymous(plan, title="", *, source_hash=None, network_hash=None):
     """Returns (project_view, key). The key is shown once and stored only as a digest."""
     key = anonymous_access.issue_key()
-    return create(plan, title, anonymous_key=key, source_hash=source_hash), key
+    return create(plan, title, anonymous_key=key, source_hash=source_hash,
+                  network_hash=network_hash), key
 
 
 def get(handle, *, owner_id=None, anonymous_key=None, revision=None):

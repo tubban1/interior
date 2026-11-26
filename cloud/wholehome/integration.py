@@ -19,7 +19,8 @@ def propose(brief: dict) -> dict:
 
 
 def create(brief: dict, title: str = "", rank: int = 1, base_url: str = "",
-           retry_token: str | None = None, source_hash: str | None = None) -> dict:
+           retry_token: str | None = None, source_hash: str | None = None,
+           network_hash: str | None = None) -> dict:
     proposed = propose(brief)
     if not proposed.get("ok"):
         return {"ok": False, "saved": False, "proposal": proposed}
@@ -38,7 +39,8 @@ def create(brief: dict, title: str = "", rank: int = 1, base_url: str = "",
     save_plan = dict(chosen["plan"])
     save_plan["door_swing_required"] = True
     if retry_token is None:
-        stored, key = project_store.create_anonymous(save_plan, title, source_hash=source_hash)
+        stored, key = project_store.create_anonymous(save_plan, title, source_hash=source_hash,
+                                                     network_hash=network_hash)
     else:
         # V1's server-derived retry capability is recoverable across instances.
         # Raw nonce is never persisted; only an opaque deterministic receipt ID.
@@ -47,7 +49,8 @@ def create(brief: dict, title: str = "", rank: int = 1, base_url: str = "",
             ("wholehome:create:" + retry_token).encode("utf-8")).hexdigest()
         stored = project_store.create(save_plan, title,
                                       anonymous_key=key,
-                                      idempotency_key=receipt_id, source_hash=source_hash)
+                                      idempotency_key=receipt_id, source_hash=source_hash,
+                                       network_hash=network_hash)
     response = summary(stored, base_url)
     response.update({"project_key": key, "selected_variant": chosen["variant_id"],
                      "alternatives": [{"rank": v["rank"], "variant_id": v["variant_id"],

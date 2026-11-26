@@ -74,7 +74,9 @@ class ProjectStoreRealPostgres(unittest.TestCase):
         cls.psycopg = psycopg
         with psycopg.connect(os.environ["DATABASE_URL"]) as c:
             for f in ("cloud/migrations/001_owner_designs.sql", "cloud/wholehome/migrations/v2_001_projects.sql",
-                      "cloud/wholehome/migrations/v2_001_projects.sql"):  # applied twice: must be idempotent
+                       "cloud/wholehome/migrations/v2_001_projects.sql",
+                      "cloud/wholehome/migrations/v2_002_creation_guard.sql",
+                      "cloud/wholehome/migrations/v2_002_creation_guard.sql"):  # migrations idempotent
                 c.execute((ROOT / f).read_text(encoding="utf-8"))
             c.commit()
         from wholehome import ops, project_store
@@ -125,9 +127,11 @@ class ProjectStoreRealPostgres(unittest.TestCase):
                          "AUTH_IDENTITY_MISSING")
 
     def test_anonymous_capability(self):
-        p, key = self.ps.create_anonymous(copy.deepcopy(PLAN), "anon", source_hash=secrets.token_hex(32))
+        p, key = self.ps.create_anonymous(copy.deepcopy(PLAN), "anon", source_hash=secrets.token_hex(32),
+                                                network_hash=secrets.token_hex(32))
         self.assertEqual(self.ps.get(p["project_id"], anonymous_key=key)["revision"], 1)
-        other = self.ps.create_anonymous(copy.deepcopy(PLAN), "other", source_hash=secrets.token_hex(32))[1]
+        other = self.ps.create_anonymous(copy.deepcopy(PLAN), "other", source_hash=secrets.token_hex(32),
+                                                network_hash=secrets.token_hex(32))[1]
         for bad in (other, "idk1_short", "not-a-key"):
             self.assertEqual(self.code(self.ps.get, p["project_id"], anonymous_key=bad), "PROJECT_ACCESS_DENIED")
         self.assertEqual(self.code(self.ps.get, p["project_id"], owner_id=OWNER_A), "PROJECT_ACCESS_DENIED")
@@ -431,21 +435,60 @@ class ProjectStoreRealPostgres(unittest.TestCase):
         source_a, source_b = secrets.token_hex(32), secrets.token_hex(32)
         with mock.patch.object(self.ps, "SOURCE_PROJECT_LIMIT", 2):
             first, key_a = self.ps.create_anonymous(copy.deepcopy(PLAN), "A normal concept",
-                                                    source_hash=source_a)
+                                                    source_hash=source_a,network_hash=source_a)
             second, key_b = self.ps.create_anonymous(copy.deepcopy(PLAN), "A malicious edit",
-                                                     source_hash=source_a)
+                                                     source_hash=source_a,network_hash=source_a)
             self.ps.mutate(second["project_id"], {"kind":"remove_opening",
                 "opening_id":"win_study"},1,anonymous_key=key_b)
             self.assertEqual(self.code(self.ps.create_anonymous, copy.deepcopy(PLAN),
-                                       "A third token", source_hash=source_a),
+                                       "A third token", source_hash=source_a,network_hash=source_a),
                              "SOURCE_PROJECT_LIMIT")
             b, bkey = self.ps.create_anonymous(copy.deepcopy(PLAN), "B independent user",
-                                               source_hash=source_b)
+                                               source_hash=source_b,network_hash=source_b)
         self.assertEqual(self.ps.get(first["project_id"],anonymous_key=key_a)["revision"],1)
         self.assertEqual(self.ps.get(second["project_id"],anonymous_key=key_b)["revision"],2)
         self.assertEqual(self.ps.get(b["project_id"],anonymous_key=bkey)["revision"],1)
         self.assertEqual(self.sql("SELECT count(*) FROM wholehome_projects WHERE source_hash=%s",
                                   (source_a,))[0][0], 2)
+
+    def test_spoofed_subjects_share_egress_daily_cap(self):
+        network = secrets.token_hex(32)
+        a,b = secrets.token_hex(32),secrets.token_hex(32)
+        with mock.patch.object(self.ps,"NETWORK_DAY_LIMIT",2):
+            a1,ka=self.ps.create_anonymous(copy.deepcopy(PLAN),"attacker 1",
+                                source_hash=a,network_hash=network)
+            a2,kb=self.ps.create_anonymous(copy.deepcopy(PLAN),"attacker 2",
+                                source_hash=b,network_hash=network)
+            self.assertEqual(self.code(self.ps.create_anonymous,copy.deepcopy(PLAN),
+                             "attacker 3",source_hash=secrets.token_hex(32),
+                             network_hash=network),"NETWORK_DAILY_LIMIT")
+        self.ps.delete(a1["project_id"],anonymous_key=ka)
+        with mock.patch.object(self.ps,"NETWORK_DAY_LIMIT",2):
+            self.assertEqual(self.code(self.ps.create_anonymous,copy.deepcopy(PLAN),
+                             "attacker after delete",source_hash=secrets.token_hex(32),
+                             network_hash=network),"NETWORK_DAILY_LIMIT")
+        self.assertEqual(self.ps.get(a2["project_id"],anonymous_key=kb)["revision"],1)
+
+    def test_daily_global_cap_is_atomic_and_retry_does_not_recount(self):
+        # No destructive reset of existing projects; this is a transactionally
+        # enforced ledger even after deleting the created project.
+        count=self.sql("SELECT count(*) FROM wholehome_creation_events "
+                       "WHERE created_at > now()-interval '24 hours'")[0][0]
+        source, network=secrets.token_hex(32), secrets.token_hex(32)
+        with mock.patch.object(self.ps,"GLOBAL_DAY_LIMIT",count+1):
+            a,k=self.ps.create_anonymous(copy.deepcopy(PLAN),"last quota slot",
+                                         source_hash=source,network_hash=network)
+            self.assertEqual(self.code(self.ps.create_anonymous,copy.deepcopy(PLAN),
+                             "over limit",source_hash=secrets.token_hex(32),
+                             network_hash=secrets.token_hex(32)),"GLOBAL_DAILY_LIMIT")
+        self.ps.delete(a["project_id"],anonymous_key=k)
+        self.assertEqual(self.sql("SELECT count(*) FROM wholehome_creation_events "
+                                "WHERE source_hash=%s",(source,))[0][0],1)
+
+    def test_unattested_network_fails_closed(self):
+        self.assertEqual(self.code(self.ps.create_anonymous,copy.deepcopy(PLAN),
+                         "missing network",source_hash=secrets.token_hex(32)),
+                         "SOURCE_UNVERIFIED")
 
     def test_anonymous_missing_attested_source_fails_closed(self):
         self.assertEqual(self.code(self.ps.create_anonymous,copy.deepcopy(PLAN),"missing"),

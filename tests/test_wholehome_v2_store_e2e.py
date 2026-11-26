@@ -29,7 +29,8 @@ class WholeHomeRealDatabase(unittest.TestCase):
         import psycopg
         with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
             for rel in ["cloud/migrations/001_owner_designs.sql",
-                        "cloud/wholehome/migrations/v2_001_projects.sql"]:
+                        "cloud/wholehome/migrations/v2_001_projects.sql",
+                        "cloud/wholehome/migrations/v2_002_creation_guard.sql"]:
                 conn.execute((ROOT/rel).read_text("utf8"))
             conn.commit()
         cls.brief=json.loads((ROOT/"cloud/wholehome/examples/brief_200_4b2l2b.v0.json").read_text("utf8"))
@@ -42,7 +43,7 @@ class WholeHomeRealDatabase(unittest.TestCase):
     def test_real_200sqm_create_replay_edit_undo_and_scene(self):
         token="v2_E2E_testToken_20261125_"+"Q"*44
         created=integration.create(self.brief,"User whole-home",1,
-                                   "https://interior.example",token,source_hash="e"*64)
+                                   "https://interior.example",token,source_hash="e"*64,network_hash="f"*64)
         self.assertTrue(created["ok"],created)
         self.assertTrue(created["saved"])
         self.assertEqual(len(created["rooms"]),11)
@@ -53,7 +54,7 @@ class WholeHomeRealDatabase(unittest.TestCase):
         self.assertNotIn(key,created["viewer_url"])
         # Network timeout + retry must neither duplicate the project nor rotate its key.
         replay=integration.create(self.brief,"User whole-home",1,
-                                  "https://interior.example",token,source_hash="e"*64)
+                                  "https://interior.example",token,source_hash="e"*64,network_hash="f"*64)
         self.assertEqual((replay["project_id"],replay["project_key"]),
                          (project_id,key))
         with project_store.v1_store.db_connection() as conn,conn.cursor() as cur:
