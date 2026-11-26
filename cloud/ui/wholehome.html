@@ -9,6 +9,24 @@
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head><body><script>
+// A module can fail to resolve before its body executes, leaving the
+// pre-render status stuck forever. Report this instead of a blank 3D page.
+setTimeout(function () {
+  const stat=document.getElementById("status"), hint=document.getElementById("error");
+  if(!stat||!hint||document.querySelector("#stage canvas")) return;
+  if(stat.textContent.includes("??") || stat.textContent.includes("Loading")) {
+    hint.textContent="3D ????????????????????? ChatGPT ????????";
+    hint.style.display="block";
+    stat.textContent="????";
+  }
+}, 12000);
+window.addEventListener("unhandledrejection", function () {
+  const stat=document.getElementById("status"), hint=document.getElementById("error");
+  if(!stat||!hint||document.querySelector("#stage canvas")) return;
+  hint.textContent="3D ???????????????????? ChatGPT ????????";
+  hint.style.display="block";
+  stat.textContent="????";
+});
 window.addEventListener("error", function () {
   const hint=document.getElementById("error"), stat=document.getElementById("status");
   if(!hint||!stat||stat.dataset.renderStarted==="yes") return;

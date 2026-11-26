@@ -31,7 +31,17 @@ import modern_mcp
 import parameter_system
 
 HERE = pathlib.Path(__file__).resolve().parent
-BASE_URL = os.getenv("INTERIOR_PUBLIC_BASE_URL") or ("https://" + os.environ["VERCEL_URL"] if os.getenv("VERCEL_URL") else "http://127.0.0.1:8000")
+def _public_base_url():
+    # Signed read-only viewer links must survive production redeployments.
+    # Never return ephemeral Vercel deployment hosts to ChatGPT users.
+    if os.getenv("VERCEL_ENV") == "production":
+        return "https://interior.world2.co"
+    return (os.getenv("INTERIOR_PUBLIC_BASE_URL") or
+            ("https://" + os.environ["VERCEL_URL"] if os.getenv("VERCEL_URL")
+             else "http://127.0.0.1:8000"))
+
+
+BASE_URL = _public_base_url()
 # MCP Apps: one read-only inline result card, not a second UI service.
 SCENE_CARD_URI = "ui://interior/scene-card-v1.html"
 # A stable preview branch alias must be explicitly admitted by the MCP

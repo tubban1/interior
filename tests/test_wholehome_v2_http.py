@@ -51,6 +51,19 @@ class WholeHomeHTTP(unittest.TestCase):
                            headers={"X-Viewer-Capability":token})
         self.assertEqual(r.status_code,403)
 
+    def test_production_viewer_urls_use_canonical_host(self):
+        from unittest.mock import patch
+        with patch.dict(os.environ, {"VERCEL_ENV":"production",
+                                      "VERCEL_URL":"interior-agent-preview-1234.vercel.app",
+                                      "INTERIOR_PUBLIC_BASE_URL":"https://outdated-preview.vercel.app"}):
+            self.assertEqual(self.server._public_base_url(),
+                             "https://interior.world2.co")
+        with patch.dict(os.environ, {"VERCEL_ENV":"preview",
+                                      "VERCEL_URL":"interior-agent-preview-new.vercel.app",
+                                      "INTERIOR_PUBLIC_BASE_URL":""}):
+            self.assertEqual(self.server._public_base_url(),
+                             "https://interior-agent-preview-new.vercel.app")
+
     def test_viewer_html_and_module_exist_without_creator_key(self):
         r=self.client.get("/v2/view/"+self.handle)
         self.assertEqual(r.status_code,200)
