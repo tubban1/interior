@@ -62,6 +62,37 @@ class WholeHomeHTTP(unittest.TestCase):
         self.assertIn("GLTFLoader",module.text)
         self.assertIn("door_swing",module.text)
 
+    def test_mcp_transport_uses_verified_source_not_client_claim(self):
+        from wholehome import integration, source_guard
+        from unittest.mock import patch
+        from fastapi.testclient import TestClient
+        brief = {"schema":"interior.wholehome.brief.v0", "target_area_m2":200,
+                 "rooms":{"entry":1,"living":1,"dining":1,"kitchen":1,
+                          "master_bedroom":1,"bedroom":3,"bathroom":2}}
+        payload = {"jsonrpc":"2.0","id":17,"method":"tools/call",
+                   "params":{"name":"create_home","arguments":{"brief":brief}}}
+        with patch.dict(os.environ, {"VERCEL_ENV":"preview"}):
+            with patch.object(integration,"create",
+                              return_value={"ok":True,"project_id":"test"}) as creator:
+                with TestClient(self.server.app,base_url="http://127.0.0.1:8000") as client:
+                    result = client.post("/mcp",json=payload, headers={
+                        "accept":"application/json, text/event-stream",
+                        "x-vercel-forwarded-for":"203.0.113.91",
+                        "x-forwarded-for":"8.8.8.8"})
+                    self.assertEqual(result.status_code,200,result.text)
+                    self.assertEqual(creator.call_count,1)
+                    self.assertEqual(creator.call_args.args[-1],
+                                     source_guard._hash_address("203.0.113.91"))
+                    # Clients cannot invent X-Forwarded-For to evade Vercel's
+                    # attested source identity; missing provider header closes.
+                    creator.reset_mock()
+                    denied = client.post("/mcp",json=payload,headers={
+                        "accept":"application/json, text/event-stream",
+                        "x-forwarded-for":"203.0.113.92"})
+                    self.assertEqual(denied.status_code,200,denied.text)
+                    self.assertIn("SOURCE_UNVERIFIED",denied.text)
+                    creator.assert_not_called()
+
     def test_signed_view_returns_real_scene_structure(self):
         token=view_access.issue(self.handle)
         payload=scene.project(self.fixture)

@@ -25,6 +25,7 @@ import copy
 import hashlib
 import hmac
 import json
+from datetime import datetime, timezone
 import re
 import secrets
 
@@ -39,7 +40,7 @@ import store as v1_store  # V1, read-only use: connection + anonymous owner dige
 
 CloudError = engine.CloudError
 PROJECT_CAPACITY = 1000
-UNEDITED_ANONYMOUS_TTL = "1 day"  # unsaved/new anonymous drafts may be reclaimed before edited ones
+SOURCE_PROJECT_LIMIT = 20  # per trusted network source, including edited projects
 REVISION_LIMIT = 30
 RECEIPT_TTL_DAYS = 30
 TTL = "30 days"
@@ -110,35 +111,27 @@ def _require_v2_schema(cur):
                          "Whole-home storage is not yet enabled; the V2 migration is required")
 
 
-def _reclaim_unedited_anonymous(cur):
-    """Reclaim ONE untouched anonymous draft, not edited or authenticated projects.
-
-    Capacity safety valve: an attacker cannot occupy all future project slots
-    indefinitely with disposable new keys. All revised projects are protected.
-    The first-in-created project is evicted deterministically.
-    """
-    cur.execute("""
-        SELECT handle FROM wholehome_projects
-         WHERE owner_id LIKE 'anonymous:%' AND head_revision=1
-         ORDER BY created_at, handle
-         LIMIT 1 FOR UPDATE SKIP LOCKED
-    """)
-    victim=cur.fetchone()
-    if not victim:
-        return False
-    cur.execute("DELETE FROM wholehome_projects WHERE handle=%s", (victim["handle"],))
-    return True
+def _creation_source(owner, source_hash):
+    if not owner.startswith("anonymous:"):
+        return None  # verified internal OAuth owners remain isolated from MCP
+    if not isinstance(source_hash, str) or re.fullmatch(r"[0-9a-f]{64}", source_hash) is None:
+        raise CloudError("SOURCE_UNVERIFIED",
+                         "A verified network source is required to create a whole-home")
+    return source_hash
 
 
 def _lookup(cur, handle, owner, lock=False):
     if not isinstance(handle, str) or not _HANDLE.fullmatch(handle):
         raise CloudError(*DENIED)
     _require_v2_schema(cur)
-    cur.execute("SELECT * FROM wholehome_projects WHERE handle=%s AND expires_at>now()" + (" FOR UPDATE" if lock else ""),
-                (handle,))
+    cur.execute("SELECT * FROM wholehome_projects WHERE handle=%s" +
+                (" FOR UPDATE" if lock else ""), (handle,))
     row = cur.fetchone()
     if row is None or not hmac.compare_digest(row["owner_id"], owner):
         raise CloudError(*DENIED)
+    if row["expires_at"] <= datetime.now(timezone.utc):
+        raise CloudError("PROJECT_EXPIRED",
+                         "This whole-home has passed its 30-day retention period")
     return row
 
 
@@ -173,8 +166,10 @@ def _prune(cur, handle, head):
 
 
 # --------------------------------------------------------------------------- create / read
-def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key=None):
+def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key=None,
+           source_hash=None):
     owner = _owner(owner_id, anonymous_key)
+    source_hash = _creation_source(owner, source_hash)
     _check_retry(idempotency_key)
     req = _sha({"plan": plan, "title": str(title)[:80]})
     if idempotency_key:
@@ -192,16 +187,27 @@ def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key
         prev = _receipt(cur, owner, "create", idempotency_key, req)  # concurrent retry won the race
         if prev:
             return _replay_create(cur, prev)
-        cur.execute("DELETE FROM wholehome_projects WHERE expires_at<=now()")
-        cur.execute("SELECT count(*) AS n FROM wholehome_projects")
+        # Never delete another user's live project to make room. Keep expired
+        # tombstones for seven days so an authorized client sees PROJECT_EXPIRED.
+        cur.execute("DELETE FROM wholehome_projects WHERE expires_at<=now()-interval '7 days'")
+        if source_hash is not None:
+            # The existing global advisory lock makes cross-instance quota
+            # enforcement atomic, even when keys rotate or projects are edited.
+            cur.execute("""SELECT count(*) AS n FROM wholehome_projects
+                           WHERE source_hash=%s AND expires_at>now()""",
+                        (source_hash,))
+            if cur.fetchone()["n"] >= SOURCE_PROJECT_LIMIT:
+                raise CloudError("SOURCE_PROJECT_LIMIT",
+                                 "This network source has reached its active whole-home project limit; "
+                                 "delete an unused project or wait for expiration")
+        cur.execute("SELECT count(*) AS n FROM wholehome_projects WHERE expires_at>now()")
         if cur.fetchone()["n"] >= PROJECT_CAPACITY:
-            if PROJECT_CAPACITY <= 0 or not _reclaim_unedited_anonymous(cur):
-                raise CloudError("PROJECT_CAPACITY",
-                                 "Whole-home capacity is reserved for existing edited projects")
+            raise CloudError("PROJECT_CAPACITY",
+                             "Whole-home project capacity reached; existing projects are preserved")
         cur.execute(
-            """INSERT INTO wholehome_projects(handle,owner_id,title,head_revision,expires_at)
-               VALUES (%s,%s,%s,1,now()+interval '1 day') RETURNING *""",
-            (handle, owner, str(title)[:80]))
+            """INSERT INTO wholehome_projects(handle,owner_id,source_hash,title,head_revision,expires_at)
+               VALUES (%s,%s,%s,%s,1,now()+interval '30 days') RETURNING *""",
+            (handle, owner, source_hash, str(title)[:80]))
         project = cur.fetchone()
         rev = _insert_revision(cur, handle, 1, None, {"kind": "create", "affected_spaces": ["*"]},
                                plan, result, digests)
@@ -211,10 +217,10 @@ def create(plan, title="", *, owner_id=None, anonymous_key=None, idempotency_key
     return response
 
 
-def create_anonymous(plan, title=""):
+def create_anonymous(plan, title="", *, source_hash=None):
     """Returns (project_view, key). The key is shown once and stored only as a digest."""
     key = anonymous_access.issue_key()
-    return create(plan, title, anonymous_key=key), key
+    return create(plan, title, anonymous_key=key, source_hash=source_hash), key
 
 
 def get(handle, *, owner_id=None, anonymous_key=None, revision=None):
@@ -280,10 +286,14 @@ def _store_receipt(cur, owner, scope, key, req, project, response):
 
 
 def _replay_create(cur, row):
-    cur.execute("SELECT 1 FROM wholehome_projects WHERE handle=%s AND expires_at>now()", (row["project"],))
-    if cur.fetchone() is None:
-        raise CloudError("PROJECT_DELETED", "The project created with this retry key no longer exists; "
-                         "use a new key to create another", reference=row["project"])
+    cur.execute("SELECT expires_at FROM wholehome_projects WHERE handle=%s",
+                (row["project"],))
+    project = cur.fetchone()
+    if project is None:
+        raise CloudError("PROJECT_DELETED",
+                         "This whole-home was deleted; use a new key to create another")
+    if project["expires_at"] <= datetime.now(timezone.utc):
+        raise CloudError("PROJECT_EXPIRED", "This whole-home has expired after 30 days")
     return row["response"]
 
 

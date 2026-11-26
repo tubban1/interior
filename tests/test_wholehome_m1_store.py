@@ -124,9 +124,9 @@ class ProjectStoreRealPostgres(unittest.TestCase):
                          "AUTH_IDENTITY_MISSING")
 
     def test_anonymous_capability(self):
-        p, key = self.ps.create_anonymous(copy.deepcopy(PLAN), "anon")
+        p, key = self.ps.create_anonymous(copy.deepcopy(PLAN), "anon", source_hash="a"*64)
         self.assertEqual(self.ps.get(p["project_id"], anonymous_key=key)["revision"], 1)
-        other = self.ps.create_anonymous(copy.deepcopy(PLAN), "other")[1]
+        other = self.ps.create_anonymous(copy.deepcopy(PLAN), "other", source_hash="a"*64)[1]
         for bad in (other, "idk1_short", "not-a-key"):
             self.assertEqual(self.code(self.ps.get, p["project_id"], anonymous_key=bad), "PROJECT_ACCESS_DENIED")
         self.assertEqual(self.code(self.ps.get, p["project_id"], owner_id=OWNER_A), "PROJECT_ACCESS_DENIED")
@@ -137,7 +137,7 @@ class ProjectStoreRealPostgres(unittest.TestCase):
     def test_expired_project_is_denied(self):
         p = self.new()
         self.sql("UPDATE wholehome_projects SET expires_at=now()-interval '1 second' WHERE handle=%s", (p["project_id"],))
-        self.assertEqual(self.code(self.ps.get, p["project_id"], owner_id=OWNER_A), "PROJECT_ACCESS_DENIED")
+        self.assertEqual(self.code(self.ps.get, p["project_id"], owner_id=OWNER_A), "PROJECT_EXPIRED")
 
     def test_invalid_plan_is_not_saved(self):
         bad = copy.deepcopy(PLAN)
@@ -337,6 +337,13 @@ class ProjectStoreRealPostgres(unittest.TestCase):
         self.assertEqual(again, ra)
         self.assertEqual(self.ps.get(pid, owner_id=OWNER_A)["head_revision"], 5)
 
+    def test_create_retry_after_expiration_is_not_reported_as_permission_error(self):
+        row = self.new(idempotency_key="expired-create-01")
+        self.sql("UPDATE wholehome_projects SET expires_at=now()-interval '1 second' WHERE handle=%s",
+                 (row["project_id"],))
+        self.assertEqual(self.code(self.new, idempotency_key="expired-create-01"),
+                         "PROJECT_EXPIRED")
+
     def test_create_retry_after_delete_never_duplicates(self):
         a = self.new(idempotency_key="deleted-key-01")
         self.ps.delete(a["project_id"], owner_id=OWNER_A)
@@ -392,16 +399,31 @@ class ProjectStoreRealPostgres(unittest.TestCase):
         with mock.patch.object(self.ps, "PROJECT_CAPACITY", 0):
             self.assertEqual(self.code(self.new), "PROJECT_CAPACITY")
 
-    def test_anonymous_capacity_reclaims_only_unedited_projects(self):
-        p, key = self.ps.create_anonymous(copy.deepcopy(PLAN), "unmodified concept")
-        self.assertEqual(self.ps.get(p["project_id"], anonymous_key=key)["revision"], 1)
-        n = self.sql("SELECT count(*) FROM wholehome_projects")[0][0]
-        # At saturation an untouched anonymous concept may be reclaimed.
-        with mock.patch.object(self.ps, "PROJECT_CAPACITY", n):
-            successor, successor_key = self.ps.create_anonymous(copy.deepcopy(PLAN), "next concept")
-        self.assertNotEqual(successor["project_id"], p["project_id"])
-        self.assertEqual(self.ps.get(successor["project_id"], anonymous_key=successor_key)["revision"], 1)
-        self.assertEqual(self.sql("SELECT count(*) FROM wholehome_projects")[0][0], n)
+    def test_anonymous_source_quota_preserves_live_unedited_and_edited_projects(self):
+        # Source A rotates random keys, and edits them. Neither changes the
+        # trusted network-source quota; source B must still be able to create.
+        source_a, source_b = "a"*64, "b"*64
+        with mock.patch.object(self.ps, "SOURCE_PROJECT_LIMIT", 2):
+            first, key_a = self.ps.create_anonymous(copy.deepcopy(PLAN), "A normal concept",
+                                                    source_hash=source_a)
+            second, key_b = self.ps.create_anonymous(copy.deepcopy(PLAN), "A malicious edit",
+                                                     source_hash=source_a)
+            self.ps.mutate(second["project_id"], {"kind":"remove_opening",
+                "opening_id":"win_study"},1,anonymous_key=key_b)
+            self.assertEqual(self.code(self.ps.create_anonymous, copy.deepcopy(PLAN),
+                                       "A third token", source_hash=source_a),
+                             "SOURCE_PROJECT_LIMIT")
+            b, bkey = self.ps.create_anonymous(copy.deepcopy(PLAN), "B independent user",
+                                               source_hash=source_b)
+        self.assertEqual(self.ps.get(first["project_id"],anonymous_key=key_a)["revision"],1)
+        self.assertEqual(self.ps.get(second["project_id"],anonymous_key=key_b)["revision"],2)
+        self.assertEqual(self.ps.get(b["project_id"],anonymous_key=bkey)["revision"],1)
+        self.assertEqual(self.sql("SELECT count(*) FROM wholehome_projects WHERE source_hash=%s",
+                                  (source_a,))[0][0], 2)
+
+    def test_anonymous_missing_attested_source_fails_closed(self):
+        self.assertEqual(self.code(self.ps.create_anonymous,copy.deepcopy(PLAN),"missing"),
+                         "SOURCE_UNVERIFIED")
 
     def test_migration_rollback_and_reapply_isolated_schema(self):
         # Independent disposable PostgreSQL cluster: no other test's data is touched.

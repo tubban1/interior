@@ -110,6 +110,7 @@ class WholeHomeBoundary(unittest.TestCase):
     def test_create_integrates_planned_variant_and_store(self):
         saved = {
             "project_id": self.handle, "revision": 1,
+            "expires_at": "2026-12-26T00:00:00+00:00",
             "plan": self.plan, "result": self.evaluation}
         proposed = {"ok": True, "variants": [{
             "rank": 1, "plan": self.plan, "evaluation": self.evaluation,

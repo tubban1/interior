@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from mcp.types import ToolAnnotations
-from . import integration
+from . import integration, source_guard
 from .input_contract import WholeHomeBrief, HomeOperation, as_dict
 
 
@@ -37,13 +37,15 @@ def register(service, base_url, run_blocking, fail):
 
     @service.tool(
         name="create_home", title="Create a complete whole-home project",
-        description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual. For safe retries pass an unchanged 32+ character cryptographically random base64url retry_token.",
+        description="Create a NEW private whole-home from a structured brief and ranked plan. Returns project_id and a secret project_key ONCE, required for future edits. The Viewer URL contains only a separate read-only signed capability. Do not claim measured floor plans when the result is conceptual. Projects are retained for 30 days since creation or the last edit, then expire. Each trusted network source has a limited number of active projects; no other user's project is evicted. For safe retries pass an unchanged 32+ character cryptographically random base64url retry_token.",
         annotations=marks("Create a complete whole-home project"))
     async def create_home(brief: WholeHomeBrief, title: str = "", rank: int = 1,
                           retry_token: str | None = None) -> dict:
         try:
+            # Not exposed as a model/tool parameter: set by trusted HTTP middleware.
+            source_hash = source_guard.require_for_creation()
             return await run_blocking(integration.create, as_dict(brief), title, rank,
-                                      base_url, retry_token)
+                                      base_url, retry_token, source_hash)
         except Exception as exc:
             return fail(exc)
 
@@ -60,7 +62,7 @@ def register(service, base_url, run_blocking, fail):
     @service.tool(
         name="edit_home", title="Edit rooms and openings in a whole-home",
         description="Modify a saved whole-home project. Get the latest revision first. operation.kind is furnish_space, set_opening, remove_opening, set_space_boundary, or replace_plan. Example: {'kind':'remove_opening','opening_id':'window_living'}. For set_opening send an opening object with id/type/width_cm and wall/between placement. Use expected_revision for conflict prevention. Other spaces are scope-protected.",
-        annotations=marks("Edit rooms and openings in a whole-home"))
+        annotations=marks("Edit rooms and openings in a whole-home", destructive=True))
     async def edit_home(project_id: str, project_key: str, expected_revision: int,
                         operation: HomeOperation, retry_token: str | None = None) -> dict:
         try:
@@ -72,7 +74,7 @@ def register(service, base_url, run_blocking, fail):
     @service.tool(
         name="undo_home", title="Undo a whole-home revision",
         description="Undo the last project change by creating a new revision. Requires secret project_key and the expected current revision.",
-        annotations=marks("Undo a whole-home revision"))
+        annotations=marks("Undo a whole-home revision", destructive=True))
     async def undo_home(project_id: str, project_key: str,
                         expected_revision: int, retry_token: str | None = None) -> dict:
         try:

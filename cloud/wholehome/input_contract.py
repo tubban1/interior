@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 class RoomCounts(BaseModel):
     """Room counts. Either bedrooms/halls shorthand or explicit types."""
     model_config = ConfigDict(extra="forbid")
-    entry: int = Field(..., ge=0, le=1, description="Required, exactly one entrance/foyer")
+    entry: Literal[1] = Field(..., description="Exactly one entry/foyer (must be 1)")
     living: int = Field(default=1, ge=0, le=1, description="Required, exactly one living room; omit when using halls shorthand")
     dining: int = Field(default=0, ge=0, le=1)
     kitchen: int = Field(default=0, ge=0, le=12)

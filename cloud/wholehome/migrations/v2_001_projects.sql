@@ -7,14 +7,19 @@ BEGIN;
 CREATE TABLE IF NOT EXISTS wholehome_projects (
     handle TEXT PRIMARY KEY CHECK (handle ~ '^imp_[0-9a-f]{32}$'),
     owner_id TEXT NOT NULL CHECK (length(owner_id) BETWEEN 1 AND 180),
+    source_hash TEXT CHECK (source_hash IS NULL OR source_hash ~ '^[0-9a-f]{64}$'),
+    CONSTRAINT wholehome_anonymous_source_required
+        CHECK (owner_id NOT LIKE 'anonymous:%' OR source_hash IS NOT NULL),
     title TEXT NOT NULL DEFAULT '',
     head_revision INTEGER NOT NULL DEFAULT 1 CHECK (head_revision >= 1),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     expires_at TIMESTAMPTZ NOT NULL DEFAULT now() + INTERVAL '30 days'
 );
-CREATE INDEX IF NOT EXISTS projects_owner_idx ON wholehome_projects (owner_id, updated_at DESC);
-CREATE INDEX IF NOT EXISTS projects_expires_idx ON wholehome_projects (expires_at);
+CREATE INDEX IF NOT EXISTS wholehome_projects_owner_idx ON wholehome_projects (owner_id, updated_at DESC);
+CREATE INDEX IF NOT EXISTS wholehome_projects_expires_idx ON wholehome_projects (expires_at);
+CREATE INDEX IF NOT EXISTS wholehome_projects_source_idx
+    ON wholehome_projects (source_hash, expires_at) WHERE source_hash IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS wholehome_project_revisions (
     project TEXT NOT NULL REFERENCES wholehome_projects(handle) ON DELETE CASCADE,
@@ -47,7 +52,7 @@ CREATE TABLE IF NOT EXISTS wholehome_project_receipts (
     expires_at TIMESTAMPTZ NOT NULL DEFAULT now() + INTERVAL '30 days',
     PRIMARY KEY (owner_id, scope, idempotency_key)
 );
-CREATE INDEX IF NOT EXISTS project_receipts_expires_idx ON wholehome_project_receipts (expires_at);
+CREATE INDEX IF NOT EXISTS wholehome_project_receipts_expires_idx ON wholehome_project_receipts (expires_at);
 CREATE OR REPLACE FUNCTION wholehome_project_receipts_no_update() RETURNS trigger AS $$
 BEGIN
     RAISE EXCEPTION 'wholehome_project_receipts are immutable';

@@ -120,10 +120,21 @@ async def bounds_and_rate(request:Request,call_next):
                 return JSONResponse({"error":"rate limit exceeded"},status_code=429)
         except Exception:
             return JSONResponse({"error":"request temporarily unavailable"},status_code=503)
-    if public_mcp and request.headers.get("Mcp-Protocol-Version")=="2026-07-28":
-        response=await modern_mcp.handle(request,mcp)
-    else:
-        response = await call_next(request)
+    # Source identity is transport-attested and scoped to this MCP request.
+    # Only V2 create_home reads it. Never accept a client-supplied source ID.
+    source_guard = None
+    source_token = None
+    if public_mcp and os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
+        from wholehome import source_guard
+        source_token = source_guard.set_from_request(request)
+    try:
+        if public_mcp and request.headers.get("Mcp-Protocol-Version")=="2026-07-28":
+            response=await modern_mcp.handle(request,mcp)
+        else:
+            response = await call_next(request)
+    finally:
+        if source_token is not None:
+            source_guard.reset(source_token)
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
