@@ -120,6 +120,33 @@ class ChatGPTSubjectAndIPv6(unittest.TestCase):
         self.assertEqual(len(set(same)),1)
         self.assertNotEqual(same[0],self.ident("2001:db8:1:3::1"))
 
+    def test_spoofed_subjects_do_not_bypass_network_quota_identity(self):
+        from types import SimpleNamespace
+        def net(ip,subject):
+            request_obj=request("127.0.0.1",{"x-vercel-forwarded-for":ip})
+            token=source_guard.set_from_request(request_obj,call(subject))
+            try:
+                return source_guard.require_for_creation(),source_guard.require_network_for_creation()
+            finally:
+                source_guard.reset(token)
+        a=net(CHATGPT_IP,"v1/subjectA_sourceAAAAAAAAAAA")
+        b=net(CHATGPT_IP,"v1/subjectB_sourceBBBBBBBBBBB")
+        self.assertNotEqual(a[0],b[0])
+        self.assertEqual(a[1],b[1])  # distinct GPT Actions still share one bucket
+        ip2="100.31.168.174"
+        self.assertEqual(a[1],net(ip2,"v1/subjectC_sourceCCCCCCCCCCC")[1])
+        self.assertNotEqual(a[1],net("100.31.169.9","v1/subjectC_sourceCCCCCCCCCCC")[1])
+
+    def test_unverified_network_creation_context_is_denied(self):
+        with patch.dict(os.environ,{"VERCEL_ENV":"production"}):
+            token=source_guard.set_from_request(request("127.0.0.1"),call("v1/subjectD"))
+            try:
+                with self.assertRaises(Exception) as e:
+                    source_guard.require_network_for_creation()
+                self.assertEqual(e.exception.code,"SOURCE_UNVERIFIED")
+            finally:
+                source_guard.reset(token)
+
     def test_ipv4_mapped_ipv6_matches_ipv4(self):
         self.assertEqual(self.ident("::ffff:203.0.113.7"),self.ident("203.0.113.7"))
 

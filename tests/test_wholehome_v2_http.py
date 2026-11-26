@@ -91,8 +91,11 @@ class WholeHomeHTTP(unittest.TestCase):
                         "x-forwarded-for":"8.8.8.8"})
                     self.assertEqual(result.status_code,200,result.text)
                     self.assertEqual(creator.call_count,1)
-                    self.assertEqual(creator.call_args.args[-1],
+                    self.assertEqual(creator.call_args.args[-2],
                                      source_guard._hash_address("203.0.113.91"))
+                    self.assertEqual(creator.call_args.args[-1],
+                                     source_guard._digest(source_guard._network_label(
+                                         source_guard._parse("203.0.113.91"))))
                     # Clients cannot invent X-Forwarded-For to evade Vercel's
                     # attested source identity; missing provider header closes.
                     creator.reset_mock()

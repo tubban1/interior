@@ -76,8 +76,9 @@ def register(service, base_url, run_blocking, fail):
         try:
             # Not exposed as a model/tool parameter: set by trusted HTTP middleware.
             source_hash = source_guard.require_for_creation()
+            network_hash = source_guard.require_network_for_creation()
             return await run_blocking(integration.create, as_dict(brief), title, rank,
-                                      base_url, retry_token, source_hash)
+                                      base_url, retry_token, source_hash, network_hash)
         except Exception as exc:
             return fail(exc)
 

@@ -26,6 +26,7 @@ import re
 from typing import Any
 
 _source_hash: ContextVar[str | None] = ContextVar("wholehome_source_hash", default=None)
+_network_hash: ContextVar[str | None] = ContextVar("wholehome_network_hash", default=None)
 _EGRESS_FILE = pathlib.Path(__file__).with_name("chatgpt_egress.json")
 _SUBJECT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/+=-]{7,255}$")
 
@@ -80,6 +81,20 @@ def _hash_address(addr: str) -> str | None:
     return None if ip is None else _digest(_address_label(ip))
 
 
+def _network_label(ip) -> str:
+    # Independent of the unverified OpenAI subject: different GPT Actions
+    # coming through the same egress subnet all count towards this bucket.
+    bits = 24 if ip.version == 4 else 64
+    return "creation-egress-network:v1:" + str(ipaddress.ip_network(
+        f"{ip}/{bits}", strict=False))
+
+
+def network_from_request(request: Any) -> str | None:
+    raw = _peer(request)
+    ip = _parse(raw) if raw else None
+    return None if ip is None else _digest(_network_label(ip))
+
+
 def _peer(request: Any) -> str | None:
     """Use only headers inserted by a trusted, directly-facing Vercel edge.
 
@@ -124,11 +139,28 @@ def from_request(request: Any, subject: str | None = None) -> str | None:
 
 
 def set_from_request(request: Any, body: bytes | None = None):
-    return _source_hash.set(from_request(request, subject_from_body(body)))
+    # Both identities are bound to the verified HTTP peer (not MCP arguments).
+    return (_source_hash.set(from_request(request, subject_from_body(body))),
+            _network_hash.set(network_from_request(request)))
 
 
-def reset(token) -> None:
-    _source_hash.reset(token)
+def reset(tokens) -> None:
+    source_token, network_token = tokens
+    _network_hash.reset(network_token)
+    _source_hash.reset(source_token)
+
+
+def current_network() -> str | None:
+    return _network_hash.get()
+
+
+def require_network_for_creation() -> str:
+    digest = current_network()
+    if digest is None:
+        from .furnish import engine
+        raise engine.CloudError("SOURCE_UNVERIFIED",
+                                "Creation requires an attested egress network")
+    return digest
 
 
 def current() -> str | None:
