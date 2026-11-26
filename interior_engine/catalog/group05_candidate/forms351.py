@@ -74,14 +74,22 @@ def seat_group(n,b):
             box('end.breadboard.cap',(sign*.483,0,sh-.032),(.034,sd,.065),'smoked_oak')
         box('raised.rear.bead',(0,sd*.47,(1+sh)/2),(.98,.045,1-sh),wood,.16)
     elif n==353:
+        rear = max(sd - .5, min(.385, sd - .5 + .055))
         for x in (-1,1):
             for y in (-1,1):
-                rod('tapered.leg',(x*.445,y*.446,0),(x*.34,y*.30,sh-.027),.039,wood)
-            rod('back.stile',(x*.34,.30,sh-.055),(x*.37,.46,.985),.034,wood)
-        frame(b,'seat.apron',0,-.025,sh-.065,.78,sd-.05,.116,(.055,.055),wood)
-        upholstered_seat(b, 'upholstered.seat', (0, -.060, sh-.030), (.98, sd, .062), cloth)
-        box('shaped.backrest',(0,.424,.842),(.81,.094,.28),wood,.21)
-        for j in range(3):rod('lumbar.spindle',((j-1)*.207,.335,sh-.02),((j-1)*.222,.412,.755),.018,wood)
+                foot = (x*.448,y*.465,.013)
+                box('leg.glide',foot,(.083,.07,.026),wood,.08)
+                upper_y = rear+.062 if y>0 else rear-sd+.075
+                rod('tapered.leg',foot,(x*.34,upper_y,sh-.06),.035,wood)
+            rod('back.stile',(x*.34,rear+.061,sh-.088),(x*.37,.455,.975),.030,wood)
+        frame(b,'seat.apron',0,rear-sd/2,sh-.092,.78,sd-.055,.072,(.055,.055),wood)
+        upholstered_seat(b,'upholstered.seat',(0,rear-sd/2,sh-.031),(.98,sd,.062),cloth)
+        box('back.socket.rail',(0,rear+.061,sh-.068),(.744,.082,.085),wood,.06)
+        for x in (-1,1):
+            box('rear.apron.bridge',(x*.34,rear+.005,sh-.085),(.06,.12,.052),wood,.05)
+        box('shaped.backrest',(0,.445,.86),(.81,.09,.28),wood,.21)
+        for j in range(3):
+            rod('lumbar.spindle',((j-1)*.207,rear+.061,sh-.051),((j-1)*.222,.441,.753),.018,wood)
     elif n==354:
         for x in (-.368,.368):
             for y in (-.368,.368):cyl('short.foot',(x,y,.055),(.11,.11,.11),wood,'Z',16)
