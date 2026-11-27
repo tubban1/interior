@@ -90,44 +90,43 @@ def seat_group(n,b):
         for j in range(3):
             rod('lumbar.spindle',((j-1)*.207,rear+.052,sh-.051),((j-1)*.222,.441,.753),.018,wood)
     elif n==354:
-        for x in (-.368,.368):
-            for y in (-.368,.368):cyl('short.foot',(x,y,.055),(.11,.11,.11),wood,'Z',16)
-        # Seat height is the usable central insert. The padded edge sets the overall height.
-        base_top=sh*.80
-        box('seat.base',(0,0,(.11+base_top)/2),(.96,.96,base_top-.11),cloth,.17)
-        pad_height=sh-base_top
-        pad_z=(base_top+sh)/2
-        upholstered_seat(b,'soft.top',(0,0,pad_z),(.84,sd,pad_height),cloth)
-        # A continuous upholstered perimeter has no end-grain-like corner joints.
+        # A fitted slipcover follows the body; the sides rise above the usable seat only.
+        base_top=sh-.065
+        for signx in (-1,1):
+            for signy in (-1,1):
+                x,y=signx*.387,signy*.387
+                cyl('foot.mount',(x,y,.126),(.175,.175,.038),wood,'Z',32)
+                b.lathe('foot.taper',(x,y,.061),(.145,.145,.122),[(0,0),(.74,0),(.80,.05),(1,.96),(.96,1),(0,1)],wood,32)
+        upholstered_seat(b,'upholstered.body',(0,0,(.133+base_top)/2),(1,1,base_top-.133),cloth)
+        upholstered_seat(b,'soft.top',(0,0,sh-.035),(.90,sd,.070),cloth)
+        # The front welt lies just below the sitting surface. The structural
+        # height datum is on the side shoulders, independent of the centre seat.
         if (1-sd)*d < .9:
             for sign in (-1,1):
-                upholstered_seat(b,'side.roll',(sign*.46,0,(1+base_top)/2),(.08,1,1-base_top),cloth)
+                upholstered_seat(b,'side.shoulder',(sign*.472,0,(base_top+1)/2),(.056,.975,1-base_top),cloth)
         else:
-            inner=(.415,sd/2-.003)
-            profiles=[(.15,.03),(.04,.12),(0,.40),(.12,.72),(.32,.94),(.48,1),(.70,.94),(.89,.74),(1,.46),(.97,.08)]
-            verts=[];faces=[];steps=10;count=4*(steps+1)
-            for t,elevation in profiles:
-                hw=.5*(1-t)+inner[0]*t
-                hd=.5*(1-t)+inner[1]*t
-                radius=.076*(1-t)+.042*t
+            verts=[];faces=[];steps=12;count=4*(steps+1)
+            for frac,zfrac in [(0,.07),(.05,.55),(.18,.90),(.35,1),(.65,.91),(.9,.65),(1,.40),(.97,.03)]:
+                hw=.492*(1-frac)+.447*frac
+                hd=.494*(1-frac)+(sd/2-.003)*frac
+                radius=.061*(1-frac)+.035*frac
                 for corner,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
                     for k in range(steps+1):
                         angle=(corner+k/steps)*pi/2
-                        verts.append((sx*(hw-radius)+radius*cos(angle),sy*(hd-radius)+radius*sin(angle),base_top+elevation*(1-base_top)))
-            for ring in range(len(profiles)):
-                for j in range(count):
-                    k=(j+1)%count;u=ring*count;v=((ring+1)%len(profiles))*count
-                    faces.append((u+j,u+k,v+k,v+j))
-            roll=b.mesh('continuous.upholstered.roll',verts,faces,cloth)
-            for face in roll.data.polygons:face.use_smooth=True
-        mat=b.material(cloth)
-        shader=next(node for node in mat.node_tree.nodes if node.type=='BSDF_PRINCIPLED')
-        base_color=shader.inputs['Base Color'];linked=base_color.links[0].from_socket
-        mix=mat.node_tree.nodes.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.54
-        mix.inputs[2].default_value=mat.diffuse_color
-        mat.node_tree.links.new(linked,mix.inputs[1]);mat.node_tree.links.new(mix.outputs[0],base_color)
-        for node in mat.node_tree.nodes:
-            if node.type=='BUMP':node.inputs['Strength'].default_value*=.48
+                        nx,ny=cos(angle),sin(angle)
+                        shoulder=abs(nx)**3
+                        peak=sh-.009+(1-sh+.009)*shoulder
+                        verts.append((sx*(hw-radius)+radius*nx,sy*(hd-radius)+radius*ny,base_top+(peak-base_top)*zfrac))
+            rows=len(verts)//count
+            for j in range(rows):
+                for k in range(count):
+                    a=j*count+k;b0=j*count+(k+1)%count
+                    c=((j+1)%rows)*count+(k+1)%count;e=((j+1)%rows)*count+k
+                    faces.append((a,b0,c,e))
+            shoulder=b.mesh('continuous.side.shoulder',verts,faces,cloth)
+            for poly in shoulder.data.polygons:poly.use_smooth=True
+        from .finishes import refine_seat_weave
+        refine_seat_weave(b.material(cloth))
     elif n==355:
         for x in (-.414,.414):
             for y in (-.373,.373):box('plinth.foot',(x,y,.057),(.036,.064,.114),wood)
