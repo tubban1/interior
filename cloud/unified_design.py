@@ -1,0 +1,190 @@
+"""Unified Interior design service: a room is one Space in a Project.
+
+New designs are stored exclusively in wholehome_projects/project_revisions.
+The legacy V1 drafts store is NOT used for this API. External door/window
+positions are never inferred, and room dimensions are clear INTERNAL cm.
+This module does not make national building-code compliance claims.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+import anonymous_access
+from wholehome import floorplan, integration, project_store, validator
+from wholehome.input_contract import WholeHomeBrief, as_dict
+from wholehome.wallgraph import SCHEMA as FLOOR_SCHEMA
+
+
+class RoomBrief(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    room_function: Literal["living", "dining", "bedroom", "multi_use"]
+    clear_width_cm: float = Field(ge=150, le=4000)
+    clear_depth_cm: float = Field(ge=150, le=4000)
+    ceiling_height_cm: float = Field(default=270, ge=210, le=550)
+    # A DESIGN ASSUMPTION, not an asserted existing structural measurement.
+    assumed_wall_thickness_cm: float = Field(default=20, ge=5, le=60)
+    furnish_request: str | None = Field(default=None, min_length=1, max_length=400)
+    allow_empty_room: bool = False
+
+    @model_validator(mode="after")
+    def require_intent(self):
+        if self.furnish_request is None and not self.allow_empty_room:
+            raise ValueError("Provide furnish_request or explicitly request an empty room")
+        return self
+
+
+class UnifiedDesignBrief(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    schema_: Literal["interior.design.brief.v1"] = Field(alias="schema")
+    scope: Literal["room", "home"]
+    room: RoomBrief | None = None
+    home: WholeHomeBrief | None = None
+    # Explicit evidence of a mandatory unsupported shape must not disappear.
+    required_outline_kind: Literal["rectilinear", "curved", "semicircular"] | None = None
+
+    @model_validator(mode="after")
+    def exclusive_scope(self):
+        if (self.scope == "room" and (self.room is None or self.home is not None) or
+                self.scope == "home" and (self.home is None or self.room is not None)):
+            raise ValueError("Provide exactly one brief matching scope; do not mix room and home")
+        return self
+
+
+def _parsed(value: dict | UnifiedDesignBrief) -> UnifiedDesignBrief:
+    return value if isinstance(value, UnifiedDesignBrief) else UnifiedDesignBrief.model_validate(value)
+
+
+def _room_plan(room: RoomBrief) -> dict:
+    """One Space / one WallGraph / zero invented doors, net dimensions preserved."""
+    t = room.assumed_wall_thickness_cm
+    width = room.clear_width_cm + t
+    depth = room.clear_depth_cm + t
+    space = {
+        "id": "room_01", "name": room.room_function.replace("_", " ").title(),
+        "function": room.room_function,
+        "boundary_cm": [[0.0, 0.0], [width, 0.0], [width, depth], [0.0, depth]],
+    }
+    if room.furnish_request:
+        space["furnish"] = {"request": room.furnish_request}
+    return {
+        "schema": FLOOR_SCHEMA,
+        "id": "unified_room_01",
+        "plan_scope": "room",
+        "plan_basis": "measured_clear_internal",
+        "room_dimensions_basis": "clear_internal_cm",
+        "wall_thickness_assumed": True,
+        "allow_empty_room": room.allow_empty_room,
+        "wall_thickness_cm": {"exterior": t, "interior": t},
+        "ceiling_height_cm": room.ceiling_height_cm,
+        "spaces": [space],
+        "openings": [],  # no invented entrances or windows
+    }
+
+
+def _shape_error(brief: UnifiedDesignBrief) -> dict | None:
+    if brief.required_outline_kind in ("curved", "semicircular"):
+        return {
+            "ok": False, "saved": False, "status": "unsupported",
+            "error": {
+                "code": "CURVED_OUTLINE_UNSUPPORTED",
+                "message": "A requested curved/semicircular building outline cannot currently be preserved; no rectangular substitute will be created",
+            },
+        }
+    return None
+
+
+def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
+    """Read-only; a single room or a complete dwelling uses the same gate stack."""
+    b = _parsed(brief)
+    blocked = _shape_error(b)
+    if blocked:
+        return {"schema": "interior.design.plan.v1", "scope": b.scope, **blocked}
+    if b.scope == "home":
+        result = floorplan.generate(as_dict(b.home))
+        return {"schema": "interior.design.plan.v1", "scope": "home",
+                **result, "saved": False}
+    plan = _room_plan(b.room)
+    checked = validator.evaluate(plan)
+    if not checked["ok"]:
+        return {"schema": "interior.design.plan.v1", "scope": "room", "ok": False,
+                "saved": False, "status": checked["status"],
+                "failed_gates": checked.get("failed_gates", []),
+                "errors": checked.get("errors", []),
+                "gates": checked.get("gates", [])}
+    return {"schema": "interior.design.plan.v1", "scope": "room",
+            "ok": True, "saved": False, "status": "ok",
+            "variants": [{"rank": 1, "variant_id": "room_01",
+                          "room_count": 1, "plan_basis": "measured_clear_internal",
+                          "gates": checked["gates"]}],
+            "assumptions": {"wall_thickness_cm": b.room.assumed_wall_thickness_cm,
+                            "assumed_not_measured": True},
+            "plan": plan}
+
+
+def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int = 1,
+                  retry_token: str | None = None, source_hash: str | None = None,
+                  network_hash: str | None = None, base_url: str = "") -> dict:
+    """Persist only validated designs, all with imp_ project IDs and revisions."""
+    b = _parsed(brief)
+    blocked = _shape_error(b)
+    if blocked:
+        return {"scope": b.scope, **blocked}
+    if b.scope == "home":
+        created = integration.create(as_dict(b.home), title, rank, base_url,
+                                     retry_token, source_hash, network_hash)
+        return {"scope": "home", **created}
+    if rank != 1:
+        return {"scope": "room", "ok": False, "saved": False,
+                "error": {"code": "INVALID_VARIANT", "message": "A room has one verified proposal"}}
+    plan = _room_plan(b.room)
+    # Use the exact same revision, auth, quota and validation store as a home.
+    if retry_token is None:
+        stored, key = project_store.create_anonymous(
+            plan, title, source_hash=source_hash, network_hash=network_hash)
+    else:
+        key = anonymous_access.derive_retry_key(retry_token)
+        receipt_id = "r" + hashlib.sha256(
+            ("unified:create:room:" + retry_token).encode("utf-8")).hexdigest()
+        stored = project_store.create(plan, title, anonymous_key=key,
+                                      idempotency_key=receipt_id,
+                                      source_hash=source_hash, network_hash=network_hash)
+    result = integration.summary(stored, base_url)
+    return {"scope": "room", **result, "project_key": key,
+            "assumptions": {"wall_thickness_cm": b.room.assumed_wall_thickness_cm,
+                            "assumed_not_measured": True}}
+
+
+def _scope_from_plan(plan: dict) -> str:
+    return "room" if plan.get("plan_scope") == "room" else "home"
+
+
+def get_design(project_id: str, project_key: str, base_url: str = "") -> dict:
+    result = integration.read(project_id, project_key, base_url)
+    return {"scope": _scope_from_plan(result["plan"]), **result}
+
+
+def edit_design(project_id: str, project_key: str, expected_revision: int,
+                operation: dict, retry_token: str | None = None, base_url: str = "") -> dict:
+    return integration.edit(project_id, project_key, expected_revision, operation,
+                            retry_token, base_url)
+
+
+def undo_design(project_id: str, project_key: str, expected_revision: int,
+                retry_token: str | None = None, base_url: str = "") -> dict:
+    return integration.undo(project_id, project_key, expected_revision, retry_token, base_url)
+
+
+def get_scene(project_id: str, project_key: str, base_url: str = "") -> dict:
+    # The existing whole-home UI supports one space and multiple spaces.
+    result = integration.private_scene(project_id, project_key, base_url)
+    saved = project_store.get(project_id, anonymous_key=project_key)
+    result["design_scope"] = _scope_from_plan(saved["plan"])
+    return result
+
+
+def delete_design(project_id: str, project_key: str) -> dict:
+    return integration.remove(project_id, project_key)
