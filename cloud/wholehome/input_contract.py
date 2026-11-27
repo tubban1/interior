@@ -35,6 +35,23 @@ class RoomCounts(BaseModel):
             raise ValueError("Use halls OR living/dining, not both")
         return self
 
+class AgentEvidence(BaseModel):
+    """Agent-reported source; metadata is not itself proof of code compliance."""
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["user", "uploaded_document", "web", "inference"]
+    claim: str = Field(min_length=1, max_length=240)
+    reference: str | None = Field(default=None, max_length=500)
+
+
+class AgentPlanningContext(BaseModel):
+    """Soft preferences and provenance; no unverified jurisdiction rules."""
+    model_config = ConfigDict(extra="forbid")
+    language: str | None = Field(default=None, min_length=2, max_length=32)
+    priority: Literal["balanced", "daylight", "privacy", "circulation", "area"] = "balanced"
+    evidence: list[AgentEvidence] = Field(default_factory=list, max_length=12)
+    assumptions: list[str] = Field(default_factory=list, max_length=12)
+
+
 class WholeHomeBrief(BaseModel):
     """e.g. {schema:'interior.wholehome.brief.v0',target_area_m2:200,rooms:{entry:1,living:1,dining:1,kitchen:1,master_bedroom:1,bedroom:3,bathroom:2},variants:3}"""
     model_config = ConfigDict(populate_by_name=True, extra="forbid", json_schema_extra={
@@ -56,6 +73,8 @@ class WholeHomeBrief(BaseModel):
         description="Optional measured rectilinear outline in centimetres; no guessed dimensions")
     variants: int = Field(default=3, ge=2, le=3)
     templates: list[str] | None = Field(default=None, description="Optional template identifiers")
+    agent_context: AgentPlanningContext | None = Field(
+        default=None, description="Agent-summarized evidence and SOFT planning priority only; not a legal compliance claim")
 
     def to_planner_dict(self):
         data=self.model_dump(by_alias=True, exclude_none=True)
