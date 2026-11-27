@@ -142,8 +142,22 @@ def parse_brief(brief: dict):
     variants = brief.get("variants", MAX_VARIANTS)
     if type(variants) is not int or not MIN_VARIANTS <= variants <= MAX_VARIANTS:
         errors.append(_err("INVALID_VARIANT_COUNT", f"variants must be {MIN_VARIANTS}..{MAX_VARIANTS}"))
+    fixed = brief.get("fixed_structures")
+    if fixed is not None and (not isinstance(fixed, list) or len(fixed) > 64 or
+            any(not isinstance(x, dict) or x.get("kind") not in
+                {"load_bearing_wall","column","shaft","stair","locked_opening"}
+                for x in fixed)):
+        errors.append(_err("INVALID_FIXED_STRUCTURES",
+                           "fixed_structures must be a bounded list of typed structural evidence"))
     if errors:
         return None, ("invalid", errors)
+    if fixed:
+        # No fixed-wall/column solver exists yet. A silent skip would falsely
+        # tell the Agent that immovable structural geometry was respected.
+        return None, ("unsupported", [_err(
+            "FIXED_STRUCTURE_NOT_GENERATIVELY_SUPPORTED",
+            "Fixed walls, columns, shafts, stairs and locked openings require a structure-aware solver; no changes applied",
+            kinds=sorted({x["kind"] for x in fixed}))])
     needs = []
     if not counts.get("entry"):
         needs.append(_err("ENTRY_REQUIRED", "The brief has no entry; the entrance door must open into an entry",
