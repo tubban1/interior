@@ -151,7 +151,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="create_design", title="Create room or discover model catalog", description="Create a NEW private room from measured dimensions and design intent. Do not use to change an existing draft. Alternatively goal=catalog_search performs a bounded READ-ONLY model lookup (no draft created). For a created draft the private design_key is returned once; protect it.",
+    @service.tool(name="create_design", title="Create one room or discover model catalog", description="V1 ONLY: create one individual existing room (living, bedroom, dining, multi_use) and arrange its furniture. NOT for a whole home/apartment, one-bedroom-one-living-room dwelling, separate bedrooms/living rooms, external building outline or multi-room doors/windows; Agent should proactively choose plan_home (V2) instead without requiring the user to name a tool. A curved exterior cannot be solved by silently creating a V1 rectangle. Do not use to change an existing draft. Alternatively goal=catalog_search performs bounded READ-ONLY model lookup. For a created draft the private design_key is returned once; protect it.",
                   annotations=ToolAnnotations(title="Create room or discover model catalog", readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def create_design(request: str, goal: str = "new_design",
