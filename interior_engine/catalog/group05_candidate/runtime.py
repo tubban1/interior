@@ -2,7 +2,8 @@ from functools import lru_cache
 from pathlib import Path
 import importlib,json
 import bpy
-import numpy as np
+# numpy ships with Blender but not with the Blender-free test and cloud environments that
+# import the item modules, so it is imported only where geometry is actually built.
 from mathutils import Matrix
 from .geometry import Builder,FORM_PBR
 from .合同推算 import solve
@@ -15,6 +16,7 @@ AXES=('width_cm','depth_cm','height_cm')
 def definition(n):
     return json.loads((SOURCE/'contracts'/f'INT-B-{n}.json').read_bytes())
 def bounds(meshes):
+    import numpy as np
     low=np.full(3,np.inf); high=-low
     for ob in meshes:
         arr=np.empty(len(ob.data.vertices)*3,np.float32);ob.data.vertices.foreach_get('co',arr)
@@ -23,6 +25,7 @@ def bounds(meshes):
         low=np.minimum(low,v.min(0));high=np.maximum(high,v.max(0))
     return low,high
 def inputs(n,item,edits):
+    import numpy as np
     vals={k:s['default'] for k,s in item['params'].items()};vals.update(edits)
     if n==301:
         answer=derive(item['params'],edits)
@@ -44,6 +47,7 @@ def inputs(n,item,edits):
     return vals,np.array(box,dtype=float),answer
 
 def create_item(n,params):
+    import numpy as np
     entry=definition(n); item=entry['contract']
     edits={k:v for k,v in params.items() if v!=item['params'][k]['default']}
     vals,box,answer=inputs(n,item,edits);dims=np.array([vals[k] for k in AXES]);FORM_PBR.clear()
