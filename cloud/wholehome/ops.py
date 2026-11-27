@@ -16,7 +16,9 @@ from .furnish import engine  # V1 CloudError via the same import path
 
 CloudError = engine.CloudError
 ALL = "*"
-KINDS = ("furnish_space", "move_furniture", "set_opening", "remove_opening", "set_space_boundary", "replace_plan")
+KINDS = ("furnish_space", "move_furniture", "add_furniture", "remove_furniture",
+         "update_furniture", "set_opening", "remove_opening",
+         "set_space_boundary", "replace_plan")
 
 
 def _space(plan, sid):
@@ -100,6 +102,51 @@ def apply(plan: dict, result: dict, op: dict):
         # recompiled on every edit/undo and checked against all G1-G8 gates.
         space["furnish"] = {"request": "Verified furniture layout",
                             "explicit_items": rows}
+        return new, {sid}, None
+    if kind in ("add_furniture", "remove_furniture", "update_furniture"):
+        # All three operations re-use V1's authoritative compiler via
+        # furnish(... explicit_items ...). No raw XYZ, unknown asset, new
+        # GLB tier or unchecked material is ever persisted.
+        sid = op.get("space_id")
+        room = _space(new, sid)
+        current = next((r for r in result.get("rooms", []) if r["id"] == sid), None)
+        if current is None:
+            raise CloudError("UNKNOWN_SPACE", "Space not found", reference=sid)
+        rows = copy.deepcopy(current.get("v1_scene_items") or [])
+        from .furnish import engine
+        if kind == "add_furniture":
+            item = op.get("item")
+            if not isinstance(item, dict) or not item.get("id"):
+                raise CloudError("INVALID_FURNITURE", "Specify a published furniture item with an id")
+            iid = engine.safe_id(item["id"])
+            if any(row["id"] == iid for row in rows):
+                raise CloudError("DUPLICATE_ITEM_ID", "Furniture item id already exists", reference=iid)
+            engine.reject_coordinates(item)
+            rows.append(copy.deepcopy(item))
+        else:
+            iid = engine.safe_id(op.get("item_id"))
+            existing = next((row for row in rows if row["id"] == iid), None)
+            if existing is None:
+                raise CloudError("UNKNOWN_FURNITURE", "Furniture item not found", reference=iid)
+            if kind == "remove_furniture":
+                rows = [row for row in rows if row["id"] != iid]
+            else:
+                changes = op.get("changes")
+                if (not isinstance(changes, dict) or not changes or
+                        set(changes) - {"appearance", "params"}):
+                    raise CloudError("INVALID_FURNITURE_UPDATE",
+                                     "Only reviewed appearance/params may change")
+                for key, value in changes.items():
+                    existing[key] = copy.deepcopy(value)
+        if rows:
+            if len(rows) > 30:
+                raise CloudError("TOO_MANY_ITEMS", "At most 30 items per room")
+            room["furnish"] = {"request": "Verified unified editor update",
+                               "explicit_items": rows}
+        else:
+            room.pop("furnish", None)
+            if new.get("plan_scope") == "room":
+                new["allow_empty_room"] = True
         return new, {sid}, None
     if kind == "set_opening":
         o = op.get("opening")
