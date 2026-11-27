@@ -129,6 +129,7 @@ class SetSpaceBoundary(BaseModel):
 class ReplacePlan(BaseModel):
     kind: Literal["replace_plan"]
     plan: dict[str,Any]
+    confirm_scope_upgrade: bool = False
 
 HomeOperation=Annotated[FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
                        SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,
