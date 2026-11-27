@@ -339,7 +339,10 @@ class ReviewBlockerRegressions(unittest.TestCase):
 class V1Isolation(unittest.TestCase):
     """M0.5 must remain compatible with the unified, opt-in V2 bridge."""
     def test_no_unapproved_v1_module_imports_wholehome(self):
+        # Two opt-in unified project adapters are deliberately reviewed bridges,
+        # not permission for arbitrary V1 modules to import wholehome.
         approved = {"cloud/main.py", "cloud/anonymous_mcp.py",
+                    "cloud/unified_design.py", "cloud/unified_mcp.py",
                     "cloud/public/wholehome-viewer.js", "cloud/ui/wholehome.html"}
         offenders = []
         for base in ("cloud", "mcp", "web"):
