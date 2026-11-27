@@ -40,6 +40,15 @@ OUTLINE_SNAP_CM = 10
 # Facade weights for daylight: south is the preferred orientation (+y north).
 FACING_WEIGHT = {"south": 1.0, "east": 0.5, "west": 0.5, "north": 0.25}
 SCORE_WEIGHTS = {"area": 0.25, "daylight": 0.35, "separation": 0.25, "corridor": 0.15}
+# Agent priorities are SOFT ranking inputs. They never replace geometric gates
+# or claim that a local building regulation was verified by Interior.
+AGENT_WEIGHTS = {
+    "balanced": SCORE_WEIGHTS,
+    "daylight": {"area": 0.18, "daylight": 0.50, "separation": 0.20, "corridor": 0.12},
+    "privacy": {"area": 0.18, "daylight": 0.25, "separation": 0.45, "corridor": 0.12},
+    "circulation": {"area": 0.20, "daylight": 0.25, "separation": 0.20, "corridor": 0.35},
+    "area": {"area": 0.50, "daylight": 0.20, "separation": 0.20, "corridor": 0.10},
+}
 WINDOW_SPEC = {  # type -> (max width, height, sill)
     "living": (240, 150, 80), "master_bedroom": (180, 150, 90), "bedroom": (160, 150, 90),
     "study": (150, 150, 90), "dining": (150, 150, 90), "kitchen": (120, 120, 100),
@@ -114,6 +123,22 @@ def parse_brief(brief: dict):
     if templates is not None and not (isinstance(templates, list) and templates
                                       and all(isinstance(t, str) for t in templates)):
         errors.append(_err("INVALID_TEMPLATES", "templates must be a non-empty list of template ids"))
+    context = brief.get("agent_context")
+    if context is not None:
+        if not isinstance(context, dict) or set(context) - {"language","priority","evidence","assumptions"}:
+            errors.append(_err("INVALID_AGENT_CONTEXT", "agent_context has unsupported keys"))
+        else:
+            if context.get("priority", "balanced") not in AGENT_WEIGHTS:
+                errors.append(_err("INVALID_AGENT_PRIORITY", "Unknown soft planning priority"))
+            evidence = context.get("evidence", [])
+            if not isinstance(evidence, list) or len(evidence) > 12 or any(
+                    not isinstance(row, dict) or row.get("kind") not in
+                    {"user","uploaded_document","web","inference"}
+                    for row in evidence):
+                errors.append(_err("INVALID_AGENT_EVIDENCE", "Provide up to 12 typed source summaries"))
+            assumptions = context.get("assumptions", [])
+            if not isinstance(assumptions, list) or len(assumptions) > 12:
+                errors.append(_err("INVALID_AGENT_ASSUMPTIONS", "At most 12 assumptions are allowed"))
     variants = brief.get("variants", MAX_VARIANTS)
     if type(variants) is not int or not MIN_VARIANTS <= variants <= MAX_VARIANTS:
         errors.append(_err("INVALID_VARIANT_COUNT", f"variants must be {MIN_VARIANTS}..{MAX_VARIANTS}"))
@@ -134,7 +159,7 @@ def parse_brief(brief: dict):
     return {"id": bid, "counts": counts, "target_area_m2": area,
             "target_source": None if area is None else "brief",
             "area_basis": basis, "outline_cm": outline, "variants": variants,
-            "templates": templates}, None
+            "templates": templates, "agent_context": context or {}}, None
 
 
 def _outline_rect(outline):
@@ -452,10 +477,11 @@ def score(graph, types, doors, brief, measured):
     ratio = corr / net_total if net_total else 0.0
     s_corr = 1.0 - max(0.0, min(1.0, (ratio - 0.05) / 0.12))
     parts = {"area": s_area, "daylight": s_day, "separation": s_sep, "corridor": s_corr}
-    total = 100 * sum(SCORE_WEIGHTS[k] * v for k, v in parts.items())
+    weights = AGENT_WEIGHTS[brief["agent_context"].get("priority", "balanced")]
+    total = 100 * sum(weights[k] * v for k, v in parts.items())
     return {
         "total": round(total, 4),
-        "weights": dict(SCORE_WEIGHTS),
+        "weights": dict(weights),
         "components": {k: round(v, 6) for k, v in parts.items()},
         "evidence": {
             "area": {"basis": brief["area_basis"], "target_m2": target,
@@ -842,6 +868,12 @@ def generate(brief: dict) -> dict:
            "room_counts": nb["counts"], "target_area_m2": nb["target_area_m2"],
            "target_source": nb["target_source"], "area_basis": nb["area_basis"],
            "plan_basis": variants[0]["plan_basis"],
+           "planning_context": {
+               "priority": nb["agent_context"].get("priority", "balanced"),
+               "language": nb["agent_context"].get("language"),
+               "evidence_count": len(nb["agent_context"].get("evidence", [])),
+               "local_code_verified_by_engine": False,
+           },
            "candidates_evaluated": len(candidates), "candidates_valid": len(valid),
            "generated_attempts": generated_attempts,
            "ranking": [{"rank": v["rank"], "variant_id": v["variant_id"], "template": v["template"],
