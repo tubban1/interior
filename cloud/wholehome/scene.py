@@ -42,7 +42,7 @@ def project(result: dict, plan: dict | None = None) -> dict:
             if not isinstance(uri, str) or not uri.startswith("https://"):
                 gaps.append({"room": room["id"], "item": it.get("id"), "code": "UNPUBLISHED_ASSET"})
                 continue
-            items.append({
+            item = {
                 "room_id": room["id"], "id": it["id"], "family": it.get("family"),
                 "form": it.get("form"), "glb_url": uri,
                 "asset_id": it.get("asset_id"), "mount": it.get("mount"),
@@ -51,7 +51,11 @@ def project(result: dict, plan: dict | None = None) -> dict:
                 "extent_xy_cm": it.get("extent_xy_cm"),
                 "position_cm": it["position_floor_cm"],
                 "rotation_deg": it.get("rotation_deg", 0),
-            })
+            }
+            if it.get("appearance"):
+                item["appearance"] = it["appearance"]
+                item["appearance_materials"] = it.get("appearance_materials", {})
+            items.append(item)
         for gap in room["furnishing"].get("asset_gaps", []):
             gaps.append({"room": room["id"], **gap})
     return {
