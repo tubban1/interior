@@ -56,9 +56,15 @@ def register(service, base_url, run_blocking, fail):
                 return result
             return {"ok": True, "saved": False, "plan_basis": result.get("plan_basis"),
                     "brief_id": result.get("brief_id"),
+                    "planning_context": result.get("planning_context", {}),
                     "ranking": result["ranking"], "variants": [
                         {"rank": v["rank"], "variant_id": v["variant_id"],
-                         "template": v["template"], "score": v["score"],
+                         "template": v["template"],
+                         "generation_method": ("role_graph_search_v1" if
+                                               v["template"].startswith("s") else "template"),
+                         "topology_edges": sorted([[d["room"], d["via"]]
+                                                   for d in v["doors"]]),
+                         "score": v["score"],
                          "area": v["area"], "room_counts": v["room_counts"],
                          "gates": v["gates"], "doors": v["doors"],
                          "asset_gaps": [dict(room=x["room"], **g)
