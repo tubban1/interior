@@ -6,7 +6,7 @@
 
 A `Project` has one or more `Space` entries, real WallGraph geometry,
 published GLB assets, and append-only revisions. New unified projects **only**
-write to the existing `wholehome_projects` and `project_revisions` store,
+write to the existing `wholehome_projects` and `wholehome_project_revisions` store,
 including single rooms. They use the V2 project-capability key, existing
 per-source/network quotas, idempotency and optimistic revision guard.
 
