@@ -90,6 +90,21 @@ class GlobalCoverageP0(unittest.TestCase):
         self.assertFalse(bad["ok"])
         self.assertEqual(bad["reasons"][0]["code"], "MEASURED_OUTLINE_MISMATCH")
 
+    def test_immutable_column_is_explicitly_unsupported_not_ignored(self):
+        b = brief(90)
+        b["fixed_structures"] = [{
+            "id": "column_01", "kind": "column",
+            "polygon_cm": [[400,400],[440,400],[440,440],[400,440]],
+            "source": "user_measurement",
+        }]
+        input_contract.WholeHomeBrief.model_validate(b)
+        result = floorplan.generate(b)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["status"], "unsupported")
+        self.assertEqual(result["errors"][0]["code"],
+                         "FIXED_STRUCTURE_NOT_GENERATIVELY_SUPPORTED")
+        self.assertNotIn("variants", result)
+
     def test_unknown_nonorthogonal_outline_is_never_silently_rectangularized(self):
         outline = [[0,0],[900,0],[1000,900],[0,900]]
         rect, failure = floorplan._outline_rect(outline)
