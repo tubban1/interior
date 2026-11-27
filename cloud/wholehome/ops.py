@@ -129,6 +129,14 @@ def apply(plan: dict, result: dict, op: dict):
             if existing is None:
                 raise CloudError("UNKNOWN_FURNITURE", "Furniture item not found", reference=iid)
             if kind == "remove_furniture":
+                dependents = sorted(row["id"] for row in rows
+                                    if row["id"] != iid and
+                                    isinstance(row.get("place"), dict) and
+                                    row["place"].get("relative_to") == iid)
+                if dependents:
+                    raise CloudError("FURNITURE_HAS_DEPENDENTS",
+                                     "Re-anchor dependent furniture before deleting its host",
+                                     reference=dependents)
                 rows = [row for row in rows if row["id"] != iid]
             else:
                 changes = op.get("changes")
@@ -174,6 +182,13 @@ def apply(plan: dict, result: dict, op: dict):
     p = op.get("plan")
     if not isinstance(p, dict):
         raise CloudError("INVALID_OPERATION", "replace_plan requires plan")
+    old_scope = plan.get("plan_scope", "dwelling")
+    new_scope = p.get("plan_scope", "dwelling")
+    if old_scope != new_scope and not (
+            old_scope == "room" and new_scope == "dwelling" and
+            op.get("confirm_scope_upgrade") is True):
+        raise CloudError("SCOPE_CHANGE_REQUIRES_CONFIRMATION",
+                         "Only an explicitly confirmed single-room-to-home upgrade is allowed")
     return copy.deepcopy(p), {ALL}, None
 
 
