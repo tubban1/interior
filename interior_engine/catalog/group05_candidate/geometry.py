@@ -80,8 +80,9 @@ def make_material(key):
         img=bpy.data.images.get('Texture_'+key)
         if not img:
             import numpy as np
-            s=96;y,x=np.mgrid[:s,:s];u=x/s;v=y/s;rng=np.random.default_rng(int.from_bytes(hashlib.sha256(key.encode()).digest()[:4],'big'))
-            if kind=='wood': shade=.98+.095*np.sin(2*math.pi*(9*v+.45*np.sin(2*math.pi*u)))+.04*np.cos(2*math.pi*(15*v+.25*np.sin(4*math.pi*u)))
+            # Wood needs enough texels for fine, nearly straight grain; coarse warped bands read as carved ripples.
+            s=256 if kind=='wood' else 96;y,x=np.mgrid[:s,:s];u=x/s;v=y/s;rng=np.random.default_rng(int.from_bytes(hashlib.sha256(key.encode()).digest()[:4],'big'))
+            if kind=='wood': shade=.99+.032*np.sin(2*math.pi*(21*v+.07*np.sin(2*math.pi*u)))+.018*np.cos(2*math.pi*(53*v+.05*np.sin(4*math.pi*u)))+.012*rng.standard_normal((s,1))
             elif kind=='weave':shade=.98+.09*np.cos(2*math.pi*x/4)*np.sin(2*math.pi*y/8)+.08*np.cos(2*math.pi*y/4)*np.cos(2*math.pi*x/8)
             else:shade=.97+.08*np.cos(2*math.pi*(2*u+v+.45*np.sin(6*math.pi*v)))+.05*rng.standard_normal((s,s))
             tex=np.ones((s,s,4),np.float32);tex[:,:,:3]=np.clip(np.array([int(swatch[i:i+2],16)/255 for i in (0,2,4)])[None,None,:]*shade[:,:,None],0,1)
