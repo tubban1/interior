@@ -48,6 +48,8 @@ WINDOW_SPEC = {  # type -> (max width, height, sill)
 V1_SHELL = {"width": (120, 2000), "depth": (100, 2000)}  # cm, V1 space.v1 rect shell bounds
 MAX_VARIANTS = 3
 MIN_VARIANTS = 2
+# Protect user-facing latency when new role-generated plans need expensive G8 checks.
+MAX_GENERATED_FURNISH_ATTEMPTS = 3
 
 
 def _err(code, message, **extra):
@@ -760,9 +762,25 @@ def generate(brief: dict) -> dict:
             return 1
         return 2
     queue = [c for _, _, c in sorted(((tier(i, c), i, c) for i, c in enumerate(valid)), key=lambda x: x[:2])]
+    generated_attempts = 0
+    geometry_seen = set()
+    search_budget_exhausted = False
     for c in queue:
         if len(picks) >= nb["variants"]:
             break
+        # Different template names are not proof of different actual plans.
+        geometry_sig = tuple(
+            (sp["id"], tuple(tuple(p) for p in sp["boundary_cm"]))
+            for sp in c["plan"]["spaces"])
+        if geometry_sig in geometry_seen:
+            continue
+        geometry_seen.add(geometry_sig)
+        is_generated = c["template"].startswith("s")
+        if is_generated:
+            if generated_attempts >= MAX_GENERATED_FURNISH_ATTEMPTS:
+                search_budget_exhausted = True
+                break
+            generated_attempts += 1
         c, fplan, policy, res, repairs = _furnish_with_repair(nb, c, outline_rect, template_lookup,
                                                               (measured_l or {}).get("void_local_cm"))
         if not res["ok"]:
@@ -774,13 +792,17 @@ def generate(brief: dict) -> dict:
         picks.append((c, fplan, policy, res))
     if len(picks) < MIN_VARIANTS:
         reasons = sorted({(r["code"], r.get("message", "")) for c in rejected for r in c["reasons"]})
+        code = "SEARCH_BUDGET_EXHAUSTED" if search_budget_exhausted else "NO_FEASIBLE_LAYOUT"
         return {"schema": RESULT_SCHEMA, "brief_id": nb["id"], "ok": False, "status": "needs_input",
                 "room_counts": nb["counts"], "valid_variants": len(picks),
-                "errors": [_err("NO_FEASIBLE_LAYOUT",
-                                f"Only {len(picks)} variant(s) satisfy every rule; at least {MIN_VARIANTS} required",
+                "errors": [_err(code,
+                                f"Only {len(picks)} variant(s) were validated; at least {MIN_VARIANTS} required",
                                 reason_codes=sorted({c for c, _ in reasons}),
-                                suggestion="Increase the area, change the outline or reduce the room counts")],
-                "rejected_candidates": rejected, "furnish_rejected": furnish_rejects}
+                                suggestion=("Use a new constraint/area or retry with a narrower topology"
+                                            if search_budget_exhausted else
+                                            "Increase the area, change the outline or reduce the room counts"))],
+                "rejected_candidates": rejected, "furnish_rejected": furnish_rejects,
+                "generated_attempts": generated_attempts}
     variants = []
     for rank, (c, fplan, policy, res) in enumerate(picks, start=1):
         rooms_by = {r["id"]: r for r in res["rooms"]}
@@ -821,6 +843,7 @@ def generate(brief: dict) -> dict:
            "target_source": nb["target_source"], "area_basis": nb["area_basis"],
            "plan_basis": variants[0]["plan_basis"],
            "candidates_evaluated": len(candidates), "candidates_valid": len(valid),
+           "generated_attempts": generated_attempts,
            "ranking": [{"rank": v["rank"], "variant_id": v["variant_id"], "template": v["template"],
                         "score": v["score"]["total"]} for v in variants],
            "variants": variants, "rejected_candidates": rejected, "furnish_rejected": furnish_rejects}
