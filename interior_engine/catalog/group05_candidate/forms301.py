@@ -560,7 +560,7 @@ def workstations(n,s):
         s.box('seal.lug',w*.425,-d*.53,h*.44,3.3,1.7,4,'chrome')
         s.box('seal.tag',w*.43,-d*.59,h*.38,2,.55,4,'ochre')
     elif n==336:
-        arm=p['worktop_depth_cm'];t=3.2;length=p['worktop_width_cm'];cx=w*.5-length/2
+        arm=p['worktop_depth_cm'];t=3.6;length=p['worktop_width_cm'];cx=w*.5-length/2
         # Main wing and the return meet on the full inside seam.
         s.box('main.wing',cx,d*.5-arm/2,h-t/2,length,arm,t,m)
         foot_w=w*.36
@@ -586,13 +586,13 @@ def workstations(n,s):
         rail_top = h-t
         rail_bottom = min(rail_top, p['legroom_cm'])
         for x,y in [(left,front),(inner,front),(left,back),(right,back),(right,elbow),(inner,elbow)]:
-            s.box('desk.post',x,y,rail_top/2,4,4,rail_top,'metal')
+            s.box('desk.post',x,y,rail_top/2,4.5,4.5,rail_top,'metal')
         def rail(name,x1,y1,x2,y2,bottom):
             height=rail_top-bottom
             if height<=0:return
             # Rail ends meet the inner faces of the four-centimetre posts.
-            sx=abs(x2-x1)-4 if x1!=x2 else 2.8
-            sy=abs(y2-y1)-4 if y1!=y2 else 2.8
+            sx=abs(x2-x1)-4.5 if x1!=x2 else 2.8
+            sy=abs(y2-y1)-4.5 if y1!=y2 else 2.8
             s.box(name,(x1+x2)/2,(y1+y2)/2,(rail_top+bottom)/2,sx,sy,height,'metal')
         rail('knee.opening.rail',inner,elbow,right,elbow,rail_bottom)
         shallow=max(rail_bottom,rail_top-5)
@@ -617,6 +617,9 @@ def workstations(n,s):
             for reach in (1,5.8):
                 s.cyl('main.gusset.bolt',inner+reach,elbow+1.62,rail_top-1.22,1.05,.30,1.05,'brushed_stainless','Y',12)
                 s.cyl('return.gusset.bolt',inner+1.62,elbow-reach,rail_top-1.22,.30,1.05,1.05,'brushed_stainless','X',12)
+        # Two rear braces triangulate the long span behind the working area.
+        s.rod('rear.brace.left',(left,back,rail_top*.37),((left+right)/2,back,rail_top-1.5),.9,'metal')
+        s.rod('rear.brace.right',(right,back,rail_top*.37),((left+right)/2,back,rail_top-1.5),.9,'metal')
         s.box('wire.tray',cx,d*.39,h-8,p['cable_route_cm'],8,4,'graphite')
         s.cable(h-6)
     elif n==337:
@@ -821,12 +824,17 @@ def residential(n,s):
             rotate=Matrix.Rotation(math.atan2(z1-z0,y1-y0),3,'X')
             for point in pad.data.vertices:
                 point.co=pivot+rotate@(point.co-pivot)
-        tilted_cushion('padded.back',w*.72,(d*.12,z-2),(d*.39,h-2),11)
-        tilted_cushion('lumbar.pad',w*.67,(d*.087,z+3),(d*.15,z+17),8)
+        # The back narrows toward the waist and curves around each shoulder.
+        # The lumbar and head panels meet an upholstered supporting shell.
+        tilted_cushion('back.shell',w*.70,(d*.21,z-5),(d*.41,h-3),8)
+        tilted_cushion('lumbar.pad',w*.65,(d*.095,z-1),(d*.18,z+(h-z)*.42),12.5)
+        tilted_cushion('shoulder.pad',w*.72,(d*.17,z+(h-z)*.37),(d*.33,z+(h-z)*.83),13)
+        tilted_cushion('head.cushion',w*.59,(d*.32,z+(h-z)*.77),(d*.365,h-2),11.5)
         for a in (-1,1):
             xx=a*w*.43
-            s.box('arm.frame',xx,0,z*.77,w*.14,d*.65,z*.70,frame,.12)
-            upholstered_seat(s.b,'arm.pad',s.q((xx,-d*.015,z*1.17)),s.q((w*.16,d*.71,z*.17)),m)
+            s.box('arm.bracket',xx,0,z*.69,w*.095,d*.56,z*.50,frame,.12)
+            upholstered_seat(s.b,'arm.upholstery',s.q((xx,-d*.01,z*.86)),s.q((w*.145,d*.65,z*.51)),m)
+            upholstered_seat(s.b,'arm.pad',s.q((xx,-d*.015,z*1.16)),s.q((w*.18,d*.72,z*.18)),m)
             s.cyl('recline.pivot',xx,d*.19,z*.84,w*.16,4.5,4.5,'chrome','X')
             s.path('footrest.scissor',[(a*w*.33,-d*.16,z*.55),(a*w*.33,-d*.31,z*.64),(a*w*.33,-d*.37,z*.55)],1.35,'metal')
             s.cyl('footrest.hinge',a*w*.33,-d*.37,z*.55,3.2,3.8,3.8,'chrome','X')

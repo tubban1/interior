@@ -53,14 +53,17 @@ def seat_group(n,b):
     sh=p.get('seat_height_cm',.52*h)/h
     sd=p.get('seat_depth_cm',.78*d)/d
     if n==351:
-        box('recessed.toe.kick',(0,.025,.055),(.92,.8,.11),'smoked_oak')
+        box('recessed.toe.kick',(0,.025,.055),(.93,.84,.11),wood)
         box('upholstery.plinth',(0,.015,(sh-.105+.11)/2),(.99,.94,sh-.105-.11),wood)
-        box('back.carcase',(0,.444,.53),(.99,.112,.94),wood,.04)
+        box('back.carcase',(0,.444,.53),(.966,.112,.94),wood,.04)
+        box('upholstered.back.ledger',(0,.283,sh-.015),(.966,.17,.12),cloth,.2)
+        for side in (-1,1):
+            box('end.cap',(side*.482,.372,(sh+1)/2),(.031,.16,1-sh),wood,.14)
         for j in range(3):
             center=(j-1)/3
             upholstered_seat(b, f'seat.cushion.{j}', (center,-.5+sd/2,sh-.055), (.328,sd,.11),cloth)
             box(f'back.mount.{j}',(center,.387,(sh+1)/2),(.29,.05,1-sh-.04),wood,.10)
-            box(f'back.pad.{j}',(center,.32,(sh+1)/2-.012),(.326,.166,1-sh+.024),cloth,.32)
+            box(f'back.pad.{j}',(center,.32,(sh+1)/2-.012),(.318,.176,1-sh+.024),cloth,.32)
     elif n==352:
         for sign in (-1,1):
             # Wide trestles are joined by a stretcher which passes through each transverse leg.
@@ -95,7 +98,7 @@ def seat_group(n,b):
                 t=.37
                 leg_paths[x,y]=(foot[0]+t*(upper[0]-foot[0]),foot[1]+t*(upper[1]-foot[1]),t*(sh-.05))
             rod('side.stretcher',leg_paths[x,-1],leg_paths[x,1],.021,wood)
-            rod('back.stile',(x*.34,rear+.052,sh-.088),(x*.37,.455,.975),.034,wood)
+            rod('back.stile',(x*.330,rear+.052,sh-.078),(x*.36,.442,.941),.032,wood)
         rod('rear.stretcher',leg_paths[-1,1],leg_paths[1,1],.023,wood)
         frame(b,'seat.apron',0,rear-sd/2,sh-.075,.87,sd-.038,.070,(.055,.055),wood)
         upholstered_seat(b,'upholstered.seat',(0,rear-sd/2,sh-.022),(.96,sd,.044),cloth)

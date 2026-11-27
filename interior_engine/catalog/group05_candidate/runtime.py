@@ -62,6 +62,19 @@ def create_item(n,params):
     if n in (350,351,353):
         from .finishes import refine_seat_weave
         refine_seat_weave(b.material(vals['upholstery_ref']))
+    if n in (350,351):
+        from .ottoman_textile import finish_cover
+        finish_cover(b.material(vals['upholstery_ref']))
+    if n in (336,351):
+        timber=b.material(vals['surface_finish_ref'] if n==336 else vals['frame_finish_ref'])
+        if timber.use_nodes:
+            shader=next(node for node in timber.node_tree.nodes if node.type=='BSDF_PRINCIPLED')
+            base=shader.inputs['Base Color']
+            if base.is_linked:
+                grain=base.links[0].from_socket
+                mix=timber.node_tree.nodes.new('ShaderNodeMixRGB')
+                mix.inputs[0].default_value=.28;mix.inputs[2].default_value=timber.diffuse_color
+                timber.node_tree.links.new(grain,mix.inputs[1]);timber.node_tree.links.new(mix.outputs[0],base)
     if hasattr(patch,'apply'):patch.apply(b)
     assert len(b.objects)>=2 and len(set(o.name for o in b.objects))==len(b.objects),id
     bpy.context.view_layer.update()
