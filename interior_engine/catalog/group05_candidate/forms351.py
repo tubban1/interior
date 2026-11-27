@@ -74,19 +74,46 @@ def seat_group(n,b):
         box('raised.rear.bead',(0,sd*.47,(1+sh)/2),(.98,.045,1-sh),wood,.16)
     elif n==353:
         rear = max(sd - .5, min(.385, sd - .5 + .055))
+        leg_paths={}
         for x in (-1,1):
             for y in (-1,1):
-                foot = (x*.448,y*.465,.013)
-                cyl('leg.glide',foot,(.074,.070,.026),'smoked_oak','Z',24)
-                upper_y = rear+.062 if y>0 else rear-sd+.075
-                rod('tapered.leg',foot,(x*.34,upper_y,sh-.053),.040,wood)
-            rod('back.stile',(x*.34,rear+.052,sh-.088),(x*.37,.455,.975),.030,wood)
+                upper_y=rear+.062 if y>0 else rear-sd+.075
+                foot=(x*.44,y*.46);upper=(x*.355,upper_y);verts=[];faces=[]
+                for t,scale in [(0,.97),(.009,1),(.98,1),(1,.97)]:
+                    cx=foot[0]+t*(upper[0]-foot[0]);cy=foot[1]+t*(upper[1]-foot[1])
+                    rx=(.036+.014*t)*scale;ry=(.040+.009*t)*scale
+                    for k in range(20):
+                        a=2*pi*k/20;verts.append((cx+rx*cos(a),cy+ry*sin(a),t*(sh-.05)))
+                faces.append(tuple(reversed(range(20))))
+                for level in range(3):
+                    for k in range(20):
+                        j=(k+1)%20;o=level*20
+                        faces.append((o+k,o+j,o+j+20,o+k+20))
+                faces.append(tuple(range(60,80)))
+                ob=b.mesh('tapered.leg',verts,faces,wood)
+                for face in list(ob.data.polygons)[1:-1]:face.use_smooth=True
+                t=.37
+                leg_paths[x,y]=(foot[0]+t*(upper[0]-foot[0]),foot[1]+t*(upper[1]-foot[1]),t*(sh-.05))
+            rod('side.stretcher',leg_paths[x,-1],leg_paths[x,1],.021,wood)
+            rod('back.stile',(x*.34,rear+.052,sh-.088),(x*.37,.455,.975),.034,wood)
+        rod('rear.stretcher',leg_paths[-1,1],leg_paths[1,1],.023,wood)
         frame(b,'seat.apron',0,rear-sd/2,sh-.075,.87,sd-.038,.070,(.055,.055),wood)
         upholstered_seat(b,'upholstered.seat',(0,rear-sd/2,sh-.022),(.96,sd,.044),cloth)
         box('back.socket.rail',(0,rear+.052,sh-.068),(.744,.068,.085),wood,.06)
         for x in (-1,1):
             box('rear.apron.bridge',(x*.34,rear+.005,sh-.085),(.06,.12,.052),wood,.05)
-        box('shaped.backrest',(0,.445,.86),(.81,.09,.28),wood,.21)
+        # The swept crest follows a shallow concave arc across the back.
+        vs=[];fs=[];segments=24
+        for j in range(segments+1):
+            u=2*j/segments-1;cy=.460-.024*u*u;bottom=.720+.036*u*u;top=.988+.012*u*u
+            for yy,zz in [(cy-.036,bottom+.006),(cy-.030,bottom),(cy+.030,bottom),(cy+.036,bottom+.006),(cy+.036,top-.006),(cy+.030,top),(cy-.030,top),(cy-.036,top-.006)]:
+                vs.append((.419*u,yy,zz))
+        fs.append(tuple(reversed(range(8))))
+        for j in range(segments):
+            for k in range(8):
+                t=(k+1)%8;o=8*j;fs.append((o+k,o+t,o+t+8,o+k+8))
+        fs.append(tuple(range(segments*8,(segments+1)*8)))
+        b.mesh('shaped.backrest',vs,fs,wood)
         for j in range(3):
             rod('lumbar.spindle',((j-1)*.207,rear+.052,sh-.051),((j-1)*.222,.441,.753),.018,wood)
     elif n==354:

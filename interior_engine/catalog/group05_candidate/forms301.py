@@ -601,6 +601,22 @@ def workstations(n,s):
         rail('return.inner.rail',inner,front,inner,elbow,shallow)
         rail('return.end.rail',left,front,inner,front,shallow)
         rail('main.end.rail',right,elbow,right,back,shallow)
+        # Gussets below the elbow bolt both rails into the corner post.
+        # They stay inside the knee-rail height across legroom variants.
+        gusset_drop=min(7.2,rail_top-rail_bottom-.45)
+        if gusset_drop>1:
+            plate=[(0,0),(9,0),(0,-gusset_drop)]
+            for side in ('main','return'):
+                vs=[]
+                for face_offset in (1.22,1.56):
+                    for reach,dz in plate:
+                        x=inner+(reach if side=='main' else face_offset)
+                        y=elbow+(face_offset if side=='main' else -reach)
+                        vs.append(s.q((x,y,rail_top-.24+dz)))
+                s.b.mesh('elbow.gusset.'+side,vs,[(0,1,2),(5,4,3),(0,3,4,1),(1,4,5,2),(2,5,3,0)],'graphite')
+            for reach in (1,5.8):
+                s.cyl('main.gusset.bolt',inner+reach,elbow+1.62,rail_top-1.22,1.05,.30,1.05,'brushed_stainless','Y',12)
+                s.cyl('return.gusset.bolt',inner+1.62,elbow-reach,rail_top-1.22,.30,1.05,1.05,'brushed_stainless','X',12)
         s.box('wire.tray',cx,d*.39,h-8,p['cable_route_cm'],8,4,'graphite')
         s.cable(h-6)
     elif n==337:
@@ -790,18 +806,23 @@ def residential(n,s):
             z=13+(j+1)*p['shelf_spacing_cm'];s.xy('corner.shelf',[(x*.93,y*.93) for x,y in xy],z,z+1.8,'oak')
     elif n==350:
         z=p['seat_height_cm'];sd=p['seat_depth_cm'];frame=p['frame_finish_ref']
-        s.box('swivel.plinth',0,-d*.025,3,w*.82,d*.74,6,frame,.16)
+        s.cyl('swivel.plinth',0,0,2.2,w*.70,d*.62,4.4,frame,'Z',48)
+        s.cyl('bearing.pedestal',0,0,z*.22,w*.30,d*.32,z*.30,frame,'Z',40)
         s.frame('recliner.underframe',0,0,z*.38,w*.76,d*.65,4,frame)
         s.legs('seat.mount',0,0,w*.64,d*.52,5,z*.66,5,frame)
         s.box('seat.pan',0,-d*.05,z*.72,w*.75,sd,7,frame,.1)
         upholstered_seat(s.b, 'seat.cushion', s.q((0, -d*.06, z-5.5)), s.q((w*.74, sd, 11)), m)
-        back = s.yz('padded.back',-w*.36,w*.36,[(d*.12,z-1),(d*.24,z-3),(d*.45,h-8),(d*.40,h),(d*.30,h-2)],m)
-        roll = back.modifiers.new('Upholstered back edge', 'BEVEL')
-        roll.width = min(.026, w * .00030)
-        roll.segments = 5
-        roll.affect = 'EDGES'
-        roll.harden_normals = True
-        back.modifiers.new('Back cushion normals', 'WEIGHTED_NORMAL')
+        from mathutils import Matrix, Vector
+        def tilted_cushion(name,width,start,end,thickness):
+            y0,z0=start;y1,z1=end
+            cy,cz=(y0+y1)/2,(z0+z1)/2
+            pad=upholstered_seat(s.b,name,s.q((0,cy,cz)),s.q((width,math.hypot(y1-y0,z1-z0),thickness)),m)
+            pivot=Vector((0,cy/100,cz/100))
+            rotate=Matrix.Rotation(math.atan2(z1-z0,y1-y0),3,'X')
+            for point in pad.data.vertices:
+                point.co=pivot+rotate@(point.co-pivot)
+        tilted_cushion('padded.back',w*.72,(d*.12,z-2),(d*.39,h-2),11)
+        tilted_cushion('lumbar.pad',w*.67,(d*.087,z+3),(d*.15,z+17),8)
         for a in (-1,1):
             xx=a*w*.43
             s.box('arm.frame',xx,0,z*.77,w*.14,d*.65,z*.70,frame,.12)
@@ -810,4 +831,4 @@ def residential(n,s):
             s.path('footrest.scissor',[(a*w*.33,-d*.16,z*.55),(a*w*.33,-d*.31,z*.64),(a*w*.33,-d*.37,z*.55)],1.35,'metal')
             s.cyl('footrest.hinge',a*w*.33,-d*.37,z*.55,3.2,3.8,3.8,'chrome','X')
             s.path('footrest.linkage',[(a*w*.30,-d*.20,z*.74),(a*w*.30,-d*.33,z*.35),(a*w*.30,-d*.38,z*.43)],1,'metal')
-        s.yz('folded.legrest',-w*.34,w*.34,[(-d*.44,z*.34),(-d*.37,z*.32),(-d*.32,z*.85),(-d*.40,z*.86)],m)
+        tilted_cushion('folded.legrest',w*.68,(-d*.42,z*.34),(-d*.35,z*.86),7)
