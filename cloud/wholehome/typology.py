@@ -209,10 +209,10 @@ def expand(tpl: dict, assigned: dict) -> dict | None:
                        **({"access": tpl.get("access", {}).get(node["group"])}
                           if tpl.get("access", {}).get(node["group"]) else {})} for r in rooms]
             result = leaves[0] if len(leaves) == 1 else {"split": node["split"], "children": leaves}
-        if "fixed_cm" in node:
-            # Measured building dimensions must survive group expansion.
-            result["fixed_cm"] = float(node["fixed_cm"])
-        return result
+            if "fixed_cm" in node:
+                # Measured building dimensions must survive group expansion.
+                result["fixed_cm"] = float(node["fixed_cm"])
+            return result
         if node.get("room") == "corridor":
             counter["corridor"] += 1
             n = counter["corridor"]
