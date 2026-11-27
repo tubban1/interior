@@ -875,16 +875,18 @@ def generate(brief: dict) -> dict:
            "room_counts": nb["counts"], "target_area_m2": nb["target_area_m2"],
            "target_source": nb["target_source"], "area_basis": nb["area_basis"],
            "plan_basis": variants[0]["plan_basis"],
-           "planning_context": {
-               "priority": nb["agent_context"].get("priority", "balanced"),
-               "language": nb["agent_context"].get("language"),
-               "evidence_count": len(nb["agent_context"].get("evidence", [])),
-               "local_code_verified_by_engine": False,
-           },
            "candidates_evaluated": len(candidates), "candidates_valid": len(valid),
-           "generated_attempts": generated_attempts,
            "ranking": [{"rank": v["rank"], "variant_id": v["variant_id"], "template": v["template"],
                         "score": v["score"]["total"]} for v in variants],
            "variants": variants, "rejected_candidates": rejected, "furnish_rejected": furnish_rejects}
+    if nb["agent_context"]:
+        out["planning_context"] = {
+            "priority": nb["agent_context"].get("priority", "balanced"),
+            "language": nb["agent_context"].get("language"),
+            "evidence_count": len(nb["agent_context"].get("evidence", [])),
+            "local_code_verified_by_engine": False,
+        }
+    if generated_attempts:
+        out["generated_attempts"] = generated_attempts
     out["fingerprint"] = validator.fingerprint(out)
     return out
