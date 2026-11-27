@@ -140,7 +140,11 @@ def resolve(scene,space,models):
             x,y,_=host["position_cm"];rotation=host["rotation_deg"]; zoneid=host["zone"]
             hb=models[dep]["bbox_cm"];hs=bbox_xy(models[dep],host["rotation_deg"])
             if relation=="relative_to":
-                side=p.get("side","front");gap=float(p.get("distance_cm",40))
+                side=p.get("side","front")
+                default_gap = 40
+                if side == "front":
+                    default_gap = models[dep].get("actual_params", {}).get("front_clearance_cm", default_gap)
+                gap = float(p.get("distance_cm", default_gap))
                 half=bbox_xy(meta,rotation)
                 # Front is local -Y. Convert to space via host rotation.
                 vec={"front":(0,-1),"back":(0,1),"left":(-1,0),"right":(1,0)}[side]
