@@ -836,6 +836,9 @@ def generate(brief: dict) -> dict:
                                             "Increase the area, change the outline or reduce the room counts"))],
                 "rejected_candidates": rejected, "furnish_rejected": furnish_rejects,
                 "generated_attempts": generated_attempts}
+    # Search order may prioritize feasibility; published ranks always remain
+    # sorted by the evaluated score, independently of search heuristics.
+    picks.sort(key=lambda row: -row[0]["score"]["total"])
     variants = []
     for rank, (c, fplan, policy, res) in enumerate(picks, start=1):
         rooms_by = {r["id"]: r for r in res["rooms"]}
