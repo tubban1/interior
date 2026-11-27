@@ -158,8 +158,14 @@ class UnifiedDesignCore(unittest.TestCase):
         self.assertEqual(len(service._tool_manager._tools), 8)
         self.assertIn(unified_mcp.EDITOR_URI,
                       {str(uri) for uri in service._resource_manager._resources})
-        source = unified_mcp.create_server.__code__
-        self.assertIsNotNone(source)
+        resource = next(iter(service._resource_manager._resources.values()))
+        html = resource.fn()
+        for tool in ('"get_design"', '"edit_design"', '"get_scene"', '"undo_design"'):
+            self.assertIn(tool, html)
+        for obsolete in ('"get_home"', '"edit_home"', '"get_home_scene"', '"undo_home"'):
+            self.assertNotIn(obsolete, html)
+        self.assertIn("INTERIOR · VERIFIED DESIGN", html)
+        self.assertIn("appearance_materials", html)
 
 
 if __name__ == "__main__":
