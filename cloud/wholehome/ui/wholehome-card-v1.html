@@ -226,6 +226,24 @@ async function loadOne(it){
   const result=await Promise.race([loader.loadAsync(it.glb_url),
     new Promise((_,reject)=>setTimeout(()=>reject(Error("GLB_TIMEOUT")),20000))]);
   if(renderer!==r)return;
+  // Only server-verified GLB material names and audited semantic slots may
+  // receive V1 appearance treatments. Clone per mesh to avoid tint leakage
+  // between instances sharing a cached GLTF material.
+  const palette=it.appearance?.material_colors||{},channels=it.appearance_materials||{};
+  if(Object.keys(palette).length){
+   const byName=new Map(Object.entries(palette).filter(([slot,col])=>
+       typeof channels[slot]==="string"&&/^#[0-9A-Fa-f]{6}$/.test(col)
+     ).map(([slot,col])=>[channels[slot],col]));
+   if(byName.size)result.scene.traverse(obj=>{
+    if(!obj.isMesh||!obj.material)return;
+    const tinted=mat=>{
+     const hex=byName.get(mat.name);
+     if(!hex||!mat.color)return mat;
+     const clone=mat.clone();clone.color.set(hex);clone.needsUpdate=true;return clone;
+    };
+    obj.material=Array.isArray(obj.material)?obj.material.map(tinted):tinted(obj.material);
+   });
+  }
   result.scene.position.set(cm(it.position_cm[0]),cm(it.position_cm[2]),-cm(it.position_cm[1]));
   result.scene.rotation.y=Number(it.rotation_deg||0)*Math.PI/180;
   world.add(result.scene);loaded++;
