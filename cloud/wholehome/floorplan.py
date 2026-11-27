@@ -23,6 +23,7 @@ import re
 from . import geometry as g
 from . import typology as ty
 from . import fixtures
+from . import topology_search as ts
 from . import validator
 from . import wallgraph as wg
 
@@ -503,7 +504,7 @@ def _candidate_id(brief_id, tpl_id, aspect, mirrored):
     return f"{brief_id}__{tpl_id.split('_')[0]}_a{int(round(aspect * 100))}{'_m' if mirrored else ''}"
 
 
-def _candidate(brief, tpl, aspect, mirrored, outline_rect, overrides=None):
+def _candidate(brief, tpl, aspect, mirrored, outline_rect, overrides=None, measured_void=None):
     rooms = ty.room_list(brief["counts"])
     assigned, unplaced = ty.assign_groups(tpl, rooms)
     base = {"template": tpl["id"], "aspect": aspect, "mirrored": mirrored}
@@ -526,6 +527,14 @@ def _candidate(brief, tpl, aspect, mirrored, outline_rect, overrides=None):
         return {**base, "ok": False, "bbox_cm": [W, D], "reasons": violations}
     if mirrored:
         rects = ty.mirror_x(rects, W)
+    if measured_void is not None:
+        voids = [r["rect_cm"] for r in rects if r.get("void")]
+        if (len(voids) != 1 or
+                any(abs(float(a)-float(b)) > 1e-4
+                    for a,b in zip(voids[0], measured_void))):
+            return {**base, "ok": False, "reasons": [_err(
+                "MEASURED_OUTLINE_MISMATCH",
+                "Generated footprint would modify the supplied measured outline")]}
     entrance_side = tpl["entrance_side"]
     if mirrored and entrance_side in ("east", "west"):
         entrance_side = "west" if entrance_side == "east" else "east"
@@ -627,14 +636,14 @@ def _blocked_doors(res):
     return sorted(doors)
 
 
-def _furnish_with_repair(nb, c, outline_rect):
+def _furnish_with_repair(nb, c, outline_rect, templates_by_id, measured_void=None):
     """Furnish through V1 and gate. When the ONLY failure is furniture inside a
     door clear zone, move just those doors to the next placement mode
     (corner -> corner_high -> mid, cyclic) and re-run everything. Bounded and
     deterministic; every attempt is reported."""
     overrides = dict(c.get("door_overrides") or {})
     repairs = []
-    tpl = next(t for t in ty.load_templates() if t["id"] == c["template"])
+    tpl = templates_by_id[c["template"]]
     for attempt in range(MAX_DOOR_REPAIRS + 1):
         fplan, policy = _furnish_plan(c["plan"], c["types"])
         res = validator.evaluate(fplan)
@@ -650,7 +659,8 @@ def _furnish_with_repair(nb, c, outline_rect):
             overrides[door] = DOOR_MODES[(DOOR_MODES.index(cur) + 1) % len(DOOR_MODES)]
         repairs.append({"attempt": attempt + 1, "blocked_doors": blocked,
                         "new_modes": {d: overrides[d] for d in blocked}})
-        nxt = _candidate(nb, tpl, c["aspect"], c["mirrored"], outline_rect, overrides)
+        nxt = _candidate(nb, tpl, c["aspect"], c["mirrored"], outline_rect, overrides,
+                         measured_void=measured_void)
         if not nxt["ok"]:
             return c, fplan, policy, res, repairs
         c = nxt
@@ -675,14 +685,24 @@ def generate(brief: dict) -> dict:
         return {"schema": RESULT_SCHEMA, "brief_id": _echo_id(brief),
                 "ok": False, "status": status, "errors": errors}
     outline_rect = None
+    measured_l = None
     if nb["outline_cm"] is not None:
         outline_rect, fail = _outline_rect(nb["outline_cm"])
+        if fail and fail[0] == "unsupported" and fail[1][0]["code"] == "MEASURED_OUTLINE_NOT_RECTANGLE":
+            measured_l = ts.measured_l_spec(nb["outline_cm"])
+            if measured_l is not None:
+                outline_rect, fail = measured_l["bbox"], None
         if fail:
             return {"schema": RESULT_SCHEMA, "brief_id": nb["id"], "ok": False, "status": fail[0],
                     "errors": fail[1]}
-        measured_gross = round(gross_cm2([[0, 0, outline_rect[2], outline_rect[3]]]) / 1e4, 4)
-        # The measured outline's gross area is a valid target only on the
-        # gross basis. On the net basis it is never copied in as a net target.
+        if measured_l is not None:
+            # Gross area derives from the ORIGINAL measured polygon, not its bounding box.
+            polygon = g.normalize([g.pt(p) for p in nb["outline_cm"]])
+            perimeter = sum(math.dist(a,b) for a,b in g.edges(polygon))
+            measured_gross = round((g.area(polygon) + perimeter*WALLS["exterior"]/2 +
+                                    WALLS["exterior"]**2) / 1e4, 4)
+        else:
+            measured_gross = round(gross_cm2([[0, 0, outline_rect[2], outline_rect[3]]]) / 1e4, 4)
         if nb["target_area_m2"] is None and nb["area_basis"] == "gross":
             nb["target_area_m2"] = measured_gross
             nb["target_source"] = "measured_outline_gross"
@@ -701,16 +721,29 @@ def generate(brief: dict) -> dict:
                                 f"at their minimum sizes (needs about {need} m2 gross)",
                                 minimum_gross_m2=need,
                                 suggestion="Increase the area or reduce the room counts")]}
-    templates = ty.load_templates()
+    templates = ts.measured_l_templates(measured_l) if measured_l else ty.load_templates()
+    generated = [] if measured_l else ts.compact_templates(nb["counts"])
     if nb["templates"]:
-        templates = [t for t in templates if t["id"] in nb["templates"]]
+        templates = [t for t in templates + generated if t["id"] in nb["templates"]]
     candidates = []
-    for tpl in templates:
-        aspects = tpl["outline"]["aspects"] if outline_rect is None else [
-            round(outline_rect[2] / outline_rect[3], 4)]
-        for aspect in aspects:
-            for mirrored in (False, True):
-                candidates.append(_candidate(nb, tpl, aspect, mirrored, outline_rect))
+    def enumerate_candidates(pool):
+        for tpl in pool:
+            aspects = tpl["outline"]["aspects"] if outline_rect is None else [
+                round(outline_rect[2] / outline_rect[3], 4)]
+            for aspect in aspects:
+                for mirrored in (False, True):
+                    candidates.append(_candidate(nb, tpl, aspect, mirrored, outline_rect,
+                                                 measured_void=(measured_l or {}).get("void_local_cm")))
+    enumerate_candidates(templates)
+    # Preserve established plans when the stock templates are already diverse.
+    # Expand the topology search only for sparse/compact briefs, or if requested.
+    stock_valid = [c for c in candidates if c["ok"]]
+    if not nb["templates"] and measured_l is None and (
+            len(stock_valid) < MIN_VARIANTS or
+            len({c["template"] for c in stock_valid}) < MIN_VARIANTS):
+        templates += generated
+        enumerate_candidates(generated)
+    template_lookup = {t["id"]: t for t in templates}
     valid = [c for c in candidates if c["ok"]]
     valid.sort(key=lambda c: (-c["score"]["total"], c["template"], c["aspect"], c["mirrored"]))
     rejected = [{"plan": _candidate_id(nb["id"], c["template"], c["aspect"], c["mirrored"]),
@@ -730,7 +763,8 @@ def generate(brief: dict) -> dict:
     for c in queue:
         if len(picks) >= nb["variants"]:
             break
-        c, fplan, policy, res, repairs = _furnish_with_repair(nb, c, outline_rect)
+        c, fplan, policy, res, repairs = _furnish_with_repair(nb, c, outline_rect, template_lookup,
+                                                              (measured_l or {}).get("void_local_cm"))
         if not res["ok"]:
             furnish_rejects.append({"plan": c["plan_id"], "failed_gates": res.get("failed_gates"),
                                     "errors": res.get("errors"), "door_repairs": repairs})
