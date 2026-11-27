@@ -108,7 +108,18 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             response["mcp_endpoint"] = "/mcp"
             if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
                 response["whole_home"] = {"enabled": True, "mode": "measured_or_concept",
-                    "workflow": "plan_home -> create_home -> get_home/edit_home/get_home_scene/undo_home",
+                    "tools": ["plan_home", "create_home", "get_home", "edit_home",
+                              "undo_home", "get_home_scene", "delete_home"],
+                    "workflow": "get_capabilities -> plan_home (read-only) -> user chooses rank -> "
+                                "create_home -> get_home_scene; get_home before versioned edits",
+                    "agent_context": {
+                        "optional": True,
+                        "priority": ["balanced","daylight","privacy","circulation","area"],
+                        "evidence_kind": ["user","uploaded_document","web","inference"],
+                        "regional_rules": "Calling Agent researches/summarizes sources; this engine never certifies local law",
+                        "measured": "Use only user-confirmed outline in cm; never infer sizes",
+                    },
+                    "geometry_scope": "Rectangles; first exact six-corner rectilinear L family; other measured outlines may be unsupported",
                     "safety": "project_key is secret; viewer_url is signed read-only; never invent measurements"}
             return response
         except Exception as exc:
