@@ -137,16 +137,16 @@ def seat_group(n,b):
                     z=level(abs(cos(a))) if callable(level) else level
                     verts.append((sx*(hw-radius)+radius*cos(a),sy*(hd-radius)+radius*sin(a),z))
             loops.append(verts)
-        for hw,hd,r,z in [(.435,.435,.065,.165),(.484,.484,.070,.182),(.498,.498,.074,.22),(.5,.5,.077,sh-.085)]:
+        for hw,hd,r,z in [(.393,.435,.065,.165),(.423,.484,.070,.182),(.430,.498,.074,.22),(.432,.5,.077,sh-.085)]:
             ring(hw,hd,r,z)
-        ring(.496,.5,.073,lambda side:sh-.044+(1-sh+.044)*side**3)
+        ring(.427,.5,.073,sh-.042)
         # A narrow compression seam encircles the seat. It is sewn into the
         # outer panel instead of forming a second raised cushion or lid.
-        ring(.461,(sd/2+.5)/2,.056,lambda side:sh-.019+(1-sh)*.30*side**2)
-        ring(.445,sd/2,.05,sh-.018)
+        ring(.417,(sd/2+.5)/2,.056,sh-.028)
+        ring(.405,sd/2,.05,sh-.018)
         seam=len(loops)-1
-        ring(.433,sd*.485,.048,sh-.009)
-        ring(.382,sd*.425,.042,sh-.002)
+        ring(.395,sd*.485,.048,sh-.009)
+        ring(.350,sd*.425,.042,sh-.002)
         verts=[v for row in loops for v in row];size=len(loops[0]);faces=[tuple(reversed(range(size)))]
         for j in range(len(loops)-1):
             for k in range(size):
@@ -159,7 +159,13 @@ def seat_group(n,b):
         body.data.polygons[0].use_smooth=False
         for i,poly in enumerate(body.data.polygons):
             if i>=1+seam*size:poly.material_index=1
-        for x in (-.387,.387):
+        # Two side grips carry the stool without raising the seating surface.
+        for side in (-1,1):
+            box('carry.grip',(side*.478,0,.968),(.044,.44,.064),cloth,.40)
+            for end in (-1,1):
+                rod('carry.mount',(side*.405,end*.193,sh-.147),(side*.478,end*.193,.956),.035,wood)
+                box('carry.anchor',(side*.427,end*.193,sh-.141),(.035,.090,.078),wood,.18)
+        for x in (-.330,.330):
             for y in (-.387,.387):
                 b.lathe('turned.foot',(x,y,.077),(.175,.175,.154),[(0,0),(.78,0),(.84,.04),(.88,.22),(1,.88),(.96,1),(0,1)],wood,36)
                 cyl('foot.socket',(x,y,.154),(.192,.192,.042),wood,'Z',40)
