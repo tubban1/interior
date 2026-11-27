@@ -44,7 +44,7 @@ class InteriorAgentRoutingContract(unittest.TestCase):
     def test_user_language_regression_example_is_preserved(self):
         self.assertIn("半弧形房子", self.protocol)
         self.assertIn("no silent V1 fallback", self.protocol)
-        self.assertIn("without asking the user", self.protocol)
+        self.assertIn("asking the user to distinguish V1 from V2", self.protocol)
 
 
 if __name__ == "__main__":
