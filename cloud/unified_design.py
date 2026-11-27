@@ -105,8 +105,8 @@ def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
         return {"schema": "interior.design.plan.v1", "scope": b.scope, **blocked}
     if b.scope == "home":
         result = floorplan.generate(as_dict(b.home))
-        return {"schema": "interior.design.plan.v1", "scope": "home",
-                **result, "saved": False}
+        return {**result, "schema": "interior.design.plan.v1",
+                "scope": "home", "saved": False}
     plan = _room_plan(b.room)
     checked = validator.evaluate(plan)
     if not checked["ok"]:
@@ -180,10 +180,7 @@ def undo_design(project_id: str, project_key: str, expected_revision: int,
 
 def get_scene(project_id: str, project_key: str, base_url: str = "") -> dict:
     # The existing whole-home UI supports one space and multiple spaces.
-    result = integration.private_scene(project_id, project_key, base_url)
-    saved = project_store.get(project_id, anonymous_key=project_key)
-    result["design_scope"] = _scope_from_plan(saved["plan"])
-    return result
+    return integration.private_scene(project_id, project_key, base_url)
 
 
 def delete_design(project_id: str, project_key: str) -> dict:
