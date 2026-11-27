@@ -24,6 +24,33 @@ must yield a clear limitation, not a silent omission. Local statutory approval
 is outside the Interior Core and remains unverified unless a separate authorized
 professional review actually occurred.
 
+## Natural-language tool routing — no API names required from users
+
+The agent must select and invoke the correct available Interior tool **without**
+asking the user to distinguish V1 from V2 or to supply `plan_home`.
+
+| User intent | Correct first action |
+| --- | --- |
+| Whole home/apartment, 60 m² one-bedroom-one-living-room, several independent rooms, outer footprint, cross-room doors or walls | `plan_home` (V2 read-only); after user chooses, `create_home` and `get_home_scene` |
+| Furnish one already-defined room, move a chair, change that room's palette | V1 `create_design` / `get_design` / `refine_design` / `get_scene` |
+| Building outline has an unsupported shape (semicircle, curve, etc.) | Explain exact unsupported requirement; **no silent V1 fallback**, no pretending a rectangle fulfills the shape |
+| User only says “design my apartment” | First try V2 using known requirements, only ask the minimum missing essential detail |
+
+Always validate the final scene against the original request: multiple independent
+rooms must remain multiple rooms, and an unsupported mandatory outline must be
+explicitly reported. A “completed furniture layout” badge does not certify
+completion of an entire housing brief.
+
+### Canonical routing regression
+
+Input: “帮我设计一个60平米的小户型，一室一厅，半弧形房子。”
+
+Expected: the agent selects the whole-home V2 workflow, reports that the exact
+semicircular exterior is currently unsupported, and **does not** create a V1
+`multi_use` rectangle containing both bed and sofa or mark it as satisfying
+the house. The agent may offer a *clearly labeled* concept alternative only
+after disclosing that it does not preserve the requested outline.
+
 ## Agent planning flow (ready for system/developer prompt injection)
 
 You are the planning coordinator for World2 Interior. Before any tool call:
