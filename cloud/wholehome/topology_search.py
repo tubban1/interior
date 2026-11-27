@@ -42,6 +42,41 @@ def compact_templates(counts: dict) -> list[dict]:
             ]},
             "generation_method": "role_graph_search_v1",
         })
+    # A genuinely different topology: compact entry/kitchen frontage with
+    # living, private rooms and wet rooms across the deeper rear strip.
+    # Width of the wet strip is adapted to the count of private rooms.
+    private_n = sum(counts.get(t, 0) for t in private)
+    wet_width = 230 if private_n <= 1 else 270 if private_n == 2 else 340
+    for index, front_order, rear_order in (
+        (5, ("entry", "kitchen", "laundry"), ("living", "private", "bath")),
+        (6, ("kitchen", "entry", "laundry"), ("bath", "private", "living")),
+    ):
+        groups = {
+            "front": {"accepts": ["entry", "kitchen", "laundry"],
+                      "order": list(front_order)},
+            "living": {"accepts": ["living", "dining", "balcony"],
+                       "order": ["living", "dining", "balcony"]},
+            "private": {"accepts": list(private),
+                        "order": list(private)},
+            "bath": {"accepts": ["bathroom"], "order": ["bathroom"]},
+        }
+        rear = {
+            "living": {"group": "living", "split": "y"},
+            "private": {"group": "private", "split": "y"},
+            "bath": {"group": "bath", "split": "y", "fixed_cm": wet_width},
+        }
+        out.append({
+            "schema": "interior.wholehome.template.v0",
+            "id": f"s{index}_generated_role_graph",
+            "outline": {"shape": "rect", "aspects": [1.25, 1.35, 1.45, 1.55]},
+            "entrance_side": "south",
+            "groups": groups,
+            "tree": {"split": "y", "children": [
+                {"group": "front", "split": "x"},
+                {"split": "x", "children": [rear[k] for k in rear_order]},
+            ]},
+            "generation_method": "role_graph_search_v1",
+        })
     return out
 
 
