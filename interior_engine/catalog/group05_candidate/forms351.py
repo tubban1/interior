@@ -77,7 +77,7 @@ def seat_group(n,b):
         leg_paths={}
         for x in (-1,1):
             for y in (-1,1):
-                upper_y=rear+.062 if y>0 else rear-sd+.075
+                upper_y=min(rear+.052,.449) if y>0 else rear-sd+.075
                 foot=(x*.44,y*.46);upper=(x*.355,upper_y);verts=[];faces=[]
                 for t,scale in [(0,.97),(.009,1),(.98,1),(1,.97)]:
                     cx=foot[0]+t*(upper[0]-foot[0]);cy=foot[1]+t*(upper[1]-foot[1])
@@ -117,43 +117,51 @@ def seat_group(n,b):
         for j in range(3):
             rod('lumbar.spindle',((j-1)*.207,rear+.052,sh-.051),((j-1)*.222,.441,.753),.018,wood)
     elif n==354:
-        # A fitted slipcover follows the body; the sides rise above the usable seat only.
-        base_top=sh-.065
-        for signx in (-1,1):
-            for signy in (-1,1):
-                x,y=signx*.387,signy*.387
-                cyl('foot.mount',(x,y,.126),(.175,.175,.038),wood,'Z',32)
-                b.lathe('foot.taper',(x,y,.061),(.145,.145,.122),[(0,0),(.74,0),(.80,.05),(1,.96),(.96,1),(0,1)],wood,32)
-        upholstered_seat(b,'upholstered.body',(0,0,(.133+base_top)/2),(1,1,base_top-.133),cloth)
-        upholstered_seat(b,'soft.top',(0,0,sh-.035),(.90,sd,.070),cloth)
-        # The front welt lies just below the sitting surface. The structural
-        # height datum is on the side shoulders, independent of the centre seat.
-        if (1-sd)*d < .9:
-            for sign in (-1,1):
-                upholstered_seat(b,'side.shoulder',(sign*.472,0,(base_top+1)/2),(.056,.975,1-base_top),cloth)
-        else:
-            verts=[];faces=[];steps=12;count=4*(steps+1)
-            for frac,zfrac in [(0,.07),(.05,.55),(.18,.90),(.35,1),(.65,.91),(.9,.65),(1,.40),(.97,.03)]:
-                hw=.492*(1-frac)+.447*frac
-                hd=.494*(1-frac)+(sd/2-.003)*frac
-                radius=.061*(1-frac)+.035*frac
-                for corner,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
-                    for k in range(steps+1):
-                        angle=(corner+k/steps)*pi/2
-                        nx,ny=cos(angle),sin(angle)
-                        shoulder=abs(nx)**3
-                        peak=sh-.009+(1-sh+.009)*shoulder
-                        verts.append((sx*(hw-radius)+radius*nx,sy*(hd-radius)+radius*ny,base_top+(peak-base_top)*zfrac))
-            rows=len(verts)//count
-            for j in range(rows):
-                for k in range(count):
-                    a=j*count+k;b0=j*count+(k+1)%count
-                    c=((j+1)%rows)*count+(k+1)%count;e=((j+1)%rows)*count+k
-                    faces.append((a,b0,c,e))
-            shoulder=b.mesh('continuous.side.shoulder',verts,faces,cloth)
-            for poly in shoulder.data.polygons:poly.use_smooth=True
-        from .finishes import refine_seat_weave
-        refine_seat_weave(b.material(cloth))
+        mat=b.material(cloth)
+        from .ottoman_textile import finish_cover
+        finish_cover(mat)
+        panel=mat.copy()
+        panel.name='Interior/seat_panel_'+cloth
+
+        # All visible cover panels share a continuous shell. The material slot
+        # identifies the physical centre-seat faces after GLB reimport.
+        loops=[]
+        def ring(hw,hd,radius,level):
+            verts=[]
+            for corner,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+                for k in range(13):
+                    a=(corner+k/12)*pi/2
+                    z=level(abs(cos(a))) if callable(level) else level
+                    verts.append((sx*(hw-radius)+radius*cos(a),sy*(hd-radius)+radius*sin(a),z))
+            loops.append(verts)
+        for hw,hd,r,z in [(.435,.435,.065,.165),(.484,.484,.070,.182),(.498,.498,.074,.22),(.5,.5,.077,sh-.085)]:
+            ring(hw,hd,r,z)
+        ring(.496,.5,.073,lambda side:sh-.044+(1-sh+.044)*side**3)
+        # A narrow compression seam encircles the seat. It is sewn into the
+        # outer panel instead of forming a second raised cushion or lid.
+        ring(.461,(sd/2+.5)/2,.056,lambda side:sh-.019+(1-sh)*.30*side**2)
+        ring(.445,sd/2,.05,sh-.018)
+        seam=len(loops)-1
+        ring(.433,sd*.485,.048,sh-.009)
+        ring(.382,sd*.425,.042,sh-.002)
+        verts=[v for row in loops for v in row];size=len(loops[0]);faces=[tuple(reversed(range(size)))]
+        for j in range(len(loops)-1):
+            for k in range(size):
+                a=j*size+k;t=j*size+(k+1)%size
+                faces.append((a,t,t+size,a+size))
+        middle=len(verts);verts.append((0,0,sh));j=len(loops)-1
+        for k in range(size):faces.append((j*size+k,j*size+(k+1)%size,middle))
+        body=b.create('tailored.cover',[b.pos(v) for v in verts],faces,cloth,smooth=True)
+        body.data.materials.append(panel)
+        body.data.polygons[0].use_smooth=False
+        for i,poly in enumerate(body.data.polygons):
+            if i>=1+seam*size:poly.material_index=1
+        for x in (-.387,.387):
+            for y in (-.387,.387):
+                b.lathe('turned.foot',(x,y,.077),(.175,.175,.154),[(0,0),(.78,0),(.84,.04),(.88,.22),(1,.88),(.96,1),(0,1)],wood,36)
+                cyl('foot.socket',(x,y,.154),(.192,.192,.042),wood,'Z',40)
+                for sign in (-1,1):
+                    cyl('socket.fastener',(x+sign*.073,y,.136),(.018,.018,.012),'brushed_stainless','Z',12)
     elif n==355:
         for x in (-.414,.414):
             for y in (-.373,.373):box('plinth.foot',(x,y,.057),(.036,.064,.114),wood)
