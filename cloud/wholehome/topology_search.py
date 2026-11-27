@@ -1,0 +1,106 @@
+"""Deterministic, brief-driven room topology search and exact measured-L classification.
+
+This module expands room roles into bounded candidate graphs; the existing
+WallGraph and furnishing gates remain authoritative. It does not encode local
+building regulations and does not promise universal polygon coverage.
+"""
+from __future__ import annotations
+
+from . import geometry as g
+
+
+def compact_templates(counts: dict) -> list[dict]:
+    """Enumerate candidate public/service/private organisations from room roles."""
+    if not counts.get("entry") or not counts.get("living") or sum(counts.values()) > 12:
+        return []
+    public = ("entry", "living", "dining", "balcony")
+    service = ("kitchen", "bathroom", "laundry")
+    private = ("master_bedroom", "bedroom", "study", "closet")
+    out = []
+    for n, (public_order, service_order, private_order, service_axis) in enumerate((
+        (public, service, private, "x"),
+        (public, ("kitchen", "laundry", "bathroom"), private, "x"),
+        (public, service, ("bedroom", "master_bedroom", "study", "closet"), "x"),
+        (public, service, private, "y"),
+    ), 1):
+        out.append({
+            "schema": "interior.wholehome.template.v0",
+            "id": f"s{n}_generated_role_graph",
+            "outline": {"shape": "rect", "aspects": [0.8, 0.9, 1.0, 1.1, 1.2, 1.35]},
+            "entrance_side": "south",
+            "groups": {
+                "public": {"accepts": list(public), "order": list(public_order)},
+                "service": {"accepts": list(service), "order": list(service_order)},
+                "private": {"accepts": list(private), "order": list(private_order)},
+            },
+            "tree": {"split": "x", "children": [
+                {"group": "public", "split": "y"},
+                {"split": "y", "children": [
+                    {"group": "service", "split": service_axis},
+                    {"group": "private", "split": "y"},
+                ]},
+            ]},
+            "generation_method": "role_graph_search_v1",
+        })
+    return out
+
+
+def measured_l_spec(outline: list[list[float]]) -> dict | None:
+    """Recognize an axis-aligned L of exactly three filled cells (no approximation)."""
+    poly = g.normalize([g.pt(p) for p in outline])
+    if len(poly) != 6 or not g.is_simple(poly):
+        return None
+    xs, ys = sorted({p[0] for p in poly}), sorted({p[1] for p in poly})
+    if len(xs) != 3 or len(ys) != 3:
+        return None
+    cells = [(i, j, g.contains(poly, (xs[i]+xs[i+1])/2,
+                              (ys[j]+ys[j+1])/2)) for i in range(2) for j in range(2)]
+    missing = [(i, j) for i, j, inside in cells if not inside]
+    if len(missing) != 1 or sum(inside for _, _, inside in cells) != 3:
+        return None
+    i, j = missing[0]
+    x0, x1, y0, y1 = xs[0], xs[-1], ys[0], ys[-1]
+    void = [xs[i], ys[j], xs[i+1], ys[j+1]]
+    if abs(g.area(poly) - ((x1-x0)*(y1-y0) -
+                          (void[2]-void[0])*(void[3]-void[1]))) > 1e-4:
+        return None
+    return {
+        "bbox": (x0, y0, x1-x0, y1-y0),
+        "void_cm": void,
+        "void_local_cm": [void[0]-x0, void[1]-y0, void[2]-x0, void[3]-y0],
+        "missing_cell": (i, j),
+        "split_x_cm": xs[1]-x0,
+        "split_y_cm": ys[1]-y0,
+    }
+
+
+def measured_l_templates(spec: dict) -> list[dict]:
+    """Generate one conservative L graph; a match must reproduce the input exactly."""
+    i, j = spec["missing_cell"]
+    _, _, width, depth = spec["bbox"]
+    lower_full, arm_left = (j == 1), (i == 1)
+    full_height = spec["split_y_cm"] if lower_full else depth-spec["split_y_cm"]
+    arm_width = spec["split_x_cm"] if arm_left else width-spec["split_x_cm"]
+    full = {"group": "full", "split": "x", "fixed_cm": full_height}
+    arm = {"group": "arm", "split": "x", "fixed_cm": arm_width}
+    void = {"void": True, "ratio": 0.1}
+    arm_band = {"split": "x", "children": [arm, void] if arm_left else [void, arm]}
+    tree = {"split": "y", "children": [full, arm_band] if lower_full else [arm_band, full]}
+    full_order = ("living","entry","kitchen","dining","balcony") if arm_left else (
+        "dining","kitchen","entry","living","balcony")
+    arm_order = ("bathroom","master_bedroom","bedroom","study","closet","laundry") if arm_left else (
+        "laundry","closet","study","bedroom","master_bedroom","bathroom")
+    return [{
+        "schema": "interior.wholehome.template.v0",
+        "id": "s9_measured_l_exact",
+        "outline": {"shape": "L", "aspects": [round(width/depth, 6)]},
+        "entrance_side": "south" if lower_full else "north",
+        "groups": {
+            "full": {"accepts": ["living","entry","kitchen","dining","balcony"],
+                     "order": list(full_order)},
+            "arm": {"accepts": ["bathroom","master_bedroom","bedroom","study","closet","laundry"],
+                    "order": list(arm_order)},
+        },
+        "tree": tree,
+        "generation_method": "exact_measured_l_v1",
+    }]
