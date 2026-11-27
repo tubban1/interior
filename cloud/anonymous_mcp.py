@@ -126,9 +126,20 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             response = dict(agent_service.compact_capabilities())
             response["mcp_endpoint"] = "/mcp"
             if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
+                v2_tools = ["plan_home", "create_home", "get_home", "edit_home",
+                            "undo_home", "get_home_scene", "delete_home"]
+                # The top-level summary MUST expose all available tools, not
+                # just the nine V1 actions, or hosts may choose create_design.
+                response["tools"] = list(dict.fromkeys([*response.get("tools", []),
+                                                        *v2_tools]))
+                response["workflow_by_intent"] = {
+                    "whole_dwelling_or_multiple_rooms": "plan_home -> create_home -> get_home_scene",
+                    "single_existing_room": "create_design -> get_scene",
+                    "unsupported_mandatory_outline": "explain limitation; never silently downgrade",
+                    "users_must_know_tool_names": False,
+                }
                 response["whole_home"] = {"enabled": True, "mode": "measured_or_concept",
-                    "tools": ["plan_home", "create_home", "get_home", "edit_home",
-                              "undo_home", "get_home_scene", "delete_home"],
+                    "tools": v2_tools,
                     "workflow": "get_capabilities -> plan_home (read-only) -> user chooses rank -> "
                                 "create_home -> get_home_scene; get_home before versioned edits",
                     "agent_context": {
