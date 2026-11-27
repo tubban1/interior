@@ -86,21 +86,28 @@ def measured_l_templates(spec: dict) -> list[dict]:
     void = {"void": True, "ratio": 0.1}
     arm_band = {"split": "x", "children": [arm, void] if arm_left else [void, arm]}
     tree = {"split": "y", "children": [full, arm_band] if lower_full else [arm_band, full]}
-    full_order = ("living","entry","kitchen","dining","balcony") if arm_left else (
-        "dining","kitchen","entry","living","balcony")
-    arm_order = ("bathroom","master_bedroom","bedroom","study","closet","laundry") if arm_left else (
-        "laundry","closet","study","bedroom","master_bedroom","bathroom")
-    return [{
-        "schema": "interior.wholehome.template.v0",
-        "id": "s9_measured_l_exact",
-        "outline": {"shape": "L", "aspects": [round(width/depth, 6)]},
-        "entrance_side": "south" if lower_full else "north",
-        "groups": {
-            "full": {"accepts": ["living","entry","kitchen","dining","balcony"],
-                     "order": list(full_order)},
-            "arm": {"accepts": ["bathroom","master_bedroom","bedroom","study","closet","laundry"],
-                    "order": list(arm_order)},
-        },
-        "tree": tree,
-        "generation_method": "exact_measured_l_v1",
-    }]
+    orders = [
+        (("living","entry","kitchen","dining","balcony"),
+         ("bathroom","master_bedroom","bedroom","study","closet","laundry")),
+        (("kitchen","entry","living","dining","balcony"),
+         ("bathroom","master_bedroom","bedroom","study","closet","laundry")),
+    ]
+    if not arm_left:
+        orders = [(tuple(reversed(a)), tuple(reversed(b))) for a,b in orders]
+    result = []
+    for num, (full_order, arm_order) in enumerate(orders, 9):
+        result.append({
+            "schema": "interior.wholehome.template.v0",
+            "id": f"s{num}_measured_l_exact",
+            "outline": {"shape": "L", "aspects": [round(width/depth, 6)]},
+            "entrance_side": "south" if lower_full else "north",
+            "groups": {
+                "full": {"accepts": ["living","entry","kitchen","dining","balcony"],
+                         "order": list(full_order)},
+                "arm": {"accepts": ["bathroom","master_bedroom","bedroom","study","closet","laundry"],
+                        "order": list(arm_order)},
+            },
+            "tree": tree,
+            "generation_method": "exact_measured_l_v1",
+        })
+    return result
