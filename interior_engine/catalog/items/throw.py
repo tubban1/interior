@@ -277,3 +277,9 @@ def install(register):
              [{"relation": "on_top", "description": "Over a sofa arm (rotate so X runs along the arm, top_depth = arm width, front_drop to ~10 cm above the floor) or across a bed foot (top_depth 30-90, back_drop 0, front_drop over the footboard); place origin at the host top centre; 0-1 throw per sofa / bed; one throw = one decor group",
                "room_functions": ["living", "bedroom", "multi_use"]}],
              catalog_label_params=["width", "front_drop", "fabric"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_knitted(params):
+    return _group05_create(369, params)

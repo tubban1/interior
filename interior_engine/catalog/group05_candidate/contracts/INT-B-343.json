@@ -1,0 +1,190 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "boot_tray",
+    "form": "rubber",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/boot_tray.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 68.64,
+        "maximum": 87.36,
+        "default": 78.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / boot_tray width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 34.32,
+        "maximum": 43.68,
+        "default": 39.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / boot_tray depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 3.52,
+        "maximum": 4.48,
+        "default": 4.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / boot_tray height cm"
+      },
+      "door_swing_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 71.4,
+        "maximum": 98.6,
+        "default": 85,
+        "binding": "邻近门扇的平面扫掠半径",
+        "description": "邻近门扇的平面扫掠半径 / boot_tray door swing cm"
+      },
+      "front_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "graphite_elastomer",
+          "charcoal_elastomer"
+        ],
+        "default": "graphite_elastomer",
+        "binding": "沥水盘体饰材槽",
+        "description": "沥水盘体饰材槽 / boot_tray front material ref"
+      }
+    },
+    "metadata": {
+      "role": "storage",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "门侧": 10.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "橡胶沥水盘为浅盘与凸肋，应保留积水边界；测靴底放置区和最大唇高。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -39.0,
+          -19.5,
+          0
+        ],
+        [
+          39.0,
+          19.5,
+          4.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "design",
+        "default": 2.5,
+        "label": "盘边挡水唇高"
+      },
+      "material": {
+        "slot": "沥水盘体",
+        "proposed_default": "graphite_elastomer",
+        "alternative": "charcoal_elastomer"
+      },
+      "construction_review": "橡胶沥水盘为浅盘与凸肋，应保留积水边界；测靴底放置区和最大唇高。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 68.64,
+      "maximum": 87.36,
+      "default": 78.0,
+      "description": "X 向整体外廓 / boot_tray width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 34.32,
+      "maximum": 43.68,
+      "default": 39.0,
+      "description": "Y 向整体外廓 / boot_tray depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 3.52,
+      "maximum": 4.48,
+      "default": 4.0,
+      "description": "Z 向整体外廓 / boot_tray height cm"
+    },
+    "door_swing_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 71.4,
+      "maximum": 98.6,
+      "default": 85,
+      "description": "邻近门扇的平面扫掠半径 / boot_tray door swing cm"
+    },
+    "front_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "graphite_elastomer",
+        "charcoal_elastomer"
+      ],
+      "default": "graphite_elastomer",
+      "description": "沥水盘体饰材槽 / boot_tray front material ref"
+    }
+  },
+  "metadata": {
+    "role": "storage",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "门侧": 10.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "橡胶沥水盘为浅盘与凸肋，应保留积水边界；测靴底放置区和最大唇高。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -39.0,
+        -19.5,
+        0
+      ],
+      [
+        39.0,
+        19.5,
+        4.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0000000366797828,
+      0.9999999602635717,
+      1.0000000223517422
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

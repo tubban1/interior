@@ -1,0 +1,207 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "coat_rack",
+    "form": "wall_hooks",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/coat_rack.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 72.16,
+        "maximum": 91.84,
+        "default": 82.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / coat_rack width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 12.32,
+        "maximum": 15.68,
+        "default": 14.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / coat_rack depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 16.72,
+        "maximum": 21.28,
+        "default": 19.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / coat_rack height cm"
+      },
+      "module_spacing_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 11.76,
+        "maximum": 16.24,
+        "default": 14.0,
+        "binding": "相邻衣钩中心距",
+        "description": "相邻衣钩中心距 / coat_rack module spacing cm"
+      },
+      "module_count": {
+        "type": "integer",
+        "unit": "unitless",
+        "minimum": 3,
+        "maximum": 7,
+        "default": 5,
+        "binding": "单排挂钩数",
+        "description": "单排挂钩数 / coat_rack module count"
+      },
+      "front_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "oiled_ash",
+          "smoked_oak"
+        ],
+        "default": "oiled_ash",
+        "binding": "挂钩背板饰材槽",
+        "description": "挂钩背板饰材槽 / coat_rack front material ref"
+      }
+    },
+    "metadata": {
+      "role": "storage",
+      "mount": {
+        "type": "wall",
+        "datum": "back",
+        "anchor": "墙上安装背平面的中心，靠安装面的方向为 +Y"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "前侧": 40.0
+      },
+      "support_surfaces": {
+        "host_contact": "墙上安装背平面的中心，靠安装面的方向为 +Y",
+        "object_review": "壁挂衣帽架为一块背板与外挑挂钩；按挂件数量重排固定点并测墙外伸出量。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -41.0,
+          -14.0,
+          -9.5
+        ],
+        [
+          41.0,
+          0,
+          9.5
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "module_spacing_cm",
+        "default": 14.0,
+        "label": "相邻衣钩中心距"
+      },
+      "material": {
+        "slot": "挂钩背板",
+        "proposed_default": "oiled_ash",
+        "alternative": "smoked_oak"
+      },
+      "construction_review": "壁挂衣帽架为一块背板与外挑挂钩；按挂件数量重排固定点并测墙外伸出量。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 72.16,
+      "maximum": 91.84,
+      "default": 82.0,
+      "description": "X 向整体外廓 / coat_rack width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 12.32,
+      "maximum": 15.68,
+      "default": 14.0,
+      "description": "Y 向整体外廓 / coat_rack depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 16.72,
+      "maximum": 21.28,
+      "default": 19.0,
+      "description": "Z 向整体外廓 / coat_rack height cm"
+    },
+    "module_spacing_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 11.76,
+      "maximum": 16.24,
+      "default": 14.0,
+      "description": "相邻衣钩中心距 / coat_rack module spacing cm"
+    },
+    "module_count": {
+      "type": "integer",
+      "unit": "unitless",
+      "minimum": 3,
+      "maximum": 7,
+      "default": 5,
+      "description": "单排挂钩数 / coat_rack module count"
+    },
+    "front_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "oiled_ash",
+        "smoked_oak"
+      ],
+      "default": "oiled_ash",
+      "description": "挂钩背板饰材槽 / coat_rack front material ref"
+    }
+  },
+  "metadata": {
+    "role": "storage",
+    "mount": "wall",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "前侧": 40.0
+    },
+    "support_surfaces": {
+      "host_contact": "墙上安装背平面的中心，靠安装面的方向为 +Y",
+      "object_review": "壁挂衣帽架为一块背板与外挑挂钩；按挂件数量重排固定点并测墙外伸出量。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -41.0,
+        -14.0,
+        -9.5
+      ],
+      [
+        41.0,
+        0,
+        9.5
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.000000008722631,
+      1.0431384661128313,
+      1.04166669165171
+    ],
+    "fit_offset_relative": [
+      6.769652589177784e-17,
+      -0.5215692352769834,
+      -0.5416666785805158
+    ]
+  }
+}

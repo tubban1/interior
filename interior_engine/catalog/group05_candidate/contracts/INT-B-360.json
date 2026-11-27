@@ -1,0 +1,278 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "table",
+    "form": "new_rect",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/table.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 140.8,
+        "maximum": 179.2,
+        "default": 160.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / table width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 74.8,
+        "maximum": 95.2,
+        "default": 85.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / table depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 66.88,
+        "maximum": 85.12,
+        "default": 76.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / table height cm"
+      },
+      "chair_pullback_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 67.2,
+        "maximum": 92.8,
+        "default": 80.0,
+        "binding": "靠长边座位的拉椅预留",
+        "description": "靠长边座位的拉椅预留 / table chair pullback cm"
+      },
+      "top_width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 131.04,
+        "maximum": 180.96,
+        "default": 156,
+        "binding": "两端桌板直边间有效宽",
+        "description": "两端桌板直边间有效宽 / table top width cm"
+      },
+      "top_depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 68.04,
+        "maximum": 93.96,
+        "default": 81,
+        "binding": "桌板直边间净深",
+        "description": "桌板直边间净深 / table top depth cm"
+      },
+      "work_surface_height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 66.88,
+        "maximum": 85.12,
+        "default": 76.0,
+        "binding": "work_surface_height_cm 与 height_cm 共用端面",
+        "description": "餐桌对应部件和外廓共用此轴两端 / work_surface_height_cm"
+      },
+      "table_height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 66.88,
+        "maximum": 85.12,
+        "default": 76.0,
+        "binding": "table_height_cm 与 height_cm 共用端面",
+        "description": "餐桌对应部件和外廓共用此轴两端 / table_height_cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "oiled_ash",
+          "smoked_oak"
+        ],
+        "default": "oiled_ash",
+        "binding": "桌面饰材槽",
+        "description": "桌面饰材槽 / table primary material ref"
+      },
+      "front_clearance_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 67.2,
+        "maximum": 92.8,
+        "default": 80.0,
+        "binding": "操作或接近侧占用区预留",
+        "description": "操作或接近侧占用区预留 / table front clearance cm"
+      }
+    },
+    "metadata": {
+      "role": "dining_tables",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "拉椅侧": 80.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "新矩形餐桌检查四角收边、围板及桌脚布置；与既有矩形款需有实际构造差异证据。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -80.0,
+          -42.5,
+          0
+        ],
+        [
+          80.0,
+          42.5,
+          76.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {
+        "work_surface_height_cm": "height_cm",
+        "table_height_cm": "height_cm"
+      },
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "chair_pullback_cm",
+        "default": 80.0,
+        "label": "靠长边座位的拉椅预留"
+      },
+      "material": {
+        "slot": "桌面",
+        "proposed_default": "oiled_ash",
+        "alternative": "smoked_oak"
+      },
+      "construction_review": "新矩形餐桌检查四角收边、围板及桌脚布置；与既有矩形款需有实际构造差异证据。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 140.8,
+      "maximum": 179.2,
+      "default": 160.0,
+      "description": "X 向整体外廓 / table width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 74.8,
+      "maximum": 95.2,
+      "default": 85.0,
+      "description": "Y 向整体外廓 / table depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 66.88,
+      "maximum": 85.12,
+      "default": 76.0,
+      "description": "Z 向整体外廓 / table height cm"
+    },
+    "chair_pullback_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 67.2,
+      "maximum": 92.8,
+      "default": 80.0,
+      "description": "靠长边座位的拉椅预留 / table chair pullback cm"
+    },
+    "top_width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 131.04,
+      "maximum": 180.96,
+      "default": 156,
+      "description": "两端桌板直边间有效宽 / table top width cm"
+    },
+    "top_depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 68.04,
+      "maximum": 93.96,
+      "default": 81,
+      "description": "桌板直边间净深 / table top depth cm"
+    },
+    "work_surface_height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 66.88,
+      "maximum": 85.12,
+      "default": 76.0,
+      "description": "餐桌对应部件和外廓共用此轴两端 / work_surface_height_cm"
+    },
+    "table_height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 66.88,
+      "maximum": 85.12,
+      "default": 76.0,
+      "description": "餐桌对应部件和外廓共用此轴两端 / table_height_cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "oiled_ash",
+        "smoked_oak"
+      ],
+      "default": "oiled_ash",
+      "description": "桌面饰材槽 / table primary material ref"
+    },
+    "front_clearance_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 67.2,
+      "maximum": 92.8,
+      "default": 80.0,
+      "description": "操作或接近侧占用区预留 / table front clearance cm"
+    }
+  },
+  "metadata": {
+    "role": "dining_tables",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "拉椅侧": 80.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "新矩形餐桌检查四角收边、围板及桌脚布置；与既有矩形款需有实际构造差异证据。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -80.0,
+        -42.5,
+        0
+      ],
+      [
+        80.0,
+        42.5,
+        76.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.999999985098839,
+      1.0000000420738686,
+      1.0000000125483464
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

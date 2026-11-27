@@ -111,3 +111,9 @@ def install(register):
              meta(180,150),
              [{"relation":"corner","description":"Two upholstered backs hug adjacent walls","room_functions":["dining","multi_use"]},*rules[1:]],
              catalog_label_params=["length","depth","fabric","wood"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_standard(params):
+    return _group05_create(351, params)

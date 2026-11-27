@@ -1,0 +1,173 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "sculpture",
+    "form": "abstract",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/sculpture.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 30.8,
+        "maximum": 39.2,
+        "default": 35.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / sculpture width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 22.0,
+        "maximum": 28.0,
+        "default": 25.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / sculpture depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 53.68,
+        "maximum": 68.32,
+        "default": 61.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / sculpture height cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "gray_stone",
+          "warm_stone"
+        ],
+        "default": "gray_stone",
+        "binding": "雕塑主体饰材槽",
+        "description": "雕塑主体饰材槽 / sculpture primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "accessories",
+      "mount": {
+        "type": "support",
+        "datum": "base",
+        "anchor": "台面或搁板与底部接触面的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "周边": 20.0
+      },
+      "support_surfaces": {
+        "host_contact": "台面或搁板与底部接触面的中心",
+        "object_review": "抽象雕塑应给出其造型重心投影和底座接合；定稿前保留轮廓参考出处。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -17.5,
+          -12.5,
+          0
+        ],
+        [
+          17.5,
+          12.5,
+          61.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "design",
+        "default": 20.0,
+        "label": "底座短边尺寸"
+      },
+      "material": {
+        "slot": "雕塑主体",
+        "proposed_default": "gray_stone",
+        "alternative": "warm_stone"
+      },
+      "construction_review": "抽象雕塑应给出其造型重心投影和底座接合；定稿前保留轮廓参考出处。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 30.8,
+      "maximum": 39.2,
+      "default": 35.0,
+      "description": "X 向整体外廓 / sculpture width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 22.0,
+      "maximum": 28.0,
+      "default": 25.0,
+      "description": "Y 向整体外廓 / sculpture depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 53.68,
+      "maximum": 68.32,
+      "default": 61.0,
+      "description": "Z 向整体外廓 / sculpture height cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "gray_stone",
+        "warm_stone"
+      ],
+      "default": "gray_stone",
+      "description": "雕塑主体饰材槽 / sculpture primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "accessories",
+    "mount": "support",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "周边": 20.0
+    },
+    "support_surfaces": {
+      "host_contact": "台面或搁板与底部接触面的中心",
+      "object_review": "抽象雕塑应给出其造型重心投影和底座接合；定稿前保留轮廓参考出处。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -17.5,
+        -12.5,
+        0
+      ],
+      [
+        17.5,
+        12.5,
+        61.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.1341872922903027,
+      1.1627906783327278,
+      0.9794319198225134
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

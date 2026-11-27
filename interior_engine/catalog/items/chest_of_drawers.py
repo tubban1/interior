@@ -85,3 +85,9 @@ def install(register):
       {"relation":"floor","description":"Full recessed plinth contacts floor; not approved for child climbing.",
        "room_functions":["bedroom","multi_use"]}],
       catalog_label_params=["width","height","drawer_count"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_wide(params):
+    return _group05_create(345, params)

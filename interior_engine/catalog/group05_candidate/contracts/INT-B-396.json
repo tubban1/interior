@@ -1,0 +1,169 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "ramp",
+    "form": "straight",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/ramp.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 105.6,
+        "maximum": 134.4,
+        "default": 120.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / ramp width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 246.4,
+        "maximum": 313.6,
+        "default": 280.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / ramp depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 15.84,
+        "maximum": 20.16,
+        "default": 18.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / ramp height cm"
+      },
+      "panel_thickness_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 4.2,
+        "maximum": 5.8,
+        "default": 5.0,
+        "binding": "坡面板厚",
+        "description": "坡面板厚 / ramp panel thickness cm"
+      }
+    },
+    "metadata": {
+      "role": "architectural_shell",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "坡口": 110.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "直坡道以起终点高差与净坡长定形；校核上下口平台连续性。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -60.0,
+          -140.0,
+          0
+        ],
+        [
+          60.0,
+          140.0,
+          18.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "panel_thickness_cm",
+        "default": 5.0,
+        "label": "坡面板厚"
+      },
+      "material": {
+        "slot": "坡面",
+        "proposed_default": "light_cast_concrete",
+        "alternative": "gray_cast_concrete"
+      },
+      "construction_review": "直坡道以起终点高差与净坡长定形；校核上下口平台连续性。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 105.6,
+      "maximum": 134.4,
+      "default": 120.0,
+      "description": "X 向整体外廓 / ramp width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 246.4,
+      "maximum": 313.6,
+      "default": 280.0,
+      "description": "Y 向整体外廓 / ramp depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 15.84,
+      "maximum": 20.16,
+      "default": 18.0,
+      "description": "Z 向整体外廓 / ramp height cm"
+    },
+    "panel_thickness_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 4.2,
+      "maximum": 5.8,
+      "default": 5.0,
+      "description": "坡面板厚 / ramp panel thickness cm"
+    }
+  },
+  "metadata": {
+    "role": "architectural_shell",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "坡口": 110.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "直坡道以起终点高差与净坡长定形；校核上下口平台连续性。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -60.0,
+        -140.0,
+        0
+      ],
+      [
+        60.0,
+        140.0,
+        18.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9999999602635717,
+      1.0000000170298988,
+      0.9999999602635717
+    ],
+    "fit_offset_relative": [
+      0.0,
+      7.930164461608261e-17,
+      0.0
+    ]
+  }
+}

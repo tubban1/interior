@@ -1,0 +1,190 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "string_lights",
+    "form": "festoon",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/string_lights.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 369.6,
+        "maximum": 470.4,
+        "default": 420.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / string_lights width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 10.56,
+        "maximum": 13.44,
+        "default": 12.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / string_lights depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 42.24,
+        "maximum": 53.76,
+        "default": 48.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / string_lights height cm"
+      },
+      "light_spread_deg": {
+        "type": "number",
+        "unit": "degrees",
+        "minimum": 92.4,
+        "maximum": 127.6,
+        "default": 110.0,
+        "binding": "串灯各数字光源张角",
+        "description": "串灯各数字光源张角 / string_lights light spread deg"
+      },
+      "shade_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "clear_glass",
+          "lightly_tinted_glass"
+        ],
+        "default": "clear_glass",
+        "binding": "灯泡罩饰材槽",
+        "description": "灯泡罩饰材槽 / string_lights shade material ref"
+      }
+    },
+    "metadata": {
+      "role": "lighting",
+      "mount": {
+        "type": "suspend",
+        "datum": "top",
+        "anchor": "以两端或多点悬挂的最高标高为基准；原点取外廓上平面中心，实际吊点另核"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "下方": 32.0
+      },
+      "support_surfaces": {
+        "host_contact": "以两端或多点悬挂的最高标高为基准；原点取外廓上平面中心，实际吊点另核",
+        "object_review": "串灯沿下垂主缆重复挂座与灯泡；验收端锚、总长和灯泡间距。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -210.0,
+          -6.0,
+          -48.0
+        ],
+        [
+          210.0,
+          6.0,
+          0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "light_spread_deg",
+        "default": 110.0,
+        "label": "串灯各数字光源张角"
+      },
+      "material": {
+        "slot": "灯泡罩",
+        "proposed_default": "clear_glass",
+        "alternative": "lightly_tinted_glass"
+      },
+      "construction_review": "串灯沿下垂主缆重复挂座与灯泡；验收端锚、总长和灯泡间距。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 369.6,
+      "maximum": 470.4,
+      "default": 420.0,
+      "description": "X 向整体外廓 / string_lights width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 10.56,
+      "maximum": 13.44,
+      "default": 12.0,
+      "description": "Y 向整体外廓 / string_lights depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 42.24,
+      "maximum": 53.76,
+      "default": 48.0,
+      "description": "Z 向整体外廓 / string_lights height cm"
+    },
+    "light_spread_deg": {
+      "type": "number",
+      "unit": "degrees",
+      "minimum": 92.4,
+      "maximum": 127.6,
+      "default": 110.0,
+      "description": "串灯各数字光源张角 / string_lights light spread deg"
+    },
+    "shade_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "clear_glass",
+        "lightly_tinted_glass"
+      ],
+      "default": "clear_glass",
+      "description": "灯泡罩饰材槽 / string_lights shade material ref"
+    }
+  },
+  "metadata": {
+    "role": "lighting",
+    "mount": "suspend",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "下方": 32.0
+    },
+    "support_surfaces": {
+      "host_contact": "以两端或多点悬挂的最高标高为基准；原点取外廓上平面中心，实际吊点另核",
+      "object_review": "串灯沿下垂主缆重复挂座与灯泡；验收端锚、总长和灯泡间距。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -210.0,
+        -6.0,
+        -48.0
+      ],
+      [
+        210.0,
+        6.0,
+        0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9980040459324602,
+      1.428571447831433,
+      1.3486567891554315
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      -1.3506507556680443
+    ]
+  }
+}

@@ -145,3 +145,9 @@ def install(register):
     register("armchair", "wood_frame", wood_frame, wp,
              meta(70, 78, 80, "Solid-wood frame armchair (turned legs, board armrests, raked back) with loose seat and back cushions. Back on +Y."),
              rules, catalog_label_params=["width", "back_height", "wood", "fabric"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_recliner(params):
+    return _group05_create(350, params)

@@ -207,3 +207,9 @@ def install(register):
              [{"relation": "beside", "description": "Beside the bed head, back (+Y) to the headboard wall, 0-5 cm from the bed side; top within +/-5 cm of the mattress top; mirrored pair on double beds", "room_functions": ["bedroom", "multi_use", "attic_study"]},
               {"relation": "floor", "description": "Legs / plinth on the floor; top carries a table lamp (support_surfaces 'top')"}],
              catalog_label_params=["width", "height", "drawers", "lower"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_display(params):
+    return _group05_create(344, params)

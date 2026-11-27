@@ -220,3 +220,9 @@ def install(register):
                    surface("small_top", "top", hs, (Ss, Ss), (cs[0], cs[1], hs), 12, "round", h - 3.0 - hs)],
                   "Pair of nesting coffee tables on slim metal legs; the small one is partly under the large top (small_top clear_height applies to the covered part)."),
              rules, catalog_label_params=["size", "small_size", "height", "shape"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_lift_top(params):
+    return _group05_create(465, params)

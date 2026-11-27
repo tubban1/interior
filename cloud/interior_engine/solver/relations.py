@@ -72,6 +72,8 @@ def resolve(scene,space,models):
     for iid in ordered:
         item=items[iid];p=item["place"];meta=models[iid]
         mount=meta["metadata"].get("mount","floor")
+        # Generated parameters carry the contract's own mounting defaults.
+        declared=meta.get("actual_params",{})
         base=meta["bbox_cm"];size=base["size"];rotation=0.;x=y=z=0.;reason=""; zoneid=None
         relation=next((v for v in ("wall","walls","zone","relative_to","around","on","attach_to") if v in p),None)
         if relation=="wall" or relation=="walls":
@@ -105,8 +107,18 @@ def resolve(scene,space,models):
                 x=a[0]+t[0]*u+n[0]*(half[0]*abs(n[0])/2+half[1]*abs(n[1])/2+gap)
                 y=a[1]+t[1]*u+n[1]*(half[0]*abs(n[0])/2+half[1]*abs(n[1])/2+gap)
                 reason=f"wall {wid} along {along}, gap {gap}cm"
+                # A wall item may declare which face its wall_projection_cm is measured to
+                # (fraction of bbox depth in front of the back plane). Without an explicit
+                # gap_cm the origin is then set so that face sits exactly that far off the wall.
+                face=meta["metadata"].get("wall_face_depth_fraction")
+                projection=declared.get("wall_projection_cm")
+                if mount=="wall" and face is not None and projection is not None and "gap_cm" not in p:
+                    off=float(projection)+base["max"][1]-size[1]*float(face)
+                    x=a[0]+t[0]*u+n[0]*off
+                    y=a[1]+t[1]*u+n[1]*off
+                    reason=f"wall {wid} along {along}, face projection {projection}cm"
             if mount=="wall":
-                z=float(p.get("height_cm",150))-size[2]/2-base["min"][2]
+                z=float(p.get("height_cm",declared.get("mount_height_cm",150)))-size[2]/2-base["min"][2]
             elif mount=="ceiling":
                 # Anchor by actual object-space top, even for nonzero bbox.min.z.
                 z=float(space["parameters"]["ceiling"]["height_cm"])-base["max"][2]
@@ -131,7 +143,7 @@ def resolve(scene,space,models):
                 # Keep the existing 8cm clearance but measure from actual local top.
                 z=roof_height(space["parameters"],x,y)-base["max"][2]-8
             elif mount=="wall":
-                z=float(p.get("height_cm",150))-size[2]/2
+                z=float(p.get("height_cm",declared.get("mount_height_cm",150)))-size[2]/2
         else:
             dep=dependencies(item)[0]
             host=results.get(dep)
@@ -140,7 +152,11 @@ def resolve(scene,space,models):
             x,y,_=host["position_cm"];rotation=host["rotation_deg"]; zoneid=host["zone"]
             hb=models[dep]["bbox_cm"];hs=bbox_xy(models[dep],host["rotation_deg"])
             if relation=="relative_to":
-                side=p.get("side","front");gap=float(p.get("distance_cm",40))
+                side=p.get("side","front")
+                default_gap = 40
+                if side == "front":
+                    default_gap = models[dep].get("actual_params", {}).get("front_clearance_cm", default_gap)
+                gap = float(p.get("distance_cm", default_gap))
                 half=bbox_xy(meta,rotation)
                 # Front is local -Y. Convert to space via host rotation.
                 vec={"front":(0,-1),"back":(0,1),"left":(-1,0),"right":(1,0)}[side]

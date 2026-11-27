@@ -1,0 +1,186 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "tree",
+    "form": "deciduous",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/tree.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 228.8,
+        "maximum": 291.2,
+        "default": 260.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / tree width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 193.6,
+        "maximum": 246.4,
+        "default": 220.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / tree depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 360.8,
+        "maximum": 459.2,
+        "default": 410.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / tree height cm"
+      },
+      "canopy_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 189.0,
+        "maximum": 261.0,
+        "default": 225.0,
+        "binding": "树冠宽度设计目标",
+        "description": "树冠宽度设计目标 / tree canopy cm"
+      },
+      "leaf_count": {
+        "type": "integer",
+        "unit": "unitless",
+        "minimum": 168,
+        "maximum": 312,
+        "default": 240,
+        "binding": "枝梢可见叶片数",
+        "description": "枝梢可见叶片数 / tree leaf count"
+      }
+    },
+    "metadata": {
+      "role": "plants_floral",
+      "mount": {
+        "type": "soil",
+        "datum": "base",
+        "anchor": "种植带地表与植株或架体基准交点"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "周边": 85.0
+      },
+      "support_surfaces": {
+        "host_contact": "种植带地表与植株或架体基准交点",
+        "object_review": "落叶树应给出主干、分级枝条与疏密叶冠，确认季相和树根落点。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -130.0,
+          -110.0,
+          0
+        ],
+        [
+          130.0,
+          110.0,
+          410.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "canopy_cm",
+        "default": 225.0,
+        "label": "树冠宽度设计目标"
+      },
+      "material": {
+        "slot": "叶片",
+        "proposed_default": "fresh_green",
+        "alternative": "deep_green"
+      },
+      "construction_review": "落叶树应给出主干、分级枝条与疏密叶冠，确认季相和树根落点。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 228.8,
+      "maximum": 291.2,
+      "default": 260.0,
+      "description": "X 向整体外廓 / tree width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 193.6,
+      "maximum": 246.4,
+      "default": 220.0,
+      "description": "Y 向整体外廓 / tree depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 360.8,
+      "maximum": 459.2,
+      "default": 410.0,
+      "description": "Z 向整体外廓 / tree height cm"
+    },
+    "canopy_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 189.0,
+      "maximum": 261.0,
+      "default": 225.0,
+      "description": "树冠宽度设计目标 / tree canopy cm"
+    },
+    "leaf_count": {
+      "type": "integer",
+      "unit": "unitless",
+      "minimum": 168,
+      "maximum": 312,
+      "default": 240,
+      "description": "枝梢可见叶片数 / tree leaf count"
+    }
+  },
+  "metadata": {
+    "role": "plants_floral",
+    "mount": "soil",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "周边": 85.0
+    },
+    "support_surfaces": {
+      "host_contact": "种植带地表与植株或架体基准交点",
+      "object_review": "落叶树应给出主干、分级枝条与疏密叶冠，确认季相和树根落点。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -130.0,
+        -110.0,
+        0
+      ],
+      [
+        130.0,
+        110.0,
+        410.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0991493407940467,
+      0.9353172634252565,
+      0.9860715087348012
+    ],
+    "fit_offset_relative": [
+      -0.008983486539611776,
+      -0.00681093694931775,
+      0.006535205466077579
+    ]
+  }
+}

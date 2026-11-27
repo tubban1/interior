@@ -1,0 +1,207 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "water_channel",
+    "form": "linear",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/water_channel.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 184.8,
+        "maximum": 235.2,
+        "default": 210.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / water_channel width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 37.84,
+        "maximum": 48.16,
+        "default": 43.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / water_channel depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 27.28,
+        "maximum": 34.72,
+        "default": 31.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / water_channel height cm"
+      },
+      "water_depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 14.28,
+        "maximum": 19.72,
+        "default": 17.0,
+        "binding": "渠内水层高度",
+        "description": "渠内水层高度 / water_channel water depth cm"
+      },
+      "basin_width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 26.88,
+        "maximum": 37.12,
+        "default": 32,
+        "binding": "渠内净宽",
+        "description": "渠内净宽 / water_channel basin width cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "light_cast_concrete",
+          "gray_cast_concrete"
+        ],
+        "default": "light_cast_concrete",
+        "binding": "渠壁饰材槽",
+        "description": "渠壁饰材槽 / water_channel primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "outdoor_garden",
+      "mount": {
+        "type": "recess",
+        "datum": "top",
+        "anchor": "地面或池岸完成面中心，主体沿负 Z 沉入"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "沟侧": 45.0
+      },
+      "support_surfaces": {
+        "host_contact": "地面或池岸完成面中心，主体沿负 Z 沉入",
+        "object_review": "线形水渠给出持续坡底、侧壁与入出口；沿纵向检查流水方向。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -105.0,
+          -21.5,
+          -31.0
+        ],
+        [
+          105.0,
+          21.5,
+          0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "water_depth_cm",
+        "default": 17.0,
+        "label": "渠内水层高度"
+      },
+      "material": {
+        "slot": "渠壁",
+        "proposed_default": "light_cast_concrete",
+        "alternative": "gray_cast_concrete"
+      },
+      "construction_review": "线形水渠给出持续坡底、侧壁与入出口；沿纵向检查流水方向。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 184.8,
+      "maximum": 235.2,
+      "default": 210.0,
+      "description": "X 向整体外廓 / water_channel width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 37.84,
+      "maximum": 48.16,
+      "default": 43.0,
+      "description": "Y 向整体外廓 / water_channel depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 27.28,
+      "maximum": 34.72,
+      "default": 31.0,
+      "description": "Z 向整体外廓 / water_channel height cm"
+    },
+    "water_depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 14.28,
+      "maximum": 19.72,
+      "default": 17.0,
+      "description": "渠内水层高度 / water_channel water depth cm"
+    },
+    "basin_width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 26.88,
+      "maximum": 37.12,
+      "default": 32,
+      "description": "渠内净宽 / water_channel basin width cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "light_cast_concrete",
+        "gray_cast_concrete"
+      ],
+      "default": "light_cast_concrete",
+      "description": "渠壁饰材槽 / water_channel primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "outdoor_garden",
+    "mount": "recess",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "沟侧": 45.0
+    },
+    "support_surfaces": {
+      "host_contact": "地面或池岸完成面中心，主体沿负 Z 沉入",
+      "object_review": "线形水渠给出持续坡底、侧壁与入出口；沿纵向检查流水方向。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -105.0,
+        -21.5,
+        -31.0
+      ],
+      [
+        105.0,
+        21.5,
+        0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0000000454130649,
+      0.9999999833661459,
+      0.9999999923090781
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      -1.0
+    ]
+  }
+}

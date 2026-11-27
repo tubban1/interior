@@ -1,0 +1,173 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "threshold_transition",
+    "form": "flush",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/threshold_transition.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 80.96,
+        "maximum": 103.04,
+        "default": 92.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / threshold_transition width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 6.16,
+        "maximum": 7.84,
+        "default": 7.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / threshold_transition depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 0.704,
+        "maximum": 0.896,
+        "default": 0.8,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / threshold_transition height cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "clear_anodized_aluminum",
+          "dark_anodized_aluminum"
+        ],
+        "default": "clear_anodized_aluminum",
+        "binding": "过渡条饰材槽",
+        "description": "过渡条饰材槽 / threshold_transition primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "circulation_accessibility",
+      "mount": {
+        "type": "pave",
+        "datum": "base",
+        "anchor": "铺装支承层上表面与制品平面中心交点"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "两端": 4.0
+      },
+      "support_surfaces": {
+        "host_contact": "铺装支承层上表面与制品平面中心交点",
+        "object_review": "齐平过渡条跨接两种地材，核对凹槽和两侧边高；不要产生新台阶。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -46.0,
+          -3.5,
+          0
+        ],
+        [
+          46.0,
+          3.5,
+          0.8
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "design",
+        "default": 2.0,
+        "label": "过渡斜边水平宽"
+      },
+      "material": {
+        "slot": "过渡条",
+        "proposed_default": "clear_anodized_aluminum",
+        "alternative": "dark_anodized_aluminum"
+      },
+      "construction_review": "齐平过渡条跨接两种地材，核对凹槽和两侧边高；不要产生新台阶。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 80.96,
+      "maximum": 103.04,
+      "default": 92.0,
+      "description": "X 向整体外廓 / threshold_transition width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 6.16,
+      "maximum": 7.84,
+      "default": 7.0,
+      "description": "Y 向整体外廓 / threshold_transition depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 0.704,
+      "maximum": 0.896,
+      "default": 0.8,
+      "description": "Z 向整体外廓 / threshold_transition height cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "clear_anodized_aluminum",
+        "dark_anodized_aluminum"
+      ],
+      "default": "clear_anodized_aluminum",
+      "description": "过渡条饰材槽 / threshold_transition primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "circulation_accessibility",
+    "mount": "pave",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "两端": 4.0
+    },
+    "support_surfaces": {
+      "host_contact": "铺装支承层上表面与制品平面中心交点",
+      "object_review": "齐平过渡条跨接两种地材，核对凹槽和两侧边高；不要产生新台阶。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -46.0,
+        -3.5,
+        0
+      ],
+      [
+        46.0,
+        3.5,
+        0.8
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9999999818594563,
+      0.9999999957425255,
+      0.9900990028163287
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

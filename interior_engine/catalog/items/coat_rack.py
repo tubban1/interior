@@ -61,3 +61,9 @@ def install(register):
         {"relation":"floor","description":"Standalone level floor contact; avoid doorway swing and walking routes."},
         {"relation":"beside","description":"Keep sufficient clearance for coats extending beyond the hook tips."}],
         catalog_label_params=["height","hook_count","shaft"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_wall_hooks(params):
+    return _group05_create(346, params)

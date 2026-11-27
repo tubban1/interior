@@ -1,0 +1,173 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "pool_skimmer",
+    "form": "surface",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/pool_skimmer.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 29.92,
+        "maximum": 38.08,
+        "default": 34.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / pool_skimmer width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 37.84,
+        "maximum": 48.16,
+        "default": 43.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / pool_skimmer depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 42.24,
+        "maximum": 53.76,
+        "default": 48.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / pool_skimmer height cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "warm_gray_molded_polymer",
+          "dark_molded_polymer"
+        ],
+        "default": "warm_gray_molded_polymer",
+        "binding": "撇渣口饰材槽",
+        "description": "撇渣口饰材槽 / pool_skimmer primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "outdoor_garden",
+      "mount": {
+        "type": "poolwall",
+        "datum": "back",
+        "anchor": "池壁撇渣开口的中心，工作侧朝水面"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "上方": 42.0
+      },
+      "support_surfaces": {
+        "host_contact": "池壁撇渣开口的中心，工作侧朝水面",
+        "object_review": "水面撇渣器的开口跨设计水位，篮筐从上方取出；核对池壁穿口。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -17.0,
+          -43.0,
+          -24.0
+        ],
+        [
+          17.0,
+          0,
+          24.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "design",
+        "default": 22.0,
+        "label": "撇渣口水平净宽"
+      },
+      "material": {
+        "slot": "撇渣口",
+        "proposed_default": "warm_gray_molded_polymer",
+        "alternative": "dark_molded_polymer"
+      },
+      "construction_review": "水面撇渣器的开口跨设计水位，篮筐从上方取出；核对池壁穿口。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 29.92,
+      "maximum": 38.08,
+      "default": 34.0,
+      "description": "X 向整体外廓 / pool_skimmer width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 37.84,
+      "maximum": 48.16,
+      "default": 43.0,
+      "description": "Y 向整体外廓 / pool_skimmer depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 42.24,
+      "maximum": 53.76,
+      "default": 48.0,
+      "description": "Z 向整体外廓 / pool_skimmer height cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "warm_gray_molded_polymer",
+        "dark_molded_polymer"
+      ],
+      "default": "warm_gray_molded_polymer",
+      "description": "撇渣口饰材槽 / pool_skimmer primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "outdoor_garden",
+    "mount": "poolwall",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "上方": 42.0
+    },
+    "support_surfaces": {
+      "host_contact": "池壁撇渣开口的中心，工作侧朝水面",
+      "object_review": "水面撇渣器的开口跨设计水位，篮筐从上方取出；核对池壁穿口。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -17.0,
+        -43.0,
+        -24.0
+      ],
+      [
+        17.0,
+        0,
+        24.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9999999894815335,
+      1.0219724093625282,
+      1.0416666771915415
+    ],
+    "fit_offset_relative": [
+      0.0,
+      -0.4890137868190658,
+      -0.5072916666824565
+    ]
+  }
+}

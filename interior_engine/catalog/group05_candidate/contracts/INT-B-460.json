@@ -1,0 +1,207 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "waterfall",
+    "form": "rock",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/waterfall.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 101.2,
+        "maximum": 128.8,
+        "default": 115.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / waterfall width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 68.64,
+        "maximum": 87.36,
+        "default": 78.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / waterfall depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 77.44,
+        "maximum": 98.56,
+        "default": 88.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / waterfall height cm"
+      },
+      "water_depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 10.08,
+        "maximum": 13.92,
+        "default": 12.0,
+        "binding": "下部集水盆水层高度",
+        "description": "下部集水盆水层高度 / waterfall water depth cm"
+      },
+      "basin_width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 65.52,
+        "maximum": 90.48,
+        "default": 78,
+        "binding": "下方集水盆净宽",
+        "description": "下方集水盆净宽 / waterfall basin width cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "gray_stone",
+          "warm_stone"
+        ],
+        "default": "gray_stone",
+        "binding": "跌水岩面饰材槽",
+        "description": "跌水岩面饰材槽 / waterfall primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "outdoor_garden",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "泵侧": 50.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "岩石瀑布需区分上游出水唇、跌水面和集水池；检查回水设备通道。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -57.5,
+          -39.0,
+          0
+        ],
+        [
+          57.5,
+          39.0,
+          88.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "water_depth_cm",
+        "default": 12.0,
+        "label": "下部集水盆水层高度"
+      },
+      "material": {
+        "slot": "跌水岩面",
+        "proposed_default": "gray_stone",
+        "alternative": "warm_stone"
+      },
+      "construction_review": "岩石瀑布需区分上游出水唇、跌水面和集水池；检查回水设备通道。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 101.2,
+      "maximum": 128.8,
+      "default": 115.0,
+      "description": "X 向整体外廓 / waterfall width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 68.64,
+      "maximum": 87.36,
+      "default": 78.0,
+      "description": "Y 向整体外廓 / waterfall depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 77.44,
+      "maximum": 98.56,
+      "default": 88.0,
+      "description": "Z 向整体外廓 / waterfall height cm"
+    },
+    "water_depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 10.08,
+      "maximum": 13.92,
+      "default": 12.0,
+      "description": "下部集水盆水层高度 / waterfall water depth cm"
+    },
+    "basin_width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 65.52,
+      "maximum": 90.48,
+      "default": 78,
+      "description": "下方集水盆净宽 / waterfall basin width cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "gray_stone",
+        "warm_stone"
+      ],
+      "default": "gray_stone",
+      "description": "跌水岩面饰材槽 / waterfall primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "outdoor_garden",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "泵侧": 50.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "岩石瀑布需区分上游出水唇、跌水面和集水池；检查回水设备通道。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -57.5,
+        -39.0,
+        0
+      ],
+      [
+        57.5,
+        39.0,
+        88.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0000000207320507,
+      1.0123715883485538,
+      1.000000005418604
+    ],
+    "fit_offset_relative": [
+      0.0,
+      -0.001422621824117693,
+      0.0
+    ]
+  }
+}

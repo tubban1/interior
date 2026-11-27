@@ -70,3 +70,9 @@ def install(register):
         [{"relation":"floor","description":"Four feet on level floor with front space to use seat."},
          {"relation":"beside","description":"Can be positioned beside sofa or armchair, leave passage clearance."}],
         catalog_label_params=["diameter","height","fabric"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_square(params):
+    return _group05_create(354, params)

@@ -1,0 +1,209 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "cake",
+    "form": "standard",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/cake.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 22.88,
+        "maximum": 29.12,
+        "default": 26.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / cake width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 22.88,
+        "maximum": 29.12,
+        "default": 26.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / cake depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 15.84,
+        "maximum": 20.16,
+        "default": 18.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / cake height cm"
+      },
+      "pattern_scale_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 2.94,
+        "maximum": 4.06,
+        "default": 3.5,
+        "binding": "顶缘裱花节距",
+        "description": "顶缘裱花节距 / cake pattern scale cm"
+      },
+      "occupied_width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 22.88,
+        "maximum": 29.12,
+        "default": 26.0,
+        "binding": "occupied_width_cm 与 width_cm 共用端面",
+        "description": "蛋糕对应部件和外廓共用此轴两端 / occupied_width_cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "ivory_icing",
+          "peach_icing"
+        ],
+        "default": "ivory_icing",
+        "binding": "糖霜外层饰材槽",
+        "description": "糖霜外层饰材槽 / cake primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "celebrations",
+      "mount": {
+        "type": "support",
+        "datum": "base",
+        "anchor": "台面或搁板与底部接触面的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "周边": 10.0
+      },
+      "support_surfaces": {
+        "host_contact": "台面或搁板与底部接触面的中心",
+        "object_review": "蛋糕外观分胚体、裱花与底托；核对底托承面及装饰层的真实厚度。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -13.0,
+          -13.0,
+          0
+        ],
+        [
+          13.0,
+          13.0,
+          18.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {
+        "occupied_width_cm": "width_cm"
+      },
+      "equal_plan_axes": true,
+      "detail": {
+        "key": "pattern_scale_cm",
+        "default": 3.5,
+        "label": "顶缘裱花节距"
+      },
+      "material": {
+        "slot": "糖霜外层",
+        "proposed_default": "ivory_icing",
+        "alternative": "peach_icing"
+      },
+      "construction_review": "蛋糕外观分胚体、裱花与底托；核对底托承面及装饰层的真实厚度。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 22.88,
+      "maximum": 29.12,
+      "default": 26.0,
+      "description": "X 向整体外廓 / cake width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 22.88,
+      "maximum": 29.12,
+      "default": 26.0,
+      "description": "Y 向整体外廓 / cake depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 15.84,
+      "maximum": 20.16,
+      "default": 18.0,
+      "description": "Z 向整体外廓 / cake height cm"
+    },
+    "pattern_scale_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 2.94,
+      "maximum": 4.06,
+      "default": 3.5,
+      "description": "顶缘裱花节距 / cake pattern scale cm"
+    },
+    "occupied_width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 22.88,
+      "maximum": 29.12,
+      "default": 26.0,
+      "description": "蛋糕对应部件和外廓共用此轴两端 / occupied_width_cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "ivory_icing",
+        "peach_icing"
+      ],
+      "default": "ivory_icing",
+      "description": "糖霜外层饰材槽 / cake primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "celebrations",
+    "mount": "support",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "周边": 10.0
+    },
+    "support_surfaces": {
+      "host_contact": "台面或搁板与底部接触面的中心",
+      "object_review": "蛋糕外观分胚体、裱花与底托；核对底托承面及装饰层的真实厚度。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -13.0,
+        -13.0,
+        0
+      ],
+      [
+        13.0,
+        13.0,
+        18.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0000000366797828,
+      1.0000000366797828,
+      1.0075566365626267
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      -0.0025188915481377337
+    ]
+  }
+}

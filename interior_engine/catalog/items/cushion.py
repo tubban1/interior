@@ -399,3 +399,9 @@ def install(register):
     rp["dimple"]["default"] = .28
     register("cushion", "round", round_, rp, meta(40, 16, 39, "Round tufted cushion with covered centre buttons and piped seam."),
              rules, catalog_label_params=["diameter", "fill", "fabric"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_bolster(params):
+    return _group05_create(365, params)

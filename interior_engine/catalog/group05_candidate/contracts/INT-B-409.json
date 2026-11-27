@@ -1,0 +1,190 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "pressure_washer",
+    "form": "portable",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/pressure_washer.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 38.72,
+        "maximum": 49.28,
+        "default": 44.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / pressure_washer width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 24.64,
+        "maximum": 31.36,
+        "default": 28.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / pressure_washer depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 42.24,
+        "maximum": 53.76,
+        "default": 48.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / pressure_washer height cm"
+      },
+      "maintenance_clearance_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 33.6,
+        "maximum": 46.4,
+        "default": 40.0,
+        "binding": "拆洗滤头方向净距",
+        "description": "拆洗滤头方向净距 / pressure_washer maintenance clearance cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "warm_gray_molded_polymer",
+          "dark_molded_polymer"
+        ],
+        "default": "warm_gray_molded_polymer",
+        "binding": "机壳饰材槽",
+        "description": "机壳饰材槽 / pressure_washer primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "laundry_utility",
+      "mount": {
+        "type": "floor",
+        "datum": "base",
+        "anchor": "成品地面与底部接触包络的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "接口侧": 40.0
+      },
+      "support_surfaces": {
+        "host_contact": "成品地面与底部接触包络的中心",
+        "object_review": "手提高压清洗机建机身、出入水接口和软管挂点；外观不作为额定压力验证。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -22.0,
+          -14.0,
+          0
+        ],
+        [
+          22.0,
+          14.0,
+          48.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "maintenance_clearance_cm",
+        "default": 40.0,
+        "label": "拆洗滤头方向净距"
+      },
+      "material": {
+        "slot": "机壳",
+        "proposed_default": "warm_gray_molded_polymer",
+        "alternative": "dark_molded_polymer"
+      },
+      "construction_review": "手提高压清洗机建机身、出入水接口和软管挂点；外观不作为额定压力验证。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 38.72,
+      "maximum": 49.28,
+      "default": 44.0,
+      "description": "X 向整体外廓 / pressure_washer width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 24.64,
+      "maximum": 31.36,
+      "default": 28.0,
+      "description": "Y 向整体外廓 / pressure_washer depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 42.24,
+      "maximum": 53.76,
+      "default": 48.0,
+      "description": "Z 向整体外廓 / pressure_washer height cm"
+    },
+    "maintenance_clearance_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 33.6,
+      "maximum": 46.4,
+      "default": 40.0,
+      "description": "拆洗滤头方向净距 / pressure_washer maintenance clearance cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "warm_gray_molded_polymer",
+        "dark_molded_polymer"
+      ],
+      "default": "warm_gray_molded_polymer",
+      "description": "机壳饰材槽 / pressure_washer primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "laundry_utility",
+    "mount": "floor",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "接口侧": 40.0
+    },
+    "support_surfaces": {
+      "host_contact": "成品地面与底部接触包络的中心",
+      "object_review": "手提高压清洗机建机身、出入水接口和软管挂点；外观不作为额定压力验证。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -22.0,
+        -14.0,
+        0
+      ],
+      [
+        22.0,
+        14.0,
+        48.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.1834319353602225,
+      1.0370369958288892,
+      1.0070568050328181
+    ],
+    "fit_offset_relative": [
+      0.0,
+      -0.0029629578119445437,
+      0.0
+    ]
+  }
+}

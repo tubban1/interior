@@ -243,3 +243,9 @@ def install(register):
           "room_functions": ["living", "bedroom", "dining", "multi_use"]},
          {"relation": "wall", "description": "Counts as one wall decor group; do not combine with large art on the same wall section"}],
         catalog_label_params=["length", "sag", "bulbs"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_festoon(params):
+    return _group05_create(359, params)

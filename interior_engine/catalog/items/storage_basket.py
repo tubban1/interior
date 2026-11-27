@@ -112,3 +112,9 @@ def install(register):
       {"relation":"floor","description":"Keep open basket on stable level floor; accessible mouth."},
       {"relation":"inside","description":"May sit within a shelf bay if opening and front reach clear."}],
       catalog_label_params=["diameter","height","weave"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_rect(params):
+    return _group05_create(348, params)

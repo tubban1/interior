@@ -375,3 +375,9 @@ def install(register):
         [{"relation":"on_top","description":"Stands on a side table, nightstand or console (support_surfaces); base fully on the surface, at least 3 cm from its edges","room_functions":["living","bedroom","multi_use","attic_study"]},
          {"relation":"beside","description":"Next to the bed head or the sofa end it serves; pairs symmetrically on two nightstands"}],
         catalog_label_params=["height","body_diameter","shade_diameter","glaze"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_wall_sconce(params):
+    return _group05_create(358, params)

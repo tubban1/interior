@@ -1,0 +1,207 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "weather_station",
+    "form": "roof",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/weather_station.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 36.96,
+        "maximum": 47.04,
+        "default": 42.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / weather_station width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 34.32,
+        "maximum": 43.68,
+        "default": 39.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / weather_station depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 58.08,
+        "maximum": 73.92,
+        "default": 66.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / weather_station height cm"
+      },
+      "orientation_deg": {
+        "type": "number",
+        "unit": "degrees",
+        "minimum": 151.2,
+        "maximum": 208.8,
+        "default": 180.0,
+        "binding": "风向标显示方位",
+        "description": "风向标显示方位 / weather_station orientation deg"
+      },
+      "cable_route_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 38.64,
+        "maximum": 53.36,
+        "default": 46,
+        "binding": "支杆内的线束引线路程",
+        "description": "支杆内的线束引线路程 / weather_station cable route cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "warm_gray_molded_polymer",
+          "dark_molded_polymer"
+        ],
+        "default": "warm_gray_molded_polymer",
+        "binding": "仪表罩饰材槽",
+        "description": "仪表罩饰材槽 / weather_station primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "media_smart_home",
+      "mount": {
+        "type": "roof",
+        "datum": "base",
+        "anchor": "屋面安装承面中心；局部 Z 沿屋面法线；需现场确认传感器立杆相对铅垂方向。"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "周边": 50.0
+      },
+      "support_surfaces": {
+        "host_contact": "屋面安装承面中心；局部 Z 沿屋面法线；需现场确认传感器立杆相对铅垂方向。",
+        "object_review": "屋顶气象站列传感头、安装杆、夹座；核对无遮挡方向及屋面安装基准。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -21.0,
+          -19.5,
+          0
+        ],
+        [
+          21.0,
+          19.5,
+          66.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "orientation_deg",
+        "default": 180.0,
+        "label": "风向标显示方位"
+      },
+      "material": {
+        "slot": "仪表罩",
+        "proposed_default": "warm_gray_molded_polymer",
+        "alternative": "dark_molded_polymer"
+      },
+      "construction_review": "屋顶气象站列传感头、安装杆、夹座；核对无遮挡方向及屋面安装基准。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 36.96,
+      "maximum": 47.04,
+      "default": 42.0,
+      "description": "X 向整体外廓 / weather_station width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 34.32,
+      "maximum": 43.68,
+      "default": 39.0,
+      "description": "Y 向整体外廓 / weather_station depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 58.08,
+      "maximum": 73.92,
+      "default": 66.0,
+      "description": "Z 向整体外廓 / weather_station height cm"
+    },
+    "orientation_deg": {
+      "type": "number",
+      "unit": "degrees",
+      "minimum": 151.2,
+      "maximum": 208.8,
+      "default": 180.0,
+      "description": "风向标显示方位 / weather_station orientation deg"
+    },
+    "cable_route_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 38.64,
+      "maximum": 53.36,
+      "default": 46,
+      "description": "支杆内的线束引线路程 / weather_station cable route cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "warm_gray_molded_polymer",
+        "dark_molded_polymer"
+      ],
+      "default": "warm_gray_molded_polymer",
+      "description": "仪表罩饰材槽 / weather_station primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "media_smart_home",
+    "mount": "roof",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "周边": 50.0
+    },
+    "support_surfaces": {
+      "host_contact": "屋面安装承面中心；局部 Z 沿屋面法线；需现场确认传感器立杆相对铅垂方向。",
+      "object_review": "屋顶气象站列传感头、安装杆、夹座；核对无遮挡方向及屋面安装基准。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -21.0,
+        -19.5,
+        0
+      ],
+      [
+        21.0,
+        19.5,
+        66.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      0.9925558243308933,
+      2.325581497182019,
+      0.9999999602635717
+    ],
+    "fit_offset_relative": [
+      -0.033498753887542664,
+      0.0,
+      0.0
+    ]
+  }
+}

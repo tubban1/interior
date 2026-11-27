@@ -1,0 +1,190 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "watering_can",
+    "form": "metal",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/watering_can.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 37.84,
+        "maximum": 48.16,
+        "default": 43.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / watering_can width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 14.96,
+        "maximum": 19.04,
+        "default": 17.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / watering_can depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 27.28,
+        "maximum": 34.72,
+        "default": 31.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / watering_can height cm"
+      },
+      "maintenance_clearance_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 13.44,
+        "maximum": 18.56,
+        "default": 16.0,
+        "binding": "灌水口上方余量",
+        "description": "灌水口上方余量 / watering_can maintenance clearance cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "satin_stainless",
+          "brushed_stainless"
+        ],
+        "default": "satin_stainless",
+        "binding": "壶身饰材槽",
+        "description": "壶身饰材槽 / watering_can primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "laundry_utility",
+      "mount": {
+        "type": "support",
+        "datum": "base",
+        "anchor": "台面或搁板与底部接触面的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "上方": 20.0
+      },
+      "support_surfaces": {
+        "host_contact": "台面或搁板与底部接触面的中心",
+        "object_review": "金属浇水壶的壶嘴连到壶腹，带提梁和灌水口；检查口部敞开。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -21.5,
+          -8.5,
+          0
+        ],
+        [
+          21.5,
+          8.5,
+          31.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "maintenance_clearance_cm",
+        "default": 16.0,
+        "label": "灌水口上方余量"
+      },
+      "material": {
+        "slot": "壶身",
+        "proposed_default": "satin_stainless",
+        "alternative": "brushed_stainless"
+      },
+      "construction_review": "金属浇水壶的壶嘴连到壶腹，带提梁和灌水口；检查口部敞开。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 37.84,
+      "maximum": 48.16,
+      "default": 43.0,
+      "description": "X 向整体外廓 / watering_can width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 14.96,
+      "maximum": 19.04,
+      "default": 17.0,
+      "description": "Y 向整体外廓 / watering_can depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 27.28,
+      "maximum": 34.72,
+      "default": 31.0,
+      "description": "Z 向整体外廓 / watering_can height cm"
+    },
+    "maintenance_clearance_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 13.44,
+      "maximum": 18.56,
+      "default": 16.0,
+      "description": "灌水口上方余量 / watering_can maintenance clearance cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "satin_stainless",
+        "brushed_stainless"
+      ],
+      "default": "satin_stainless",
+      "description": "壶身饰材槽 / watering_can primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "laundry_utility",
+    "mount": "support",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "上方": 20.0
+    },
+    "support_surfaces": {
+      "host_contact": "台面或搁板与底部接触面的中心",
+      "object_review": "金属浇水壶的壶嘴连到壶腹，带提梁和灌水口；检查口部敞开。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -21.5,
+        -8.5,
+        0
+      ],
+      [
+        21.5,
+        8.5,
+        31.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0826652009426907,
+      1.0204081397546425,
+      1.0312025851036455
+    ],
+    "fit_offset_relative": [
+      -0.031047279165452777,
+      0.0,
+      -0.03609209112796991
+    ]
+  }
+}

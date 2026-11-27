@@ -92,3 +92,9 @@ def install(register):
         {"relation":"on_wall","description":"Wall anchors and safe height depend on scene solver and fixing assessment."},
         {"relation":"above","description":"Hang above console or sideboard with clearance from furniture."}],
         catalog_label_params=["width","height","frame"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_round(params):
+    return _group05_create(463, params)

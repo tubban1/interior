@@ -98,3 +98,9 @@ def install(register):
       {"relation":"on","description":"Stable flat shelf or dining surface; allow handle reach.","room_functions":["dining","kitchen","living"]},
       {"relation":"near","description":"Do not use as certified food-contact or watertight container."}],
       catalog_label_params=["height","diameter","body"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_glass(params):
+    return _group05_create(361, params)

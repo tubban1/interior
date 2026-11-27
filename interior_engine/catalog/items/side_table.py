@@ -100,3 +100,9 @@ def install(register):
              meta(45, 35, 60, {"front": 10}, surface("top", "top", 60, (45, 35), (0, 0, 60), 6),
                   "C-shaped side table: 2 cm tube C-frame, upright on -Y, runners slide under the sofa (+Y)."),
              rules_c, catalog_label_params=["width", "depth", "height", "frame"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_rect(params):
+    return _group05_create(467, params)

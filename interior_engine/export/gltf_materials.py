@@ -34,8 +34,8 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-WOOD = {"oak", "walnut", "dark_wood"}
-WEAVE = {"linen", "linen_oat", "linen_sheer", "sofa_fabric", "fabric_clay", "fabric_ochre", "fabric_ink", "fabric_blush"}
+WOOD = { "oak", "walnut", "dark_wood"}
+WEAVE = { "linen", "linen_oat", "linen_sheer", "sofa_fabric", "fabric_clay", "fabric_ochre", "fabric_ink", "fabric_blush"}
 
 # sRGB 8-bit approximations of the Blackbody colours used in pbr.py (CIE 1931, D65 white).
 BLACKBODY_SRGB = {1900: (255, 131, 0), 2200: (255, 147, 44), 2700: (255, 169, 87)}
@@ -56,6 +56,10 @@ def material_key(mat: bpy.types.Material) -> str:
 
 def tile_size_m(mat: bpy.types.Material) -> float:
     """Physical edge length (m) covered by one texture tile for this material."""
+    if mat.name in {"Interior/oiled_ash", "Interior/smoked_oak"}:
+        return 0.50
+    if mat.name in {"Interior/sand_weave", "Interior/graphite_weave"}:
+        return 0.20
     name = material_key(mat)
     if name in WOOD:
         return 0.50

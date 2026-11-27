@@ -95,3 +95,9 @@ def install(register):
       {"relation":"beside","description":"Beside bed, top close to mattress height; keep drawer-front reach clear.","room_functions":["bedroom","multi_use"]},
       {"relation":"floor","description":"All four legs contact the floor; check anti-tip and drawer loading separately."}],
       catalog_label_params=["width","height","drawer_height"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_open(params):
+    return _group05_create(464, params)

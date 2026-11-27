@@ -1,0 +1,207 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "outdoor_tool_rack",
+    "form": "wall",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/outdoor_tool_rack.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 83.6,
+        "maximum": 106.4,
+        "default": 95.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / outdoor_tool_rack width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 18.48,
+        "maximum": 23.52,
+        "default": 21.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / outdoor_tool_rack depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 29.04,
+        "maximum": 36.96,
+        "default": 33.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / outdoor_tool_rack height cm"
+      },
+      "module_spacing_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 12.6,
+        "maximum": 17.4,
+        "default": 15.0,
+        "binding": "相邻挂钩中心距",
+        "description": "相邻挂钩中心距 / outdoor_tool_rack module spacing cm"
+      },
+      "service_gap_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 37.8,
+        "maximum": 52.2,
+        "default": 45,
+        "binding": "挂钩前取放空间",
+        "description": "挂钩前取放空间 / outdoor_tool_rack service gap cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "graphite_powder_coat",
+          "warm_gray_powder_coat"
+        ],
+        "default": "graphite_powder_coat",
+        "binding": "挂架背板饰材槽",
+        "description": "挂架背板饰材槽 / outdoor_tool_rack primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "outdoor_garden",
+      "mount": {
+        "type": "wall",
+        "datum": "back",
+        "anchor": "墙上安装背平面的中心，靠安装面的方向为 +Y"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "前侧": 65.0
+      },
+      "support_surfaces": {
+        "host_contact": "墙上安装背平面的中心，靠安装面的方向为 +Y",
+        "object_review": "壁挂工具架分别定义背板钻孔、挂钩及工具包络；量取放净高。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -47.5,
+          -21.0,
+          -16.5
+        ],
+        [
+          47.5,
+          0,
+          16.5
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "module_spacing_cm",
+        "default": 15.0,
+        "label": "相邻挂钩中心距"
+      },
+      "material": {
+        "slot": "挂架背板",
+        "proposed_default": "graphite_powder_coat",
+        "alternative": "warm_gray_powder_coat"
+      },
+      "construction_review": "壁挂工具架分别定义背板钻孔、挂钩及工具包络；量取放净高。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 83.6,
+      "maximum": 106.4,
+      "default": 95.0,
+      "description": "X 向整体外廓 / outdoor_tool_rack width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 18.48,
+      "maximum": 23.52,
+      "default": 21.0,
+      "description": "Y 向整体外廓 / outdoor_tool_rack depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 29.04,
+      "maximum": 36.96,
+      "default": 33.0,
+      "description": "Z 向整体外廓 / outdoor_tool_rack height cm"
+    },
+    "module_spacing_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 12.6,
+      "maximum": 17.4,
+      "default": 15.0,
+      "description": "相邻挂钩中心距 / outdoor_tool_rack module spacing cm"
+    },
+    "service_gap_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 37.8,
+      "maximum": 52.2,
+      "default": 45,
+      "description": "挂钩前取放空间 / outdoor_tool_rack service gap cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "graphite_powder_coat",
+        "warm_gray_powder_coat"
+      ],
+      "default": "graphite_powder_coat",
+      "description": "挂架背板饰材槽 / outdoor_tool_rack primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "outdoor_garden",
+    "mount": "wall",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "前侧": 65.0
+    },
+    "support_surfaces": {
+      "host_contact": "墙上安装背平面的中心，靠安装面的方向为 +Y",
+      "object_review": "壁挂工具架分别定义背板钻孔、挂钩及工具包络；量取放净高。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -47.5,
+        -21.0,
+        -16.5
+      ],
+      [
+        47.5,
+        0,
+        16.5
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0000000125483464,
+      1.0774591607196409,
+      1.0416667213073965
+    ],
+    "fit_offset_relative": [
+      0.0,
+      -0.45792013474297133,
+      -0.5416666686265207
+    ]
+  }
+}

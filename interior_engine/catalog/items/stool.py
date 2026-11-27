@@ -62,3 +62,9 @@ def install(register):
        [{"relation":"floor","description":"Four stable legs, seat top accessible."},
         {"relation":"near","description":"Beside a small table or kitchen bar if height and leg clearance match."}],
        catalog_label_params=["width","height","seat_material"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_bar(params):
+    return _group05_create(356, params)

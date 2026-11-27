@@ -1,0 +1,173 @@
+{
+  "contract": {
+    "version": "1.0",
+    "family": "bookend",
+    "form": "single",
+    "status": "STAGE_0_DESIGN_PROPOSAL",
+    "generator": "interior_engine/catalog/items/bookend.py",
+    "generator_basis": "任务书建议路径；正式生成器待生产 Registry 核实",
+    "params": {
+      "width_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 11.44,
+        "maximum": 14.56,
+        "default": 13.0,
+        "binding": "X 向整体外廓",
+        "description": "X 向整体外廓 / bookend width cm"
+      },
+      "depth_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 14.08,
+        "maximum": 17.92,
+        "default": 16.0,
+        "binding": "Y 向整体外廓",
+        "description": "Y 向整体外廓 / bookend depth cm"
+      },
+      "height_cm": {
+        "type": "number",
+        "unit": "cm",
+        "minimum": 16.72,
+        "maximum": 21.28,
+        "default": 19.0,
+        "binding": "Z 向整体外廓",
+        "description": "Z 向整体外廓 / bookend height cm"
+      },
+      "primary_material_ref": {
+        "type": "string",
+        "unit": "unitless",
+        "enum": [
+          "satin_stainless",
+          "brushed_stainless"
+        ],
+        "default": "satin_stainless",
+        "binding": "书挡竖板饰材槽",
+        "description": "书挡竖板饰材槽 / bookend primary material ref"
+      }
+    },
+    "metadata": {
+      "role": "accessories",
+      "mount": {
+        "type": "support",
+        "datum": "base",
+        "anchor": "台面或搁板与底部接触面的中心"
+      },
+      "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+      "clearance_cm": {
+        "前侧": 15.0
+      },
+      "support_surfaces": {
+        "host_contact": "台面或搁板与底部接触面的中心",
+        "object_review": "单个书挡由承书竖板和伸入书下的底板组成；核查底片厚度与接触方向。",
+        "rating": "无实物额定资料"
+      },
+      "bbox_cm": [
+        [
+          -6.5,
+          -8.0,
+          0
+        ],
+        [
+          6.5,
+          8.0,
+          19.0
+        ]
+      ]
+    },
+    "layout_rules": {
+      "aliases": {},
+      "equal_plan_axes": false,
+      "detail": {
+        "key": "design",
+        "default": 11.0,
+        "label": "伸入书下的底板长度"
+      },
+      "material": {
+        "slot": "书挡竖板",
+        "proposed_default": "satin_stainless",
+        "alternative": "brushed_stainless"
+      },
+      "construction_review": "单个书挡由承书竖板和伸入书下的底板组成；核查底片厚度与接触方向。",
+      "usage_scene": "商业场景可复用的基础家具/设备",
+      "axis": "宽 X、深 Y、高 Z；局部 -Y 为前方，安装基准见 mount",
+      "dimensions_status": "所有边界均为本轮原创外形设计区间，执行解析器可以拒绝相互冲突的组合。"
+    },
+    "thumbnail_status": "归档默认 GLB 对应的 Blender 重导入预览。",
+    "thumbnail": "preview.png"
+  },
+  "native_params": {
+    "width_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 11.44,
+      "maximum": 14.56,
+      "default": 13.0,
+      "description": "X 向整体外廓 / bookend width cm"
+    },
+    "depth_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 14.08,
+      "maximum": 17.92,
+      "default": 16.0,
+      "description": "Y 向整体外廓 / bookend depth cm"
+    },
+    "height_cm": {
+      "type": "number",
+      "unit": "cm",
+      "minimum": 16.72,
+      "maximum": 21.28,
+      "default": 19.0,
+      "description": "Z 向整体外廓 / bookend height cm"
+    },
+    "primary_material_ref": {
+      "type": "string",
+      "unit": "unitless",
+      "enum": [
+        "satin_stainless",
+        "brushed_stainless"
+      ],
+      "default": "satin_stainless",
+      "description": "书挡竖板饰材槽 / bookend primary material ref"
+    }
+  },
+  "metadata": {
+    "role": "accessories",
+    "mount": "support",
+    "bbox_basis": "原创设计尺寸推算，单位 cm；未测量实物或网格",
+    "clearance_cm": {
+      "前侧": 15.0
+    },
+    "support_surfaces": {
+      "host_contact": "台面或搁板与底部接触面的中心",
+      "object_review": "单个书挡由承书竖板和伸入书下的底板组成；核查底片厚度与接触方向。",
+      "rating": "无实物额定资料"
+    },
+    "bbox_cm": [
+      [
+        -6.5,
+        -8.0,
+        0
+      ],
+      [
+        6.5,
+        8.0,
+        19.0
+      ]
+    ]
+  },
+  "onboarding": "needs_generator",
+  "calibration": {
+    "fit_scale": [
+      1.0000000366797828,
+      1.0000000223517422,
+      1.003009040495797
+    ],
+    "fit_offset_relative": [
+      0.0,
+      0.0,
+      -0.0030090279096922014
+    ]
+  }
+}

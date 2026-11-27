@@ -255,3 +255,9 @@ def install(register):
     register("books", "row", row, rp,
              meta(26, 19, 24, "Row of standing books, spines to -Y, optional L bookends and a leaning last book.", []),
              rules_row, catalog_label_params=["count", "height", "bookends"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_open(params):
+    return _group05_create(478, params)

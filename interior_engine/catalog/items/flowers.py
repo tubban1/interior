@@ -271,3 +271,9 @@ def install(register):
         [{"relation": "on_top", "description": "Centrepiece of a dining table (low enough to see across: overall height <= 45 cm or >= 75 cm), or on a sideboard / coffee / side table support_surface, vase >= 6 cm from the edge; one bouquet = one decor group. PLACEHOLDER: later replaced by a Bloomroom catalogue arrangement (以后接 Bloomroom 目录)",
           "room_functions": ["dining", "living", "bedroom", "multi_use"]}],
         catalog_label_params=["vase", "height", "palette"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_cut_bundle(params):
+    return _group05_create(468, params)

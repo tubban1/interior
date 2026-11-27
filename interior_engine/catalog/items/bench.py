@@ -186,3 +186,9 @@ def install(register):
               {"relation": "floor",
                "description": "Independent floor-standing seat with no shoe shelf."}],
              catalog_label_params=["width", "height", "seat_material"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_dining(params):
+    return _group05_create(352, params)

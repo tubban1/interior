@@ -107,3 +107,9 @@ def install(register):
       {"relation":"on","description":"Place on stable desk or shelf, with actual support feet on the surface."},
       {"relation":"near","description":"Leave rear access space and avoid collision with other desk accessories."}],
       catalog_label_params=["diameter","depth","frame"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_mantel(params):
+    return _group05_create(479, params)

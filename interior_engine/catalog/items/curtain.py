@@ -354,3 +354,9 @@ def install(register):
              [{"relation": "window", "description": "Centred on a window: width = window width + 30-50 cm, origin 10-15 cm above the window head (or just below the ceiling), hem 1-2 cm above the floor (drop = origin height - 1.5)", "room_functions": ["living", "bedroom", "dining", "multi_use", "attic_study"]},
               {"relation": "wall", "description": "Keep furniture >= projection + pleat depth (metadata pleat_depth_cm) from the wall under the curtain; open panels stack beside the window, not across it"}],
              catalog_label_params=["width", "drop", "open", "panels"])
+
+from interior_engine.catalog.group05_candidate.runtime import create_item as _group05_create
+
+
+def group05_pleated(params):
+    return _group05_create(364, params)
