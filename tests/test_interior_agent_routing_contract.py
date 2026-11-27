@@ -39,7 +39,9 @@ class InteriorAgentRoutingContract(unittest.TestCase):
         self.assertIn('"auto_routing": {', self.service)
         self.assertIn('"users_name_tools": False', self.service)
         self.assertIn('"semicircular_outline": "not supported"', self.service)
-        self.assertIn('"tools": ["plan_home", "create_home"', self.service)
+        self.assertIn('v2_tools = ["plan_home", "create_home"', self.service)
+        self.assertIn('response["tools"] = list(dict.fromkeys(', self.service)
+        self.assertIn('response["workflow_by_intent"] = {', self.service)
 
     def test_user_language_regression_example_is_preserved(self):
         self.assertIn("半弧形房子", self.protocol)
