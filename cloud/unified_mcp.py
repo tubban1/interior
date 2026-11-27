@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import os
 import pathlib
+from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 from mcp.types import CallToolRequest, CallToolResult, ServerResult, ToolAnnotations
@@ -61,7 +62,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                                idempotentHint=readonly, destructiveHint=destructive,
                                openWorldHint=False)
 
-    def fail(exc: Exception) -> dict:
+    def fail(exc: Exception) -> dict[str, Any]:
         if isinstance(exc, engine.CloudError):
             return {"ok": False, "saved": False,
                     "error": {"code": exc.code, "message": str(exc)[:180]}}
@@ -99,7 +100,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         name="get_capabilities", title="Interior design and published asset capabilities",
         description="One-room and whole-home design share the same project, editor, tools and revision store. Automatically choose scope from ordinary user language; no version names required. Read-only.",
         annotations=marks("Interior capabilities", readonly=True))
-    def get_capabilities() -> dict:
+    def get_capabilities() -> dict[str, Any]:
         source = agent_service.compact_capabilities()
         return {
             "ok": True, "version": "interior-unified",
@@ -123,7 +124,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         name="plan_design", title="Plan one room or a complete dwelling",
         description="Read-only plan for a single room or whole home. User does not name a version or tool. Use scope=home for 60sqm 1-bedroom/1-living-room apartment; scope=room only for furniture inside one existing room. A curved exterior must return unsupported, never a rectangle.",
         annotations=marks("Plan design", readonly=True))
-    async def plan_design(brief: design.UnifiedDesignBrief) -> dict:
+    async def plan_design(brief: design.UnifiedDesignBrief) -> dict[str, Any]:
         try:
             return await blocking(design.plan_design, brief)
         except Exception as exc:
@@ -135,7 +136,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         meta={"ui": {"resourceUri": EDITOR_URI}},
         annotations=marks("Create Interior project"))
     async def create_design(brief: design.UnifiedDesignBrief, title: str = "",
-                            rank: int = 1, retry_token: str | None = None) -> dict:
+                            rank: int = 1, retry_token: str | None = None) -> dict[str, Any]:
         try:
             # Identity and network provenance ONLY from trusted middleware.
             source_hash = source_guard.require_for_creation()
@@ -148,7 +149,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     @service.tool(name="get_design", title="Read a private Interior project",
                   description="Return a single room or entire home plus current revision; keep project_key private.",
                   annotations=marks("Get Interior project", readonly=True))
-    async def get_design(project_id: str, project_key: str) -> dict:
+    async def get_design(project_id: str, project_key: str) -> dict[str, Any]:
         try:
             return await blocking(design.get_design, project_id, project_key, base_url)
         except Exception as exc:
@@ -158,7 +159,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                   description="One revision-checked edit for any Interior project. add/remove/update furniture uses V1 validated published assets, wall/door editing uses WallGraph. Re-read the current revision on conflicts.",
                   annotations=marks("Edit Interior project"))
     async def edit_design(project_id: str, project_key: str, expected_revision: int,
-                          operation: HomeOperation, retry_token: str | None = None) -> dict:
+                          operation: HomeOperation, retry_token: str | None = None) -> dict[str, Any]:
         try:
             return await blocking(design.edit_design, project_id, project_key,
                                   expected_revision, as_dict(operation), retry_token, base_url)
@@ -169,7 +170,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                   description="Real room(s), shared walls, actual published GLB models and editable geometry; uses one native ChatGPT card, read-only external viewer.",
                   meta={"ui": {"resourceUri": EDITOR_URI}},
                   annotations=marks("Open Interior editor", readonly=True))
-    async def get_scene(project_id: str, project_key: str) -> dict:
+    async def get_scene(project_id: str, project_key: str) -> dict[str, Any]:
         try:
             return await blocking(design.get_scene, project_id, project_key, base_url)
         except Exception as exc:
@@ -179,7 +180,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                   description="Undo creates a new immutable project revision for either one room or whole home.",
                   annotations=marks("Undo Interior edit", destructive=True))
     async def undo_design(project_id: str, project_key: str, expected_revision: int,
-                          retry_token: str | None = None) -> dict:
+                          retry_token: str | None = None) -> dict[str, Any]:
         try:
             return await blocking(design.undo_design, project_id, project_key,
                                   expected_revision, retry_token, base_url)
@@ -189,7 +190,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     @service.tool(name="delete_design", title="Permanently delete private Interior project",
                   description="Delete the private room or whole-home project and its revisions irreversibly.",
                   annotations=marks("Delete Interior project", destructive=True))
-    async def delete_design(project_id: str, project_key: str) -> dict:
+    async def delete_design(project_id: str, project_key: str) -> dict[str, Any]:
         try:
             return await blocking(design.delete_design, project_id, project_key)
         except Exception as exc:
