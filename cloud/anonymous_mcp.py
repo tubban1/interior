@@ -35,6 +35,25 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         "json_response": True,
         "streamable_http_path": "/mcp",
         "instructions": (
+            "AGENT ROUTING IS YOUR RESPONSIBILITY: users never need to know "
+            "the terms V1, V2, plan_home, or create_design. Choose tools by "
+            "their natural-language intent and proactively call the correct one. "
+            "If the request describes a whole dwelling, floor plan, apartment, "
+            "house, home size with bedrooms/living rooms (e.g. 60 m2 one-bedroom "
+            "one-living-room), multiple separately enclosed rooms, building "
+            "outline, structural walls or doors/windows across rooms, ALWAYS "
+            "start with read-only plan_home (V2) when enabled. After presenting "
+            "results and user chooses a plan, create_home then get_home_scene. "
+            "If the request concerns ONE already-defined room's furniture, "
+            "lighting, finishes or layout, use create_design/get_scene (V1). "
+            "Never choose V1 merely because a V2 floor plan is small or because "
+            "V2 lacks a requested outline. A requested arc/semicircular exterior "
+            "is not supported by current measured-outline planning: disclose "
+            "this before creating anything, and do not silently turn it into a "
+            "rectangular room or claim the curved constraint is satisfied. "
+            "On any unsupported mandatory house constraint return a clear "
+            "limitation; do not silently downgrade from V2 to V1. "
+            "Do not make users type API/tool names or switch plugin versions. "
             "Interior: design rooms without an account. Creating a design "
             "returns a private design_key exactly once. Treat it as a secret; "
             "provide design_id and design_key on later reads, edits and deletes. "
@@ -99,7 +118,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     def viewer(design_id: str):
         return view_access.url(design_id, base_url)
 
-    @service.tool(name="get_capabilities", title="Interior capabilities and model discovery", description="Read this compact capability summary first to learn the supported room types, published furniture coverage, tool-selection workflow, catalog discovery and limitations. Read-only.",
+    @service.tool(name="get_capabilities", title="Interior capabilities and model discovery", description="Read this compact capability summary to choose tools automatically: a complete home/apartment, multiple rooms, an exterior outline or doors/windows across rooms means plan_home (V2); just one existing room/furniture means create_design (V1). Never ask a user to name tools or silently downgrade an unsupported V2 request. Read-only.",
                   annotations=ToolAnnotations(title="Interior capabilities and model discovery", readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
     def get_capabilities() -> dict[str, Any]:
@@ -120,6 +139,13 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                         "measured": "Use only user-confirmed outline in cm; never infer sizes",
                     },
                     "geometry_scope": "Rectangles; first exact six-corner rectilinear L family; other measured outlines may be unsupported",
+                    "auto_routing": {
+                        "users_name_tools": False,
+                        "whole_dwelling_or_multiple_rooms_or_outline": "plan_home",
+                        "single_existing_room_furniture": "create_design",
+                        "unsupported_required_shape": "report limitation; no silent V2-to-V1 fallback",
+                        "semicircular_outline": "not supported",
+                    },
                     "safety": "project_key is secret; viewer_url is signed read-only; never invent measurements"}
             return response
         except Exception as exc:
