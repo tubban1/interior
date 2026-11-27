@@ -52,6 +52,15 @@ class AgentPlanningContext(BaseModel):
     assumptions: list[str] = Field(default_factory=list, max_length=12)
 
 
+class FixedStructure(BaseModel):
+    """Immovable building evidence; must NEVER be silently relocated."""
+    model_config = ConfigDict(extra="forbid")
+    id: str = Field(min_length=1, max_length=64)
+    kind: Literal["load_bearing_wall", "column", "shaft", "stair", "locked_opening"]
+    polygon_cm: list[list[float]] = Field(min_length=3)
+    source: Literal["user_measurement", "verified_drawing"]
+
+
 class WholeHomeBrief(BaseModel):
     """e.g. {schema:'interior.wholehome.brief.v0',target_area_m2:200,rooms:{entry:1,living:1,dining:1,kitchen:1,master_bedroom:1,bedroom:3,bathroom:2},variants:3}"""
     model_config = ConfigDict(populate_by_name=True, extra="forbid", json_schema_extra={
@@ -75,6 +84,9 @@ class WholeHomeBrief(BaseModel):
     templates: list[str] | None = Field(default=None, description="Optional template identifiers")
     agent_context: AgentPlanningContext | None = Field(
         default=None, description="Agent-summarized evidence and SOFT planning priority only; not a legal compliance claim")
+    fixed_structures: list[FixedStructure] | None = Field(
+        default=None, max_length=64,
+        description="Exact immutable structural constraints. Current solver explicitly returns unsupported; never ignores these.")
 
     def to_planner_dict(self):
         data=self.model_dump(by_alias=True, exclude_none=True)
