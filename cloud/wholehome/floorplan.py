@@ -773,7 +773,14 @@ def generate(brief: dict) -> dict:
         enumerate_candidates(generated)
     template_lookup = {t["id"]: t for t in templates}
     valid = [c for c in candidates if c["ok"]]
-    valid.sort(key=lambda c: (-c["score"]["total"], c["template"], c["aspect"], c["mirrored"]))
+    # For generated compact graphs, near-square candidates tend to furnish
+    # faster and more reliably. Still keep the established ranked stock path.
+    def search_order(c):
+        if c["template"].startswith("s"):
+            return (1, abs(c["aspect"] - 1.0), c["template"], c["mirrored"],
+                    -c["score"]["total"])
+        return (0, -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
+    valid.sort(key=search_order)
     rejected = [{"plan": _candidate_id(nb["id"], c["template"], c["aspect"], c["mirrored"]),
                  "template": c["template"], "reasons": c["reasons"]} for c in candidates if not c["ok"]]
     # Diversity order: best of each template, then other aspects of a template,
