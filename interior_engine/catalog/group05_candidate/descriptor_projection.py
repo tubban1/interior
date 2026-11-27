@@ -1,4 +1,8 @@
 """Lossless source contract remains in contracts/. Only propose representable runtime fields."""
+# Depth of the face that wall_projection_cm is measured to, as a fraction of the bbox depth
+# in front of the back mounting plane. INT-B-462: forms451 spans y -.5..+.5 (hanging brackets
+# reach +.5) and the silvered glass front is at -.32, so the glass sits .82 of the depth out.
+WALL_FACE_DEPTH_FRACTION={('mirror','arched'):.82}
 def descriptor(entry):
     m=entry['metadata'];original=entry['contract']['metadata'];mount=m['mount']
     role=m['role'];roles={'dining','seating','sofa','storage','lighting','decor','other','bed','occasional_table','rug'}
@@ -8,5 +12,7 @@ def descriptor(entry):
     raw=original['mount'];description=raw.get('anchor') or raw.get('description') or mount
     lo,hi=m['bbox_cm']
     meta={'role':role,'mount':mode,'bbox_cm':{'min':lo,'max':hi,'size':[round(y-x,5) for x,y in zip(lo,hi)]},'clearance_cm':m['clearance_cm'],'support_surfaces':[],'description':description}
+    face=WALL_FACE_DEPTH_FRACTION.get((entry['contract']['family'],entry['contract']['form']))
+    if face is not None and mode=='wall':meta['wall_face_depth_fraction']=face
     return meta,[{'relation':relation,'description':description}]
 
