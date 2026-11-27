@@ -18,6 +18,7 @@ import catalog_discovery
 import engine
 import unified_design as design
 from wholehome import source_guard
+from wholehome.input_contract import HomeOperation, as_dict
 
 HERE = pathlib.Path(__file__).resolve().parent
 EDITOR_URI = "ui://interior/unified-editor-v1.html"
@@ -157,13 +158,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                   description="One revision-checked edit for any Interior project. add/remove/update furniture uses V1 validated published assets, wall/door editing uses WallGraph. Re-read the current revision on conflicts.",
                   annotations=marks("Edit Interior project"))
     async def edit_design(project_id: str, project_key: str, expected_revision: int,
-                          operation: dict, retry_token: str | None = None) -> dict:
+                          operation: HomeOperation, retry_token: str | None = None) -> dict:
         try:
-            if not isinstance(operation, dict):
-                return {"ok": False, "saved": False,
-                        "error": {"code": "INVALID_OPERATION", "message": "Specify an operation object"}}
             return await blocking(design.edit_design, project_id, project_key,
-                                  expected_revision, operation, retry_token, base_url)
+                                  expected_revision, as_dict(operation), retry_token, base_url)
         except Exception as exc:
             return fail(exc)
 
