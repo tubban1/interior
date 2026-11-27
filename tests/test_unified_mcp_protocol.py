@@ -146,7 +146,7 @@ class UnifiedMCPProtocol(unittest.TestCase):
     def invoke(self, name, args):
         r = self.request("tools/call", {"name": name, "arguments": args})
         data = json.loads(r["content"][0]["text"])
-        self.assertEqual(bool(r.get("isError")), data.get("ok") is False)
+        self.assertEqual(bool(r.get("isError")), data.get("ok") is False, r)
         return data
 
     @staticmethod
