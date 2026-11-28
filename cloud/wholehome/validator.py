@@ -386,6 +386,17 @@ def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = Non
         return {"schema": RESULT_SCHEMA, "ok": False, "status": "invalid",
                 "errors": [{"code": "ROOM_SCOPE_REQUIRES_ONE_SPACE",
                             "message": "A room-scoped project must contain exactly one space"}]}
+    # Exact declared site geometry is immutable under normal editing.
+    # A bad or unsupported supplied outline is never turned into a rectangle,
+    # and an invalid floorplan is rejected before any expensive furniture work.
+    from . import site_guard
+    site_check = site_guard.review(plan)
+    if site_check is not None and not site_check["ok"]:
+        return {"schema": RESULT_SCHEMA, "plan_id": plan.get("id"),
+                "ok": False, "status": site_check["status"],
+                "errors": site_check.get("errors", []),
+                "gates": ([site_check["gate"]] if "gate" in site_check else []),
+                "failed_gates": ([site_guard.GATE] if "gate" in site_check else [])}
     # Arbitrary-purpose single-space projects share the same correctly
     # non-applicable indoor-wall/door gates as a residential single room.
     single_room = scope == "room" or (scope == "general" and len(plan["spaces"]) == 1)
@@ -454,6 +465,8 @@ def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = Non
     if furnish and circulation:
         from . import circulation as circ
         gates.append(circ.gate_circulation(graph, furnishing, _clearance_rect, _occupies_passage))
+    if site_check is not None:
+        gates.append(site_check["gate"])
     rooms_out = []
     for r in graph["rooms"]:
         pr = projections[r["id"]]
