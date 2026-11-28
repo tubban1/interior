@@ -33,27 +33,29 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         "json_response": True,
         "streamable_http_path": "/mcp",
         "instructions": (
-            "World2 Interior is ONE design system. Select tools yourself from "
-            "user intent: an individual room is scope=room; a full apartment, "
-            "dwelling, residential multi-room apartment, cross-room doors/windows or "
-            "house outline is scope=home. Multi-room commercial/mixed-use facilities "
-            "are NOT supported by the residential home planner. A single office/tea "
-            "room may use scope=room, but do not invent an office building as a home. "
-            "Users do not need internal API names. "
-            "Call plan_design before any create_design. In scope=room the "
-            "room dimensions are CLEAR INTERNAL centimetres, and wall "
-            "thickness is an explicitly disclosed assumption. Never infer "
-            "measured dimensions or openings. A curved/semicircular requested "
-            "exterior is unsupported: tell the user, never silently change it "
-            "to a rectangle or create a fake completed room. "
-            "After the user chooses a feasible proposal, call create_design "
-            "and get_scene. Protect project_key; it appears only at creation "
-            "and must not be included in any narrative or URL. Every edit "
-            "requires get_design and its latest expected_revision. "
-            "A needs_input/unsupported/invalid response is NOT a completed "
-            "design. No national building-code compliance is certified. "
-            "Only published GLB assets, reviewed material slots and validated "
-            "furniture placements can be included."
+            "World2 Interior is ONE system. Users do not need to choose "
+            "internal tools or V1/V2. For arbitrary interior/spatial projects "
+            "(homes, workshops, offices, shops, studios, etc.), the Agent "
+            "interprets intent and forms an explicit project program with "
+            "any semantic room purposes, centimetre polygons, constraints "
+            "and connections to adjacent spaces or exterior. Use scope=project "
+            "and schema interior.general.program.v1. This is not a fixed room "
+            "or building type list. Agents must actually propose geometry: "
+            "do not pretend the deterministic engine generated a drawing "
+            "directly from natural language. Use concept as coordinate_basis "
+            "unless measurements came from the user. The server verifies "
+            "WallGraph geometry, physical connections, published furniture "
+            "and room/door safety. Mandatory constraints that cannot be "
+            "validated go to mandatory_unverified, BLOCKING creation. "
+            "Do not silently rename commercial uses to residential uses. "
+            "scope=room is a convenience for one measured room; scope=home "
+            "is the existing residential template planner, not the generic "
+            "path. Call plan_design before create_design. An invalid result "
+            "is never a finished design. No invented real measurements, "
+            "unverified national building-code compliance, fake GLBs, or "
+            "silent approximations of curved measured outlines. "
+            "Keep project_key secret; never place it in narrative or URLs. "
+            "Re-read latest expected_revision before edit_design. "
         ),
     }
     if transport_security is not None:
@@ -108,26 +110,39 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         return {
             "ok": True, "version": "interior-unified",
             "tools": TOOL_NAMES,
-            "scopes": {"room": {"room_types": ["living", "dining", "bedroom", "study", "multi_use"],
-                                "dimension_basis": "clear_internal_cm"},
-                       "home": {"planner": "plan_design",
-                                "domain": "residential only",
-                                "room_count": "one or more independent residential spaces"}},
+            "scopes": {
+                "room": {"dimension_basis": "clear_internal_cm",
+                         "room_types": ["living", "dining", "bedroom", "study", "multi_use"]},
+                "home": {"mode": "legacy residential automatic topology planner"},
+                "project": {
+                    "domain": "open semantic purposes, no room-type whitelist",
+                    "agent_input": "interior.general.program.v1",
+                    "requires": ["space polygons in centimetres",
+                                 "space purposes", "typed spatial connections"],
+                    "provenance": "concept unless user supplies measurements",
+                    "verified": ["shared walls", "area", "door clearances",
+                                 "published furniture", "circulation where requested"],
+                },
+            },
             "workflow": "get_capabilities -> plan_design -> user selects -> create_design -> get_scene",
             "storage": "one project/revision store; no new legacy V1 drafts",
-            "auto_routing": {"whole_home_multiple_rooms": "home",
-                             "single_room_furnishing": "room",
-                             "user_needs_tool_names": False},
+            "auto_routing": {
+                "arbitrary_spatial_project": "project",
+                "single_existing_room": "room",
+                "residential_preset_optional": "home",
+                "user_needs_tool_names": False,
+            },
             "unsupported": ["curved/semicircular measured outlines",
-                             "multi-room commercial/mixed-use facility planning",
-                             "unverified national building-code compliance"],
+                             "text-only geometry generation inside deterministic core",
+                             "national building-code certification",
+                             "unpublished GLB assets", "unverified mandatory constraints"],
             "catalog": source.get("catalog", {}),
             "asset_discovery": "interior://catalog/search/{query}",
         }
 
     @service.tool(
-        name="plan_design", title="Plan one room or a complete dwelling",
-        description="Read-only plan for a single room or whole home. User does not name a version or tool. Use scope=home for 60sqm 1-bedroom/1-living-room apartment; scope=room only for furniture inside one existing room. A curved exterior must return unsupported, never a rectangle.",
+        name="plan_design", title="Plan any agent-specified interior spatial program",
+        description="General read-only planning. For arbitrary spatial uses supply scope=project and project.schema=interior.general.program.v1 with user-intent purposes, cm polygons and explicit connections; no list of permitted building types. Agent proposes geometry; Interior validates real walls/doors/furniture. Coordinates are concept unless supplied measured. Do not invent compliance or silently approximate a curved outline.",
         annotations=marks("Plan design", readonly=True))
     async def plan_design(brief: design.UnifiedDesignBrief) -> dict[str, Any]:
         try:
@@ -137,7 +152,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
 
     @service.tool(
         name="create_design", title="Create a private Interior project",
-        description="Create a validated room or home in one unified project/revision store after a successful read-only plan. Returns project_key once; do not expose it. Prefer plan_design first. No automatic fallback from an unsupported whole home to a room.",
+        description="Create a verified room, home, or arbitrary-purpose general spatial project in one revision store after plan_design succeeds. Use scope=project for agent-authored spatial programs. Never expose returned project_key or silently waive constraints.",
         meta={"ui": {"resourceUri": EDITOR_URI}},
         annotations=marks("Create Interior project"))
     async def create_design(brief: design.UnifiedDesignBrief, title: str = "",
