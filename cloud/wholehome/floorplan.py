@@ -787,12 +787,33 @@ def generate(brief: dict) -> dict:
         enumerate_candidates(generated)
     template_lookup = {t["id"]: t for t in templates}
     valid = [c for c in candidates if c["ok"]]
-    # For generated compact graphs, near-square candidates tend to furnish
-    # faster and more reliably. Still keep the established ranked stock path.
+    # Rank *generated* layouts for real furnishing headroom, not just a
+    # visually pleasing aspect ratio. A bedroom that barely satisfies the
+    # geometric minimum can be impossible to furnish with verified beds and
+    # wardrobes; probing it first wasted the bounded search budget.
+    # Stock templates keep their stable legacy order and golden fingerprints.
+    def furnishing_headroom(c):
+        ratios = [
+            row["net_area_m2"] / ty.ROOM_TYPES[row["type"]]["min_area_m2"]
+            for row in c["room_checks"]
+            if ty.ROOM_TYPES[row["type"]]["furnish"]
+            and ty.ROOM_TYPES[row["type"]]["min_area_m2"] > 0
+        ]
+        return min(ratios) if ratios else 1.0
+
+    multi_bedroom = (nb["counts"].get("master_bedroom", 0) +
+                     nb["counts"].get("bedroom", 0)) >= 2
+
     def search_order(c):
         if c["template"].startswith("s"):
-            return (1, abs(c["aspect"] - 1.0), c["template"], c["mirrored"],
-                    -c["score"]["total"])
+            # A generated corridor spine makes every room accessible by a
+            # dedicated circulation path; prefer it when several bedrooms
+            # were requested, before exhausting expensive G8 furniture gates
+            # on less-connected layouts. No fixed area/country assumptions.
+            spine = "corridor_spine" in c["template"]
+            spine_priority = 0 if spine and multi_bedroom else 1
+            return (1, spine_priority, -furnishing_headroom(c),
+                    -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
         return (0, -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
     valid.sort(key=search_order)
     rejected = [{"plan": _candidate_id(nb["id"], c["template"], c["aspect"], c["mirrored"]),
