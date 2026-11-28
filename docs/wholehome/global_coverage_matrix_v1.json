@@ -1,0 +1,406 @@
+{
+  "schema": "interior.wholehome.coverage_matrix.v1",
+  "note": "Synthetic capability regression cases, NOT geographically representative or local-code certification. No sample claim about worldwide market coverage.",
+  "baseline_2026_11_27": {
+    "small_60_onebed": "needs_input:NO_FEASIBLE_LAYOUT",
+    "small_90_twobed": "needs_input:NO_FEASIBLE_LAYOUT",
+    "medium_120_threebed": "needs_input:NO_FEASIBLE_LAYOUT",
+    "large_200_fourbed": "ok:3-variants",
+    "measured_l_73": "unsupported:MEASURED_OUTLINE_NOT_RECTANGLE"
+  },
+  "cases": [
+    {
+      "id": "micro_40_onebed",
+      "group": "compact",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 40,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bathroom": 1
+        },
+        "variants": 2
+      }
+    },
+    {
+      "id": "small_60_onebed",
+      "group": "compact",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 60,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bathroom": 1
+        },
+        "variants": 3
+      }
+    },
+    {
+      "id": "small_75_twobed",
+      "group": "compact",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 75,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bedroom": 1,
+          "bathroom": 1
+        },
+        "variants": 3
+      }
+    },
+    {
+      "id": "small_90_twobed",
+      "group": "compact",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 90,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bedroom": 1,
+          "bathroom": 1
+        },
+        "variants": 3
+      }
+    },
+    {
+      "id": "medium_100_threebed",
+      "group": "medium",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 100,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bedroom": 2,
+          "bathroom": 1
+        },
+        "variants": 3
+      }
+    },
+    {
+      "id": "medium_120_threebed",
+      "group": "medium",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 120,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "dining": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bedroom": 2,
+          "bathroom": 2
+        },
+        "variants": 3
+      }
+    },
+    {
+      "id": "medium_140_study",
+      "group": "medium",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 140,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bedroom": 1,
+          "study": 1,
+          "bathroom": 2
+        },
+        "variants": 3
+      }
+    },
+    {
+      "id": "large_180_threebed",
+      "group": "large",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 180,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "dining": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bedroom": 2,
+          "bathroom": 2
+        },
+        "variants": 3
+      }
+    },
+    {
+      "id": "large_200_fourbed",
+      "group": "large",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 200,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "dining": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bedroom": 3,
+          "bathroom": 2
+        },
+        "variants": 3
+      }
+    },
+    {
+      "id": "large_250_fourbed",
+      "group": "large",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 250,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "dining": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bedroom": 3,
+          "bathroom": 2
+        },
+        "variants": 3
+      }
+    },
+    {
+      "id": "large_350_multisuite",
+      "group": "large",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "target_area_m2": 350,
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "dining": 1,
+          "kitchen": 1,
+          "master_bedroom": 2,
+          "bedroom": 3,
+          "study": 1,
+          "bathroom": 3,
+          "closet": 1,
+          "laundry": 1
+        },
+        "variants": 3
+      }
+    },
+    {
+      "id": "measured_rect_90",
+      "group": "measured_rectangle",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "outline_cm": [
+          [
+            0,
+            0
+          ],
+          [
+            1000,
+            0
+          ],
+          [
+            1000,
+            900
+          ],
+          [
+            0,
+            900
+          ]
+        ],
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bedroom": 1,
+          "bathroom": 1
+        },
+        "variants": 2
+      }
+    },
+    {
+      "id": "measured_l_73",
+      "group": "measured_L",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "outline_cm": [
+          [
+            0,
+            0
+          ],
+          [
+            900,
+            0
+          ],
+          [
+            900,
+            500
+          ],
+          [
+            600,
+            500
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            0,
+            900
+          ]
+        ],
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bathroom": 1
+        },
+        "variants": 2
+      }
+    },
+    {
+      "id": "measured_l_mirror_73",
+      "group": "measured_L",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "outline_cm": [
+          [
+            0,
+            0
+          ],
+          [
+            900,
+            0
+          ],
+          [
+            900,
+            900
+          ],
+          [
+            300,
+            900
+          ],
+          [
+            300,
+            500
+          ],
+          [
+            0,
+            500
+          ]
+        ],
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bathroom": 1
+        },
+        "variants": 2
+      }
+    },
+    {
+      "id": "measured_u_100",
+      "group": "measured_U",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "outline_cm": [
+          [
+            0,
+            0
+          ],
+          [
+            1000,
+            0
+          ],
+          [
+            1000,
+            1000
+          ],
+          [
+            700,
+            1000
+          ],
+          [
+            700,
+            500
+          ],
+          [
+            300,
+            500
+          ],
+          [
+            300,
+            1000
+          ],
+          [
+            0,
+            1000
+          ]
+        ],
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bedroom": 1,
+          "bathroom": 1
+        },
+        "variants": 2
+      }
+    },
+    {
+      "id": "measured_slanted_90",
+      "group": "measured_nonorthogonal",
+      "brief": {
+        "schema": "interior.wholehome.brief.v0",
+        "outline_cm": [
+          [
+            0,
+            0
+          ],
+          [
+            900,
+            0
+          ],
+          [
+            1000,
+            900
+          ],
+          [
+            0,
+            900
+          ]
+        ],
+        "rooms": {
+          "entry": 1,
+          "living": 1,
+          "kitchen": 1,
+          "master_bedroom": 1,
+          "bathroom": 1
+        },
+        "variants": 2
+      }
+    }
+  ]
+}

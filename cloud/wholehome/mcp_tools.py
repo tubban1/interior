@@ -47,7 +47,7 @@ def register(service, base_url, run_blocking, fail):
 
     @service.tool(
         name="plan_home", title="生成并比较全屋方案",
-        description="根据结构化需求生成 2–3 套按评分排序的全屋概念方案，包含门窗、已发布家具和布局验证。本工具不保存项目；只有用户提供实测尺寸时才声称为实测，否则 plan_basis=concept。示例 brief：{'schema':'interior.wholehome.brief.v0','target_area_m2':200,'rooms':{'entry':1,'living':1,'dining':1,'kitchen':1,'master_bedroom':1,'bedroom':3,'bathroom':2},'variants':3}。",
+        description="全屋住宅/户型/公寓的首选只读工具。用户说'60㎡一室一厅'、'三室两厅'、'房屋外轮廓'、'两间独立房间'、'门窗与分区'时，Agent 应主动选择本工具，用户无需知道 V2 或 plan_home 名称。生成 2–3 套按评分排序的全屋概念方案，包含独立房间、门窗、已发布家具和布局验证，不保存项目；实测尺寸须来自用户，否则 plan_basis=concept。当前不支持半弧形/曲线外墙，务必明确告诉用户，不能悄悄回退 create_design 或改成矩形并声称满足要求。示例 brief：{'schema':'interior.wholehome.brief.v0','target_area_m2':60,'rooms':{'entry':1,'living':1,'kitchen':1,'master_bedroom':1,'bathroom':1},'variants':3}。",
         annotations=marks("生成并比较全屋方案", True))
     async def plan_home(brief: WholeHomeBrief) -> dict:
         try:
@@ -56,9 +56,15 @@ def register(service, base_url, run_blocking, fail):
                 return result
             return {"ok": True, "saved": False, "plan_basis": result.get("plan_basis"),
                     "brief_id": result.get("brief_id"),
+                    "planning_context": result.get("planning_context", {}),
                     "ranking": result["ranking"], "variants": [
                         {"rank": v["rank"], "variant_id": v["variant_id"],
-                         "template": v["template"], "score": v["score"],
+                         "template": v["template"],
+                         "generation_method": ("role_graph_search_v1" if
+                                               v["template"].startswith("s") else "template"),
+                         "topology_edges": sorted([[d["room"], d["via"]]
+                                                   for d in v["doors"]]),
+                         "score": v["score"],
                          "area": v["area"], "room_counts": v["room_counts"],
                          "gates": v["gates"], "doors": v["doors"],
                          "asset_gaps": [dict(room=x["room"], **g)

@@ -35,6 +35,25 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         "json_response": True,
         "streamable_http_path": "/mcp",
         "instructions": (
+            "AGENT ROUTING IS YOUR RESPONSIBILITY: users never need to know "
+            "the terms V1, V2, plan_home, or create_design. Choose tools by "
+            "their natural-language intent and proactively call the correct one. "
+            "If the request describes a whole dwelling, floor plan, apartment, "
+            "house, home size with bedrooms/living rooms (e.g. 60 m2 one-bedroom "
+            "one-living-room), multiple separately enclosed rooms, building "
+            "outline, structural walls or doors/windows across rooms, ALWAYS "
+            "start with read-only plan_home (V2) when enabled. After presenting "
+            "results and user chooses a plan, create_home then get_home_scene. "
+            "If the request concerns ONE already-defined room's furniture, "
+            "lighting, finishes or layout, use create_design/get_scene (V1). "
+            "Never choose V1 merely because a V2 floor plan is small or because "
+            "V2 lacks a requested outline. A requested arc/semicircular exterior "
+            "is not supported by current measured-outline planning: disclose "
+            "this before creating anything, and do not silently turn it into a "
+            "rectangular room or claim the curved constraint is satisfied. "
+            "On any unsupported mandatory house constraint return a clear "
+            "limitation; do not silently downgrade from V2 to V1. "
+            "Do not make users type API/tool names or switch plugin versions. "
             "Interior: design rooms without an account. Creating a design "
             "returns a private design_key exactly once. Treat it as a secret; "
             "provide design_id and design_key on later reads, edits and deletes. "
@@ -99,7 +118,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     def viewer(design_id: str):
         return view_access.url(design_id, base_url)
 
-    @service.tool(name="get_capabilities", title="Interior capabilities and model discovery", description="Read this compact capability summary first to learn the supported room types, published furniture coverage, tool-selection workflow, catalog discovery and limitations. Read-only.",
+    @service.tool(name="get_capabilities", title="Interior capabilities and model discovery", description="Read this compact capability summary to choose tools automatically: a complete home/apartment, multiple rooms, an exterior outline or doors/windows across rooms means plan_home (V2); just one existing room/furniture means create_design (V1). Never ask a user to name tools or silently downgrade an unsupported V2 request. Read-only.",
                   annotations=ToolAnnotations(title="Interior capabilities and model discovery", readOnlyHint=True, idempotentHint=True,
                                               destructiveHint=False, openWorldHint=False))
     def get_capabilities() -> dict[str, Any]:
@@ -107,14 +126,43 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             response = dict(agent_service.compact_capabilities())
             response["mcp_endpoint"] = "/mcp"
             if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
+                v2_tools = ["plan_home", "create_home", "get_home", "edit_home",
+                            "undo_home", "get_home_scene", "delete_home"]
+                # The top-level summary MUST expose all available tools, not
+                # just the nine V1 actions, or hosts may choose create_design.
+                response["tools"] = list(dict.fromkeys([*response.get("tools", []),
+                                                        *v2_tools]))
+                response["workflow_by_intent"] = {
+                    "whole_dwelling_or_multiple_rooms": "plan_home -> create_home -> get_home_scene",
+                    "single_existing_room": "create_design -> get_scene",
+                    "unsupported_mandatory_outline": "explain limitation; never silently downgrade",
+                    "users_must_know_tool_names": False,
+                }
                 response["whole_home"] = {"enabled": True, "mode": "measured_or_concept",
-                    "workflow": "plan_home -> create_home -> get_home/edit_home/get_home_scene/undo_home",
+                    "tools": v2_tools,
+                    "workflow": "get_capabilities -> plan_home (read-only) -> user chooses rank -> "
+                                "create_home -> get_home_scene; get_home before versioned edits",
+                    "agent_context": {
+                        "optional": True,
+                        "priority": ["balanced","daylight","privacy","circulation","area"],
+                        "evidence_kind": ["user","uploaded_document","web","inference"],
+                        "regional_rules": "Calling Agent researches/summarizes sources; this engine never certifies local law",
+                        "measured": "Use only user-confirmed outline in cm; never infer sizes",
+                    },
+                    "geometry_scope": "Rectangles; first exact six-corner rectilinear L family; other measured outlines may be unsupported",
+                    "auto_routing": {
+                        "users_name_tools": False,
+                        "whole_dwelling_or_multiple_rooms_or_outline": "plan_home",
+                        "single_existing_room_furniture": "create_design",
+                        "unsupported_required_shape": "report limitation; no silent V2-to-V1 fallback",
+                        "semicircular_outline": "not supported",
+                    },
                     "safety": "project_key is secret; viewer_url is signed read-only; never invent measurements"}
             return response
         except Exception as exc:
             return fail(exc)
 
-    @service.tool(name="create_design", title="Create room or discover model catalog", description="Create a NEW private room from measured dimensions and design intent. Do not use to change an existing draft. Alternatively goal=catalog_search performs a bounded READ-ONLY model lookup (no draft created). For a created draft the private design_key is returned once; protect it.",
+    @service.tool(name="create_design", title="Create one room or discover model catalog", description="V1 ONLY: create one individual existing room (living, bedroom, dining, multi_use) and arrange its furniture. NOT for a whole home/apartment, one-bedroom-one-living-room dwelling, separate bedrooms/living rooms, external building outline or multi-room doors/windows; Agent should proactively choose plan_home (V2) instead without requiring the user to name a tool. A curved exterior cannot be solved by silently creating a V1 rectangle. Do not use to change an existing draft. Alternatively goal=catalog_search performs bounded READ-ONLY model lookup. For a created draft the private design_key is returned once; protect it.",
                   annotations=ToolAnnotations(title="Create room or discover model catalog", readOnlyHint=False, destructiveHint=False,
                                               idempotentHint=False, openWorldHint=False))
     async def create_design(request: str, goal: str = "new_design",

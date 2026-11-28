@@ -363,7 +363,8 @@ def gate_furniture(graph, furnishing):
 EXTRA_GATES = ("G8_circulation",)
 
 
-def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = None) -> dict:
+def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = None,
+             fast_fail_circulation: bool = False) -> dict:
     """Build, project, compile and gate one floor. Deterministic; no I/O.
 
     G8 (M2 phase 2: walking from the entrance to every door and fixture use
@@ -411,8 +412,19 @@ def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = Non
     if furnish:
         gates.append(gate_furniture(graph, furnishing))
     if furnish and circulation:
-        from . import circulation as circ
-        gates.append(circ.gate_circulation(graph, furnishing, _clearance_rect, _occupies_passage))
+        preliminary_failures = [gate["id"] for gate in gates if not gate["pass"]]
+        if fast_fail_circulation and preliminary_failures:
+            # A failed G1–G7 cannot become a valid project even if walking
+            # paths pass. Avoid an expensive 5cm flood-fill on broken
+            # furniture/door candidates, but NEVER mark G8 as passed.
+            gates.append(_gate(
+                "G8_circulation", "Circulation not evaluated after failed prerequisite gates",
+                False, {"not_evaluated": True,
+                        "prerequisite_failures": preliminary_failures}))
+        else:
+            from . import circulation as circ
+            gates.append(circ.gate_circulation(
+                graph, furnishing, _clearance_rect, _occupies_passage))
     rooms_out = []
     for r in graph["rooms"]:
         pr = projections[r["id"]]

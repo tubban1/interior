@@ -23,6 +23,7 @@ import re
 from . import geometry as g
 from . import typology as ty
 from . import fixtures
+from . import topology_search as ts
 from . import validator
 from . import wallgraph as wg
 
@@ -39,6 +40,15 @@ OUTLINE_SNAP_CM = 10
 # Facade weights for daylight: south is the preferred orientation (+y north).
 FACING_WEIGHT = {"south": 1.0, "east": 0.5, "west": 0.5, "north": 0.25}
 SCORE_WEIGHTS = {"area": 0.25, "daylight": 0.35, "separation": 0.25, "corridor": 0.15}
+# Agent priorities are SOFT ranking inputs. They never replace geometric gates
+# or claim that a local building regulation was verified by Interior.
+AGENT_WEIGHTS = {
+    "balanced": SCORE_WEIGHTS,
+    "daylight": {"area": 0.18, "daylight": 0.50, "separation": 0.20, "corridor": 0.12},
+    "privacy": {"area": 0.18, "daylight": 0.25, "separation": 0.45, "corridor": 0.12},
+    "circulation": {"area": 0.20, "daylight": 0.25, "separation": 0.20, "corridor": 0.35},
+    "area": {"area": 0.50, "daylight": 0.20, "separation": 0.20, "corridor": 0.10},
+}
 WINDOW_SPEC = {  # type -> (max width, height, sill)
     "living": (240, 150, 80), "master_bedroom": (180, 150, 90), "bedroom": (160, 150, 90),
     "study": (150, 150, 90), "dining": (150, 150, 90), "kitchen": (120, 120, 100),
@@ -47,6 +57,8 @@ WINDOW_SPEC = {  # type -> (max width, height, sill)
 V1_SHELL = {"width": (120, 2000), "depth": (100, 2000)}  # cm, V1 space.v1 rect shell bounds
 MAX_VARIANTS = 3
 MIN_VARIANTS = 2
+# Protect user-facing latency when new role-generated plans need expensive G8 checks.
+MAX_GENERATED_FURNISH_ATTEMPTS = 3
 
 
 def _err(code, message, **extra):
@@ -111,11 +123,41 @@ def parse_brief(brief: dict):
     if templates is not None and not (isinstance(templates, list) and templates
                                       and all(isinstance(t, str) for t in templates)):
         errors.append(_err("INVALID_TEMPLATES", "templates must be a non-empty list of template ids"))
+    context = brief.get("agent_context")
+    if context is not None:
+        if not isinstance(context, dict) or set(context) - {"language","priority","evidence","assumptions"}:
+            errors.append(_err("INVALID_AGENT_CONTEXT", "agent_context has unsupported keys"))
+        else:
+            if context.get("priority", "balanced") not in AGENT_WEIGHTS:
+                errors.append(_err("INVALID_AGENT_PRIORITY", "Unknown soft planning priority"))
+            evidence = context.get("evidence", [])
+            if not isinstance(evidence, list) or len(evidence) > 12 or any(
+                    not isinstance(row, dict) or row.get("kind") not in
+                    {"user","uploaded_document","web","inference"}
+                    for row in evidence):
+                errors.append(_err("INVALID_AGENT_EVIDENCE", "Provide up to 12 typed source summaries"))
+            assumptions = context.get("assumptions", [])
+            if not isinstance(assumptions, list) or len(assumptions) > 12:
+                errors.append(_err("INVALID_AGENT_ASSUMPTIONS", "At most 12 assumptions are allowed"))
     variants = brief.get("variants", MAX_VARIANTS)
     if type(variants) is not int or not MIN_VARIANTS <= variants <= MAX_VARIANTS:
         errors.append(_err("INVALID_VARIANT_COUNT", f"variants must be {MIN_VARIANTS}..{MAX_VARIANTS}"))
+    fixed = brief.get("fixed_structures")
+    if fixed is not None and (not isinstance(fixed, list) or len(fixed) > 64 or
+            any(not isinstance(x, dict) or x.get("kind") not in
+                {"load_bearing_wall","column","shaft","stair","locked_opening"}
+                for x in fixed)):
+        errors.append(_err("INVALID_FIXED_STRUCTURES",
+                           "fixed_structures must be a bounded list of typed structural evidence"))
     if errors:
         return None, ("invalid", errors)
+    if fixed:
+        # No fixed-wall/column solver exists yet. A silent skip would falsely
+        # tell the Agent that immovable structural geometry was respected.
+        return None, ("unsupported", [_err(
+            "FIXED_STRUCTURE_NOT_GENERATIVELY_SUPPORTED",
+            "Fixed walls, columns, shafts, stairs and locked openings require a structure-aware solver; no changes applied",
+            kinds=sorted({x["kind"] for x in fixed}))])
     needs = []
     if not counts.get("entry"):
         needs.append(_err("ENTRY_REQUIRED", "The brief has no entry; the entrance door must open into an entry",
@@ -131,7 +173,7 @@ def parse_brief(brief: dict):
     return {"id": bid, "counts": counts, "target_area_m2": area,
             "target_source": None if area is None else "brief",
             "area_basis": basis, "outline_cm": outline, "variants": variants,
-            "templates": templates}, None
+            "templates": templates, "agent_context": context or {}}, None
 
 
 def _outline_rect(outline):
@@ -449,10 +491,11 @@ def score(graph, types, doors, brief, measured):
     ratio = corr / net_total if net_total else 0.0
     s_corr = 1.0 - max(0.0, min(1.0, (ratio - 0.05) / 0.12))
     parts = {"area": s_area, "daylight": s_day, "separation": s_sep, "corridor": s_corr}
-    total = 100 * sum(SCORE_WEIGHTS[k] * v for k, v in parts.items())
+    weights = AGENT_WEIGHTS[brief["agent_context"].get("priority", "balanced")]
+    total = 100 * sum(weights[k] * v for k, v in parts.items())
     return {
         "total": round(total, 4),
-        "weights": dict(SCORE_WEIGHTS),
+        "weights": dict(weights),
         "components": {k: round(v, 6) for k, v in parts.items()},
         "evidence": {
             "area": {"basis": brief["area_basis"], "target_m2": target,
@@ -503,7 +546,7 @@ def _candidate_id(brief_id, tpl_id, aspect, mirrored):
     return f"{brief_id}__{tpl_id.split('_')[0]}_a{int(round(aspect * 100))}{'_m' if mirrored else ''}"
 
 
-def _candidate(brief, tpl, aspect, mirrored, outline_rect, overrides=None):
+def _candidate(brief, tpl, aspect, mirrored, outline_rect, overrides=None, measured_void=None):
     rooms = ty.room_list(brief["counts"])
     assigned, unplaced = ty.assign_groups(tpl, rooms)
     base = {"template": tpl["id"], "aspect": aspect, "mirrored": mirrored}
@@ -526,6 +569,14 @@ def _candidate(brief, tpl, aspect, mirrored, outline_rect, overrides=None):
         return {**base, "ok": False, "bbox_cm": [W, D], "reasons": violations}
     if mirrored:
         rects = ty.mirror_x(rects, W)
+    if measured_void is not None:
+        voids = [r["rect_cm"] for r in rects if r.get("void")]
+        if (len(voids) != 1 or
+                any(abs(float(a)-float(b)) > 1e-4
+                    for a,b in zip(voids[0], measured_void))):
+            return {**base, "ok": False, "reasons": [_err(
+                "MEASURED_OUTLINE_MISMATCH",
+                "Generated footprint would modify the supplied measured outline")]}
     entrance_side = tpl["entrance_side"]
     if mirrored and entrance_side in ("east", "west"):
         entrance_side = "west" if entrance_side == "east" else "east"
@@ -627,17 +678,22 @@ def _blocked_doors(res):
     return sorted(doors)
 
 
-def _furnish_with_repair(nb, c, outline_rect):
+def _furnish_with_repair(nb, c, outline_rect, templates_by_id, measured_void=None):
     """Furnish through V1 and gate. When the ONLY failure is furniture inside a
     door clear zone, move just those doors to the next placement mode
     (corner -> corner_high -> mid, cyclic) and re-run everything. Bounded and
     deterministic; every attempt is reported."""
     overrides = dict(c.get("door_overrides") or {})
     repairs = []
-    tpl = next(t for t in ty.load_templates() if t["id"] == c["template"])
+    tpl = templates_by_id[c["template"]]
     for attempt in range(MAX_DOOR_REPAIRS + 1):
         fplan, policy = _furnish_plan(c["plan"], c["types"])
-        res = validator.evaluate(fplan)
+        # Preserve full G8 evaluation for stock and for every otherwise
+        # valid generated proposal. If a generated candidate already fails
+        # geometry, door or furniture gates, an expensive G8 walk cannot save
+        # it and is explicitly marked not_evaluated (never silently passed).
+        res = validator.evaluate(
+            fplan, fast_fail_circulation=c["template"].startswith("s"))
         if res["ok"] or attempt == MAX_DOOR_REPAIRS:
             return c, fplan, policy, res, repairs
         failed = set(res.get("failed_gates") or [])
@@ -650,7 +706,8 @@ def _furnish_with_repair(nb, c, outline_rect):
             overrides[door] = DOOR_MODES[(DOOR_MODES.index(cur) + 1) % len(DOOR_MODES)]
         repairs.append({"attempt": attempt + 1, "blocked_doors": blocked,
                         "new_modes": {d: overrides[d] for d in blocked}})
-        nxt = _candidate(nb, tpl, c["aspect"], c["mirrored"], outline_rect, overrides)
+        nxt = _candidate(nb, tpl, c["aspect"], c["mirrored"], outline_rect, overrides,
+                         measured_void=measured_void)
         if not nxt["ok"]:
             return c, fplan, policy, res, repairs
         c = nxt
@@ -675,14 +732,24 @@ def generate(brief: dict) -> dict:
         return {"schema": RESULT_SCHEMA, "brief_id": _echo_id(brief),
                 "ok": False, "status": status, "errors": errors}
     outline_rect = None
+    measured_l = None
     if nb["outline_cm"] is not None:
         outline_rect, fail = _outline_rect(nb["outline_cm"])
+        if fail and fail[0] == "unsupported" and fail[1][0]["code"] == "MEASURED_OUTLINE_NOT_RECTANGLE":
+            measured_l = ts.measured_l_spec(nb["outline_cm"])
+            if measured_l is not None:
+                outline_rect, fail = measured_l["bbox"], None
         if fail:
             return {"schema": RESULT_SCHEMA, "brief_id": nb["id"], "ok": False, "status": fail[0],
                     "errors": fail[1]}
-        measured_gross = round(gross_cm2([[0, 0, outline_rect[2], outline_rect[3]]]) / 1e4, 4)
-        # The measured outline's gross area is a valid target only on the
-        # gross basis. On the net basis it is never copied in as a net target.
+        if measured_l is not None:
+            # Gross area derives from the ORIGINAL measured polygon, not its bounding box.
+            polygon = g.normalize([g.pt(p) for p in nb["outline_cm"]])
+            perimeter = sum(math.dist(a,b) for a,b in g.edges(polygon))
+            measured_gross = round((g.area(polygon) + perimeter*WALLS["exterior"]/2 +
+                                    WALLS["exterior"]**2) / 1e4, 4)
+        else:
+            measured_gross = round(gross_cm2([[0, 0, outline_rect[2], outline_rect[3]]]) / 1e4, 4)
         if nb["target_area_m2"] is None and nb["area_basis"] == "gross":
             nb["target_area_m2"] = measured_gross
             nb["target_source"] = "measured_outline_gross"
@@ -701,18 +768,74 @@ def generate(brief: dict) -> dict:
                                 f"at their minimum sizes (needs about {need} m2 gross)",
                                 minimum_gross_m2=need,
                                 suggestion="Increase the area or reduce the room counts")]}
-    templates = ty.load_templates()
+    templates = ts.measured_l_templates(measured_l) if measured_l else ty.load_templates()
+    generated = [] if measured_l else ts.compact_templates(nb["counts"])
     if nb["templates"]:
-        templates = [t for t in templates if t["id"] in nb["templates"]]
+        templates = [t for t in templates + generated if t["id"] in nb["templates"]]
     candidates = []
-    for tpl in templates:
-        aspects = tpl["outline"]["aspects"] if outline_rect is None else [
-            round(outline_rect[2] / outline_rect[3], 4)]
-        for aspect in aspects:
-            for mirrored in (False, True):
-                candidates.append(_candidate(nb, tpl, aspect, mirrored, outline_rect))
+    def enumerate_candidates(pool):
+        for tpl in pool:
+            aspects = tpl["outline"]["aspects"] if outline_rect is None else [
+                round(outline_rect[2] / outline_rect[3], 4)]
+            for aspect in aspects:
+                for mirrored in (False, True):
+                    candidates.append(_candidate(nb, tpl, aspect, mirrored, outline_rect,
+                                                 measured_void=(measured_l or {}).get("void_local_cm")))
+    enumerate_candidates(templates)
+    # Preserve established plans when the stock templates are already diverse.
+    # Expand the topology search only for sparse/compact briefs, or if requested.
+    stock_valid = [c for c in candidates if c["ok"]]
+    if not nb["templates"] and measured_l is None and (
+            len(stock_valid) < MIN_VARIANTS or
+            len({c["template"] for c in stock_valid}) < MIN_VARIANTS):
+        templates += generated
+        enumerate_candidates(generated)
+    template_lookup = {t["id"]: t for t in templates}
     valid = [c for c in candidates if c["ok"]]
-    valid.sort(key=lambda c: (-c["score"]["total"], c["template"], c["aspect"], c["mirrored"]))
+    # Rank *generated* layouts for real furnishing headroom, not just a
+    # visually pleasing aspect ratio. A bedroom that barely satisfies the
+    # geometric minimum can be impossible to furnish with verified beds and
+    # wardrobes; probing it first wasted the bounded search budget.
+    # Stock templates keep their stable legacy order and golden fingerprints.
+    def furnishing_headroom(c):
+        ratios = [
+            row["net_area_m2"] / ty.ROOM_TYPES[row["type"]]["min_area_m2"]
+            for row in c["room_checks"]
+            if ty.ROOM_TYPES[row["type"]]["furnish"]
+            and ty.ROOM_TYPES[row["type"]]["min_area_m2"] > 0
+        ]
+        return min(ratios) if ratios else 1.0
+
+    multi_bedroom = (nb["counts"].get("master_bedroom", 0) +
+                     nb["counts"].get("bedroom", 0)) >= 2
+
+    def search_order(c):
+        if c["template"].startswith("s"):
+            # The compact one-bedroom family has no corridor spine and uses
+            # the previously verified near-square search order. Large area
+            # ratios in a sliver-shaped room do NOT predict furnishing success.
+            if not multi_bedroom:
+                return (1, 0, abs(c["aspect"] - 1.0), c["template"],
+                        c["mirrored"], -c["score"]["total"])
+            # Multiple bedrooms: prefer a real corridor connecting each
+            # room and favor layouts with enough floor area for published beds,
+            # tables and wardrobes before spending the expensive G8 budget.
+            spine = "_generated_corridor_spine" in c["template"]
+            split_bedrooms = "_generated_split_bedroom_spine" in c["template"]
+            if spine:
+                # Bedroom area headroom is the stronger predictor here.
+                return (1, 0, -furnishing_headroom(c),
+                        -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
+            if split_bedrooms:
+                # This family already balances bedroom counts across wings;
+                # stronger overall adjacency/space score selects the first
+                # geometry to furnish, before fragile narrow alternatives.
+                return (1, 1, -c["score"]["total"],
+                        -furnishing_headroom(c), c["template"], c["aspect"], c["mirrored"])
+            return (1, 2, -furnishing_headroom(c),
+                    -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
+        return (0, -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
+    valid.sort(key=search_order)
     rejected = [{"plan": _candidate_id(nb["id"], c["template"], c["aspect"], c["mirrored"]),
                  "template": c["template"], "reasons": c["reasons"]} for c in candidates if not c["ok"]]
     # Diversity order: best of each template, then other aspects of a template,
@@ -723,14 +846,41 @@ def generate(brief: dict) -> dict:
         before = valid[:i]
         if c["template"] not in {v["template"] for v in before}:
             return 0
-        if (c["template"], c["aspect"]) not in {(v["template"], v["aspect"]) for v in before}:
-            return 1
-        return 2
+        if not multi_bedroom and c["mirrored"]:
+            # In a compact one-bedroom home the best-sized plan's mirrored
+            # orientation is more promising than a long, thin next aspect.
+            # It is still a different measured placement, not a claimed
+            # different access topology.
+            if any(v["template"] == c["template"] and
+                   v["aspect"] == c["aspect"] and not v["mirrored"]
+                   for v in before):
+                return 1
+        if (c["template"], c["aspect"]) not in {
+                (v["template"], v["aspect"]) for v in before}:
+            return 2 if not multi_bedroom else 1
+        return 3 if not multi_bedroom else 2
     queue = [c for _, _, c in sorted(((tier(i, c), i, c) for i, c in enumerate(valid)), key=lambda x: x[:2])]
+    generated_attempts = 0
+    geometry_seen = set()
+    search_budget_exhausted = False
     for c in queue:
         if len(picks) >= nb["variants"]:
             break
-        c, fplan, policy, res, repairs = _furnish_with_repair(nb, c, outline_rect)
+        # Different template names are not proof of different actual plans.
+        geometry_sig = tuple(
+            (sp["id"], tuple(tuple(p) for p in sp["boundary_cm"]))
+            for sp in c["plan"]["spaces"])
+        if geometry_sig in geometry_seen:
+            continue
+        geometry_seen.add(geometry_sig)
+        is_generated = c["template"].startswith("s")
+        if is_generated:
+            if generated_attempts >= MAX_GENERATED_FURNISH_ATTEMPTS:
+                search_budget_exhausted = True
+                break
+            generated_attempts += 1
+        c, fplan, policy, res, repairs = _furnish_with_repair(nb, c, outline_rect, template_lookup,
+                                                              (measured_l or {}).get("void_local_cm"))
         if not res["ok"]:
             furnish_rejects.append({"plan": c["plan_id"], "failed_gates": res.get("failed_gates"),
                                     "errors": res.get("errors"), "door_repairs": repairs})
@@ -740,13 +890,20 @@ def generate(brief: dict) -> dict:
         picks.append((c, fplan, policy, res))
     if len(picks) < MIN_VARIANTS:
         reasons = sorted({(r["code"], r.get("message", "")) for c in rejected for r in c["reasons"]})
+        code = "SEARCH_BUDGET_EXHAUSTED" if search_budget_exhausted else "NO_FEASIBLE_LAYOUT"
         return {"schema": RESULT_SCHEMA, "brief_id": nb["id"], "ok": False, "status": "needs_input",
                 "room_counts": nb["counts"], "valid_variants": len(picks),
-                "errors": [_err("NO_FEASIBLE_LAYOUT",
-                                f"Only {len(picks)} variant(s) satisfy every rule; at least {MIN_VARIANTS} required",
+                "errors": [_err(code,
+                                f"Only {len(picks)} variant(s) were validated; at least {MIN_VARIANTS} required",
                                 reason_codes=sorted({c for c, _ in reasons}),
-                                suggestion="Increase the area, change the outline or reduce the room counts")],
-                "rejected_candidates": rejected, "furnish_rejected": furnish_rejects}
+                                suggestion=("Use a new constraint/area or retry with a narrower topology"
+                                            if search_budget_exhausted else
+                                            "Increase the area, change the outline or reduce the room counts"))],
+                "rejected_candidates": rejected, "furnish_rejected": furnish_rejects,
+                "generated_attempts": generated_attempts}
+    # Search order may prioritize feasibility; published ranks always remain
+    # sorted by the evaluated score, independently of search heuristics.
+    picks.sort(key=lambda row: -row[0]["score"]["total"])
     variants = []
     for rank, (c, fplan, policy, res) in enumerate(picks, start=1):
         rooms_by = {r["id"]: r for r in res["rooms"]}
@@ -790,5 +947,14 @@ def generate(brief: dict) -> dict:
            "ranking": [{"rank": v["rank"], "variant_id": v["variant_id"], "template": v["template"],
                         "score": v["score"]["total"]} for v in variants],
            "variants": variants, "rejected_candidates": rejected, "furnish_rejected": furnish_rejects}
+    if nb["agent_context"]:
+        out["planning_context"] = {
+            "priority": nb["agent_context"].get("priority", "balanced"),
+            "language": nb["agent_context"].get("language"),
+            "evidence_count": len(nb["agent_context"].get("evidence", [])),
+            "local_code_verified_by_engine": False,
+        }
+    if generated_attempts:
+        out["generated_attempts"] = generated_attempts
     out["fingerprint"] = validator.fingerprint(out)
     return out

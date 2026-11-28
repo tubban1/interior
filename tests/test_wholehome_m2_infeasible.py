@@ -62,11 +62,16 @@ class Unsupported(unittest.TestCase):
         self.assertEqual((r["ok"], r["status"]), (False, "unsupported"))
         self.assertEqual(codes(r), ["NON_RECTILINEAR_UNSUPPORTED"])
 
-    def test_measured_l_outline_is_phase_two(self):
+    def test_measured_l_outline_reports_infeasibility_without_approximation(self):
+        # This measured L has too little compatible private-wing geometry for
+        # four bedrooms. The shape is recognized but must not be changed.
         r = floorplan.generate(brief(outline_cm=[[0, 0], [1800, 0], [1800, 600], [1200, 600],
                                                  [1200, 1100], [0, 1100]]))
-        self.assertEqual(r["status"], "unsupported")
-        self.assertEqual(codes(r), ["MEASURED_OUTLINE_NOT_RECTANGLE"])
+        self.assertFalse(r["ok"])
+        self.assertEqual(r["status"], "needs_input")
+        self.assertEqual(codes(r), ["NO_FEASIBLE_LAYOUT"])
+        self.assertEqual(r["room_counts"]["master_bedroom"] + r["room_counts"]["bedroom"], 4)
+        self.assertNotIn("variants", r)
 
 
 class Invalid(unittest.TestCase):
