@@ -75,6 +75,27 @@ class UnifiedDesignCore(unittest.TestCase):
         self.assertFalse(create["ok"])
         store.assert_not_called()
 
+    def test_commercial_multiroom_is_explicitly_unsupported(self):
+        commercial = {
+            "schema": "interior.design.brief.v1", "scope": "home",
+            "design_domain": "commercial",
+            "home": {
+                "schema": "interior.wholehome.brief.v0", "target_area_m2": 120,
+                "rooms": {"entry": 1, "living": 1, "kitchen": 1,
+                          "master_bedroom": 1, "bathroom": 1},
+                "variants": 3,
+            },
+        }
+        result = u.plan_design(commercial)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["status"], "unsupported")
+        self.assertEqual(result["error"]["code"],
+                         "NONRESIDENTIAL_MULTIZONE_UNSUPPORTED")
+        with patch.object(u.project_store, "create_anonymous") as store:
+            saved = u.create_design(commercial)
+        self.assertFalse(saved["ok"])
+        store.assert_not_called()
+
     def test_scope_brief_is_exclusive_and_measured_does_not_guess_dimensions(self):
         with self.assertRaises(ValidationError):
             u.UnifiedDesignBrief.model_validate({"schema":"interior.design.brief.v1",
@@ -114,6 +135,7 @@ class UnifiedDesignCore(unittest.TestCase):
 
     def test_real_study_office_is_a_single_room_with_published_furniture(self):
         data = brief(furnished=True)
+        data["design_domain"] = "commercial"
         data["room"]["room_function"] = "study"
         data["room"]["furnish_request"] = "书房 书桌 书架 椅子"
         proposal = u.plan_design(data)
