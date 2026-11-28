@@ -19,7 +19,8 @@ sys.path.insert(0, str(ROOT / "cloud"))
 from pydantic import ValidationError
 import general_design
 import unified_design as design
-from wholehome import validator, scene
+from wholehome import validator, scene, ops
+from wholehome.furnish import engine
 
 
 def program(*, domain="creative_workspace", shape="two_rooms", empty=True):
@@ -105,6 +106,54 @@ class GeneralDesignContract(unittest.TestCase):
         from wholehome import geometry as g
         self.assertFalse(any(g.contains(
             [tuple(pt) for pt in r["boundary_cm"]], 450, 450) for r in computed))
+
+    def test_exact_u_site_must_be_preserved_on_every_revision(self):
+        b = program(shape="u_shaped", domain="open public exhibition")
+        b["project"]["coordinate_basis"] = "user_measured"
+        b["project"]["site_outline_cm"] = [
+            [0, 0], [900, 0], [900, 600], [600, 600],
+            [600, 300], [300, 300], [300, 600], [0, 600],
+        ]
+        planned = design.plan_design(b)
+        self.assertTrue(planned["ok"], planned)
+        self.assertEqual(planned["plan_basis"], "user_measured")
+        self.assertTrue(planned["limits"]["site_outline_verified"])
+        self.assertEqual(planned["gates"][-1]["id"], "G9_site_outline")
+        self.assertTrue(planned["gates"][-1]["pass"])
+        checked = validator.evaluate(planned["plan"])
+        candidate, affected, _ = ops.apply(planned["plan"], checked, {
+            "kind": "set_space_boundary", "space_id": "reception",
+            "boundary_cm": [[300, 0], [600, 0], [600, 400], [300, 400]],
+        })
+        changed = validator.evaluate(candidate)
+        self.assertFalse(changed["ok"])
+        self.assertEqual(changed["failed_gates"], ["G9_site_outline"])
+        with self.assertRaises(engine.CloudError) as ctx:
+            ops.apply(planned["plan"], checked, {
+                "kind": "replace_plan",
+                "plan": {k:v for k,v in planned["plan"].items()
+                         if k != "site_outline_cm"},
+            })
+        self.assertEqual(ctx.exception.code,
+                         "SITE_OUTLINE_CHANGE_REQUIRES_CONFIRMATION")
+
+    def test_explicit_invalid_site_is_not_replaced_by_bbox(self):
+        b = program(shape="u_shaped")
+        b["project"]["site_outline_cm"] = [
+            [0, 0], [900, 0], [900, 600], [0, 600],
+        ]
+        # This is a rectangle that would incorrectly fill the 9m²
+        # courtyard. It must not pass by dropping the supplied site.
+        p = design.plan_design(b)
+        self.assertFalse(p["ok"])
+        self.assertEqual(p["failed_gates"], ["G9_site_outline"])
+        b["project"]["site_outline_cm"] = [
+            [0, 0], [900, 0], [900, 600], [600, 590], [0, 600],
+        ]
+        p = design.plan_design(b)
+        self.assertFalse(p["ok"])
+        self.assertEqual(p["status"], "unsupported")
+        self.assertEqual(p["errors"][0]["code"], "NON_RECTILINEAR_SITE_UNSUPPORTED")
 
     def test_unverified_hard_constraints_block_project_creation(self):
         b = program()
