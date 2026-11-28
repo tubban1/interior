@@ -53,7 +53,12 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "path. Call plan_design before create_design. An invalid result "
             "is never a finished design. No invented real measurements, "
             "unverified national building-code compliance, fake GLBs, or "
-            "silent approximations of curved measured outlines. "
+            "silent approximations of elliptical, circular, semicircular "
+            "or other mandatory curved outer outlines. A user's 椭圆形 "
+            "explicitly means required_outline_kind=elliptical. Always "
+            "preserve mandatory shape in structured requests; if unsupported, "
+            "return unsupported, not a rectangular success. A rectangle or "
+            "stepped approximation needs fresh explicit user consent. "
             "Keep project_key secret; never place it in narrative or URLs. "
             "Re-read latest expected_revision before edit_design. "
         ),
@@ -132,7 +137,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                 "residential_preset_optional": "home",
                 "user_needs_tool_names": False,
             },
-            "unsupported": ["curved/semicircular measured outlines",
+            "unsupported": ["elliptical/circular/curved/semicircular outer outlines",
                              "text-only geometry generation inside deterministic core",
                              "national building-code certification",
                              "unpublished GLB assets", "unverified mandatory constraints"],
