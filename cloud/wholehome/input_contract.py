@@ -54,6 +54,10 @@ class WholeHomeBrief(BaseModel):
     area_basis: Literal["gross","net"] = "gross"
     outline_cm: list[list[float]] | None = Field(default=None,
         description="Optional measured rectilinear outline in centimetres; no guessed dimensions")
+    required_outline_kind: Literal["rectilinear", "ellipse", "elliptical", "circle", "circular",
+                                   "semicircular", "curved"] | None = Field(
+        default=None,
+        description="MANDATORY outer shape from the user's original request. Set elliptical/ellipse for 椭圆形; curved for 弧形, semicircular for 半圆形. Never omit this to get a rectangular success: current engine cannot build curved shapes and must return unsupported. Rectangle substitution requires an explicit separate user instruction.")
     variants: int = Field(default=3, ge=2, le=3)
     templates: list[str] | None = Field(default=None, description="Optional template identifiers")
 
