@@ -815,9 +815,19 @@ def generate(brief: dict) -> dict:
             # Multiple bedrooms: prefer a real corridor connecting each
             # room and favor layouts with enough floor area for published beds,
             # tables and wardrobes before spending the expensive G8 budget.
-            spine = "corridor_spine" in c["template"]
-            spine_priority = 0 if spine else 1
-            return (1, spine_priority, -furnishing_headroom(c),
+            spine = "_generated_corridor_spine" in c["template"]
+            split_bedrooms = "_generated_split_bedroom_spine" in c["template"]
+            if spine:
+                # Bedroom area headroom is the stronger predictor here.
+                return (1, 0, -furnishing_headroom(c),
+                        -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
+            if split_bedrooms:
+                # This family already balances bedroom counts across wings;
+                # stronger overall adjacency/space score selects the first
+                # geometry to furnish, before fragile narrow alternatives.
+                return (1, 1, -c["score"]["total"],
+                        -furnishing_headroom(c), c["template"], c["aspect"], c["mirrored"])
+            return (1, 2, -furnishing_headroom(c),
                     -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
         return (0, -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
     valid.sort(key=search_order)
