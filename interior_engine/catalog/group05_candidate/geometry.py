@@ -39,7 +39,7 @@ PALETTE.update({
  'clear_anodized_aluminum':'bac0bc','dark_anodized_aluminum':'505759','satin_alloy':'acb3b1',
  'light_cast_concrete':'c3c1b5','gray_cast_concrete':'8e928d','galvanised':'a0ada7',
  'dark_reader_face':'27333c','blue_reader_face':'2b567c','oat_stretch':'dbd0b8','slate_stretch':'6f7f89',
- 'oiled_ash':'c79e71','smoked_oak':'816749','brown_woven_strip':'8d6347','natural_woven_strip':'c1a074',
+ 'oiled_ash':'d3bc95','smoked_oak':'816749','brown_woven_strip':'8d6347','natural_woven_strip':'c1a074',
  'sand_weave':'c6b08a','graphite_weave':'4e5350','graphite_powder_coat':'4e5354','warm_gray_powder_coat':'a09b8f',
  'dark_antislip':'454744','ivory_wax':'efdfbd','amber_wax':'bd8e48'})
 FORM_PBR={}
@@ -82,7 +82,11 @@ def make_material(key):
             import numpy as np
             # Wood needs enough texels for fine, nearly straight grain; coarse warped bands read as carved ripples.
             s=256 if kind=='wood' else 96;y,x=np.mgrid[:s,:s];u=x/s;v=y/s;rng=np.random.default_rng(int.from_bytes(hashlib.sha256(key.encode()).digest()[:4],'big'))
-            if kind=='wood': shade=.99+.032*np.sin(2*math.pi*(21*v+.07*np.sin(2*math.pi*u)))+.018*np.cos(2*math.pi*(53*v+.05*np.sin(4*math.pi*u)))+.012*rng.standard_normal((s,1))
+            if kind=='wood':
+                # Growth rings of uneven spacing that wander slowly along the board, plus fine pore streaks.
+                ring=13*v+1.15*np.sin(2*math.pi*v+.8)+.42*np.sin(4*math.pi*v+2.1)+.11*np.sin(2*math.pi*u+3*np.sin(2*math.pi*v))
+                pores=np.repeat(rng.standard_normal((s,s//8)),8,axis=1)
+                shade=.995+.030*np.sin(2*math.pi*ring)+.011*np.sin(2*math.pi*4*ring+1.3)+.009*pores
             elif kind=='weave':shade=.98+.09*np.cos(2*math.pi*x/4)*np.sin(2*math.pi*y/8)+.08*np.cos(2*math.pi*y/4)*np.cos(2*math.pi*x/8)
             else:shade=.97+.08*np.cos(2*math.pi*(2*u+v+.45*np.sin(6*math.pi*v)))+.05*rng.standard_normal((s,s))
             tex=np.ones((s,s,4),np.float32);tex[:,:,:3]=np.clip(np.array([int(swatch[i:i+2],16)/255 for i in (0,2,4)])[None,None,:]*shade[:,:,None],0,1)
