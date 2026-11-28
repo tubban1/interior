@@ -16,6 +16,7 @@ from tests.test_v2_isolation import V2_ALLOWLIST, V1_FROZEN, freeze_violations
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BRIDGES = {"cloud/main.py", "cloud/anonymous_mcp.py",
            "cloud/unified_design.py", "cloud/unified_mcp.py",
+           "cloud/general_design.py",
            "cloud/public/wholehome-viewer.js", "cloud/ui/wholehome.html"}
 
 
