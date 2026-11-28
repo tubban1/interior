@@ -104,6 +104,13 @@ class UpdateFurniture(BaseModel):
     changes: dict[str, Any] = Field(description="Only approved appearance or published parameter tiers")
 
 
+class SetRoomFinishes(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["set_room_finishes"]
+    space_id: str
+    finishes: dict[str, Any] = Field(description="V1-audited floor/wall/ceiling colors or materials")
+
+
 class OpeningInput(BaseModel):
     model_config=ConfigDict(extra="allow")
     id: str
@@ -132,7 +139,7 @@ class ReplacePlan(BaseModel):
     confirm_scope_upgrade: bool = False
 
 HomeOperation=Annotated[FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
-                       SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,
+                       SetRoomFinishes|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,
                        Field(discriminator="kind")]
 
 def as_dict(value):
