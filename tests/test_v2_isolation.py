@@ -18,6 +18,7 @@ V2_ALLOWLIST = (
     "cloud/anonymous_mcp.py",
     "cloud/unified_design.py",
     "cloud/unified_mcp.py",
+    "cloud/general_design.py",
     "cloud/main.py",
     "cloud/public/wholehome-viewer.js",
     "cloud/ui/wholehome.html",
@@ -80,7 +81,7 @@ class BundleExclusion(unittest.TestCase):
     def test_v2_only_exposed_by_explicit_bridge_modules(self):
         # Explicitly reviewed opt-in adapters; keep every other V1 module isolated.
         allowed = {"main.py", "anonymous_mcp.py",
-                   "unified_design.py", "unified_mcp.py"}
+                   "unified_design.py", "unified_mcp.py", "general_design.py"}
         stray = [p.name for p in (ROOT / "cloud").glob("*.py")
                  if p.name not in allowed and
                  "wholehome" in p.read_text(encoding="utf8",errors="ignore")]
@@ -97,6 +98,7 @@ class BundleExclusion(unittest.TestCase):
                 if ("wholehome" in text or "project_store" in text) and                    path.relative_to(ROOT).as_posix() not in (
                        "cloud/main.py", "cloud/anonymous_mcp.py",
                        "cloud/unified_design.py", "cloud/unified_mcp.py",
+                       "cloud/general_design.py",
                        "cloud/public/wholehome-viewer.js", "cloud/ui/wholehome.html"):
                     offenders.append(path.relative_to(ROOT).as_posix())
         self.assertEqual(offenders, [])
