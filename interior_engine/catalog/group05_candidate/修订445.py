@@ -1,10 +1,10 @@
-"""杯形雨链整体重建：旋压杯（卷边口、底孔翻边）、铆头横销、铆头提梁、长环链节、S 形檐钩与横杆、尾坠。
+"""杯形雨链整体重建：旋压杯（卷边口、底孔翻边）、铆头横销、杯口焊耳与穿耳铆头提梁、长环链节、S 形檐钩与横杆、尾坠。
 
 All parts share the one stainless finish chosen by primary_material_ref.  Geometry is authored in
 final centimetres (z = 0 at the drip end, z = height at the eave datum) and mapped back through the
 contract calibration, so the default fit and the calibrated fit for edited sizes give the same result.
 Load path, top to bottom: hanger bar across the gutter outlet -> S hook -> bail of the first cup ->
-cup wall -> cross pin above the drain hole -> long link through the drain hole -> bail of the next cup.
+ears welded to the rim -> cup wall -> cross pin above the drain hole -> long link through the drain hole -> bail of the next cup.
 Each member is square to the one it hangs from, so successive cups turn a quarter like chain links:
 the bail and link of a cup share one vertical plane and its cross pin is normal to that plane.
 """
@@ -25,7 +25,14 @@ LINK_A = .58        # centre-line radius of the link ends
 BAIL_RISE = 4.6     # bail apex above the rim
 BAIL_APEX_R = .50
 BAIL_BEND_R = .45
-BAIL_Z = 9.55       # height where the bail legs pass through the wall
+HOLE_Z = CUP_H + .34    # bail pivot: centre of the ear holes, clear above the rolled rim
+EAR_T = .14         # stamped ear: plate thickness
+EAR_HALF = .50      # half width; also the radius of its round top about the hole
+EAR_HOLE = .23      # hole radius at mid thickness (the wire is .17, so it swings freely)
+EAR_LOW = CUP_H - RIM_BEAD - .15   # lower edge of the ear, just under the rim bead it is welded to
+EAR_CORNER = .16    # radius of the lower corners
+EAR_SEAT = .03      # the ear is let this far into the outside of the bead (weld)
+EAR_GAP = .30       # straight wire between the bail bend and the inner face of the ear
 HOOK_R = .27
 HOOK_LOW = .68      # centre-line radius of the lower turn of the S hook
 HOOK_UP = .78
@@ -33,7 +40,9 @@ HOOK_SPINE = 3.0    # shortest distance between the two turn centres
 BAR_R = .30
 EYE_R = .50
 PIN_HEAD = (.34, .13)   # radius and rise of the peened heads outside the wall
-BAIL_HEAD = (.30, .12)
+BAIL_HEAD = (.36, .12)  # covers the rounded mouth of the ear hole
+# How far the outermost point (the bail head on an ear) stands beyond the rim bead.
+EAR_OUT = EAR_T - EAR_SEAT - .02 + BAIL_HEAD[1]
 HEAD_SEAT = .035    # the wire ends this far inside the outer face, under its head
 WEIGHT_H = 5.0
 UV_CM = 100.0       # authored texture coordinates are metres along the surface
@@ -250,9 +259,52 @@ def _pin(plane, reach, z, lean):
     return _join(_tube([((-stop, z), (1, 0)), ((stop, z), (1, 0))], plane, PIN_R, 12, False, False), *_heads(plane, reach, z, lean, PIN_HEAD))
 
 
-def _bail(z_cup, plane, reach_in, reach_out, lean):
-    """Wire handle in a vertical plane: both ends pass through the wall under the rim and are headed outside."""
-    z0 = z_cup + BAIL_Z; top = z_cup + CUP_H + BAIL_RISE; yb = -(reach_in - .30); stop = reach_out - HEAD_SEAT
+def _ear(plane, side, face_in, z_cup):
+    """Stamped ear welded to the outside of the rolled rim: a flat tab with a round top and a drilled
+    hole above the rim, all edges rounded.  `face_in` is the radial position of its inner face and
+    `side` (+1 / -1) the end of the bail plane it sits on.  Built as one closed ring of sections
+    (front face, hole, back face, outer edge), so the shell is a clean torus."""
+    zh = z_cup + HOLE_Z; low = z_cup + EAR_LOW; edge = EAR_T / 2; flat = .03; n = 40
+    def inside(w, v):
+        if v >= zh: return w * w + (v - zh) ** 2 <= EAR_HALF ** 2
+        if v < low or abs(w) > EAR_HALF: return False
+        if v < low + EAR_CORNER and abs(w) > EAR_HALF - EAR_CORNER:
+            return (abs(w) - EAR_HALF + EAR_CORNER) ** 2 + (v - low - EAR_CORNER) ** 2 <= EAR_CORNER ** 2
+        return True
+    def normal(w, v):
+        if v >= zh - 1e-9: return (w / EAR_HALF, (v - zh) / EAR_HALF)
+        if v < low + EAR_CORNER and abs(w) > EAR_HALF - EAR_CORNER:
+            dw = abs(w) - EAR_HALF + EAR_CORNER; dv = v - low - EAR_CORNER; ln = hypot(dw, dv)
+            return ((1 if w > 0 else -1) * dw / ln, dv / ln)
+        return (0., -1.) if abs(v - low) < 1e-6 else ((1. if w > 0 else -1.), 0.)
+    outline = []; hole = []
+    for j in range(n):
+        a = -pi / 2 + 2 * pi * j / n; d = (cos(a), sin(a))
+        t = _root(lambda t: 1 if not inside(t * d[0], zh + t * d[1]) else -1, 0, 3)
+        p = (t * d[0], zh + t * d[1]); outline.append((p, normal(*p))); hole.append(((EAR_HOLE * d[0], zh + EAR_HOLE * d[1]), d))
+    mid = face_in + edge
+    def lift(w, v, q):
+        r = side * (mid + q)
+        return (w, r, v) if plane == 'YZ' else (r, w, v)
+    def ring(points, inset, q):
+        return [lift(p[0] - inset * m[0], p[1] - inset * m[1], q) for p, m in points]
+    def hole_ring(inset, q):
+        return [lift(p[0] + inset * m[0], p[1] + inset * m[1], q) for p, m in hole]
+    rings = [ring(outline, edge + flat, edge), hole_ring(edge + flat, edge)]
+    rings += [hole_ring(edge - edge * cos(radians(a)), edge * sin(radians(a))) for a in range(90, -91, -30)]
+    rings += [hole_ring(edge + flat, -edge), ring(outline, edge + flat, -edge)]
+    rings += [ring(outline, edge - edge * cos(radians(a)), edge * sin(radians(a))) for a in range(-90, 91, 30)]
+    along = [0.]
+    for a, b in zip(rings, rings[1:] + rings[:1]):
+        along.append(along[-1] + sum(hypot(hypot(p[0] - q[0], p[1] - q[1]), p[2] - q[2]) for p, q in zip(a, b)) / n / UV_CM)
+    return _skin(rings, along, 4 * EAR_HALF / UV_CM, True, False)
+
+
+def _bail(z_cup, plane, face_in, face_out):
+    """Wire handle in a vertical plane.  Each end runs straight out through the hole of an ear on the
+    rim, clear above the bead, and is headed on the outside of the ear; it never meets the cup wall."""
+    z0 = z_cup + HOLE_Z; top = z_cup + CUP_H + BAIL_RISE; yb = -(face_in - EAR_GAP); stop = face_out - HEAD_SEAT
+    lean = (1., 0.)
     def miss(deg):
         a = radians(deg)
         by = yb + BAIL_BEND_R * sin(a); bz = z0 + BAIL_BEND_R * (1 - cos(a))
@@ -264,15 +316,15 @@ def _bail(z_cup, plane, reach_in, reach_out, lean):
                   _arc((0, top - BAIL_APEX_R), BAIL_APEX_R, 90 + lean_deg, 90 - lean_deg, 10),
                   _arc((-yb, z0 + BAIL_BEND_R), BAIL_BEND_R, 270 - lean_deg, 270, 5),
                   [((stop, z0), (1, 0))])
-    return _join(_tube(path, plane, WIRE_R, 12, False, False), *_heads(plane, reach_out, z0, lean, BAIL_HEAD))
+    return _join(_tube(path, plane, WIRE_R, 12, False, False), *_heads(plane, face_out, z0, lean, BAIL_HEAD))
 
 
 def _hook(z_low, z_up):
-    """S hook in the XZ plane; z_low and z_up are the centres of its two turns."""
+    """S hook in the YZ plane; z_low and z_up are the centres of its two turns."""
     cross = degrees(asin((HOOK_LOW + HOOK_UP) / (z_up - z_low)))
     path = _chain(_arc((0, z_low), HOOK_LOW, 400, 270, 13), _arc((0, z_low), HOOK_LOW, 270, 180 - cross, 9),
                   _arc((0, z_up), HOOK_UP, -cross, 90, 10), _arc((0, z_up), HOOK_UP, 90, 220, 13))
-    return _tube(path, 'XZ', HOOK_R, 16, False)
+    return _tube(path, 'YZ', HOOK_R, 16, False)
 
 
 def _weight(z_top):
@@ -315,7 +367,7 @@ def _steel(b, key):
     node = mat.node_tree.nodes.new('ShaderNodeTexImage'); node.image = image
     mat.node_tree.links.new(node.outputs['Color'], shader.inputs['Base Color'])
     shader.inputs['Metallic'].default_value = 1.0
-    shader.inputs['Roughness'].default_value = .33 if brushed else .28
+    shader.inputs['Roughness'].default_value = .36 if brushed else .34   # satin: soft, not mirror-bright
     mat.diffuse_color = (*[((c + .055) / 1.055) ** 2.4 for c in tone], 1)
     return key
 
@@ -352,7 +404,8 @@ def build(n, b):
     key = b.params.get('primary_material_ref') or b.layout.get('material', {}).get('proposed_default', 'satin_stainless')
     pitch = float(b.layout.get('detail', {}).get('default', 18.0))
     steel = _steel(b, key); raw = _calibration(b.dims)
-    kx = width / 11.0; ky = depth / 11.0
+    # The cups are drawn for an 11 cm rim; the ears and bail heads stand EAR_OUT beyond it and set the plan box.
+    kx = (width / 2 - EAR_OUT) / 5.5; ky = (depth / 2 - EAR_OUT) / 5.5
     plan = layout(height, pitch)
 
     def emit(name, part):
@@ -373,10 +426,15 @@ def build(n, b):
     grow = {'XZ': kx, 'YZ': ky}
     for j in range(plan['count']):
         base = plan['rim'] - CUP_H - j * pitch
-        own, square = ('YZ', 'XZ') if j % 2 == 0 else ('XZ', 'YZ')    # bail and link plane; cross pin plane
+        # Bail and link plane; cross pin plane.  The first bail spans X, square to the hook, so its ears
+        # sit left and right where a front three-quarter view sees both.
+        own, square = ('XZ', 'YZ') if j % 2 == 0 else ('YZ', 'XZ')
         emit(f'funnel_cup.{j + 1:02d}', _revolve(section, True, kx, ky, base, SEG))
         emit(f'cup_crosspin.{j + 1:02d}', _pin(square, cup.r_out(PIN_Z) * grow[square], base + PIN_Z, cup.lean_out(PIN_Z, grow[square])))
-        emit(f'cup_bail_handle.{j + 1:02d}', _bail(base, own, cup.r_in(BAIL_Z) * grow[own], cup.r_out(BAIL_Z) * grow[own], cup.lean_out(BAIL_Z, grow[own])))
+        face_in = (cup.rim[0] + RIM_BEAD) * grow[own] - EAR_SEAT
+        for side, tag in ((-1, 'a'), (1, 'b')):
+            emit(f'cup_rim_ear.{j + 1:02d}{tag}', _ear(own, side, face_in, base))
+        emit(f'cup_bail_handle.{j + 1:02d}', _bail(base, own, face_in, face_in + EAR_T))
         hang = base + PIN_Z + PIN_R + WIRE_R
         last = j == plan['count'] - 1
         low = hang - plan['link'] - (plan['drop'] if last else 0)
@@ -389,5 +447,5 @@ def build(n, b):
     turn = plan['rim'] + BAIL_RISE - WIRE_R - HOOK_R + HOOK_LOW
     emit('gutter_hook', _hook(turn, turn + plan['spine']))
     bar = turn + plan['spine'] + HOOK_UP - HOOK_R - BAR_R
-    reach = .47 * depth - BAR_R
-    emit('gutter_outlet_hanger_bar', _tube([((-reach, bar), (1, 0)), ((reach, bar), (1, 0))], 'YZ', BAR_R, 16, False))
+    reach = .47 * width - BAR_R
+    emit('gutter_outlet_hanger_bar', _tube([((-reach, bar), (1, 0)), ((reach, bar), (1, 0))], 'XZ', BAR_R, 16, False))
