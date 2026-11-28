@@ -59,6 +59,13 @@ class GeneralTopologyGeometry(unittest.TestCase):
                     sum(1 for room in c["types"].values() if room in
                         ("master_bedroom", "bedroom")), bedrooms)
 
+    def test_stratified_smoke_probe_reaches_bilateral_family(self):
+        from tools.wholehome_coverage_matrix import geometry_probe
+        checked = geometry_probe(brief(100, bedrooms=3))
+        self.assertTrue(checked["ok"], checked)
+        self.assertGreaterEqual(checked["geometry_valid"], 1)
+        self.assertLessEqual(checked["candidates_checked"], 128)
+
     def test_invalid_furniture_never_passes_skipped_circulation(self):
         # s7 at 90m²/1.0 is geometrically valid, but its V1 bedroom
         # furnishings are not; do not waste expensive G8 on an invalid plan.
