@@ -72,7 +72,8 @@ class WholeHomeBoundary(unittest.TestCase):
         self.assertEqual({entry["$ref"].split("/")[-1] for entry in operation["oneOf"]},
                          {"FurnishSpace", "MoveFurniture", "SetOpening",
                           "RemoveOpening", "SetSpaceBoundary", "ReplacePlan",
-                          "AddFurniture", "RemoveFurniture", "UpdateFurniture"})
+                          "AddFurniture", "RemoveFurniture", "UpdateFurniture",
+                          "SetRoomFinishes"})
 
     def test_signed_link_is_readonly_and_domain_separated(self):
         with patch.dict(os.environ, {"INTERIOR_VIEW_SIGNING_KEY": "qa-secret-" * 7}):
