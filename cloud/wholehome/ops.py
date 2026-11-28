@@ -17,7 +17,7 @@ from .furnish import engine  # V1 CloudError via the same import path
 CloudError = engine.CloudError
 ALL = "*"
 KINDS = ("furnish_space", "move_furniture", "add_furniture", "remove_furniture",
-         "update_furniture", "set_opening", "remove_opening",
+         "update_furniture", "set_room_finishes", "set_opening", "remove_opening",
          "set_space_boundary", "replace_plan")
 
 
@@ -155,6 +155,20 @@ def apply(plan: dict, result: dict, op: dict):
             room.pop("furnish", None)
             if new.get("plan_scope") == "room":
                 new["allow_empty_room"] = True
+        return new, {sid}, None
+    if kind == "set_room_finishes":
+        sid = op.get("space_id")
+        _space(new, sid)
+        # Validate against the same established V1 finish/material allowlist;
+        # the result is revalidated and versioned by the V2 project store.
+        import room_styling
+        from . import wallgraph
+        surfaces = copy.deepcopy(wallgraph.DEFAULT_SURFACES)
+        old = (new.get("room_finishes") or {}).get(sid)
+        if old is not None:
+            room_styling.apply_finishes({"surfaces": surfaces}, old)
+        room_styling.apply_finishes({"surfaces": surfaces}, op.get("finishes"))
+        new.setdefault("room_finishes", {})[sid] = surfaces
         return new, {sid}, None
     if kind == "set_opening":
         o = op.get("opening")
