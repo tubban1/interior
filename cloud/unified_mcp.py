@@ -105,7 +105,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         return {
             "ok": True, "version": "interior-unified",
             "tools": TOOL_NAMES,
-            "scopes": {"room": {"room_types": ["living", "dining", "bedroom", "multi_use"],
+            "scopes": {"room": {"room_types": ["living", "dining", "bedroom", "study", "multi_use"],
                                 "dimension_basis": "clear_internal_cm"},
                        "home": {"planner": "plan_design",
                                 "room_count": "one or more independent spaces"}},
