@@ -43,6 +43,7 @@ class UnifiedDesignBrief(BaseModel):
     model_config = ConfigDict(extra="forbid")
     schema_: Literal["interior.design.brief.v1"] = Field(alias="schema")
     scope: Literal["room", "home"]
+    design_domain: Literal["residential", "commercial", "mixed_use"] = "residential"
     room: RoomBrief | None = None
     home: WholeHomeBrief | None = None
     # Explicit evidence of a mandatory unsupported shape must not disappear.
@@ -91,6 +92,17 @@ def _room_plan(room: RoomBrief) -> dict:
 
 
 def _shape_error(brief: UnifiedDesignBrief) -> dict | None:
+    # The current whole-home generator assumes residential entry/living-room
+    # typology. It cannot faithfully invent offices, restaurant kitchens or
+    # commercial egress by renaming those rooms.
+    if brief.scope == "home" and brief.design_domain != "residential":
+        return {
+            "ok": False, "saved": False, "status": "unsupported",
+            "error": {
+                "code": "NONRESIDENTIAL_MULTIZONE_UNSUPPORTED",
+                "message": "Multi-room commercial/mixed-use planning requires a dedicated constraint model; no residential substitute was created",
+            },
+        }
     if brief.required_outline_kind in ("curved", "semicircular"):
         return {
             "ok": False, "saved": False, "status": "unsupported",
