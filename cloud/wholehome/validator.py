@@ -268,12 +268,16 @@ def _occupies_passage(item, head_cm):
     return z[0] < head_cm - 1e-6 and z[1] > 1e-6
 
 
-def gate_passage(graph, projections, furnishing):
+def gate_passage(graph, projections, furnishing, *, single_room=False):
     rooms = {r["id"] for r in graph["rooms"]}
     walls = {w["id"]: w for w in graph["walls"]}
     ent = next((o for o in graph["openings"] if o["id"] == graph.get("entrance_opening")), None)
     problems = []
-    if ent is None or ent["type"] not in PASSABLE or walls[ent["wall"]]["kind"] != "exterior":
+    if ent is None and single_room:
+        # Editing an individual room does not prove the door's location.
+        # Keep zero real openings; do not invent an exterior entrance.
+        start = list(rooms)
+    elif ent is None or ent["type"] not in PASSABLE or walls[ent["wall"]]["kind"] != "exterior":
         problems.append({"code": "NO_ENTRANCE", "message": "entrance_opening must be a door on an exterior wall"})
         start = []
     else:
@@ -371,6 +375,31 @@ def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = Non
     ``"extra_gates": ["G8_circulation"]`` so re-validating a stored plan gives
     the same result; ``circulation`` overrides that. Plans without the key
     (M0.5 / M1b evidence) are evaluated exactly as before."""
+    if not isinstance(plan, dict):
+        return {"schema": RESULT_SCHEMA, "ok": False, "status": "invalid",
+                "errors": [{"code": "INVALID_PLAN", "message": "Plan must be an object"}]}
+    scope = plan.get("plan_scope", "dwelling")
+    if scope not in ("room", "dwelling", "general"):
+        return {"schema": RESULT_SCHEMA, "ok": False, "status": "invalid",
+                "errors": [{"code": "INVALID_PLAN_SCOPE", "message": "Expected room, dwelling or general"}]}
+    if scope == "room" and (not isinstance(plan.get("spaces"), list) or len(plan["spaces"]) != 1):
+        return {"schema": RESULT_SCHEMA, "ok": False, "status": "invalid",
+                "errors": [{"code": "ROOM_SCOPE_REQUIRES_ONE_SPACE",
+                            "message": "A room-scoped project must contain exactly one space"}]}
+    # Exact declared site geometry is immutable under normal editing.
+    # A bad or unsupported supplied outline is never turned into a rectangle,
+    # and an invalid floorplan is rejected before any expensive furniture work.
+    from . import site_guard
+    site_check = site_guard.review(plan)
+    if site_check is not None and not site_check["ok"]:
+        return {"schema": RESULT_SCHEMA, "plan_id": plan.get("id"),
+                "ok": False, "status": site_check["status"],
+                "errors": site_check.get("errors", []),
+                "gates": ([site_check["gate"]] if "gate" in site_check else []),
+                "failed_gates": ([site_guard.GATE] if "gate" in site_check else [])}
+    # Arbitrary-purpose single-space projects share the same correctly
+    # non-applicable indoor-wall/door gates as a residential single room.
+    single_room = scope == "room" or (scope == "general" and len(plan["spaces"]) == 1)
     if circulation is None:
         extra = plan.get("extra_gates") if isinstance(plan, dict) else None
         if extra is not None and (not isinstance(extra, list) or not set(extra) <= set(EXTRA_GATES)):
@@ -383,9 +412,18 @@ def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = Non
         return {"schema": RESULT_SCHEMA, "plan_id": plan.get("id") if isinstance(plan, dict) else None,
                 "ok": False, "status": e.status, "errors": e.errors}
     projections, errors = {}, []
+    finish_specs = plan.get("room_finishes", {})
+    if not isinstance(finish_specs, dict) or set(finish_specs) - set(
+            r["id"] for r in graph["rooms"]):
+        return {"schema": RESULT_SCHEMA, "plan_id": graph["plan_id"], "ok": False,
+                "status": "invalid", "errors": [{"code": "INVALID_ROOM_FINISH_TARGET",
+                "message": "Room finishes must target existing spaces"}]}
     for room in graph["rooms"]:
         space, origin = wg.to_v1_space(graph, room)
         try:
+            if room["id"] in finish_specs:
+                import room_styling
+                room_styling.apply_finishes(space, finish_specs[room["id"]])
             layout = fu.make_space(space)
         except Exception as exc:  # engine.CloudError carries code
             errors.append({"code": getattr(exc, "code", "V1_SPACE_REJECTED"), "room": room["id"],
@@ -400,19 +438,35 @@ def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = Non
                             {"status": "not_requested", "items": []})
                   for r in graph["rooms"]}
     stats = grid_areas(graph)
+    shared_wall_gate = (gate_shared_walls(graph) if not single_room else
+                        _gate("G1_shared_wall", "单空间无需室内共享墙", True,
+                              {"not_applicable": True, "spaces": 1,
+                               "interior_walls": 0}))
+    interior_door_gate = (gate_doors_both_sides(graph, projections) if not single_room else
+                          _gate("G5_door_both_sides", "单空间无需室内双向门", True,
+                                {"not_applicable": True, "spaces": 1}))
     gates = [
-        gate_shared_walls(graph),
+        shared_wall_gate,
         gate_walls_and_openings(graph, projections, stats),
         gate_room_geometry(graph, stats),
         gate_area(graph, stats),
-        gate_doors_both_sides(graph, projections),
-        gate_passage(graph, projections, furnishing),
+        interior_door_gate,
+        gate_passage(graph, projections, furnishing, single_room=single_room),
     ]
     if furnish:
-        gates.append(gate_furniture(graph, furnishing))
+        empty_allowed = (
+            ((single_room and plan.get("allow_empty_room") is True) or
+             (scope == "general" and plan.get("allow_empty_project") is True))
+            and not any(r.get("furnish") for r in graph["rooms"]))
+        gates.append((_gate("G7_furniture", "用户明确要求未布置家具的空空间", True,
+                            {"not_applicable": True,
+                             "spaces": [r["id"] for r in graph["rooms"]]})
+                      if empty_allowed else gate_furniture(graph, furnishing)))
     if furnish and circulation:
         from . import circulation as circ
         gates.append(circ.gate_circulation(graph, furnishing, _clearance_rect, _occupies_passage))
+    if site_check is not None:
+        gates.append(site_check["gate"])
     rooms_out = []
     for r in graph["rooms"]:
         pr = projections[r["id"]]

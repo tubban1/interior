@@ -1,0 +1,241 @@
+"""Unified public MCP: one design system for a room or a multi-room home.
+
+Enabled only behind INTERIOR_UNIFIED_ENABLED, with the old tool registry not
+registered. One shared project store (wholehome_projects), auth/revisions and
+a single 2D/3D card. Never expose a hidden V1/V2 product choice to users.
+"""
+from __future__ import annotations
+
+import asyncio
+import os
+import pathlib
+from typing import Any
+
+from mcp.server.fastmcp import FastMCP
+from mcp.types import CallToolRequest, CallToolResult, ServerResult, ToolAnnotations
+
+import agent_service
+import catalog_discovery
+import engine
+import unified_design as design
+from wholehome import source_guard
+from wholehome.input_contract import HomeOperation, as_dict
+
+HERE = pathlib.Path(__file__).resolve().parent
+EDITOR_URI = "ui://interior/unified-editor-v1.html"
+TOOL_NAMES = ["get_capabilities", "plan_design", "create_design", "get_design",
+              "edit_design", "get_scene", "undo_design", "delete_design"]
+
+
+def create_server(base_url: str, transport_security=None) -> FastMCP:
+    args = {
+        "stateless_http": True,
+        "json_response": True,
+        "streamable_http_path": "/mcp",
+        "instructions": (
+            "World2 Interior is ONE system. Users do not need to choose "
+            "internal tools or V1/V2. For arbitrary interior/spatial projects "
+            "(homes, workshops, offices, shops, studios, etc.), the Agent "
+            "interprets intent and forms an explicit project program with "
+            "any semantic room purposes, centimetre polygons, constraints "
+            "and connections to adjacent spaces or exterior. Use scope=project "
+            "and schema interior.general.program.v1. This is not a fixed room "
+            "or building type list. Agents must actually propose geometry: "
+            "do not pretend the deterministic engine generated a drawing "
+            "directly from natural language. Use concept as coordinate_basis "
+            "unless measurements came from the user. The server verifies "
+            "WallGraph geometry, physical connections, published furniture "
+            "and room/door safety. Mandatory constraints that cannot be "
+            "validated go to mandatory_unverified, BLOCKING creation. "
+            "Do not silently rename commercial uses to residential uses. "
+            "scope=room is a convenience for one measured room; scope=home "
+            "is the existing residential template planner, not the generic "
+            "path. Call plan_design before create_design. An invalid result "
+            "is never a finished design. No invented real measurements, "
+            "unverified national building-code compliance, fake GLBs, or "
+            "silent approximations of curved measured outlines. "
+            "Keep project_key secret; never place it in narrative or URLs. "
+            "Re-read latest expected_revision before edit_design. "
+        ),
+    }
+    if transport_security is not None:
+        args["transport_security"] = transport_security
+    service = FastMCP("interior", **args)
+
+    def marks(title: str, *, readonly=False, destructive=False) -> ToolAnnotations:
+        return ToolAnnotations(title=title, readOnlyHint=readonly,
+                               idempotentHint=readonly, destructiveHint=destructive,
+                               openWorldHint=False)
+
+    def fail(exc: Exception) -> dict[str, Any]:
+        if isinstance(exc, engine.CloudError):
+            return {"ok": False, "saved": False,
+                    "error": {"code": exc.code, "message": str(exc)[:180]}}
+        return {"ok": False, "saved": False,
+                "error": {"code": "INTERNAL_ERROR", "message": "Interior service error"}}
+
+    async def blocking(fn, *params):
+        return await asyncio.to_thread(fn, *params)
+
+    @service.resource(
+        EDITOR_URI, name="Interior unified room and home editor",
+        description="Single interactive 2D/3D editor for one room or a complete home",
+        mime_type="text/html;profile=mcp-app",
+        meta={"ui": {"prefersBorder": True,
+                     "csp": {"connectDomains": [
+                         "https://interior.world2.co",
+                         "https://vlwyg51hasygvszb.public.blob.vercel-storage.com"],
+                         "resourceDomains": [
+                             "https://cdn.jsdelivr.net",
+                             "https://interior.world2.co",
+                             "https://vlwyg51hasygvszb.public.blob.vercel-storage.com"],
+                         "frameDomains": []}}})
+    def unified_editor() -> str:
+        # Reuse the existing (vetted) 3D editor; do not fork its rendering core.
+        html = (HERE / "wholehome" / "ui" / "wholehome-card-v1.html").read_text("utf-8")
+        for old, new in (('"get_home_scene"', '"get_scene"'),
+                         ('"get_home"', '"get_design"'),
+                         ('"edit_home"', '"edit_design"'),
+                         ('"undo_home"', '"undo_design"')):
+            html = html.replace(old, new)
+        return html.replace("Interior Whole-home", "Interior Design").replace(
+            "INTERIOR · VERIFIED WHOLE-HOME", "INTERIOR · VERIFIED DESIGN")
+
+    @service.tool(
+        name="get_capabilities", title="Interior design and published asset capabilities",
+        description="One-room and whole-home design share the same project, editor, tools and revision store. Automatically choose scope from ordinary user language; no version names required. Read-only.",
+        annotations=marks("Interior capabilities", readonly=True))
+    def get_capabilities() -> dict[str, Any]:
+        source = agent_service.compact_capabilities()
+        return {
+            "ok": True, "version": "interior-unified",
+            "tools": TOOL_NAMES,
+            "scopes": {
+                "room": {"dimension_basis": "clear_internal_cm",
+                         "room_types": ["living", "dining", "bedroom", "study", "multi_use"]},
+                "home": {"mode": "legacy residential automatic topology planner"},
+                "project": {
+                    "domain": "open semantic purposes, no room-type whitelist",
+                    "agent_input": "interior.general.program.v1",
+                    "requires": ["space polygons in centimetres",
+                                 "space purposes", "typed spatial connections"],
+                    "provenance": "concept unless user supplies measurements",
+                    "verified": ["shared walls", "area", "door clearances",
+                                 "published furniture", "circulation where requested"],
+                },
+            },
+            "workflow": "get_capabilities -> plan_design -> user selects -> create_design -> get_scene",
+            "storage": "one project/revision store; no new legacy V1 drafts",
+            "auto_routing": {
+                "arbitrary_spatial_project": "project",
+                "single_existing_room": "room",
+                "residential_preset_optional": "home",
+                "user_needs_tool_names": False,
+            },
+            "unsupported": ["curved/semicircular measured outlines",
+                             "text-only geometry generation inside deterministic core",
+                             "national building-code certification",
+                             "unpublished GLB assets", "unverified mandatory constraints"],
+            "catalog": source.get("catalog", {}),
+            "asset_discovery": "interior://catalog/search/{query}",
+        }
+
+    @service.tool(
+        name="plan_design", title="Plan any agent-specified interior spatial program",
+        description="General read-only planning. For arbitrary spatial uses supply scope=project and project.schema=interior.general.program.v1 with user-intent purposes, cm polygons and explicit connections; no list of permitted building types. Agent proposes geometry; Interior validates real walls/doors/furniture. Coordinates are concept unless supplied measured. Do not invent compliance or silently approximate a curved outline.",
+        annotations=marks("Plan design", readonly=True))
+    async def plan_design(brief: design.UnifiedDesignBrief) -> dict[str, Any]:
+        try:
+            return await blocking(design.plan_design, brief)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(
+        name="create_design", title="Create a private Interior project",
+        description="Create a verified room, home, or arbitrary-purpose general spatial project in one revision store after plan_design succeeds. Use scope=project for agent-authored spatial programs. Never expose returned project_key or silently waive constraints.",
+        meta={"ui": {"resourceUri": EDITOR_URI}},
+        annotations=marks("Create Interior project"))
+    async def create_design(brief: design.UnifiedDesignBrief, title: str = "",
+                            rank: int = 1, retry_token: str | None = None) -> dict[str, Any]:
+        try:
+            # Identity and network provenance ONLY from trusted middleware.
+            source_hash = source_guard.require_for_creation()
+            network_hash = source_guard.require_network_for_creation()
+            return await blocking(design.create_design, brief, title, rank,
+                                  retry_token, source_hash, network_hash, base_url)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(name="get_design", title="Read a private Interior project",
+                  description="Return a single room or entire home plus current revision; keep project_key private.",
+                  annotations=marks("Get Interior project", readonly=True))
+    async def get_design(project_id: str, project_key: str) -> dict[str, Any]:
+        try:
+            return await blocking(design.get_design, project_id, project_key, base_url)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(name="edit_design", title="Edit room, furniture, walls or openings",
+                  description="One revision-checked edit for any Interior project. add/remove/update furniture uses V1 validated published assets, wall/door editing uses WallGraph. Re-read the current revision on conflicts.",
+                  annotations=marks("Edit Interior project"))
+    async def edit_design(project_id: str, project_key: str, expected_revision: int,
+                          operation: HomeOperation, retry_token: str | None = None) -> dict[str, Any]:
+        try:
+            return await blocking(design.edit_design, project_id, project_key,
+                                  expected_revision, as_dict(operation), retry_token, base_url)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(name="get_scene", title="Open the unified interactive 2D/3D editor",
+                  description="Real room(s), shared walls, actual published GLB models and editable geometry; uses one native ChatGPT card, read-only external viewer.",
+                  meta={"ui": {"resourceUri": EDITOR_URI}},
+                  annotations=marks("Open Interior editor", readonly=True))
+    async def get_scene(project_id: str, project_key: str) -> dict[str, Any]:
+        try:
+            return await blocking(design.get_scene, project_id, project_key, base_url)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(name="undo_design", title="Undo latest design change",
+                  description="Undo creates a new immutable project revision for either one room or whole home.",
+                  annotations=marks("Undo Interior edit", destructive=True))
+    async def undo_design(project_id: str, project_key: str, expected_revision: int,
+                          retry_token: str | None = None) -> dict[str, Any]:
+        try:
+            return await blocking(design.undo_design, project_id, project_key,
+                                  expected_revision, retry_token, base_url)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.tool(name="delete_design", title="Permanently delete private Interior project",
+                  description="Delete the private room or whole-home project and its revisions irreversibly.",
+                  annotations=marks("Delete Interior project", destructive=True))
+    async def delete_design(project_id: str, project_key: str) -> dict[str, Any]:
+        try:
+            return await blocking(design.delete_design, project_id, project_key)
+        except Exception as exc:
+            return fail(exc)
+
+    @service.resource("interior://catalog/search/{query}", name="Verified Interior catalog search",
+                      description="Discover approved furniture without loading full catalogue",
+                      mime_type="application/json")
+    def catalog_search(query: str) -> str:
+        import json
+        try:
+            return json.dumps(catalog_discovery.search(query), ensure_ascii=False)
+        except Exception:
+            return json.dumps({"ok": False, "error": {"code": "CATALOG_SEARCH_FAILED"}})
+
+    original_call = service._mcp_server.request_handlers[CallToolRequest]
+
+    async def signal_tool_failure(request):
+        response = await original_call(request)
+        result = getattr(response, "root", response)
+        if (isinstance(result, CallToolResult) and
+                isinstance(result.structuredContent, dict) and
+                result.structuredContent.get("ok") is False):
+            return ServerResult(result.model_copy(update={"isError": True}))
+        return response
+
+    service._mcp_server.request_handlers[CallToolRequest] = signal_tool_failure
+    return service

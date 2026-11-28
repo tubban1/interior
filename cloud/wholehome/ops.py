@@ -16,7 +16,9 @@ from .furnish import engine  # V1 CloudError via the same import path
 
 CloudError = engine.CloudError
 ALL = "*"
-KINDS = ("furnish_space", "move_furniture", "set_opening", "remove_opening", "set_space_boundary", "replace_plan")
+KINDS = ("furnish_space", "move_furniture", "add_furniture", "remove_furniture",
+         "update_furniture", "set_room_finishes", "set_opening", "remove_opening",
+         "set_space_boundary", "replace_plan")
 
 
 def _space(plan, sid):
@@ -101,6 +103,73 @@ def apply(plan: dict, result: dict, op: dict):
         space["furnish"] = {"request": "Verified furniture layout",
                             "explicit_items": rows}
         return new, {sid}, None
+    if kind in ("add_furniture", "remove_furniture", "update_furniture"):
+        # All three operations re-use V1's authoritative compiler via
+        # furnish(... explicit_items ...). No raw XYZ, unknown asset, new
+        # GLB tier or unchecked material is ever persisted.
+        sid = op.get("space_id")
+        room = _space(new, sid)
+        current = next((r for r in result.get("rooms", []) if r["id"] == sid), None)
+        if current is None:
+            raise CloudError("UNKNOWN_SPACE", "Space not found", reference=sid)
+        rows = copy.deepcopy(current.get("v1_scene_items") or [])
+        from .furnish import engine
+        if kind == "add_furniture":
+            item = op.get("item")
+            if not isinstance(item, dict) or not item.get("id"):
+                raise CloudError("INVALID_FURNITURE", "Specify a published furniture item with an id")
+            iid = engine.safe_id(item["id"])
+            if any(row["id"] == iid for row in rows):
+                raise CloudError("DUPLICATE_ITEM_ID", "Furniture item id already exists", reference=iid)
+            engine.reject_coordinates(item)
+            rows.append(copy.deepcopy(item))
+        else:
+            iid = engine.safe_id(op.get("item_id"))
+            existing = next((row for row in rows if row["id"] == iid), None)
+            if existing is None:
+                raise CloudError("UNKNOWN_FURNITURE", "Furniture item not found", reference=iid)
+            if kind == "remove_furniture":
+                dependents = sorted(row["id"] for row in rows
+                                    if row["id"] != iid and
+                                    isinstance(row.get("place"), dict) and
+                                    row["place"].get("relative_to") == iid)
+                if dependents:
+                    raise CloudError("FURNITURE_HAS_DEPENDENTS",
+                                     "Re-anchor dependent furniture before deleting its host",
+                                     reference=dependents)
+                rows = [row for row in rows if row["id"] != iid]
+            else:
+                changes = op.get("changes")
+                if (not isinstance(changes, dict) or not changes or
+                        set(changes) - {"appearance", "params"}):
+                    raise CloudError("INVALID_FURNITURE_UPDATE",
+                                     "Only reviewed appearance/params may change")
+                for key, value in changes.items():
+                    existing[key] = copy.deepcopy(value)
+        if rows:
+            if len(rows) > 30:
+                raise CloudError("TOO_MANY_ITEMS", "At most 30 items per room")
+            room["furnish"] = {"request": "Verified unified editor update",
+                               "explicit_items": rows}
+        else:
+            room.pop("furnish", None)
+            if new.get("plan_scope") == "room":
+                new["allow_empty_room"] = True
+        return new, {sid}, None
+    if kind == "set_room_finishes":
+        sid = op.get("space_id")
+        _space(new, sid)
+        # Validate against the same established V1 finish/material allowlist;
+        # the result is revalidated and versioned by the V2 project store.
+        import room_styling
+        from . import wallgraph
+        surfaces = copy.deepcopy(wallgraph.DEFAULT_SURFACES)
+        old = (new.get("room_finishes") or {}).get(sid)
+        if old is not None:
+            room_styling.apply_finishes({"surfaces": surfaces}, old)
+        room_styling.apply_finishes({"surfaces": surfaces}, op.get("finishes"))
+        new.setdefault("room_finishes", {})[sid] = surfaces
+        return new, {sid}, None
     if kind == "set_opening":
         o = op.get("opening")
         if not isinstance(o, dict) or not isinstance(o.get("id"), str):
@@ -127,6 +196,18 @@ def apply(plan: dict, result: dict, op: dict):
     p = op.get("plan")
     if not isinstance(p, dict):
         raise CloudError("INVALID_OPERATION", "replace_plan requires plan")
+    old_scope = plan.get("plan_scope", "dwelling")
+    new_scope = p.get("plan_scope", "dwelling")
+    if old_scope != new_scope and not (
+            old_scope == "room" and new_scope == "dwelling" and
+            op.get("confirm_scope_upgrade") is True):
+        raise CloudError("SCOPE_CHANGE_REQUIRES_CONFIRMATION",
+                         "Only an explicitly confirmed single-room-to-home upgrade is allowed")
+    if (plan.get("site_outline_cm") is not None and
+            p.get("site_outline_cm") != plan["site_outline_cm"] and
+            op.get("confirm_site_outline_change") is not True):
+        raise CloudError("SITE_OUTLINE_CHANGE_REQUIRES_CONFIRMATION",
+                         "A measured site must not be replaced or dropped without explicit confirmation")
     return copy.deepcopy(p), {ALL}, None
 
 

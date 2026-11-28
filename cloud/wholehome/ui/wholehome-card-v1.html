@@ -211,9 +211,10 @@ const [THREE,{OrbitControls},{GLTFLoader}]=await Promise.all([import("three"),im
 const host=$("three");host.replaceChildren();renderer?.dispose();const world=new THREE.Scene();world.background=new THREE.Color("#e9ede9");const camera=new THREE.PerspectiveCamera(45,1,.05,500);const r=new THREE.WebGLRenderer({antialias:true});renderer=r;r.setPixelRatio(Math.min(devicePixelRatio||1,2));host.appendChild(r.domElement);
 world.add(new THREE.HemisphereLight(0xffffff,0x899d8d,2.6));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(0,20,12);world.add(sun);
 const b=bounds(),cm=x=>Number(x)/100,c=new THREE.Vector3(cm((b.xmin+b.xmax)/2),.5,-cm((b.ymin+b.ymax)/2)),rad=Math.max(cm(b.xmax-b.xmin),cm(b.ymax-b.ymin),4);camera.position.set(c.x+rad,c.y+rad*1.5,c.z+rad);const controls=new OrbitControls(camera,r.domElement);controls.target.copy(c);controls.enableDamping=true;controls.update();
-const wallMaterial=new THREE.MeshStandardMaterial({color:"#ebe9e1",roughness:.8}),glass=new THREE.MeshPhysicalMaterial({color:"#9bcfdd",transparent:true,opacity:.45,side:THREE.DoubleSide});
+const roomWallColor=scene.rooms.length===1?scene.rooms[0].surfaces?.wall?.color:null;
+const wallMaterial=new THREE.MeshStandardMaterial({color:roomWallColor||"#ebe9e1",roughness:.8}),glass=new THREE.MeshPhysicalMaterial({color:"#9bcfdd",transparent:true,opacity:.45,side:THREE.DoubleSide});
 const block=(w,start,end,bottom,top,m)=>{if(end<=start||top<=bottom)return;const a=w.start_cm,z=w.end_cm,t=(start+end)/(2*w.length_cm),x=a[0]+(z[0]-a[0])*t,y=a[1]+(z[1]-a[1])*t;const obj=new THREE.Mesh(new THREE.BoxGeometry(cm(end-start),cm(top-bottom),cm(w.thickness_cm)),m);obj.position.set(cm(x),cm((bottom+top)/2),-cm(y));obj.rotation.y=Math.atan2(z[1]-a[1],z[0]-a[0]);world.add(obj);};
-for(const [i,room] of scene.rooms.entries()){const sh=new THREE.Shape();room.outline_cm.forEach(([x,y],k)=>k?sh.lineTo(cm(x),cm(y)):sh.moveTo(cm(x),cm(y)));sh.closePath();const floor=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshStandardMaterial({color:["#b8cfb8","#d4c4a9","#a8c1ce","#d9b7b7"][i%4],side:THREE.DoubleSide}));floor.rotation.x=-Math.PI/2;world.add(floor);}
+for(const [i,room] of scene.rooms.entries()){const sh=new THREE.Shape();room.outline_cm.forEach(([x,y],k)=>k?sh.lineTo(cm(x),cm(y)):sh.moveTo(cm(x),cm(y)));sh.closePath();const floor=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshStandardMaterial({color:room.surfaces?.floor?.color||["#b8cfb8","#d4c4a9","#a8c1ce","#d9b7b7"][i%4],side:THREE.DoubleSide}));floor.rotation.x=-Math.PI/2;world.add(floor);}
 for(const w of scene.walls){let p=0;for(const o of w.openings){block(w,p,o.offset_cm,0,scene.ceiling_height_cm,wallMaterial);block(w,o.offset_cm,o.offset_cm+o.width_cm,0,o.sill_cm,wallMaterial);block(w,o.offset_cm,o.offset_cm+o.width_cm,o.sill_cm+o.height_cm,scene.ceiling_height_cm,wallMaterial);if(o.type.includes("window"))block(w,o.offset_cm,o.offset_cm+o.width_cm,o.sill_cm,o.sill_cm+o.height_cm,glass);p=o.offset_cm+o.width_cm;}block(w,p,w.length_cm,0,scene.ceiling_height_cm,wallMaterial);}
 const resize=()=>{if(renderer!==r)return;const w=host.clientWidth,h=host.clientHeight;r.setSize(Math.max(1,w),Math.max(1,h),false);camera.aspect=Math.max(1,w)/Math.max(1,h);camera.updateProjectionMatrix()};
 resize();new ResizeObserver(resize).observe(host);
@@ -226,6 +227,24 @@ async function loadOne(it){
   const result=await Promise.race([loader.loadAsync(it.glb_url),
     new Promise((_,reject)=>setTimeout(()=>reject(Error("GLB_TIMEOUT")),20000))]);
   if(renderer!==r)return;
+  // Only server-verified GLB material names and audited semantic slots may
+  // receive V1 appearance treatments. Clone per mesh to avoid tint leakage
+  // between instances sharing a cached GLTF material.
+  const palette=it.appearance?.material_colors||{},channels=it.appearance_materials||{};
+  if(Object.keys(palette).length){
+   const byName=new Map(Object.entries(palette).filter(([slot,col])=>
+       typeof channels[slot]==="string"&&/^#[0-9A-Fa-f]{6}$/.test(col)
+     ).map(([slot,col])=>[channels[slot],col]));
+   if(byName.size)result.scene.traverse(obj=>{
+    if(!obj.isMesh||!obj.material)return;
+    const tinted=mat=>{
+     const hex=byName.get(mat.name);
+     if(!hex||!mat.color)return mat;
+     const clone=mat.clone();clone.color.set(hex);clone.needsUpdate=true;return clone;
+    };
+    obj.material=Array.isArray(obj.material)?obj.material.map(tinted):tinted(obj.material);
+   });
+  }
   result.scene.position.set(cm(it.position_cm[0]),cm(it.position_cm[2]),-cm(it.position_cm[1]));
   result.scene.rotation.y=Number(it.rotation_deg||0)*Math.PI/180;
   world.add(result.scene);loaded++;

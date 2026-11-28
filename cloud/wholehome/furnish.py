@@ -48,7 +48,7 @@ def furnish(plan_id: str, room: dict, space: dict, origin) -> dict:
         x, y, z = row["position_cm"]
         w, d = row["extent_xy_cm"]
         bb = row["bbox_cm"]
-        items.append({
+        exported = {
             "id": row["id"], "family": row["family"], "form": row["form"],
             "asset_id": row["asset_id"], "glb_url": row["glb_url"],
             "mount": row["mount"], "relation": row["relation"],
@@ -58,7 +58,13 @@ def furnish(plan_id: str, room: dict, space: dict, origin) -> dict:
             "extent_xy_cm": [w, d],
             "z_range_cm": [g.r(z + bb["min"][2]), g.r(z + bb["max"][2])],
             "footprint_floor_cm": [g.r(x + ox - w / 2), g.r(y + oy - d / 2), g.r(x + ox + w / 2), g.r(y + oy + d / 2)],
-        })
+        }
+        # Preserve V1's already-audited color treatments in the unified scene;
+        # older uncolored plans keep identical JSON fingerprints.
+        if row.get("appearance"):
+            exported["appearance"] = row["appearance"]
+            exported["appearance_materials"] = row.get("appearance_materials", {})
+        items.append(exported)
     val = compiled["validation"]
     return {
         "status": "ok" if val.get("ok") else "invalid",

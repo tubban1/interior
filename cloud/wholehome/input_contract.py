@@ -82,6 +82,35 @@ class MoveFurniture(BaseModel):
         min_length=2, max_length=2,
         description="Real-world furniture center [x,y] in cm, verified against V1 collision rules")
 
+class AddFurniture(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["add_furniture"]
+    space_id: str
+    item: dict[str, Any] = Field(description="V1 relationship-anchored published item; no raw XYZ")
+
+
+class RemoveFurniture(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["remove_furniture"]
+    space_id: str
+    item_id: str
+
+
+class UpdateFurniture(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["update_furniture"]
+    space_id: str
+    item_id: str
+    changes: dict[str, Any] = Field(description="Only approved appearance or published parameter tiers")
+
+
+class SetRoomFinishes(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["set_room_finishes"]
+    space_id: str
+    finishes: dict[str, Any] = Field(description="V1-audited floor/wall/ceiling colors or materials")
+
+
 class OpeningInput(BaseModel):
     model_config=ConfigDict(extra="allow")
     id: str
@@ -107,8 +136,11 @@ class SetSpaceBoundary(BaseModel):
 class ReplacePlan(BaseModel):
     kind: Literal["replace_plan"]
     plan: dict[str,Any]
+    confirm_scope_upgrade: bool = False
+    confirm_site_outline_change: bool = False
 
-HomeOperation=Annotated[FurnishSpace|MoveFurniture|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,
+HomeOperation=Annotated[FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
+                       SetRoomFinishes|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,
                        Field(discriminator="kind")]
 
 def as_dict(value):

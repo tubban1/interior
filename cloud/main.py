@@ -23,6 +23,7 @@ import agent_service
 import catalog_discovery
 import view_access
 import anonymous_mcp
+import unified_mcp
 import tool_auth
 import request_limit
 import account_portal
@@ -55,7 +56,12 @@ if os.getenv("VERCEL_ENV") == "preview":
 HTTP_MAX_BODY = 100_000
 
 # Public MCP has no OAuth. Website account sessions are never trusted by MCP.
-mcp = anonymous_mcp.create_server(BASE_URL, TransportSecuritySettings(
+# A single registry is exposed in unified mode; V1/V2 duplicate tools
+# are NOT registered. Keep the flag off in production until full migrations,
+# material editor and security/visual gates have independently passed.
+MCP_PROVIDER = (unified_mcp if os.getenv("INTERIOR_UNIFIED_ENABLED") == "1"
+                else anonymous_mcp)
+mcp = MCP_PROVIDER.create_server(BASE_URL, TransportSecuritySettings(
     enable_dns_rebinding_protection=True,
     allowed_hosts=["localhost:*","127.0.0.1:*","[::1]:*",
                    "interior.world2.co",urlsplit(BASE_URL).netloc,
