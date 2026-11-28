@@ -806,12 +806,17 @@ def generate(brief: dict) -> dict:
 
     def search_order(c):
         if c["template"].startswith("s"):
-            # A generated corridor spine makes every room accessible by a
-            # dedicated circulation path; prefer it when several bedrooms
-            # were requested, before exhausting expensive G8 furniture gates
-            # on less-connected layouts. No fixed area/country assumptions.
+            # The compact one-bedroom family has no corridor spine and uses
+            # the previously verified near-square search order. Large area
+            # ratios in a sliver-shaped room do NOT predict furnishing success.
+            if not multi_bedroom:
+                return (1, 0, abs(c["aspect"] - 1.0), c["template"],
+                        c["mirrored"], -c["score"]["total"])
+            # Multiple bedrooms: prefer a real corridor connecting each
+            # room and favor layouts with enough floor area for published beds,
+            # tables and wardrobes before spending the expensive G8 budget.
             spine = "corridor_spine" in c["template"]
-            spine_priority = 0 if spine and multi_bedroom else 1
+            spine_priority = 0 if spine else 1
             return (1, spine_priority, -furnishing_headroom(c),
                     -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
         return (0, -c["score"]["total"], c["template"], c["aspect"], c["mirrored"])
