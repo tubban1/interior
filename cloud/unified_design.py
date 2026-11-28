@@ -29,6 +29,8 @@ class RoomBrief(BaseModel):
     assumed_wall_thickness_cm: float = Field(default=20, ge=5, le=60)
     furnish_request: str | None = Field(default=None, min_length=1, max_length=400)
     allow_empty_room: bool = False
+    finishes: dict | None = Field(default=None,
+        description="Optional validated floor/wall/ceiling color and material choices")
 
     @model_validator(mode="after")
     def require_intent(self):
@@ -70,7 +72,7 @@ def _room_plan(room: RoomBrief) -> dict:
     }
     if room.furnish_request:
         space["furnish"] = {"request": room.furnish_request}
-    return {
+    plan = {
         "schema": FLOOR_SCHEMA,
         "id": "unified_room_01",
         "plan_scope": "room",
@@ -83,6 +85,9 @@ def _room_plan(room: RoomBrief) -> dict:
         "spaces": [space],
         "openings": [],  # no invented entrances or windows
     }
+    if room.finishes is not None:
+        plan["room_finishes"] = {"room_01": room.finishes}
+    return plan
 
 
 def _shape_error(brief: UnifiedDesignBrief) -> dict | None:
