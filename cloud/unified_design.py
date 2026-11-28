@@ -59,6 +59,10 @@ class UnifiedDesignBrief(BaseModel):
         options = {"room": self.room, "home": self.home, "project": self.project}
         if options[self.scope] is None or sum(x is not None for x in options.values()) != 1:
             raise ValueError("Provide exactly one brief matching scope: room, home, or project")
+        if (self.scope == "home" and self.required_outline_kind is not None and
+                self.home.required_outline_kind is not None and
+                self.required_outline_kind != self.home.required_outline_kind):
+            raise ValueError("Conflicting mandatory outer shapes: never drop a user-required ellipse")
         return self
 
 
