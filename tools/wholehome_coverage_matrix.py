@@ -35,12 +35,23 @@ def geometry_probe(brief: dict) -> dict:
         if failure:
             return {"ok": False, "status": failure[0], "reason_codes":
                     [e["code"] for e in failure[1]], "geometry_valid": 0}
-    pool = (ts.measured_l_templates(spec) if spec else
-            ty.load_templates() + ts.compact_templates(nb["counts"]))
-    # Fast probes cap search breadth; not finding a valid candidate is NOT
-    # evidence that a physically feasible floor plan is impossible.
+    if spec:
+        pool = ts.measured_l_templates(spec)
+    else:
+        generated = ts.compact_templates(nb["counts"])
+        # Bounded smoke probes should sample all search FAMILIES before
+        # exhausting their budget on aspect/mirror repetitions in old
+        # templates. In particular, a three-bedroom bilateral solution must
+        # not be counted as missing merely because its family appears later.
+        spine = [t for t in generated if "corridor_spine" in t["id"]]
+        bilateral = [t for t in generated if "split_bedroom_spine" in t["id"]]
+        others = [t for t in generated if t not in spine + bilateral]
+        pool = ty.load_templates() + spine + bilateral + others
+    # The sampled probe is intentionally finite. A negative result is NOT
+    # evidence of true physical infeasibility or a population coverage rate.
     seen, reasons = set(), set()
     checked = 0
+    MAX_PROBE_CANDIDATES = 128
     for tpl in pool:
         aspects = [round(rect[2]/rect[3], 4)] if rect else tpl["outline"]["aspects"][:3]
         for a in aspects:
@@ -54,11 +65,11 @@ def geometry_probe(brief: dict) -> dict:
                     seen.add(sig)
                 else:
                     reasons.update(e["code"] for e in c.get("reasons", []))
-                if checked >= 64 or len(seen) >= 3:
+                if checked >= MAX_PROBE_CANDIDATES or len(seen) >= 3:
                     break
-            if checked >= 64 or len(seen) >= 3:
+            if checked >= MAX_PROBE_CANDIDATES or len(seen) >= 3:
                 break
-        if checked >= 64 or len(seen) >= 3:
+        if checked >= MAX_PROBE_CANDIDATES or len(seen) >= 3:
             break
     return {"ok": len(seen)>0, "status": "geometry_candidate" if seen else "no_candidate_within_probe",
             "geometry_valid": len(seen), "candidates_checked": checked,
