@@ -79,6 +79,9 @@ class GeneralProgram(BaseModel):
                         description="Advisory natural-language design intent, not a verified requirement")
     coordinate_basis: Literal["concept", "user_measured"]
     spaces: list[GeneralSpace] = Field(min_length=1, max_length=20)
+    site_outline_cm: list[list[float]] | None = Field(
+        default=None, min_length=4, max_length=64,
+        description="Optional fixed external wall-centreline polygon, exact match required after every edit")
     connections: list[GeneralConnection] = Field(default_factory=list, max_length=80)
     wall_thickness_cm: float = Field(default=20, ge=5, le=60)
     ceiling_height_cm: float = Field(default=270, ge=210, le=550)
@@ -90,6 +93,11 @@ class GeneralProgram(BaseModel):
     @model_validator(mode="after")
     def check_refs(self):
         ids = [s.id for s in self.spaces]
+        if self.site_outline_cm is not None and any(
+                len(p) != 2 or any(
+                    type(x) not in (int, float) or not math.isfinite(x) for x in p)
+                for p in self.site_outline_cm):
+            raise ValueError("site_outline_cm must use finite [x,y] centimetre points")
         if len(ids) != len(set(ids)):
             raise ValueError("Space IDs must be unique")
         cids = [c.id for c in self.connections]
@@ -132,7 +140,7 @@ def _candidate_plan(program: GeneralProgram) -> dict:
         elif s.furnish_request:
             row["furnish"] = {"request": s.furnish_request}
         spaces.append(row)
-    return {
+    plan = {
         "schema": wallgraph.SCHEMA,
         "id": "general_design",
         "plan_scope": "general",
@@ -148,6 +156,9 @@ def _candidate_plan(program: GeneralProgram) -> dict:
         "extra_gates": ["G8_circulation"] if len(spaces) > 1 else [],
         "spaces": spaces, "openings": [],
     }
+    if program.site_outline_cm is not None:
+        plan["site_outline_cm"] = copy.deepcopy(program.site_outline_cm)
+    return plan
 
 
 def resolve(program: GeneralProgram) -> dict:
@@ -240,6 +251,7 @@ def plan(program: GeneralProgram) -> dict:
             "gates": evaluated["gates"], "semantic_purposes": structural["semantic_purposes"],
             "limits": {
                 "agent_proposed_opening_positions": candidate.get("agent_proposed_openings", []),
+                "site_outline_verified": bool(candidate.get("site_outline_cm")),
                 "hard_constraints_checked": ["wall geometry", "area bounds",
                                              "door adjacency/clearance", "published furniture"],
                 "advisory_intent_not_verified": program.intent,
