@@ -197,6 +197,15 @@ def resolve(scene,space,models):
                 if mount=="host":
                     z=host["position_cm"][2]+float(models[dep]["bbox_cm"]["size"][2])-base["max"][2]
                 reason=f"attached to {dep}"
+        # A hanging item may declare the clear drop under it for when no host carries it
+        # (hang_clearance_below_cm: group-05 eave items, top-datum bbox). Unless it is attached
+        # to or set on a host, its top then sits at the scene's explicit height_cm, else at its
+        # measured height plus that clearance, instead of its top origin landing on the floor.
+        drop=meta["metadata"].get("hang_clearance_below_cm")
+        if mount=="host" and drop is not None and relation not in ("attach_to","on"):
+            top=float(p.get("height_cm",size[2]+float(drop)))
+            z=top-base["max"][2]
+            reason+=f", hanging top at {round(top,4)}cm"
         if relation not in ("zone",) and zoneid is None:
             for zone in space["zones"]:
                 if polygon_contains(zone["polygon_cm"],x,y):
