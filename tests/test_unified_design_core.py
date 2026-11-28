@@ -112,6 +112,44 @@ class UnifiedDesignCore(unittest.TestCase):
         self.assertEqual(sofa["appearance"]["material_colors"]["sofa_fabric"], "#AABBCC")
         self.assertIn("sofa_fabric", sofa["appearance_materials"])
 
+    def test_unified_room_finishes_are_audited_versionable_and_visible_in_3d(self):
+        b = brief()
+        b["room"]["finishes"] = {
+            "floor": {"material": "walnut", "color": "#886644"},
+            "wall": "#334455",
+        }
+        planned = u.plan_design(b)
+        self.assertTrue(planned["ok"], planned)
+        checked = validator.evaluate(planned["plan"])
+        self.assertTrue(checked["ok"])
+        projected = scene.project(checked, planned["plan"])
+        room = projected["rooms"][0]
+        self.assertEqual(room["surfaces"]["floor"]["color"], "#886644")
+        self.assertEqual(room["surfaces"]["wall"]["color"], "#334455")
+        candidate, affected, _ = ops.apply(planned["plan"], checked, {
+            "kind": "set_room_finishes", "space_id": "room_01",
+            "finishes": {"ceiling": {"material": "plaster", "color": "#EFEFEF"}},
+        })
+        updated = validator.evaluate(candidate)
+        self.assertTrue(updated["ok"], updated.get("errors"))
+        self.assertEqual(affected, {"room_01"})
+        visual = scene.project(updated, candidate)["rooms"][0]["surfaces"]
+        self.assertEqual(visual["wall"]["color"], "#334455")
+        self.assertEqual(visual["ceiling"]["color"], "#EFEFEF")
+        with self.assertRaises(engine.CloudError) as error:
+            ops.apply(candidate, updated, {
+                "kind": "set_room_finishes", "space_id": "room_01",
+                "finishes": {"wall": "#not-a-color"},
+            })
+        self.assertEqual(error.exception.code, "INVALID_FINISH_COLOR")
+
+    def test_invalid_finish_targets_are_rejected_without_silent_omission(self):
+        plan = u._room_plan(u.RoomBrief(**brief()["room"]))
+        plan["room_finishes"] = {"missing_room": {"wall": "#334455"}}
+        checked = validator.evaluate(plan)
+        self.assertFalse(checked["ok"])
+        self.assertEqual(checked["errors"][0]["code"], "INVALID_ROOM_FINISH_TARGET")
+
     def test_anchor_removal_requires_dependents_to_be_reanchored(self):
         room = u._room_plan(u.RoomBrief(**brief(furnished=True)["room"]))
         checked = validator.evaluate(room)
