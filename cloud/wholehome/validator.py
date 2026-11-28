@@ -379,14 +379,16 @@ def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = Non
         return {"schema": RESULT_SCHEMA, "ok": False, "status": "invalid",
                 "errors": [{"code": "INVALID_PLAN", "message": "Plan must be an object"}]}
     scope = plan.get("plan_scope", "dwelling")
-    if scope not in ("room", "dwelling"):
+    if scope not in ("room", "dwelling", "general"):
         return {"schema": RESULT_SCHEMA, "ok": False, "status": "invalid",
-                "errors": [{"code": "INVALID_PLAN_SCOPE", "message": "Expected room or dwelling"}]}
+                "errors": [{"code": "INVALID_PLAN_SCOPE", "message": "Expected room, dwelling or general"}]}
     if scope == "room" and (not isinstance(plan.get("spaces"), list) or len(plan["spaces"]) != 1):
         return {"schema": RESULT_SCHEMA, "ok": False, "status": "invalid",
                 "errors": [{"code": "ROOM_SCOPE_REQUIRES_ONE_SPACE",
                             "message": "A room-scoped project must contain exactly one space"}]}
-    single_room = scope == "room"
+    # Arbitrary-purpose single-space projects share the same correctly
+    # non-applicable indoor-wall/door gates as a residential single room.
+    single_room = scope == "room" or (scope == "general" and len(plan["spaces"]) == 1)
     if circulation is None:
         extra = plan.get("extra_gates") if isinstance(plan, dict) else None
         if extra is not None and (not isinstance(extra, list) or not set(extra) <= set(EXTRA_GATES)):
@@ -441,10 +443,13 @@ def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = Non
         gate_passage(graph, projections, furnishing, single_room=single_room),
     ]
     if furnish:
-        empty_allowed = (single_room and plan.get("allow_empty_room") is True and
-                         not any(r.get("furnish") for r in graph["rooms"]))
-        gates.append((_gate("G7_furniture", "用户明确要求单空间空房", True,
-                            {"not_applicable": True, "room": graph["rooms"][0]["id"]})
+        empty_allowed = (
+            ((single_room and plan.get("allow_empty_room") is True) or
+             (scope == "general" and plan.get("allow_empty_project") is True))
+            and not any(r.get("furnish") for r in graph["rooms"]))
+        gates.append((_gate("G7_furniture", "用户明确要求未布置家具的空空间", True,
+                            {"not_applicable": True,
+                             "spaces": [r["id"] for r in graph["rooms"]]})
                       if empty_allowed else gate_furniture(graph, furnishing)))
     if furnish and circulation:
         from . import circulation as circ
