@@ -9,9 +9,14 @@ These are synthetic test cases, NOT a claim about worldwide floorplan coverage.
 from __future__ import annotations
 
 import os
+import sys
+from pathlib import Path
 import unittest
 
-from cloud.wholehome import floorplan as f, topology_search as ts, typology as ty
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "cloud"))
+from wholehome import floorplan as f, topology_search as ts, typology as ty
 
 
 def brief(area, *, dining=False, bedrooms=1, baths=1):
