@@ -6,6 +6,8 @@ building regulations and does not promise universal polygon coverage.
 """
 from __future__ import annotations
 
+import copy
+
 from . import geometry as g
 
 
@@ -119,6 +121,22 @@ def compact_templates(counts: dict) -> list[dict]:
                 "tree": {"split": "x", "children": children},
                 "generation_method": "bounded_corridor_spine_search_v1",
             })
+    # When there are at least two secondary bedrooms, distribute one across
+    # the corridor. This is derived from room counts, not a special-case area:
+    # it reduces the required length of the private wing while retaining
+    # corridor access and ordinary privacy/door/furniture validation.
+    if counts.get("bedroom", 0) >= 2:
+        for idx, base_prefix in ((11, "s7_"), (12, "s8_")):
+            base = next(t for t in out if t["id"].startswith(base_prefix))
+            tpl = copy.deepcopy(base)
+            tpl["id"] = f"s{idx}_generated_split_bedroom_spine"
+            tpl["groups"]["public"]["accepts"].append("bedroom")
+            tpl["groups"]["public"].setdefault("max", {})["bedroom"] = 1
+            tpl["groups"]["private"].setdefault("max", {})["bedroom"] = (
+                counts["bedroom"] - 1)
+            tpl["outline"]["aspects"] = [0.74, 0.78, 0.8, 0.82, 0.85, 0.88, 0.9]
+            tpl["generation_method"] = "bounded_bilateral_room_search_v1"
+            out.append(tpl)
     return out
 
 
