@@ -137,6 +137,7 @@ class ReplacePlan(BaseModel):
     kind: Literal["replace_plan"]
     plan: dict[str,Any]
     confirm_scope_upgrade: bool = False
+    confirm_site_outline_change: bool = False
 
 HomeOperation=Annotated[FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
                        SetRoomFinishes|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,
