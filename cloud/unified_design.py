@@ -21,7 +21,7 @@ from wholehome.wallgraph import SCHEMA as FLOOR_SCHEMA
 
 class RoomBrief(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    room_function: Literal["living", "dining", "bedroom", "multi_use"]
+    room_function: Literal["living", "dining", "bedroom", "study", "multi_use"]
     clear_width_cm: float = Field(ge=150, le=4000)
     clear_depth_cm: float = Field(ge=150, le=4000)
     ceiling_height_cm: float = Field(default=270, ge=210, le=550)
