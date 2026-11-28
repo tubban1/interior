@@ -35,8 +35,11 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         "instructions": (
             "World2 Interior is ONE design system. Select tools yourself from "
             "user intent: an individual room is scope=room; a full apartment, "
-            "dwelling, multiple enclosed rooms, cross-room doors/windows or "
-            "house outline is scope=home. Users do not need internal API names. "
+            "dwelling, residential multi-room apartment, cross-room doors/windows or "
+            "house outline is scope=home. Multi-room commercial/mixed-use facilities "
+            "are NOT supported by the residential home planner. A single office/tea "
+            "room may use scope=room, but do not invent an office building as a home. "
+            "Users do not need internal API names. "
             "Call plan_design before any create_design. In scope=room the "
             "room dimensions are CLEAR INTERNAL centimetres, and wall "
             "thickness is an explicitly disclosed assumption. Never infer "
@@ -108,13 +111,15 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "scopes": {"room": {"room_types": ["living", "dining", "bedroom", "study", "multi_use"],
                                 "dimension_basis": "clear_internal_cm"},
                        "home": {"planner": "plan_design",
-                                "room_count": "one or more independent spaces"}},
+                                "domain": "residential only",
+                                "room_count": "one or more independent residential spaces"}},
             "workflow": "get_capabilities -> plan_design -> user selects -> create_design -> get_scene",
             "storage": "one project/revision store; no new legacy V1 drafts",
             "auto_routing": {"whole_home_multiple_rooms": "home",
                              "single_room_furnishing": "room",
                              "user_needs_tool_names": False},
             "unsupported": ["curved/semicircular measured outlines",
+                             "multi-room commercial/mixed-use facility planning",
                              "unverified national building-code compliance"],
             "catalog": source.get("catalog", {}),
             "asset_discovery": "interior://catalog/search/{query}",
