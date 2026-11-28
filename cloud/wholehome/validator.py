@@ -399,9 +399,18 @@ def evaluate(plan: dict, *, furnish: bool = True, circulation: bool | None = Non
         return {"schema": RESULT_SCHEMA, "plan_id": plan.get("id") if isinstance(plan, dict) else None,
                 "ok": False, "status": e.status, "errors": e.errors}
     projections, errors = {}, []
+    finish_specs = plan.get("room_finishes", {})
+    if not isinstance(finish_specs, dict) or set(finish_specs) - set(
+            r["id"] for r in graph["rooms"]):
+        return {"schema": RESULT_SCHEMA, "plan_id": graph["plan_id"], "ok": False,
+                "status": "invalid", "errors": [{"code": "INVALID_ROOM_FINISH_TARGET",
+                "message": "Room finishes must target existing spaces"}]}
     for room in graph["rooms"]:
         space, origin = wg.to_v1_space(graph, room)
         try:
+            if room["id"] in finish_specs:
+                import room_styling
+                room_styling.apply_finishes(space, finish_specs[room["id"]])
             layout = fu.make_space(space)
         except Exception as exc:  # engine.CloudError carries code
             errors.append({"code": getattr(exc, "code", "V1_SPACE_REJECTED"), "room": room["id"],
