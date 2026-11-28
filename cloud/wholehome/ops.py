@@ -203,6 +203,11 @@ def apply(plan: dict, result: dict, op: dict):
             op.get("confirm_scope_upgrade") is True):
         raise CloudError("SCOPE_CHANGE_REQUIRES_CONFIRMATION",
                          "Only an explicitly confirmed single-room-to-home upgrade is allowed")
+    if (plan.get("site_outline_cm") is not None and
+            p.get("site_outline_cm") != plan["site_outline_cm"] and
+            op.get("confirm_site_outline_change") is not True):
+        raise CloudError("SITE_OUTLINE_CHANGE_REQUIRES_CONFIRMATION",
+                         "A measured site must not be replaced or dropped without explicit confirmation")
     return copy.deepcopy(p), {ALL}, None
 
 
