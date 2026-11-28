@@ -34,6 +34,14 @@ def project(result: dict, plan: dict | None = None) -> dict:
         "outline_cm": room["net_polygon_cm"],
         "net_area_m2": room["net_area_m2"],
     } for room in graph["rooms"]]
+    # Surface colors are optional: older whole-home plans retain the exact
+    # scene projection and visual defaults used before the unified UI.
+    finish_rooms = (plan or {}).get("room_finishes", {})
+    for room in rooms:
+        if room["id"] in finish_rooms:
+            compiled = next((r for r in result["rooms"] if r["id"] == room["id"]), None)
+            if compiled:
+                room["surfaces"] = compiled["v1_space"]["surfaces"]
     items = []
     gaps = []
     for room in result["rooms"]:
