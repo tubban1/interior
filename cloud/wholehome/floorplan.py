@@ -688,7 +688,12 @@ def _furnish_with_repair(nb, c, outline_rect, templates_by_id, measured_void=Non
     tpl = templates_by_id[c["template"]]
     for attempt in range(MAX_DOOR_REPAIRS + 1):
         fplan, policy = _furnish_plan(c["plan"], c["types"])
-        res = validator.evaluate(fplan)
+        # Preserve full G8 evaluation for stock and for every otherwise
+        # valid generated proposal. If a generated candidate already fails
+        # geometry, door or furniture gates, an expensive G8 walk cannot save
+        # it and is explicitly marked not_evaluated (never silently passed).
+        res = validator.evaluate(
+            fplan, fast_fail_circulation=c["template"].startswith("s"))
         if res["ok"] or attempt == MAX_DOOR_REPAIRS:
             return c, fplan, policy, res, repairs
         failed = set(res.get("failed_gates") or [])
