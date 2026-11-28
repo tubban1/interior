@@ -230,6 +230,79 @@ class UnifiedMCPProtocol(unittest.TestCase):
                                             "project_key":"wrong-key"})
         self.assertFalse(denied["ok"])
 
+    @staticmethod
+    def arbitrary_project():
+        return {"schema": "interior.design.brief.v1",
+                "scope": "project", "design_domain": "art studio and shop",
+                "project": {
+                    "schema": "interior.general.program.v1",
+                    "intent": "An arbitrary-purpose workshop and gallery, not a home",
+                    "coordinate_basis": "concept",
+                    "allow_empty_project": True,
+                    "spaces": [
+                        {"id": "gallery", "purpose": "ceramics retail and display",
+                         "boundary_cm": [[0, 0], [500, 0], [500, 450], [0, 450]]},
+                        {"id": "studio", "purpose": "glazing and kiln workshop",
+                         "boundary_cm": [[500, 0], [800, 0], [800, 450], [500, 450]]},
+                    ],
+                    "connections": [
+                        {"id": "entry", "from_space": "gallery", "entrance": True},
+                        {"id": "passage", "from_space": "gallery", "to_space": "studio"},
+                    ],
+                }}
+
+    def test_transport_general_project_plan_create_edit_scene_and_undo(self):
+        cap = self.invoke("get_capabilities", {})
+        self.assertIn("project", cap["scopes"])
+        brief = self.arbitrary_project()
+        proposed = self.invoke("plan_design", {"brief": brief})
+        self.assertTrue(proposed["ok"], proposed)
+        self.assertFalse(proposed["saved"])
+        self.assertEqual(proposed["scope"], "project")
+        self.assertEqual(len(proposed["gates"]), 8)
+        self.assertIsNone(self.fixture.plan)
+
+        saved = self.invoke("create_design", {
+            "brief": brief, "title": "General art studio"})
+        self.assertTrue(saved["ok"], saved)
+        self.assertEqual(saved["scope"], "project")
+        self.assertEqual(saved["revision"], 1)
+        self.assertNotIn(self.fixture.key, saved.get("viewer_url") or "")
+        projection = self.invoke("get_scene", {
+            "project_id": self.fixture.project_id, "project_key": self.fixture.key})
+        self.assertTrue(projection["ok"])
+        self.assertEqual(projection["design_scope"], "project")
+        self.assertEqual({r["function"] for r in projection["rooms"]},
+                         {"ceramics retail and display", "glazing and kiln workshop"})
+        self.assertTrue(projection["validation"]["ok"])
+        self.assertEqual(len(projection["validation"]["gates"]), 8)
+        changed = self.invoke("edit_design", {
+            "project_id": self.fixture.project_id, "project_key": self.fixture.key,
+            "expected_revision": 1,
+            "operation": {
+                "kind": "set_room_finishes", "space_id": "gallery",
+                "finishes": {"wall": "#CCBB99"}},
+        })
+        self.assertTrue(changed["ok"], changed)
+        self.assertEqual(changed["revision"], 2)
+        edited = self.invoke("get_scene", {
+            "project_id": self.fixture.project_id, "project_key": self.fixture.key})
+        gallery = next(r for r in edited["rooms"] if r["id"] == "gallery")
+        self.assertEqual(gallery["surfaces"]["wall"]["color"], "#CCBB99")
+        undone = self.invoke("undo_design", {
+            "project_id": self.fixture.project_id, "project_key": self.fixture.key,
+            "expected_revision": 2})
+        self.assertTrue(undone["ok"], undone)
+        self.assertEqual(undone["revision"], 3)
+
+    def test_unverified_general_project_rejected_without_db_write(self):
+        brief = self.arbitrary_project()
+        brief["project"]["mandatory_unverified"] = ["Measured load-bearing column"]
+        result = self.invoke("create_design", {"brief": brief})
+        self.assertFalse(result["ok"])
+        self.assertFalse(result["saved"])
+        self.assertIsNone(self.fixture.plan)
+
     def test_editor_resource_calls_only_unified_operations(self):
         rows=self.request("resources/list",{})["resources"]
         self.assertIn(unified_mcp.EDITOR_URI,[v["uri"] for v in rows])
