@@ -841,9 +841,19 @@ def generate(brief: dict) -> dict:
         before = valid[:i]
         if c["template"] not in {v["template"] for v in before}:
             return 0
-        if (c["template"], c["aspect"]) not in {(v["template"], v["aspect"]) for v in before}:
-            return 1
-        return 2
+        if not multi_bedroom and c["mirrored"]:
+            # In a compact one-bedroom home the best-sized plan's mirrored
+            # orientation is more promising than a long, thin next aspect.
+            # It is still a different measured placement, not a claimed
+            # different access topology.
+            if any(v["template"] == c["template"] and
+                   v["aspect"] == c["aspect"] and not v["mirrored"]
+                   for v in before):
+                return 1
+        if (c["template"], c["aspect"]) not in {
+                (v["template"], v["aspect"]) for v in before}:
+            return 2 if not multi_bedroom else 1
+        return 3 if not multi_bedroom else 2
     queue = [c for _, _, c in sorted(((tier(i, c), i, c) for i, c in enumerate(valid)), key=lambda x: x[:2])]
     generated_attempts = 0
     geometry_seen = set()
