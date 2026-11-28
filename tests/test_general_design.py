@@ -121,6 +121,11 @@ class GeneralDesignContract(unittest.TestCase):
         self.assertEqual(planned["gates"][-1]["id"], "G9_site_outline")
         self.assertTrue(planned["gates"][-1]["pass"])
         checked = validator.evaluate(planned["plan"])
+        projected = scene.project(checked, planned["plan"])
+        self.assertEqual(projected["plan_basis"], "user_measured")
+        self.assertEqual(projected["site_outline_cm"],
+                         b["project"]["site_outline_cm"])
+        self.assertEqual(projected["design_scope"], "project")
         candidate, affected, _ = ops.apply(planned["plan"], checked, {
             "kind": "set_space_boundary", "space_id": "reception",
             "boundary_cm": [[300, 0], [600, 0], [600, 400], [300, 400]],
