@@ -12,11 +12,12 @@ import os
 import sys
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "cloud"))
-from wholehome import floorplan as f, topology_search as ts, typology as ty
+from wholehome import floorplan as f, topology_search as ts, typology as ty, validator, circulation
 
 
 def brief(area, *, dining=False, bedrooms=1, baths=1):
@@ -57,6 +58,26 @@ class GeneralTopologyGeometry(unittest.TestCase):
                 self.assertEqual(
                     sum(1 for room in c["types"].values() if room in
                         ("master_bedroom", "bedroom")), bedrooms)
+
+    def test_invalid_furniture_never_passes_skipped_circulation(self):
+        # s7 at 90m²/1.0 is geometrically valid, but its V1 bedroom
+        # furnishings are not; do not waste expensive G8 on an invalid plan.
+        normalized, err = f.parse_brief(brief(90, bedrooms=2))
+        self.assertIsNone(err)
+        template = next(t for t in ts.compact_templates(normalized["counts"])
+                        if t["id"].startswith("s7_"))
+        candidate = f._candidate(normalized, template, 1.0, False, None)
+        self.assertTrue(candidate["ok"])
+        plan, _ = f._furnish_plan(candidate["plan"], candidate["types"])
+        with patch.object(circulation, "gate_circulation",
+                          side_effect=AssertionError("G8 should not run")):
+            result = validator.evaluate(plan, fast_fail_circulation=True)
+        self.assertFalse(result["ok"])
+        self.assertIn("G7_furniture", result["failed_gates"])
+        self.assertIn("G8_circulation", result["failed_gates"])
+        g8 = next(x for x in result["gates"] if x["id"] == "G8_circulation")
+        self.assertTrue(g8["detail"]["not_evaluated"])
+        self.assertIn("G7_furniture", g8["detail"]["prerequisite_failures"])
 
     def test_dynamic_bilateral_distribution_for_three_bedrooms(self):
         normalized, err = f.parse_brief(brief(100, bedrooms=3))
