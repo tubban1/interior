@@ -66,7 +66,7 @@ def project(result: dict, plan: dict | None = None) -> dict:
             items.append(item)
         for gap in room["furnishing"].get("asset_gaps", []):
             gaps.append({"room": room["id"], **gap})
-    return {
+    output = {
         "schema": "interior.wholehome.scene.v2",
         "plan_id": graph["plan_id"], "ceiling_height_cm": graph["ceiling_height_cm"],
         "rooms": rooms, "walls": walls, "items": items,
@@ -76,3 +76,13 @@ def project(result: dict, plan: dict | None = None) -> dict:
             {"id": g["id"], "pass": g["pass"]} for g in result["gates"]
         ]},
     }
+    if isinstance(plan, dict) and plan.get("plan_scope") == "general":
+        # No residential typology fallback in the exported 3D project.
+        # Preserve the exact origin of the measured/agent-concept geometry
+        # so a UI cannot mistakenly label synthesized coordinates as surveyed.
+        output["design_scope"] = "project"
+        output["plan_basis"] = plan.get("plan_basis", "agent_concept")
+        output["agent_proposed_openings"] = plan.get("agent_proposed_openings", [])
+        if plan.get("site_outline_cm") is not None:
+            output["site_outline_cm"] = plan["site_outline_cm"]
+    return output
