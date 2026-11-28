@@ -15,6 +15,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from wholehome import wallgraph, validator
+from wholehome.furnish import engine
 
 SCHEMA = "interior.general.program.v1"
 
@@ -142,6 +143,9 @@ def _candidate_plan(program: GeneralProgram) -> dict:
                               "interior": program.wall_thickness_cm},
         "ceiling_height_cm": program.ceiling_height_cm,
         "allow_empty_project": program.allow_empty_project,
+        # Multi-room circulation and fixture access are always part of the
+        # accepted generic spatial project; never stop at mere door adjacency.
+        "extra_gates": ["G8_circulation"] if len(spaces) > 1 else [],
         "spaces": spaces, "openings": [],
     }
 
@@ -163,6 +167,7 @@ def resolve(program: GeneralProgram) -> dict:
     except wallgraph.PlanError as exc:
         return {"ok": False, "saved": False, "status": exc.status, "errors": exc.errors}
     emitted = []
+    estimated_openings = []
     for connection in program.connections:
         wanted = ([connection.from_space] if connection.to_space == "exterior"
                   else sorted([connection.from_space, connection.to_space]))
@@ -190,6 +195,8 @@ def resolve(program: GeneralProgram) -> dict:
                     "errors": [_err("CONNECTION_OFFSET_OUTSIDE_WALL",
                                     "Opening clearance does not fit within the selected wall",
                                     connection=connection.id, wall=chosen["id"])]}
+        if connection.wall_id is None or connection.offset_cm is None:
+            estimated_openings.append(connection.id)
         emitted.append({
             "id": connection.id, "type": connection.type,
             "wall": chosen["id"], "offset_cm": offset,
@@ -199,6 +206,8 @@ def resolve(program: GeneralProgram) -> dict:
         if connection.entrance:
             plan["entrance_opening"] = connection.id
     plan["openings"] = emitted
+    if estimated_openings:
+        plan["agent_proposed_openings"] = sorted(estimated_openings)
     return {"ok": True, "plan": plan, "semantic_purposes": {
         space.id: space.purpose for space in program.spaces}}
 
@@ -210,7 +219,12 @@ def plan(program: GeneralProgram) -> dict:
         return {**structural, "scope": "project",
                 "schema": "interior.design.plan.v1"}
     candidate = structural["plan"]
-    evaluated = validator.evaluate(candidate)
+    try:
+        evaluated = validator.evaluate(candidate)
+    except engine.CloudError as exc:
+        return {"ok": False, "saved": False, "status": "invalid",
+                "scope": "project", "schema": "interior.design.plan.v1",
+                "errors": [_err(exc.code, str(exc)[:180])]}
     if not evaluated.get("ok"):
         return {"ok": False, "saved": False, "scope": "project",
                 "schema": "interior.design.plan.v1",
@@ -225,6 +239,7 @@ def plan(program: GeneralProgram) -> dict:
             "plan_basis": candidate["plan_basis"], "plan": candidate,
             "gates": evaluated["gates"], "semantic_purposes": structural["semantic_purposes"],
             "limits": {
+                "agent_proposed_opening_positions": candidate.get("agent_proposed_openings", []),
                 "hard_constraints_checked": ["wall geometry", "area bounds",
                                              "door adjacency/clearance", "published furniture"],
                 "advisory_intent_not_verified": program.intent,
