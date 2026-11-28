@@ -77,6 +77,48 @@ def compact_templates(counts: dict) -> list[dict]:
             ]},
             "generation_method": "role_graph_search_v1",
         })
+    # General corridor-spine family. The number of rooms and wet rooms come
+    # entirely from the brief; no country or particular floor area is encoded.
+    # Every room touches the corridor's full-length shared wall, so doors are
+    # selected and verified by the usual WallGraph access search.
+    # This avoids the unrealistically long one-dimensional strip that made
+    # ordinary 90–120 m² families fail fixed slicing patterns.
+    if sum(counts.values()) >= 5:
+        baths = counts.get("bathroom", 0)
+        for index, west_first in ((7, True), (8, False)):
+            groups = {
+                "public": {
+                    "accepts": ["entry", "living", "dining", "kitchen",
+                                "laundry", "balcony"] + (["bathroom"] if baths >= 2 else []),
+                    "order": ["entry", "living", "kitchen", "dining",
+                              "bathroom", "laundry", "balcony"],
+                    "max": {"bathroom": max(0, baths - 1)},
+                },
+                "private": {
+                    "accepts": ["master_bedroom", "bedroom", "study",
+                                "closet", "bathroom"],
+                    "order": ["bathroom", "master_bedroom", "bedroom",
+                              "study", "closet"],
+                    "max": {"bathroom": 1 if baths else 0},
+                },
+            }
+            # The corridor must be at least 110cm clear *after* two wall
+            # faces. It runs the entire depth, and the entry shares its wall.
+            spine = {"room": "corridor", "fixed_cm": 145}
+            public = {"group": "public", "split": "y"}
+            private = {"group": "private", "split": "y"}
+            children = [public, spine, private] if west_first else [
+                private, spine, public]
+            out.append({
+                "schema": "interior.wholehome.template.v0",
+                "id": f"s{index}_generated_corridor_spine",
+                "outline": {"shape": "rect",
+                            "aspects": [0.62, 0.68, 0.74, 0.8, 0.9, 1.0, 1.1, 1.2]},
+                "entrance_side": "south",
+                "groups": groups,
+                "tree": {"split": "x", "children": children},
+                "generation_method": "bounded_corridor_spine_search_v1",
+            })
     return out
 
 
