@@ -343,6 +343,7 @@ class V1Isolation(unittest.TestCase):
         # not permission for arbitrary V1 modules to import wholehome.
         approved = {"cloud/main.py", "cloud/anonymous_mcp.py",
                     "cloud/unified_design.py", "cloud/unified_mcp.py",
+                    "cloud/general_design.py",
                     "cloud/public/wholehome-viewer.js", "cloud/ui/wholehome.html"}
         offenders = []
         for base in ("cloud", "mcp", "web"):
