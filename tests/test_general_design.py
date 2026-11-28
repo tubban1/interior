@@ -169,6 +169,37 @@ class GeneralDesignContract(unittest.TestCase):
         self.assertFalse(result["ok"])
         store.assert_not_called()
 
+    def test_general_purpose_still_renders_actual_published_glb_furniture(self):
+        # A café / workshop / studio must not need a corresponding V1
+        # room_function enumeration to use the generic furniture compiler.
+        proposal = {
+            "schema": "interior.design.brief.v1", "scope": "project",
+            "design_domain": "cafe / multi-purpose creative studio",
+            "project": {
+                "schema": general_design.SCHEMA,
+                "intent": "An informal waiting room with sofa, chairs and tables",
+                "coordinate_basis": "concept",
+                "spaces": [{
+                    "id": "creative_lounge",
+                    "purpose": "informal cafe event lounge / recording studio",
+                    "boundary_cm": [[0, 0], [620, 0], [620, 500], [0, 500]],
+                    "furnish_request": "A cozy lounge with a sofa, coffee table and chair",
+                }],
+            },
+        }
+        result = design.plan_design(proposal)
+        self.assertTrue(result["ok"], result.get("errors"))
+        self.assertEqual(result["semantic_purposes"]["creative_lounge"],
+                         "informal cafe event lounge / recording studio")
+        validated = validator.evaluate(result["plan"])
+        self.assertTrue(validated["ok"])
+        items = scene.project(validated, result["plan"])["items"]
+        self.assertGreaterEqual(len(items), 3)
+        self.assertTrue(all(x["glb_url"].startswith("https://") and
+                            x["asset_id"] for x in items))
+        self.assertEqual({row["id"] for row in validated["graph"]["rooms"]},
+                         {"creative_lounge"})
+
     def test_invalid_adjacency_not_turned_into_a_fake_door(self):
         b = program()
         b["project"]["spaces"][1]["boundary_cm"] = [
