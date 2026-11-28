@@ -14,6 +14,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 import anonymous_access
+import general_design
 from wholehome import floorplan, integration, project_store, validator
 from wholehome.input_contract import WholeHomeBrief, as_dict
 from wholehome.wallgraph import SCHEMA as FLOOR_SCHEMA
@@ -42,18 +43,19 @@ class RoomBrief(BaseModel):
 class UnifiedDesignBrief(BaseModel):
     model_config = ConfigDict(extra="forbid")
     schema_: Literal["interior.design.brief.v1"] = Field(alias="schema")
-    scope: Literal["room", "home"]
-    design_domain: Literal["residential", "commercial", "mixed_use"] = "residential"
+    scope: Literal["room", "home", "project"]
+    design_domain: str = Field(default="residential", min_length=1, max_length=80)
     room: RoomBrief | None = None
     home: WholeHomeBrief | None = None
+    project: general_design.GeneralProgram | None = None
     # Explicit evidence of a mandatory unsupported shape must not disappear.
     required_outline_kind: Literal["rectilinear", "curved", "semicircular"] | None = None
 
     @model_validator(mode="after")
     def exclusive_scope(self):
-        if (self.scope == "room" and (self.room is None or self.home is not None) or
-                self.scope == "home" and (self.home is None or self.room is not None)):
-            raise ValueError("Provide exactly one brief matching scope; do not mix room and home")
+        options = {"room": self.room, "home": self.home, "project": self.project}
+        if options[self.scope] is None or sum(x is not None for x in options.values()) != 1:
+            raise ValueError("Provide exactly one brief matching scope: room, home, or project")
         return self
 
 
@@ -124,6 +126,8 @@ def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
         result = floorplan.generate(as_dict(b.home))
         return {**result, "schema": "interior.design.plan.v1",
                 "scope": "home", "saved": False}
+    if b.scope == "project":
+        return general_design.plan(b.project)
     plan = _room_plan(b.room)
     checked = validator.evaluate(plan)
     if not checked["ok"]:
@@ -154,6 +158,27 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
         created = integration.create(as_dict(b.home), title, rank, base_url,
                                      retry_token, source_hash, network_hash)
         return {"scope": "home", **created}
+    if b.scope == "project":
+        proposed = general_design.plan(b.project)
+        if not proposed["ok"]:
+            return {"scope": "project", "ok": False, "saved": False,
+                    "proposal": proposed}
+        if rank != 1:
+            return {"scope": "project", "ok": False, "saved": False,
+                    "error": {"code": "INVALID_VARIANT", "message": "Select the single verified general layout"}}
+        plan = proposed["plan"]
+        if retry_token is None:
+            saved, key = project_store.create_anonymous(
+                plan, title, source_hash=source_hash, network_hash=network_hash)
+        else:
+            key = anonymous_access.derive_retry_key(retry_token)
+            receipt_id = "g" + hashlib.sha256(
+                ("unified:create:project:" + retry_token).encode("utf-8")).hexdigest()
+            saved = project_store.create(
+                plan, title, anonymous_key=key, idempotency_key=receipt_id,
+                source_hash=source_hash, network_hash=network_hash)
+        return {"scope": "project", **integration.summary(saved, base_url),
+                "project_key": key, "plan_basis": plan["plan_basis"]}
     if rank != 1:
         return {"scope": "room", "ok": False, "saved": False,
                 "error": {"code": "INVALID_VARIANT", "message": "A room has one verified proposal"}}
@@ -176,7 +201,8 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
 
 
 def _scope_from_plan(plan: dict) -> str:
-    return "room" if plan.get("plan_scope") == "room" else "home"
+    return ("room" if plan.get("plan_scope") == "room"
+            else "project" if plan.get("plan_scope") == "general" else "home")
 
 
 def get_design(project_id: str, project_key: str, base_url: str = "") -> dict:
