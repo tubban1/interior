@@ -112,6 +112,19 @@ class UnifiedDesignCore(unittest.TestCase):
         self.assertEqual(sofa["appearance"]["material_colors"]["sofa_fabric"], "#AABBCC")
         self.assertIn("sofa_fabric", sofa["appearance_materials"])
 
+    def test_real_study_office_is_a_single_room_with_published_furniture(self):
+        data = brief(furnished=True)
+        data["room"]["room_function"] = "study"
+        data["room"]["furnish_request"] = "书房 书桌 书架 椅子"
+        proposal = u.plan_design(data)
+        self.assertTrue(proposal["ok"], proposal.get("errors"))
+        validated = validator.evaluate(proposal["plan"])
+        self.assertTrue(validated["ok"])
+        self.assertEqual(validated["rooms"][0]["v1_space"]["room_function"], "study")
+        furniture = validated["rooms"][0]["furnishing"]["items"]
+        self.assertGreaterEqual(len(furniture), 1)
+        self.assertTrue(all(x["glb_url"].startswith("https://") for x in furniture))
+
     def test_unified_room_finishes_are_audited_versionable_and_visible_in_3d(self):
         b = brief()
         b["room"]["finishes"] = {
