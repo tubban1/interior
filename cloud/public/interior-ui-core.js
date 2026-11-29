@@ -14,7 +14,7 @@
       rows = walls.filter(w => w.kind === "exterior" && isPoint(w.start_cm) && isPoint(w.end_cm))
         .map(w => ({id: String(w.id), a: w.start_cm, b: w.end_cm,
           length_cm: Number.isFinite(w.length_cm) ? w.length_cm : length(w.start_cm, w.end_cm),
-          curve: w.curve || null}));
+          curve: w.curve || null, mid: w.mid_cm || null}));
     } else if (Array.isArray(outline)) {
       const coords = outline.filter(isPoint);
       if (coords.length > 2 && length(coords[0], coords[coords.length - 1]) < 0.01)
@@ -31,7 +31,8 @@
     if (typeof project !== "function") return [];
     const segments = perimeterSegments(outline, walls);
     if (!segments.length) return [];
-    const points = segments.flatMap(s => [s.a, s.b]);
+    const points = Array.isArray(outline) && outline.length > 2 && outline.every(isPoint)
+      ? outline : segments.flatMap(s => [s.a, s.b]);
     const center = [points.reduce((a, p) => a + p[0], 0) / points.length,
       points.reduce((a, p) => a + p[1], 0) / points.length];
     const offset = opts.offsetPx ?? 22;
@@ -40,14 +41,24 @@
       const a = project(s.a), b = project(s.b), c = project(center);
       if (!Array.isArray(a) || !Array.isArray(b)) return null;
       const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
-      if (d < minPixels) return null; // too small to label at this zoom; source preserved
-      let nx = -dy / d, ny = dx / d;
-      const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      if ((mid[0] - c[0]) * nx + (mid[1] - c[1]) * ny < 0) {nx = -nx; ny = -ny;}
+      if (d < minPixels && (!s.curve || !isPoint(s.mid))) return null;
+      let nx = d ? -dy / d : 0, ny = d ? dx / d : 0;
+      let mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (s.curve && isPoint(s.mid)) {
+        mid = project(s.mid);
+        if (!Array.isArray(mid) || mid.length!==2) return null;
+        const away=[mid[0]-c[0],mid[1]-c[1]],dist=Math.hypot(...away);
+        if(dist>1){nx=away[0]/dist;ny=away[1]/dist;}
+      } else if ((mid[0] - c[0]) * nx + (mid[1] - c[1]) * ny < 0) {
+        nx = -nx; ny = -ny;
+      }
       const p = [mid[0] + nx * offset, mid[1] + ny * offset];
       const text = s.curve?.radius_cm != null
         ? "R " + metres(s.curve.radius_cm) + " · " + metres(s.length_cm)
-        : metres(s.length_cm);
+        : s.curve?.radius_x_cm != null && s.curve?.radius_y_cm != null
+          ? "Rx " + metres(s.curve.radius_x_cm) +
+            " Ry " + metres(s.curve.radius_y_cm) + " · " + metres(s.length_cm)
+          : metres(s.length_cm);
       return {id: s.id, text, mid, pos: p,
         from: [a, b],
         line: [[a[0] + nx * offset, a[1] + ny * offset],

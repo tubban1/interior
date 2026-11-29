@@ -3,6 +3,8 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 import json
 from urllib.parse import urlsplit
+from tests.test_unified_house_scene import house
+from wholehome.house_scene import build as build_house
 
 ROOT = Path(__file__).resolve().parents[1] / "cloud"
 HAND = "imp_" + "0"*32
@@ -55,7 +57,8 @@ def editor_html():
     html=(ROOT/"wholehome/ui/wholehome-card-v1.html").read_text()
     for marker, filename in (
       ("/* INTERIOR_SHARED_UI_CORE */","public/interior-ui-core.js"),
-      ("/* INTERIOR_SHARED_NAVIGATION */","public/interior-navigation.js")):
+      ("/* INTERIOR_SHARED_NAVIGATION */","public/interior-navigation.js"),
+      ("/* INTERIOR_SHARED_HOUSE_VIEW */","public/interior-house-view.js")):
         html=html.replace(marker,(ROOT/filename).read_text())
     return html
 class Handler(BaseHTTPRequestHandler):
@@ -71,6 +74,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url=urlsplit(self.path).path
         if url=="/editor":return self.send(editor_html())
+        if url=="/api/house":return self.send(json.dumps(build_house(house(with_pillar=True))),"application/json")
         if url=="/view/test":return self.send((ROOT/"ui/viewer.html").read_bytes())
         if url=="/v2/view/"+HAND:return self.send((ROOT/"ui/wholehome.html").read_bytes())
         if url.startswith("/api/view/"):

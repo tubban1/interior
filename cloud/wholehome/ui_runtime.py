@@ -12,6 +12,7 @@ CARD = Path(__file__).parent / "ui" / "wholehome-card-v1.html"
 MARKERS = {
     "/* INTERIOR_SHARED_UI_CORE */": ROOT / "public" / "interior-ui-core.js",
     "/* INTERIOR_SHARED_NAVIGATION */": ROOT / "public" / "interior-navigation.js",
+    "/* INTERIOR_SHARED_HOUSE_VIEW */": ROOT / "public" / "interior-house-view.js",
 }
 
 

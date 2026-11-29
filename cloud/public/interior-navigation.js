@@ -23,7 +23,7 @@
     }
     return best;
   }
-  function startPoint(polygons) {
+  function startPoint(polygons, valid = null) {
     const good = (polygons || []).filter(p => Array.isArray(p) && p.length >= 3);
     if (!good.length) return null;
     // Pick a real, roomy interior point, not an AABB midpoint in an L/U void.
@@ -33,7 +33,7 @@
     let best=null;
     for (let ix=1; ix<=15; ix++) for (let iy=1; iy<=15; iy++) {
       const xy=[minX+(maxX-minX)*ix/16,minY+(maxY-minY)*iy/16];
-      if (!insidePolygon(xy,poly)) continue;
+      if (!insidePolygon(xy,poly) || (valid && !valid(xy))) continue;
       const clear=edgeDistanceCm(xy,poly);
       if (!best || clear>best.clear) best={xy,clear};
     }
@@ -41,6 +41,7 @@
   }
   function create(THREE, {
     camera, element, polygons = () => [], obstacles = () => [],
+    isWalkable = null,
     onExit = () => {}, eyeHeightM = 1.62, floorHeightM = 0,
   }) {
     const keys = new Set(), ray = new THREE.Raycaster();
@@ -51,6 +52,7 @@
     const strafe = () => new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
     function isGrounded(x,z) {
       const p=[x*100,-z*100];
+      if (isWalkable) return Boolean(isWalkable(p));
       return polygons().some(poly => insidePolygon(p,poly) || edgeDistanceCm(p,poly)<27);
     }
     function blocked(dx,dz,distance) {
@@ -127,7 +129,7 @@
     }
     function enter({start=null, yawDeg=0} = {}) {
       const floorPolygons = polygons();
-      const point = start || startPoint(floorPolygons);
+      const point = start || startPoint(floorPolygons, isWalkable);
       if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1]) ||
           !isGrounded(point[0]/100,-point[1]/100)) return false;
       previousPosition = camera.position.clone();

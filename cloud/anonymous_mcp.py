@@ -109,7 +109,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
                 response["whole_home"] = {"enabled": True, "mode": "measured_or_concept",
                     "workflow": "plan_home -> create_home -> get_home/edit_home/get_home_scene/undo_home",
-                    "safety": "project_key is secret; viewer_url is signed read-only; never invent measurements"}
+                    "supported_outer_shape": "rectilinear rectangle only in the released Phase 1 home planner",
+                    "required_outline_kind": "Preserve an explicit user-required outer shape including 椭圆形/elliptical. Nonrectilinear shapes return unsupported; never silently substitute a rectangle.",
+                    "unsupported_outer_shapes": ["ellipse", "elliptical", "circle", "circular", "semicircular", "curved"],
+                    "safety": "project_key is secret; viewer_url is signed read-only; never invent measurements; unsupported mandatory shapes are not complete designs"}
             return response
         except Exception as exc:
             return fail(exc)

@@ -22,7 +22,8 @@ label{font-size:11px;font-weight:600;display:grid;gap:3px}select,input,textarea{
 <button id="b2d" type="button" aria-pressed="true" data-i18n="plan2d">2D Plan</button><button id="b3d" type="button" aria-pressed="false" data-i18n="home3d">3D Home</button><button id="bWalk" type="button" aria-pressed="false" data-i18n="firstPerson">First-person</button>
 <button id="reload" type="button" data-i18n="refresh">Refresh</button><button id="undo" type="button" disabled data-i18n="undo">Undo</button><button id="open" type="button" disabled data-i18n="fullscreen">Open 3D</button>
 </div>
-<div class="layout"><div class="stage"><canvas id="plan" width="800" height="500" aria-label="Select rooms and openings" data-i18n-aria="planAria"></canvas><div id="three"></div><div class="hint" data-i18n="hint">cm · All edits are verified before saving</div></div>
+<section id="houseStage" hidden style="display:none" aria-label="Interior House floor plan and 3D view"></section>
+<div class="layout" id="roomHomeLayout"><div class="stage"><canvas id="plan" width="800" height="500" aria-label="Select rooms and openings" data-i18n-aria="planAria"></canvas><div id="three"></div><div class="hint" data-i18n="hint">cm · All edits are verified before saving</div></div>
 <aside>
 <h2 data-i18n="checksTitle">Design checks</h2><details id="gateDetails"><summary id="gateSummary" data-i18n="checkPending">⚠ Check pending</summary><div id="checks"></div></details><div id="info" data-i18n="createFirst">Create a home to start.</div>
 <h2 data-i18n="openingsTitle">Doors & windows</h2>
@@ -43,10 +44,11 @@ label{font-size:11px;font-weight:600;display:grid;gap:3px}select,input,textarea{
 </aside></div></main>
 <script>/* INTERIOR_SHARED_UI_CORE */</script>
 <script>/* INTERIOR_SHARED_NAVIGATION */</script>
+<script>/* INTERIOR_SHARED_HOUSE_VIEW */</script>
 <script>
 "use strict";(()=>{
 const $=id=>document.getElementById(id);let scene=null,plan=null,projectId=null,key=null,selectedDoor="",selectedRoom="",selectedItem="",busy=false,mode="2d",renderer=null,transform=null;
-let navigation=null,threeOrbit=null,threeClock=null;
+let navigation=null,threeOrbit=null,threeClock=null,houseUI=null,housePreview=null;
 
 const WORDS={
   en:{
@@ -106,7 +108,34 @@ function note(code,bad=false,args={}){lastNotice={code,bad,args};showNotice();}
 function err(r){return r?.error?.message||r?.error?.code||r?.reason||t("invalid");}
 function editable(){return Boolean(scene&&projectId&&key&&!busy);}
 function buttons(){$("saveDoor").disabled=!(editable()&&selectedDoor);$("saveItem").disabled=!(editable()&&scene?.items?.some(i=>i.editable&&i.id===selectedItem&&i.room_id===selectedRoom));$("saveRoom").disabled=!(editable()&&selectedRoom&&$("furnish").value.trim());$("undo").disabled=!(editable()&&scene.revision>1);$("reload").disabled=!editable();$("open").disabled=!scene?.viewer_url;}
-function sceneData(raw){const r=unwrap(raw);if(!r||typeof r!=="object")return;if(r.project_key&&r.project_id){projectId=r.project_id;key=r.project_key;void refresh();return;}if(r.schema!=="interior.wholehome.scene.v2")return;scene=r;projectId=r.project_id||projectId;populate();draw();if(mode==="3d"||mode==="walk")void render3d();buttons();}
+function sceneData(raw){
+ const r=unwrap(raw);
+ if(!r||typeof r!=="object")return;
+ if(r.schema==="interior.house.scene.v1"){
+   // Same verified editor shell, House is geometry-only and NEVER writable.
+   // Do not fabricate project credentials or call the single-floor edit API.
+   houseUI?.dispose();houseUI=null;
+   try{houseUI=globalThis.InteriorHouseView.mount($("houseStage"),r);}
+   catch(e){note("embedded3dFailed",true,{reason:String(e.message||e)});return;}
+   housePreview=r;scene=null;projectId=null;key=null;
+   $("houseStage").hidden=false;$("houseStage").style.display="block";
+   $("roomHomeLayout").style.display="none";
+   for(const id of ["b2d","b3d","bWalk","reload","undo","open"])
+     $(id).style.display="none";
+   $("status").textContent="House · Geometry verified only · Not saved";
+   buttons();return;
+ }
+ if(r.project_key&&r.project_id){projectId=r.project_id;key=r.project_key;void refresh();return;}
+ if(r.schema!=="interior.wholehome.scene.v2")return;
+ if(houseUI){houseUI.dispose();houseUI=null;housePreview=null;
+   $("houseStage").hidden=true;$("houseStage").style.display="none";
+   $("roomHomeLayout").style.display="grid";
+   for(const id of ["b2d","b3d","bWalk","reload","undo","open"])
+     $(id).style.display="";
+ }
+ scene=r;projectId=r.project_id||projectId;populate();draw();
+ if(mode==="3d"||mode==="walk")void render3d();buttons();
+}
 function inputData(raw){const a=raw?.arguments||raw;if(a?.project_id&&a?.project_key){projectId=a.project_id;key=a.project_key;buttons();}}
 function bounds(){const p=(scene?.rooms||[]).flatMap(r=>r.outline_cm||[]);if(!p.length)return null;return {xmin:Math.min(...p.map(x=>x[0])),xmax:Math.max(...p.map(x=>x[0])),ymin:Math.min(...p.map(x=>x[1])),ymax:Math.max(...p.map(x=>x[1]))};}
 let projection=null;

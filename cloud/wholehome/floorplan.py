@@ -58,6 +58,22 @@ def parse_brief(brief: dict):
     """Return (normalised brief, None) or (None, (status, errors))."""
     if not isinstance(brief, dict) or brief.get("schema") != BRIEF_SCHEMA:
         return None, ("invalid", [_err("INVALID_SCHEMA", f"schema must be {BRIEF_SCHEMA}")])
+    # Mandatory user geometry is a contract, not a planner scoring hint.
+    # This guard also covers direct internal callers that bypass Pydantic.
+    # Never produce a rectangular concept and present it as an ellipse.
+    required_outline_kind = brief.get("required_outline_kind")
+    accepted_kinds = {"rectilinear", "ellipse", "elliptical", "circle", "circular",
+                      "semicircular", "curved"}
+    if required_outline_kind is not None and required_outline_kind not in accepted_kinds:
+        return None, ("invalid", [_err("INVALID_REQUIRED_OUTLINE_KIND",
+            "Unknown mandatory outline kind", required_outline_kind=required_outline_kind)])
+    if required_outline_kind in accepted_kinds - {"rectilinear"}:
+        return None, ("unsupported", [_err(
+            "CURVED_OUTLINE_UNSUPPORTED",
+            "The mandatory outer outline cannot currently be modeled faithfully; "
+            "no rectangular or stepped substitute has been created",
+            required_outline_kind=required_outline_kind,
+            substitution_requires_explicit_user_consent=True)])
     bid = brief.get("id", "brief")
     if not isinstance(bid, str) or not re.match(r"^[a-z][a-z0-9_]{0,31}$", bid):
         return None, ("invalid", [_err("INVALID_BRIEF_ID", "id must match ^[a-z][a-z0-9_]{0,31}$")])

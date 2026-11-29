@@ -1,4 +1,4 @@
-"""Unified public MCP: one design system for a room or a multi-room home.
+"""Unified public MCP: one design system for Room, Home and House.
 
 Enabled only behind INTERIOR_UNIFIED_ENABLED, with the old tool registry not
 registered. One shared project store (wholehome_projects), auth/revisions and
@@ -19,6 +19,7 @@ import catalog_discovery
 import engine
 import unified_design as design
 from wholehome import source_guard
+from wholehome.curved_geometry import CurveError
 from wholehome.input_contract import HomeOperation, as_dict
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -33,7 +34,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         "json_response": True,
         "streamable_http_path": "/mcp",
         "instructions": (
-            "World2 Interior is ONE system. Users do not need to choose "
+            "World2 Interior is ONE Room/Home/House system. Users do not need to choose "
             "internal tools or V1/V2. For arbitrary interior/spatial projects "
             "(homes, workshops, offices, shops, studios, etc.), the Agent "
             "interprets intent and forms an explicit project program with "
@@ -48,12 +49,25 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "and room/door safety. Mandatory constraints that cannot be "
             "validated go to mandatory_unverified, BLOCKING creation. "
             "Do not silently rename commercial uses to residential uses. "
+            "For an entire multi-storey House use scope=house and a real "
+            "interior.realworld.site.v1 site with storeys, explicit voids, "
+            "structural obstacles and linked stair/lift/ramp footprint. "
+            "plan_design will validate genuine 3D floor and wall meshes and "
+            "display the House in the SAME card, with level selection. "
+            "This is GEOMETRY ONLY: until real stairs, fixtures and "
+            "project save/undo pass QA, create_design must reject House "
+            "persistence; never call a preview a completed House. "
             "scope=room is a convenience for one measured room; scope=home "
             "is the existing residential template planner, not the generic "
             "path. Call plan_design before create_design. An invalid result "
             "is never a finished design. No invented real measurements, "
             "unverified national building-code compliance, fake GLBs, or "
-            "silent approximations of curved measured outlines. "
+            "silent approximations of elliptical, circular, semicircular "
+            "or other mandatory curved outer outlines. A user's 椭圆形 "
+            "explicitly means required_outline_kind=elliptical. Always "
+            "preserve mandatory shape in structured requests; if unsupported, "
+            "return unsupported, not a rectangular success. A rectangle or "
+            "stepped approximation needs fresh explicit user consent. "
             "Keep project_key secret; never place it in narrative or URLs. "
             "Re-read latest expected_revision before edit_design. "
         ),
@@ -68,6 +82,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                                openWorldHint=False)
 
     def fail(exc: Exception) -> dict[str, Any]:
+        if isinstance(exc, CurveError):
+            return {"ok": False, "saved": False, "status": "invalid",
+                    "error": {"code": exc.code, "message": str(exc)[:200]}}
         if isinstance(exc, engine.CloudError):
             return {"ok": False, "saved": False,
                     "error": {"code": exc.code, "message": str(exc)[:180]}}
@@ -78,8 +95,8 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         return await asyncio.to_thread(fn, *params)
 
     @service.resource(
-        EDITOR_URI, name="Interior unified room and home editor",
-        description="Single interactive 2D/3D editor for one room or a complete home",
+        EDITOR_URI, name="Interior unified Room / Home / House editor",
+        description="One Interior editor for Room, Home, and verified multi-storey House geometry",
         mime_type="text/html;profile=mcp-app",
         meta={"ui": {"prefersBorder": True,
                      "csp": {"connectDomains": [
@@ -115,6 +132,16 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                 "room": {"dimension_basis": "clear_internal_cm",
                          "room_types": ["living", "dining", "bedroom", "study", "multi_use"]},
                 "home": {"mode": "legacy residential automatic topology planner"},
+                "house": {
+                    "mode": "real multi-storey geometry preview only",
+                    "input_schema": "interior.realworld.site.v1",
+                    "renderer": "same native Interior card; level selector and 2D/3D",
+                    "verified": ["analytic boundaries", "floor meshes with voids",
+                                 "real walls", "verified vertical connector footprints"],
+                    "not_verified": ["3D stair walking", "door/window placement",
+                                     "furniture GLBs", "save/undo", "building-code compliance"],
+                    "saved": False,
+                },
                 "project": {
                     "domain": "open semantic purposes, no room-type whitelist",
                     "agent_input": "interior.general.program.v1",
@@ -129,11 +156,13 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "storage": "one project/revision store; no new legacy V1 drafts",
             "auto_routing": {
                 "arbitrary_spatial_project": "project",
+                "whole_multilevel_building": "house",
                 "single_existing_room": "room",
                 "residential_preset_optional": "home",
                 "user_needs_tool_names": False,
             },
-            "unsupported": ["curved/semicircular measured outlines",
+            "unsupported": ["saving or editing multi-level House projects",
+                             "curved Room/Home persistence; House geometry preview is supported",
                              "text-only geometry generation inside deterministic core",
                              "national building-code certification",
                              "unpublished GLB assets", "unverified mandatory constraints"],
@@ -143,7 +172,8 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
 
     @service.tool(
         name="plan_design", title="Plan any agent-specified interior spatial program",
-        description="General read-only planning. For arbitrary spatial uses supply scope=project and project.schema=interior.general.program.v1 with user-intent purposes, cm polygons and explicit connections; no list of permitted building types. Agent proposes geometry; Interior validates real walls/doors/furniture. Coordinates are concept unless supplied measured. Do not invent compliance or silently approximate a curved outline.",
+        description="Read-only Room/Home/House planning in one Interior UI. For House supply scope=house and house.schema=interior.realworld.site.v1 with real storey elevations, analytic envelopes, voids and explicit stair/lift/ramp connectors. House returns geometry-only preview (no invented models, save or construction certification). For arbitrary single-level uses supply scope=project. Mandatory curved/elliptical constraints must remain explicit. Never substitute a rectangle.",
+        meta={"ui": {"resourceUri": EDITOR_URI}},
         annotations=marks("Plan design", readonly=True))
     async def plan_design(brief: design.UnifiedDesignBrief) -> dict[str, Any]:
         try:
@@ -153,7 +183,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
 
     @service.tool(
         name="create_design", title="Create a private Interior project",
-        description="Create a verified room, home, or arbitrary-purpose general spatial project in one revision store after plan_design succeeds. Use scope=project for agent-authored spatial programs. Never expose returned project_key or silently waive constraints.",
+        description="Create verified Room/Home/one-level project in the shared revision store after plan_design. Multi-storey House presently supports only geometry preview; create_design(scope=house) returns HOUSE_PERSISTENCE_NOT_VERIFIED, never invents a saved House. Keep keys private.",
         meta={"ui": {"resourceUri": EDITOR_URI}},
         annotations=marks("Create Interior project"))
     async def create_design(brief: design.UnifiedDesignBrief, title: str = "",
