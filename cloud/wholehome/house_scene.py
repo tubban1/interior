@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from .curved_geometry import Boundary, CurveError
 from .realworld_profile import SCHEMA as SITE_SCHEMA, audit
+from .house_stairs import validate_stair
 
 SCHEMA = "interior.house.scene.v1"
 MAX_PREVIEW_TRIANGLES = 24_000
@@ -120,12 +121,22 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
     connector_specs = {c["id"]: c for c in site["vertical_connections"]}
     connections = []
     for row in result["vertical_connections"]:
-        footprint = _surface(connector_specs[row["id"]]["footprint"])
+        source = connector_specs[row["id"]]
+        footprint = _surface(source["footprint"])
         coordinate_origins.add(footprint["coordinate_basis"])
+        explicit_stair = validate_stair(source, site)
+        if explicit_stair is not None:
+            coordinate_origins.add(explicit_stair["coordinate_basis"])
+            triangle_count += len(explicit_stair["mesh"]["triangles"])
+            if triangle_count > MAX_PREVIEW_TRIANGLES:
+                raise CurveError("HOUSE_PREVIEW_GEOMETRY_LIMIT",
+                                 "3D stair needs more than 24,000 triangles")
         connections.append({**row, **{
             "outline_cm": footprint["outline_cm"],
             "kind": row["kind"],
-            "geometry_status": "footprint_and_landings_only",
+            "geometry_status": ("real_straight_treads_validated" if explicit_stair
+                                else "footprint_and_landings_only"),
+            "stair": explicit_stair,
         }})
     return {
         "schema": SCHEMA, "ok": True, "saved": False,
@@ -141,7 +152,9 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
         "totals": result["totals"],
         "jurisdiction": result["jurisdiction"],
         "outstanding_gates": result["outstanding_gates"],
-        "warning": ("Validated physical floors, wall envelopes, holes and vertical "
-                    "connection footprints only. No real 3D stair treads, furniture "
-                    "layout, door/window placement, save/undo or code compliance."),
+        "warning": ("Verified structural floor geometry, explicit connector footprints, "
+                    "and only source-declared physically validated straight stair "
+                    "treads. Stair geometry does NOT certify railings/headroom/building "
+                    "code or imply missing steps are modeled. Furniture, room "
+                    "layout, doors/windows and full compliance are not verified."),
     }

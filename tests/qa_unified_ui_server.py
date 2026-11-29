@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 from urllib.parse import urlsplit
 from tests.test_unified_house_scene import house
+from tests.test_house_stair_geometry import stair_site
 from wholehome.house_scene import build as build_house
 
 ROOT = Path(__file__).resolve().parents[1] / "cloud"
@@ -58,6 +59,7 @@ def editor_html():
     for marker, filename in (
       ("/* INTERIOR_SHARED_UI_CORE */","public/interior-ui-core.js"),
       ("/* INTERIOR_SHARED_NAVIGATION */","public/interior-navigation.js"),
+      ("/* INTERIOR_SHARED_HOUSE_TRAVERSE */","public/interior-house-traverse.js"),
       ("/* INTERIOR_SHARED_HOUSE_VIEW */","public/interior-house-view.js")):
         html=html.replace(marker,(ROOT/filename).read_text())
     return html
@@ -75,6 +77,7 @@ class Handler(BaseHTTPRequestHandler):
         url=urlsplit(self.path).path
         if url=="/editor":return self.send(editor_html())
         if url=="/api/house":return self.send(json.dumps(build_house(house(with_pillar=True))),"application/json")
+        if url=="/api/stair-house":return self.send(json.dumps(build_house(stair_site())),"application/json")
         if url=="/view/test":return self.send((ROOT/"ui/viewer.html").read_bytes())
         if url=="/v2/view/"+HAND:return self.send((ROOT/"ui/wholehome.html").read_bytes())
         if url.startswith("/api/view/"):
