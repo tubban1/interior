@@ -52,6 +52,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "For an entire multi-storey House use scope=house and a real "
             "interior.realworld.site.v1 site with storeys, explicit voids, "
             "structural obstacles and linked stair/lift/ramp footprint. "
+            "For authored indoor spaces supply room_layout.spaces on each storey "
+            "and required_features including room_topology. This verifies per-floor "
+            "topology and usable areas, not partition meshes or egress. "
             "plan_design will validate genuine 3D floor and wall meshes and "
             "display the House in the SAME card, with level selection. "
             "House structural geometry can be saved in the same private "
@@ -142,9 +145,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                     "input_schema": "interior.realworld.site.v1",
                     "renderer": "same native Interior card; level selector and 2D/3D",
                     "verified": ["analytic boundaries", "floor meshes with voids",
-                                 "real walls", "verified vertical connector footprints"],
+                                 "real exterior walls", "verified vertical connector footprints",
+                                 "optional authored per-floor room topology and usable areas"],
                     "not_verified": ["3D stair walking without explicit verified stair_run",
-                                     "door/window placement", "furniture GLBs",
+                                     "interior partition meshes", "room egress", "door/window placement", "furniture GLBs",
                                      "building-code compliance"],
                     "saved": True,
                     "storage": "same private wholehome_projects with revisions and undo",

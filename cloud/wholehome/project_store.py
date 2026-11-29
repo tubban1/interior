@@ -115,7 +115,10 @@ def _evaluate_ok(plan):
             "status":"geometry_validated_only","full_3d_complete":False,
             "release_approved":False,
             "levels":[{"id":l["id"],"elevation_cm":l["elevation_cm"],
-                       "shape":l["shape"],"floor_area_m2":l["floor_area_m2"]}
+                       "shape":l["shape"],"floor_area_m2":l["floor_area_m2"],
+                       **({"room_topology_status":l["room_graph"]["status"],
+                           "room_count":len(l["room_graph"]["rooms"])}
+                          if "room_graph" in l else {})}
                       for l in preview["levels"]],
             "vertical_connections":[{
                 "id":c["id"],"from":c["from"],"to":c["to"],

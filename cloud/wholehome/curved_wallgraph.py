@@ -15,7 +15,7 @@ import re
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
-from .curved_geometry import Boundary, CurveError
+from .curved_geometry import Boundary, CurveError, Primitive
 from .curved_mesh import floor_mesh, wall_mesh
 
 SCHEMA = "interior.curved.project.v1"
@@ -29,9 +29,9 @@ def _fail(code: str, message: str):
     raise CurveError(code, message)
 
 
-def _poly(boundary: Boundary) -> Polygon:
+def _poly(boundary: Boundary, *, minimum_area_cm2: float = 1000) -> Polygon:
     p = Polygon(boundary.outline_cm(0.25))
-    if p.is_empty or not p.is_valid or p.area < 1000:
+    if p.is_empty or not p.is_valid or p.area < minimum_area_cm2:
         _fail("INVALID_CURVED_POLYGON", "curved boundary has invalid sampled topology")
     sample_error = abs(p.area - boundary.area_m2 * 10000) / (boundary.area_m2 * 10000)
     if sample_error > 0.001:
@@ -39,7 +39,47 @@ def _poly(boundary: Boundary) -> Polygon:
     return p
 
 
-def build(project: dict, *, meshes: bool = False) -> dict:
+def _atomic_wall_parts(boundary: Boundary, segments: list, line_endpoints: tuple):
+    """Split straight walls at exact shared endpoints, including T-junctions.
+
+    Analytic arcs remain unchanged; their partial-overlap normalization is a
+    separate gate. Never snap an offset or non-collinear wall onto another.
+    """
+    for primitive, raw in zip(boundary.primitives, segments):
+        if primitive.kind != "line":
+            yield primitive, raw
+            continue
+        ax, ay = primitive.start
+        bx, by = primitive.end
+        dx, dy = bx - ax, by - ay
+        length = math.hypot(dx, dy)
+        cuts = [0.0, 1.0]
+        for x, y in line_endpoints:
+            if not (min(ax, bx)-1e-6 <= x <= max(ax, bx)+1e-6 and
+                    min(ay, by)-1e-6 <= y <= max(ay, by)+1e-6):
+                continue
+            if abs((x-ax)*dy-(y-ay)*dx)/length > 1e-6:
+                continue
+            t = ((x-ax)*dx+(y-ay)*dy)/(length*length)
+            if 0.01/length < t < 1-0.01/length:
+                cuts.append(t)
+        cuts.sort()
+        distinct = [cuts[0]]
+        for t in cuts[1:]:
+            if (t-distinct[-1])*length > 1e-6:
+                distinct.append(t)
+        if len(distinct) == 2:
+            yield primitive, raw
+            continue
+        for a, b in zip(distinct, distinct[1:]):
+            if (b-a)*length <= 0.01:
+                _fail("CURVED_WALL_SPLIT_TOO_SMALL", "shared wall breakpoints are too close")
+            part = {"kind": "line", "start_cm": list(primitive.point(a)),
+                    "end_cm": list(primitive.point(b))}
+            yield Primitive.parse(part), part
+
+
+def build(project: dict, *, meshes: bool = False, excluded_boundaries: tuple = ()) -> dict:
     """Validate connected analytic room boundaries inside a real curved shell.
 
     Each indoor room must supply its own analytic closed boundary. All rooms
@@ -51,6 +91,24 @@ def build(project: dict, *, meshes: bool = False) -> dict:
         _fail("INVALID_CURVED_PROJECT_SCHEMA", f"expected {SCHEMA}")
     shell = Boundary.parse(project.get("residential_shell"))
     shell_poly = _poly(shell)
+    # House passes only already audited void/obstacle source. Recheck the
+    # exclusion geometry here so the shared room graph cannot overstate area.
+    if excluded_boundaries and meshes:
+        _fail("CURVED_EXCLUDED_MESH_UNSUPPORTED", "room mesh with excluded areas is not implemented")
+    exclusions = []
+    for raw in excluded_boundaries:
+        excluded = Boundary.parse(raw, min_area_cm2=100)
+        ep = _poly(excluded, minimum_area_cm2=99)
+        if ep.difference(shell_poly.buffer(_TOPOLOGY_TOL_CM)).area > 1:
+            _fail("CURVED_EXCLUSION_OUTSIDE", "excluded area lies outside the shell")
+        if any(ep.intersection(previous).area > 1 for _, previous in exclusions):
+            _fail("CURVED_EXCLUSION_OVERLAP", "excluded areas overlap")
+        exclusions.append((excluded, ep))
+    excluded_area_m2 = sum(b.area_m2 for b, _ in exclusions)
+    usable_shell = shell_poly.difference(unary_union([ep for _, ep in exclusions])) if exclusions else shell_poly
+    usable_area_m2 = shell.area_m2 - excluded_area_m2
+    if usable_area_m2 <= 0:
+        _fail("CURVED_NO_USABLE_AREA", "excluded areas exhaust the shell")
     specs = project.get("spaces")
     if not isinstance(specs, list) or not 1 <= len(specs) <= _MAX_SPACES:
         _fail("INVALID_CURVED_SPACES", "must provide 1..24 analytic spaces")
@@ -59,6 +117,7 @@ def build(project: dict, *, meshes: bool = False) -> dict:
         _fail("INVALID_CURVED_WALL_THICKNESS", "wall thickness must be 5..60 cm")
     by_id = {}
     indoor = []
+    source_indoor = []
     outside = []
     for item in specs:
         if not isinstance(item, dict):
@@ -74,9 +133,23 @@ def build(project: dict, *, meshes: bool = False) -> dict:
             _fail("INVALID_CURVED_PURPOSE", "space purpose is required")
         boundary = Boundary.parse(item.get("boundary"))
         poly = _poly(boundary)
+        room_excluded_area_m2 = 0.0
         if category == "indoor":
             if poly.difference(shell_poly.buffer(_TOPOLOGY_TOL_CM)).area > 1.0:
                 _fail("CURVED_ROOM_OUTSIDE_SHELL", f"{sid} is not inside the residence")
+            source_indoor.append((sid, poly))
+            contained = []
+            for eb, ep in exclusions:
+                if poly.intersection(ep).area <= 1:
+                    continue
+                if ep.difference(poly).area > 1:
+                    _fail("CURVED_ROOM_CROSSES_EXCLUSION", f"{sid} crosses a structural exclusion")
+                contained.append(ep)
+                room_excluded_area_m2 += eb.area_m2
+            if contained:
+                poly = poly.difference(unary_union(contained))
+            if poly.is_empty or poly.geom_type != "Polygon" or poly.area < 1000:
+                _fail("CURVED_ROOM_USABLE_FOOTPRINT_INVALID", f"{sid} has no connected usable footprint")
             indoor.append((sid, poly))
         else:
             if poly.intersection(shell_poly.buffer(-_TOPOLOGY_TOL_CM)).area > 1.0:
@@ -90,34 +163,40 @@ def build(project: dict, *, meshes: bool = False) -> dict:
         by_id[sid] = {
             "id": sid, "purpose": purpose, "category": category,
             "boundary": boundary, "poly": poly,
-            "gross_area_m2": boundary.area_m2,
+            "gross_area_m2": boundary.area_m2 - room_excluded_area_m2,
+            "excluded_area_m2": room_excluded_area_m2,
             "net_area_m2": round(poly.buffer(-wall_thickness_cm / 2).area / 10000, 5),
         }
 
     if not indoor:
         _fail("NO_INDOOR_SPACES", "residential shell must contain indoor rooms")
-    for rows in (indoor, outside):
+    for rows in (source_indoor, outside):
         for idx, (a, ap) in enumerate(rows):
             for b, bp in rows[idx + 1:]:
                 if ap.intersection(bp).area > 1.0:
                     _fail("CURVED_ROOM_OVERLAP", f"spaces {a} and {b} overlap physically")
     union = unary_union([p for _, p in indoor])
-    delta = shell_poly.symmetric_difference(union).area
-    if delta / shell_poly.area > _AREA_CLOSURE_TOL:
+    delta = usable_shell.symmetric_difference(union).area
+    if delta / usable_shell.area > _AREA_CLOSURE_TOL:
         _fail("CURVED_ROOM_TILING", "indoor rooms do not tile the curved shell")
     # Use analytic source areas for the actual total, not the shell bounding box.
     sum_analytic = sum(by_id[sid]["gross_area_m2"] for sid, _ in indoor)
-    if abs(sum_analytic - shell.area_m2) / shell.area_m2 > _AREA_CLOSURE_TOL:
+    if abs(sum_analytic - usable_area_m2) / usable_area_m2 > _AREA_CLOSURE_TOL:
         _fail("CURVED_ROOM_AREA_CLOSURE", "sum of indoor analytic areas differs from shell")
 
     # One physical wall per geometrically identical analytic line/arc,
     # even when two room boundaries specify opposite traversal directions.
     # The original analytic source survives in wall.geometry, not a rectangle.
     wall_registry = {}
-    for index, item in enumerate(specs):
+    line_endpoints = tuple(sorted({
+        point for row in by_id.values()
+        for primitive in row["boundary"].primitives if primitive.kind == "line"
+        for point in (primitive.start, primitive.end)
+    }))
+    for item in specs:
         sid = item["id"]
         boundary = by_id[sid]["boundary"]
-        for primitive, raw in zip(boundary.primitives, item["boundary"]["segments"]):
+        for primitive, raw in _atomic_wall_parts(boundary, item["boundary"]["segments"], line_endpoints):
             trace = tuple(tuple(round(float(v), 3) for v in primitive.point(t))
                           for t in (0, 0.25, 0.5, 0.75, 1))
             key = (primitive.kind, min(trace, tuple(reversed(trace))))
@@ -205,6 +284,7 @@ def build(project: dict, *, meshes: bool = False) -> dict:
     rooms = [
         {"id": sid, "purpose": data["purpose"], "category": data["category"],
          "area_m2": round(data["gross_area_m2"], 5),
+         "excluded_area_m2": round(data["excluded_area_m2"], 5),
          "net_area_m2": data["net_area_m2"],
          "boundary": project["spaces"][i]["boundary"],
          "outline_render_cm": data["boundary"].outline_cm(0.5)}
@@ -216,7 +296,9 @@ def build(project: dict, *, meshes: bool = False) -> dict:
         "residential_shell": project["residential_shell"],
         "gross_indoor_area_m2": round(shell.area_m2, 5),
         "gross_terrace_area_m2": round(sum(by_id[sid]["gross_area_m2"] for sid, _ in outside), 5),
-        "area_closure_error_ratio": round(delta / shell_poly.area, 6),
+        "usable_indoor_area_m2": round(usable_area_m2, 5),
+        "excluded_area_m2": round(excluded_area_m2, 5),
+        "area_closure_error_ratio": round(delta / usable_shell.area, 6),
         "rooms": rooms, "shared_wall_adjacencies": adjacencies,
         "walls": [{k: v for k, v in wall.items() if k != "_primitive"}
                   for wall in sorted(wall_registry.values(), key=lambda w: w["id"])],

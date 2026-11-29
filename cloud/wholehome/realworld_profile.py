@@ -25,7 +25,7 @@ SCHEMA = "interior.realworld.site.v1"
 _ID = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
 _SUPPORTED = frozenset({
     "non_orthogonal", "concave", "curved", "internal_void",
-    "fixed_obstacles", "multi_storey", "vertical_connector", "non_axis_aligned",
+    "fixed_obstacles", "multi_storey", "vertical_connector", "non_axis_aligned", "room_topology",
 })
 _MAX_STOREYS = 12
 _MAX_OBSTACLES = 128
@@ -262,6 +262,27 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             "fixed_obstacles": [{"id": eid, "kind": role, "area_m2": round(g.area_m2, 5)}
                                 for eid, role, g, _ in obstacles],
         }
+        if "room_layout" in item:
+            from . import curved_wallgraph
+            layout = item["room_layout"]
+            if not isinstance(layout, dict) or set(layout) - {"spaces", "wall_thickness_cm"}:
+                _fail("INVALID_HOUSE_ROOM_LAYOUT", "room_layout requires spaces and optional wall thickness")
+            spaces = layout.get("spaces")
+            if not isinstance(spaces, list) or any(
+                    not isinstance(room, dict) or set(room) != {"id", "purpose", "category", "boundary"}
+                    or room.get("category") != "indoor" for room in spaces):
+                _fail("INVALID_HOUSE_ROOM_LAYOUT", "House room_layout only accepts explicit indoor spaces")
+            graph = curved_wallgraph.build({
+                "schema": curved_wallgraph.SCHEMA,
+                "residential_shell": item["envelope"],
+                "spaces": spaces,
+                "wall_thickness_cm": layout.get("wall_thickness_cm", 20),
+            }, excluded_boundaries=tuple(entry["boundary"] for entry in void_specs + fixed_specs))
+            graph["level_id"] = sid
+            graph["status"] = "room_topology_validated_only"
+            graph["partition_mesh_verified"] = False
+            graph["egress_verified"] = False
+            levels[sid]["room_graph"] = graph
         geometries[sid] = {
             "floor": floor,
             "usable": usable,
@@ -381,6 +402,8 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             visited = new
         if visited != set(levels):
             _fail("REALWORLD_LEVELS_DISCONNECTED", "storeys need explicit connected stairs/lifts/ramps")
+    if all("room_graph" in row for row in levels.values()):
+        features.add("room_topology")
     missing = sorted(set(required) - features)
     if missing:
         _fail("REALWORLD_REQUIRED_FEATURE_MISSING", "required features absent: " + ", ".join(missing))

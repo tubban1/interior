@@ -50,8 +50,9 @@ class UnifiedDesignBrief(BaseModel):
     project: general_design.GeneralProgram | None = None
     house: dict | None = Field(default=None, description=(
         "Typed interior.realworld.site.v1 architectural floors, voids and "
-        "vertical connection geometry. House saves structural source/versions "
-        "but cannot claim verified rooms, fixtures or building-code approval."))
+        "vertical connection geometry. Optional per-storey room_layout contains explicit "
+        "analytic indoor spaces. House validates source topology but cannot claim "
+        "room partition meshes, fixtures, egress or building-code approval."))
     # Explicit evidence of a mandatory unsupported shape must not disappear.
     required_outline_kind: Literal["rectilinear", "ellipse", "elliptical", "circle",
                                    "circular", "curved", "semicircular"] | None = Field(
@@ -258,8 +259,8 @@ def _house_summary(saved: dict) -> dict:
             "levels":r["levels"],"totals":r["totals"],
             "outstanding_gates":r["outstanding_gates"],
             "viewer_url":None,
-            "warning":"Stored House architectural geometry only; no invented stair compliance, "
-                      "rooms, doors, window fixtures or furniture."}
+            "warning":"Stored House geometry and optional room topology only; no verified "
+                      "interior partition meshes, egress, doors, windows or furniture."}
 
 
 def get_design(project_id: str, project_key: str, base_url: str = "") -> dict:

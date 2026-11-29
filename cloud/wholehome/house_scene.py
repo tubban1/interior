@@ -56,8 +56,16 @@ def _validate_site_input(site):
     _check_keys(site.get("jurisdiction"),{"country","locality"},"jurisdiction")
     for i,level in enumerate(site.get("storeys",[]) if isinstance(site.get("storeys"),list) else []):
         _check_keys(level,{"id","elevation_cm","clear_height_cm",
-                           "envelope","voids","fixed_obstacles"},f"storeys[{i}]")
+                           "envelope","voids","fixed_obstacles","room_layout"},f"storeys[{i}]")
         _check_boundary(level.get("envelope"),f"storeys[{i}].envelope")
+        if "room_layout" in level:
+            layout=level["room_layout"]
+            _check_keys(layout,{"spaces","wall_thickness_cm"},f"storeys[{i}].room_layout")
+            if not isinstance(layout.get("spaces"),list):
+                raise CurveError("INVALID_HOUSE_ROOM_LAYOUT","spaces must be an array")
+            for j,room in enumerate(layout["spaces"]):
+                _check_keys(room,{"id","purpose","category","boundary"},f"rooms[{j}]")
+                _check_boundary(room.get("boundary"),f"rooms[{j}].boundary")
         for field in ("voids","fixed_obstacles"):
             for j,obj in enumerate(level.get(field,[]) if isinstance(level.get(field),list) else []):
                 _check_keys(obj,{"id","kind","boundary"},f"{field}[{j}]")
@@ -163,7 +171,11 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
             if triangle_count > MAX_PREVIEW_TRIANGLES:
                 raise CurveError("HOUSE_PREVIEW_GEOMETRY_LIMIT",
                                  "3D preview requires more than 24,000 triangles")
+        graph=s.get("room_graph")
+        if graph:
+            coordinate_origins.update(room["boundary"]["coordinate_basis"] for room in graph["rooms"])
         levels.append({
+            **({"room_graph":graph} if graph else {}),
             "id": s["id"], "name": s["id"].replace("_", " ").title(),
             "elevation_cm": s["elevation_cm"], "clear_height_cm": s["clear_height_cm"],
             "gross_area_m2": s["gross_area_m2"], "floor_area_m2": s["floor_area_m2"],
@@ -241,6 +253,7 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
         "outstanding_gates": result["outstanding_gates"],
         "warning": ("Validated architecture, with 3D stair treads ONLY when an "
                     "explicit straight stair run passes geometry checks. "
-                    "No invented furniture, room partitions or door/window layout; "
+                    "Optional room topology is data-only; interior partition meshes, egress, "
+                    "door/window layout and furniture are not verified; "
                     "stair handrails and local building-code compliance unverified."),
     }
