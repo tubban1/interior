@@ -235,6 +235,40 @@ class RealWorldGeometryAudit(unittest.TestCase):
         self.assertEqual(result["storeys"][0]["shape"]["family"], "orthogonal_convex")
         self.assertAlmostEqual(result["totals"]["floor_area_m2"], 80, places=5)
 
+    def test_affine_rotation_translation_and_mirror_across_shapes(self):
+        random_source = random.Random(20261129)
+        # Regression property: exact floor area and concavity must survive
+        # arbitrary global orientation and coordinate offsets. Templates
+        # are not regenerated; original analytic edges are transformed.
+        for family in ("l_shape", "u_shape", "t_shape", "trapezoid", "oblique_concave"):
+            original = SHAPES[family][0]
+            area = audit(site(original))["totals"]["floor_area_m2"]
+            for trial in range(20):
+                angle = math.radians(random_source.uniform(-175, 175))
+                tx, ty = random_source.uniform(-2500, 2500), random_source.uniform(-2500, 2500)
+                reflection = -1 if trial % 2 else 1
+                transformed = copy.deepcopy(original)
+                def xform(p):
+                    x, y = reflection * p[0], p[1]
+                    return [x * math.cos(angle) - y * math.sin(angle) + tx,
+                            x * math.sin(angle) + y * math.cos(angle) + ty]
+                for line in transformed["segments"]:
+                    line["start_cm"] = xform(line["start_cm"])
+                    line["end_cm"] = xform(line["end_cm"])
+                r = audit(site(transformed))
+                self.assertAlmostEqual(r["totals"]["floor_area_m2"], area, places=4)
+                self.assertEqual(r["storeys"][0]["shape"]["concave"],
+                                 SHAPES[family][1].endswith("concave"))
+
+    def test_real_small_column_not_rejected_as_a_tiny_room(self):
+        # A 30x30cm column is 0.09 m²: too small to be a bedroom, real
+        # enough to be a structural obstacle that cannot be dropped.
+        pillar = {"id": "column_small", "kind": "column",
+                  "boundary": rectangle(30, 30, x=200, y=200)}
+        result = audit(site(rectangle(), ["fixed_obstacles"], fixed=[pillar]))
+        self.assertAlmostEqual(result["storeys"][0]["fixed_obstacles"][0]["area_m2"],
+                               0.09, places=5)
+
     def test_repeatable_fingerprints_and_source_basis(self):
         sample = site(SHAPES["oblique_concave"][0], ["concave", "non_orthogonal"])
         a, b = audit(sample, include_meshes=True), audit(sample, include_meshes=True)
