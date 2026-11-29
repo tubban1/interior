@@ -298,6 +298,18 @@ def viewer_shell(handle: str):
         "X-Robots-Tag":"noindex, nofollow",
     })
 
+@app.get("/interior-ui-core.js", include_in_schema=False)
+def interior_ui_core_javascript():
+    return FileResponse(HERE / "public" / "interior-ui-core.js", media_type="application/javascript",
+                        headers={"Cache-Control":"no-store"})
+
+
+@app.get("/interior-navigation.js", include_in_schema=False)
+def interior_navigation_javascript():
+    return FileResponse(HERE / "public" / "interior-navigation.js", media_type="application/javascript",
+                        headers={"Cache-Control":"no-store"})
+
+
 @app.get("/viewer.js", include_in_schema=False)
 def viewer_javascript():
     return FileResponse(HERE / "public" / "viewer.js", media_type="application/javascript",

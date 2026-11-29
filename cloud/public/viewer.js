@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import "./interior-ui-core.js";
+import "./interior-navigation.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -21,11 +23,14 @@ const loadWarning = document.getElementById("loadWarning");
 const list = document.getElementById("itemList");
 const btn3d = document.getElementById("interiorView");
 const btnPlan = document.getElementById("planView");
+const btnWalk = document.getElementById("walkView");
 const planDimensions = document.getElementById("planDimensions");
 let planLayout = null, planItems = [], dimensionFramePending = false;
 let resizeFramePending = false, renderedWidth = 0, renderedHeight = 0;
 
 let renderer, world, camera, orbit, perspective, ortho, current = "interior";
+let walk, selectedFurnitureKey = "", planPointerDown = null;
+const frameClock = new THREE.Clock();
 let target = new THREE.Vector3(0, 0, 0), extent = 5;
 const loader = new GLTFLoader();
 const toM = (x) => Number(x || 0) / 100;
@@ -71,6 +76,13 @@ function setupThree() {
   orbit.minDistance = 0.5;
   orbit.maxDistance = 80;
   orbit.maxPolarAngle = Math.PI / 2 - 0.025;
+  walk = globalThis.InteriorNavigation.create(THREE, {
+    camera: perspective, element: stage,
+    polygons: () => planLayout?.outline_cm ? [planLayout.outline_cm] : [],
+    obstacles: () => [...(world?.userData?.roomWallMeshes || []).filter(x => x.isMesh),
+      ...(world?.userData?.furnitureRoots || [])],
+    onExit: () => { if (current === "walk") chooseView("interior"); },
+  });
   stage.addEventListener("contextmenu", e => e.preventDefault());
   // Coalesce ResizeObserver notifications; never synchronously rewrite the
   // canvas size from inside the observer and feed another resize cycle.
@@ -112,13 +124,14 @@ function syncCutawayWalls() {
     const wallLength = Math.hypot(dx,dz);
     // Orthographic floor plan retains every wall; orbiting the perspective
     // camera updates the cutaway so furniture remains visible from any side.
-    wall.visible = current==="plan" || viewLength<0.001 || wallLength<0.001
+    wall.visible = current==="walk" || current==="plan" || viewLength<0.001 || wallLength<0.001
       || (dx*vx+dz*vz) <= 0.08*viewLength*wallLength;
   }
 }
 function tick() {
   requestAnimationFrame(tick);
-  if (orbit) orbit.update();
+  if (walk?.active) walk.update(frameClock.getDelta());
+  else {frameClock.getDelta();if (orbit) orbit.update();}
   // A room photographed from outside must be a cutaway: the nearest walls
   // otherwise hide every loaded GLB, despite successful fetch and QA.
   syncCutawayWalls();
@@ -126,7 +139,26 @@ function tick() {
 }
 function chooseView(which) {
   if (!renderer) return;
+  if (which === "walk") {
+    if (!planLayout) return;
+    if (walk?.active) return;
+    if (current === "plan") chooseView("interior");
+    camera = perspective;
+    camera.up.set(0,1,0);
+    if (!walk.enter()) return;
+    current = "walk";
+    orbit.enabled = false;
+    for (const [button,on] of [[btn3d,false],[btnPlan,false],[btnWalk,true]]) {
+      button.classList.toggle("active",on);
+      button.setAttribute("aria-pressed",String(on));
+    }
+    planDimensions.toggleAttribute("hidden",true);
+    planDimensions.setAttribute("aria-hidden","true");
+    return;
+  }
+  const previous = current;
   current = which;
+  if (previous === "walk" && walk?.active) walk.exit();
   const plan = which === "plan";
   orbit.dispose();
   camera = plan ? ortho : perspective;
@@ -162,8 +194,10 @@ function chooseView(which) {
   orbit.update();
   btn3d.classList.toggle("active", !plan);
   btnPlan.classList.toggle("active", plan);
+  btnWalk.classList.toggle("active", false);
   btn3d.setAttribute("aria-pressed", String(!plan));
   btnPlan.setAttribute("aria-pressed", String(plan));
+  btnWalk.setAttribute("aria-pressed", "false");
   // SVGElement.hidden is not uniformly reflected as an HTML attribute.
   planDimensions.toggleAttribute("hidden", !plan);
   planDimensions.setAttribute("aria-hidden", String(!plan));
@@ -172,6 +206,28 @@ function chooseView(which) {
 }
 btn3d.addEventListener("click", () => chooseView("interior"));
 btnPlan.addEventListener("click", () => chooseView("plan"));
+btnWalk.addEventListener("click", () => chooseView(current==="walk"?"interior":"walk"));
+// A click selects dimensions. Dragging pans/orbits; it must never change selection.
+stage.addEventListener("pointerdown", ev => {
+  if (current === "plan" && ev.isPrimary) planPointerDown={x:ev.clientX,y:ev.clientY};
+});
+stage.addEventListener("pointerup", ev => {
+  if (current !== "plan" || !planPointerDown || !planLayout) return;
+  const down=planPointerDown;planPointerDown=null;
+  if (Math.hypot(down.x-ev.clientX,down.y-ev.clientY)>7) return;
+  const box=stage.getBoundingClientRect(), sx=box.width, sy=box.height;
+  let found="",distance=25;
+  camera.updateMatrixWorld();
+  for (const item of planItems) {
+    if (!Array.isArray(item.position_cm)) continue;
+    const v=new THREE.Vector3(toM(item.position_cm[0]),0,-toM(item.position_cm[1])).project(camera);
+    const x=(v.x+1)*sx/2,y=(1-v.y)*sy/2;
+    const d=Math.hypot(x-(ev.clientX-box.left),y-(ev.clientY-box.top));
+    if(d<distance){distance=d;found=globalThis.InteriorUiCore.itemKey("",item.id||item.family+"/"+item.form);}
+  }
+  selectedFurnitureKey=globalThis.InteriorUiCore.toggleItem(selectedFurnitureKey,found);
+  queueFloorPlanDimensions();
+});
 
 // Architectural measurements use real scene coordinates (centimetres).
 // Solver extent_xy_cm is already the rotated axis-aligned footprint.
@@ -265,6 +321,20 @@ function drawFloorPlanDimensions() {
   const hLabel=label(((xmax-xmin)/100).toFixed(2),hMid.x,hMid.y);
   const vLabel=label(((ymax-ymin)/100).toFixed(2),vMid.x,vMid.y,{vertical:true});
   placedLabels.push(hLabel,vLabel);
+  // Real exterior wall lengths, not only the bounding rectangle.
+  const segmentLabels=globalThis.InteriorUiCore.perimeterLabels(outline,planLayout.walls,
+    p=>{const q=project(p[0],p[1]);return [q.x,q.y]},
+    {offsetPx:28,minPixels:34});
+  for (const dim of segmentLabels) {
+    const box={left:dim.pos[0]-34,right:dim.pos[0]+34,
+      top:dim.pos[1]-13,bottom:dim.pos[1]+13};
+    if(placedLabels.some(p=>p.left<box.right+4&&p.right+4>box.left&&
+      p.top<box.bottom+4&&p.bottom+4>box.top))continue;
+    line({x:dim.line[0][0],y:dim.line[0][1]},
+      {x:dim.line[1][0],y:dim.line[1][1]},
+      {stroke:"#63756a","stroke-width":1});
+    label(dim.text,dim.pos[0],dim.pos[1],{size:10});placedLabels.push(box);
+  }
 
   const fmtCm = value => Number(value.toFixed(1)).toLocaleString("zh-CN",{maximumFractionDigits:1});
   const furniture=[];
@@ -289,6 +359,9 @@ function drawFloorPlanDimensions() {
     && a.top < b.bottom+5 && a.bottom+5 > b.top;
   furniture.sort((a,b)=>a.center.y-b.center.y || a.center.x-b.center.x);
   for (const it of furniture) {
+    // No default furniture labels: first tap shows size, second tap hides it.
+    if (!selectedFurnitureKey ||
+        globalThis.InteriorUiCore.itemKey("",it.id)!==selectedFurnitureKey) continue;
     // Only numerical dimensions are shown; unit semantics stay in metadata.
     // This keeps callouts compact even with several pieces in a small room.
     const sizeText=fmtCm(it.w)+" × "+fmtCm(it.d);
@@ -327,7 +400,8 @@ function drawFloorPlanDimensions() {
   }
   planDimensions.setAttribute("data-room-width-cm",String(xmax-xmin));
   planDimensions.setAttribute("data-room-depth-cm",String(ymax-ymin));
-  planDimensions.setAttribute("data-measured-furniture-count",String(furniture.length));
+  planDimensions.setAttribute("data-measured-furniture-count",
+    String(planDimensions.querySelectorAll("[data-measured-item]").length));
 }
 
 function physicalMaterial(color, roughness=0.87, opacity=1) {
@@ -458,6 +532,7 @@ function roomGeometry(layout) {
   world.add(ground);
   const ceilingCm = layout.parameters?.ceiling?.height_cm || 260;
   world.userData.roomWallMeshes = [];
+  world.userData.furnitureRoots = [];
   for (const wall of (layout.walls || [])) {
     const a = wall.start_cm, b = wall.end_cm;
     const L = wall.length_cm || Math.hypot(b[0]-a[0],b[1]-a[1]);
@@ -513,6 +588,7 @@ async function addAsset(url,id,pos,rotation,appearance,appearance_material,appea
   root.position.set(toM(pos[0]),toM(pos[2]),-toM(pos[1]));
   root.rotation.y = (Number(rotation||0) * Math.PI / 180);
   world.add(root);
+  world.userData.furnitureRoots.push(root);
 }
 function fillItems(rows) {
   list.replaceChildren();
@@ -568,6 +644,7 @@ async function loadViewer() {
       fillItems(rows);
       planLayout = layout;
       planItems = rows;
+      selectedFurnitureKey = "";
       const provisional=Array.isArray(doc.assumptions) ? doc.assumptions.slice(0,6) : [];
       description.textContent=(rows.length
         ? "Browse your AI-designed arrangement in 3D or from above."

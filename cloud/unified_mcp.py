@@ -92,7 +92,8 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                          "frameDomains": []}}})
     def unified_editor() -> str:
         # Reuse the existing (vetted) 3D editor; do not fork its rendering core.
-        html = (HERE / "wholehome" / "ui" / "wholehome-card-v1.html").read_text("utf-8")
+        from wholehome.ui_runtime import editor_html
+        html = editor_html()
         for old, new in (('"get_home_scene"', '"get_scene"'),
                          ('"get_home"', '"get_design"'),
                          ('"edit_home"', '"edit_design"'),

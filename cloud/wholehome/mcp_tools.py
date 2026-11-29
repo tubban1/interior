@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from mcp.types import ToolAnnotations
 from . import integration, source_guard
+from .ui_runtime import editor_html
 import pathlib
 import os
 
@@ -42,8 +43,7 @@ def register(service, base_url, run_blocking, fail):
                                                  *([preview_origin] if preview_origin else [])],
                              "frameDomains": []}}})
     def wholehome_editor() -> str:
-        return (pathlib.Path(__file__).resolve().parent / "ui" /
-                "wholehome-card-v1.html").read_text(encoding="utf-8")
+        return editor_html()
 
     @service.tool(
         name="plan_home", title="生成并比较全屋方案",
