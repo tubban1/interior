@@ -54,9 +54,12 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "structural obstacles and linked stair/lift/ramp footprint. "
             "plan_design will validate genuine 3D floor and wall meshes and "
             "display the House in the SAME card, with level selection. "
-            "This is GEOMETRY ONLY: until real stairs, fixtures and "
-            "project save/undo pass QA, create_design must reject House "
-            "persistence; never call a preview a completed House. "
+            "House persists as a PRIVATE GEOMETRY-ONLY DRAFT using the SAME "
+            "revision/undo store, never a completed, code-certified House. "
+            "create_design, edit_design, get_scene and undo_design support "
+            "House source geometry with exact storey/connector operations; "
+            "Only source-verified straight stair flights can be drawn/traversed; "
+            "switchback/spiral stairs, fittings and finished rooms are missing. "
             "scope=room is a convenience for one measured room; scope=home "
             "is the existing residential template planner, not the generic "
             "path. Call plan_design before create_design. An invalid result "
@@ -133,14 +136,16 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                          "room_types": ["living", "dining", "bedroom", "study", "multi_use"]},
                 "home": {"mode": "legacy residential automatic topology planner"},
                 "house": {
-                    "mode": "real multi-storey geometry preview only",
+                    "mode": "private revisioned real multi-storey geometry draft",
                     "input_schema": "interior.realworld.site.v1",
                     "renderer": "same native Interior card; level selector and 2D/3D",
                     "verified": ["analytic boundaries", "floor meshes with voids",
                                  "real walls", "verified vertical connector footprints"],
-                    "not_verified": ["3D stair walking", "door/window placement",
-                                     "furniture GLBs", "save/undo", "building-code compliance"],
-                    "saved": False,
+                    "not_verified": ["spiral/switchback stairs and lift traversal",
+                                     "door/window placement", "full-house furniture GLBs",
+                                     "regional building-code compliance"],
+                    "saved": True,
+                    "saved_scope": "geometry-only building source; not a finished 3D building",
                 },
                 "project": {
                     "domain": "open semantic purposes, no room-type whitelist",
@@ -161,7 +166,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                 "residential_preset_optional": "home",
                 "user_needs_tool_names": False,
             },
-            "unsupported": ["saving or editing multi-level House projects",
+            "unsupported": ["full multi-level House 3D stair traversal and code certification",
                              "curved Room/Home persistence; House geometry preview is supported",
                              "text-only geometry generation inside deterministic core",
                              "national building-code certification",
@@ -172,7 +177,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
 
     @service.tool(
         name="plan_design", title="Plan any agent-specified interior spatial program",
-        description="Read-only Room/Home/House planning in one Interior UI. For House supply scope=house and house.schema=interior.realworld.site.v1 with real storey elevations, analytic envelopes, voids and explicit stair/lift/ramp connectors. House returns geometry-only preview (no invented models, save or construction certification). For arbitrary single-level uses supply scope=project. Mandatory curved/elliptical constraints must remain explicit. Never substitute a rectangle.",
+        description="Read-only Room/Home/House planning in one Interior UI. For House supply scope=house and house.schema=interior.realworld.site.v1 with real storey elevations, analytic envelopes, voids and explicit stair/lift/ramp connectors. A valid source may include stair_geometry: explicit straight flight path, width and riser_count, validated against upper slab and structural cores. Planning returns geometry-only preview, not a finished building or certification. Mandatory curved/elliptical constraints must remain explicit; never substitute a rectangle.",
         meta={"ui": {"resourceUri": EDITOR_URI}},
         annotations=marks("Plan design", readonly=True))
     async def plan_design(brief: design.UnifiedDesignBrief) -> dict[str, Any]:
@@ -183,7 +188,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
 
     @service.tool(
         name="create_design", title="Create a private Interior project",
-        description="Create verified Room/Home/one-level project in the shared revision store after plan_design. Multi-storey House presently supports only geometry preview; create_design(scope=house) returns HOUSE_PERSISTENCE_NOT_VERIFIED, never invents a saved House. Keep keys private.",
+        description="Create private revisioned Room/Home/House drafts in ONE existing store after verified plan_design. House stores audited architectural geometry only, NOT furnished/certified finished House. Never invent fixtures or leak project_key.",
         meta={"ui": {"resourceUri": EDITOR_URI}},
         annotations=marks("Create Interior project"))
     async def create_design(brief: design.UnifiedDesignBrief, title: str = "",
@@ -207,7 +212,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="edit_design", title="Edit room, furniture, walls or openings",
-                  description="One revision-checked edit for any Interior project. add/remove/update furniture uses V1 validated published assets, wall/door editing uses WallGraph. Re-read the current revision on conflicts.",
+                  description="One revision-checked edit for Room/Home/House. House operations: set_house_level (complete existing storey, confirm a measured outline change), set_house_connector (complete existing verified link), replace_house_site (requires explicit confirmation). Every House edit revalidates all actual geometry and stair openings. Re-read latest revision on conflicts.",
                   annotations=marks("Edit Interior project"))
     async def edit_design(project_id: str, project_key: str, expected_revision: int,
                           operation: HomeOperation, retry_token: str | None = None) -> dict[str, Any]:
@@ -228,7 +233,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="undo_design", title="Undo latest design change",
-                  description="Undo creates a new immutable project revision for either one room or whole home.",
+                  description="Undo creates an immutable new revision for Room, Home or House geometry draft.",
                   annotations=marks("Undo Interior edit", destructive=True))
     async def undo_design(project_id: str, project_key: str, expected_revision: int,
                           retry_token: str | None = None) -> dict[str, Any]:

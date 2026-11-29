@@ -76,6 +76,21 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url=urlsplit(self.path).path
         if url=="/editor":return self.send(editor_html())
+        if url=="/editor-unified":
+            html=editor_html()
+            for old,new in (('"get_home_scene"','"get_scene"'),
+                            ('"get_home"','"get_design"'),
+                            ('"edit_home"','"edit_design"'),
+                            ('"undo_home"','"undo_design"')):
+                html=html.replace(old,new)
+            return self.send(html)
+        if url=="/api/house/saved":
+            source=stair_site()
+            scene=build_house(source)
+            scene.update({"saved":True,"editable":True,
+                          "project_id":"imp_"+"1"*32,"revision":1,
+                          "edit_source":source})
+            return self.send(json.dumps(scene),"application/json")
         if url=="/api/house":return self.send(json.dumps(build_house(house(with_pillar=True))),"application/json")
         if url=="/api/stair-house":return self.send(json.dumps(build_house(stair_site())),"application/json")
         if url=="/view/test":return self.send((ROOT/"ui/viewer.html").read_bytes())

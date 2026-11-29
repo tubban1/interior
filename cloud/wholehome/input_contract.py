@@ -143,7 +143,27 @@ class ReplacePlan(BaseModel):
     confirm_scope_upgrade: bool = False
     confirm_site_outline_change: bool = False
 
-HomeOperation=Annotated[FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
+class SetHouseLevel(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    kind: Literal["set_house_level"]
+    level_id: str
+    level: dict[str, Any]
+    confirm_measured_outline_change: bool = False
+
+class SetHouseConnector(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    kind: Literal["set_house_connector"]
+    connector_id: str
+    connector: dict[str, Any]
+
+class ReplaceHouseSite(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    kind: Literal["replace_house_site"]
+    site: dict[str, Any]
+    confirm_replace_site: bool = False
+
+HomeOperation=Annotated[SetHouseLevel|SetHouseConnector|ReplaceHouseSite|
+                       FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
                        SetRoomFinishes|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,
                        Field(discriminator="kind")]
 

@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 import anonymous_access
 import general_design
-from wholehome import floorplan, integration, project_store, validator, house_scene
+from wholehome import floorplan, integration, project_store, validator, house_scene, house_project
 from wholehome.input_contract import WholeHomeBrief, as_dict
 from wholehome.wallgraph import SCHEMA as FLOOR_SCHEMA
 
@@ -178,14 +178,24 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
     if blocked:
         return {"scope": b.scope, **blocked}
     if b.scope == "house":
-        # Existing WallGraph/project_store cannot truthfully persist multiple
-        # slabs and 3D connections. Do not claim a saved/undoable House.
-        return {"scope": "house", "ok": False, "saved": False,
-                "status": "unsupported",
-                "error": {"code": "HOUSE_PERSISTENCE_NOT_VERIFIED",
-                          "message": "House geometry is previewable via plan_design; "
-                                     "multi-level editing, GLB furnishing and save/undo "
-                                     "are not yet verified. No project was created."}}
+        if rank != 1:
+            return {"ok": False, "saved": False, "scope": "house",
+                    "error": {"code": "INVALID_VARIANT", "message": "House has one verified geometry candidate"}}
+        plan = house_project.pack(b.house, b.required_outline_kind)
+        # Validate typed physical storeys, non-closed upper slabs, shape and
+        # structure BEFORE creating a database or issuing a project key.
+        house_project.evaluate(plan)
+        if retry_token is None:
+            stored, key = project_store.create_anonymous(plan, title,
+                        source_hash=source_hash, network_hash=network_hash)
+        else:
+            key = anonymous_access.derive_retry_key(retry_token)
+            receipt_id = "s" + hashlib.sha256(
+                ("unified:create:house:" + retry_token).encode("utf-8")).hexdigest()
+            stored = project_store.create(plan, title, anonymous_key=key,
+                   idempotency_key=receipt_id, source_hash=source_hash,
+                   network_hash=network_hash)
+        return {**_house_summary(stored), "project_key": key}
     if b.scope == "home":
         created = integration.create(as_dict(b.home), title, rank, base_url,
                                      retry_token, source_hash, network_hash)
@@ -232,29 +242,75 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
                             "assumed_not_measured": True}}
 
 
+def _house_summary(saved: dict) -> dict:
+    result = saved["result"]
+    return {"ok": True, "saved": True, "scope": "house",
+            "status": "geometry_validated_only",
+            "project_id": saved["project_id"], "revision": saved["revision"],
+            "expires_at": saved["expires_at"],
+            "plan_basis": result["plan_basis"],
+            "storeys": [{"id": s["id"], "elevation_cm": s["elevation_cm"],
+                         "floor_area_m2": s["floor_area_m2"]} for s in result["levels"]],
+            "connectors": [{"id": c["id"], "kind": c["kind"]}
+                           for c in result["vertical_connections"]],
+            "full_3d_complete": False,
+            "release_approved": False,
+            "viewer_url": None,
+            "outstanding_gates": result["outstanding_gates"]}
+
+
 def _scope_from_plan(plan: dict) -> str:
-    return ("room" if plan.get("plan_scope") == "room"
+    return ("house" if plan.get("schema") == house_project.SCHEMA
+            else "room" if plan.get("plan_scope") == "room"
             else "project" if plan.get("plan_scope") == "general" else "home")
 
 
 def get_design(project_id: str, project_key: str, base_url: str = "") -> dict:
+    stored = project_store.get(project_id, anonymous_key=project_key)
+    if stored["plan"].get("schema") == house_project.SCHEMA:
+        return {"scope": "house", "project": _house_summary(stored),
+                "plan": stored["plan"],
+                "evaluation": {**stored["result"], "saved": True,
+                               "revision": stored["revision"]}}
     result = integration.read(project_id, project_key, base_url)
     return {"scope": _scope_from_plan(result["plan"]), **result}
 
 
 def edit_design(project_id: str, project_key: str, expected_revision: int,
                 operation: dict, retry_token: str | None = None, base_url: str = "") -> dict:
+    current = project_store.get(project_id, anonymous_key=project_key)
+    if current["plan"].get("schema") == house_project.SCHEMA:
+        saved = project_store.mutate(project_id, operation, expected_revision,
+                    anonymous_key=project_key, idempotency_key=retry_token)
+        return _house_summary(saved)
     return integration.edit(project_id, project_key, expected_revision, operation,
                             retry_token, base_url)
 
 
 def undo_design(project_id: str, project_key: str, expected_revision: int,
                 retry_token: str | None = None, base_url: str = "") -> dict:
+    current = project_store.get(project_id, anonymous_key=project_key)
+    if current["plan"].get("schema") == house_project.SCHEMA:
+        saved = project_store.undo(project_id, expected_revision,
+                    anonymous_key=project_key, idempotency_key=retry_token)
+        return _house_summary(saved)
     return integration.undo(project_id, project_key, expected_revision, retry_token, base_url)
 
 
 def get_scene(project_id: str, project_key: str, base_url: str = "") -> dict:
-    # The existing whole-home UI supports one space and multiple spaces.
+    saved = project_store.get(project_id, anonymous_key=project_key)
+    if saved["plan"].get("schema") == house_project.SCHEMA:
+        # Re-build real physical render meshes only AFTER the private
+        # capability has been checked. No heavy meshes in immutable JSONB
+        # revision/receipt; this authoritative source re-evaluates the House.
+        scene_data = house_scene.build(
+            saved["plan"]["site"],
+            required_outline_kind=saved["plan"]["required_outline_kind"])
+        return {**scene_data, "saved": True, "project_id": project_id,
+                "revision": saved["revision"], "expires_at": saved["expires_at"],
+                "viewer_url": None, "editable": True,
+                "editable_scope": "verified_storey_elevation_clear_height_only",
+                "edit_source": saved["plan"]["site"]}
     return integration.private_scene(project_id, project_key, base_url)
 
 
