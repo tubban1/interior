@@ -361,6 +361,12 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
                 _fail("REALWORLD_LANDING_DISCONNECTED",
                       f"{name} landing is too far from its vertical footprint")
             landings[key] = [x, y]
+        # Validate any source-declared staircase BEFORE it can be accepted
+        # by the shared revision store. A mere connector footprint remains
+        # geometry-only and never implies climbable treads.
+        if item.get("stair_profile") is not None:
+            from .house_stairs import validate_stair
+            validate_stair(item, site)
         connections.append({
             "id": name, "kind": item["kind"], "from": source, "to": target,
             "footprint_area_m2": round(boundary.area_m2, 5),

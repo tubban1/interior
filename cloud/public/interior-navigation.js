@@ -41,7 +41,8 @@
   }
   function create(THREE, {
     camera, element, polygons = () => [], obstacles = () => [],
-    isWalkable = null,
+    isWalkable = null, surfaceAt = null, onSurfaceChange = () => {},
+    maxStepRiseCm = 21,
     onExit = () => {}, eyeHeightM = 1.62, floorHeightM = 0,
   }) {
     const keys = new Set(), ray = new THREE.Raycaster();
@@ -52,13 +53,15 @@
     const strafe = () => new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
     function isGrounded(x,z) {
       const p=[x*100,-z*100];
+      if (surfaceAt) return Boolean(surfaceAt(p,(camera.position.y-eyeHeightM)*100));
       if (isWalkable) return Boolean(isWalkable(p));
       return polygons().some(poly => insidePolygon(p,poly) || edgeDistanceCm(p,poly)<27);
     }
     function blocked(dx,dz,distance) {
       const travel = new THREE.Vector3(dx,0,dz).normalize();
       for (const h of [0.38, 1.05, Math.min(1.55, eyeHeightM)]) {
-        ray.set(new THREE.Vector3(camera.position.x,floorHeightM+h,camera.position.z), travel);
+        ray.set(new THREE.Vector3(camera.position.x,
+          camera.position.y-eyeHeightM+h,camera.position.z), travel);
         ray.near=0;ray.far=distance+radius;
         const hits = ray.intersectObjects(obstacles(), true);
         if (hits.some(hit => hit.distance < distance+radius)) return true;
@@ -126,14 +129,21 @@
       // View-only coordinates, also useful to accessibility/HUD and UI tests.
       element.dataset.interiorWalkXzCm=
         Math.round(camera.position.x*100)+","+Math.round(-camera.position.z*100);
+      element.dataset.interiorWalkHeightCm=
+        String(Math.round((camera.position.y-eyeHeightM)*100));
     }
     function enter({start=null, yawDeg=0} = {}) {
       const floorPolygons = polygons();
       const point = start || startPoint(floorPolygons, isWalkable);
       if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1]) ||
           !isGrounded(point[0]/100,-point[1]/100)) return false;
+      const initial=surfaceAt?.(point,floorHeightM*100);
+      if(surfaceAt && (!initial||!Number.isFinite(initial.height_cm)||
+        Math.abs(initial.height_cm-floorHeightM*100)>maxStepRiseCm))return false;
       previousPosition = camera.position.clone();
-      camera.position.set(point[0]/100, floorHeightM+eyeHeightM, -point[1]/100);
+      camera.position.set(point[0]/100,
+        (initial ? initial.height_cm/100 : floorHeightM)+eyeHeightM,-point[1]/100);
+      if(initial)onSurfaceChange(initial);
       yaw=yawDeg*Math.PI/180;pitch=0;look();
       active=true;keys.clear();lastFrame=null;makePad();
       element.style.touchAction="none";
@@ -155,9 +165,19 @@
       const axes=[[move.x,0],[0,move.z]];
       for (const [dx,dz] of axes) {
         const distance=Math.hypot(dx,dz);
-        if (distance>0 && isGrounded(camera.position.x+dx,camera.position.z+dz) &&
-            !blocked(dx,dz,distance)) {
+        if(distance<=0)continue;
+        const candidate=[(camera.position.x+dx)*100,-(camera.position.z+dz)*100];
+        const currentHeightCm=(camera.position.y-eyeHeightM)*100;
+        const next=surfaceAt?.(candidate,currentHeightCm);
+        if(surfaceAt && (!next || !Number.isFinite(next.height_cm)||
+           Math.abs(next.height_cm-currentHeightCm)>maxStepRiseCm)) continue;
+        if(isGrounded(camera.position.x+dx,camera.position.z+dz) &&
+           !blocked(dx,dz,distance)) {
           camera.position.x+=dx;camera.position.z+=dz;
+          if(next){
+            camera.position.y=next.height_cm/100+eyeHeightM;
+            onSurfaceChange(next);
+          }
         }
       }
       reportPosition();
@@ -169,6 +189,7 @@
       pad?.remove();pad=null;
       element.style.touchAction="";
       delete element.dataset.interiorWalkXzCm;
+      delete element.dataset.interiorWalkHeightCm;
       if (previousPosition)camera.position.copy(previousPosition);
       onExit();
     }

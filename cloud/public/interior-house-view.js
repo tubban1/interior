@@ -31,8 +31,17 @@ function validate(data){
  for(const c of data.vertical_connections||[]){
    if(!ids.has(c.from)||!ids.has(c.to)||c.from===c.to||
       !["stair","lift","ramp"].includes(c.kind)||
-      c.geometry_status!=="footprint_and_landings_only")
+      !["footprint_and_landings_only","real_straight_treads_validated"].includes(c.geometry_status))
       throw Error("House cannot fake a 3D stair connection");
+   if(c.geometry_status==="real_straight_treads_validated"){
+     if(!root.InteriorHouseTraverse?.validStair(c))
+       throw Error("House stair source missing real 3D tread evidence");
+     const stair=c.stair.mesh;
+     if(!stair.vertices_cm.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))||
+        !stair.triangles.every(t=>Array.isArray(t)&&t.length===3&&
+          t.every(i=>Number.isInteger(i)&&i>=0&&i<stair.vertices_cm.length)))
+       throw Error("House cannot fake stair mesh triangles");
+   }
  }
  return true;
 }
@@ -43,15 +52,18 @@ const bounds=pts=>{
 };
 function mount(host,data){
  validate(data);
- if(!root.InteriorNavigation||!root.InteriorUiCore||!host)throw Error("Interior shared runtime missing");
+ if(!root.InteriorNavigation||!root.InteriorUiCore||!root.InteriorHouseTraverse||!host)
+   throw Error("Interior shared runtime missing");
  const ui=root.InteriorUiCore,nav=root.InteriorNavigation;
  const levels=[...data.levels].sort((a,b)=>a.elevation_cm-b.elevation_cm);
+ const routes=root.InteriorHouseTraverse.create(levels,data.vertical_connections||[]);
  const doc=host.ownerDocument,dom=(tag,style="",label="")=>{
    const el=doc.createElement(tag);el.style.cssText=style;el.textContent=label;return el;};
  const button=(label,mode)=>{
    const b=dom("button","font:600 12px system-ui;padding:7px 10px;border:1px solid #b4c8ba;border-radius:7px;color:#23573f;background:#fff;cursor:pointer",label);
    b.type="button";b.dataset.view=mode;return b;};
  let index=0,all=false,view="plan",selected="",destroyed=false;
+ let walkStartRequested=null;
  let renderer=null,scene=null,camera=null,orbit=null,walk=null,raf=0,observer3d=null;
  host.replaceChildren();
  const panel=dom("section","display:grid;gap:8px;min-width:0");
@@ -63,7 +75,9 @@ function mount(host,data){
    option.value=l.id;floorSelect.append(option);});
  const buttons=[button("2D 平面","plan"),button("3D 整栋","overview"),button("第一人称","walk")];
  const allButton=button("显示所有楼层","all");
- toolbar.append(floorSelect,...buttons,allButton);
+ const stairStartButton=button("从楼梯底部进入","stair-start");
+ stairStartButton.hidden=!routes.routes.length;
+ toolbar.append(floorSelect,...buttons,allButton,stairStartButton);
  const stage=dom("div","position:relative;height:340px;min-height:250px;background:#eef1ed;overflow:hidden;border:1px solid #bdcfc3;border-radius:10px");
  const plan=dom("canvas","width:100%;height:100%;display:block");
  plan.setAttribute("aria-label","Verified House floorplan with architectural perimeter and openings");
@@ -72,7 +86,9 @@ function mount(host,data){
  const status=dom("div","font:12px/1.5 system-ui;color:#405f4a");
  status.setAttribute("role","status");
  const caution=dom("div","padding:8px;background:#fff4df;color:#86562b;font:11px/1.5 system-ui;border-radius:7px",
-   "仅建筑几何验证：无真实楼梯踏步、房间布局、门窗、家具、保存或 Undo。楼层通过菜单切换，不能声称沿楼梯走通。");
+   routes.routes.length
+    ? "已有来源明确、经踏步尺寸及楼板开口验证的直梯，可以连续跨层行走。尚未核验栏杆、净空、消防与当地规范；房间、门窗、家具和持久化能力不因楼梯通过而自动完成。"
+    : "仅建筑几何验证：缺少经验证的真实楼梯踏步，无法沿楼梯跨层。没有虚构门窗、家具和保存。");
  panel.append(toolbar,stage,status,caution);
  host.append(panel);
  let proj=null;
@@ -88,7 +104,8 @@ function mount(host,data){
      .filter(c=>c.from===l.id||c.to===l.id).length;
    status.textContent=(all&&view!=="plan"?"整栋 "+levels.length+" 层 · ":"")+
       l.name+" · 标高 "+(l.elevation_cm/100).toFixed(2)+"m · 地面 "+
-      Number(l.floor_area_m2).toFixed(2)+"m² · "+links+" 个已核验连接足迹"+
+      Number(l.floor_area_m2).toFixed(2)+"m² · "+links+" 个跨层连接 · "+
+      routes.routes.length+" 条真实直梯踏步路径"+
       (data.plan_basis==="agent_concept"?" · 概念几何":
        data.plan_basis==="mixed_declared_sources"?" · 混合来源：部分概念、部分声明实测":
        " · 用户声明实测（未独立测绘复核）");
@@ -126,10 +143,29 @@ function mount(host,data){
    }
    (l.voids||[]).forEach(v=>outline(v,"#fff","#bd7154",[5,3]));
    (l.fixed_obstacles||[]).forEach(v=>outline(v,"#778e7c","#46604c"));
+   // Real 2D treads are drawn only when the source explicitly provided and
+   // validated a full physical stair profile. This does not fill a slab hole.
+   for(const connection of data.vertical_connections||[]){
+     if(connection.geometry_status!=="real_straight_treads_validated"||
+        ![connection.from,connection.to].includes(l.id))continue;
+     for(const tread of connection.stair.treads){
+       outline({outline_cm:tread.top_polygon_cm},"#c0a786","#6b5946");
+     }
+     outline({outline_cm:connection.stair.top_platform_polygon_cm},
+       "#aa997f","#635642");
+   }
    ctx.beginPath();l.outline_cm.forEach((p,i)=>i?ctx.lineTo(...proj.pos(p)):ctx.moveTo(...proj.pos(p)));
    ctx.closePath();ctx.strokeStyle="#263f32";ctx.lineWidth=2;ctx.stroke();
    const picked=[...(l.voids||[]),...(l.fixed_obstacles||[])].find(x=>x.id===selected);
+   const pickedStair=(data.vertical_connections||[]).find(c=>
+     selected==="stair:"+c.id && c.geometry_status==="real_straight_treads_validated" &&
+     [c.from,c.to].includes(l.id));
    let selection=null;
+   if(pickedStair){
+     const profile=pickedStair.stair,start=profile.run_start_cm,end=profile.run_end_cm;
+     selection={position_cm:[(start[0]+end[0])/2,(start[1]+end[1])/2],
+       extent_xy_cm:[profile.width_cm,Math.hypot(end[0]-start[0],end[1]-start[1])]};
+   }
    if(picked){
      const b=bounds(picked.outline_cm);
      selection={position_cm:[(b.xmin+b.xmax)/2,(b.ymin+b.ymax)/2],
@@ -137,7 +173,8 @@ function mount(host,data){
    }
    ui.drawCanvasCallouts(ctx,proj,l.outline_cm,l.exterior_walls,selection);
    plan.dataset.houseLevel=l.id;
-   plan.dataset.selectedStructuralItem=picked?.id||"";
+   plan.dataset.selectedStructuralItem=picked?.id||
+     (pickedStair?"stair:"+pickedStair.id:"");
    plan.dataset.outsideSegments=String(l.exterior_walls.length);
  }
  plan.addEventListener("click",ev=>{
@@ -148,6 +185,14 @@ function mount(host,data){
      const b=bounds(obj.outline_cm),p=proj.pos([(b.xmin+b.xmax)/2,(b.ymin+b.ymax)/2]);
      const dist=Math.hypot(xy[0]-p[0],xy[1]-p[1]);
      if(dist<nearest){nearest=dist;key=obj.id;}
+   }
+   for(const c of data.vertical_connections||[]){
+     if(c.geometry_status!=="real_straight_treads_validated"||
+        ![c.from,c.to].includes(current().id))continue;
+     const a=c.stair.run_start_cm,b=c.stair.run_end_cm,
+       p=proj.pos([(a[0]+b[0])/2,(a[1]+b[1])/2]);
+     const dist=Math.hypot(xy[0]-p[0],xy[1]-p[1]);
+     if(dist<nearest){nearest=dist;key="stair:"+c.id;}
    }
    selected=ui.toggleItem(selected,key);draw2d();
  });
@@ -177,18 +222,32 @@ function mount(host,data){
    scene.add(new THREE.HemisphereLight(0xffffff,0x849687,2.3));
    const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(-15,27,11);scene.add(sun);
    camera=new THREE.PerspectiveCamera(46,1,.03,900);
-   const shapes=all&&next==="overview"?levels:[current()],colliders=[];
+   const shapes=(all&&next==="overview")||next==="walk"&&routes.routes.length>0
+     ?levels:[current()],colliders=[];
    const mat=(color,opacity=1)=>new THREE.MeshStandardMaterial({
      color,side:THREE.DoubleSide,transparent:opacity<1,opacity,depthWrite:opacity>=1,roughness:.83});
    for(const l of shapes){
      scene.add(mesh3d(THREE,l.mesh.floor,mat("#c4d8ca")));
      for(const [block,color,opacity] of [
        [l.mesh.outer_walls,"#e8e6da",.65],
-       ...(l.mesh.void_walls||[]).map(x=>[x.mesh,"#cf8f70",.9]),
+       ...(l.mesh.void_walls||[]).map(x=>[x.mesh,"#cf8f70",.25]),
        ...(l.mesh.fixed_obstacle_volumes||[]).map(x=>[x.mesh,"#768d7b",1])]){
        const obj=mesh3d(THREE,block,mat(color,opacity));scene.add(obj);
-       if(l.id===current().id)colliders.push(obj);
+       // Stairwell void-wall meshes depict an open slab CUT, not a
+       // physically solid railing. The validated stair/void surface policy
+       // blocks unsafe falls; do not render this as a collision wall at exit.
+       if(!(l.mesh.void_walls||[]).some(x=>x.mesh===block))
+         colliders.push(obj);
      }
+   }
+   for(const connector of data.vertical_connections||[]){
+     if(connector.geometry_status!=="real_straight_treads_validated")continue;
+     if(!shapes.some(l=>l.id===connector.from||l.id===connector.to))continue;
+     const stairMesh=mesh3d(THREE,connector.stair.mesh,mat("#b3a183"));
+     scene.add(stairMesh);
+     stairMesh.userData.verifiedStraightStair=connector.id;
+     // The navigation surface resolver uses each explicit tread height.
+     // Stair riser solids are not horizontal raycast barriers to walking.
    }
    const b=bounds(current().outline_cm),l=current();
    const x=(b.xmin+b.xmax)/200,z=-(b.ymin+b.ymax)/200;
@@ -204,10 +263,25 @@ function mount(host,data){
    observer3d=new ResizeObserver(resize);observer3d.observe(three);resize();
    walk=nav.create(THREE,{camera,element:r.domElement,
      floorHeightM:l.elevation_cm/100,polygons:()=>[l.outline_cm],
-     isWalkable:walkable,obstacles:()=>colliders,
+     isWalkable:walkable,
+     surfaceAt:routes.routes.length?routes.surfaceAt:null,
+     onSurfaceChange:surface=>{
+       if(surface.level_id===current().id)return;
+       const newIndex=levels.findIndex(v=>v.id===surface.level_id);
+       if(newIndex>=0){
+         index=newIndex;floorSelect.value=current().id;
+         updateStatus();
+         status.dataset.stairTraversalLevel=current().id;
+         // No scene reconstruction and NO teleport: actual camera altitude
+         // comes from physical treads or the upper landing platform.
+       }
+     },
+     obstacles:()=>colliders,
      onExit:()=>{if(view==="walk")changeView("overview");}});
    if(next==="walk"){
-     if(walk.enter())orbit.enabled=false;
+     const start=walkStartRequested;
+     walkStartRequested=null;
+     if(walk.enter(start||{}))orbit.enabled=false;
      else {view="overview";updateStatus();
        status.textContent="没有经验证的可行走起点，拒绝进入虚构空间";}
    }
@@ -241,6 +315,19 @@ function mount(host,data){
  buttons.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.view)));
  allButton.addEventListener("click",()=>{if(view!=="overview")return;
    all=!all;changeView("overview");});
+ stairStartButton.addEventListener("click",()=>{
+   const route=(data.vertical_connections||[])
+     .find(c=>c.geometry_status==="real_straight_treads_validated");
+   if(!route)return;
+   const source=levels.findIndex(l=>l.id===route.from);
+   if(source<0)return;
+   index=source;floorSelect.value=current().id;
+   const a=route.stair.run_start_cm,b=route.stair.run_end_cm,
+     dx=b[0]-a[0],dy=b[1]-a[1];
+   walkStartRequested={start:route.from_landing_cm,
+     yawDeg:Math.atan2(-dx,dy)*180/Math.PI};
+   changeView("walk");
+ });
  const observer=new ResizeObserver(()=>{if(!destroyed&&view==="plan")draw2d();});
  observer.observe(stage);updateStatus();draw2d();
  return {setLevel(id){floorSelect.value=id;floorSelect.dispatchEvent(new Event("change"));},
