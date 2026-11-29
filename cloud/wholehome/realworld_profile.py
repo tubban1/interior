@@ -262,7 +262,13 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             "fixed_obstacles": [{"id": eid, "kind": role, "area_m2": round(g.area_m2, 5)}
                                 for eid, role, g, _ in obstacles],
         }
-        geometries[sid] = {"floor": floor, "usable": usable}
+        geometries[sid] = {
+            "floor": floor,
+            "usable": usable,
+            "vertical_voids": [(eid, role, poly) for eid, role, _, poly in voids
+                               if role in ("stairs_void", "atrium", "shaft")],
+            "fixed_solids": [(eid, poly) for eid, _, _, poly in obstacles],
+        }
         if include_meshes:
             floor_mesh = _triangulated_floor(floor, z, net_area)
             def translated_wall(boundary):
@@ -319,6 +325,27 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             if not envelope.buffer(_TOL_CM).covers(poly):
                 _fail("REALWORLD_CONNECTOR_OUTSIDE",
                       f"{name} extends outside storey {level}")
+        # A stair/lift/ramp cannot traverse an intact floor slab or a
+        # structural core. It is invalid to claim two levels are connected
+        # merely because a footprint lies within both envelopes.
+        upper = max((source, target), key=lambda level: levels[level]["elevation_cm"])
+        upper_openings = [opening for _, _, opening
+                          in geometries[upper]["vertical_voids"]]
+        if not upper_openings:
+            _fail("REALWORLD_UPPER_SLAB_NOT_OPEN",
+                  f"{name} has no stairwell/atrium/shaft opening on {upper}")
+        open_area = poly.intersection(unary_union(upper_openings)).area
+        # This contract uses the same projected connector footprint on each
+        # floor, not a detailed stair shape. Requiring >=50% open prevents
+        # slender incidental slits being accepted as an actual stairwell.
+        if open_area < 0.5 * poly.area:
+            _fail("REALWORLD_UPPER_SLAB_NOT_OPEN",
+                  f"{name} vertical footprint is mostly blocked by upper slab")
+        for level in (source, target):
+            for obstacle_id, obstacle in geometries[level]["fixed_solids"]:
+                if obstacle.intersection(poly).area > 1:
+                    _fail("REALWORLD_CONNECTOR_BLOCKED_BY_STRUCTURE",
+                          f"{name} intersects fixed structure {obstacle_id}")
         landings = {}
         for key, level in (("from_landing_cm", source), ("to_landing_cm", target)):
             point = item.get(key)
@@ -337,6 +364,7 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
         connections.append({
             "id": name, "kind": item["kind"], "from": source, "to": target,
             "footprint_area_m2": round(boundary.area_m2, 5),
+            "upper_opening_coverage_ratio": round(open_area / poly.area, 5),
             **landings,
             "vertical_geometry_status": "footprint_and_landings_only_not_a_3d_stair",
         })

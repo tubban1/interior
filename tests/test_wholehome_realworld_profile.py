@@ -131,7 +131,9 @@ class RealWorldGeometryAudit(unittest.TestCase):
     def test_multistorey_requires_real_connector_footprint(self):
         p = site(rectangle(), ["multi_storey", "vertical_connector"])
         p["storeys"].append({"id": "level_1", "elevation_cm": 300,
-                            "clear_height_cm": 270, "envelope": rectangle()})
+                            "clear_height_cm": 270, "envelope": rectangle(),
+                            "voids": [{"id": "upper_stairwell", "kind": "stairs_void",
+                                       "boundary": rectangle(220, 320, x=290, y=190)}]})
         with self.assertRaises(CurveError) as ex:
             audit(p)
         self.assertEqual(ex.exception.code, "REALWORLD_LEVELS_DISCONNECTED")
@@ -142,7 +144,8 @@ class RealWorldGeometryAudit(unittest.TestCase):
             "to_landing_cm": [400, 520],
         })
         result = audit(p, include_meshes=True)
-        self.assertEqual(result["totals"]["floor_area_m2"], 160)
+        self.assertAlmostEqual(result["totals"]["floor_area_m2"], 152.96, places=4)
+        self.assertEqual(result["vertical_connections"][0]["upper_opening_coverage_ratio"], 1.0)
         self.assertIn("multi_storey", result["features"])
         self.assertIn("vertical_connector", result["features"])
         self.assertEqual(result["vertical_connections"][0]["vertical_geometry_status"],
@@ -150,6 +153,54 @@ class RealWorldGeometryAudit(unittest.TestCase):
         z0 = result["3d_mesh_preview"]["level_0"]["floor"]["vertices_cm"][0][2]
         z1 = result["3d_mesh_preview"]["level_1"]["floor"]["vertices_cm"][0][2]
         self.assertEqual(z1 - z0, 300)
+
+    def test_stair_through_unopened_upper_slab_is_rejected(self):
+        p = site(rectangle(), ["multi_storey", "vertical_connector"])
+        p["storeys"].append({"id": "level_1", "elevation_cm": 300,
+                            "clear_height_cm": 270, "envelope": rectangle()})
+        p["vertical_connections"].append({
+            "id": "stair", "kind": "stair", "from": "level_0", "to": "level_1",
+            "footprint": rectangle(200, 300, x=300, y=200),
+            "from_landing_cm": [400, 180], "to_landing_cm": [400, 520],
+        })
+        with self.assertRaises(CurveError) as exc:
+            audit(p)
+        self.assertEqual(exc.exception.code, "REALWORLD_UPPER_SLAB_NOT_OPEN")
+
+    def test_stair_not_allowed_to_cut_a_load_bearing_column(self):
+        pillar = {"id": "pillar", "kind": "column",
+                  "boundary": rectangle(100, 100, x=360, y=310)}
+        p = site(rectangle(), ["multi_storey", "fixed_obstacles",
+                                "vertical_connector"], fixed=[pillar])
+        p["storeys"].append({
+            "id": "level_1", "elevation_cm": 300, "clear_height_cm": 270,
+            "envelope": rectangle(),
+            "voids": [{"id": "stairwell", "kind": "stairs_void",
+                       "boundary": rectangle(220, 320, x=290, y=190)}]})
+        p["vertical_connections"].append({
+            "id": "stair", "kind": "stair", "from": "level_0", "to": "level_1",
+            "footprint": rectangle(200, 300, x=300, y=200),
+            "from_landing_cm": [400, 180], "to_landing_cm": [400, 520],
+        })
+        with self.assertRaises(CurveError) as exc:
+            audit(p)
+        self.assertEqual(exc.exception.code, "REALWORLD_CONNECTOR_BLOCKED_BY_STRUCTURE")
+
+    def test_stair_sliver_of_void_is_not_a_real_vertical_connection(self):
+        p = site(rectangle(), ["multi_storey", "vertical_connector"])
+        p["storeys"].append({
+            "id": "level_1", "elevation_cm": 300, "clear_height_cm": 270,
+            "envelope": rectangle(),
+            "voids": [{"id": "slit", "kind": "stairs_void",
+                       "boundary": rectangle(20, 320, x=310, y=190)}]})
+        p["vertical_connections"].append({
+            "id": "stair", "kind": "stair", "from": "level_0", "to": "level_1",
+            "footprint": rectangle(200, 300, x=300, y=200),
+            "from_landing_cm": [400, 180], "to_landing_cm": [400, 520],
+        })
+        with self.assertRaises(CurveError) as exc:
+            audit(p)
+        self.assertEqual(exc.exception.code, "REALWORLD_UPPER_SLAB_NOT_OPEN")
 
     def test_missing_mandatory_shapes_and_data_rejected(self):
         p = site(rectangle(), ["curved"])
