@@ -35,6 +35,19 @@ assert.match(U.perimeterLabels(outline,arc,projection,{minPixels:10})[0].text,/R
 assert.equal(U.perimeterSegments(null,[]).length,0);
 assert.equal(U.perimeterSegments([[0,0],[0,0],[10,0]],[]).length,0);
 
+// A full ellipse starts and ends at the same analytic point. Its perimeter
+// must not disappear merely because the start/end chord is zero.
+const ellipseRing=Array.from({length:64},(_,i)=>[
+  800*Math.cos(2*Math.PI*i/64),500*Math.sin(2*Math.PI*i/64)]);
+const analyticEllipse=[{id:"ellipse",kind:"exterior",
+  start_cm:[800,0],end_cm:[800,0],mid_cm:[-800,0],
+  length_cm:4138.3,curve:{kind:"ellipse_arc",radius_x_cm:800,
+                         radius_y_cm:500,sweep_deg:360}}];
+const fullLabel=U.perimeterLabels(ellipseRing,analyticEllipse,p=>p,{minPixels:10});
+assert.equal(fullLabel.length,1,"full ellipse must retain numeric length");
+assert.match(fullLabel[0].text,/Rx 8.00 m Ry 5.00 m/);
+assert.ok(fullLabel[0].pos.every(Number.isFinite));
+
 const keyListeners=new Map();
 const document={
  activeElement:{tagName:"BODY"},

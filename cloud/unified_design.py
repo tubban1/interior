@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 import anonymous_access
 import general_design
-from wholehome import floorplan, integration, project_store, validator
+from wholehome import floorplan, integration, project_store, validator, house_scene
 from wholehome.input_contract import WholeHomeBrief, as_dict
 from wholehome.wallgraph import SCHEMA as FLOOR_SCHEMA
 
@@ -43,11 +43,15 @@ class RoomBrief(BaseModel):
 class UnifiedDesignBrief(BaseModel):
     model_config = ConfigDict(extra="forbid")
     schema_: Literal["interior.design.brief.v1"] = Field(alias="schema")
-    scope: Literal["room", "home", "project"]
+    scope: Literal["room", "home", "project", "house"]
     design_domain: str = Field(default="residential", min_length=1, max_length=80)
     room: RoomBrief | None = None
     home: WholeHomeBrief | None = None
     project: general_design.GeneralProgram | None = None
+    house: dict | None = Field(default=None, description=(
+        "Typed interior.realworld.site.v1 architectural floors, voids and "
+        "vertical connection geometry. Full-house preview is read-only until "
+        "true 3D stairs, fixtures, saves and building-code review exist."))
     # Explicit evidence of a mandatory unsupported shape must not disappear.
     required_outline_kind: Literal["rectilinear", "ellipse", "elliptical", "circle",
                                    "circular", "curved", "semicircular"] | None = Field(
@@ -56,9 +60,10 @@ class UnifiedDesignBrief(BaseModel):
 
     @model_validator(mode="after")
     def exclusive_scope(self):
-        options = {"room": self.room, "home": self.home, "project": self.project}
+        options = {"room": self.room, "home": self.home, "project": self.project,
+                   "house": self.house}
         if options[self.scope] is None or sum(x is not None for x in options.values()) != 1:
-            raise ValueError("Provide exactly one brief matching scope: room, home, or project")
+            raise ValueError("Provide exactly one brief matching scope: room, home, project, or house")
         if (self.scope == "home" and self.required_outline_kind is not None and
                 self.home.required_outline_kind is not None and
                 self.required_outline_kind != self.home.required_outline_kind):
@@ -114,6 +119,10 @@ def _shape_error(brief: UnifiedDesignBrief) -> dict | None:
         }
     required = (brief.required_outline_kind or
                 (brief.home.required_outline_kind if brief.scope == "home" else None))
+    if brief.scope == "house":
+        # A real multi-storey geometry kernel checks every actual storey;
+        # don't use the old rectangular-template rejection for House.
+        return None
     if required in ("ellipse", "elliptical", "circle", "circular",
                     "curved", "semicircular"):
         return {
@@ -134,6 +143,8 @@ def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
     blocked = _shape_error(b)
     if blocked:
         return {"schema": "interior.design.plan.v1", "scope": b.scope, **blocked}
+    if b.scope == "house":
+        return house_scene.build(b.house, required_outline_kind=b.required_outline_kind)
     if b.scope == "home":
         result = floorplan.generate(as_dict(b.home))
         return {**result, "schema": "interior.design.plan.v1",
@@ -166,6 +177,15 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
     blocked = _shape_error(b)
     if blocked:
         return {"scope": b.scope, **blocked}
+    if b.scope == "house":
+        # Existing WallGraph/project_store cannot truthfully persist multiple
+        # slabs and 3D connections. Do not claim a saved/undoable House.
+        return {"scope": "house", "ok": False, "saved": False,
+                "status": "unsupported",
+                "error": {"code": "HOUSE_PERSISTENCE_NOT_VERIFIED",
+                          "message": "House geometry is previewable via plan_design; "
+                                     "multi-level editing, GLB furnishing and save/undo "
+                                     "are not yet verified. No project was created."}}
     if b.scope == "home":
         created = integration.create(as_dict(b.home), title, rank, base_url,
                                      retry_token, source_hash, network_hash)
