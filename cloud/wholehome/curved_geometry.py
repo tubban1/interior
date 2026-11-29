@@ -209,7 +209,9 @@ class Boundary:
     winding: str
 
     @classmethod
-    def parse(cls, raw):
+    def parse(cls, raw, *, min_area_cm2: float = 10_000.0):
+        if type(min_area_cm2) not in (int, float) or not math.isfinite(min_area_cm2) or min_area_cm2 < 1:
+            raise CurveError("INVALID_MIN_CURVE_AREA", "minimum closed area must be at least 1 cm2")
         if not isinstance(raw, dict) or raw.get("schema") != SCHEMA:
             raise CurveError("INVALID_CURVE_SCHEMA", f"expected {SCHEMA}")
         basis = raw.get("coordinate_basis")
@@ -226,8 +228,8 @@ class Boundary:
         if len(parts) > 1 and any(abs(p.sweep) >= math.tau - 1e-9 for p in parts):
             raise CurveError("FULL_ARC_WITH_SEGMENTS", "a complete ellipse/circle must be a single closed primitive")
         signed = sum(p.area_cm2_signed() for p in parts)
-        if abs(signed) < 10_000.0:  # 1 m2
-            raise CurveError("DEGENERATE_CURVE_AREA", "boundary must enclose at least 1 m2")
+        if abs(signed) < min_area_cm2:
+            raise CurveError("DEGENERATE_CURVE_AREA", "closed boundary area is below its declared geometry threshold")
         boundary = cls(parts, basis, "ccw" if signed > 0 else "cw")
         if boundary.has_self_intersection():
             raise CurveError("SELF_INTERSECTING_CURVE", "curved boundary is not a simple closed loop")
