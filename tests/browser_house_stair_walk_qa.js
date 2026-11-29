@@ -11,7 +11,10 @@ const BASE=process.env.INTERIOR_UI_QA_URL||"http://127.0.0.1:8821";
   headless:true,args:["--enable-unsafe-swiftshader","--use-angle=swiftshader",
     "--disable-gpu-sandbox"]});
  try{
-  for(const viewport of [{width:1180,height:850},{width:390,height:844}]){
+  const screens=process.env.HOUSE_QA_MOBILE_ONLY==="1"
+    ?[{width:390,height:844}]
+    :[{width:1180,height:850},{width:390,height:844}];
+  for(const viewport of screens){
    const page=await browser.newPage({viewport,deviceScaleFactor:1});
    page.setDefaultTimeout(60000);
    const errors=[];
@@ -64,6 +67,7 @@ const BASE=process.env.INTERIOR_UI_QA_URL||"http://127.0.0.1:8821";
       " PASS verified 18 treads, 2.6m+ continuous ascent, automatic upper-floor transition");
    }finally{await page.close();}
   }
-  console.log("CHROME 2/2 validated multi-floor first-person stair ascent PASS");
+  console.log("CHROME "+screens.length+"/"+screens.length+
+    " validated multi-floor first-person stair ascent PASS");
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exit(1)});
