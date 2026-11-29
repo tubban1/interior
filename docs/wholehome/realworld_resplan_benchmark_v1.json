@@ -1,0 +1,38 @@
+{
+  "schema": "interior.resplan.geometry_benchmark.v1",
+  "source": "https://github.com/m-agour/ResPlan",
+  "data_license": "CC-BY-4.0",
+  "sha256": "f718de8865e51bbe93b49b584798e3c536ed6b4b8a5d32f01b56812f389aeb46",
+  "sampling_seed": 20261129,
+  "dataset_total_plans": 17000,
+  "evaluated_plan_count": 17000,
+  "geometry_accepted": 15768,
+  "geometry_rejected": 1232,
+  "source_annotation_records_with_sub_0_01cm_edges_removed": 207,
+  "source_annotation_micro_edges_removed": 207,
+  "geometry_acceptance_fraction": 0.927529,
+  "plan_area_metric_sources_on_success": {
+    "gross_area_proxy_not_measured_net": 5111,
+    "net_area": 10657
+  },
+  "source_shape_family_on_success": {
+    "oblique_concave": 1459,
+    "oblique_convex": 1,
+    "orthogonal_concave": 14086,
+    "orthogonal_convex": 222
+  },
+  "failure_codes": {
+    "CURVE_NUMBER_OUT_OF_RANGE": 1,
+    "DEGENERATE_CURVE_AREA": 77,
+    "DUPLICATE_EXACT_VECTOR": 745,
+    "MULTIPOLYGON_OUTLINE": 124,
+    "SOURCE_VERTEX_LIMIT": 4,
+    "VOID_SEMANTICS_UNKNOWN": 281
+  },
+  "metric_note": "ResPlan inner-vector pixels scaled using net_area or an explicitly labelled gross proxy; neither is an independently surveyed facade",
+  "full_3d_completed": 0,
+  "editable_furnished_home_completed": 0,
+  "population_representativeness": "not established: ResPlan cohort only, no global prevalence inference",
+  "production_approved": false,
+  "elapsed_seconds": 11.207
+}

@@ -49,13 +49,20 @@ class UnifiedDesignBrief(BaseModel):
     home: WholeHomeBrief | None = None
     project: general_design.GeneralProgram | None = None
     # Explicit evidence of a mandatory unsupported shape must not disappear.
-    required_outline_kind: Literal["rectilinear", "curved", "semicircular"] | None = None
+    required_outline_kind: Literal["rectilinear", "ellipse", "elliptical", "circle",
+                                   "circular", "curved", "semicircular"] | None = Field(
+        default=None,
+        description="Mandatory original user-requested outer shape. Preserve 椭圆形 as elliptical; never silently substitute rectangle.")
 
     @model_validator(mode="after")
     def exclusive_scope(self):
         options = {"room": self.room, "home": self.home, "project": self.project}
         if options[self.scope] is None or sum(x is not None for x in options.values()) != 1:
             raise ValueError("Provide exactly one brief matching scope: room, home, or project")
+        if (self.scope == "home" and self.required_outline_kind is not None and
+                self.home.required_outline_kind is not None and
+                self.required_outline_kind != self.home.required_outline_kind):
+            raise ValueError("Conflicting mandatory outer shapes: never drop a user-required ellipse")
         return self
 
 
@@ -105,12 +112,17 @@ def _shape_error(brief: UnifiedDesignBrief) -> dict | None:
                 "message": "Multi-room commercial/mixed-use planning requires a dedicated constraint model; no residential substitute was created",
             },
         }
-    if brief.required_outline_kind in ("curved", "semicircular"):
+    required = (brief.required_outline_kind or
+                (brief.home.required_outline_kind if brief.scope == "home" else None))
+    if required in ("ellipse", "elliptical", "circle", "circular",
+                    "curved", "semicircular"):
         return {
             "ok": False, "saved": False, "status": "unsupported",
             "error": {
                 "code": "CURVED_OUTLINE_UNSUPPORTED",
-                "message": "A requested curved/semicircular building outline cannot currently be preserved; no rectangular substitute will be created",
+                "message": "A mandatory elliptical/circular/curved outer outline cannot currently be modeled faithfully; no rectangular substitute will be created",
+                "required_outline_kind": required,
+                "substitution_requires_explicit_user_consent": True,
             },
         }
     return None
