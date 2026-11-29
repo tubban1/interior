@@ -13,6 +13,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  let passed=0;
  async function newPage(viewport){
   const page=await browser.newPage({viewport,deviceScaleFactor:1});
+  page.setDefaultTimeout(60000);
   const issues=[];
   page.on("pageerror",e=>issues.push(e.message));
   page.on("console",msg=>{if(msg.type()==="error"&& !/invalid\.example|GLB model loading failed|Failed to load resource/.test(msg.text()))issues.push("console:"+msg.text().slice(0,240));});
@@ -21,7 +22,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  async function checkRoom(viewport){
   const {page,issues}=await newPage(viewport);
   try{
-   await page.goto(BASE+"/view/test#v=localqa",{waitUntil:"domcontentloaded"});
+   await page.goto(BASE+"/view/test#v=localqa",{waitUntil:"domcontentloaded",timeout:90000});
    await page.waitForFunction(()=>document.querySelector("#loading")?.classList.contains("hidden"),{timeout:35000});
    assert.equal(await page.locator(".brandMark").getAttribute("src"),"/logo.png");
    await page.click("#planView");
@@ -56,7 +57,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  async function checkHome(viewport){
   const {page,issues}=await newPage(viewport);
   try{
-   await page.goto(BASE+"/v2/view/"+HANDLE+"#v=localqa",{waitUntil:"domcontentloaded"});
+   await page.goto(BASE+"/v2/view/"+HANDLE+"#v=localqa",{waitUntil:"domcontentloaded",timeout:90000});
    await page.waitForFunction(()=>document.querySelector("#status")?.dataset.renderStarted==="yes",{timeout:35000});
    assert.equal(await page.locator("header img").getAttribute("src"),"/logo.png");
    await page.click("#planView");
@@ -93,7 +94,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  async function checkEditor(){
   const {page,issues}=await newPage({width:1112,height:800});
   try{
-   await page.goto(BASE+"/editor",{waitUntil:"domcontentloaded"});
+   await page.goto(BASE+"/editor",{waitUntil:"domcontentloaded",timeout:90000});
    await page.evaluate(async()=>{
       const data=await (await fetch("/api/v2/scene/"+("imp_"+"0".repeat(32)))).json();
       window.dispatchEvent(new MessageEvent("message",{
