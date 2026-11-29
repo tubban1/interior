@@ -212,6 +212,8 @@ def apply(plan: dict, result: dict, op: dict):
 
 
 def space_digests(result: dict) -> dict:
+    if result.get("schema") == "interior.house.scene.v1":
+        return dict(result["source_digests"])
     out = {}
     for room in result.get("rooms", []):
         body = {"v1_space": room["v1_space"], "origin": room["local_origin_cm"],
