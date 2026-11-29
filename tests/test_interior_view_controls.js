@@ -107,4 +107,20 @@ nav.exit();
 assert.equal(nav.active,false);
 assert.equal(parent.children[0].removed,true,"mobile pad should be removed on exit");
 nav.dispose();
-console.log("Interior UI core/navigation: 20+ behavior and collision checks PASS");
+block=false;
+const camera2={position:new Vector3(),rotation:{order:"XYZ",set(){}}};
+let moved=null;
+const nav2=C.create({Vector3,Raycaster},{camera:camera2,element,
+ polygons:()=>[outline],
+ isWalkable:p=>C.insidePolygon(p,outline),
+ floorHeightAt:p=>p[1]/100,
+ onMove:p=>{moved=p.slice()},obstacles:()=>[]});
+assert.equal(nav2.enter({start:[100,100]}),true);
+assert.ok(Math.abs(camera2.position.y-2.62)<.0001);
+keyListeners.get("keydown")({code:"KeyW",preventDefault(){}});
+nav2.update(.25);
+keyListeners.get("keyup")({code:"KeyW"});
+assert.ok(moved[1]>=135,"adaptive substeps must preserve real movement at low FPS");
+assert.ok(camera2.position.y>=2.98,"camera must track actual validated floor height");
+nav2.dispose();
+console.log("Interior UI core/navigation: 25+ geometry, real-height and collision checks PASS");

@@ -30,9 +30,24 @@ function validate(data){
  }
  for(const c of data.vertical_connections||[]){
    if(!ids.has(c.from)||!ids.has(c.to)||c.from===c.to||
-      !["stair","lift","ramp"].includes(c.kind)||
-      c.geometry_status!=="footprint_and_landings_only")
-      throw Error("House cannot fake a 3D stair connection");
+      !["stair","lift","ramp"].includes(c.kind))
+      throw Error("House connector must refer to two genuine levels");
+   if(c.geometry_status==="verified_straight_flight_3d"){
+     const s=c.stair_geometry;
+     if(c.kind!=="stair"||s?.vertical_3d_geometry_verified!==true||
+        !validPoint(s.run_start_cm)||!validPoint(s.run_end_cm)||
+        !Number.isFinite(s.width_cm)||s.width_cm<75||
+        !Number.isInteger(s.riser_count)||s.riser_count<4||
+        !Number.isFinite(s.start_elevation_cm)||
+        !Number.isFinite(s.riser_height_cm)||s.riser_height_cm<=0||
+        !s.mesh?.vertices_cm?.length||!s.mesh?.triangles?.length||
+        !s.mesh.vertices_cm.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))||
+        !s.mesh.triangles.every(t=>Array.isArray(t)&&t.length===3&&
+          t.every(i=>Number.isInteger(i)&&i>=0&&i<s.mesh.vertices_cm.length)))
+       throw Error("Verified stairs require real geometry and source flight dimensions");
+   }else if(c.geometry_status!=="footprint_and_landings_only"){
+     throw Error("House cannot fake a 3D stair connection");
+   }
  }
  return true;
 }
@@ -41,6 +56,20 @@ const bounds=pts=>{
  return {xmin:Math.min(...x),xmax:Math.max(...x),
          ymin:Math.min(...y),ymax:Math.max(...y)};
 };
+function flightAt(connection,p){
+  if(connection?.geometry_status!=="verified_straight_flight_3d"||
+     connection.stair_geometry?.vertical_3d_geometry_verified!==true)return null;
+  const s=connection.stair_geometry,a=s.run_start_cm,b=s.run_end_cm,
+    dx=b[0]-a[0],dy=b[1]-a[1],den=dx*dx+dy*dy;
+  if(den<1)return null;
+  const t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/den;
+  if(t<0||t>1)return null;
+  const perp=Math.abs((p[0]-a[0])*dy-(p[1]-a[1])*dx)/Math.sqrt(den);
+  if(perp>Math.max(0,s.width_cm/2-17))return null;
+  const riser=Math.min(s.riser_count,Math.floor(t*s.riser_count));
+  const heightCm=s.start_elevation_cm+riser*s.riser_height_cm;
+  return {t,heightCm,from:connection.from,to:connection.to};
+}
 function mount(host,data){
  validate(data);
  if(!root.InteriorNavigation||!root.InteriorUiCore||!host)throw Error("Interior shared runtime missing");
@@ -53,6 +82,7 @@ function mount(host,data){
    b.type="button";b.dataset.view=mode;return b;};
  let index=0,all=false,view="plan",selected="",destroyed=false;
  let renderer=null,scene=null,camera=null,orbit=null,walk=null,raf=0,observer3d=null;
+ let walkTimer=null;
  host.replaceChildren();
  const panel=dom("section","display:grid;gap:8px;min-width:0");
  panel.dataset.interiorHouse="geometry_only";
@@ -63,6 +93,7 @@ function mount(host,data){
    option.value=l.id;floorSelect.append(option);});
  const buttons=[button("2D 平面","plan"),button("3D 整栋","overview"),button("第一人称","walk")];
  const allButton=button("显示所有楼层","all");
+ const stairEntry=button("从楼梯入口进入","stair-entry");
  toolbar.append(floorSelect,...buttons,allButton);
  const stage=dom("div","position:relative;height:340px;min-height:250px;background:#eef1ed;overflow:hidden;border:1px solid #bdcfc3;border-radius:10px");
  const plan=dom("canvas","width:100%;height:100%;display:block");
@@ -71,14 +102,21 @@ function mount(host,data){
  stage.append(plan,three);
  const status=dom("div","font:12px/1.5 system-ui;color:#405f4a");
  status.setAttribute("role","status");
+ const walkFlights=(data.vertical_connections||[]).filter(c=>
+     c.geometry_status==="verified_straight_flight_3d");
+ if(walkFlights.length)toolbar.append(stairEntry);
  const caution=dom("div","padding:8px;background:#fff4df;color:#86562b;font:11px/1.5 system-ui;border-radius:7px",
-   "仅建筑几何验证：无真实楼梯踏步、房间布局、门窗、家具、保存或 Undo。楼层通过菜单切换，不能声称沿楼梯走通。");
+   (data.saved===true?"私有建筑几何草稿已保存；": "建筑几何临时预览；")+
+   (walkFlights.length?"仅已核验的直跑楼梯支持跨楼层第一人称；":"尚无真实三维踏步，跨楼层只可切换视图；")+
+   "尚未完成内部房间、门窗、家具、建筑规范认证。");
  panel.append(toolbar,stage,status,caution);
  host.append(panel);
  let proj=null;
  const current=()=>levels[index];
  function inside(p,polygon){return nav.insidePolygon(p,polygon);}
  function walkable(p){
+   const stair=walkFlights.some(c=>(c.from===current().id||c.to===current().id)&&flightAt(c,p));
+   if(stair)return true;
    const l=current();
    return inside(p,l.outline_cm)&&!(l.voids||[]).some(v=>inside(p,v.outline_cm))&&
       !(l.fixed_obstacles||[]).some(x=>inside(p,x.outline_cm));
@@ -152,6 +190,7 @@ function mount(host,data){
    selected=ui.toggleItem(selected,key);draw2d();
  });
  function stop3d(){
+   if(walkTimer!==null){clearInterval(walkTimer);walkTimer=null;}
    walk?.dispose();walk=null;orbit?.dispose();orbit=null;
    observer3d?.disconnect();observer3d=null;
    if(renderer){renderer.dispose();renderer=null;}
@@ -165,7 +204,7 @@ function mount(host,data){
    geo.setIndex(mesh.triangles.flat());geo.computeVertexNormals();
    return new THREE.Mesh(geo,material);
  }
- async function display3d(next){
+ async function display3d(next,walkOptions=null){
    stop3d();
    const [THREE,{OrbitControls}]=await Promise.all([
      import("three"),import("three/addons/controls/OrbitControls.js")]);
@@ -177,7 +216,7 @@ function mount(host,data){
    scene.add(new THREE.HemisphereLight(0xffffff,0x849687,2.3));
    const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(-15,27,11);scene.add(sun);
    camera=new THREE.PerspectiveCamera(46,1,.03,900);
-   const shapes=all&&next==="overview"?levels:[current()],colliders=[];
+   const shapes=(all&&next==="overview"||next==="walk"&&walkFlights.length)?levels:[current()],colliders=[];
    const mat=(color,opacity=1)=>new THREE.MeshStandardMaterial({
      color,side:THREE.DoubleSide,transparent:opacity<1,opacity,depthWrite:opacity>=1,roughness:.83});
    for(const l of shapes){
@@ -187,9 +226,19 @@ function mount(host,data){
        ...(l.mesh.void_walls||[]).map(x=>[x.mesh,"#cf8f70",.9]),
        ...(l.mesh.fixed_obstacle_volumes||[]).map(x=>[x.mesh,"#768d7b",1])]){
        const obj=mesh3d(THREE,block,mat(color,opacity));scene.add(obj);
-       if(l.id===current().id)colliders.push(obj);
+       if(l.id===current().id||next==="walk")colliders.push(obj);
      }
    }
+   let renderedFlights=0;
+   for(const c of data.vertical_connections||[]){
+     if(c.geometry_status==="verified_straight_flight_3d"&&
+        shapes.some(l=>l.id===c.from)&&shapes.some(l=>l.id===c.to)){
+       scene.add(mesh3d(THREE,c.stair_geometry.mesh,mat("#b99466")));
+       renderedFlights++;
+       // Verified 3D treads are the user's foot heightfield, not wall collisions.
+     }
+   }
+   r.domElement.dataset.verifiedStairFlights=String(renderedFlights);
    const b=bounds(current().outline_cm),l=current();
    const x=(b.xmin+b.xmax)/200,z=-(b.ymin+b.ymax)/200;
    const span=Math.max((b.xmax-b.xmin)/100,(b.ymax-b.ymin)/100,5);
@@ -205,21 +254,49 @@ function mount(host,data){
    walk=nav.create(THREE,{camera,element:r.domElement,
      floorHeightM:l.elevation_cm/100,polygons:()=>[l.outline_cm],
      isWalkable:walkable,obstacles:()=>colliders,
+     floorHeightAt:p=>{
+       const flight=walkFlights.find(c=>
+         (c.from===current().id||c.to===current().id)&&flightAt(c,p));
+       if(!flight)return current().elevation_cm/100;
+       return flightAt(flight,p).heightCm/100;
+     },
+     onMove:p=>{
+       if(view!=="walk")return;
+       for(const c of walkFlights){
+         if(c.from!==current().id&&c.to!==current().id)continue;
+         const step=flightAt(c,p);if(!step)continue;
+         let nextLevel=null;
+         if(step.t>=.955&&current().id===c.from)nextLevel=c.to;
+         if(step.t<=.045&&current().id===c.to)nextLevel=c.from;
+         if(nextLevel){const idx=levels.findIndex(x=>x.id===nextLevel);
+           if(idx>=0){index=idx;floorSelect.value=nextLevel;
+             updateStatus();stage.dataset.walkedBetweenStoreys="yes";}}
+         break;
+       }
+     },
      onExit:()=>{if(view==="walk")changeView("overview");}});
    if(next==="walk"){
-     if(walk.enter())orbit.enabled=false;
+     if(walk.enter(walkOptions||{}))orbit.enabled=false;
      else {view="overview";updateStatus();
        status.textContent="没有经验证的可行走起点，拒绝进入虚构空间";}
    }
-   const clock=new THREE.Clock();
+   // Decouple actual walking from WebGL frame rate. SwiftShader and low-end
+   // phones may draw only a few frames per second, but keyboard motion must
+   // still reflect elapsed time. The navigator substeps all collision rays.
+   let lastWalk=performance.now();
+   walkTimer=setInterval(()=>{
+     const now=performance.now();
+     const dt=Math.min(.25,Math.max(0,(now-lastWalk)/1000));
+     lastWalk=now;
+     if(!destroyed&&renderer===r&&walk?.active)walk.update(dt);
+   },50);
    const loop=()=>{if(destroyed||renderer!==r)return;
      raf=requestAnimationFrame(loop);
-     const dt=clock.getDelta();
-     if(walk?.active)walk.update(dt);else orbit.update();
+     if(!walk?.active)orbit.update();
      renderer.render(scene,camera);};
    loop();
  }
- function changeView(next){
+ function changeView(next,walkOptions=null){
    if(destroyed)return;
    if(next==="walk"&&view==="walk")next="overview";
    // Set the new view BEFORE closing walk; the user-escape callback should
@@ -229,7 +306,7 @@ function mount(host,data){
    plan.style.display=next==="plan"?"block":"none";
    three.style.display=next==="plan"?"none":"block";
    if(next==="plan"){stop3d();draw2d();}
-   else void display3d(next).catch(e=>{status.textContent="3D House failed: "+(e.message||String(e));});
+   else void display3d(next,walkOptions).catch(e=>{status.textContent="3D House failed: "+(e.message||String(e));});
    updateStatus();
  }
  floorSelect.addEventListener("change",()=>{
@@ -239,6 +316,17 @@ function mount(host,data){
    changeView(view==="walk"?"overview":view);
  });
  buttons.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.view)));
+ stairEntry.addEventListener("click",()=>{
+   if(!walkFlights.length)return;
+   const c=walkFlights.find(c=>c.from===current().id)||walkFlights[0];
+   const idx=levels.findIndex(l=>l.id===c.from);
+   if(idx<0)return;
+   index=idx;selected="";floorSelect.value=c.from;
+   const start=c.stair_geometry.run_start_cm;
+   const end=c.stair_geometry.run_end_cm;
+   const yawDeg=Math.atan2(start[0]-end[0],end[1]-start[1])*180/Math.PI;
+   changeView("walk",{start,yawDeg});
+ });
  allButton.addEventListener("click",()=>{if(view!=="overview")return;
    all=!all;changeView("overview");});
  const observer=new ResizeObserver(()=>{if(!destroyed&&view==="plan")draw2d();});
@@ -248,5 +336,5 @@ function mount(host,data){
    get state(){return {level_id:current().id,view,all};},
    dispose(){destroyed=true;observer.disconnect();stop3d();host.replaceChildren();}};
 }
-root.InteriorHouseView=Object.freeze({validate,mount,bounds});
+root.InteriorHouseView=Object.freeze({validate,mount,bounds,flightAt});
 })(globalThis);

@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 from urllib.parse import urlsplit
 from tests.test_unified_house_scene import house
+from tests.test_house_straight_stairs import straight_site
 from wholehome.house_scene import build as build_house
 
 ROOT = Path(__file__).resolve().parents[1] / "cloud"
@@ -74,7 +75,22 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url=urlsplit(self.path).path
         if url=="/editor":return self.send(editor_html())
+        if url=="/editor-unified":
+            html=editor_html()
+            for old,new in (('"get_home_scene"','"get_scene"'),
+                            ('"get_home"','"get_design"'),
+                            ('"edit_home"','"edit_design"'),
+                            ('"undo_home"','"undo_design"')):
+                html=html.replace(old,new)
+            return self.send(html)
         if url=="/api/house":return self.send(json.dumps(build_house(house(with_pillar=True))),"application/json")
+        if url=="/api/house/stairs":return self.send(json.dumps(build_house(straight_site())),"application/json")
+        if url=="/api/house/saved":
+            src=straight_site()
+            data=build_house(src)
+            data.update({"saved":True,"project_id":"imp_"+"1"*32,"revision":1,
+                         "editable":True,"edit_source":src})
+            return self.send(json.dumps(data),"application/json")
         if url=="/view/test":return self.send((ROOT/"ui/viewer.html").read_bytes())
         if url=="/v2/view/"+HAND:return self.send((ROOT/"ui/wholehome.html").read_bytes())
         if url.startswith("/api/view/"):

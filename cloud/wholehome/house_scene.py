@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from .curved_geometry import Boundary, CurveError
 from .realworld_profile import SCHEMA as SITE_SCHEMA, audit
+from . import house_stairs
 
 SCHEMA = "interior.house.scene.v1"
 MAX_PREVIEW_TRIANGLES = 24_000
@@ -120,13 +121,22 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
     connector_specs = {c["id"]: c for c in site["vertical_connections"]}
     connections = []
     for row in result["vertical_connections"]:
-        footprint = _surface(connector_specs[row["id"]]["footprint"])
+        source = connector_specs[row["id"]]
+        footprint = _surface(source["footprint"])
         coordinate_origins.add(footprint["coordinate_basis"])
-        connections.append({**row, **{
-            "outline_cm": footprint["outline_cm"],
-            "kind": row["kind"],
-            "geometry_status": "footprint_and_landings_only",
-        }})
+        connector = {**row,
+                     "outline_cm": footprint["outline_cm"],
+                     "kind": row["kind"],
+                     "geometry_status": "footprint_and_landings_only"}
+        if "stair_geometry" in source:
+            flight = house_stairs.build(source["stair_geometry"], source, site)
+            triangle_count += len(flight["mesh"]["triangles"])
+            if triangle_count > MAX_PREVIEW_TRIANGLES:
+                raise CurveError("HOUSE_PREVIEW_GEOMETRY_LIMIT",
+                                 "Stair treads exceed the bounded 3D triangle limit")
+            connector["stair_geometry"] = flight
+            connector["geometry_status"] = "verified_straight_flight_3d"
+        connections.append(connector)
     return {
         "schema": SCHEMA, "ok": True, "saved": False,
         "scope": "house", "status": "geometry_validated_only",
@@ -141,7 +151,9 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
         "totals": result["totals"],
         "jurisdiction": result["jurisdiction"],
         "outstanding_gates": result["outstanding_gates"],
-        "warning": ("Validated physical floors, wall envelopes, holes and vertical "
-                    "connection footprints only. No real 3D stair treads, furniture "
-                    "layout, door/window placement, save/undo or code compliance."),
+        "warning": ("Geometry-only House: real floors, structural openings and "
+                    "conditional validated straight-flight stair meshes. "
+                    "Source geometry may be stored and revised privately, but "
+                    "room/furniture planning, finished architectural detail "
+                    "and building-code compliance are not certified."),
     }

@@ -41,7 +41,7 @@
   }
   function create(THREE, {
     camera, element, polygons = () => [], obstacles = () => [],
-    isWalkable = null,
+    isWalkable = null, floorHeightAt = null, onMove = null,
     onExit = () => {}, eyeHeightM = 1.62, floorHeightM = 0,
   }) {
     const keys = new Set(), ray = new THREE.Raycaster();
@@ -55,10 +55,14 @@
       if (isWalkable) return Boolean(isWalkable(p));
       return polygons().some(poly => insidePolygon(p,poly) || edgeDistanceCm(p,poly)<27);
     }
+    function groundHeight(x,z) {
+      const height = floorHeightAt?.([x*100,-z*100]);
+      return Number.isFinite(height) ? height : floorHeightM;
+    }
     function blocked(dx,dz,distance) {
       const travel = new THREE.Vector3(dx,0,dz).normalize();
       for (const h of [0.38, 1.05, Math.min(1.55, eyeHeightM)]) {
-        ray.set(new THREE.Vector3(camera.position.x,floorHeightM+h,camera.position.z), travel);
+        ray.set(new THREE.Vector3(camera.position.x,camera.position.y-eyeHeightM+h,camera.position.z), travel);
         ray.near=0;ray.far=distance+radius;
         const hits = ray.intersectObjects(obstacles(), true);
         if (hits.some(hit => hit.distance < distance+radius)) return true;
@@ -124,8 +128,12 @@
     }
     function reportPosition() {
       // View-only coordinates, also useful to accessibility/HUD and UI tests.
+      camera.position.y = groundHeight(camera.position.x,camera.position.z)+eyeHeightM;
       element.dataset.interiorWalkXzCm=
         Math.round(camera.position.x*100)+","+Math.round(-camera.position.z*100);
+      element.dataset.interiorWalkElevationCm=String(
+        Math.round((camera.position.y-eyeHeightM)*100));
+      onMove?.([camera.position.x*100,-camera.position.z*100]);
     }
     function enter({start=null, yawDeg=0} = {}) {
       const floorPolygons = polygons();
@@ -133,7 +141,8 @@
       if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1]) ||
           !isGrounded(point[0]/100,-point[1]/100)) return false;
       previousPosition = camera.position.clone();
-      camera.position.set(point[0]/100, floorHeightM+eyeHeightM, -point[1]/100);
+      camera.position.set(point[0]/100,
+        groundHeight(point[0]/100,-point[1]/100)+eyeHeightM,-point[1]/100);
       yaw=yawDeg*Math.PI/180;pitch=0;look();
       active=true;keys.clear();lastFrame=null;makePad();
       element.style.touchAction="none";
@@ -142,25 +151,30 @@
     }
     function update(dt) {
       if (!active) return;
-      const delta = Math.min(.05,Math.max(0,Number(dt)||0));
-      const speed = (keys.has("ShiftLeft")?2.7:1.6)*delta;
-      const move = new THREE.Vector3();
+      // Bound long background-tab pauses, but don't bind walking speed to
+      // rendering FPS (software WebGL can render only a few frames/sec).
+      // Substep <=8 cm normal / <=13.5 cm sprint to avoid tunnelling.
+      const delta=Math.min(.25,Math.max(0,Number(dt)||0));
+      const steps=Math.max(1,Math.ceil(delta/.05));
+      const stride=(keys.has("ShiftLeft")?2.7:1.6)*delta/steps;
+      const move=new THREE.Vector3();
       if (keys.has("KeyW")||keys.has("ArrowUp"))move.add(forward());
       if (keys.has("KeyS")||keys.has("ArrowDown"))move.sub(forward());
       if (keys.has("KeyD")||keys.has("ArrowRight"))move.add(strafe());
       if (keys.has("KeyA")||keys.has("ArrowLeft"))move.sub(strafe());
-      if (move.lengthSq()<1e-8)return;
-      move.normalize().multiplyScalar(speed);
-      // Slide along walls, but never go through real GLB/wall triangles.
-      const axes=[[move.x,0],[0,move.z]];
-      for (const [dx,dz] of axes) {
-        const distance=Math.hypot(dx,dz);
-        if (distance>0 && isGrounded(camera.position.x+dx,camera.position.z+dz) &&
-            !blocked(dx,dz,distance)) {
-          camera.position.x+=dx;camera.position.z+=dz;
+      if(move.lengthSq()<1e-8)return;
+      move.normalize().multiplyScalar(stride);
+      for(let i=0;i<steps;i++){
+        // Slide along physical walls: ray-test each bounded motion fragment.
+        for(const [dx,dz] of [[move.x,0],[0,move.z]]){
+          const distance=Math.hypot(dx,dz);
+          if(distance>0&&isGrounded(camera.position.x+dx,camera.position.z+dz)&&
+             !blocked(dx,dz,distance)){
+            camera.position.x+=dx;camera.position.z+=dz;
+          }
         }
+        reportPosition(); // update height and floor identity after every bounded fragment
       }
-      reportPosition();
     }
     function exit() {
       if (!active) return;
@@ -169,6 +183,7 @@
       pad?.remove();pad=null;
       element.style.touchAction="";
       delete element.dataset.interiorWalkXzCm;
+      delete element.dataset.interiorWalkElevationCm;
       if (previousPosition)camera.position.copy(previousPosition);
       onExit();
     }

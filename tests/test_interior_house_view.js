@@ -39,6 +39,24 @@ rejects(s=>s.levels[0].outline_cm=[[0,0],[1,0]]);
 rejects(s=>s.vertical_connections[0].from="missing");
 rejects(s=>s.vertical_connections[0].geometry_status="real_3d_stair");
 rejects(s=>s.levels[0].elevation_cm=NaN);
+const verified=JSON.parse(JSON.stringify(sample));
+verified.vertical_connections[0].geometry_status="verified_straight_flight_3d";
+verified.vertical_connections[0].stair_geometry={
+  vertical_3d_geometry_verified:true,
+  start_elevation_cm:0,end_elevation_cm:300,
+  run_start_cm:[380,130],run_end_cm:[380,580],
+  width_cm:90,riser_count:18,riser_height_cm:300/18,
+  mesh,
+};
+assert.equal(H.validate(verified),true);
+const flight=verified.vertical_connections[0];
+assert.equal(H.flightAt(flight,[380,130]).heightCm,0);
+assert.ok(H.flightAt(flight,[380,355]).heightCm>=145);
+assert.equal(H.flightAt(flight,[380,580]).heightCm,300);
+assert.equal(H.flightAt(flight,[470,355]),null);
+assert.equal(H.flightAt(sample.vertical_connections[0],[380,355]),null);
+assert.throws(()=>H.validate({...verified,vertical_connections:[{
+  ...flight,stair_geometry:{...flight.stair_geometry,mesh:{vertices_cm:[],triangles:[]}}}] }));
 const b=H.bounds([[5,9],[-1,-7],[12,3]]);
 assert.equal(b.xmin,-1);
 assert.equal(b.ymin,-7);

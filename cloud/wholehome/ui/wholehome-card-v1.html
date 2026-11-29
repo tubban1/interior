@@ -23,6 +23,18 @@ label{font-size:11px;font-weight:600;display:grid;gap:3px}select,input,textarea{
 <button id="reload" type="button" data-i18n="refresh">Refresh</button><button id="undo" type="button" disabled data-i18n="undo">Undo</button><button id="open" type="button" disabled data-i18n="fullscreen">Open 3D</button>
 </div>
 <section id="houseStage" hidden style="display:none" aria-label="Interior House floor plan and 3D view"></section>
+<section id="houseEditControls" hidden style="display:none;padding:9px;margin:8px 0;border:1px solid #dce3dc;border-radius:9px;background:#fff" aria-label="Private House geometry edits">
+ <strong>House 建筑几何修改 · 逐次验证</strong>
+ <div style="display:flex;gap:7px;align-items:end;flex-wrap:wrap;margin:7px 0">
+  <label>楼层<select id="houseEditLevel" aria-label="House edit floor"></select></label>
+  <label>标高 cm<input id="houseEditElevation" type="number" step="1"></label>
+  <label>层高 cm<input id="houseEditHeight" type="number" step="1" min="180" max="1500"></label>
+  <button id="houseSaveLevel" class="primary" type="button">验证并保存楼层</button>
+  <button id="houseUndo" type="button">撤销 House 修改</button>
+ </div>
+ <p style="font-size:11px;color:#7d6041">仅可修改楼层标高与净高；楼板、楼梯连接及所有其他楼层必须重新通过服务端真实几何检查。</p>
+ <div id="houseEditMessage" role="status" aria-live="polite" style="font-size:12px"></div>
+</section>
 <div class="layout" id="roomHomeLayout"><div class="stage"><canvas id="plan" width="800" height="500" aria-label="Select rooms and openings" data-i18n-aria="planAria"></canvas><div id="three"></div><div class="hint" data-i18n="hint">cm · All edits are verified before saving</div></div>
 <aside>
 <h2 data-i18n="checksTitle">Design checks</h2><details id="gateDetails"><summary id="gateSummary" data-i18n="checkPending">⚠ Check pending</summary><div id="checks"></div></details><div id="info" data-i18n="createFirst">Create a home to start.</div>
@@ -49,6 +61,7 @@ label{font-size:11px;font-weight:600;display:grid;gap:3px}select,input,textarea{
 "use strict";(()=>{
 const $=id=>document.getElementById(id);let scene=null,plan=null,projectId=null,key=null,selectedDoor="",selectedRoom="",selectedItem="",busy=false,mode="2d",renderer=null,transform=null;
 let navigation=null,threeOrbit=null,threeClock=null,houseUI=null,housePreview=null;
+let houseEditBusy=false;
 
 const WORDS={
   en:{
@@ -108,6 +121,59 @@ function note(code,bad=false,args={}){lastNotice={code,bad,args};showNotice();}
 function err(r){return r?.error?.message||r?.error?.code||r?.reason||t("invalid");}
 function editable(){return Boolean(scene&&projectId&&key&&!busy);}
 function buttons(){$("saveDoor").disabled=!(editable()&&selectedDoor);$("saveItem").disabled=!(editable()&&scene?.items?.some(i=>i.editable&&i.id===selectedItem&&i.room_id===selectedRoom));$("saveRoom").disabled=!(editable()&&selectedRoom&&$("furnish").value.trim());$("undo").disabled=!(editable()&&scene.revision>1);$("reload").disabled=!editable();$("open").disabled=!scene?.viewer_url;}
+function setupHouseEditControls(){
+ const r=housePreview,form=$("houseEditControls");
+ const available=Boolean(r?.saved&&r?.edit_source?.storeys&&projectId&&key);
+ form.hidden=!available;form.style.display=available?"block":"none";
+ if(!available)return;
+ const list=$("houseEditLevel"),prior=list.value;
+ list.replaceChildren(...r.edit_source.storeys.map(l=>new Option(
+   l.id+" · "+Number(l.elevation_cm/100).toFixed(2)+" m",l.id)));
+ list.value=r.edit_source.storeys.some(l=>l.id===prior)?prior:r.edit_source.storeys[0].id;
+ setHouseEditFields();
+ $("houseSaveLevel").disabled=houseEditBusy;
+ $("houseUndo").disabled=houseEditBusy||r.revision<=1;
+}
+function setHouseEditFields(){
+ const s=housePreview?.edit_source?.storeys?.find(l=>l.id===$("houseEditLevel").value);
+ if(!s)return;
+ $("houseEditElevation").value=String(s.elevation_cm);
+ $("houseEditHeight").value=String(s.clear_height_cm);
+}
+$("houseEditLevel").addEventListener("change",setHouseEditFields);
+$("houseSaveLevel").addEventListener("click",async()=>{
+ if(houseEditBusy||!housePreview?.saved||!key||!projectId)return;
+ const s=housePreview.edit_source?.storeys?.find(l=>l.id===$("houseEditLevel").value);
+ const elevation=Number($("houseEditElevation").value),height=Number($("houseEditHeight").value);
+ const msg=$("houseEditMessage");
+ if(!s||!Number.isFinite(elevation)||!Number.isFinite(height)||
+    elevation < -30000||elevation>300000||height<180||height>1500){
+   msg.textContent="楼层标高或净高无效；没有保存";return;
+ }
+ houseEditBusy=true;setupHouseEditControls();
+ try{
+   const op={kind:"set_house_level",level_id:s.id,
+     level:{...s,elevation_cm:elevation,clear_height_cm:height}};
+   const result=await call("edit_home",{project_id:projectId,project_key:key,
+     expected_revision:housePreview.revision,operation:op});
+   if(result?.ok===false)throw Error(err(result));
+   await refresh();
+   msg.textContent="已验证并保存 House 几何修订 · v"+String(result.revision);
+ }catch(error){msg.textContent="未保存："+String(error.message||error);}
+ finally{houseEditBusy=false;setupHouseEditControls();}
+});
+$("houseUndo").addEventListener("click",async()=>{
+ if(houseEditBusy||!housePreview?.saved||housePreview.revision<=1||!key)return;
+ houseEditBusy=true;setupHouseEditControls();
+ const msg=$("houseEditMessage");
+ try{
+   const result=await call("undo_home",{project_id:projectId,project_key:key,
+     expected_revision:housePreview.revision});
+   if(result?.ok===false)throw Error(err(result));
+   await refresh();msg.textContent="已撤销，原始结构已恢复 · v"+String(result.revision);
+ }catch(error){msg.textContent="撤销未执行："+String(error.message||error);}
+ finally{houseEditBusy=false;setupHouseEditControls();}
+});
 function sceneData(raw){
  const r=unwrap(raw);
  if(!r||typeof r!=="object")return;
@@ -117,17 +183,25 @@ function sceneData(raw){
    houseUI?.dispose();houseUI=null;
    try{houseUI=globalThis.InteriorHouseView.mount($("houseStage"),r);}
    catch(e){note("embedded3dFailed",true,{reason:String(e.message||e)});return;}
-   housePreview=r;scene=null;projectId=null;key=null;
+   housePreview=r;scene=null;
+   if(r.saved===true){
+     if(projectId&&r.project_id!==projectId)key=null;
+     projectId=r.project_id;
+   }else{projectId=null;key=null;}
    $("houseStage").hidden=false;$("houseStage").style.display="block";
+   setupHouseEditControls();
    $("roomHomeLayout").style.display="none";
    for(const id of ["b2d","b3d","bWalk","reload","undo","open"])
      $(id).style.display="none";
-   $("status").textContent="House · Geometry verified only · Not saved";
+   $("status").textContent=r.saved===true
+     ?"House · Saved geometry draft · v"+String(r.revision||"?")
+     :"House · Geometry preview · Not saved";
    buttons();return;
  }
  if(r.project_key&&r.project_id){projectId=r.project_id;key=r.project_key;void refresh();return;}
  if(r.schema!=="interior.wholehome.scene.v2")return;
  if(houseUI){houseUI.dispose();houseUI=null;housePreview=null;
+   $("houseEditControls").hidden=true;$("houseEditControls").style.display="none";
    $("houseStage").hidden=true;$("houseStage").style.display="none";
    $("roomHomeLayout").style.display="grid";
    for(const id of ["b2d","b3d","bWalk","reload","undo","open"])
@@ -136,7 +210,9 @@ function sceneData(raw){
  scene=r;projectId=r.project_id||projectId;populate();draw();
  if(mode==="3d"||mode==="walk")void render3d();buttons();
 }
-function inputData(raw){const a=raw?.arguments||raw;if(a?.project_id&&a?.project_key){projectId=a.project_id;key=a.project_key;buttons();}}
+function inputData(raw){const a=raw?.arguments||raw;
+ if(a?.project_id&&a?.project_key){projectId=a.project_id;key=a.project_key;
+   if(housePreview)setupHouseEditControls();buttons();}}
 function bounds(){const p=(scene?.rooms||[]).flatMap(r=>r.outline_cm||[]);if(!p.length)return null;return {xmin:Math.min(...p.map(x=>x[0])),xmax:Math.max(...p.map(x=>x[0])),ymin:Math.min(...p.map(x=>x[1])),ymax:Math.max(...p.map(x=>x[1]))};}
 let projection=null;
 function draw(){

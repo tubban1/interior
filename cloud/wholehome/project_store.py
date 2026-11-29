@@ -34,6 +34,8 @@ from psycopg.types.json import Jsonb
 
 from . import ops
 from . import validator
+from . import house_project
+from .curved_geometry import CurveError
 from .furnish import engine  # noqa: F401  (ensures cloud/ on sys.path)
 
 import anonymous_access  # V1, read-only use
@@ -92,6 +94,11 @@ def _check_retry(key):
 
 
 def _evaluate_ok(plan):
+    if isinstance(plan, dict) and plan.get("schema") == house_project.SCHEMA:
+        try:
+            return house_project.evaluate(plan)
+        except CurveError as exc:
+            raise CloudError(exc.code, str(exc)[:200]) from None
     result = validator.evaluate(plan)
     if not result["ok"]:
         errors = result.get("errors") or [
@@ -370,7 +377,13 @@ def mutate(handle, op, expected_revision, *, owner_id=None, anonymous_key=None, 
             raise CloudError("VERSION_CONFLICT", "Refresh the latest project revision before editing",
                              reference=project["head_revision"])
         head = _revision(cur, handle, expected_revision)
-    new_plan, affected, post = ops.apply(head["plan"], head["result"], op)
+    try:
+        if head["plan"].get("schema") == house_project.SCHEMA:
+            new_plan, affected, post = house_project.apply(head["plan"], op)
+        else:
+            new_plan, affected, post = ops.apply(head["plan"], head["result"], op)
+    except CurveError as exc:
+        raise CloudError(exc.code, str(exc)[:200]) from None
     # A strict V2 project cannot disable its physical safety gate on a
     # replace_plan operation or any other subsequent revision.
     if head["plan"].get("door_swing_required") is True and new_plan.get("door_swing_required") is not True:
