@@ -23,6 +23,14 @@ label{font-size:11px;font-weight:600;display:grid;gap:3px}select,input,textarea{
 <button id="reload" type="button" data-i18n="refresh">Refresh</button><button id="undo" type="button" disabled data-i18n="undo">Undo</button><button id="open" type="button" disabled data-i18n="fullscreen">Open 3D</button>
 </div>
 <section id="houseStage" hidden style="display:none" aria-label="Interior House floor plan and 3D view"></section>
+<div id="houseActions" hidden style="display:none;background:#fff;padding:10px;border:1px solid #dce3dc;border-radius:9px;margin:8px 0;gap:8px;align-items:center;flex-wrap:wrap">
+<label style="display:inline-grid;min-width:135px"><span>选中楼层标高 · cm</span>
+<input id="houseElevation" type="number" step="1" min="-30000" max="300000" aria-label="House floor elevation cm"></label>
+<button id="houseSave" type="button" class="primary" disabled>验证并保存楼层标高</button>
+<button id="houseUndo" type="button" disabled>撤销 House 修改</button>
+<button id="houseReload" type="button" disabled>重新读取 House</button>
+<small style="width:100%;color:#806343">保存仅针对建筑结构，所有关联楼层和楼梯连接重新验证；未通过不修改项目。</small>
+</div>
 <div class="layout" id="roomHomeLayout"><div class="stage"><canvas id="plan" width="800" height="500" aria-label="Select rooms and openings" data-i18n-aria="planAria"></canvas><div id="three"></div><div class="hint" data-i18n="hint">cm · All edits are verified before saving</div></div>
 <aside>
 <h2 data-i18n="checksTitle">Design checks</h2><details id="gateDetails"><summary id="gateSummary" data-i18n="checkPending">⚠ Check pending</summary><div id="checks"></div></details><div id="info" data-i18n="createFirst">Create a home to start.</div>
@@ -107,7 +115,15 @@ async function call(name,args){return unwrap(window.openai?.callTool?await windo
 function note(code,bad=false,args={}){lastNotice={code,bad,args};showNotice();}
 function err(r){return r?.error?.message||r?.error?.code||r?.reason||t("invalid");}
 function editable(){return Boolean(scene&&projectId&&key&&!busy);}
-function buttons(){$("saveDoor").disabled=!(editable()&&selectedDoor);$("saveItem").disabled=!(editable()&&scene?.items?.some(i=>i.editable&&i.id===selectedItem&&i.room_id===selectedRoom));$("saveRoom").disabled=!(editable()&&selectedRoom&&$("furnish").value.trim());$("undo").disabled=!(editable()&&scene.revision>1);$("reload").disabled=!editable();$("open").disabled=!scene?.viewer_url;}
+function updateHouseButtons(){
+ const valid=Boolean(housePreview?.saved===true && projectId && key &&
+                      !busy && houseUI?.state.level_id);
+ for(const id of ["houseSave","houseReload"])$(id).disabled=!valid;
+ $("houseUndo").disabled=!valid||!(housePreview.revision>1);
+ const level=housePreview?.levels?.find(l=>l.id===houseUI?.state.level_id);
+ if(level)$("houseElevation").value=String(level.elevation_cm);
+}
+function buttons(){$("saveDoor").disabled=!(editable()&&selectedDoor);$("saveItem").disabled=!(editable()&&scene?.items?.some(i=>i.editable&&i.id===selectedItem&&i.room_id===selectedRoom));$("saveRoom").disabled=!(editable()&&selectedRoom&&$("furnish").value.trim());$("undo").disabled=!(editable()&&scene.revision>1);$("reload").disabled=!editable();$("open").disabled=!scene?.viewer_url;updateHouseButtons();}
 function sceneData(raw){
  const r=unwrap(raw);
  if(!r||typeof r!=="object")return;
@@ -117,18 +133,27 @@ function sceneData(raw){
    houseUI?.dispose();houseUI=null;
    try{houseUI=globalThis.InteriorHouseView.mount($("houseStage"),r);}
    catch(e){note("embedded3dFailed",true,{reason:String(e.message||e)});return;}
-   housePreview=r;scene=null;projectId=null;key=null;
+   housePreview=r;scene=null;
+   if(r.saved===true && r.project_id){
+     if(projectId && projectId!==r.project_id)key=null;
+     projectId=r.project_id;
+   }
+   else {projectId=null;key=null;}
    $("houseStage").hidden=false;$("houseStage").style.display="block";
+   $("houseActions").hidden=false;$("houseActions").style.display="flex";
+   updateHouseButtons();
    $("roomHomeLayout").style.display="none";
    for(const id of ["b2d","b3d","bWalk","reload","undo","open"])
      $(id).style.display="none";
-   $("status").textContent="House · Geometry verified only · Not saved";
+   $("status").textContent=(r.saved===true?"House · 已保存结构版本 "+r.revision:
+                                              "House · 仅几何预览，未保存");
    buttons();return;
  }
  if(r.project_key&&r.project_id){projectId=r.project_id;key=r.project_key;void refresh();return;}
  if(r.schema!=="interior.wholehome.scene.v2")return;
  if(houseUI){houseUI.dispose();houseUI=null;housePreview=null;
    $("houseStage").hidden=true;$("houseStage").style.display="none";
+   $("houseActions").hidden=true;$("houseActions").style.display="none";
    $("roomHomeLayout").style.display="grid";
    for(const id of ["b2d","b3d","bWalk","reload","undo","open"])
      $(id).style.display="";
@@ -136,7 +161,9 @@ function sceneData(raw){
  scene=r;projectId=r.project_id||projectId;populate();draw();
  if(mode==="3d"||mode==="walk")void render3d();buttons();
 }
-function inputData(raw){const a=raw?.arguments||raw;if(a?.project_id&&a?.project_key){projectId=a.project_id;key=a.project_key;buttons();}}
+function inputData(raw){const a=raw?.arguments||raw;if(a?.project_id&&a?.project_key){
+ if(projectId && projectId!==a.project_id){houseUI?.dispose();houseUI=null;housePreview=null;}
+ projectId=a.project_id;key=a.project_key;buttons();}}
 function bounds(){const p=(scene?.rooms||[]).flatMap(r=>r.outline_cm||[]);if(!p.length)return null;return {xmin:Math.min(...p.map(x=>x[0])),xmax:Math.max(...p.map(x=>x[0])),ymin:Math.min(...p.map(x=>x[1])),ymax:Math.max(...p.map(x=>x[1]))};}
 let projection=null;
 function draw(){
@@ -251,6 +278,37 @@ $("open").addEventListener("click",()=>{try{const u=new URL(scene.viewer_url);if
 function viewButtons(){for(const [id,active] of [["b2d",mode==="2d"],["b3d",mode==="3d"],["bWalk",mode==="walk"]])$(id).setAttribute("aria-pressed",String(active));}
 $("b2d").addEventListener("click",()=>{mode="2d";navigation?.exit();$("plan").style.display="block";$("three").style.display="none";viewButtons();draw()});
 $("b3d").addEventListener("click",()=>{mode="3d";navigation?.exit();$("plan").style.display="none";$("three").style.display="block";viewButtons();void render3d()});
+$("houseStage").addEventListener("change",ev=>{
+ if(ev.target.matches('select[aria-label="House selected floor"]'))updateHouseButtons();
+});
+$("houseSave").addEventListener("click",async()=>{
+ if(!housePreview?.saved||!houseUI?.state.level_id||!projectId||!key||busy)return;
+ const height=Number($("houseElevation").value);
+ if(!Number.isFinite(height)||height < -30000||height>300000){note("invalid",true);return;}
+ const op={kind:"house_set_level_elevation",level_id:houseUI.state.level_id,
+           elevation_cm:height,confirm_geometry_change:true};
+ busy=true;buttons();
+ try{
+   const result=await call("edit_design",{
+     project_id:projectId,project_key:key,expected_revision:housePreview.revision,
+     operation:op});
+   if(result?.ok===false)throw Error(err(result));
+   await refresh();
+ }catch(e){note("editRejected",true,{reason:String(e.message||e)});}
+ finally{busy=false;buttons();}
+});
+$("houseUndo").addEventListener("click",async()=>{
+ if(!housePreview?.saved||housePreview.revision<=1||!projectId||!key||busy)return;
+ busy=true;buttons();
+ try{
+   const result=await call("undo_design",{project_id:projectId,project_key:key,
+       expected_revision:housePreview.revision});
+   if(result?.ok===false)throw Error(err(result));
+   await refresh();
+ }catch(e){note("undoFailed",true,{reason:String(e.message||e)});}
+ finally{busy=false;buttons();}
+});
+$("houseReload").addEventListener("click",()=>{if(projectId&&key&&!busy)void refresh();});
 $("bWalk").addEventListener("click",()=>{
  if(mode==="walk"){$("b3d").click();return;}
  if(!scene)return;

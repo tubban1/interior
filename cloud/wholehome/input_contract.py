@@ -143,6 +143,75 @@ class ReplacePlan(BaseModel):
     confirm_scope_upgrade: bool = False
     confirm_site_outline_change: bool = False
 
+class HouseLevelElevation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_level_elevation"]
+    level_id: str = Field(pattern=r"^[a-z][a-z0-9_]{0,39}$")
+    elevation_cm: float = Field(ge=-30000,le=300000,allow_inf_nan=False)
+    confirm_geometry_change: Literal[True]
+
+
+class HouseLevelEnvelope(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_level_envelope"]
+    level_id: str
+    envelope: dict[str,Any]
+    confirm_geometry_change: Literal[True]
+
+
+class HouseLevelVoids(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_level_voids"]
+    level_id: str
+    voids: list[dict[str,Any]]
+    confirm_geometry_change: Literal[True]
+
+
+class HouseLevelObstacles(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_level_fixed_obstacles"]
+    level_id: str
+    fixed_obstacles: list[dict[str,Any]]
+    confirm_geometry_change: Literal[True]
+
+
+class HouseSetConnector(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_vertical_connection"]
+    connection: dict[str,Any]
+    confirm_geometry_change: Literal[True]
+
+
+class HouseRemoveConnector(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_remove_vertical_connection"]
+    connection_id: str
+    confirm_geometry_change: Literal[True]
+
+
+class HouseSetStairRun(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_stair_run"]
+    connection_id: str
+    stair_run: dict[str,Any]
+    confirm_geometry_change: Literal[True]
+
+
+class HouseRemoveStairRun(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_remove_stair_run"]
+    connection_id: str
+    confirm_geometry_change: Literal[True]
+
+
+UnifiedOperation = Annotated[
+    FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
+    SetRoomFinishes|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan|
+    HouseLevelElevation|HouseLevelEnvelope|HouseLevelVoids|HouseLevelObstacles|
+    HouseSetConnector|HouseRemoveConnector|HouseSetStairRun|HouseRemoveStairRun,
+    Field(discriminator="kind")]
+
+
 HomeOperation=Annotated[FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
                        SetRoomFinishes|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan,
                        Field(discriminator="kind")]

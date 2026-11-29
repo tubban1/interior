@@ -1,0 +1,236 @@
+"""Full House create/edit/undo/idempotency/owner tests on isolated PostgreSQL.
+
+An ephemeral initdb cluster on Unix socket. Never touches Neon or production.
+Only the preexisting wholehome_projects/revisions/receipts tables are used.
+"""
+from __future__ import annotations
+
+import copy
+import os
+from pathlib import Path
+import secrets
+import sys
+import unittest
+from unittest import mock
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"cloud"))
+
+import engine
+import unified_design
+from wholehome import project_store, house_ops
+from tests.test_unified_house_scene import house, ellipse, rectangle
+from tests.test_wholehome_m1_store import PgCluster, _pg_bin
+
+
+@unittest.skipIf(os.name=="nt" or _pg_bin() is None,
+                 "Private Unix-socket PostgreSQL cluster unavailable")
+class HouseSameDatabaseE2E(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pg=PgCluster()
+        cls.env=mock.patch.dict(os.environ,{"DATABASE_URL":cls.pg.start(),
+                "INTERIOR_VIEW_SIGNING_KEY":"house-throwaway-unit-test-only-key-"+("q"*50)})
+        cls.env.start()
+        import psycopg
+        cls.psycopg=psycopg
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            for rel in ("cloud/migrations/001_owner_designs.sql",
+                        "cloud/wholehome/migrations/v2_001_projects.sql",
+                        "cloud/wholehome/migrations/v2_002_creation_guard.sql"):
+                conn.execute((ROOT/rel).read_text("utf8"))
+            conn.commit()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.env.stop();cls.pg.stop()
+
+    def count(self,sql,params=()):
+        with self.psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            return conn.execute(sql,params).fetchone()[0]
+
+    def base_plan(self):
+        return {"schema":"interior.house.plan.v1","plan_scope":"house",
+                "site":house(with_pillar=True),"required_outline_kind":None}
+
+    def created(self):
+        return project_store.create(self.base_plan(),"Test House",
+                                    owner_id="oauth|house-m3-tests")
+
+    def code(self,fn,*a,**k):
+        with self.assertRaises(engine.CloudError) as caught:fn(*a,**k)
+        return caught.exception.code
+
+    def test_one_store_append_only_saved_scene_and_private_owner(self):
+        project=self.created()
+        pid=project["project_id"]
+        self.assertEqual(project["revision"],1)
+        self.assertEqual(project["result"]["schema"],"interior.house.validation.v1")
+        self.assertEqual(sorted(project["space_digests"]),["ground","upper"])
+        self.assertEqual(project["result"]["fingerprint"],
+                         project_store._sha(project["plan"]))
+        self.assertFalse(project["result"]["full_3d_complete"])
+        loaded=project_store.get(pid,owner_id="oauth|house-m3-tests")
+        self.assertEqual(loaded["revision"],1)
+        self.assertEqual(len(loaded["result"]["levels"]),2)
+        self.assertLess(len(str(loaded["result"])),len(str(unified_design.house_scene.build(
+            loaded["plan"]["site"]))),
+            "revision stores compact facts, not full triangles")
+        self.assertEqual(self.code(project_store.get,pid,owner_id="oauth|other"),
+                         "PROJECT_ACCESS_DENIED")
+        self.assertEqual(self.count("SELECT count(*) FROM wholehome_projects WHERE handle=%s",(pid,)),1)
+        self.assertEqual(self.count("SELECT count(*) FROM drafts"),0)
+
+    def test_anonymous_create_replay_edit_and_undo_rebuilds_same_house(self):
+        payload={"schema":"interior.design.brief.v1",
+                 "scope":"house","house":house(with_pillar=True)}
+        token="house-m3-acceptance-idempotent-"+secrets.token_hex(16)
+        kwargs={"title":"Real House","source_hash":"d"*64,
+                "network_hash":"e"*64,"retry_token":token}
+        saved=unified_design.create_design(payload,**kwargs)
+        repeated=unified_design.create_design(payload,**kwargs)
+        self.assertEqual(saved["project_id"],repeated["project_id"])
+        self.assertEqual(saved["project_key"],repeated["project_key"])
+        pid,key=saved["project_id"],saved["project_key"]
+        self.assertEqual(saved["revision"],1)
+        self.assertTrue(saved["saved"])
+        self.assertFalse(saved["full_3d_complete"])
+        self.assertEqual(saved["viewer_url"],None)
+        self.assertEqual(self.count("SELECT count(*) FROM wholehome_projects WHERE handle=%s",(pid,)),1)
+        loaded=unified_design.get_design(pid,key)
+        self.assertEqual(loaded["scope"],"house")
+        scene=unified_design.get_scene(pid,key)
+        self.assertTrue(scene["saved"])
+        self.assertEqual(scene["schema"],"interior.house.scene.v1")
+        self.assertEqual(scene["revision"],1)
+        self.assertEqual(scene["levels"][1]["mesh"]["floor"]["mesh_area_m2"],71.84)
+        self.assertNotIn("project_key",scene)
+
+        op={"kind":"house_set_level_elevation","level_id":"upper",
+            "elevation_cm":320,"confirm_geometry_change":True}
+        changed=unified_design.edit_design(pid,key,1,op,retry_token="m3-edit-"+secrets.token_hex(16))
+        self.assertTrue(changed["saved"])
+        self.assertEqual(changed["revision"],2)
+        self.assertEqual(unified_design.get_scene(pid,key)["levels"][1]["elevation_cm"],320)
+        self.assertEqual(self.code(project_store.get,pid,anonymous_key="idk1_"+"x"*43),
+                         "PROJECT_ACCESS_DENIED")
+        undone=unified_design.undo_design(pid,key,2)
+        self.assertEqual(undone["revision"],3)
+        restored=unified_design.get_scene(pid,key)
+        self.assertEqual(restored["levels"][1]["elevation_cm"],300)
+        self.assertEqual(restored["revision"],3)
+        self.assertFalse(restored["full_3d_complete"])
+
+    def test_no_structural_edit_leaks_to_other_storeys_and_invalid_has_no_write(self):
+        project=self.created()
+        pid=project["project_id"]
+        original=project["space_digests"]
+        obstacle={"id":"extra_pillar","kind":"column",
+                  "boundary":rectangle(50,50,800,600)}
+        # Changes isolated lower floor but full House audit still runs.
+        proposed=copy.deepcopy(project["plan"]["site"]["storeys"][0]
+                              .get("fixed_obstacles",[]))+[obstacle]
+        op={"kind":"house_set_level_fixed_obstacles","level_id":"ground",
+            "fixed_obstacles":proposed,"confirm_geometry_change":True}
+        changed=project_store.mutate(pid,op,1,owner_id="oauth|house-m3-tests")
+        self.assertEqual(changed["revision"],2)
+        self.assertNotEqual(original["ground"],changed["space_digests"]["ground"])
+        self.assertEqual(original["upper"],changed["space_digests"]["upper"])
+        self.assertEqual(changed["op"]["affected_spaces"],["ground"])
+        # Invalid stack overlap cannot commit and preserves the head revision.
+        self.assertEqual(self.code(project_store.mutate,pid,{
+            "kind":"house_set_level_elevation","level_id":"upper",
+            "elevation_cm":200,"confirm_geometry_change":True},2,
+            owner_id="oauth|house-m3-tests"),"REALWORLD_STOREY_COLLISION")
+        self.assertEqual(project_store.get(pid,owner_id="oauth|house-m3-tests")["revision"],2)
+        # Removing real upper stairwell would put intact slab in the way.
+        self.assertEqual(self.code(project_store.mutate,pid,{
+            "kind":"house_set_level_voids","level_id":"upper","voids":[],
+            "confirm_geometry_change":True},2,owner_id="oauth|house-m3-tests"),
+                         "REALWORLD_UPPER_SLAB_NOT_OPEN")
+        self.assertEqual(project_store.get(pid,owner_id="oauth|house-m3-tests")["revision"],2)
+
+    def test_mandatory_ellipse_cannot_be_replaced_and_keys_cannot_cross(self):
+        single={"schema":"interior.realworld.site.v1",
+                "jurisdiction":{"country":"CH"},"required_features":[],
+                "storeys":[{"id":"elliptic","elevation_cm":0,"clear_height_cm":285,
+                            "envelope":ellipse()}],"vertical_connections":[]}
+        plan={"schema":"interior.house.plan.v1","plan_scope":"house",
+              "site":single,"required_outline_kind":"elliptical"}
+        project=project_store.create(plan,"Ellipse",owner_id="oauth|house-m3-tests")
+        pid=project["project_id"]
+        self.assertEqual(self.code(project_store.mutate,pid,{
+            "kind":"house_set_level_envelope","level_id":"elliptic",
+            "envelope":rectangle(1200,800),"confirm_geometry_change":True},1,
+            owner_id="oauth|house-m3-tests"),"HOUSE_MANDATORY_SHAPE_MISMATCH")
+        self.assertEqual(project_store.get(pid,owner_id="oauth|house-m3-tests")["revision"],1)
+        self.assertEqual(self.code(project_store.mutate,pid,{
+            "kind":"house_set_level_elevation","level_id":"elliptic",
+            "elevation_cm":100},1,owner_id="oauth|someone-else"),"PROJECT_ACCESS_DENIED")
+        self.assertEqual(self.code(project_store.mutate,pid,{
+            "kind":"replace_plan","plan":plan},1,
+            owner_id="oauth|house-m3-tests"),"INVALID_HOUSE_OPERATION")
+        self.assertEqual(self.code(project_store.mutate,pid,{
+            "kind":"house_set_level_elevation","level_id":"elliptic",
+            "elevation_cm":100},1,
+            owner_id="oauth|house-m3-tests"),"HOUSE_STRUCTURAL_CHANGE_REQUIRES_CONFIRMATION")
+
+    def test_explicit_treads_save_reopen_and_undo_in_same_project_store(self):
+        from tests.test_house_straight_stairs import stair_house
+        site=stair_house()
+        steps=site["vertical_connections"][0].pop("stair_run")
+        plan={"schema":"interior.house.plan.v1","plan_scope":"house",
+              "site":site,"required_outline_kind":None}
+        stored=project_store.create(plan,"Stairs",owner_id="oauth|house-m3-tests")
+        pid=stored["project_id"]
+        self.assertEqual(stored["result"]["vertical_connections"][0]["geometry_status"],
+                         "footprint_and_landings_only")
+        with_run=project_store.mutate(pid,{
+            "kind":"house_set_stair_run","connection_id":"stairs",
+            "stair_run":steps,"confirm_geometry_change":True},1,
+            owner_id="oauth|house-m3-tests")
+        self.assertEqual(with_run["revision"],2)
+        self.assertEqual(with_run["op"]["affected_spaces"],["ground","upper"])
+        self.assertEqual(with_run["result"]["vertical_connections"][0]["geometry_status"],
+                         "parametric_stair_treads_geometry_verified")
+        saved_plan=project_store.get(pid,owner_id="oauth|house-m3-tests")["plan"]
+        from wholehome.house_scene import build
+        rebuilt=build(saved_plan["site"])
+        self.assertEqual(rebuilt["verified_straight_stair_flights"],1)
+        self.assertEqual(len(rebuilt["vertical_connections"][0]["stair_run"]["mesh"]["triangles"]),216)
+        self.assertFalse(rebuilt["full_3d_complete"])
+        self.assertEqual(self.code(project_store.mutate,pid,{
+            "kind":"house_set_level_elevation","level_id":"upper",
+            "elevation_cm":420,"confirm_geometry_change":True},2,
+            owner_id="oauth|house-m3-tests"),"STAIR_RISE_GOING_INVALID")
+        self.assertEqual(project_store.get(pid,owner_id="oauth|house-m3-tests")["revision"],2)
+        undone=project_store.undo(pid,2,owner_id="oauth|house-m3-tests")
+        self.assertEqual(undone["revision"],3)
+        self.assertIsNone(build(project_store.get(
+            pid,owner_id="oauth|house-m3-tests")["plan"]["site"])
+            ["vertical_connections"][0]["stair_run"])
+
+    def test_connection_mutation_explicit_and_undo_receipt(self):
+        project=self.created()
+        pid=project["project_id"]
+        old=project["plan"]["site"]["vertical_connections"][0]
+        self.assertEqual(self.code(project_store.mutate,pid,{
+            "kind":"house_remove_vertical_connection","connection_id":"stair_a",
+            "confirm_geometry_change":True},1,
+            owner_id="oauth|house-m3-tests"),"REALWORLD_LEVELS_DISCONNECTED")
+        updated=copy.deepcopy(old)
+        updated["to_landing_cm"]=[400,560]
+        moved=project_store.mutate(pid,{
+            "kind":"house_set_vertical_connection","connection":updated,
+            "confirm_geometry_change":True},1,owner_id="oauth|house-m3-tests",
+            idempotency_key="m3-connect-"+secrets.token_hex(12))
+        self.assertEqual(moved["op"]["affected_spaces"],["ground","upper"])
+        self.assertEqual(moved["revision"],2)
+        self.assertEqual(self.code(project_store.mutate,pid,{
+            "kind":"house_set_level_elevation","level_id":"upper",
+            "elevation_cm":310,"confirm_geometry_change":True},1,
+            owner_id="oauth|house-m3-tests"),"VERSION_CONFLICT")
+
+
+if __name__=="__main__":
+    unittest.main()

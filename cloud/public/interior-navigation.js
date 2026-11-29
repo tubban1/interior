@@ -41,12 +41,12 @@
   }
   function create(THREE, {
     camera, element, polygons = () => [], obstacles = () => [],
-    isWalkable = null,
+    isWalkable = null, floorHeightAt = null, onPosition = null,
     onExit = () => {}, eyeHeightM = 1.62, floorHeightM = 0,
   }) {
     const keys = new Set(), ray = new THREE.Raycaster();
     let active=false, yaw=0, pitch=0, touchStart=null, pad=null;
-    let lastFrame=null, previousPosition=null;
+    let lastFrame=null, previousPosition=null, heightTrace=[];
     const radius=0.25;
     const forward = () => new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
     const strafe = () => new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
@@ -58,7 +58,10 @@
     function blocked(dx,dz,distance) {
       const travel = new THREE.Vector3(dx,0,dz).normalize();
       for (const h of [0.38, 1.05, Math.min(1.55, eyeHeightM)]) {
-        ray.set(new THREE.Vector3(camera.position.x,floorHeightM+h,camera.position.z), travel);
+        // Real stair walking requires rays at CURRENT shoe height, not the
+        // initial storey elevation (otherwise upper walls can be bypassed).
+        ray.set(new THREE.Vector3(camera.position.x,
+          camera.position.y-eyeHeightM+h,camera.position.z), travel);
         ray.near=0;ray.far=distance+radius;
         const hits = ray.intersectObjects(obstacles(), true);
         if (hits.some(hit => hit.distance < distance+radius)) return true;
@@ -126,6 +129,19 @@
       // View-only coordinates, also useful to accessibility/HUD and UI tests.
       element.dataset.interiorWalkXzCm=
         Math.round(camera.position.x*100)+","+Math.round(-camera.position.z*100);
+      const shoeCm=Math.round((camera.position.y-eyeHeightM)*100);
+      element.dataset.interiorWalkYcm=String(shoeCm);
+      if(heightTrace[heightTrace.length-1]!==shoeCm){
+        heightTrace.push(shoeCm);
+        if(heightTrace.length>80)heightTrace.shift();
+        // Inspect real collision-checked substeps rather than sampling
+        // frame timestamps in slow headless/software WebGL browsers.
+        element.dataset.interiorWalkHeightTraceCm=heightTrace.join(",");
+      }
+      if(typeof onPosition==="function"){
+        onPosition([camera.position.x*100,-camera.position.z*100],
+                   (camera.position.y-eyeHeightM)*100);
+      }
     }
     function enter({start=null, yawDeg=0} = {}) {
       const floorPolygons = polygons();
@@ -133,17 +149,24 @@
       if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1]) ||
           !isGrounded(point[0]/100,-point[1]/100)) return false;
       previousPosition = camera.position.clone();
-      camera.position.set(point[0]/100, floorHeightM+eyeHeightM, -point[1]/100);
+      const shoeHeight=typeof floorHeightAt==="function"?floorHeightAt(point):floorHeightM*100;
+      if(!Number.isFinite(shoeHeight))return false;
+      camera.position.set(point[0]/100, shoeHeight/100+eyeHeightM, -point[1]/100);
       yaw=yawDeg*Math.PI/180;pitch=0;look();
-      active=true;keys.clear();lastFrame=null;makePad();
+      active=true;keys.clear();lastFrame=null;heightTrace=[];makePad();
       element.style.touchAction="none";
       reportPosition();
       return true;
     }
     function update(dt) {
       if (!active) return;
-      const delta = Math.min(.05,Math.max(0,Number(dt)||0));
-      const speed = (keys.has("ShiftLeft")?2.7:1.6)*delta;
+      // Software-rendered WebGL / background mobile frames can exceed 1s.
+      // A single 50ms cap made the person take ~1/10 actual speed,
+      // even though real time had elapsed. Integrate bounded real time
+      // in small collision-checked physics substeps, NEVER one giant jump.
+      const delta = Math.min(.4,Math.max(0,Number(dt)||0));
+      const steps=Math.max(1,Math.ceil(delta/.05));
+      const speed=(keys.has("ShiftLeft")?2.7:1.6)*delta/steps;
       const move = new THREE.Vector3();
       if (keys.has("KeyW")||keys.has("ArrowUp"))move.add(forward());
       if (keys.has("KeyS")||keys.has("ArrowDown"))move.sub(forward());
@@ -151,16 +174,24 @@
       if (keys.has("KeyA")||keys.has("ArrowLeft"))move.sub(strafe());
       if (move.lengthSq()<1e-8)return;
       move.normalize().multiplyScalar(speed);
-      // Slide along walls, but never go through real GLB/wall triangles.
-      const axes=[[move.x,0],[0,move.z]];
-      for (const [dx,dz] of axes) {
-        const distance=Math.hypot(dx,dz);
-        if (distance>0 && isGrounded(camera.position.x+dx,camera.position.z+dz) &&
-            !blocked(dx,dz,distance)) {
-          camera.position.x+=dx;camera.position.z+=dz;
+      // Slide along walls using short collision-checked physics substeps.
+      // Recompute ground height at every step, so a valid stair inclines
+      // continuously even if the browser renders only a few frames.
+      for(let k=0;k<steps;k++){
+        for (const [dx,dz] of [[move.x,0],[0,move.z]]) {
+          const distance=Math.hypot(dx,dz);
+          if (distance>0 && isGrounded(camera.position.x+dx,camera.position.z+dz) &&
+              !blocked(dx,dz,distance)) {
+            const target=[(camera.position.x+dx)*100,-(camera.position.z+dz)*100];
+            const height=typeof floorHeightAt==="function"?floorHeightAt(target):floorHeightM*100;
+            if(!Number.isFinite(height) ||
+               Math.abs(height-(camera.position.y-eyeHeightM)*100)>50)continue;
+            camera.position.x+=dx;camera.position.z+=dz;
+            camera.position.y=height/100+eyeHeightM;
+          }
         }
+        reportPosition();
       }
-      reportPosition();
     }
     function exit() {
       if (!active) return;
@@ -169,6 +200,8 @@
       pad?.remove();pad=null;
       element.style.touchAction="";
       delete element.dataset.interiorWalkXzCm;
+      delete element.dataset.interiorWalkYcm;
+      delete element.dataset.interiorWalkHeightTraceCm;
       if (previousPosition)camera.position.copy(previousPosition);
       onExit();
     }

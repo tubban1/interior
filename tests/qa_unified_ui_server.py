@@ -1,9 +1,11 @@
 """Local-only synthetic UI harness. Never a production design API."""
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
+import copy
 import json
 from urllib.parse import urlsplit
 from tests.test_unified_house_scene import house
+from tests.test_house_straight_stairs import stair_house
 from wholehome.house_scene import build as build_house
 
 ROOT = Path(__file__).resolve().parents[1] / "cloud"
@@ -54,13 +56,14 @@ SINGLE = {
  "glb_url":"https://invalid.example/nonexistent.glb"}]},
 }
 def editor_html():
-    html=(ROOT/"wholehome/ui/wholehome-card-v1.html").read_text()
-    for marker, filename in (
-      ("/* INTERIOR_SHARED_UI_CORE */","public/interior-ui-core.js"),
-      ("/* INTERIOR_SHARED_NAVIGATION */","public/interior-navigation.js"),
-      ("/* INTERIOR_SHARED_HOUSE_VIEW */","public/interior-house-view.js")):
-        html=html.replace(marker,(ROOT/filename).read_text())
-    return html
+    # Test exactly the advertised native unified-MCP resource, not the raw
+    # V2 template. In particular the tool calls become get_scene/get_design
+    # and edit_design/undo_design in the actual ChatGPT plugin card.
+    import asyncio
+    from pydantic import AnyUrl
+    from unified_mcp import create_server, EDITOR_URI
+    service=create_server("https://interior.world2.co")
+    return asyncio.run(service.read_resource(AnyUrl(EDITOR_URI)))[0].content
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         if "404" in fmt % args: print("HTTP error",fmt%args)
@@ -75,6 +78,11 @@ class Handler(BaseHTTPRequestHandler):
         url=urlsplit(self.path).path
         if url=="/editor":return self.send(editor_html())
         if url=="/api/house":return self.send(json.dumps(build_house(house(with_pillar=True))),"application/json")
+        if url=="/api/stairhouse":return self.send(json.dumps(build_house(stair_house())),"application/json")
+        if url=="/api/house-updated":
+            site=house(with_pillar=True)
+            next(s for s in site["storeys"] if s["id"]=="upper")["elevation_cm"]=320
+            return self.send(json.dumps(build_house(site)),"application/json")
         if url=="/view/test":return self.send((ROOT/"ui/viewer.html").read_bytes())
         if url=="/v2/view/"+HAND:return self.send((ROOT/"ui/wholehome.html").read_bytes())
         if url.startswith("/api/view/"):

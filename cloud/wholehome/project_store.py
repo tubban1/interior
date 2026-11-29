@@ -92,6 +92,41 @@ def _check_retry(key):
 
 
 def _evaluate_ok(plan):
+    if isinstance(plan,dict) and plan.get("plan_scope")=="house":
+        from . import house_scene, house_ops
+        if plan.get("schema")!="interior.house.plan.v1" or set(plan)-{
+                "schema","plan_scope","site","required_outline_kind"}:
+            raise CloudError("INVALID_HOUSE_PLAN",
+                             "Only a typed House site and immutable mandatory outline are accepted")
+        try:
+            preview=house_scene.build(plan.get("site"),
+                required_outline_kind=plan.get("required_outline_kind"))
+        except Exception as exc:
+            from .curved_geometry import CurveError
+            if isinstance(exc,CurveError):
+                raise CloudError(exc.code,str(exc)[:180]) from None
+            raise
+        if preview.get("ok") is not True or preview.get("status")!="geometry_validated_only":
+            raise CloudError("HOUSE_VALIDATION_FAILED","House geometry validation failed")
+        # Store compact verified facts with immutable revisioned source, not
+        # tens of thousands of triangles per revision. Recompile on get_scene.
+        result={
+            "schema":"interior.house.validation.v1","ok":True,
+            "status":"geometry_validated_only","full_3d_complete":False,
+            "release_approved":False,
+            "levels":[{"id":l["id"],"elevation_cm":l["elevation_cm"],
+                       "shape":l["shape"],"floor_area_m2":l["floor_area_m2"]}
+                      for l in preview["levels"]],
+            "vertical_connections":[{
+                "id":c["id"],"from":c["from"],"to":c["to"],
+                "geometry_status":c["geometry_status"]}
+                for c in preview["vertical_connections"]],
+            "totals":preview["totals"],
+            "outstanding_gates":preview["outstanding_gates"],
+            "level_digests":house_ops.level_digests(plan),
+            "fingerprint":_sha(plan),
+        }
+        return result
     result = validator.evaluate(plan)
     if not result["ok"]:
         errors = result.get("errors") or [
@@ -370,7 +405,11 @@ def mutate(handle, op, expected_revision, *, owner_id=None, anonymous_key=None, 
             raise CloudError("VERSION_CONFLICT", "Refresh the latest project revision before editing",
                              reference=project["head_revision"])
         head = _revision(cur, handle, expected_revision)
-    new_plan, affected, post = ops.apply(head["plan"], head["result"], op)
+    if head["plan"].get("plan_scope")=="house":
+        from . import house_ops
+        new_plan,affected,post=house_ops.apply(head["plan"],op)
+    else:
+        new_plan, affected, post = ops.apply(head["plan"], head["result"], op)
     # A strict V2 project cannot disable its physical safety gate on a
     # replace_plan operation or any other subsequent revision.
     if head["plan"].get("door_swing_required") is True and new_plan.get("door_swing_required") is not True:

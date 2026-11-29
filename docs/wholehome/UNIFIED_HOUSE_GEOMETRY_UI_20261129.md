@@ -1,5 +1,10 @@
 # Unified Interior House UI — integration and acceptance (2026-11-29)
 
+> Historical M2 geometry-only milestone. The subsequent M3 iteration adds
+> private structural save/edit/revisions/Undo and explicit verified straight
+> stair treads. See `HOUSE_M3_STRUCTURE_STAIRS_20261129.md`. M2's
+> persistence limitations below describe the original #212 state only.
+
 ## Scope and layering
 
 House is a **focus level of the SAME Interior MCP card**, not a fourth

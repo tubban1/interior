@@ -107,4 +107,39 @@ nav.exit();
 assert.equal(nav.active,false);
 assert.equal(parent.children[0].removed,true,"mobile pad should be removed on exit");
 nav.dispose();
-console.log("Interior UI core/navigation: 20+ behavior and collision checks PASS");
+block=false; // reset collision stub before independent stair motion case
+// Physical stairs interpolate vertical camera shoes on every continuous
+// WASD step; collision rays use the current, not initial, storey elevation.
+const stairCamera={position:new Vector3(),rotation:{order:"XYZ",set(){}}};
+const heights=[];
+const stairNav=C.create({Vector3,Raycaster},{
+ camera:stairCamera,element,polygons:()=>[outline],
+ isWalkable:p=>C.insidePolygon(p,outline),
+ floorHeightAt:p=>p[1]*0.5,
+ onPosition:(_,y)=>heights.push(y),
+ obstacles:()=>[],onExit(){}
+});
+assert.equal(stairNav.enter({start:[100,100]}),true);
+assert.equal(Math.round(stairCamera.position.y*100),212);
+keyListeners.get("keydown")({code:"KeyW",preventDefault(){}});
+for(let i=0;i<15;i++)stairNav.update(.05);
+keyListeners.get("keyup")({code:"KeyW"});
+assert.ok(stairCamera.position.y>2.12&&stairCamera.position.y<3,
+  "first-person camera must climb gradually");
+assert.ok(heights.length>10,"actual continuous vertical positions must be emitted");
+for(let i=1;i<heights.length;i++)assert.ok(Math.abs(heights[i]-heights[i-1])<50);
+assert.ok(element.dataset.interiorWalkYcm);
+// Mobile d-pad must feed the very same physical movement controller.
+const touchPad=parent.children[parent.children.length-1];
+const forwardBtn=touchPad.children[0];
+const beforePadZ=stairCamera.position.z;
+forwardBtn.listeners.pointerdown({preventDefault(){},pointerId:7});
+stairNav.update(.05);
+forwardBtn.listeners.pointerup();
+assert.notEqual(stairCamera.position.z,beforePadZ,"mobile pad must move camera");
+const navTrace=element.dataset.interiorWalkHeightTraceCm.split(",").map(Number);
+assert.ok(navTrace.length>10,"bounded shoe-height telemetry must record actual substeps");
+for(let i=1;i<navTrace.length;i++)assert.ok(Math.abs(navTrace[i]-navTrace[i-1])<50);
+stairNav.dispose();
+assert.equal(element.dataset.interiorWalkHeightTraceCm,undefined);
+console.log("Interior UI core/navigation: 25+ physical move, stair height and collision checks PASS");

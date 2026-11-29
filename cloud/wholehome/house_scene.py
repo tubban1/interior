@@ -1,17 +1,72 @@
 """Verified geometry-only House preview for the unified Interior card.
 
 The exact realworld.site.v1 validator is the ONLY geometry source.
-Never fabricate rooms, stairs, door openings, furniture, materials or editable
-project credentials. Completeness is explicit and never true here.
+Never fabricate room geometry, stair flights from connection labels,
+furniture, or project credentials. Stairwell upper-level openings are
+generated ONLY at the verified intersection of an explicit stair run and
+the authentic analytic upper void wall. Completion remains false.
 """
 from __future__ import annotations
 
+import json
+
 from .curved_geometry import Boundary, CurveError
 from .realworld_profile import SCHEMA as SITE_SCHEMA, audit
+from . import stair_geometry
+from .curved_mesh import wall_mesh
 
 SCHEMA = "interior.house.scene.v1"
 MAX_PREVIEW_TRIANGLES = 24_000
 MAX_OUTLINE_POINTS = 16_384
+MAX_SOURCE_BYTES = 1_000_000
+
+
+def _check_keys(value, allowed, name):
+    if not isinstance(value,dict):
+        raise CurveError("HOUSE_SOURCE_INVALID",f"{name} must be an object")
+    extras=set(value)-set(allowed)
+    if extras:
+        raise CurveError("HOUSE_UNVERIFIED_FIELDS",
+                         f"{name}: unknown mandatory properties {sorted(extras)[:4]}")
+
+
+def _check_boundary(boundary,name):
+    _check_keys(boundary,{"schema","coordinate_basis","segments"},name)
+    for i,part in enumerate(boundary.get("segments",[]) if isinstance(
+            boundary.get("segments"),list) else []):
+        kind=part.get("kind") if isinstance(part,dict) else None
+        permitted=({"kind","start_cm","end_cm"} if kind=="line" else
+                   {"kind","center_cm","radius_cm","rotation_deg","start_deg","sweep_deg"}
+                   if kind=="circle_arc" else
+                   {"kind","center_cm","radius_x_cm","radius_y_cm",
+                    "rotation_deg","start_deg","sweep_deg"}
+                   if kind=="ellipse_arc" else {"kind"})
+        _check_keys(part,permitted,f"{name}.segments[{i}]")
+
+
+def _validate_site_input(site):
+    try:
+        encoded=json.dumps(site,allow_nan=False,separators=(",",":"),ensure_ascii=False)
+    except (ValueError,TypeError) as exc:
+        raise CurveError("HOUSE_SOURCE_INVALID","House source must be finite JSON") from exc
+    if len(encoded.encode("utf8"))>MAX_SOURCE_BYTES:
+        raise CurveError("HOUSE_SOURCE_TOO_LARGE","House source exceeds 1MB")
+    _check_keys(site,{"schema","jurisdiction","required_features",
+                      "storeys","vertical_connections"},"house")
+    _check_keys(site.get("jurisdiction"),{"country","locality"},"jurisdiction")
+    for i,level in enumerate(site.get("storeys",[]) if isinstance(site.get("storeys"),list) else []):
+        _check_keys(level,{"id","elevation_cm","clear_height_cm",
+                           "envelope","voids","fixed_obstacles"},f"storeys[{i}]")
+        _check_boundary(level.get("envelope"),f"storeys[{i}].envelope")
+        for field in ("voids","fixed_obstacles"):
+            for j,obj in enumerate(level.get(field,[]) if isinstance(level.get(field),list) else []):
+                _check_keys(obj,{"id","kind","boundary"},f"{field}[{j}]")
+                _check_boundary(obj.get("boundary"),f"{field}[{j}].boundary")
+    for i,c in enumerate(site.get("vertical_connections",[])
+                         if isinstance(site.get("vertical_connections"),list) else []):
+        _check_keys(c,{"id","kind","from","to","footprint",
+                       "from_landing_cm","to_landing_cm","stair_run"},f"vertical_connections[{i}]")
+        _check_boundary(c.get("footprint"),f"vertical_connections[{i}].footprint")
 
 
 def _surface(boundary_source: dict) -> dict:
@@ -54,6 +109,7 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
     """
     if not isinstance(site, dict) or site.get("schema") != SITE_SCHEMA:
         raise CurveError("INVALID_REALWORLD_SITE_SCHEMA", f"expected {SITE_SCHEMA}")
+    _validate_site_input(site)
     result = audit(site, include_meshes=True)
     allowed = {"ellipse", "elliptical", "circle", "circular",
                "curved", "semicircular", "rectilinear", None}
@@ -119,14 +175,55 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
     levels.sort(key=lambda s: s["elevation_cm"])
     connector_specs = {c["id"]: c for c in site["vertical_connections"]}
     connections = []
+    level_map={item["id"]:item for item in result["storeys"]}
+    verified_stairs=0
+    stairwell_exits={}
     for row in result["vertical_connections"]:
-        footprint = _surface(connector_specs[row["id"]]["footprint"])
+        spec=connector_specs[row["id"]]
+        footprint = _surface(spec["footprint"])
         coordinate_origins.add(footprint["coordinate_basis"])
+        flight=stair_geometry.build(spec,level_map,site)
+        if flight is not None:
+            exit_data=stair_geometry.exit_opening(spec,level_map,site)
+            flight["upper_exit_opening"]=exit_data
+            stairwell_exits.setdefault((exit_data["upper_level_id"],
+                                        exit_data["void_id"]),[]).append(
+                                            exit_data["opening"])
+            triangle_count+=len(flight["mesh"]["triangles"])
+            if triangle_count>MAX_PREVIEW_TRIANGLES:
+                raise CurveError("HOUSE_PREVIEW_GEOMETRY_LIMIT",
+                                 "3D stair treads exceed mesh limit")
+            verified_stairs+=1
         connections.append({**row, **{
             "outline_cm": footprint["outline_cm"],
             "kind": row["kind"],
-            "geometry_status": "footprint_and_landings_only",
+            "geometry_status": flight["geometry_status"] if flight else
+                               "footprint_and_landings_only",
+            "stair_run": flight,
         }})
+    # The original wall_mesh from realworld.audit has SOLID stairs_void
+    # perimeter. When actual treads meet an upper landing, rebuild only the
+    # corresponding analytic void wall with an exact door-sized gap. Deleting
+    # the entire wall would fabricate a collision-free staircase.
+    for level in levels:
+        sid=level["id"]
+        source=next(row for row in site["storeys"] if row["id"]==sid)
+        specs={row["id"]:row for row in source.get("voids",[])}
+        for row in level["mesh"]["void_walls"]:
+            openings=stairwell_exits.get((sid,row["id"]))
+            if not openings:continue
+            original=Boundary.parse(specs[row["id"]]["boundary"],
+                                    min_area_cm2=100)
+            mesh=wall_mesh(original,height_cm=level["clear_height_cm"],
+                           openings=openings)
+            for vertex in mesh["vertices_cm"]:
+                vertex[2]+=level["elevation_cm"]
+            triangle_count+=len(mesh["triangles"])-len(row["mesh"]["triangles"])
+            if triangle_count>MAX_PREVIEW_TRIANGLES:
+                raise CurveError("HOUSE_PREVIEW_GEOMETRY_LIMIT",
+                                 "Stairwell passage mesh exceeds complexity limit")
+            row["mesh"]=mesh
+            row["stair_exit_openings"]=openings
     return {
         "schema": SCHEMA, "ok": True, "saved": False,
         "scope": "house", "status": "geometry_validated_only",
@@ -137,11 +234,13 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
                        else "mixed_declared_sources"),
         "levels": levels,
         "vertical_connections": connections,
+        "verified_straight_stair_flights":verified_stairs,
         "features": result["features"],
         "totals": result["totals"],
         "jurisdiction": result["jurisdiction"],
         "outstanding_gates": result["outstanding_gates"],
-        "warning": ("Validated physical floors, wall envelopes, holes and vertical "
-                    "connection footprints only. No real 3D stair treads, furniture "
-                    "layout, door/window placement, save/undo or code compliance."),
+        "warning": ("Validated architecture, with 3D stair treads ONLY when an "
+                    "explicit straight stair run passes geometry checks. "
+                    "No invented furniture, room partitions or door/window layout; "
+                    "stair handrails and local building-code compliance unverified."),
     }

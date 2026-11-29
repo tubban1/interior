@@ -28,7 +28,7 @@ const BASE=process.env.INTERIOR_UI_QA_URL||"http://127.0.0.1:8819";
      await page.waitForSelector('#houseStage [data-interior-house="geometry_only"]');
      assert.equal(await page.locator("#houseStage").isVisible(),true);
      assert.equal(await page.locator("#roomHomeLayout").isVisible(),false);
-     assert.match(await page.locator("#status").textContent(),/House · Geometry verified only · Not saved/);
+     assert.match(await page.locator("#status").textContent(),/House · 仅几何预览，未保存/);
      const floor=page.locator('#houseStage select[aria-label="House selected floor"]');
      assert.equal(await floor.locator("option").count(),2);
      const plan=page.locator("#houseStage canvas").first();

@@ -20,7 +20,7 @@ import engine
 import unified_design as design
 from wholehome import source_guard
 from wholehome.curved_geometry import CurveError
-from wholehome.input_contract import HomeOperation, as_dict
+from wholehome.input_contract import UnifiedOperation, as_dict
 
 HERE = pathlib.Path(__file__).resolve().parent
 EDITOR_URI = "ui://interior/unified-editor-v1.html"
@@ -54,9 +54,14 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "structural obstacles and linked stair/lift/ramp footprint. "
             "plan_design will validate genuine 3D floor and wall meshes and "
             "display the House in the SAME card, with level selection. "
-            "This is GEOMETRY ONLY: until real stairs, fixtures and "
-            "project save/undo pass QA, create_design must reject House "
-            "persistence; never call a preview a completed House. "
+            "House structural geometry can be saved in the same private "
+            "project store with immutable revisions, authorized project_key, "
+            "verified edits and undo. Saved does NOT mean fully furnished. "
+            "For house_set_* operations supply exact measured structures, "
+            "explicit confirm_geometry_change=true, and expected_revision. "
+            "Any invalid slab, connector or mandatory ellipse fails before commit. "
+            "Stair tread geometry requires explicit stair_run; a connector "
+            "footprint alone never proves walkable steps. "
             "scope=room is a convenience for one measured room; scope=home "
             "is the existing residential template planner, not the generic "
             "path. Call plan_design before create_design. An invalid result "
@@ -133,14 +138,16 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                          "room_types": ["living", "dining", "bedroom", "study", "multi_use"]},
                 "home": {"mode": "legacy residential automatic topology planner"},
                 "house": {
-                    "mode": "real multi-storey geometry preview only",
+                    "mode": "real multi-storey architectural geometry with private save/edit/undo",
                     "input_schema": "interior.realworld.site.v1",
                     "renderer": "same native Interior card; level selector and 2D/3D",
                     "verified": ["analytic boundaries", "floor meshes with voids",
                                  "real walls", "verified vertical connector footprints"],
-                    "not_verified": ["3D stair walking", "door/window placement",
-                                     "furniture GLBs", "save/undo", "building-code compliance"],
-                    "saved": False,
+                    "not_verified": ["3D stair walking without explicit verified stair_run",
+                                     "door/window placement", "furniture GLBs",
+                                     "building-code compliance"],
+                    "saved": True,
+                    "storage": "same private wholehome_projects with revisions and undo",
                 },
                 "project": {
                     "domain": "open semantic purposes, no room-type whitelist",
@@ -161,7 +168,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                 "residential_preset_optional": "home",
                 "user_needs_tool_names": False,
             },
-            "unsupported": ["saving or editing multi-level House projects",
+            "unsupported": ["House room/furniture placement and full stair-code compliance",
                              "curved Room/Home persistence; House geometry preview is supported",
                              "text-only geometry generation inside deterministic core",
                              "national building-code certification",
@@ -183,7 +190,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
 
     @service.tool(
         name="create_design", title="Create a private Interior project",
-        description="Create verified Room/Home/one-level project in the shared revision store after plan_design. Multi-storey House presently supports only geometry preview; create_design(scope=house) returns HOUSE_PERSISTENCE_NOT_VERIFIED, never invents a saved House. Keep keys private.",
+        description="Create a private Room, Home or House in the SAME revision store after geometry validation. House stores architecture, per-level checks and undo but is not a furnished/code-certified building. Keep project_key secret; never put it in a link.",
         meta={"ui": {"resourceUri": EDITOR_URI}},
         annotations=marks("Create Interior project"))
     async def create_design(brief: design.UnifiedDesignBrief, title: str = "",
@@ -207,10 +214,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="edit_design", title="Edit room, furniture, walls or openings",
-                  description="One revision-checked edit for any Interior project. add/remove/update furniture uses V1 validated published assets, wall/door editing uses WallGraph. Re-read the current revision on conflicts.",
+                  description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
                   annotations=marks("Edit Interior project"))
     async def edit_design(project_id: str, project_key: str, expected_revision: int,
-                          operation: HomeOperation, retry_token: str | None = None) -> dict[str, Any]:
+                          operation: UnifiedOperation, retry_token: str | None = None) -> dict[str, Any]:
         try:
             return await blocking(design.edit_design, project_id, project_key,
                                   expected_revision, as_dict(operation), retry_token, base_url)
@@ -218,7 +225,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="get_scene", title="Open the unified interactive 2D/3D editor",
-                  description="Real room(s), shared walls, actual published GLB models and editable geometry; uses one native ChatGPT card, read-only external viewer.",
+                  description="Open the single native Interior card: Room/Home with audited published GLBs or House with actual multi-level architectural geometry (no invented furniture or stair-code compliance).",
                   meta={"ui": {"resourceUri": EDITOR_URI}},
                   annotations=marks("Open Interior editor", readonly=True))
     async def get_scene(project_id: str, project_key: str) -> dict[str, Any]:
@@ -228,7 +235,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="undo_design", title="Undo latest design change",
-                  description="Undo creates a new immutable project revision for either one room or whole home.",
+                  description="Undo appends a new immutable revision for Room, Home, Project or House; requires exact expected_revision and private key.",
                   annotations=marks("Undo Interior edit", destructive=True))
     async def undo_design(project_id: str, project_key: str, expected_revision: int,
                           retry_token: str | None = None) -> dict[str, Any]:

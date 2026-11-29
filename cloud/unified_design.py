@@ -50,8 +50,8 @@ class UnifiedDesignBrief(BaseModel):
     project: general_design.GeneralProgram | None = None
     house: dict | None = Field(default=None, description=(
         "Typed interior.realworld.site.v1 architectural floors, voids and "
-        "vertical connection geometry. Full-house preview is read-only until "
-        "true 3D stairs, fixtures, saves and building-code review exist."))
+        "vertical connection geometry. House saves structural source/versions "
+        "but cannot claim verified rooms, fixtures or building-code approval."))
     # Explicit evidence of a mandatory unsupported shape must not disappear.
     required_outline_kind: Literal["rectilinear", "ellipse", "elliptical", "circle",
                                    "circular", "curved", "semicircular"] | None = Field(
@@ -178,14 +178,23 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
     if blocked:
         return {"scope": b.scope, **blocked}
     if b.scope == "house":
-        # Existing WallGraph/project_store cannot truthfully persist multiple
-        # slabs and 3D connections. Do not claim a saved/undoable House.
-        return {"scope": "house", "ok": False, "saved": False,
-                "status": "unsupported",
-                "error": {"code": "HOUSE_PERSISTENCE_NOT_VERIFIED",
-                          "message": "House geometry is previewable via plan_design; "
-                                     "multi-level editing, GLB furnishing and save/undo "
-                                     "are not yet verified. No project was created."}}
+        if rank != 1:
+            return {"scope":"house","ok":False,"saved":False,
+                    "error":{"code":"INVALID_VARIANT",
+                             "message":"One verified House geometry is accepted per create"}}
+        plan={"schema":"interior.house.plan.v1","plan_scope":"house",
+              "site":b.house,"required_outline_kind":b.required_outline_kind}
+        if retry_token is None:
+            stored,key=project_store.create_anonymous(
+                plan,title,source_hash=source_hash,network_hash=network_hash)
+        else:
+            key=anonymous_access.derive_retry_key(retry_token)
+            receipt_id="s"+hashlib.sha256(
+                ("unified:create:house:"+retry_token).encode("utf8")).hexdigest()
+            stored=project_store.create(plan,title,anonymous_key=key,
+                idempotency_key=receipt_id,source_hash=source_hash,
+                network_hash=network_hash)
+        return {**_house_summary(stored),"project_key":key}
     if b.scope == "home":
         created = integration.create(as_dict(b.home), title, rank, base_url,
                                      retry_token, source_hash, network_hash)
@@ -233,28 +242,67 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
 
 
 def _scope_from_plan(plan: dict) -> str:
-    return ("room" if plan.get("plan_scope") == "room"
+    return ("house" if plan.get("plan_scope") == "house"
+            else "room" if plan.get("plan_scope") == "room"
             else "project" if plan.get("plan_scope") == "general" else "home")
 
 
+def _house_summary(saved: dict) -> dict:
+    r=saved["result"]
+    return {"ok":True,"saved":True,"scope":"house",
+            "status":"geometry_validated_only","full_3d_complete":False,
+            "release_approved":False,
+            "project_id":saved["project_id"],
+            "revision":saved["revision"],
+            "expires_at":saved["expires_at"],
+            "levels":r["levels"],"totals":r["totals"],
+            "outstanding_gates":r["outstanding_gates"],
+            "viewer_url":None,
+            "warning":"Stored House architectural geometry only; no invented stair compliance, "
+                      "rooms, doors, window fixtures or furniture."}
+
+
 def get_design(project_id: str, project_key: str, base_url: str = "") -> dict:
+    stored=project_store.get(project_id,anonymous_key=project_key)
+    if _scope_from_plan(stored["plan"])=="house":
+        return {"scope":"house","project":_house_summary(stored),
+                "plan":stored["plan"],"evaluation":stored["result"]}
     result = integration.read(project_id, project_key, base_url)
     return {"scope": _scope_from_plan(result["plan"]), **result}
 
 
 def edit_design(project_id: str, project_key: str, expected_revision: int,
                 operation: dict, retry_token: str | None = None, base_url: str = "") -> dict:
+    stored=project_store.get(project_id,anonymous_key=project_key)
+    if _scope_from_plan(stored["plan"])=="house":
+        changed=project_store.mutate(project_id,operation,expected_revision,
+                                     anonymous_key=project_key,idempotency_key=retry_token)
+        return _house_summary(changed)
     return integration.edit(project_id, project_key, expected_revision, operation,
                             retry_token, base_url)
 
 
 def undo_design(project_id: str, project_key: str, expected_revision: int,
                 retry_token: str | None = None, base_url: str = "") -> dict:
+    stored=project_store.get(project_id,anonymous_key=project_key)
+    if _scope_from_plan(stored["plan"])=="house":
+        changed=project_store.undo(project_id,expected_revision,
+                                   anonymous_key=project_key,idempotency_key=retry_token)
+        return _house_summary(changed)
     return integration.undo(project_id, project_key, expected_revision, retry_token, base_url)
 
 
 def get_scene(project_id: str, project_key: str, base_url: str = "") -> dict:
-    # The existing whole-home UI supports one space and multiple spaces.
+    stored=project_store.get(project_id,anonymous_key=project_key)
+    if _scope_from_plan(stored["plan"])=="house":
+        if stored["result"].get("fingerprint")!=project_store._sha(stored["plan"]):
+            raise project_store.CloudError("HOUSE_REVISION_INTEGRITY_FAILURE",
+                "Saved House geometry digest does not match the revision source")
+        preview=house_scene.build(stored["plan"]["site"],
+            required_outline_kind=stored["plan"].get("required_outline_kind"))
+        return {**preview,"saved":True,"project_id":stored["project_id"],
+                "revision":stored["revision"],"expires_at":stored["expires_at"],
+                "editable_geometry":True,"editable":False}
     return integration.private_scene(project_id, project_key, base_url)
 
 

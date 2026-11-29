@@ -212,6 +212,10 @@ def apply(plan: dict, result: dict, op: dict):
 
 
 def space_digests(result: dict) -> dict:
+    # House has independently versioned storeys and cross-storey connector
+    # digests; never reinterpret these as residential V1 room furniture.
+    if result.get("schema")=="interior.house.validation.v1":
+        return dict(result["level_digests"])
     out = {}
     for room in result.get("rooms", []):
         body = {"v1_space": room["v1_space"], "origin": room["local_origin_cm"],

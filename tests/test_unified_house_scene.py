@@ -114,17 +114,31 @@ class HouseSceneTests(unittest.TestCase):
             build(house(),required_outline_kind="unrecognized_shape")
         self.assertEqual(exc.exception.code,"UNSUPPORTED_REQUIRED_OUTLINE")
 
-    def test_unified_plan_design_auto_house_and_persistence_fails_closed(self):
+    def test_unified_plan_design_and_house_storage_call_are_explicit(self):
         brief={"schema":"interior.design.brief.v1","scope":"house","house":house()}
         parsed=UnifiedDesignBrief.model_validate(brief)
         self.assertEqual(parsed.scope,"house")
         result=plan_design(parsed)
         self.assertEqual(result["schema"],HOUSE)
         self.assertEqual(result["levels"][1]["id"],"upper")
-        refused=create_design(parsed)
-        self.assertFalse(refused["ok"])
-        self.assertFalse(refused["saved"])
-        self.assertEqual(refused["error"]["code"],"HOUSE_PERSISTENCE_NOT_VERIFIED")
+        from unittest.mock import patch
+        from wholehome.project_store import _evaluate_ok
+        plan={"schema":"interior.house.plan.v1","plan_scope":"house",
+              "site":house(),"required_outline_kind":None}
+        validated=_evaluate_ok(plan)
+        self.assertTrue(validated["ok"])
+        self.assertEqual(validated["status"],"geometry_validated_only")
+        stored={"project_id":"imp_"+"a"*32,"revision":1,
+                "expires_at":"2026-12-29T00:00:00Z","result":validated}
+        with patch("unified_design.project_store.create_anonymous",
+                   return_value=(stored,"idk1_valid-secret")) as create:
+            result=create_design(parsed,source_hash="a"*64,network_hash="b"*64)
+        self.assertEqual(result["scope"],"house")
+        self.assertTrue(result["saved"])
+        self.assertFalse(result["full_3d_complete"])
+        self.assertEqual(result["revision"],1)
+        self.assertEqual(result["project_key"],"idk1_valid-secret")
+        self.assertEqual(create.call_args.args[0]["plan_scope"],"house")
 
     def test_mcp_plan_design_opens_the_same_native_house_card(self):
         import asyncio

@@ -45,7 +45,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    const walkCanvas=page.locator("canvas").first();
    const posBefore=await walkCanvas.getAttribute("data-interior-walk-xz-cm");
    assert.ok(posBefore,"walk mode must expose a real scene position");
-   await page.keyboard.down("w");await page.waitForTimeout(320);await page.keyboard.up("w");
+   await page.keyboard.down("w");
+   await page.waitForFunction(before=>document.querySelector("canvas")?.dataset.interiorWalkXzCm!==before,
+     posBefore,{timeout:20000});
+   await page.keyboard.up("w");
    const posAfter=await walkCanvas.getAttribute("data-interior-walk-xz-cm");
    assert.notEqual(posBefore,posAfter,"W must move camera within real walkable floor");
    await page.screenshot({path:path.join(os.tmpdir(),"interior-qa-room-"+viewport.width+".png")});
@@ -82,7 +85,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    const walkCanvas=page.locator("canvas").first();
    const posBefore=await walkCanvas.getAttribute("data-interior-walk-xz-cm");
    assert.ok(posBefore,"walk mode must expose a real scene position");
-   await page.keyboard.down("w");await page.waitForTimeout(320);await page.keyboard.up("w");
+   await page.keyboard.down("w");
+   await page.waitForFunction(before=>document.querySelector("canvas")?.dataset.interiorWalkXzCm!==before,
+     posBefore,{timeout:20000});
+   await page.keyboard.up("w");
    const posAfter=await walkCanvas.getAttribute("data-interior-walk-xz-cm");
    assert.notEqual(posBefore,posAfter,"W must move camera within real walkable floor");
    await page.screenshot({path:path.join(os.tmpdir(),"interior-qa-home-"+viewport.width+".png")});
