@@ -147,10 +147,13 @@ async def bounds_and_rate(request:Request,call_next):
         except Exception:
             return JSONResponse({"error":"request temporarily unavailable"},status_code=503)
     # Source identity is transport-attested and scoped to this MCP request.
-    # Only V2 create_home reads it. Never accept a client-supplied source ID.
+    # Both unified creation and V2 creation require attested quota identity.
+    # Never accept a client-supplied source ID. The unified registry does not
+    # depend on enabling the old V2 tool surface.
     source_guard = None
     source_token = None
-    if public_mcp and os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
+    if public_mcp and (MCP_PROVIDER is unified_mcp or
+                       os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1"):
         from wholehome import source_guard
         # The body was already buffered (size-capped) above; only a tools/call
         # _meta subject from attested ChatGPT egress is ever trusted.
