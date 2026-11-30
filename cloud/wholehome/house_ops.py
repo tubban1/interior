@@ -63,8 +63,8 @@ def _confirm(op):
 
 
 def apply(plan, op):
-    if plan.get("schema")!=SCOPE or plan.get("plan_scope")!="house":
-        _bad("House structural edits require a House project")
+    if plan.get("schema")!=SCOPE or plan.get("plan_scope") not in {"house","room","home","project"}:
+        _bad("Analytic structural edits require an analytic site project")
     if not isinstance(op,dict) or op.get("kind") not in KINDS:
         _bad("Unsupported House edit; cannot bypass real-world geometry audit")
     new=copy.deepcopy(plan)
@@ -153,7 +153,7 @@ def level_digests(plan):
     site=plan["site"]
     shared={"schema":site.get("schema"),"jurisdiction":site.get("jurisdiction"),
             "required_features":site.get("required_features"),
-            "required_outline_kind":plan.get("required_outline_kind")}
+            "required_outline_kind":plan.get("required_outline_kind"),"design_scope":plan.get("plan_scope")}
     out={}
     for level in site["storeys"]:
         sid=level["id"]

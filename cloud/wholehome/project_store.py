@@ -92,7 +92,7 @@ def _check_retry(key):
 
 
 def _evaluate_ok(plan):
-    if isinstance(plan,dict) and plan.get("plan_scope")=="house":
+    if isinstance(plan,dict) and (plan.get("schema")=="interior.house.plan.v1" or plan.get("plan_scope")=="house"):
         from . import house_scene, house_ops
         if plan.get("schema")!="interior.house.plan.v1" or set(plan)-{
                 "schema","plan_scope","site","required_outline_kind"}:
@@ -100,7 +100,7 @@ def _evaluate_ok(plan):
                              "Only a typed House site and immutable mandatory outline are accepted")
         try:
             preview=house_scene.build(plan.get("site"),
-                required_outline_kind=plan.get("required_outline_kind"))
+                required_outline_kind=plan.get("required_outline_kind"), design_scope=plan.get("plan_scope"))
         except Exception as exc:
             from .curved_geometry import CurveError
             if isinstance(exc,CurveError):
@@ -111,7 +111,7 @@ def _evaluate_ok(plan):
         # Store compact verified facts with immutable revisioned source, not
         # tens of thousands of triangles per revision. Recompile on get_scene.
         result={
-            "schema":"interior.house.validation.v1","ok":True,
+            "schema":"interior.house.validation.v1","ok":True,"scope":plan["plan_scope"],
             "status":"geometry_validated_only","full_3d_complete":False,
             "release_approved":False,
             "levels":[{"id":l["id"],"elevation_cm":l["elevation_cm"],
@@ -411,7 +411,7 @@ def mutate(handle, op, expected_revision, *, owner_id=None, anonymous_key=None, 
             raise CloudError("VERSION_CONFLICT", "Refresh the latest project revision before editing",
                              reference=project["head_revision"])
         head = _revision(cur, handle, expected_revision)
-    if head["plan"].get("plan_scope")=="house":
+    if head["plan"].get("schema")=="interior.house.plan.v1":
         from . import house_ops
         new_plan,affected,post=house_ops.apply(head["plan"],op)
     else:

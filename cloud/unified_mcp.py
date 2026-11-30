@@ -68,6 +68,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "Any invalid slab, connector or mandatory ellipse fails before commit. "
             "Stair tread geometry requires explicit stair_run; a connector "
             "footprint alone never proves walkable steps. "
+            "For analytic Room, Home or Project use analytic_site in the brief instead of room/home/project. Supply one storey, explicit indoor room_layout.spaces (one for Room, at least two for Home), real analytic boundaries, optional facade/partition openings and published floor furniture. Never use scope=house as a substitute for a single-floor user request. "
             "scope=room is a convenience for one measured room; scope=home "
             "is the existing residential template planner, not the generic "
             "path. Call plan_design before create_design. An invalid result "
@@ -140,9 +141,10 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "ok": True, "version": "interior-unified",
             "tools": TOOL_NAMES,
             "scopes": {
-                "room": {"dimension_basis": "clear_internal_cm",
+                "room": {"dimension_basis": "clear_internal_cm for rectangular brief; analytic envelope basis for analytic_site",
+                         "analytic_site": "one floor, one authored room",
                          "room_types": ["living", "dining", "bedroom", "study", "multi_use"]},
-                "home": {"mode": "legacy residential automatic topology planner"},
+                "home": {"mode": "residential topology planner or single-floor authored analytic_site"},
                 "house": {
                     "mode": "real multi-storey architectural geometry with private save/edit/undo",
                     "input_schema": "interior.realworld.site.v1",
@@ -177,7 +179,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                 "user_needs_tool_names": False,
             },
             "unsupported": ["automatic whole-House furnishing, non-floor mounts and full stair-code compliance",
-                             "curved Room/Home persistence; House geometry preview is supported",
+                             "automatic curved Room/Home layout without an authored analytic_site",
                              "text-only geometry generation inside deterministic core",
                              "national building-code certification",
                              "unpublished GLB assets", "unverified mandatory constraints"],

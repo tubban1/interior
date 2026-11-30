@@ -6,10 +6,10 @@
 const schema="interior.house.scene.v1";
 const validPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
 function validate(data){
- if(!data||data.schema!==schema||data.scope!=="house"||data.ok!==true||
+ if(!data||data.schema!==schema||!["house","room","home","project"].includes(data.scope)||data.ok!==true||
     data.status!=="geometry_validated_only"||data.full_3d_complete!==false||
     data.release_approved!==false||!Array.isArray(data.levels)||
-    data.levels.length<1||data.levels.length>12)throw Error("House requires verified geometry-only contract");
+    data.levels.length<1||data.levels.length>12||(data.scope!=="house"&&data.levels.length!==1))throw Error("House requires verified geometry-only contract");
  const ids=new Set();
  for(const l of data.levels){
    if(typeof l.id!=="string"||ids.has(l.id)||!Number.isFinite(l.elevation_cm)||

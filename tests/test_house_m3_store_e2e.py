@@ -270,6 +270,22 @@ class HouseSameDatabaseE2E(unittest.TestCase):
         undone=project_store.undo(pid,2,owner_id=owner)
         self.assertEqual(undone["result"]["levels"][0]["furniture_count"],0)
 
+    def test_analytic_home_saved_and_reopened_with_real_scope_and_undo(self):
+        from tests.test_unified_analytic_scopes import brief
+        payload=brief("home")
+        result=unified_design.create_design(payload,title="Analytic home",source_hash="f"*64,network_hash="1"*64)
+        pid,key=result["project_id"],result["project_key"]
+        self.assertEqual(result["scope"],"home")
+        scene=unified_design.get_scene(pid,key)
+        self.assertEqual(scene["scope"],"home");self.assertEqual(scene["levels"][0]["shape"]["family"],"ellipse")
+        op={"kind":"house_set_furniture","level_id":"ground","confirm_geometry_change":True,"furniture":[{"id":"chair","room_id":"living","asset_id":"chair_dining_wood_4f2593547e25098c","position_cm":[0,160],"rotation_deg":0}]}
+        saved=unified_design.edit_design(pid,key,1,op)
+        self.assertEqual(saved["scope"],"home");self.assertEqual(saved["revision"],2)
+        self.assertEqual(unified_design.get_scene(pid,key)["levels"][0]["furniture"][0]["id"],"chair")
+        undone=unified_design.undo_design(pid,key,2)
+        self.assertEqual(undone["revision"],3);self.assertEqual(unified_design.get_scene(pid,key)["levels"][0]["furniture"],[])
+        self.assertEqual(unified_design.get_design(pid,key)["scope"],"home")
+
     def test_connection_mutation_explicit_and_undo_receipt(self):
         project=self.created()
         pid=project["project_id"]

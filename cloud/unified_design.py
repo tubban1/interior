@@ -48,6 +48,7 @@ class UnifiedDesignBrief(BaseModel):
     room: RoomBrief | None = None
     home: WholeHomeBrief | None = None
     project: general_design.GeneralProgram | None = None
+    analytic_site: dict | None = Field(default=None, description="Explicit interior.realworld.site.v1 for Room, Home or Project with analytic line/circle/ellipse boundaries, one storey, declared room_layout and optional openings and published furniture. Alternative to a rectangular room or home template.")
     house: dict | None = Field(default=None, description=(
         "Typed interior.realworld.site.v1 architectural floors, voids and "
         "vertical connection geometry. Optional per-storey room_layout contains explicit "
@@ -63,6 +64,10 @@ class UnifiedDesignBrief(BaseModel):
     def exclusive_scope(self):
         options = {"room": self.room, "home": self.home, "project": self.project,
                    "house": self.house}
+        if self.analytic_site is not None:
+            if self.scope == "house" or any(x is not None for x in options.values()):
+                raise ValueError("analytic_site replaces the room, home or project brief; use house for House")
+            return self
         if options[self.scope] is None or sum(x is not None for x in options.values()) != 1:
             raise ValueError("Provide exactly one brief matching scope: room, home, project, or house")
         if (self.scope == "home" and self.required_outline_kind is not None and
@@ -107,6 +112,8 @@ def _room_plan(room: RoomBrief) -> dict:
 
 
 def _shape_error(brief: UnifiedDesignBrief) -> dict | None:
+    if brief.analytic_site is not None:
+        return None  # independently audited analytic source, no rectangular substitution
     # The current whole-home generator assumes residential entry/living-room
     # typology. It cannot faithfully invent offices, restaurant kitchens or
     # commercial egress by renaming those rooms.
@@ -144,8 +151,8 @@ def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
     blocked = _shape_error(b)
     if blocked:
         return {"schema": "interior.design.plan.v1", "scope": b.scope, **blocked}
-    if b.scope == "house":
-        return house_scene.build(b.house, required_outline_kind=b.required_outline_kind)
+    if b.scope == "house" or b.analytic_site is not None:
+        return house_scene.build(b.house if b.scope == "house" else b.analytic_site, required_outline_kind=b.required_outline_kind, design_scope=b.scope)
     if b.scope == "home":
         result = floorplan.generate(as_dict(b.home))
         return {**result, "schema": "interior.design.plan.v1",
@@ -178,20 +185,20 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
     blocked = _shape_error(b)
     if blocked:
         return {"scope": b.scope, **blocked}
-    if b.scope == "house":
+    if b.scope == "house" or b.analytic_site is not None:
         if rank != 1:
-            return {"scope":"house","ok":False,"saved":False,
+            return {"scope":b.scope,"ok":False,"saved":False,
                     "error":{"code":"INVALID_VARIANT",
-                             "message":"One verified House geometry is accepted per create"}}
-        plan={"schema":"interior.house.plan.v1","plan_scope":"house",
-              "site":b.house,"required_outline_kind":b.required_outline_kind}
+                             "message":"One verified analytic geometry is accepted per create"}}
+        plan={"schema":"interior.house.plan.v1","plan_scope":b.scope,
+              "site":b.house if b.scope == "house" else b.analytic_site,"required_outline_kind":b.required_outline_kind}
         if retry_token is None:
             stored,key=project_store.create_anonymous(
                 plan,title,source_hash=source_hash,network_hash=network_hash)
         else:
             key=anonymous_access.derive_retry_key(retry_token)
             receipt_id="s"+hashlib.sha256(
-                ("unified:create:house:"+retry_token).encode("utf8")).hexdigest()
+                ("unified:create:analytic:"+b.scope+":"+retry_token).encode("utf8")).hexdigest()
             stored=project_store.create(plan,title,anonymous_key=key,
                 idempotency_key=receipt_id,source_hash=source_hash,
                 network_hash=network_hash)
@@ -243,6 +250,8 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
 
 
 def _scope_from_plan(plan: dict) -> str:
+    if plan.get("schema") == "interior.house.plan.v1":
+        return plan["plan_scope"]
     return ("house" if plan.get("plan_scope") == "house"
             else "room" if plan.get("plan_scope") == "room"
             else "project" if plan.get("plan_scope") == "general" else "home")
@@ -250,7 +259,7 @@ def _scope_from_plan(plan: dict) -> str:
 
 def _house_summary(saved: dict) -> dict:
     r=saved["result"]
-    return {"ok":True,"saved":True,"scope":"house",
+    return {"ok":True,"saved":True,"scope":r.get("scope","house"),
             "status":"geometry_validated_only","full_3d_complete":False,
             "release_approved":False,
             "project_id":saved["project_id"],
@@ -259,14 +268,14 @@ def _house_summary(saved: dict) -> dict:
             "levels":r["levels"],"totals":r["totals"],
             "outstanding_gates":r["outstanding_gates"],
             "viewer_url":None,
-            "warning":"Stored House geometry and optional interior partition geometry only; no verified "
+            "warning":"Stored analytic geometry and optional interior partition geometry only; no verified "
                       "egress, door/window product geometry or automatic full furnishing."}
 
 
 def get_design(project_id: str, project_key: str, base_url: str = "") -> dict:
     stored=project_store.get(project_id,anonymous_key=project_key)
-    if _scope_from_plan(stored["plan"])=="house":
-        return {"scope":"house","project":_house_summary(stored),
+    if stored["plan"].get("schema")=="interior.house.plan.v1":
+        return {"ok":True,"scope":_scope_from_plan(stored["plan"]),"project":_house_summary(stored),
                 "plan":stored["plan"],"evaluation":stored["result"]}
     result = integration.read(project_id, project_key, base_url)
     return {"scope": _scope_from_plan(result["plan"]), **result}
@@ -275,7 +284,7 @@ def get_design(project_id: str, project_key: str, base_url: str = "") -> dict:
 def edit_design(project_id: str, project_key: str, expected_revision: int,
                 operation: dict, retry_token: str | None = None, base_url: str = "") -> dict:
     stored=project_store.get(project_id,anonymous_key=project_key)
-    if _scope_from_plan(stored["plan"])=="house":
+    if stored["plan"].get("schema")=="interior.house.plan.v1":
         changed=project_store.mutate(project_id,operation,expected_revision,
                                      anonymous_key=project_key,idempotency_key=retry_token)
         return _house_summary(changed)
@@ -286,7 +295,7 @@ def edit_design(project_id: str, project_key: str, expected_revision: int,
 def undo_design(project_id: str, project_key: str, expected_revision: int,
                 retry_token: str | None = None, base_url: str = "") -> dict:
     stored=project_store.get(project_id,anonymous_key=project_key)
-    if _scope_from_plan(stored["plan"])=="house":
+    if stored["plan"].get("schema")=="interior.house.plan.v1":
         changed=project_store.undo(project_id,expected_revision,
                                    anonymous_key=project_key,idempotency_key=retry_token)
         return _house_summary(changed)
@@ -295,12 +304,12 @@ def undo_design(project_id: str, project_key: str, expected_revision: int,
 
 def get_scene(project_id: str, project_key: str, base_url: str = "") -> dict:
     stored=project_store.get(project_id,anonymous_key=project_key)
-    if _scope_from_plan(stored["plan"])=="house":
+    if stored["plan"].get("schema")=="interior.house.plan.v1":
         if stored["result"].get("fingerprint")!=project_store._sha(stored["plan"]):
             raise project_store.CloudError("HOUSE_REVISION_INTEGRITY_FAILURE",
                 "Saved House geometry digest does not match the revision source")
         preview=house_scene.build(stored["plan"]["site"],
-            required_outline_kind=stored["plan"].get("required_outline_kind"))
+            required_outline_kind=stored["plan"].get("required_outline_kind"), design_scope=_scope_from_plan(stored["plan"]))
         return {**preview,"saved":True,"project_id":stored["project_id"],
                 "revision":stored["revision"],"expires_at":stored["expires_at"],
                 "editable_geometry":True,"editable":False}

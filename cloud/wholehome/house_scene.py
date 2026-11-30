@@ -109,7 +109,7 @@ def _surface(boundary_source: dict) -> dict:
             "analytic_area_m2": round(boundary.area_m2, 6)}
 
 
-def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
+def build(site: dict, *, required_outline_kind: str | None = None, design_scope: str = "house") -> dict:
     """Return physical multi-storey geometry, *not* a finished editable house.
 
     A mandatory user shape is independently checked against the actual
@@ -118,6 +118,15 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
     if not isinstance(site, dict) or site.get("schema") != SITE_SCHEMA:
         raise CurveError("INVALID_REALWORLD_SITE_SCHEMA", f"expected {SITE_SCHEMA}")
     _validate_site_input(site)
+    if design_scope not in {"room","home","project","house"}:
+        raise CurveError("INVALID_ANALYTIC_SCOPE", "Unknown analytic design scope")
+    if design_scope != "house":
+        if not isinstance(site.get("storeys"),list) or len(site["storeys"]) != 1 or not isinstance(site["storeys"][0],dict) or site.get("vertical_connections") != []:
+            raise CurveError("INVALID_ANALYTIC_SCOPE", "Room/Home/Project analytic input requires a single floor without vertical connections")
+        layout=site["storeys"][0].get("room_layout")
+        spaces=layout.get("spaces",[]) if isinstance(layout,dict) else []
+        if not isinstance(spaces,list) or (design_scope=="room" and len(spaces)!=1) or (design_scope=="home" and len(spaces)<2) or not spaces:
+            raise CurveError("INVALID_ANALYTIC_SCOPE", "Declare exactly one Room space, multiple Home spaces or at least one Project space")
     result = audit(site, include_meshes=True)
     allowed = {"ellipse", "elliptical", "circle", "circular",
                "curved", "semicircular", "rectilinear", None}
@@ -242,7 +251,7 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
             row["stair_exit_openings"]=openings
     return {
         "schema": SCHEMA, "ok": True, "saved": False,
-        "scope": "house", "status": "geometry_validated_only",
+        "scope": design_scope, "status": "geometry_validated_only",
         "full_3d_complete": False, "release_approved": False,
         "project_id": None, "editable": False,
         "plan_basis": ("user_measured" if coordinate_origins == {"user_measured"}
