@@ -232,6 +232,25 @@ class HouseSameDatabaseE2E(unittest.TestCase):
         self.assertEqual(undone["revision"],3)
         self.assertEqual(unified_design.house_scene.build(undone["plan"]["site"])["levels"][0]["room_graph"]["interior_passages"],[])
 
+    def test_facade_edit_invalid_rollback_and_reopen(self):
+        from tests.test_house_floor_room_topology import building
+        from tests.test_house_facade_clearance import opening
+        owner="oauth|house-facade-tests"
+        plan={"schema":"interior.house.plan.v1","plan_scope":"house","site":building(),"required_outline_kind":None}
+        saved=project_store.create(plan,"Facade test",owner_id=owner)
+        pid=saved["project_id"]
+        op={"kind":"house_set_facade_openings","level_id":"ground","facade_openings":[opening()],"confirm_geometry_change":True}
+        changed=project_store.mutate(pid,op,1,owner_id=owner)
+        self.assertEqual(changed["result"]["levels"][0]["facade_opening_count"],1)
+        self.assertEqual(changed["space_digests"]["upper"],saved["space_digests"]["upper"])
+        bad=copy.deepcopy(op);bad["facade_openings"][0]["offset_cm"]=0
+        self.assertEqual(self.code(project_store.mutate,pid,bad,2,owner_id=owner),"HOUSE_FACADE_RANGE")
+        loaded=project_store.get(pid,owner_id=owner)
+        self.assertEqual(loaded["revision"],2)
+        self.assertEqual(unified_design.house_scene.build(loaded["plan"]["site"])["levels"][0]["mesh"]["outer_walls"]["opening_count"],1)
+        undone=project_store.undo(pid,2,owner_id=owner)
+        self.assertEqual(undone["result"]["levels"][0]["facade_opening_count"],0)
+
     def test_connection_mutation_explicit_and_undo_receipt(self):
         project=self.created()
         pid=project["project_id"]

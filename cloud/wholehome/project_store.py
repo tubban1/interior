@@ -116,6 +116,8 @@ def _evaluate_ok(plan):
             "release_approved":False,
             "levels":[{"id":l["id"],"elevation_cm":l["elevation_cm"],
                        "shape":l["shape"],"floor_area_m2":l["floor_area_m2"],
+                       "facade_opening_count":len(l["facade_openings"]),
+                       "clearance_audit":l["clearance_audit"],
                        **({"room_topology_status":l["room_graph"]["status"],
                            "room_count":len(l["room_graph"]["rooms"])}
                           if "room_graph" in l else {})}

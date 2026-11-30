@@ -98,7 +98,7 @@ function mount(host,data){
     c.geometry_status==="parametric_stair_treads_geometry_verified");
  const caution=dom("div","padding:8px;background:#fff4df;color:#86562b;font:11px/1.5 system-ui;border-radius:7px",
    "仅建筑几何验证："+(trueFlights.length?"明确参数化楼梯已有实体踏步与跨层相机路径；": "楼梯仍只有连接足迹，不能跨层行走；")+
-   "已声明的室内隔墙和洞口按实体几何展示；疏散、外墙门窗、家具、扶手及当地建筑规范未获验证。");
+   "已声明的室内隔墙和洞口按实体几何展示；疏散、门窗产品、家具、扶手及当地建筑规范未获验证。");
  panel.append(toolbar,stage,status,caution);
  host.append(panel);
  let proj=null;
@@ -215,6 +215,11 @@ function mount(host,data){
    }
    ctx.beginPath();l.outline_cm.forEach((p,i)=>i?ctx.lineTo(...proj.pos(p)):ctx.moveTo(...proj.pos(p)));
    ctx.closePath();ctx.strokeStyle="#263f32";ctx.lineWidth=2;ctx.stroke();
+   for(const opening of l.facade_openings||[]){
+     if(!Array.isArray(opening.outline_cm)||opening.outline_cm.length<2)continue;
+     ctx.beginPath();opening.outline_cm.forEach((p,i)=>i?ctx.lineTo(...proj.pos(p)):ctx.moveTo(...proj.pos(p)));
+     ctx.strokeStyle=opening.kind==="window"?"#347ea2":"#edf1ee";ctx.lineWidth=4;ctx.stroke();
+   }
    const picked=[...(l.voids||[]),...(l.fixed_obstacles||[])].find(x=>x.id===selected);
    let selection=null;
    if(picked){

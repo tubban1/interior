@@ -260,7 +260,7 @@ def _house_summary(saved: dict) -> dict:
             "outstanding_gates":r["outstanding_gates"],
             "viewer_url":None,
             "warning":"Stored House geometry and optional interior partition geometry only; no verified "
-                      "egress, facade doors, facade windows or furniture."}
+                      "egress, door/window product geometry or furniture."}
 
 
 def get_design(project_id: str, project_key: str, base_url: str = "") -> dict:

@@ -150,7 +150,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                                  "real exterior walls", "verified vertical connector footprints",
                                  "optional authored per-floor rooms, partitions, openings and usable areas"],
                     "not_verified": ["3D stair walking without explicit verified stair_run",
-                                     "room egress", "facade door/window placement", "furniture GLBs",
+                                     "room egress", "door/window product geometry", "furniture GLBs",
                                      "building-code compliance"],
                     "saved": True,
                     "storage": "same private wholehome_projects with revisions and undo",
@@ -242,7 +242,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="edit_design", title="Edit room, furniture, walls or openings",
-                  description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
+                  description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout, house_set_facade_openings or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
                   annotations=marks("Edit Interior project", destructive=True))
     async def edit_design(project_id: str, project_key: str, expected_revision: int,
                           operation: UnifiedOperation, retry_token: str | None = None) -> dict[str, Any]:

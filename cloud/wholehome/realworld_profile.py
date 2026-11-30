@@ -25,7 +25,7 @@ SCHEMA = "interior.realworld.site.v1"
 _ID = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
 _SUPPORTED = frozenset({
     "non_orthogonal", "concave", "curved", "internal_void",
-    "fixed_obstacles", "multi_storey", "vertical_connector", "non_axis_aligned", "room_topology", "partition_geometry",
+    "fixed_obstacles", "multi_storey", "vertical_connector", "non_axis_aligned", "room_topology", "partition_geometry", "facade_openings",
 })
 _MAX_STOREYS = 12
 _MAX_OBSTACLES = 128
@@ -263,6 +263,7 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
                                 for eid, role, g, _ in obstacles],
         }
         partitions = []
+        graph = None
         if "room_layout" in item:
             from . import curved_wallgraph
             layout = item["room_layout"]
@@ -289,14 +290,21 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             graph["interior_passages"] = passages
             graph["egress_verified"] = False
             levels[sid]["room_graph"] = graph
+        partition_solids = [(w["id"], LineString(span).buffer(w["thickness_cm"]/2,cap_style=2))
+                            for w in partitions for span in w["solid_spans_cm"]]
+        from . import house_facade
+        facade_mesh, facade = house_facade.build(shell, item.get("facade_openings", []),
+            height=h, elevation=z, excluded=[p for _, _, _, p in voids + obstacles],
+            partitions=[p for _, p in partition_solids], include_mesh=include_meshes)
+        levels[sid]["facade_openings"] = facade
+        levels[sid]["clearance_audit"] = house_facade.clearance(usable, graph, [p for _, p in partition_solids], facade)
         geometries[sid] = {
             "floor": floor,
             "usable": usable,
             "vertical_voids": [(eid, role, poly) for eid, role, _, poly in voids
                                if role in ("stairs_void", "atrium", "shaft")],
             "fixed_solids": [(eid, poly) for eid, _, _, poly in obstacles],
-            "partition_solids": [(w["id"], LineString(span).buffer(w["thickness_cm"]/2,cap_style=2))
-                                 for w in partitions for span in w["solid_spans_cm"]],
+            "partition_solids": partition_solids,
         }
         if include_meshes:
             floor_mesh = _triangulated_floor(floor, z, net_area)
@@ -308,7 +316,7 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             meshes[sid] = {
                 "floor": floor_mesh,
                 "partitions": partitions,
-                "outer_walls": translated_wall(shell),
+                "outer_walls": facade_mesh,
                 "void_walls": [
                     {"id": eid, "kind": role, "mesh": translated_wall(g)}
                     for eid, role, g, _ in voids
@@ -415,6 +423,8 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             _fail("REALWORLD_LEVELS_DISCONNECTED", "storeys need explicit connected stairs/lifts/ramps")
     if all("room_graph" in row for row in levels.values()):
         features.update(("room_topology", "partition_geometry"))
+    if any(row["facade_openings"] for row in levels.values()):
+        features.add("facade_openings")
     missing = sorted(set(required) - features)
     if missing:
         _fail("REALWORLD_REQUIRED_FEATURE_MISSING", "required features absent: " + ", ".join(missing))

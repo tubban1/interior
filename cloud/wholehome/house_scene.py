@@ -56,7 +56,7 @@ def _validate_site_input(site):
     _check_keys(site.get("jurisdiction"),{"country","locality"},"jurisdiction")
     for i,level in enumerate(site.get("storeys",[]) if isinstance(site.get("storeys"),list) else []):
         _check_keys(level,{"id","elevation_cm","clear_height_cm",
-                           "envelope","voids","fixed_obstacles","room_layout"},f"storeys[{i}]")
+                           "envelope","voids","fixed_obstacles","room_layout","facade_openings"},f"storeys[{i}]")
         _check_boundary(level.get("envelope"),f"storeys[{i}].envelope")
         if "room_layout" in level:
             layout=level["room_layout"]
@@ -182,6 +182,7 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
             "gross_area_m2": s["gross_area_m2"], "floor_area_m2": s["floor_area_m2"],
             "shape": s["shape"], **shape,
             "voids": subvoids, "fixed_obstacles": fixed,
+            "facade_openings": s["facade_openings"], "clearance_audit": s["clearance_audit"],
             "mesh": geometry,
             "verified": "geometry_only",
         })
@@ -255,6 +256,6 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
         "warning": ("Validated architecture, with 3D stair treads ONLY when an "
                     "explicit straight stair run passes geometry checks. "
                     "Authored interior partition meshes and openings are geometry only; egress, "
-                    "facade door/window layout and furniture are not verified; "
+                    "facade opening voids are authored, not actual door/window products; furniture not verified; "
                     "stair handrails and local building-code compliance unverified."),
     }
