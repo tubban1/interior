@@ -82,7 +82,8 @@ class WholeHomeHTTP(unittest.TestCase):
         script=(ROOT/"cloud/public/wholehome-viewer.js").read_text("utf8")
         self.assertIn("GLTFLoader",script)
         self.assertIn("door_swing",script)
-        self.assertLess(script.index("(function render()"),script.index("const loader=new GLTFLoader()"))
+        self.assertLess(script.index('status.dataset.renderStarted="yes"'),script.index("const loader=new GLTFLoader()"))
+        self.assertLess(script.index("renderer.render(scene,camera)"),script.index('status.dataset.renderStarted="yes"'))
         self.assertIn("Math.min(4,items.length)",script)
 
     def test_embedded_editor_csp_limits_asset_hosts(self):

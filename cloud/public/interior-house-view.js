@@ -68,7 +68,15 @@ const bounds=pts=>{
  return {xmin:Math.min(...x),xmax:Math.max(...x),
          ymin:Math.min(...y),ymax:Math.max(...y)};
 };
-function mount(host,data){
+const HOUSE_WORDS={
+ en:{plan:"2D Plan",overview:"3D House",walk:"First-person",all:"Show all floors",stairs:"Enter verified stairs",caution:"Architectural geometry only: ",realStairs:"Verified stair treads and inter-floor camera path. ",footprintStairs:"Connector footprints only; no inter-floor walking. ",limits:"Authored partitions and openings use physical geometry; floor furniture uses published models. Egress, door/window products, comprehensive automatic furnishing, rails and building-code compliance are not verified.",floors:"Building · {n} floors · ",level:" · Elevation ",area:"m · Floor ",links:" verified connector footprints",concept:" · Concept geometry",mixed:" · Mixed concept and declared measurements",measured:" · User-declared measurements (not independently surveyed)",steps:" steps",noStart:"No verified walkable starting point",loading:"Published GLB: {loaded}/{total} loaded, {failed} failed",failed:"3D House failed: "},
+ zh:{plan:"2D 平面",overview:"3D 整栋",walk:"第一人称",all:"显示所有楼层",stairs:"沿已验证楼梯进入",caution:"仅建筑几何验证：",realStairs:"明确参数化楼梯已有实体踏步与跨层相机路径；",footprintStairs:"楼梯仍只有连接足迹，不能跨层行走；",limits:"已声明的室内隔墙和洞口按实体几何展示；已声明的落地家具使用已发布模型；疏散、门窗产品、自动全屋家具规划、扶手及当地建筑规范未获验证。",floors:"整栋 {n} 层 · ",level:" · 标高 ",area:"m · 地面 ",links:" 个已核验连接足迹",concept:" · 概念几何",mixed:" · 混合来源：部分概念、部分声明实测",measured:" · 用户声明实测（未独立测绘复核）",steps:" 级",noStart:"没有经验证的可行走起点，拒绝进入虚构空间",loading:"已发布 GLB：{loaded}/{total} 已加载，{failed} 失败",failed:"3D House 加载失败："}
+};
+function mount(host,data,locale="en"){
+ let lang=/^zh(?:-|$)/i.test(locale)?"zh":"en";
+ const t=(k,args={})=>HOUSE_WORDS[lang][k].replace(/\{(\w+)\}/g,(_,n)=>String(args[n]??""));
+ let assetProgress=null;
+
  validate(data);
  if(!root.InteriorNavigation||!root.InteriorUiCore||!host)throw Error("Interior shared runtime missing");
  const ui=root.InteriorUiCore,nav=root.InteriorNavigation;
@@ -90,9 +98,9 @@ function mount(host,data){
  floorSelect.setAttribute("aria-label","House selected floor");
  levels.forEach(l=>{const option=dom("option","",l.name+" · "+(l.elevation_cm/100).toFixed(2)+"m");
    option.value=l.id;floorSelect.append(option);});
- const buttons=[button("2D 平面","plan"),button("3D 整栋","overview"),button("第一人称","walk")];
- const allButton=button("显示所有楼层","all");
- const stairButton=button("沿已验证楼梯进入","stairs");
+ const buttons=[button(t("plan"),"plan"),button(t("overview"),"overview"),button(t("walk"),"walk")];
+ const allButton=button(t("all"),"all");
+ const stairButton=button(t("stairs"),"stairs");
  toolbar.append(floorSelect,...buttons,allButton,stairButton);
  const stage=dom("div","position:relative;height:340px;min-height:250px;background:#eef1ed;overflow:hidden;border:1px solid #bdcfc3;border-radius:10px");
  const plan=dom("canvas","width:100%;height:100%;display:block");
@@ -106,8 +114,7 @@ function mount(host,data){
  const assetStatus=dom("div","font:12px/1.5 system-ui;color:#405f4a");
  assetStatus.setAttribute("role","status");assetStatus.dataset.houseAssetStatus="";
  const caution=dom("div","padding:8px;background:#fff4df;color:#86562b;font:11px/1.5 system-ui;border-radius:7px",
-   "仅建筑几何验证："+(trueFlights.length?"明确参数化楼梯已有实体踏步与跨层相机路径；": "楼梯仍只有连接足迹，不能跨层行走；")+
-   "已声明的室内隔墙和洞口按实体几何展示；已声明的落地家具使用已发布模型；疏散、门窗产品、自动全屋家具规划、扶手及当地建筑规范未获验证。");
+   t("caution")+t(trueFlights.length?"realStairs":"footprintStairs")+t("limits"));
  panel.append(toolbar,stage,status,assetStatus,caution);
  host.append(panel);
  let proj=null;
@@ -186,12 +193,12 @@ function mount(host,data){
  function updateStatus(){
    const l=current(),links=(data.vertical_connections||[])
      .filter(c=>c.from===l.id||c.to===l.id).length;
-   status.textContent=(all&&view!=="plan"?"整栋 "+levels.length+" 层 · ":"")+
-      l.name+" · 标高 "+(l.elevation_cm/100).toFixed(2)+"m · 地面 "+
-      Number(l.floor_area_m2).toFixed(2)+"m² · "+links+" 个已核验连接足迹"+
-      (data.plan_basis==="agent_concept"?" · 概念几何":
-       data.plan_basis==="mixed_declared_sources"?" · 混合来源：部分概念、部分声明实测":
-       " · 用户声明实测（未独立测绘复核）");
+   status.textContent=(all&&view!=="plan"?t("floors",{n:levels.length}):"")+
+      l.name+t("level")+(l.elevation_cm/100).toFixed(2)+t("area")+
+      Number(l.floor_area_m2).toFixed(2)+"m² · "+links+t("links")+
+      (data.plan_basis==="agent_concept"?t("concept"):
+       data.plan_basis==="mixed_declared_sources"?t("mixed"):
+       t("measured"));
    buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
    allButton.disabled=view!=="overview";allButton.setAttribute("aria-pressed",String(all));
    stairButton.disabled=!trueFlights.some(c=>c.from===l.id||c.to===l.id);
@@ -256,7 +263,7 @@ function mount(host,data){
      ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);
      ctx.strokeStyle="#ad7235";ctx.lineWidth=3;ctx.stroke();
      ctx.fillStyle="#784d23";ctx.font="600 11px system-ui";
-     ctx.fillText(s.riser_count+" 级",a[0]+6,(a[1]+b[1])/2);
+     ctx.fillText(s.riser_count+t("steps"),a[0]+6,(a[1]+b[1])/2);
    }
    ui.drawCanvasCallouts(ctx,proj,l.outline_cm,l.exterior_walls,selection);
    plan.dataset.houseLevel=l.id;
@@ -279,7 +286,7 @@ function mount(host,data){
  });
  function stop3d(){
    ++rendererGeneration;
-   assetStatus.textContent="";
+   assetStatus.textContent="";assetProgress=null;
    walk?.dispose();walk=null;orbit?.dispose();orbit=null;
    observer3d?.disconnect();observer3d=null;
    if(raf){cancelAnimationFrame(raf);raf=0;}
@@ -366,7 +373,7 @@ function mount(host,data){
      if(walk.enter({start:preferred?.start||fallback,
                     yawDeg:preferred?.yawDeg||0}))orbit.enabled=false;
      else {view="overview";updateStatus();
-       status.textContent="没有经验证的可行走起点，拒绝进入虚构空间";}
+       status.textContent=t("noStart");}
    }
    const clock=new THREE.Clock();
    const loop=()=>{if(destroyed||renderer!==r)return;
@@ -378,7 +385,7 @@ function mount(host,data){
    const items=shapes.flatMap(l=>l.furniture||[]),loader=new GLTFLoader();
    let loaded=0,failed=0,nextAsset=0;
    const active=()=>!destroyed&&renderer===r&&rendererGeneration===requestId;
-   const progress=()=>{if(active()){assetStatus.textContent=items.length?`已发布 GLB：${loaded}/${items.length} 已加载，${failed} 失败`:"";r.domElement.dataset.houseModelsLoaded=String(loaded);r.domElement.dataset.houseModelsFailed=String(failed);}};
+   const progress=()=>{if(active()){assetProgress=items.length?{loaded,total:items.length,failed}:null;assetStatus.textContent=assetProgress?t("loading",assetProgress):"";r.domElement.dataset.houseModelsLoaded=String(loaded);r.domElement.dataset.houseModelsFailed=String(failed);}};
    progress();
    async function loadItem(it){
      let timer;
@@ -402,7 +409,7 @@ function mount(host,data){
    plan.style.display=next==="plan"?"block":"none";
    three.style.display=next==="plan"?"none":"block";
    if(next==="plan"){stop3d();draw2d();}
-   else void display3d(next).catch(e=>{status.textContent="3D House failed: "+(e.message||String(e));});
+   else void display3d(next).catch(e=>{status.textContent=t("failed")+(e.message||String(e));});
    updateStatus();
  }
  floorSelect.addEventListener("change",()=>{
@@ -430,6 +437,7 @@ function mount(host,data){
  observer.observe(stage);updateStatus();draw2d();
  return {setLevel(id){floorSelect.value=id;floorSelect.dispatchEvent(new Event("change"));},
    setView:changeView,
+   setLocale(locale){lang=/^zh(?:-|$)/i.test(locale)?"zh":"en";for(const b of [...buttons,allButton,stairButton])b.textContent=t(b.dataset.view);caution.textContent=t("caution")+t(trueFlights.length?"realStairs":"footprintStairs")+t("limits");assetStatus.textContent=assetProgress?t("loading",assetProgress):"";updateStatus();draw2d();},
    get state(){return {level_id:current().id,view,all};},
    dispose(){destroyed=true;observer.disconnect();stop3d();host.replaceChildren();}};
 }

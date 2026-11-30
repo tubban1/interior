@@ -26,7 +26,7 @@ const BASE=process.env.INTERIOR_UI_QA_URL||"http://127.0.0.1:8830";
      assert.equal(await floor.inputValue(),"ground");
      const stairs=page.locator('#houseStage button[data-view="stairs"]');
      assert.equal(await stairs.isDisabled(),false,"verified explicit stair must expose traversal");
-     assert.match(await page.locator("#houseStage").textContent(),/明确参数化楼梯已有实体踏步/);
+     assert.match(await page.locator("#houseStage").textContent(),/Verified stair treads and inter-floor camera path/);
      await stairs.click();
      await page.waitForSelector("#houseStage .interior-walk-pad",{timeout:65000});
      const canvas=page.locator('#houseStage canvas[data-engine^="three.js"]').first();
