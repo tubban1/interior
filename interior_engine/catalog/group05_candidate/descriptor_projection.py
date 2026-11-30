@@ -8,6 +8,11 @@ WALL_FACE_DEPTH_FRACTION={('mirror','arched'):.82}
 # that carries them; the contract's clearance below then says how high they hang: the solvers put
 # the top at the measured bbox height plus this clear drop above the floor.
 HANG_CLEARANCE_MOUNTS=('eave',)
+# Wall items whose contract mount datum is their base and whose bbox starts at the floor
+# (z = 0) stand on the floor against the wall instead of hanging on it (INT-B-385 lean-to
+# greenhouse). They declare wall_stands_on_floor: without an explicit height_cm the solvers
+# then put the bbox bottom on the floor instead of the 150 cm hanging centre.
+FLOOR_STANDING_DATUMS=('base',)
 def descriptor(entry):
     m=entry['metadata'];original=entry['contract']['metadata'];mount=m['mount']
     role=m['role'];roles={'dining','seating','sofa','storage','lighting','decor','other','bed','occasional_table','rug'}
@@ -21,5 +26,6 @@ def descriptor(entry):
     if face is not None and mode=='wall':meta['wall_face_depth_fraction']=face
     drop=(m.get('clearance_cm') or {}).get('下方')
     if mount in HANG_CLEARANCE_MOUNTS and mode=='host' and drop is not None:meta['hang_clearance_below_cm']=float(drop)
+    if mode=='wall' and raw.get('type')=='wall' and raw.get('datum') in FLOOR_STANDING_DATUMS and lo[2]==0:meta['wall_stands_on_floor']=True
     return meta,[{'relation':relation,'description':description}]
 
