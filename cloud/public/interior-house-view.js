@@ -25,8 +25,8 @@ function validate(data){
    for(const part of l.mesh.partitions||[]){
      if(!Number.isFinite(part.thickness_cm)||part.thickness_cm<=0||!Array.isArray(part.solid_spans_cm)||!part.solid_spans_cm.every(s=>Array.isArray(s)&&s.length===2&&s.every(validPoint)))throw Error("Invalid House partition spans");
    }
-   if(!Array.isArray(l.furniture||[])||(l.furniture||[]).length>40)throw Error("Invalid furniture list");
-   for(const item of l.furniture||[]){
+   if(!Array.isArray(l.furniture||[])||(l.furniture||[]).length>40||!Array.isArray(l.fixtures||[])||(l.fixtures||[]).length>40)throw Error("Invalid furniture list");
+   for(const item of [...(l.furniture||[]),...(l.fixtures||[])]){
      if(typeof item.asset_id!=="string"||typeof item.glb_url!=="string"||
        !/^https:\/\/vlwyg51hasygvszb\.public\.blob\.vercel-storage\.com\/interior\/[A-Za-z0-9_.\/-]+\.glb$/.test(item.glb_url)||
        !Array.isArray(item.position_cm)||item.position_cm.length!==3||!item.position_cm.every(Number.isFinite)||
@@ -69,8 +69,8 @@ const bounds=pts=>{
          ymin:Math.min(...y),ymax:Math.max(...y)};
 };
 const HOUSE_WORDS={
- en:{plan:"2D Plan",overview:"3D House",walk:"First-person",all:"Show all floors",stairs:"Enter verified stairs",caution:"Architectural geometry only: ",realStairs:"Verified stair treads and inter-floor camera path. ",footprintStairs:"Connector footprints only; no inter-floor walking. ",limits:"Authored partitions and openings use physical geometry; floor furniture uses published models. Egress, door/window products, comprehensive automatic furnishing, rails and building-code compliance are not verified.",floors:"Building · {n} floors · ",level:" · Elevation ",area:"m · Floor ",links:" verified connector footprints",concept:" · Concept geometry",mixed:" · Mixed concept and declared measurements",measured:" · User-declared measurements (not independently surveyed)",steps:" steps",noStart:"No verified walkable starting point",loading:"Published GLB: {loaded}/{total} loaded, {failed} failed",failed:"3D House failed: "},
- zh:{plan:"2D 平面",overview:"3D 整栋",walk:"第一人称",all:"显示所有楼层",stairs:"沿已验证楼梯进入",caution:"仅建筑几何验证：",realStairs:"明确参数化楼梯已有实体踏步与跨层相机路径；",footprintStairs:"楼梯仍只有连接足迹，不能跨层行走；",limits:"已声明的室内隔墙和洞口按实体几何展示；已声明的落地家具使用已发布模型；疏散、门窗产品、自动全屋家具规划、扶手及当地建筑规范未获验证。",floors:"整栋 {n} 层 · ",level:" · 标高 ",area:"m · 地面 ",links:" 个已核验连接足迹",concept:" · 概念几何",mixed:" · 混合来源：部分概念、部分声明实测",measured:" · 用户声明实测（未独立测绘复核）",steps:" 级",noStart:"没有经验证的可行走起点，拒绝进入虚构空间",loading:"已发布 GLB：{loaded}/{total} 已加载，{failed} 失败",failed:"3D House 加载失败："}
+ en:{plan:"2D Plan",overview:"3D House",walk:"First-person",all:"Show all floors",stairs:"Enter verified stairs",caution:"Architectural geometry only: ",realStairs:"Verified stair treads and inter-floor camera path. ",footprintStairs:"Connector footprints only; no inter-floor walking. ",limits:"Authored partitions and openings use physical geometry; floor furniture and installed fixtures use published models. Egress, operating door hardware, installation certification, rails and building-code compliance are not verified.",floors:"Building · {n} floors · ",level:" · Elevation ",area:"m · Floor ",links:" verified connector footprints",concept:" · Concept geometry",mixed:" · Mixed concept and declared measurements",measured:" · User-declared measurements (not independently surveyed)",steps:" steps",noStart:"No verified walkable starting point",loading:"Published GLB: {loaded}/{total} loaded, {failed} failed",failed:"3D House failed: "},
+ zh:{plan:"2D 平面",overview:"3D 整栋",walk:"第一人称",all:"显示所有楼层",stairs:"沿已验证楼梯进入",caution:"仅建筑几何验证：",realStairs:"明确参数化楼梯已有实体踏步与跨层相机路径；",footprintStairs:"楼梯仍只有连接足迹，不能跨层行走；",limits:"已声明的室内隔墙和洞口按实体几何展示；家具及明确安装的配件使用已发布模型；疏散、门窗活动五金、安装认证、扶手及当地建筑规范未获验证。",floors:"整栋 {n} 层 · ",level:" · 标高 ",area:"m · 地面 ",links:" 个已核验连接足迹",concept:" · 概念几何",mixed:" · 混合来源：部分概念、部分声明实测",measured:" · 用户声明实测（未独立测绘复核）",steps:" 级",noStart:"没有经验证的可行走起点，拒绝进入虚构空间",loading:"已发布 GLB：{loaded}/{total} 已加载，{failed} 失败",failed:"3D House 加载失败："}
 };
 function mount(host,data,locale="en"){
  let lang=/^zh(?:-|$)/i.test(locale)?"zh":"en";
@@ -129,7 +129,7 @@ function mount(host,data,locale="en"){
    }));
  }
  function furnitureClear(l,p){
-   return !(l.furniture||[]).some(item=>{
+   return ![...(l.furniture||[]),...(l.fixtures||[]).filter(x=>x.blocks_walk===true)].some(item=>{
      const poly=item.footprint_cm;
      return inside(p,poly)||poly.some((a,i)=>{
        const b=poly[(i+1)%poly.length],dx=b[0]-a[0],dy=b[1]-a[1];
@@ -239,7 +239,7 @@ function mount(host,data,locale="en"){
      ctx.strokeStyle="#53685b";ctx.lineWidth=Math.max(2,wall.thickness_cm*s);
      for(const [a,b] of wall.solid_spans_cm){ctx.beginPath();ctx.moveTo(...proj.pos(a));ctx.lineTo(...proj.pos(b));ctx.stroke();}
    }
-   for(const item of l.furniture||[]){
+   for(const item of [...(l.furniture||[]),...(l.fixtures||[])]){
      outline({outline_cm:item.footprint_cm},"#94b1a0","#456753");
    }
    ctx.beginPath();l.outline_cm.forEach((p,i)=>i?ctx.lineTo(...proj.pos(p)):ctx.moveTo(...proj.pos(p)));
@@ -382,7 +382,7 @@ function mount(host,data,locale="en"){
      if(walk?.active)walk.update(dt);else orbit.update();
      renderer.render(scene,camera);};
    loop();
-   const items=shapes.flatMap(l=>l.furniture||[]),loader=new GLTFLoader();
+   const items=shapes.flatMap(l=>[...(l.furniture||[]),...(l.fixtures||[])]),loader=new GLTFLoader();
    let loaded=0,failed=0,nextAsset=0;
    const active=()=>!destroyed&&renderer===r&&rendererGeneration===requestId;
    const progress=()=>{if(active()){assetProgress=items.length?{loaded,total:items.length,failed}:null;assetStatus.textContent=assetProgress?t("loading",assetProgress):"";r.domElement.dataset.houseModelsLoaded=String(loaded);r.domElement.dataset.houseModelsFailed=String(failed);}};

@@ -293,6 +293,23 @@ class HouseSameDatabaseE2E(unittest.TestCase):
         self.assertEqual(undone["revision"],3);self.assertEqual(unified_design.get_scene(pid,key)["levels"][0]["furniture"],[])
         self.assertEqual(unified_design.get_design(pid,key)["scope"],"home")
 
+    def test_fixture_edit_reopen_failed_move_and_undo(self):
+        from tests.test_house_fixtures import site
+        owner="oauth|fixture-store-tests"
+        source=site(); fixtures=source["storeys"][0].pop("fixtures")
+        plan={"schema":"interior.house.plan.v1","plan_scope":"house","site":source,"required_outline_kind":None}
+        saved=project_store.create(plan,"Fixtures",owner_id=owner)
+        pid=saved["project_id"]
+        op={"kind":"house_set_fixtures","level_id":"ground","fixtures":fixtures,"confirm_geometry_change":True}
+        changed=project_store.mutate(pid,op,1,owner_id=owner)
+        self.assertEqual(changed["result"]["levels"][0]["fixture_count"],5)
+        loaded=project_store.get(pid,owner_id=owner)
+        self.assertEqual(len(unified_design.house_scene.build(loaded["plan"]["site"])["levels"][0]["fixtures"]),5)
+        bad=copy.deepcopy(op);bad["fixtures"][4]["position_cm"]=[0,0]
+        self.assertEqual(self.code(project_store.mutate,pid,bad,2,owner_id=owner),"FIXTURE_OUTSIDE")
+        self.assertEqual(project_store.get(pid,owner_id=owner)["revision"],2)
+        self.assertEqual(project_store.undo(pid,2,owner_id=owner)["result"]["levels"][0]["fixture_count"],0)
+
     def test_connection_mutation_explicit_and_undo_receipt(self):
         project=self.created()
         pid=project["project_id"]

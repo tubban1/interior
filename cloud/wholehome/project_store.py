@@ -118,6 +118,7 @@ def _evaluate_ok(plan):
                        "shape":l["shape"],"floor_area_m2":l["floor_area_m2"],
                        "facade_opening_count":len(l["facade_openings"]),
                        "furniture_count":len(l["furniture"]),
+                       "fixture_count":len(l["fixtures"]),
                        "clearance_audit":l["clearance_audit"],
                        **({"room_topology_status":l["room_graph"]["status"],
                            "room_count":len(l["room_graph"]["rooms"])}

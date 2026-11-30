@@ -61,7 +61,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "topology, physical partitions and explicit partition_openings, not egress. Use the returned wall id and offset_origin_cm to author openings in physical arclength. "
             "plan_design will validate genuine 3D floor and wall meshes and "
             "display the House in the SAME card, with level selection. "
-            "Use facade_openings with segment index and local arclength. For authored floor furniture use search_assets exact family/form to obtain published asset_id; supply storeys[].furniture with id, room_id, asset_id, position_cm=[x,y], rotation_deg. Bounds and openings are verified, no automatic comprehensive furnishing claim. "
+            "Use facade_openings with segment index and local arclength. For authored floor furniture use search_assets exact family/form to obtain published asset_id; supply storeys[].furniture with id, room_id, asset_id, position_cm=[x,y], rotation_deg. Alternatively request auto_furniture in the brief with level_id, room_id, asset_id and count; server searches bounded valid placements, returning resolved_site or explicit failure. Choose desired furniture types through catalog discovery. For fixtures, storeys[].fixtures supports id,room_id,asset_id,mount: ceiling(position_cm,rotation_deg), surface(host_id,surface_name,position_cm,rotation_deg), wall(wall_id,offset_cm,bottom_cm) or opening(wall_id,opening_id). Wall ids are exterior_1 etc or returned partition ids. Rigid opening products require exact published bbox size and straight host; installed doors are static closed. "
             "House structural geometry can be saved in the same private "
             "project store with immutable revisions, OAuth-authenticated private owner, "
             "verified edits and undo. Saved does NOT mean fully furnished. "
@@ -165,9 +165,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                     "verified": ["analytic boundaries", "floor meshes with voids",
                                  "real exterior walls", "verified vertical connector footprints",
                                  "optional authored per-floor rooms, partitions, openings and usable areas",
-                                 "authored floor furniture using exact published GLBs and checked bounds"],
+                                 "authored or automatically placed requested floor furniture using exact published GLBs and checked bounds", "explicit straight-wall, ceiling, measured top-surface and opening fixture attachments"],
                     "not_verified": ["3D stair walking without explicit verified stair_run",
-                                     "room egress", "door/window product geometry", "automatic comprehensive furnishing",
+                                     "room egress", "working door hardware or installation certification", "unconstrained automatic furnishing",
                                      "building-code compliance"],
                     "saved": True,
                     "storage": "same private wholehome_projects with revisions and undo",
@@ -191,7 +191,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                 "residential_preset_optional": "home",
                 "user_needs_tool_names": False,
             },
-            "unsupported": ["automatic whole-House furnishing, non-floor mounts and full stair-code compliance",
+            "unsupported": ["unconstrained automatic design, unsupported mounting anchors and full stair-code compliance",
                              "automatic curved Room/Home layout without an authored analytic_site",
                              "text-only geometry generation inside deterministic core",
                              "national building-code certification",
@@ -216,7 +216,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                           else catalog_discovery.family(family, offset))
                 if form is not None:
                     published = [a for a in engine.TIERS.get((family, form), []) if a.get("reviewed") is True and a.get("public_url")]
-                    result["available_assets"] = [{"asset_id":a["id"], "params":a["params"], "bbox_cm":a["bbox"], "mount":a.get("mount")} for a in published[:12]]
+                    result["available_assets"] = [{"asset_id":a["id"], "params":a["params"], "bbox_cm":a["bbox"], "mount":a.get("mount"), "support_surfaces":a.get("metadata",{}).get("support_surfaces",[]), "clearance_cm":a.get("metadata",{}).get("clearance_cm",{})} for a in published[:12]]
                     result["available_asset_count"] = len(published)
 
             else:
@@ -263,7 +263,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="edit_design", title="Edit room, furniture, walls or openings",
-                  description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout, house_set_facade_openings, house_set_furniture or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
+                  description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout, house_set_facade_openings, house_set_furniture, house_set_fixtures or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
                   annotations=marks("Edit Interior project", destructive=True))
     async def edit_design(project_id: str, expected_revision: int,
                           operation: UnifiedOperation, retry_token: str | None = None) -> dict[str, Any]:

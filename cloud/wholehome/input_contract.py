@@ -175,6 +175,13 @@ class HouseLevelObstacles(BaseModel):
     confirm_geometry_change: Literal[True]
 
 
+class HouseSetFixtures(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["house_set_fixtures"]
+    level_id: str
+    fixtures: list[dict[str,Any]]
+    confirm_geometry_change: Literal[True]
+
 class HouseSetFurniture(BaseModel):
     model_config = ConfigDict(extra="forbid")
     kind: Literal["house_set_furniture"]
@@ -229,7 +236,7 @@ UnifiedOperation = Annotated[
     FurnishSpace|MoveFurniture|AddFurniture|RemoveFurniture|UpdateFurniture|
     SetRoomFinishes|SetOpening|RemoveOpening|SetSpaceBoundary|ReplacePlan|
     HouseLevelElevation|HouseLevelEnvelope|HouseLevelVoids|HouseLevelObstacles|
-    HouseSetFurniture|HouseSetFacadeOpenings|HouseSetRoomLayout|HouseSetConnector|HouseRemoveConnector|HouseSetStairRun|HouseRemoveStairRun,
+    HouseSetFixtures|HouseSetFurniture|HouseSetFacadeOpenings|HouseSetRoomLayout|HouseSetConnector|HouseRemoveConnector|HouseSetStairRun|HouseRemoveStairRun,
     Field(discriminator="kind")]
 
 

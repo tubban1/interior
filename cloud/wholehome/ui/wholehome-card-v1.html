@@ -29,6 +29,16 @@ label{font-size:11px;font-weight:600;display:grid;gap:3px}select,input,textarea{
 <button id="houseSave" type="button" class="primary" disabled data-i18n="houseSaveLabel">Verify & save floor elevation</button>
 <button id="houseUndo" type="button" disabled data-i18n="houseUndoLabel">Undo House edit</button>
 <button id="houseReload" type="button" disabled data-i18n="houseReloadLabel">Reload House</button>
+<label><span data-i18n="itemLabel">Furniture</span><select id="analyticItem"></select></label>
+<label><span data-i18n="xLabel">Center X · cm</span><input id="analyticX" type="number" step="1"></label>
+<label><span data-i18n="yLabel">Center Y · cm</span><input id="analyticY" type="number" step="1"></label>
+<label><span data-i18n="rotationLabel">Rotation · degrees</span><input id="analyticRotation" type="number" min="-360" max="360" step="1"></label>
+<button id="analyticMove" type="button" disabled data-i18n="savePosition">Verify & save position</button>
+<label><span data-i18n="openingLabel">Opening</span><select id="analyticOpening"></select></label>
+<label><span data-i18n="widthLabel">Width · cm</span><input id="analyticWidth" type="number" min="30" max="5000" step="1"></label>
+<label><span data-i18n="offsetLabel">Wall offset · cm</span><input id="analyticOffset" type="number" min="0" step="1"></label>
+<button id="analyticSaveOpening" type="button" disabled data-i18n="saveOpening">Verify & save</button>
+<div id="analyticNotice" role="status" aria-live="polite" style="width:100%;overflow-wrap:anywhere"></div>
 <small style="width:100%;color:#806343" data-i18n="houseEditHelp">Structural edits revalidate linked floors and stair connections before saving.</small>
 </div>
 <div class="layout" id="roomHomeLayout"><div class="stage"><canvas id="plan" width="800" height="500" aria-label="Select rooms and openings" data-i18n-aria="planAria"></canvas><div id="three"></div><div class="hint" data-i18n="hint">cm · All edits are verified before saving</div></div>
@@ -60,6 +70,7 @@ let navigation=null,threeOrbit=null,threeClock=null,houseUI=null,housePreview=nu
 
 const WORDS={
   en:{
+    rotationLabel:"Rotation · degrees",
     houseElevationLabel:"Selected floor elevation · cm",
     houseSaveLabel:"Verify & save floor elevation",
     houseUndoLabel:"Undo House edit",
@@ -83,6 +94,7 @@ const WORDS={
     modelsPartial:"3D incomplete · {failed} models failed",modelsDone:"3D ready · {loaded} models",embedded3dFailed:"3D failed. Try Open 3D."
   },
   zh:{
+    rotationLabel:"旋转 · 度",
     houseElevationLabel:"选中楼层标高 · cm",
     houseSaveLabel:"验证并保存楼层标高",
     houseUndoLabel:"撤销 House 修改",
@@ -110,7 +122,7 @@ let lang="en",lastNotice=null;
 function detectLang(value){return /^zh(?:-|$)/i.test(String(value||"en"))?"zh":"en";}
 function t(key,args={}){const raw=WORDS[lang][key]??WORDS.en[key];if(typeof raw!=="string")throw Error("Missing translation: "+key);return raw.replace(/\{(\w+)\}/g,(_,name)=>String(args[name]??""));}
 function analyticStatus(r){const scope=t(({room:"scopeRoom",home:"scopeHome",project:"scopeProject",house:"scopeHouse"})[r.scope]||"scopeHouse");return r.saved===true?t("houseSaved",{scope,revision:r.revision}):t("housePreview",{scope});}
-function showNotice(){if(!lastNotice)return;const {code,bad,args}=lastNotice;$("message").className=bad?"bad":"good";$("message").textContent=t(code,args);const reason=args.reason;const detail=$("messageDetails");detail.hidden=!reason;$("messageReason").textContent=reason?String(reason):"";}
+function showNotice(){if(!lastNotice)return;const {code,bad,args}=lastNotice;$("message").className=bad?"bad":"good";$("message").textContent=t(code,args);const reason=args.reason;$("analyticNotice").textContent=t(code,args)+(reason?" · "+reason:"");$("analyticNotice").style.color=bad?"#a34a3a":"#266742";const detail=$("messageDetails");detail.hidden=!reason;$("messageReason").textContent=reason?String(reason):"";}
 function applyLocale(value){
   const next=detectLang(value||window.openai?.locale||document.documentElement.lang||"en");
   lang=next;
@@ -129,6 +141,21 @@ async function call(name,args){return unwrap(window.openai?.callTool?await windo
 function note(code,bad=false,args={}){lastNotice={code,bad,args};showNotice();}
 function err(r){return r?.error?.message||r?.error?.code||r?.reason||t("invalid");}
 function editable(){return Boolean(scene&&projectId&&key&&!busy);}
+function currentAnalyticLevel(){return housePreview?.levels?.find(l=>l.id===houseUI?.state.level_id);}
+function analyticOpenings(l){return [...(l?.facade_openings||[]).map(o=>({...o,host:"facade"})),...(l?.mesh?.partitions||[]).flatMap(w=>w.openings.map(o=>({...o,host:w.id})))];}
+function fillOptions(select,entries){
+ const old=select.value;
+ select.replaceChildren(...entries.map(([value,label])=>{const o=document.createElement("option");o.value=value;o.textContent=label;return o;}));
+ if(entries.some(x=>x[0]===old))select.value=old;
+}
+function analyticSelection(){
+ const l=currentAnalyticLevel(),item=l?.furniture?.find(i=>i.id===$("analyticItem").value);
+ for(const [id,value] of [["analyticX",item?.position_cm[0]],["analyticY",item?.position_cm[1]],["analyticRotation",item?.rotation_deg]])$(id).value=value??"";
+ const o=analyticOpenings(l).find(o=>o.host+"|"+o.id===$("analyticOpening").value);
+ $("analyticWidth").value=o?.width_cm??"";$("analyticOffset").value=o?.offset_cm??"";
+ $("analyticMove").disabled=!(item&&housePreview?.saved&&projectId&&key&&!busy);
+ $("analyticSaveOpening").disabled=!(o&&housePreview?.saved&&projectId&&key&&!busy);
+}
 function updateHouseButtons(){
  const valid=Boolean(housePreview?.saved===true && projectId && key &&
                       !busy && houseUI?.state.level_id);
@@ -136,14 +163,16 @@ function updateHouseButtons(){
  $("houseUndo").disabled=!valid||!(housePreview.revision>1);
  const level=housePreview?.levels?.find(l=>l.id===houseUI?.state.level_id);
  if(level)$("houseElevation").value=String(level.elevation_cm);
+ fillOptions($("analyticItem"),(level?.furniture||[]).map(i=>[i.id,i.family+" · "+i.id]));
+ fillOptions($("analyticOpening"),analyticOpenings(level).map(o=>[o.host+"|"+o.id,o.kind+" · "+o.id]));
+ analyticSelection();
 }
 function buttons(){$("saveDoor").disabled=!(editable()&&selectedDoor);$("saveItem").disabled=!(editable()&&scene?.items?.some(i=>i.editable&&i.id===selectedItem&&i.room_id===selectedRoom));$("saveRoom").disabled=!(editable()&&selectedRoom&&$("furnish").value.trim());$("undo").disabled=!(editable()&&scene.revision>1);$("reload").disabled=!editable();$("open").disabled=!scene?.viewer_url;updateHouseButtons();}
 function sceneData(raw){
  const r=unwrap(raw);
  if(!r||typeof r!=="object")return;
  if(r.schema==="interior.house.scene.v1"){
-   // Same verified editor shell, House is geometry-only and NEVER writable.
-   // Do not fabricate project credentials or call the single-floor edit API.
+   // Analytic scopes use the same editor and revision-checked project tools.
    houseUI?.dispose();houseUI=null;
    try{houseUI=globalThis.InteriorHouseView.mount($("houseStage"),r,lang);}
    catch(e){note("embedded3dFailed",true,{reason:String(e.message||e)});return;}
@@ -293,6 +322,43 @@ $("b2d").addEventListener("click",()=>{mode="2d";navigation?.exit();$("plan").st
 $("b3d").addEventListener("click",()=>{mode="3d";navigation?.exit();$("plan").style.display="none";$("three").style.display="block";viewButtons();void render3d()});
 $("houseStage").addEventListener("change",ev=>{
  if(ev.target.matches('select[aria-label="House selected floor"]'))updateHouseButtons();
+});
+$("analyticItem").addEventListener("change",analyticSelection);
+$("analyticOpening").addEventListener("change",analyticSelection);
+async function saveAnalytic(op){
+ if(!housePreview?.saved||!projectId||!key||busy)return;
+ busy=true;buttons();
+ try{const r=await call("edit_design",{project_id:projectId,project_key:key,expected_revision:housePreview.revision,operation:{...op,confirm_geometry_change:true}});if(!r?.ok)throw Error(err(r));await refresh();}
+ catch(e){note("editRejected",true,{reason:String(e.message||e)});}
+ finally{busy=false;buttons();}
+}
+$("analyticMove").addEventListener("click",()=>{
+ const l=currentAnalyticLevel(),id=$("analyticItem").value;
+ const raw=["analyticX","analyticY","analyticRotation"].map(id=>$(id).value);
+ const [x,y,yaw]=raw.map(Number);
+ if(!l||!id||raw.some(x=>!x)||![x,y,yaw].every(Number.isFinite)){note("invalidPosition",true);return;}
+ const furniture=l.furniture.map(i=>({id:i.id,room_id:i.room_id,asset_id:i.asset_id,position_cm:i.id===id?[x,y]:i.position_cm.slice(0,2),rotation_deg:i.id===id?yaw:i.rotation_deg}));
+ void saveAnalytic({kind:"house_set_furniture",level_id:l.id,furniture});
+});
+$("analyticSaveOpening").addEventListener("click",async()=>{
+ const l=currentAnalyticLevel(),o=analyticOpenings(l).find(o=>o.host+"|"+o.id===$("analyticOpening").value);
+ const raw=[$("analyticWidth").value,$("analyticOffset").value],width=Number(raw[0]),offset=Number(raw[1]);
+ if(!l||!o||raw.some(x=>!x)||!Number.isFinite(width)||!Number.isFinite(offset)||width<=0||offset<0){note("invalidOpening",true);return;}
+ if(o.host==="facade"){
+   const facade_openings=l.facade_openings.map(v=>({id:v.id,segment_index:v.segment_index,kind:v.kind,offset_cm:v.id===o.id?offset:v.offset_cm,width_cm:v.id===o.id?width:v.width_cm,height_cm:v.height_cm,sill_cm:v.sill_cm}));
+   void saveAnalytic({kind:"house_set_facade_openings",level_id:l.id,facade_openings});
+ }else{
+   if(busy||!projectId||!key)return;
+   try{
+     const pid=projectId,revision=housePreview.revision;
+     const d=await call("get_design",{project_id:pid,project_key:key});
+     if(projectId!==pid||housePreview?.revision!==revision||houseUI?.state.level_id!==l.id||!d?.ok||d.project?.revision!==revision)throw Error("STALE_REVISION");
+     const layout=d.plan?.site?.storeys?.find(s=>s.id===l.id)?.room_layout;
+     if(!layout)throw Error("MISSING_SOURCE_LAYOUT");
+     const room_layout={...layout,partition_openings:(layout.partition_openings||[]).map(v=>v.id===o.id&&v.wall_id===o.host?{...v,width_cm:width,offset_cm:offset}:v)};
+     void saveAnalytic({kind:"house_set_room_layout",level_id:l.id,room_layout});
+   }catch(e){note("editRejected",true,{reason:String(e.message||e)});}
+ }
 });
 $("houseSave").addEventListener("click",async()=>{
  if(!housePreview?.saved||!houseUI?.state.level_id||!projectId||!key||busy)return;

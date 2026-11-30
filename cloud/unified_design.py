@@ -37,6 +37,14 @@ class RoomBrief(BaseModel):
         return self
 
 
+class AutoFurnitureRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    level_id: str = Field(min_length=1, max_length=40)
+    room_id: str = Field(min_length=1, max_length=40)
+    asset_id: str = Field(min_length=1, max_length=160)
+    count: int = Field(default=1, ge=1, le=12)
+
+
 class UnifiedDesignBrief(BaseModel):
     model_config = ConfigDict(extra="forbid")
     schema_: Literal["interior.design.brief.v1"] = Field(alias="schema")
@@ -46,6 +54,7 @@ class UnifiedDesignBrief(BaseModel):
     home: WholeHomeBrief | None = None
     project: general_design.GeneralProgram | None = None
     analytic_site: dict | None = Field(default=None, description="Explicit interior.realworld.site.v1 for Room, Home or Project with analytic line/circle/ellipse boundaries, one storey, declared room_layout and optional openings and published furniture. Alternative to a rectangular room or home template.")
+    auto_furniture: list[AutoFurnitureRequest] = Field(default_factory=list, max_length=40, description="For an analytic site or House, request published floor assets by room and count; the server chooses verified positions.")
     house: dict | None = Field(default=None, description=(
         "Typed interior.realworld.site.v1 architectural floors, voids and "
         "vertical connection geometry. Optional per-storey room_layout contains explicit "
@@ -59,6 +68,8 @@ class UnifiedDesignBrief(BaseModel):
 
     @model_validator(mode="after")
     def exclusive_scope(self):
+        if self.auto_furniture and (self.house is None and self.analytic_site is None or sum(x.count for x in self.auto_furniture)>40):
+            raise ValueError("Automatic placement requires an analytic site and at most 40 requested items")
         options = {"room": self.room, "home": self.home, "project": self.project,
                    "house": self.house}
         if self.analytic_site is not None:
@@ -142,6 +153,14 @@ def _shape_error(brief: UnifiedDesignBrief) -> dict | None:
     return None
 
 
+def _resolve_analytic(b):
+    source=b.house if b.scope=="house" else b.analytic_site
+    if b.auto_furniture:
+        from wholehome.auto_furniture import resolve
+        return resolve(source,b.auto_furniture,scope=b.scope,required_outline_kind=b.required_outline_kind)
+    return source,house_scene.build(source,required_outline_kind=b.required_outline_kind,design_scope=b.scope)
+
+
 def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
     """Read-only; a single room or a complete dwelling uses the same gate stack."""
     b = _parsed(brief)
@@ -149,7 +168,8 @@ def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
     if blocked:
         return {"schema": "interior.design.plan.v1", "scope": b.scope, **blocked}
     if b.scope == "house" or b.analytic_site is not None:
-        return house_scene.build(b.house if b.scope == "house" else b.analytic_site, required_outline_kind=b.required_outline_kind, design_scope=b.scope)
+        source, result = _resolve_analytic(b)
+        return {**result, "resolved_site":source} if b.auto_furniture else result
     if b.scope == "home":
         result = floorplan.generate(as_dict(b.home))
         return {**result, "schema": "interior.design.plan.v1",
@@ -187,8 +207,9 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
     extras={}
     if analytic:
         if rank!=1:return {"ok":False,"saved":False,"error":{"code":"INVALID_VARIANT","message":"One authored analytic site per request"}}
+        source, _ = _resolve_analytic(b) if b.auto_furniture else (b.house if b.scope=="house" else b.analytic_site, None)
         plan={"schema":"interior.house.plan.v1","plan_scope":b.scope,
-              "site":b.house if b.scope=="house" else b.analytic_site,"required_outline_kind":b.required_outline_kind}
+              "site":source,"required_outline_kind":b.required_outline_kind}
     elif b.scope=="home":
         proposed=floorplan.generate(as_dict(b.home))
         if not proposed.get("ok"):return {"ok":False,"saved":False,"proposal":proposed}
@@ -231,7 +252,7 @@ def _house_summary(saved: dict) -> dict:
             "outstanding_gates":r["outstanding_gates"],
             "viewer_url":None,
             "warning":"Stored analytic geometry and optional interior partition geometry only; no verified "
-                      "egress, door/window product geometry or automatic full furnishing."}
+                      "egress, operating door hardware, installation certification or unconstrained automatic layout."}
 
 
 def get_design(project_id: str, owner_id: str) -> dict:
