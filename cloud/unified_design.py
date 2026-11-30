@@ -7,15 +7,12 @@ This module does not make national building-code compliance claims.
 """
 from __future__ import annotations
 
-import hashlib
-import re
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-import anonymous_access
 import general_design
-from wholehome import floorplan, integration, project_store, validator, house_scene
+from wholehome import floorplan, integration, project_store, validator, house_scene, scene, swing
 from wholehome.input_contract import WholeHomeBrief, as_dict
 from wholehome.wallgraph import SCHEMA as FLOOR_SCHEMA
 
@@ -178,75 +175,40 @@ def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
 
 
 def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int = 1,
-                  retry_token: str | None = None, source_hash: str | None = None,
-                  network_hash: str | None = None, base_url: str = "") -> dict:
-    """Persist only validated designs, all with imp_ project IDs and revisions."""
+                  retry_token: str | None = None, network_hash: str | None = None,
+                  *, owner_id: str | None = None) -> dict:
+    """Private project creation. Owner identity is derived from verified transport."""
     b = _parsed(brief)
     blocked = _shape_error(b)
-    if blocked:
-        return {"scope": b.scope, **blocked}
-    if b.scope == "house" or b.analytic_site is not None:
-        if rank != 1:
-            return {"scope":b.scope,"ok":False,"saved":False,
-                    "error":{"code":"INVALID_VARIANT",
-                             "message":"One verified analytic geometry is accepted per create"}}
+    if blocked:return {"scope":b.scope,**blocked}
+    if type(rank) is not int or rank<1:
+        return {"ok":False,"saved":False,"error":{"code":"INVALID_VARIANT","message":"Select an available proposal"}}
+    analytic=b.scope=="house" or b.analytic_site is not None
+    extras={}
+    if analytic:
+        if rank!=1:return {"ok":False,"saved":False,"error":{"code":"INVALID_VARIANT","message":"One authored analytic site per request"}}
         plan={"schema":"interior.house.plan.v1","plan_scope":b.scope,
-              "site":b.house if b.scope == "house" else b.analytic_site,"required_outline_kind":b.required_outline_kind}
-        if retry_token is None:
-            stored,key=project_store.create_anonymous(
-                plan,title,source_hash=source_hash,network_hash=network_hash)
-        else:
-            key=anonymous_access.derive_retry_key(retry_token)
-            receipt_id="s"+hashlib.sha256(
-                ("unified:create:analytic:"+b.scope+":"+retry_token).encode("utf8")).hexdigest()
-            stored=project_store.create(plan,title,anonymous_key=key,
-                idempotency_key=receipt_id,source_hash=source_hash,
-                network_hash=network_hash)
-        return {**_house_summary(stored),"project_key":key}
-    if b.scope == "home":
-        created = integration.create(as_dict(b.home), title, rank, base_url,
-                                     retry_token, source_hash, network_hash)
-        return {"scope": "home", **created}
-    if b.scope == "project":
-        proposed = general_design.plan(b.project)
-        if not proposed["ok"]:
-            return {"scope": "project", "ok": False, "saved": False,
-                    "proposal": proposed}
-        if rank != 1:
-            return {"scope": "project", "ok": False, "saved": False,
-                    "error": {"code": "INVALID_VARIANT", "message": "Select the single verified general layout"}}
-        plan = proposed["plan"]
-        if retry_token is None:
-            saved, key = project_store.create_anonymous(
-                plan, title, source_hash=source_hash, network_hash=network_hash)
-        else:
-            key = anonymous_access.derive_retry_key(retry_token)
-            receipt_id = "g" + hashlib.sha256(
-                ("unified:create:project:" + retry_token).encode("utf-8")).hexdigest()
-            saved = project_store.create(
-                plan, title, anonymous_key=key, idempotency_key=receipt_id,
-                source_hash=source_hash, network_hash=network_hash)
-        return {"scope": "project", **integration.summary(saved, base_url),
-                "project_key": key, "plan_basis": plan["plan_basis"]}
-    if rank != 1:
-        return {"scope": "room", "ok": False, "saved": False,
-                "error": {"code": "INVALID_VARIANT", "message": "A room has one verified proposal"}}
-    plan = _room_plan(b.room)
-    # Use the exact same revision, auth, quota and validation store as a home.
-    if retry_token is None:
-        stored, key = project_store.create_anonymous(
-            plan, title, source_hash=source_hash, network_hash=network_hash)
+              "site":b.house if b.scope=="house" else b.analytic_site,"required_outline_kind":b.required_outline_kind}
+    elif b.scope=="home":
+        proposed=floorplan.generate(as_dict(b.home))
+        if not proposed.get("ok"):return {"ok":False,"saved":False,"proposal":proposed}
+        rows=proposed["variants"]
+        if rank>len(rows):return {"ok":False,"saved":False,"error":{"code":"INVALID_VARIANT","message":"Select an available proposal"}}
+        chosen=rows[rank-1];check=swing.check(chosen["evaluation"],chosen["plan"])
+        if not check["pass"]:return {"ok":False,"saved":False,"error":{"code":"DOOR_SWING_BLOCKED","doors":[d for d in check["doors"] if not d["pass"]]}}
+        plan={**chosen["plan"],"door_swing_required":True}
+        extras={"selected_variant":chosen["variant_id"],"alternatives":[{"rank":v["rank"],"variant_id":v["variant_id"],"template":v["template"],"score":v["score"]["total"]} for v in rows],"plan_basis":chosen["plan_basis"]}
+    elif b.scope=="project":
+        proposed=general_design.plan(b.project)
+        if not proposed["ok"]:return {"scope":"project","ok":False,"saved":False,"proposal":proposed}
+        if rank!=1:return {"ok":False,"saved":False,"error":{"code":"INVALID_VARIANT","message":"One verified general layout"}}
+        plan=proposed["plan"];extras={"plan_basis":plan["plan_basis"]}
     else:
-        key = anonymous_access.derive_retry_key(retry_token)
-        receipt_id = "r" + hashlib.sha256(
-            ("unified:create:room:" + retry_token).encode("utf-8")).hexdigest()
-        stored = project_store.create(plan, title, anonymous_key=key,
-                                      idempotency_key=receipt_id,
-                                      source_hash=source_hash, network_hash=network_hash)
-    result = integration.summary(stored, base_url)
-    return {"scope": "room", **result, "project_key": key,
-            "assumptions": {"wall_thickness_cm": b.room.assumed_wall_thickness_cm,
-                            "assumed_not_measured": True}}
+        if rank!=1:return {"ok":False,"saved":False,"error":{"code":"INVALID_VARIANT","message":"One verified room proposal"}}
+        plan=_room_plan(b.room)
+        extras={"assumptions":{"wall_thickness_cm":b.room.assumed_wall_thickness_cm,"assumed_not_measured":True}}
+    saved=project_store.create(plan,title,owner_id=owner_id,idempotency_key=retry_token,network_hash=network_hash)
+    return {"scope":b.scope,**(_house_summary(saved) if analytic else integration.summary(saved)),**extras}
 
 
 def _scope_from_plan(plan: dict) -> str:
@@ -272,49 +234,38 @@ def _house_summary(saved: dict) -> dict:
                       "egress, door/window product geometry or automatic full furnishing."}
 
 
-def get_design(project_id: str, project_key: str, base_url: str = "") -> dict:
-    stored=project_store.get(project_id,anonymous_key=project_key)
-    if stored["plan"].get("schema")=="interior.house.plan.v1":
-        return {"ok":True,"scope":_scope_from_plan(stored["plan"]),"project":_house_summary(stored),
-                "plan":stored["plan"],"evaluation":stored["result"]}
-    result = integration.read(project_id, project_key, base_url)
-    return {"scope": _scope_from_plan(result["plan"]), **result}
+def get_design(project_id: str, owner_id: str) -> dict:
+    stored=project_store.get(project_id,owner_id=owner_id)
+    summary=_house_summary(stored) if stored["plan"].get("schema")=="interior.house.plan.v1" else integration.summary(stored)
+    return {"ok":True,"scope":_scope_from_plan(stored["plan"]),"project":summary,
+            "plan":stored["plan"],"evaluation":stored["result"]}
 
 
-def edit_design(project_id: str, project_key: str, expected_revision: int,
-                operation: dict, retry_token: str | None = None, base_url: str = "") -> dict:
-    stored=project_store.get(project_id,anonymous_key=project_key)
+def edit_design(project_id: str, owner_id: str, expected_revision: int, operation: dict,
+                retry_token: str | None = None) -> dict:
+    stored=project_store.get(project_id,owner_id=owner_id)
     if stored["plan"].get("schema")=="interior.house.plan.v1":
-        changed=project_store.mutate(project_id,operation,expected_revision,
-                                     anonymous_key=project_key,idempotency_key=retry_token)
+        changed=project_store.mutate(project_id,operation,expected_revision,owner_id=owner_id,idempotency_key=retry_token)
         return _house_summary(changed)
-    return integration.edit(project_id, project_key, expected_revision, operation,
-                            retry_token, base_url)
+    return integration.edit(project_id,None,expected_revision,operation,retry_token,owner_id=owner_id)
 
 
-def undo_design(project_id: str, project_key: str, expected_revision: int,
-                retry_token: str | None = None, base_url: str = "") -> dict:
-    stored=project_store.get(project_id,anonymous_key=project_key)
-    if stored["plan"].get("schema")=="interior.house.plan.v1":
-        changed=project_store.undo(project_id,expected_revision,
-                                   anonymous_key=project_key,idempotency_key=retry_token)
-        return _house_summary(changed)
-    return integration.undo(project_id, project_key, expected_revision, retry_token, base_url)
+def undo_design(project_id: str, owner_id: str, expected_revision: int, retry_token: str | None = None) -> dict:
+    stored=project_store.undo(project_id,expected_revision,owner_id=owner_id,idempotency_key=retry_token)
+    return _house_summary(stored) if stored["plan"].get("schema")=="interior.house.plan.v1" else integration.summary(stored)
 
 
-def get_scene(project_id: str, project_key: str, base_url: str = "") -> dict:
-    stored=project_store.get(project_id,anonymous_key=project_key)
+def get_scene(project_id: str, owner_id: str) -> dict:
+    stored=project_store.get(project_id,owner_id=owner_id)
     if stored["plan"].get("schema")=="interior.house.plan.v1":
         if stored["result"].get("fingerprint")!=project_store._sha(stored["plan"]):
-            raise project_store.CloudError("HOUSE_REVISION_INTEGRITY_FAILURE",
-                "Saved House geometry digest does not match the revision source")
-        preview=house_scene.build(stored["plan"]["site"],
-            required_outline_kind=stored["plan"].get("required_outline_kind"), design_scope=_scope_from_plan(stored["plan"]))
-        return {**preview,"saved":True,"project_id":stored["project_id"],
-                "revision":stored["revision"],"expires_at":stored["expires_at"],
-                "editable_geometry":True,"editable":False}
-    return integration.private_scene(project_id, project_key, base_url)
+            raise project_store.CloudError("HOUSE_REVISION_INTEGRITY_FAILURE","Saved geometry digest does not match the revision source")
+        preview=house_scene.build(stored["plan"]["site"],required_outline_kind=stored["plan"].get("required_outline_kind"),design_scope=_scope_from_plan(stored["plan"]))
+        return {**preview,"saved":True,"project_id":stored["project_id"],"revision":stored["revision"],"expires_at":stored["expires_at"],"editable_geometry":True,"editable":False}
+    result=scene.project(stored["result"],stored["plan"])
+    return {**result,"ok":True,"saved":True,"viewer_url":None,"project_id":project_id,"revision":stored["revision"],"design_scope":_scope_from_plan(stored["plan"])}
 
 
-def delete_design(project_id: str, project_key: str) -> dict:
-    return integration.remove(project_id, project_key)
+def delete_design(project_id: str, owner_id: str) -> dict:
+    project_store.delete(project_id,owner_id=owner_id)
+    return {"ok":True,"deleted":True}

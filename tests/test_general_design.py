@@ -169,7 +169,7 @@ class GeneralDesignContract(unittest.TestCase):
         p = design.plan_design(b)
         self.assertFalse(p["ok"])
         self.assertEqual(p["errors"][0]["code"], "UNVERIFIABLE_MANDATORY_CONSTRAINT")
-        with patch.object(design.project_store, "create_anonymous") as store:
+        with patch.object(design.project_store, "create") as store:
             result = design.create_design(b)
         self.assertFalse(result["ok"])
         store.assert_not_called()
@@ -249,19 +249,19 @@ class GeneralDesignContract(unittest.TestCase):
         saved = {"plan": copy.deepcopy(p["plan"]), "result": v,
                  "project_id": "imp_" + "a" * 32, "revision": 1,
                  "expires_at": "2030-01-01"}
-        with patch.object(design.project_store, "create_anonymous",
-                          return_value=(saved, "private-key")) as store:
+        with patch.object(design.project_store, "create",
+                          return_value=saved) as store:
             created = design.create_design(
                 program(), "Studio project",
-                source_hash="trusted", network_hash="trusted-net")
+                owner_id="mcp-oauth:"+"a"*64, network_hash="a"*64)
         self.assertTrue(created["ok"])
         self.assertEqual(created["scope"], "project")
-        self.assertEqual(created["project_key"], "private-key")
+        self.assertNotIn("project_key", created)
         self.assertEqual(store.call_args.args[0]["plan_scope"], "general")
         self.assertEqual(created["rooms"][0]["function"],
                          "handmade ceramics display and retail")
         with patch.object(design.project_store, "get", return_value=saved):
-            result = design.get_scene(saved["project_id"], "private-key")
+            result = design.get_scene(saved["project_id"], "mcp-oauth:"+"a"*64)
         self.assertEqual(result["design_scope"], "project")
         self.assertEqual(result["revision"], 1)
         self.assertEqual(len(result["rooms"]), 2)

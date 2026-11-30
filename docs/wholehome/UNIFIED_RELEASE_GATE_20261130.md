@@ -1,15 +1,19 @@
-# Unified release gate — 2026-11-30
+# Unified Interior — implementation and acceptance gate (2026-11-30)
 
-Status: development branch, **not ready for production cutover or final independent acceptance**.
+Candidate: PR #215, existing feat/house-m3-structural-stairs-20261129. No production rollout, database provisioning, or asset replication in this change. Production remains on the preceding contract pending independent Claude review.
 
-Verified at 14aaf31: 88 geometry tests, 23 furniture/store/MCP tests (6 overlap), desktop and narrow-screen Chrome native WebGL tests with actual published GLB downloads, and Node House/navigation checks. Facade openings are geometric voids, not installed door/window products. Furniture uses explicit floor positions and published immutable tiers. No automatic complete House furnishing, non-floor placement, full egress, or curved Room/Home persistence is certified. No production data changes.
+## Implemented
+- Room, Home, Project and House use one saved-project API and revision store. Explicit analytic sites allow genuine elliptical/semicircular single-floor Room/Home, with multi-room partitions, facade openings and published floor furniture; no rectangular substitution. The planner checks geometry and preserves scope through read/edit/undo.
+- Unified nine-tool MCP: three public discovery/planning tools and six OAuth-protected private project tools. No project_key or model-supplied owner_id in unified schemas. JWT EdDSA signature, configured issuer, resource audience, expiry, subject, client and scope checks. Stable issuer+subject owner identity, owner-based quota, cross-owner write/read rejection, no signed public viewer links for private projects.
+- Protected-resource discovery and authorization challenges in both MCP transports; login/consent pages and fixed upstream Neon Auth operations with bounded requests, same-origin protections, strict CSP, secure cookies, validated redirects. No tokens in the editor.
 
-A transport regression was fixed: the unified registry must establish attested quota context without enabling the old V2 registry. A real ASGI middleware test covers this condition. This quota identity is not OAuth authentication.
+## Evidence
+- Previous analytic geometry commit 3b669fc: GitHub Actions run 46444746291 succeeded on Windows and Ubuntu, including OpenAI review-contract and submission-package checks.
+- Local analytic geometry/store focused regression: 50/50. Local OAuth first regression: 58/58; portal/transport/legacy HTTP/UI group: 23/23 (overlaps; do not sum). Final OAuth portal and signed-token transport tests: 8/8; final PostgreSQL OAuth save/replay/edit/undo and cross-account get/edit/undo/delete rejection test: 1/1. Combined final regression hit the shell's 20-second cap and is not represented as passed.
+- Real Chrome: authenticated-editor simulated host save/edit/revalidate/undo/reload; audited 2-storey geometry 2/2 desktop/narrow; actual published GLB partition/facade furniture 2/2; physical stair-walk 2/2, 300 cm continuous climb and 19 collision-checked shoe heights. Browser transport fixture is local, not a real ChatGPT-hosted OAuth roundtrip.
 
-## OAuth cutover prerequisite
-
-Read-only inspection: an existing Neon Auth branch already has OAuth 2.1 enabled, client-ID metadata discovery, PKCE S256, and MCP resource configuration. Its public issuer discovery endpoints return 200; the configured Interior production login and consent routes return 404. The default database branch has no Neon Auth integration. Do not create another service or expose provider credentials. Verify issuer/resource binding and use the existing configured provider only after a secure login/consent implementation is tested.
-
-The current candidate still has noauth tools and model-visible project capabilities. To complete authentication: add protected resource metadata and per-tool security declarations/challenges; validate signature, issuer, audience, expiry, subject and required scopes; use server-derived owner identity for private project operations; keep tokens out of tool args, outputs and URLs; update the native editor and verify real ChatGPT OAuth round-trip and cross-owner denial. Do not silently treat network quota metadata as identity or enable the unified flag before these gates. References: https://developers.openai.com/apps-sdk/build/auth/ and https://neon.com/docs/auth/guides/plugins/oauth-provider .
-
-Independent full CI, ARE review, legacy-data migration or expiry decision, and actual production validation remain required. No production deployment was performed.
+## Independent acceptance blockers
+- Verify final commit's complete CI run (previous green result does not cover subsequent OAuth changes).
+- Exercise the actual hosted Neon authorization code + PKCE flow through ChatGPT on the configured resource, including cancellation, login, consent, token renewal and wrong audience. Mocked issuer tests and signed JWT tests do not establish live provider interoperability. Production login/consent currently belongs to the old deployment. Do not claim OpenAI review approval or deploy before independent acceptance.
+- House geometry and authored floor-mounted GLB placement are supported; automatic whole-house furnishing, actual door/window product installation, general wall/ceiling/support-surface mounting and arbitrary automatic layout are not established. Do not label these complete or claim construction/egress certification. Analytic planning requires the agent to supply explicit site geometry and placements.
+- No new Vercel/Neon resources, no new PR or branch, and no production data mutations. Reuse the existing configured issuer and asset manifest.

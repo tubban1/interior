@@ -164,8 +164,10 @@ def _require_v2_schema(cur):
 
 
 def _creation_source(owner, source_hash):
+    if owner.startswith("mcp-oauth:"):
+        return hashlib.sha256(owner.encode("utf8")).hexdigest()
     if not owner.startswith("anonymous:"):
-        return None  # verified internal OAuth owners remain isolated from MCP
+        return None  # verified internal owners remain isolated from MCP
     if not isinstance(source_hash, str) or re.fullmatch(r"[0-9a-f]{64}", source_hash) is None:
         raise CloudError("SOURCE_UNVERIFIED",
                          "A verified network source is required to create a whole-home")
@@ -173,7 +175,7 @@ def _creation_source(owner, source_hash):
 
 
 def _creation_network(owner, network_hash):
-    if not owner.startswith("anonymous:"):
+    if not owner.startswith(("anonymous:","mcp-oauth:")):
         return None
     if not isinstance(network_hash, str) or re.fullmatch(r"[0-9a-f]{64}", network_hash) is None:
         raise CloudError("SOURCE_UNVERIFIED",

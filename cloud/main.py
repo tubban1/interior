@@ -24,6 +24,8 @@ import catalog_discovery
 import view_access
 import anonymous_mcp
 import unified_mcp
+import mcp_identity
+import oauth_portal
 import tool_auth
 import request_limit
 import account_portal
@@ -70,7 +72,8 @@ mcp = MCP_PROVIDER.create_server(BASE_URL, TransportSecuritySettings(
     allowed_origins=["http://localhost:*","http://127.0.0.1:*",
                      "https://interior.world2.co",BASE_URL,
                      *["https://"+h for h in _PREVIEW_BRANCH_HOSTS]]))
-tool_auth.annotate_tool_list(mcp, [{"type":"noauth"}])
+if MCP_PROVIDER is not unified_mcp:
+    tool_auth.annotate_tool_list(mcp, [{"type":"noauth"}])
 
 @asynccontextmanager
 async def lifespan(app):
@@ -80,6 +83,8 @@ async def lifespan(app):
 app=FastAPI(title="Interior Cloud MCP",docs_url=None,redoc_url=None,
             openapi_url=None,lifespan=lifespan)
 app.include_router(account_portal.ROUTER)
+if MCP_PROVIDER is unified_mcp:
+    app.include_router(oauth_portal.router)
 app.include_router(legal_pages.router)
 
 app.add_middleware(
@@ -90,7 +95,7 @@ app.add_middleware(
     ],
     allow_methods=["GET", "POST", "OPTIONS", "DELETE"],
     allow_headers=["Content-Type", "Mcp-Session-Id", "Mcp-Protocol-Version",
-                   "X-Viewer-Capability", "Last-Event-ID"],
+                   "X-Viewer-Capability", "Last-Event-ID", "Authorization"],
     expose_headers=["Mcp-Session-Id"],
 )
 
@@ -101,13 +106,15 @@ async def bounds_and_rate(request:Request,call_next):
         limit = 10 if request.method in ("POST","DELETE") else 60
         if not request_limit.allow(ip, "account-"+request.method, limit):
             return JSONResponse({"error":"rate limit exceeded"},status_code=429)
+    if MCP_PROVIDER is unified_mcp and request.url.path=="/anonymous/mcp":
+        return JSONResponse({"error":"not_found"},status_code=404)
     public_mcp = request.url.path in ("/mcp", "/anonymous/mcp")
     catalog_read = request.url.path.startswith("/api/catalog/")
     if catalog_read:
         ip=request.client.host if request.client else "unknown"
         if not request_limit.allow(ip, "catalog-read", 120):
             return JSONResponse({"error":"rate limit exceeded"},status_code=429)
-    if public_mcp and "authorization" in request.headers:
+    if public_mcp and MCP_PROVIDER is not unified_mcp and "authorization" in request.headers:
         return JSONResponse({"error": "MCP is no-auth; remove stale OAuth credentials"},
                             status_code=401, headers={"Cache-Control":"no-store"})
     # Interior uses stateless HTTP with no unsolicited server events. An SSE
@@ -159,14 +166,28 @@ async def bounds_and_rate(request:Request,call_next):
         # _meta subject from attested ChatGPT egress is ever trusted.
         source_token = source_guard.set_from_request(
             request, getattr(request, "_body", None) if request.method == "POST" else None)
+    identity_token=None
     try:
+        if public_mcp and MCP_PROVIDER is unified_mcp:
+            ident=None
+            if "authorization" in request.headers:
+                try:
+                    ident=await run_in_threadpool(mcp_identity.verify,request.headers["authorization"],BASE_URL)
+                except mcp_identity.AuthFailure as exc:
+                    status=503 if exc.error=="authorization_server_unavailable" else 403 if exc.error=="insufficient_scope" else 401
+                    return JSONResponse({"error":"Authentication failed"},status_code=status,headers={"WWW-Authenticate":mcp_identity.challenge(BASE_URL,exc.error),"Cache-Control":"no-store"})
+            identity_token=mcp_identity.bind(ident)
         if public_mcp and request.headers.get("Mcp-Protocol-Version")=="2026-07-28":
             response=await modern_mcp.handle(request,mcp)
         else:
             response = await call_next(request)
     finally:
+        if identity_token is not None:
+            mcp_identity.reset(identity_token)
         if source_token is not None:
             source_guard.reset(source_token)
+    if public_mcp and request.method == "POST":
+        response.headers["Cache-Control"] = "no-store"
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
@@ -177,7 +198,7 @@ def home():
 <link rel="icon" type="image/png" href="/favicon.png"><title>interior · Agent-driven spaces</title><style>body{font:18px system-ui;background:#f4f1eb;color:#39342e;max-width:740px;margin:16vh auto;padding:20px}h1{font-size:3rem}.brand{display:flex;align-items:center;gap:18px}.brand img{width:72px;height:72px;object-fit:contain}</style>
 <div class="brand"><img src="/logo.png" alt="interior logo"><h1>interior</h1></div><p>Build room scenes with an AI agent. Open the design result in a simple read-only 3D viewer.</p>
 <p>MCP endpoint: <code>https://interior.world2.co/mcp</code></p>
-<p>Connect your Agent with No authentication. Personal accounts are separate from the MCP connection. <a href="/account">Manage your Interior account</a>.</p><nav><a href="/privacy">Privacy</a> ? <a href="/terms">Terms</a> ? <a href="/support">Support</a></nav></html>""")
+<p>Connect your Agent with No authentication. Personal accounts are separate from the MCP connection. <a href="/account">Manage your Interior account</a>.</p><nav><a href="/privacy">Privacy</a> ? <a href="/terms">Terms</a> ? <a href="/support">Support</a></nav></html>""".replace("Connect your Agent with No authentication. Personal accounts are separate from the MCP connection.", "Connect your agent using OAuth for private projects. Catalog and planning tools are public." if MCP_PROVIDER is unified_mcp else "Connect your Agent with No authentication. Personal accounts are separate from the MCP connection."))
 
 @app.get("/favicon.png", include_in_schema=False)
 def favicon():
@@ -261,6 +282,14 @@ def public_form_parameter_contract(family: str, form: str):
     except (ValueError,engine.CloudError) as exc:
         return JSONResponse({"ok":False,"error":{"code":"UNKNOWN_CATALOG_FORM",
                              "message":str(exc)[:160]}},status_code=404)
+
+@app.get("/.well-known/oauth-protected-resource", include_in_schema=False)
+@app.get("/.well-known/oauth-protected-resource/mcp", include_in_schema=False)
+def oauth_resource_metadata():
+    if MCP_PROVIDER is not unified_mcp:
+        return JSONResponse({"error":"not_found"},status_code=404)
+    try:return JSONResponse(mcp_identity.metadata(BASE_URL),headers={"Cache-Control":"public,max-age=300"})
+    except mcp_identity.AuthFailure:return JSONResponse({"error":"authorization_server_unavailable"},status_code=503,headers={"Cache-Control":"no-store"})
 
 @app.get("/.well-known/openai-apps-challenge", include_in_schema=False)
 def openai_apps_challenge():
@@ -370,5 +399,6 @@ if os.getenv("INTERIOR_WHOLEHOME_V2_ENABLED") == "1":
             return JSONResponse({"error": "VIEW_UNAVAILABLE"}, status_code=503,
                                 headers={"Cache-Control": "no-store"})
 
-app.mount("/anonymous", mcp.streamable_http_app())
+if MCP_PROVIDER is not unified_mcp:
+    app.mount("/anonymous", mcp.streamable_http_app())
 app.mount("/", mcp.streamable_http_app())

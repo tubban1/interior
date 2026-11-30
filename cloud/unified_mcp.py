@@ -12,9 +12,11 @@ import pathlib
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
-from mcp.types import CallToolRequest, CallToolResult, ServerResult, ToolAnnotations
+from mcp.types import CallToolRequest, CallToolResult, ServerResult, ToolAnnotations, TextContent
 
 import agent_service
+import mcp_identity
+import tool_auth
 import catalog_discovery
 import engine
 import unified_design as design
@@ -61,7 +63,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "display the House in the SAME card, with level selection. "
             "Use facade_openings with segment index and local arclength. For authored floor furniture use search_assets exact family/form to obtain published asset_id; supply storeys[].furniture with id, room_id, asset_id, position_cm=[x,y], rotation_deg. Bounds and openings are verified, no automatic comprehensive furnishing claim. "
             "House structural geometry can be saved in the same private "
-            "project store with immutable revisions, authorized project_key, "
+            "project store with immutable revisions, OAuth-authenticated private owner, "
             "verified edits and undo. Saved does NOT mean fully furnished. "
             "For house_set_* operations supply exact measured structures, "
             "explicit confirm_geometry_change=true, and expected_revision. "
@@ -80,7 +82,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "preserve mandatory shape in structured requests; if unsupported, "
             "return unsupported, not a rectangular success. A rectangle or "
             "stepped approximation needs fresh explicit user consent. "
-            "Keep project_key secret; never place it in narrative or URLs. "
+            "Private project tools use OAuth transport identity, never credentials in arguments or URLs. "
             "Re-read latest expected_revision before edit_design. "
         ),
     }
@@ -103,8 +105,8 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         return {"ok": False, "saved": False,
                 "error": {"code": "INTERNAL_ERROR", "message": "Interior service error"}}
 
-    async def blocking(fn, *params):
-        return await asyncio.to_thread(fn, *params)
+    async def blocking(fn, *params, **kwargs):
+        return await asyncio.to_thread(fn, *params, **kwargs)
 
     @service.resource(
         EDITOR_URI, name="Interior unified Room / Home / House editor",
@@ -128,6 +130,17 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                          ('"edit_home"', '"edit_design"'),
                          ('"undo_home"', '"undo_design"')):
             html = html.replace(old, new)
+        # The host attaches OAuth bearer credentials to tool calls; widget never handles tokens or keys.
+        html = html.replace('projectId=null,key=null,','projectId=null,')
+        html = html.replace('&&key','').replace(' && key','').replace('||!key','')
+        html = html.replace('if(projectId && projectId!==r.project_id)key=null;','')
+        html = html.replace('projectId=null;key=null;','projectId=null;')
+        html = html.replace('if(r.project_key&&r.project_id){projectId=r.project_id;key=r.project_key;void refresh();return;}', 'if(r.saved===true && r.project_id && !r.schema){projectId=r.project_id;void refresh();return;}')
+        html = html.replace('if(a?.project_id&&a?.project_key){','if(a?.project_id){').replace('projectId=a.project_id;key=a.project_key;','projectId=a.project_id;')
+        html = html.replace(',project_key:key','')
+        html = html.replace('Private credentials stay out of links.','Private projects require your signed-in account.').replace('私有密钥不会进入分享链接','私有项目由已登录账号保护')
+        if 'project_key' in html or 'key=null' in html:
+            raise RuntimeError('Private key references in unified editor')
         return html.replace("Interior Whole-home", "Interior Design").replace(
             "INTERIOR · VERIFIED WHOLE-HOME", "INTERIOR · VERIFIED DESIGN")
 
@@ -227,37 +240,35 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
 
     @service.tool(
         name="create_design", title="Create a private Interior project",
-        description="Create a private Room, Home or House in the SAME revision store after geometry validation. House stores architecture, per-level checks and undo but is not a furnished/code-certified building. Keep project_key secret; never put it in a link.",
+        description="Create a private Room, Home or House in the SAME revision store after geometry validation. House stores architecture, per-level checks and undo but is not a furnished/code-certified building. OAuth required; private owner identity is verified by the server.",
         meta={"ui": {"resourceUri": EDITOR_URI}},
         annotations=marks("Create Interior project"))
     async def create_design(brief: design.UnifiedDesignBrief, title: str = "",
                             rank: int = 1, retry_token: str | None = None) -> dict[str, Any]:
         try:
             # Identity and network provenance ONLY from trusted middleware.
-            source_hash = source_guard.require_for_creation()
+            owner = mcp_identity.require_owner()
             network_hash = source_guard.require_network_for_creation()
-            return await blocking(design.create_design, brief, title, rank,
-                                  retry_token, source_hash, network_hash, base_url)
+            return await blocking(design.create_design, brief, title, rank, retry_token, network_hash, owner_id=owner)
         except Exception as exc:
             return fail(exc)
 
     @service.tool(name="get_design", title="Read a private Interior project",
-                  description="Return a private Room, Home, Project or House plus current revision; keep project_key private.",
+                  description="Return a private Room, Home, Project or House plus current revision; OAuth required.",
                   annotations=marks("Get Interior project", readonly=True))
-    async def get_design(project_id: str, project_key: str) -> dict[str, Any]:
+    async def get_design(project_id: str) -> dict[str, Any]:
         try:
-            return await blocking(design.get_design, project_id, project_key, base_url)
+            return await blocking(design.get_design, project_id, mcp_identity.require_owner())
         except Exception as exc:
             return fail(exc)
 
     @service.tool(name="edit_design", title="Edit room, furniture, walls or openings",
                   description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout, house_set_facade_openings, house_set_furniture or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
                   annotations=marks("Edit Interior project", destructive=True))
-    async def edit_design(project_id: str, project_key: str, expected_revision: int,
+    async def edit_design(project_id: str, expected_revision: int,
                           operation: UnifiedOperation, retry_token: str | None = None) -> dict[str, Any]:
         try:
-            return await blocking(design.edit_design, project_id, project_key,
-                                  expected_revision, as_dict(operation), retry_token, base_url)
+            return await blocking(design.edit_design, project_id, mcp_identity.require_owner(), expected_revision, as_dict(operation), retry_token)
         except Exception as exc:
             return fail(exc)
 
@@ -265,29 +276,28 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                   description="Open the single native Interior card: Room/Home with audited published GLBs or House with actual multi-level architectural geometry (no invented furniture or stair-code compliance).",
                   meta={"ui": {"resourceUri": EDITOR_URI}},
                   annotations=marks("Open Interior editor", readonly=True))
-    async def get_scene(project_id: str, project_key: str) -> dict[str, Any]:
+    async def get_scene(project_id: str) -> dict[str, Any]:
         try:
-            return await blocking(design.get_scene, project_id, project_key, base_url)
+            return await blocking(design.get_scene, project_id, mcp_identity.require_owner())
         except Exception as exc:
             return fail(exc)
 
     @service.tool(name="undo_design", title="Undo latest design change",
-                  description="Undo appends a new immutable revision for Room, Home, Project or House; requires exact expected_revision and private key.",
+                  description="Undo appends a new immutable revision for Room, Home, Project or House; requires exact expected_revision and OAuth authorization.",
                   annotations=marks("Undo Interior edit", destructive=True))
-    async def undo_design(project_id: str, project_key: str, expected_revision: int,
+    async def undo_design(project_id: str, expected_revision: int,
                           retry_token: str | None = None) -> dict[str, Any]:
         try:
-            return await blocking(design.undo_design, project_id, project_key,
-                                  expected_revision, retry_token, base_url)
+            return await blocking(design.undo_design, project_id, mcp_identity.require_owner(), expected_revision, retry_token)
         except Exception as exc:
             return fail(exc)
 
     @service.tool(name="delete_design", title="Permanently delete private Interior project",
                   description="Delete a private Room, Home, Project or House and its revisions irreversibly.",
                   annotations=marks("Delete Interior project", destructive=True))
-    async def delete_design(project_id: str, project_key: str) -> dict[str, Any]:
+    async def delete_design(project_id: str) -> dict[str, Any]:
         try:
-            return await blocking(design.delete_design, project_id, project_key)
+            return await blocking(design.delete_design, project_id, mcp_identity.require_owner())
         except Exception as exc:
             return fail(exc)
 
@@ -304,6 +314,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
     original_call = service._mcp_server.request_handlers[CallToolRequest]
 
     async def signal_tool_failure(request):
+        name=request.params.name
+        if name in TOOL_NAMES and name not in mcp_identity.PUBLIC_TOOLS and mcp_identity.current() is None:
+            return ServerResult(CallToolResult(isError=True,content=[TextContent(type="text",text='Sign in to Interior to access private projects.')],structuredContent={"ok":False,"error":{"code":"AUTH_REQUIRED","message":"Sign in to Interior to access private projects"}},_meta={"mcp/www_authenticate":[mcp_identity.challenge(base_url)]}))
         response = await original_call(request)
         result = getattr(response, "root", response)
         if (isinstance(result, CallToolResult) and
@@ -313,4 +326,5 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         return response
 
     service._mcp_server.request_handlers[CallToolRequest] = signal_tool_failure
+    tool_auth.annotate_tool_list(service, lambda name: tool_auth.NOAUTH_ONLY if name in mcp_identity.PUBLIC_TOOLS else [{"type":"oauth2","scopes":mcp_identity.SCOPES}])
     return service

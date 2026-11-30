@@ -5,7 +5,6 @@ const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
 const BASE=process.env.INTERIOR_UI_QA_URL||"http://127.0.0.1:8830";
 const PID="imp_"+"a".repeat(32);
-const KEY="idk1_"+"Z".repeat(43);
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined,
    headless:true,args:["--enable-unsafe-swiftshader","--use-angle=swiftshader",
@@ -14,14 +13,14 @@ const KEY="idk1_"+"Z".repeat(43);
   const page=await browser.newPage({viewport:{width:1180,height:850}});
   page.setDefaultTimeout(60000);
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  await page.addInitScript(({PID,KEY})=>{
+  await page.addInitScript(({PID})=>{
     window.__houseCalls=[];
     window.__rev=1;
     window.openai={locale:"zh-CN",toolInput:{arguments:{
-       project_id:PID,project_key:KEY}},
+       project_id:PID}},
       callTool:async(name,args)=>{
        window.__houseCalls.push({name,args});
-       if(args.project_id!==PID||args.project_key!==KEY)throw Error("wrong project capability");
+       if(args.project_id!==PID||"project_key" in args||"owner_id" in args)throw Error("wrong private project or leaked credentials");
        if(name==="edit_design"){
          if(args.expected_revision!==1||
             args.operation.kind!=="house_set_level_elevation"||
@@ -44,7 +43,7 @@ const KEY="idk1_"+"Z".repeat(43);
          schema:"interior.house.plan.v1",plan_scope:"house"}};
        throw Error("unexpected tool "+name);
       }};
-  },{PID,KEY});
+  },{PID});
   await page.goto(BASE+"/editor",{waitUntil:"domcontentloaded",timeout:65000});
   const initial=await (await page.request.get(BASE+"/api/house")).json();
   await page.evaluate(scene=>window.dispatchEvent(new MessageEvent("message",{
@@ -75,8 +74,7 @@ const KEY="idk1_"+"Z".repeat(43);
   const calls=await page.evaluate(()=>window.__houseCalls);
   assert.deepEqual(calls.map(c=>c.name),[
     "edit_design","get_scene","get_design","undo_design","get_scene","get_design"]);
-  assert.equal((await page.locator("body").innerText()).includes(KEY),false,
-    "project key must never enter UI prose");
+  assert.ok(calls.every(c=>!("project_key" in c.args)&&!("owner_id" in c.args)),"host alone holds authentication");
   assert.equal(errors.length,0,errors.join("\n"));
   console.log("HOUSE_EDITOR_CHROME authorized create scene → level edit → server revalidate → undo → reload PASS");
   await page.close();

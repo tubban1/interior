@@ -81,17 +81,17 @@ class HouseSameDatabaseE2E(unittest.TestCase):
         self.assertEqual(self.count("SELECT count(*) FROM wholehome_projects WHERE handle=%s",(pid,)),1)
         self.assertEqual(self.count("SELECT count(*) FROM drafts"),0)
 
-    def test_anonymous_create_replay_edit_and_undo_rebuilds_same_house(self):
+    def test_oauth_create_replay_edit_and_undo_rebuilds_same_house(self):
         payload={"schema":"interior.design.brief.v1",
                  "scope":"house","house":house(with_pillar=True)}
         token="house-m3-acceptance-idempotent-"+secrets.token_hex(16)
-        kwargs={"title":"Real House","source_hash":"d"*64,
+        kwargs={"title":"Real House","owner_id":"mcp-oauth:"+"d"*64,
                 "network_hash":"e"*64,"retry_token":token}
         saved=unified_design.create_design(payload,**kwargs)
         repeated=unified_design.create_design(payload,**kwargs)
         self.assertEqual(saved["project_id"],repeated["project_id"])
-        self.assertEqual(saved["project_key"],repeated["project_key"])
-        pid,key=saved["project_id"],saved["project_key"]
+        self.assertNotIn("project_key",saved)
+        pid,key=saved["project_id"],kwargs["owner_id"]
         self.assertEqual(saved["revision"],1)
         self.assertTrue(saved["saved"])
         self.assertFalse(saved["full_3d_complete"])
@@ -112,8 +112,15 @@ class HouseSameDatabaseE2E(unittest.TestCase):
         self.assertTrue(changed["saved"])
         self.assertEqual(changed["revision"],2)
         self.assertEqual(unified_design.get_scene(pid,key)["levels"][1]["elevation_cm"],320)
-        self.assertEqual(self.code(project_store.get,pid,anonymous_key="idk1_"+"x"*43),
+        self.assertEqual(self.code(project_store.get,pid,owner_id="mcp-oauth:"+"x"*64),
                          "PROJECT_ACCESS_DENIED")
+        foreign="mcp-oauth:"+"f"*64
+        for call,args in ((unified_design.get_scene,(pid,foreign)),
+                          (unified_design.edit_design,(pid,foreign,2,op)),
+                          (unified_design.undo_design,(pid,foreign,2)),
+                          (unified_design.delete_design,(pid,foreign))):
+            self.assertEqual(self.code(call,*args),"PROJECT_ACCESS_DENIED")
+        self.assertEqual(unified_design.get_scene(pid,key)["revision"],2)
         undone=unified_design.undo_design(pid,key,2)
         self.assertEqual(undone["revision"],3)
         restored=unified_design.get_scene(pid,key)
@@ -273,8 +280,8 @@ class HouseSameDatabaseE2E(unittest.TestCase):
     def test_analytic_home_saved_and_reopened_with_real_scope_and_undo(self):
         from tests.test_unified_analytic_scopes import brief
         payload=brief("home")
-        result=unified_design.create_design(payload,title="Analytic home",source_hash="f"*64,network_hash="1"*64)
-        pid,key=result["project_id"],result["project_key"]
+        result=unified_design.create_design(payload,title="Analytic home",owner_id="mcp-oauth:"+"f"*64,network_hash="1"*64)
+        pid,key=result["project_id"],"mcp-oauth:"+"f"*64
         self.assertEqual(result["scope"],"home")
         scene=unified_design.get_scene(pid,key)
         self.assertEqual(scene["scope"],"home");self.assertEqual(scene["levels"][0]["shape"]["family"],"ellipse")

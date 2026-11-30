@@ -130,14 +130,14 @@ class HouseSceneTests(unittest.TestCase):
         self.assertEqual(validated["status"],"geometry_validated_only")
         stored={"project_id":"imp_"+"a"*32,"revision":1,
                 "expires_at":"2026-12-29T00:00:00Z","result":validated}
-        with patch("unified_design.project_store.create_anonymous",
-                   return_value=(stored,"idk1_valid-secret")) as create:
-            result=create_design(parsed,source_hash="a"*64,network_hash="b"*64)
+        with patch("unified_design.project_store.create",
+                   return_value=stored) as create:
+            result=create_design(parsed,owner_id="mcp-oauth:"+"a"*64,network_hash="b"*64)
         self.assertEqual(result["scope"],"house")
         self.assertTrue(result["saved"])
         self.assertFalse(result["full_3d_complete"])
         self.assertEqual(result["revision"],1)
-        self.assertEqual(result["project_key"],"idk1_valid-secret")
+        self.assertNotIn("project_key",result)
         self.assertEqual(create.call_args.args[0]["plan_scope"],"house")
 
     def test_mcp_plan_design_opens_the_same_native_house_card(self):

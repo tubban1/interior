@@ -70,7 +70,7 @@ class UnifiedDesignCore(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertFalse(result["saved"])
         self.assertEqual(result["error"]["code"], "CURVED_OUTLINE_UNSUPPORTED")
-        with patch.object(u.project_store, "create_anonymous") as store:
+        with patch.object(u.project_store, "create") as store:
             create = u.create_design(target)
         self.assertFalse(create["ok"])
         store.assert_not_called()
@@ -91,7 +91,7 @@ class UnifiedDesignCore(unittest.TestCase):
         self.assertEqual(result["status"], "unsupported")
         self.assertEqual(result["error"]["code"],
                          "NONRESIDENTIAL_MULTIZONE_UNSUPPORTED")
-        with patch.object(u.project_store, "create_anonymous") as store:
+        with patch.object(u.project_store, "create") as store:
             saved = u.create_design(commercial)
         self.assertFalse(saved["ok"])
         store.assert_not_called()
@@ -212,14 +212,15 @@ class UnifiedDesignCore(unittest.TestCase):
         saved = {"plan": plan, "result": evaluated,
                  "project_id": "imp_" + "1"*32, "revision": 1,
                  "expires_at": "2030-01-01"}
-        with patch.object(u.project_store, "create_anonymous",
-                          return_value=(saved, "private-once")) as create:
+        with patch.object(u.project_store, "create",
+                          return_value=saved) as create:
             result = u.create_design(brief(), title="Test measured room",
-                                     source_hash="trusted-test",
-                                     network_hash="trusted-network")
+                                     owner_id="mcp-oauth:"+"a"*64,
+                                     network_hash="a"*64)
         self.assertTrue(result["ok"])
         self.assertEqual(result["project_id"], saved["project_id"])
-        self.assertEqual(result["project_key"], "private-once")
+        self.assertNotIn("project_key", result)
+        self.assertEqual(create.call_args.kwargs["owner_id"], "mcp-oauth:"+"a"*64)
         self.assertEqual(result["scope"], "room")
         create.assert_called_once()
         self.assertEqual(create.call_args.args[0]["plan_scope"], "room")
