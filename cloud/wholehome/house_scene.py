@@ -60,7 +60,7 @@ def _validate_site_input(site):
         _check_boundary(level.get("envelope"),f"storeys[{i}].envelope")
         if "room_layout" in level:
             layout=level["room_layout"]
-            _check_keys(layout,{"spaces","wall_thickness_cm"},f"storeys[{i}].room_layout")
+            _check_keys(layout,{"spaces","wall_thickness_cm","partition_openings"},f"storeys[{i}].room_layout")
             if not isinstance(layout.get("spaces"),list):
                 raise CurveError("INVALID_HOUSE_ROOM_LAYOUT","spaces must be an array")
             for j,room in enumerate(layout["spaces"]):
@@ -164,6 +164,7 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
             coordinate_origins.add(item["coordinate_basis"])
             fixed.append(item)
         all_meshes = [geometry["floor"], geometry["outer_walls"],
+                      *(x["mesh"] for x in geometry["partitions"]),
                       *(x["mesh"] for x in geometry["void_walls"]),
                       *(x["mesh"] for x in geometry["fixed_obstacle_volumes"])]
         for mesh in all_meshes:
@@ -253,7 +254,7 @@ def build(site: dict, *, required_outline_kind: str | None = None) -> dict:
         "outstanding_gates": result["outstanding_gates"],
         "warning": ("Validated architecture, with 3D stair treads ONLY when an "
                     "explicit straight stair run passes geometry checks. "
-                    "Optional room topology is data-only; interior partition meshes, egress, "
-                    "door/window layout and furniture are not verified; "
+                    "Authored interior partition meshes and openings are geometry only; egress, "
+                    "facade door/window layout and furniture are not verified; "
                     "stair handrails and local building-code compliance unverified."),
     }

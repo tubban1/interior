@@ -17,7 +17,7 @@ CloudError=engine.CloudError
 SCOPE="interior.house.plan.v1"
 KINDS=frozenset({
     "house_set_level_elevation", "house_set_level_envelope",
-    "house_set_level_voids", "house_set_level_fixed_obstacles",
+    "house_set_level_voids", "house_set_level_fixed_obstacles", "house_set_room_layout",
     "house_set_vertical_connection", "house_remove_vertical_connection",
     "house_set_stair_run", "house_remove_stair_run",
 })
@@ -92,6 +92,13 @@ def apply(plan, op):
         level[field]=copy.deepcopy(value)
         affected=(_linked(new,level["id"])|{level["id"]} if field in
                   ("envelope","voids") else {level["id"]})
+    elif kind=="house_set_room_layout":
+        _require_keys(op,{"kind","level_id","room_layout","confirm_geometry_change"})
+        if not isinstance(op.get("room_layout"),dict):
+            _bad("Explicit room_layout required")
+        level=_level(new,op.get("level_id"))
+        level["room_layout"]=copy.deepcopy(op["room_layout"])
+        affected={level["id"]}
     elif kind=="house_set_vertical_connection":
         _require_keys(op,{"kind","connection","confirm_geometry_change"})
         connection=op.get("connection")

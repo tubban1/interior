@@ -210,6 +210,28 @@ class HouseSameDatabaseE2E(unittest.TestCase):
             pid,owner_id="oauth|house-m3-tests")["plan"]["site"])
             ["vertical_connections"][0]["stair_run"])
 
+    def test_room_partition_edit_reopen_invalid_rollback_and_undo(self):
+        from tests.test_house_floor_room_topology import building
+        from tests.test_house_partition_geometry import door_site
+        owner="oauth|house-m3-partitions"
+        plan={"schema":"interior.house.plan.v1","plan_scope":"house","site":building(),"required_outline_kind":None}
+        saved=project_store.create(plan,"Partition test",owner_id=owner)
+        pid=saved["project_id"]
+        site,_=door_site()
+        op={"kind":"house_set_room_layout","level_id":"ground","room_layout":site["storeys"][0]["room_layout"],"confirm_geometry_change":True}
+        changed=project_store.mutate(pid,op,1,owner_id=owner)
+        self.assertEqual(changed["revision"],2)
+        loaded=project_store.get(pid,owner_id=owner)
+        scene=unified_design.house_scene.build(loaded["plan"]["site"])
+        self.assertEqual(scene["levels"][0]["room_graph"]["interior_passages"][0]["id"],"door_one")
+        self.assertEqual(saved["space_digests"]["upper"],loaded["space_digests"]["upper"])
+        bad=copy.deepcopy(op);bad["room_layout"]["partition_openings"][0]["width_cm"]=2
+        self.assertEqual(self.code(project_store.mutate,pid,bad,2,owner_id=owner),"CURVED_PASSAGE_UNSAFE")
+        self.assertEqual(project_store.get(pid,owner_id=owner)["revision"],2)
+        undone=project_store.undo(pid,2,owner_id=owner)
+        self.assertEqual(undone["revision"],3)
+        self.assertEqual(unified_design.house_scene.build(undone["plan"]["site"])["levels"][0]["room_graph"]["interior_passages"],[])
+
     def test_connection_mutation_explicit_and_undo_receipt(self):
         project=self.created()
         pid=project["project_id"]

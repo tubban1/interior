@@ -56,7 +56,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "structural obstacles and linked stair/lift/ramp footprint. "
             "For authored indoor spaces supply room_layout.spaces on each storey "
             "and required_features including room_topology. This verifies per-floor "
-            "topology and usable areas, not partition meshes or egress. "
+            "topology, physical partitions and explicit partition_openings, not egress. Use the returned wall id and offset_origin_cm to author openings in physical arclength. "
             "plan_design will validate genuine 3D floor and wall meshes and "
             "display the House in the SAME card, with level selection. "
             "House structural geometry can be saved in the same private "
@@ -148,9 +148,9 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                     "renderer": "same native Interior card; level selector and 2D/3D",
                     "verified": ["analytic boundaries", "floor meshes with voids",
                                  "real exterior walls", "verified vertical connector footprints",
-                                 "optional authored per-floor room topology and usable areas"],
+                                 "optional authored per-floor rooms, partitions, openings and usable areas"],
                     "not_verified": ["3D stair walking without explicit verified stair_run",
-                                     "interior partition meshes", "room egress", "door/window placement", "furniture GLBs",
+                                     "room egress", "facade door/window placement", "furniture GLBs",
                                      "building-code compliance"],
                     "saved": True,
                     "storage": "same private wholehome_projects with revisions and undo",
@@ -242,7 +242,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="edit_design", title="Edit room, furniture, walls or openings",
-                  description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
+                  description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
                   annotations=marks("Edit Interior project", destructive=True))
     async def edit_design(project_id: str, project_key: str, expected_revision: int,
                           operation: UnifiedOperation, retry_token: str | None = None) -> dict[str, Any]:

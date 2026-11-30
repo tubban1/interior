@@ -19,8 +19,12 @@ function validate(data){
      throw Error("Missing real House storey mesh or external walls");
    ids.add(l.id);
    const meshes=[l.mesh.floor,l.mesh.outer_walls,
+      ...(l.mesh.partitions||[]).map(x=>x.mesh),
       ...(l.mesh.void_walls||[]).map(x=>x.mesh),
       ...(l.mesh.fixed_obstacle_volumes||[]).map(x=>x.mesh)];
+   for(const part of l.mesh.partitions||[]){
+     if(!Number.isFinite(part.thickness_cm)||part.thickness_cm<=0||!Array.isArray(part.solid_spans_cm)||!part.solid_spans_cm.every(s=>Array.isArray(s)&&s.length===2&&s.every(validPoint)))throw Error("Invalid House partition spans");
+   }
    for(const m of meshes){
      if(!m||!Array.isArray(m.vertices_cm)||!Array.isArray(m.triangles)||
        !m.vertices_cm.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))||
@@ -94,15 +98,22 @@ function mount(host,data){
     c.geometry_status==="parametric_stair_treads_geometry_verified");
  const caution=dom("div","padding:8px;background:#fff4df;color:#86562b;font:11px/1.5 system-ui;border-radius:7px",
    "仅建筑几何验证："+(trueFlights.length?"明确参数化楼梯已有实体踏步与跨层相机路径；": "楼梯仍只有连接足迹，不能跨层行走；")+
-   "房间、门窗、家具、扶手及当地建筑规范均未获验证。");
+   "已声明的室内隔墙和洞口按实体几何展示；疏散、外墙门窗、家具、扶手及当地建筑规范未获验证。");
  panel.append(toolbar,stage,status,caution);
  host.append(panel);
  let proj=null;
  const current=()=>levels[index];
  const byId=new Map(levels.map(l=>[l.id,l]));
  function inside(p,polygon){return nav.insidePolygon(p,polygon);}
+ function partitionClear(l,p){
+   return !(l.mesh.partitions||[]).some(w=>w.solid_spans_cm.some(([a,b])=>{
+     const dx=b[0]-a[0],dy=b[1]-a[1],d=dx*dx+dy*dy;
+     const t=d?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/d)):0;
+     return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)<w.thickness_cm/2+25;
+   }));
+ }
  function onFloor(l,p){
-   return inside(p,l.outline_cm)&&!(l.voids||[]).some(v=>inside(p,v.outline_cm))&&
+   return partitionClear(l,p)&&inside(p,l.outline_cm)&&!(l.voids||[]).some(v=>inside(p,v.outline_cm))&&
       !(l.fixed_obstacles||[]).some(x=>inside(p,x.outline_cm));
  }
  function stairPoint(p,c){
@@ -198,6 +209,10 @@ function mount(host,data){
    }
    (l.voids||[]).forEach(v=>outline(v,"#fff","#bd7154",[5,3]));
    (l.fixed_obstacles||[]).forEach(v=>outline(v,"#778e7c","#46604c"));
+   for(const wall of l.mesh.partitions||[]){
+     ctx.strokeStyle="#53685b";ctx.lineWidth=Math.max(2,wall.thickness_cm*s);
+     for(const [a,b] of wall.solid_spans_cm){ctx.beginPath();ctx.moveTo(...proj.pos(a));ctx.lineTo(...proj.pos(b));ctx.stroke();}
+   }
    ctx.beginPath();l.outline_cm.forEach((p,i)=>i?ctx.lineTo(...proj.pos(p)):ctx.moveTo(...proj.pos(p)));
    ctx.closePath();ctx.strokeStyle="#263f32";ctx.lineWidth=2;ctx.stroke();
    const picked=[...(l.voids||[]),...(l.fixed_obstacles||[])].find(x=>x.id===selected);
@@ -278,6 +293,7 @@ function mount(host,data){
      scene.add(mesh3d(THREE,l.mesh.floor,mat("#c4d8ca")));
      for(const [block,color,opacity] of [
        [l.mesh.outer_walls,"#e8e6da",.65],
+       ...(l.mesh.partitions||[]).map(x=>[x.mesh,"#e1dfd5",.95]),
        ...(l.mesh.void_walls||[]).map(x=>[x.mesh,"#cf8f70",.9]),
        ...(l.mesh.fixed_obstacle_volumes||[]).map(x=>[x.mesh,"#768d7b",1])]){
        const obj=mesh3d(THREE,block,mat(color,opacity));scene.add(obj);

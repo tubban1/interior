@@ -39,6 +39,8 @@ rejects(s=>s.levels[0].outline_cm=[[0,0],[1,0]]);
 rejects(s=>s.vertical_connections[0].from="missing");
 rejects(s=>s.vertical_connections[0].geometry_status="real_3d_stair");
 rejects(s=>s.levels[0].elevation_cm=NaN);
+rejects(s=>s.levels[0].mesh.partitions=[{mesh,thickness_cm:20,solid_spans_cm:[[[],[1,2]]]}]);
+rejects(s=>s.levels[0].mesh.partitions=[{mesh:null,thickness_cm:20,solid_spans_cm:[]}]);
 const b=H.bounds([[5,9],[-1,-7],[12,3]]);
 assert.equal(b.xmin,-1);
 assert.equal(b.ymin,-7);

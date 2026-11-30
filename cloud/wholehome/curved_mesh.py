@@ -121,7 +121,7 @@ def wall_mesh(boundary: Boundary, *, height_cm: float = 270,
     spans: list[dict] = []
     def add_prism(a: float, b: float, z0: float, z1: float):
         anch_a = boundary.anchor(a) if a < circumference else boundary.anchor(0)
-        anch_b = boundary.anchor(b) if b < circumference else boundary.anchor(0)
+        anch_b = boundary.anchor(b) if b < circumference or getattr(boundary, "is_open", False) else boundary.anchor(0)
         pa, pb = anch_a["point_cm"], anch_b["point_cm"]
         na, nb = anch_a["outward_normal"], anch_b["outward_normal"]
         half = thickness / 2

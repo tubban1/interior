@@ -45,8 +45,8 @@ class HouseFloorTopology(unittest.TestCase):
         lower,upper=(s["room_graph"] for s in result["levels"])
         self.assertEqual([lower["level_id"],upper["level_id"]],["ground","upper"])
         for graph in (lower,upper):
-            self.assertEqual(graph["status"],"room_topology_validated_only")
-            self.assertFalse(graph["partition_mesh_verified"])
+            self.assertEqual(graph["status"],"room_partition_geometry_validated")
+            self.assertTrue(graph["partition_mesh_verified"])
             self.assertFalse(graph["egress_verified"])
             self.assertEqual(len(graph["rooms"]),3)
             self.assertEqual(len(graph["shared_wall_adjacencies"]),3)
@@ -56,6 +56,7 @@ class HouseFloorTopology(unittest.TestCase):
         self.assertAlmostEqual(sum(r["area_m2"] for r in upper["rooms"]),76)
         self.assertAlmostEqual(upper["rooms"][0]["excluded_area_m2"],4)
         self.assertNotIn("mesh",upper)
+        self.assertEqual([len(l["mesh"]["partitions"]) for l in result["levels"]],[3,3])
         self.assertAlmostEqual(result["totals"]["unobstructed_floor_area_m2"],155.84)
 
     def test_partition_crossing_column_rejected_even_in_plain_audit(self):

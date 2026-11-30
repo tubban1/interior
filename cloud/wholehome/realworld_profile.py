@@ -15,7 +15,7 @@ import math
 import re
 from typing import Any
 
-from shapely.geometry import Point, Polygon
+from shapely.geometry import Point, Polygon, LineString
 from shapely.ops import unary_union, triangulate
 
 from .curved_geometry import Boundary, CurveError
@@ -25,7 +25,7 @@ SCHEMA = "interior.realworld.site.v1"
 _ID = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
 _SUPPORTED = frozenset({
     "non_orthogonal", "concave", "curved", "internal_void",
-    "fixed_obstacles", "multi_storey", "vertical_connector", "non_axis_aligned", "room_topology",
+    "fixed_obstacles", "multi_storey", "vertical_connector", "non_axis_aligned", "room_topology", "partition_geometry",
 })
 _MAX_STOREYS = 12
 _MAX_OBSTACLES = 128
@@ -262,10 +262,11 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             "fixed_obstacles": [{"id": eid, "kind": role, "area_m2": round(g.area_m2, 5)}
                                 for eid, role, g, _ in obstacles],
         }
+        partitions = []
         if "room_layout" in item:
             from . import curved_wallgraph
             layout = item["room_layout"]
-            if not isinstance(layout, dict) or set(layout) - {"spaces", "wall_thickness_cm"}:
+            if not isinstance(layout, dict) or set(layout) - {"spaces", "wall_thickness_cm", "partition_openings"}:
                 _fail("INVALID_HOUSE_ROOM_LAYOUT", "room_layout requires spaces and optional wall thickness")
             spaces = layout.get("spaces")
             if not isinstance(spaces, list) or any(
@@ -279,8 +280,13 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
                 "wall_thickness_cm": layout.get("wall_thickness_cm", 20),
             }, excluded_boundaries=tuple(entry["boundary"] for entry in void_specs + fixed_specs))
             graph["level_id"] = sid
-            graph["status"] = "room_topology_validated_only"
-            graph["partition_mesh_verified"] = False
+            from . import house_partitions
+            partitions, passages = house_partitions.build(graph, layout.get("partition_openings", []),
+                height=h, elevation=z, envelope=outline, excluded=[p for _, _, _, p in voids + obstacles])
+            graph["status"] = "room_partition_geometry_validated"
+            graph["partition_mesh_verified"] = True
+            graph["partition_count"] = len(partitions)
+            graph["interior_passages"] = passages
             graph["egress_verified"] = False
             levels[sid]["room_graph"] = graph
         geometries[sid] = {
@@ -289,6 +295,8 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             "vertical_voids": [(eid, role, poly) for eid, role, _, poly in voids
                                if role in ("stairs_void", "atrium", "shaft")],
             "fixed_solids": [(eid, poly) for eid, _, _, poly in obstacles],
+            "partition_solids": [(w["id"], LineString(span).buffer(w["thickness_cm"]/2,cap_style=2))
+                                 for w in partitions for span in w["solid_spans_cm"]],
         }
         if include_meshes:
             floor_mesh = _triangulated_floor(floor, z, net_area)
@@ -299,6 +307,7 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
                 return geom
             meshes[sid] = {
                 "floor": floor_mesh,
+                "partitions": partitions,
                 "outer_walls": translated_wall(shell),
                 "void_walls": [
                     {"id": eid, "kind": role, "mesh": translated_wall(g)}
@@ -363,7 +372,7 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             _fail("REALWORLD_UPPER_SLAB_NOT_OPEN",
                   f"{name} vertical footprint is mostly blocked by upper slab")
         for level in (source, target):
-            for obstacle_id, obstacle in geometries[level]["fixed_solids"]:
+            for obstacle_id, obstacle in geometries[level]["fixed_solids"] + geometries[level]["partition_solids"]:
                 if obstacle.intersection(poly).area > 1:
                     _fail("REALWORLD_CONNECTOR_BLOCKED_BY_STRUCTURE",
                           f"{name} intersects fixed structure {obstacle_id}")
@@ -378,6 +387,8 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
             if not geometries[level]["usable"].buffer(_TOL_CM).covers(landing):
                 _fail("REALWORLD_LANDING_BLOCKED",
                       f"{name} has no accessible landing on {level}")
+            if any(solid.distance(landing)<25 for _,solid in geometries[level]["partition_solids"]):
+                _fail("REALWORLD_LANDING_BLOCKED", f"{name} landing intersects a partition clearance")
             if landing.distance(poly) > 150:
                 _fail("REALWORLD_LANDING_DISCONNECTED",
                       f"{name} landing is too far from its vertical footprint")
@@ -403,7 +414,7 @@ def audit(site: dict, *, include_meshes: bool = False) -> dict:
         if visited != set(levels):
             _fail("REALWORLD_LEVELS_DISCONNECTED", "storeys need explicit connected stairs/lifts/ramps")
     if all("room_graph" in row for row in levels.values()):
-        features.add("room_topology")
+        features.update(("room_topology", "partition_geometry"))
     missing = sorted(set(required) - features)
     if missing:
         _fail("REALWORLD_REQUIRED_FEATURE_MISSING", "required features absent: " + ", ".join(missing))
