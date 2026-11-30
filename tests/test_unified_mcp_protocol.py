@@ -180,6 +180,11 @@ class UnifiedMCPProtocol(unittest.TestCase):
         cap = self.invoke("get_capabilities", {})
         self.assertEqual(len(cap["tools"]), 9)
         self.assertFalse(cap["auto_routing"]["user_needs_tool_names"])
+        guide=cap["analytic_site_contract"]
+        self.assertEqual(guide["site_schema"],"interior.realworld.site.v1")
+        self.assertIn("radius_x_cm",guide["segments"]["ellipse_arc"])
+        self.assertIn("published_fixtures",guide["required_features"])
+        self.assertIn("analytic_requirements",guide["brief_fields"])
 
     def test_asset_discovery_and_explicit_safety_annotations(self):
         listing = {t["name"]: t for t in self.request("tools/list", {})["tools"]}

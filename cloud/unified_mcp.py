@@ -70,7 +70,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             "Any invalid slab, connector or mandatory ellipse fails before commit. "
             "Stair tread geometry requires explicit stair_run; a connector "
             "footprint alone never proves walkable steps. "
-            "For analytic Room, Home or Project use analytic_site in the brief instead of room/home/project. Supply one storey, explicit indoor room_layout.spaces (one for Room, at least two for Home), real analytic boundaries, optional facade/partition openings and published floor furniture. Never use scope=house as a substitute for a single-floor user request. "
+            "For analytic Room, Home or Project use analytic_site in the brief instead of room/home/project. Supply one storey, explicit indoor room_layout.spaces (one for Room, at least two for Home), real analytic boundaries, optional facade/partition openings and published floor furniture. Never use scope=house as a substitute for a single-floor user request. Preserve requested analytic area, level and room counts in analytic_requirements; add any mandatory constraints that cannot be verified to mandatory_unverified (blocks creation). "
             "scope=room is a convenience for one measured room; scope=home "
             "is the existing residential template planner, not the generic "
             "path. Call plan_design before create_design. An invalid result "
@@ -150,6 +150,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
         annotations=marks("Interior capabilities", readonly=True))
     def get_capabilities() -> dict[str, Any]:
         source = agent_service.compact_capabilities()
+        from wholehome import realworld_profile, curved_geometry
         return {
             "ok": True, "version": "interior-unified",
             "tools": TOOL_NAMES,
@@ -198,6 +199,30 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
                              "unpublished GLB assets", "unverified mandatory constraints"],
             "catalog": source.get("catalog", {}),
             "asset_discovery": "search_assets",
+            "analytic_site_contract": {
+                "brief_fields": "house for multi-level House; analytic_site for one-floor Room/Home/Project; analytic_requirements preserves user constraints; auto_furniture resolves selected published floor assets",
+                "site_schema": realworld_profile.SCHEMA,
+                "boundary_schema": curved_geometry.SCHEMA,
+                "units": "centimetres and degrees; m2 for area",
+                "site_fields": ["schema","jurisdiction","required_features","storeys","vertical_connections"],
+                "jurisdiction": {"country": "ISO country code or null", "locality": "optional declared locality"},
+                "boundary_fields": ["schema","coordinate_basis","segments"],
+                "coordinate_basis": ["concept","user_measured"],
+                "segments": {"line":["start_cm","end_cm"],"circle_arc":["center_cm","radius_cm","start_deg","sweep_deg","rotation_deg (optional)"],"ellipse_arc":["center_cm","radius_x_cm","radius_y_cm","start_deg","sweep_deg","rotation_deg (optional)"]},
+                "boundary_rule": "Each segment has kind and closes exactly into a non-self-intersecting analytic loop; signed sweep, common centimetre coordinates.",
+                "storey_required": ["id","elevation_cm","clear_height_cm","envelope"],
+                "storey_optional": ["voids","fixed_obstacles","room_layout","facade_openings","furniture","fixtures"],
+                "space_fields": ["id","purpose","category=indoor","boundary"],
+                "room_layout": ["spaces","wall_thickness_cm (optional)","partition_openings (optional)"],
+                "room_rule": "Room boundaries tile the entire shell; one room for Room, >=2 for Home. Declare matching analytic seams; voids/obstacles separately.",
+                "facade_opening_fields": ["id","segment_index","kind","offset_cm","width_cm","height_cm","sill_cm"],
+                "partition_opening_fields": ["id","wall_id","kind","offset_cm","width_cm","height_cm","sill_cm"],
+                "opening_rule": "Offsets use physical arclength in cm from the authored facade segment start or returned partition offset_origin_cm. Plan first to discover partition IDs. Door/arch passage requires width >=75 and zero sill.",
+                "auto_furniture_fields": ["level_id","room_id","asset_id","count"],
+                "connector_fields": ["id","kind","from","to","footprint","from_landing_cm","to_landing_cm","stair_run (optional)"],
+                "required_features": sorted(realworld_profile._SUPPORTED),
+                "limits": "Up to 12 storeys, 24 rooms per storey, 40 floor placements and 40 fixtures per storey, 120 total published models; all must pass geometry and placement gates.",
+            },
         }
 
     @service.tool(
@@ -263,7 +288,7 @@ def create_server(base_url: str, transport_security=None) -> FastMCP:
             return fail(exc)
 
     @service.tool(name="edit_design", title="Edit room, furniture, walls or openings",
-                  description="Revision-checked edits. Room/Home use V1 audited item/WallGraph operations. House uses house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout, house_set_facade_openings, house_set_furniture, house_set_fixtures or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
+                  description="Revision-checked edits. Rectilinear Room/Home/Project use audited item/WallGraph operations. Analytic Room/Home/Project and House use house_set_level_elevation/envelope/voids/fixed_obstacles, house_set_room_layout, house_set_facade_openings, house_set_furniture, house_set_fixtures or house_set/remove_vertical_connection or house_set/remove_stair_run. All House edits require explicit confirm_geometry_change=true and revalidate the whole building plus cross-level connectors; no fake furniture.",
                   annotations=marks("Edit Interior project", destructive=True))
     async def edit_design(project_id: str, expected_revision: int,
                           operation: UnifiedOperation, retry_token: str | None = None) -> dict[str, Any]:

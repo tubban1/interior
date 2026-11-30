@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 import general_design
 from wholehome import floorplan, integration, project_store, validator, house_scene, scene, swing
+from wholehome.analytic_requirements import AnalyticRequirements, verify as verify_analytic_requirements
 from wholehome.input_contract import WholeHomeBrief, as_dict
 from wholehome.wallgraph import SCHEMA as FLOOR_SCHEMA
 
@@ -54,6 +55,7 @@ class UnifiedDesignBrief(BaseModel):
     home: WholeHomeBrief | None = None
     project: general_design.GeneralProgram | None = None
     analytic_site: dict | None = Field(default=None, description="Explicit interior.realworld.site.v1 for Room, Home or Project with analytic line/circle/ellipse boundaries, one storey, declared room_layout and optional openings and published furniture. Alternative to a rectangular room or home template.")
+    analytic_requirements: AnalyticRequirements | None = Field(default=None, description="Preserve mandatory user area, room purpose counts, net area, storey count and declared clearance requirements across revisions.")
     auto_furniture: list[AutoFurnitureRequest] = Field(default_factory=list, max_length=40, description="For an analytic site or House, request published floor assets by room and count; the server chooses verified positions.")
     house: dict | None = Field(default=None, description=(
         "Typed interior.realworld.site.v1 architectural floors, voids and "
@@ -68,6 +70,8 @@ class UnifiedDesignBrief(BaseModel):
 
     @model_validator(mode="after")
     def exclusive_scope(self):
+        if self.analytic_requirements is not None and self.house is None and self.analytic_site is None:
+            raise ValueError("analytic_requirements require an analytic site")
         if self.auto_furniture and (self.house is None and self.analytic_site is None or sum(x.count for x in self.auto_furniture)>40):
             raise ValueError("Automatic placement requires an analytic site and at most 40 requested items")
         options = {"room": self.room, "home": self.home, "project": self.project,
@@ -157,8 +161,12 @@ def _resolve_analytic(b):
     source=b.house if b.scope=="house" else b.analytic_site
     if b.auto_furniture:
         from wholehome.auto_furniture import resolve
-        return resolve(source,b.auto_furniture,scope=b.scope,required_outline_kind=b.required_outline_kind)
-    return source,house_scene.build(source,required_outline_kind=b.required_outline_kind,design_scope=b.scope)
+        source,result=resolve(source,b.auto_furniture,scope=b.scope,required_outline_kind=b.required_outline_kind)
+    else:
+        result=house_scene.build(source,required_outline_kind=b.required_outline_kind,design_scope=b.scope)
+    if b.analytic_requirements is not None:
+        result["requirements_audit"]=verify_analytic_requirements(result,b.analytic_requirements)
+    return source,result
 
 
 def plan_design(brief: dict | UnifiedDesignBrief) -> dict:
@@ -207,9 +215,10 @@ def create_design(brief: dict | UnifiedDesignBrief, title: str = "", rank: int =
     extras={}
     if analytic:
         if rank!=1:return {"ok":False,"saved":False,"error":{"code":"INVALID_VARIANT","message":"One authored analytic site per request"}}
-        source, _ = _resolve_analytic(b) if b.auto_furniture else (b.house if b.scope=="house" else b.analytic_site, None)
+        source, _ = _resolve_analytic(b) if b.auto_furniture or b.analytic_requirements is not None else (b.house if b.scope=="house" else b.analytic_site, None)
         plan={"schema":"interior.house.plan.v1","plan_scope":b.scope,
               "site":source,"required_outline_kind":b.required_outline_kind}
+        if b.analytic_requirements is not None:plan["analytic_requirements"]=b.analytic_requirements.model_dump()
     elif b.scope=="home":
         proposed=floorplan.generate(as_dict(b.home))
         if not proposed.get("ok"):return {"ok":False,"saved":False,"proposal":proposed}
@@ -250,6 +259,7 @@ def _house_summary(saved: dict) -> dict:
             "expires_at":saved["expires_at"],
             "levels":r["levels"],"totals":r["totals"],
             "outstanding_gates":r["outstanding_gates"],
+            **({"requirements_audit":r["requirements_audit"]} if "requirements_audit" in r else {}),
             "viewer_url":None,
             "warning":"Stored analytic geometry and optional interior partition geometry only; no verified "
                       "egress, operating door hardware, installation certification or unconstrained automatic layout."}
@@ -282,6 +292,8 @@ def get_scene(project_id: str, owner_id: str) -> dict:
         if stored["result"].get("fingerprint")!=project_store._sha(stored["plan"]):
             raise project_store.CloudError("HOUSE_REVISION_INTEGRITY_FAILURE","Saved geometry digest does not match the revision source")
         preview=house_scene.build(stored["plan"]["site"],required_outline_kind=stored["plan"].get("required_outline_kind"),design_scope=_scope_from_plan(stored["plan"]))
+        if stored["plan"].get("analytic_requirements") is not None:
+            preview["requirements_audit"]=verify_analytic_requirements(preview,stored["plan"]["analytic_requirements"])
         return {**preview,"saved":True,"project_id":stored["project_id"],"revision":stored["revision"],"expires_at":stored["expires_at"],"editable_geometry":True,"editable":False}
     result=scene.project(stored["result"],stored["plan"])
     return {**result,"ok":True,"saved":True,"viewer_url":None,"project_id":project_id,"revision":stored["revision"],"design_scope":_scope_from_plan(stored["plan"])}

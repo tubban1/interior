@@ -95,12 +95,15 @@ def _evaluate_ok(plan):
     if isinstance(plan,dict) and (plan.get("schema")=="interior.house.plan.v1" or plan.get("plan_scope")=="house"):
         from . import house_scene, house_ops
         if plan.get("schema")!="interior.house.plan.v1" or set(plan)-{
-                "schema","plan_scope","site","required_outline_kind"}:
+                "schema","plan_scope","site","required_outline_kind","analytic_requirements"}:
             raise CloudError("INVALID_HOUSE_PLAN",
                              "Only a typed House site and immutable mandatory outline are accepted")
         try:
             preview=house_scene.build(plan.get("site"),
                 required_outline_kind=plan.get("required_outline_kind"), design_scope=plan.get("plan_scope"))
+            if plan.get("analytic_requirements") is not None:
+                from .analytic_requirements import verify
+                preview["requirements_audit"]=verify(preview,plan["analytic_requirements"])
         except Exception as exc:
             from .curved_geometry import CurveError
             if isinstance(exc,CurveError):
@@ -130,6 +133,7 @@ def _evaluate_ok(plan):
                 for c in preview["vertical_connections"]],
             "totals":preview["totals"],
             "outstanding_gates":preview["outstanding_gates"],
+            **({"requirements_audit":preview["requirements_audit"]} if "requirements_audit" in preview else {}),
             "level_digests":house_ops.level_digests(plan),
             "fingerprint":_sha(plan),
         }

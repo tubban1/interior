@@ -19,6 +19,12 @@ Candidate: PR #215, existing feat/house-m3-structural-stairs-20261129. No produc
 - Local tests: 14/14 fixture, automatic placement and UI tests, 16/16 MCP and OAuth protocol tests, 9/9 HTTP tests, real disposable PostgreSQL fixture save/reopen/rejection/undo 1/1. Chrome desktop 1180px and narrow 390px: 2/2 actual six GLBs, accepted furniture move, rejected incompatible opening resize and accepted opening move, reread; local simulated host, not live ChatGPT.
 - Previous combined calls timed out; only completed groups above are counted. Latest complete CI and full independent review still required.
 
+## User-intent/generalization increment
+- Optional typed analytic_requirements checks actual requested area and basis, floor count, exact semantic room-purpose counts, minimum room net area and required floor-to-facade geometric clearance. Mandatory unverified constraints fail closed. Requirements persist in plan source and are revalidated in every revision and reopened scene; they are not a natural-language interpretation engine or code certification.
+- Two parameterized 60/85 m2 semicircular five-room concept homes (entry, living, bedroom, kitchen, bathroom) with true arcs, four internal passages, open facade entrance and five actual catalog furniture models each passed area/room/count/clearance gates. These test fixtures do not prove universal natural-language routing.
+- Semantic constraints 3/3 plus real isolated PostgreSQL revision preservation/rejection/undo 1/1; earlier analytic scopes/automatic furniture group 8/8. Discoverable analytic grammar added to get_capabilities.
+- Read-only Neon default main branch database interior inventory: five required schema tables exist, active legacy drafts 0, active wholehome projects 0. No migration or writes. Verify actual deployment database binding at cutover; this result is only for that identified branch.
+
 ## Independent acceptance blockers
 - OAuth candidate 6f649c3 passed both Windows and Ubuntu complete CI in run 46447666812. Re-run CI for subsequent placement/fixture changes.
 - Exercise the actual hosted Neon authorization code + PKCE flow through ChatGPT on the configured resource, including cancellation, login, consent, token renewal and wrong audience. Mocked issuer tests and signed JWT tests do not establish live provider interoperability. Production login/consent currently belongs to the old deployment. Do not claim OpenAI review approval or deploy before independent acceptance.

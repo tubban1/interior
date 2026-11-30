@@ -310,6 +310,27 @@ class HouseSameDatabaseE2E(unittest.TestCase):
         self.assertEqual(project_store.get(pid,owner_id=owner)["revision"],2)
         self.assertEqual(project_store.undo(pid,2,owner_id=owner)["result"]["levels"][0]["fixture_count"],0)
 
+    def test_analytic_intent_preserved_across_database_revisions(self):
+        from tests.test_unified_analytic_scopes import brief
+        b=brief("home");b["analytic_requirements"]={"target_area_m2":60,"exact_room_counts":{"bedroom":1}}
+        owner="oauth|analytic-requirements-tests"
+        saved=unified_design.create_design(b,owner_id=owner,network_hash="f"*64)
+        pid=saved["project_id"]
+        raw=unified_design.get_design(pid,owner)
+        self.assertTrue(raw["evaluation"]["requirements_audit"]["ok"])
+        layout=copy.deepcopy(raw["plan"]["site"]["storeys"][0]["room_layout"])
+        layout["spaces"][1]["purpose"]="study"
+        bad={"kind":"house_set_room_layout","level_id":"ground","room_layout":layout,"confirm_geometry_change":True}
+        self.assertEqual(self.code(project_store.mutate,pid,bad,1,owner_id=owner),"ANALYTIC_ROOM_COUNT_MISMATCH")
+        self.assertEqual(unified_design.get_design(pid,owner)["project"]["revision"],1)
+        valid=copy.deepcopy(bad);valid["room_layout"]["spaces"][1]["purpose"]="BEDROOM"
+        changed=project_store.mutate(pid,valid,1,owner_id=owner)
+        self.assertTrue(changed["result"]["requirements_audit"]["ok"])
+        self.assertTrue(unified_design.get_scene(pid,owner)["requirements_audit"]["ok"])
+        undone=project_store.undo(pid,2,owner_id=owner)
+        self.assertEqual(undone["revision"],3)
+        self.assertEqual(undone["result"]["requirements_audit"]["requirements"],raw["evaluation"]["requirements_audit"]["requirements"])
+
     def test_connection_mutation_explicit_and_undo_receipt(self):
         project=self.created()
         pid=project["project_id"]

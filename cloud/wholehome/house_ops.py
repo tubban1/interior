@@ -157,7 +157,7 @@ def level_digests(plan):
     site=plan["site"]
     shared={"schema":site.get("schema"),"jurisdiction":site.get("jurisdiction"),
             "required_features":site.get("required_features"),
-            "required_outline_kind":plan.get("required_outline_kind"),"design_scope":plan.get("plan_scope")}
+            "required_outline_kind":plan.get("required_outline_kind"),"analytic_requirements":plan.get("analytic_requirements"),"design_scope":plan.get("plan_scope")}
     out={}
     for level in site["storeys"]:
         sid=level["id"]
